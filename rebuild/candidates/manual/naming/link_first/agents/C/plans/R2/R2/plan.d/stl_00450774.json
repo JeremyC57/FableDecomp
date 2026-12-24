@@ -1,0 +1,16 @@
+[
+[
+"00450774",
+"READY",
+"?BuildTreeArray@LTextTreeWalkThrough@@QAEXPAVTreeNode@@@Z",
+"?_M_erase@?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00450774.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

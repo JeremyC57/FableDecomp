@@ -1,0 +1,479 @@
+--- a/rebuild/src/compiled/00/4d/global_popheap_004d0b50.cpp
++++ b/rebuild/src/compiled/00/4d/global_popheap_004d0b50.cpp
+@@ -1,5 +1,5 @@
+-// _global::__pop_heap(SKeyedRecord24* first, SKeyedRecord24* last, SKeyedRecord24* result, SKeyedRecord24 value, CKeyPairCompareLess comp, long*) -- SGI pop_heap core for a heap of 28-byte (key, 24-byte record) pairs: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
++// _global::__pop_heap(SKeyedRecord24* first, SKeyedRecord24* last, SKeyedRecord24* result, SKeyedRecord24 value, CKeyPairCompareLess comp, int*) -- SGI pop_heap core for a heap of 28-byte (key, 24-byte record) pairs: *result = *first, then sift `value` down from the root
++// Leaf: ??$__pop_heap@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@H@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@00U10@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0B50, length 117 bytes, `ret 28h` (result, the 28-byte value, the comparator
+ //   and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+ // Label correction: the manifest's `_Pair_base<CDateAndTime const,CWideString>` is propagated (that pair is 0x20 bytes and
+@@ -12,27 +12,36 @@
+ // Shape: `*result = *first` is the pair's implicit (trivial) assignment of 28 bytes: `mov ecx,7 ; rep movsd`; the by-value
+ //   copy is built in the argument area by STLport's explicit pair copy constructor: the key, then the record's user copy
+ //   constructor written as an assignment (`{ *this = other; }`), which materialises the record's `this` (`add eax,4`).
+-struct SRecord24 {                                     // 24-byte record, user copy constructor through the implicit operator=
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __adjust_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
++}
++class CSubtitledMessage { public: class CCameraTag { public:                                     // 24-byte record, user copy constructor through the implicit operator=
+     long m_0, m_4, m_8, m_c, m_10, m_14;
+-    SRecord24(const SRecord24& other) { *this = other; }
+-};
++    CCameraTag(const CCameraTag& other) { *this = other; }
++}; };
++typedef CSubtitledMessage::CCameraTag SRecord24;
+ 
+-struct SKeyedRecord24 {                                // std::pair<key, SRecord24>, 28 bytes
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                                // std::pair<key, SRecord24>, 28 bytes
+     long      first;                                   // +0x00
+     SRecord24 second;                                  // +0x04
+-    SKeyedRecord24(const SKeyedRecord24& other) : first(other.first), second(other.second) { }
+-};
++    pair(const pair& other) : first(other.first), second(other.second) { }
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SKeyedRecord24;
+ 
+-struct CKeyPairCompareLess {                           // empty, passed by value
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:                           // empty, passed by value
+     CKeyPairCompareLess() { }
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > CKeyPairCompareLess_T;
+ 
+-void __fastcall __adjust_heap(SKeyedRecord24* first, long holeIndex, long len, SKeyedRecord24 value,
+-                              CKeyPairCompareLess comp);   // 0x004D0660
+ 
+-void __fastcall __pop_heap(SKeyedRecord24* first, SKeyedRecord24* last, SKeyedRecord24* result, SKeyedRecord24 value,
+-                           CKeyPairCompareLess comp, long*)
++namespace std {
++template <> void __fastcall __pop_heap(SKeyedRecord24* first, SKeyedRecord24* last, SKeyedRecord24* result, SKeyedRecord24 value,
++                           CKeyPairCompareLess_T comp, int*)
+ {
+     *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
++    std::__adjust_heap(first, 0, int(last - first), value, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp
++++ b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp
+@@ -9,19 +9,28 @@
+ // assignment is a 7-dword `rep movsd` (edi = last, esi = next), the final store copies from the argument slot. The loop
+ // head is aligned by the speed TU (`lea esp,[esp]` filler).
+ // Label correction: the catalog's `_Copy_backward<CEngineCamera::CDebugScriptElement*>` is propagated.
+-struct SPayload {                                 // 24 bytes, POD
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++}
++class CSubtitledMessage { public: class CCameraTag { public:                                 // 24 bytes, POD
+     long m_words[6];
+-};
+-struct SFloatKeyedRecord {                        // 28 bytes
++}; };
++typedef CSubtitledMessage::CCameraTag SPayload;
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                        // 28 bytes
+     float    key;                                 // +0x00
+     SPayload payload;                             // +0x04
+-    SFloatKeyedRecord(const SFloatKeyedRecord& o) : key(o.key), payload(o.payload) { }
+-};
+-struct SFloatKeyLess {
++    pair(const pair& o) : key(o.key), payload(o.payload) { }
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SFloatKeyedRecord;
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:
+     bool operator()(const SFloatKeyedRecord& a, const SFloatKeyedRecord& b) const { return a.key < b.key; }
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > SFloatKeyLess;
+ 
+-void __fastcall __unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
++namespace std {
++template <> void __fastcall __unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
+ {
+     SFloatKeyedRecord* next = last;
+     --next;
+@@ -31,4 +40,5 @@
+         --next;
+     }
+     *last = value;
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4c/global_Pushheap_004cfeb0.cpp
++++ b/rebuild/src/compiled/00/4c/global_Pushheap_004cfeb0.cpp
+@@ -1,5 +1,5 @@
+ // _global::_Push_heap(SFloatKeyedRecord28*, int, int, SFloatKeyedRecord28, SKeyLess) -- STLport heap sift-up: move the hole toward the top while the parent orders before the value, then drop the value in
+-// Leaf: _Push_heap
++// Leaf: __push_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFEB0, 105 bytes, `ret 0x24`.  No callees.
+ // Element: unnamed 28-byte record keyed by a float at +0 (caller chain 0x004D0660 _Adjust_heap -> 0x004D2570, reached from 0x004CEA2A / 0x004D264E / 0x004D26E5, whose labels are propagated too; manifest label CDegradableInfo is propagated, and CDegradableInfo sorts with `>` at 0x0067E650).
+ // Link-time __fastcall (the algorithm TUs are /Gr): first in ecx, hole in edx, then top, the
+@@ -8,18 +8,26 @@
+ // Predicate: `fld [parent] ; fcomp [value] ; test ah,5 ; jp` = `parent.m_key < value.m_key`.
+ // Shape: SGI/STLport `__push_heap` -- `parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`
+ // (the Dinkumware `_Top < _Hole` spelling flips the compare to `cmp ebp,edi ; jge`).
+-namespace N004cfeb0 {
+-struct SFloatKeyedRecord28 {
++class CSubtitledMessage { public: class CCameraTag { public: long m_words[6]; }; };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++}
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {
+     float m_key;                  // +0x0 sort key
+-    long m_words[6];              // +0x4 payload (copied as a block)
+-};
++    CSubtitledMessage::CCameraTag second;              // +0x4 payload (copied as a block)
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SFloatKeyedRecord28;
+ 
+-struct SKeyLess {
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:
+     char m_tag;
+     bool operator()(const SFloatKeyedRecord28& a, const SFloatKeyedRecord28& b) const { return a.m_key < b.m_key; }
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > SKeyLess;
+ 
+-void __fastcall _Push_heap(SFloatKeyedRecord28* first, int hole, int top, SFloatKeyedRecord28 value, SKeyLess comp)
++namespace std {
++template <> void __fastcall __push_heap(SFloatKeyedRecord28* first, int hole, int top, SFloatKeyedRecord28 value, SKeyLess comp)
+ {
+     int parent = (hole - 1) / 2;
+     while (hole > top && comp(first[parent], value)) {
+@@ -29,4 +37,4 @@
+     }
+     first[hole] = value;
+ }
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/4d/STL_adjustheap_004d0660.cpp
++++ b/rebuild/src/compiled/00/4d/STL_adjustheap_004d0660.cpp
+@@ -1,5 +1,5 @@
+ // std::__adjust_heap(SCameraTagEntry* first, int holeIndex, int len, SCameraTagEntry val, CKeyPairCompareLess comp) -- STLport heap sift-down over the CSubtitledMessage camera-tag vector map (pair<float, CCameraTag>, float key, less): walk the hole down to a leaf through the larger child, then __push_heap the value back up from there
+-// Leaf: __adjust_heap
++// Leaf: ??$__adjust_heap@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@HU12@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@HHU10@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0660, 190 bytes, `ret 24h`.
+ // Callers: 0x004D0BBA / 0x004D0CFE (make_heap / pop_heap of the same element) and 0x004D176A (sort_heap).
+ // Callee: __push_heap 0x004CFEB0 (`__fastcall`: first ecx, hole edx, then top, the 28-byte value and the comparator on
+@@ -14,38 +14,45 @@
+ //   `comp(*(first + secondChild), *(first + (secondChild - 1)))`, `2 * (secondChild + 1)`, the single-child tail);
+ //   element moves are the implicit pair operator= (`rep movsd` x7), the by-value argument to __push_heap is built in the
+ //   argument area through pair's memberwise copy constructor (key dword, then the CCameraTag words through eax).
++
++template <class K, class V> class CKeyPairCompareLess;
+ namespace std {
+-
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __adjust_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++}
+ enum EConversationProtagonist { PROTAGONIST_NONE };
+ enum EConversationCameraPosition { CAMERA_POSITION_NONE };
+ enum EConversationCameraFocus { CAMERA_FOCUS_NONE };
+ enum EConversationCameraZoomType { CAMERA_ZOOM_NONE };
+ enum EConversationCameraView { CAMERA_VIEW_NONE };
+ 
+-struct CCameraTag {                                    // CSubtitledMessage::CCameraTag (24 bytes, Ego_r.pdb)
++class CSubtitledMessage { public: class CCameraTag { public:                                    // CSubtitledMessage::CCameraTag (24 bytes, Ego_r.pdb)
+     EConversationProtagonist    CameraPositionPerson;  // +0x00
+     EConversationCameraPosition CameraPosition;        // +0x04
+     EConversationProtagonist    CameraFocusPerson;     // +0x08
+     EConversationCameraFocus    CameraFocusPosition;   // +0x0c
+     EConversationCameraZoomType CameraZoomType;        // +0x10
+     EConversationCameraView     CameraView;            // +0x14
+-};
++}; };
++typedef CSubtitledMessage::CCameraTag CCameraTag_T;
+ 
+-struct SCameraTagEntry {                               // pair<float, CCameraTag> (28 bytes)
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                               // pair<float, CCameraTag_T> (28 bytes)
+     float      first;                                  // +0x00
+-    CCameraTag second;                                 // +0x04
+-    SCameraTagEntry(const SCameraTagEntry& other) : first(other.first), second(other.second) { }
+-};
++    CCameraTag_T second;                                 // +0x04
++    pair(const pair& other) : first(other.first), second(other.second) { }
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SCameraTagEntry;
+ 
+-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<float, CCameraTag>
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:                           // CKeyPairCompareLess<float, CCameraTag_T>
+     bool operator()(const SCameraTagEntry& a, const SCameraTagEntry& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > CKeyPairCompareLess_T;
+ 
+-void __fastcall __push_heap(SCameraTagEntry* first, int holeIndex, int topIndex, SCameraTagEntry val,
+-                            CKeyPairCompareLess comp);   // 0x004CFEB0
+ 
+-void __fastcall __adjust_heap(SCameraTagEntry* first, int holeIndex, int len, SCameraTagEntry val,
+-                              CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __adjust_heap(SCameraTagEntry* first, int holeIndex, int len, SCameraTagEntry val,
++                              CKeyPairCompareLess_T comp)
+ {
+     int topIndex = holeIndex;
+     int secondChild = 2 * holeIndex + 2;
+@@ -60,7 +67,7 @@
+         *(first + holeIndex) = *(first + (secondChild - 1));
+         holeIndex = secondChild - 1;
+     }
+-    __push_heap(first, holeIndex, topIndex, val, comp);
++    std::__push_heap(first, holeIndex, topIndex, val, comp);
++}
+ }
+ 
+-}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/std_introsortHeapsort7element_004d2330.cpp
++++ b/rebuild/src/compiled/00/4d/std_introsortHeapsort7element_004d2330.cpp
+@@ -2,32 +2,35 @@
+ // Flags: /O2 /Oy /W3 /Gr
+ // Leaf: __introsort_loop
+ // Layout: SGI template iterator stride, comparator dword and ret cleanup from oracle.tsv.
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++}
+ #include "fable_compiler.h"
+ #include <new>
+-namespace N004d2330 {
+ 
+-struct Compare {unsigned int State;};
+-
+-struct Payload {unsigned int A,B,C,D,E,F;};
+-struct Element {float Key;Payload Data;Element(){} FABLE_FORCEINLINE Element(const Element& o):Key(o.Key),Data(o.Data) {}};
+-}
++class CSubtitledMessage { public: class CCameraTag { public:unsigned int A,B,C,D,E,F;}; };
++typedef CSubtitledMessage::CCameraTag Payload;
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {float Key;Payload Data;pair(){} FABLE_FORCEINLINE pair(const pair& o):Key(o.Key),Data(o.Data) {}}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > Element;
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:unsigned int State;};
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > Compare;
+ namespace std {
+-using namespace N004d2330;
+ FABLE_FORCEINLINE const Element& __median(const Element& a,const Element& b,const Element& c) {
+  if(a.Key<b.Key) {if(b.Key<c.Key)return b;else if(a.Key<c.Key)return c;else return a;}
+  else if(a.Key<c.Key)return a;else if(b.Key<c.Key)return c;else return b;
+ }
+-template<class T,class C> T* __fastcall __unguarded_partition(T*,T*,T,C);
+-template<class T,class C> void __fastcall __partial_sort(T*,T*,T*,int*,C);
+-template<class T,class C> void __fastcall __introsort_loop(T* first,T* last,int*,int depth,C comp) {
++template<class I,class T,class C> I __fastcall __unguarded_partition(I,I,T,C);
++template<class I,class T,class C> void __fastcall __partial_sort(I,I,I,T*,C);
++template<class I,class T,class S,class C> void __fastcall __introsort_loop(I first,I last,T*,S depth,C comp) {
+  while(last-first>16) {
+-  if(depth==0) {__partial_sort(first,last,last,(int*)0,comp);return;}
++  if(depth==0) {__partial_sort(first,last,last,(T*)0,comp);return;}
+   --depth;
+-  T* cut=__unguarded_partition(first,last,__median(*first,*(first+(last-first)/2),*(last-1)),comp);
+-  __introsort_loop(cut,last,(int*)0,depth,comp);
++  I cut=__unguarded_partition(first,last,__median(*first,*(first+(last-first)/2),*(last-1)),comp);
++  __introsort_loop(cut,last,(T*)0,depth,comp);
+   last=cut;
+  }
+ }
+-template void __fastcall __introsort_loop<Element,Compare>(Element*,Element*,int*,int,Compare);
++template void __fastcall __introsort_loop<Element*,Element,int,Compare>(Element*,Element*,Element*,int,Compare);
+ 
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp
++++ b/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp
+@@ -11,34 +11,44 @@
+ // the argument area word by word (the key, then the payload through a re-based pointer); the implicit assignment is the
+ // 7-dword `rep movsd`. The comparator is an empty functor `a.key < b.key`.
+ // Shape: as the landed 0x0081BDA0 (the empty iterator tag a const-ref temporary homed in the dead comparator slot).
+-struct SPayload {                                 // 24 bytes, POD
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _It, class _Bi, class _Dist> _Bi __fastcall __copy_backward(_It, _It, _Bi, const random_access_iterator_tag&, _Dist*);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++}
++using std::random_access_iterator_tag;
++class CSubtitledMessage { public: class CCameraTag { public:                                 // 24 bytes, POD
+     long m_words[6];
+-};
+-struct SFloatKeyedRecord {                        // 28 bytes
++}; };
++typedef CSubtitledMessage::CCameraTag SPayload;
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                        // 28 bytes
+     float    key;                                 // +0x00
+     SPayload payload;                             // +0x04
+-    SFloatKeyedRecord(const SFloatKeyedRecord& o) : key(o.key), payload(o.payload) { }
+-};
+-struct SFloatKeyLess {
++    pair(const pair& o) : key(o.key), payload(o.payload) { }
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SFloatKeyedRecord;
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:
+     bool operator()(const SFloatKeyedRecord& a, const SFloatKeyedRecord& b) const { return a.key < b.key; }
+ };
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > SFloatKeyLess;
+ 
+-SFloatKeyedRecord* __fastcall __copy_backward(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord* result,
+-                                              const SRandomAccessIteratorTag& category, long* distance);   // 0x004CF5C0
+-void __fastcall __unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp);   // 0x004CFD40
+ 
+ static inline SFloatKeyedRecord* copy_backward(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord* result)
+ {
+-    return __copy_backward(first, last, result, SRandomAccessIteratorTag(), (long*)0);
++    return std::__copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+ }
+ 
+-void __fastcall __linear_insert(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
++namespace std {
++template <> void __fastcall __linear_insert(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
+ {
+     if (comp(value, *first)) {
+         copy_backward(first, last, last + 1);
+         *first = value;
+     }
+     else
+-        __unguarded_linear_insert(last, value, comp);
++        std::__unguarded_linear_insert(last, value, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/STL_unguardedinsertionsortaux_004d0460.cpp
++++ b/rebuild/src/compiled/00/4d/STL_unguardedinsertionsortaux_004d0460.cpp
+@@ -1,5 +1,5 @@
+ // std::__unguarded_insertion_sort_aux(SCameraTagEntry* first, SCameraTagEntry* last, SCameraTagEntry*, CKeyPairCompareLess comp) -- STLport unguarded insertion sort over the CSubtitledMessage camera-tag vector map (pair<float, CCameraTag>, ascending float key): every element from first to last is lifted out and sifted down with __unguarded_linear_insert
+-// Leaf: __unguarded_insertion_sort_aux
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@00V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0460, 132 bytes (+ int3 padding), `ret 8`.
+ // Callers: 0x004D0A50 (the out-of-line `__unguarded_insertion_sort(first, last, comp)` pushing comp and the null
+ //   value-type tag) and 0x004D1AE0 (`__final_insertion_sort`, the `first + 16` tail), both reached from the vector map's
+@@ -15,34 +15,41 @@
+ //   STLport pair's memberwise copy constructor (the float key as a dword, then the CCameraTag by its implicit copy
+ //   through `lea ecx,[ebx+20h]` = &i->second); the element assignments are the implicit pair operator= (`rep movsd`).
+ //   The comparator is CKeyPairCompareLess: `fld val.first ; fcomp [next] ; test ah,5 ; jp` = val.first < next->first.
++
++template <class K, class V> class CKeyPairCompareLess;
+ namespace std {
+-
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++}
+ enum EConversationProtagonist { PROTAGONIST_NONE };
+ enum EConversationCameraPosition { CAMERA_POSITION_NONE };
+ enum EConversationCameraFocus { CAMERA_FOCUS_NONE };
+ enum EConversationCameraZoomType { CAMERA_ZOOM_NONE };
+ enum EConversationCameraView { CAMERA_VIEW_NONE };
+ 
+-struct CCameraTag {                                    // CSubtitledMessage::CCameraTag (24 bytes, Ego_r.pdb)
++class CSubtitledMessage { public: class CCameraTag { public:                                    // CSubtitledMessage::CCameraTag (24 bytes, Ego_r.pdb)
+     EConversationProtagonist    CameraPositionPerson;  // +0x00
+     EConversationCameraPosition CameraPosition;        // +0x04
+     EConversationProtagonist    CameraFocusPerson;     // +0x08
+     EConversationCameraFocus    CameraFocusPosition;   // +0x0c
+     EConversationCameraZoomType CameraZoomType;        // +0x10
+     EConversationCameraView     CameraView;            // +0x14
+-};
++}; };
++typedef CSubtitledMessage::CCameraTag CCameraTag_T;
+ 
+-struct SCameraTagEntry {                               // pair<float, CCameraTag> (28 bytes)
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                               // pair<float, CCameraTag_T> (28 bytes)
+     float      first;                                  // +0x00
+-    CCameraTag second;                                 // +0x04
+-    SCameraTagEntry(const SCameraTagEntry& other) : first(other.first), second(other.second) { }
+-};
++    CCameraTag_T second;                                 // +0x04
++    pair(const pair& other) : first(other.first), second(other.second) { }
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SCameraTagEntry;
+ 
+-struct CKeyPairCompareLess {                           // CKeyPairCompareLess<float, CCameraTag>
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:                           // CKeyPairCompareLess<float, CCameraTag_T>
+     bool operator()(const SCameraTagEntry& a, const SCameraTagEntry& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > CKeyPairCompareLess_T;
+ 
+-inline void __unguarded_linear_insert(SCameraTagEntry* last, SCameraTagEntry val, CKeyPairCompareLess comp)
++inline void __unguarded_linear_insert(SCameraTagEntry* last, SCameraTagEntry val, CKeyPairCompareLess_T comp)
+ {
+     SCameraTagEntry* next = last;
+     --next;
+@@ -54,11 +61,12 @@
+     *last = val;
+ }
+ 
+-void __fastcall __unguarded_insertion_sort_aux(SCameraTagEntry* first, SCameraTagEntry* last, SCameraTagEntry*,
+-                                               CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __unguarded_insertion_sort_aux(SCameraTagEntry* first, SCameraTagEntry* last, SCameraTagEntry*,
++                                               CKeyPairCompareLess_T comp)
+ {
+     for (SCameraTagEntry* i = first; i != last; ++i)
+         __unguarded_linear_insert(i, SCameraTagEntry(*i), comp);
+ }
++}
+ 
+-}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp
++++ b/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp
+@@ -1,5 +1,5 @@
+ // _global::InsertionSort_004d1530(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x1c-byte {key, 6-word POD} elements by linear insertion of each element
+-// Leaf: InsertionSort_004d1530
++// Leaf: ??$__insertion_sort@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D1530, length 101 bytes (`ret 4`).
+ // Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+ //   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x004D1000 (`__fastcall`; its manifest
+@@ -11,26 +11,36 @@
+ //   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+ //   STLport pair user copy constructor: key first, then the 6-word POD second through `add eax,4 ; mov edx,edi`; here
+ //   the key word is loaded before the functor (`mov ecx,[esi] ; mov eax,[esp+14h]`) -- the same source as 0x0086C830.
+-struct SRecord24 {                              // 6-word POD (implicit copy: block copy through pointer registers)
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++}
++class CSubtitledMessage { public: class CCameraTag { public:                              // 6-word POD (implicit copy: block copy through pointer registers)
+     long m_a, m_b, m_c, m_d, m_e, m_f;
+-};
++}; };
++typedef CSubtitledMessage::CCameraTag SRecord24;
+ 
+-struct SPair {                                  // 0x1c-byte {key, POD record} element
++namespace std { template <> struct pair<float, CSubtitledMessage::CCameraTag > {                                  // 0x1c-byte {key, POD record} element
+     long        first;                          // +0x00
+     SRecord24   second;                         // +0x04
+-    SPair(const SPair& p) : first(p.first), second(p.second) { }   // STLport pair's user copy constructor
+-};
++    pair(const pair& p) : first(p.first), second(p.second) { }   // STLport pair's user copy constructor
++}; }
++typedef std::pair<float, CSubtitledMessage::CCameraTag > SPair;
+ 
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
++template <> class CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > { public:                               // 4-byte comparison functor passed by value (plain dword push)
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag > SCompare;
+ 
+-void __fastcall LinearInsert_004d1000(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x004D1000
+ 
+-void __fastcall InsertionSort_004d1530(SPair* first, SPair* last, SCompare comp)
++namespace std {
++template <> void __fastcall __insertion_sort(SPair* first, SPair* last, SCompare comp)
+ {
+     if (first == last)
+         return;
+     for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_004d1000(first, i, *i, comp);
++        std::__linear_insert(first, i, *i, comp);
++}
+ }
+\ No newline at end of file

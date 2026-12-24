@@ -1,0 +1,16 @@
+[
+[
+"00aa7510",
+"READY",
+"?VSlot0@CChunkedFileLoader@@UAEXXZ",
+"??_GCChunkedFileLoader@@UAEPAXI@Z",
+"the call goes to 0x00AA8D10 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00aa8d10.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

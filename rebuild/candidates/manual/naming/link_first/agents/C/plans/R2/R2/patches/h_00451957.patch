@@ -1,0 +1,48 @@
+--- a/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeInitJ_00451957.cpp
+@@ -1,5 +1,39 @@
+-#pragma optimize("s",on)
+-struct ListNodeEntry { unsigned char state; unsigned char padding[3]; unsigned long payload; ListNodeEntry* next; ListNodeEntry* prev; };
+-void __stdcall ListNode_AllocateNode_Variant_J(unsigned long variant);
+-struct ListNodeOwner_00451957 { ListNodeEntry* node; unsigned long count; ListNodeOwner_00451957* ListNode_Init_J(unsigned long unused, unsigned long variant); };
+-ListNodeOwner_00451957* ListNodeOwner_00451957::ListNode_Init_J(unsigned long, unsigned long variant) { ListNode_AllocateNode_Variant_J(variant); count=0; node->state=0; node->payload=0; node->next=node; node->prev=node; return this; }
+\ No newline at end of file
++
++
++#pragma optimize("s", on)
++enum EOpinionReactionType;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);                    // 0x00451135
++};
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc> class _Rb_tree : protected _Rb_tree_base<_Value, _Alloc> {
++protected:
++    unsigned int _M_node_count;
++    _Compare     _M_key_compare;
++public:
++    _Rb_tree(const _Compare& __comp, const _Alloc& __a);
++};
++template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc>
++_Rb_tree<_Key, _Value, _KeyOfValue, _Compare, _Alloc>::_Rb_tree(const _Compare&, const _Alloc& __a)
++    : _Rb_tree_base<_Value, _Alloc>(__a), _M_node_count(0)
++{
++    this->_M_header->_M_color = false;
++    this->_M_header->_M_parent = 0;
++    this->_M_header->_M_left = this->_M_header;
++    this->_M_header->_M_right = this->_M_header;
++}
++template _Rb_tree<EOpinionReactionType, pair<const EOpinionReactionType, bool>, _Select1st<pair<const EOpinionReactionType, bool> >, less<EOpinionReactionType>, allocator<pair<const EOpinionReactionType, bool> > >::_Rb_tree(const less<EOpinionReactionType>&, const allocator<pair<const EOpinionReactionType, bool> >&);
++}

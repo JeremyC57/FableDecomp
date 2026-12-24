@@ -1,0 +1,16 @@
+[
+[
+"00a84e40",
+"READY",
+"?LowerBound@CVectorMap_00a84e40@@QAEPAUSKeyEntry_00a84e40@@AB_K@Z",
+"?LowerBound@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QBEPBU?$pair@_K_N@std@@AB_K@Z",
+"the call goes to 0x00A84E80 in Fable.exe; name of the landed row there; the local stand-in gave way to the real type at the call (the stand-in keeps only its data)",
+"patches/call_00a84e80.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

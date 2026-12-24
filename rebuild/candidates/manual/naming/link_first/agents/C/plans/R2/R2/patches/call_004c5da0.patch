@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_scalardeletingdestructor_004c5d80.cpp
++++ b/rebuild/src/compiled/00/4c/NGraphicAppearanceCTCGraphicAppearance_scalardeletingdestructor_004c5d80.cpp
+@@ -1,13 +1,14 @@
++#define FABLE_RETAIL_ELECTROCUTED_LIFETIMES_PASS23
++#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+ struct CTCGraphicAppearance {
+     void* vftable;
+ };
+ 
+-void __fastcall CTCGraphicAppearance_dtor(CTCGraphicAppearance* appearance);
+ void operator delete(void*);
+ 
+ void* __fastcall CTCGraphicAppearance_scalar_deleting_destructor(CTCGraphicAppearance* appearance, int edx_unused, unsigned int flags)
+ {
+-    CTCGraphicAppearance_dtor(appearance);
++    ((NGraphicAppearance::CTCGraphicAppearance*)(appearance))->NGraphicAppearance::CTCGraphicAppearance::~CTCGraphicAppearance();
+     if (flags & 1)
+         operator delete(appearance);
+     return appearance;

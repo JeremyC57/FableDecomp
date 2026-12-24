@@ -1,0 +1,44 @@
+[
+[
+"00d22880",
+"READY",
+"??1CBaseObjectDtor@@UAE@XZ",
+"??1CBaseObject@@MAE@XZ",
+"CBaseObject::~CBaseObject is protected virtual in both PDBs and landed at 0x0099A430; local handle classes replaced by the shared headers, the movie handle is destroyed at the end of its block as in the landed row 0x00CF18D0",
+"patches/script_main_shared_handles.patch",
+"yes",
+"row flag /d2inlS15 (CompilerFlags of the row, as the landed row 0x00CF18D0 has it)",
+"-",
+"-",
+"C",
+""
+],
+[
+"00d29db0",
+"READY",
+"??1CBaseObjectDtor@@UAE@XZ",
+"??1CBaseObject@@MAE@XZ",
+"CBaseObject::~CBaseObject is protected virtual in both PDBs and landed at 0x0099A430; local handle classes replaced by the shared headers, the movie handle is destroyed at the end of its block as in the landed row 0x00CF18D0",
+"patches/script_main_shared_handles.patch",
+"yes",
+"row flag /d2inlS15 (CompilerFlags of the row, as the landed row 0x00CF18D0 has it)",
+"-",
+"-",
+"C",
+""
+],
+[
+"00d2a180",
+"READY",
+"??1CBaseObjectDtor@@UAE@XZ",
+"??1CBaseObject@@MAE@XZ",
+"CBaseObject::~CBaseObject is protected virtual in both PDBs and landed at 0x0099A430; local handle classes replaced by the shared headers, the movie handle is destroyed at the end of its block as in the landed row 0x00CF18D0",
+"patches/script_main_shared_handles.patch",
+"yes",
+"row flag /d2inlS15 (CompilerFlags of the row, as the landed row 0x00CF18D0 has it)",
+"-",
+"-",
+"C",
+""
+]
+]

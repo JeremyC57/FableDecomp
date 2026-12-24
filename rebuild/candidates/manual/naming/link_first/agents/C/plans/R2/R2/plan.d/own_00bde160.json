@@ -1,0 +1,16 @@
+[
+[
+"00bde160",
+"READY",
+"?UnloadStaticContents@CQuadTreeElementCalls@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z",
+"?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name and the address of the call or table",
+"patches/own_00bde160.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

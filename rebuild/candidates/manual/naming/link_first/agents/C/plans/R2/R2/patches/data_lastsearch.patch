@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_GetCollidedWithTriangles_00a86ea0.cpp
++++ b/rebuild/src/compiled/00/a8/CIPhysicsFacesSegmentBase_GetCollidedWithTriangles_00a86ea0.cpp
+@@ -3,16 +3,21 @@
+ // Shape: `this` in esi, `sar ecx,2 ; cmp ecx,eax ; jae`, the stamp incremented between the argument loads, `ret 14h`.
+ class CWorldMap { public:
+ };
+-struct CRetailVector_long {                        // {first, last, end}
++namespace std { template <class T> class allocator; template <class T, class A> class vector;
++template <> class vector<long, allocator<long> > { public:                        // {first, last, end}
+     long* first;
+     long* last;
+     long* end;
+-    void Resize(unsigned long n, const long& value);   // 0x004428F0
++    void resize(unsigned int n, const long& value);   // 0x004428F0
+     unsigned long Size() { return last - first; }
+-};
+-extern long               g_collisionStamp_013d2d44;   // 0x013D2D44
+-extern CRetailVector_long g_mapStamps_013d2d48;        // 0x013D2D48 (one stamp per map)
+-class CIPhysicsFacesSegmentBase { public:
++}; }
++template <class T> class CArray;
++template <> class CArray<long> : public std::vector<long, std::allocator<long> > { };
++class CIPhysicsFacesSegmentBase {
++protected:
++    static long LastSearchIdentifier;       // 0x013D2D44
++    static CArray<long> LastSearchIndex;    // 0x013D2D48 (one stamp per triangle)
++public:
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
+     virtual void CollectCollidedTriangles(long a, long b, long c, long d);   // slot 4 (+0x10)
+     void GetCollidedWithTriangles(CWorldMap* map, long a, long b, long c, long d);
+@@ -25,8 +30,8 @@
+ void CIPhysicsFacesSegmentBase::GetCollidedWithTriangles(CWorldMap* map, long a, long b, long c, long d)
+ {
+     long count = reinterpret_cast<const CPhysicsMesh*>(map)->GetNoTriangles();
+-    if (g_mapStamps_013d2d48.Size() < (unsigned long)count)
+-        g_mapStamps_013d2d48.Resize(count, g_collisionStamp_013d2d44);
+-    ++g_collisionStamp_013d2d44;
++    if (LastSearchIndex.Size() < (unsigned long)count)
++        LastSearchIndex.resize(count, LastSearchIdentifier);
++    ++LastSearchIdentifier;
+     CollectCollidedTriangles(a, b, c, d);
+ }
+\ No newline at end of file

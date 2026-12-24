@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/6e/CGameScriptInterface_RegisterTimer_006e79e0.cpp
++++ b/rebuild/src/compiled/00/6e/CGameScriptInterface_RegisterTimer_006e79e0.cpp
+@@ -1,7 +1,10 @@
+ // Leaf: ?RegisterTimer@CGameScriptInterface@@UAEJXZ
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
+ #pragma auto_inline(off)
+ #include <cstddef>
+ #include "stlport/fable_map.h"
++template <> long & std::map<long, long, std::less<long>, std::allocator<std::pair<long const, long> > >::operator[](long const &);   // 0x005B30BB
+ 
+ namespace NUISystem
+ {

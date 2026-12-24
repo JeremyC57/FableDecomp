@@ -1,0 +1,114 @@
+--- a/rebuild/src/compiled/00/b2/CEngine_SetVideoOptions_00b24690.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_SetVideoOptions_00b24690.cpp
+@@ -78,7 +78,7 @@
+ };
+ 
+ namespace NEngineInternal { extern CDisplayManager* GPDisplayManager; }   // 0x01436E1C ?GPDisplayManager@NEngineInternal@@3PAVCDisplayManager@@A
+-extern CEngineScreenEffectColourFilter* g_pColourFilter;          // 0x01436E40
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }          // 0x01436E40
+ extern CShaderBankStateBlock*           g_pShaderBankStateBlock;  // 0x01436E44
+ extern CEngineVideoOptionsListener*     g_pVideoOptionsListener;  // 0x01436E54
+ #include "engine/NEngineInternal.h"      // 0x01436E58
+@@ -118,7 +118,7 @@
+     }
+     NEngineInternal::GPDisplayManager->ChangePresentationInterval(!options.VerticalSync, 1, true);
+     g_pShaderBankStateBlock->Set(PEngineVideoOptionsDefs[VideoOptions.EffectsQuality]);
+-    g_pColourFilter->SetEffectQuality(PEngineVideoOptionsDefs[VideoOptions.EffectsQuality]);
++    NEngineInternal::GPScreenEffectColourFilter->SetEffectQuality(PEngineVideoOptionsDefs[VideoOptions.EffectsQuality]);
+     g_pVideoOptionsListener->SetEffectQuality(PEngineVideoOptionsDefs[VideoOptions.EffectsQuality]);
+     NEngineInternal::GPResourceManager->ResizeHiresTextureMemory(NEngineInternal::GPEngine->PEngineVideoOptionsDefs[VideoOptions.TextureDetail]->HiresTextureMemory);
+     CEngineVideoOptionsDef* meshDef = NEngineInternal::GPEngine->PEngineVideoOptionsDefs[VideoOptions.MeshDetail];
+--- a/rebuild/src/compiled/00/b2/CEngine_RenderColorFilteredQuad_00b25c00.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_RenderColorFilteredQuad_00b25c00.cpp
+@@ -52,7 +52,7 @@
+ class CEngineScreenEffectColourFilter { public:
+     void RenderColorFilteredQuad(float x, float y, const C4DVector& colour, float width, float height, CTexture* texture);   // 0x00B5AF80
+ };
+-extern CEngineScreenEffectColourFilter* g_pScreenEffectColourFilter;   // 0x01436E40
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }   // 0x01436E40
+ 
+ // NF484 class port (2026-11-28, route B-nobase / R483-1): the base is the shared CIEngine (its engine header under the landed
+ // define block below, copied from the landed includer 00/b2/CIEngine_UpdateDebugOverlay_00b23620.cpp). CEngine stays the row's local retail-offset model, now derived
+@@ -73,7 +73,7 @@
+     SetDefaultRenderStates();
+     long layout = CShaderRenderManager::Get().PeekVertexShaderConstantLayout();
+     CShaderRenderManager::Get().SetVertexShaderConstantLayout(3);
+-    g_pScreenEffectColourFilter->RenderColorFilteredQuad(x, y, colour, width, height, texture);
++    NEngineInternal::GPScreenEffectColourFilter->RenderColorFilteredQuad(x, y, colour, width, height, texture);
+     CShaderRenderManager::Get().SetVertexShaderConstantLayout(layout);
+     g_pRenderStateManager->RestoreCaptureBlock();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_Initialise_00b26360.cpp
+@@ -112,7 +112,7 @@
+ extern CEngineScreenEffectGlowRenderer*         g_pGlowRenderer_01436e34;            // 0x01436E34
+ namespace NEngineInternal { extern CEngineScreenEffectDisplacementRenderer* GPScreenEffectDisplacementRenderer; }    // 0x01436E38
+ namespace NEngineInternal { extern CEngineScreenEffectOutlineGlow* GPScreenEffectOutlineGlow; }   // 0x01436E3C ?GPScreenEffectOutlineGlow@NEngineInternal@@3PAVCEngineScreenEffectOutlineGlow@@A (Anniversary publics; type: ctor 0x00B891B0 / RTTI)
+-extern CEngineScreenEffectColourFilter*         g_pColourFilter;                     // 0x01436E40
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }                     // 0x01436E40
+ extern CEngineWeatherRenderer*                  g_pEngineWeatherRenderer;            // 0x01436E44
+ // NF479 (Codex pass 29 name fixes): ?GPEngineEnvironment@NEngineInternal@@3PAVCEngineEnvironment@@A (raw Ego_r / FableWin / Ego_d PDB
+ //   publics; was g_pEngineEnvironment_01436e48).
+@@ -126,7 +126,7 @@
+ namespace NEngineInternal { extern CEnginePrimitiveOcclusionManager * GPPrimitiveOcclusionManager; }  /* NF481: PDB declaration (bodiless, r3) */        // 0x01436E58
+ namespace NEngineInternal { extern CEngineOcclusionManager* GPOcclusionManager; }           // 0x01436E5C
+ namespace NEngineInternal { extern CEngineShadowRenderer* GPShadowRenderer; }             // 0x01436E60
+-extern CEngineSimulationManager*                g_pEngineSimulationManager;          // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }          // 0x01436E68
+ namespace NEngineInternal { extern CEnginePrimitiveAttachmentManager * GPPrimitiveAttachmentManager; }  /* NF481: PDB declaration (bodiless, r3) */ // 0x01436E70
+ namespace NEngineInternal { extern CEngineSubPrimitiveRenderer* GPSubPrimitiveRenderer; }   // 0x01436E74 (Ego_d.pdb PUB32; NF83 respelt from g_pEngineSubPrimitiveRenderer)
+ namespace NEngineInternal { extern CEnginePrimitiveRenderer2D* GPPrimitiveRenderer2D; }        // 0x01436E7C
+@@ -192,7 +192,7 @@
+     AddEngineComponent(new CEngineLightingManager(), NEngineInternal::GPLightingManager, 0);
+     AddEngineComponent(new CEnginePrimitiveAttachmentManager(), NEngineInternal::GPPrimitiveAttachmentManager, 0);
+     AddEngineComponent(new CEngineSurfaceCompositionManager(), g_pEngineSurfaceCompositionManager, 0);
+-    AddEngineComponent(new CEngineSimulationManager(), g_pEngineSimulationManager, 0);
++    AddEngineComponent(new CEngineSimulationManager(), NEngineInternal::GPSimulationManager, 0);
+     AddEngineComponent(new CEngineShadowRenderer(), NEngineInternal::GPShadowRenderer, 0);
+     if (init.InitFlags & 1) {
+         NEngineInternal::GPDefinitionManager->GetDef("ENVIRONMENT", 1, &PEnvironmentDef);
+@@ -203,7 +203,7 @@
+         AddEngineComponent(new CEngineSkyRenderer(init), NEngineInternal::GPSkyRenderer, 0);
+         AddEngineComponent(new CEngineWeatherRenderer(), g_pEngineWeatherRenderer, 0);
+         AddEngineComponent(new CEngineLocalDetailGenerator((init.InitFlags & 4) != 0), NEngineInternal::GPLocalDetailGenerator, 0);
+-        AddEngineComponent(new CEngineScreenEffectColourFilter(init), g_pColourFilter, 0);
++        AddEngineComponent(new CEngineScreenEffectColourFilter(init), NEngineInternal::GPScreenEffectColourFilter, 0);
+         AddEngineComponent(new CEngineScreenEffectGlowRenderer(init), g_pGlowRenderer_01436e34, 0);
+         AddEngineComponent(new CEngineScreenEffectRadialBlurRenderer(init), g_pRadialBlurRenderer_01436e30, 0);
+     }
+@@ -235,7 +235,7 @@
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x80), static_cast<ERenderRenderLayerFlags>(0), 1)) << NEngineInternal::GPPrimitiveRenderer;
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x200), static_cast<ERenderRenderLayerFlags>(0), 1)) << NEngineInternal::GPPrimitiveRenderer;
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x4000000), static_cast<ERenderRenderLayerFlags>(0), 1)) << NEngineInternal::GPScreenEffectOutlineGlow;
+-    AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x1000000), static_cast<ERenderRenderLayerFlags>(0), 1)) << g_pColourFilter;
++    AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x1000000), static_cast<ERenderRenderLayerFlags>(0), 1)) << NEngineInternal::GPScreenEffectColourFilter;
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x8000000), static_cast<ERenderRenderLayerFlags>(0), 3)) << NEngineInternal::GPPrimitiveRenderer;
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x10000000), static_cast<ERenderRenderLayerFlags>(0), 3)) << NEngineInternal::GPPrimitiveRenderer;
+     AddRenderLayer(new CEngineLayerRenderer(static_cast<EEngineRenderLayer>(0x20000000), static_cast<ERenderRenderLayerFlags>(0), 1)) << g_pEngineWeatherRenderer << NEngineInternal::GPScreenEffectDisplacementRenderer << g_pGlowRenderer_01436e34 << g_pRadialBlurRenderer_01436e30;
+--- a/rebuild/src/compiled/00/b2/CEngine_SetScreenColourFilter_00b23ec0.cpp
++++ b/rebuild/src/compiled/00/b2/CEngine_SetScreenColourFilter_00b23ec0.cpp
+@@ -13,16 +13,16 @@
+ #include "engine/CEngineColourFilterSettings.h"
+ #include "engine/CEngine.h"
+ 
+-struct SScreenEffectState_01436e40 {
++class CEngineScreenEffectColourFilter { public:
+     unsigned char       _pad[0x0c];
+-    unsigned char       m_filterLocked;            // +0x0c
++    unsigned char       ForceColourFilter;            // +0x0c
+     unsigned char       _pad0d[3];
+-    CEngineColourFilterSettings m_filter;          // +0x10 (CEngineScreenEffectColourFilter::Settings)
++    CEngineColourFilterSettings Settings;          // +0x10 (CEngineScreenEffectColourFilter::Settings)
+ };
+-extern SScreenEffectState_01436e40* g_pScreenEffectState_01436e40;   // 0x01436E40
++namespace NEngineInternal { extern CEngineScreenEffectColourFilter* GPScreenEffectColourFilter; }   // 0x01436E40
+ 
+ void CEngine::SetScreenColourFilter(const CEngineColourFilterSettings& filter)
+ {
+-    if (!g_pScreenEffectState_01436e40->m_filterLocked)
+-        g_pScreenEffectState_01436e40->m_filter = filter;
++    if (!NEngineInternal::GPScreenEffectColourFilter->ForceColourFilter)
++        NEngineInternal::GPScreenEffectColourFilter->Settings = filter;
+ }
+\ No newline at end of file

@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/43/global_QueueInitialize_00430022.cpp
++++ b/rebuild/src/compiled/00/43/global_QueueInitialize_00430022.cpp
+@@ -1,11 +1,19 @@
++
+ #pragma optimize("s",on)
+-#include <cstdlib>
++#include <stdlib.h>
+ 
+-void** __fastcall Queue_Initialize(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
++class CCharString;
++namespace std {
++template <class T1, class T2> struct pair;
++template <class T> class allocator;
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    void* _M_header;
++    _Rb_tree_base(const _Alloc& a);
++};
++template <class _Tp, class _Alloc> _Rb_tree_base<_Tp, _Alloc>::_Rb_tree_base(const _Alloc&)
+ {
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++    *(unsigned long*)&_M_header &= 0;
++    _M_header = malloc(0x18);
++}
++template struct _Rb_tree_base<pair<const CCharString, long>, allocator<pair<const CCharString, long> > >;
++}

@@ -1,0 +1,43 @@
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660553_00660553.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660553_00660553.cpp
+@@ -1,6 +1,33 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_00660553{unsigned long node;FABLE_FORCEINLINE ListIterator_00660553(const ListIterator_00660553& other):node(other.node){}};class ListWrapper_00660553{public:ListIterator_00660553 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00660553 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00660553(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_00660553::ListPushFrontWrapper_00660553(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// Leaf: ?push_back@?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00660539 of the same function)
++#define FABLE_RETAIL_CGAMETIMEMANAGER_FULL
++#define FABLE_RETAIL_HORN_TASKS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CVILLAGETASKHORN
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#include "engine/CThing.h"
++#include "engine/CVillageDef.h"
++#include "engine/CTCVillage.h"
++#include "engine/CGameTimeManager.h"
++#include "engine/CWorld.h"
++#include "engine/CIsHornTaskWithThisHorn.h"
++#include "stlport/fable_algorithm.h"
++#pragma optimize("s", on)
++#include "engine/CCountedPointer.h"
++class CVillageTaskPatrol;
++template void std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol> > >::push_back(CCountedPointer<CVillageTaskPatrol> const&);

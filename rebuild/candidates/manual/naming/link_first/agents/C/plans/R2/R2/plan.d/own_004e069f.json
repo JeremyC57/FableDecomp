@@ -1,0 +1,16 @@
+[
+[
+"004e069f",
+"READY",
+"?Copy@CShopItemDef_Methods@@QAEXPBVCDefClassBase@@@Z",
+"?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_004e069f.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

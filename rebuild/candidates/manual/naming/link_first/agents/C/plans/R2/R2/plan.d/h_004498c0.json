@@ -1,0 +1,16 @@
+[
+[
+"0083c690",
+"READY",
+"?GetPlayer@CPlayerManager@@QAEPAVCPlayer@@J@Z",
+"?GetPlayer@CPlayerManager@@QAEAAVCPlayer@@J@Z",
+"the call goes to 0x004498C0 in Fable.exe; right name = name of the landed row there",
+"patches/h_004498c0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

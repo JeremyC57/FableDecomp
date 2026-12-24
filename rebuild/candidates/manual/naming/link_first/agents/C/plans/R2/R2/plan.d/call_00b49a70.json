@@ -1,0 +1,16 @@
+[
+[
+"00b493c0",
+"READY",
+"?Render@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ",
+"?Delete@CManagerShadowedSpotLight@CEngineLightingManager@@UAEXXZ",
+"the call goes to 0x00B49A70 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00b49a70.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

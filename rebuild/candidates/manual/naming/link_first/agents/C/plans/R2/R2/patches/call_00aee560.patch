@@ -1,0 +1,62 @@
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_PreparePrimitives_00b0c910.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCUpdateNormal_PreparePrimitives_00b0c910.cpp
+@@ -15,36 +15,37 @@
+ // Shape: an erase loop `it = dead ? DecalEmitterList.erase(it) : (work, ++it)` with end() re-read every pass
+ // (`this` homed in the `push ecx` slot); the inlined STLport erase unlinks the node (next in ebp), runs the
+ // element's virtual destructor and frees the node. The distance float is forwarded as a dword (ebp). `ret 14h`.
++#define FABLE_RETAIL_STLP_LIST_POPBACK
++#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
++#define FABLE_RETAIL_CPARTICLEEMITTER_GETPRIORITY
++#define FABLE_RETAIL_STLP_LIST_BASE_CTOR_NO_NULL_STORE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR_BASE
++#define FABLE_RETAIL_C3DPOSITIONINTERPOLATOR
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_C3DBOUNDINGSPHERE
++#define FABLE_RETAIL_CMATRIX3X4
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#define FABLE_RETAIL_CPARTICLEEMITTER_STARTFRAME_PASS23
++#define FABLE_RETAIL_CENGINEPRIMITIVEPREPAREINFO_INTERPOLATE
++#define FABLE_RETAIL_CPARTICLEEMITTERMANAGER_PREPAREPRIMITIVES_PASS24
++#define FABLE_RETAIL_EMITTER_MANAGER_PREPARE_PASS32
++#define FABLE_RETAIL_STLP_LIST_CLEAR_NOINLINE
++#include "engine/CEnginePrimitivePrepareInfo.h"
++#include "engine/CParticleEmitter.h"
+ extern "C" void __cdecl free(void* p);          // 0x00BFEA14
+ 
+ class CIEngine;
+ class CEnginePrimitiveHandle;
+-class CEnginePrimitivePrepareInfo { public:
+-    unsigned char _interpolate[0x34];       // CInterpolationInfo
+-    CIEngine*     Engine;                   // +0x34
+-};
+ 
+ namespace NParticleEngine {
+ template <class A, class B> class CParticleUpdateParameters;
+ class CParticleSystem;
+-class CParticleEmitter { public:
+-    unsigned char  _pad00[0x40];
+-    unsigned short Priority : 3;            // +0x40 bits 0-2
+-    unsigned short IsScreenDisplacement : 1;
+-    unsigned short ReadZBuffer : 1;
+-    unsigned short Dead : 1;                // bit 5
+-    unsigned short ParticleCreationDisabled : 1;
+-    unsigned short ContinuousEmitter : 1;
+-    unsigned short Initialised : 1;         // +0x41 bit 0
+-    unsigned short WaitingToSleep : 1;
+-    unsigned short Sleeping : 1;
+-    unsigned short Emitter2D : 1;
+-    bool IsDead() const { return Dead; }
+-    bool IsInitialised() const { return Initialised; }
+-    bool Initialise(CIEngine* engine);                                                   // 0x00AEE240
+-    void StartFrame(float interpolate, const CEnginePrimitivePrepareInfo& info);         // 0x00AEEBA0 (NF34: Ego_r + FableWin ?StartFrame@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z)
+-    void PreparePrimitives(float distance, CEnginePrimitivePrepareInfo const & info);     // 0x00AEE560
+-};
+ }
+ 
+ class CBaseObject;

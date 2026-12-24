@@ -1,0 +1,16 @@
+[
+[
+"00900b93",
+"READY",
+"?CAIStateGroup_MinionReactToCrimeFromSleep_Destruct@@YIXPAX@Z",
+"??1CAIStateGroup_MinionReactToCrime@@UAE@XZ",
+"the call goes to 0x008FE094 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_008fe094.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

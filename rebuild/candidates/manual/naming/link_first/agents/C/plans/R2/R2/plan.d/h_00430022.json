@@ -1,0 +1,16 @@
+[
+[
+"00430022",
+"READY",
+"?Queue_Initialize@@YIPAPAXPAPAXPAX1@Z",
+"??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@J@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z",
+"the call goes to 0x00430022 in Fable.exe; right name = name of the landed row there",
+"patches/h_00430022.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Main_00def3b0.cpp
++++ b/rebuild/src/compiled/00/de/NScriptCQSecretPassageScriptCSPScreamerTrigger_Main_00def3b0.cpp
+@@ -16,6 +16,7 @@
+ // inline GetPos); the loop counter starts at 0 and doubles as the zero source of the two default constructions.
+ // Naming wave 35: identity reg 00decd7c "SP_ScreamerTrigger" in 00decad0; Alloc 00ded1a0; vtable 012ddd44 slot 1; PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CSP_ScreamerTrigger::Main (wave3/labels_alloc.tsv); PDB ?Main@CSP_ScreamerTrigger@CQ_SecretPassageScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Main@CSP_ScreamerTrigger@@QAEXXZ`; this source now defines the PDB member (vptr placeholder dropped (own, base CEntityScriptBase made polymorphic)); same bytes.
++#include "stlport/fable_containers.h"
+ namespace NScript { class CPredicateBase; }
+ #include "engine/C3DVector.h"
+ class CCharString { public:
+@@ -50,13 +51,9 @@
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
+-struct CScriptThingVector {                         // STLport vector<CScriptThing>, 12 bytes
+-    CScriptThing* _M_start;
+-    CScriptThing* _M_finish;
+-    CScriptThing* _M_end_of_storage;
+-    CScriptThingVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CScriptThingVector();                          // 0x008AC970
+-};
++class CScriptThing;
++template <> std::vector<CScriptThing, std::allocator<CScriptThing> >::~vector<CScriptThing, std::allocator<CScriptThing> >();   // 0x008AC970
++typedef std::vector<CScriptThing, std::allocator<CScriptThing> > CScriptThingVector;
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+ bool __fastcall AreAllThingsInVectorDead(const CScriptThingVector& things);   // 0x00CBED00
+ #define VPAD1(a) virtual void a() const;

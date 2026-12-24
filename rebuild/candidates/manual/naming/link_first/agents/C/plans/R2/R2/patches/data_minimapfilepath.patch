@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp
++++ b/rebuild/src/compiled/01/21/staticinit_minimapFilePathProgmr_0121f550.cpp
+@@ -1,4 +1,4 @@
+-// dynamic initializer for static CWideString minimapFilePathProgmr @ 0x013BAF3C -- constructs it from the literal, then registers its destructor with atexit
++// dynamic initializer for CWideString minimapFilePathProgmr @ 0x013BAF3C -- constructs it from the literal, then registers its destructor with atexit
+ // Leaf: _$E1
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121F550, oracle length 27 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -17,4 +17,4 @@
+ //   both PDBs name minimapFilePathArtist, minimapFilePathProgmr (no namespace) = retail 0x0121F530 / 0x0121F550, the Artist /
+ //   Progmr map paths; Anniv360 Test PDB (third source) has them as S_LDATA32 CWideString (internal linkage: file statics). Was
+ //   g_CWideString_013baf3c.
+-static CWideString minimapFilePathProgmr(L"Data\\Levels\\Maps\\Progmr\\");    // 0x013BAF3C (internal linkage)
++CWideString minimapFilePathProgmr(L"Data\\Levels\\Maps\\Progmr\\");    // 0x013BAF3C (internal linkage)

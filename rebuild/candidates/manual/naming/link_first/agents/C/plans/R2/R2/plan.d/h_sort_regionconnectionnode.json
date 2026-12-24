@@ -1,0 +1,30 @@
+[
+[
+"00828160",
+"READY",
+"",
+"",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_regionconnectionnode.patch",
+"yes",
+"-",
+"-",
+"-",
+"",
+""
+],
+[
+"00828dc0",
+"READY",
+"??$_Push_heap@U?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@FableHeap_00828dc0@@UCKeyPairCompareLess@2@@FableHeap_00828dc0@@YIXPAU?$pair@HV?$CCountedPointer@UCNavConnectorNode@FableHeap_00828dc0@@@FableHeap_00828dc0@@@0@HHU10@UCKeyPairCompareLess@0@@Z",
+"??$__push_heap@PAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@std@@HU12@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@std@@YIXPAU?$pair@JV?$CCountedPointer@VCRegionConnectionNode@@@@@0@HHU10@V?$CKeyPairCompareLess@JV?$CCountedPointer@VCRegionConnectionNode@@@@@@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_regionconnectionnode.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

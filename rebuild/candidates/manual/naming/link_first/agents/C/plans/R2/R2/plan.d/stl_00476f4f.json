@@ -1,0 +1,16 @@
+[
+[
+"00476f4f",
+"READY",
+"?resize@CArrayPair196@@QAEXIABUPair196@@@Z",
+"?resize@?$vector@VCEnvironmentThemeDef@@V?$allocator@VCEnvironmentThemeDef@@@std@@@std@@QAEXIABVCEnvironmentThemeDef@@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00476f4f.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

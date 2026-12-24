@@ -1,0 +1,16 @@
+[
+[
+"00450930",
+"READY",
+"?BuildTreeArray@CFoo@@QAEXPAUNode@@@Z",
+"?_M_erase@?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@AAEXPAU?$_Rb_tree_node@W4EWeaponClass@@@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00450930.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

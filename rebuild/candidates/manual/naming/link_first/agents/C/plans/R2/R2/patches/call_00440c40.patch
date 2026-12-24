@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
++++ b/rebuild/src/compiled/00/5c/CTCInventoryWeapons_CTCInventoryWeapons_005c39f0.cpp
+@@ -18,6 +18,7 @@
+ // only), ActiveWeaponPrimitiveHandles +0x154, WeaponMenuItemMap +0x170, AvailableWeaponsEntries +0x198.
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++#include "stlport/fable_containers.h"
+ #pragma optimize("s", on)
+ 
+ class CThing;
+@@ -57,10 +58,9 @@
+     void* _M_header; unsigned long _M_node_count; unsigned char _M_key_compare;
+     ~CClothingItemMap();                             // 0x004DD1C4
+ };
+-struct CRetailHandleVector {                         // std::vector<CEnginePrimitiveHandle> (12 bytes)
+-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
+-    ~CRetailHandleVector();                          // 0x00440C40
+-};
++class CEnginePrimitiveHandle;
++template <> std::vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::~vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >();   // 0x00440C40
++typedef std::vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> > CRetailHandleVector;
+ 
+ namespace NInventory {
+ class CTCInventoryBase { public:                            // retail 0x130 bytes
+--- a/rebuild/src/compiled/00/7d/CTCCreatureFlyOnSpline_scalardeletingdestructor_007dd1c0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCCreatureFlyOnSpline_scalardeletingdestructor_007dd1c0.cpp
+@@ -1,13 +1,15 @@
++#include "stlport/fable_containers.h"
++class CEnginePrimitiveHandle;
++template <> std::vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >::~vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >();   // 0x00440C40
+ #pragma optimize("t", on)
+ class CTCBase {
+ public:
+     virtual ~CTCBase();   // 0x00686830
+ };
+-extern void __fastcall DestructFirstMember_00440c40(void* member);
+ extern void __fastcall DestructSecondMember_0075f2b0(void* member);
+ void* __fastcall CTCCreatureFlyOnSpline_CompositeScalarDeletingDestructor(void* spline, int, unsigned int flags)
+ {
+-    DestructFirstMember_00440c40(static_cast<unsigned char*>(spline) + 20);
++    ((std::vector<CEnginePrimitiveHandle, std::allocator<CEnginePrimitiveHandle> >*)(static_cast<unsigned char*>(spline) + 20))->~vector();
+     DestructSecondMember_0075f2b0(static_cast<unsigned char*>(spline) + 12);
+     ((CTCBase*)(spline))->CTCBase::~CTCBase();
+     if (flags & 1)

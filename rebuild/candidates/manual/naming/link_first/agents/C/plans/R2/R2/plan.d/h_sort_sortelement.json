@@ -1,0 +1,16 @@
+[
+[
+"00b852f0",
+"READY",
+"?_Push_heap@FableHeap_00b852f0@@YIXPAUSKeyedPair@1@JJU21@USKeyLess@1@@Z",
+"??$__push_heap@PAVCSortElement@CEngineSubPrimitiveRenderer@@HV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@std@@@std@@YIXPAVCSortElement@CEngineSubPrimitiveRenderer@@HHV12@U?$less@VCSortElement@CEngineSubPrimitiveRenderer@@@0@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_sortelement.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

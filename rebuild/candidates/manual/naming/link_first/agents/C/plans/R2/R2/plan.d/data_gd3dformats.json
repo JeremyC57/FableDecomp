@@ -1,0 +1,30 @@
+[
+[
+"009be530",
+"READY",
+"?g_bitDepthTable@@3PAHA",
+"?GD3DFormats@@3QBVCD3DFormatInfo@@B",
+"data name in Ego_r.pdb and FableWin.pdb: ?GD3DFormats@@3QBVCD3DFormatInfo@@B at 0x0129BA40, used at +8 (BitDepth); shared header engine/CD3DFormatInfo.h",
+"patches/data_gd3dformats.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"009e3620",
+"READY",
+"?g_formatCursor@@3PAHA",
+"?GD3DFormats@@3QBVCD3DFormatInfo@@B",
+"data name in Ego_r.pdb and FableWin.pdb: ?GD3DFormats@@3QBVCD3DFormatInfo@@B at 0x0129BA40, used at +8 (BitDepth); shared header engine/CD3DFormatInfo.h",
+"patches/data_gd3dformats.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

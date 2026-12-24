@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/8a/CRetailVectorpoly0xc_CRetailVectorpoly0xc_008aca50.cpp
++++ b/rebuild/src/compiled/00/8a/CRetailVectorpoly0xc_CRetailVectorpoly0xc_008aca50.cpp
+@@ -1,4 +1,5 @@
+ // CRetailVector_poly0xc::~CRetailVector_poly0xc() -- destroys the polymorphic 0xc-byte elements through vtable slot 0, frees the buffer
++// Leaf: ?_M_clear@?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@IAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008ACA50, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -9,26 +10,13 @@
+ // storage is not freed) runs over [first, last), then the buffer is released with free
+ // @ 0x00BFEA14 (null-checked). The element type is only known by its size and virtual
+ // destructor. One of 19 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct CPolyElement {
+-    virtual ~CPolyElement();
+-    unsigned char _body[0xc - 4];
+-};
+-
+-struct CRetailVector_poly0xc {
+-    CPolyElement* first;
+-    CPolyElement* last;
+-    CPolyElement* end;
+-    ~CRetailVector_poly0xc();
+-};
+-
+-CRetailVector_poly0xc::~CRetailVector_poly0xc()
+-{
+-    CPolyElement* p = first;
+-    CPolyElement* stop = last;             // named local: retail keeps `last` in a register across the virtual calls
+-    for (; p != stop; ++p)
+-        p->~CPolyElement();
+-    if (first)
+-        free(first);
+-}
+\ No newline at end of file
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00440A70 of the same function)
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CScriptThing.h"
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#include "stlport/fable_containers.h"
++template void std::vector<CScriptThing, std::allocator<CScriptThing> >::_M_clear();

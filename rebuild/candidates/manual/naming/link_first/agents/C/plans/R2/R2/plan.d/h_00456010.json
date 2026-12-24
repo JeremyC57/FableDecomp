@@ -1,0 +1,16 @@
+[
+[
+"00455ff4",
+"READY",
+"?CCreatureGenerationFamilyDef_dtor@@YIXPAVCCreatureGenerationFamilyDef@@@Z",
+"??1CCreatureGenerationFamilyDef@@UAE@XZ",
+"the call goes to 0x00456010 in Fable.exe; right name = name of the landed row there",
+"patches/h_00456010.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

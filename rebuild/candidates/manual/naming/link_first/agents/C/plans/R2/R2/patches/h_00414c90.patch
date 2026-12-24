@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
++++ b/rebuild/src/compiled/00/41/CMainGameComponent_Shutdown_004175e5.cpp
+@@ -114,9 +114,9 @@
+     void Uninitialise();                             // 0x0049BA20
+ };
+ enum EInputKey;                                      // MS forward enum (engine/CInputEvent.h defines it)
+-class CConsole {
+-public:
+-    static CConsole* Get();                          // 0x00414C90
++template <class T> class CTBaseSingleton { public: static T& __fastcall Get(); };   // 0x00414C90 for CConsole
++class CConsole : public CTBaseSingleton<CConsole> {
++public:
+     void Initialise(char a0, EInputKey a1, const CFontBank* a2);   // 0x009ED190 (Ego_r + FableWin ?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z)
+ };
+ namespace NParticleEngine {
+@@ -181,7 +181,7 @@
+     UninitEventPackageLoading();
+     UninitEventPackageSaving();
+     NParticleEngine::Uninitialise();
+-    CConsole::Get()->Initialise(0x60, (EInputKey)0x29, PDebugFont.Data);
++    CConsole::Get().Initialise(0x60, (EInputKey)0x29, PDebugFont.Data);
+     PTextBank.ReleaseData();
+     PTextBank.Data = 0;
+     m_1c.reset();

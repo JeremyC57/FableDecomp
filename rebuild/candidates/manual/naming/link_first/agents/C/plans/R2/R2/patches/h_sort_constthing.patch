@@ -1,0 +1,128 @@
+--- a/rebuild/src/compiled/00/92/std_unguardedinsertionsortaux_009267a0.cpp
++++ b/rebuild/src/compiled/00/92/std_unguardedinsertionsortaux_009267a0.cpp
+@@ -1,43 +1,16 @@
+-// std::__unguarded_insertion_sort_aux(CIntelligentPointer<const CThing>* first, CIntelligentPointer<const CThing>* last, CIntelligentPointer<const CThing>*, bool (__fastcall* comp)(CIntelligentPointer<const CThing>, CIntelligentPointer<const CThing>)) -- unguarded insertion sort of intelligent thing pointers under a function-pointer comparator
++// std::__unguarded_insertion_sort_aux of CIntelligentPointer<const CThing>
++// Leaf: ??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@00P6I_NV1@1@Z@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009267A0, length 72 bytes (padded to 80).
+-// Leaf: __unguarded_insertion_sort_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The body is SGI/STLport
+-// `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)` calling `__unguarded_linear_insert(i, _Tp(*i), comp)`
+-// @ 0x009265C0 (manifest label "_Push_heap<CIntelligentPointer<CThing const>*, int, CIntelligentPointer<CThing const>,
+-// bool (__fastcall*)(CIntelligentPointer<CThing const>, CIntelligentPointer<CThing const>)>" names the template
+-// arguments; `ret 8` = the 8-byte value only). Callers in CAIStateGroup_OpenAndCloseShop::Update (0x00927437) and two more.
+-// Convention: LTCG register form -- first in ecx, last in edx; the unused value-type pointer and the comparator on the
+-// stack (`ret 8`). The callee takes `i` in ecx and the function-pointer comparator in edx (a pointer argument is a
+-// register candidate, the class-typed value is not), so the comparator goes `mov edx,ebp` instead of a push.
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-//          std::__unguarded_linear_insert @ 0x009265C0. Vtable: CIntelligentPointer 0x01237F1C (rtti-vtables).
+-// Shape: the by-value CIntelligentPointer is copy-constructed in the argument slot: base constructor, own vtable store,
+-// then `SetPItem(other.GetPItem())`.
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
+ class CThing;
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01237F1C
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-typedef CIntelligentPointer<const CThing> PConstThing;
+-typedef bool (__fastcall* PConstThingCompare)(PConstThing, PConstThing);
+-namespace std {
+-void __fastcall __unguarded_linear_insert(PConstThing* last, PConstThing val, PConstThingCompare comp);   // 0x009265C0
+-void __fastcall __unguarded_insertion_sort_aux(PConstThing* first, PConstThing* last, PConstThing*, PConstThingCompare comp)
+-{
+-    for (PConstThing* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, PConstThing(*i), comp);
+-}
+-}
+\ No newline at end of file
++#include "engine/CIntelligentPointer.h"
++typedef CIntelligentPointer<const CThing> SElement;
++typedef bool (__fastcall* SCompare)(CIntelligentPointer<const CThing>, CIntelligentPointer<const CThing>);
++template void __fastcall std::__unguarded_insertion_sort_aux(SElement*, SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/92/global_SortSElement800927b60_00927b60.cpp
++++ b/rebuild/src/compiled/00/92/global_SortSElement800927b60_00927b60.cpp
+@@ -1,48 +1,17 @@
+-// SGI sort<SElement8*, Compare>(8-byte elements) -- introsort loop @ 0x00927AA0 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
++// std::sort of CIntelligentPointer<const CThing>
++// Leaf: ??$sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00927B60, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 8) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x80] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_00927aa0(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x00927AA0
+-void __fastcall InsertionSort_009278c0(SElement8* first, SElement8* last, SCompare comp);   // 0x009278C0
+-void __fastcall UnguardedInsertionSortAux_009267a0(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x009267A0
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_009278c0(first, first + 16, comp);
+-        UnguardedInsertionSortAux_009267a0(first + 16, last, (SElement8*)0, comp);
+-    }
+-    else
+-        InsertionSort_009278c0(first, last, comp);
+-}
+-void __fastcall Sort_SElement8_00927b60(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_00927aa0(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++class CThing;
++#include "engine/CIntelligentPointer.h"
++typedef CIntelligentPointer<const CThing> SElement;
++typedef bool (__fastcall* SCompare)(CIntelligentPointer<const CThing>, CIntelligentPointer<const CThing>);
++template void __fastcall std::sort(SElement*, SElement*, SCompare);

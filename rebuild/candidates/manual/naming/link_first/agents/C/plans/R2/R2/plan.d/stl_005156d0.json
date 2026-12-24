@@ -1,0 +1,16 @@
+[
+[
+"005156d0",
+"READY",
+"?clear@CRetailVector_char_005156d0@@QAEXXZ",
+"?clear@?$vector@KV?$allocator@K@std@@@std@@QAEXXZ",
+"explicit instantiation of the shared STLport template",
+"patches/stl_005156d0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

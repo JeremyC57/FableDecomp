@@ -1,0 +1,16 @@
+[
+[
+"005bacbd",
+"READY",
+"?RBTree_EraseNode@MapEraseState@@QAEXK@Z",
+"?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_005bacbd.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

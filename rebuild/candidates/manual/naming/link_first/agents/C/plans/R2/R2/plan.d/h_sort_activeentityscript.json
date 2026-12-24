@@ -1,0 +1,44 @@
+[
+[
+"00cbdef0",
+"READY",
+"?Sort_SElement16_00cbdef0@@YIXPAUSElement16@@0USCompare@@@Z",
+"??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_activeentityscript.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"00cbdfd0",
+"READY",
+"?CGuiVarTransferBool_sink@@YIXPAXH_N@Z",
+"??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_activeentityscript.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"00cbe010",
+"READY",
+"@Sub_notify@12",
+"??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_activeentityscript.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

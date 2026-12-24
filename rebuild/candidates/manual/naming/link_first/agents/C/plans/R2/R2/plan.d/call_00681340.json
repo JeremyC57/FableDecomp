@@ -1,0 +1,16 @@
+[
+[
+"00680950",
+"READY",
+"?resize@?$CArray@UCVoiceEntry@@@@QAEXK@Z",
+"?resize@?$vector@U?$pair@W4EReactionSpeechType@@J@std@@V?$allocator@U?$pair@W4EReactionSpeechType@@J@std@@@2@@std@@QAEXI@Z",
+"the call goes to 0x00681340 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00681340.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

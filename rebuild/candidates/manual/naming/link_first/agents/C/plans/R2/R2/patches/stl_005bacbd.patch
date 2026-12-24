@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/5b/global_RBTreeEraseNode_005bacbd.cpp
++++ b/rebuild/src/compiled/00/5b/global_RBTreeEraseNode_005bacbd.cpp
+@@ -1,24 +1,8 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-struct MapEraseState
+-{
+-    unsigned char* allocatorBase;
+-    long count;
+-    void RBTree_EraseNode(unsigned long node);
+-};
+-
+-extern "C" void* __cdecl EraseTreeNode(
+-    unsigned long node,
+-    unsigned char* linkA,
+-    unsigned char* linkB,
+-    unsigned char* linkC);
+-
+-void MapEraseState::RBTree_EraseNode(unsigned long node)
+-{
+-    unsigned char* base = allocatorBase;
+-    void* memory = EraseTreeNode(node, base + 4, base + 8, base + 12);
+-    if (memory != 0)
+-        std::free(memory);
+-    --count;
+-}
+\ No newline at end of file
++// Leaf: ?erase@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@QAEXU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@2@@Z
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x005D8417 of the same function)
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
++#include "stlport/fable_map.h"
++#pragma optimize("s", on)
++enum EClothingSuitPart;
++template void std::_Rb_tree<EClothingSuitPart, EClothingSuitPart, std::_Identity<EClothingSuitPart>, std::less<EClothingSuitPart>, std::allocator<EClothingSuitPart> >::erase(std::_Rb_tree_iterator<EClothingSuitPart, std::_Nonconst_traits<EClothingSuitPart> >);

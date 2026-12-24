@@ -1,0 +1,90 @@
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearStaticParticleSims_00b81450.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearStaticParticleSims_00b81450.cpp
+@@ -50,7 +50,9 @@
+ 
+ class CEngineClothSimulationMeshBase {
+ public:
++protected:
+     static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
++public:
+     static void __fastcall ClearStaticParticleSims();
+ };
+ 
+--- a/rebuild/src/compiled/01/22/global_E2_0122ad80.cpp
++++ b/rebuild/src/compiled/01/22/global_E2_0122ad80.cpp
+@@ -56,7 +56,7 @@
+ #include "engine/CCountedPointer.h"
+ template <class T> class CArray : public std::vector<T> { };   // retail CArray<T>: the 12-byte STLport vector
+ class CEngineClothSimulationMeshBase {
+-public:
++protected:
+     static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
+ };
+ CArray<CCountedPointer<CParticleSimulation> > CEngineClothSimulationMeshBase::StaticParticleSims;
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ClearParticleSims_00b81d60.cpp
+@@ -26,35 +26,44 @@
+     CCountedPointer<CParticleSimulationRenderData> RenderData;   // +0x04
+ };
+ 
++namespace std {
+ struct __false_type { __false_type() {} };
++template <class T> class allocator;
+ 
+-template <class T>
+-struct CRetailVector {                       // STLport vector: start, finish, end of storage
++template <class T, class A = allocator<T> >
++class vector { public:                       // STLport vector: start, finish, end of storage
+     T* m_start;
+     T* m_finish;
+     T* m_endOfStorage;
+     T* begin() const { return m_start; }
+     unsigned long size() const { return m_finish - m_start; }
+     T& operator[](unsigned long n) { return *(begin() + n); }
+-    void InsertOverflow(T* position, const T& x, const __false_type& tag, unsigned long count, bool atEnd);   // 0x00B83970
+-    void clear();                            // 0x00B83D30
++protected:
++    void _M_insert_overflow(T* position, const T& x, const __false_type& tag, unsigned int count, bool atEnd);   // 0x00B83970
++public:
+     void push_back(const T& x)
+     {
+         if (m_finish != m_endOfStorage) {
+             new (m_finish) T(x);
+             ++m_finish;
+         } else {
+-            InsertOverflow(m_finish, x, __false_type(), 1, true);
++            _M_insert_overflow(m_finish, x, __false_type(), 1, true);
+         }
+     }
+ };
+ 
+-extern CRetailVector<CCountedPointer<CParticleSimulation> > g_PendingReleaseParticleSims;   // 0x014378B8
++}
++template <class T> class CArray : public std::vector<T> { public:
++    void DeallocateMemory();                 // 0x00B83D30
++};
+ 
+-struct CEngineClothSimulationMeshBase {
++class CEngineClothSimulationMeshBase {
++protected:
++    static CArray<CCountedPointer<CParticleSimulation> > StaticParticleSims;   // 0x014378B8
++public:
+     void*         __vftable;                 // +0x00
+     unsigned char _pad04[0x08];
+-    CRetailVector<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c
++    CArray<CCountedPointer<CParticleSimulation> > ParticleSims;   // +0x0c
+     void ClearParticleSims();
+ };
+ 
+@@ -63,7 +72,7 @@
+     for (unsigned long i = 0; i < ParticleSims.size(); ++i) {
+         CCountedPointer<CParticleSimulation>& sim = ParticleSims[i];
+         if (sim.Data && sim->RenderData.Data && sim->RenderData->IsBusy())
+-            g_PendingReleaseParticleSims.push_back(sim);
++            StaticParticleSims.push_back(sim);
+     }
+-    ParticleSims.clear();
++    ParticleSims.DeallocateMemory();
+ }
+\ No newline at end of file

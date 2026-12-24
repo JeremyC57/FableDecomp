@@ -1,0 +1,80 @@
+--- a/rebuild/src/compiled/00/70/CTCAnimationBase_scalardeletingdestructor_0070b680.cpp
++++ b/rebuild/src/compiled/00/70/CTCAnimationBase_scalardeletingdestructor_0070b680.cpp
+@@ -1,8 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCAnimationBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class CTCAnimationBase { public: void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCAnimationBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CTCBase*>(this)->CTCBase::~CTCBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/73/CTCJackPillar_scalardeletingdestructor_00731a00.cpp
++++ b/rebuild/src/compiled/00/73/CTCJackPillar_scalardeletingdestructor_00731a00.cpp
+@@ -1,8 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCJackPillar { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class CTCJackPillar { public: void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCJackPillar::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CTCBase*>(this)->CTCBase::~CTCBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/76/CTCBandit_scalardeletingdestructor_0076d980.cpp
++++ b/rebuild/src/compiled/00/76/CTCBandit_scalardeletingdestructor_0076d980.cpp
+@@ -1,8 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CTCBandit { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++struct CTCBandit { void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCBandit::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CTCBase*>(this)->CTCBase::~CTCBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/77/CTCDriverBase_scalardeletingdestructor_00771250.cpp
++++ b/rebuild/src/compiled/00/77/CTCDriverBase_scalardeletingdestructor_00771250.cpp
+@@ -1,8 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCDriverBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class CTCDriverBase { public: void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCDriverBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CTCBase*>(this)->CTCBase::~CTCBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7b/CTCTrespassable_scalardeletingdestructor_007bad80.cpp
++++ b/rebuild/src/compiled/00/7b/CTCTrespassable_scalardeletingdestructor_007bad80.cpp
+@@ -1,8 +1,10 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCTrespassable { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
++#define FABLE_RETAIL_CTCBASE
++#include "engine/CTCBase.h"
++class CTCTrespassable { public: void* ScalarDeletingDestructor(unsigned flags); };
+ void __cdecl operator delete(void* p);
+ void* CTCTrespassable::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
++    reinterpret_cast<CTCBase*>(this)->CTCBase::~CTCBase();
+     if (flags & 1) ::operator delete(this);
+     return this;
+ }
+\ No newline at end of file

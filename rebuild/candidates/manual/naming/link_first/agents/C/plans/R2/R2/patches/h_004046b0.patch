@@ -1,0 +1,75 @@
+--- a/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
+@@ -60,10 +60,14 @@
+     _Tp& operator[](size_type n) { return *(begin() + n); }
+     void resize(size_type n);                           // 0x00412B70 (vector<CWideString>)
+ };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
++template <class _Tp, class _Alloc> class _List_base {
+ public:
+     void* _M_node;
+-    ~list();                                            // 0x004046B0 (list<CStringParserCommentBoundaries>)
++    ~_List_base();                                      // 0x004046B0 for CStringParserCommentBoundaries
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
++public:
++    __forceinline ~list() { }
+ };
+ } // namespace std
+ 
+--- a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
++++ b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
+@@ -71,10 +71,14 @@
+ class CStringParserCommentBoundaries;
+ namespace std {
+ template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport list<CStringParserCommentBoundaries> (4 bytes)
++template <class _Tp, class _Alloc> class _List_base {
+ public:
+     void* _M_node;
+-    ~list();                                           // 0x004046B0
++    ~_List_base();                                      // 0x004046B0 for CStringParserCommentBoundaries
++};
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> {
++public:
++    __forceinline ~list() { }
+ };
+ } // namespace std
+ struct CCursorPos {
+--- a/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
++++ b/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
+@@ -37,7 +37,8 @@
+ #define FABLE_RETAIL_CSTREAMINGFONTBANK_SETUSEFIXEDFUNCTION
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GENERATEMETFILES
+ #define FABLE_RETAIL_NGAMETEXT_CDATABANK_CTOR_DECL
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_DTOR_FORCEINLINE
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CTBASESINGLETON_RELEASE_BODY
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
+--- a/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp
++++ b/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp
+@@ -10,7 +10,8 @@
+ #define FABLE_RETAIL_CARRAY_PUSHBACK
+ #define FABLE_RETAIL_STLP_FILL_CHAR
+ #define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_DTOR_FORCEINLINE
+ #include "engine/CStringParser.h"
+ #include "engine/CAFile.h"
+ #include "engine/C3DSkeletalMorph.h"
+--- a/rebuild/include/stlport/fable_containers.h
++++ b/rebuild/include/stlport/fable_containers.h
+@@ -2226,6 +2226,10 @@
+     // only, so the TU calls the landed out-of-line copy (0x0053C9BC, ~_List_base's clear + free expanded in it) and emits no pick-any
+     // copy of it (the size-optimised `~list() { }` copy is a 5-byte `jmp ~_List_base`, not 0x0053C9BC's body).
+     ~list();
++#elif defined(FABLE_RETAIL_STLP_LIST_DTOR_FORCEINLINE)
++    // Per-TU opt-in (rows 0x00402510 / 0x00509A20 / 0x0088B0C0): `~list() { }` always expanded, so the unit calls ~_List_base itself
++    // (0x004046B0 in Fable.exe is the clear + free body) and emits no ~list copy.
++    FABLE_FORCEINLINE ~list() { }
+ #else
+     ~list() { }
+ #endif

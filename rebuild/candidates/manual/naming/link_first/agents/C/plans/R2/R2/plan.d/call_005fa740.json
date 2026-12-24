@@ -1,0 +1,30 @@
+[
+[
+"00842c00",
+"READY",
+"?Assign@CExprField@@QAEXPBD@Z",
+"??9CDefString@@QBE_NPBD@Z",
+"the call goes to 0x005FA740 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_005fa740.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"00842c50",
+"READY",
+"?Assign@CExprField@@QAEXPBD@Z",
+"??9CDefString@@QBE_NPBD@Z",
+"the call goes to 0x005FA740 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_005fa740.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

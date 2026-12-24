@@ -1,0 +1,16 @@
+[
+[
+"00def3b0",
+"READY",
+"??1CScriptThingVector@@QAE@XZ",
+"??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ",
+"the call goes to 0x008AC970 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_008ac970.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

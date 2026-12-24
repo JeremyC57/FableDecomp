@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/45/std_map_T_00453429_map_00453429.cpp
++++ b/rebuild/src/compiled/00/45/std_map_T_00453429_map_00453429.cpp
+@@ -13,9 +13,10 @@
+ // are distinct source objects that happen to share the reused slot.
+ 
+ 
++struct ListNodeOwner_00451916 { ListNodeOwner_00451916* ListNode_Init_I(unsigned long comp, unsigned long alloc); };   // 0x00451916, the _Rb_tree constructor
+ namespace std {
+ struct map_T_00453429 {
+-    void _Rb_tree_00451916(char* a, char* b);
++    
+     map_T_00453429* map();
+ };
+ }
+@@ -26,6 +27,6 @@
+     char* q;
+     { char a; p = &a; }
+     { char b; q = &b; }
+-    _Rb_tree_00451916(p, q);
++    ((ListNodeOwner_00451916*)this)->ListNode_Init_I((unsigned long)p, (unsigned long)q);
+     return (map_T_00453429*)this;
+ }
+\ No newline at end of file

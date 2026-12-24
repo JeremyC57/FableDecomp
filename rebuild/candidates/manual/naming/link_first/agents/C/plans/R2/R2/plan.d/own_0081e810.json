@@ -1,0 +1,16 @@
+[
+[
+"0081e810",
+"READY",
+"?HeightAreaChanged@RetailMap@@QAEXPAVC2DBoxI@@@Z",
+"?HeightAreaChanged@CMap@@QAEXPBVC2DBoxI@@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_0081e810.patch",
+"yes",
+"-",
+"engine/CHeightMap.h",
+"-",
+"A",
+""
+]
+]

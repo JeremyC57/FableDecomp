@@ -1,0 +1,125 @@
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Resize_00f28550.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCArenaWaveDef_Resize_00f28550.cpp
+@@ -19,9 +19,13 @@
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
++class CArenaWaveDef;
+ class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+ public:
++private:
++    friend class CArenaWaveDef;                                    // the compiler-written constructor below reaches the private one
+     CDefClassBase();                                 // 0x0042D9E0
++public:
+     CDefinitionManager* PDefManager;                 // +0x1c
+     unsigned long       GlobalIndex;                 // +0x20
+     unsigned char       Flags;                       // +0x24
+--- a/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Resize_00f28d90.cpp
++++ b/rebuild/src/compiled/00/f2/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsWaveDef_Resize_00f28d90.cpp
+@@ -19,9 +19,13 @@
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
++class CHeroSoulsWaveDef;
+ class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+ public:
++private:
++    friend class CHeroSoulsWaveDef;                                    // the compiler-written constructor below reaches the private one
+     CDefClassBase();                                 // 0x0042D9E0
++public:
+     CDefinitionManager* PDefManager;                 // +0x1c
+     unsigned long       GlobalIndex;                 // +0x20
+     unsigned char       Flags;                       // +0x24
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCFireHeartPatternDef_Resize_00f342b0.cpp
+@@ -35,12 +35,15 @@
+ };
+ 
+ #pragma pack(push, 1)                                    // def classes are byte packed (the bits at +0x24)
++class CFireHeartPatternDef;
+ class CDefClassBase : public CDefPointeeBase { public:                 // vtable 0x01230BCC, 0x25 bytes
+     CDefinitionManager* PDefManager;                     // +0x1c
+     unsigned long       GlobalIndex;                     // +0x20
+     unsigned char       Setup : 1;                       // +0x24 bit 0
+     unsigned char       Template : 1;                    // +0x24 bit 1
+     unsigned char       DefaultValsApplied : 1;          // +0x24 bit 2
++private:
++    friend class CFireHeartPatternDef;                                    // the compiler-written constructor below reaches the private one
+     CDefClassBase();                                     // 0x0042D9E0
+ };
+ #pragma pack(pop)
+--- a/rebuild/src/compiled/00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp
++++ b/rebuild/src/compiled/00/f3/CVtable012fb778_CVtable012fb778_00f344c0.cpp
+@@ -1,14 +1,16 @@
+-// CVtable_012fb778::CVtable_012fb778() -- default constructor of a CPSCBase-derived (particle system
++// CVtable_012fb778::CVtable_012fb778() -- default constructor of a CDefClassBase-derived (particle system
+ // component) class whose vtable 0x012FB778 has no RTTI locator, so it is named by its vtable address.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F344C0, length 39 bytes.
+-// Manifest label "CAIStateGroup_HoverHornetQueen" is propagated. Callee: CPSCBase::CPSCBase @ 0x0042D9E0.
++// Manifest label "CAIStateGroup_HoverHornetQueen" is propagated. Callee: CDefClassBase::CDefClassBase @ 0x0042D9E0.
+ //
+ // Shape: base ctor, own vtable, then the embedded index block: six dwords (+0x28, +0x2c, +0x40, +0x54, +0x58, +0x60) set to
+ // -1 from one register (`or eax,-1`, hoisted above the vtable store): unset parameter/track indices of
+ // the component. The gaps (+0x30..+0x3c, +0x44..+0x50, +0x5c) are left uninitialised. Names descriptive.
+-struct CPSCBase {
++class CDefClassBase { public:
+     virtual void v00();
+-    CPSCBase();                                 // 0x0042D9E0
++private:
++    friend struct CVtable_012fb778;
++    CDefClassBase();                                 // 0x0042D9E0
+ };
+ 
+ struct SComponentIndices {                      // embedded block with an inline constructor: that is what keeps
+@@ -24,15 +26,15 @@
+     SComponentIndices() : m_trackIndexA(-1), m_trackIndexB(-1), m_paramIndexA(-1), m_paramIndexB(-1), m_paramIndexC(-1), m_paramIndexD(-1) { }
+ };
+ 
+-struct CVtable_012fb778 : CPSCBase {
+-    unsigned char _pad0[0x24];                  // +0x04 CPSCBase members, untouched here
++struct CVtable_012fb778 : CDefClassBase {
++    unsigned char _pad0[0x24];                  // +0x04 CDefClassBase members, untouched here
+     SComponentIndices m_indices;                // +0x28
+     virtual void v00();
+     CVtable_012fb778();
+ };
+ 
+ CVtable_012fb778::CVtable_012fb778()
+-    : CPSCBase()
++    : CDefClassBase()
+     , m_indices()
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Resize_00f35170.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCArenaRoundDef_Resize_00f35170.cpp
+@@ -19,9 +19,13 @@
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
++class CArenaRoundDef;
+ class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+ public:
++private:
++    friend class CArenaRoundDef;                                    // the compiler-written constructor below reaches the private one
+     CDefClassBase();                                 // 0x0042D9E0
++public:
+     CDefinitionManager* PDefManager;                 // +0x1c
+     unsigned long       GlobalIndex;                 // +0x20
+     unsigned char       Flags;                       // +0x24
+--- a/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Resize_00f35970.cpp
++++ b/rebuild/src/compiled/00/f3/CPersistContextTransferableVectorOfSubComponentsCHeroSoulsRoundDef_Resize_00f35970.cpp
+@@ -19,9 +19,13 @@
+     virtual ~CDefPointeeBase() { }
+ };
+ class CDefinitionManager;
++class CHeroSoulsRoundDef;
+ class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
+ public:
++private:
++    friend class CHeroSoulsRoundDef;                                    // the compiler-written constructor below reaches the private one
+     CDefClassBase();                                 // 0x0042D9E0
++public:
+     CDefinitionManager* PDefManager;                 // +0x1c
+     unsigned long       GlobalIndex;                 // +0x20
+     unsigned char       Flags;                       // +0x24

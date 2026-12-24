@@ -1,0 +1,85 @@
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_CTCSpotLight_00731d40.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_CTCSpotLight_00731d40.cpp
+@@ -20,6 +20,9 @@
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+ class CThing;
+ #include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; enum ETCInterfaceType;
++namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+ // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+ //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+ //   0x004BD390 ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z (was ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z)
+@@ -29,8 +32,15 @@
+ class CTCGraphicAppearance { public:
+     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent&);   // 0x004BD390
+ };
+-class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
+-    virtual void OnAppearanceDraw();
++class CAGraphicAppearanceComponent {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &) = 0;
++    virtual void OnAppearanceClear() = 0;
++    virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo> > &) const;
++    virtual void GetTexturesUsed(std::vector<long,std::allocator<long> > &) const;
++    virtual bool IsAppearanceSentEveryRenderFrame();
++ public:               // vtable 0x0125A170
+     CAGraphicAppearanceComponent() { }
+ };
+ }
+@@ -59,7 +69,21 @@
+ };
+ class CSpotLightDef : public CDefPointeeBase { public: };
+ struct CSpotLightInfo;
+-class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01266FBC / 0x01266FA4
++class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++    virtual ~CTCSpotLight();
++    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
++    virtual void OnAppearanceClear();
++    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
++    virtual bool IsComponentSerialisable() const;
++    virtual void OnSerialise(CPersistContext &, bool);
++    virtual void OnCreate();
++    virtual bool HasFrameUpdate() const;
++    virtual void FrameUpdate();
++ public:   // vtables 0x01266FBC / 0x01266FA4
+     CCountedPointer<CSpotLightInfo>  PLightInfo;            // +0x10
+     CDefPointer<CSpotLightDef>       PLightDef;             // +0x18
+     bool  Overridden;                                       // +0x1c
+@@ -67,8 +91,6 @@
+     float AccumilativeFlickerFactor;                        // +0x24
+     float OldAccumilativeFlickerFactor;                     // +0x28
+     CTCSpotLight(CThing& thing);
+-    virtual ~CTCSpotLight();
+-    virtual void OnAppearanceDraw();
+ };
+ 
+ CTCSpotLight::CTCSpotLight(CThing& thing)
+--- a/rebuild/src/compiled/00/73/CTCSpotLight_scalardeletingdestructor_00732690.cpp
++++ b/rebuild/src/compiled/00/73/CTCSpotLight_scalardeletingdestructor_00732690.cpp
+@@ -3,18 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00732690, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c669): slot 0 of vtable 0x01266FBC; calls 0x00731DB0.
+ // Callees: CTCSpotLight::~CTCSpotLight 0x00731DB0 (??1CTCSpotLight@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the CTCSpotLight::ScalarDeletingDestructor (member stand-in)
+-//   calling CTCSpotLight::Dtor(); re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CThing;
+-
+-class CTCSpotLight {
+-public:
+-    CTCSpotLight(CThing&);   // ??0CTCSpotLight@@QAE@AAVCThing@@@Z
+-    virtual ~CTCSpotLight();                            // 0x00731DB0 (??1CTCSpotLight@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CTCSpotLight@@QAE@AAVCThing@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CTCSpotLight::CTCSpotLight(CThing&) { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00731D40 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/73/CTCSpotLight_CTCSpotLight_00731d40.cpp"

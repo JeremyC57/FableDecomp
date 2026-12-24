@@ -1,0 +1,30 @@
+[
+[
+"005c39f0",
+"READY",
+"??1CRetailHandleVector@@QAE@XZ",
+"??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ",
+"the call goes to 0x00440C40 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00440c40.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"007dd1c0",
+"READY",
+"?DestructFirstMember_00440c40@@YIXPAX@Z",
+"??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ",
+"the call goes to 0x00440C40 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00440c40.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

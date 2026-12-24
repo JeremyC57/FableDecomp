@@ -1,0 +1,16 @@
+[
+[
+"006baf40",
+"READY",
+"?UnguardedInsertionSortAux_006b9ed0@@YIXPAUSElement12@@00USCompare@@@Z",
+"??$__unguarded_insertion_sort_aux@PAU?$pair@KV?$CCountedPointer@VCFaction@@@@@std@@U12@V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@std@@YIXPAU?$pair@KV?$CCountedPointer@VCFaction@@@@@0@00V?$CKeyPairCompareLess@KV?$CCountedPointer@VCFaction@@@@@@@Z",
+"std template of the element type (explicit specialization, code of the row unchanged); right name of 0x%s: see new_names",
+"patches/h_006b9ed0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

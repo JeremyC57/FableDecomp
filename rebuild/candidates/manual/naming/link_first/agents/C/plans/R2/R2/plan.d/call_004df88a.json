@@ -1,0 +1,16 @@
+[
+[
+"00771030",
+"READY",
+"?DestructMember_004df88a@@YIXPAX@Z",
+"??1?$vector@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ",
+"the call goes to 0x004DF88A in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_004df88a.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

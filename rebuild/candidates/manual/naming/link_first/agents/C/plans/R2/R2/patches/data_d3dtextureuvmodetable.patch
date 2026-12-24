@@ -1,0 +1,77 @@
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerSprites_RenderSubPrimitive_00bad2e0.cpp
+@@ -11,6 +11,9 @@
+ //   +0x28cc (0), +0x2944 (0) through the landed Diffuse-only `SetState(state, value, core)` (core last).
+ // Sprite: CEngineInternalPrimitiveSprite (landed 0x00BAD670 model) keeps ZBuffer as bit 6 of the +0x84 bitfield byte.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CRENDERSTATEMANAGER
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++#include "engine/CRenderStateManager.h"
+ // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470, a CShaderLayoutState stand-in) and the made-up CShaderLayoutSaver are
+ //   the private static ?SingletonInstance@CShaderRenderManager@@0V1@A and Ego_r/FableWin CScopedVertexShaderConstantLayout (shared
+ //   engine/CScopedVertexShaderConstantLayout.h: Get().PeekVertexShaderConstantLayout() / SetVertexShaderConstantLayout 0x0098B5E0, as the
+@@ -84,7 +87,6 @@
+         g_pRenderManagerCore->ChangeState(*this, value);
+ }
+ 
+-extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+ static FABLE_FORCEINLINE void SetState(CTrackedRenderState& state, unsigned long value, CRenderManagerCoreView* core)
+ {
+@@ -192,8 +194,8 @@
+         static_cast<CEnginePrimitiveManagerParticleSpriteGroup*>(g_pPrimitiveManagers->Managers[27]);
+     CRenderStateCaptureBlock capture;
+     CScopedVertexShaderConstantLayout layout(5);
+-    SetState(g_pRenderManagerCore->m_state2ee4, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
+-    SetState(g_pRenderManagerCore->m_state2f84, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
++    SetState(g_pRenderManagerCore->m_state2ee4, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
++    SetState(g_pRenderManagerCore->m_state2f84, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
+     SetStateV(static_cast<CEngineInternalPrimitiveSprite*>(subPrimitive.Parent)->ZBuffer,
+               g_pRenderManagerCore->m_state2868, g_pRenderManagerCore);
+     SetStateConst(g_pRenderManagerCore->m_state2854, 0, g_pRenderManagerCore);
+--- a/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
++++ b/rebuild/src/compiled/00/bc/CEnginePrimitiveManagerSpriteTrails_RenderSubPrimitive_00bcb800.cpp
+@@ -12,6 +12,9 @@
+ //   counted CGraphicFrame and its frame-data release as the landed CGraphicFrame::operator= 0x0041C0E0; the D3D9 device's
+ //   SetTexture (slot 65) through the core's stage-0 texture cache (+0x3D00, device +0x3CF0, active texture count +0x3CB8).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CRENDERSTATEMANAGER
++#define FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++#include "engine/CRenderStateManager.h"
+ // NF52 (round 7): the made-up global g_ShaderRenderManager (0x013BC470, a CShaderEnableState stand-in) and the made-up CShaderEnableSaver are
+ //   the private static ?SingletonInstance@CShaderRenderManager@@0V1@A and Ego_r/FableWin CScopedShadersEnable (shared
+ //   engine/CScopedShadersEnable.h, FABLE_RETAIL_CSCOPEDSHADERSENABLE_FORCEINLINE: Get().SetVertexShadersEnable / SetPixelShadersEnable
+@@ -105,7 +108,6 @@
+ }
+ 
+ extern unsigned long g_renderStateDefault_01396fb8;    // 0x01396FB8
+-extern unsigned long g_renderStateDefault_01396dd0;    // 0x01396DD0
+ 
+ static FABLE_FORCEINLINE void SetState(unsigned long value, CTrackedRenderState& state, CRenderManagerCoreView* core)
+ {
+@@ -252,8 +254,8 @@
+         core->SetTexture(0, texture ? texture->m_pD3DTexture : 0);
+         if (core->m_activeTextureCount < 1)
+             core->m_activeTextureCount = 1;
+-        SetStateConst(g_pRenderManagerCore->m_state2ee4, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
+-        SetStateConst(g_pRenderManagerCore->m_state2f84, g_renderStateDefault_01396dd0, g_pRenderManagerCore);
++        SetStateConst(g_pRenderManagerCore->m_state2ee4, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
++        SetStateConst(g_pRenderManagerCore->m_state2f84, CRenderStateManager::D3DTextureUVModeTable[TEXTURE_UV_CLAMP], g_pRenderManagerCore);
+         NEngineInternal::GPShaderRenderManager->ResetWorldTransform();
+         SetStateConst(g_pRenderManagerCore->m_state2944, 0, g_pRenderManagerCore);
+         RenderSpriteTrail(*trail, true);
+--- a/rebuild/include/engine/CRenderStateManager.h
++++ b/rebuild/include/engine/CRenderStateManager.h
+@@ -834,6 +834,12 @@
+     void SetTextureColourSign(long,TEXTURE_COLOUR_SIGN);
+     void SetBlendColour(unsigned long);
+ 
++#ifdef FABLE_RETAIL_CRENDERSTATEMANAGER_UVMODE_FRIENDS
++    // Opt-in (rows 0x00BAD2E0 / 0x00BCB800): the two sprite passes set the state through their own block model and read the private
++    // table 0x01396DC8 in place. No layout change.
++    friend class CEnginePrimitiveManagerSprites;
++    friend class CEnginePrimitiveManagerSpriteTrails;
++#endif
+ private:
+     // The engine-enum -> D3D value tables the enum setters index (.data), private statics (?<Name>@CRenderStateManager@@0PAKA).
+     static unsigned long D3DTextureUVModeTable[4];                       // 0x01396DC8 {1..4} = D3DTADDRESS_WRAP, MIRROR, CLAMP, BORDER

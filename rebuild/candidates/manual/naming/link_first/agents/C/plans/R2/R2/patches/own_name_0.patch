@@ -1,0 +1,260 @@
+--- a/rebuild/src/compiled/00/44/CCombatAbilityBlockCounterAttackDef_GetSizeofClass_0044c549.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityBlockCounterAttackDef_GetSizeofClass_0044c549.cpp
+@@ -1,8 +1,20 @@
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA
++#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE
++#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_ALLOC
++#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CCombatAbilityBlockCounterAttackDef.h"
+ #pragma optimize("s",on)
+ 
+ #include "engine/CCombatAbilityBlockCounterAttackDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-unsigned long __fastcall CCombatAbilityBlockCounterAttackDef_GetSizeofClass(const CCombatAbilityBlockCounterAttackDef* self)
++unsigned long CCombatAbilityBlockCounterAttackDef::GetSizeofClass()
+ {
+-    (void)self;
++    (void)this;
+     return 0x48;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/44/CCombatAbilityStrafeDef_GetSizeofClass_0044c599.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityStrafeDef_GetSizeofClass_0044c599.cpp
+@@ -1,8 +1,19 @@
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFINGDATA
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_COPY_DECLS
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CCombatAbilityStrafeDef.h"
+ #pragma optimize("s",on)
+ 
+ #include "engine/CCombatAbilityStrafeDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-unsigned long __fastcall CCombatAbilityStrafeDef_GetSizeofClass(const CCombatAbilityStrafeDef* self)
++unsigned long CCombatAbilityStrafeDef::GetSizeofClass()
+ {
+-    (void)self;
++    (void)this;
+     return 0x44;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/45/CExplosiveTrailDef_Transfer_00453178.cpp
++++ b/rebuild/src/compiled/00/45/CExplosiveTrailDef_Transfer_00453178.cpp
+@@ -11,6 +11,14 @@
+ //   (`test ah,5 ; jp` is the `< 0` test, `test ah,41h ; jne` the `> 1` test).
+ // Pragma: `#pragma optimize("s", on)` -- a size TU: every member address goes through eax, and the clamp constants are
+ //   fldz / fld1 into one shared fstp (the speed build stores integer immediates).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CEXPLOSIVETRAILDEF_ALLOC
++#define FABLE_RETAIL_CEXPLOSIVETRAILDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28
++#include "fable_string.h"
++#include "engine/CExplosiveTrailDef.h"
+ #pragma optimize("s", on)
+ #include "engine/CExplosiveTrailDef.h"
+ 
+@@ -18,11 +26,8 @@
+     template <class T> void Transfer(T& value);              // 0x00431102
+ };
+ 
+-struct CExplosiveTrailDefPersist : CExplosiveTrailDef {
+-    void Transfer(CPersistContext& context);
+-};
+ 
+-void CExplosiveTrailDefPersist::Transfer(CPersistContext& context)
++void CExplosiveTrailDef::Transfer(CPersistContext & context)
+ {
+     context.Transfer(*(long*)(&TrapDefIndex));
+     context.Transfer(*(float*)(&SecondsBetweenTraps));
+--- a/rebuild/src/compiled/00/57/CRetailAllocator24_allocate_0057eff0.cpp
++++ b/rebuild/src/compiled/00/57/CRetailAllocator24_allocate_0057eff0.cpp
+@@ -13,10 +13,10 @@
+ 
+ struct CRetailAllocator_24 {
+     struct element { unsigned char bytes[24]; };
+-    element* allocate(unsigned long count, const void* hint);
++    CRetailAllocator_24::element * allocate(unsigned long, void const *);
+ };
+ 
+-CRetailAllocator_24::element* CRetailAllocator_24::allocate(unsigned long count, const void* hint)
++CRetailAllocator_24::element * CRetailAllocator_24::allocate(unsigned long count, void const * hint)
+ {
+     return count ? (element*)malloc(count * sizeof(element)) : 0;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7f/CTCSingleUserActionPoints_IsActionPointOccupied_007feaf0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCSingleUserActionPoints_IsActionPointOccupied_007feaf0.cpp
+@@ -77,17 +77,23 @@
+ protected:
+     const CWorld& PeekWorld() const;   // 0x00686A80
+ };
++class CThing;
++class C3DVector;
++class CRightHandedSet;
+ class CTCSingleUserActionPoints : public CTCBase { public:
+     FABLE_FORCEINLINE bool FindFirstCreature(const C2DBoxI& area, const CActionPointFilter& filter, CThingCreatureBase** found) const
+     {
+         CThingSearchTools* searchTools = PeekWorld().ThingSearchTools;
+         return searchTools->GetPFirstThingInRoughArea(area, filter, found);
+     }
+-    bool IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index);
++    public: virtual bool IsActionPointIndexBlocked(CThing &, C3DVector &, CRightHandedSet &, long) const;
+ };
+ 
+-bool CTCSingleUserActionPoints::IsActionPointOccupied(CThing* user, C3DVector* position, CRightHandedSet* orientation, long index)
++bool CTCSingleUserActionPoints::IsActionPointIndexBlocked(CThing & user_, C3DVector & position_, CRightHandedSet & orientation_, long index) const
+ {
++    CThing* user = (CThing*)&user_;
++    C3DVector* position = (C3DVector*)&position_;
++    CRightHandedSet* orientation = (CRightHandedSet*)&orientation_;
+     ParentThing->GraphicAppearance->GetDummyObject(ACTION_POINT, index, 0, *position, *orientation, 1.0f);
+     C2DCoordI coord((long)position->X, (long)position->Y);
+     C2DBoxI area(coord, coord);
+--- a/rebuild/src/compiled/00/a1/CNavigatorBase_CreateLineList_00a19ac0.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorBase_CreateLineList_00a19ac0.cpp
+@@ -1 +1,4 @@
+-void __stdcall CNavigatorBase_CreateLineList(int arg0) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CNAVIGATORBASE
++#include "engine/CNavigatorBase.h"
++void CNavigatorBase::CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> > &)
++{}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_SetOutputConfigurationToHeadphones_00a3e350.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_SetOutputConfigurationToHeadphones_00a3e350.cpp
+@@ -31,7 +31,7 @@
+     virtual void v000();
+     unsigned char _pad04[0x3c];
+     CSoundSystem* m_pSoundSystem;                      // +0x40
+-    void SetOutputConfigurationToHeadphones(bool disabled);
++    virtual void SetOutputConfigurationToHeadphones(bool);
+ };
+ 
+ void CSoundManagerLH::SetOutputConfigurationToHeadphones(bool disabled)
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_DestroyPEmitter_00a3eb60.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_DestroyPEmitter_00a3eb60.cpp
+@@ -39,15 +39,17 @@
+     }
+ };
+ 
++class CASoundEmitter;
+ struct CSoundManagerLH {                        // vtable 0x0129D2C4
+     virtual void v00();
+     unsigned char _pad_0x04[0x48];
+     CSTLportSoundList m_entries;                // +0x4c
+-    void DestroyPEmitter(CSoundObjectLH* sound);
++    virtual void DestroyPEmitter(CASoundEmitter *);
+ };
+ 
+-void CSoundManagerLH::DestroyPEmitter(CSoundObjectLH* sound)
++void CSoundManagerLH::DestroyPEmitter(CASoundEmitter * sound_)
+ {
++    CSoundObjectLH* sound = (CSoundObjectLH*)sound_;
+     sound->Stop();
+     for (SSoundNode* it = m_entries.Begin(); it != m_entries.End(); ) {
+         if (it->Value == sound) {
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_IsSoundPlaying_00a3ec30.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_IsSoundPlaying_00a3ec30.cpp
+@@ -19,13 +19,14 @@
+ };
+ 
+ struct CSoundManagerLH {
+-    unsigned char   _pad00[0x4c];
++    unsigned char   _pad00[0x48];
+     CHandlerPtrList m_handlers;                    // +0x4c
+-    bool IsSoundPlaying(void* event);
++    virtual bool IsSoundPlaying(unsigned long) const;
+ };
+ 
+-bool CSoundManagerLH::IsSoundPlaying(void* event)
++bool CSoundManagerLH::IsSoundPlaying(unsigned long event_) const
+ {
++    void* event = (void*)event_;
+     for (SHandlerNode* node = m_handlers.m_pHead->m_pNext; node != m_handlers.m_pHead; node = node->m_pNext) {
+         if (node->m_value->HandleEvent(event))
+             return true;
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_GetNoFreeEmitters_00a3ec90.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_GetNoFreeEmitters_00a3ec90.cpp
+@@ -33,10 +33,10 @@
+     unsigned long         m_maxEntries;         // +0x18
+     unsigned char         _1c[0x30];            // +0x1c..+0x4b
+     CSTLportList_00a3ec90 m_entries;            // +0x4c
+-    virtual unsigned long GetNoFreeEmitters();
++    virtual unsigned long GetNoFreeEmitters() const;
+ };
+ 
+-unsigned long CSoundManagerLH::GetNoFreeEmitters()
++unsigned long CSoundManagerLH::GetNoFreeEmitters() const
+ {
+     return m_maxEntries - m_entries.size();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_NotifyBankSize_00af16e0.cpp
+@@ -13,6 +13,7 @@
+ // element stores may alias it) --
+ // stores Index then Bank.
+ 
++#include "engine/CArray.h"
+ namespace NParticleEngine {
+ 
+ class CParticleEmitterInfo { public:
+@@ -32,14 +33,18 @@
+     NParticleEngine::CParticleEmitterInfo& operator[](unsigned long i) { return m_pData[i]; }
+ };
+ 
++class CBankFileDataTypeCount;
++namespace NParticleEngine { 
+ struct CParticleDataBank {
+     virtual void v00();
+     unsigned char             _base[0x1dc];                               // +0x04 bank base classes
+     CParticleEmitterInfoArray ParticleEmitters;                           // +0x1e0
+-    void NotifyBankSize(unsigned long count, void* typeCounts);
++    protected: virtual void NotifyBankSize(unsigned long, CArray<CBankFileDataTypeCount> const &); public:
+ };
++} 
++using namespace NParticleEngine;
+ 
+-void CParticleDataBank::NotifyBankSize(unsigned long count, void* typeCounts)
++void NParticleEngine::CParticleDataBank::NotifyBankSize(unsigned long count, CArray<CBankFileDataTypeCount> const & typeCounts)
+ {
+     ParticleEmitters.Resize(count, NParticleEngine::CParticleEmitterInfo());
+     for (unsigned long i = 0; i < count; ++i) {
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_AllocatePools_00b3b240.cpp
+@@ -51,6 +51,7 @@
+     long  StaticKB;                            // +0x20
+     long  IndexKB;                             // +0x24
+ };
++class CEngineMemoryInit;
+ class CEngineResourceManager { public:
+     unsigned char         _pad000[0x1c];
+     CRenderDeviceBudgets* Budgets;             // +0x1c
+@@ -60,11 +61,12 @@
+     CMemoryPoolPointer    StaticPool;          // +0x8f0
+     CMemoryPoolPointer    IndexPool;           // +0x8f8
+     CMemoryPoolPointer    ScratchPool;         // +0x900
+-    void AllocatePools(bool allocateAll, const CEngineResourcePoolSizes& sizes);
++    private: void AllocatePools(bool, CEngineMemoryInit const &); public:
+ };
+ 
+-void CEngineResourceManager::AllocatePools(bool allocateAll, const CEngineResourcePoolSizes& sizes)
++void CEngineResourceManager::AllocatePools(bool allocateAll, CEngineMemoryInit const & sizes_)
+ {
++    const CEngineResourcePoolSizes& sizes = (const CEngineResourcePoolSizes&)sizes_;
+     if (allocateAll) {
+         float scaled = sizes.TextureKB * sizes.ScratchFraction;
+         long kept = GFFloatToLongNear(scaled);

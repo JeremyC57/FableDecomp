@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/45/COpinionReactionMaskDef_Transfer_0045de67.cpp
++++ b/rebuild/src/compiled/00/45/COpinionReactionMaskDef_Transfer_0045de67.cpp
+@@ -15,6 +15,7 @@
+ //   0x00595222); called through stlport/fable_map.h (FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29) instead of the made-up ?Increment@SRbGlobal@@SAPAUSReactionNode@@PAU2@@Z.
+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+ #pragma optimize("s", on)
++#include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ enum EOpinionReactionType { OPINION_REACTION_NONE = 0 };
+ 
+@@ -49,7 +50,7 @@
+ class CPersistContext {
+ public:
+     template <class T> void Transfer(T& value);                    // 0x0043314A
+-    void Transfer(CReactionEnabledMap& value);     // 0x0045DEE9
++    template <class V, class K> void TransferMap(std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& value);   // 0x0045DEE9 for EOpinionReactionType, bool
+ };
+ 
+ class COpinionReactionMaskDef {
+@@ -64,7 +65,7 @@
+ void COpinionReactionMaskDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer(ReactionEnabledDefault);
+-    context.Transfer(ReactionEnabled);
++    context.TransferMap(reinterpret_cast<std::map<EOpinionReactionType, bool, std::less<EOpinionReactionType>, std::allocator<std::pair<const EOpinionReactionType, bool> > >&>(ReactionEnabled));
+     CReactionIterator end = ReactionEnabled.end();
+     CReactionIterator it = ReactionEnabled.begin();
+     CReactionIterator next = it;
+--- a/rebuild/src/compiled/00/45/COpinionSourceDef_Transfer_0045f178.cpp
++++ b/rebuild/src/compiled/00/45/COpinionSourceDef_Transfer_0045f178.cpp
+@@ -10,6 +10,7 @@
+ #define FABLE_RETAIL_INVENTORY_ITER_CALL_PASS29   // DEF56: std::_Rb_global<bool>::_M_increment declared only (0x004292C0's COMDAT)
+ #pragma optimize("s", on)
+ #include <string.h>
++#include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ struct SRbNode {
+     long     Color;
+@@ -44,7 +45,7 @@
+     long Mode;                                  // +0x18
+     void Transfer(COpinionMap& value);          // 0x0045F2EA
+     template <class T> void Transfer(T& value);                 // 0x0043314A
+-    void Transfer(CReactionMap& value);         // 0x0045DEE9
++    template <class V, class K> void TransferMap(std::map<K, V, std::less<K>, std::allocator<std::pair<const K, V> > >& value);   // 0x0045DEE9 for EOpinionReactionType, bool
+ };
+ class COpinionSet { public:
+     float* Values;
+@@ -85,7 +86,7 @@
+     context.Transfer(ReactNonstop);
+     context.Transfer(ReactToSelfPermitted);
+     context.Transfer(ReactionFlagDefault);
+-    context.Transfer(ReactionFlag);
++    context.TransferMap(reinterpret_cast<std::map<EOpinionReactionType, bool, std::less<EOpinionReactionType>, std::allocator<std::pair<const EOpinionReactionType, bool> > >&>(ReactionFlag));
+     context.Transfer(UseNavLineOfSight);
+     context.Transfer(WitnessesWillNotAttack);
+     context.Transfer(WitnessesWillOverrideFactionEnemy);

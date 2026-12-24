@@ -1,0 +1,16 @@
+[
+[
+"00a19b20",
+"READY",
+"?Dtor@CNavigatorFlyer@@QAEXXZ",
+"??1CNavigatorBase@@UAE@XZ",
+"the call goes to 0x00A47180 in Fable.exe; name of the landed row there; the local stand-in gave way to the real type at the call (the stand-in keeps only its data)",
+"patches/call_00a47180.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

@@ -1,0 +1,16 @@
+[
+[
+"01224c30",
+"READY",
+"?g_scaled_0143e8c4@@3JA",
+"?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA",
+"ImeUi.cpp pointer _SendMessage: name in Ego_r.pdb and FableWin.pdb, the five users already bind ?_SendMessage@@3P6GJPAUHWND__@@IIJ@ZA; this row defines it with SendMessageA (import 0x014402F0) as start value",
+"patches/data_sendmessage.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,16 @@
+[
+[
+"0057926b",
+"READY",
+"?ListNode_RemoveByData@MapEraseState@@QAEXK@Z",
+"?erase@?$_Rb_tree@W4EHeroAbility@@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Select1st@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@U?$less@W4EHeroAbility@@@3@V?$allocator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@3@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@U?$_Nonconst_traits@U?$pair@$$CBW4EHeroAbility@@PAVCComponent@NUISystem@@@std@@@2@@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_0057926b.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

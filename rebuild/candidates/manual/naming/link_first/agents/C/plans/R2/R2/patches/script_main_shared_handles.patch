@@ -1,0 +1,288 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQBreakSiegeScriptCKGChiefBreakSiege_Main_00d22880.cpp
+@@ -8,6 +8,8 @@
+ //   reached through reference helpers so MsgIsTalkedToBy / IsAlive stay virtual; the two cut-scene blocks share a tail.
+ // Naming wave 35: identity reg 00d1d236 "KG_ChiefBreakSiege" in 00d1d100; Alloc 00d1dde0; vtable 012caf00 slot 1; PDB ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CKG_ChiefBreakSiege::Main (wave3/labels_alloc.tsv); PDB ?Main@CKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Main@CKG_ChiefBreakSiege@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "engine/CCountedPointer.h"
+ #include "fable_compiler.h"
+ namespace NScript { class CPredicateBase; }
+ #include "engine/C3DVector.h"
+@@ -17,7 +19,6 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-#include "engine/CCountedPointer.h"
+ struct CScriptThingImpl {
+     virtual void i00(); virtual void i01(); virtual void i02(); virtual void i03(); virtual void i04(); virtual void i05();
+     virtual const C3DVector& GetPos() const;            // slot 6 (+0x18)
+@@ -53,60 +54,18 @@
+     virtual bool IsAlive() const;                       // slot 75 (+0x12c) 0x004AB130
+     FABLE_FORCEINLINE const C3DVector& PosOrZero() const { return PImp.Data == 0 ? NullCoord : PImp.Data->GetPos(); }
+ };
+-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
+-    void* m_pIntelligentPointer;                        // +0x04
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+-    void* m_pIntelligentPointer;
+-    virtual ~CBaseObjectDtor();                         // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-struct CHandlePImp {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CHandlePImp() : Data(0), Info(0) { }
+-    CHandlePImp& operator=(const CHandlePImp& other);   // 0x008AB1E0
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
++#include "engine/CCountedPointer.h"
++class CScriptGameResourceObjectMovieBase; class CScriptGameResourceObjectScriptedThingBase;
++template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
++template <> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);   // 0x008AB1E0
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
+ enum EScriptEntityMoveType;
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
+-    CScriptGameResourceObjectScriptedThingBase() { }    // out of line 0x007E72A0
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-    bool IsValid() const;                                 // 0x00CD23B9
+-    void Release();                                     // 0x00CD2770
+-    virtual void MoveToPosition(const C3DVector&, float, EScriptEntityMoveType, bool, bool);   // 0x007E72F0
+-    virtual bool IsPerformingScriptTask() const;                // 0x007E7450
+-    virtual void ClearCommands();                               // 0x007E7360
+-};
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
+-struct CMovieImpWords { void* Data; void* Info; };
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+ // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+ //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
+ #define FABLE_RETAIL_STLP_MAP
+@@ -254,7 +213,6 @@
+         Game->FixMovieSequenceCamera(false);
+         chief.Release();
+         game->PauseAllNonScriptedEntities(false);
+-        movie.DestroyInline();
+     } else if (ParentClass->BanditsBeaten) {
+         if (IsActiveThreadTerminating())
+             return;
+@@ -273,7 +231,6 @@
+         Game->FixMovieSequenceCamera(false);
+         chief.Release();
+         game->PauseAllNonScriptedEntities(false);
+-        movie.DestroyInline();
+     }
+     ParentClass->ChiefDone = true;
+     Game->EntitySetAsKillable(Me, false, false);
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMKGHCHERO3_Main_00d29db0.cpp
+@@ -29,67 +29,30 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-#include "engine/CCountedPointer.h"
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (the row's local CBase)
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+ FABLE_FORCEINLINE CScriptThing::~CScriptThing() {}
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
+-    void* m_pIntelligentPointer;                        // +0x04
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+-    void* m_pIntelligentPointer;
+-    virtual ~CBaseObjectDtor();                         // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-struct CHandlePImp {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CHandlePImp& operator=(const CHandlePImp& other);   // 0x008AB1E0
+-};
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
+-    CScriptGameResourceObjectScriptedThingBase();       // 0x007E72A0
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-    bool IsValid() const;                                 // 0x00CD23B9
+-    void Release();                                     // 0x00CD2770
+-};
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
+-struct CMovieImpWords { void* Data; void* Info; };
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+ // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+ //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
++#include "engine/CCountedPointer.h"
++class CScriptGameResourceObjectMovieBase; class CScriptGameResourceObjectScriptedThingBase;
++template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
++template <> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);   // 0x008AB1E0
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
+ #define FABLE_RETAIL_STLP_MAP
+ // The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+@@ -180,7 +143,6 @@
+             game->PauseAllNonScriptedEntities(true);
+             RunCutsceneMacro("CS_GATEWAY_ABBEY", cast, 0, 0, false, true);
+             game->PauseAllNonScriptedEntities(false);
+-            movie.DestroyInline();
+         }
+     }
+     AddLogbookStoryEntry(250);
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMazeJournal_Main_00d2a180.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameScriptCMazeJournal_Main_00d2a180.cpp
+@@ -14,66 +14,29 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC (MSVCR71)
+-#include "engine/CCountedPointer.h"
+ struct CScriptThingImpl;
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (the row's local CBase)
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#include "engine/CCountedPointer.h"
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::CScriptThing() {}
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+-class CBaseObject { public:                                    // CBaseIntelligentPointer, vtable 0x0129A7D8
+-    virtual void b000();
+-    void* m_pIntelligentPointer;                        // +0x04
+-protected:
+-    CBaseObject();                                      // 0x0099A380
+-    CBaseObject& operator=(const CBaseObject& other);   // 0x0099A3B0
+-public:
+-};
+-struct CBaseObjectDtor {                                // destructor-only view of CBaseObject
+-    void* m_pIntelligentPointer;
+-    virtual ~CBaseObjectDtor();                         // 0x0099A430
+-};
+-struct CScriptGameResourceObjectBaseDtor : CBaseObjectDtor {   // vtable 0x0126008C
+-    FABLE_FORCEINLINE virtual ~CScriptGameResourceObjectBaseDtor() { }
+-};
+-struct CHandlePImp {
+-    void*           Data;
+-    CCPPointerInfo* Info;
+-    CHandlePImp& operator=(const CHandlePImp& other);   // 0x008AB1E0
+-};
+-class CScriptGameResourceObjectScriptedThingBase : public CBaseObject { public:   // vtable 0x0127094C, 0x10 bytes
+-    CHandlePImp PImp;                                   // +0x08 Data, +0x0c Info
+-    CScriptGameResourceObjectScriptedThingBase();       // 0x007E72A0
+-    virtual ~CScriptGameResourceObjectScriptedThingBase();      // 0x007E74D0
+-    FABLE_FORCEINLINE CScriptGameResourceObjectScriptedThingBase& operator=(const CScriptGameResourceObjectScriptedThingBase& other)
+-    {
+-        CBaseObject::operator=(other);
+-        PImp = other.PImp;
+-        return *this;
+-    }
+-    bool IsValid() const;                                 // 0x00CD23B9
+-    void Release();                                     // 0x00CD2770
+-};
+-struct CMovieImpPointer {
+-    void* Data;
+-    void* Info;
+-    ~CMovieImpPointer();                                // 0x006E7AB0
+-};
+-struct CMovieImpWords { void* Data; void* Info; };
+-class CScriptGameResourceObjectMovieBase : public CBaseObject { public:   // vtable 0x01260EF4; destructor-less view, destroyed by hand
+-    CMovieImpWords PImp;                                // +0x08
+-    FABLE_FORCEINLINE CScriptGameResourceObjectMovieBase() { PImp.Data = 0; PImp.Info = 0; }
+-    virtual void m001();
+-    FABLE_FORCEINLINE void DestroyInline()
+-    {
+-        reinterpret_cast<CMovieImpPointer*>(&PImp)->~CMovieImpPointer();
+-        reinterpret_cast<CScriptGameResourceObjectBaseDtor*>(this)->CScriptGameResourceObjectBaseDtor::~CScriptGameResourceObjectBaseDtor();
+-    }
+-};
+ // Cast map: the shared STLport 4.6 map (stlport/fable_map.h, retail branch), Ego_r.pdb spelling map<CCharString, CScriptGameResourceObjectScriptedThingBase>:
+ //   no-argument ctor 0x00CDBF70, ~map 0x00CDBFB0 and operator[] 0x00CD3D2E (the last two declared only, as 0x00D29880).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_FORCEINLINE_ASSIGN
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
++#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
++#include "engine/CCountedPointer.h"
++class CScriptGameResourceObjectMovieBase; class CScriptGameResourceObjectScriptedThingBase;
++template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();   // 0x006E7AB0
++template <> CCountedPointer<CScriptGameResourceObjectScriptedThingBase>& CCountedPointer<CScriptGameResourceObjectScriptedThingBase>::operator=(const CCountedPointer<CScriptGameResourceObjectScriptedThingBase>&);   // 0x008AB1E0
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++#include "engine/CScriptGameResourceObjectMovieBase.h"
+ #define FABLE_RETAIL_STLP_MAP
+ // The tree destructor, clear 0x00CD3699 and _M_erase 0x00CD344A are other rows' COMDATs: declaration only here (NF178b).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+@@ -160,7 +123,6 @@
+                 game->PauseAllNonScriptedEntities(true);
+                 RunCutsceneMacro("CS_GATEWAY_MOTHER", cast, 0, 0, false, true);
+                 game->PauseAllNonScriptedEntities(false);
+-                movie.DestroyInline();
+             }
+         }
+         ParentClass->MotherCutscenePlayed = true;

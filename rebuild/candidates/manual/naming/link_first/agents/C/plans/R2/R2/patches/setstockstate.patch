@@ -1,0 +1,159 @@
+--- a/rebuild/src/compiled/00/77/CTCShop_SetStockState_00773c00.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_SetStockState_00773c00.cpp
+@@ -1,5 +1,5 @@
+ // CTCShop::SetStockState(long state) -- on a change: store it, tell the keeper's CTCShopKeeper component (interface 0x90) to repress opinions unless the state is 1, then refresh the player GUI
+-// Leaf: SetStockState
++// Leaf: ?SetStockState@CTCShop@@QAEXW4ESTOCK_STATE@1@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
+ // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
+@@ -52,10 +52,11 @@
+     bool                    IsInGlobalUpdateTCs;    // +0x09
+     long                    StockState;             // +0x0c
+     CIntelligentPointer<CThing> PShopKeeper;            // +0x10
+-    void SetStockState(long state);
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);
+ };
+ 
+-void CTCShop::SetStockState(long state)
++void CTCShop::SetStockState(ESTOCK_STATE state)
+ {
+     if (state != StockState) {
+         StockState = state;
+@@ -63,7 +64,7 @@
+             CThing* keeper = PShopKeeper.Get();
+             CTCShopKeeper* shopKeeper;
+             if (keeper->GetTC(TCI_SHOP_KEEPER, &shopKeeper))
+-                shopKeeper->RepressOpinions(state != 1);
++                shopKeeper->RepressOpinions(state != STOCKED_NO);
+         }
+         CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().UpdateMiniMapMarkers(false);
+     }
+--- a/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp
+@@ -98,7 +98,8 @@
+ class CTCShop { public:
+     virtual void v00();
+     CThing* ParentThing;                                // +0x04 (CTCBase)
+-    void SetStockState(long state);                     // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);                     // 0x00773C00
+     void RemoveStockItemsFromShop();
+ };
+ 
+@@ -117,5 +118,5 @@
+             }
+         }
+     }
+-    SetStockState(1);
++    SetStockState(CTCShop::STOCKED_NO);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/77/CTCShop_SetShopKeeper_007751a0.cpp
++++ b/rebuild/src/compiled/00/77/CTCShop_SetShopKeeper_007751a0.cpp
+@@ -74,7 +74,8 @@
+     CIntelligentPointer<CThingCreatureBase> PShopKeeper;   // +0x10
+     bool IsPermanentlyStocked() const;              // 0x007721A0
+     void StockDisplay();                            // 0x00774C60
+-    void SetStockState(long state);                 // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);                 // 0x00773C00
+     void RemoveStockItemsFromShop();                // 0x00773E10
+     void SetWorkplaceLocked(bool locked);
+     void SetShopKeeper(CThingCreatureBase* keeper);
+@@ -102,7 +103,7 @@
+         if (IsPermanentlyStocked()) {
+             StockDisplay();
+             if (PShopKeeper == ParentThing || ParentThing->HasTC(TCI_TAVERN))
+-                SetStockState(0);
++                SetStockState(CTCShop::STOCKED_YES);
+         }
+         CThing* workplace = PShopKeeper.Get()->GetPWorkplace();
+         if (workplace && !(workplace->m_flags91 & 1) && !workplace->HasTC(TCI_TAVERN)) {
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_IsRunnable_00927df0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_IsRunnable_00927df0.cpp
+@@ -65,7 +65,8 @@
+     long StockState;                            // +0x0c
+     bool IsPermanentlyStocked() const;                // 0x007721A0
+     bool IsOpeningHours() const;                    // 0x00773950
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+ };
+ class CTCShopKeeper { public:
+ public:
+@@ -86,9 +87,9 @@
+             shop->StockState == 2) {
+             if (shop->IsPermanentlyStocked()) {
+                 if (shop->IsOpeningHours())
+-                    shop->SetStockState(0);
++                    shop->SetStockState(CTCShop::STOCKED_YES);
+                 else
+-                    shop->SetStockState(1);
++                    shop->SetStockState(CTCShop::STOCKED_NO);
+                 return false;
+             }
+             return true;
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_InitCreaturePosition_00927ea0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_InitCreaturePosition_00927ea0.cpp
+@@ -66,7 +66,8 @@
+     bool IsOpeningHours() const;                    // 0x00773950
+     void RemoveStockItemsFromShop();            // 0x00773E10
+     void StockDisplay();                        // 0x00774C60
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+     bool IsPermanentlyStocked() const;                // 0x007721A0
+ };
+ class CTCShopKeeper { public:                          // interface type 0x90 component
+@@ -83,7 +84,7 @@
+             if (shop->IsOpeningHours()) {
+                 shop->RemoveStockItemsFromShop();
+                 shop->StockDisplay();
+-                shop->SetStockState(0);
++                shop->SetStockState(CTCShop::STOCKED_YES);
+             } else if (!shop->IsPermanentlyStocked()) {
+                 shop->RemoveStockItemsFromShop();
+             }
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_InitStateGroup_009685c0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_InitStateGroup_009685c0.cpp
+@@ -154,7 +154,8 @@
+ };
+ 
+ class CTCShop { public:
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+ };
+ 
+ class CTCShopKeeper { public:                          // interface type 0x90 component
+@@ -176,5 +177,5 @@
+     AverageWalkSpeed = GetPBrain()->PCreature->GetAverageWalkSpeed(direction);
+     CTCShopKeeper* shopKeeper;
+     if (GetPBrain()->PCreature->GetInterface(&shopKeeper, 0x90) && shopKeeper->GetShopTC() != 0)
+-        shopKeeper->GetShopTC()->SetStockState(0);
++        shopKeeper->GetShopTC()->SetStockState(CTCShop::STOCKED_YES);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_Update_00969470.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_Update_00969470.cpp
+@@ -70,7 +70,8 @@
+ 
+ long __fastcall GFROR13(unsigned long value);   // 0x00497890
+ class CTCShop { public:
+-    void SetStockState(long state);             // 0x00773C00
++    enum ESTOCK_STATE { STOCKED_YES = 0, STOCKED_NO = 1, STOCKED_DONTKNOW = 2 };   // both PDBs, engine/CTCShop.h
++    void SetStockState(ESTOCK_STATE state);             // 0x00773C00
+ };
+ class CTCShopKeeper { public:                          // interface 0x90
+     CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
+@@ -129,7 +130,7 @@
+ {
+     CTCShopKeeper* shopKeeper;
+     if (GetCreature()->GetTC(TCI_SHOP_KEEPER, &shopKeeper) && shopKeeper->GetShopTC())
+-        shopKeeper->GetShopTC()->SetStockState(0);
++        shopKeeper->GetShopTC()->SetStockState(CTCShop::STOCKED_YES);
+     CTCScratch23* scratch;
+     GetCreature()->GetTC(TCI_VILLAGE_MEMBER, &scratch);
+     ((CTCVillageMember*)scratch)->GetPVillage();

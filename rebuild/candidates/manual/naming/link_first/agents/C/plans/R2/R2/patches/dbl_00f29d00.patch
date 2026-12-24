@@ -1,0 +1,179 @@
+--- a/rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp
++++ b/rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp
+@@ -1,10 +1,10 @@
+ // CCutsceneDef::CCutsceneDef() -- inlined CDefClassBase over CResource (PDefManager and the three flag bits cleared), the packed scalar members after it (-1 and zeros), own vtable, then the eight empty CCharString vectors
++// Leaf: ??0CCutsceneDef@@QAE@XZ
+ // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the -1 member is a CDefIndex-style record with an inline constructor and the scalar band
+ // +0x25..+0x36 sits in an intermediate novtable base: both keep the bit clear / -1 store above the vtable store (a plain `long` and
+ // plain derived members let the scheduler sink them below it).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F29D00, length 144 bytes.
+ // Callees: CResource::CResource @ 0x009FBEC0. This class's vtable is 0x012FB6E0.
+-// Layout: CResource +0x00..+0x1c (vtable, ref count, list links, size, frame); CDefClassBase (Ego_r.pdb, 37 bytes, packed):
+ // PDefManager +0x1c, GlobalIndex +0x20 (left for the loader), Setup/Template/DefaultValsApplied bits 0..2 of +0x24. The
+ // cutscene's own scalars follow unaligned at +0x25 (the class is pack(1) in retail as in the PDB); its eight
+ // vector<CCharString> members (Macro, SkipCond, Lights, LightScene, SetupCond, Sound, Answer0, Answer1) are retail's 12-byte
+@@ -12,64 +12,14 @@
+ // Shape: the intermediate CDefClassBase is an abstract `__declspec(novtable)` base with an inline constructor, so its stores
+ // and the cutscene's plain initialisers precede the vtable store; the vectors' inline constructors (three zero words each)
+ // follow it. One zero register serves every store.
+-#pragma pack(push, 1)
+-class CResource { public:
+-    virtual void v00();
+-    unsigned char _body[0x18];              // +0x04..+0x1c
+-    CResource();                            // 0x009FBEC0
+-};
+-
+-class CDefinitionManager;
+-struct __declspec(novtable) CDefClassBase : CResource {   // abstract: no vtable store of its own
+-    CDefinitionManager* PDefManager;        // +0x1c
+-    unsigned long GlobalIndex;              // +0x20 (not initialised here)
+-    unsigned char Setup : 1;                // +0x24 bit 0
+-    unsigned char Template : 1;             // +0x24 bit 1
+-    unsigned char DefaultValsApplied : 1;   // +0x24 bit 2
+-    CDefClassBase() : CResource(), PDefManager(0), Setup(0), Template(0), DefaultValsApplied(0) { }
+-};
+-
+-class CCharString;
+-template <class T> struct CAllocProxy {     // STLport _STLP_alloc_proxy<T*, T, allocator<T> >: the end-of-storage pointer with its own constructor
+-    T* p;
+-    CAllocProxy(T* v) : p(v) { }
+-};
+-struct CCharStringVector {                  // std::vector<CCharString> (STLport _Vector_base, 12 bytes)
+-    CCharString* _M_start;
+-    CCharString* _M_finish;
+-    CAllocProxy<CCharString> _M_end_of_storage;
+-    CCharStringVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-class CDefIndex { public:                          // a def index member with its own inline constructor (-1)
+-    long Index;
+-    CDefIndex() : Index(-1) { }
+-};
+-
+-struct __declspec(novtable) CCutsceneDefBase : CDefClassBase {   // the scalar band before the vtable store
+-    CDefIndex     m_index;                  // +0x25 (-1)
+-    long          m_value29;                // +0x29
+-    long          m_value2d;                // +0x2d
+-    long          m_value31;                // +0x31
+-    unsigned char m_byte35;                 // +0x35 (not initialised here)
+-    unsigned char m_flag36;                 // +0x36
+-    unsigned char _pad37[5];                // +0x37..+0x3c
+-    CCutsceneDefBase() : m_value29(0), m_value2d(0), m_value31(0), m_flag36(0) { }
+-};
+-class CCutsceneDef : public CCutsceneDefBase { public:       // vtable 0x012FB6E0
+-    CCharStringVector Macro;                // +0x3c
+-    CCharStringVector SkipCond;             // +0x48
+-    CCharStringVector Lights;               // +0x54
+-    CCharStringVector LightScene;           // +0x60
+-    CCharStringVector SetupCond;            // +0x6c
+-    CCharStringVector Sound;                // +0x78
+-    CCharStringVector Answer0;              // +0x84
+-    CCharStringVector Answer1;              // +0x90
+-    virtual void v00();
+-    CCutsceneDef();
+-};
+-#pragma pack(pop)
+-
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the destructors 0x00F29DA0 and 0x00F29DC0, whose rows include this file.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_CPARENTDEFCLASSBASE
++#include "engine/CCutsceneDef.h"
+ CCutsceneDef::CCutsceneDef()
+ {
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/f2/CCutsceneDef_scalardeletingdestructor_00f29da0.cpp
++++ b/rebuild/src/compiled/00/f2/CCutsceneDef_scalardeletingdestructor_00f29da0.cpp
+@@ -3,16 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F29DA0, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c674): slot 0 of CCutsceneDef vtable 0x012FB6E0 (landed CCutsceneDef_Alloc_00f2a0d0.cpp comment says so too); calls 0x00F29DC0.
+ // Callees: CCutsceneDef::~CCutsceneDef 0x00F29DC0 (??1CCutsceneDef@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+-//   calling CLandscapeBackgroundPatch_dtor_00f29dc0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CCutsceneDef {
+-public:
+-    CCutsceneDef();   // 0x00F29D00
+-    virtual ~CCutsceneDef();                            // 0x00F29DC0 (??1CCutsceneDef@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CCutsceneDef@@QAE@XZ 0x00F29D00) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CCutsceneDef::CCutsceneDef() { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00F29D00 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp"
+--- a/rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29dc0.cpp
++++ b/rebuild/src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29dc0.cpp
+@@ -1,6 +1,5 @@
+ // CCutsceneDef::~CCutsceneDef() -- implicit definition destructor: destroy the eight vector<CCharString> members in reverse order (Answer1 .. Macro: each element's ~CCharString, then free the storage), free the SubDefInfoMap vector storage (+0x29), then the inline CDefClassBase / CDefPointeeBase levels (CDefPointeeBase vtable) and ~CResource
+ // Leaf: ??1CCutsceneDef@@UAE@XZ
+-// Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F29DC0, 382 bytes, thiscall, tail `jmp 0x009FC550` (~CResource).
+ // Identity (proven): its only caller is 0x00F29DA3 inside the scalar deleting destructor 0x00F29DA0, slot 0 of vtable
+ //   0x012FB6E0 -- the vtable the landed CCutsceneDef::CCutsceneDef 0x00F29D00 stores (Ego_r.pdb ??0CCutsceneDef@@QAE@XZ). The
+@@ -18,56 +17,5 @@
+ //   CDefPointeeBase store of the inline ~CDefClassBase remains); each STLport ~vector<CCharString> keeps start/finish in
+ //   edi/ebx for the _Destroy loop and ~_Vector_base re-reads _M_start for the null-tested free; the SubDefInfoMap's
+ //   pair elements are trivially destructible (__true_type: no loop). Model copied from the landed ~CCardDef 0x007D7950.
+-// Layout: CDefClassBase from engine/CDefClassBase.h (retail model, packed, 0x25); CParentDefClassBase (InstantiationName
+-//   CDefString +0x25, SubDefInfoMap CVectorMap +0x29, 0x39 bytes) is modelled locally as in ~CCardDef: engine/
+-//   CParentDefClassBase.h declares ~CParentDefClassBase out of line (0x00430300), and this body inlines it.
+-//   The TU emitter is the PDB default constructor (Ego_r ??0CCutsceneDef@@QAE@XZ, retail 0x00F29D00) with an empty body:
+-//   it emits the vtable, the ??_G and this implicit ??1 (the constructor body itself is the separate landed row).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefClassBase.h"
+-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+-
+-class CCharString {
+-public:
+-    ~CCharString();                                        // 0x0099EAE0
+-private:
+-    void* PStringData;
+-};
+-
+-class CDefString { public:
+-    long TablePos;                                         // +0x00
+-    CDefString() : TablePos(-1) { }
+-};
+-
+-#include "engine/CVectorMap.h"
+-
+-
+-#pragma pack(push, 1)                                      // retail: the def chain is packed (CDefString at +0x25)
+-class CParentDefClassBase : public CDefClassBase {         // vtable 0x01230CBC
+-public:
+-    CParentDefClassBase();                                 // 0x00430370
+-    CDefString InstantiationName;                          // +0x25
+-    CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >
+-        SubDefInfoMap;                                     // +0x29
+-};
+-#pragma pack(pop)
+-
+-class CCutsceneDef : public CParentDefClassBase {          // vtable 0x012FB6E0
+-public:
+-    CCutsceneDef();                                        // 0x00F29D00 (Ego_r ??0CCutsceneDef@@QAE@XZ)
+-    virtual void Transfer(CPersistContext& context);       // slot 18 0x00F2A1D0 (Ego_r ?Transfer@CCutsceneDef@@UAEXAAVCPersistContext@@@Z)
+-    virtual void Copy(const CDefClassBase* other);         // slot 19 0x00F29FF0 (Ego_r ?Copy@CCutsceneDef@@UAEXPBVCDefClassBase@@@Z)
+-    virtual unsigned long GetSizeofClass();                // slot 20 0x00F29D90 (FableWin ?GetSizeofClass@CCutsceneDef@@UAEKXZ)
+-    std::vector<CCharString> Macro;                        // +0x3c
+-    std::vector<CCharString> SkipCond;                     // +0x48
+-    std::vector<CCharString> Lights;                       // +0x54
+-    std::vector<CCharString> LightScene;                   // +0x60
+-    std::vector<CCharString> SetupCond;                    // +0x6c
+-    std::vector<CCharString> Sound;                        // +0x78
+-    std::vector<CCharString> Answer0;                      // +0x84
+-    std::vector<CCharString> Answer1;                      // +0x90
+-};
+-
+-CCutsceneDef::CCutsceneDef()
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00F29D00 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp"

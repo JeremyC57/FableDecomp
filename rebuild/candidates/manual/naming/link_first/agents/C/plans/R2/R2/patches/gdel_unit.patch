@@ -1,0 +1,163 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_scalardeletingdestructor_0084aae0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_scalardeletingdestructor_0084aae0.cpp
+@@ -1,4 +1,5 @@
+ // CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'(unsigned int) -- non-virtual: 2 members destroyed out of line, CPhysicsMeshInfo::~CPhysicsMeshInfo, flag-tested delete
++// Leaf: ??_GCCreatureAction_PlayIntoLoopOutOfAnimation@@UAEPAXI@Z
+ // Naming (naming wave 22, ccs): the string type is the PDB CCharString (was CMember_0099eae0); name-only.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084AAE0, oracle length 54 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+@@ -12,23 +13,5 @@
+ // argument selects the flag-tested operator delete @ 0x00BFE9BC. The manifest label (`vector
+ // deleting destructor`) is propagated; names come from the destructor labels when unique.
+ // One of 15 bodies of this shape.
+-class CCharString { public:
+-    unsigned char _body[0x4];
+-    ~CCharString();                            // 0x0099EAE0
+-};
+-
+-class CPhysicsMeshInfo { public:
+-    unsigned char _body[0xbc];
+-    ~CPhysicsMeshInfo();                             // 0x00693EF0
+-};
+-
+-struct CPhysicsMeshInfo_Derived_0084aae0 : CPhysicsMeshInfo {
+-    CCharString m_bc;            // +0xbc
+-    CCharString m_c0;            // +0xc0
+-};
+-
+-// The delete-expression that makes the compiler emit CPhysicsMeshInfo_Derived_0084aae0::`scalar deleting destructor'.
+-void Destroy_CPhysicsMeshInfo_Derived_0084aae0(CPhysicsMeshInfo_Derived_0084aae0* object)
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x008427E0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp"
+--- a/rebuild/src/compiled/00/70/CTCDayOrNightOnlySupport_scalardeletingdestructor_00702bf0.cpp
++++ b/rebuild/src/compiled/00/70/CTCDayOrNightOnlySupport_scalardeletingdestructor_00702bf0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCDayOrNightOnlySupport { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCDayOrNightOnlySupport::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCDayOrNightOnlySupport@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00702AA0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/70/CTCDayOrNightOnlySupport_CTCDayOrNightOnlySupport_00702aa0.cpp"
+--- a/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_scalardeletingdestructor_0075c950.cpp
++++ b/rebuild/src/compiled/00/75/CTCCameraPointDefinitionBase_scalardeletingdestructor_0075c950.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCCameraPointDefinitionBase { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCCameraPointDefinitionBase::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCCameraPointDefinitionBase@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x0075C180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp"
+--- a/rebuild/src/compiled/00/78/CTCBoastingArea_scalardeletingdestructor_00782b20.cpp
++++ b/rebuild/src/compiled/00/78/CTCBoastingArea_scalardeletingdestructor_00782b20.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CTCBoastingArea { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCBoastingArea::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCBoastingArea@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00782770 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/78/CTCBoastingArea_CTCBoastingArea_00782770.cpp"
+--- a/rebuild/src/compiled/00/7c/CTCGold_scalardeletingdestructor_007cbea0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCGold_scalardeletingdestructor_007cbea0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCGold { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCGold::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCGold@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x007CBDA0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/7c/CTCGold_CTCGold_007cbda0.cpp"
+--- a/rebuild/src/compiled/00/7e/CTCLifeTimer_scalardeletingdestructor_007e5b10.cpp
++++ b/rebuild/src/compiled/00/7e/CTCLifeTimer_scalardeletingdestructor_007e5b10.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CTCLifeTimer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CTCLifeTimer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCTCLifeTimer@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x007E5970 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/7e/CTCLifeTimer_CTCLifeTimer_007e5970.cpp"
+--- a/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_scalardeletingdestructor_00902f9d.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_scalardeletingdestructor_00902f9d.cpp
+@@ -1,9 +1,4 @@
++// Leaf: ??_GCAIStateGroup_CreatureUseCoverBase@@MAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00902F71 stores the class table. That object emits this function with retail's bytes; no code of its own.
+ #pragma optimize("s", on)
+-extern void __fastcall CAIStateGroup_CreatureUseCoverBase_Destruct(void* stateGroup);
+-void* __fastcall CAIStateGroup_CreatureUseCoverBase_ScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    CAIStateGroup_CreatureUseCoverBase_Destruct(stateGroup);
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/90/CAIStateGroupCreatureUseCoverBase_CAIStateGroupCreatureUseCoverBase_00902f71.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_scalardeletingdestructor_005562f0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_scalardeletingdestructor_005562f0.cpp
+@@ -1,8 +1,4 @@
+ // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-struct CScrollableList { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CScrollableList::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??_GCScrollableList@NUISystem@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_scalardeletingdestructor_0073fe70.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCrouch_scalardeletingdestructor_0073fe70.cpp
+@@ -1,15 +1,4 @@
++// Leaf: ??_GCModeCrouch@NCreatureMode@@UAEPAXI@Z
++// Unit (2026-12-24): the class's own unit, whose constructor 0x0073FDB0 stores the class table. That object emits this function with retail's bytes; no code of its own.
+ #pragma optimize("t", on)
+-extern void __fastcall DestructFirstMember_00739dd0(void* member);
+-class CCharString { public:
+-    ~CCharString();   // 0x0099EAE0 (Ego_r.pdb ??1CCharString@@QAE@XZ)
+-};
+-extern void __fastcall CModeCrouch_Destruct(void* mode);
+-void* __fastcall CModeCrouch_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructFirstMember_00739dd0(static_cast<unsigned char*>(mode) + 32);
+-    ((CCharString*)(static_cast<unsigned char*>(mode) + 28))->~CCharString();
+-    CModeCrouch_Destruct(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++#include "../src/compiled/00/73/NCreatureModeCModeCrouch_CModeCrouch_0073fdb0.cpp"

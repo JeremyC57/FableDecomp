@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e62830.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e62830.cpp
+@@ -95,6 +95,7 @@
+     
+     CV_ChickenKickingScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+ public:
++    virtual ~CV_ChickenKickingScript();   // 0x00E68EB0, called out of line by the deleting destructor 0x00E68E90
+     virtual void RegisterMain();
+     virtual void Main();
+     virtual void Init();
+--- a/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVChickenKickingScript_scalardeletingdestructor_00e68e90.cpp
+@@ -3,21 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00E68E90, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c672): slot 0 of 0x012E7318.
+ // Callees: NScript::CV_ChickenKickingScript::~CV_ChickenKickingScript 0x00E68EB0 (??1CV_ChickenKickingScript@NScript@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+-//   calling CLandscapeBackgroundPatch_dtor_00e68eb0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CScriptDataBase;
+-class CGameScriptInterfaceBase;
+-
+-namespace NScript {
+-class CV_ChickenKickingScript {
+-public:
+-    CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&);   // ??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+-    virtual ~CV_ChickenKickingScript();                 // 0x00E68EB0 (??1CV_ChickenKickingScript@NScript@@UAE@XZ)
+-};
+-}
+-
+-// TU emitter: the PDB constructor (??0CV_ChickenKickingScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-NScript::CV_ChickenKickingScript::CV_ChickenKickingScript(CScriptDataBase*, CGameScriptInterfaceBase&) { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00E62830 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/e6/NScriptCVChickenKickingScript_CVChickenKickingScript_00e62830.cpp"

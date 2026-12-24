@@ -1,0 +1,30 @@
+[
+[
+"005022f0",
+"READY",
+"?Get@CEngineManager@@SIAAV1@XZ",
+"?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ",
+"the call goes to 0x00436FB0 in Fable.exe; name of the landed row there; the local stand-in gave way to the declared retail function",
+"patches/call_00436fb0.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"00506f30",
+"READY",
+"?Get@CEngineManager@@SIAAV1@XZ",
+"?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ",
+"the call goes to 0x00436FB0 in Fable.exe; name of the landed row there; the local stand-in gave way to the declared retail function",
+"patches/call_00436fb0.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+]
+]

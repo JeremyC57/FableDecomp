@@ -1,0 +1,16 @@
+[
+[
+"004dba62",
+"READY",
+"?Alloc_24ByteStruct_7@@YIPAPAXPAPAXPAX1@Z",
+"??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@J@std@@@1@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_004dba62.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

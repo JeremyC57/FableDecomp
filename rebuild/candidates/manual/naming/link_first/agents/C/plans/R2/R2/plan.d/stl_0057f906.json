@@ -1,0 +1,16 @@
+[
+[
+"0057f906",
+"READY",
+"?Distance_0057f906@@YAJABUSIterator@@0@Z",
+"??$__distance@U?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@std@@@std@@YAHABU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@0@0ABUinput_iterator_tag@0@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_0057f906.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

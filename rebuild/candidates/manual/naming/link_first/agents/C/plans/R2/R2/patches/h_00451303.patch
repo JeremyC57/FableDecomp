@@ -1,0 +1,53 @@
+--- a/rebuild/src/compiled/00/45/global_CListAllocateNode_00451303.cpp
++++ b/rebuild/src/compiled/00/45/global_CListAllocateNode_00451303.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?Construct_00451303@@YIPAPAXPAPAXPAX1@Z
++// Leaf: ??0?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@@Z
+ // Name: Construct_00451303 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (Construct) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_Rb_tree_base::_Rb_tree_base; later evidence replaces it.
+@@ -6,17 +6,31 @@
+ //   defined at 0x00CD283C. Callers resolve through the alias table: they keep their spelling (?CList_AllocateNode@@YGXK@Z), which only this address
+ //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+ //   The body is an instance of _Rb_tree_base<T>::_Rb_tree_base (masked bytes equal to its named rows); T not determinable.
+-#pragma optimize("s",on)
+-#include <cstdlib>
+ 
+-void** __fastcall Construct_00451303(
+-    void** outNode,
+-    void* unusedRegisterArgument,
+-    void* unusedStackArgument)
++#pragma optimize("s", on)
++#include <stdlib.h>
++enum EWeaponClass;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);
++};
++template <class _Tp, class _Alloc> _Rb_tree_base<_Tp, _Alloc>::_Rb_tree_base(const _Alloc&)
+ {
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x14);
+-    return outNode;
+-}
+\ No newline at end of file
++    *(unsigned long*)&_M_header &= 0;
++    _M_header = (_Rb_tree_node_base*)malloc(0x14);
++}
++template struct _Rb_tree_base<EWeaponClass, allocator<EWeaponClass> >;
++}

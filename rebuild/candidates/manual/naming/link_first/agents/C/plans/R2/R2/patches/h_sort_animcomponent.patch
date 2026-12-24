@@ -1,0 +1,590 @@
+--- a/rebuild/src/compiled/00/5e/global_UnguardedLinearInsertPairAnimComponent005e07f0_005e07f0.cpp
++++ b/rebuild/src/compiled/00/5e/global_UnguardedLinearInsertPairAnimComponent005e07f0_005e07f0.cpp
+@@ -1,5 +1,5 @@
+ // _global::UnguardedLinearInsert_PairAnimComponent_005e07f0(pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*, pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >, CKeyPairCompareLess) -- SGI __unguarded_linear_insert over the anim-component pairs, ordered by key
+-// Leaf: UnguardedLinearInsert_PairAnimComponent_005e07f0
++// Leaf: __unguarded_linear_insert
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E07F0, length 141 bytes.
+ // Identity: the manifest's `_Copy_backward<NGameText::CDataBankTextEntry*>` label is propagated and wrong -- this is the
+ // SGI `__unguarded_linear_insert(last, T val, Compare comp)` (`ret 0Ch` = the 8-byte value + the 4-byte empty
+@@ -13,7 +13,13 @@
+ // reference). After `*last = val` the by-value `val` is destroyed by this callee (the pointer's release with the
+ // pointee as `this`: `mov ecx,edi ; call [eax+4]`).
+ // Callees: none direct (virtual slot 1 of the pointee).
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++}
+ enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
++class CAnimComponentBase; template <class T> class CIVCountedPointer;
+ 
+ class CAnimComponentBase { public:                  // CIVCountedPointeeBase-derived
+     virtual void Destroy(int flags);         // slot 0
+@@ -26,14 +32,14 @@
+     }
+ };
+ 
+-struct CIVCountedPointer {                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
++template <> class CIVCountedPointer<CAnimComponentBase> { public:                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
+     CAnimComponentBase* Object;              // +0x00
+     ~CIVCountedPointer()
+     {
+         if (Object)
+             Object->Release();
+     }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
++    CIVCountedPointer<CAnimComponentBase>& operator=(const CIVCountedPointer<CAnimComponentBase>& other)
+     {
+         CAnimComponentBase* old = Object;
+         if (old != other.Object) {
+@@ -49,16 +55,19 @@
+     }
+ };
+ 
+-struct PairAnimComponent {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
+     EAnimComponent    first;                 // +0x00
+-    CIVCountedPointer second;                // +0x04
+-};
++    CIVCountedPointer<CAnimComponentBase> second;                // +0x04
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > PairAnimComponent;
+ 
+-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
++template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public:                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
+     bool operator()(const PairAnimComponent& a, const PairAnimComponent& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > CKeyPairCompareLess_T;
+ 
+-void __fastcall UnguardedLinearInsert_PairAnimComponent_005e07f0(PairAnimComponent* last, PairAnimComponent val, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __unguarded_linear_insert(PairAnimComponent* last, PairAnimComponent val, CKeyPairCompareLess_T comp)
+ {
+     PairAnimComponent* next = last;
+     --next;
+@@ -68,4 +77,5 @@
+         --next;
+     }
+     *last = val;
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5e/global_CopyBackwardPairAnimComponent005e0a00_005e0a00.cpp
++++ b/rebuild/src/compiled/00/5e/global_CopyBackwardPairAnimComponent005e0a00_005e0a00.cpp
+@@ -1,5 +1,5 @@
+ // _global::CopyBackward_PairAnimComponent_005e0a00(pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*, pair<..>*, pair<..>*, const random_access_iterator_tag&, int*) -- SGI __copy_backward over the anim-component pairs
+-// Leaf: CopyBackward_PairAnimComponent_005e0a00
++// Leaf: __copy_backward
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0A00, length 94 bytes.
+ // SGI-STL `__copy_backward(first, last, result, random_access_iterator_tag, Distance*)`, /Gr TU (__fastcall: first in
+ // ecx, last in edx, result + the tag reference + the distance pointer on the stack, `ret 0Ch`); count = (last - first)
+@@ -9,7 +9,15 @@
+ // __unguarded_linear_insert of the same pair two functions up): the implicit pair operator= stores the key first, then
+ // the inlined intrusive CIVCountedPointer::operator= (same-object skip, release through virtual slot 1 at refcount 0 and
+ // clear, adopt + add a reference).
++
++namespace std {
++template <class _T1, class _T2> struct pair;
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _It, class _Bi, class _Dist> _Bi __fastcall __copy_backward(_It, _It, _Bi, const random_access_iterator_tag&, _Dist*);
++}
++using std::random_access_iterator_tag;
+ enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
++class CAnimComponentBase; template <class T> class CIVCountedPointer;
+ 
+ class CAnimComponentBase { public:                  // CIVCountedPointeeBase-derived
+     virtual void Destroy(int flags);         // slot 0
+@@ -22,14 +30,14 @@
+     }
+ };
+ 
+-struct CIVCountedPointer {                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
++template <> class CIVCountedPointer<CAnimComponentBase> { public:                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
+     CAnimComponentBase* Object;              // +0x00
+     ~CIVCountedPointer()
+     {
+         if (Object)
+             Object->Release();
+     }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
++    CIVCountedPointer<CAnimComponentBase>& operator=(const CIVCountedPointer<CAnimComponentBase>& other)
+     {
+         CAnimComponentBase* old = Object;
+         if (old != other.Object) {
+@@ -45,16 +53,18 @@
+     }
+ };
+ 
+-struct PairAnimComponent {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
+     EAnimComponent    first;                 // +0x00
+-    CIVCountedPointer second;                // +0x04
+-};
++    CIVCountedPointer<CAnimComponentBase> second;                // +0x04
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > PairAnimComponent;
+ 
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+-PairAnimComponent* __fastcall CopyBackward_PairAnimComponent_005e0a00(PairAnimComponent* first, PairAnimComponent* last, PairAnimComponent* result, const random_access_iterator_tag& tag, int* distance)
++namespace std {
++template <> PairAnimComponent* __fastcall __copy_backward(PairAnimComponent* first, PairAnimComponent* last, PairAnimComponent* result, const random_access_iterator_tag& tag, int* distance)
+ {
+     for (int n = last - first; n > 0; --n)
+         *--result = *--last;
+     return result;
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5e/STL_insertionsort_005e2e00.cpp
++++ b/rebuild/src/compiled/00/5e/STL_insertionsort_005e2e00.cpp
+@@ -8,34 +8,49 @@
+ // CContextSensitivePriorityCompare>` (Dinkumware name); the code is STLport's `__insertion_sort`.
+ // Shape: STLport's pair copy constructor plus CDefPointer's add-ref copy constructor build the by-value `*i` in the
+ // argument area (`sub esp,8 ; mov ecx,esp`): the priority dword, then the pointee pointer with `inc [eax+4]`
+-// (CIVCountedPointeeBase::IVRefCount) behind a null test. Same model as the landed callee.
+-#include "engine/CIVCountedPointeeBase.h"
++// (CAnimComponentBase::IVRefCount) behind a null test. Same model as the landed callee.
++enum EAnimComponent { ANIM_COMPONENT_NONE = 0 }; class CAnimComponentBase; template <class T> class CIVCountedPointer;
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++}
++class CAnimComponentBase { public:
++    virtual void Destroy(int flags);
++    virtual void Delete();
++    unsigned long IVRefCount;
++};
+ 
+-struct CDefPointer {                      // CDefPointer<const CContextSensitiveItemDef>: one counted pointee
+-    CIVCountedPointeeBase* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
++template <> class CIVCountedPointer<CAnimComponentBase> { public:                      // CIVCountedPointer<const CContextSensitiveItemDef>: one counted pointee
++    CAnimComponentBase* Object;
++    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+     {
+         if (Object)
+             ++Object->IVRefCount;
+     }
+ };
++typedef CIVCountedPointer<CAnimComponentBase> CDefPointer;
+ 
+-struct SPriorityEntry {                   // std::pair<long, CDefPointer<const CContextSensitiveItemDef> >
+-    long        first;                    // +0x00 priority
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                   // std::pair<long, CDefPointer<const CContextSensitiveItemDef> >
++    EAnimComponent first;                    // +0x00 priority
+     CDefPointer second;                   // +0x04
+-    SPriorityEntry(const SPriorityEntry& o) : first(o.first), second(o.second) { }
+-};
++    pair(const pair& o) : first(o.first), second(o.second) { }
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SPriorityEntry;
+ 
+-class CContextSensitivePriorityCompare { public: // 4-byte comparator slot passed by value
++template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public: // 4-byte comparator slot passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > CContextSensitivePriorityCompare;
+ 
+-void __fastcall __linear_insert(SPriorityEntry* first, SPriorityEntry* last, SPriorityEntry value, CContextSensitivePriorityCompare comp);   // 0x005E26E0
+ 
+-void __fastcall __insertion_sort(SPriorityEntry* first, SPriorityEntry* last, CContextSensitivePriorityCompare comp)
++namespace std {
++template <> void __fastcall __insertion_sort(SPriorityEntry* first, SPriorityEntry* last, CContextSensitivePriorityCompare comp)
+ {
+     if (first == last)
+         return;
+     for (SPriorityEntry* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
++        std::__linear_insert(first, i, *i, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5e/STL_unguardedinsertionsortaux_005e0fa0.cpp
++++ b/rebuild/src/compiled/00/5e/STL_unguardedinsertionsortaux_005e0fa0.cpp
+@@ -1,10 +1,10 @@
+-// std::__unguarded_insertion_sort_aux(pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >*, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > comp) -- STLport unguarded insertion sort of anim-component map entries: each element goes through __unguarded_linear_insert(i, _Tp(*i), comp)
+-// Leaf: __unguarded_insertion_sort_aux
++// std::__unguarded_insertion_sort_aux(std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >*, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > comp) -- STLport unguarded insertion sort of anim-component map entries: each element goes through __unguarded_linear_insert(i, _Tp(*i), comp)
++// Leaf: std::__unguarded_insertion_sort_aux
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0FA0, 59 bytes (+ padding to 64), `ret 8` (__fastcall /Gr algorithm TU: first in ecx ->
+ //   esi, last in edx -> ebx, the null value-type pointer and the empty comparator on the stack).
+ // Callees: 0x005E07F0 __unguarded_linear_insert (landed, same instantiation).
+ // Instantiation: the CVectorMap<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > sort of the anim-component TU.
+-// Shape: STLport `for (i = first; i != last; ++i) __unguarded_linear_insert(i, _Tp(*i), comp);` -- the pair's explicit
++// Shape: STLport `for (i = first; i != last; ++i) std::__unguarded_linear_insert(i, _Tp(*i), comp);` -- the pair's explicit
+ //   copy constructor builds the by-value element in the argument area (`sub esp,8 ; mov ecx,esp`: the key, then the
+ //   pointee with its count bumped behind a null test); the comparator, loaded once into edi, is pushed first.
+ // Label correction: catalogued as `_Copy_impl<CComplexNumber*,CComplexNumber*>` (propagated).
+@@ -46,22 +46,29 @@
+     }
+ };
+ 
++namespace std {
+ template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
+     T1 first;
+     T2 second;
+     pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-typedef pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
++}
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
+ 
+ template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+ typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TAnimComponentLess;
+ 
+-void __fastcall __unguarded_linear_insert(SAnimComponentPair* last, SAnimComponentPair val, TAnimComponentLess comp);   // 0x005E07F0
++namespace std {
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++}
+ 
+-void __fastcall __unguarded_insertion_sort_aux(SAnimComponentPair* first, SAnimComponentPair* last, SAnimComponentPair*, TAnimComponentLess comp)
++namespace std {
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <> void __fastcall __unguarded_insertion_sort_aux(SAnimComponentPair* first, SAnimComponentPair* last, SAnimComponentPair*, TAnimComponentLess comp)
+ {
+     for (SAnimComponentPair* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, SAnimComponentPair(*i), comp);
+-}
+\ No newline at end of file
++        std::__unguarded_linear_insert(i, SAnimComponentPair(*i), comp);
++}
++}
+--- a/rebuild/src/compiled/00/5e/global_Pushheap_005e0940.cpp
++++ b/rebuild/src/compiled/00/5e/global_Pushheap_005e0940.cpp
+@@ -1,5 +1,5 @@
+ // _global::_Push_heap(pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >*, long, long, pair<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >, CKeyPairCompareLess<EAnimComponent,CIVCountedPointer<CAnimComponentBase> >) -- heap sift-up of the anim-component pairs by component key
+-// Leaf: _Push_heap
++// Leaf: ??$__push_heap@PAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@std@@HU12@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@std@@YIXPAU?$pair@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@0@HHU10@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0940, 184 bytes, `ret 0x10`.  No direct callees
+ // (virtual slot 1 of the pointee).
+ // Model of the landed TU neighbour __unguarded_linear_insert @ 0x005E07F0 (same pair, same comparator).
+@@ -12,7 +12,13 @@
+ // the inlined CIVCountedPointer::operator= (same-object skip; release the old pointee and clear the
+ // slot; adopt and add a reference).  After the final drop the by-value pair is destroyed here (the
+ // pointer's release with the pointee as `this`: `mov ecx,esi ; call [eax+4]`).
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++}
+ enum EAnimComponent { ANIM_COMPONENT_NONE = 0 };
++class CAnimComponentBase; template <class T> class CIVCountedPointer;
+ 
+ class CAnimComponentBase { public:                  // CIVCountedPointeeBase-derived
+     virtual void Destroy(int flags);         // slot 0
+@@ -25,14 +31,14 @@
+     }
+ };
+ 
+-struct CIVCountedPointer {                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
++template <> class CIVCountedPointer<CAnimComponentBase> { public:                   // CIVCountedPointer<CAnimComponentBase>, 4 bytes
+     CAnimComponentBase* Object;              // +0x00
+     ~CIVCountedPointer()
+     {
+         if (Object)
+             Object->Release();
+     }
+-    CIVCountedPointer& operator=(const CIVCountedPointer& other)
++    CIVCountedPointer<CAnimComponentBase>& operator=(const CIVCountedPointer<CAnimComponentBase>& other)
+     {
+         CAnimComponentBase* old = Object;
+         if (old != other.Object) {
+@@ -48,22 +54,26 @@
+     }
+ };
+ 
+-struct PairAnimComponent {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                   // std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >, 8 bytes
+     EAnimComponent    first;                 // +0x00
+-    CIVCountedPointer second;                // +0x04
+-};
++    CIVCountedPointer<CAnimComponentBase> second;                // +0x04
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > PairAnimComponent;
+ 
+-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
++template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public:                 // CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >
+     bool operator()(const PairAnimComponent& a, const PairAnimComponent& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > CKeyPairCompareLess_T;
+ 
+-void __fastcall _Push_heap(PairAnimComponent* first, long hole, long top, PairAnimComponent value, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __push_heap(PairAnimComponent* first, int hole, int top, PairAnimComponent value, CKeyPairCompareLess_T comp)
+ {
+-    long parent = (hole - 1) / 2;
++    int parent = (hole - 1) / 2;
+     while (hole > top && comp(first[parent], value)) {
+         first[hole] = first[parent];
+         hole = parent;
+         parent = (hole - 1) / 2;
+     }
+     first[hole] = value;
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5e/global_SortSElement8005e3ad0_005e3ad0.cpp
++++ b/rebuild/src/compiled/00/5e/global_SortSElement8005e3ad0_005e3ad0.cpp
+@@ -10,14 +10,25 @@
+ // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
++enum EAnimComponent { ANIM_COMPONENT_NONE = 0 }; class CAnimComponentBase; template <class T> class CIVCountedPointer;
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Size, class _Cmp> void __fastcall __introsort_loop(_It, _It, _Tp*, _Size, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <class _It, class _Cmp> void __fastcall sort(_It, _It, _Cmp);
++}
+ #include "fable_compiler.h"
+-struct SElement8 {
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {
+     unsigned char _body[0x8];
+-};
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SElement8;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -27,22 +38,21 @@
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_005e37d0(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x005E37D0
+-void __fastcall InsertionSort_005e2e00(SElement8* first, SElement8* last, SCompare comp);   // 0x005E2E00
+-void __fastcall UnguardedInsertionSortAux_005e0fa0(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x005E0FA0
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_005e2e00(first, first + 16, comp);
+-        UnguardedInsertionSortAux_005e0fa0(first + 16, last, (SElement8*)0, comp);
++        std::__insertion_sort(first, first + 16, comp);
++        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement8*)0, comp);
+     }
+     else
+-        InsertionSort_005e2e00(first, last, comp);
++        std::__insertion_sort(first, last, comp);
+ }
+-void __fastcall Sort_SElement8_005e3ad0(SElement8* first, SElement8* last, SCompare comp)
++namespace std {
++template <> void __fastcall sort(SElement8* first, SElement8* last, SCompare comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_005e37d0(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
++        std::__introsort_loop(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+         FinalInsertionSort(first, last, comp);
+     }
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/5e/STL_swap_005e0760.cpp
++++ b/rebuild/src/compiled/00/5e/STL_swap_005e0760.cpp
+@@ -1,5 +1,5 @@
+-// std::swap(pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >& a, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >& b) -- STLport swap of two anim-component map entries through a counted temporary
+-// Leaf: ?swap@@
++// std::swap(std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >& a, std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >& b) -- STLport swap of two anim-component map entries through a counted temporary
++// Leaf: std::swap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E0760, 131 bytes (+ padding to 144), plain `ret` (__fastcall /Gr algorithm TU: a in ecx ->
+ //   esi, b in edx -> edi). No direct callees: the pointee's virtual slot 1 (Delete on the last reference), the final
+ //   release of the temporary tail-jumps into it (`jmp [edx+4]`).
+@@ -48,21 +48,26 @@
+     }
+ };
+ 
++namespace std {
+ template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
+     T1 first;
+     T2 second;
+     pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-typedef pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
++}
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
+ 
+ template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+ typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TAnimComponentLess;
+ 
+-void __fastcall swap(SAnimComponentPair& a, SAnimComponentPair& b)
++namespace std {
++template <class _Tp> void __fastcall swap(_Tp&, _Tp&);
++template <> void __fastcall swap(SAnimComponentPair& a, SAnimComponentPair& b)
+ {
+     SAnimComponentPair tmp = a;
+     a = b;
+     b = tmp;
+-}
+\ No newline at end of file
++}
++}
+--- a/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e19d0.cpp
++++ b/rebuild/src/compiled/00/5e/STL_unguardedpartition_005e19d0.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_partition(pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > pivot, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > comp) -- STLport quicksort partition of anim-component map entries around a by-value pivot (signed key order); returns the cut
+-// Leaf: __unguarded_partition
++// std::__unguarded_partition(std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* first, std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> >* last, std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > pivot, CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > comp) -- STLport quicksort partition of anim-component map entries around a by-value pivot (signed key order); returns the cut
++// Leaf: std::__unguarded_partition
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E19D0, 94 bytes, `ret 0Ch` (__fastcall /Gr algorithm TU: first in ecx ->
+ //   esi, last in edx -> edi, the 8-byte pivot by value and the empty comparator on the stack).
+ // Callees: 0x005E0760 swap (out of line here, unlike the CCharString partition 0x005E0650), the pivot's pointee virtual
+@@ -49,26 +49,32 @@
+     }
+ };
+ 
++namespace std {
+ template <class T1, class T2> struct pair {                // STLport pair: explicit memberwise copy constructor
+     T1 first;
+     T2 second;
+     pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-typedef pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
++}
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SAnimComponentPair;   // 8 bytes
+ 
+ template <class K, class V> class CKeyPairCompareLess { public:   // empty, passed by value
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+ };
+ typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > TAnimComponentLess;
+ 
+-void __fastcall swap(SAnimComponentPair& a, SAnimComponentPair& b);   // 0x005E0760
++namespace std {
++template <class _Tp> void __fastcall swap(_Tp&, _Tp&);
++}
+ 
+ inline void iter_swap(SAnimComponentPair* a, SAnimComponentPair* b)
+ {
+-    swap(*a, *b);
++    std::swap(*a, *b);
+ }
+ 
+-SAnimComponentPair* __fastcall __unguarded_partition(SAnimComponentPair* first, SAnimComponentPair* last, SAnimComponentPair pivot, TAnimComponentLess comp)
++namespace std {
++template <class _It, class _Tp, class _Cmp> _It __fastcall __unguarded_partition(_It, _It, _Tp, _Cmp);
++template <> SAnimComponentPair* __fastcall __unguarded_partition(SAnimComponentPair* first, SAnimComponentPair* last, SAnimComponentPair pivot, TAnimComponentLess comp)
+ {
+     for (;;) {
+         while (comp(*first, pivot))
+@@ -81,4 +87,5 @@
+         iter_swap(first, last);
+         ++first;
+     }
+-}
+\ No newline at end of file
++}
++}
+--- a/rebuild/src/compiled/00/5e/global_InsertSortedEntry005e26e0_005e26e0.cpp
++++ b/rebuild/src/compiled/00/5e/global_InsertSortedEntry005e26e0_005e26e0.cpp
+@@ -1,5 +1,5 @@
+ // InsertSortedEntry_005e26e0(SPriorityEntry* first, SPriorityEntry* next, SPriorityEntry value, CContextSensitivePriorityCompare pred) -- one insertion-sort step over (priority, def pointer) pairs: a value ranked before the first element shifts [first, next) up one slot and goes first, otherwise it is linearly inserted from `next` down
+-// Leaf: InsertSortedEntry_005e26e0
++// Leaf: __linear_insert
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E26E0, length 132 bytes.
+ // Label correction: catalogued as CHitParameters::SetPHitMaterialDef (propagated; the real one is the landed
+ // 0x00868640); its only caller is _Insertion_sort1<pair<long, CDefPointer<CContextSensitiveItemDef const> >*,
+@@ -11,28 +11,38 @@
+ // (`value.first < first->first`); `*first = value` is the pair's memberwise assignment with the compare-first
+ // counted-pointer operator=; the tag temporary is homed in the dead predicate slot; the by-value pair argument is
+ // copied into the argument area (add-ref) and the callee's own by-value parameter released at the end.
+-class CIVCountedPointeeBase { public:
++enum EAnimComponent { ANIM_COMPONENT_NONE = 0 }; class CAnimComponentBase; template <class T> class CIVCountedPointer;
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++struct random_access_iterator_tag { random_access_iterator_tag() { } };
++template <class _It, class _Bi, class _Dist> _Bi __fastcall __copy_backward(_It, _It, _Bi, const random_access_iterator_tag&, _Dist*);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++}
++using std::random_access_iterator_tag;
++class CAnimComponentBase { public:
+     virtual void Destroy(int flags);               // slot 0
+     virtual void Delete();                         // slot 1
+     unsigned long IVRefCount;                      // +4
+ };
+-struct CDefPointer {                               // CDefPointer<const CContextSensitiveItemDef>: one counted pointee
+-    CIVCountedPointeeBase* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object)
++template <> class CIVCountedPointer<CAnimComponentBase> { public:                               // CIVCountedPointer<const CContextSensitiveItemDef>: one counted pointee
++    CAnimComponentBase* Object;
++    CIVCountedPointer(const CIVCountedPointer& other) : Object(other.Object)
+     {
+         if (Object)
+             ++Object->IVRefCount;
+     }
+     void Release()
+     {
+-        CIVCountedPointeeBase* old = Object;
++        CAnimComponentBase* old = Object;
+         if (old) {
+             if (--old->IVRefCount == 0)
+                 old->Delete();
+             Object = 0;
+         }
+     }
+-    CDefPointer& operator=(const CDefPointer& other)
++    CIVCountedPointer& operator=(const CIVCountedPointer& other)
+     {
+         if (Object != other.Object) {
+             Release();
+@@ -42,29 +52,31 @@
+         }
+         return *this;
+     }
+-    ~CDefPointer()
++    ~CIVCountedPointer()
+     {
+         if (Object && --Object->IVRefCount == 0)
+             Object->Delete();
+     }
+ };
+-struct SPriorityEntry {                            // pair<long, CDefPointer<const CContextSensitiveItemDef> >
+-    long        first;
++typedef CIVCountedPointer<CAnimComponentBase> CDefPointer;
++namespace std { template <> struct pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > {                            // pair<long, CDefPointer<const CContextSensitiveItemDef> >
++    EAnimComponent first;
+     CDefPointer second;
+-};
+-class CContextSensitivePriorityCompare { public:
++}; }
++typedef std::pair<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > SPriorityEntry;
++template <> class CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > { public:
+     bool operator()(const SPriorityEntry& a, const SPriorityEntry& b) const { return a.first < b.first; }
+ };
+-struct SCopyTag { SCopyTag() { } };
+-SPriorityEntry* __fastcall CopyBackward_005e0a00(SPriorityEntry* first, SPriorityEntry* last, SPriorityEntry* dest, const SCopyTag& tag, bool overlap);   // 0x005E0A00
+-void __fastcall UnguardedLinearInsert_005e07f0(SPriorityEntry* last, SPriorityEntry value, CContextSensitivePriorityCompare pred);   // 0x005E07F0
++typedef CKeyPairCompareLess<EAnimComponent, CIVCountedPointer<CAnimComponentBase> > CContextSensitivePriorityCompare;
+ 
+-void __fastcall InsertSortedEntry_005e26e0(SPriorityEntry* first, SPriorityEntry* next, SPriorityEntry value, CContextSensitivePriorityCompare pred)
++namespace std {
++template <> void __fastcall __linear_insert(SPriorityEntry* first, SPriorityEntry* next, SPriorityEntry value, CContextSensitivePriorityCompare pred)
+ {
+     if (pred(value, *first)) {
+-        CopyBackward_005e0a00(first, next, next + 1, SCopyTag(), false);
++        std::__copy_backward(first, next, next + 1, random_access_iterator_tag(), (int*)0);
+         *first = value;
+     } else {
+-        UnguardedLinearInsert_005e07f0(next, value, pred);
++        std::__unguarded_linear_insert(next, value, pred);
+     }
++}
+ }
+\ No newline at end of file

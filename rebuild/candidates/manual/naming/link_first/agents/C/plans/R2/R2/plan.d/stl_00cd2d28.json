@@ -1,0 +1,16 @@
+[
+[
+"00cd2d28",
+"READY",
+"?Init@T@@QAEPAU1@H@Z",
+"??0?$vector@UCScreenFilterSThingByPass@@V?$allocator@UCScreenFilterSThingByPass@@@std@@@std@@QAE@ABV?$allocator@UCScreenFilterSThingByPass@@@1@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00cd2d28.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

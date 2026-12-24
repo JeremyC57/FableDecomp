@@ -1,0 +1,16 @@
+[
+[
+"00453429",
+"READY",
+"?_Rb_tree_00451916@map_T_00453429@std@@QAEXPAD0@Z",
+"?ListNode_Init_I@ListNodeOwner_00451916@@QAEPAU1@KK@Z",
+"the call goes to 0x00451916 in Fable.exe; right name = name of the landed row there",
+"patches/h_00451916.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

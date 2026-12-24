@@ -1,0 +1,234 @@
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_GetMaximumDistanceError_00b806d0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_GetMaximumDistanceError_00b806d0.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B806D0, 9 bytes, float in st0. Slot 5 of the CEngineSimulationBase vtable
+ //   0x012A38FC (four more derived vtables reference it); Ego_r.pdb `?GetMaximumDistanceError@CEngineSimulationBase@@UBEMXZ`
+ //   (public virtual const) forwarding to the inline `?GetMaximumDistanceError@CEngineSimulationManager@@QBEMXZ`.
+-// Layout: the manager global 0x01436E68 (`g_pEngineSimulationManager`, the binding of the landed 0x00B806E0);
++// Layout: the manager global 0x01436E68 (`NEngineInternal::GPSimulationManager`, the binding of the landed 0x00B806E0);
+ //   engine/CEngineSimulationManager.h carries the retail STLport offsets (MaxDistanceError +0x24, next to the
+ //   MaxIterations +0x20 of the landed twin GetMaximumIterations 0x00B806C0).
+ #define CEngineSimulationManager CEngineSimulationManagerDonor
+@@ -15,7 +15,7 @@
+     float GetMaximumDistanceError() const { return MaxDistanceError; }
+ };
+ 
+-extern CEngineSimulationManager* g_pEngineSimulationManager;   // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
+ 
+ class CEngineSimulationBase {
+ public:
+@@ -24,5 +24,5 @@
+ 
+ float CEngineSimulationBase::GetMaximumDistanceError() const
+ {
+-    return g_pEngineSimulationManager->GetMaximumDistanceError();
++    return NEngineInternal::GPSimulationManager->GetMaximumDistanceError();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CalculateFadeOut_00b806e0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CalculateFadeOut_00b806e0.cpp
+@@ -41,7 +41,7 @@
+ public:
+ };
+ 
+-extern CEngineSimulationManager* g_pEngineSimulationManager;   // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
+ 
+ class CEngineClothSimulationMeshBase {
+ protected:
+@@ -52,7 +52,7 @@
+ {
+     float fade = 0.0f;
+     float distance = (position - PeekCameraPos(NEngineInternal::GPCamera)).GetMagnitude();
+-    const CEngineSimulationManager* manager = g_pEngineSimulationManager;
++    const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
+     float fadeBegin = manager->SimFadeBegin * manager->Zoom;
+     fadeBegin *= manager->SimRadius;
+     if (distance > fadeBegin) {
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CalculateRunState_00b80940.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CalculateRunState_00b80940.cpp
+@@ -7,7 +7,7 @@
+ //   `?CalculateRunState@CEngineSimulationBase@@QAEJABVC3DVector@@M@Z` (NAME_FIXES.tsv).
+ // Globals: NEngineInternal::GPCamera 0x01436EA0 (CEngineCamera: CameraDesc.WorldPosition +0x54, CameraDesc.NearZPlane +0x6C,
+ //   CameraDesc.FarZPlane +0x70, LookVector +0x1B4, FrustrumPlanes[4] +0x1C0 -- Ego_r.pdb names, engine/CEngineCamera.h offsets);
+-//   g_pEngineSimulationManager 0x01436E68 (SimRadius +0x1060, Zoom +0x1068 -- engine/CEngineSimulationManager.h offsets).
++//   NEngineInternal::GPSimulationManager 0x01436E68 (SimRadius +0x1060, Zoom +0x1068 -- engine/CEngineSimulationManager.h offsets).
+ // Shape: the radius test is written `!(distance^2 < range^2)` (x87 `test ah,41h ; jne`); the depth and plane tests share one
+ //   `||` chain so the `return 1` block (with the depth pop) sits at the end of the function as in retail; the planes are tested
+ //   in the order 2, 3, 0, 1, each a dot product of the camera-relative offset (Z term first) against the radius.
+@@ -51,7 +51,7 @@
+ #undef CEngineSimulationManager
+ class CEngineSimulationManager : public CEngineSimulationManagerLayout { };
+ namespace NEngineInternal { extern CEngineCamera* GPCamera; }                        // 0x01436EA0
+-extern CEngineSimulationManager* g_pEngineSimulationManager;  // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }  // 0x01436E68
+ 
+ class CEngineSimulationBase {
+ public:
+@@ -66,7 +66,7 @@
+ {
+     const CEngineCamera* camera = NEngineInternal::GPCamera;
+     C3DVector toCamera = camera->GetDesc().WorldPosition - position;
+-    float simRadius = g_pEngineSimulationManager->SimRadius * g_pEngineSimulationManager->Zoom;
++    float simRadius = NEngineInternal::GPSimulationManager->SimRadius * NEngineInternal::GPSimulationManager->Zoom;
+     if (!(toCamera.GetMagnitudeSquared() < simRadius * simRadius))
+         return ERunState_1;
+     C3DVector offset = position - camera->GetDesc().WorldPosition;
+--- a/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshMethods_InitialiseSimulation_00b9de90.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineInternalPrimitiveStaticMeshMethods_InitialiseSimulation_00b9de90.cpp
+@@ -31,7 +31,7 @@
+  void Set(CEnginePrimitiveSimulationInfo* p){if(Data){Data->Release();Data=0;}Data=p;}
+ };
+ struct CEngineSimulationManager_Methods:CEngineSimulationManager {void AddSimulationInfo(const SimulationInfoPointer&,bool,bool);}; //00B817D0
+-extern CEngineSimulationManager_Methods* g_SimulationManager; //01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; } //01436E68
+ class C3DPrimitive2 { public:unsigned char Prefix[0x20];SimulationArray ClothPrimitives;unsigned char Tail[0xa0-0x2c];};
+ class C3DMesh2 { public:unsigned char Prefix[0x90];unsigned int PrimitiveCount;C3DPrimitive2* Primitives;};
+ class CEngineSimulationBase { public:void* VTable;int RunState;unsigned char SimStepOffset;unsigned char Align[3];};
+@@ -58,6 +58,6 @@
+     SimulationPointer simulation(new CEngineClothSimulationStaticMesh(info,i,this));Simulation().Data->AddSimulation(i,simulation);
+    }
+   }
+-  g_SimulationManager->AddSimulationInfo(Simulation(),false,*reinterpret_cast<const bool*>(_pad_0x60));
++  static_cast<CEngineSimulationManager_Methods*>(NEngineInternal::GPSimulationManager)->AddSimulationInfo(Simulation(),false,*reinterpret_cast<const bool*>(_pad_0x60));
+  }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_InitialiseSimulation_00bcfcb0.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineInternalPrimitiveAnimatedMesh_InitialiseSimulation_00bcfcb0.cpp
+@@ -61,7 +61,7 @@
+  void Set(CEnginePrimitiveSimulationInfo* p){if(Data){Data->Release();Data=0;}Data=p;}
+ };
+ struct CEngineSimulationManager_Methods:CEngineSimulationManager {void AddSimulationInfo(const SimulationInfoPointer&,bool,bool);}; //00B817D0
+-extern CEngineSimulationManager_Methods* g_SimulationManager; //01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; } //01436E68
+ class C3DPrimitive2 { public:unsigned char Prefix[0x20];SimulationArray ClothPrimitives;unsigned char Tail[0xa0-0x2c];};
+ class C3DMesh2 { public:unsigned char Prefix[0x90];unsigned int PrimitiveCount;C3DPrimitive2* Primitives;};
+ class CEngineSimulationBase { public:void* VTable;int RunState;unsigned char SimStepOffset;unsigned char Align[3];};
+@@ -84,6 +84,6 @@
+     SimulationPointer simulation(new CEngineClothSimulationAnimatedMesh(info,i,this));Simulation(this).Data->AddSimulation(i,simulation);
+    }
+   }
+-  g_SimulationManager->AddSimulationInfo(Simulation(this),false,false);
++  static_cast<CEngineSimulationManager_Methods*>(NEngineInternal::GPSimulationManager)->AddSimulationInfo(Simulation(this),false,false);
+  }
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp
+@@ -3,17 +3,17 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B80900, length 44 bytes.
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0. Vtable 0x012A38FC = CEngineSimulationBase (rtti-vtables.tsv). Globals: the physics settings @ 0x01436E68. Shape: the byte
+ // post-increment through al/dl (`mov al ; mov dl,al ; inc dl ; mov [counter],dl ; mov [esi+8],al`); `this` is returned.
+-struct SPhysicsSettings_01436e68 {
++class CEngineSimulationManager { public:
+     unsigned char _pad[0x1c];
+-    unsigned char m_simulationCounter;             // +0x1c
++    unsigned char NextSimStepOffset;             // +0x1c
+     unsigned char NextSimulationId()               // inline member: the settings land in ecx as `this`, the old byte returns in al, the increment goes through dl
+     {
+-        unsigned char id = m_simulationCounter;
+-        m_simulationCounter = id + 1;
++        unsigned char id = NextSimStepOffset;
++        NextSimStepOffset = id + 1;
+         return id;
+     }
+ };
+-extern SPhysicsSettings_01436e68* g_pPhysicsSettings_01436e68;   // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }   // 0x01436E68
+ 
+ class CBaseClassNonCopyable {
+ protected:
+@@ -30,6 +30,6 @@
+ CEngineSimulationBase::CEngineSimulationBase()
+     : CBaseClassNonCopyable()
+     , m_references(1)
+-    , m_id(g_pPhysicsSettings_01436e68->NextSimulationId())
++    , m_id(NEngineInternal::GPSimulationManager->NextSimulationId())
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_GetMaximumIterations_00b806c0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_GetMaximumIterations_00b806c0.cpp
+@@ -13,14 +13,14 @@
+ //   debt, one of five spellings at that address); MaxIterations is +0x20 (engine/CEngineSimulationManager.h).
+ #include "engine/CEngineSimulationBase.h"
+ 
+-struct CGlobalObject {
++class CEngineSimulationManager { public:
+     unsigned char _pad[0x20];
+-    long m_field;                          // +0x20 CEngineSimulationManager::MaxIterations
++    long MaxIterations;                          // +0x20 CEngineSimulationManager::MaxIterations
+ };
+ 
+-extern CGlobalObject* g_object_01436e68;    // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }    // 0x01436E68
+ 
+ long CEngineSimulationBase::GetMaximumIterations() const
+ {
+-    return g_object_01436e68->m_field;
++    return NEngineInternal::GPSimulationManager->MaxIterations;
+ }
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp
+@@ -20,17 +20,17 @@
+ class C3DMeshInfo;
+ class CEngineInternalPrimitiveMeshBase;
+ 
+-struct SPhysicsSettings {
++class CEngineSimulationManager { public:
+     unsigned char _pad[0x1c];
+-    unsigned char m_simulationCounter;                 // +0x1c
++    unsigned char NextSimStepOffset;                 // +0x1c
+     unsigned char NextSimulationId()
+     {
+-        unsigned char id = m_simulationCounter;
+-        m_simulationCounter = id + 1;
++        unsigned char id = NextSimStepOffset;
++        NextSimStepOffset = id + 1;
+         return id;
+     }
+ };
+-extern SPhysicsSettings* g_pPhysicsSettings;           // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }           // 0x01436E68
+ 
+ struct CBaseClassNonCopyable {
+     virtual void v00();
+@@ -41,7 +41,7 @@
+     long          m_references;                        // +0x04
+     unsigned char m_id;                                // +0x08
+     virtual void v00();
+-    CEngineSimulationBase() : m_references(1), m_id(g_pPhysicsSettings->NextSimulationId()) { }
++    CEngineSimulationBase() : m_references(1), m_id(NEngineInternal::GPSimulationManager->NextSimulationId()) { }
+ };
+ 
+ struct CParticleSimulationPointer {                    // CCountedPointer<CParticleSimulation>
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ConvertVectorToLocal_00b80ad0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationMeshBase_ConvertVectorToLocal_00b80ad0.cpp
+@@ -44,7 +44,7 @@
+     C3DVector GetWindVectorNoise(const C3DVector& position) const;   // 0x00B80B70
+ };
+ 
+-extern CEngineSimulationManager* g_pEngineSimulationManager;     // 0x01436E68
++namespace NEngineInternal { extern CEngineSimulationManager* GPSimulationManager; }     // 0x01436E68
+ 
+ // 0x00B80AD0
+ #pragma auto_inline(off)
+@@ -70,7 +70,7 @@
+ // 0x00B80F90
+ C3DVector CEngineClothSimulationMeshBase::GetGravityVector() const
+ {
+-    const CEngineSimulationManager* manager = g_pEngineSimulationManager;
++    const CEngineSimulationManager* manager = NEngineInternal::GPSimulationManager;
+     float factor = manager->ClothGravityFactor;
+     C3DVector gravity(manager->GravityVector_X * factor,
+                       manager->GravityVector_Y * factor,
+@@ -89,6 +89,6 @@
+ C3DVector CEngineClothSimulationMeshBase::GetWindVector() const
+ {
+     C3DVector v(CurrentTransform.GetTranslation());
+-    ScaleInto(g_pEngineSimulationManager->GetWindVectorNoise(v), v, 100.0f);
++    ScaleInto(NEngineInternal::GPSimulationManager->GetWindVectorNoise(v), v, 100.0f);
+     return ConvertVectorToLocal(v);
+ }

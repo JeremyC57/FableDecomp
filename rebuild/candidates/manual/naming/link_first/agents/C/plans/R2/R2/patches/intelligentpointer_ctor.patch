@@ -1,0 +1,338 @@
+--- a/rebuild/src/compiled/00/50/CIntelligentPointer_CThingAICreature_CIntelligentPointer_0050f3f0.cpp
++++ b/rebuild/src/compiled/00/50/CIntelligentPointer_CThingAICreature_CIntelligentPointer_0050f3f0.cpp
+@@ -2,18 +2,19 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/50/CIntelligentPointer_CIntelligentPointer_0050f3f0.cpp: the constructor stores vtable 0x0123E7E0, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingAICreature@@@@` = CIntelligentPointer<CThingAICreature>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0050F3F0, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CThingAICreature;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CThingAICreature>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x004D6931 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#include "fable_string.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CThingAICreature>::CIntelligentPointer(CThingAICreature*);
+--- a/rebuild/src/compiled/00/65/CIntelligentPointerNParticleEngineCParticleEmitter_CIntelligentPointer_00655318.cpp
++++ b/rebuild/src/compiled/00/65/CIntelligentPointerNParticleEngineCParticleEmitter_CIntelligentPointer_00655318.cpp
+@@ -3,19 +3,12 @@
+ // Naming wave 35c: the exact FableWin.pdb + Ego_r.pdb symbol (the landed NPlayerGui::CStatBar::ClearGraphics 0x00645F8D binds it); body unchanged.
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/65/CIntelligentPointer_CIntelligentPointer_00655318.cpp: the constructor stores vtable 0x0125A26C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@` = CIntelligentPointer<NParticleEngine::CParticleEmitter>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00655318, 31 bytes.
+-#include <stddef.h>
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x006548A5 of the same instantiation.
+ #pragma optimize("s", on)   // size-optimised TU: push dword ptr [esp+8]
+-class CBaseObject;
+-namespace NParticleEngine { class CParticleEmitter; }
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<NParticleEngine::CParticleEmitter>;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CPARTICLEEMITTER
++#include "engine/CParticleEmitter.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer(NParticleEngine::CParticleEmitter*);
+--- a/rebuild/src/compiled/00/65/CIntelligentPointer_CThingMarker_CIntelligentPointer_0065e21e.cpp
++++ b/rebuild/src/compiled/00/65/CIntelligentPointer_CThingMarker_CIntelligentPointer_0065e21e.cpp
+@@ -2,19 +2,18 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/65/CIntelligentPointer_CIntelligentPointer_0065e21e.cpp: the constructor stores vtable 0x0125A860, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingMarker@@@@` = CIntelligentPointer<CThingMarker>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0065E21E, 31 bytes.
+-#include <stddef.h>
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x0065D863 of the same instantiation.
+ #pragma optimize("s", on)   // size-optimised TU: push dword ptr [esp+8]
+-class CBaseObject;
+-class CThingMarker;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CThingMarker>;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "fable_string.h"
++#include "engine/CThingMarker.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CThingMarker>::CIntelligentPointer(CThingMarker*);
+--- a/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskPatrol_CIntelligentPointer_0093ed30.cpp
++++ b/rebuild/src/compiled/00/93/CIntelligentPointer_CVillageTaskPatrol_CIntelligentPointer_0093ed30.cpp
+@@ -2,18 +2,11 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_0093ed30.cpp: the constructor stores vtable 0x0128B090, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCVillageTaskPatrol@@@@` = CIntelligentPointer<CVillageTaskPatrol>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0093ED30, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CVillageTaskPatrol;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CVillageTaskPatrol>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x008FEA79 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CVILLAGETASKPATROL
++#include "engine/CVillageTaskPatrol.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CVillageTaskPatrol>::CIntelligentPointer(CVillageTaskPatrol*);
+--- a/rebuild/src/compiled/00/56/CIntelligentPointer_constCThing_CIntelligentPointer_0056c860.cpp
++++ b/rebuild/src/compiled/00/56/CIntelligentPointer_constCThing_CIntelligentPointer_0056c860.cpp
+@@ -2,18 +2,15 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/56/CIntelligentPointer_CIntelligentPointer_0056c860.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0056C860, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CThing;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<const CThing>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x0048A4F0 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#include "fable_string.h"
++#include "engine/CThing.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<const CThing>::CIntelligentPointer(const CThing*);
+--- a/rebuild/src/compiled/00/93/CIntelligentPointer_CThingDeadCreature_CIntelligentPointer_00936750.cpp
++++ b/rebuild/src/compiled/00/93/CIntelligentPointer_CThingDeadCreature_CIntelligentPointer_00936750.cpp
+@@ -2,18 +2,17 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00936750.cpp: the constructor stores vtable 0x0128B080, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingDeadCreature@@@@` = CIntelligentPointer<CThingDeadCreature>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00936750, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CThingDeadCreature;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CThingDeadCreature>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x008FEA41 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "fable_string.h"
++#include "engine/CThingDeadCreature.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CThingDeadCreature>::CIntelligentPointer(CThingDeadCreature*);
+--- a/rebuild/src/compiled/00/65/CIntelligentPointer_CThingTrackNode_CIntelligentPointer_0065e15d.cpp
++++ b/rebuild/src/compiled/00/65/CIntelligentPointer_CThingTrackNode_CIntelligentPointer_0065e15d.cpp
+@@ -2,19 +2,18 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/65/CIntelligentPointer_CIntelligentPointer_0065e15d.cpp: the constructor stores vtable 0x0125A89C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingTrackNode@@@@` = CIntelligentPointer<CThingTrackNode>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0065E15D, 31 bytes.
+-#include <stddef.h>
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x0065E17C of the same instantiation.
+ #pragma optimize("s", on)   // size-optimised TU: push dword ptr [esp+8]
+-class CBaseObject;
+-class CThingTrackNode;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CThingTrackNode>;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "fable_string.h"
++#include "engine/CThingTrackNode.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CThingTrackNode>::CIntelligentPointer(CThingTrackNode*);
+--- a/rebuild/src/compiled/00/66/CIntelligentPointer_constCThingCreatureBase_CIntelligentPointer_00668c30.cpp
++++ b/rebuild/src/compiled/00/66/CIntelligentPointer_constCThingCreatureBase_CIntelligentPointer_00668c30.cpp
+@@ -2,18 +2,18 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/66/CIntelligentPointer_CIntelligentPointer_00668c30.cpp: the constructor stores vtable 0x0125AAEC, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@` = CIntelligentPointer<const CThingCreatureBase>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00668C30, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CThingCreatureBase;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<const CThingCreatureBase>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x00668C50 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#include "fable_string.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<const CThingCreatureBase>::CIntelligentPointer(const CThingCreatureBase*);
+--- a/rebuild/src/compiled/00/90/CIntelligentPointer_constCMessageEvent_CIntelligentPointer_0090ed40.cpp
++++ b/rebuild/src/compiled/00/90/CIntelligentPointer_constCMessageEvent_CIntelligentPointer_0090ed40.cpp
+@@ -2,18 +2,13 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/90/CIntelligentPointer_CIntelligentPointer_0090ed40.cpp: the constructor stores vtable 0x0128B0C0, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCMessageEvent@@@@` = CIntelligentPointer<const CMessageEvent>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0090ED40, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CMessageEvent;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<const CMessageEvent>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x008FEB21 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CMESSAGEEVENT
++#include "fable_string.h"
++#include "engine/CMessageEvent.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<const CMessageEvent>::CIntelligentPointer(const CMessageEvent*);
+--- a/rebuild/src/compiled/00/66/CIntelligentPointer_CThingSoundEmitter_CIntelligentPointer_0066c0c0.cpp
++++ b/rebuild/src/compiled/00/66/CIntelligentPointer_CThingSoundEmitter_CIntelligentPointer_0066c0c0.cpp
+@@ -2,18 +2,17 @@
+ // Leaf: ??0?$CIntelligentPointer@
+ // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/66/CIntelligentPointer_CIntelligentPointer_0066c0c0.cpp: the constructor stores vtable 0x0125B1B8, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@VCThingSoundEmitter@@@@` = CIntelligentPointer<CThingSoundEmitter>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(argument) @ 0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0066C0C0, 32 bytes.
+-#include <stddef.h>
+-class CBaseObject;
+-class CThingSoundEmitter;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();                                  // this instantiation's own vtable
+-    CIntelligentPointer(T* item);
+-};
+-template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-template class CIntelligentPointer<CThingSoundEmitter>;
++// Model: the shared engine/CIntelligentPointer.h (retail branch), as the landed deleting destructor 0x0066C0E0 of the same instantiation.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#include "fable_string.h"
++#include "engine/CThingSoundEmitter.h"
++#include "engine/CIntelligentPointer.h"
++
++template CIntelligentPointer<CThingSoundEmitter>::CIntelligentPointer(CThingSoundEmitter*);

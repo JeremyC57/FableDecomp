@@ -1,0 +1,16 @@
+[
+[
+"008ac5a0",
+"READY",
+"?Init@T@@QAEPAU1@H@Z",
+"??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_008ac5a0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

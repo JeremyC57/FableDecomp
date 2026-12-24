@@ -1,0 +1,44 @@
+[
+[
+"0041df10",
+"READY",
+"??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z",
+"??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z",
+"the call goes to 0x0042D201 in Fable.exe; right name = name of the landed row there",
+"patches/h_0042d201.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"0041e10d",
+"READY",
+"??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z",
+"??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z",
+"the call goes to 0x0042D201 in Fable.exe; right name = name of the landed row there",
+"patches/h_0042d201.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"0041e16e",
+"READY",
+"??ACKeyMap@CManager@NUISystem@@QAEAAJABW4EUsedKeys@12@@Z",
+"??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z",
+"the call goes to 0x0042D201 in Fable.exe; right name = name of the landed row there",
+"patches/h_0042d201.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

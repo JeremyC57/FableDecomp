@@ -1,0 +1,411 @@
+--- a/rebuild/src/compiled/00/cb/std_sortheap_00cbb9d0.cpp
++++ b/rebuild/src/compiled/00/cb/std_sortheap_00cbb9d0.cpp
+@@ -9,6 +9,12 @@
+ // Shape: /Gr SGI algorithm TU -- `while (last - first > 1) pop_heap(first, last--, comp)` with pop_heap and
+ // __pop_heap_aux inline. The value copy in the argument area is the implicit pair copy: four dword moves (the two
+ // 64-bit keys), then the PersistScript string through its out-of-line copy constructor.
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
++template <class _It, class _Cmp> void __fastcall sort_heap(_It, _It, _Cmp);
++}
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -17,35 +23,38 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
+-struct CPersistInfo {                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
++namespace NScript { class CRuntimeScriptedEntityPersist { public: class CPersistInfo { public:                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
+     unsigned __int64 UID;                    // +0x00
+     CCharString      PersistScript;          // +0x08
+-};
++}; }; }
++typedef NScript::CRuntimeScriptedEntityPersist::CPersistInfo CPersistInfo_T;
+ 
+-struct SPersistPair {                        // std::pair<unsigned __int64, CPersistInfo> (0x18 bytes, 8-aligned)
++namespace std { template <> struct pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > {                        // std::pair<unsigned __int64, CPersistInfo_T> (0x18 bytes, 8-aligned)
+     unsigned __int64 first;                  // +0x00
+-    CPersistInfo     second;                 // +0x08
+-};
++    CPersistInfo_T     second;                 // +0x08
++}; }
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SPersistPair;
+ 
+-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo>: empty, passed by value
++template <> class CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > { public:                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo_T>: empty, passed by value
+     bool operator()(const SPersistPair& a, const SPersistPair& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > CKeyPairCompareLess_T;
+ 
+-void __fastcall __pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value,
+-                           CKeyPairCompareLess comp, long*);   // 0x00CBA750
+ 
+-inline void __pop_heap_aux(SPersistPair* first, SPersistPair* last, SPersistPair*, CKeyPairCompareLess comp)
++inline void __pop_heap_aux(SPersistPair* first, SPersistPair* last, SPersistPair*, CKeyPairCompareLess_T comp)
+ {
+-    __pop_heap(first, last - 1, last - 1, SPersistPair(*(last - 1)), comp, (long*)0);
++    std::__pop_heap(first, last - 1, last - 1, SPersistPair(*(last - 1)), comp, (int*)0);
+ }
+ 
+-inline void pop_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess comp)
++inline void pop_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess_T comp)
+ {
+     __pop_heap_aux(first, last, (SPersistPair*)0, comp);
+ }
+ 
+-void __fastcall sort_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall sort_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess_T comp)
+ {
+     while (last - first > 1)
+         pop_heap(first, last--, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cb/global_partialsort_00cbbeb0.cpp
++++ b/rebuild/src/compiled/00/cb/global_partialsort_00cbbeb0.cpp
+@@ -1,5 +1,5 @@
+ // _global::__partial_sort(SPersistPair* first, SPersistPair* middle, SPersistPair* last, SPersistPair*, CKeyPairCompareLess comp) -- SGI partial_sort core for (UID, persist info) pairs: heapify [first, middle), pop every smaller later element into the heap, then sort the heap
+-// Leaf: __partial_sort
++// Leaf: ??$__partial_sort@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@U12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@000V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBBEB0, length 123 bytes (`ret 0Ch`: last, the value-type tag pointer and the comparator on the
+ // stack; first/middle in ecx/edx -- the SGI algorithm TUs are /Gr).
+ // Label correction: the manifest's "CEditPrimitiveStats::CopySort" is propagated and wrong: the callees are the same instantiation's
+@@ -9,6 +9,14 @@
+ // Shape: the comparator kept in ebp and pushed by value each time; the loop `for (i = middle; i < last; ++i)` re-reads `last` from its
+ // argument slot; the inline CKeyPairCompareLess is the unsigned 64-bit `(*i).first < (*first).first` (`ja` skip, `jb` take, then the
+ // low words with `jae`), whose loaded words are reused for the T(*i) copy.
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Cmp, class _Tp, class _Dist> void __fastcall __make_heap(_It, _It, _Cmp, _Tp*, _Dist*);
++template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
++template <class _It, class _Cmp> void __fastcall sort_heap(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __partial_sort(_It, _It, _It, _Tp*, _Cmp);
++}
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -17,35 +25,36 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
+-struct CPersistInfo {                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
++namespace NScript { class CRuntimeScriptedEntityPersist { public: class CPersistInfo { public:                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
+     unsigned __int64 UID;                    // +0x00
+     CCharString      PersistScript;          // +0x08
+-};
++}; }; }
++typedef NScript::CRuntimeScriptedEntityPersist::CPersistInfo CPersistInfo_T;
+ 
+-struct SPersistPair {                        // std::pair<unsigned __int64, CPersistInfo> (0x18 bytes, 8-aligned)
++namespace std { template <> struct pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > {                        // std::pair<unsigned __int64, CPersistInfo_T> (0x18 bytes, 8-aligned)
+     unsigned __int64 first;                  // +0x00
+-    CPersistInfo     second;                 // +0x08
+-};
++    CPersistInfo_T     second;                 // +0x08
++}; }
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SPersistPair;
+ 
+-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo>: empty, passed by value
++template <> class CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > { public:                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo_T>: empty, passed by value
+     bool operator()(const SPersistPair& a, const SPersistPair& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > CKeyPairCompareLess_T;
+ 
+-void __fastcall __make_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess comp, SPersistPair*, long*);   // 0x00CBAAB0
+-void __fastcall __pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value,
+-                           CKeyPairCompareLess comp, long*);   // 0x00CBA750
+-void __fastcall sort_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess comp);   // 0x00CBB9D0
+ 
+-inline void make_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess comp)
++inline void make_heap(SPersistPair* first, SPersistPair* last, CKeyPairCompareLess_T comp)
+ {
+-    __make_heap(first, last, comp, (SPersistPair*)0, (long*)0);
++    std::__make_heap(first, last, comp, (SPersistPair*)0, (int*)0);
+ }
+ 
+-void __fastcall __partial_sort(SPersistPair* first, SPersistPair* middle, SPersistPair* last, SPersistPair*, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __partial_sort(SPersistPair* first, SPersistPair* middle, SPersistPair* last, SPersistPair*, CKeyPairCompareLess_T comp)
+ {
+     make_heap(first, middle, comp);
+     for (SPersistPair* i = middle; i < last; ++i)
+         if (comp(*i, *first))
+-            __pop_heap(first, middle, i, SPersistPair(*i), comp, (long*)0);
+-    sort_heap(first, middle, comp);
++            std::__pop_heap(first, middle, i, SPersistPair(*i), comp, (int*)0);
++    std::sort_heap(first, middle, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cb/global_popheap_00cba750.cpp
++++ b/rebuild/src/compiled/00/cb/global_popheap_00cba750.cpp
+@@ -1,4 +1,4 @@
+-// _global::__pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value, CKeyPairCompareLess comp, long*) -- SGI pop_heap core for a heap of (UID, persist info) pairs: *result = *first, then sift `value` down from the root
++// _global::__pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value, CKeyPairCompareLess comp, int*) -- SGI pop_heap core for a heap of (UID, persist info) pairs: *result = *first, then sift `value` down from the root
+ // Leaf: __pop_heap
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBA750, length 137 bytes (+ int3 padding) (`ret 24h`: result, the 0x18-byte value, the
+ // comparator and the distance pointer on the stack; first/last in ecx/edx -- the SGI algorithm TUs are /Gr).
+@@ -11,6 +11,12 @@
+ // Shape: the pair's IMPLICIT assignment and copy constructor are inlined (four dword moves, then the string through its out-of-line
+ // member); the element count is the reciprocal multiply by 0x2AAAAAAB with `sar edx,2` (divide by 24); the by-value `value` parameter
+ // is destroyed by this callee at the end (only its CCharString has a destructor).
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __adjust_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
++}
+ class CCharString {
+ public:
+     void* PStringData;
+@@ -19,26 +25,29 @@
+     const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+ };
+ 
+-struct CPersistInfo {                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
++namespace NScript { class CRuntimeScriptedEntityPersist { public: class CPersistInfo { public:                        // NScript::CRuntimeScriptedEntityPersist::CPersistInfo (0x10 bytes)
+     unsigned __int64 UID;                    // +0x00
+     CCharString      PersistScript;          // +0x08
+-};
++}; }; }
++typedef NScript::CRuntimeScriptedEntityPersist::CPersistInfo CPersistInfo_T;
+ 
+-struct SPersistPair {                        // std::pair<unsigned __int64, CPersistInfo> (0x18 bytes, 8-aligned)
++namespace std { template <> struct pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > {                        // std::pair<unsigned __int64, CPersistInfo_T> (0x18 bytes, 8-aligned)
+     unsigned __int64 first;                  // +0x00
+-    CPersistInfo     second;                 // +0x08
+-};
++    CPersistInfo_T     second;                 // +0x08
++}; }
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SPersistPair;
+ 
+-struct CKeyPairCompareLess {                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo>: empty, passed by value
++template <> class CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > { public:                 // CKeyPairCompareLess<unsigned __int64, CPersistInfo_T>: empty, passed by value
+     bool operator()(const SPersistPair& a, const SPersistPair& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > CKeyPairCompareLess_T;
+ 
+-void __fastcall __adjust_heap(SPersistPair* first, long holeIndex, long len, SPersistPair value,
+-                              CKeyPairCompareLess comp);   // 0x00CB9FA0
+ 
+-void __fastcall __pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value,
+-                           CKeyPairCompareLess comp, long*)
++namespace std {
++template <> void __fastcall __pop_heap(SPersistPair* first, SPersistPair* last, SPersistPair* result, SPersistPair value,
++                           CKeyPairCompareLess_T comp, int*)
+ {
+     *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
++    std::__adjust_heap(first, 0, int(last - first), value, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp
++++ b/rebuild/src/compiled/00/cb/std_Pushheap_00cb93e0.cpp
+@@ -1,44 +1,13 @@
+-// std::_Push_heap(std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo>* first, int hole, int top, std::pair<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> val, CKeyPairCompareLess<unsigned __int64,NScript::CRuntimeScriptedEntityPersist::CPersistInfo> pred) -- percolate a scripted-entity persist record up a max-heap ordered by its 64-bit key, then destroy the by-value record
++// std::__push_heap of std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo >
++// Leaf: ??$__push_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Flags: /Gr
+-// Leaf: _Push_heap
+ // Retail: Fable.exe @ 0x00CB93E0, 178 bytes (/O2). Called from _Adjust_heap @ 0x00CB9FA0. Callees:
+-// CCharString::operator= 0x0099EFB0, CCharString::~CCharString 0x0099EAE0.
+-// Shape: STLport `__push_heap` (catalog `_Push_heap`) (`hole > top` test, rotated loop) over a 24-byte element
+-// (`lea eax,[edi+edi*2]` * 8): UNSIGNED 64-bit key +0 (high word first: `ja done ; jb move`, then
+-// `jae done` on the low word), NScript::CRuntimeScriptedEntityPersist::CPersistInfo +8 (Ego_r.pdb:
+-// ulong64 UID +0, CCharString PersistScript +8; 16 bytes with the 8-alignment padding), as labelled.
+-// The implicit assignment copies the key and UID as four dwords, then PersistScript through its
+-// out-of-line operator=; the word at +0x14 is alignment padding and is never copied. The by-value
+-// record's string is destroyed at the end. /Gr: first=ecx, hole=edx; `ret 20h` = top + 24-byte pair
+-// + the empty comparator.
+-namespace N00cb93e0 {
+-} // (hoisted to global scope: naming wave 9)
+-class CCharString { public:
+-    void* Data;
+-    const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
+-    ~CCharString();                                       // 0x0099EAE0
+-};
+-namespace N00cb93e0 {
+-namespace NScript { namespace CRuntimeScriptedEntityPersist {
+-struct CPersistInfo {
+-    unsigned __int64 UID;                                 // +0x0
+-    CCharString PersistScript;                            // +0x8
+-};
+-} }
+-template<class K, class V> struct pair { K first; V second; };
+-template<class K, class V> struct CKeyPairCompareLess {
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+-};
+-template<class _RanIt, class _Diff, class _Ty, class _Pr>
+-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
+-{
+-    for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
+-        *(_First + _Hole) = *(_First + _Idx);
+-        _Hole = _Idx;
+-    }
+-    *(_First + _Hole) = _Val;
+-}
+-typedef pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Elem;
+-typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo> Pred;
+-template void _Push_heap<Elem*, int, Elem, Pred>(Elem*, int, int, Elem, Pred);
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CRuntimeScriptedEntityPersist.h"
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement;
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
++template void __fastcall std::__push_heap(SElement*, int, int, SElement, SCompare);
+--- a/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp
++++ b/rebuild/src/compiled/00/cb/SGI_AdjustHeapscript2400cb9fa0_00cb9fa0.cpp
+@@ -1,33 +1,13 @@
+-// 00cb9fa0 SGI::AdjustHeap_script24_00cb9fa0
++// std::__adjust_heap of std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo >
++// Leaf: ??$__adjust_heap@PAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@std@@HU12@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@std@@YIXPAU?$pair@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@0@HHU10@V?$CKeyPairCompareLess@_KVCPersistInfo@CRuntimeScriptedEntityPersist@NScript@@@@@Z
+ // Flags: /O2 /Oy /Gr
+-// Leaf: AdjustHeap
+-// Layout: no engine CCharString header exists; retail holds one data pointer, ctor 0099ec30, assignment 0099efb0, dtor 0099eae0.
+-class CCharString {public: void* data; CCharString():data(0){} CCharString(const CCharString&);~CCharString();const CCharString& operator=(const CCharString&);};
+-template<class K,class V> struct Pair_00cb9fa0 { K first;V second;Pair_00cb9fa0(){}Pair_00cb9fa0(const Pair_00cb9fa0& p):first(p.first),second(p.second){} };
+-// Layout: measured pair stride24; UID at +0, three-word persist info at +8; final string at +16 has out-of-line assignment.
+-struct Persist_00cb9fa0 {int a,b;CCharString name;};typedef Pair_00cb9fa0<unsigned __int64,Persist_00cb9fa0> Record_00cb9fa0;
+-struct Compare_00cb9fa0 {int state;bool operator()(const Record_00cb9fa0&a,const Record_00cb9fa0&b)const{return a.first<b.first;} };
+-
+-template<class T,class C> void PushHeap(T* first,int hole,int top,T value,C comp) {
+- int parent=(hole-1)/2;
+- while(hole>top && comp(first[parent],value)) {
+-  first[hole]=first[parent];hole=parent;parent=(hole-1)/2;
+- }
+- first[hole]=value;
+-}
+-template<class T,class C> void AdjustHeap(T* first,int hole,int length,T value,C comp) {
+- int top=hole;int second=2*hole+2;
+- while(second<length){
+-  if(comp(first[second],first[second-1]))--second;
+-  first[hole]=first[second];hole=second;second=2*(second+1);
+- }
+- if(second==length){first[hole]=first[second-1];hole=second-1;}
+- PushHeap(first,hole,top,value,comp);
+-}
+-template<class T,class C> inline void PopHeap(T* first,T* last,T* dest,T value,C comp) {
+- *dest=*first;AdjustHeap(first,0,int(last-first),value,comp);
+-}
+-template<class T,class C> void SortHeap(T* first,T* last,C comp) {
+- for(;last-first>1;--last)PopHeap(first,last-1,last-1,*(last-1),comp);
+-}
+-template void AdjustHeap<Record_00cb9fa0,Compare_00cb9fa0>(Record_00cb9fa0*,int,int,Record_00cb9fa0,Compare_00cb9fa0);
+\ No newline at end of file
++// Retail: Fable.exe @ 0x00CB9FA0
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CRuntimeScriptedEntityPersist.h"
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement;
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
++template void __fastcall std::__adjust_heap(SElement*, int, int, SElement, SCompare);
+--- a/rebuild/src/compiled/00/cb/STL_insertionsort_00cbbe50.cpp
++++ b/rebuild/src/compiled/00/cb/STL_insertionsort_00cbbe50.cpp
+@@ -12,29 +12,39 @@
+ // (`sub esp,18h ; mov eax,esp`): four dword moves, then the string copy constructor on `[eax+10h]`. It must be ONE flat
+ // record: a pair<u64, struct{long, long, CCharString}> makes VC7.1 strength-reduce `&i->second.m_name` into a second
+ // induction register (`lea edi,[esi+10h]` hoisted, `[edi-8]`/`[edi-4]` loads) and reload the comparator every pass.
++namespace NScript { class CRuntimeScriptedEntityPersist { public: class CPersistInfo; }; }
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++}
+ class CCharString { public:
+     void* m_pData;                        // shared string block
+     CCharString(const CCharString& other);   // 0x0099EC30
+ };
+ 
+-struct SKeyedNameRecord {                 // 0x18 bytes, 8-byte alignment
++namespace std { template <> struct pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > {                 // 0x18 bytes, 8-byte alignment
+     unsigned __int64 m_key;               // +0x00 sort key
+     long m_value0;                        // +0x08
+     long m_value1;                        // +0x0c
+     CCharString m_name;                   // +0x10
+-    SKeyedNameRecord(const SKeyedNameRecord& o) : m_key(o.m_key), m_value0(o.m_value0), m_value1(o.m_value1), m_name(o.m_name) { }
+-};
++    pair(const pair& o) : m_key(o.m_key), m_value0(o.m_value0), m_value1(o.m_value1), m_name(o.m_name) { }
++}; }
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SKeyedNameRecord;
+ 
+-struct CKeyPairCompareLess {              // 4-byte comparator functor passed by value
++template <> class CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > { public:              // 4-byte comparator functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > CKeyPairCompareLess_T;
+ 
+-void __fastcall __linear_insert(SKeyedNameRecord* first, SKeyedNameRecord* last, SKeyedNameRecord value, CKeyPairCompareLess comp);   // 0x00CBB920
+ 
+-void __fastcall __insertion_sort(SKeyedNameRecord* first, SKeyedNameRecord* last, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall __insertion_sort(SKeyedNameRecord* first, SKeyedNameRecord* last, CKeyPairCompareLess_T comp)
+ {
+     if (first == last)
+         return;
+     for (SKeyedNameRecord* i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, *i, comp);
++        std::__linear_insert(first, i, *i, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/cb/global_FinalInsertionSortSElement2400cbc2b0_00cbc2b0.cpp
++++ b/rebuild/src/compiled/00/cb/global_FinalInsertionSortSElement2400cbc2b0_00cbc2b0.cpp
+@@ -10,23 +10,33 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement24 {
++namespace NScript { class CRuntimeScriptedEntityPersist { public: class CPersistInfo; }; }
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <class _It, class _Cmp> void __fastcall __final_insertion_sort(_It, _It, _Cmp);
++}
++namespace std { template <> struct pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > {
+     unsigned char _body[0x18];
+-};
++}; }
++typedef std::pair<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SElement24;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<unsigned __int64, NScript::CRuntimeScriptedEntityPersist::CPersistInfo > SCompare;
+ 
+-void __fastcall InsertionSort_00cbbe50(SElement24* first, SElement24* last, SCompare comp);   // 0x00CBBE50
+-void __fastcall UnguardedInsertionSortAux_00cb9e40(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x00CB9E40
+ 
+-void __fastcall FinalInsertionSort_SElement24_00cbc2b0(SElement24* first, SElement24* last, SCompare comp)
++namespace std {
++template <> void __fastcall __final_insertion_sort(SElement24* first, SElement24* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_00cbbe50(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00cb9e40(first + 16, last, (SElement24*)0, comp);
++        std::__insertion_sort(first, first + 16, comp);
++        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement24*)0, comp);
+     }
+     else
+-        InsertionSort_00cbbe50(first, last, comp);
++        std::__insertion_sort(first, last, comp);
++}
+ }
+\ No newline at end of file

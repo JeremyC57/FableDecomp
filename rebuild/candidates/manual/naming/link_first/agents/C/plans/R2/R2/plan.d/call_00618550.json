@@ -1,0 +1,30 @@
+[
+[
+"005fd0f0",
+"READY",
+"?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU__false_type@@K_N@Z",
+"?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z",
+"the call goes to 0x00618550 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00618550.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"0063eb20",
+"READY",
+"?_M_insert_overflow@CCoordVector@@QAEXPAVC2DCoordI@@ABV2@ABU__false_type@@K_N@Z",
+"?_M_insert_overflow@?$vector@VC2DCoordI@@V?$allocator@VC2DCoordI@@@std@@@std@@IAEXPAVC2DCoordI@@ABV3@ABU__false_type@2@I_N@Z",
+"the call goes to 0x00618550 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00618550.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,16 @@
+[
+[
+"0065fd5e",
+"READY",
+"?ListNode_InsertBefore_0065fd5e@@YGPAPAUInsertNode_0065fd5e@@PAPAU1@PAU1@K@Z",
+"?insert@?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_0065fd5e.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

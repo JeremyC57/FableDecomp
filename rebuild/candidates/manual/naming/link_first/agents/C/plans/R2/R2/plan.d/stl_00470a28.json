@@ -1,0 +1,16 @@
+[
+[
+"00470a28",
+"READY",
+"?resize@CArrayPair@@QAEXIABUPair@@@Z",
+"?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00470a28.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

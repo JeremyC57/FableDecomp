@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/43/CStartupDefinitionManager_InitAndCompile_0043368b.cpp
++++ b/rebuild/src/compiled/00/43/CStartupDefinitionManager_InitAndCompile_0043368b.cpp
+@@ -1,9 +1,13 @@
+ // Empty virtual hook (CGameComponent::Init and friends): __fastcall this=ecx, no args,
+-// Leaf: ?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ
++// Leaf: ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ
+ // no cleanup -> a bare `ret`.
+-#include "engine/CStartupDefinitionManager.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CStartupDefinitionManager_Methods : CStartupDefinitionManager {
+-    void InitAndCompile();
+-};
+-void CStartupDefinitionManager_Methods::InitAndCompile() {}
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ); evidence: RTTI vtable slot + PDB name set.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#include "fable_string.h"
++#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER
++#define FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_INITANDCOMPILE
++#include "engine/CStartupDefinitionManager.h"
++
++void CStartupDefinitionManager::InitAndCompile() { }
+--- a/rebuild/include/engine/CStartupDefinitionManager.h
++++ b/rebuild/include/engine/CStartupDefinitionManager.h
+@@ -18,6 +18,10 @@
+     // mov ecx,0x013B8760 ; call 0x00433D3A ; ret`: the pointer handed to the counted pointer PClass); Shutdown calls it with 0
+     // (0x0042EBD4 `xor ecx,ecx ; ... call 0x004336B0`). The landed 0x0042F5A9 binds the same spelling. Declaration only.
+     static void __fastcall Set(CStartupDefinitionManager* manager);      // 0x004336B0
++#endif
++#ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_INITANDCOMPILE
++    // Opt-in (2026-12-24, row 0x0043368B): ?InitAndCompile@CStartupDefinitionManager@@UAEXXZ, both PDBs, a slot of its class table. Declaration only.
++    virtual void InitAndCompile();                                       // 0x0043368B
+ #endif
+ #ifdef FABLE_RETAIL_CSTARTUPDEFINITIONMANAGER_ISALLOCATED
+     // Nested opt-in (wf12 row 0x004085F0 CUserProfileManager::ResetAssignedInputs): FableWin.pdb

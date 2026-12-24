@@ -1,0 +1,30 @@
+[
+[
+"00684610",
+"KEEP",
+"??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ",
+"??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ",
+"no edit needed: the row already calls the landed name of 0x004046B0 (_List_base destructor); the rows that call it list::~list change instead. Next: nothing",
+"-",
+"no",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"009ec890",
+"KEEP",
+"??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ",
+"??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ",
+"no edit needed: the row already calls the landed name of 0x004046B0 (_List_base destructor); the rows that call it list::~list change instead. Next: nothing",
+"-",
+"no",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

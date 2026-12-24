@@ -1,0 +1,16 @@
+[
+[
+"004dbe1d",
+"READY",
+"?AutoTinyScalarDestructor_004d78ed@@YIXPAX@Z",
+"??1?$CCountedPointer@VCUnprovenPointee_004d78ed@@@@QAE@XZ",
+"the call goes to 0x004D78ED in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_004d78ed.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

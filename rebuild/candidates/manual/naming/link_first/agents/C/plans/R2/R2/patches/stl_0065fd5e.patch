@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fd5e_0065fd5e.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fd5e_0065fd5e.cpp
+@@ -1,5 +1,17 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0065fd5e@@YGPAPAUInsertNode_0065fd5e@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0065fd5e{InsertNode_0065fd5e* next;InsertNode_0065fd5e* prev;unsigned long value;};
+-InsertNode_0065fd5e* __stdcall AllocateInsertNode_0065fd5e(unsigned long value);
+-InsertNode_0065fd5e** __stdcall ListNode_InsertBefore_0065fd5e(InsertNode_0065fd5e** output,InsertNode_0065fd5e* before,unsigned long value){InsertNode_0065fd5e* inserted=AllocateInsertNode_0065fd5e(value);InsertNode_0065fd5e* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// Leaf: ?insert@?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskPatrol@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x0065FDCD of the same function)
++#define FABLE_RETAIL_CVILLAGETASKCARRYCRATE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
++#define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
++#include "engine/CThing.h"
++#include "engine/CCountedPointer.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++class CVillageTaskPatrol;
++template std::_List_iterator<CCountedPointer<CVillageTaskPatrol>, std::_Nonconst_traits<CCountedPointer<CVillageTaskPatrol> > > std::list<CCountedPointer<CVillageTaskPatrol>, std::allocator<CCountedPointer<CVillageTaskPatrol> > >::insert(std::_List_iterator<CCountedPointer<CVillageTaskPatrol>, std::_Nonconst_traits<CCountedPointer<CVillageTaskPatrol> > >, CCountedPointer<CVillageTaskPatrol> const&);

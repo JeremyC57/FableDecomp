@@ -1,0 +1,504 @@
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionInsult_CCreatureActionPlayerInteractionInsult_0062dbc0.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionInsult_CCreatureActionPlayerInteractionInsult_0062dbc0.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PlayerInteractionInsult::CCreatureAction_PlayerInteractionInsult(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_INSULT"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_INSULT"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionThreaten_CCreatureActionPlayerInteractionThreaten_0062dca0.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionThreaten_CCreatureActionPlayerInteractionThreaten_0062dca0.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PlayerInteractionThreaten::CCreatureAction_PlayerInteractionThreaten(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_THREATEN"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_THREATEN"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionBribe_CCreatureActionPlayerInteractionBribe_0062dd80.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PlayerInteractionBribe::CCreatureAction_PlayerInteractionBribe(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_BRIBE"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_BRIBE"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_CCreatureActionPlayerInteractionFlirt_0062de60.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionPlayerInteractionFlirt_CCreatureActionPlayerInteractionFlirt_0062de60.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PlayerInteractionFlirt::CCreatureAction_PlayerInteractionFlirt(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_FLIRT"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_FLIRT"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/CCreatureActionTavernGameMasterInteraction_CCreatureActionTavernGameMasterInteraction_0062df40.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionTavernGameMasterInteraction_CCreatureActionTavernGameMasterInteraction_0062df40.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_TavernGameMasterInteraction::CCreatureAction_TavernGameMasterInteraction(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_WAVE"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_WAVE"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/62/CCreatureActionTalk_CCreatureActionTalk_0062e020.cpp
++++ b/rebuild/src/compiled/00/62/CCreatureActionTalk_CCreatureActionTalk_0062e020.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_Talk::CCreatureAction_Talk(CThingCreatureBase& owner, CThing& target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
+     , PTalkToThing(&target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_CCreatureActionPlayerInteractionViewQuests_007eb490.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionPlayerInteractionViewQuests_CCreatureActionPlayerInteractionViewQuests_007eb490.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PlayerInteractionViewQuests::CCreatureAction_PlayerInteractionViewQuests(CThingCreatureBase& owner, CThing* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, ""), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, ""), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7e/CCreatureActionUseSwitch_CCreatureActionUseSwitch_007ee010.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionUseSwitch_CCreatureActionUseSwitch_007ee010.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_UseSwitch::CCreatureAction_UseSwitch(CThingCreatureBase& owner, CThing& switchThing)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "PICK_UP_OBJECT"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "PICK_UP_OBJECT"), CSoundPair(), 0, 0)
+     , PSwitch(&switchThing)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/84/CCreatureActionShopkeeperPutAway_CCreatureActionShopkeeperPutAway_00843670.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShopkeeperPutAway_CCreatureActionShopkeeperPutAway_00843670.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_ShopkeeperPutAway::CCreatureAction_ShopkeeperPutAway(CThingCreatureBase& owner, CThing* goods)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "PUT_AWAY"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "PUT_AWAY"), CSoundPair(), 0, 0)
+     , Goods(goods)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/84/CCreatureActionPickUpGenericBox_CCreatureActionPickUpGenericBox_00843700.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPickUpGenericBox_CCreatureActionPickUpGenericBox_00843700.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PickUpGenericBox::CCreatureAction_PickUpGenericBox(CThingCreatureBase& owner, CThing& target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "ST_PICK_UP_GENERIC_BOX"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "ST_PICK_UP_GENERIC_BOX"), CSoundPair(), 0, 0)
+     , PThingToPickUp(&target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/84/CCreatureActionPickUpJugToFill_CCreatureActionPickUpJugToFill_00844140.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPickUpJugToFill_CCreatureActionPickUpJugToFill_00844140.cpp
+@@ -29,14 +29,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -50,7 +51,7 @@
+ };
+ 
+ CCreatureAction_PickUpJugToFill::CCreatureAction_PickUpJugToFill(CThingCreatureBase& owner, CThing& target)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetAnimationFromName(&owner, "FILL_JUG_INTO"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "FILL_JUG_INTO"), CSoundPair(), 0, 0)
+     , PThingToPickUp(&target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/84/CCreatureActionPutDownJugFromFilling_CCreatureActionPutDownJugFromFilling_008441d0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPutDownJugFromFilling_CCreatureActionPutDownJugFromFilling_008441d0.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_PutDownJugFromFilling::CCreatureAction_PutDownJugFromFilling(CThingCreatureBase& owner, CThing& jug)
+-    : CCreatureActionBase(owner, -1.0f, 0.5f, GetAnimationFromName(&owner, "FILL_JUG_OUTOF"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.5f, GetRandomAnimFromName(owner, "FILL_JUG_OUTOF"), CSoundPair(), 0, 0)
+     , PThingToPutDown(&jug)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp
++++ b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_KickCreature::CCreatureAction_KickCreature(CThingCreatureBase& owner, CThingCreatureBase* target)
+-    : CCreatureActionBase(owner, -1.0f, 0.8f, GetAnimationFromName(&owner, "KICK"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.8f, GetRandomAnimFromName(owner, "KICK"), CSoundPair(), 0, 0)
+     , PTarget(target)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/94/CCreatureActionPickCrop_CCreatureActionPickCrop_009405f0.cpp
++++ b/rebuild/src/compiled/00/94/CCreatureActionPickCrop_CCreatureActionPickCrop_009405f0.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_PickCrop::CCreatureAction_PickCrop(CThingCreatureBase& owner, CThingObject& crop)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "PICKING"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "PICKING"), CSoundPair(), 0, 0)
+     , PObjectToUse(&crop)
+ {
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/98/CCreatureActionMagicBlast_CCreatureActionMagicBlast_00982150.cpp
++++ b/rebuild/src/compiled/00/98/CCreatureActionMagicBlast_CCreatureActionMagicBlast_00982150.cpp
+@@ -10,7 +10,7 @@
+ //   animation literal, the two floats, the vtable and the member pointer's vtable); the landed G013 model
+ //   0x00843700 (CCreatureAction_PickUpGenericBox) is the same shape.
+ // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 and ~CCharString 0x0099EAE0 (the literal's conversion
+-//   temporary), GetAnimationFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
++//   temporary), GetRandomAnimFromName 0x006924B0 (`__fastcall`: ecx owner, edx name; descriptive name),
+ //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
+ //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
+ //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
+@@ -32,14 +32,15 @@
+     CSoundPair() : FirstSound(0), LastSound(0) { }
+ };
+ 
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+ class CCreatureActionBase {                                 // retail sizeof 0xa8
+ public:
+     virtual ~CCreatureActionBase();
+     unsigned char _body[0xa8 - 4];
+     CCreatureActionBase(CThingCreatureBase& owner, float a, float b, const CAnimationEntry& animation,
+                         const CSoundPair& sound, long c, long d);                             // 0x00693B30
++protected:
++    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature, const CCharString& name);   // 0x006924B0
++public:
+ };
+ 
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+@@ -53,7 +54,7 @@
+ };
+ 
+ CCreatureAction_MagicBlast::CCreatureAction_MagicBlast(CThingCreatureBase& owner, const CThingCreatureBase& enemy)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "STANDARD_CAST"), CSoundPair(), 0, 0)
+     , PEnemy(&enemy)
+ {
+ }
+\ No newline at end of file

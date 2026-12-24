@@ -1,0 +1,16 @@
+[
+[
+"00660553",
+"READY",
+"?ListPushFrontWrapper_00660553@ListWrapper_00660553@@QAEXK@Z",
+"?push_back@?$list@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXABV?$CCountedPointer@VCVillageTaskPatrol@@@@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00660553.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

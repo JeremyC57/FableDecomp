@@ -1,0 +1,16 @@
+[
+[
+"0045338b",
+"READY",
+"?map@map_T_0045338b@std@@QAEPAU12@XZ",
+"??0?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ",
+"the call goes to 0x0045338B in Fable.exe; right name = name of the landed row there",
+"patches/h_0045338b.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

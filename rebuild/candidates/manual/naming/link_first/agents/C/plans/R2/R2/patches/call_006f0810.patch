@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonTakeOffIntoFlying_CCreatureActionDragonTakeOffIntoFlying_00953bc0.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonTakeOffIntoFlying_CCreatureActionDragonTakeOffIntoFlying_00953bc0.cpp
+@@ -10,6 +10,7 @@
+ //   Dest +0x114, StartPos +0x120, PreviousPoint +0x12c, MovementPoints +0x138 (12-byte STLport vector), UsePreviousPoint
+ //   +0x144, PEndAction +0x148 (CCountedPointer: Data, Info; the shared CCPPointerInfo keeps RefCount at +0).
+ //   Local model: no engine/ header exists for these classes.
++#include "engine/CArray.h"
+ class CCreatureActionBase;
+ class CCombatActionBase { public:
+     virtual ~CCombatActionBase();
+@@ -17,16 +18,12 @@
+     CCombatActionBase(const CCombatActionBase& other);  // 0x0062F3B0
+ };
+ #include "engine/C3DVector.h"
+-template<class T> struct CRetailVector {                // STLport vector: begin/end/capacity
+-    T* m_first; T* m_last; T* m_end;
+-    CRetailVector(const CRetailVector& other);          // C3DVector: 0x006F0810
+-};
+ #include "engine/CCountedPointer.h"
+ class CCreatureAction_DragonTakeOffIntoFlying : public CCombatActionBase { public:
+     C3DVector Dest;                                     // +0x114
+     C3DVector StartPos;                                 // +0x120
+     C3DVector PreviousPoint;                            // +0x12c
+-    CRetailVector<C3DVector> MovementPoints;            // +0x138
++    CArray<C3DVector> MovementPoints;            // +0x138
+     bool UsePreviousPoint;                              // +0x144
+     CCountedPointer<CCreatureActionBase> PEndAction;    // +0x148
+     virtual ~CCreatureAction_DragonTakeOffIntoFlying();

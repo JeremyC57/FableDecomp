@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/bc/CEngineSubPrimitiveText_CEngineSubPrimitiveText_00bc7a50.cpp
++++ b/rebuild/src/compiled/00/bc/CEngineSubPrimitiveText_CEngineSubPrimitiveText_00bc7a50.cpp
+@@ -8,13 +8,5 @@
+ // Leaf: ??0CEngineSubPrimitiveText@@QAE@PAVCEngineInternalPrimitiveText@@@Z
+ // Flags: /O2 /Oy /W3
+ // FableWin 02EBF220 and the complete type in CEngineSubPrimitiveText.h.
+-#define FABLE_RETAIL_PASS22_PRIMITIVE_IMPLICIT_DESTRUCTORS
+-#define FABLE_RETAIL_CENGINESUBPRIMITIVEBASE_PORTABLE_NEW_PASS23
+-#define FABLE_RETAIL_PROJECT_TEXT_PASS27
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_C3DVECTOR
+-#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED
+-#include "engine/CEngineInternalPrimitiveText.h"
+-#include "engine/CEngineSubPrimitiveText.h"
+-CEngineSubPrimitiveText::CEngineSubPrimitiveText(CEngineInternalPrimitiveText* parent)
+-    : CEngineSubPrimitiveBase(parent) {}
++// Unit (2026-12-24): constructor and user 0x00BC7A80 come from the same object file in the PDBs (engine_primitive_manager_text.obj); that file holds the class and this constructor's body, which the compiler has to see there; no code of its own.
++#include "../src/compiled/00/bc/CEngineSubPrimitiveText_scalardeletingdestructor_00bc7a80.cpp"

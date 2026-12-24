@@ -1,0 +1,16 @@
+[
+[
+"005bad36",
+"READY",
+"?RBTree_FindLT_Reverse@@YIPAUNode@@PAUTree@@PAXPAH@Z",
+"?_M_upper_bound@?$_Rb_tree@W4EClothingSuitPart@@W41@U?$_Identity@W4EClothingSuitPart@@@std@@U?$less@W4EClothingSuitPart@@@3@V?$allocator@W4EClothingSuitPart@@@3@@std@@ABEPAU?$_Rb_tree_node@W4EClothingSuitPart@@@2@ABW4EClothingSuitPart@@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_005bad36.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

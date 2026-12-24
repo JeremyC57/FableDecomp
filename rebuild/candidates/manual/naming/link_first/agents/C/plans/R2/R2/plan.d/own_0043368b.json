@@ -1,0 +1,16 @@
+[
+[
+"0043368b",
+"READY",
+"?InitAndCompile@CStartupDefinitionManager_Methods@@QAEXXZ",
+"?InitAndCompile@CStartupDefinitionManager@@UAEXXZ",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_0043368b.patch",
+"yes",
+"-",
+"engine/CStartupDefinitionManager.h",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,16 @@
+[
+[
+"00bee990",
+"READY",
+"?__pop_heap@@YIXPAUCSurfacePair@@00U1@UCKeyPairCompareLess@@PAH@Z",
+"??$__pop_heap@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@H@std@@YIXPAU?$pair@JVCCompositeSurfaceInfo@@@0@00U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@PAH@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_surfaceinfo.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

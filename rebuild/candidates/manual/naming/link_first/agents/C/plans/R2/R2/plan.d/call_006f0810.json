@@ -1,0 +1,16 @@
+[
+[
+"00953bc0",
+"READY",
+"??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z",
+"??0?$CArray@VC3DVector@@@@QAE@ABV0@@Z",
+"the call goes to 0x006F0810 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_006f0810.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

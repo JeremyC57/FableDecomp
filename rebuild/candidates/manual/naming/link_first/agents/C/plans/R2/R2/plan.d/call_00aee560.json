@@ -1,0 +1,16 @@
+[
+[
+"00b0c910",
+"READY",
+"?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMPBVCEnginePrimitivePrepareInfo@@@Z",
+"?PreparePrimitives@CParticleEmitter@NParticleEngine@@QAEXMABVCEnginePrimitivePrepareInfo@@@Z",
+"the call goes to 0x00AEE560 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00aee560.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

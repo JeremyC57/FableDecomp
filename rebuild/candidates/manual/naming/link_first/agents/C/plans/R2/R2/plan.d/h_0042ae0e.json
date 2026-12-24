@@ -1,0 +1,16 @@
+[
+[
+"0042d201",
+"READY",
+"?_M_lower_bound@?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@@std@@QBEPAU_Rb_tree_node_base@2@ABW4EUsedKeys@CManager@NUISystem@@@Z",
+"?_M_lower_bound@?$_Rb_tree@W4EUsedKeys@CManager@NUISystem@@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@U?$less@W4EUsedKeys@CManager@NUISystem@@@5@V?$allocator@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@5@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBW4EUsedKeys@CManager@NUISystem@@J@std@@@2@ABW4EUsedKeys@CManager@NUISystem@@@Z",
+"the call goes to 0x0042AE0E in Fable.exe; right name = name of the landed row there",
+"patches/h_0042ae0e.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

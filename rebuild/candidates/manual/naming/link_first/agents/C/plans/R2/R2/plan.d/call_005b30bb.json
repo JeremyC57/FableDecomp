@@ -1,0 +1,16 @@
+[
+[
+"006e79e0",
+"READY",
+"??A?$map@W4EUsedKeys@CManager@NUISystem@@JU?$less@W4EUsedKeys@CManager@NUISystem@@@std@@V?$allocator@J@5@@std@@QAEAAJABW4EUsedKeys@CManager@NUISystem@@@Z",
+"??A?$map@JJU?$less@J@std@@V?$allocator@U?$pair@$$CBJJ@std@@@2@@std@@QAEAAJABJ@Z",
+"the call goes to 0x005B30BB in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_005b30bb.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+]
+]

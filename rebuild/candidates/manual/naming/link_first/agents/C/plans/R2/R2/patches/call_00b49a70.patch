@@ -1,0 +1,11 @@
+--- a/rebuild/src/compiled/00/b4/CEngineLightingManagerCManagerShadowedSpotLight_CManagerShadowedSpotLight_00b493c0.cpp
++++ b/rebuild/src/compiled/00/b4/CEngineLightingManagerCManagerShadowedSpotLight_CManagerShadowedSpotLight_00b493c0.cpp
+@@ -15,7 +15,7 @@
+ class CEngineLightingManager {
+ public:
+     struct CManagerShadowedSpotLight {
+-        virtual void Render();                         // the class is polymorphic (vtable 0x012A2120)
++        virtual void Delete();                         // the class is polymorphic (vtable 0x012A2120)
+         C3DVector       Position;                      // +0x04
+         C3DVector       Direction;                     // +0x10
+         float           Radius;                        // +0x1c

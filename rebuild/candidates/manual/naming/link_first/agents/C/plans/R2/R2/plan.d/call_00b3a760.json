@@ -1,0 +1,30 @@
+[
+[
+"00b3a850",
+"READY",
+"?clear@list_T_00b3a850@std@@QAEXXZ",
+"?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00B3A760 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00b3a760.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"00b3a8c0",
+"READY",
+"?clear@list_T_00b3a8c0@std@@QAEXXZ",
+"?clear@?$_List_base@VCEngineInternalAttachedPrimitiveInfo@@V?$allocator@VCEngineInternalAttachedPrimitiveInfo@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00B3A760 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00b3a760.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

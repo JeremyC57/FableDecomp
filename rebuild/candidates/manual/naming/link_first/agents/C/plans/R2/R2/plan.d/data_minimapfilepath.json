@@ -1,0 +1,16 @@
+[
+[
+"0121f550",
+"READY",
+"_minimapFilePathProgmr",
+"?minimapFilePathProgmr@@3VCWideString@@A",
+"name in both PDBs (minimapFilePathProgmr, global scope); the reader 0x00829D90 binds it as extern, so the definition is no longer file-static",
+"patches/data_minimapfilepath.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

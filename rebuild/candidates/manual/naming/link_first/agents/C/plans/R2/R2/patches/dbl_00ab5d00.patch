@@ -1,0 +1,118 @@
+--- a/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
++++ b/rebuild/src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp
+@@ -15,26 +15,12 @@
+ // LMBOn/MMBOn/RMBOn/Filtering +0x4848, LastUpdateMovement +0x484c, CursorGraphic +0x4858 (CCountedPointer<CSurface>).
+ // Shape: only InputManagerDX and the CursorGraphic counted pointer are initialisers (stored right after the vptr);
+ // the remaining fields are body assignments in retail's store order around the EmptyEventStore call.
++extern "C" __declspec(dllimport) int __stdcall ShowCursor(int show);   // USER32, IAT 0x01440350
++
++#define FABLE_RETAIL_CMOUSE
++#include "engine/CMouseDX.h"
+ class CInputManager { public: };
+ class CInputManagerDX : public CInputManager { public: };
+-class CSurface;
+-
+-extern "C" __declspec(dllimport) int __stdcall ShowCursor(int show);   // USER32, IAT 0x01440350
+-
+-class C2DVector { public: float X, Y; };
+-#include "engine/C3DVector.h"
+-
+-struct DIDEVICEOBJECTDATA {                // dinput.h, DIRECTINPUT_VERSION 0x0800: 20 bytes
+-    unsigned long dwOfs;
+-    unsigned long dwData;
+-    unsigned long dwTimeStamp;
+-    unsigned long dwSequence;
+-    unsigned long uAppData;
+-};
+-
+-struct IDirectInputDevice8W;
+-
+-#include "engine/CCountedPointer.h"
+ 
+ struct CEngineCursorPrimitive {            // COM-style engine interface
+     virtual void __stdcall v00();
+@@ -64,52 +50,10 @@
+ 
+ CSystemManager* __fastcall GFGetSystemManager();   // 0x009A4EC0
+ 
+-class CMouse { public:                            // vtable 0x0129DBC4, retail 0x3414 bytes
+-    virtual void v00();
+-    unsigned char _events[0x3400];         // +0x04 EventStore (256 CInputEvent)
+-    long          NoStoredEvents;          // +0x3404
+-    long          NoEventScansRunning;     // +0x3408
+-    void*         MaintainedEventsList;    // +0x340c (STLport list sentinel)
+-    long          InputManager;            // +0x3410
+-    CMouse(CInputManager& manager, bool exclusiveMode);     // 0x00A66F20
+-protected:
+-    void EmptyEventStore();                // 0x00A66B10
+-};
+-
+-struct CMouseDX : CMouse {                 // vtable 0x0129EA14
+-    C2DVector              Pos;                            // +0x3414
+-    IDirectInputDevice8W*  DMouse;                         // +0x341c
+-    CInputManagerDX*       InputManagerDX;                 // +0x3420
+-    bool                   Acquired;                       // +0x3424
+-    float                  MouseStep;                      // +0x3428
+-    bool                   NonExclusiveOldButton0Pressed;  // +0x342c
+-    bool                   NonExclusiveOldButton1Pressed;  // +0x342d
+-    bool                   NonExclusiveOldButton2Pressed;  // +0x342e
+-    bool                   NonExclusiveOldButton3Pressed;  // +0x342f
+-    bool                   NonExclusiveOldButton4Pressed;  // +0x3430
+-    float                  NonExclusiveOldMouseX;          // +0x3434
+-    float                  NonExclusiveOldMouseY;          // +0x3438
+-    bool                   ExclusiveMode;                  // +0x343c
+-    bool                   InputEnabled;                   // +0x343d
+-    bool                   ForceRecentre;                  // +0x343e
+-    bool                   DrawingCursor;                  // +0x343f
+-    DIDEVICEOBJECTDATA     ExclusiveModeData[256];         // +0x3440
+-    long                   ExclusiveModeEventsCount;       // +0x4840
+-    long                   NoExclusiveModeEvents;          // +0x4844
+-    bool                   LMBOn;                          // +0x4848
+-    bool                   MMBOn;                          // +0x4849
+-    bool                   RMBOn;                          // +0x484a
+-    bool                   Filtering;                      // +0x484b
+-    C3DVector              LastUpdateMovement;             // +0x484c
+-    CCountedPointer<CSurface> CursorGraphic;               // +0x4858
+-    virtual void v00();
+-    CMouseDX(CInputManagerDX& manager, bool exclusiveMode);
+-    bool SetExclusiveMode(bool exclusiveMode);             // 0x00AB5710
+-};
+ 
+ CMouseDX::CMouseDX(CInputManagerDX& manager, bool exclusiveMode)
+     : CMouse(manager, exclusiveMode)
+-    , InputManagerDX(&manager)
++    , InputManagerDX(manager)
+ {
+     DMouse = 0;
+     MouseStep = 1.0f;
+@@ -126,5 +70,5 @@
+     Filtering = false;
+     ShowCursor(!exclusiveMode);
+     GFGetSystemManager()->PDisplay->PCursorPrimitive->SetCursorEnabled(1);
+-    SetExclusiveMode(exclusiveMode);
++    CMouseDX::SetExclusiveMode(exclusiveMode);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/ab/CMouseDX_scalardeletingdestructor_00ab5fa0.cpp
++++ b/rebuild/src/compiled/00/ab/CMouseDX_scalardeletingdestructor_00ab5fa0.cpp
+@@ -3,18 +3,5 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00AB5FA0, 30 bytes, thiscall, `ret 4`.
+ // Identity (proven, chunk c670): slot 0 of vtable 0x0129EA14, calls ??1CMouseDX 0x00AB5320; Ego_r ??_GCMouseDX@@UAEPAXI@Z.
+ // Callees: CMouseDX::~CMouseDX 0x00AB5320 (??1CMouseDX@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CMouseDX_scalar_deleting_destructor
+-//   calling CMouseDX_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CInputManagerDX;
+-
+-class CMouseDX {
+-public:
+-    CMouseDX(CInputManagerDX&, bool);   // 0x00AB5D00
+-    virtual ~CMouseDX();                                // 0x00AB5320 (??1CMouseDX@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z 0x00AB5D00) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CMouseDX::CMouseDX(CInputManagerDX&, bool) { }
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00AB5D00 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp"

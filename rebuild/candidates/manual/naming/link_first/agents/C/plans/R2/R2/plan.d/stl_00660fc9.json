@@ -1,0 +1,16 @@
+[
+[
+"00660fc9",
+"READY",
+"?ListPushFrontWrapper_00660fc9@ListWrapper_00660fc9@@QAEXK@Z",
+"?push_back@?$list@V?$CIntelligentPointer@VCThingTrackNode@@@@V?$allocator@V?$CIntelligentPointer@VCThingTrackNode@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingTrackNode@@@@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00660fc9.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

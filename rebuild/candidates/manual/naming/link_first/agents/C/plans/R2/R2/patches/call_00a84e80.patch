@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp
++++ b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp
+@@ -2,16 +2,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A84E40, length 64 bytes.
+ // Leaf: IsSwitchableOn
+ // The chunk label (CNavSwitchableLeafNode::IsSwitchableOn) is propagated; named by address. Shape: the map in esi, the two-word compare, the result as `setne cl ; mov al,cl`, `ret 8`.
++#define FABLE_RETAIL_ATMOS_MAP_CONST_FIND
++#include "engine/CVectorMap.h"
++template <> std::pair<unsigned __int64, bool> const * CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >::LowerBound(unsigned __int64 const &) const;   // 0x00A84E80
+ struct SKeyEntry_00a84e40 {
+     unsigned __int64 m_key;                        // +0x00
+ };
+ struct CVectorMap_00a84e40 {
+     SKeyEntry_00a84e40* m_first;
+     SKeyEntry_00a84e40* m_last;
+-    SKeyEntry_00a84e40* LowerBound(const unsigned __int64& key);   // 0x00A84E80
+     SKeyEntry_00a84e40* Find(const unsigned __int64& key)         // the inline map find: end() read through the map, re-read by the caller
+     {
+-        SKeyEntry_00a84e40* found = LowerBound(key);
++        SKeyEntry_00a84e40* found = (SKeyEntry_00a84e40*)reinterpret_cast<const CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> >*>(this)->LowerBound((unsigned __int64 const &)(key));
+         return (found == m_last || key < found->m_key) ? m_last : found;
+     }
+ };

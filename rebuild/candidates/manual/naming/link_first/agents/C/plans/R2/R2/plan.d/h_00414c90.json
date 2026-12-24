@@ -1,0 +1,16 @@
+[
+[
+"004175e5",
+"READY",
+"?Get@CConsole@@SAPAV1@XZ",
+"?Get@?$CTBaseSingleton@VCConsole@@@@SIAAVCConsole@@XZ",
+"the call goes to 0x00414C90 in Fable.exe; right name = name of the landed row there",
+"patches/h_00414c90.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+]
+]

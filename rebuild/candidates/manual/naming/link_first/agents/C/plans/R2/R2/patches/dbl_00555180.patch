@@ -1,0 +1,127 @@
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp
+@@ -10,42 +10,21 @@
+ // CYesNo/COk siblings; the zero stores (+0x16C, +0x170, +0x174 dwords, +0x178/+0x179 bytes) precede the three
+ // vtable stores (init-list members of the most-derived class). The 16 bytes at +0x15C..+0x16C are left alone by
+ // the constructor (plain data the list fills later).
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the deleting destructor and its two adjustors, whose rows include this file.
++#define FABLE_RETAIL_CCHANGINGSTATECOMPONENT
++#define FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33     // Update and OnActivate
++#define FABLE_RETAIL_CSCROLLABLELIST_PROCESSEVENT
++#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES     // Initialise and OnDeactivate
+ 
++#include "engine/NUISystem_CScrollableList.h"
+ namespace NUISystem {
+-
+-struct CComponentRoot_Retail {                 // primary base: vptr only
+-    virtual void v00();
+-};
+-
+-struct CComponentBase2_Retail {                // base at +0x04, 0x14 bytes
+-    virtual void v00();
+-    unsigned char _body[0x10];
+-};
+-
+-struct CComponentBase3_Retail {                // base at +0x18
+-    virtual void v00();
+-};
+-
+-class CChangingStateComponent : public CComponentRoot_Retail, public CComponentBase2_Retail, public CComponentBase3_Retail { public:
+-    unsigned char _body[0x15c - 0x1c];         // +0x1c..+0x15c
+-    CChangingStateComponent(long state);       // 0x0052CC50
+-};
+-
+-class CScrollableList : public CChangingStateComponent { public:   // vtables 0x0124A72C / 0x0124A708 / 0x0124A700
+-    unsigned char m_layout[0x10];              // +0x15C (not initialised here)
+-    long          m_firstVisible;              // +0x16C
+-    long          m_selected;                  // +0x170
+-    long          m_count;                     // +0x174
+-    bool          m_scrollUp;                  // +0x178
+-    bool          m_scrollDown;                // +0x179
+-    virtual void v00();
+-    CScrollableList(long state);
+-};
+-
+-CScrollableList::CScrollableList(long state)
+-    : CChangingStateComponent(state), m_firstVisible(0), m_selected(0), m_count(0),
+-      m_scrollUp(false), m_scrollDown(false)
++CScrollableList::CScrollableList(long def)
++    : CChangingStateComponent(def)
++    , ScrollTimer(0.0f)
++    , PUpArrow(0)
++    , PDownArrow(0)
++    , UpArrowActive(false)
++    , DownArrowActive(false)
+ {
+ }
+-
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562d0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562d0.cpp
+@@ -6,20 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x005562F0 is slot 0 of the primary vtable 0x0124A72C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CScrollableList(long) (0x00555180: CChangingStateComponent(long) 0x0052CC50, ScrollTimer, both arrow pointers and both arrow flags cleared, the vptrs).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x005562F0 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CScrollableList.h.
+ // Twin: 0x005562E0 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CScrollableList.h"
+-namespace NUISystem {
+-CScrollableList::CScrollableList(long def)
+-    : CChangingStateComponent(def)
+-    , ScrollTimer(0.0f)
+-    , PUpArrow(0)
+-    , PDownArrow(0)
+-    , UpArrowActive(false)
+-    , DownArrowActive(false)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562e0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCScrollableList_vectordeletingdestructor_005562e0.cpp
+@@ -6,20 +6,7 @@
+ //   the catalog's "vfunc_0"), and its jump target 0x005562F0 is slot 0 of the primary vtable 0x0124A72C, the class's ??_G. VC7.1 names
+ //   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
+ //   WBI@ = 24); objdump -t of this object shows the leaf.
+-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the constructor's TU: CScrollableList(long) (0x00555180: CChangingStateComponent(long) 0x0052CC50, ScrollTimer, both arrow pointers and both arrow flags cleared, the vptrs).
+-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
+ // Callees: ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x005562F0 (bound as its ??_E alias).
+-// Header: engine/NUISystem_CScrollableList.h.
+ // Twin: 0x005562D0 is the other adjustor thunk of the same vtable set (same TU).
+-#include "engine/NUISystem_CScrollableList.h"
+-namespace NUISystem {
+-CScrollableList::CScrollableList(long def)
+-    : CChangingStateComponent(def)
+-    , ScrollTimer(0.0f)
+-    , PUpArrow(0)
+-    , PDownArrow(0)
+-    , UpArrowActive(false)
+-    , DownArrowActive(false)
+-{
+-}
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00555180 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/55/NUISystemCScrollableList_CScrollableList_00555180.cpp"
+--- a/rebuild/include/engine/NUISystem_CScrollableList.h
++++ b/rebuild/include/engine/NUISystem_CScrollableList.h
+@@ -18,6 +18,12 @@
+     CScrollableList(long);
+     CScrollableList(const CScrollableList&);
+     virtual ~CScrollableList();
++#ifdef FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
++    // Opt-in (2026-12-24, constructor units 0x00555180 / 0x00556350): the overrides of the table 0x0124A72C that no other macro declares; Ego_r.pdb and
++    // FableWin.pdb. Existing slots of CComponent and CChangingStateComponent: no layout change.
++    virtual void Initialise();                                      // slot 43, 0x00555EB0
++    virtual void OnDeactivate();                                    // slot 141, 0x005562A0
++#endif
+ protected:
+     unsigned long TopOfList;                                        // +0x15c
+     unsigned long VisibleListItems;                                 // +0x160

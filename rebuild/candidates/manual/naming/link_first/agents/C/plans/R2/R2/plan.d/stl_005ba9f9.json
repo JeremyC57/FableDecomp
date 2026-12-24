@@ -1,0 +1,16 @@
+[
+[
+"005ba9f9",
+"READY",
+"?Distance_005ba9f9@@YAJABUSIterator@@0@Z",
+"??$__distance@U?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@std@@@std@@YAHABU?$_Rb_tree_iterator@W4EClothingSuitPart@@U?$_Nonconst_traits@W4EClothingSuitPart@@@std@@@0@0ABUinput_iterator_tag@0@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_005ba9f9.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

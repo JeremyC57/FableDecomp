@@ -1,0 +1,210 @@
+--- a/rebuild/src/compiled/00/9b/global_FinalInsertionSortSElement24009b91f0_009b91f0.cpp
++++ b/rebuild/src/compiled/00/9b/global_FinalInsertionSortSElement24009b91f0_009b91f0.cpp
+@@ -10,23 +10,33 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement24 {
++class CDefinitionManager { public: class CDefClassInfo; };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <class _It, class _Cmp> void __fastcall __final_insertion_sort(_It, _It, _Cmp);
++}
++namespace std { template <> struct pair<unsigned long, CDefinitionManager::CDefClassInfo > {
+     unsigned char _body[0x18];
+-};
++}; }
++typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo > SElement24;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > SCompare;
+ 
+-void __fastcall InsertionSort_009b8f70(SElement24* first, SElement24* last, SCompare comp);   // 0x009B8F70
+-void __fastcall UnguardedInsertionSortAux_009b80c0(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x009B80C0
+ 
+-void __fastcall FinalInsertionSort_SElement24_009b91f0(SElement24* first, SElement24* last, SCompare comp)
++namespace std {
++template <> void __fastcall __final_insertion_sort(SElement24* first, SElement24* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_009b8f70(first, first + 16, comp);
+-        UnguardedInsertionSortAux_009b80c0(first + 16, last, (SElement24*)0, comp);
++        std::__insertion_sort(first, first + 16, comp);
++        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement24*)0, comp);
+     }
+     else
+-        InsertionSort_009b8f70(first, last, comp);
++        std::__insertion_sort(first, last, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9b/std_sortClassInfoPair24_009b9490.cpp
++++ b/rebuild/src/compiled/00/9b/std_sortClassInfoPair24_009b9490.cpp
+@@ -10,13 +10,23 @@
+ // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
+-struct SElement24 {
++class CDefinitionManager { public: class CDefClassInfo; };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Size, class _Cmp> void __fastcall __introsort_loop(_It, _It, _Tp*, _Size, _Cmp);
++template <class _It, class _Cmp> void __fastcall __final_insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Cmp> void __fastcall sort(_It, _It, _Cmp);
++}
++namespace std { template <> struct pair<unsigned long, CDefinitionManager::CDefClassInfo > {
+     unsigned char _body[0x18];
+-};
++}; }
++typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo > SElement24;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -26,15 +36,15 @@
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_009b9320(SElement24* first, SElement24* last, SElement24* valueType, long depthLimit, SCompare comp);   // 0x009B9320
+ 
+ 
+-void __fastcall FinalInsertionSort_009b91f0(SElement24* first, SElement24* last, SCompare comp);   // 0x009B91F0
+ 
+-void __fastcall Sort_SElement24_009b9490(SElement24* first, SElement24* last, SCompare comp)
++namespace std {
++template <> void __fastcall sort(SElement24* first, SElement24* last, SCompare comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_009b9320(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_009b91f0(first, last, comp);
++        std::__introsort_loop(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
++        std::__final_insertion_sort(first, last, comp);
+     }
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9b/std_sortheap_009b8ca0.cpp
++++ b/rebuild/src/compiled/00/9b/std_sortheap_009b8ca0.cpp
+@@ -15,6 +15,12 @@
+ // constructors with the real STLport vector copy inline (`_Vector_base(n, a)`: three zero stores, allocate,
+ // start/finish/end-of-storage, then the POD `__uninitialized_copy` -> `__copy_trivial` memmove). Vector model of
+ // the landed 0x00A85420 source.
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp, class _Dist> void __fastcall __pop_heap(_It, _It, _It, _Tp, _Cmp, _Dist*);
++template <class _It, class _Cmp> void __fastcall sort_heap(_It, _It, _Cmp);
++}
+ #include "fable_compiler.h"
+ extern "C" void* __cdecl malloc(unsigned int size);                                    // 0x00BFEA0E
+ extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);     // 0x00BFEAE6
+@@ -69,30 +75,32 @@
+         CArray<unsigned long> GlobalIndices;    // +0x08
+     };
+ };
+-struct SDefClassInfoEntry {                     // std::pair<unsigned long, CDefinitionManager::CDefClassInfo> (0x18 bytes)
++namespace std { template <> struct pair<unsigned long, CDefinitionManager::CDefClassInfo > {                     // std::pair<unsigned long, CDefinitionManager::CDefClassInfo> (0x18 bytes)
+     unsigned long                     first;    // +0x00 CRC of the class name
+     CDefinitionManager::CDefClassInfo second;   // +0x04
+-};
+-struct CKeyPairCompareLess {                    // empty, passed by value
++}; }
++typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo > SDefClassInfoEntry;
++template <> class CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > { public:                    // empty, passed by value
+     bool operator()(const SDefClassInfoEntry& a, const SDefClassInfoEntry& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo > CKeyPairCompareLess_T;
+ 
+-void __fastcall __pop_heap(SDefClassInfoEntry* first, SDefClassInfoEntry* last, SDefClassInfoEntry* result,
+-                           SDefClassInfoEntry value, CKeyPairCompareLess comp, int*);   // 0x009B8770
+ 
+ inline void __pop_heap_aux(SDefClassInfoEntry* first, SDefClassInfoEntry* last, SDefClassInfoEntry*,
+-                           CKeyPairCompareLess comp)
++                           CKeyPairCompareLess_T comp)
+ {
+-    __pop_heap(first, last - 1, last - 1, SDefClassInfoEntry(*(last - 1)), comp, (int*)0);
++    std::__pop_heap(first, last - 1, last - 1, SDefClassInfoEntry(*(last - 1)), comp, (int*)0);
+ }
+ 
+-inline void pop_heap(SDefClassInfoEntry* first, SDefClassInfoEntry* last, CKeyPairCompareLess comp)
++inline void pop_heap(SDefClassInfoEntry* first, SDefClassInfoEntry* last, CKeyPairCompareLess_T comp)
+ {
+     __pop_heap_aux(first, last, (SDefClassInfoEntry*)0, comp);
+ }
+ 
+-void __fastcall sort_heap(SDefClassInfoEntry* first, SDefClassInfoEntry* last, CKeyPairCompareLess comp)
++namespace std {
++template <> void __fastcall sort_heap(SDefClassInfoEntry* first, SDefClassInfoEntry* last, CKeyPairCompareLess_T comp)
+ {
+     while (last - first > 1)
+         pop_heap(first, last--, comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9b/std_Pushheap_009b77b0.cpp
++++ b/rebuild/src/compiled/00/9b/std_Pushheap_009b77b0.cpp
+@@ -13,8 +13,6 @@
+ // `~_Vector_base` (`if (_M_start) free(_M_start)`) and then ~CCharString on Name.
+ // /Gr: first=ecx, hole=edx; `ret 20h` = top + 24-byte pair + the empty comparator.
+ extern "C" void __cdecl free(void* p);                     // 0x00BFEA14
+-namespace N009b77b0 {
+-} // (hoisted to global scope: naming wave 9)
+ class CCharString { public:
+     void* Data;
+     const CCharString& operator=(const CCharString& other);     // 0x0099EFB0
+@@ -27,21 +25,23 @@
+ //   table bound at 0x0045BC09 under the stand-in spelling ??4?$CArray@K@N009b77b0@@.
+ #define FABLE_RETAIL_STLP_VECTOR_ASSIGN
+ #include "engine/CArray.h"
+-namespace N009b77b0 {
+-struct CDefClassBase;
+-namespace CDefinitionManager {
+-struct CDefClassInfo {
++class CDefClassBase;
++class CDefinitionManager { public:
++class CDefClassInfo { public:
+     CCharString Name;                                     // +0x0
+     CDefClassBase* (__cdecl* AllocFunc)();                // +0x4
+     ::CArray<unsigned long> GlobalIndices;                // +0x8
+ };
+-}
+-template<class K, class V> struct pair { K first; V second; };
+-template<class K, class V> struct CKeyPairCompareLess {
+-    bool operator()(const pair<K, V>& a, const pair<K, V>& b) const { return a.first < b.first; }
+ };
++
++template<class K, class V> class CKeyPairCompareLess { public:
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
++};
++typedef std::pair<unsigned long, CDefinitionManager::CDefClassInfo> Elem;
++typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo> Pred;
++namespace std {
+ template<class _RanIt, class _Diff, class _Ty, class _Pr>
+-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
++void __fastcall __push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
+ {
+     for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
+         *(_First + _Hole) = *(_First + _Idx);
+@@ -49,7 +49,5 @@
+     }
+     *(_First + _Hole) = _Val;
+ }
+-typedef pair<unsigned long, CDefinitionManager::CDefClassInfo> Elem;
+-typedef CKeyPairCompareLess<unsigned long, CDefinitionManager::CDefClassInfo> Pred;
+-template void _Push_heap<Elem*, int, Elem, Pred>(Elem*, int, int, Elem, Pred);
+-}
+\ No newline at end of file
++template void __fastcall __push_heap<Elem*, int, Elem, Pred>(Elem*, int, int, Elem, Pred);
++}

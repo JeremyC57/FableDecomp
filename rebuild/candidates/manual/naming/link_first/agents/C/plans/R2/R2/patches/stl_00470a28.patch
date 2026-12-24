@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00470a28.cpp
++++ b/rebuild/src/compiled/00/47/CArraystdpairlong_pushback_00470a28.cpp
+@@ -1,5 +1,5 @@
+-#pragma optimize("s",on)
+ // Byte-exact reconstruction of retail 0x00475e92
++// Leaf: ?resize@?$vector@U?$pair@KVCDefString@@@std@@V?$allocator@U?$pair@KVCDefString@@@std@@@2@@std@@QAEXIABU?$pair@KVCDefString@@@2@@Z
+ // CArray<std::pair<long,long> >::resize  (manifest labels it "push_back";
+ // the body is the classic resize(_Newsize, const T&) dispatch).
+ //
+@@ -31,31 +31,17 @@
+ // reference (single dword pushed; ret 8).  erase / _Insert_n are members of the
+ // same container (this in ecx), declared but not defined here so cl emits the
+ // direct relocation-masked calls with ecx preserved as `this`.
+-
+-struct Pair {
+-    long first;   // +0
+-    long second;  // +4
+-};                // sizeof == 8
+-
+-struct CArrayPair {
+-    Pair* _First;  // +0x00
+-    Pair* _Last;   // +0x04
+-
+-    Pair* begin() const { return _First; }
+-    Pair* end() const   { return _Last; }
+-    unsigned int size() const { return (unsigned int)(_Last - _First); }
+-
+-    // Out-of-line members -> direct __fastcall calls, ecx = this.
+-    void erase_00470a66(Pair* _F, Pair* _L);
+-    void _Insert_n_00470a9c(Pair* _Where, unsigned int _Count, const Pair& _Val);
+-
+-    void resize(unsigned int _Newsize, const Pair& _Val);
+-};
+-
+-void CArrayPair::resize(unsigned int _Newsize, const Pair& _Val)
+-{
+-    if (_Newsize < size())
+-        erase_00470a66(begin() + _Newsize, end());
+-    else
+-        _Insert_n_00470a9c(end(), _Newsize - size(), _Val);
+-}
+\ No newline at end of file
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00469E00 of the same function)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CTextureReplacementDef.h"
++#pragma optimize("s", on)
++#include "engine/CDefString.h"
++template void std::vector<std::pair<unsigned long, CDefString>, std::allocator<std::pair<unsigned long, CDefString> > >::resize(unsigned int, std::pair<unsigned long, CDefString> const&);

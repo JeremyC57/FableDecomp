@@ -1,0 +1,16 @@
+[
+[
+"00b05890",
+"READY",
+"?LowerBound@?$CVectorMap@KVC3DVector@@U?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z",
+"?LowerBound@?$CVectorMap@KVC3DVector@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@@QBEPBU?$pair@KVC3DVector@@@std@@ABK@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00b05890.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

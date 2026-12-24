@@ -1,0 +1,241 @@
+--- a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp
++++ b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp
+@@ -8,15 +8,24 @@
+ // fcomp [next] ; test ah,5 ; jp` (value.key < next->key) and each assignment is two word moves through eax.
+ // The element type is not recovered beyond its size and float key (descriptive names).
+ // Label correction: the catalog's `_Copy_backward<CLandscapeBackgroundPatch::CEdgeToFanBaseMapperElement*>` is propagated.
+-struct SFloatKeyedPair {                          // 8 bytes
++enum EConversationAttitude { };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++}
++namespace std { template <> struct pair<float, EConversationAttitude > {                          // 8 bytes
+     float key;                                    // +0x00
+     long  value;                                  // +0x04
+-};
+-struct SFloatKeyPairLess {
++}; }
++typedef std::pair<float, EConversationAttitude > SFloatKeyedPair;
++template <> class CKeyPairCompareLess<float, EConversationAttitude > { public:
+     bool operator()(const SFloatKeyedPair& a, const SFloatKeyedPair& b) const { return a.key < b.key; }
+ };
++typedef CKeyPairCompareLess<float, EConversationAttitude > SFloatKeyPairLess;
+ 
+-void __fastcall __unguarded_linear_insert(SFloatKeyedPair* last, SFloatKeyedPair value, SFloatKeyPairLess comp)
++namespace std {
++template <> void __fastcall __unguarded_linear_insert(SFloatKeyedPair* last, SFloatKeyedPair value, SFloatKeyPairLess comp)
+ {
+     SFloatKeyedPair* next = last;
+     --next;
+@@ -26,4 +35,5 @@
+         --next;
+     }
+     *last = value;
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/global_UnguardedInsertionSortAuxSFloatKeyedPair004d03c0_004d03c0.cpp
++++ b/rebuild/src/compiled/00/4d/global_UnguardedInsertionSortAuxSFloatKeyedPair004d03c0_004d03c0.cpp
+@@ -1,5 +1,5 @@
+ // _global::UnguardedInsertionSortAux_SFloatKeyedPair_004d03c0(SFloatKeyedPair* first, SFloatKeyedPair* last, SFloatKeyedPair*, SFloatKeyPairLess comp) -- SGI __unguarded_insertion_sort_aux over 8-byte {float key, word} pairs: sink every element below its larger predecessors (no lower-bound test)
+-// Leaf: UnguardedInsertionSortAux_SFloatKeyedPair_004d03c0
++// Leaf: __unguarded_insertion_sort_aux
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D03C0, length 87 bytes (+ int3 padding), `ret 8`.
+ // Caller: the __unguarded_insertion_sort(first, last, comp) front end 0x004D0A30 (`push comp ; push 0 ; call`), from the
+ // __final_insertion_sort of a float-keyed vector (the sibling __unguarded_linear_insert @ 0x004CFCB0 has the same element).
+@@ -12,14 +12,22 @@
+ // last in edx, the unused value-type pointer and the empty comparator on the stack).
+ // Label correction: the catalog's `_Copy_impl<std::pair<EHeroMorphType,CParticleMorphs::CEntry>*,...>` is propagated;
+ // descriptive element names (as the sibling 0x004CFCB0).
+-struct SFloatKeyedPair {                         // 8 bytes
++enum EConversationAttitude { };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++}
++namespace std { template <> struct pair<float, EConversationAttitude > {                         // 8 bytes
+     float key;                                   // +0x00
+     long  value;                                 // +0x04
+-    SFloatKeyedPair(const SFloatKeyedPair& o) : key(o.key), value(o.value) { }   // STLport pair's explicit copy
+-};
+-struct SFloatKeyPairLess {
++    pair(const pair& o) : key(o.key), value(o.value) { }   // STLport pair's explicit copy
++}; }
++typedef std::pair<float, EConversationAttitude > SFloatKeyedPair;
++template <> class CKeyPairCompareLess<float, EConversationAttitude > { public:
+     bool operator()(const SFloatKeyedPair& a, const SFloatKeyedPair& b) const { return a.key < b.key; }
+ };
++typedef CKeyPairCompareLess<float, EConversationAttitude > SFloatKeyPairLess;
+ 
+ inline void __unguarded_linear_insert(SFloatKeyedPair* last, SFloatKeyedPair val, SFloatKeyPairLess comp)
+ {
+@@ -33,8 +41,10 @@
+     *last = val;
+ }
+ 
+-void __fastcall UnguardedInsertionSortAux_SFloatKeyedPair_004d03c0(SFloatKeyedPair* first, SFloatKeyedPair* last, SFloatKeyedPair*, SFloatKeyPairLess comp)
++namespace std {
++template <> void __fastcall __unguarded_insertion_sort_aux(SFloatKeyedPair* first, SFloatKeyedPair* last, SFloatKeyedPair*, SFloatKeyPairLess comp)
+ {
+     for (SFloatKeyedPair* i = first; i != last; ++i)
+         __unguarded_linear_insert(i, SFloatKeyedPair(*i), comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp
++++ b/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp
+@@ -8,21 +8,31 @@
+ // ++i) __linear_insert(first, i, T(*i), comp);` -- the value travels BY VALUE (copied into the
+ // argument area) with the 4-byte comparator functor. /Gr TU (`__fastcall`: first in ecx, last in
+ // edx, comp on the stack). The manifest label (`_Insertion_sort1`) is propagated. One of 9 bodies.
+-struct SElement8 {
++enum EConversationAttitude { };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++}
++namespace std { template <> struct pair<float, EConversationAttitude > {
+     long m_00;
+     long m_04;
+-    SElement8(const SElement8& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
+-};
++    pair(const pair& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
++}; }
++typedef std::pair<float, EConversationAttitude > SElement8;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<float, EConversationAttitude > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<float, EConversationAttitude > SCompare;
+ 
+-void __fastcall LinearInsert_004d0f10(SElement8* first, SElement8* last, SElement8 value, SCompare comp);   // 0x004D0F10
+ 
+-void __fastcall InsertionSort_SElement8_004d14a0(SElement8* first, SElement8* last, SCompare comp)
++namespace std {
++template <> void __fastcall __insertion_sort(SElement8* first, SElement8* last, SCompare comp)
+ {
+     if (first != last)
+         for (SElement8* i = first + 1; i != last; ++i)
+-            LinearInsert_004d0f10(first, i, SElement8(*i), comp);
++            std::__linear_insert(first, i, SElement8(*i), comp);
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/global_SortSElement8004d2470_004d2470.cpp
++++ b/rebuild/src/compiled/00/4d/global_SortSElement8004d2470_004d2470.cpp
+@@ -10,14 +10,25 @@
+ // The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+ // in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+ // propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
++enum EConversationAttitude { };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Size, class _Cmp> void __fastcall __introsort_loop(_It, _It, _Tp*, _Size, _Cmp);
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <class _It, class _Cmp> void __fastcall sort(_It, _It, _Cmp);
++}
+ #include "fable_compiler.h"
+-struct SElement8 {
++namespace std { template <> struct pair<float, EConversationAttitude > {
+     unsigned char _body[0x8];
+-};
++}; }
++typedef std::pair<float, EConversationAttitude > SElement8;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<float, EConversationAttitude > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<float, EConversationAttitude > SCompare;
+ 
+ template<class Size> inline Size Lg(Size n)
+ {
+@@ -27,22 +38,21 @@
+     return k;
+ }
+ 
+-void __fastcall IntrosortLoop_004d2160(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x004D2160
+-void __fastcall InsertionSort_004d14a0(SElement8* first, SElement8* last, SCompare comp);   // 0x004D14A0
+-void __fastcall UnguardedInsertionSortAux_004d03c0(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x004D03C0
+ FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_004d14a0(first, first + 16, comp);
+-        UnguardedInsertionSortAux_004d03c0(first + 16, last, (SElement8*)0, comp);
++        std::__insertion_sort(first, first + 16, comp);
++        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement8*)0, comp);
+     }
+     else
+-        InsertionSort_004d14a0(first, last, comp);
++        std::__insertion_sort(first, last, comp);
+ }
+-void __fastcall Sort_SElement8_004d2470(SElement8* first, SElement8* last, SCompare comp)
++namespace std {
++template <> void __fastcall sort(SElement8* first, SElement8* last, SCompare comp)
+ {
+     if (first != last) {
+-        IntrosortLoop_004d2160(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
++        std::__introsort_loop(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+         FinalInsertionSort(first, last, comp);
+     }
++}
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp
++++ b/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp
+@@ -1,4 +1,4 @@
+-// std::__linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp) -- STLport insertion-sort step over the CSubtitledMessage attitude map's 8-byte pair<float, EConversationAttitude>: a value whose key is below the first element shifts [first, last) up one slot and goes first, anything else goes through the unguarded insert
++// std::__linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, SAttitudeLess comp) -- STLport insertion-sort step over the CSubtitledMessage attitude map's 8-byte pair<float, EConversationAttitude>: a value whose key is below the first element shifts [first, last) up one slot and goes first, anything else goes through the unguarded insert
+ // Leaf: __linear_insert
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0F10, 105 bytes (+ int3 padding), `ret 0Ch`.
+ // Callee: __unguarded_linear_insert(last, val, comp) 0x004CFCB0 (`__fastcall`, last in ecx, the 8-byte value and the
+@@ -12,9 +12,10 @@
+ //   `__copy_backward` (`for (n = last - first; n > 0; --n) *--result = *--last;`, the pair's implicit operator= as
+ //   two dword moves); the by-value argument of the else arm is built in the argument area through pair's memberwise
+ //   copy constructor. `fld val.first ; fcomp [first] ; test ah,5 ; jp` = val.first < first->first.
++enum EConversationAttitude { ATTITUDE_NONE };
++template <class K, class V> class CKeyPairCompareLess;
+ namespace std {
+ 
+-enum EConversationAttitude { ATTITUDE_NONE };
+ 
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+@@ -24,10 +25,13 @@
+     pair(const pair& p) : first(p.first), second(p.second) { }
+ };
+ typedef pair<float, EConversationAttitude> SAttitudeEntry;   // 8 bytes
++}
++template <> class CKeyPairCompareLess<float, EConversationAttitude> { public:
++    bool operator()(const std::SAttitudeEntry& a, const std::SAttitudeEntry& b) const { return a.first < b.first; }
++};
++typedef CKeyPairCompareLess<float, EConversationAttitude> SAttitudeLess;
++namespace std {
+ 
+-struct CKeyPairCompareLess {                    // CKeyPairCompareLess<float, EConversationAttitude>
+-    bool operator()(const SAttitudeEntry& a, const SAttitudeEntry& b) const { return a.first < b.first; }
+-};
+ 
+ template <class RandomAccessIter, class BidirectionalIter, class Distance>
+ inline BidirectionalIter __copy_backward(RandomAccessIter first, RandomAccessIter last, BidirectionalIter result,
+@@ -43,9 +47,10 @@
+     return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+ }
+ 
+-void __fastcall __unguarded_linear_insert(SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp);   // 0x004CFCB0
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
+ 
+-void __fastcall __linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp)
++template <> void __fastcall __linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, SAttitudeLess comp)
+ {
+     if (comp(val, *first)) {
+         copy_backward(first, last, last + 1);

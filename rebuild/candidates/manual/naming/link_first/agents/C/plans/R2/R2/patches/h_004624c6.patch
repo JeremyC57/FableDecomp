@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_operator_00462451.cpp
++++ b/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_operator_00462451.cpp
+@@ -26,12 +26,18 @@
+     long m_index;
+ };
+ 
+-struct CWeaponClassVector {             // retail std::vector<EWeaponClass> (12 bytes)
+-    long* m_first;
+-    long* m_last;
+-    long* m_end;
+-    CWeaponClassVector& operator=(const CWeaponClassVector& other);   // 0x004624C6
++enum EWeaponClass;
++namespace std {
++template <class _Tp> class allocator;
++template <class _Tp, class _Alloc> class vector;
++template <> class vector<EWeaponClass, allocator<EWeaponClass> > { public:
++    EWeaponClass* _M_start;
++    EWeaponClass* _M_finish;
++    EWeaponClass* _M_end_of_storage;
++    vector& operator=(const vector& other);                  // 0x004624C6
+ };
++}
++typedef std::vector<EWeaponClass, std::allocator<EWeaponClass> > CWeaponClassVector;
+ 
+ 
+ class CMeleeCombatAbilityDef : public CParentDefClassBase { public:  // vtable 0x01234D5C

@@ -1,0 +1,30 @@
+[
+[
+"0065fe9a",
+"READY",
+"?clear@CRetailList_CValue_0065d507@@QAEXXZ",
+"?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPatrol@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPatrol@@@@@std@@@std@@QAEXXZ",
+"explicit instantiation of the shared STLport template",
+"patches/stl_instance.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"0053ca7b",
+"READY",
+"?std_list_node_insert@@YGPAPAUInsertNode_0053ca7b@@PAPAU1@PAU1@K@Z",
+"?insert@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@2@U32@ABU?$pair@JJ@2@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_instance.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

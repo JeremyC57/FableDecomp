@@ -1,5 +1,12 @@
-# R2: second research round (2026-12-24)
+# Second research round of C: work in progress
 
-- `match/`: part 1 (CR0): every landed row and every address with two or more names, matched with all plans. Numbers and method in `match/COUNTS.md`. One file per heap (row, heap, kind, plan entry, holder, new name); CLOSED without the name.
-- `READERS_BRIEF.md`: part 2, five readers over the rows that no plan settles (7,036 rows). Their results come to `R1/` to `R5/`, joined later into `PLAN.tsv` and `KITS.tsv`.
-- READY (2,020), BDRAFT (476) and UNTRIED (571) go to the builders without further reading.
+One folder per reader. **Safety copies: nothing here is ready to build or land.** A line READY in a PLAN.tsv is the reader's own word. Main checks a sample first, and the used copies of every line are compared with the full scan of reader R5.
+
+| Folder | Subject | State |
+|---|---|---|
+| R1 | sound library, GameCODA names (SDK_NAMES.tsv) | running |
+| R2 | constructors with two names, function families | paused 2026-12-24 07:50 UTC; 1,312 lines: 486 READY (all on hold), 15 COMPILED, 62 NOEDIT, 1 HAND, 748 OPEN. Patches fit 56cd0826ed, not tried on the present head; dbl_006558ce and dbl_0077bd70 have an old form |
+| R3 | strings, combat, containers | running |
+| R4 | things, creatures, bank files | pausing |
+| R5 | used copies that differ from Fable.exe | full scan running |
+| match | which reader has which row | done |

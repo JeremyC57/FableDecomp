@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8a/CIndexBuffer_CIndexBuffer_008ac5a0.cpp
++++ b/rebuild/src/compiled/00/8a/CIndexBuffer_CIndexBuffer_008ac5a0.cpp
+@@ -1,15 +1,8 @@
+ // Zero the first 3 dword members and return `this`. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T {
+-    int f0;
+-    int f1;
+-    int f2;
+-    T* Init(int a0);
+-};
+-#pragma pack(pop)
+-T* T::Init(int a0) {
+-    this->f0 = 0;
+-    this->f1 = 0;
+-    this->f2 = 0;
+-    return this;
+-}
+\ No newline at end of file
++// Leaf: ??0?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@ABV?$allocator@VCScriptThing@@@1@@Z
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00414DE0 of the same function)
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CScriptThing.h"
++template std::vector<CScriptThing, std::allocator<CScriptThing> >::vector(std::allocator<CScriptThing> const&);

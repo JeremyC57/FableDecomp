@@ -1,0 +1,30 @@
+[
+[
+"00bad2e0",
+"READY",
+"?g_renderStateDefault_01396dd0@@3KA",
+"?D3DTextureUVModeTable@CRenderStateManager@@0PAKA",
+"data name in Ego_r.pdb and FableWin.pdb: ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA = 0x01396DC8 {1,2,3,4}, 0x20 behind D3DTextureCoordWrapStageTable as in Ego_r; the row reads entry TEXTURE_UV_CLAMP (+8)",
+"patches/data_d3dtextureuvmodetable.patch",
+"yes",
+"00b76bc0 reads the same table as g_renderStateValue_01396dc8/dcc/dd0 (list of its own row)",
+"engine/CRenderStateManager.h",
+"-",
+"C",
+""
+],
+[
+"00bcb800",
+"READY",
+"?g_renderStateDefault_01396dd0@@3KA",
+"?D3DTextureUVModeTable@CRenderStateManager@@0PAKA",
+"data name in Ego_r.pdb and FableWin.pdb: ?D3DTextureUVModeTable@CRenderStateManager@@0PAKA = 0x01396DC8 {1,2,3,4}, 0x20 behind D3DTextureCoordWrapStageTable as in Ego_r; the row reads entry TEXTURE_UV_CLAMP (+8)",
+"patches/data_d3dtextureuvmodetable.patch",
+"yes",
+"00b76bc0 reads the same table as g_renderStateValue_01396dc8/dcc/dd0 (list of its own row)",
+"engine/CRenderStateManager.h",
+"-",
+"C",
+""
+]
+]

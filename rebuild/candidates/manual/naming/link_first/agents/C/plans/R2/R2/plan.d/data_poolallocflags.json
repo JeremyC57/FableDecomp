@@ -1,0 +1,30 @@
+[
+[
+"009d5240",
+"READY",
+"?s_allocationFlags@CBankFileAsync@@2KA",
+"?PoolAllocFlags@CBankFileAsync@@0KA",
+"data name in Ego_r.pdb and FableWin.pdb: ?PoolAllocFlags@CBankFileAsync@@0KA (private static); the reader CBankFileAsyncData is a friend, as in engine/CBankFileAsync.h",
+"patches/data_poolallocflags.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"009d52d0",
+"READY",
+"?g_GlobalMemoryFlags@@3KA",
+"?PoolAllocFlags@CBankFileAsync@@0KA",
+"data name in Ego_r.pdb and FableWin.pdb: ?PoolAllocFlags@CBankFileAsync@@0KA (private static); the reader CBankFileAsyncData is a friend, as in engine/CBankFileAsync.h",
+"patches/data_poolallocflags.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

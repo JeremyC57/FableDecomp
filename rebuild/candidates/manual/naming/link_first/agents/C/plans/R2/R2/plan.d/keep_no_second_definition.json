@@ -1,0 +1,44 @@
+[
+[
+"007fa450",
+"KEEP",
+"?GetCompareValue@CVectorCompare_BestForTargeting@@QBEMMM@Z",
+"",
+"compiled as it is at head: own function equal; the object has no strong second definition any more (copy is pick-any now). Next: none",
+"-",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"007faa20",
+"KEEP",
+"?GetCompareValue@CVectorCompare_BestForTargeting@@QBEMMM@Z",
+"",
+"compiled as it is at head: own function equal; the object has no strong second definition any more (copy is pick-any now). Next: none",
+"-",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"007f9660",
+"KEEP",
+"strong definition of ?GetCompareValueForPoint@CVectorCompare_BestForTargeting@@QBEMABVC3DVector@@@Z",
+"",
+"compiled as it is at head: own function equal; the object has no strong second definition any more (copy is pick-any now). Next: none",
+"-",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+]
+]

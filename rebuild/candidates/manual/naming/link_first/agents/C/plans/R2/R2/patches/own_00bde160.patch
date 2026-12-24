@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_OnMapVisibilityChanged_00bde160.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMap_OnMapVisibilityChanged_00bde160.cpp
+@@ -13,27 +13,20 @@
+ //   engine/CLocalDetailCacheMap.h (declaration line 25, opt-in FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONMAPVISIBILITYCHANGED), the Ego_r.pdb / FableWin.pdb spelling.
+ //   Was ?OnMapVisibilityChanged@CLocalDetailCacheMap_Methods@@QAEX_N@Z (the local stand-in `struct CLocalDetailCacheMap_Methods : CLocalDetailCacheMap {...`).
+ //   Body unchanged.
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
+ #define FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONMAPVISIBILITYCHANGED
+ #include "engine/CLocalDetailCacheMap.h"
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_DELETEUNUSEDBLOCKS
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ 
+-struct CQuadTreeElementCalls {
+-    void UnloadStaticContents(CEngineStaticMapFileBlockManager* manager);   // 0x00BDE020
+-};
+-
+-struct CFileBlockManagerCalls {
+-};
+-
+-
+-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
+-//   0x00BE04F0 ?DeleteUnusedBlocks@CEngineStaticMapFileBlockManager@@QAEXXZ (was ?RemoveFinishedBlocks@CFileBlockManagerCalls@@QAEXXZ)
+-class CEngineStaticMapFileBlockManager { public: void DeleteUnusedBlocks(); };
+ void CLocalDetailCacheMap::OnMapVisibilityChanged(bool visible)
+ {
+     if (!visible) {
+-        reinterpret_cast<CQuadTreeElementCalls*>(&this->QuadTree[0])->UnloadStaticContents(this->FileBlockManager);
+-        CFileBlockManagerCalls* manager = reinterpret_cast<CFileBlockManagerCalls*>(this->FileBlockManager);
+-        if (manager)
+-            reinterpret_cast<CEngineStaticMapFileBlockManager*>(manager)->DeleteUnusedBlocks();
++        QuadTree.UnloadStaticContents(FileBlockManager);
++        if (FileBlockManager)
++            FileBlockManager->DeleteUnusedBlocks();
+     }
+-}
+\ No newline at end of file
++}

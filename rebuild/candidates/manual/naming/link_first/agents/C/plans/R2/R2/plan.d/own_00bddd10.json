@@ -1,0 +1,16 @@
+[
+[
+"00bddd10",
+"READY",
+"?CanRelocateData@CQuadTreeElement@@QBE_NJ@Z",
+"?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z",
+"row moved onto the shared header of its class; the new name is the PDB name and the address of the call or table",
+"patches/own_00bddd10.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

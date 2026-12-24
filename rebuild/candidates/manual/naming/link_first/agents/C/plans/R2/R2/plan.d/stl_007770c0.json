@@ -1,0 +1,16 @@
+[
+[
+"007770c0",
+"READY",
+"?UninitCopy_KeyCameraRecord36_007770c0@@YIPAUSKeyCameraRecord36@@PBU1@0PAU1@ABU__false_type@@@Z",
+"??$__uninitialized_copy@PBUGoodsPlace@CTCShop@@PAU12@@std@@YIPAUGoodsPlace@CTCShop@@PBU12@0PAU12@ABU__false_type@0@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_007770c0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

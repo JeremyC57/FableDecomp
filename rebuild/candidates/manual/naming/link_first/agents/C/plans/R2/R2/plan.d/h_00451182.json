@@ -1,0 +1,16 @@
+[
+[
+"00451182",
+"READY",
+"?ListNode_AllocateNode_Variant_K@@YIPAPAXPAPAXPAX1@Z",
+"??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionDeedType@@_N@std@@@1@@Z",
+"the call goes to 0x00451182 in Fable.exe; right name = name of the landed row there",
+"patches/h_00451182.patch",
+"yes",
+"00451998",
+"-",
+"-",
+"A",
+""
+]
+]

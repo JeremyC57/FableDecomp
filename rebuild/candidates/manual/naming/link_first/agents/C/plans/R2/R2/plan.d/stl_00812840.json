@@ -1,0 +1,16 @@
+[
+[
+"00812840",
+"READY",
+"??0SGroupMemberPair_00812840@@QAE@ABUSGroupMemberPairMutable_00812840@@@Z",
+"??0?$pair@$$CB_KVCGroupMemberData@@@std@@QAE@ABU01@@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_00812840.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

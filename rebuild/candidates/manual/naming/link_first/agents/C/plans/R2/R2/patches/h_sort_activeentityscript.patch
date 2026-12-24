@@ -1,0 +1,143 @@
+--- a/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
++++ b/rebuild/src/compiled/00/cb/global_SortSElement1600cbdef0_00cbdef0.cpp
+@@ -1,48 +1,14 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x00CBD700 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
++// std::sort of std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >
++// Leaf: ??$sort@PAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@std@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@std@@YIXPAU?$pair@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@0@0V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CBDEF0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_00cbd700(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x00CBD700
+-void __fastcall InsertionSort_00cbcf20(SElement16* first, SElement16* last, SCompare comp);   // 0x00CBCF20
+-void __fastcall UnguardedInsertionSortAux_00cbb270(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00CBB270
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_00cbcf20(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00cbb270(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_00cbcf20(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_00cbdef0(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_00cbd700(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CCountedPointer.h"
++class CActiveEntityScriptBase;
++typedef std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > SElement;
++typedef CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > SCompare;
++template void __fastcall std::sort(SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
++++ b/rebuild/src/compiled/00/cb/CVectorMap_T_16_00cbdfd0_Sort_00cbdfd0.cpp
+@@ -1,25 +1,11 @@
+-// CVectorMap<T_16_00cbdfd0>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_16_00cbdfd0@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/cb/CGuiVarTransferBool_TransferToGui_00cbdfd0.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement16_00cbdef0` (element size 16); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_16_00cbdfd0::Sort  @ 0x00cbdfd0
+-// Forwards (f0 -> ecx, f4 -> edx, bool fc -> stack) to a fastcall sink,
+-// then clears the flag at +0xd.
+-
+-void __fastcall CGuiVarTransferBool_sink(void *self, int val, bool flag);
+-
+-struct CVectorMap_T_16_00cbdfd0
+-{
+-    void *f0;      // +0x00
+-    int   f4;      // +0x04
+-    char  pad8[4]; // +0x08
+-    bool  fc;      // +0x0c  bool value
+-    bool  fd;      // +0x0d  dirty flag
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_16_00cbdfd0::Sort()
+-{
+-    CGuiVarTransferBool_sink(this->f0, this->f4, this->fc);
+-    this->fd = false;
+-}
+\ No newline at end of file
++// CVectorMap<...>::Sort() of std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >
++// Leaf: ?Sort@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe @ 0x00CBDFD0
++// Body: the shared template (engine/CVectorMap.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CCountedPointer.h"
++class CActiveEntityScriptBase;
++template void CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::Sort();
+--- a/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp
++++ b/rebuild/src/compiled/00/cb/CTCVillage_OnInitialActivate_00cbe010.cpp
+@@ -1,24 +1,11 @@
+-// Byte-exact reconstruction of CTCVillage::OnInitialActivate @ 0x00cbe010
+-// Leaf: OnInitialActivate
+-
+-struct Sub;
+-
+-// callee @ 0xcbdef0: __fastcall(this=ecx, edx arg, stack byte arg)
+-extern "C" void __fastcall Sub_notify(Sub* self, int arg, unsigned char flag);
+-
+-class CTCVillage { public:
+-    Sub*          field0;   // +0x00
+-    int           ParentThing;   // +0x04
+-    // +0x08 padding
+-    char          pad8[4];  // +0x08
+-    unsigned char byte_0c;  // +0x0c
+-    unsigned char byte_0d;  // +0x0d
+-};
+-
+-void __fastcall CTCVillage_OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->byte_0d) {
+-        Sub_notify(self->field0, self->ParentThing, self->byte_0c);
+-        self->byte_0d = 0;
+-    }
+-}
+\ No newline at end of file
++// CVectorMap<...>::Update() of std::pair<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> >
++// Leaf: ?Update@?$CVectorMap@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@V?$CKeyPairCompareLess@_KV?$CCountedPointer@VCActiveEntityScriptBase@@@@@@@@QAEXXZ
++// Retail: Fable.exe @ 0x00CBE010
++// Body: the shared template (engine/CVectorMap.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++#include "engine/CCountedPointer.h"
++class CActiveEntityScriptBase;
++template void CVectorMap<unsigned __int64, CCountedPointer<CActiveEntityScriptBase>, CKeyPairCompareLess<unsigned __int64, CCountedPointer<CActiveEntityScriptBase> > >::Update();

@@ -1,0 +1,16 @@
+[
+[
+"0041e61b",
+"READY",
+"?ShowErrorMessageOnInstance@CManager@NUISystem@@SIXJ@Z",
+"?ShowErrorMessage@@YIXW4ERRORMESSAGE_TYPE@@@Z",
+"the call goes to 0x0041E61B in Fable.exe; right name = name of the landed row there",
+"patches/h_0041e61b.patch",
+"yes",
+"0042dc94",
+"-",
+"-",
+"A",
+""
+]
+]

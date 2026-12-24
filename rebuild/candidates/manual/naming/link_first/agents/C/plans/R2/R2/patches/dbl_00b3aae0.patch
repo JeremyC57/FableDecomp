@@ -1,0 +1,126 @@
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp
+@@ -7,23 +7,16 @@
+ // Shape: the member CEnginePrimitiveHandle (vptr + a primitive pointer zeroed by its inline
+ // constructor) sits at +0x4; the member's address is formed into edi before this class's vtable
+ // store, the handle's base call, vtable and null store follow in init order.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
++// Unit (2026-12-24): the class comes from the shared header; the object also emits the destructor 0x00B3AB10, whose row includes this file.
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+ #define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_FORCEINLINE_RELEASE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+ #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+-#include "engine/CEnginePrimitiveHandle.h"
+-
+-class CEngineInternalAttachedPrimitiveInfo : public CBaseClass { public:                // own vtable 0x012A1AB8, one slot
+-    CEnginePrimitiveHandle Handle;              // +0x04
+-    CEngineInternalAttachedPrimitiveInfo();
+-    virtual ~CEngineInternalAttachedPrimitiveInfo();   // 0x00B3AB10
+-};
+-
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
++#include "engine/CEngineInternalAttachedPrimitiveInfo.h"
+ CEngineInternalAttachedPrimitiveInfo::CEngineInternalAttachedPrimitiveInfo()
+-    : CBaseClass(), Handle()
+ {
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3ab10.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3ab10.cpp
+@@ -9,9 +9,6 @@
+ // Callees: CBaseClass::~CBaseClass @ 0x0099A2E0 (the handle's root, then this class's root as the tail jump); virtual calls on the
+ //   primitive: slot 3 (+0x0C, NotifyReleased, with the handle) when the handle holds its last reference, slot 1 (+0x04, Delete)
+ //   on its last release. Vtable stored: 0x0122F598 (.?AVCEnginePrimitiveHandle@@).
+-// Layout (Ego_r.pdb, 12 bytes): CBaseClass vptr +0x00, PrimitiveHandle (CEnginePrimitiveHandle: vptr + CIVCountedPointer
+-//   <CEnginePersistentPrimitiveBase> Data) +0x04. CEnginePersistentPrimitiveBase : CIVCountedPointeeBase (IVRefCount +0x04;
+-//   engine/CIVCountedPointeeBase.h retail opt-in).
+ // Shape: no vtable store of the class itself = a compiler-generated destructor (VC7.1 drops the dead vptr reset; a user
+ //   `~T() {}` adds the store). The handle's virtual destructor is the FableWin-named inline Clear() (null-safe GetRefCount()
+ //   == 1 test, NotifyReleased(*this), Data.Reset(0) = Release + the second unconditional zero store) followed by the
+@@ -19,60 +16,5 @@
+ //   The implicit ??1 is emitted the way retail's TU emits it: the PDB default constructor defined here emits the vtable,
+ //   its ??_G and the out-of-line implicit destructor (chunk 664 lesson); retail's own constructor is inline at its use site.
+ //   Slot 3's name (NotifyReleased) is the landed spelling, not PDB-attested (descriptive; see NOTES.md).
+-#include "fable_compiler.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0)
+-
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CIVCountedPointeeBase.h"              // retail opt-in: vptr, slot 1 Delete() const, IVRefCount +0x04
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase : public CIVCountedPointeeBase {
+-    friend class CEnginePrimitiveHandle;
+-protected:
+-    virtual void CUnprovenSlot2_012a3d60() = 0;             // slot 2: _purecall in the vtable 0x012A3D60 (no PDB name found)
+-    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle);   // slot 3 (+0x0C)
+-    virtual bool WasRendered() const;                       // slot 4
+-};
+-template <class T> class CIVCountedPointer { public:
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-    unsigned long GetRefCount() const { return Object ? Object->IVRefCount : 0; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CIVCountedPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE void Reset(T* object)
+-    {
+-        Release();
+-        Object = object;
+-        if (object)
+-            ++object->IVRefCount;
+-    }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { public:  // vtable 0x0122F598, 8 bytes
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data; // +0x04
+-    CEnginePrimitiveHandle() { }
+-    unsigned long GetReferenceCount() const { return Data.GetRefCount(); }
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (GetReferenceCount() == 1)
+-            Data->NotifyReleased(*this);
+-        Data.Reset(0);
+-    }
+-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle() { Clear(); }
+-};
+-
+-class CEngineInternalAttachedPrimitiveInfo : public CBaseClass { public:   // vtable 0x012A1AB8, 12 bytes
+-    CEngineInternalAttachedPrimitiveInfo();
+-    CEnginePrimitiveHandle PrimitiveHandle;                 // +0x04
+-};
+-
+-CEngineInternalAttachedPrimitiveInfo::CEngineInternalAttachedPrimitiveInfo()
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x00B3AAE0 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/b3/CEngineInternalAttachedPrimitiveInfo_CEngineInternalAttachedPrimitiveInfo_00b3aae0.cpp"
+diff --git a/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h b/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h
+new file mode 100644
+--- /dev/null
++++ b/rebuild/include/engine/CEngineInternalAttachedPrimitiveInfo.h
+@@ -0,0 +1,12 @@
++#ifndef FABLE_ENGINE_CENGINEINTERNALATTACHEDPRIMITIVEINFO_H
++#define FABLE_ENGINE_CENGINEINTERNALATTACHEDPRIMITIVEINFO_H
++// CEngineInternalAttachedPrimitiveInfo (new 2026-12-24, unit 0x00B3AAE0): one attached primitive of an internal primitive.
++// RTTI .?AVCEngineInternalAttachedPrimitiveInfo@@ : CBaseClass. Member name: Ego_r.pdb. The destructor 0x00B3AB10 is made by the compiler.
++#include "engine/CBaseClass.h"
++#include "engine/CEnginePrimitiveHandle.h"
++class CEngineInternalAttachedPrimitiveInfo : public CBaseClass {
++public:
++    CEngineInternalAttachedPrimitiveInfo();                 // 0x00B3AAE0
++    CEnginePrimitiveHandle PrimitiveHandle;                 // +0x04
++};
++#endif

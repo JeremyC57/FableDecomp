@@ -1,0 +1,16 @@
+[
+[
+"004e001a",
+"READY",
+"??4CBase_00431f10_Derived_004e001a@@QAEAAU0@ABU0@@Z",
+"??4CCreatureNavigationDef@@QAEAAV0@ABV0@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_004e001a.patch",
+"yes",
+"-",
+"engine/CCreatureNavigationDef.h",
+"-",
+"A",
+""
+]
+]

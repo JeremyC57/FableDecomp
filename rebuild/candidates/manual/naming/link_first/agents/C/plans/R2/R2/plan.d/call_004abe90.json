@@ -1,0 +1,16 @@
+[
+[
+"00ead800",
+"READY",
+"??0CScriptThing_Calls@@QAE@ABU0@@Z",
+"??0CScriptThing@@QAE@ABV0@@Z",
+"the call goes to 0x004ABE90 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_004abe90.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

@@ -1,0 +1,16 @@
+[
+[
+"004e281f",
+"READY",
+"?CMember_dtor_004dd159@@YIXPAUCMember@@@Z",
+"??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@J@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ",
+"the call goes to 0x004DD159 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_004dd159.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

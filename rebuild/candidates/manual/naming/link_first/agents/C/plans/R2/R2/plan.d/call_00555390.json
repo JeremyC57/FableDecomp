@@ -1,0 +1,16 @@
+[
+[
+"005562f0",
+"READY",
+"?Dtor@CScrollableList@@QAEXXZ",
+"??1CScrollableList@NUISystem@@UAE@XZ",
+"the call goes to 0x00555390 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00555390.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

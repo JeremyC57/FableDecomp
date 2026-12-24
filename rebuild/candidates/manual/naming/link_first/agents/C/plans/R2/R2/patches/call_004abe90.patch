@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScriptCMurderTwistBuriedGem_Main_00ead800.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistScriptCMurderTwistBuriedGem_Main_00ead800.cpp
+@@ -15,6 +15,10 @@
+ // rotated `while (!((const CEntityScriptBase*)this)->IsActiveThreadTerminating())`.
+ // Naming wave 35: identity reg 00ea8ad3 "MurderTwistBuriedGem" in 00ea8830; Alloc 00ead730; vtable 012ef7c8 slot 1; PDB ?Main@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was CVtable_012ef7c8::Main (wave3/labels_alloc.tsv); PDB ?Main@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@EAEXXZ in FableWin.pdb.
+ //   Was `?Main@CVtable_012ef7c8@@QAEXXZ`; this source now defines the PDB member (class CVtable_012ef7c8 renamed CMurderTwistBuriedGem); same bytes.
++#include "engine/C3DVector.h"
++#include "engine/CCountedPointer.h"
++#define FABLE_RETAIL_NSCRIPT
++#include "engine/CScriptThing.h"
+ struct CGameScriptInterface_Calls {
+     virtual void v000();
+     virtual void v001();
+@@ -26,20 +30,14 @@
+     virtual void Pump();                                    // slot 7 (+0x1c)
+ };
+ 
+-struct CScriptThing_Calls {
+-    void* __vftable;
+-    void* PImp_Data;
+-    void* PImp_Count;
+-    CScriptThing_Calls(const CScriptThing_Calls& other);    // 0x004ABE90
+-};
+ 
+ namespace NScript {
+ class CPredicateBase;
+ class CIsThingAlive { public:                                      // vtable 0x012C32F0
+     virtual bool operator()() const;
+     virtual CPredicateBase* Clone() const;
+-    CScriptThing_Calls Thing;                               // +4
+-    CIsThingAlive(const CScriptThing_Calls& thing) : Thing(thing) { }
++    CScriptThing Thing;                               // +4
++    CIsThingAlive(const CScriptThing& thing) : Thing(thing) { }
+     virtual ~CIsThingAlive();                                       // 0x00E241B0
+ };
+ }
+@@ -64,7 +62,7 @@
+ public:
+     virtual void v00();
+     CGameScriptInterface_Calls* m_pInterface;               // +0x04
+-    CScriptThing_Calls          m_thing;                    // +0x08
++    CScriptThing          m_thing;                    // +0x08
+ private:
+     virtual void Main();                          // PDB ?Main@CMurderTwistBuriedGem@CV_MurderTwistScript@NScript@@EAEXXZ
+ };

@@ -1,0 +1,30 @@
+[
+[
+"00b2cb40",
+"KEEP",
+"?GetDebugName@CVertexShader@@UBE?AVCCharString@@XZ",
+"?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ",
+"no edit needed: the row already uses the shared opt-in FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE; its shader tables name ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ in slot 1 and equal Fable.exe. Next: none",
+"-",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"00b625e0",
+"KEEP",
+"?GetDebugName@CPixelShader@@UBE?AVCCharString@@XZ",
+"?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ",
+"no edit needed: the row already uses the shared opt-in FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE; its shader tables name ?GetDebugName@CShaderBase@@MBE?AVCCharString@@XZ in slot 1 and equal Fable.exe. Next: none",
+"-",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

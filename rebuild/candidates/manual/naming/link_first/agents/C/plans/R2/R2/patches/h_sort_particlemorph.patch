@@ -1,0 +1,999 @@
+--- a/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp
++++ b/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp
+@@ -1,57 +1,31 @@
+-// std::__unguarded_partition(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40 pivot, CKeyPairCompareLess comp) -- quicksort partition of the (long key, 36-byte payload) pairs around a by-value pivot; returns the cut
+-// Leaf: __unguarded_partition
++// std::__unguarded_partition of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081B800, 109 bytes, `ret 2Ch` (link-time __fastcall /Gr TU: first in ecx, last in
+-//   edx, the 0x28-byte pivot and the empty comparator on the stack: 0x28 + 4 = 0x2C). No callees.
+-// Label: the catalog's "std_partition_10ElementSwap" is descriptive; the body is STLport `__unguarded_partition`, the
+-//   40-byte instance of the landed 0x00758B70 (44-byte wound-morph pairs) -- the element is the (long, 36-byte POD) pair
+-//   of the landed _Sort_heap 0x0081C700 / sort 0x0081E090 family (signed key compare, `jge`/`jl`).
+-// Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last; if (!(first
+-//   < last)) return first; iter_swap(first, last); ++first; }` with the pivot key held in ebx; the inlined `__iter_swap`
+-//   temporary (pair copy ctor: key dword, then `rep movsd` x9) is homed in the dead pivot argument slot, the two
+-//   assignments are the implicit `rep movsd` x10.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                // +0x00
+-    B second;                               // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-typedef pair<long, SPayload36> SKeyedBlock40;
+-
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-template <class ForwardIter1, class ForwardIter2, class T>
+-inline void __iter_swap(ForwardIter1 a, ForwardIter2 b, T*)
+-{
+-    T tmp = *a;
+-    *a = *b;
+-    *b = tmp;
+-}
+-
+-template <class ForwardIter1, class ForwardIter2>
+-inline void iter_swap(ForwardIter1 a, ForwardIter2 b)
+-{
+-    __iter_swap(a, b, (SKeyedBlock40*)0);
+-}
+-
+-SKeyedBlock40* __fastcall __unguarded_partition(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40 pivot, CKeyPairCompareLess comp)
+-{
+-    for (;;) {
+-        while (comp(*first, pivot))
+-            ++first;
+-        --last;
+-        while (comp(pivot, *last))
+-            --last;
+-        if (!(first < last))
+-            return first;
+-        iter_swap(first, last);
+-        ++first;
+-    }
+-}
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template SElement* __fastcall std::__unguarded_partition(SElement*, SElement*, SElement, SCompare);
+--- a/rebuild/src/compiled/00/81/STL_makeheap_0081bb50.cpp
++++ b/rebuild/src/compiled/00/81/STL_makeheap_0081bb50.cpp
+@@ -1,48 +1,34 @@
+-// std::__make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp, SKeyedBlock40*, int*) -- heapify a vector of (long key, 36-byte POD) pairs: sift every parent down from the last one to the root
+-// Leaf: __make_heap
++// std::__make_heap of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@0PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081BB50, 119 bytes (+int3 pad), `ret 0Ch` (link-time __fastcall /Gr TU: first in
+-//   ecx, last in edx, then the empty comparator and the value-type / distance-type tag pointers on the stack).
+-// Callee: __adjust_heap(first, parent, len, T(*(first + parent)), comp) @ 0x0081AB40 (__fastcall, `ret 30h`; the manifest's
+-//   `_Adjust_heap<CDebugCone*,int,CDebugCone>` is propagated -- it sifts on the signed first dword).
+ // Caller: 0x0081D4E8, the __partial_sort of the same 40-byte pairs (0x0081D4D0).
+-// Label: the catalog's "std_make_heap_40ByteElement" is descriptive; the body is STLport `__make_heap`.
+ // Identity: the 0x66666667 / sar 4 divide is the 40-byte stride, the element the (long key, 36-byte payload) pair of the
+-//   landed _Sort_heap 0x0081C700 / sort 0x0081E090 family.
+-// Shape: the landed 0x00758C90 (44-byte) form with a 9-dword payload: `if (last - first < 2) return; len = last - first;
+-//   parent = (len - 2) / 2; for (;;) { __adjust_heap(first, parent, len, T(*(first + parent)), comp); if (parent == 0)
+-//   return; parent--; }` -- len and first homed in the 8-byte frame, the cursor first + parent strength-reduced into ebp,
+-//   the by-value pair built in the argument area by STLport pair's memberwise user copy constructor (key dword, then the
+-//   POD payload as `rep movsd` x9).
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                // +0x00
+-    B second;                               // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-typedef pair<long, SPayload36> SKeyedBlock40;
+-
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall __adjust_heap(SKeyedBlock40* first, int holeIndex, int len, SKeyedBlock40 val, CKeyPairCompareLess comp);   // 0x0081AB40
+-
+-void __fastcall __make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp, SKeyedBlock40*, int*)
+-{
+-    if (last - first < 2)
+-        return;
+-    int len = last - first;
+-    int parent = (len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(first, parent, len, SKeyedBlock40(*(first + parent)), comp);
+-        if (parent == 0)
+-            return;
+-        parent--;
+-    }
+-}
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::__make_heap(SElement*, SElement*, SCompare, SElement*, int*);
+--- a/rebuild/src/compiled/00/81/STL_popheapaux_0081bc90.cpp
++++ b/rebuild/src/compiled/00/81/STL_popheapaux_0081bc90.cpp
+@@ -1,44 +1,32 @@
+-// std::__pop_heap_aux(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp) -- pop the heap root of the (long key, 36-byte payload) pairs into the last slot and sift the old last element down from the root
+-// Leaf: __pop_heap_aux
++// std::__pop_heap_aux of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$__pop_heap_aux@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@00V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081BC90, 113 bytes (+int3 pad), `ret 8` (link-time __fastcall /Gr TU: first in ecx,
+-//   last in edx, then the value-type tag pointer and the empty comparator on the stack).
+-// Callee: __adjust_heap(first, 0, len, value, comp) @ 0x0081AB40 (__fastcall, `ret 30h`; manifest label
+-//   `_Adjust_heap<CDebugCone*,int,CDebugCone>` propagated).
+-// Label: the catalog's "_Pop_heap_0<CDebugSphere*,CDebugSphere>" is propagated; the body is STLport `__pop_heap_aux`
+-//   (the out-of-line copy behind `pop_heap(first, last, comp)`) for the 40-byte pairs of the landed _Sort_heap 0x0081C700.
+-// Shape: `__pop_heap(first, last - 1, last - 1, T(*(last - 1)), comp, DISTANCE_TYPE(first))` with __pop_heap inline:
+-//   the by-value T(*(last - 1)) is a frame temporary (pair copy ctor: key dword, then `rep movsd` x9), `*result = *first`
+-//   the implicit `rep movsd` x10 straight into the last slot, the __adjust_heap value argument copied memberwise from the
+-//   temporary into the argument area, len = (last - 1) - first.
+-#include "fable_compiler.h"
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                // +0x00
+-    B second;                               // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-typedef pair<long, SPayload36> SKeyedBlock40;
+-
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall __adjust_heap(SKeyedBlock40* first, int holeIndex, int len, SKeyedBlock40 val, CKeyPairCompareLess comp);   // 0x0081AB40
+-
+-template <class RandomAccessIter, class T, class Compare, class Distance>
+-FABLE_FORCEINLINE void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
+-}
+-
+-void __fastcall __pop_heap_aux(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp)
+-{
+-    __pop_heap(first, last - 1, last - 1, SKeyedBlock40(*(last - 1)), comp, (int*)0);
+-}
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_POP_HEAP_AUX_PASS22
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::__pop_heap_aux(SElement*, SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/81/std_Sortheap_0081c700.cpp
++++ b/rebuild/src/compiled/00/81/std_Sortheap_0081c700.cpp
+@@ -1,47 +1,32 @@
+-// std::_Sort_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess pred) -- Dinkumware _Sort_heap over a (long key, 36-byte POD) vector: pop the root to the back until one element remains
+-// Leaf: _Sort_heap
++// std::sort_heap of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081C700, length 201 bytes (+ int3 padding), `ret 4`.
+ // Identity: the catalog label `_Sort_heap<pair<unsigned long,C3DDummyObject>*,...>` is propagated over the
+-// byte-identical skeleton (stride 0x28: the 0x66666667 / sar 4 divide by 40; Ego_r.pdb C3DDummyObject is 52
+-// bytes). The callee 0x0081AB40 (manifest `_Adjust_heap<CDebugCone*,int,CDebugCone>`, propagated: PDB CDebugCone
+-// starts with a float vector) sifts with a SIGNED compare of the first dword, so the element is a pair of a long
+-// key and a 36-byte POD payload whose real type is not recoverable here (sole caller 0x0081D570 is a
+-// partial_sort front end).
+-// Callees: _Adjust_heap @ 0x0081AB40 (out of line, __fastcall: first in ecx, hole 0 in edx, `ret 30h`).
+-// Shape: /Gr Dinkumware TU, the 0x007590C0 shape with a 9-dword payload: `_Ty(*(_Last - 1))` is a frame
+-// temporary built by the pair's memberwise user copy constructor (key, then `rep movsd` x9), `*_Dest = *_First`
+-// the trivial assignment (`rep movsd` x10), the value argument copied from the temporary the same split way.
+-// The loop calls _Pop_heap_0 directly: Dinkumware's pop_heap `1 < _Last - _First` guard would be a second,
+-// unfolded test inside the loop.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-struct SKeyedBlock40 {                      // std::pair<long, payload> (0x28 bytes)
+-    long       first;                       // +0x00 sort key (signed compare in _Adjust_heap)
+-    SPayload36 second;                      // +0x04
+-    SKeyedBlock40(const SKeyedBlock40& other) : first(other.first), second(other.second) { }
+-};
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall _Adjust_heap(SKeyedBlock40* first, int hole, int bottom, SKeyedBlock40 value,
+-                             CKeyPairCompareLess pred);   // 0x0081AB40
+-
+-inline void _Pop_heap(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40* dest, SKeyedBlock40 value,
+-                      CKeyPairCompareLess pred, int*)
+-{
+-    *dest = *first;
+-    _Adjust_heap(first, 0, int(last - first), value, pred);
+-}
+-
+-inline void _Pop_heap_0(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess pred, SKeyedBlock40*)
+-{
+-    _Pop_heap(first, last - 1, last - 1, SKeyedBlock40(*(last - 1)), pred, (int*)0);
+-}
+-
+-void __fastcall _Sort_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess pred)
+-{
+-    for (; 1 < last - first; --last)
+-        _Pop_heap_0(first, last, pred, (SKeyedBlock40*)0);
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::sort_heap(SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/81/STL_partialsort_0081d4d0.cpp
++++ b/rebuild/src/compiled/00/81/STL_partialsort_0081d4d0.cpp
+@@ -1,55 +1,33 @@
+-// std::__partial_sort(SKeyedBlock40* first, SKeyedBlock40* middle, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp) -- heap-select the smallest (long key, 36-byte payload) pairs into [first, middle) and sort them
+-// Leaf: __partial_sort
++// std::__partial_sort of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081D4D0, 175 bytes (+int3 pad), `ret 0Ch` (link-time __fastcall /Gr TU: first in ecx,
+-//   middle in edx, then last, the value-type tag pointer and the empty comparator on the stack).
+-// Callees: __make_heap @ 0x0081BB50 (first, middle, comp, 0, 0), __adjust_heap @ 0x0081AB40 (the inlined __pop_heap),
+-//   sort_heap @ 0x0081C700 (landed as `_Sort_heap`, `ret 4`).
+-// Label: the catalog's "swap<CDebugSphere>" is propagated; the body is STLport `__partial_sort`, the 40-byte instance of
+-//   the landed 0x00759420 (the particle-morph pairs of the landed _Sort_heap 0x0081C700 / sort 0x0081E090 family).
+-// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first)) __pop_heap(first,
+-//   middle, i, T(*i), comp, DISTANCE_TYPE(first)); sort_heap(first, middle, comp);` with make_heap and __pop_heap inline:
+-//   T(*i) is a frame temporary (pair copy ctor: key dword, then `rep movsd` x9), `*i = *first` the implicit `rep movsd`
+-//   x10, the __adjust_heap value argument copied memberwise into the argument area; middle is homed in the frame and
+-//   reloaded after each pop.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                // +0x00
+-    B second;                               // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-typedef pair<long, SPayload36> SKeyedBlock40;
+-
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-void __fastcall __make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp, SKeyedBlock40*, int*);           // 0x0081BB50
+-void __fastcall __adjust_heap(SKeyedBlock40* first, int holeIndex, int len, SKeyedBlock40 val, CKeyPairCompareLess comp);    // 0x0081AB40
+-void __fastcall sort_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp);                              // 0x0081C700
+-
+-inline void make_heap(SKeyedBlock40* first, SKeyedBlock40* last, CKeyPairCompareLess comp)
+-{
+-    __make_heap(first, last, comp, (SKeyedBlock40*)0, (int*)0);
+-}
+-
+-template <class RandomAccessIter, class T, class Compare, class Distance>
+-inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
+-}
+-
+-void __fastcall __partial_sort(SKeyedBlock40* first, SKeyedBlock40* middle, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp)
+-{
+-    make_heap(first, middle, comp);
+-    for (SKeyedBlock40* i = middle; i < last; ++i)
+-        if (comp(*i, *first))
+-            __pop_heap(first, middle, i, SKeyedBlock40(*i), comp, (int*)0);
+-    sort_heap(first, middle, comp);
+-}
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_INLINE_MAKE_HEAP
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::__partial_sort(SElement*, SElement*, SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp
++++ b/rebuild/src/compiled/00/81/global_SortSElement400081e090_0081e090.cpp
+@@ -1,40 +1,34 @@
+-// SGI sort<SElement40*, Compare>(40-byte elements) -- introsort loop @ 0x0081DC80 to depth 2*lg(n), then the final insertion sort @ 0x0081D3A0
++// std::sort of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081E090, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+ // Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 40) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort` out of line @ 0x0081D3A0.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
+-struct SElement40 {
+-    unsigned char _body[0x28];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_0081dc80(SElement40* first, SElement40* last, SElement40* valueType, long depthLimit, SCompare comp);   // 0x0081DC80
+-
+-
+-void __fastcall FinalInsertionSort_0081d3a0(SElement40* first, SElement40* last, SCompare comp);   // 0x0081D3A0
+-
+-void __fastcall Sort_SElement40_0081e090(SElement40* first, SElement40* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0081dc80(first, last, (SElement40*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_0081d3a0(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::sort(SElement*, SElement*, SCompare);
+--- a/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
++++ b/rebuild/src/compiled/00/81/CVectorMap_T_40_0081e170_Sort_0081e170.cpp
+@@ -1,27 +1,30 @@
+-// CVectorMap<T_40_0081e170>::Sort() -- sort the vector map's elements with its Compare and clear the Dirty flag
+-// Leaf: ?Sort@CVectorMap_T_40_0081e170@
+-// Renamed (fistp2, 2026-10-24) from CGuiVarTransferBool::TransferToGui @ 00/81/CGuiVarTransferBool_TransferToGui_0081e170.cpp: body = `sort(begin (+0), end (+4), Compare (+0xC)) ; Dirty (+0xD) = false` on the retail sorted-vector-map layout (GOTCHAS: CVectorMap = 12-byte vector + empty Compare at +0xC + bool Dirty at +0xD); the callee is labelled `_global::Sort_SElement40_0081e090` (element size 40); the CGuiVarTransferBool::TransferToGui label is propagated nonsense; element type not recoverable, method name descriptive
+-// CVectorMap_T_40_0081e170::Sort  @ 0x0081e170
+-// __fastcall void Sort(CVectorMap_T_40_0081e170* this)
+-
+-struct CGuiTarget;
+-
+-// Callee at 0x0081e090: __fastcall(ecx=obj, edx=field, stackarg=bool)
+-void __fastcall GuiVarStore(CGuiTarget* obj, void* field, bool value);
+-
+-struct CVectorMap_T_40_0081e170
+-{
+-    CGuiTarget* m_obj;   // +0x00
+-    void*       m_field; // +0x04
+-    void*       m_pad08; // +0x08
+-    bool        m_value; // +0x0c
+-    bool        m_dirty; // +0x0d
+-
+-    void Sort();
+-};
+-
+-void CVectorMap_T_40_0081e170::Sort()
+-{
+-    GuiVarStore(this->m_obj, this->m_field, this->m_value);
+-    this->m_dirty = false;
+-}
+\ No newline at end of file
++// CVectorMap<...>::Sort() of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ?Sort@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe @ 0x0081E170
++// Body: the shared template (engine/CVectorMap.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Sort();
+--- a/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
++++ b/rebuild/src/compiled/00/81/CTCVillage_OnInitialActivate_0081e1d0.cpp
+@@ -1,22 +1,30 @@
+-// CTCVillage::OnInitialActivate @ 0x0081e1d0
+-// Leaf: OnInitialActivate
+-struct Target;
+-
+-class CTCVillage { public:
+-    Target* obj;       // +0
+-    int     arg2;      // +4
+-    char    pad8[4];   // +8
+-    unsigned char b;   // +0xc  byte pushed
+-    unsigned char flag;// +0xd  guard/reset flag
+-};
+-
+-// callee at 0x81e090: __fastcall(ecx=obj, edx=arg2, stack=byteval)
+-extern "C" void __fastcall Sub81E090(Target* obj, int arg2, unsigned char byteval);
+-
+-void __fastcall OnInitialActivate(CTCVillage* self)
+-{
+-    if (self->flag) {
+-        Sub81E090(self->obj, self->arg2, self->b);
+-        self->flag = 0;
+-    }
+-}
+\ No newline at end of file
++// CVectorMap<...>::Update() of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ?Update@?$CVectorMap@W4EHeroMorphType@@VCEntry@CParticleMorphs@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@@QAEXXZ
++// Retail: Fable.exe @ 0x0081E1D0
++// Body: the shared template (engine/CVectorMap.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++template void CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> >::Update();
+--- a/rebuild/src/compiled/00/81/STL_linearinsert_0081be30.cpp
++++ b/rebuild/src/compiled/00/81/STL_linearinsert_0081be30.cpp
+@@ -12,31 +12,40 @@
+ // Shape: copy_backward stays a call here (it is out of line in this module); `*first = val` is a 10-dword
+ // `rep movsd` (implicit operator=); the by-value argument copy in the else arm is memberwise -- the key already
+ // loaded for the compare (`mov [eax],ecx`) then 9 dwords -- so the record has a user copy constructor.
++
++enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
++template <class K, class V> class CKeyPairCompareLess;
+ namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_linear_insert(_It, _Tp, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __linear_insert(_It, _It, _Tp, _Cmp);
++}
++class CParticleMorphs { public: class CEntry { public: long Words[9]; }; };
++typedef CParticleMorphs::CEntry SRecordBody24;
+ 
+-struct SRecordBody24 { long Words[9]; };
++namespace std { template <> struct pair<EHeroMorphType, CParticleMorphs::CEntry > {                                // 0x28 bytes
++    EHeroMorphType          Key;                                 // +0x00
++    SRecordBody24 Body;                                // +0x04
++    pair(const pair& r) : Key(r.Key), Body(r.Body) { }
++}; }
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry > SKeyedRecord28;
+ 
+-struct SKeyedRecord28 {                                // 0x28 bytes
+-    long          Key;                                 // +0x00
+-    SRecordBody24 Body;                                // +0x04
+-    SKeyedRecord28(const SKeyedRecord28& r) : Key(r.Key), Body(r.Body) { }
+-};
+-
+-struct CKeyCompareLess {
++template <> class CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry > { public:
+     bool operator()(const SKeyedRecord28& a, const SKeyedRecord28& b) const { return a.Key < b.Key; }
+ };
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry > CKeyCompareLess;
+ 
+-SKeyedRecord28* __fastcall copy_backward(SKeyedRecord28* first, SKeyedRecord28* last, SKeyedRecord28* result);   // 0x0081BA10
+-void __fastcall __unguarded_linear_insert(SKeyedRecord28* last, SKeyedRecord28 val, CKeyCompareLess comp);       // 0x008199F0
+ 
+-void __fastcall __linear_insert(SKeyedRecord28* first, SKeyedRecord28* last, SKeyedRecord28 val, CKeyCompareLess comp)
++namespace std {
++template <class _Tp> _Tp* __fastcall copy_backward(_Tp*, _Tp*, _Tp*);
++template <> void __fastcall __linear_insert(SKeyedRecord28* first, SKeyedRecord28* last, SKeyedRecord28 val, CKeyCompareLess comp)
+ {
+     if (comp(val, *first)) {
+-        copy_backward(first, last, last + 1);
++        std::copy_backward(first, last, last + 1);
+         *first = val;
+     }
+     else
+-        __unguarded_linear_insert(last, val, comp);
++        std::__unguarded_linear_insert(last, val, comp);
++}
+ }
+ 
+-}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp
++++ b/rebuild/src/compiled/00/81/std_unguardedinsertionsortaux_0081a940.cpp
+@@ -1,4 +1,4 @@
+-// std::__unguarded_insertion_sort_aux(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40*, CKeyPairCompareLess comp) -- STLport unguarded insertion sort over 40-byte (long key, 36-byte POD) pairs with the sink step inlined
++// std::__unguarded_insertion_sort_aux(SElement* first, SElement* last, SElement*, CKeyPairCompareLess comp) -- STLport unguarded insertion sort over 40-byte (long key, 36-byte POD) pairs with the sink step inlined
+ // Leaf: ??$__unguarded_insertion_sort_aux@
+ // Retail: Fable.exe @ 0x0081A940, 98 bytes, `ret 8`: __fastcall (the algorithm TUs are /Gr), first in ecx, last in edx;
+ // the value-type tag pointer and the empty 4-byte predicate on the stack.
+@@ -9,17 +9,23 @@
+ // Shape: STLport `__unguarded_insertion_sort_aux` with `__unguarded_linear_insert(i, Tp(*i), comp)` inlined: the
+ // value is rebuilt in the frame by the pair's user copy constructor (key, then `rep movsd` x9), the shifts and the
+ // final drop are the trivial 10-dword `rep movsd` assignment.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
++namespace std { template <class _T1, class _T2> struct pair; }
++template <class K, class V> class CKeyPairCompareLess;
++enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
++class CParticleMorphs { public: class CEntry { public:                         // 36-byte POD payload (copied as one block)
+     unsigned long m_words[9];
++}; };
++namespace std { template <> struct pair<EHeroMorphType, CParticleMorphs::CEntry> {                      // std::pair<long, payload> (0x28 bytes)
++    EHeroMorphType       first;                       // +0x00 sort key (signed compare)
++    CParticleMorphs::CEntry second;                      // +0x04
++    pair(const pair& other) : first(other.first), second(other.second) { }
+ };
+-struct SKeyedBlock40 {                      // std::pair<long, payload> (0x28 bytes)
+-    long       first;                       // +0x00 sort key (signed compare)
+-    SPayload36 second;                      // +0x04
+-    SKeyedBlock40(const SKeyedBlock40& other) : first(other.first), second(other.second) { }
++}
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++template <> class CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> { public:                // empty, passed by value
++    bool operator()(const SElement& a, const SElement& b) const { return a.first < b.first; }
+ };
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
+ namespace std {
+ template <class RandomAccessIter, class Tp, class Compare>
+ void __fastcall __unguarded_linear_insert(RandomAccessIter last, Tp val, Compare comp)
+@@ -40,5 +46,5 @@
+     for (RandomAccessIter i = first; i != last; ++i)
+         __unguarded_linear_insert(i, Tp(*i), comp);
+ }
+-template void __fastcall __unguarded_insertion_sort_aux(SKeyedBlock40*, SKeyedBlock40*, SKeyedBlock40*, CKeyPairCompareLess);
++template void __fastcall __unguarded_insertion_sort_aux(SElement*, SElement*, SElement*, SCompare);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
++++ b/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
+@@ -3,12 +3,18 @@
+ // Leaf: InsertionSort
+ // Layout: retail stride 40; first dword key, remaining 9 dwords copied by rep movsd.
+ #include "fable_compiler.h"
+-template<int N> struct Payload_0081c4f0 { int data[N]; };
+-template<class K, class V> struct Pair_0081c4f0 {
+- K first; V second;
+- Pair_0081c4f0() {} Pair_0081c4f0(const Pair_0081c4f0& p):first(p.first),second(p.second) {}
++enum EHeroMorphType { HERO_MORPH_TYPE_NONE };
++class CParticleMorphs { public: class CEntry { public: int data[9]; }; };
++namespace std {
++template<class K, class V> struct pair {
++    K first; V second;
++    pair() {} pair(const pair& p):first(p.first),second(p.second) {}
+ };
+-struct Compare_0081c4f0 { int state; template<class P> bool operator()(const P& a,const P& b)const {return a.first<b.first;} };
++}
++template<class K, class V> class CKeyPairCompareLess { public: bool operator()(const std::pair<K,V>& a,const std::pair<K,V>& b)const {return a.first<b.first;} };
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++namespace std {
+ template<class T, class C> inline void Unguarded(T* last,T value,C comp) {
+  T* next=last; --next;
+  while(comp(value,*next)) { *last=*next; last=next; --next; }
+@@ -18,12 +24,13 @@
+  for(int count=last-first; count>0; --count) *--result=*--last;
+  return result;
+ }
+-template<class T,class C> void InsertionSort(T* first,T* last,C comp) {
++template<class I,class C> void __fastcall __insertion_sort(I first,I last,C comp) {
+  if(first==last)return;
+- for(T* i=first+1;i!=last;++i) {
+-  T value=*i;
++ for(I i=first+1;i!=last;++i) {
++  SElement value=*i;
+   if(comp(value,*first)) {CopyBackward(first,i,i+1); *first=value;}
+   else Unguarded(i,value,comp);
+  }
+ }
+-template void InsertionSort<Pair_0081c4f0<int,Payload_0081c4f0<9> >,Compare_0081c4f0>(Pair_0081c4f0<int,Payload_0081c4f0<9> >*,Pair_0081c4f0<int,Payload_0081c4f0<9> >*,Compare_0081c4f0);
+\ No newline at end of file
++template void __fastcall __insertion_sort(SElement*,SElement*,SCompare);
++}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/81/global_Pushheap_00819bc0.cpp
++++ b/rebuild/src/compiled/00/81/global_Pushheap_00819bc0.cpp
+@@ -1,5 +1,5 @@
+ // _global::_Push_heap(SLongKeyedRecord40*, int, int, SLongKeyedRecord40, SKeyLess) -- STLport heap sift-up: move the hole toward the top while the parent orders before the value, then drop the value in
+-// Leaf: _Push_heap
++// Leaf: ??$__push_heap@PAUSKeyedBlock40@@HU1@UCKeyPairCompareLess@@@std@@YIXPAUSKeyedBlock40@@HHU1@UCKeyPairCompareLess@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00819BC0, 95 bytes, `ret 0x30`.  No callees.
+ // Element: unnamed 40-byte record keyed by a signed long at +0 (its sort is reached from 0x0081D620, manifest-labelled OnInitLeaf; the PDB's 40-byte CEntry {EBodyLocation Location, ...} has the right size and key type -- unconfirmed; label propagated).
+ // Link-time __fastcall (the algorithm TUs are /Gr): first in ecx, hole in edx, then top, the
+@@ -8,18 +8,26 @@
+ // Predicate: `cmp [parent],value.key ; jge` = signed `parent.m_key < value.m_key`.
+ // Shape: SGI/STLport `__push_heap` -- `parent = (hole - 1) / 2; while (hole > top && comp(first[parent], value))`
+ // (the Dinkumware `_Top < _Hole` spelling flips the compare to `cmp ebp,edi ; jge`).
+-namespace N00819bc0 {
+-struct SLongKeyedRecord40 {
+-    long m_key;                   // +0x0 sort key
+-    long m_words[9];              // +0x4 payload
+-};
++enum EHeroMorphType { HERO_MORPH_TYPE_NONE }; class CParticleMorphs { public: class CEntry { public: long m_words[9]; }; };
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Dist, class _Tp, class _Cmp> void __fastcall __push_heap(_It, _Dist, _Dist, _Tp, _Cmp);
++}
++namespace std { template <> struct pair<EHeroMorphType, CParticleMorphs::CEntry > {
++    EHeroMorphType m_key;                   // +0x0 sort key
++    CParticleMorphs::CEntry second;              // +0x4 payload
++}; }
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry > SLongKeyedRecord40;
+ 
+-struct SKeyLess {
++template <> class CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry > { public:
+     char m_tag;
+     bool operator()(const SLongKeyedRecord40& a, const SLongKeyedRecord40& b) const { return a.m_key < b.m_key; }
+ };
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry > SKeyLess;
+ 
+-void __fastcall _Push_heap(SLongKeyedRecord40* first, int hole, int top, SLongKeyedRecord40 value, SKeyLess comp)
++namespace std {
++template <> void __fastcall __push_heap(SLongKeyedRecord40* first, int hole, int top, SLongKeyedRecord40 value, SKeyLess comp)
+ {
+     int parent = (hole - 1) / 2;
+     while (hole > top && comp(first[parent], value)) {
+@@ -29,4 +37,4 @@
+     }
+     first[hole] = value;
+ }
+-}
+\ No newline at end of file
++}
+--- a/rebuild/src/compiled/00/81/std_adjustheap_0081ab40.cpp
++++ b/rebuild/src/compiled/00/81/std_adjustheap_0081ab40.cpp
+@@ -1,48 +1,33 @@
+-// std::__adjust_heap(SKeyedBlock40* first, int holeIndex, int len, SKeyedBlock40 val, CKeyPairCompareLess comp) -- STLport heap sift-down of a (long key, 36-byte payload) pair heap, then __push_heap
+-// Leaf: ??$__adjust_heap@
++// std::__adjust_heap of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
++// Leaf: ??$__adjust_heap@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@HU12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@HHU10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe @ 0x0081AB40, 154 bytes, `ret 30h`: __fastcall (the algorithm TUs are /Gr), first in ecx -> ebx,
+-// holeIndex in edx; len, the 40-byte value and the empty 4-byte predicate on the stack (4 + 40 + 4 = 0x30).
+ // Callers: the landed sort_heap 0x0081C700 (and its pop_heap/make_heap relatives over the same 40-byte element).
+-// Callee: __push_heap 0x00819BC0 (landed as _Push_heap over the same 40-byte record).
+-// Label: catalogued `_Adjust_heap<CDebugCone*,int,CDebugCone>`, a propagated name: Ego_r.pdb CDebugCone is 40 bytes but
+-// starts with a float vector and sorts by a float at +36, while this row compares the first dword SIGNED
+-// (`cmp esi,edi ; jge`). The element is a pair of a long key and a 36-byte POD payload (the landed sort_heap
+-// 0x0081C700 models it the same way, SKeyedBlock40); its real type is not recoverable from these bytes.
+-// Shape: the 0x008175D0 STLport `__adjust_heap`; the element moves are the trivial 10-dword `rep movsd`
+-// assignment, the value is copied into __push_heap's argument area by the pair's user copy constructor
+-// (`mov [eax],ecx ; lea edi,[eax+4] ; rep movsd` x9: key, then the payload block).
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-struct SKeyedBlock40 {                      // std::pair<long, payload> (0x28 bytes)
+-    long       first;                       // +0x00 sort key (signed compare)
+-    SPayload36 second;                      // +0x04
+-    SKeyedBlock40(const SKeyedBlock40& other) : first(other.first), second(other.second) { }
+-};
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-namespace std {
+-template <class RandomAccessIterator, class Distance, class Tp, class Compare>
+-void __fastcall __push_heap(RandomAccessIterator first, Distance holeIndex, Distance topIndex, Tp val, Compare comp);   // 0x00819BC0
+-
+-template <class RandomAccessIterator, class Distance, class Tp, class Compare>
+-void __fastcall __adjust_heap(RandomAccessIterator first, Distance holeIndex, Distance len, Tp val, Compare comp)
+-{
+-    Distance topIndex = holeIndex;
+-    Distance secondChild = 2 * holeIndex + 2;
+-    while (secondChild < len) {
+-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
+-            secondChild--;
+-        *(first + holeIndex) = *(first + secondChild);
+-        holeIndex = secondChild;
+-        secondChild = 2 * (secondChild + 1);
+-    }
+-    if (secondChild == len) {
+-        *(first + holeIndex) = *(first + (secondChild - 1));
+-        holeIndex = secondChild - 1;
+-    }
+-    __push_heap(first, holeIndex, topIndex, val, comp);
+-}
+-template void __fastcall __adjust_heap(SKeyedBlock40*, int, int, SKeyedBlock40, CKeyPairCompareLess);
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::__adjust_heap(SElement*, int, int, SElement, SCompare);
+--- a/rebuild/src/compiled/00/81/std_finalinsertionsort_0081d3a0.cpp
++++ b/rebuild/src/compiled/00/81/std_finalinsertionsort_0081d3a0.cpp
+@@ -1,63 +1,32 @@
+-// std::__final_insertion_sort(first, last, comp) -- (pair<EHeroMorphType, CParticleMorphs::CEntry> elements, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>) STLport sort tail: insertion-sort the first 16 elements and run the unguarded insertion over the rest, or insertion-sort a short range whole
++// std::__final_insertion_sort of std::pair<EHeroMorphType, CParticleMorphs::CEntry>
+ // Leaf: ??$__final_insertion_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0081D3A0, 81 bytes (+ int3 padding), /Gr __fastcall (first ecx, last edx), `ret 4`
+-//   (the 4-byte comparator); speed TU (`imul` reciprocal for the 40-byte count, threshold `lea edi,[ecx+280h]`).
+ // Identity (proven): __final_insertion_sort<pair<EHeroMorphType, CParticleMorphs::CEntry>*, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>; evidence: its only caller is the sort 0x0081E090 of the 40-byte (EHeroMorphType, 36-byte CEntry) map = Ego_r.pdb CParticleMorphs::Morphs, CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, CKeyPairCompareLess<...> > (this chunk's H016 row 0x0081D980 resizes the same pair vector); 40-byte stride (threshold 0x280); its aux callee 0x0081A940 is the landed 40-byte CKeyPairCompareLess instance.
+-// Label: the manifest's "make_heap<std::pair<unsigned_long,CSoundPair>*,CKeyPairCompareLess<unsigned_long,CSoundPair>_>" is propagated across family H023 (seven bodies that differ only in the element size and the
+-//   call displacements; retail has no identical-code folding, so each address is one instantiation).
+-// Callees: std::__insertion_sort 0x0081C4F0 and std::__unguarded_insertion_sort_aux 0x0081A940 (both __fastcall, out of line).
+-// Shape: the landed __final_insertion_sort 0x004BB520 model: STLport 4.6 with the inline `__unguarded_insertion_sort` passing
+-//   `_STLP_VALUE_TYPE` = `(_Tp*)0` (`push 0`).
+-enum EHeroMorphType { };
+-class CParticleMorphs {
+-public:
+-    class CEntry {                                      // 36 bytes in retail
+-    public:
+-        unsigned char Data[36];
+-    };
+-};
+-namespace std {
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;                                              // +0x0
+-    _T2 second;
+-};
+-}
+-template <class Key, class Value> class CKeyPairCompareLess { };   // empty; passed in a 4-byte slot
+-template <class T> class CCompareString { };                     // empty; passed in a 4-byte slot
+-
+-typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TElem;
+-typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TCompare;
+-
+-namespace std {
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);              // 0x0081C4F0
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp);   // 0x0081A940
+-
+-template <class _Iterator> struct iterator_traits {
+-    typedef typename _Iterator::value_type value_type;
+-};
+-template <class _Tp> struct iterator_traits<_Tp*> {
+-    typedef _Tp value_type;
+-};
+-
+-template <class _RandomAccessIter, class _Compare>
+-inline void __fastcall __unguarded_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    __unguarded_insertion_sort_aux(__first, __last, (typename iterator_traits<_RandomAccessIter>::value_type*)0, __comp);   // _STLP_VALUE_TYPE
+-}
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__last - __first > 16) {
+-        __insertion_sort(__first, __first + 16, __comp);
+-        __unguarded_insertion_sort(__first + 16, __last, __comp);
+-    }
+-    else
+-        __insertion_sort(__first, __last, __comp);
+-}
+-
+-template void __fastcall __final_insertion_sort(TElem*, TElem*, TCompare);
+-}
+\ No newline at end of file
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> SElement;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> SCompare;
++template void __fastcall std::__final_insertion_sort(SElement*, SElement*, SCompare);

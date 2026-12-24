@@ -1,0 +1,16 @@
+[
+[
+"00462451",
+"READY",
+"??4CWeaponClassVector@@QAEAAU0@ABU0@@Z",
+"??4?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAEAAV01@ABV01@@Z",
+"the call goes to 0x004624C6 in Fable.exe; right name = name of the landed row there",
+"patches/h_004624c6.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

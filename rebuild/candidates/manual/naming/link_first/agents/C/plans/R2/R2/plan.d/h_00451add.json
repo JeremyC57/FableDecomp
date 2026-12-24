@@ -1,0 +1,16 @@
+[
+[
+"00451add",
+"READY",
+"?CList_Initialize@ListNodeOwner_00451add@@QAEPAU1@KK@Z",
+"??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABU?$less@W4EWeaponClass@@@1@ABV?$allocator@W4EWeaponClass@@@1@@Z",
+"the call goes to 0x00451ADD in Fable.exe; right name = name of the landed row there",
+"patches/h_00451add.patch",
+"yes",
+"00451303 00453572 00465c54",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,30 @@
+[
+[
+"00b0f790",
+"READY",
+"?clear@list_T_00b0f790@std@@QAEXXZ",
+"?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00B0F630 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00b0f630.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"00b0f810",
+"READY",
+"?clear@list_T_00b0f810@std@@QAEXXZ",
+"?clear@?$_List_base@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00B0F630 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00b0f630.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

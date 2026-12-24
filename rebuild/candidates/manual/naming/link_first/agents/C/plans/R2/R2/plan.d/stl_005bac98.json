@@ -1,0 +1,16 @@
+[
+[
+"005bac98",
+"READY",
+"?RBTree_FindNode@Tree@@QAEPAUNode@@PBH@Z",
+"?_M_lower_bound@?$_Rb_tree@JU?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Select1st@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@ABJ@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_005bac98.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,44 @@
+[
+[
+"00b81450",
+"READY",
+"?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"data name in Ego_r.pdb and FableWin.pdb: ?StaticParticleSims@CEngineClothSimulationMeshBase@@1.. (protected static, CArray)",
+"patches/data_staticparticlesims.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+],
+[
+"0122ad80",
+"READY",
+"?StaticParticleSims@CEngineClothSimulationMeshBase@@2V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"data name in Ego_r.pdb and FableWin.pdb: ?StaticParticleSims@CEngineClothSimulationMeshBase@@1.. (protected static, CArray)",
+"patches/data_staticparticlesims.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"00b81d60",
+"READY",
+"?g_PendingReleaseParticleSims@@3U?$CRetailVector@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArray@V?$CCountedPointer@VCParticleSimulation@@@@@@A",
+"data name in Ego_r.pdb and FableWin.pdb: ?StaticParticleSims@CEngineClothSimulationMeshBase@@1V?$CArr.. (protected static CArray)",
+"patches/data_staticparticlesims.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

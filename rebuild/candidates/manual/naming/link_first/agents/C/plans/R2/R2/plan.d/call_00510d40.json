@@ -1,0 +1,30 @@
+[
+[
+"006d4d40",
+"READY",
+"?clear@CAIFollowerList@@QAEXXZ",
+"?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00510D40 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00510d40.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"006dda20",
+"READY",
+"?clear@CWitnessList@@QAEXXZ",
+"?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ",
+"the call goes to 0x00510D40 in Fable.exe; name of the landed row there; the local stand-in gave way to the shared STL template with the instance declared",
+"patches/call_00510d40.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,283 @@
+--- a/rebuild/src/compiled/00/44/CExplosiveTrailDef_GetSizeofClass_0044c6ab.cpp
++++ b/rebuild/src/compiled/00/44/CExplosiveTrailDef_GetSizeofClass_0044c6ab.cpp
+@@ -1,8 +1,16 @@
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CEXPLOSIVETRAILDEF_ALLOC
++#define FABLE_RETAIL_CEXPLOSIVETRAILDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_EXPLOSIVE_TRAIL_UPDATE_PASS28
++#include "fable_string.h"
++#include "engine/CExplosiveTrailDef.h"
+ #pragma optimize("s",on)
+ 
+ #include "engine/CExplosiveTrailDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-unsigned long __fastcall CExplosiveTrailDef_GetSizeofClass(const CExplosiveTrailDef* self)
++unsigned long CExplosiveTrailDef::GetSizeofClass()
+ {
+-    (void)self;
++    (void)this;
+     return 0x4c;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp
+@@ -1,3 +1,8 @@
+ // Empty member hook. __fastcall this=ecx.
+-struct CFrontEndManager { void Update(int a0); };
+-void CFrontEndManager::Update(int a0) {}
+\ No newline at end of file
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_COBSERVER_DESTRUCTOR
++#define FABLE_RETAIL_CFRONTENDMANAGER_GOTOPREVIOUSSCREEN
++#define FABLE_RETAIL_CVIRTUALKEYBOARD
++#include "engine/CFrontEndManager.h"
++void NUISystem::CFrontEndManager::ProcessEvent(NUISystem::EEvent a0)
++{}
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp
++++ b/rebuild/src/compiled/00/69/CView3DBase_UpdateCameraMovementInfo_0069e870.cpp
+@@ -33,14 +33,18 @@
+     float X0, Y0, X1, Y1;
+ };
+ class CIEngine;
++class CCamera;
++namespace NDisplayView { 
+ struct CView3DBase {
+     virtual void v00();
+     CIEngine*           PEngine;                   // +0x04
+     C2DBoxF             Window;                    // +0x08
+     CCameraMovementInfo CameraMovementInfo;        // +0x18
+-    void UpdateCameraMovementInfo(const CCamera& camera);
++    protected: void UpdateCameraMovementInfo(CCamera const &); public:
+ };
+-void CView3DBase::UpdateCameraMovementInfo(const CCamera& camera)
++} 
++using namespace NDisplayView;
++void NDisplayView::CView3DBase::UpdateCameraMovementInfo(CCamera const & camera)
+ {
+     CameraMovementInfo.LastCam = CameraMovementInfo.CurrentCam;
+     CameraMovementInfo.CurrentCam = camera;
+--- a/rebuild/src/compiled/00/7e/CTCCarriedActionUseBase_vfunc32_007ece60.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCarriedActionUseBase_vfunc32_007ece60.cpp
+@@ -47,12 +47,14 @@
+     CCreatureAction_SheatheItemToInventory(CThingCreatureBase& owner, CCreatureActionBase* next, long kind);   // 0x0069FFD0 (Ego_r + FableWin: reference; respelt, agent DEF8 runs/sheathe1)
+ };
+ 
++class CThing;
+ class CTCCarriedActionUseBase { public:
+     virtual void v00();
+-    void vfunc_32(CThingCreatureBase* user);
++    public: virtual void OnActionUseInHand(CThing &);
+ };
+ 
+-void CTCCarriedActionUseBase::vfunc_32(CThingCreatureBase* user)
++void CTCCarriedActionUseBase::OnActionUseInHand(CThing & user_)
+ {
++    CThingCreatureBase* user = (CThingCreatureBase*)&user_;
+     user->SetCurrentAction(CCreatureAction_SheatheItemToInventory(*user, 0, 100));
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/7f/CTCActivationReceptorBase_Activate_007f76e0.cpp
++++ b/rebuild/src/compiled/00/7f/CTCActivationReceptorBase_Activate_007f76e0.cpp
+@@ -1,18 +1,19 @@
+ // Leaf: ?CTCActivationReceptorBase_Activate@@YIXPAVCTCActivationReceptorBase@@@Z
+ class CTCActivationReceptorBase { public:
+-    char pad0[0x0c];
++    char pad0[0x8];
+     unsigned char Activated;   // +0x0c
+     char pad1[0x20 - 0x0d];
+     unsigned char f20;   // +0x20
+     char pad2[0x28 - 0x21];
+     void* f28;           // +0x28
+-};
++
++    public: virtual void Activate();};
+ 
+ class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
+ 
+-void __fastcall CTCActivationReceptorBase_Activate(CTCActivationReceptorBase* receptor)
++void CTCActivationReceptorBase::Activate()
+ {
+-    receptor->Activated = 1;
+-    if (receptor->f20)
+-        receptor->f28 = ((void*)CWorld::GetFrame());
++    this->Activated = 1;
++    if (this->f20)
++        this->f28 = ((void*)CWorld::GetFrame());
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp
++++ b/rebuild/src/compiled/00/82/CMap_DrawGetSeaLevel_00827870.cpp
+@@ -4,12 +4,13 @@
+ // float member getter; ret 4 => one unused stack arg cleaned.
+ 
+ class CMap { public:
+-    char pad[0x1d08];
++    char pad[0x1d04];
+     float seaLevel; // +0x1d08
+-};
++
++    public: virtual float DrawGetSeaLevel(float) const;};
+ 
+ // this in ECX (self), one unused stack arg (occupies caller cleanup -> ret 4).
+-float __fastcall CMap_DrawGetSeaLevel(CMap* self, int /*edx unused*/, int /*unused stack arg*/)
++float CMap::DrawGetSeaLevel(float) const
+ {
+-    return self->seaLevel;
++    return this->seaLevel;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_GetAnimationTransitionInTime_0087fe60.cpp
++++ b/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_GetAnimationTransitionInTime_0087fe60.cpp
+@@ -1,5 +1,7 @@
++#define FABLE_RETAIL_CCREATUREACTION_STABBEDTODEATH_VIRTUAL_MODEL
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#include "engine/CCreatureAction_StabbedToDeath.h"
+ #include "engine/CCreatureAction_StabbedToDeath.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CCreatureAction_StabbedToDeath_Methods : CCreatureAction_StabbedToDeath {
+-    int GetAnimationTransitionInTime();
+-};
+-int CCreatureAction_StabbedToDeath_Methods::GetAnimationTransitionInTime(){ return 0; }
+\ No newline at end of file
++long CCreatureAction_StabbedToDeath::GetAnimationTransitionInTime() const
++{ return 0; }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9a/E2_E2_009ac9e0.cpp
++++ b/rebuild/src/compiled/00/9a/E2_E2_009ac9e0.cpp
+@@ -1,3 +1,4 @@
+-struct C009ac9e0 { int x; void M(int p0); };
++struct C009ac9e0 { int x; void M(int); };
+ // Leaf: ?M@C009ac9e0@@QAEXH@Z
+-void C009ac9e0::M(int p0){ }
+\ No newline at end of file
++void C009ac9e0::M(int p0)
++{ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_SetHeadroomBits_00a3e330.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_SetHeadroomBits_00a3e330.cpp
+@@ -30,10 +30,10 @@
+     virtual void v000();
+     unsigned char _pad04[0x3c];
+     CSoundSystem* m_pSoundSystem;                      // +0x40
+-    void SetHeadroomBits(long sound);
++    virtual void SetHeadroomBits(unsigned long);
+ };
+ 
+-void CSoundManagerLH::SetHeadroomBits(long sound)
++void CSoundManagerLH::SetHeadroomBits(unsigned long sound)
+ {
+     if (m_pSoundSystem)
+         m_pSoundSystem->GetPlayer()->Play(sound);
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_IsOutputConfigurationSetToHeadphones_00a3e380.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_IsOutputConfigurationSetToHeadphones_00a3e380.cpp
+@@ -30,7 +30,7 @@
+     virtual void v000();
+     unsigned char _pad04[0x3c];
+     CSoundSystem* m_pSoundSystem;                      // +0x40
+-    bool IsOutputConfigurationSetToHeadphones();
++    virtual bool IsOutputConfigurationSetToHeadphones();
+ };
+ 
+ bool CSoundManagerLH::IsOutputConfigurationSetToHeadphones()
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_StopSound_00a3ebf0.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_StopSound_00a3ebf0.cpp
+@@ -17,15 +17,16 @@
+ };
+ 
+ struct CSoundManagerLH {
+-    unsigned char          _pad0[0x44];
++    unsigned char          _pad0[0x40];
+     CASoundEmitter* m_pOwner;               // +0x44
+     unsigned char          _pad1[4];
+     SListenerNode*         m_pListeners;           // +0x4c (sentinel node)
+-    void StopSound(void* map);
++    virtual void StopSound(unsigned long);
+ };
+ 
+-void CSoundManagerLH::StopSound(void* map)
++void CSoundManagerLH::StopSound(unsigned long map_)
+ {
++    void* map = (void*)map_;
+     for (SListenerNode* node = m_pListeners->m_pNext; node != m_pListeners; node = node->m_pNext)
+         node->m_pListener->StopSound(map);
+     m_pOwner->StopSound(map);
+--- a/rebuild/src/compiled/00/a3/CSoundManagerLH_Create3DEmitter_00a3ecb0.cpp
++++ b/rebuild/src/compiled/00/a3/CSoundManagerLH_Create3DEmitter_00a3ecb0.cpp
+@@ -76,25 +76,27 @@
+ };
+ }
+ 
++class CASoundEmitter;
++class C3DVector;
+ class CSoundManagerLH {                                     // vtable 0x0129D2C4
+ public:
+     virtual void v00();
+     virtual void v01();
+     virtual void v02();
+     virtual void v03();
+-    virtual CSoundEmitterLH* Create3DEmitter(const C3DVector& position);
++    public: virtual CASoundEmitter * Create3DEmitter(C3DVector const &);
+     virtual void v05();
+     virtual bool CanAllocateEmitter();                                 // slot 6 (+0x18): entries below the limit
+     unsigned char _04[0x48];                                // +0x04..+0x4b
+     std::list<CSoundEmitterLH*> m_entries;                 // +0x4c
+ };
+ 
+-CSoundEmitterLH* CSoundManagerLH::Create3DEmitter(const C3DVector& position)
++CASoundEmitter * CSoundManagerLH::Create3DEmitter(C3DVector const & position)
+ {
+     if (CanAllocateEmitter()) {
+         m_entries.push_back(new CSoundEmitterLH(this, position));
+         m_entries.back()->Start();
+-        return m_entries.back();
++        return (CASoundEmitter *)(m_entries.back());
+     }
+-    return 0;
++    return (CASoundEmitter *)(0);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_GetEmitterInfo_00af1280.cpp
++++ b/rebuild/src/compiled/00/af/NParticleEngineCParticleDataBank_GetEmitterInfo_00af1280.cpp
+@@ -3,12 +3,16 @@
+ // mov eax,[esp+4]; mov ecx,[ecx+0x1e0]; lea eax,[eax+eax*2]; lea eax,[ecx+eax*4]; ret 4
+ // Return &base[index], where each CCategory is 12 bytes and base = this->m_categories.
+ struct CCategory { char data[12]; };
++namespace NParticleEngine { class CParticleEmitterInfo; }
++namespace NParticleEngine { 
+ struct CParticleDataBank {
+     char pad00[0x1e0];
+     CCategory *m_categories; // +0x1e0
+-    CCategory *GetEmitterInfo(long index);
++    NParticleEngine::CParticleEmitterInfo * GetParticleEmitterInfo(unsigned long);
+ };
+-CCategory *CParticleDataBank::GetEmitterInfo(long index)
++} 
++using namespace NParticleEngine;
++NParticleEngine::CParticleEmitterInfo * NParticleEngine::CParticleDataBank::GetParticleEmitterInfo(unsigned long index)
+ {
+-    return &m_categories[index];
++    return (NParticleEngine::CParticleEmitterInfo *)(&m_categories[index]);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp
++++ b/rebuild/src/compiled/00/b2/NParticleEngineCPSCSplineBase_GetComponentCost_00b202c0.cpp
+@@ -1,2 +1,13 @@
+-struct C00b202c0 { int x; void GetComponentCost(int cost, int p1, int p2, int p3); };
+-void C00b202c0::GetComponentCost(int cost, int p1, int p2, int p3){ }
+\ No newline at end of file
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CPSCBASE_CTOR
++#define FABLE_RETAIL_CPSCBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPARTICLEUPDATEPARAMCALLBACK_IMPLICIT_DTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_PASS23
++#define FABLE_RETAIL_CPSCSPLINEBASE_MEMBERS
++#define FABLE_RETAIL_CCARDINALSPLINE_ENDPOINTS_CTOR
++#define FABLE_RETAIL_CPSCSPLINEBASE_IMPLICIT_DTOR
++#include "engine/CPSCSplineBase.h"
++void NParticleEngine::CPSCSplineBase::GetComponentCost(NParticleEngine::CParticleSystemCost & cost, NParticleEngine::CParticleSystem const & p1, float p2, float p3)
++{ }
+\ No newline at end of file

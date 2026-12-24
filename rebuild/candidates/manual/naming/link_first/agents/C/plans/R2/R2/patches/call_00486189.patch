@@ -1,0 +1,230 @@
+--- a/rebuild/src/compiled/00/9e/CMemoryFile_SetLength_009e9730.cpp
++++ b/rebuild/src/compiled/00/9e/CMemoryFile_SetLength_009e9730.cpp
+@@ -2,12 +2,9 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E9730, length 48 bytes.
+ // Leaf: ?SetLength@CMemoryFile@@UAEXJ@Z
+ // Shape: no frame, `this` stays in ecx (advanced to the vector), `ret 4`.
+-struct CRetailVector_009e9730 {
+-    unsigned char* m_first;
+-    unsigned char* m_last;
+-    unsigned char* m_end;
+-    void resize(unsigned long size, const unsigned char& value);   // 0x00486189
+-};
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
++typedef std::vector<unsigned char, std::allocator<unsigned char> > CRetailVector_009e9730;
+ 
+ class CMemoryFile { public:
+     unsigned char _pad00[0x8];
+--- a/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_ReadFromFile_00aa48d0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DAnimFileXSequenceChunk_ReadFromFile_00aa48d0.cpp
+@@ -8,7 +8,9 @@
+ // inline `rep movsd/movsb` memcpy and re-read pointer/count/position updates, else the overflow reader),
+ // skipped for a non-positive size. Branch polarity matters: the accessor tests `size != 0` first (begin is
+ // the fall-through value) and the read tests `size <= remaining` (`cmp size,[rem] ; jg overflow`).
++#include "stlport/fable_containers.h"
+ #include "fable_compiler.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -46,7 +48,6 @@
+     T* m_pBegin;                            // +0
+     T* m_pEnd;                              // +4
+     T* m_pEndOfStorage;                     // +8
+-    void resize(unsigned long n, const T& value);   // 0x00486189
+ };
+ 
+ inline unsigned char* GetData(CArray<unsigned char>& a)
+@@ -65,6 +66,6 @@
+ 
+ void C3DAnimFileXSequenceChunk::ReadFromFile(CDataInputStream& in, unsigned long size, CChunkedFileLoader& loader)
+ {
+-    CompressedData.resize(size, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(CompressedData).resize(size, 0);
+     in.Read(GetData(CompressedData), size);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseHiddenMaterials_00bec8d0.cpp
++++ b/rebuild/src/compiled/00/be/CEngineInternalPrimitiveMorphInfo_InitialiseHiddenMaterials_00bec8d0.cpp
+@@ -14,6 +14,8 @@
+ // through the re-read vector start; the &set and &HiddenMaterials pointers live in frame words (register pressure). The count
+ // in ebp and &set in a frame word need the same-TU stand-in body of the out-of-line _M_find (a read-only walk; only its
+ // visibility matters); declared only, VC7.1 swaps them.
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ class CCharString {
+ public:
+     void* m_pData;                                 // 4 bytes in retail
+@@ -35,8 +37,6 @@
+ };
+ 
+ namespace std {
+-template <class T> struct less { };
+-template <class T> class allocator { };
+ template <class T> struct _Identity { };
+ struct _Rb_tree_node_base {
+     bool                _M_color;
+@@ -101,7 +101,6 @@
+     T* _M_start;
+     T* _M_finish;
+     T* _M_end_of_storage;
+-    void resize(unsigned int newSize, const T& x);     // 0x00486189
+     T& operator[](unsigned int n) { return *(_M_start + n); }
+ };
+ 
+@@ -118,7 +117,7 @@
+ void CEngineInternalPrimitiveMorphInfo::InitialiseHiddenMaterials(const C3DMesh2& mesh)
+ {
+     unsigned long count = mesh.MaterialCount;
+-    HiddenMaterials.resize(count, false);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(HiddenMaterials).resize(count, false);
+     for (unsigned long i = 0; i < count; ++i) {
+         bool hidden = false;
+         HiddenMaterialSet::iterator it = HiddenMaterialNames.find(mesh.Materials[i].Name);
+--- a/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3afc0.cpp
++++ b/rebuild/src/compiled/00/f3/CRangeCompressor_Compress_00f3afc0.cpp
+@@ -9,13 +9,14 @@
+ // inline accessor that yields the array object itself when empty. The bound is written out at both uses (a
+ // `size` local moves the values into other registers).
+ // Leaf: ?Compress@CRangeCompressor@@QAEJPBXJJAAV?$CArray@E@@@Z
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ template<class T> class CArray { public:
+     T* m_first;                                                 // +0
+     T* m_last;                                                  // +4
+     T* m_end;                                                   // +8
+     unsigned long GetSize() const { return (unsigned long)(m_last - m_first); }
+     T* GetData() { return GetSize() ? m_first : (T*)this; }
+-    void resize(unsigned long size, const T& value);           // 0x00486189 (CArray<unsigned char>)
+ };
+ 
+ struct CRangeCompressor {
+@@ -28,8 +29,8 @@
+     __int64 bound = (__int64)width * height + 1;
+     if (bound < 0 || bound > 0x7fffffff)
+         return 0;
+-    out.resize(width * height + 1, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(out).resize(width * height + 1, 0);
+     long produced = Compress(source, width, height, out.GetData(), width * height + 1);
+-    out.resize(produced, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(out).resize(produced, 0);
+     return produced;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9e/CMemoryFile_OpenFromFile_009e9420.cpp
++++ b/rebuild/src/compiled/00/9e/CMemoryFile_OpenFromFile_009e9420.cpp
+@@ -8,7 +8,9 @@
+ // argument slot; finally slot 3 reads `length` bytes into the buffer start with the process argument.
+ // Members per the PDB CMemoryFile (retail packs DataBuffer in 12 bytes: Opened +0x1c, Pathname +0x20).
+ // Naming (NF491 sr491): self ?OpenFromFile@CMemoryFile@@QAEXPAVCAFile@@JPAVCASuspendableProcess@@@Z -> ?OpenFromFile@CMemoryFile@@QAEXAAVCAFile@@JPAVCASuspendableProcess@@@Z (ptr2ref p0; SELF_EDIT_CLASSES signature_unique: the one PDB overload)
++#include "stlport/fable_containers.h"
+ #include <stddef.h>    // wchar_t
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ 
+ class CWideStringData;
+ class CASuspendableProcess;
+@@ -35,7 +37,6 @@
+     unsigned char* m_start;
+     unsigned char* m_finish;
+     unsigned char* m_endOfStorage;
+-    void resize(unsigned long newSize, const unsigned char& fill = (unsigned char)0);   // 0x00486189
+ };
+ 
+ class CMemoryFile { public:
+@@ -56,6 +57,6 @@
+     Length = length;
+     Opened = true;
+     unsigned long blockSize = file.GetBlockSize();
+-    DataBuffer.resize((length + blockSize - 1) / blockSize * blockSize);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(DataBuffer).resize((length + blockSize - 1) / blockSize * blockSize);
+     file.Read(DataBuffer.m_start, length, process);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
++++ b/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
+@@ -10,14 +10,15 @@
+ // Shape: the vector's inline constructor zeroes its three words through edi; the `0` fill value is a byte
+ // temporary in the `push ecx` frame slot (`mov [esp+0Fh],al`); Workspace = the vector's first pointer and
+ // WorkspaceSize stored after the resize.
++#include "stlport/fable_containers.h"
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ 
+ struct CByteVector {                                        // retail std::vector<unsigned char> (12 bytes)
+     unsigned char* m_pFirst;
+     unsigned char* m_pLast;
+     unsigned char* m_pEnd;
+     CByteVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+-    void resize(unsigned int size, const unsigned char& value);   // 0x00486189
+ };
+ 
+ class CACompressor : public CBaseClass { public:                          // vtable 0x0129B424
+@@ -30,7 +31,7 @@
+ 
+ CACompressor::CACompressor(long workspaceSize)
+ {
+-    OwnWorkspace.resize(workspaceSize, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(OwnWorkspace).resize(workspaceSize, 0);
+     Workspace = OwnWorkspace.m_pFirst;
+     WorkspaceSize = workspaceSize;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e93c0.cpp
++++ b/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e93c0.cpp
+@@ -11,8 +11,10 @@
+ //   calling it inline schedules the Opened byte before the Length store), the zero fill value a byte temporary homed in the
+ //   dead `length` slot, then the inline memcpy (`rep movsd ; rep movsb`) into the buffer's data, selected by an inline
+ //   `GetData()` (`size() ? start : (T*)this`, the `jne` over `mov eax,esi`).
++#include "stlport/fable_containers.h"
+ #include <string.h>
+ #include <stddef.h>
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ 
+ class CWideString {
+ public:
+@@ -25,7 +27,6 @@
+     T* _M_finish;
+     T* _M_end_of_storage;
+     unsigned long size() const { return _M_finish - _M_start; }
+-    void resize(unsigned long n, const T& value);       // 0x00486189
+     T* GetData() { return size() ? _M_start : (T*)this; }
+ };
+ 
+@@ -47,6 +48,6 @@
+     Position = 0;
+     Length = length;
+     Opened = true;
+-    DataBuffer.resize(length, 0);
++    reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(DataBuffer).resize(length, 0);
+     memcpy(DataBuffer.GetData(), data, length);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e94a0.cpp
++++ b/rebuild/src/compiled/00/9e/CMemoryFile_Open_009e94a0.cpp
+@@ -12,6 +12,8 @@
+ //   the 12-byte STLport vector<unsigned char>), Opened +0x1c, Pathname +0x20 -- engine/CMemoryFile.h is the PDB layout (16-byte
+ //   container), so a local model is used. String "File does not exist: " @ 0x0129C37C.
+ // Shape: the exception path follows the landed Read (no EH frame: the TU has no /EHsc, the throw leaves locals undestroyed).
++#include "stlport/fable_containers.h"
++template <> void std::vector<unsigned char, std::allocator<unsigned char> >::resize(unsigned int, unsigned char const &);   // 0x00486189
+ class CCharString { public:
+     void* PStringData;
+     CCharString(const char* text, long length);         // 0x0099EBF0
+@@ -76,7 +78,6 @@
+     T* _M_end_of_storage;
+     T* begin() { return _M_start; }
+     unsigned long size() const { return _M_finish - _M_start; }
+-    void resize(unsigned long n, const T& value);       // 0x00486189
+ };
+ 
+ class CMemoryFile {
+@@ -97,7 +98,7 @@
+     if (CAFile::PathExists(fullPath)) {
+         CDiskFileWin32 file(pathname, access, flags);
+         Length = file.Length;
+-        DataBuffer.resize(file.Length, 0);
++        reinterpret_cast<std::vector<unsigned char, std::allocator<unsigned char> >&>(DataBuffer).resize(file.Length, 0);
+         if (Length > 0)
+             file.Read(DataBuffer.begin(), file.Length, 0);
+         AccessType = access;

@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd2410.cpp
++++ b/rebuild/src/compiled/00/cd/CRegion_SetMiniMapRegionExitTextOffsetX_00cd2410.cpp
+@@ -1,15 +1,10 @@
+-#pragma optimize("s",on)
+-// Leaf: SetMiniMapRegionExitTextOffsetX
+-class CRegion;
+-
+-extern "C" void* __cdecl helper_4292c0(void* arg);
+-
+-class CRegion { public:
+-    void* f0;
+-};
+-
+-CRegion* __fastcall SetMiniMapRegionExitTextOffsetX(CRegion* self)
+-{
+-    self->f0 = helper_4292c0(self->f0);
+-    return self;
+-}
+\ No newline at end of file
++// Leaf: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@VCScriptGameResourceObjectScriptedThingBase@@@std@@@2@@std@@QAEAAU01@XZ
++// Body: the shared STLport template, explicit instantiation (form of the landed row 0x00429CEA of the same function)
++#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_MAP
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CScriptGameResourceObjectScriptedThingBase.h"
++/*?CCharString*/
++template std::_Rb_tree_iterator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Nonconst_traits<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > > & std::_Rb_tree_iterator<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase>, std::_Nonconst_traits<std::pair<CCharString const, CScriptGameResourceObjectScriptedThingBase> > >::operator++();

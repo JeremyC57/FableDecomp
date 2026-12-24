@@ -1,0 +1,72 @@
+--- a/rebuild/src/compiled/00/5f/std_Pushheap_005f7d85.cpp
++++ b/rebuild/src/compiled/00/5f/std_Pushheap_005f7d85.cpp
+@@ -1,28 +1,13 @@
+-// std::_Push_heap(std::pair<long,long>* first, int hole, int top, std::pair<long,long> val, CKeyPairCompareLess pred) -- percolate a keyed 8-byte pair up a binary heap
++// std::__push_heap of std::pair<long, EHeroAbility >
++// Leaf: ??$__push_heap@PAU?$pair@JW4EHeroAbility@@@std@@HU12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@HHU10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z
+ // Flags: /Gr
+-// Leaf: _Push_heap
+ // Retail: Fable.exe @ 0x005F7D85, 62 bytes, size-optimised region (unaligned, `jmp` into the loop test).
+-// STLport `__push_heap` (catalog `_Push_heap`): `for (idx = (hole-1)/2; hole > top && pred(first[idx], val); idx = (hole-1)/2)
+-// { first[hole] = first[idx]; hole = idx; } first[hole] = val;` under /Gr (first=ecx, hole=edx,
+-// top/val/pred on the stack, `ret 10h` = top + 8-byte pair + 4-byte empty comparator).
+-// The element stride is 8 and the key compare is signed (`cmp [ecx+eax*8],edi ; jge`): the
+-// propagated label `pair<unsigned long,CSoundPair>` cannot be right (CSoundPair is 8 bytes in the
+-// PDB and the key would compare unsigned), so the element is modelled as a signed key + one dword.
+-// `#pragma optimize("s", on)` keeps the unrotated loop (`lea eax,[esi-1] ; jmp test`).
++// Body: the shared template (stlport/fable_containers.h); element type of the callers in the same instantiation
+ #pragma optimize("s", on)
+-namespace N005f7d85 {
+-template<class K, class V> struct pair { K first; V second; };
+-struct CKeyPairCompareLess {
+-    bool operator()(const pair<long, long>& a, const pair<long, long>& b) const { return a.first < b.first; }
+-};
+-template<class _RanIt, class _Diff, class _Ty, class _Pr>
+-inline void _Push_heap(_RanIt _First, _Diff _Hole, _Diff _Top, _Ty _Val, _Pr _Pred)
+-{
+-    for (_Diff _Idx = (_Hole - 1) / 2; _Hole > _Top && _Pred(*(_First + _Idx), _Val); _Idx = (_Hole - 1) / 2) {
+-        *(_First + _Hole) = *(_First + _Idx);
+-        _Hole = _Idx;
+-    }
+-    *(_First + _Hole) = _Val;
+-}
+-template void _Push_heap<pair<long, long>*, int, pair<long, long>, CKeyPairCompareLess>(pair<long, long>*, int, int, pair<long, long>, CKeyPairCompareLess);
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_STLP_DECAL_HEAP
++#include "stlport/fable_containers.h"
++#include "engine/CVectorMap.h"
++enum EHeroAbility { HERO_ABILITY_NONE };
++typedef std::pair<long, EHeroAbility > SElement;
++typedef CKeyPairCompareLess<long, EHeroAbility > SCompare;
++template void __fastcall std::__push_heap(SElement*, int, int, SElement, SCompare);
+--- a/rebuild/src/compiled/00/5f/global_ConstructString_005fa0c3.cpp
++++ b/rebuild/src/compiled/00/5f/global_ConstructString_005fa0c3.cpp
+@@ -1,3 +1,23 @@
+-#pragma optimize("s",on)
+-int __stdcall h_005fa0c3(int a, int z, int b);
+-int __stdcall fn_005fa0c3(int a1, int a2){ return h_005fa0c3(a1, 0, a2); }
+\ No newline at end of file
++
++// Leaf: std::partial_sort
++// Body: STLport 4.6 _algo.h front end of __partial_sort 0x005F9D4E (first and middle pass through in ecx / edx)
++#pragma optimize("s", on)
++enum EHeroAbility { HERO_ABILITY_NONE };
++namespace std {
++template <class _T1, class _T2> struct pair { _T1 first; _T2 second; pair(const pair& other) : first(other.first), second(other.second) { } };
++template <class _RandomAccessIter, class _Tp, class _Compare>
++void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*, _Compare __comp);
++}
++template <class K, class V> class CKeyPairCompareLess { public:
++    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
++};
++typedef std::pair<long, EHeroAbility> SElement;
++typedef CKeyPairCompareLess<long, EHeroAbility> SCompare;
++namespace std {
++template <class _RandomAccessIter, class _Compare>
++void __fastcall partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
++{
++    __partial_sort(__first, __middle, __last, (SElement*)0, __comp);
++}
++template void __fastcall partial_sort(SElement*, SElement*, SElement*, SCompare);
++}

@@ -1,0 +1,16 @@
+[
+[
+"004c5d80",
+"READY",
+"?CTCGraphicAppearance_dtor@@YIXPAUCTCGraphicAppearance@@@Z",
+"??1CTCGraphicAppearance@NGraphicAppearance@@UAE@XZ",
+"the call goes to 0x004C5DA0 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_004c5da0.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

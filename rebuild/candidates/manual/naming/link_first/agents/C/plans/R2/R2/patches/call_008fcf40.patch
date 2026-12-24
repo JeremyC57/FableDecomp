@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_OnActivate_009445f0.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkSawingWood_OnActivate_009445f0.cpp
+@@ -14,6 +14,9 @@
+ // returns; any failure clears it and terminates the state group. The creature is a named local taken before
+ // the reservation call (retail loads PBrain->PCreature before the address pushes; inline it moves between them). `this` is the PDB header layout (pack 1:
+ // PSawhorse sits unaligned at +0x15); PBrain lives in the flattened base bytes at +0x04.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIStateGroup_WorkSawingWood.h"
+ 
+ class CTCBase;
+@@ -59,7 +62,6 @@
+ struct CAIStateGroup_WorkSawingWood_Methods : CAIStateGroup_WorkSawingWood {
+     CAIBrain* GetPBrain() const { return *(CAIBrain* const*)_base_0x04; }   // CAIStateGroupBase::PBrain (+0x04)
+     const CIntelligentPointer<CThing>& Sawhorse() const { return *(const CIntelligentPointer<CThing>*)PSawhorse; }
+-    void Terminate();                           // 0x008FCF40
+     void OnActivate();
+ };
+ 
+@@ -75,5 +77,5 @@
+         }
+     }
+     TookActionPoint = false;
+-    Terminate();
++    reinterpret_cast<CAIStateGroupBase*>(this)->Terminate();
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkHammerAnvil_OnActivate_00944d10.cpp
+@@ -14,6 +14,9 @@
+ // returns; any failure clears it and terminates the state group. The creature is a named local taken before
+ // the reservation call (retail loads PBrain->PCreature before the address pushes; inline it moves between them). `this` is the PDB header layout (pack 1:
+ // PAnvil sits unaligned at +0x15); PBrain lives in the flattened base bytes at +0x04.
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#include "engine/CAIStateGroupBase.h"
+ #include "engine/CAIStateGroup_WorkHammerAnvil.h"
+ 
+ class CTCBase;
+@@ -59,7 +62,6 @@
+ struct CAIStateGroup_WorkHammerAnvil_Methods : CAIStateGroup_WorkHammerAnvil {
+     CAIBrain* GetPBrain() const { return *(CAIBrain* const*)_base_0x04; }   // CAIStateGroupBase::PBrain (+0x04)
+     const CIntelligentPointer<CThing>& Anvil() const { return *(const CIntelligentPointer<CThing>*)PAnvil; }
+-    void Terminate();                           // 0x008FCF40
+     void OnActivate();
+ };
+ 
+@@ -75,5 +77,5 @@
+         }
+     }
+     TookActionPoint = false;
+-    Terminate();
++    reinterpret_cast<CAIStateGroupBase*>(this)->Terminate();
+ }
+\ No newline at end of file

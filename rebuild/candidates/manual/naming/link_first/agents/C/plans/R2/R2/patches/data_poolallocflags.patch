@@ -1,0 +1,40 @@
+--- a/rebuild/src/compiled/00/9d/CBankFileAsync_SetEnableFailureHandling_009d5240.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsync_SetEnableFailureHandling_009d5240.cpp
+@@ -8,10 +8,11 @@
+ {
+ public:
+     static void __fastcall SetEnableFailureHandling(bool enable);
+-    static unsigned long s_allocationFlags;              // 0x013CA868
++private:
++    static unsigned long PoolAllocFlags;              // 0x013CA868
+ };
+ 
+ void __fastcall CBankFileAsync::SetEnableFailureHandling(bool enable)
+ {
+-    s_allocationFlags = enable ? 0 : 2;
++    PoolAllocFlags = enable ? 0 : 2;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0.cpp
++++ b/rebuild/src/compiled/00/9d/CBankFileAsyncData_SetupBuffer_009d52d0.cpp
+@@ -31,7 +31,10 @@
+     CCriticalSectionLock(_RTL_CRITICAL_SECTION& section, bool tryOnly); // 0x00A62920 ??0CCriticalSectionLock@@QAE@AAU_RTL_CRITICAL_SECTION@@_N@Z
+     ~CCriticalSectionLock(); // 0x00A629A0
+ };
+-extern unsigned long g_GlobalMemoryFlags; // 0x013CA868
++class CBankFileAsync {
++    friend class CBankFileAsyncData;
++    static unsigned long PoolAllocFlags; // 0x013CA868
++};
+ struct CBankFileAsyncRetail : CBankFile {                     // the retail async bank: CBankFile (0x110) and its own state
+     unsigned char _pad_0x110[0x14c - sizeof(CBankFile)];
+     _RTL_CRITICAL_SECTION CriticalSection; // +0x14c, retail async-bank view
+@@ -68,7 +71,7 @@
+         return true;
+     if (MemoryPool) {
+         unsigned long size = BankFile->Align(Length + SkipBytes);
+-        unsigned long flags = g_GlobalMemoryFlags;
++        unsigned long flags = CBankFileAsync::PoolAllocFlags;
+         if (!allocate)
+             flags |= 3;
+         if (MemoryPool->AllocateResource(&MemoryHandle, &MovableResource, size, flags)) {

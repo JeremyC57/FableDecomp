@@ -1,0 +1,30 @@
+[
+[
+"00680460",
+"READY",
+"?_Push_heap@N00680460@@YIXPAUSPair@1@JJU21@USLess@1@@Z",
+"??$__push_heap@PAU?$pair@W4EReactionSpeechType@@J@std@@HU12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@HHU10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z",
+"std template of the element type (explicit specialization, code of the row unchanged); right name of 0x%s: see new_names",
+"patches/h_sort_reactionspeech.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"00680dc0",
+"READY",
+"?LinearInsert_00680cb0@@YIXPAUSElement8@@0U1@USCompare@@@Z",
+"??$__linear_insert@PAU?$pair@W4EReactionSpeechType@@J@std@@U12@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@std@@YIXPAU?$pair@W4EReactionSpeechType@@J@0@0U10@V?$CKeyPairCompareLess@W4EReactionSpeechType@@J@@@Z",
+"std template of the element type (explicit specialization, code of the row unchanged); right name of 0x%s: see new_names",
+"patches/h_sort_reactionspeech.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

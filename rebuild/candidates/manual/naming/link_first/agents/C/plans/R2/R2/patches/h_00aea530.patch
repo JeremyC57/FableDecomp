@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
++++ b/rebuild/src/compiled/00/ae/global_FinalInsertionSortSElement1200aea680_00aea680.cpp
+@@ -10,23 +10,33 @@
+ // ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+ // (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+ // is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement12 {
++namespace NParticleEngine { class CParticleEmitter; } template <class T> class CCountedPointer;
++template <class K, class V> class CKeyPairCompareLess;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _It, class _Cmp> void __fastcall __insertion_sort(_It, _It, _Cmp);
++template <class _It, class _Tp, class _Cmp> void __fastcall __unguarded_insertion_sort_aux(_It, _It, _Tp*, _Cmp);
++template <class _It, class _Cmp> void __fastcall __final_insertion_sort(_It, _It, _Cmp);
++}
++namespace std { template <> struct pair<long, CCountedPointer<NParticleEngine::CParticleEmitter> > {
+     unsigned char _body[0xc];
+-};
++}; }
++typedef std::pair<long, CCountedPointer<NParticleEngine::CParticleEmitter> > SElement12;
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
++template <> class CKeyPairCompareLess<long, CCountedPointer<NParticleEngine::CParticleEmitter> > { public:                        // 4-byte comparison functor passed by value
+     void* m_context;
+ };
++typedef CKeyPairCompareLess<long, CCountedPointer<NParticleEngine::CParticleEmitter> > SCompare;
+ 
+-void __fastcall InsertionSort_00aea530(SElement12* first, SElement12* last, SCompare comp);   // 0x00AEA530
+-void __fastcall UnguardedInsertionSortAux_00ae9db0(SElement12* first, SElement12* last, SElement12* valueType, SCompare comp);   // 0x00AE9DB0
+ 
+-void __fastcall FinalInsertionSort_SElement12_00aea680(SElement12* first, SElement12* last, SCompare comp)
++namespace std {
++template <> void __fastcall __final_insertion_sort(SElement12* first, SElement12* last, SCompare comp)
+ {
+     if (last - first > 16) {
+-        InsertionSort_00aea530(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00ae9db0(first + 16, last, (SElement12*)0, comp);
++        std::__insertion_sort(first, first + 16, comp);
++        std::__unguarded_insertion_sort_aux(first + 16, last, (SElement12*)0, comp);
+     }
+     else
+-        InsertionSort_00aea530(first, last, comp);
++        std::__insertion_sort(first, last, comp);
++}
+ }
+\ No newline at end of file

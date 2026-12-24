@@ -1,0 +1,30 @@
+[
+[
+"0045de67",
+"READY",
+"?Transfer@CPersistContext@@QAEXAAVCReactionEnabledMap@@@Z",
+"??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z",
+"the call goes to 0x0045DEE9 in Fable.exe; right name = name of the landed row there",
+"patches/h_0045dee9.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"0045f178",
+"READY",
+"?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z",
+"??$TransferMap@_NW4EOpinionReactionType@@@CPersistContext@@QAEXAAV?$map@W4EOpinionReactionType@@_NU?$less@W4EOpinionReactionType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@@Z",
+"the call goes to 0x0045DEE9 in Fable.exe; right name = name of the landed row there",
+"patches/h_0045dee9.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

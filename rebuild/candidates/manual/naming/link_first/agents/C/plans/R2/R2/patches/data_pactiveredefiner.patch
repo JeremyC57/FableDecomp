@@ -1,0 +1,181 @@
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftUnclicked_00557af0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_OnLeftUnclicked_00557af0.cpp
+@@ -191,14 +191,15 @@
+  public:
+  void ChangeState(unsigned long);
+  void SetAction(const CActionInputControl&, const CCharString&);
+-};
+-extern CKeyRedefiner* g_pSelectedKeyRedefiner;   // 0x013B8AC8
++private:
++ static CKeyRedefiner* PActiveRedefiner;   // 0x013B8AC8
++};
+ void CKeyRedefiner::OnLeftUnclicked()
+ {
+  CClickable::OnLeftUnclicked();
+- if (g_pSelectedKeyRedefiner)
++ if (PActiveRedefiner)
+   return;
+- g_pSelectedKeyRedefiner = this;
++ PActiveRedefiner = this;
+  if (PKeyText) {
+   {
+    CCharString tag("TEXT_GUI_PRESS_CONTROL", -1);
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_CancelSelection_00557bd0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_CancelSelection_00557bd0.cpp
+@@ -40,14 +40,14 @@
+                           // 0x00557A10
+     protected:
+     void CancelSelection();
++    private: static CKeyRedefiner* PActiveRedefiner;     // 0x013B8AC8
+     public:
+ };
+-extern CKeyRedefiner* g_pSelectedKeyRedefiner;     // 0x013B8AC8
+ 
+ void CKeyRedefiner::CancelSelection()
+ {
+-    if (g_pSelectedKeyRedefiner == this) {
+-        g_pSelectedKeyRedefiner = 0;
++    if (PActiveRedefiner == this) {
++        PActiveRedefiner = 0;
+         UpdateKeyText();
+         SetState(0x21);
+         SetMode(0x19);
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_ProcessEvent_00557eb0.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_ProcessEvent_00557eb0.cpp
+@@ -68,7 +68,7 @@
+     ActionNode*         Actions;                   // +0x19c
+     long                SubType;                   // +0x1a0
+     CActionInputControl Definition;                // +0x1a4
+-    static CKeyRedefiner* s_pSelected;             // 0x013B8AC8
++    private: static CKeyRedefiner* PActiveRedefiner; public:             // 0x013B8AC8
+     protected:
+     void CancelSelection();
+     public:
+@@ -84,8 +84,8 @@
+     virtual void ProcessEvent(EEvent event);
+     FABLE_FORCEINLINE void EndSelection()              // the body of CancelSelection, inlined at the end of a redefinition
+     {
+-        if (s_pSelected == this) {
+-            s_pSelected = 0;
++        if (PActiveRedefiner == this) {
++            PActiveRedefiner = 0;
+             UpdateKeyText();
+             SetState(0x21);
+             SetMode(0x19);
+@@ -118,7 +118,7 @@
+     control.GameAction = Actions->_M_next->_M_data;
+     control.ControllerType = 0;
+     control.ControlDirection = Definition.ControlDirection;
+-    if (s_pSelected == this) {
++    if (PActiveRedefiner == this) {
+         switch (event) {
+         case EVENT_KEY:
+             {
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_CKeyRedefiner_00558660.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_CKeyRedefiner_00558660.cpp
+@@ -2,15 +2,16 @@
+ // Leaf: ??1CKeyRedefiner@NUISystem@@UAE@XZ
+ // 
+ // Retail 0x00558660, 60 bytes (catalog label "CScrollingViewport::~CScrollingViewport" was wrong: the vtables it
+-// stores are CKeyRedefiner's 0x0124ADBC / +4 0x0124AD98 / +0x18 0x0124AD90). Body: if g_pSelectedKeyRedefiner
++// stores are CKeyRedefiner's 0x0124ADBC / +4 0x0124AD98 / +0x18 0x0124AD90). Body: if PActiveRedefiner
+ // (0x013B8AC8) is this, clear it; the compiler then destroys the member `std::list<EGameAction> Actions` (+0x19C,
+ // ??1?$_List_base@W4EGameAction@@...@std@@QAE@XZ 0x00558AA0) and tail-jumps to ~CClickable 0x0055B760.
+ // Shape: three vtable stores, compare-and-clear of the global, member list dtor, base dtor jump.
+ // Header: engine/NUISystem_CKeyRedefiner.h (new; PDB members PActionText +0x194, PKeyText +0x198, Actions +0x19C,
+ // SubType +0x1A0, Definition +0x1A4; retail size 0x1C0).
++#define FABLE_RETAIL_CKEYREDEFINER_PACTIVEREDEFINER
+ #include "engine/NUISystem_CKeyRedefiner.h"
+ NUISystem::CKeyRedefiner::~CKeyRedefiner()
+ {
+-    if (g_pSelectedKeyRedefiner == this)
+-        g_pSelectedKeyRedefiner = 0;
++    if (PActiveRedefiner == this)
++        PActiveRedefiner = 0;
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCKeyRedefiner_scalardeletingdestructor_00558b30.cpp
+@@ -7,7 +7,7 @@
+ // NUISystem::CKeyRedefiner's. The selected-redefiner global 0x013B8AC8 is the one the landed CKeyRedefiner::CancelSelection
+ // @ 0x00557BD0 clears.
+ // Layout: CClickable carries the three vptrs (+0x00, +0x04, +0x18); the list member sits at +0x19c.
+-// Shape: the derived vtable stores, the body `if (s_pSelected == this) s_pSelected = 0;` (global on the left), the member
++// Shape: the derived vtable stores, the body `if (PActiveRedefiner == this) PActiveRedefiner = 0;` (global on the left), the member
+ // destructor (`lea ecx,[esi+19Ch]`), the base destructor, then the flag-tested delete.
+ // Leaf: ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z
+ #define FABLE_RETAIL_STLP_LIST
+@@ -34,14 +34,14 @@
+ 
+ class CKeyRedefiner : public CClickable { public:
+     std::list<EGameAction> Keys;                        // +0x19c
+-    static CKeyRedefiner* s_pSelected;                  // 0x013B8AC8
++    private: static CKeyRedefiner* PActiveRedefiner; public:                  // 0x013B8AC8
+     virtual ~CKeyRedefiner();
+ };
+ 
+ CKeyRedefiner::~CKeyRedefiner()
+ {
+-    if (s_pSelected == this)
+-        s_pSelected = 0;
++    if (PActiveRedefiner == this)
++        PActiveRedefiner = 0;
+ }
+ 
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+@@ -48,8 +48,9 @@
+ enum EEvent { };
+ class CObserver;
+ class CKeyRedefiner {
+-public:
+-    static CKeyRedefiner* s_pSelected;             // 0x013B8AC8 ?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A
++    static CKeyRedefiner* PActiveRedefiner;             // 0x013B8AC8 ?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A
++public:
++    static bool IsActive() { return PActiveRedefiner != 0; }
+ };
+ class CRedefinerList {
+ public:
+@@ -192,7 +193,7 @@
+     CTCInventoryMap* map = 0;
+     MyPlayer->GetPControlledCreature()->GetTC(TCI_INVENTORY_MAP, &map);
+     NInventory::CTCInventoryBase* inventory = GetPInventory();
+-    bool typing = EditActive_013b8ab0 || NUISystem::CKeyRedefiner::s_pSelected;
++    bool typing = EditActive_013b8ab0 || NUISystem::CKeyRedefiner::IsActive();
+     if (event.GetType() == 1 && typing) {
+         NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetChar());
+         NUISystem::CManager::GetInstance()->SetEvent((NUISystem::EEvent)0x21);
+@@ -206,7 +207,7 @@
+         return;
+     }
+     if (NUISystem::CRedefinerList::IsRedefinerListActive()) {
+-        if (NUISystem::CKeyRedefiner::s_pSelected) {
++        if (NUISystem::CKeyRedefiner::IsActive()) {
+             NUISystem::EEvent uiEvent;
+             switch (event.GetType()) {
+             case 4:    uiEvent = (NUISystem::EEvent)0x1a; break;
+--- a/rebuild/include/engine/NUISystem_CKeyRedefiner.h
++++ b/rebuild/include/engine/NUISystem_CKeyRedefiner.h
+@@ -17,7 +17,9 @@
+ namespace NUISystem {
+ class CText;
+ class CKeyRedefiner;
++#ifndef FABLE_RETAIL_CKEYREDEFINER_PACTIVEREDEFINER
+ extern CKeyRedefiner* g_pSelectedKeyRedefiner;              // 0x013B8AC8
++#endif
+ class CKeyRedefiner : public CClickable {
+ public:
+     CKeyRedefiner(long);
+@@ -54,6 +56,10 @@
+ protected:
+     virtual void OnLeftClicked();                                   // 146 0x00557850
+ #endif
++#ifdef FABLE_RETAIL_CKEYREDEFINER_PACTIVEREDEFINER
++private:
++    static CKeyRedefiner* PActiveRedefiner;                 // 0x013B8AC8 ?PActiveRedefiner@CKeyRedefiner@NUISystem@@0PAV12@A (Ego_r.pdb, FableWin.pdb)
++#endif
+ protected:
+     CText* PActionText;                                     // +0x194
+     CText* PKeyText;                                        // +0x198

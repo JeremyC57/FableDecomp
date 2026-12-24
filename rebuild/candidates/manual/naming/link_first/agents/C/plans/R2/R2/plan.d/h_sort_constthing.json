@@ -1,0 +1,30 @@
+[
+[
+"009267a0",
+"READY",
+"?__unguarded_linear_insert@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@V2@P6I_N11@Z@Z",
+"??$__unguarded_linear_insert@PAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@V1@P6I_N11@Z@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_constthing.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"00927b60",
+"READY",
+"?Sort_SElement8_00927b60@@YIXPAUSElement8@@0USCompare@@@Z",
+"??$sort@PAV?$CIntelligentPointer@$$CBVCThing@@@@P6I_NV1@0@Z@std@@YIXPAV?$CIntelligentPointer@$$CBVCThing@@@@0P6I_NV1@1@Z@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_constthing.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

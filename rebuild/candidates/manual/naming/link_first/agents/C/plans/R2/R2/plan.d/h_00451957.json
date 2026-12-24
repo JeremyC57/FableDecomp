@@ -1,0 +1,16 @@
+[
+[
+"00451957",
+"READY",
+"?ListNode_Init_J@ListNodeOwner_00451957@@QAEPAU1@KK@Z",
+"??0?$_Rb_tree@W4EOpinionReactionType@@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@U?$less@W4EOpinionReactionType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionReactionType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionReactionType@@_N@std@@@1@@Z",
+"the call goes to 0x00451957 in Fable.exe; right name = name of the landed row there",
+"patches/h_00451957.patch",
+"yes",
+"00451135 00453447",
+"-",
+"-",
+"A",
+""
+]
+]

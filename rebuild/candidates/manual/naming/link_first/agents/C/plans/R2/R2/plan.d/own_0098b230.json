@@ -1,0 +1,16 @@
+[
+[
+"0098b230",
+"READY",
+"?RegisterVertexShaderConstantLayout@CShaderRenderManagerRegisterLayoutView@@QAEXHPAVCVertexShaderConstantLayout@@@Z",
+"?RegisterVertexShaderConstantLayout@CShaderRenderManager@@QAEXJPBVCVertexShaderConstantLayout@@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_0098b230.patch",
+"yes",
+"-",
+"-",
+"-",
+"C",
+""
+]
+]

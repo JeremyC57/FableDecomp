@@ -1,0 +1,16 @@
+[
+[
+"0047eee4",
+"READY",
+"?FormatDateTime@@YIXABU_FILETIME@@PAG1J@Z",
+"?FormatDateTime@CXBConfig@@SIXABU_FILETIME@@PAG1H@Z",
+"the call goes to 0x00A0D980 in Fable.exe; name of the landed row there; the local stand-in gave way to the class of the shared header",
+"patches/call_00a0d980.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

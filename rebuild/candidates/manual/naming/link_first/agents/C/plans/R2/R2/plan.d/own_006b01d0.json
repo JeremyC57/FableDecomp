@@ -1,0 +1,16 @@
+[
+[
+"006b01d0",
+"READY",
+"?ResetPosition@CTCPhysicsBase_Methods@@QAEXABVC3DVector@@@Z",
+"?ResetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_006b01d0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

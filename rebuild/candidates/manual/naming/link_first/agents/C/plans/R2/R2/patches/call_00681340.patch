@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/68/CSimVoice_TransferBinaryIn_00680950.cpp
++++ b/rebuild/src/compiled/00/68/CSimVoice_TransferBinaryIn_00680950.cpp
+@@ -12,7 +12,10 @@
+ // Leaf: ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z
+ // NF543 (2026-11-30; item 2, NF542 screen: a text definer of the new self, see the compiled census): the self ?TransferBinaryIn@CSimVoice@@QAEXPAVCMemoryDataInputStream@@@Z respelled to the Ego_r.pdb / FableWin.pdb spelling
+ //   ?TransferBinaryIn@CSimVoice@@QAEXAAVCMemoryDataInputStream@@@Z (pointer -> reference; R489-3: never null-tested, reassigned or indexed); the only caller 0x00464B9A already binds it. Old spelling bound by this row only (tracker rec).
++#include "stlport/fable_containers.h"
+ #include "fable_compiler.h"
++enum EReactionSpeechType;
++template <> void std::vector<std::pair<EReactionSpeechType, long>, std::allocator<std::pair<EReactionSpeechType, long> > >::resize(unsigned int);   // 0x00681340
+ extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+ #pragma intrinsic(memcpy)
+ 
+@@ -75,7 +78,6 @@
+ template<class T> class CArray { public:                       // retail CArray<T>: begin/end/capacity
+     T* m_begin; T* m_end; T* m_capacity;
+     unsigned long size() const { return (unsigned long)(m_end - m_begin); }
+-    void resize(unsigned long n);                        // 0x00681340
+ };
+ template<class T> inline T* GetData(CArray<T>& a)
+ {
+@@ -93,6 +95,6 @@
+ void CSimVoice::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+     unsigned long count = stream.ReadULong();
+-    Voices.resize(count);
++    reinterpret_cast<std::vector<std::pair<EReactionSpeechType, long>, std::allocator<std::pair<EReactionSpeechType, long> > >&>(Voices).resize(count);
+     stream.ReadBlock(GetData(Voices), Voices.size() * sizeof(CVoiceEntry));
+ }
+\ No newline at end of file

@@ -1,0 +1,64 @@
+--- a/rebuild/src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp
+@@ -19,6 +19,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CDefClassBase.h"
+ #include "engine/CDefPointer.h"
++class CCharString; enum ETCInterfaceType;
+ class CFishingRodDef;
+ 
+ class CThing { public:
+@@ -26,7 +27,12 @@
+     CDefClassBase* m_pDefClass;                  // +0x70
+ };
+ 
+-class CTCFishingRod : public CTCBase { public:
++class CTCFishingRod : public CTCBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual ETCInterfaceType GetInterfaceType() const;
++    virtual CCharString GetClassTypeName() const;
++ public:
+     CDefPointer<const CFishingRodDef> PDef;      // +0x0c
+     CTCFishingRod(CThing& parent);
+ };
+--- a/rebuild/src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e24d0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e24d0.cpp
+@@ -11,34 +11,7 @@
+ //   The manifest label "C3DAnimationBlendState::~C3DAnimationBlendState" is propagated from the byte-identical twin family.
+ // Callees: the def's virtual slot 1 (CIVCountedPointeeBase::Delete, `call [eax+4]`) when the count drops to zero,
+ //   CTCBase::~CTCBase 0x00686830 (tail jump).
+-// Layout: Ego_r.pdb CTCFishingRod (16 bytes) : CTCBase (0xC) with PDef (CDefPointer<const CFishingRodDef>) +0xC; retail
+-//   identical. CDefPointer is the retail engine model (engine/CDefPointer.h: Release() holds the pointee in a local, so
+-//   `dec [ecx+4] ; jne`). engine/CTCBase.h flattens the vptr into a data member, so the polymorphic base chain is the landed
+-//   CTCHeroPodium model (0x00771F30): CBaseClass -> CBaseClassNonCopyable -> CTCBase.
+ // Shape: the class declares no destructor; the constructor is defined here (as the CTCFishingRod TU does) so the vftable,
+ //   the scalar deleting destructor and with them the implicit destructor are emitted.
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CDefPointer.h"
+-#include "engine/CBaseClassNonCopyable.h"
+-class CThing;
+-class CFishingRodDef;
+-
+-class CTCBase : public CBaseClassNonCopyable {
+-public:
+-    CTCBase(CThing& parent);                                // 0x00686800
+-    virtual ~CTCBase();                                     // 0x00686830
+-    CThing* ParentThing;                                    // +0x04
+-    bool    ToBeRemoved;                                    // +0x08
+-    bool    IsInGlobalUpdateTCs;                            // +0x09
+-};
+-
+-class CTCFishingRod : public CTCBase {                      // vtable 0x01270104
+-public:
+-    CTCFishingRod(CThing& parent);
+-    CDefPointer<const CFishingRodDef> PDef;                 // +0x0C
+-};
+-
+-CTCFishingRod::CTCFishingRod(CThing& parent)
+-    : CTCBase(parent)
+-{
+-}
+\ No newline at end of file
++// Unit (2026-12-24): the class's own unit, whose constructor 0x007E2450 stores the class table. That object emits this function with retail's bytes; no code of its own.
++#include "../src/compiled/00/7e/CTCFishingRod_CTCFishingRod_007e2450.cpp"

@@ -1,0 +1,16 @@
+[
+[
+"004936ec",
+"READY",
+"??4CWideString_Derived_004936ec@@QAEAAU0@ABU0@@Z",
+"??4CEmbeddedHighlight@CSubtitleRenderer@@QAEAAV01@ABV01@@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_004936ec.patch",
+"yes",
+"-",
+"engine/CSubtitleRenderer.h",
+"-",
+"A",
+""
+]
+]

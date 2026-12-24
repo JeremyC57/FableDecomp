@@ -1,0 +1,16 @@
+[
+[
+"00a86ea0",
+"READY",
+"?g_collisionStamp_013d2d44@@3JA",
+"?LastSearchIdentifier@CIPhysicsFacesSegmentBase@@1JA",
+"data name in Ego_r.pdb and FableWin.pdb: ?LastSearchIdentifier@CIPhysicsFacesSegmentBase@@1JA and LastSearchIndex (protected statics, also declared in engine/CIPhysicsFacesSegmentBase.h)",
+"patches/data_lastsearch.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+]
+]

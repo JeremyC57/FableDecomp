@@ -1,0 +1,30 @@
+[
+[
+"005f7d85",
+"READY",
+"??$_Push_heap@PAU?$pair@JJ@N005f7d85@@HU12@UCKeyPairCompareLess@2@@N005f7d85@@YIXPAU?$pair@JJ@0@HHU10@UCKeyPairCompareLess@0@@Z",
+"??$__push_heap@PAU?$pair@JW4EHeroAbility@@@std@@HU12@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@HHU10@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z",
+"own function and callees as instantiation of the shared std / CVectorMap template with the real element type (names in the PDB sets for the neighbouring functions of the same instantiation)",
+"patches/h_sort_heroability.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"005fa0c3",
+"READY",
+"?fn_005fa0c3@@YGHHH@Z",
+"??$partial_sort@PAU?$pair@JW4EHeroAbility@@@std@@V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@std@@YIXPAU?$pair@JW4EHeroAbility@@@0@00V?$CKeyPairCompareLess@JW4EHeroAbility@@@@@Z",
+"std template of the element type",
+"patches/h_sort_heroability.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

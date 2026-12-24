@@ -1,0 +1,30 @@
+[
+[
+"0088c7c0",
+"READY",
+"?_Push_heap@FableHeap_0088c7c0@@YIXPAUSKeyedPair@1@JJU21@USKeyGreater@1@@Z",
+"??$__push_heap@PAU?$pair@JPAVCAIStateGroupBase@@@std@@HU12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@HHU10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z",
+"std template of the element type (explicit specialization, code of the row unchanged); right name of 0x%s: see new_names",
+"patches/h_sort_aistategroup.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"0088ce60",
+"READY",
+"?LinearInsert_0088cd30@@YIXPAUSElement8@@0U1@USCompare@@@Z",
+"??$__linear_insert@PAU?$pair@JPAVCAIStateGroupBase@@@std@@U12@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@std@@YIXPAU?$pair@JPAVCAIStateGroupBase@@@0@0U10@V?$CKeyPairCompareGreater@JPAVCAIStateGroupBase@@@@@Z",
+"std template of the element type (explicit specialization, code of the row unchanged); right name of 0x%s: see new_names",
+"patches/h_sort_aistategroup.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

@@ -1,0 +1,128 @@
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantC_00450f08.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantC_00450f08.cpp
+@@ -1,11 +1,29 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+ 
+-void** __fastcall ListNode_AllocateNode_Variant_C(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
++
++#pragma optimize("s", on)
++#include <stdlib.h>
++enum EHeroTrainableStatType;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);
++};
++template <class _Tp, class _Alloc> _Rb_tree_base<_Tp, _Alloc>::_Rb_tree_base(const _Alloc&)
+ {
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++    *(unsigned long*)&_M_header &= 0;
++    _M_header = (_Rb_tree_node_base*)malloc(0x18);
++}
++template struct _Rb_tree_base<pair<const EHeroTrainableStatType, float>, allocator<pair<const EHeroTrainableStatType, float> > >;
++}
+--- a/rebuild/src/compiled/00/43/global_StackInitialize_0043006f.cpp
++++ b/rebuild/src/compiled/00/43/global_StackInitialize_0043006f.cpp
+@@ -1,14 +1,28 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+ 
+-void** __fastcall Stack_Initialize(
+-    void** stack,
+-    void* unusedRegisterArgument,
+-    void* unusedStackArgument)
++
++#pragma optimize("s", on)
++#include <stdlib.h>
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);
++};
++template <class _Tp, class _Alloc> _Rb_tree_base<_Tp, _Alloc>::_Rb_tree_base(const _Alloc&)
+ {
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)stack &= 0;
+-    *stack = std::malloc(0x18);
+-    return stack;
+-}
+\ No newline at end of file
++    *(unsigned long*)&_M_header &= 0;
++    _M_header = (_Rb_tree_node_base*)malloc(0x18);
++}
++template struct _Rb_tree_base<pair<const unsigned long, unsigned long>, allocator<pair<const unsigned long, unsigned long> > >;
++}
+--- a/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantI_004510e8.cpp
++++ b/rebuild/src/compiled/00/45/global_ListNodeAllocateNodeVariantI_004510e8.cpp
+@@ -1,11 +1,29 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+ 
+-void** __fastcall ListNode_AllocateNode_Variant_I(void** outNode, void* unusedRegisterArgument, void* unusedStackArgument)
++
++#pragma optimize("s", on)
++#include <stdlib.h>
++enum ETargetingType;
++namespace std {
++template <class _T1, class _T2> struct pair;
++template <class _Tp> class allocator { };
++template <class _Tp> struct less { };
++template <class _Tp> struct _Select1st;
++template <class _Tp> struct _Identity;
++struct _Rb_tree_node_base {
++    bool                _M_color;
++    unsigned char       _pad[3];
++    _Rb_tree_node_base* _M_parent;
++    _Rb_tree_node_base* _M_left;
++    _Rb_tree_node_base* _M_right;
++};
++template <class _Tp, class _Alloc> struct _Rb_tree_base {
++    _Rb_tree_node_base* _M_header;
++    _Rb_tree_base(const _Alloc& __a);
++};
++template <class _Tp, class _Alloc> _Rb_tree_base<_Tp, _Alloc>::_Rb_tree_base(const _Alloc&)
+ {
+-    (void)unusedRegisterArgument;
+-    (void)unusedStackArgument;
+-    *(unsigned long*)outNode &= 0;
+-    *outNode = std::malloc(0x18);
+-    return outNode;
+-}
+\ No newline at end of file
++    *(unsigned long*)&_M_header &= 0;
++    _M_header = (_Rb_tree_node_base*)malloc(0x18);
++}
++template struct _Rb_tree_base<pair<const ETargetingType, float>, allocator<pair<const ETargetingType, float> > >;
++}

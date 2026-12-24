@@ -1,0 +1,73 @@
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
+@@ -11,20 +11,15 @@
+ // members belong to an embedded member object whose inline constructor is inlined here (a plain
+ // init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+ // body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    CEnginePrimitiveHandle();
+-};
+-
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-    : CBaseClass()
+-    , m_data()
+-{
+-}
+\ No newline at end of file
++// Pick-any (2026-12-24): the constructor is inline in the shared header, and Fable.exe holds two copies of it, this one and 0x005BB9E4 (size mode); neither is called. Each row emits its copy by the smallest use, so a link takes one of them.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // 0x0041C4A0
++#include "engine/CEnginePrimitiveHandle.h"
++namespace {
++// Fidelity: scaffolding, not retail: the smallest use of the header's inline constructor, so that this unit emits it (pick-any COMDAT). Internal to this unit.
++struct SEmitConstructor { CEnginePrimitiveHandle Handles[2]; SEmitConstructor(); };
++SEmitConstructor::SEmitConstructor() { }
++}
+--- a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
++++ b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
+@@ -5,20 +5,17 @@
+ // Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+ // Shape (family M031, representative 0x0044C213): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+ //   then the member's inline default constructor as a size-form store (`and dword ptr [esi + 4], 0`).
++// Pick-any (2026-12-24): the constructor is inline in the shared header, and Fable.exe holds two copies of it, this one and 0x0041BE50; neither is called. Each row emits its copy by the smallest use, so a link takes one of them.
+ #pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-{
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY   // 0x0041C4A0
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("", on)
++namespace {
++// Fidelity: scaffolding, not retail: the smallest use of the header's inline constructor, so that this unit emits it (pick-any COMDAT). Internal to this unit.
++struct SEmitConstructor { CEnginePrimitiveHandle Handles[2]; SEmitConstructor(); };
++SEmitConstructor::SEmitConstructor() { }
++}

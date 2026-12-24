@@ -1,0 +1,16 @@
+[
+[
+"00686aa0",
+"READY",
+"?Serialise@CTCBase_Calls@@QAEXPAVCPersistContext@@J@Z",
+"?Serialise@CTCBase@@QAEXAAVCPersistContext@@_N@Z",
+"row moved onto the shared header of its class; the new name is the PDB name",
+"patches/own_00686aa0.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

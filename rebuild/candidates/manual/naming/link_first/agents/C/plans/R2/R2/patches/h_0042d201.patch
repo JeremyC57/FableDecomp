@@ -1,0 +1,102 @@
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_SetInput_0041df10.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_SetInput_0041df10.cpp
+@@ -8,6 +8,15 @@
+ //   `type` argument slot ([ebp+8]); type 0 is known in eax, hence `and [ebp+8],eax` for the first key.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++namespace std {
++template <class T> struct less;
++template <class K, class T, class C = less<K> > class map {
++public:
++    void* _M_header;
++    unsigned int _M_node_count;
++    T& operator[](const K& key);                         // 0x0042D201
++};
++}
+ namespace NUISystem {
+ class CManager { public:
+     enum EInputType { EIT_KEYBOARD = 0, EIT_PAD = 1 };   // nested in CManager (Ego_r ?SetInput@CManager@NUISystem@@QAEXW4EInputType@12@@Z)
+@@ -15,12 +24,8 @@
+         EUK_0, EUK_1, EUK_2, EUK_3, EUK_4, EUK_5, EUK_6, EUK_7,
+         EUK_8, EUK_9, EUK_10, EUK_11, EUK_12, EUK_13, EUK_14, EUK_15
+     };
+-    struct CKeyMap {
+-        long& operator[](const EUsedKeys& key);    // 0x0042D201
+-        unsigned char _d[8];
+-    };
+     unsigned char  _pad00[0x24];
+-    CKeyMap        m_keyMap;                       // +0x24
++    std::map<EUsedKeys, long>        m_keyMap;                       // +0x24
+     unsigned char  _pad2c[4];
+     EInputType     m_inputType;                    // +0x30
+     void SetInput(EInputType type);
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e10d.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e10d.cpp
+@@ -17,6 +17,15 @@
+ //   removal and the event destructor; the locked arm (`xor al,al`) sits at the end, so the lookup is the nested `if`.
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
++namespace std {
++template <class T> struct less;
++template <class K, class T, class C = less<K> > class map {
++public:
++    void* _M_header;
++    unsigned int _M_node_count;
++    T& operator[](const K& key);                         // 0x0042D201
++};
++}
+ enum EInputEventType { EIET_KEY_DOWN = 1 };
+ enum EInputKey { EIK_NONE = 0 };
+ class CInputEvent { public:
+@@ -33,13 +42,9 @@
+ namespace NUISystem {
+ class CManager { public:
+     enum EUsedKeys { EUK_NONE };
+-    struct CKeyMap {
+-        long& operator[](const EUsedKeys& key);    // 0x0042D201
+-        unsigned char _d[8];
+-    };
+     unsigned char  _pad00[0x20];
+     CInputManager* m_pInputManager;                // +0x20
+-    CKeyMap        m_keyMap;                       // +0x24
++    std::map<EUsedKeys, long>        m_keyMap;                       // +0x24
+     unsigned char  _pad2c[4];
+     long           m_inputLocked;                  // +0x30
+     bool IsKeyPressed(EUsedKeys key);
+--- a/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e16e.cpp
++++ b/rebuild/src/compiled/00/41/NUISystemCManager_IsKeyHeld_0041e16e.cpp
+@@ -12,6 +12,16 @@
+ // ebx); the keyboard path is the positive branch with `return false` after it.
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
++namespace std {
++template <class T> struct less;
++template <class K, class T, class C = less<K> > class map {
++public:
++    void* _M_header;
++    unsigned int _M_node_count;
++    void* _M_key_compare;
++    T& operator[](const K& key);                         // 0x0042D201
++};
++}
+ enum EInputDeviceType { INPUT_DEVICE_TYPE_KEYBOARD = 2 };   // value as stored (name not confirmed)
+ enum EInputEventType { INPUT_EVENT_TYPE_KEY_HELD = 2 };     // value as pushed (name not confirmed)
+ enum EInputKey { INPUT_KEY_FORCE_DWORD = 0x7fffffff };
+@@ -36,16 +46,9 @@
+ class CManager {
+ public:
+     enum EUsedKeys { USED_KEYS_FORCE_DWORD = 0x7fffffff };
+-    class CKeyMap {                                      // std::map<EUsedKeys, long> (12 bytes)
+-    public:
+-        void* _M_header;
+-        void* _M_node_count;
+-        void* _M_key_compare;
+-        long& operator[](const EUsedKeys& key);          // 0x0042D201
+-    };
+     unsigned char  _pad00[0x20];
+     CInputManager* PInputManager;                        // +0x20
+-    CKeyMap        Keys;                                 // +0x24
++    std::map<EUsedKeys, long>        Keys;                                 // +0x24
+     EInputType     InputType;                            // +0x30
+     bool IsKeyHeld(EUsedKeys key);
+ };

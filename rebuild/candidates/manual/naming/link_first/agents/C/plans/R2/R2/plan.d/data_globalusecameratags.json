@@ -1,0 +1,30 @@
+[
+[
+"00712e40",
+"READY",
+"?g_UseConversationCameraTags@@3_NA",
+"?GlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@0_NA",
+"data name in Ego_r.pdb and FableWin.pdb: ?GlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@0_NA (private static); the writer 0x0088E500 uses the inline setter SetGlobalUseCameraTags of FableWin.pdb",
+"patches/data_globalusecameratags.patch",
+"yes",
+"-",
+"-",
+"-",
+"B",
+""
+],
+[
+"0088e500",
+"READY",
+"?g_movieSeqCameraFixed@@3EA",
+"?GlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@0_NA",
+"data name in Ego_r.pdb and FableWin.pdb: ?GlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@0_NA (private static); the writer 0x0088E500 uses the inline setter SetGlobalUseCameraTags of FableWin.pdb",
+"patches/data_globalusecameratags.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+]
+]

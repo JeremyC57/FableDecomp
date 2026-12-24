@@ -1,0 +1,30 @@
+[
+[
+"004fa434",
+"READY",
+"?_M_insert_overflow@?$vector@VCCardDef@@@std@@QAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z",
+"?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z",
+"explicit instantiation of the shared STLport template",
+"patches/stl_004fa434.patch",
+"yes",
+"-",
+"-",
+"-",
+"A",
+""
+],
+[
+"004ec01c",
+"READY",
+"",
+"",
+"explicit instantiation of the shared STLport template",
+"patches/stl_004fa434.patch",
+"yes",
+"-",
+"-",
+"-",
+"",
+""
+]
+]

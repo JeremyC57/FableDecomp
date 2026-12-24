@@ -1,0 +1,1919 @@
+--- a/rebuild/src/compiled/00/45/global_MapEraseNode_0045deba.cpp
++++ b/rebuild/src/compiled/00/45/global_MapEraseNode_0045deba.cpp
+@@ -1,23 +1,21 @@
+ #pragma optimize("s",on)
+ #include <cstdlib>
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct MapEraseState
+ {
+-    unsigned char* allocatorBase;
++    std::_Rb_tree_node_base* allocatorBase;
+     long count;
+     void Map_EraseNode(unsigned long node);
+ };
+ 
+-extern "C" void* __cdecl EraseTreeNode(
+-    unsigned long node,
+-    unsigned char* linkA,
+-    unsigned char* linkB,
+-    unsigned char* linkC);
+ 
+ void MapEraseState::Map_EraseNode(unsigned long node)
+ {
+-    unsigned char* base = allocatorBase;
+-    void* memory = EraseTreeNode(node, base + 4, base + 8, base + 12);
++    std::_Rb_tree_node_base* base = allocatorBase;
++    void* memory = std::_Rb_global<bool>::_Rebalance_for_erase(reinterpret_cast<std::_Rb_tree_node_base*>(node), base->_M_parent, base->_M_left, base->_M_right);
+     if (memory != 0)
+         std::free(memory);
+     --count;
+--- a/rebuild/src/compiled/00/4c/unattributed_Remove004c36c0_004c36c0.cpp
++++ b/rebuild/src/compiled/00/4c/unattributed_Remove004c36c0_004c36c0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_004c36c0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_004c36c0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C36C0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_004c36c0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_004c36c0(void* key);
+ };
+ 
+ void CRemovalTable_004c36c0::Remove_004c36c0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/4c/unattributed_Remove004c66a0_004c66a0.cpp
++++ b/rebuild/src/compiled/00/4c/unattributed_Remove004c66a0_004c66a0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_004c66a0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_004c66a0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004C66A0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_004c66a0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_004c66a0(void* key);
+ };
+ 
+ void CRemovalTable_004c66a0::Remove_004c66a0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/52/unattributed_Remove00528300_00528300.cpp
++++ b/rebuild/src/compiled/00/52/unattributed_Remove00528300_00528300.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00528300::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00528300::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00528300, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00528300 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00528300(void* key);
+ };
+ 
+ void CRemovalTable_00528300::Remove_00528300(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/52/unattributed_Remove005285d0_005285d0.cpp
++++ b/rebuild/src/compiled/00/52/unattributed_Remove005285d0_005285d0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_005285d0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_005285d0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005285D0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_005285d0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_005285d0(void* key);
+ };
+ 
+ void CRemovalTable_005285d0::Remove_005285d0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/52/unattributed_Remove00528b00_00528b00.cpp
++++ b/rebuild/src/compiled/00/52/unattributed_Remove00528b00_00528b00.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00528b00::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00528b00::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00528B00, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00528b00 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00528b00(void* key);
+ };
+ 
+ void CRemovalTable_00528b00::Remove_00528b00(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/52/unattributed_Remove0052de10_0052de10.cpp
++++ b/rebuild/src/compiled/00/52/unattributed_Remove0052de10_0052de10.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0052de10::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0052de10::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052DE10, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0052de10 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0052de10(void* key);
+ };
+ 
+ void CRemovalTable_0052de10::Remove_0052de10(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/52/STL_find_0052dec0.cpp
++++ b/rebuild/src/compiled/00/52/STL_find_0052dec0.cpp
+@@ -17,21 +17,14 @@
+ //   A caller (CObserver::IgnoreEvent, as landed at 0x0052D940) instantiates it.
+ extern "C" void __cdecl free(void* block);        // 0x00BFEA14
+ 
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
++#include "stlport/fable_map.h"
+ namespace std {
+ struct input_iterator_tag {
+     input_iterator_tag() {}
+ };
+-struct _Rb_tree_node_base {
+-    unsigned char       _M_color;                  // +0x00
+-    _Rb_tree_node_base* _M_parent;                 // +0x04
+-    _Rb_tree_node_base* _M_left;                   // +0x08
+-    _Rb_tree_node_base* _M_right;                  // +0x0c
+-};
+-template <class V> struct _Rb_tree_node : _Rb_tree_node_base {
+-    V _M_value_field;                              // +0x10
+-};
+-_Rb_tree_node_base* __cdecl _Rb_tree_rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-    _Rb_tree_node_base*& leftmost, _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+ template <class V> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator() {}
+@@ -69,7 +62,7 @@
+     iterator end() { return iterator(_M_header); }
+     void erase(iterator position)
+     {
+-        _Rb_tree_node_base* y = _Rb_tree_rebalance_for_erase(position._M_node, _M_header->_M_parent,
++        _Rb_tree_node_base* y = _Rb_global<bool>::_Rebalance_for_erase(position._M_node, _M_header->_M_parent,
+                                                              _M_header->_M_left, _M_header->_M_right);
+         if (y)
+             free(y);
+--- a/rebuild/src/compiled/00/52/unattributed_Remove0052df90_0052df90.cpp
++++ b/rebuild/src/compiled/00/52/unattributed_Remove0052df90_0052df90.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0052df90::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0052df90::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0052DF90, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0052df90 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0052df90(void* key);
+ };
+ 
+ void CRemovalTable_0052df90::Remove_0052df90(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/53/unattributed_Remove00535160_00535160.cpp
++++ b/rebuild/src/compiled/00/53/unattributed_Remove00535160_00535160.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00535160::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00535160::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00535160, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00535160 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00535160(void* key);
+ };
+ 
+ void CRemovalTable_00535160::Remove_00535160(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/53/unattributed_Remove00535580_00535580.cpp
++++ b/rebuild/src/compiled/00/53/unattributed_Remove00535580_00535580.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00535580::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00535580::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00535580, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00535580 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00535580(void* key);
+ };
+ 
+ void CRemovalTable_00535580::Remove_00535580(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/5e/unattributed_Remove005e8dd0_005e8dd0.cpp
++++ b/rebuild/src/compiled/00/5e/unattributed_Remove005e8dd0_005e8dd0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_005e8dd0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_005e8dd0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005E8DD0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_005e8dd0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_005e8dd0(void* key);
+ };
+ 
+ void CRemovalTable_005e8dd0::Remove_005e8dd0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/62/unattributed_Remove00623a00_00623a00.cpp
++++ b/rebuild/src/compiled/00/62/unattributed_Remove00623a00_00623a00.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00623a00::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00623a00::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00623A00, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00623a00 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00623a00(void* key);
+ };
+ 
+ void CRemovalTable_00623a00::Remove_00623a00(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/62/unattributed_Remove00624080_00624080.cpp
++++ b/rebuild/src/compiled/00/62/unattributed_Remove00624080_00624080.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00624080::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00624080::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00624080, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00624080 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00624080(void* key);
+ };
+ 
+ void CRemovalTable_00624080::Remove_00624080(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6c/unattributed_Remove006c7530_006c7530.cpp
++++ b/rebuild/src/compiled/00/6c/unattributed_Remove006c7530_006c7530.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006c7530::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006c7530::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C7530, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006c7530 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006c7530(void* key);
+ };
+ 
+ void CRemovalTable_006c7530::Remove_006c7530(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6c/unattributed_Remove006c7ca0_006c7ca0.cpp
++++ b/rebuild/src/compiled/00/6c/unattributed_Remove006c7ca0_006c7ca0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006c7ca0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006c7ca0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006C7CA0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006c7ca0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006c7ca0(void* key);
+ };
+ 
+ void CRemovalTable_006c7ca0::Remove_006c7ca0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6d/unattributed_Remove006d3ca0_006d3ca0.cpp
++++ b/rebuild/src/compiled/00/6d/unattributed_Remove006d3ca0_006d3ca0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006d3ca0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006d3ca0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D3CA0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006d3ca0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006d3ca0(void* key);
+ };
+ 
+ void CRemovalTable_006d3ca0::Remove_006d3ca0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6d/unattributed_Remove006d4110_006d4110.cpp
++++ b/rebuild/src/compiled/00/6d/unattributed_Remove006d4110_006d4110.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006d4110::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006d4110::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006D4110, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006d4110 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006d4110(void* key);
+ };
+ 
+ void CRemovalTable_006d4110::Remove_006d4110(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6e/unattributed_EraseCRetailTree006e6e50_006e6e50.cpp
++++ b/rebuild/src/compiled/00/6e/unattributed_EraseCRetailTree006e6e50_006e6e50.cpp
+@@ -10,6 +10,9 @@
+ // (@ 0x004AE0E0) before the node is freed through the null-tested deallocate (free @
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CValue_004ae0e0 {
+@@ -18,11 +21,7 @@
+ };
+ 
+ struct CRetailTree_006e6e50 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
++    struct SNode : std::_Rb_tree_node_base {
+         unsigned char _pad[0x4];
+         CValue_004ae0e0 value;                      // +0x14
+     };
+@@ -31,11 +30,10 @@
+     unsigned long Erase_CRetailTree_006e6e50(SNode* where);
+ };
+ 
+-extern "C" CRetailTree_006e6e50::SNode* __cdecl Unlink_0042a34e(CRetailTree_006e6e50::SNode* where, CRetailTree_006e6e50::SNode** root, CRetailTree_006e6e50::SNode** leftmost, CRetailTree_006e6e50::SNode** rightmost);   // 0x0042A34E
+ 
+ unsigned long CRetailTree_006e6e50::Erase_CRetailTree_006e6e50(SNode* where)
+ {
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
++    SNode* victim = static_cast<SNode*>(std::_Rb_global<bool>::_Rebalance_for_erase(where, head->_M_parent, head->_M_left, head->_M_right));
+     victim->value.~CValue_004ae0e0();
+     if (victim)
+         free(victim);
+--- a/rebuild/src/compiled/00/6f/unattributed_Remove006f0930_006f0930.cpp
++++ b/rebuild/src/compiled/00/6f/unattributed_Remove006f0930_006f0930.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006f0930::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006f0930::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F0930, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006f0930 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006f0930(void* key);
+ };
+ 
+ void CRemovalTable_006f0930::Remove_006f0930(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6f/unattributed_Remove006f0c30_006f0c30.cpp
++++ b/rebuild/src/compiled/00/6f/unattributed_Remove006f0c30_006f0c30.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006f0c30::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006f0c30::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F0C30, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006f0c30 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006f0c30(void* key);
+ };
+ 
+ void CRemovalTable_006f0c30::Remove_006f0c30(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/6f/unattributed_Remove006f1890_006f1890.cpp
++++ b/rebuild/src/compiled/00/6f/unattributed_Remove006f1890_006f1890.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_006f1890::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_006f1890::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F1890, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_006f1890 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_006f1890(void* key);
+ };
+ 
+ void CRemovalTable_006f1890::Remove_006f1890(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/77/unattributed_Remove00776f60_00776f60.cpp
++++ b/rebuild/src/compiled/00/77/unattributed_Remove00776f60_00776f60.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00776f60::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00776f60::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00776F60, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00776f60 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00776f60(void* key);
+ };
+ 
+ void CRemovalTable_00776f60::Remove_00776f60(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/78/unattributed_EraseCRetailTree00782f60_00782f60.cpp
++++ b/rebuild/src/compiled/00/78/unattributed_EraseCRetailTree00782f60_00782f60.cpp
+@@ -10,6 +10,9 @@
+ // (@ 0x00A01C10) before the node is freed through the null-tested deallocate (free @
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CValue_00a01c10 {
+@@ -18,11 +21,7 @@
+ };
+ 
+ struct CRetailTree_00782f60 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
++    struct SNode : std::_Rb_tree_node_base {
+         unsigned char _pad[0x8];
+         CValue_00a01c10 value;                      // +0x18
+     };
+@@ -31,11 +30,10 @@
+     unsigned long Erase_CRetailTree_00782f60(SNode* where);
+ };
+ 
+-extern "C" CRetailTree_00782f60::SNode* __cdecl Unlink_0042a34e(CRetailTree_00782f60::SNode* where, CRetailTree_00782f60::SNode** root, CRetailTree_00782f60::SNode** leftmost, CRetailTree_00782f60::SNode** rightmost);   // 0x0042A34E
+ 
+ unsigned long CRetailTree_00782f60::Erase_CRetailTree_00782f60(SNode* where)
+ {
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
++    SNode* victim = static_cast<SNode*>(std::_Rb_global<bool>::_Rebalance_for_erase(where, head->_M_parent, head->_M_left, head->_M_right));
+     victim->value.~CValue_00a01c10();
+     if (victim)
+         free(victim);
+--- a/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_OnKillCrowd_00783240.cpp
++++ b/rebuild/src/compiled/00/78/CTCBoastingCrowdControl_OnKillCrowd_00783240.cpp
+@@ -29,46 +29,12 @@
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct _Rb_tree_node_base {
+-    long                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-
+-struct _Rb_global {
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-                                                            _Rb_tree_node_base*& leftmost,
+-                                                            _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+-};
+-
+-template <class K, class V> struct pair {
+-    K first;
+-    V second;
+-};
+-
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-
+-struct CHeroCrowdMap {                                   // STLport map<unsigned __int64, CIntelligentPointer<CThing>>
+-    typedef pair<const unsigned __int64, CIntelligentPointer<CThing> > value_type;
+-    struct _Node : _Rb_tree_node_base {
+-        value_type _M_value_field;                       // +0x10
+-    };
+-    _Rb_tree_node_base* _M_header;
+-    unsigned long       _M_node_count;
+-
+-    _Rb_tree_node_base* find(const unsigned __int64& key);   // 0x00782E90 (the iterator's node comes back in eax)
+-    _Rb_tree_node_base* end() { return _M_header; }
+-    void erase(_Rb_tree_node_base* pos)
+-    {
+-        _Node* y = static_cast<_Node*>(_Rb_global::_Rebalance_for_erase(pos, _M_header->_M_parent,
+-                                                                         _M_header->_M_left, _M_header->_M_right));
+-        _Destroy(&y->_M_value_field);
+-        if (y)
+-            free(y);
+-        --_M_node_count;
+-    }
+-};
++#define FABLE_RETAIL_STLP_TREE_MFIND_DECL   // _M_find 0x00782E90, declared only
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
++typedef std::map<unsigned __int64, CIntelligentPointer<CThing> > CHeroCrowdMap;
+ 
+ class CTCBase {
+ public:
+@@ -89,7 +55,7 @@
+ 
+ void CTCBoastingCrowdControl::OnKillCrowd(CThing& hero)
+ {
+-    _Rb_tree_node_base* it = HeroCrowdThings.find(hero.GetUID());
++    CHeroCrowdMap::iterator it = HeroCrowdThings.find(hero.GetUID());
+     if (it != HeroCrowdThings.end())
+         HeroCrowdThings.erase(it);
+ }
+\ No newline at end of file
+--- a/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_AllowReactionsOnHitFromAttacker_0079e580.cpp
++++ b/rebuild/src/compiled/00/79/CTCPhysicalShieldSpell_AllowReactionsOnHitFromAttacker_0079e580.cpp
+@@ -10,7 +10,7 @@
+ //   _Rebalance_for_erase` 0x0042A34E (__cdecl), free 0x00BFEA14.
+ // Layout: Ego_r.pdb CTCPhysicalShieldSpell::AllowReactionAttackers set<CThing*> +0x48 (retail STLport: header pointer, node
+ //   count, empty comparator).
+-// Shape: `if (allow) AllowReactionAttackers.insert(attacker); else { it = find(attacker); if (it != end()) erase(it); }` --
++// Shape: `if (allow) AllowReactionAttackers.insert_unique(attacker); else { it = find(attacker); if (it != end()) erase(it); }` --
+ //   the key is passed by reference from its own argument slot, the insert result lands in an 8-byte frame temporary and is
+ //   dropped, the find result is homed in the dead `allow` slot, and STLport's `erase(iterator)` is inlined (rebalance with
+ //   the header's parent/left/right addresses, `if (p) free(p)`, `--_M_node_count`). The pair and the iterator need their
+@@ -19,61 +19,18 @@
+ 
+ class CThing;
+ 
+-struct _Rb_tree_node_base {
+-    long                _M_color;
+-    _Rb_tree_node_base* _M_parent;
+-    _Rb_tree_node_base* _M_left;
+-    _Rb_tree_node_base* _M_right;
+-};
+-
+-struct _Rb_global {
+-    static _Rb_tree_node_base* __cdecl _Rebalance_for_erase(_Rb_tree_node_base* z, _Rb_tree_node_base*& root,
+-                                                            _Rb_tree_node_base*& leftmost,
+-                                                            _Rb_tree_node_base*& rightmost);   // 0x0042A34E
+-};
+-
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-    pair(const T1& a, const T2& b) : first(a), second(b) { }
+-};
+-
+-template <class T> inline void _Destroy(T*) { }
+-
+-struct CThingSet {                                       // STLport set<CThing*> (12 bytes)
+-    typedef CThing* value_type;
+-    struct _Node : _Rb_tree_node_base {
+-        value_type _M_value_field;                       // +0x10
+-    };
+-    struct iterator {
+-        _Rb_tree_node_base* _M_node;
+-        iterator() { }
+-        iterator(_Rb_tree_node_base* n) : _M_node(n) { }
+-        bool operator!=(const iterator& o) const { return _M_node != o._M_node; }
+-    };
+-    _Rb_tree_node_base* _M_header;
+-    unsigned long       _M_node_count;
+-    unsigned long       _M_key_compare;
+-
+-    pair<iterator, bool> insert_unique(const value_type& v);   // 0x0079F330
+-    iterator find(const value_type& k);                        // 0x0079F210
+-    iterator end() { return iterator(_M_header); }
+-    pair<iterator, bool> insert(const value_type& v) { return insert_unique(v); }
+-    void erase(iterator position)
+-    {
+-        _Node* y = static_cast<_Node*>(_Rb_global::_Rebalance_for_erase(position._M_node, _M_header->_M_parent,
+-                                                                         _M_header->_M_left, _M_header->_M_right));
+-        _Destroy(&y->_M_value_field);
+-        if (y)
+-            free(y);
+-        --_M_node_count;
+-    }
+-};
++#define FABLE_RETAIL_CTHREADEDFILE_CLOSE_STREAMS_PASS30
++#define FABLE_RETAIL_CTHREADEDFILE_OBJECT_FIND_DECL   // the tree's non-template find 0x0079F210, declared only
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
++typedef std::_Rb_tree<CThing*, CThing*, std::_Identity<CThing*>, std::less<CThing*>, std::allocator<CThing*> > CThingTree;   // the tree of set<CThing*>
+ 
+ class CTCPhysicalShieldSpell {
+ public:
+     unsigned char _pad00[0x48];
+-    CThingSet     AllowReactionAttackers;                // +0x48
++    CThingTree    AllowReactionAttackers;                // +0x48
+ 
+     void AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow);
+ };
+@@ -81,9 +38,9 @@
+ void CTCPhysicalShieldSpell::AllowReactionsOnHitFromAttacker(CThing* attacker, bool allow)
+ {
+     if (allow)
+-        AllowReactionAttackers.insert(attacker);
++        AllowReactionAttackers.insert_unique(attacker);
+     else {
+-        CThingSet::iterator it = AllowReactionAttackers.find(attacker);
++        CThingTree::iterator it = AllowReactionAttackers.find(attacker);
+         if (it != AllowReactionAttackers.end())
+             AllowReactionAttackers.erase(it);
+     }
+--- a/rebuild/src/compiled/00/79/unattributed_Remove0079f030_0079f030.cpp
++++ b/rebuild/src/compiled/00/79/unattributed_Remove0079f030_0079f030.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0079f030::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0079f030::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F030, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0079f030 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0079f030(void* key);
+ };
+ 
+ void CRemovalTable_0079f030::Remove_0079f030(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/79/unattributed_Remove0079f260_0079f260.cpp
++++ b/rebuild/src/compiled/00/79/unattributed_Remove0079f260_0079f260.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0079f260::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0079f260::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0079F260, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0079f260 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0079f260(void* key);
+ };
+ 
+ void CRemovalTable_0079f260::Remove_0079f260(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/7e/unattributed_Remove007e9160_007e9160.cpp
++++ b/rebuild/src/compiled/00/7e/unattributed_Remove007e9160_007e9160.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_007e9160::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_007e9160::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007E9160, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_007e9160 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_007e9160(void* key);
+ };
+ 
+ void CRemovalTable_007e9160::Remove_007e9160(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/81/unattributed_EraseCRetailTree008131b0_008131b0.cpp
++++ b/rebuild/src/compiled/00/81/unattributed_EraseCRetailTree008131b0_008131b0.cpp
+@@ -10,6 +10,9 @@
+ // (@ 0x00A01C10) before the node is freed through the null-tested deallocate (free @
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CValue_00a01c10 {
+@@ -18,11 +21,7 @@
+ };
+ 
+ struct CRetailTree_008131b0 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
++    struct SNode : std::_Rb_tree_node_base {
+         unsigned char _pad[0x8];
+         CValue_00a01c10 value;                      // +0x18
+     };
+@@ -31,11 +30,10 @@
+     unsigned long Erase_CRetailTree_008131b0(SNode* where);
+ };
+ 
+-extern "C" CRetailTree_008131b0::SNode* __cdecl Unlink_0042a34e(CRetailTree_008131b0::SNode* where, CRetailTree_008131b0::SNode** root, CRetailTree_008131b0::SNode** leftmost, CRetailTree_008131b0::SNode** rightmost);   // 0x0042A34E
+ 
+ unsigned long CRetailTree_008131b0::Erase_CRetailTree_008131b0(SNode* where)
+ {
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
++    SNode* victim = static_cast<SNode*>(std::_Rb_global<bool>::_Rebalance_for_erase(where, head->_M_parent, head->_M_left, head->_M_right));
+     victim->value.~CValue_00a01c10();
+     if (victim)
+         free(victim);
+--- a/rebuild/src/compiled/00/82/unattributed_Remove0082efe0_0082efe0.cpp
++++ b/rebuild/src/compiled/00/82/unattributed_Remove0082efe0_0082efe0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0082efe0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0082efe0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0082EFE0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0082efe0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0082efe0(void* key);
+ };
+ 
+ void CRemovalTable_0082efe0::Remove_0082efe0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/82/unattributed_Remove0082f020_0082f020.cpp
++++ b/rebuild/src/compiled/00/82/unattributed_Remove0082f020_0082f020.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0082f020::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0082f020::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0082F020, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0082f020 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0082f020(void* key);
+ };
+ 
+ void CRemovalTable_0082f020::Remove_0082f020(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/82/unattributed_Remove0082f2d0_0082f2d0.cpp
++++ b/rebuild/src/compiled/00/82/unattributed_Remove0082f2d0_0082f2d0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0082f2d0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0082f2d0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0082F2D0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0082f2d0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0082f2d0(void* key);
+ };
+ 
+ void CRemovalTable_0082f2d0::Remove_0082f2d0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/82/unattributed_Remove0082f350_0082f350.cpp
++++ b/rebuild/src/compiled/00/82/unattributed_Remove0082f350_0082f350.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_0082f350::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_0082f350::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0082F350, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_0082f350 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_0082f350(void* key);
+ };
+ 
+ void CRemovalTable_0082f350::Remove_0082f350(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/83/unattributed_Remove008351b0_008351b0.cpp
++++ b/rebuild/src/compiled/00/83/unattributed_Remove008351b0_008351b0.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_008351b0::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_008351b0::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008351B0, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_008351b0 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_008351b0(void* key);
+ };
+ 
+ void CRemovalTable_008351b0::Remove_008351b0(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/88/unattributed_EraseCRetailTree00883230_00883230.cpp
++++ b/rebuild/src/compiled/00/88/unattributed_EraseCRetailTree00883230_00883230.cpp
+@@ -10,6 +10,9 @@
+ // (@ 0x00A01C10) before the node is freed through the null-tested deallocate (free @
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CValue_00a01c10 {
+@@ -18,11 +21,7 @@
+ };
+ 
+ struct CRetailTree_00883230 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
++    struct SNode : std::_Rb_tree_node_base {
+         unsigned char _pad[0x4];
+         CValue_00a01c10 value;                      // +0x14
+     };
+@@ -31,11 +30,10 @@
+     unsigned long Erase_CRetailTree_00883230(SNode* where);
+ };
+ 
+-extern "C" CRetailTree_00883230::SNode* __cdecl Unlink_0042a34e(CRetailTree_00883230::SNode* where, CRetailTree_00883230::SNode** root, CRetailTree_00883230::SNode** leftmost, CRetailTree_00883230::SNode** rightmost);   // 0x0042A34E
+ 
+ unsigned long CRetailTree_00883230::Erase_CRetailTree_00883230(SNode* where)
+ {
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
++    SNode* victim = static_cast<SNode*>(std::_Rb_global<bool>::_Rebalance_for_erase(where, head->_M_parent, head->_M_left, head->_M_right));
+     victim->value.~CValue_00a01c10();
+     if (victim)
+         free(victim);
+--- a/rebuild/src/compiled/00/88/unattributed_Remove00883450_00883450.cpp
++++ b/rebuild/src/compiled/00/88/unattributed_Remove00883450_00883450.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00883450::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00883450::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00883450, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00883450 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00883450(void* key);
+ };
+ 
+ void CRemovalTable_00883450::Remove_00883450(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/99/unattributed_Remove00990070_00990070.cpp
++++ b/rebuild/src/compiled/00/99/unattributed_Remove00990070_00990070.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00990070::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00990070::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00990070, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00990070 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00990070(void* key);
+ };
+ 
+ void CRemovalTable_00990070::Remove_00990070(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/99/unattributed_Remove00990190_00990190.cpp
++++ b/rebuild/src/compiled/00/99/unattributed_Remove00990190_00990190.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00990190::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00990190::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00990190, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00990190 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00990190(void* key);
+ };
+ 
+ void CRemovalTable_00990190::Remove_00990190(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/9d/unattributed_Remove009d7630_009d7630.cpp
++++ b/rebuild/src/compiled/00/9d/unattributed_Remove009d7630_009d7630.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_009d7630::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_009d7630::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D7630, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_009d7630 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_009d7630(void* key);
+ };
+ 
+ void CRemovalTable_009d7630::Remove_009d7630(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/9d/unattributed_Remove009d7a50_009d7a50.cpp
++++ b/rebuild/src/compiled/00/9d/unattributed_Remove009d7a50_009d7a50.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_009d7a50::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_009d7a50::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009D7A50, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 20 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_009d7a50 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_009d7a50(void* key);
+ };
+ 
+ void CRemovalTable_009d7a50::Remove_009d7a50(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/9f/unattributed_EraseCRetailTree009f0e30_009f0e30.cpp
++++ b/rebuild/src/compiled/00/9f/unattributed_EraseCRetailTree009f0e30_009f0e30.cpp
+@@ -10,15 +10,14 @@
+ // (@ 0x0099EAE0) before the node is freed through the null-tested deallocate (free @
+ // 0x00BFEA14); the size is decremented and returned (`mov/dec/mov` form). The manifest label
+ // is propagated; the tree is named descriptively. One of 13 bodies of this shape.
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ #include "fable_string.h"
+ extern "C" void __cdecl free(void* block);
+ 
+ struct CRetailTree_009f0e30 {
+-    struct SNode {
+-        SNode* left;                       // +0
+-        SNode* parent;                     // +4
+-        SNode* left2;                      // +8  (head->left)
+-        SNode* right;                      // +0xC (head->right)
++    struct SNode : std::_Rb_tree_node_base {
+         CCharString value;                      // +0x10
+     };
+     SNode* head;                           // +0
+@@ -26,11 +25,10 @@
+     unsigned long Erase_CRetailTree_009f0e30(SNode* where);
+ };
+ 
+-extern "C" CRetailTree_009f0e30::SNode* __cdecl Unlink_0042a34e(CRetailTree_009f0e30::SNode* where, CRetailTree_009f0e30::SNode** root, CRetailTree_009f0e30::SNode** leftmost, CRetailTree_009f0e30::SNode** rightmost);   // 0x0042A34E
+ 
+ unsigned long CRetailTree_009f0e30::Erase_CRetailTree_009f0e30(SNode* where)
+ {
+-    SNode* victim = Unlink_0042a34e(where, &head->parent, &head->left2, &head->right);
++    SNode* victim = static_cast<SNode*>(std::_Rb_global<bool>::_Rebalance_for_erase(where, head->_M_parent, head->_M_left, head->_M_right));
+     victim->value.~CCharString();
+     if (victim)
+         free(victim);
+--- a/rebuild/src/compiled/00/a2/unattributed_Remove00a21520_00a21520.cpp
++++ b/rebuild/src/compiled/00/a2/unattributed_Remove00a21520_00a21520.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00a21520::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00a21520::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A21520, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00a21520 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00a21520(void* key);
+ };
+ 
+ void CRemovalTable_00a21520::Remove_00a21520(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
+--- a/rebuild/src/compiled/00/a2/unattributed_Remove00a21a50_00a21a50.cpp
++++ b/rebuild/src/compiled/00/a2/unattributed_Remove00a21a50_00a21a50.cpp
+@@ -1,33 +1,28 @@
+-// CRemovalTable_00a21a50::Remove(key) -- cdecl helper @ 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
++// CRemovalTable_00a21a50::Remove(key) -- std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E over the table at [this]+0x4/0x8/0xc, free the returned block, drop the count
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A21A50, oracle length 50 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+ // Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi] ; lea ecx,[eax+0xc] ; push ecx ; lea edx,[eax+0x8] ; push edx ; add eax,0x4 ; push eax ; mov eax,[esp+14h] ; push eax ; call Helper ; add esp,10h ; test eax,eax ; je K ; push eax ; call free ; add esp,4 ; K: dec dword ptr [esi+4] ; pop esi ; ret 4
+-// Container removal: the __cdecl helper @ 0x0042A34E gets the key and the addresses of three
++// Container removal: the __std::_Rb_global<bool>::_Rebalance_for_erase 0x0042A34E gets the key and the addresses of three
+ // consecutive fields of the table object at [this] (the manifest's `CMemoryAllocatorVariableSize`
+ // label for it is propagated); whatever block it hands back is released with free @ 0x00BFEA14,
+ // then the element count at +4 is decremented. One of 18 bodies of this shape.
+ extern "C" void __cdecl free(void* block);
+ 
+-struct STable {
+-    unsigned char _pad[0x4];
+-    void* m_first;                         // +0x4
+-    void* m_second;                        // +0x8
+-    void* m_third;                         // +0xc
+-};
+-
+-void* __cdecl Helper_0042a34e(void* key, void** first, void** second, void** third);   // 0x0042A34E
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_ERASE_BODY   // _Rb_global<bool>::_Rebalance_for_erase 0x0042A34E, declared only
++#include "stlport/fable_map.h"
+ 
+ struct CRemovalTable_00a21a50 {
+-    STable* m_pTable;                      // +0
++    std::_Rb_tree_node_base* m_pTable;  // +0, the header node
+     long m_count;                          // +4
+     void Remove_00a21a50(void* key);
+ };
+ 
+ void CRemovalTable_00a21a50::Remove_00a21a50(void* key)
+ {
+-    void* freed = Helper_0042a34e(key, &m_pTable->m_first, &m_pTable->m_second, &m_pTable->m_third);
++    void* freed = std::_Rb_global<bool>::_Rebalance_for_erase(static_cast<std::_Rb_tree_node_base*>(key), m_pTable->_M_parent, m_pTable->_M_left, m_pTable->_M_right);
+     if (freed)
+         free(freed);
+     --m_count;
