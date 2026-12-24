@@ -1,0 +1,8 @@
+# leaf ?Insert@?$CVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QAEXABU?$pair@KVC3DHelperPoint@@@std@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	??0C3DHelperPoint@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$pair@KVC3DHelperPoint@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??$_Construct@U?$pair@KVC3DHelperPoint@@@std@@U12@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@ABU10@@Z
+NOADDR	NOADDR	-	-	pickany	76	-	n	n	?push_back@?$vector@U?$pair@KVC3DHelperPoint@@@std@@V?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@2@@std@@QAEXABU?$pair@KVC3DHelperPoint@@@2@@Z

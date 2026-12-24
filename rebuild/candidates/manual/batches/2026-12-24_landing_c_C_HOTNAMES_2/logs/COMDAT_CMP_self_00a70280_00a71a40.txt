@@ -1,0 +1,10 @@
+selection	2	2	same
+size	116	116	same
+value	0	0	same
+bytes	9e0a1783f831355207ee2c26ef322207045b06c9	9e0a1783f831355207ee2c26ef322207045b06c9	same
+relocs	4	4	same
+  reloc	+10	type 20	??4CCharString@@QAEABV0@ABV0@@Z
+  reloc	+33	type 20	??0CCharString@@QAE@ABV0@@Z
+  reloc	+60	type 20	??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+  reloc	+69	type 20	??1CCharString@@QAE@XZ
+IDENTICAL

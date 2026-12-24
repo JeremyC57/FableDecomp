@@ -65,6 +65,7 @@ public:
     public:
         CRetailRbTree<SBoneLOD>         BoneLODs;       // +0x00
         CCountedPointer<C3DBoundingBox> MinXYZRange;    // +0x0C
+        ~CLODStateBlock();                              // 0x00A2CFE0
         CLODStateBlock() {}
     };
     class CAnimationStateBlock {

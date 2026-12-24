@@ -1,20 +1,5 @@
-#include "engine/C3DAnimationInfo.h"  // retyped onto the PDB layout; byte parity re-verified
-
-// Retail's counted pointee has a loader-state pointer at +0x30. The donor header
-// intentionally leaves that pointee opaque, so retain only this retail view.
-struct CAnimationDataLoadingView {
-    unsigned char _pad_0x00[0x30];
-    void* LoadingState;
-};
-
-struct C3DAnimationInfo_Methods : C3DAnimationInfo {
-    bool IsLoading();
-};
-
-bool C3DAnimationInfo_Methods::IsLoading()
-{
-    CAnimationDataLoadingView* data =
-        (CAnimationDataLoadingView*)Data_Object;
-    if (data && data->LoadingState) return true;
-    return false;
-}
+// C3DAnimationInfo::IsLoading() const -- the counted animation data has a loader state
+// Leaf: ?IsLoading@C3DAnimationInfo@@QBE_NXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A23F30. Name: both PDBs; the caller 0x00694890 binds it.
+// B_HOTNAMES_2 (2026-12-23): the body is in the file of 0x00A26AD0, which expands it; the row is that file. Bytes unchanged.
+#include "../src/compiled/00/a2/C3DAnimationInfo_BuildAnimationInstance_00a26ad0.cpp"

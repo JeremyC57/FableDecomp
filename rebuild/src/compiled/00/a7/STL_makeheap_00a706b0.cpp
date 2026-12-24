@@ -1,5 +1,5 @@
 // std::__make_heap(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* last, CCompareString<C3DDummyObject> comp, pair<CCharString,C3DDummyObject>*, int*) -- build a heap over the dummy-object map entries (name order) by sifting down every parent from the last one to the root
-// Leaf: ??$__make_heap@
+// Leaf: ??$__make_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A706B0, 131 bytes, /Gr `__fastcall` (first in ecx, last in edx; the
 //   comparator, the value-type and distance-type tag pointers on the stack, `ret 0Ch`).
 // Callees: CCharString::CCharString(const CCharString&) 0x0099EC30 (the by-value element copy), std::__adjust_heap
@@ -30,8 +30,7 @@ public:
 };
 
 namespace std {
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }

@@ -1,4 +1,5 @@
 // CClassFactory::~CClassFactory() -- store the vtable, destroy ClassList, destroy and free the ClassTypeInfo vector, then ~CBaseClassNonCopyable
+// Leaf: ??1CClassFactory@@MAE@XZ
 // Retail 0x00A37360, 60 bytes. Stores the CClassFactory vtable 0x0129CF70 (rtti-vtables: CClassFactory
 // slot 0 = 0x00A38080); reached from the deleting destructor at 0x00A175A0 and a jump at 0x00523535
 // (ICF-shared bodies); the manifest label "CTCInventoryItem::OnDie" is propagated.
@@ -9,47 +10,22 @@
 // by const reference -- homed in the high byte of the `push ecx` frame slot, `lea eax,[esp+7]`), then
 // `free` 0x00BFEA14 of the block under a null test; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (not a tail jump:
 // the frame slot is popped after it).
-// Leaf: ??1CClassFactory@@UAE@XZ
-
 #define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
-#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL           // 0x00A37AF0
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL                   // 0x00A38150
+#define FABLE_RETAIL_CCLASSFACTORY
+#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#include "engine/CClassFactory.h"
 
-struct SScalarTag {
-    SScalarTag() { }
-};
-
-class CClassTypeInfo;
-void __fastcall _Destroy_range(CClassTypeInfo* first, CClassTypeInfo* last, const SScalarTag& tag);   // 0x00A37AF0
-
-struct SClassTypeInfoVector {
-    CClassTypeInfo* _M_start;
-    CClassTypeInfo* _M_finish;
-    CClassTypeInfo* _M_end_of_storage;
-    ~SClassTypeInfoVector()
-    {
-        _Destroy_range(_M_start, _M_finish, SScalarTag());
-        if (_M_start)
-            free(_M_start);
-    }
-};
-
-class CClass;
-
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
-
-class CClassFactory : public CBaseClassNonCopyable { public:                     // vtable 0x0129CF70
-    SClassTypeInfoVector ClassTypeInfo;            // +0x04
-    unsigned long MaxClassTypeID;                  // +0x10
-    unsigned long NoAllocatedClasses;              // +0x14
-    std::list<CClass*> ClassList;                  // +0x18, ~_List_base 0x00A376A0
-    virtual void v00();
-    ~CClassFactory();
-};
+// 0x00A373B0 (row of its own, which includes this file)
+CClassFactory::CClassFactory(unsigned char maxClassTypeID)
+    : MaxClassTypeID(maxClassTypeID)
+{
+    NoAllocatedClasses = 0;
+    ClassTypeInfo.resize(MaxClassTypeID);
+}
 
 CClassFactory::~CClassFactory()
 {

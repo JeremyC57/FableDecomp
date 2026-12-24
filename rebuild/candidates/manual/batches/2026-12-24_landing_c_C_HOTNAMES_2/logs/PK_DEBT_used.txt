@@ -1,0 +1,4 @@
+00a2cfe0 pk debt (EXTRA_RULES 2026-11-24): ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ @ 0043027a object-identical to landed 004304e0's copy
+00a2cfe0 pk debt (EXTRA_RULES 2026-11-24): ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ @ 004302cd object-identical to landed 004304e0's copy
+00a4aa10 pk debt (EXTRA_RULES 2026-11-24): ??0CLipSyncFrameData@@QAE@ABV0@@Z @ 00a49c60 object-identical to landed 00a495f0's copy
+00a4aa70 pk debt (EXTRA_RULES 2026-11-24): ??0CLipSyncFrameData@@QAE@ABV0@@Z @ 00a49c60 object-identical to landed 00a495f0's copy

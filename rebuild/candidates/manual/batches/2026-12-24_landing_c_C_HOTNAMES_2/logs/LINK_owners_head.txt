@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+00a26aa0.obj : error LNK2005: "private: void __thiscall C3DAnimationInfo::BuildSharedAnimation(void)const " (?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ) already defined in 00a26830.obj
+00a26ad0.obj : error LNK2005: "private: void __thiscall C3DAnimationInfo::BuildSharedAnimation(void)const " (?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ) already defined in 00a26830.obj
+00a37360.obj : error LNK2005: "public: virtual __thiscall CClassFactory::~CClassFactory(void)" (??1CClassFactory@@UAE@XZ) already defined in 00523540.obj
+00a38080.obj : error LNK2005: "protected: __thiscall CClassFactory::CClassFactory(unsigned char)" (??0CClassFactory@@IAE@E@Z) already defined in 00a373b0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_HOTNAMES_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

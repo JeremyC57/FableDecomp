@@ -16,18 +16,5 @@
 // Port (wfr3 C09, 2026-12-02): onto engine/CClassFactory.h (FABLE_RETAIL_CCLASSFACTORY + _CLASSLIST: ClassTypeInfo std::vector<CClassTypeInfo>,
 //   ClassList std::list<CClass*>) with the one-argument resize declared only (FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL): the call
 //   respells vector<CClassTypeInfo>::resize 0x00A38150 to its PDB name; emitted ??_7CClassFactory slots 1..3 equal retail 0x0129CF70 selves.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CCLASSFACTORY
-#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CClassFactory.h"
-
-CClassFactory::CClassFactory(unsigned char maxClassTypeID)
-    : MaxClassTypeID(maxClassTypeID)
-{
-    NoAllocatedClasses = 0;
-    ClassTypeInfo.resize(MaxClassTypeID);
-}
+// Unit: the file of the destructor 0x00A37360; both PDBs have the constructor, the destructor and the deleting destructor in lib_class_factory.obj.
+#include "../src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp"

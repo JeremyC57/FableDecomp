@@ -1,0 +1,40 @@
+addr       parity           behav  name
+00a11210   MATCH            PASS   __uninitialized_copy<CPlane*,CPlane*>
+00a26830   RELOCATION_MATCH PASS   BuildSharedAnimation
+00a290e0   MATCH            PASS   operator++
+00a32020   MATCH            PASS   __uninitialized_fill_n
+00a39460   MATCH            PASS   pair<unsigned long, long> *>
+
+WINS: 5
+  00a11210 MATCH std::??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z
+  00a26830 RELOCATION_MATCH C3DAnimationInfo::?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ
+  00a290e0 MATCH std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ
+  00a32020 MATCH std::??$__uninitialized_fill_n@PAU?$pair@KVC3DHelperPoint@@@std@@IU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+  00a39460 MATCH std::??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
+addr       parity           behav  name
+00a13650   RELOCATION_MATCH PASS   reserve
+00a26aa0   RELOCATION_MATCH PASS   Preload
+00a2cfe0   RELOCATION_MATCH PASS   ~CLODStateBlock
+00a373b0   RELOCATION_MATCH PASS   CClassFactory
+00a39610   RELOCATION_MATCH PASS   pair<unsigned long, long> *>
+
+WINS: 5
+  00a13650 RELOCATION_MATCH std::vector<CPlane>::?reserve@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXI@Z
+  00a26aa0 RELOCATION_MATCH C3DAnimationInfo::?Preload@C3DAnimationInfo@@QBEXXZ
+  00a2cfe0 RELOCATION_MATCH CMeshBankStateBlock::CLODStateBlock::??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+  00a373b0 RELOCATION_MATCH CClassFactory::??0CClassFactory@@IAE@E@Z
+  00a39610 RELOCATION_MATCH std::vector::??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z
+addr       parity           behav  name
+00a23f30   MATCH            PASS   IsLoading
+00a26ad0   RELOCATION_MATCH PASS   BuildAnimationInstance
+00a2daf0   RELOCATION_MATCH PASS   CLipSyncEntry>>>
+00a37af0   RELOCATION_MATCH PASS   __destroy_aux
+00a71a40   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z -> 00a6fb40 labelled 'std::__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>'
+00a71a40   RELOCATION_MATCH PASS   pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+
+WINS: 5
+  00a23f30 MATCH C3DAnimationInfo::?IsLoading@C3DAnimationInfo@@QBE_NXZ
+  00a26ad0 RELOCATION_MATCH C3DAnimationInfo::?BuildAnimationInstance@C3DAnimationInfo@@ABE?AV?$CCountedPointer@VC3DAnimation2@@@@ABVC3DMesh2@@@Z
+  00a2daf0 RELOCATION_MATCH std::??$_Construct@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@ABU10@@Z
+  00a37af0 RELOCATION_MATCH std::??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z
+  00a71a40 RELOCATION_MATCH std::??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z

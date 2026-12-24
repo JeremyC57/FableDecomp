@@ -1,0 +1,82 @@
+addr       parity           behav  name
+00523540   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00523540   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00523540   WARN SHARED_HEADER_AVAILABLE CClassFactory (engine/CClassFactory.h)
+00523540   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00523540   WARN SHARED_HEADER_AVAILABLE CThingTypeInfo (engine/CThingTypeInfo.h)
+00523540   WARN SHARED_HEADER_AVAILABLE ThingLList (engine/ThingLList.h)
+00523540   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+00523540   RELOCATION_MATCH PASS   CThingManager
+00a2e290   RELOCATION_MATCH PASS   operator[]
+00a33510   RELOCATION_MATCH PASS   erase
+00a37360   RELOCATION_MATCH PASS   ~CClassFactory
+00a3d380   RELOCATION_MATCH PASS   push_back
+00a4aa70   RELOCATION_MATCH PASS   uninitialized_fill_n<CLipSyncFrameData*,unsigned int,CLipSyncFrameData>
+00a70280   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z -> 00a6fb40 labelled 'std::__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>'
+00a70280   RELOCATION_MATCH PASS   pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+0052c610   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00523540 RELOCATION_MATCH CThingManager::??0CThingManager@@QAE@ABVCMainGameComponent@@ABVCGameDefinitionManager@@AAVCWorld@@AAVCPlayerManager@@AAVCNavigatorManager@@PAKKKK@Z
+  00a2e290 RELOCATION_MATCH std::map::??A?$map@VCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@4@@std@@QAEAAV?$CArray@VCLipSyncEntry@CMeshDataBank@@@@ABVCCharString@@@Z
+  00a33510 RELOCATION_MATCH std::vector<C3DGeneratorObject>::?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z
+  00a37360 RELOCATION_MATCH CClassFactory::??1CClassFactory@@MAE@XZ
+  00a3d380 RELOCATION_MATCH std::vector::?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z
+  00a4aa70 RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCLipSyncFrameData@@IV1@@std@@YIPAVCLipSyncFrameData@@PAV1@IABV1@@Z
+  00a70280 RELOCATION_MATCH std::??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z
+  0052c610 RELOCATION_MATCH CThingManager::??_GCThingManager@@UAEPAXI@Z
+addr       parity           behav  name
+00a2d650   WARN SHARED_HEADER_AVAILABLE CBankStateBlock (engine/CBankStateBlock.h)
+00a2d650   WARN SHARED_HEADER_AVAILABLE CMeshBankStateBlock (engine/CMeshBankStateBlock.h)
+00a2d650   RELOCATION_MATCH PASS   CMeshBankStateBlock
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CBankFile (engine/CBankFile.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CBankFileAsync (engine/CBankFileAsync.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE CMeshDataBank (engine/CMeshDataBank.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE C3DGeneratorObject (engine/C3DGeneratorObject.h)
+00a2ec40   WARN SHARED_HEADER_AVAILABLE C3DMeshStats (engine/C3DMeshStats.h)
+00a2ec40   RELOCATION_MATCH PASS   InitialiseMeshGenerators
+00a33d90   RELOCATION_MATCH PASS   _M_insert_overflow
+00a38080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00a49c10   RELOCATION_MATCH PASS   __uninitialized_fill_n<CLipSyncPhonemeSample *, unsigned int, CLipSyncPhonemeSample>
+00a6f1d0   RELOCATION_MATCH PASS   pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+00a706b0   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a706b0   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a706b0   WARN RELOC_NAME: ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z -> 00a6fb40 labelled 'std::__adjust_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>'
+00a706b0   RELOCATION_MATCH PASS   __make_heap
+00a2d770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00a2d650 RELOCATION_MATCH CMeshBankStateBlock::??0CMeshBankStateBlock@@QAE@XZ
+  00a2ec40 RELOCATION_MATCH C3DMeshStats::?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z
+  00a33d90 RELOCATION_MATCH std::vector<pair<unsigned long,C3DHelperPoint> >::?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@V?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@2@@std@@IAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z
+  00a38080 RELOCATION_MATCH CClassFactory::??_GCClassFactory@@MAEPAXI@Z
+  00a49c10 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
+  00a6f1d0 RELOCATION_MATCH std::??$__push_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a706b0 RELOCATION_MATCH std::??$__make_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z
+  00a2d770 RELOCATION_MATCH CMeshBankStateBlock::??_GCMeshBankStateBlock@@UAEPAXI@Z
+addr       parity           behav  name
+00a2def0   WARN RELOC_NAME: ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ -> 00a2a550 labelled 'CRetailTreeIterator::Decrement'
+00a2def0   WARN STANDIN_LEAF ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z (catalog std::_Rb_tree<CCharString, std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry>>, std::_Select1st<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry>>>, std::less<CCharString>, std::allocator<std::pair<CCharString const, CArray<CMeshDataBank::CLipSyncEntry>>>>::insert_unique; names another function)
+00a2def0   RELOCATION_MATCH PASS   insert_unique
+00a32170   RELOCATION_MATCH PASS   __copy
+00a34950   RELOCATION_MATCH PASS   Insert
+00a39a00   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00a39a00   RELOCATION_MATCH PASS   DeallocateUnusedMemory
+00a4aa10   RELOCATION_MATCH PASS   __uninitialized_copy<CLipSyncFrameData*,CLipSyncFrameData*>
+00a6fb40   WARN RELOC_NAME: ??$__push_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z -> 00a6f1d0 labelled 'std::__push_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>'
+00a6fb40   RELOCATION_MATCH PASS   pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>
+00a72380   WARN SHARED_HEADER_AVAILABLE CMatrix3x4 (engine/CMatrix3x4.h)
+00a72380   WARN SHARED_HEADER_AVAILABLE C3DDummyObject (engine/C3DDummyObject.h)
+00a72380   WARN RELOC_NAME: ??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z -> 00a70280 labelled 'std::__pop_heap<std::pair<CCharString, C3DDummyObject> *, CCompareString<C3DDummyObject>>'
+00a72380   RELOCATION_MATCH PASS   __partial_sort
+00a373b0   RELOCATION_MATCH PASS   CClassFactory
+
+WINS: 8
+  00a2def0 RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>::?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z
+  00a32170 RELOCATION_MATCH std::??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+  00a34950 RELOCATION_MATCH CVectorMap<unsigned long,C3DHelperPoint>::?Insert@?$CVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QAEXABU?$pair@KVC3DHelperPoint@@@std@@@Z
+  00a39a00 RELOCATION_MATCH CArray::?DeallocateUnusedMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ
+  00a4aa10 RELOCATION_MATCH std::??$__uninitialized_copy@PAVCLipSyncFrameData@@PAV1@@std@@YIPAVCLipSyncFrameData@@PAV1@00ABU__false_type@0@@Z
+  00a6fb40 RELOCATION_MATCH std::??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a72380 RELOCATION_MATCH std::??$__partial_sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
+  00a373b0 RELOCATION_MATCH CClassFactory::??0CClassFactory@@IAE@E@Z

@@ -1,4 +1,5 @@
 // C3DMeshStats::InitialiseMeshGenerators(CMeshDataBank* bank, const CCharString&) -- resolve each generator's object in the bank, dropping generators the bank does not have
+// Leaf: ?InitialiseMeshGenerators@C3DMeshStats@@QAEXABVCMeshDataBank@@ABVCCharString@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2EC40, oracle length 95 bytes.
 // Callees: CMeshDataBank lookup by name @ 0x009CCDC0 (thiscall(const CCharString&) returning the bank index, 0 = none;
 //          the manifest's "CQuestManager::OnQuestStartScreenDisplayed" label is propagated), the SGI-style counted
@@ -43,11 +44,13 @@ class C3DGeneratorObject { public:
     bool          UseLocalOrigin;          // +0x3C
 };
 
+namespace std {
 struct random_access_iterator_tag { random_access_iterator_tag() { } };   // SGI iterator category (user constructor: no zero-init of the temporary, which is built in a dead argument slot)
 
-// SGI `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)` instantiated for C3DGeneratorObject*
-C3DGeneratorObject* __fastcall CopyGeneratorObjects(C3DGeneratorObject* first, C3DGeneratorObject* last, C3DGeneratorObject* result,
-                                                    const random_access_iterator_tag&, long*);   // 0x00A32170
+// STLport `__copy(first, last, result, const random_access_iterator_tag&, _Distance*)`, declared only: the home is 0x00A32170.
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+_OutputIter __fastcall __copy(_RandomAccessIter first, _RandomAccessIter last, _OutputIter result, const random_access_iterator_tag&, _Distance*);
+}
 
 struct CGeneratorArray {                   // retail CArray<C3DGeneratorObject>: {first, last, end}
     C3DGeneratorObject* m_pFirst;
@@ -58,7 +61,7 @@ struct CGeneratorArray {                   // retail CArray<C3DGeneratorObject>:
     C3DGeneratorObject* Erase(C3DGeneratorObject* position)
     {
         if (position + 1 != m_pLast)
-            CopyGeneratorObjects(position + 1, m_pLast, position, random_access_iterator_tag(), (long*)0);
+            std::__copy(position + 1, m_pLast, position, std::random_access_iterator_tag(), (int*)0);
         --m_pLast;
         m_pLast->~C3DGeneratorObject();
         return position;

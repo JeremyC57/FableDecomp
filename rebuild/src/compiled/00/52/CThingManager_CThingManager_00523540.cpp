@@ -100,8 +100,14 @@ template <class T> class CArray : public std::vector<T> { };
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CBaseClassNonCopyable : public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
 };
+class CClass;
+class CClassTypeInit;
 class CClassFactory : public CBaseClassNonCopyable {
-protected:
+protected:   // the virtual records of both PDBs, slots 0 to 3; the destructor is declared only, so that this file writes no copy of its own (B_HOTNAMES_2; RS3)
+    virtual ~CClassFactory();                               // 0x00A37360
+    virtual void AddNewClassType(const CClassTypeInit&);    // 0x00A36F90
+    virtual void OnCreateClass(CClass&);                    // 0x0051DA20
+    virtual void OnDeleteClass(CClass&);                    // 0x0051DA30
     CClassFactory(unsigned char maxClassTypeID);            // 0x00A373B0
 public:
     void* ClassTypeInfo[3];                                 // +0x04
@@ -181,7 +187,12 @@ public:
     CThingManager(const CMainGameComponent& component, const CGameDefinitionManager& definitionManager, CWorld& world,
                   CPlayerManager& playerManager, CNavigatorManager& navigatorManager, unsigned long* worldSeed,
                   unsigned long, unsigned long, unsigned long);
+public:
     virtual ~CThingManager();
+protected:
+    virtual void OnCreateClass(CClass&);                    // 0x005202F0
+    virtual void OnDeleteClass(CClass&);                    // 0x005215F0
+public:
     void InitThingTypes();                                  // 0x00522A20
 };
 

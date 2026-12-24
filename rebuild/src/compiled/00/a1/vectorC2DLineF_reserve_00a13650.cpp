@@ -19,7 +19,7 @@ extern "C" void __cdecl free(void* p);                  // 0x00BFEA14
 inline void* operator new(unsigned int, void* where) { return where; }
 
 // CPlane / C3DVector keep their implicit (trivial) copy: retail 0x00A11210 copies the four dwords with integer moves.
-#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+#define FABLE_RETAIL_PHYSICS_FACE_SEGMENT_CONSTRUCTORS_PASS32
 #include "engine/CPlane.h"
 
 namespace std {

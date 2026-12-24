@@ -63406,7 +63406,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2daf0'
-        Module = '_Cons_val<std::allocator<std::pair<CCharString_const_,CArray<unsigned_long>_>_>,std::pair<CCharString_const_,CArray<unsigned_long>_>,std'
+        Module = 'std'
         Source = '00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0.cpp'
         TestSource = '00/a2/ConsvalstdallocatorstdpairCCharStringconstCArrayunsignedlongstdpairCCharStringco_pairclassCCharStringconstclassCArrayunsignedlong_00a2daf0_test.cpp'
         PassPattern = 'CONS_VAL_OK'
@@ -153636,7 +153636,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a290e0'
-        Module = 'std::_Rb_tree_iterator<CUnprovenValue_00a290e0,CUnprovenTraits_00a290e0<CUnprovenValue_00a290e0> >'
+        Module = 'std::_Rb_tree_iterator<std::pair<const CCharString, CArray<CMeshDataBank::CLipSyncEntry>>, ...>'
         Source = '00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0.cpp'
         TestSource = '00/a2/stdRbtreeiteratorCUnprovenValue00a290e0CUnprovenTraits00a290e0CUnprovenValue00a2_operator_00a290e0_test.cpp'
         PassPattern = '00a290e0_TEST PASS'
@@ -172807,7 +172807,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a11210'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a1/global_UninitCopySElement1600a11210_00a11210.cpp'
         TestSource = '00/a1/global_UninitCopySElement1600a11210_00a11210_test.cpp'
         PassPattern = '00a11210_TEST PASS'
@@ -223497,7 +223497,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a70280'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a7/global_popheap_00a70280.cpp'
         TestSource = '00/a7/global_popheap_00a70280_test.cpp'
         PassPattern = '00a70280_TEST PASS'
@@ -274972,7 +274972,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a71a40'
-        Module = 'SGI'
+        Module = 'std'
         Source = '00/a7/SGI_SortHeapstring5600a71a40_00a71a40.cpp'
         TestSource = '00/a7/SGI_SortHeapstring5600a71a40_00a71a40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -283252,7 +283252,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6fb40'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_Adjustheap_00a6fb40.cpp'
         TestSource = '00/a6/global_Adjustheap_00a6fb40_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Gr'
@@ -284975,7 +284975,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a2cfe0'
-        Module = 'CLODStateBlock'
+        Module = 'CMeshBankStateBlock::CLODStateBlock'
         Source = '00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0.cpp'
         TestSource = '00/a2/CLODStateBlock_CLODStateBlock_00a2cfe0_test.cpp'
         PassPattern = '00a2cfe0_TEST PASS'
@@ -285878,9 +285878,10 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a6f1d0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a6/global_Pushheap_00a6f1d0.cpp'
         TestSource = '00/a6/global_Pushheap_00a6f1d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00a6f1d0_TEST PASS'
     }
     [pscustomobject]@{
@@ -288144,7 +288145,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a49c10'
-        Module = '_global'
+        Module = 'std'
         Source = '00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp'
         TestSource = '00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10_test.cpp'
         PassPattern = '00a49c10_TEST PASS'
@@ -302004,7 +302005,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00a13650'
-        Module = 'vector<C2DLineF>'
+        Module = 'std::vector<CPlane>'
         Source = '00/a1/vectorC2DLineF_reserve_00a13650.cpp'
         TestSource = '00/a1/vectorC2DLineF_reserve_00a13650_test.cpp'
         PassPattern = '00a13650_TEST PASS'

@@ -55,7 +55,12 @@ public:
  float GetDuration()const;float GetNonLoopingDuration()const;float GetMovementDistance()const;
  C3DVector GetMovementVector()const;float GetRotation()const;
  void TouchAnimation()const;
+#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
+ // Opt-in (rows 0x00A23F30, 0x00A26830, 0x00A26AA0, 0x00A26AD0): their one file defines IsLoading and BuildSharedAnimation (private const).
+ bool IsLoading()const;                                                // 0x00A23F30
+#else
  bool IsLoading()const{return !Data.IsNull()&&!Data->FileData.IsNull();}
+#endif
  bool IsLoaded()const{return !Data.IsNull()&&!Data->SharedAnimation.IsNull();}
  void BeginLoading(bool)const;void Preload()const;
  virtual unsigned long Sizeof()const;
@@ -78,10 +83,14 @@ public:
   CAnimationData& operator=(const CAnimationData&);
  };
 private:
+#ifdef FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
+ void BuildSharedAnimation()const;                                     // 0x00A26830
+#else
  void BuildSharedAnimation()const {
   if(!IsLoading())BeginLoading(true);
   Data->RemoveFromResourceList();Data->BuildSharedAnimation();
  }
+#endif
  CCountedPointer<C3DAnimation2> BuildAnimationInstance(const C3DMesh2&)const;
  mutable CIVCountedPointer<CAnimationData> Data;
  float Duration,NonLoopingDuration;C3DVector MovementVector;float Rotation;

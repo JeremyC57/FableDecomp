@@ -1,0 +1,7 @@
+# leaf ??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??0?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??4?$pair@VCCharString@@VC3DDummyObject@@@std@@QAEAAU01@ABU01@@Z
+EQ	EQ	00a70280	b,c	pickany	116	116	n	n	??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$__pop_heap_aux@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00V?$CCompareString@VC3DDummyObject@@@@@Z
+NOADDR	NOADDR	-	-	pickany	59	-	n	n	??$pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z

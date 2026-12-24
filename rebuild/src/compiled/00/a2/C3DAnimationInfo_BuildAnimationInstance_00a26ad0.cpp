@@ -2,7 +2,8 @@
 // Retail: 0x00A26AD0, 383 bytes; thiscall.
 // Grade: VERIFIED_MATCH; see ROW.json and PROBES.md for verification or remaining residue.
 // Leaf: ?BuildAnimationInstance@C3DAnimationInfo@@ABE?AV?$CCountedPointer@VC3DAnimation2@@@@ABVC3DMesh2@@@Z
-// Flags: none
+// Unit: this file is also the source of the thin rows 0x00A23F30 (IsLoading), 0x00A26830 (BuildSharedAnimation) and 0x00A26AA0 (Preload); all four homes
+//   are strong. Ego_r.pdb and FableWin.pdb list them in one object, lib_mesh_data_bank.obj. Retail expands IsLoading and BuildSharedAnimation in the callers.
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
@@ -20,11 +21,27 @@
 #define FABLE_RETAIL_CRESOURCE_RESOURCELIST
 #define FABLE_RETAIL_CRESOURCELIST
 #include "engine/CBankFileAsyncData.h"
+#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD_UNIT
 #include "engine/C3DAnimationInfo.h"
 #include "engine/C3DAnimation2.h"
 #include "engine/C3DAnimFileXLoader.h"
 #include "engine/CMovableResourceMemoryPool.h"
 #include "engine/C3DMesh2.h"
+bool C3DAnimationInfo::IsLoading() const
+{
+    if (!Data.IsNull() && !Data->FileData.IsNull()) return true; return false;
+}
+void C3DAnimationInfo::BuildSharedAnimation() const
+{
+    if (!IsLoading())
+        BeginLoading(true);
+    Data->RemoveFromResourceList();
+    Data->BuildSharedAnimation();
+}
+void C3DAnimationInfo::Preload() const
+{
+    BuildSharedAnimation();
+}
 inline bool C3DAnimationInfo::RecoverAnimationMemory(unsigned long step)const {
  switch(step){
  case 0:{CMeshDataBank* pbank=GetBank();pbank->GetAnimationResourceBank().GetResourceList().ShrinkResources(0);return true;}
@@ -33,7 +50,7 @@ inline bool C3DAnimationInfo::RecoverAnimationMemory(unsigned long step)const {
  return false;
 }
 CCountedPointer<C3DAnimation2> C3DAnimationInfo::BuildAnimationInstance(const C3DMesh2& mesh)const {
- if(!IsLoaded())BuildSharedAnimation();
+ if(Data.IsNull()||Data->SharedAnimation.IsNull())BuildSharedAnimation();
  unsigned long datatype=GetDataType();
  bool fit_to_mesh=(datatype&0x80)==0x80;
  CCountedPointer<C3DAnimation2> animation;

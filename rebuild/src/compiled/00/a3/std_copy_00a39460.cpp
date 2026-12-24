@@ -1,6 +1,6 @@
 // std::copy(Input first, Input last, Output result) -- copy the record range forwards.
-// Leaf: ??$copy@PBU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PBU10@0PAU10@@Z
-// Identity: probable function spelling; proven pair<unsigned long,long> from CCRCSymbolMap::SLONGMap. Own range-insert0xA39610 passes exactly three arguments at0xA3969D/F9; ret4 excludes the four-argument __copy_ptrs helper. Const input from source range.
+// Leaf: ??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
+// Identity: probable function spelling; proven pair<unsigned long,long> from CCRCSymbolMap::SLONGMap. Own range-insert0xA39610 passes exactly three arguments at0xA3969D/F9; ret4 excludes the four-argument __copy_ptrs helper. The input iterator is the plain pair*, as the landed 0xA39610 passes it: its callers insert from a non-const vector and every copy in it goes through the one COMDAT 0x9B25C0.
 #include "fable_compiler.h"
 #ifndef _MSC_VER
 #define __fastcall
@@ -21,6 +21,6 @@ template<class Input,class Output> Output __fastcall __copy_ptrs(Input first,Inp
 }
 
 typedef std::pair<unsigned long,long> Element;
-template Element* __fastcall std::__copy_ptrs<const Element*,Element*>(const Element*,const Element*,Element*,const std::__false_type&);
+template Element* __fastcall std::__copy_ptrs<Element*,Element*>(Element*,Element*,Element*,const std::__false_type&);
 namespace std { template<class Input,class Output> Output __fastcall copy(Input first,Input last,Output result) { return __copy_ptrs(first,last,result,__false_type()); } }
-template Element* __fastcall std::copy<const Element*,Element*>(const Element*,const Element*,Element*);
+template Element* __fastcall std::copy<Element*,Element*>(Element*,Element*,Element*);

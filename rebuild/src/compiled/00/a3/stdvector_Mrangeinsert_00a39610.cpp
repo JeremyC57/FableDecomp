@@ -8,14 +8,13 @@
 //   _ForwardIterator is the NON-const pair*: every __uninitialized_copy here -- the head and tail (pair*) and the
 //   inserted range alike -- calls the single COMDAT 0x009B25C0, bound
 //   `__uninitialized_copy<pair<unsigned long, long>*, pair<unsigned long, long>*>`; a const_pointer range would be a
-//   second instantiation. The landed 0x00A39A00 binds this row as the PBU (const) spelling: NAME_FIXES.tsv.
+//   second instantiation.
 //   Catalog label "Vector_Insert_Pair_Float_Attitude" is propagated.
 // Callees: malloc 0x00BFEA0E, free 0x00BFEA14, __uninitialized_copy<pair*, pair*>(.., const __false_type&) 0x009B25C0,
 //   __copy_backward_ptrs<pair*, pair*>(.., const __false_type&) 0x009B3100, copy<pair*, pair*> 0x00A39460.
-// Shape: STLport 4.6 text verbatim (distance / advance inline, _M_clear's trivial destroy loop vanishes). The three
-//   helpers get same-TU noinline STAND-IN bodies (only their calls matter; the copy helpers are simplified loops):
-//   declared only, VC7.1 places n, elems_after and the tags in other frame slots (389v389, slot numbers only).
-//   At landing the retail COMDATs win.
+// Shape: STLport 4.6 text verbatim (distance / advance inline, _M_clear's trivial destroy loop vanishes).
+//   Declared only, the three helpers put n, elems_after and the tags in other frame slots (389v389, slot numbers only), so their
+//   bodies stand here with the text of their homes; the copies equal the homes.
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
 extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
@@ -38,7 +37,7 @@ template <class _T1, class _T2> struct pair {
 template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
 template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
 template <class _ForwardIterator>
-FABLE_FORCEINLINE void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
+inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&)
 {
     for (; __first != __last; ++__first)
         _Destroy(&*__first);
@@ -47,9 +46,33 @@ template <class _ForwardIterator>
 inline void _Destroy(_ForwardIterator __first, _ForwardIterator __last) { __destroy_aux(__first, __last, __false_type()); }
 
 template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
-#pragma auto_inline(off)
+// STLport 4.6 _algobase.h: copy -> __copy_ptrs -> __copy(random_access_iterator_tag), all three expanded in 0x00A39460.
+template <class _RandomAccessIter, class _OutputIter, class _Distance>
+inline _OutputIter __copy(_RandomAccessIter __first, _RandomAccessIter __last, _OutputIter __result,
+                                     const random_access_iterator_tag&, _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n) {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+template <class _InputIter, class _OutputIter>
+inline _OutputIter __copy_ptrs(_InputIter __first, _InputIter __last, _OutputIter __result, const __false_type&)
+{
+    return __copy(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+}
+template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+inline _BidirectionalIter __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+                                                     const random_access_iterator_tag&, _Distance*)
+{
+    for (_Distance __n = __last - __first; __n > 0; --__n)
+        *--__result = *--__last;
+    return __result;
+}
 template <class _InputIter, class _ForwardIter>
-__declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
+_ForwardIter __fastcall __uninitialized_copy(_InputIter __first, _InputIter __last,
                                                                   _ForwardIter __result, const __false_type&)
 {                                                                                   // 0x009B25C0
     _ForwardIter __cur = __result;
@@ -58,24 +81,16 @@ __declspec(noinline) _ForwardIter __fastcall __uninitialized_copy(_InputIter __f
     return __cur;
 }
 template <class _InputIter, class _OutputIter>
-__declspec(noinline) _OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last,
+_OutputIter __fastcall __copy_backward_ptrs(_InputIter __first, _InputIter __last,
                                                                  _OutputIter __result, const __false_type&)
 {                                                                                   // 0x009B3100
-    for (int __n = __last - __first; __n > 0; --__n)
-        *--__result = *--__last;
-    return __result;
+    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
 }
 template <class _InputIter, class _OutputIter>
-__declspec(noinline) _OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
+_OutputIter __fastcall copy(_InputIter __first, _InputIter __last, _OutputIter __result)
 {                                                                                   // 0x00A39460
-    for (int __n = __last - __first; __n > 0; --__n) {
-        *__result = *__first;
-        ++__first;
-        ++__result;
-    }
-    return __result;
+    return __copy_ptrs(__first, __last, __result, __false_type());
 }
-#pragma auto_inline(on)
 
 template <class _RandomAccessIterator>
 inline int distance(const _RandomAccessIterator& __first, const _RandomAccessIterator& __last)

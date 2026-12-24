@@ -1,0 +1,1 @@
+00a2d650 (owner) same verdict as its HEAD object

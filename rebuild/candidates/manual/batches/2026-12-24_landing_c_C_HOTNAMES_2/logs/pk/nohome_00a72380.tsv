@@ -1,0 +1,6 @@
+??$__distance_type@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@std@@YAPAHPBU?$pair@VCCharString@@VC3DDummyObject@@@0@@Z
+??$__value_type@U?$pair@VCCharString@@VC3DDummyObject@@@std@@@std@@YAPAU?$pair@VCCharString@@VC3DDummyObject@@@0@PBU10@@Z
+??$make_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YAXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z
+??0?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@ABU01@@Z
+??1?$pair@VCCharString@@VC3DDummyObject@@@std@@QAE@XZ
+??R?$CCompareString@VC3DDummyObject@@@@QBE_NABU?$pair@VCCharString@@VC3DDummyObject@@@std@@0@Z

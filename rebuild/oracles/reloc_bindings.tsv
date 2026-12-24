@@ -3092,8 +3092,6 @@ _iswdigit	00bfede2	00a0ce90
 ??4C3DAnimationInfo@@QAEAAV0@ABV0@@Z	00a2b4e0	00a2bc70
 ??4CResourceRef_00a2d6c0@@QAEAAU0@ABU0@@Z	00a2cf50	00a2d6c0
 ??4CTextRecord_00a2d6c0@@QAEAAU0@ABU0@@Z	006b9e00	00a2d6c0
-??1CLODStateBlock@@QAE@XZ	00a2cfe0	00a2d710
-?ctor2@AllocSecond@@QAEXPAUCArrayUL@@@Z	00a2b970	00a2daf0
 ??0CContainmentVolume@@QAE@XZ	00a752d0	00a2e860
 ?LowerBound@?$CPreAllocVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@ABK@Z	00a316b0	00a2e8c0
 ?resize@CMeshVolumeVector@@QAEXIABUSMeshVolumePair@@@Z	00a35430	00a35580
@@ -3224,7 +3222,6 @@ _D3DXLoadVolumeFromVolume@32	00bfefec	00a67670
 ?SetAsMRU@CManagedTextureData@@QAEXXZ	009fc4a0	00a69830
 ??_7CManagedTextureData@@6B@	0129dc24	00a69980
 ?GetUnusedFrames@CManagedTextureData_Calls@@QBEKXZ	009fbf70	00a69ed0
-?__adjust_heap@@YIXPAUSDummyPair@@JJU1@UCCompareString@@@Z	00a6fb40	00a70280
 ?_M_insert_overflow@CSkeletalMorphEntryVector@@QAEXPAUSSkeletalMorphEntry@@ABU2@ABU__false_type@@K_N@Z	00a71fc0	00a72690
 ?PushBack@SNamedRecord16PairVector@@QAEXABUSNamedRecord16Pair@@@Z	00a72690	00a72b90
 ?CalculateNumberOfNavigationLineLevels@CPhysicsMesh@@ABEJXZ	00a73db0	00a74360
@@ -5707,7 +5704,6 @@ _g_FableImeSymbolTranslucence_013B7CF1	013b7cf1	00405350
 ?GeneratorVtable_01268c24@@3PAIA	01268c24	0074ab00
 ?Clear98@@YIXPAX@Z	0075f580	0075fc40
 ?FastCompare@CCharString@@QBE_NABV1@@Z	009e6530	00cbb4d0
-??$AdjustHeap@U?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@UCompare_00a71a40@@@@YIXPAU?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@HHU0@UCompare_00a71a40@@@Z	00a6fb40	00a71a40
 ??$PushHeap@U?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@UCompare_00cb9fa0@@@@YIXPAU?$Pair_00cb9fa0@_KUPersist_00cb9fa0@@@@HHU0@UCompare_00cb9fa0@@@Z	00cb93e0	00cb9fa0
 ??0Entry_00870370@@QAE@XZ	008702d0	00870370
 ?PhaseMe@CFadeinSummoner@@QAEXXZ	00d9fd80	00d9f6c0
@@ -6018,7 +6014,6 @@ __imp__SHGetFolderPathW@20	01440280	0041a430
 ??RCNearestBuildingWithProperty@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z	0065f056	0065f5d2
 ??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z	0065d89b	0065f96d
 ??RCIsHornTaskWithThisHorn@@QBE_NV?$CCountedPointer@VCVillageTaskHorn@@@@@Z	0065f116	0065f96d
-?_M_erase@CBoneLODMap@@QAEXPAU_Rb_tree_node_base@@@Z	0043020a	00a2cfe0
 ?GFGet2DDistance@@YIMABVC2DCoordI@@0@Z	009e2430	00a3a180
 ?LinearInsert_004d1000@@YIXPAUSPair@@0U1@USCompare@@@Z	004d1000	004d1530
 ?LinearInsert_006bf020@@YIXPAUSPair@@0U1@USCompare@@@Z	006bf020	006bf2c0
@@ -6838,7 +6833,6 @@ __itow	00bfedee	00a0dac0
 ?resize@?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAEXIABVCClassTypeInfo@@@Z	00a380e0	00a38150
 ?LowerBound@?$CVectorMap@KJV?$CKeyPairCompareLess@KJ@@@@QBEPBU?$pair@KJ@std@@ABK@Z	009b21f0	00a38420
 ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	00486189	00a3ad20
-?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z	00a3d060	00a3d380
 ?pad@?1??md5_finish@@9@8@4QBEB	0129d200	00a3e010
 ??$?MVCCharString@@V0@@std@@YA_NABU?$pair@VCCharString@@V1@@0@0@Z	00a40250	00a3ee50
 ?SwitchToMicroThread@MicroThread@@YI_NPAVMicroThreadInfo@1@@Z	009d87f0	00a44660
@@ -6896,11 +6890,7 @@ __itow	00bfedee	00a0dac0
 ?LowerBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QBEPBV?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z	00a6fc40	00a6ca20
 ?UpperBound@?$CVectorMap@VCCharString@@VC3DMeshVolume@@V?$CKeyPairCompareLess@VCCharString@@VC3DMeshVolume@@@@@@QBEPBV?$pair@VCCharString@@VC3DMeshVolume@@@std@@ABVCCharString@@@Z	00a6fcb0	00a6ca20
 ?PeekRoughProportionOfSphereContained@C3DMeshVolume@@QBEMABVC3DVector@@M@Z	00a2e700	00a6ca80
-??$__adjust_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@HV12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@HHV10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6fb40	00a706b0
 ??$_M_allocate_and_copy@PBVC3DTriangle2@@@?$vector@VC3DTriangle2@@V?$allocator@VC3DTriangle2@@@std@@@std@@IAEPAVC3DTriangle2@@IPBV2@0@Z	00a6e470	00a70bc0
-??$__make_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@V12@H@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z	00a706b0	00a72380
-??$__pop_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@00V10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z	00a70280	00a72380
-??$sort_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z	00a71a40	00a72380
 ?_M_insert_overflow@?$vector@V?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$allocator@V?$pair@VCCharString@@VC3DDummyObject@@@std@@@2@@std@@IAEXPAV?$pair@VCCharString@@VC3DDummyObject@@@2@ABV32@ABV__false_type@2@I_N@Z	00a720e0	00a72700
 _D3DXVec3Hermite@24	00bfefda	00a565c0
 ?GetPointOnLine@C2DLineF@@QBEMABVC2DVector@@AAV2@MPAV2@PA_N@Z	00a571a0	00a57770
@@ -7505,9 +7495,6 @@ _ImmAssociateContext@8	00cb5564	00cb5130
 ??1?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@QAE@XZ	004dd728	005bbfd6
 ?insert@?$map@JVCEnginePrimitiveHandle@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@U?$_Nonconst_traits@U?$pair@$$CBJVCEnginePrimitiveHandle@@@std@@@2@@2@U32@ABU?$pair@$$CBJVCEnginePrimitiveHandle@@@2@@Z	005bbf9d	005bbfd6
 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@K@@@std@@@2@@2@U32@ABU?$pair@$$CBVCCharString@@V?$CArray@K@@@2@@Z	009d4380	009d4810
-??0?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@QAE@ABV01@@Z	00a2b970	00a2e290
-?_M_lower_bound@?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z	00a2ac30	00a2e290
-?insert_unique@?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@@2@U32@ABU?$pair@$$CBVCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@@2@@Z	00a2def0	00a2e290
 ??0?$vector@VCCompositeBlendDesc@@@std@@QAE@ABV01@@Z	005bb346	00b2f5e0
 ?_M_lower_bound@?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QBEPAU_Rb_tree_node_base@2@ABU?$pair@JJ@2@@Z	00b2e830	00b2f5e0
 ?insert_unique@?$map@U?$pair@JJ@std@@VCEngineTextureMorph@@U?$less@U?$pair@JJ@std@@@2@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U32@ABU?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@@Z	00b2f240	00b2f5e0
@@ -10864,12 +10851,10 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?Initialise@CContainmentVolume@@QAE_NPBVCPlane@@KPAVCMovableResourceMemoryPool@@@Z	00a755c0	00a2e9a0
 ?Reset@?$CCountedPointer@VCContainmentVolume@@@@QAEXPAVCContainmentVolume@@@Z	00a31640	00a2e9a0
 ?SaveBinary@CContainmentVolume@@QAEXAAVCDataOutputStream@@@Z	00a75400	00a2eaa0
-?CopyGeneratorObjects@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@@PAJ@Z	00a32170	00a2ec40
 ?LoadBinary@C3DGeneratorObject@@QAEXPAVCMemoryDataInputStream@@@Z	00a2e5b0	00a2f2d0
 ?LoadBinary@C3DMeshVolume@@QAE_NAAVCMemoryDataInputStream@@PAVCMovableResourceMemoryPool@@@Z	00a2e860	00a2f2d0
 ??$__uninitialized_copy@PAU?$pair@KVC3DHelperPoint@@@std@@PAU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@00ABU__false_type@0@@Z	00a31fd0	00a33d90
 ??$__uninitialized_fill_n@PAU?$pair@KVC3DHelperPoint@@@std@@IU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@IABU10@ABU__false_type@0@@Z	00a32020	00a33d90
-?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z	00a33d90	00a34950
 ?_M_insert_overflow@?$vector@U?$pair@KVC3DDummyObject@@@std@@@std@@QAEXPAU?$pair@KVC3DDummyObject@@@2@ABU32@ABU__false_type@2@I_N@Z	00a33e80	00a349b0
 ?GetMesh@C3DMeshInfo@@QBE_NAAV?$CCountedPointer@$$CBVC3DMesh2@@@@KK@Z	00a25e70	00a36090
 ?FindHelperPointsBegin@C3DMeshStats@@QBEPBU?$pair@KVC3DHelperPoint@@@std@@K@Z	00a2e900	00a36140
@@ -10879,7 +10864,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?FindDummyObjectsEnd@C3DMeshStats@@QBEPBU?$pair@KVC3DDummyObject@@@std@@K@Z	00a2e970	00a36480
 ?SetMesh@C3DMeshObject@@QAEXPBVC3DMeshInfo@@@Z	00a36010	00a36e70
 ?SetPositionMatrix@C3DMeshObject@@QAEXABVC3DVector@@ABVCRightHandedSet@@M@Z	00a357b0	00a36e70
-?_Destroy_range@@YIXPAVCClassTypeInfo@@0ABUSScalarTag@@@Z	00a37af0	00a37360
 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	00a382e0
 ??0?$CArray@VC3DAnimationStateAlpha@@@@QAE@ABV0@@Z	00a3cdd0	00a3d330
 ??0CSoundEmitterLH@@QAE@PAVCSoundManagerLH@@ABVC3DVector@@@Z	00aac580	00a3ecb0
@@ -10909,7 +10893,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?resize@?$CArray@V?$CIVCountedPointer@VCManagedTextureData@@@@@@QAEXIABV?$CIVCountedPointer@VCManagedTextureData@@@@@Z	00a6c020	00a6a540
 ?Create@CIPhysicsFacesSegmentBase@@SIPBV1@ABV?$CArray@VC3DTriangle2@@@@ABV?$CArray@VC3DVector@@@@@Z	00a86cd0	00a6c850
 ??$for_each@PAVC3DVector@@V?$CAddElements@VC3DVector@@@@@@YI?AV?$CAddElements@VC3DVector@@@@PAVC3DVector@@0V0@@Z	00a6ece0	00a6c890
-?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f1d0	00a6fb40
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingSphere@@@Z	00a75790	00a75460
 ?IsContaining@CContainmentVolume_Methods@@QBE_NABVCIsContainingPartOfSphere@@@Z	00a757f0	00a754a0
 ?IntersectsWith@C2DLineF@@QBE_NABVC2DBoxF@@@Z	00a57bd0	00a76f30
@@ -12449,7 +12432,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ??0?$vector@VCLipSyncEntry@CMeshDataBank@@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@QAE@ABV01@@Z	00a2b970	00a2dc90
 ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ	00a290e0	00a2def0
 ??F?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@QAEAAU01@XZ	00a2a550	00a2def0
-?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z	00a2dc90	00a2def0
 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@@Z	00a2dd90	00a2def0
 ?erase@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEPAU?$pair@KJ@2@PAU32@0@Z	00a39550	00a39ae0
 ??$_Destroy@PAVC3DSkeletalBoneMorph@@@std@@YIXPAVC3DSkeletalBoneMorph@@0@Z	006c3510	00a46790
@@ -13516,7 +13498,6 @@ __setdefaultprecision	0040135c	00401067
 ??$_M_range_insert@PBU?$pair@KK@std@@@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXPAU?$pair@KK@1@PBU21@1ABUforward_iterator_tag@1@@Z	009b54e0	009b7b10
 ?DeallocateMemory@?$CArray@U?$pair@KK@std@@@@QAEXXZ	009b5fb0	009b7b10
 ?reserve@?$vector@U?$pair@KK@std@@V?$allocator@U?$pair@KK@std@@@2@@std@@QAEXI@Z	009b4eb0	009b7b10
-??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z	00a39610	00a39a00
 ?DeallocateMemory@?$CArray@U?$pair@KJ@std@@@@QAEXXZ	00a39950	00a39a00
 ?reserve@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXI@Z	00a39590	00a39a00
 ??$__uninitialized_copy@PAU?$pair@VCCharString@@K@std@@PAU12@@std@@YIPAU?$pair@VCCharString@@K@0@PAU10@00ABU__false_type@0@@Z	009b2680	009b71b0
@@ -20381,7 +20362,7 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??4CThemeChannel@CIDrawEnvironmentParams@@QAEAAU01@ABU01@@Z	006b6180	006b6250
 ??0?$vector@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAE@ABV01@@Z	006b6840	006b6e10
 ??0CIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@ABV012@@Z	008e2fc0	008e33d0
-??0CLipSyncFrameData@@QAE@ABV0@@Z	00a49c60	00a4aa10
+??0CLipSyncFrameData@@QAE@ABV0@@Z	00a49c60	00a495f0
 ??4SVector0C_0@@QAEAAU0@ABU0@@Z	00a80ee0	00a85740
 ??4SVector0C_18@@QAEAAU0@ABU0@@Z	00a84940	00a85740
 ??4SVector0C_C@@QAEAAU0@ABU0@@Z	00a83d70	00a85740
@@ -39896,7 +39877,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?construct_00578c8d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	00578c8d	005790fc
 ?construct_005ba30d@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	005ba30d	005ba7f9
 ?construct_00cd2613@AllocT@@QAEPAUEWeaponClass@@PAU2@PAD@Z	00cd2613	00cd26d7
-?ctorFirst@Alloc@@QAEXPAVCCharString@@@Z	0099ec30	00a2daf0
 ?destroy@CThingPlayerCreature@@QAEXXZ	006aa230	0052abf0
 ?destroy@Pair@@QAEXXZ	004db5bb	004e366b
 ?dv_h1_005fd0f0@@YIXPAX@Z	005fd0f0	005fe830
@@ -47315,3 +47295,15 @@ __TI2?AVCChunkedFileException@@	01369548	00aa79c0
 ?DoThemeEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	008fac30	008fac30
 ?DoGroundEvasion@CPhysicsForceModelBase@NCameraModes@@UAE?AVC3DVector@@XZ	008fadb0	008fadb0
 ?AddParameterType@CConsoleCommandParameters@@QAEXABW4EGenericVarType@@@Z	009ebd90	009ebd90
+?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ	00a26830	00a26830
+?Preload@C3DAnimationInfo@@QBEXXZ	00a26aa0	00a26aa0
+??$_Construct@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@ABU10@@Z	00a2daf0	00a2daf0
+?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z	00a33510	00a33510
+?Insert@?$CVectorMap@KVC3DHelperPoint@@V?$CKeyPairCompareLess@KVC3DHelperPoint@@@@@@QAEXABU?$pair@KVC3DHelperPoint@@@std@@@Z	00a34950	00a34950
+??_GCClassFactory@@MAEPAXI@Z	00a38080	00a38080
+??$_M_range_insert@PAU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@00ABUforward_iterator_tag@1@@Z	00a39610	00a39610
+??$__push_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6f1d0	00a6f1d0
+??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z	00a6fb40	00a6fb40
+??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z	00a70280	00a70280
+??$__make_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@U12@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z	00a706b0	00a706b0
+??$sort_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z	00a71a40	00a71a40

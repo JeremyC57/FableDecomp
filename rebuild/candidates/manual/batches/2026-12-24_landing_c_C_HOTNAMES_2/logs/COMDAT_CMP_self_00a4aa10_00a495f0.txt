@@ -1,0 +1,7 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	bd1825227e7e7bc120bd9c2cce4e7d220d32c3a2	bd1825227e7e7bc120bd9c2cce4e7d220d32c3a2	same
+relocs	1	1	same
+  reloc	+18	type 20	??0?$vector@VCLipSyncPhoneme@@V?$allocator@VCLipSyncPhoneme@@@std@@@std@@QAE@ABV01@@Z
+IDENTICAL

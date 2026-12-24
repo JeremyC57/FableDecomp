@@ -1,0 +1,8 @@
+# leaf ?__destroy_aux@std@@YIXPAUSListRecord@@0ABU__false_type@1@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@J@std@@@std@@QAEXPAU?$_List_node@J@2@I@Z
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@J@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??1?$_List_base@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@J@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1SListRecord@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GSListRecord@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@USListRecord@@@std@@YAXPAUSListRecord@@@Z

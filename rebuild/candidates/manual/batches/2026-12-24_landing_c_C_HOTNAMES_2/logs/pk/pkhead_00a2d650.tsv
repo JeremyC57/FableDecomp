@@ -1,0 +1,12 @@
+# leaf ??0CMeshBankStateBlock@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CBankStateBlock@@UAE@XZ
+EQ	EQ	009fcca0	c	pickany	31	31	n	n	??_GCBankStateBlock@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailRbTree@USBoneLOD@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DBoundingBox@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VC3DBoundingBox@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0?$CRetailRbTree@VCCharString@@@@QAE@XZ
+EQ	EQ	00a2cfa0	c	pickany	51	51	n	n	??0CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+NEQ	NEQ	00a2cfe0	b,c	pickany	49	100	n	n	??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??0CAnimationStateBlock@CMeshBankStateBlock@@QAE@XZ
+EQ	EQ	00a2d770	c	pickany	30	30	n	y	??_GCMeshBankStateBlock@@UAEPAXI@Z

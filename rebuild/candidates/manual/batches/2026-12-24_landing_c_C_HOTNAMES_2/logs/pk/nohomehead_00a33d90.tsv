@@ -1,0 +1,13 @@
+??$_Construct@U?$pair@KVC3DHelperPoint@@@std@@U12@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@ABU10@@Z
+??$_Destroy@PAU?$pair@KVC3DHelperPoint@@@std@@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@0@Z
+??$_Destroy@U?$pair@KVC3DHelperPoint@@@std@@@std@@YAXPAU?$pair@KVC3DHelperPoint@@@0@@Z
+??$max@I@std@@YAABIABI0@Z
+??0?$pair@KVC3DHelperPoint@@@std@@QAE@ABU01@@Z
+??0C3DHelperPoint@@QAE@ABV0@@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXPAU?$pair@KVC3DHelperPoint@@@2@00@Z
+?allocate@?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEPAU?$pair@KVC3DHelperPoint@@@2@I@Z
+?deallocate@?$allocator@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXPAU?$pair@KVC3DHelperPoint@@@2@I@Z
+?size@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QBEIXZ

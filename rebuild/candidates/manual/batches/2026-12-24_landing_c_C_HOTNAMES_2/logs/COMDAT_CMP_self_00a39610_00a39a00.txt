@@ -1,0 +1,17 @@
+selection	2	2	same
+size	389	389	same
+value	0	0	same
+bytes	8118943af61eff7eb6f1794e99b2a13cb029558d	8118943af61eff7eb6f1794e99b2a13cb029558d	same
+relocs	11	11	same
+  reloc	+65	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+80	type 20	??$__copy_backward_ptrs@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+8e	type 20	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
+  reloc	+b0	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+d0	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+ea	type 20	??$copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00@Z
+  reloc	+11c	type 20	_malloc
+  reloc	+138	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+14b	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+15b	type 20	??$__uninitialized_copy@PAU?$pair@KJ@std@@PAU12@@std@@YIPAU?$pair@KJ@0@PAU10@00ABU__false_type@0@@Z
+  reloc	+169	type 20	_free
+IDENTICAL

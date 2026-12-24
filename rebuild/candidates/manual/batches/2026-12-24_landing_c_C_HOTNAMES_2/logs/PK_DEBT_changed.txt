@@ -1,0 +1,3 @@
+00a373b0 no-home debt copy changed: ??$_Destroy@PAVCClassTypeInfo@@@std@@YAXPAVCClassTypeInfo@@0@Z
+00a373b0 no-home debt copy changed: ??$__destroy@PAVCClassTypeInfo@@V1@@std@@YAXPAVCClassTypeInfo@@00@Z
+00a373b0 no-home debt copy changed: ??1?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAE@XZ

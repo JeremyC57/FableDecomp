@@ -1,0 +1,27 @@
+# leaf ?IsLoading@C3DAnimationInfo@@QBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetResourceList@CResourceBank@@QAEAAVCResourceList@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetAnimationResourceBank@CMeshDataBank@@QAEAAVCResourceBank@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetBank@CMeshDataBankEntry@@IBEPAVCMeshDataBank@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMeshID@C3DMesh2@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?get@?$CCountedPointer@VCMovableResourceMemoryPool@@@@QBEPAVCMovableResourceMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0?$CCountedPointer@VC3DAnimation2@@@@QAE@ABV0@@Z
+EQ	EQ	00a29bc0	b,c	pickany	53	53	n	n	??1?$CCountedPointer@VC3DAnimation2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VC3DAnimation2@@@@QBEPAVC3DAnimation2@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VC3DAnimation2@@@@QBEAAVC3DAnimation2@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VC3DAnimation2@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CCountedPointer@VCBankFileAsyncData@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBEPAVCAnimationData@C3DAnimationInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@VCAnimationData@C3DAnimationInfo@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VC3DAnimation2@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VC3DAnimation2@@@@QAEXPAVC3DAnimation2@@PAVCCPPointerInfo@@@Z
+EQ	EQ	00a282f0	a2,b	pickany	11	11	n	n	?DeleteData@?$CCountedPointer@VC3DAnimation2@@@@SIXPAX@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetAnimationMemoryPool@CMeshDataBank@@QAEPAVCMovableResourceMemoryPool@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetDataType@CMeshDataBankEntry@@QBEKXZ
+EQ	EQ	00a26830	b,c	strong	43	43	n	n	?BuildSharedAnimation@C3DAnimationInfo@@ABEXXZ
+EQ	EQ	00a26aa0	b,c	strong	43	43	n	n	?Preload@C3DAnimationInfo@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	?RecoverAnimationMemory@C3DAnimationInfo@@ABE_NK@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VC3DAnimation2@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a29c50	a2,b,c	pickany	103	103	n	n	?Reset@?$CCountedPointer@VC3DAnimation2@@@@QAEXPAVC3DAnimation2@@@Z
+EQ	EQ	00a26ad0	b,c	strong	383	383	n	n	?BuildAnimationInstance@C3DAnimationInfo@@ABE?AV?$CCountedPointer@VC3DAnimation2@@@@ABVC3DMesh2@@@Z

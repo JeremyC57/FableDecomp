@@ -1,0 +1,9 @@
+??$_Construct@VCPlane@@V1@@std@@YAXPAVCPlane@@ABV1@@Z
+??$_M_allocate_and_copy@PAVCPlane@@@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEPAVCPlane@@IPAV2@0@Z
+??0__false_type@std@@QAE@XZ
+?_M_clear@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXXZ
+?_M_set@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QAEXPAVCPlane@@00@Z
+?allocate@?$allocator@VCPlane@@@std@@QAEPAVCPlane@@I@Z
+?capacity@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QBEIXZ
+?deallocate@?$allocator@VCPlane@@@std@@QAEXPAVCPlane@@I@Z
+?size@?$vector@VCPlane@@V?$allocator@VCPlane@@@std@@@std@@QBEIXZ

@@ -1,0 +1,39 @@
+orphan check: 33 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13829 live self addresses added)
+orphan check: 33 symbols lose their last address
+orphan check: operator ??A?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QAEAAV?$vector@VCLipSyncEntry@CMeshDataBank@@@1@ABVCCharString@@@Z: 39134 class-token rows, 1530 define, reference or spell it (symbol cache, else preprocessed text)
+orphan check: 40406 landed candidate objects
+orphan check: preprocessor cache 78658 hits, 1684 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40401 hits (1523 of them thin rows read from their unit), 5 compiled ($S/orphan_cache)
+  ??$AdjustHeap@U?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@UCompare_00a71a40@@@@YIXPAU?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@HHU0@UCompare_00a71a40@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$SortHeap@U?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@UCompare_00a71a40@@@@YIXPAU?$Pair_00a71a40@VCCharString@@UPayload_00a71a40@@@@0UCompare_00a71a40@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$_M_range_insert@PBU?$pair@KJ@std@@@?$vector@U?$pair@KJ@std@@V?$allocator@U?$pair@KJ@std@@@2@@std@@QAEXPAU?$pair@KJ@1@PBU21@1ABUforward_iterator_tag@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__adjust_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@HV12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@HHV10@V?$CCompareString@VC3DDummyObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__make_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@V12@H@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@0PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__partial_sort@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$__pop_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@00V10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ??$sort_heap@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@0V?$CCompareString@VC3DDummyObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@QAE@ABV01@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CClassFactory@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CLODStateBlock@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??A?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QAEAAV?$vector@VCLipSyncEntry@CMeshDataBank@@@1@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Cons_val@@YIXPAUAlloc@@PAUPair@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CopyGeneratorObjects@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsLoading@C3DAnimationInfo_Methods@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UninitCopy_SElement16_00a11210@@YIPAUSElement16@@PAU1@00UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UninitFillN_SPairCharStringLongCountedPointer_00a49c10@@YIPAUSPairCharStringLongCountedPointer@@PAU1@KABU1@UCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Adjust_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Destroy_range@@YIXPAVCClassTypeInfo@@0ABUSScalarTag@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CBoneLODMap@@QAEXPAU_Rb_tree_node_base@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@2@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@U?$pair@KVC3DHelperPoint@@@std@@@std@@QAEXPAU?$pair@KVC3DHelperPoint@@@2@ABU32@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_lower_bound@?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QBEPAU_Rb_tree_node_base@2@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Push_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__adjust_heap@@YIXPAUSDummyPair@@JJU1@UCCompareString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__copy@std@@YIPAVC3DGeneratorObject@@PAV2@00ABUrandom_access_iterator_tag@1@PAH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__destroy_aux@std@@YIXPAUSListRecord@@0ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__pop_heap@@YIXPAUSDummyPair@@00U1@UCCompareString@@PAJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?__uninitialized_fill_n@std@@YIPAU?$pair@KUSRecordInfo@std@@@1@PAU21@IABU21@ABU__false_type@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ctor2@AllocSecond@@QAEXPAUCArrayUL@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ctorFirst@Alloc@@QAEXPAVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?insert_unique@?$map@VCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@U?$less@VCCharString@@@3@@std@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@@2@U32@ABU?$pair@$$CBVCCharString@@V?$vector@VCLipSyncEntry@CMeshDataBank@@@std@@@2@@Z: 0 landed objects define or reference it, 0 not cleared

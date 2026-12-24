@@ -1,6 +1,6 @@
 // _global::_Adjust_heap(pair<CCharString,C3DDummyObject>*, long, long, pair<CCharString,C3DDummyObject>, CCompareString<C3DDummyObject>) -- heap sift-down of named dummy objects by name, then _Push_heap @ 0x00A6F1D0
-// Flags: /Gr
-// Leaf: ?_Adjust_heap@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@@JJU1@V?$CCompareString@VC3DDummyObject@@@@@Z
+// Leaf: ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+// Flags: /O2 /Oy /W3 /Gr
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A6FB40, 224 bytes.
 // Callees: 0x009E6530 CCharString::FastCompare (out of line), 0x0099EFB0 CCharString::operator=,
 // 0x0099EC30 CCharString copy ctor, 0x0099EAE0 ~CCharString, 0x00A6F1D0 _Push_heap (same
@@ -11,49 +11,17 @@
 // CCharString call plus `rep movsd` of 13 dwords; edi is needed for the block move, so `first` is
 // kept in the frame next to `top`.  The by-value pair is destroyed here at the end.
 // Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
-class CCharString { public:
-    void* PStringData;
-    CCharString(const CCharString& other);                 // 0x0099EC30
-    ~CCharString();                                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);      // 0x0099EFB0
-    bool FastCompare(const CCharString& other) const;      // 0x009E6530 ?FastCompare@CCharString@@QBE_NABV1@@Z (Ego_r, FableWin, Ego_d)
-};
-
-class CMatrix3x4 { public:
-    float M[3][4];
-};
-
-class C3DDummyObject { public:
-    CMatrix3x4 Transform;                                  // +0x00
-    long BoneIndex;                                        // +0x30
-};
-
-template<class T1, class T2> struct pair {
-    T1 first;
-    T2 second;
-};
-typedef pair<CCharString, C3DDummyObject> TEntry;
-
-template<class T> class CCompareString { public:
-    char m_tag;
-    bool operator()(const pair<CCharString, T>& a, const pair<CCharString, T>& b) const { return a.first.FastCompare(b.first); }
-};
-typedef CCompareString<C3DDummyObject> TCompare;
-
-void __fastcall _Push_heap(TEntry* first, long hole, long top, TEntry value, TCompare pred);   // 0x00A6F1D0
-
-void __fastcall _Adjust_heap(TEntry* first, long hole, long bottom, TEntry value, TCompare pred)
-{
-    long top = hole;
-    long idx = 2 * hole + 2;
-    for (; idx < bottom; idx = 2 * idx + 2) {
-        if (pred(first[idx], first[idx - 1]))
-            --idx;
-        first[hole] = first[idx], hole = idx;
-    }
-    if (idx == bottom) {
-        first[hole] = first[idx - 1];
-        hole = idx - 1;
-    }
-    _Push_heap(first, hole, top, value, pred);
-}
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CSYMBOLMAP
+#define FABLE_RETAIL_CSYMBOLMAP_SLONGMAP
+#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29                 // CCharString::FastCompare declared
+#define FABLE_RETAIL_LAYERED_NAVIGATION_LINES_PASS32              // CCompareString
+#define FABLE_RETAIL_STRING_PAIR_ORDER_PASS33                     // its pair overload, through CCharString::FastCompare 0x009E6530
+#define FABLE_RETAIL_STLP_DECAL_HEAP
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/C3DDummyObject.h"
+#include "engine/CSymbolMap.h"
+typedef std::pair<CCharString, C3DDummyObject> Entry;
+typedef CCompareString<C3DDummyObject> Compare;
+template void __fastcall std::__adjust_heap(Entry*, int, int, Entry, Compare);

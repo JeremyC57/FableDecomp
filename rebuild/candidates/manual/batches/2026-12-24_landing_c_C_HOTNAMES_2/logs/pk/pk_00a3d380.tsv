@@ -1,0 +1,15 @@
+# leaf ?push_back@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXABVC3DAnimationStateAlpha@@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIVCountedPointeeBase@@UAE@XZ
+EQ	EQ	004664e0	b	pickany	31	31	n	y	??_GCIVCountedPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationStateBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1C3DAnimationState@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0CIVCountedPointeeBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??0C3DAnimationStateBase@@QAE@ABV0@@Z
+EQ	EQ	00550820	b,c	pickany	31	31	n	n	??_GC3DAnimationStateBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0C3DAnimationState@@QAE@ABV0@@Z
+EQ	EQ	005508b0	b,c	pickany	31	31	n	y	??_GC3DAnimationState@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0C3DAnimationStateAlpha@@QAE@ABV0@@Z
+EQ	EQ	0070fe30	b,c	pickany	31	31	n	y	??_GC3DAnimationStateAlpha@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	55	-	n	n	??$_Construct@VC3DAnimationStateAlpha@@V1@@std@@YAXPAVC3DAnimationStateAlpha@@ABV1@@Z

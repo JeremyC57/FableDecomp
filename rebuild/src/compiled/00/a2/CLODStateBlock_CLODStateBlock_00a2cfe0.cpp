@@ -1,6 +1,6 @@
 // CLODStateBlock::~CLODStateBlock() -- release the counted bounding-box range, then destroy the bone-LOD map (clear the tree, free its header)
+// Leaf: ??1CLODStateBlock@CMeshBankStateBlock@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A2CFE0, length 100 bytes (padded to 112).
-// Leaf: ??1CLODStateBlock
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Label correction: the catalog "_Dest_val<..., std::pair<unsigned long, CCountedPointer<CFaction>>>" is propagated.
 // The only caller is ~CMeshBankStateBlock @ 0x00A2D710 (slot 0 of vtable 0x0129CE7C is its deleting destructor
@@ -13,45 +13,16 @@
 // Shape: an empty user destructor out of line (the owner calls it); members die in reverse order: the counted pointer
 // (inline release, both words nulled), then the STLport tree (inline clear(): erase from the root, leftmost / root /
 // rightmost reset, count zeroed; then the header freed). One zero register (edi) serves every test and store.
-extern "C" void __cdecl free(void* p);      // 0x00BFEA14
-void __cdecl operator delete(void* block);  // 0x00BFE9BC
-#include "engine/CCountedPointer.h"
-struct _Rb_tree_node_base {
-    char _M_color;                          // +0x00
-    _Rb_tree_node_base* _M_parent;          // +0x04
-    _Rb_tree_node_base* _M_left;            // +0x08
-    _Rb_tree_node_base* _M_right;           // +0x0c
-};
-struct less_CCharString { };
-struct CBoneLODMap {                        // retail STLport map<CCharString, long> (12 bytes)
-    _Rb_tree_node_base* _M_header;          // +0x00
-    unsigned long       _M_node_count;      // +0x04
-    less_CCharString    _M_key_compare;     // +0x08
-    void _M_erase(_Rb_tree_node_base* x);   // 0x0043020A
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-    ~CBoneLODMap()
-    {
-        clear();
-        if (_M_header)
-            free(_M_header);
-    }
-};
-class C3DBoundingBox;
-struct CLODStateBlock {
-    CBoneLODMap                     BoneLODs;      // +0x00
-    CCountedPointer<C3DBoundingBox> MinXYZRange;   // +0x0c
-    ~CLODStateBlock();
-};
+// Pick-any: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAEXXZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
+// Pick-any: ??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ -- unreferenced (only its own .debug$F), comdat_cmp IDENTICAL to the landed emitter 0x004304E0's copy; a shared header emits it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                  // 0x0043020A
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_NAMES_DTOR
+#define FABLE_RETAIL_CMESHBANKSTATEBLOCK
+#define FABLE_RETAIL_STLP_MAP
+#include "engine/CMeshBankStateBlock.h"
 
-CLODStateBlock::~CLODStateBlock()
+CMeshBankStateBlock::CLODStateBlock::~CLODStateBlock()
 {
 }

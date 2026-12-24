@@ -1,0 +1,10 @@
+SELECTION_CHANGE 00a11210 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_copy@PAVCPlane@@PAV1@@std@@YIPAVCPlane@@PAV1@00ABU__false_type@0@@Z
+SELECTION_CHANGE 00a2daf0 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@U?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@U12@@std@@YIXPAU?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@0@ABU10@@Z
+SELECTION_CHANGE 00a32020 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAU?$pair@KVC3DHelperPoint@@@std@@IU12@@std@@YIPAU?$pair@KVC3DHelperPoint@@@0@PAU10@IABU10@ABU__false_type@0@@Z
+SELECTION_CHANGE 00a32170 NODUPLICATES -> ANY NOT STATED (template) ??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+SELECTION_CHANGE 00a37af0 NODUPLICATES -> ANY NOT STATED (template) ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z
+SELECTION_CHANGE 00a49c10 NODUPLICATES -> ANY NOT STATED (template) ??$__uninitialized_fill_n@PAVCLipSyncPhonemeSample@@IV1@@std@@YIPAVCLipSyncPhonemeSample@@PAV1@IABV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 00a6f1d0 NODUPLICATES -> ANY NOT STATED (template) ??$__push_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a6fb40 NODUPLICATES -> ANY NOT STATED (template) ??$__adjust_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@HU12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@HHU10@V?$CCompareString@VC3DDummyObject@@@@@Z
+SELECTION_CHANGE 00a70280 NODUPLICATES -> ANY NOT STATED (template) ??$__pop_heap@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@H@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@00U10@V?$CCompareString@VC3DDummyObject@@@@PAH@Z
+SELECTION_CHANGE summary: 36 rows measured, 27 unchanged, 9 changed, 0 not measured

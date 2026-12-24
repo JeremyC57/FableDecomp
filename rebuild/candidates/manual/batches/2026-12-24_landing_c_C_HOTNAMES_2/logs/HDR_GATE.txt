@@ -1,0 +1,6 @@
+NOTE	rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp: 4 declarations added to the local model of CClassFactory, which has a shared header
+NOTE	rebuild/src/compiled/00/52/CThingManager_CThingManager_00523540.cpp: 2 declarations added to the local model of CThingManager, which has a shared header
+NOTE	rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp: 2 declarations added to the local model of CArray, which has a shared header
+NOTE	rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp: new local class __false_type (no shared header)
+NOTE	rebuild/src/compiled/00/a3/CArray_DeallocateUnusedMemory_00a39a00.cpp: new local class random_access_iterator_tag (no shared header)
+NOTE	rebuild/src/compiled/00/a4/global_UninitFillNSPairCharStringLongCountedPointer00a4_00a49c10.cpp: new local class CLipSyncPhonemeSample (no shared header)

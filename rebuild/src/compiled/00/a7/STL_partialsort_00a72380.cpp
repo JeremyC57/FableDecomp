@@ -1,5 +1,5 @@
 // std::__partial_sort(pair<CCharString,C3DDummyObject>* first, pair<CCharString,C3DDummyObject>* middle, pair<CCharString,C3DDummyObject>* last, pair<CCharString,C3DDummyObject>*, CCompareString<C3DDummyObject> comp) -- heap-select the smallest (middle - first) dummy-object entries (name order) into [first, middle) and sort them
-// Leaf: ??$__partial_sort@PAV?$pair@VCCharString@@VC3DDummyObject@@@std@@V12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAV?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
+// Leaf: ??$__partial_sort@PAU?$pair@VCCharString@@VC3DDummyObject@@@std@@U12@V?$CCompareString@VC3DDummyObject@@@@@std@@YIXPAU?$pair@VCCharString@@VC3DDummyObject@@@0@000V?$CCompareString@VC3DDummyObject@@@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A72380, 125 bytes (+3 int3), /Gr `__fastcall` (first in ecx, middle
 //   in edx; last, the value-type tag pointer and the comparator on the stack, `ret 0Ch`).
 // Callees: std::__make_heap 0x00A706B0, CCharString::FastCompare 0x009E6530 (the CCompareString comparator),
@@ -32,8 +32,7 @@ public:
 };
 
 namespace std {
-template <class _T1, class _T2> class pair {
-public:
+template <class _T1, class _T2> struct pair {
     _T1 first;
     _T2 second;
     pair(const pair<_T1, _T2>& __o) : first(__o.first), second(__o.second) { }

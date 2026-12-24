@@ -1,0 +1,13 @@
+??$?0PAVCClass@@@?$allocator@U?$_List_node@PAVCClass@@@std@@@std@@QAE@ABV?$allocator@PAVCClass@@@1@@Z
+??$_Destroy@PAVCClassTypeInfo@@@std@@YAXPAVCClassTypeInfo@@0@Z
+??$_Destroy@VCClassTypeInfo@@@std@@YAXPAVCClassTypeInfo@@@Z
+??0?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@ABV?$allocator@PAVCClass@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCClass@@@std@@U12@V?$allocator@U?$_List_node@PAVCClass@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCClass@@@std@@@1@PAU?$_List_node@PAVCClass@@@1@@Z
+??0?$allocator@PAVCClass@@@std@@QAE@XZ
+??0?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+??0?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??1?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+??1?$vector@VCClassTypeInfo@@V?$allocator@VCClassTypeInfo@@@std@@@std@@QAE@XZ
+??1CClassTypeInfo@@QAE@XZ
+??_GCClassTypeInfo@@QAEPAXI@Z

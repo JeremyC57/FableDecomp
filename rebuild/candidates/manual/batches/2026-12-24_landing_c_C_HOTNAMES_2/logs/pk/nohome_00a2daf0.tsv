@@ -1,0 +1,15 @@
+??$_Destroy@PAVCLipSyncEntry@CMeshDataBank@@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@0@Z
+??$_Destroy@VCLipSyncEntry@CMeshDataBank@@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@@Z
+??$__destroy@PAVCLipSyncEntry@CMeshDataBank@@V12@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@00@Z
+??$__destroy_aux@PAVCLipSyncEntry@CMeshDataBank@@@std@@YAXPAVCLipSyncEntry@CMeshDataBank@@0ABU__false_type@0@@Z
+??0?$CArray@VCLipSyncEntry@CMeshDataBank@@@@QAE@ABV0@@Z
+??0?$pair@$$CBVCCharString@@V?$CArray@VCLipSyncEntry@CMeshDataBank@@@@@std@@QAE@ABU01@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CArray@VCLipSyncEntry@CMeshDataBank@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCLipSyncEntry@CMeshDataBank@@V12@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCLipSyncEntry@CMeshDataBank@@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@QAE@XZ
+??1?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@QAE@XZ
+??1?$vector@VCLipSyncEntry@CMeshDataBank@@V?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@@std@@QAE@XZ
+??1CLipSyncEntry@CMeshDataBank@@QAE@XZ
+??_GCLipSyncEntry@CMeshDataBank@@QAEPAXI@Z
+?deallocate@?$allocator@VCLipSyncEntry@CMeshDataBank@@@std@@QAEXPAVCLipSyncEntry@CMeshDataBank@@I@Z

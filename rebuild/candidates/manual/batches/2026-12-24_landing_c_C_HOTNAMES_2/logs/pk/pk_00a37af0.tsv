@@ -1,0 +1,10 @@
+# leaf ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@PAVCClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCClass@@@std@@@std@@QAEXPAU?$_List_node@PAVCClass@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCClass@@@std@@U12@V?$allocator@U?$_List_node@PAVCClass@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAEXXZ
+EQ	EQ	00a376a0	b,c	pickany	62	62	n	n	??1?$_List_base@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@PAVCClass@@V?$allocator@PAVCClass@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CClassTypeInfo@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??_GCClassTypeInfo@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@VCClassTypeInfo@@@std@@YAXPAVCClassTypeInfo@@@Z

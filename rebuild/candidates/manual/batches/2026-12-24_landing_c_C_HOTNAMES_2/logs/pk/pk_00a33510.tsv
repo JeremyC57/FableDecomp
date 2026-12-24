@@ -1,0 +1,14 @@
+# leaf ?erase@?$vector@VC3DGeneratorObject@@V?$allocator@VC3DGeneratorObject@@@std@@@std@@QAEPAVC3DGeneratorObject@@PAV3@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??4C3DGeneratorObject@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1C3DGeneratorObject@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0random_access_iterator_tag@std@@QAE@XZ
+EQ	EQ	00a32170	a,b,c	pickany	103	103	y	y	??$__copy@PAVC3DGeneratorObject@@PAV1@H@std@@YIPAVC3DGeneratorObject@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??_GC3DGeneratorObject@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??$__copy_ptrs@PAVC3DGeneratorObject@@PAV1@@std@@YAPAVC3DGeneratorObject@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VC3DGeneratorObject@@@std@@YAXPAVC3DGeneratorObject@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVC3DGeneratorObject@@@std@@YAXPAVC3DGeneratorObject@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVC3DGeneratorObject@@V1@@std@@YAXPAVC3DGeneratorObject@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVC3DGeneratorObject@@@std@@YAXPAVC3DGeneratorObject@@0@Z
