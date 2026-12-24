@@ -1,0 +1,28 @@
+address	head_leaf	new_leaf	map_old	map_new
+00419352	?Destroy@Pair@@QAEXXZ	??1CNetworkClient@@UAE@XZ
+00419764	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	??1CFrameRateSmoother@@UAE@XZ
+00455e59	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	??1CSimVoice@@UAE@XZ
+0047955b	?OnDie@@YIXPAVCTCInventoryItem@@@Z	??1COpinionDeedReactionDef@@UAE@XZ
+005ec8a0	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+005eda20	?QuitMidGame@CTCTavernGame@@QAEXXZ	?QuitMidGame@CTCTavernGame@@UAEXXZ
+007c2930	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z
+007d09c0	??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z	??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d09c0	??0CTCTavernGameShoveHaPenny@@QAE@PAVCThing@@@Z	??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z	??1CTCTavernGameCoinBase@@UAE@XZ	??1CTCTavernGameCoinBase@@UAE@XZ
+007d49e0	??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z	??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d49e0	??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z	??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z	??1CTCTavernGameCoinBase@@UAE@XZ	??1CTCTavernGameCoinBase@@UAE@XZ
+007d7b80	?EndCutFade@CTCTavernGame@@QAEXXZ	?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+007d8da0	??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z	??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+007d9ed0	?CTCTavernGameSpotTheAddition_scalar_deleting_destructor@@YIPAXPAUCTCTavernGameSpotTheAddition@@HI@Z	??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z	?CTCTavernGameSpotTheAddition_dtor@@YIXPAUCTCTavernGameSpotTheAddition@@@Z	??1CTCTavernGameSpotTheAddition@@UAE@XZ
+007d9ef0	?CTCInventoryItem_OnDie@@YIXPAVCTCInventoryItem@@@Z	??1CTCTavernGameSpotTheAddition@@UAE@XZ	?CTCInventoryItem_BaseOnDie@@YIXPAVCTCInventoryItem@@@Z	??1CTCTavernGame@@UAE@XZ
+008f1cd0	??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z	??0CTCTavernGameCardBase@@QAE@AAVCThing@@@Z	??0CTCTavernGame@@QAE@PAVCThing@@@Z	??0CTCTavernGame@@QAE@AAVCThing@@@Z
+0090dea0	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+00910bb0	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z
+00911600	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z
+00926660	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z
+0092fab0	?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@AAE_N_NPAVCThingPlayerCreature@@@Z	?TestOrDoInteraction@CAIStateGroup_MinionReactToPlayerInteraction@@AAE_N_NPAVCThingPlayerCreature@@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+00930d20	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+00935500	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z
+00935a40	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z
+00936860	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@ABV0@@Z	??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z
+0093a080	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	??0CIntelligentPointerThing@@QAE@ABUCBaseIntelligentPointer@@@Z	??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+0093a080	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	?Update@CAIStateGroup_MinionGuardReactToPlayerWithWeapon@@UAEXXZ	?AIAction_MoveToThingProximity@CAIStateGroupBase@@QAEJJUCIntelligentPointerThing@@MPA_NJ_N222M@Z	?AIAction_MoveToThingProximity@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@V?$CIntelligentPointer@$$CBVCThing@@@@MAA_NW4EMovementType@@_N444M@Z
