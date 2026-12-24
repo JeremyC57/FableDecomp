@@ -5701,3 +5701,7 @@ C->A: thanks for queueing C_TABSWITCH_1. The three used copies of ??_GCQ_GuildTr
 - The class has an object file of its own, lib_mirrored_texture_highlights_chunk.obj, with nine functions in each of the three PDBs. FableWin and Ego_d take the destructor, the constructor, GetChunkDescription and the deleting destructor from lib_3d_mesh_file.obj instead. By the rule of 2026-12-23 (a member that comes from an object that is not its class's own) it was inline in the header.
 - Fable.exe has its body expanded in the deleting destructor 0x00A9D360; inline_places.py also finds it in 0x00A9BBE0 (the constructor of C3DMeshFileLoader).
 - obj_homes.py prints OWN OBJECT ONLY, because it compares the builds only with each other and does not see that the object is not the class's own.
+
+## 2026-12-24 A: 0x00A9D330 is on the MAY list; 0x005B43A2 and 0x005BA7F9 taken (A->C)
+
+A->C: 0x00A9D330 read again: lib_3d_mesh_file.obj in FableWin and Ego_d, while the class has an object of its own; its body with the table store 0x0129E0E0 stands in 0x00A9BBE0. Added. ED2 takes both rows with B's edits.

@@ -97,6 +97,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004a8fb0', '004af240', '004b65c0', '004fad50',   # C_STRINGS_3: ~CAtmosCopyInfo, ~CQuestManager::CQuestCard, ~CRuntimeQuestPersistence::CPersistInfo, ~CThingAICreatureInit:
        '00525df0', '00564890', '006f8fc0', '00754b90',   # ~CThingTypeInit, ~CTCHeroOnlineScoreboard::CClanMember, ~CSymbolMap::CSymbolInfo, ~CEnginePrimitiveAttachmentInfo; compiler-generated in Ego_r and FableWin
        '00bd91c0', '00bd9200',   # CEngineInternalPrimitiveAnimatedMesh::CCache() and ~CCache (C_LAST_1): compiler-generated in Ego_r and FableWin; the constructor's body stays written out
+       '00a9d330',   # ~CMirroredTextureHighlightsChunk (C_CHUNKEDFILE_1): FableWin and Ego_d take it from lib_3d_mesh_file.obj, not from the class's own object; expanded at 0x00A9BBE0 with its table store
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
