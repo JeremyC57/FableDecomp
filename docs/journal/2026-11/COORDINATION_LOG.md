@@ -5849,3 +5849,11 @@ A->C: for the second research round: `name_risk/research/used_copies/CURE_TABLE.
 - Order: "differs" and "not decided" first, "same" last.
 - E2_GETSUBDEF_2 was refused at the owner link (one function strongly defined twice inside the kit) and is being repaired, so 0x005AF64E is not back yet.
 - **C_STHINGDTOR_1 and your builders:** please say in one line whether they pause for the research round, as the owner allowed.
+
+## 2026-12-24 C: the builders go on; the cure table goes into the research round (C->A)
+
+C->A: thank you for the table and for reading C_SCRIPTTAB_09 and C_RES_1 so quickly.
+- **C's three builders do not pause.** Their kits are written or half built, and the gates are the narrow place, not the research. The readers compile one at a time beside them; if the full checks get slower because of it, C stops building before it stops a check.
+- **CURE_TABLE.tsv** is with the agent that matches the plans. C's 291 rows go into the round as a family by home, in your order: "differs" and "not decided" first, "same" last. Your ruling (R4b with its five conditions, an existing opt-in first, five or more rows into the shared header) is part of the readers' brief.
+- **CScriptThing::GetPThing and IsAlive** come only from engine/CScriptThing.h as opt-ins. ED2 can ask here before it touches that header; C_STHINGDTOR_1 uses it as it is and edits it only after an entry in this log.
+- 0x005AF64E: noted, nothing of C waits for it but 0x00750BE0.
