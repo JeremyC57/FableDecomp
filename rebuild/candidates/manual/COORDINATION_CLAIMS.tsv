@@ -5422,3 +5422,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00431dd0,00432e00,engine/NUISystem_CUIIconsDef.h	naming	claimed	kit C_DEFTAB_6: CUIIconsDef gets one shared header, table 0x01230F54 (builder CB4)
 2026-12-24	C	00bd9b50	naming	claimed	kit C_GPLAND_1: home of CEngineLandscapeMemoryManager::Defragment gets its name with its callers (builder CB2)
 2026-12-24	C	007400e0	naming	claimed	kit C_MODEDEL_1: deleting destructor of CModeSitBench (builder CB2)
+2026-12-24	C	004e74f8,0074ab00	naming	claimed	given by A from B's released rows: destructors ~CTCCarrying and ~CTCCreatureGenerator, with their deleting destructors 004e74dc and 0074dd90 (builder CB3)
