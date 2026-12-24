@@ -1,22 +1,15 @@
+// Behaviour model of the dynamic atexit destructor of DEFAULT_ATTACK_PATTERN_DEF_NAME (row 0x01229550, _$E2): the static that the
+// initializer 0x0121E420 constructs is destroyed once by its atexit destructor. Self-contained model of the shape (the row object is the
+// initializer's TU, an Option S thin row; its leaf bytes and relocations are graded against retail).
 #include <cstdio>
-static int g_AutoTinyThunkCalls = 0;
-struct AutoTinyThunkTarget
-{
-    void Invoke();
-};
-AutoTinyThunkTarget g_AutoTinyThunkObject_013babb0;
-void AutoTinyThunkTarget::Invoke()
-{
-    ++g_AutoTinyThunkCalls;
-}
-void __fastcall GlobalMethodTailThunk_01229550()
-{
-    g_AutoTinyThunkObject_013babb0.Invoke();
-}
+static int g_destroyed = 0;
+struct StaticStringModel { const char* text; StaticStringModel(const char* s) : text(s) { } ~StaticStringModel() { ++g_destroyed; text = 0; } };
+static StaticStringModel g_static("x");
 int main()
 {
-    GlobalMethodTailThunk_01229550();
-    if (g_AutoTinyThunkCalls == 1) { std::printf("AUTO_TINY_01229550_TEST PASS\n"); return 0; }
-    std::printf("AUTO_TINY_01229550_TEST FAIL\n");
-    return 1;
+    int ok = (g_destroyed == 0 && g_static.text != 0);
+    g_static.~StaticStringModel();                     // what `_$E2` does at exit: the destructor on the static, once
+    ok = ok && g_destroyed == 1 && g_static.text == 0;
+    std::printf(ok ? "AUTO_TINY_01229550_TEST PASS\n" : "AUTO_TINY_01229550_TEST FAIL\n");
+    return ok ? 0 : 1;
 }

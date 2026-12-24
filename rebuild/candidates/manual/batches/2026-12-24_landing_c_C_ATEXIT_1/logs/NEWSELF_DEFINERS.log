@@ -1,0 +1,11 @@
+orphan check: 5 symbols to census (--symbols)
+orphan check: 819 landed candidate objects
+orphan check: 1521 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 5 names no text rule can read, candidates from the symbol cache only: _$E1 _$E2 _$E3 _$E4 _$E5
+orphan check: preprocessor cache 811 hits, 26 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 819 hits (18 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  _$E1: 789 landed objects define or reference it, 789 not cleared
+  _$E2: 701 landed objects define or reference it, 701 not cleared
+  _$E3: 7 landed objects define or reference it, 7 not cleared
+  _$E4: 26 landed objects define or reference it, 26 not cleared
+  _$E5: 27 landed objects define or reference it, 27 not cleared

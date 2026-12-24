@@ -1,0 +1,3 @@
+table /home/user/FableDecomp/rebuild/oracles/reloc_bindings.tsv
+{'rewitness': 1, 'delete': 54} misses 0
+multi-target before 25 after 25 new []

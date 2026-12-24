@@ -1,0 +1,72 @@
+NOCOPY	0x0121AE9C: the home object defines no copy of its new self
+NOCOPY	0x0121EE30: the home object defines no copy of its new self
+NOCOPY	0x0121EE50: the home object defines no copy of its new self
+NOCOPY	0x01221980: the home object defines no copy of its new self
+NOCOPY	0x01221B20: the home object defines no copy of its new self
+NOCOPY	0x01228AE7: the home object defines no copy of its new self
+NOCOPY	0x01228EBA: the home object defines no copy of its new self
+NOCOPY	0x01228EC4: the home object defines no copy of its new self
+NOCOPY	0x01228ECE: the home object defines no copy of its new self
+NOCOPY	0x01228F25: the home object defines no copy of its new self
+NOCOPY	0x01228F2F: the home object defines no copy of its new self
+NOCOPY	0x01228F39: the home object defines no copy of its new self
+NOCOPY	0x01228F43: the home object defines no copy of its new self
+NOCOPY	0x01228F6B: the home object defines no copy of its new self
+NOCOPY	0x01228F75: the home object defines no copy of its new self
+NOCOPY	0x01228FA7: the home object defines no copy of its new self
+NOCOPY	0x01228FCF: the home object defines no copy of its new self
+NOCOPY	0x0122917A: the home object defines no copy of its new self
+NOCOPY	0x01229550: the home object defines no copy of its new self
+NOCOPY	0x012295E0: the home object defines no copy of its new self
+NOCOPY	0x012299B0: the home object defines no copy of its new self
+NOCOPY	0x012299D0: the home object defines no copy of its new self
+NOCOPY	0x01229A80: the home object defines no copy of its new self
+NOCOPY	0x01229A90: the home object defines no copy of its new self
+NOCOPY	0x01229AA0: the home object defines no copy of its new self
+NOCOPY	0x01229AD0: the home object defines no copy of its new self
+NOCOPY	0x01229B60: the home object defines no copy of its new self
+NOCOPY	0x01229B70: the home object defines no copy of its new self
+NOCOPY	0x01229B94: the home object defines no copy of its new self
+NOCOPY	0x01229B9E: the home object defines no copy of its new self
+NOCOPY	0x01229BA8: the home object defines no copy of its new self
+NOCOPY	0x01229F10: the home object defines no copy of its new self
+NOCOPY	0x01229F20: the home object defines no copy of its new self
+NOCOPY	0x01229F90: the home object defines no copy of its new self
+NOCOPY	0x01229FA0: the home object defines no copy of its new self
+NOCOPY	0x01229FB0: the home object defines no copy of its new self
+NOCOPY	0x0122A1C0: the home object defines no copy of its new self
+NOCOPY	0x0122A1E0: the home object defines no copy of its new self
+NOCOPY	0x0122A1F0: the home object defines no copy of its new self
+NOCOPY	0x0122A250: the home object defines no copy of its new self
+NOCOPY	0x0122A260: the home object defines no copy of its new self
+NOCOPY	0x0122A270: the home object defines no copy of its new self
+NOCOPY	0x0122A280: the home object defines no copy of its new self
+NOCOPY	0x0122A290: the home object defines no copy of its new self
+NOCOPY	0x0122A2A0: the home object defines no copy of its new self
+NOCOPY	0x0122A2B0: the home object defines no copy of its new self
+NOCOPY	0x0122A2C0: the home object defines no copy of its new self
+NOCOPY	0x0122A2D0: the home object defines no copy of its new self
+NOCOPY	0x0122A370: the home object defines no copy of its new self
+NOCOPY	0x0122A380: the home object defines no copy of its new self
+NOCOPY	0x0122A390: the home object defines no copy of its new self
+NOCOPY	0x0122A3A0: the home object defines no copy of its new self
+NOCOPY	0x0122A3B0: the home object defines no copy of its new self
+NOCOPY	0x0122A3D0: the home object defines no copy of its new self
+NOCOPY	0x0122A3E0: the home object defines no copy of its new self
+NOCOPY	0x0122A4A0: the home object defines no copy of its new self
+NOCOPY	0x0122A5A0: the home object defines no copy of its new self
+NOCOPY	0x0122A690: the home object defines no copy of its new self
+NOCOPY	0x0122A870: the home object defines no copy of its new self
+NOCOPY	0x0122AA60: the home object defines no copy of its new self
+HEAD	0121ae9c (pickany) v 0x005DA240 (strong): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [the landed parent unit 0x005F59C7 carries it]
+HEAD	0121ae9c (pickany) v 0x005F45B5 (strong): ?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@ [the landed parent unit 0x005F59C7 carries it]
+HEAD	0121ae9c (pickany) v 0x005F1526 (strong): ?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@ [the landed parent unit 0x005F59C7 carries it]
+HEAD	0121ae9c (pickany) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ [the landed parent unit 0x005F59C7 carries it]
+HEAD	0121ee30 (strong) v 0x00410620 (pickany): ??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z [the landed parent unit 0x00761C00 carries it]
+HEAD	0121ee50 (strong) v 0x00410620 (pickany): ??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z [the landed parent unit 0x00761C00 carries it]
+HEAD	0122917a (pickany) v 0x005DA240 (strong): ??$GetSubDef@VCExpressionSubDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCExpressionSubDef@@@@@Z [the landed parent unit 0x005F59C7 carries it]
+HEAD	0122917a (pickany) v 0x005F45B5 (strong): ?ConstructPCExpressionCategoryList@CTCInventoryAbilities@@QAEXAAVCWideString@@PAVCList@NUISystem@@AAV?$vector@ [the landed parent unit 0x005F59C7 carries it]
+HEAD	0122917a (pickany) v 0x005F1526 (strong): ?ConstructPCItemLists@CTCInventoryAbilities@@QAEXAAV?$vector@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@ [the landed parent unit 0x005F59C7 carries it]
+HEAD	0122917a (pickany) v 0x005EE3B3 (strong): ?GetMiscThingsDef@CTCInventoryAbilities@@ABE?BV?$CDefPointer@$$CBVCUIMiscThingsDef@NUISystem@@@@XZ [the landed parent unit 0x005F59C7 carries it]
+HEAD	01229a80 (strong) v 0x00410620 (pickany): ??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z [the landed parent unit 0x00761C00 carries it]
+HEAD	01229a90 (strong) v 0x00410620 (pickany): ??$Transfer@M@CPersistContext@@QAEXPBDAAMABM@Z [the landed parent unit 0x00761C00 carries it]

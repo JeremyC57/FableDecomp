@@ -1,0 +1,5 @@
+01221b20.obj ??_7CAnimFilterAnyGroup@@6B@ retail 0127261c slots 3 OK notes 0
+  2 OK 00834cd0 ??_ECAnimFilterAnyGroup@@UAEPAXI@Z ??_G bytes EQ (31)
+01221b20.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+  2 OK 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z ??_G bytes EQ (29)
+GATE2 OK
