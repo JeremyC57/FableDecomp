@@ -14,9 +14,6 @@
 0049d4b0 ?IsDiskSpaceForSaveGame@CWorld@@QBE_NXZ
 0049e200 ?GetChecksum@CWorld@@QBEKXZ
 004a08d0 ?ClearRegisteredQuests@CWorld@@QAEXXZ
-004d29e1 ?Alloc@CTCPhysicsNavigator@@SIPAVCTCBase@@AAVCThing@@@Z
-004d2e44 ?Alloc@CTCQuestCard@@SIPAVCTCBase@@AAVCThing@@@Z
-004d36ce ?Alloc@CTCTrophy@@SIPAVCTCBase@@AAVCThing@@@Z
 004d37c6 ?Alloc@CTCContainerRewardHero@@SIPAVCTCBase@@AAVCThing@@@Z
 004d3c61 ?Alloc@CTCEmoteIcon@@SIPAVCTCBase@@AAVCThing@@@Z
 004d3c91 ?Alloc@CTCWeapon@@SIPAVCTCBase@@AAVCThing@@@Z
