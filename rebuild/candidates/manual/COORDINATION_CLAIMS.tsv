@@ -5368,3 +5368,4 @@ date	account	item	kind	status	note
 2026-12-24	C	00bd9ae0,00b3b4a0	naming	claimed	kit C_GPLAND_1 (builder CB2)
 2026-12-24	C	engine/CLocalDetailCacheMap.h,engine/CEngineWaterBackgroundSubPatch.h	naming	claimed	kit C_GPLAND_1: declarations, off by default (builder CB2)
 2026-12-24	C	00bdd9a0,00bf3790,00bfbe40,00bfbf40,00bfc040,00bfc140	naming	released	no edit needed: the calls stand behind the end of these rows
+2026-12-24	C	004dd487,004dbb6d	naming	claimed	rest of TABDTOR_2: the tree constructors behind 0x004E4082 (builder CB3)
