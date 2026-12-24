@@ -1,0 +1,20 @@
+address	head_leaf	new_leaf	map_old	map_new
+00af2330	??0CParticleUpdateParamCallback@@QAE@XZ	??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ	??_7CParticleUpdateParamCallback@@6B@	??_7?$CParticleUpdateParamCallback@KK@NParticleEngine@@6B@
+00af2360	?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z
+00b0a210	??0CRandomAcceleration@NParticleEngine@@QAE@AAK@Z	??0CRandomAcceleration@NParticleEngine@@QAE@AAK@Z
+00b0f3a0	?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	?FreeSelf@CRandomAcceleration@@QAEXXZ	??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z
+00b4ac10	??0CEnginePrimitiveRenderer2D@@QAE@XZ	??0CEnginePrimitiveRenderer2D@@QAE@XZ
+00b4b6c0	?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z	??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z
+00b4b720	??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z	??_GCEnginePrimitiveRenderer2D@@UAEPAXI@Z
+00bb1db0	??0CParticleSimulationRenderData@@QAE@XZ	??0CParticleSimulationRenderData@@QAE@XZ
+00bb1df0	?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z	??_GCParticleSimulationRenderData@@UAEPAXI@Z
+00bb6a30	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z	??0CEnginePrimitiveManagerWeatherMask@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bb6cc0	?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z	??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z
+00bbbdb0	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+00bbbf70	?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	?RenderPrimitive@CEnginePrimitiveManagerParticleGroup@@UAE?AW4ERendered@@AAVCEngineInternalPrimitiveBase@@W4EEngineRenderLayer@@AAVCEngineSubPrimitiveChain@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+00bbd480	?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z	?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ	??3CEngineSubPrimitiveBase@@SIXPAX@Z
+00be0cd0	?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	?Render2DPrimitive@CEnginePrimitiveManager2DParticleGroup@@UAEXAAVCEngineInternalPrimitiveBase@@AAVCEngineSubPrimitiveChain@@W4ESubPrimitiveType@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z
+00dfa0b0	??0CQ_TraderConflictGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	??0CQ_TraderConflictGoodScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e00610	?Alloc@CQ_TraderConflictGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z	?Alloc@CQ_TraderConflictGoodScript@NScript@@SIPAVCScriptBase@@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+00e00660	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z	?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	??1?$vector@VCScriptThing@@V?$allocator@VCScriptThing@@@std@@@std@@QAE@XZ
+00e00660	?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	??1CScriptBase@@UAE@XZ

@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	??0CEngineSubPrimitiveParticleGroup@@QAE@AAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0	00bbbf70	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00bbbf70,00be0cd0)
+delete	??_7CParticleUpdateParamCallback@@6B@	0129f3e4	00af2330	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00af2330)
+delete	?AutoTinyCompositeDestructor_00cbd510@@YIXPAX@Z	00cbd510	00e00660	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00e00660)
+delete	?AutoTinyMemberDestructor_008ac970@@YIXPAX@Z	008ac970	00e00660	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00e00660)
+delete	?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ	00beb550	00bbd480	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00bbd480)
+delete	?FreeSelf@CRandomAcceleration@@QAEXXZ	00af8620	00b0f3a0	respell_batch C_OWNNAMES_1: every binder of this spelling is respelt (00b0f3a0)
+add	??0?$CParticleUpdateParamCallback@KK@NParticleEngine@@QAE@XZ	00af2330	00af2330	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00af2330
+add	??_7?$CParticleUpdateParamCallback@KK@NParticleEngine@@6B@	0129f3e4	00af2330	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00af2330
+add	??_G?$CParticleUpdateParamCallback@KK@NParticleEngine@@UAEPAXI@Z	00af2360	00af2360	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00af2360
+add	??_GCRandomAcceleration@NParticleEngine@@UAEPAXI@Z	00b0f3a0	00b0f3a0	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00b0f3a0
+add	??3CRandomAcceleration@NParticleEngine@@SIXPAX@Z	00af8620	00b0f3a0	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00b0f3a0
+add	??_GCEnginePrimitiveManager2DParticleGroup@@UAEPAXI@Z	00b4b6c0	00b4b6c0	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00b4b6c0
+add	??_GCParticleSimulationRenderData@@UAEPAXI@Z	00bb1df0	00bb1df0	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00bb1df0
+add	??_GCEnginePrimitiveManagerWeatherMask@@UAEPAXI@Z	00bb6cc0	00bb6cc0	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00bb6cc0
+add	??0CEngineSubPrimitiveParticleGroup@@QAE@PAVCEngineInternalPrimitiveBase@@@Z	00bbbdb0	00bbbf70	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00bbbf70
+add	??_GCEngineSubPrimitiveParticleGroup@@UAEPAXI@Z	00bbd480	00bbd480	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00bbd480
+add	??_GCQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z	00e00660	00e00660	respell_batch C_OWNNAMES_1: the PDB spelling, bound by 00e00660

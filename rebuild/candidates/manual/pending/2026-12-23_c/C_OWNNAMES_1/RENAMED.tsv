@@ -1,0 +1,10 @@
+old_symbol	target
+??0CParticleUpdateParamCallback@@QAE@XZ	00af2330
+?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z	00af2360
+?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z	00b0f3a0
+?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z	00b4b6c0
+?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z	00bb1df0
+?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z	00bb6cc0
+?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z	00bbd480
+?PrisonEscape@CQ_SecretPassageScript@@QAEXXZ	00df0b70
+?CEngineSubPrimitiveText_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00e00660
