@@ -1,0 +1,39 @@
+addr       parity           behav  name
+004a8fb0   RELOCATION_MATCH PASS   ~CAtmosCopyInfo
+004b65c0   RELOCATION_MATCH PASS   ~CPersistInfo
+00525df0   RELOCATION_MATCH PASS   ~CThingTypeInit
+00566550   RELOCATION_MATCH PASS   _Destroy
+007699e0   RELOCATION_MATCH PASS   _Destroy
+
+WINS: 5
+  004a8fb0 RELOCATION_MATCH CAtmosCopyInfo::??1CAtmosCopyInfo@@QAE@XZ
+  004b65c0 RELOCATION_MATCH NQuestManager::CRuntimeQuestPersistence::CPersistInfo::??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+  00525df0 RELOCATION_MATCH CThingTypeInit::??1CThingTypeInit@@QAE@XZ
+  00566550 RELOCATION_MATCH std::??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+  007699e0 RELOCATION_MATCH std::??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+addr       parity           behav  name
+004abc00   RELOCATION_MATCH PASS   _Destroy
+004b83b0   RELOCATION_MATCH PASS   _Destroy
+00564890   RELOCATION_MATCH PASS   ~CClanMember
+006f8fc0   RELOCATION_MATCH PASS   ~CSymbolInfo
+00cb6000   RELOCATION_MATCH PASS   ~pair
+
+WINS: 5
+  004abc00 RELOCATION_MATCH std::??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+  004b83b0 RELOCATION_MATCH std::??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+  00564890 RELOCATION_MATCH CTCHeroOnlineScoreboard::CClanMember::??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+  006f8fc0 RELOCATION_MATCH CSymbolMap::CSymbolInfo::??1CSymbolInfo@CSymbolMap@@QAE@XZ
+  00cb6000 RELOCATION_MATCH std::pair<CCharString,CScriptInfo>::??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+addr       parity           behav  name
+004af240   RELOCATION_MATCH PASS   ~CQuestCard
+004fad50   RELOCATION_MATCH PASS   ~CThingAICreatureInit
+00566530   RELOCATION_MATCH PASS   _Destroy
+00754b90   RELOCATION_MATCH PASS   ~CEnginePrimitiveAttachmentInfo
+00cb6400   RELOCATION_MATCH PASS   _Destroy
+
+WINS: 5
+  004af240 RELOCATION_MATCH CQuestManager::CQuestCard::??1CQuestCard@CQuestManager@@QAE@XZ
+  004fad50 RELOCATION_MATCH CThingAICreatureInit::??1CThingAICreatureInit@@QAE@XZ
+  00566530 RELOCATION_MATCH std::??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+  00754b90 RELOCATION_MATCH CEnginePrimitiveAttachmentInfo::??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+  00cb6400 RELOCATION_MATCH std::??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z

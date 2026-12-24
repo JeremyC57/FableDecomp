@@ -1,0 +1,15 @@
+??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+??1CAtmosCopyInfo@@QAE@XZ
+??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+??1CQuestCard@CQuestManager@@QAE@XZ
+??1CSymbolInfo@CSymbolMap@@QAE@XZ
+??1CThingAICreatureInit@@QAE@XZ
+??1CThingTypeInit@@QAE@XZ

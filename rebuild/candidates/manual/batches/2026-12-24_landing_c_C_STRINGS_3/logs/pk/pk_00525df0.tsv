@@ -1,0 +1,3 @@
+# leaf ??1CThingTypeInit@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CClassTypeInit@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?EmitDestructor_00525df0@?A0xdd22e842@@YAXPAVCThingTypeInit@@@Z

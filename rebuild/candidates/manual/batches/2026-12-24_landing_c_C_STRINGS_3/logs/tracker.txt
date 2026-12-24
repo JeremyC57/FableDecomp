@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	004a8fb0	standin	->	agree_pdb	1	??1CAtmosCopyInfo@@QAE@XZ
+MOVE	004abc00	standin	->	agree_std	1	??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+MOVE	004af240	standin	->	agree_pdb	1	??1CQuestCard@CQuestManager@@QAE@XZ
+MOVE	004b65c0	standin	->	agree_pdb	1	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+MOVE	004b83b0	standin	->	agree_std	1	??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+MOVE	004fad50	split_fixable	->	agree_pdb	1	??1CThingAICreatureInit@@QAE@XZ
+MOVE	00525df0	standin	->	agree_pdb	1	??1CThingTypeInit@@QAE@XZ
+MOVE	00564890	standin	->	agree_pdb	1	??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+MOVE	00566530	agree_unverified	->	agree_std	1	??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+MOVE	00566550	standin	->	agree_std	1	??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+MOVE	006f8fc0	standin	->	agree_pdb	1	??1CSymbolInfo@CSymbolMap@@QAE@XZ
+MOVE	00754b90	standin	->	agree_pdb	1	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+MOVE	007699e0	standin	->	agree_pdb	1	??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+MOVE	0099b510	split_fixable	->	agree_pdb	1	??1CWideString@@QAE@XZ
+MOVE	00cb6000	standin	->	agree_pdb	1	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+MOVE	00cb6400	standin	->	agree_pdb	1	??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

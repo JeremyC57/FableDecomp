@@ -1,22 +1,11 @@
-#include "rebuild_abi.h"
+// std::_Destroy<std::pair<CCharString, CScriptInfo>>(std::pair<CCharString, CScriptInfo>*) -- destroy a pair in place (STLport stl/_construct.h)
+// Leaf: ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00CB6400; no vftable store.
+// Name: _Destroy of the pair whose destructor is 0x00CB6000 and deleting destructor 0x00CB6200.
+//   The type records of Ego_r.pdb and FableWin.pdb mark the destructor of this class compiler-generated.
 #define FABLE_RETAIL_CCHARSTRING
-#include "fable_string.h"
-// Leaf: @FableDestVal_00cb6400@4
+#define FABLE_RETAIL_STLP_DESTROY_FASTCALL
+#include "stlport/fable_containers.h"
+#include "engine/CScriptInfo.h"
 
-// _Dest_val<std::allocator<...>,...> @ 0x00cb6400
-// Destructor forwarder: destroys the embedded member at +0xc, then
-// tail-jumps to the base/next destructor with this in ecx. Shape:
-//   push esi; mov esi,ecx; lea ecx,[esi+0xc]; call member_dtor;
-//   mov ecx,esi; pop esi; jmp base_dtor.
-struct FableDestHost_00cb6400 {
-    CCharString m_0;   // +0x0
-    char pad_4[0x8];
-    CCharString m_c;   // +0xc
-};
-
-
-extern "C" void FABLE_FASTCALL FableDestVal_00cb6400(FableDestHost_00cb6400* self)
-{
-    self->m_c.~CCharString();
-    self->m_0.~CCharString();
-}
+template void __fastcall std::_Destroy<std::pair<CCharString, CScriptInfo> >(std::pair<CCharString, CScriptInfo>*);

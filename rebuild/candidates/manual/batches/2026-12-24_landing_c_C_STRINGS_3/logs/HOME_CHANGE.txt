@@ -1,0 +1,8 @@
+HOME_CHANGE 004a8fb0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 004af240 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 004b65c0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 004fad50 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 00525df0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 00564890 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 006f8fc0 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))
+HOME_CHANGE 00754b90 NODUPLICATES -> ANY, as measured (compiler-generated in Ego_r.pdb and FableWin.pdb (method attributes 0x103), no class table stored (home_change.py MAY list))

@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp: gains SHARED_HEADER_AVAILABLE CTCHeroOnlineScoreboard (engine/CTCHeroOnlineScoreboard.h)
+NOTE	rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp: new local class CCharString (no shared header)
+NOTE	rebuild/tests/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp: new local class CClanInfo (no shared header)

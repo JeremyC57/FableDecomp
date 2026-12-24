@@ -1,0 +1,12 @@
+004abc00	??_GCAtmosCopyInfo@@QAEPAXI@Z	listed: unbooked, unreached
+004b83b0	??_GCQuestCard@CQuestManager@@QAEPAXI@Z	listed: unbooked, unreached
+00525df0	??1CClassTypeInit@@QAE@XZ	listed: unbooked, unreached
+00566530	??1CClanInfo@CTCHeroOnlineScoreboard@@QAE@XZ	listed: unbooked, unreached
+00566530	??_GCClanInfo@CTCHeroOnlineScoreboard@@QAEPAXI@Z	listed: unbooked, unreached
+00566550	??_GCClanMember@CTCHeroOnlineScoreboard@@QAEPAXI@Z	listed: unbooked, unreached
+007699e0	??1BasicParticleAndEndPoints@@QAE@XZ	listed: unbooked, unreached
+007699e0	??1ParticleAndEndPoints@@QAE@XZ	listed: unbooked, unreached
+007699e0	??_GParticleAndEndPoints@@QAEPAXI@Z	listed: unbooked, unreached
+00cb6000	??1CScriptInfo@@QAE@XZ	listed: unbooked, unreached
+00cb6400	??1CScriptInfo@@QAE@XZ	listed: unbooked, unreached
+00cb6400	??_G?$pair@VCCharString@@VCScriptInfo@@@std@@QAEPAXI@Z	listed: unbooked, unreached

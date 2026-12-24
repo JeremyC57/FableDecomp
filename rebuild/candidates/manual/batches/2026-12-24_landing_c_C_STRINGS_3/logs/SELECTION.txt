@@ -1,0 +1,16 @@
+SELECTION_CHANGE 004a8fb0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CAtmosCopyInfo@@QAE@XZ
+SELECTION_CHANGE 004abc00 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+SELECTION_CHANGE 004af240 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CQuestCard@CQuestManager@@QAE@XZ
+SELECTION_CHANGE 004b65c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+SELECTION_CHANGE 004b83b0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+SELECTION_CHANGE 004fad50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CThingAICreatureInit@@QAE@XZ
+SELECTION_CHANGE 00525df0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CThingTypeInit@@QAE@XZ
+SELECTION_CHANGE 00564890 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+SELECTION_CHANGE 00566530 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+SELECTION_CHANGE 00566550 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+SELECTION_CHANGE 006f8fc0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CSymbolInfo@CSymbolMap@@QAE@XZ
+SELECTION_CHANGE 00754b90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+SELECTION_CHANGE 007699e0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+SELECTION_CHANGE 00cb6000 NODUPLICATES -> ANY NOT STATED (template) ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+SELECTION_CHANGE 00cb6400 not measured: its function is not found in the HEAD object
+SELECTION_CHANGE summary: 14 rows measured, 0 unchanged, 14 changed, 1 not measured

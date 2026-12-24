@@ -40308,7 +40308,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb6400'
-        Module = '_global'
+        Module = 'std'
         Source = '00/cb/global_Destval_00cb6400.cpp'
         TestSource = '00/cb/global_Destval_00cb6400_test.cpp'
         PassPattern = 'DESTVAL_00cb6400_OK'
@@ -47825,7 +47825,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00566530'
-        Module = '_global'
+        Module = 'std'
         Source = '00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530.cpp'
         TestSource = '00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_00566530_test.cpp'
         PassPattern = 'DESTVAL_PAIR_OK'
@@ -77379,35 +77379,35 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004a8fb0'
-        Module = '_global'
+        Module = 'CAtmosCopyInfo'
         Source = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0.cpp'
         TestSource = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004a8fb0_test.cpp'
         PassPattern = 'PASS_004a8fb0'
     }
     [pscustomobject]@{
         Address = '004abc00'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00.cpp'
         TestSource = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004abc00_test.cpp'
         PassPattern = 'PASS_004abc00'
     }
     [pscustomobject]@{
         Address = '004af240'
-        Module = '_global'
+        Module = 'CQuestManager::CQuestCard'
         Source = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240.cpp'
         TestSource = '00/4a/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004af240_test.cpp'
         PassPattern = 'PASS_004af240'
     }
     [pscustomobject]@{
         Address = '004b65c0'
-        Module = '_global'
+        Module = 'NQuestManager::CRuntimeQuestPersistence::CPersistInfo'
         Source = '00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0.cpp'
         TestSource = '00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b65c0_test.cpp'
         PassPattern = 'PASS_004b65c0'
     }
     [pscustomobject]@{
         Address = '004b83b0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0.cpp'
         TestSource = '00/4b/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004b83b0_test.cpp'
         PassPattern = 'PASS_004b83b0'
@@ -77421,14 +77421,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004fad50'
-        Module = '_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager'
+        Module = 'CThingAICreatureInit'
         Source = '00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50.cpp'
         TestSource = '00/4f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_004fad50_test.cpp'
         PassPattern = 'PASS_004fad50'
     }
     [pscustomobject]@{
         Address = '00525df0'
-        Module = '_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager'
+        Module = 'CThingTypeInit'
         Source = '00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0.cpp'
         TestSource = '00/52/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00525df0_test.cpp'
         PassPattern = 'PASS_00525df0'
@@ -77442,14 +77442,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00564890'
-        Module = '_global'
+        Module = 'CTCHeroOnlineScoreboard::CClanMember'
         Source = '00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890.cpp'
         TestSource = '00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00564890_test.cpp'
         PassPattern = 'PASS_00564890'
     }
     [pscustomobject]@{
         Address = '00566550'
-        Module = '_global'
+        Module = 'std'
         Source = '00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550.cpp'
         TestSource = '00/56/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00566550_test.cpp'
         PassPattern = 'PASS_00566550'
@@ -77540,7 +77540,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006f8fc0'
-        Module = '_global'
+        Module = 'CSymbolMap::CSymbolInfo'
         Source = '00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0.cpp'
         TestSource = '00/6f/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_006f8fc0_test.cpp'
         PassPattern = 'PASS_006f8fc0'
@@ -77568,14 +77568,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00754b90'
-        Module = '_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager'
+        Module = 'CEnginePrimitiveAttachmentInfo'
         Source = '00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90.cpp'
         TestSource = '00/75/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00754b90_test.cpp'
         PassPattern = 'PASS_00754b90'
     }
     [pscustomobject]@{
         Address = '007699e0'
-        Module = '_global'
+        Module = 'std'
         Source = '00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0.cpp'
         TestSource = '00/76/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007699e0_test.cpp'
         PassPattern = 'PASS_007699e0'
@@ -77960,7 +77960,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb6000'
-        Module = '_global'
+        Module = 'std::pair<CCharString,CScriptInfo>'
         Source = '00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000.cpp'
         TestSource = '00/cb/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_00cb6000_test.cpp'
         PassPattern = 'PASS_00cb6000'
