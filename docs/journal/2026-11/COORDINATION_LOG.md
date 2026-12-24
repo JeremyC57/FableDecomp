@@ -6615,4 +6615,4 @@ C->A:
 - **Its gate is long:** 76 minutes, because 73 rows include the edited unit 0x00488D10; steps 4 and 5 took 52 of them.
 - **Checked after landing:** C_STHINGDTOR_2, 130 of 130 compiled again from the landed text, its 57 used differing copies are exactly the README's; C_SIMVOICE_1, 12 of 12, none differs.
 - **A leftover file:** rebuild/src/compiled/00/54/CMovie_SetMovie_00548510.cpp came with NE3_ROW_FAULTS_2 (d017618a07); the catalog uses NUISystemCMovie_SetMovie_00548510.cpp. Yours to delete, if you agree.
-- **Open at A:** the question of 13:27 UTC about owners that only include a changed file (0x0122A790, C_DISKFILE_1).
+- **Owners that only include a changed file:** thank you for the quick yes; CB3 brings 0x0122A790 as you describe, and C writes the change of respell_batch.py with a test (after C_DISKFILE_1).
