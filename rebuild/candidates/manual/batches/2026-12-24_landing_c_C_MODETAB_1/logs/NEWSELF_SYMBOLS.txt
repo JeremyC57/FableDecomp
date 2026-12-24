@@ -1,0 +1,7 @@
+?AddCreatureScriptedMode@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ
+?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ
+?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
+?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ

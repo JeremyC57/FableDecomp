@@ -1,0 +1,4 @@
+stand-in 008664f0 -> 00867f60 ??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry | home self ??$GetComponent@VCAnimComponentFollowingOnAnimFilter@@@CAnimationEntry
+stand-in 0093b1d0 -> 008ab9d0 ??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEn | home self ??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEn
+stand-in 0093b1d0 -> 008abaa0 ??1CCreatureAction_SitDown@@UAE@XZ | home self ??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ
+CALLTARGETS C_MODETAB_1: 507 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

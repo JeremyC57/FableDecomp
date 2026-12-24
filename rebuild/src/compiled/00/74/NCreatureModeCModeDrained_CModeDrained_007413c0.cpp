@@ -15,7 +15,11 @@
 // Members: Ego_r.pdb CModeDrained (struct_layouts_egor.tsv, sizeof 0x80): Filter +0x68, PDrainer +0x74, DrainerMode +0x7C (ulong).
 //   Virtuals declared as the landed sibling rows spell them: GetType 0x00741460, GetAnimFilter 0x00741470.
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
@@ -24,22 +28,11 @@
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCCreatureModeManager.h"
-#include "engine/CModeStandBase.h"
-#include "engine/CAnimFilterOfGroup.h"
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_NCREATUREMODE_CMODEDRAINED_CTORS
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
 #include "engine/CThing.h"                                     // PDrainer(0): CIntelligentPointer<CThing>(CThing*) converts through CBaseObject
+#include "engine/NCreatureMode_CModeDrained.h"
 namespace NCreatureMode {
-class CModeDrained : public CModeStandBase {
-public:
-    CModeDrained(CThing& thing);
-    virtual unsigned long GetType() const;                               // 0x00741460
-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741470
-private:
-    CAnimFilterOfGroup Filter;                                           // +0x68
-    CIntelligentPointer<CThing> PDrainer;                                // +0x74
-    unsigned long DrainerMode;                                           // +0x7c
-};
 CModeDrained::CModeDrained(CThing& thing)
     : CModeStandBase(thing), Filter("DRAINED"), PDrainer(0), DrainerMode(0)
 {

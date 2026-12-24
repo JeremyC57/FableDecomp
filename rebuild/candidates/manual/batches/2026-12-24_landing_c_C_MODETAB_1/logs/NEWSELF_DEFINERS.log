@@ -1,0 +1,11 @@
+orphan check: 7 symbols to census (--symbols)
+orphan check: 3708 landed candidate objects
+orphan check: preprocessor cache 3756 hits, 30 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3708 hits (78 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?AddCreatureScriptedMode@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

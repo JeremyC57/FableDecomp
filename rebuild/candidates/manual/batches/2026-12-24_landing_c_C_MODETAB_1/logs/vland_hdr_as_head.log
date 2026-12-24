@@ -1,0 +1,54 @@
+addr       parity           behav  name
+00868220   RELOCATION_MATCH PASS   CModeDrained
+008bd7f0   RELOCATION_MATCH PASS   CModeChargeForcePush
+
+WINS: 2
+  00868220 RELOCATION_MATCH NCreatureMode::CModeDrained::??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z
+  008bd7f0 RELOCATION_MATCH NCreatureMode::CModeChargeForcePush::??0CModeChargeForcePush@NCreatureMode@@QAE@AAVCThing@@_N@Z
+addr       parity           behav  name
+008a1a10   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+008a1a10   WARN SHARED_HEADER_AVAILABLE CScriptThing (engine/CScriptThing.h)
+008a1a10   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+008a1a10   RELOCATION_MATCH PASS   AddCreatureScriptedMode
+008d6a80   RELOCATION_MATCH PASS   OnActivate
+
+WINS: 2
+  008a1a10 RELOCATION_MATCH CGameScriptInterface::?AddCreatureScriptedMode@CGameScriptInterface@@UBEXABVCScriptThing@@ABVCCharString@@@Z
+  008d6a80 RELOCATION_MATCH NCreatureMode::CModeHitByEpicSpell::?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
+addr       parity           behav  name
+008ac3c0   RELOCATION_MATCH PASS   CModeSitFloor
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCRC (engine/CCRC.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAnimationEntry (engine/CAnimationEntry.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CBaseObject (engine/CBaseObject.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CClass (engine/CClass.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterBase (engine/CAnimFilterBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterAnyGroup (engine/CAnimFilterAnyGroup.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CTCUserActionPointBase (engine/CTCUserActionPointBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureNavigation (engine/CTCCreatureNavigation.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAnimFilterOfGroup (engine/CAnimFilterOfGroup.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CTCCreatureModeManager (engine/CTCCreatureModeManager.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheWeapons (engine/CCreatureAction_SheatheWeapons.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SitDown (engine/CCreatureAction_SitDown.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0093b1d0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_BanditSitRoundCampfire (engine/CAIStateGroup_BanditSitRoundCampfire.h)
+0093b1d0   RELOCATION_MATCH PASS   Update
+
+WINS: 2
+  008ac3c0 RELOCATION_MATCH NCreatureMode::CModeSitFloor::??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+  0093b1d0 RELOCATION_MATCH CAIStateGroup_BanditSitRoundCampfire::?Update@CAIStateGroup_BanditSitRoundCampfire@@UAEXXZ

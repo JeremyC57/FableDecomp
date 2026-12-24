@@ -178,15 +178,19 @@ public:
 };
 class CThingGameObject : public CThingPhysical { };
 class CThingObject : public CThingGameObject { };
+#pragma optimize("s", on)   // its deleting destructor is retail's size form 0x0041CCE4, as in engine/CAnimFilterBase.h
 class CAnimFilterBase {
 public:
-    CAnimFilterBase() { }
-    virtual ~CAnimFilterBase() { }
+    CAnimFilterBase() { }                               // table 0x0122FFCC: operator(), Clone, destructor (engine/CAnimFilterBase.h)
     virtual bool operator()(const CAnimationEntry& entry) const = 0;
+    virtual CAnimFilterBase* Clone() const = 0;
+    virtual ~CAnimFilterBase() { }
 };
+#pragma optimize("", on)
 class CAnimFilterAnyGroup : public CAnimFilterBase {
 public:
-    virtual bool operator()(const CAnimationEntry& entry) const;
+    virtual bool operator()(const CAnimationEntry& entry) const;   // 0x008350D0
+    virtual CAnimFilterBase* Clone() const;
 };
 class CThingCreatureBase : public CThingGameObject {
 public:
@@ -217,6 +221,7 @@ public:
     unsigned long RefCount;
     void (__fastcall* DeleteFunc)(void* data);
     void* Data;
+    CCPPointerInfo(void* data, void (__fastcall* func)(void*)) : RefCount(1), DeleteFunc(func), Data(data) { }
 };
 template <class T> class CCountedPointer {
 public:
@@ -226,15 +231,9 @@ public:
     __declspec(noinline) CCountedPointer(T* data)       // 0x008AB380 (<CModeSitFloor>), same-TU stand-in
     {
         Data = data;
-        if (data) {
-            CCPPointerInfo* info = new CCPPointerInfo;
-            if (info) {
-                info->RefCount = 1;
-                info->DeleteFunc = &DeleteData;
-                info->Data = Data;
-            }
-            Info = info;
-        } else
+        if (data)
+            Info = new CCPPointerInfo(Data, &DeleteData);
+        else
             Info = 0;
     }
     CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info) { if (Info) ++Info->RefCount; }
@@ -264,14 +263,28 @@ public:
         Group = group;
         GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
     }
-    virtual bool operator()(const CAnimationEntry& entry) const;
+    virtual bool operator()(const CAnimationEntry& entry) const;   // 0x0073E9A0
+    virtual CAnimFilterBase* Clone() const;
 };
 
+class CAnimateThing;
+enum EMovementType { };
 class CTCCreatureModeManager {
 public:
-    class CModeBase {
+    class CModeBase {                                   // table 0x012673CC, 12 slots, as engine/CTCCreatureModeManager.h
     public:
         virtual ~CModeBase();
+        virtual unsigned long GetType() const = 0;
+        virtual void AnimUpdate(CAnimateThing& animation);
+        virtual void FrameUpdate();
+        virtual const CAnimFilterBase& GetAnimFilter() const;
+        virtual void OnActivate();
+        virtual void OnDeactivate();
+        virtual float GetMovementSpeed(const C3DVector& direction, const C3DVector& facing, EMovementType type) const;
+        virtual bool IsIdleMode() const;
+        virtual bool IsAllowingPlayerSpecialMovementMoves() const;
+        virtual bool IsHoldWeaponWithBothHands() const;
+        virtual bool IsRemoveOnDeactivate() const;
     };
 };
 namespace NCreatureMode {
@@ -279,12 +292,18 @@ class CModeSitBase : public CTCCreatureModeManager::CModeBase {
 public:
     unsigned char _pad04[0x28];
     CModeSitBase(CThing& thing);                        // 0x008D7CA0
+    virtual ~CModeSitBase();                            // slot 0, 0x008D71D0
+    virtual void AnimUpdate(CAnimateThing& animation);  // slot 2, 0x008D6AC0
+    virtual void FrameUpdate();                         // slot 3, 0x008D6C80
+    virtual void OnActivate();                          // slot 5, 0x008D6580
 };
 class CModeSitFloor : public CModeSitBase {
 public:
     CAnimFilterOfGroup Filter;                          // +0x2c
     CModeSitFloor(CThing& thing, const CCharString& group) : CModeSitBase(thing), Filter(group) { }
-    virtual ~CModeSitFloor();
+                                                        // destructor: implicit (retail 0x00740010 has it inline)
+    virtual unsigned long GetType() const;              // slot 1, 0x0073FFF0
+    virtual const CAnimFilterBase& GetAnimFilter() const;   // slot 4, 0x00740000
 };
 }
 
@@ -313,7 +332,6 @@ namespace { extern CCharString SIT_ON_FLOOR_ANIM_NAME; }              // 0x013BB
 
 enum EAIActionReturn { };
 enum EAIActionRepeat { };
-enum EMovementType { };
 enum EScriptAIPriority { };
 class CAIStateGroupBase : public CBaseClass {
 public:

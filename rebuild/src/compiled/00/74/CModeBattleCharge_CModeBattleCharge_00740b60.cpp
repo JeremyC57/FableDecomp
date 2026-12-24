@@ -13,10 +13,15 @@
 //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00740BF0, GetType 0x00740BE0.
 // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
 #include "engine/CTCCreatureModeManager.h"
 #include "engine/CModeStandBase.h"
 #include "engine/CAnimFilterOfGroup.h"

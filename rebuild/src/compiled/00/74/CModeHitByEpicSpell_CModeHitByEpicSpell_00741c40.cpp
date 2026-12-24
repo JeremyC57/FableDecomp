@@ -13,22 +13,12 @@
 //   Virtuals declared as the landed sibling rows spell them: GetAnimFilter 0x00741CD0, GetType 0x00741CC0.
 // Shape: the member initialiser's implicit const char* -> CCharString conversion (the temporary is re-addressed with lea).
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
-#define FABLE_RETAIL_CMODESTANDBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
-#include "engine/CTCCreatureModeManager.h"
-#include "engine/CModeStandBase.h"
-#include "engine/CAnimFilterOfGroup.h"
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/NCreatureMode_CModeHitByEpicSpell.h"
 namespace NCreatureMode {
-class CModeHitByEpicSpell : public CModeStandBase {
-public:
-    CModeHitByEpicSpell(CThing& thing);
-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741CD0
-    virtual unsigned long GetType() const;                               // 0x00741CC0
-private:
-    CAnimFilterOfGroup Filter;                                           // +0x68
-};
 CModeHitByEpicSpell::CModeHitByEpicSpell(CThing& thing)
     : CModeStandBase(thing), Filter("HIT_BY_EPIC_SPELL")
 {

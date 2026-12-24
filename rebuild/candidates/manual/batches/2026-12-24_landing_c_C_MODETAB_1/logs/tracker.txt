@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	0073fbd0	agree_unverified	->	agree_pdb	1	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ
+MOVE	00741480	agree_unverified	->	agree_pdb	1	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ
+MOVE	008d6860	agree_unverified	->	agree_pdb	1	?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+MOVE	008d6890	standin	->	agree_pdb	1	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
+MOVE	008d6a80	agree_unverified	->	agree_pdb	1	?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

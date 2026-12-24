@@ -1,0 +1,19 @@
+# leaf ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+EQ_AMBIG	EQ	0044aa60	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008fea95	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feab1	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feacd	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	86	-	n	n	??$GetInterface@VCTCCreatureModeManager@@@CThing@@QAE_NPAPAVCTCCreatureModeManager@@J@Z

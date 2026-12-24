@@ -13,7 +13,7 @@
 #include "rebuild_abi.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CTCCreatureModeManager.h"
-#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27
+#if defined(FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS)
 #include "engine/CAnimFilterOfGroup.h"
 #endif
 class CThing;
@@ -61,7 +61,13 @@ public:
     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
 #endif
     CModeSitFloor(CThing& thing, const CCharString& group);              // 0x008AC3C0
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS
+    // Opt-in (account C, 2026-12-24, rows 0x0073FF70 / 0x008AC3C0, which emit the class table 0x01267BBC): FableWin.pdb ??0CModeSitFloor@NCreatureMode@@QAE@AAVCThing@@@Z,
+    // the typed Filter, and no user-declared destructor (retail's deleting destructor 0x00740010 expands it, as for CModeSitBench below). Same layout.
+    CModeSitFloor(CThing& thing);                                        // 0x0073FF70
+#else
     virtual ~CModeSitFloor();
+#endif
     virtual unsigned long GetType() const;                               // MODE_SIT_FLOOR
 #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
 // agentFAM04 (2026-11-11): Ego_r.pdb / FableWin.pdb ?GetAnimFilter@CModeSitFloor@NCreatureMode@@UBEABVCAnimFilterBase@@XZ, CModeBase slot 4
@@ -69,7 +75,11 @@ public:
     virtual const CAnimFilterBase& GetAnimFilter() const;               // slot 4, 0x00740000
 #endif // FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
 private:
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS
+    CAnimFilterOfGroup Filter;                                           // +0x2c
+#else
     unsigned char Filter[0xc];                                           // +0x2c CAnimFilterOfGroup
+#endif
 };
 #ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27
 // Both PDBs and retail allocation/constructor at 0x00938421 / 0x00740040.

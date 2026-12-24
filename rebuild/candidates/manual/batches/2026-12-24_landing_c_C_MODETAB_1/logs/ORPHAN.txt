@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13769 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 14 landed candidate objects
+orphan check: preprocessor cache 8 hits, 6 preprocessed, 8 hits repeated in full, 0 differ
+orphan check: symbol cache 14 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAllowingPlayerSpecialMovementMoves@CModeDrained@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActivate@CModeHitByEpicSpell@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_6@CClass_008d6890@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -13,27 +13,18 @@
 //   virtual destructor ??1CModeSitBase@NCreatureMode@@UAE@XZ (= the Leaf of the landed row 0x008D71D0), so this TU emits no copy of it.
 // Members: Ego_r.pdb CModeSitFloor (sizeof 0x38) Filter +0x2C. Virtuals declared as the landed sibling rows spell them: GetType 0x0073FFF0, GetAnimFilter 0x00740000.
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_FRAMEUPDATE
+#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ANIMUPDATE
+#define FABLE_RETAIL_NCREATUREMODE_CMODESITBASE_ONACTIVATE
+#define FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_GETANIMFILTER
+#define FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
-#include "engine/CTCCreatureModeManager.h"
-#include "engine/CAnimFilterOfGroup.h"
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/NCreatureMode_CModeSitFloor.h"
 namespace NCreatureMode {
-class CModeSitBase : public CTCCreatureModeManager::CModeBase {
-public:
-    CModeSitBase(CThing& thing);                                         // 0x008D7CA0
-    virtual ~CModeSitBase();                                             // 0x008D71D0 (Ego_r.pdb + FableWin.pdb, landed row's Leaf)
-private:
-    unsigned char Members[0x2c - sizeof(CTCCreatureModeManager::CModeBase)];   // sizeof(CModeSitBase) = 0x2c
-};
-class CModeSitFloor : public CModeSitBase {
-public:
-    CModeSitFloor(CThing& thing);
-    virtual unsigned long GetType() const;                               // 0x0073FFF0
-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00740000
-private:
-    CAnimFilterOfGroup Filter;                                           // +0x2c
-};
 CModeSitFloor::CModeSitFloor(CThing& thing)
     : CModeSitBase(thing), Filter("SIT_FLOOR")
 {

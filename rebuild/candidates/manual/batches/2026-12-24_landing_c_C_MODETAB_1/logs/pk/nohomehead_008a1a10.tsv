@@ -1,0 +1,5 @@
+??0CModeScripted@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@@Z
+??1?$CCountedPointer@VCModeBase@CTCCreatureModeManager@@@@QAE@XZ
+?Find@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAUCTCBase_Retail@@J@Z
+?GetTC@@YAPAUCTCBase_Retail@@PAUCThing_Retail@@J@Z
+?HasTC@CThing_Retail@@QBEKJ@Z

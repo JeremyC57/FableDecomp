@@ -9,6 +9,11 @@ class CModeKnockedDown : public CTCCreatureModeManager::CModeBase {
 public:
     CModeKnockedDown(CThing& owner,const CCharString& name): CModeBase(owner), Filter(name) {}
     virtual unsigned long GetType() const;
+#ifdef FABLE_RETAIL_CMODEKNOCKEDDOWN_GETANIMFILTER
+    // Opt-in (account C, 2026-12-24, row 0x008664F0, which emits the class table 0x01267E78): slot 4, FableWin.pdb
+    // ?GetAnimFilter@CModeKnockedDown@NCreatureMode@@UBEABVCAnimFilterBase@@XZ. Declaration only: an override adds no slot and no layout.
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007408B0
+#endif
     virtual void OnActivate();
     virtual void OnDeactivate();
 private:

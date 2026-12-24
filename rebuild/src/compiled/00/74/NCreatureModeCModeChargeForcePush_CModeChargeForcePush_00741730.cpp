@@ -15,25 +15,12 @@
 //   Virtuals declared as the landed sibling rows spell them: GetType 0x007417B0, GetAnimFilter 0x007417C0, OnActivate 0x008D6960,
 //   OnDeactivate 0x008D6980.
 #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
-#define FABLE_RETAIL_CMODESTANDBASE
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
-#include "engine/CTCCreatureModeManager.h"
-#include "engine/CModeStandBase.h"
-#include "engine/CAnimFilterOfGroup.h"
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/NCreatureMode_CModeChargeForcePush.h"
 namespace NCreatureMode {
-class CModeChargeForcePush : public CModeStandBase {
-public:
-    CModeChargeForcePush(CThing& thing);
-    virtual unsigned long GetType() const;                               // 0x007417B0
-    virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x007417C0
-    virtual void OnActivate();                                           // 0x008D6960
-    virtual void OnDeactivate();                                         // 0x008D6980
-private:
-    CAnimFilterOfGroup Filter;                                           // +0x68
-    bool OnlyHitEnemies;                                                 // +0x74
-};
 CModeChargeForcePush::CModeChargeForcePush(CThing& thing)
     : CModeStandBase(thing), Filter("FORCE_PUSH"), OnlyHitEnemies(false)
 {

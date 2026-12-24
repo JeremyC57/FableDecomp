@@ -1,0 +1,8 @@
+0073f0a0.obj ??_7CAnimFilterBase@@6B@ retail 0122ffcc slots 3 OK notes 0
+  2 OK 0041cce4 ??_ECAnimFilterBase@@UAEPAXI@Z ??_G bytes EQ (29)
+0073f0a0.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 3 OK notes 0
+  2 OK 0073e970 ??_ECAnimFilterOfGroup@@UAEPAXI@Z ??_G bytes EQ (39)
+0073f0a0.obj ??_7CModeSad@NCreatureMode@@6B@ retail 01267720 slots 12 OK notes 0
+  0 OK 0073f140 ??_ECModeSad@NCreatureMode@@UAEPAXI@Z ??_G bytes EQ (40)
+  END next dword 00444153 is in .text but no manifest function start (A4.1)
+GATE2 OK

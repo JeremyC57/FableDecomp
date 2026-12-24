@@ -16,7 +16,13 @@ public:
     // Opt-in (row 0x0073B130 CTCCreatureModeManager::RegisterModes): FableWin.pdb ?Alloc@CModeDrained@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z.
     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& owner);
 #endif
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODEDRAINED_CTORS
+    // Opt-in (account C, 2026-12-24, rows 0x007413C0 / 0x00868220, which emit the class table 0x01268234): FableWin.pdb ??0CModeDrained@NCreatureMode@@QAE@AAVCThing@@@Z
+    // and no user-declared destructor (retail's deleting destructor 0x00741490 expands it). Same layout.
+    CModeDrained(CThing& thing);                                         // 0x007413C0
+#else
  virtual ~CModeDrained();
+#endif
  virtual unsigned long GetType()const;
  virtual const CAnimFilterBase& GetAnimFilter()const;
  virtual void OnActivate();

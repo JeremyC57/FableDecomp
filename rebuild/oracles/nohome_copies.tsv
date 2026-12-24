@@ -271,3 +271,6 @@ symbol	shape	source	note
 ??_GCTCTavernGameCoinGolf@@UAEPAXI@Z	addr:007d4d90	C_IPTR_1	slot 0 of the CTCTavernGameCoinGolf vftable 0x0126F49C that 0x007D49E0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
 ??1CRetailTree_erase00bd8a10@@QAE@XZ	addr:00bd9200	C_LAST_1	unused inline copy in 0x00BD9250, whose local model keeps the old name of the map around 0x00BD8A10; equal to retail at 0x00BD9200, which takes its real name in this kit
 ??_GCFireHeartPatternDef@@UAEPAXI@Z	addr:00d34f60	C_FILLN_1	slot 0 of the CFireHeartPatternDef vftable 0x012CCC50 that 0x00D34EC0 stores (reached by the leaf through its class table); 30 bytes, equal to retail
+??_GCModeDrained@NCreatureMode@@UAEPAXI@Z	addr:00741490	C_MODETAB_1	slot 0 of the CModeDrained vftable 0x01268234 that 0x00868220 stores (reached by the leaf through its class table); equal to retail
+??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z	addr:00740010	C_MODETAB_1	slot 0 of the CModeSitFloor vftable 0x01267BBC that 0x008AC3C0 stores (reached by the leaf through its class table); equal to retail
+??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z	addr:007417d0	C_MODETAB_1	slot 0 of the CModeChargeForcePush vftable 0x01268328 that 0x008BD7F0 stores (reached by the leaf through its class table); equal to retail
