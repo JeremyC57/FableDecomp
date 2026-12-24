@@ -1,0 +1,4 @@
+old	new	address	note
+??0CCrateTeamManager@@QAE@XZ	??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	00cdb360	the self (respell_batch)
+??_7CScriptThing_Retail@@6B@	??_7CScriptThing@@6B@	00cdb360	the call / reference to 0x01238C8C (respell_batch)
+??1CCrateTeamManager@@QAE@XZ	??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ	00cdb3c0	the self (respell_batch)

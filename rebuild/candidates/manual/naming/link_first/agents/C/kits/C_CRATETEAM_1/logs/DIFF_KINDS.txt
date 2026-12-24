@@ -1,0 +1,297 @@
+# C_CRATETEAM_1: every changed line against 2cbf45012b: 3 source files, 349 lines. X is the class the row declares.
+# lines	files	pattern
+13	3	- (empty line)
+11	3	- };
+6	2	+ }
+6	1	- public:
+5	3	- }
+4	2	+ {
+3	3	+ #define FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CRATETEAMMANAGER_INLINE
+3	3	+ #define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR
+3	3	+ #include "engine/CGameScriptInterfaceBase.h"
+3	3	+ #include "engine/CQ_OrchardFarmRaidScript.h"
+3	3	- #include "engine/CBaseClass.h" // ...
+3	3	- #include "engine/CTimer.h"
+3	3	- {
+2	2	+ #define FABLE_RETAIL_NSCRIPT
+2	2	- #define FABLE_RETAIL_NSCRIPT
+2	2	- #include "engine/CCountedPointer.h"
+2	2	- #include "engine/CScriptThing.h"
+1	1	+ #define FABLE_RETAIL_CCHARSTRING
+1	1	+ #define FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CQ_ORCHARDFARMRAIDSCRIPT_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CWIDESTRING
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR
+1	1	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+1	1	- #include "engine/CGameScriptInterface.h"
+1	1	- #include "engine/CLevelScriptBase.h"
+1	1	- #include "engine/CScriptThing.h" // ...
+1	1	- class CCPPointerInfo;
+1	1	- class CQ_SunnyvaleMasterData;
+1	1	- class CScriptDataBase;
+1	1	- namespace NScript {
+1	1	- namespace std {
+1	1	- virtual long CreateTimer(); // ...
+1	1	- virtual void Init();
+1	1	- virtual void Main();
+1	1	- virtual void OnPersist(CPersistContext&);
+1	1	- virtual void RegisterMain();
+1	1	- virtual void ReleaseTimer(long timerIndex); // ...
+1	1	- virtual void v00();
+1	1	- virtual void v000();
+1	1	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003();
+1	1	- virtual void v001();
+1	1	- virtual void v002();
+1	1	- virtual void v003();
+1	1	- virtual void v004();
+1	1	- virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007();
+1	1	- virtual void v005();
+1	1	- virtual void v006();
+1	1	- virtual void v007();
+1	1	- virtual void v008();
+1	1	- virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+1	1	- virtual void v009();
+1	1	- virtual void v010();
+1	1	- virtual void v011();
+1	1	- virtual void v012();
+1	1	- virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015();
+1	1	- virtual void v013();
+1	1	- virtual void v014();
+1	1	- virtual void v015();
+1	1	- virtual void v016();
+1	1	- virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+1	1	- virtual void v017();
+1	1	- virtual void v018();
+1	1	- virtual void v019();
+1	1	- virtual void v020();
+1	1	- virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+1	1	- virtual void v021();
+1	1	- virtual void v022();
+1	1	- virtual void v023();
+1	1	- virtual void v024();
+1	1	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027();
+1	1	- virtual void v025();
+1	1	- virtual void v026();
+1	1	- virtual void v027();
+1	1	- virtual void v028();
+1	1	- virtual void v028(); virtual void v029(); virtual void v030(); virtual void v031();
+1	1	- virtual void v029();
+1	1	- virtual void v030();
+1	1	- virtual void v031();
+1	1	- virtual void v032();
+1	1	- virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+1	1	- virtual void v033();
+1	1	- virtual void v034();
+1	1	- virtual void v035();
+1	1	- virtual void v036();
+1	1	- virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+1	1	- virtual void v037();
+1	1	- virtual void v038();
+1	1	- virtual void v039();
+1	1	- virtual void v040();
+1	1	- virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043();
+1	1	- virtual void v041();
+1	1	- virtual void v042();
+1	1	- virtual void v043();
+1	1	- virtual void v044();
+1	1	- virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+1	1	- virtual void v045();
+1	1	- virtual void v046();
+1	1	- virtual void v047();
+1	1	- virtual void v048();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+1	1	- virtual void v049();
+1	1	- virtual void v050();
+1	1	- virtual void v051();
+1	1	- virtual void v052();
+1	1	- virtual void v052(); virtual void v053(); virtual void v054(); virtual void v055();
+1	1	- virtual void v053();
+1	1	- virtual void v054();
+1	1	- virtual void v055();
+1	1	- virtual void v056();
+1	1	- virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+1	1	- virtual void v057();
+1	1	- virtual void v058();
+1	1	- virtual void v059();
+1	1	- virtual void v060();
+1	1	- virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063();
+1	1	- virtual void v061();
+1	1	- virtual void v062();
+1	1	- virtual void v063();
+1	1	- virtual void v064();
+1	1	- virtual void v064(); virtual void v065(); virtual void v066(); virtual void v067();
+1	1	- virtual void v065();
+1	1	- virtual void v066();
+1	1	- virtual void v067();
+1	1	- virtual void v068();
+1	1	- virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+1	1	- virtual void v069();
+1	1	- virtual void v070();
+1	1	- virtual void v071();
+1	1	- virtual void v072();
+1	1	- virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075();
+1	1	- virtual void v073();
+1	1	- virtual void v074();
+1	1	- virtual void v075();
+1	1	- virtual void v076();
+1	1	- virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
+1	1	- virtual void v077();
+1	1	- virtual void v078();
+1	1	- virtual void v079();
+1	1	- virtual void v080();
+1	1	- virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083();
+1	1	- virtual void v081();
+1	1	- virtual void v082();
+1	1	- virtual void v083();
+1	1	- virtual void v084();
+1	1	- virtual void v084(); virtual void v085(); virtual void v086();
+1	1	- virtual void v085();
+1	1	- virtual void v086();
+1	1	- virtual void v087();
+1	1	- virtual ~X();
+
+# lines that fit no pattern, in full: 144
+00cdb360	- // CCrateTeamManager::CCrateTeamManager() -- a crate-team manager: timer from the thing manager,
+00cdb360	+ // NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager::CCrateTeamManager() -- a crate-team manager: timer from the thing manager,
+00cdb360	+ // Leaf: ??0CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+00cdb360	+ // Selection (C_CRATETEAM_1): the text is in engine/CQ_OrchardFarmRaidScript.h, inline as in retail (0x00DCC0C0 to 0x00DCC115 in 0x00DCC040 is this constructor, expanded in a loop over
+00cdb360	+ //   the two managers; nothing in Fable.exe calls 0x00CDB360). So this home is pick-any, as the copy in every other unit that has it.
+00cdb360	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00cdb360	+ // The members are constructed and destroyed in place, as in retail.
+00cdb360	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00cdb360	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00cdb360	+ inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
+00cdb360	+ // Fidelity: scaffolding, not retail. The first helper has the compiler make the destructor with its members expanded; the calls of the second, which may not be expanded, make this
+00cdb360	+ //   unit emit the constructor and the destructor (one of them is the graded leaf). Never called.
+00cdb360	+ namespace {
+00cdb360	+ void ExpandCrateTeamManager()
+00cdb360	+     NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager manager;
+00cdb360	+ #pragma inline_depth(0)
+00cdb360	+ void MakeCrateTeamManager()
+00cdb360	+     NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager manager;
+00cdb360	+ #pragma inline_depth()
+00cdb360	- class CGameScriptInterfaceBase { public:
+00cdb360	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00cdb360	- struct CCountedPointer_Retail {               // CCountedPointer<CScriptThing>: Data / Info, both null
+00cdb360	-     void* Data;
+00cdb360	-     void* Info;
+00cdb360	-     CCountedPointer_Retail() : Data(0), Info(0) { }
+00cdb360	- struct CScriptThing_Retail : CBaseClass {           // vtable 0x01238C8C; layout as engine/CScriptThing.h
+00cdb360	-     CCountedPointer_Retail PImp;               // +0x04 (Data +0x04, Info +0x08)
+00cdb360	-     CScriptThing_Retail() : CBaseClass(), PImp() { }
+00cdb360	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00cdb360	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00cdb360	- inline CTimer::CTimer() : TimerIndex(pDSTGame->CreateTimer()) { }
+00cdb360	- struct CCrateTeamManager {
+00cdb360	-     long               StateCounter[6];        // +0x00
+00cdb360	-     long               MemberCount;            // +0x18
+00cdb360	-     CTimer             TeamReinforcementsTimer;    // +0x1c
+00cdb360	-     long               MaxTeamMembers;         // +0x20
+00cdb360	-     CScriptThing_Retail CrateDropPos;          // +0x24
+00cdb360	-     CScriptThing_Retail TeamCrateCarrier;      // +0x30
+00cdb360	-     CCrateTeamManager* EnemyTeam;              // +0x3c
+00cdb360	-     CCrateTeamManager();
+00cdb360	- CCrateTeamManager::CCrateTeamManager()
+00cdb360	-     : TeamReinforcementsTimer(), CrateDropPos(), TeamCrateCarrier()
+00cdb360	-     for (long i = 0; i < 6; ++i)
+00cdb360	-         StateCounter[i] = 0;
+00cdb360	-     MemberCount = 0;
+00cdb3c0	- // CCrateTeamManager::~CCrateTeamManager() -- destroy the two CScriptThing members (release their counted PImp, CBaseClass::~CBaseClass) and give the reinforcements timer back to the thing manager
+00cdb3c0	- // Leaf: ??1CCrateTeamManager
+00cdb3c0	+ // NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager::~CCrateTeamManager() -- destroy the two CScriptThing members (release their counted PImp, CBaseClass::~CBaseClass) and give the reinforcements timer back to the thing manager
+00cdb3c0	+ // Leaf: ??1CCrateTeamManager@CQ_OrchardFarmRaidScript@NScript@@QAE@XZ
+00cdb3c0	- // vtable 0x01238C8C). The class itself is not polymorphic (no vtable store); its empty destructor runs
+00cdb3c0	+ // vtable 0x01238C8C). The class itself is not polymorphic (no vtable store); its compiler-made destructor runs
+00cdb3c0	+ // Selection (C_CRATETEAM_1): the compiler makes this destructor in Ego_r and FableWin, so the class has no destructor line here and the compiler makes it, pick-any, as in every other unit.
+00cdb3c0	+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00cdb3c0	+ // The members are constructed and destroyed in place, as in retail.
+00cdb3c0	+ inline CTimer::CTimer() : TimerIndex(pDSTGame->RegisterTimer()) { }
+00cdb3c0	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00cdb3c0	+ inline CScriptThing::CScriptThing() : CBaseClass(), PImp() { }
+00cdb3c0	+ // Fidelity: scaffolding, not retail. The first helper has the compiler make the destructor with its members expanded; the calls of the second, which may not be expanded, make this
+00cdb3c0	+ //   unit emit the constructor and the destructor (one of them is the graded leaf). Never called.
+00cdb3c0	+ namespace {
+00cdb3c0	+ void ExpandCrateTeamManager()
+00cdb3c0	+     NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager manager;
+00cdb3c0	+ #pragma inline_depth(0)
+00cdb3c0	+ void MakeCrateTeamManager()
+00cdb3c0	+     NScript::CQ_OrchardFarmRaidScript::CCrateTeamManager manager;
+00cdb3c0	+ #pragma inline_depth()
+00cdb3c0	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00cdb3c0	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00cdb3c0	- inline CScriptThing::~CScriptThing() { }
+00cdb3c0	- inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+00cdb3c0	- inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+00cdb3c0	- class CGameScriptInterfaceBase { public:
+00cdb3c0	- extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)
+00cdb3c0	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00cdb3c0	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00cdb3c0	- inline CTimer::~CTimer() { pDSTGame->ReleaseTimer(TimerIndex); }
+00cdb3c0	- struct CCrateTeamManager {
+00cdb3c0	-     long               StateCounter[6];        // +0x00
+00cdb3c0	-     long               MemberCount;            // +0x18
+00cdb3c0	-     CTimer             TeamReinforcementsTimer;    // +0x1c
+00cdb3c0	-     long               MaxTeamMembers;         // +0x20
+00cdb3c0	-     CScriptThing       CrateDropPos;           // +0x24
+00cdb3c0	-     CScriptThing       TeamCrateCarrier;       // +0x30
+00cdb3c0	-     CCrateTeamManager* EnemyTeam;              // +0x3c
+00cdb3c0	-     ~CCrateTeamManager();
+00cdb3c0	- CCrateTeamManager::~CCrateTeamManager()
+00dcc040	- // CGameScriptInterfaceBase / CGameScriptInterface are the retail script interface from the shared headers
+00dcc040	- //   (FABLE_RETAIL_NSCRIPT opt-in: CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass).
+00dcc040	- // CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
+00dcc040	- //   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
+00dcc040	+ // The members are constructed and destroyed in place, as in retail.
+00dcc040	- class CCharString {                                     // 4 bytes
+00dcc040	-     void* PStringData;
+00dcc040	-     CCharString();                                      // 0x0099E4B0
+00dcc040	-     ~CCharString();                                     // 0x0099EAE0
+00dcc040	- class CWideString {                                     // 4 bytes
+00dcc040	-     void* PStringData;
+00dcc040	-     CWideString();                                      // 0x0099AED0
+00dcc040	-     ~CWideString();                                     // 0x0099B510
+00dcc040	- // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+00dcc040	- // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+00dcc040	+ inline CTimer::~CTimer() { pDSTGame->DeregisterTimer(TimerIndex); }
+00dcc040	- template <class T> class allocator { };
+00dcc040	- template <class T, class A = allocator<T> > class vector {   // STLport 4.6 layout (0x0C)
+00dcc040	-     T* _M_start;
+00dcc040	-     T* _M_finish;
+00dcc040	-     T* _M_end_of_storage;
+00dcc040	-     vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00dcc040	-     ~vector();
+00dcc040	- // CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+00dcc040	- //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
+00dcc040	- class CQ_OrchardFarmRaidScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
+00dcc040	-     class CCrateTeamManager {                           // Ego_r.pdb, 0x40 bytes
+00dcc040	-         CCrateTeamManager()
+00dcc040	-             for (int i = 0; i < 6; ++i)
+00dcc040	-                 StateCounter[i] = 0;
+00dcc040	-             MemberCount = 0;
+00dcc040	-         long StateCounter[6];                           // +0x00
+00dcc040	-         long MemberCount;                               // +0x18
+00dcc040	-         CTimer TeamReinforcementsTimer;                 // +0x1c
+00dcc040	-         long MaxTeamMembers;                            // +0x20
+00dcc040	-         CScriptThing CrateDropPos;                      // +0x24
+00dcc040	-         CScriptThing TeamCrateCarrier;                  // +0x30
+00dcc040	-         CCrateTeamManager* EnemyTeam;                   // +0x3c
+00dcc040	-     CQ_OrchardFarmRaidScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
+00dcc040	-     long CrateCount;                                    // +0x48 (Ego_r.pdb +0x5c)
+00dcc040	-     CTimer CommentTimer;                                // +0x4c
+00dcc040	-     bool DoneIntroduction;                              // +0x50
+00dcc040	-     bool HeroAtWrongEntrance;                           // +0x51
+00dcc040	-     bool WhisperSpawned;                                // +0x52
+00dcc040	-     std::vector<CScriptThing> CrateList;                // +0x54 (Ego_r.pdb +0x68)
+00dcc040	-     bool MissionSucceeded;                              // +0x60
+00dcc040	-     long MissionFailed;                                 // +0x64 (Ego_r.pdb unnamed enum type)
+00dcc040	-     CWideString FailReasons[4];                         // +0x68
+00dcc040	-     long HeroTeam;                                      // +0x78
+00dcc040	-     long BanditWavesSpawned;                            // +0x7c
+00dcc040	-     CTimer RemindHeroOfObjectivesTimer;                 // +0x80
+00dcc040	-     CCharString TextSystemScriptCode;                   // +0x84
+00dcc040	-     bool HeroMetWhisperBeforeFarm;                      // +0x88
+00dcc040	-     bool ShownCombatMultiplierTutorial;                 // +0x89
+00dcc040	-     bool ShownCombatFlourishTutorial;                   // +0x8a
+00dcc040	-     bool WhisperInCutscene;                             // +0x8b
+00dcc040	-     CCrateTeamManager Teams[2];                         // +0x8c (Ego_r.pdb +0xa4)
+CQ_OrchardFarmRaidScript.h	(header) see README
