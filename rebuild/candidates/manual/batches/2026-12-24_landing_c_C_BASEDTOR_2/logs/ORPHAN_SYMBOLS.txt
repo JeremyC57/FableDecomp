@@ -1,0 +1,10 @@
+?C3DSkeletalMorphParameter_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	00a46420
+?C3DSkeletalMorphParameter_Destruct@@YIXPAX@Z	0099a300
+?CEnginePrimitiveManagerWeatherMask_dtor@@YIXPAVCEnginePrimitiveManagerWeatherMask@@@Z	0099a300
+?Destroy@CEngineSubPrimitiveParticleGroup@@QAEXXZ	0099a300
+?Destroy@CRandomAcceleration@@QAEXXZ	0099a300
+?DestructMember_00a45d20@@YIXPAX@Z	00a45d20
+?Dtor@CEnginePrimitiveManager2DParticleGroup@@QAEXXZ	0099a300
+?Dtor@CEnginePrimitiveRenderUtil@@QAEXXZ	0099a300
+?Dtor@CParticleSimulationRenderData@@QAEXXZ	0099a300
+?Dtor@CParticleUpdateParamCallback@@QAEXXZ	0099a300

@@ -1,0 +1,21 @@
+addr       parity           behav  name
+00a45d20   RELOCATION_MATCH PASS   ~CCountedPointer
+00bbd480   WARN RELOC_NAME: ?FreeSelf@CEngineSubPrimitiveParticleGroup@@QAEXXZ -> 00beb550 labelled 'CEngineSubPrimitiveBase::operator_delete'
+00bbd480   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z (catalog CEngineSubPrimitiveParticleGroup::`scalar_deleting_destructor'; names another function)
+00bbd480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00a45d20 RELOCATION_MATCH CCountedPointer<C3DSkeletalMorphParameter::CShared>::??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+  00bbd480 RELOCATION_MATCH CEngineSubPrimitiveParticleGroup::?ScalarDeletingDestructor@CEngineSubPrimitiveParticleGroup@@QAEPAXI@Z
+addr       parity           behav  name
+00a46420   WARN STANDIN_LEAF ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z (catalog C3DSkeletalMorphParameter::`scalar_deleting_destructor'; names another function)
+00a46420   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00a46420 RELOCATION_MATCH C3DSkeletalMorphParameter::??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
+addr       parity           behav  name
+00af2360   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z (catalog NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::`scalar_deleting_destructor'; names another function)
+00af2360   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00af2360 RELOCATION_MATCH NParticleEngine::CParticleUpdateParamCallback<unsigned long, unsigned long>::?ScalarDeletingDestructor@CParticleUpdateParamCallback@@QAEPAXI@Z

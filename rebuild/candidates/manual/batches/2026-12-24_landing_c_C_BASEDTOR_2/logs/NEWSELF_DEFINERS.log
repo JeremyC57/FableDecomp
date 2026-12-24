@@ -1,0 +1,6 @@
+orphan check: 2 symbols to census (--symbols)
+orphan check: 33816 landed candidate objects
+orphan check: preprocessor cache 34412 hits, 201 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 33615 hits (797 of them thin rows read from their unit), 201 compiled ($S/orphan_cache)
+  ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared

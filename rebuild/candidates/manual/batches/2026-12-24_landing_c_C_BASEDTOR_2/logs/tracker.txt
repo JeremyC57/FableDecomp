@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00a45d20	split_unknown	->	agree_pdb	1	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+MOVE	00a46420	rtti_identified	->	agree_pdb	1	??_GC3DSkeletalMorphParameter@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

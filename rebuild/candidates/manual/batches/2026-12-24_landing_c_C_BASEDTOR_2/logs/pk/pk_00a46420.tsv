@@ -1,0 +1,7 @@
+# leaf ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+EQ	EQ	00a45d20	a,b,c	pickany	53	53	y	y	??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?ReleaseData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	?ShareData@?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEXPAVCShared@C3DSkeletalMorphParameter@@PAVCCPPointerInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	72	-	n	n	??4?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAEAAV0@ABV0@@Z
+EQ	EQ	00a44d80	c	strong	104	104	n	n	??0C3DSkeletalMorphParameter@@QAE@ABV0@@Z

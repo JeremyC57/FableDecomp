@@ -1,0 +1,29 @@
+addr       parity           behav  name
+00b0f3a0   WARN SHARED_HEADER_AVAILABLE CRandomAcceleration (engine/CRandomAcceleration.h)
+00b0f3a0   WARN RELOC_NAME: ?FreeSelf@CRandomAcceleration@@QAEXXZ -> 00af8620 labelled 'NParticleEngine::CRandomAcceleration::operator delete'
+00b0f3a0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z (catalog NParticleEngine::CRandomAcceleration::`scalar_deleting_destructor'; names another function)
+00b0f3a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bb1df0   WARN SHARED_HEADER_AVAILABLE CParticleSimulationRenderData (engine/CParticleSimulationRenderData.h)
+00bb1df0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z (catalog CParticleSimulationRenderData::`scalar_deleting_destructor'; names another function)
+00bb1df0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00b0f3a0 RELOCATION_MATCH NParticleEngine::CRandomAcceleration::?ScalarDeletingDestructor@CRandomAcceleration@@QAEPAXI@Z
+  00bb1df0 RELOCATION_MATCH CParticleSimulationRenderData::?ScalarDeletingDestructor@CParticleSimulationRenderData@@QAEPAXI@Z
+addr       parity           behav  name
+00b4b6c0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManager2DParticleGroup (engine/CEnginePrimitiveManager2DParticleGroup.h)
+00b4b6c0   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z (catalog CEnginePrimitiveManager2DParticleGroup::`scalar_deleting_destructor'; names another function)
+00b4b6c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00bb6cc0   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveManagerWeatherMask (engine/CEnginePrimitiveManagerWeatherMask.h)
+00bb6cc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 2
+  00b4b6c0 RELOCATION_MATCH CEnginePrimitiveManager2DParticleGroup::?ScalarDeletingDestructor@CEnginePrimitiveManager2DParticleGroup@@QAEPAXI@Z
+  00bb6cc0 RELOCATION_MATCH CEnginePrimitiveManagerWeatherMask::?CEnginePrimitiveManagerWeatherMask_scalar_deleting_destructor@@YIPAXPAVCEnginePrimitiveManagerWeatherMask@@HI@Z
+addr       parity           behav  name
+00b8b600   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveRenderUtil (engine/CEnginePrimitiveRenderUtil.h)
+00b8b600   WARN STANDIN_LEAF ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z (catalog CEnginePrimitiveRenderUtil::`scalar_deleting_destructor'; names another function)
+00b8b600   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 1
+  00b8b600 RELOCATION_MATCH CEnginePrimitiveRenderUtil::?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z

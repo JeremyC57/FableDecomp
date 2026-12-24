@@ -1,0 +1,6 @@
+SAME	0x00A45D20 new self (pickany) v 0x00A44D80 (pickany): ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A45D20 new self (pickany) v 0x00A454F0 (pickany): ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A45D20 new self (pickany) v 0x00A455A0 (pickany): ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A45D20 new self (pickany) v 0x00A46420 (pickany): ??1?$CCountedPointer@VCShared@C3DSkeletalMorphParameter@@@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x00A46420 new self (pickany) v 0x00A454F0 (pickany): ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00A46420 new self (pickany) v 0x00A455A0 (pickany): ??_GC3DSkeletalMorphParameter@@UAEPAXI@Z [comdat_cmp IDENTICAL]
