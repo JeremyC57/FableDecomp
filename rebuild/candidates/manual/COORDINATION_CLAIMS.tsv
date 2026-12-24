@@ -5110,3 +5110,4 @@ date	account	item	kind	status	note
 2026-12-24	C	007ced40	naming	claimed	C_CALLERNAMES_7: thin row of 0x007CEB00, whose real constructor emits it
 2026-12-24	C	007ce730	naming	claimed	C_CALLERNAMES_7: thin row of 0x007CEB00, its own one-slot class table goes
 2026-12-24	C	00af2330,00b0a210,00bb6a30,00b4b720,00cdb360,00cdb3c0,engine/CPSCBase.h,engine/CEnginePrimitiveManager2DParticleGroup.h,engine/CEnginePrimitiveManagerWeatherMask.h	naming	claimed	C_OWNNAMES_1: constructors whose files emit retail's deleting destructors, own names, switches off by default
+2026-12-24	C	00760020,00760190	naming	claimed	C_SHAPES_1: thin rows of 0x007634E0 (c_geometric_shapes.obj in both PDBs); each is defined two or three times at HEAD
