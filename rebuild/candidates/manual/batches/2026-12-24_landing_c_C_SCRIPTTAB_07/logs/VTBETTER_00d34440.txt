@@ -1,0 +1,2 @@
+  CURED ??_7CQ_EndGameBossBattleScript@NScript@@6B@ 012cc60c
+VTBETTER 00d34440 tables compared: HEAD 4 of 4, now 4 of 4; cured or new 1, gone 0, stopping 0

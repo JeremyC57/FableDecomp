@@ -24,6 +24,9 @@ public:
     CQ_BowerstoneTownLifeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     virtual void RegisterMain();
     virtual void Main();
+public:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_BowerstoneTownLifeIntroScript::CQ_BowerstoneTownLifeIntroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<NScript::CQ_SunnyvaleMasterData>(data, game)

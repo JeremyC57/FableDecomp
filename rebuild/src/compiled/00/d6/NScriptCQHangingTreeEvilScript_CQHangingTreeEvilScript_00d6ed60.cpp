@@ -116,6 +116,11 @@ class CQ_HangingTreeEvilScript : public CLevelScriptBase<CQ_SunnyvaleMasterData>
     std::vector<CScriptThing> CurrentEnemyVector;           // +0xAC
     std::vector<CScriptThing> CurrentBanditVector;          // +0xB8
     std::vector<CCharString>  AreasSpawnedIn;               // +0xC4
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D68F00 (landed)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

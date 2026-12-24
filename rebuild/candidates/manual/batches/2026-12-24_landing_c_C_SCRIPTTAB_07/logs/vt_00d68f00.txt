@@ -1,0 +1,6 @@
+00d68f00.obj ??_7CQ_HangingTreeEvilScript@NScript@@6B@ retail 012d1f98 slots 5 OK notes 0
+  BOUND 012d1f98 from the landed bindings; stored by the instruction at 00d68f1b
+  0 OK 00d6ed40 ??_ECQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z ??_G by name
+00d68f00.obj ??_7CScriptThing@@6B@ retail 01238c8c slots 79 BAD notes 1
+  0 BAD 004ab170 ??_ECScriptThing@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD

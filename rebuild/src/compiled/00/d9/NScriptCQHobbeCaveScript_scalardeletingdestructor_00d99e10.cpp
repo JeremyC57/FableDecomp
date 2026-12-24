@@ -33,6 +33,11 @@ public:
     CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
     CTimer        BanditComment;                            // +0x54
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 
 CQ_HobbeCaveScript::CQ_HobbeCaveScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

@@ -111,6 +111,11 @@ class CQ_HangingTreeGoodScript : public CLevelScriptBase<CQ_SunnyvaleMasterData>
     std::vector<CCharString>  RegionsWhereSpawned;          // +0xB8
     std::vector<CCharString>  AreasSpawnedIn;               // +0xC4
     std::vector<float>        GuardsHealthVector;           // +0xD0
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_HangingTreeGoodScript::CQ_HangingTreeGoodScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)   // 0x00D6EF20
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

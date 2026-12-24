@@ -1,0 +1,12 @@
+# leaf ?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CQuestScriptObject@@QAE@PAXPAVCGameScriptInterface@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CQuestScriptObject@@UAE@XZ
+EQ	EQ	00cd4450	b,c	pickany	23	23	n	n	??0CTimer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCScriptThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCCharString@@@@QAE@XZ
+EQ	EQ	006e7b40	b,c	pickany	26	26	n	n	??0CScriptThing@@QAE@XZ
+NEQ	NEQ	004ab170	c	pickany	30	87	n	n	??_GCScriptThing@@UAEPAXI@Z
+EQ	EQ	00d68f00	c	strong	230	230	n	n	??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+EQ	EQ	00d6ed40	c	pickany	30	30	n	n	??_GCQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z

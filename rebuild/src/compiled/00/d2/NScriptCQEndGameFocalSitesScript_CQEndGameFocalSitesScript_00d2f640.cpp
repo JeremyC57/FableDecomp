@@ -63,6 +63,11 @@ public:
     CTimer      JackTimer;                                               // +0x88
     CTimer      WorldTimer;                                              // +0x8c
     bool        JackReached;                                             // +0x90
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_EndGameFocalSitesScript::CQ_EndGameFocalSitesScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)
     : CLevelScriptBase<CQ_SunnyvaleMasterData>(data, game)

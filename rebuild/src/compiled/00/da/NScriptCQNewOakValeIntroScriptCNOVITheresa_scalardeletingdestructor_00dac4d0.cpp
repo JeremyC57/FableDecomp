@@ -48,6 +48,8 @@ public:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
 public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+private:
+    virtual void Init();
 };
 };
 

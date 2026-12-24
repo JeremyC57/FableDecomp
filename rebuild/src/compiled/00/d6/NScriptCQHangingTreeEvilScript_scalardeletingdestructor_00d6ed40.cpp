@@ -52,6 +52,11 @@ public:
     CRetailVector<CCharString> AreasSpawnedIn;          // +0xc4
     virtual ~CQ_HangingTreeEvilScript();
     CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game);
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 CQ_HangingTreeEvilScript::CQ_HangingTreeEvilScript(void* data, CGameScriptInterface* game)
     : CQuestScriptObject(data, game)

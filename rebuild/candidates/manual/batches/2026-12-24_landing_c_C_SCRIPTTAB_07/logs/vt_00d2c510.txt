@@ -1,0 +1,8 @@
+00d2c510.obj ??_7CBattleGuard@CQ_EndGameFocalSitesScript@NScript@@6B@ retail 012cc320 slots 7 OK notes 0
+  BOUND 012cc320 from the landed bindings; stored by the instruction at 00d2c464
+  0 OK 00d2c510 ??_ECBattleGuard@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012cc33c starts here, stored by the instruction at 00d2c684
+00d2c510.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

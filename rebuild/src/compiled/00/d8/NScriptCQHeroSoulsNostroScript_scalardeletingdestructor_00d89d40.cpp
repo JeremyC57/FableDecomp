@@ -33,6 +33,11 @@ public:
     CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game);
     unsigned char _members[0x54 - 0x48];           // POD members up to the timer
     CTimer        NostroVulnerableTimer;                            // +0x54
+public:
+    virtual void RegisterMain();
+    virtual void Main();
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 
 CQ_HeroSoulsNostroScript::CQ_HeroSoulsNostroScript(CScriptDataBase* data, CGameScriptInterfaceBase& game)

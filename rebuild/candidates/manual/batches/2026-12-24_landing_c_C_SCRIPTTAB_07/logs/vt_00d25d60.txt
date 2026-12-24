@@ -1,0 +1,8 @@
+00d25d60.obj ??_7CDBMinion@CQ_DragonBossFightScript@NScript@@6B@ retail 012cb78c slots 7 OK notes 0
+  BOUND 012cb78c from the landed bindings; stored by the instruction at 00d25c94
+  0 OK 00d25d60 ??_ECDBMinion@CQ_DragonBossFightScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012cb7a8 starts here, stored by the instruction at 00d25e64
+00d25d60.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

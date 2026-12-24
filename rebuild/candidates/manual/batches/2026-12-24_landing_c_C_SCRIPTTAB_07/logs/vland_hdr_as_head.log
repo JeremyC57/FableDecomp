@@ -1,0 +1,561 @@
+addr       parity           behav  name
+00d06780   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d06780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d07e30   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d07e30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d0a810   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0a810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d12c90   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d12c90   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampHoldingScriptScript (engine/CQ_BanditCampHoldingScriptScript.h)
+00d12c90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d15fc0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15fc0   RELOCATION_MATCH PASS   Alloc
+00d16290   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16290   RELOCATION_MATCH PASS   Alloc
+00d1df00   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1df00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1e2f0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e2f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1f9e0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f9e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d24310   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d24310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d259e0   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d259e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d29080   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29080   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d29550   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29550   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c240   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c240   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c510   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c510   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2d040   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2d040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2fcc0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fcc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d34440   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d34440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d36770   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d37310   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d3e2c0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3e2c0   WARN SHARED_HEADER_AVAILABLE CApprenticeSpeedTest (engine/CApprenticeSpeedTest.h)
+00d3e2c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d40cd0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40cd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d41ce0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43340   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d50650   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d50650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d51ee0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d51ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d55d50   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d55d50   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d55d50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d58060   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d58060   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d5dc30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d5dc30   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingSkillScript (engine/CQ_GuildTrainingSkillScript.h)
+00d5dc30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d62460   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d687f0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsWillScript (engine/CQ_GuildTrainingWoodsWillScript.h)
+00d687f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d69e10   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6a540   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a540   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6ed40   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ed40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6ff10   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6ff10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d706c0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d706c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d782e0   WARN SHARED_HEADER_AVAILABLE CLevelScriptBase (engine/CLevelScriptBase.h)
+00d782e0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d782e0   RELOCATION_MATCH PASS   ~CQ_HangingTreeGoodScript
+00d7dd60   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7dd60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d81730   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81730   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d86060   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86060   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d88520   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d88520   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d89d40   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d89d40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8d5e0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d8d5e0   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8d5e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8fa10   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8fa10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d900b0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d900b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d91560   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d91560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9b880   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9b880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9c480   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9c480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9e210   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9e210   RELOCATION_MATCH PASS   CQ_MinionCampScript
+00da45a0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da45a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da4af0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da4af0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da5470   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da5470   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da6650   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da6650   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dac370   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dac370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dadf60   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dadf60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00daf060   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00daf060   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db2a50   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db2a50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db6c40   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db6c40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d154e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16180   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 61
+  00d06780 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBCGameMaster::??_GCBCGameMaster@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d07e30 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage::??_GCCampHostage@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d0a810 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditKing::??_GCBanditKing@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d12c90 RELOCATION_MATCH NScript::CQ_BanditCampHoldingScriptScript::??_GCQ_BanditCampHoldingScriptScript@NScript@@UAEPAXI@Z
+  00d15fc0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::?Alloc@CBH_GangDeputy1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d16290 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::?Alloc@CBH_Hostage2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1df00 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_ChiefBreakSiege::??_GCKG_ChiefBreakSiege@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1e2f0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardHoldingBandit::??_GCGuardHoldingBandit@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1f9e0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditFirstWave::??_GCBanditFirstWave@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d24310 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuard::??_GCBowerstoneIntroGuard@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+  00d259e0 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDragon::??_GCDragon@CQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+  00d29080 RELOCATION_MATCH NScript::CQ_EndGameScript::CHookCoastTeleporter::??_GCHookCoastTeleporter@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d29550 RELOCATION_MATCH NScript::CQ_EndGameScript::CMK_GHC_HERO3::??_GCMK_GHC_HERO3@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d2c240 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameFocalSite::??_GCEndGameFocalSite@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2c510 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CBattleGuard::??_GCBattleGuard@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2d040 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScarletRobe::??_GCEndGameScarletRobe@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2fcc0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CEndGameSister::??_GCEndGameSister@CQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d34440 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::??_GCQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d36770 RELOCATION_MATCH NScript::CQ_FireHeartScript::CProphetCage::??_GCProphetCage@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d37310 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_BriarRose::??_GCFH_BriarRose@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d3e2c0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CApprenticeSpeedTest::??_GCApprenticeSpeedTest@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d40cd0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CMeleeApprentice::??_GCMeleeApprentice@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d41ce0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillTarget::??_GCSkillTarget@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d43340 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillApprentice::??_GCWillApprentice@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d50650 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::??_GCQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d51ee0 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_GuildTrainingPreMeleeScript@NScript@@UAEPAXI@Z
+  00d55d50 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::??_GCQ_GuildTrainingPreMeleeScript@NScript@@UAEPAXI@Z
+  00d58060 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeThunder::??_GCMeleeThunder@CQ_GuildTrainingMeleeScript@NScript@@UAEPAXI@Z
+  00d5dc30 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::??_GCQ_GuildTrainingSkillScript@NScript@@UAEPAXI@Z
+  00d62460 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CArtifactThief::??_GCArtifactThief@CQ_GuildTrainingWoodsDepartureScript@NScript@@UAEPAXI@Z
+  00d687f0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsWillScript::CWillWhisper::??_GCWillWhisper@CQ_GuildTrainingWoodsWillScript@NScript@@UAEPAXI@Z
+  00d69e10 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AmbushPoint::??_GCHTE_AmbushPoint@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6a540 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_FreedomFighter::??_GCHTE_FreedomFighter@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6ed40 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??_GCQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6ff10 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointCond::??_GCHTG_AmbushPointCond@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d706c0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Guard::??_GCHTG_Guard@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d782e0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::??1CQ_HangingTreeGoodScript@NScript@@UAE@XZ
+  00d7dd60 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CSummonerToKill::??_GCSummonerToKill@CQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z
+  00d81730 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CBriarRose::??_GCBriarRose@CQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+  00d86060 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardOutsideWoods::??_GCGuardOutsideWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+  00d88520 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CSummonerToKill::??_GCSummonerToKill@CQ_HeroSoulsNostroScript@NScript@@UAEPAXI@Z
+  00d89d40 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::??_GCQ_HeroSoulsNostroScript@NScript@@UAEPAXI@Z
+  00d8d5e0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::??_GCQ_HerosOldHouseScript@NScript@@UAEPAXI@Z
+  00d8fa10 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeLeader::??_GCHobbeLeader@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d900b0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CJames::??_GCJames@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d91560 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CInvisibleCage::??_GCInvisibleCage@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d9b880 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CQ_HobbeToothHobbe::??_GCQ_HobbeToothHobbe@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9c480 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CHobbeBarrel::??_GCHobbeBarrel@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9e210 RELOCATION_MATCH NScript::CQ_MinionCampScript::??0CQ_MinionCampScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00da45a0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionEscort::??_GCMinionEscort@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da4af0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionAttackingGuard::??_GCMinionAttackingGuard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da5470 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMagicBarrierGraveyard::??_GCMagicBarrierGraveyard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da6650 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CGuardToLeadTheWay::??_GCGuardToLeadTheWay@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00dac370 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_LiveFather::??_GCNOVI_LiveFather@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00dadf60 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Villager::??_GCNOVI_Villager@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00daf060 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_TeddyGirl::??_GCNOVI_TeddyGirl@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db2a50 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWife::??_GCNOVI_AffairWife@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db6c40 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_BarrelThug::??_GCNOVI_BarrelThug@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00d154e0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::??_GCBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16180 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::??_GCBH_Hostage1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16440 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::??_GCBH_GangLeader@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d072a0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d072a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d08770   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d0c370   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d0c370   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d153f0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d153f0   RELOCATION_MATCH PASS   Alloc
+00d160b0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d160b0   RELOCATION_MATCH PASS   Alloc
+00d16380   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d16380   RELOCATION_MATCH PASS   Alloc
+00d1dfd0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1dfd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1eac0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1eac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1fd00   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1fd00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d24490   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d24490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d25d60   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25d60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d29210   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29210   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d29660   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d29660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c320   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c320   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c710   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c710   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2f640   WARN SHARED_HEADER_AVAILABLE CLevelScriptBase (engine/CLevelScriptBase.h)
+00d2f640   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2f640   RELOCATION_MATCH PASS   ~CQ_EndGameFocalSitesScript
+00d2fda0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fda0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d36380   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36380   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d36840   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36840   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d37480   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37480   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d40b10   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40b10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d41af0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41af0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43020   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43020   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43430   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43430   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d50a90   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d50a90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d52210   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d52210   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d56680   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d56680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d5aa30   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d5aa30   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d5aa30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d5dea0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWillScript (engine/CQ_GuildTrainingWillScript.h)
+00d5dea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d63da0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d63da0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d68f00   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d68f00   RELOCATION_MATCH PASS   CQ_HangingTreeEvilScript
+00d69f30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6ae80   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ae80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6ed60   WARN SHARED_HEADER_AVAILABLE CLevelScriptBase (engine/CLevelScriptBase.h)
+00d6ed60   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6ed60   RELOCATION_MATCH PASS   ~CQ_HangingTreeEvilScript
+00d6fff0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d728a0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d728a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7ac90   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d7ac90   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsScript (engine/CQ_HeroSoulsScript.h)
+00d7ac90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7f0f0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f0f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d81c30   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsBriarScript (engine/CQ_HeroSoulsBriarScript.h)
+00d81c30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d86490   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86490   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d891d0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d891d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8a630   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a630   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8f3d0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8f3d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8fd70   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8fd70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d90270   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d90270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d91580   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d91580   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9bef0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9bef0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9cf40   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9cf40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9f6a0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9f6a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da4780   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da4780   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da4c70   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da4c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da5890   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da5890   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da82f0   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da82f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dac4d0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dac4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00daed10   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00daed10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db0930   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db0930   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db3ee0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db3ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db8270   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db8270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d15a20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16270   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 60
+  00d072a0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate2Guard1::??_GCGate2Guard1@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d08770 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostage2::??_GCCampHostage2@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d0c370 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CBanditForger::??_GCBanditForger@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d153f0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGruntSpawn::?Alloc@CBH_GangGruntSpawn@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d160b0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage1::?Alloc@CBH_Hostage1@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d16380 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangLeader::?Alloc@CBH_GangLeader@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1dfd0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CKG_Sheriff::??_GCKG_Sheriff@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1eac0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CGuardToHelpDefend::??_GCGuardToHelpDefend@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1fd00 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CDisplacedTrader::??_GCDisplacedTrader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d24490 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::CBowerstoneIntroGuardToPosh::??_GCBowerstoneIntroGuardToPosh@CQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+  00d25d60 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBMinion::??_GCDBMinion@CQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+  00d29210 RELOCATION_MATCH NScript::CQ_EndGameScript::CM_UndeadSpawn::??_GCM_UndeadSpawn@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d29660 RELOCATION_MATCH NScript::CQ_EndGameScript::CMazeJournal::??_GCMazeJournal@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d2c320 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameJackOfBlades::??_GCEndGameJackOfBlades@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2c710 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameScythe::??_GCEndGameScythe@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2f640 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::??1CQ_EndGameFocalSitesScript@NScript@@UAE@XZ
+  00d2fda0 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CSwordVoid::??_GCSwordVoid@CQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d36380 RELOCATION_MATCH NScript::CQ_FireHeartScript::CDF_Fireheart::??_GCDF_Fireheart@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d36840 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_GuildMaster::??_GCFH_GuildMaster@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d37480 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Villager::??_GCFH_Villager@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d40b10 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CRaceMarker::??_GCRaceMarker@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d41af0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CCombatApprentice::??_GCCombatApprentice@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d43020 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CBirdKiller::??_GCBirdKiller@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d43430 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CWillDummy::??_GCWillDummy@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d50a90 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_GuildTrainingDepartureScript@NScript@@UAEPAXI@Z
+  00d52210 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CPreMeleeDummy::??_GCPreMeleeDummy@CQ_GuildTrainingPreMeleeScript@NScript@@UAEPAXI@Z
+  00d56680 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_GuildTrainingMeleeScript@NScript@@UAEPAXI@Z
+  00d5aa30 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::??_GCQ_GuildTrainingMeleeScript@NScript@@UAEPAXI@Z
+  00d5dea0 RELOCATION_MATCH NScript::CQ_GuildTrainingWillScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_GuildTrainingWillScript@NScript@@UAEPAXI@Z
+  00d63da0 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CScorpionHome::??_GCScorpionHome@CQ_GuildTrainingWoodsDepartureScript@NScript@@UAEPAXI@Z
+  00d68f00 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z
+  00d69f30 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Prisoner::??_GCHTE_Prisoner@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6ae80 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_AssaultGuard::??_GCHTE_AssaultGuard@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6ed60 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::??1CQ_HangingTreeEvilScript@NScript@@UAE@XZ
+  00d6fff0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPointRear::??_GCHTG_AmbushPointRear@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d728a0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Prisoner::??_GCHTG_Prisoner@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d7ac90 RELOCATION_MATCH NScript::CQ_HeroSoulsScript::??_GCQ_HeroSoulsScript@NScript@@UAEPAXI@Z
+  00d7f0f0 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CHeroSoulsEnemy::??_GCHeroSoulsEnemy@CQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z
+  00d81c30 RELOCATION_MATCH NScript::CQ_HeroSoulsBriarScript::CHSB_MagicBarrier::??_GCHSB_MagicBarrier@CQ_HeroSoulsBriarScript@NScript@@UAEPAXI@Z
+  00d86490 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuardInWoods::??_GCGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+  00d891d0 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CSUMMONED_CREATURE::??_GCSUMMONED_CREATURE@CQ_HeroSoulsNostroScript@NScript@@UAEPAXI@Z
+  00d8a630 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CGhostFisherman::??_GCGhostFisherman@CQ_HerosOldHouseScript@NScript@@UAEPAXI@Z
+  00d8f3d0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeSpawn::??_GCHobbeSpawn@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d8fd70 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CGranny::??_GCGranny@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d90270 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CBanditCommentMarker::??_GCBanditCommentMarker@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d91580 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CBanditSacrifice::??_GCBanditSacrifice@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d9bef0 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CDrinkingHobbe::??_GCDrinkingHobbe@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9cf40 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CSpawnNewHobbe::??_GCSpawnNewHobbe@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9f6a0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CFadeinSummoner::??_GCFadeinSummoner@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+  00da4780 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionEscortEnd::??_GCMinionEscortEnd@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da4c70 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CBalverineFightingGuard::??_GCBalverineFightingGuard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da5890 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CInvisibleCage::??_GCInvisibleCage@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da82f0 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMapKeeper::??_GCMapKeeper@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00dac4d0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Theresa::??_GCNOVI_Theresa@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00daed10 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Bully::??_GCNOVI_Bully@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db0930 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairMan::??_GCNOVI_AffairMan@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db3ee0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_BookTrader::??_GCNOVI_BookTrader@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db8270 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::COVI_DeadFather::??_GCOVI_DeadFather@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00d15a20 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::??_GCBH_GangGrunt@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16270 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::??_GCBH_GangDeputy2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00d073f0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d073f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d08ff0   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d08ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d12960   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d12960   WARN SHARED_HEADER_AVAILABLE CQ_BanditCampBossBattleScript (engine/CQ_BanditCampBossBattleScript.h)
+00d12960   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d15940   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d15940   RELOCATION_MATCH PASS   Alloc
+00d161a0   WARN SHARED_HEADER_AVAILABLE CQ_BountyHuntScript (engine/CQ_BountyHuntScript.h)
+00d161a0   RELOCATION_MATCH PASS   Alloc
+00d1ddc0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1ddc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1e190   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1e190   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d1f5f0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d1f5f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d23cc0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d23cc0   WARN SHARED_HEADER_AVAILABLE CQ_BreakSiegeScript (engine/CQ_BreakSiegeScript.h)
+00d23cc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d253f0   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d253f0   WARN SHARED_HEADER_AVAILABLE CQ_BowerstoneTownLifeIntroScript (engine/CQ_BowerstoneTownLifeIntroScript.h)
+00d253f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d25f30   WARN SHARED_HEADER_AVAILABLE CQ_DragonBossFightScript (engine/CQ_DragonBossFightScript.h)
+00d25f30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d293d0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d293d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2a800   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d2a800   WARN SHARED_HEADER_AVAILABLE CQ_EndGameScript (engine/CQ_EndGameScript.h)
+00d2a800   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c410   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c410   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2c7f0   WARN SHARED_HEADER_AVAILABLE CQ_EndGameFocalSitesScript (engine/CQ_EndGameFocalSitesScript.h)
+00d2c7f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2fb00   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d2fe80   WARN SHARED_HEADER_AVAILABLE CQ_EndGameBossBattleScript (engine/CQ_EndGameBossBattleScript.h)
+00d2fe80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d36600   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d36600   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d37220   WARN SHARED_HEADER_AVAILABLE CQ_FireHeartScript (engine/CQ_FireHeartScript.h)
+00d37220   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d3d130   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d3d130   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d40bf0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d40bf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d41bd0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d41bd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43170   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d43d90   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingScript (engine/CQ_GuildTrainingScript.h)
+00d43d90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d51400   WARN SHARED_HEADER_AVAILABLE CScriptDataBase (engine/CScriptDataBase.h)
+00d51400   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingDepartureScript (engine/CQ_GuildTrainingDepartureScript.h)
+00d51400   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d522f0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingPreMeleeScript (engine/CQ_GuildTrainingPreMeleeScript.h)
+00d522f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d56770   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingMeleeScript (engine/CQ_GuildTrainingMeleeScript.h)
+00d56770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d5aca0   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingSkillScript (engine/CQ_GuildTrainingSkillScript.h)
+00d5aca0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d62340   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsDepartureScript (engine/CQ_GuildTrainingWoodsDepartureScript.h)
+00d62340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d66c80   WARN SHARED_HEADER_AVAILABLE CQ_GuildTrainingWoodsMeleeScript (engine/CQ_GuildTrainingWoodsMeleeScript.h)
+00d66c80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d69450   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d69450   RELOCATION_MATCH PASS   OnPersist
+00d6a0b0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6a0b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6b560   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeEvilScript (engine/CQ_HangingTreeEvilScript.h)
+00d6b560   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d6fe30   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d6fe30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d701a0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d701a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d729b0   WARN SHARED_HEADER_AVAILABLE CQ_HangingTreeGoodScript (engine/CQ_HangingTreeGoodScript.h)
+00d729b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7b4f0   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsThunderScript (engine/CQ_HeroSoulsThunderScript.h)
+00d7b4f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d7f440   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsArenaScript (engine/CQ_HeroSoulsArenaScript.h)
+00d7f440   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d85b20   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d85b20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d86660   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsGuildmasterScript (engine/CQ_HeroSoulsGuildmasterScript.h)
+00d86660   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d89360   WARN SHARED_HEADER_AVAILABLE CQ_HeroSoulsNostroScript (engine/CQ_HeroSoulsNostroScript.h)
+00d89360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8a7d0   WARN SHARED_HEADER_AVAILABLE CQ_HerosOldHouseScript (engine/CQ_HerosOldHouseScript.h)
+00d8a7d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8f4d0   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8f4d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8ff80   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d8ff80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d91230   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d91230   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d99e10   WARN SHARED_HEADER_AVAILABLE CQ_HobbeCaveScript (engine/CQ_HobbeCaveScript.h)
+00d99e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9c290   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9c290   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9d010   WARN SHARED_HEADER_AVAILABLE CQ_HobbeToothContestScript (engine/CQ_HobbeToothContestScript.h)
+00d9d010   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9fed0   WARN SHARED_HEADER_AVAILABLE CQ_MinionCampScript (engine/CQ_MinionCampScript.h)
+00d9fed0   RELOCATION_MATCH PASS   ~CBriarRose
+00da4a10   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da4a10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da4e10   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da4e10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da5d80   WARN SHARED_HEADER_AVAILABLE CQ_MinionClifftopChaseScript (engine/CQ_MinionClifftopChaseScript.h)
+00da5d80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00daac00   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00daac00   RELOCATION_MATCH PASS   CQ_NewOakValeIntroScript
+00dac630   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dac630   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00daee90   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00daee90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db1e60   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db1e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db5310   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00db5310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dbefc0   WARN SHARED_HEADER_AVAILABLE CLevelScriptBase (engine/CLevelScriptBase.h)
+00dbefc0   WARN SHARED_HEADER_AVAILABLE CQ_NewOakValeIntroScript (engine/CQ_NewOakValeIntroScript.h)
+00dbefc0   RELOCATION_MATCH PASS   ~CQ_NewOakValeIntroScript
+00d16090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d16360   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 60
+  00d073f0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CGate3Guard::??_GCGate3Guard@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d08ff0 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::CCampHostageGuard::??_GCCampHostageGuard@CQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d12960 RELOCATION_MATCH NScript::CQ_BanditCampBossBattleScript::??_GCQ_BanditCampBossBattleScript@NScript@@UAEPAXI@Z
+  00d15940 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangGrunt::?Alloc@CBH_GangGrunt@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d161a0 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy2::?Alloc@CBH_GangDeputy2@CQ_BountyHuntScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d1ddc0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditSiegeLeader::??_GCBanditSiegeLeader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1e190 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CImprisonedBanditLeader::??_GCImprisonedBanditLeader@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d1f5f0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::CBanditAttacker::??_GCBanditAttacker@CQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d23cc0 RELOCATION_MATCH NScript::CQ_BreakSiegeScript::??_GCQ_BreakSiegeScript@NScript@@UAEPAXI@Z
+  00d253f0 RELOCATION_MATCH NScript::CQ_BowerstoneTownLifeIntroScript::??_GCQ_BowerstoneTownLifeIntroScript@NScript@@UAEPAXI@Z
+  00d25f30 RELOCATION_MATCH NScript::CQ_DragonBossFightScript::CDBSummoner::??_GCDBSummoner@CQ_DragonBossFightScript@NScript@@UAEPAXI@Z
+  00d293d0 RELOCATION_MATCH NScript::CQ_EndGameScript::CGatewayUndead::??_GCGatewayUndead@CQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d2a800 RELOCATION_MATCH NScript::CQ_EndGameScript::??_GCQ_EndGameScript@NScript@@UAEPAXI@Z
+  00d2c410 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CBattleMinion::??_GCBattleMinion@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2c7f0 RELOCATION_MATCH NScript::CQ_EndGameFocalSitesScript::CEndGameThunder::??_GCEndGameThunder@CQ_EndGameFocalSitesScript@NScript@@UAEPAXI@Z
+  00d2fb00 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CEndGameJackOfBladesBoss::??_GCEndGameJackOfBladesBoss@CQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d2fe80 RELOCATION_MATCH NScript::CQ_EndGameBossBattleScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_EndGameBossBattleScript@NScript@@UAEPAXI@Z
+  00d36600 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Prisoner::??_GCFH_Prisoner@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d37220 RELOCATION_MATCH NScript::CQ_FireHeartScript::CFH_Scythe::??_GCFH_Scythe@CQ_FireHeartScript@NScript@@UAEPAXI@Z
+  00d3d130 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CAppleGirl::??_GCAppleGirl@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d40bf0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CHeroBed::??_GCHeroBed@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d41bd0 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CSkillApprentice::??_GCSkillApprentice@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d43170 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CKillBird::??_GCKillBird@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d43d90 RELOCATION_MATCH NScript::CQ_GuildTrainingScript::CPreMeleeMaze::??_GCPreMeleeMaze@CQ_GuildTrainingScript@NScript@@UAEPAXI@Z
+  00d51400 RELOCATION_MATCH NScript::CQ_GuildTrainingDepartureScript::??_GCQ_GuildTrainingDepartureScript@NScript@@UAEPAXI@Z
+  00d522f0 RELOCATION_MATCH NScript::CQ_GuildTrainingPreMeleeScript::CPreMeleeWhisper::??_GCPreMeleeWhisper@CQ_GuildTrainingPreMeleeScript@NScript@@UAEPAXI@Z
+  00d56770 RELOCATION_MATCH NScript::CQ_GuildTrainingMeleeScript::CMeleeOpponent::??_GCMeleeOpponent@CQ_GuildTrainingMeleeScript@NScript@@UAEPAXI@Z
+  00d5aca0 RELOCATION_MATCH NScript::CQ_GuildTrainingSkillScript::CTheRealGuildmaster::??_GCTheRealGuildmaster@CQ_GuildTrainingSkillScript@NScript@@UAEPAXI@Z
+  00d62340 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsDepartureScript::CFinalMaze::??_GCFinalMaze@CQ_GuildTrainingWoodsDepartureScript@NScript@@UAEPAXI@Z
+  00d66c80 RELOCATION_MATCH NScript::CQ_GuildTrainingWoodsMeleeScript::CScorpionHome::??_GCScorpionHome@CQ_GuildTrainingWoodsMeleeScript@NScript@@UAEPAXI@Z
+  00d69450 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::?OnPersist@CQ_HangingTreeEvilScript@NScript@@UAEXAAVCPersistContext@@@Z
+  00d6a0b0 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Executioner::??_GCHTE_Executioner@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6b560 RELOCATION_MATCH NScript::CQ_HangingTreeEvilScript::CHTE_Audience::??_GCHTE_Audience@CQ_HangingTreeEvilScript@NScript@@UAEPAXI@Z
+  00d6fe30 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_AmbushPoint::??_GCHTG_AmbushPoint@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d701a0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_FreedomFighter::??_GCHTG_FreedomFighter@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d729b0 RELOCATION_MATCH NScript::CQ_HangingTreeGoodScript::CHTG_Boss::??_GCHTG_Boss@CQ_HangingTreeGoodScript@NScript@@UAEPAXI@Z
+  00d7b4f0 RELOCATION_MATCH NScript::CQ_HeroSoulsThunderScript::CHeroThunder::??_GCHeroThunder@CQ_HeroSoulsThunderScript@NScript@@UAEPAXI@Z
+  00d7f440 RELOCATION_MATCH NScript::CQ_HeroSoulsArenaScript::CDyingVillager::??_GCDyingVillager@CQ_HeroSoulsArenaScript@NScript@@UAEPAXI@Z
+  00d85b20 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CGuildmaster_HS::??_GCGuildmaster_HS@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+  00d86660 RELOCATION_MATCH NScript::CQ_HeroSoulsGuildmasterScript::CWaitingGuardInWoods::??_GCWaitingGuardInWoods@CQ_HeroSoulsGuildmasterScript@NScript@@UAEPAXI@Z
+  00d89360 RELOCATION_MATCH NScript::CQ_HeroSoulsNostroScript::CNostro::??_GCNostro@CQ_HeroSoulsNostroScript@NScript@@UAEPAXI@Z
+  00d8a7d0 RELOCATION_MATCH NScript::CQ_HerosOldHouseScript::CFishermansWife::??_GCFishermansWife@CQ_HerosOldHouseScript@NScript@@UAEPAXI@Z
+  00d8f4d0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeTorrent::??_GCHobbeTorrent@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d8ff80 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CNymph::??_GCNymph@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d91230 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CBanditInRoomSample::??_GCBanditInRoomSample@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d99e10 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::??_GCQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d9c290 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CDrinkersReactMarker::??_GCDrinkersReactMarker@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9d010 RELOCATION_MATCH NScript::CQ_HobbeToothContestScript::CQ_HobbeToothWhisper::??_GCQ_HobbeToothWhisper@CQ_HobbeToothContestScript@NScript@@UAEPAXI@Z
+  00d9fed0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CBriarRose::??1CBriarRose@CQ_MinionCampScript@NScript@@UAE@XZ
+  00da4a10 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionWarningGuard::??_GCMinionWarningGuard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da4e10 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMagicBarrier::??_GCMagicBarrier@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00da5d80 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CCorneredGuard::??_GCCorneredGuard@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00daac00 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::??0CQ_NewOakValeIntroScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z
+  00dac630 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Guard::??_GCNOVI_Guard@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00daee90 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Victim::??_GCNOVI_Victim@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db1e60 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_AffairWoman::??_GCNOVI_AffairWoman@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00db5310 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_BarrelMan::??_GCNOVI_BarrelMan@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00dbefc0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::??1CQ_NewOakValeIntroScript@NScript@@UAE@XZ
+  00d16090 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_GangDeputy1::??_GCBH_GangDeputy1@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
+  00d16360 RELOCATION_MATCH NScript::CQ_BountyHuntScript::CBH_Hostage2::??_GCBH_Hostage2@CQ_BountyHuntScript@NScript@@UAEPAXI@Z
