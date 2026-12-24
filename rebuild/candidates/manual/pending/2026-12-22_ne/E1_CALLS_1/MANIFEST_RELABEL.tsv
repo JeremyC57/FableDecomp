@@ -1,0 +1,3 @@
+address	module	name	manifest_name_now	manifest_module_now
+00477964	CEngineLocalDetailObjectDef	operator=	operator=	_global
+005bc746	NInventory::CItem	IsQuestPersistentFlagSet	IsActiveThreadTerminating	CScriptBase

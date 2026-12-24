@@ -1,0 +1,16 @@
+# C_SCRIPTTAB_07: every changed line against 7540afd996: 174 source files, 475 lines. X is the class the row declares.
+# lines	files	pattern
+167	167	+ virtual void Init();
+150	150	+ private:
+64	64	+ virtual void OnPredicateFail();
+37	37	+ virtual void OnPersist(CPersistContext&);
+24	24	+ public:
+13	13	+ virtual void Main();
+13	13	+ virtual void RegisterMain();
+3	3	+ virtual void OnInterrupted();
+1	1	+ (empty line)
+1	1	- virtual void v00();
+
+# lines that fit no pattern, in full: 2
+00d68f00	- // Leaf: ??0CQ_HangingTreeEvilScript
+00d68f00	+ // Leaf: ??0CQ_HangingTreeEvilScript@NScript@@QAE@PAXPAVCGameScriptInterface@@@Z

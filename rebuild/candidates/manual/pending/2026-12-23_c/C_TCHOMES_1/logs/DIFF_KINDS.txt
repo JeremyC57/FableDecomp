@@ -1,0 +1,236 @@
+# C_TCHOMES_1: every changed line against 3937361d27: 8 source files, 267 lines. X is the class the row declares.
+# lines	files	pattern
+9	5	+ (empty line)
+8	5	- };
+5	5	+ #define FABLE_RETAIL_CTCBASE
+5	5	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+5	4	- (empty line)
+4	4	+ #define FABLE_RETAIL_BASE_OBJECT
+3	3	- virtual ETCInterfaceType GetInterfaceType() const;
+2	2	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS
+2	2	+ #define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+2	2	+ #define FABLE_RETAIL_STLP_LIST
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR
+2	2	+ #include "engine/CTCCreatureModeManager.h"
+2	2	+ #include "engine/CTCSmashableBase.h"
+2	2	+ {
+2	2	+ }
+2	2	- public:
+1	1	+ #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_LEAPLONG_NATURAL_TAIL
+1	1	+ #define FABLE_RETAIL_CCREATUREACTION_LEAPLONG_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CSTEERINGAGENT_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CTCDEGRADABLEBASE_GETINTERFACETYPE_DECL
+1	1	+ #define FABLE_RETAIL_KRAKEN_ROAR
+1	1	+ #include "engine/CCreatureAction_LeapLong.h"
+1	1	+ #include "engine/CObstacleNavigatorExternalInterface.h"
+1	1	+ #include "engine/CSteeringAgent.h"
+1	1	+ #include "engine/CTCDegradableBase.h"
+1	1	+ #include "engine/CTCObstacle.h"
+1	1	+ #include "engine/CTCOverheadDisplay.h"
+1	1	+ #include "engine/ETCInterfaceType.h"
+1	1	- #define FABLE_RETAIL_CTCBASE
+1	1	- #include "engine/CTCBase.h"
+1	1	- private:
+1	1	- virtual void Release(long flags); // ...
+1	1	- virtual void VFunc00();
+1	1	- virtual void v00();
+1	1	- virtual void v00(); // ...
+1	1	- virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+1	1	- virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+1	1	- virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22();
+
+# lines that fit no pattern, in full: 192
+004d959d	- // CPoolSurfaceOwner_004d959d::ReleaseDefaultPoolSurfaces() -- when the owner at +0xc exists: delete it (its non-virtual destructor, then operator delete), release the surface at +0x10 through its virtual slot 23 with flag 1, and clear both slots
+004d959d	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D959D, length 50 bytes.
+004d959d	- // Callees: the owner's destructor @ 0x00A1C950 (direct, non-virtual), operator delete @ 0x00BFE9BC (`pop ecx` cleanup: a size-optimised TU), the surface's
+004d959d	- // virtual slot 23 (+0x5c, one argument: 1). Shape: `delete m_pOwner` under the null test needs no test of its own; the zero stores are `and [..],0`
+004d959d	- // (`#pragma optimize("s", on)`). The chunk label (CEngineLandscapeMap::ReleaseDefaultPoolSurfaces) is propagated: 0x004D959D sits in the game module and the
+004d959d	- // destructor label (~CSteeringAgent) is itself propagated, so the two members are modelled locally.
+004d959d	+ // CTCObstacle::OnKill() -- the thing is killed: delete the steering agent and the navigator interface, if there is an agent
+004d959d	+ // Leaf: ?OnKill@CTCObstacle@@UAEXXZ
+004d959d	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D959D, 50 bytes, thiscall, slot 14 of the class table 0x0123E28C (RTTI .?AVCTCObstacle@@).
+004d959d	+ // Name: Ego_r.pdb and FableWin.pdb. Members SteeringAgent +0x0C and PInterface +0x10: Ego_r.pdb.
+004d959d	+ // Callees: ~CSteeringAgent 0x00A1C950, operator delete 0x00BFE9BC, and slot 23 of PInterface with argument 1, which is the destructor of
+004d959d	+ //   CObstacleNavigatorExternalInterface (`delete` of a pointer to a class with a virtual destructor).
+004d959d	+ // Shape: a size-optimised unit (`pop ecx`, `and dword ptr [..],0`).
+004d959d	- struct CSurfaceOwner_00a1c950 {
+004d959d	-     ~CSurfaceOwner_00a1c950();                     // 0x00A1C950
+004d959d	- struct CSurface_004d959d {
+004d959d	- struct CPoolSurfaceOwner_004d959d {
+004d959d	-     unsigned char            _pad[0xc];
+004d959d	-     CSurfaceOwner_00a1c950*  m_pOwner;             // +0x0c
+004d959d	-     CSurface_004d959d*       m_pSurface;           // +0x10
+004d959d	-     void ReleaseDefaultPoolSurfaces();
+004d959d	- void CPoolSurfaceOwner_004d959d::ReleaseDefaultPoolSurfaces()
+004d959d	+ void CTCObstacle::OnKill()
+004d959d	-     if (m_pOwner) {
+004d959d	-         delete m_pOwner;
+004d959d	-         if (m_pSurface)
+004d959d	-             m_pSurface->Release(1);
+004d959d	-         m_pOwner = 0;
+004d959d	-         m_pSurface = 0;
+004d959d	+     if (SteeringAgent) {
+004d959d	+         delete SteeringAgent;
+004d959d	+         delete PInterface;
+004d959d	+         SteeringAgent = 0;
+004d959d	+         PInterface = 0;
+004db03c	- // CTCSmashableBarrier::GetInterfaceType() const -- the component's interface type: 78 (0x4E)
+004db03c	- // Leaf: ?GetInterfaceType@CTCSmashableBarrier@@UBE?AW4ETCInterfaceType@@XZ
+004db03c	+ // CTCSmashableBase::GetInterfaceType() const -- the component's interface type: 78 (0x4E)
+004db03c	+ // Leaf: ?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+004db03c	- // Identity (sweep3 GetInterfaceType family; was "CTCSmashableBarrier::vfunc_21"): slot 21 of the CTCSmashableBarrier vtable 0x0124017C, directly before
+004db03c	- //   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+004db03c	- //   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+004db03c	- //   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). CTCSmashableBarrier is not in the Ego_r/FableWin name sets (a class without a PDB symbol here), so the name rests on the slot and the body alone.
+004db03c	- // The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+004db03c	- #pragma optimize("s", on)                                    // the TU is size-optimised (push/pop for the constant), as landed
+004db03c	- enum ETCInterfaceType { };
+004db03c	+ // Name: Ego_r.pdb and FableWin.pdb, which have this function for the base class only. Slot 21 of the class's own table 0x0127185C (RTTI .?AVCTCSmashableBase@@);
+004db03c	+ //   CTCSmashableBarrier (0x0124017C) and CTCSmashableWindow (0x01240BA4) inherit it, and the row had the name of CTCSmashableBarrier before.
+004db03c	+ #pragma optimize("s", on)                                    // the unit is size-optimised (push / pop for the constant)
+004db03c	- class CTCSmashableBarrier {
+004db03c	- ETCInterfaceType CTCSmashableBarrier::GetInterfaceType() const
+004db03c	+ ETCInterfaceType CTCSmashableBase::GetInterfaceType() const
+004db03c	-     return (ETCInterfaceType)0x4E;
+004db03c	+     return TCI_SMASHABLE;
+004dc6fe	- // Naming (NF456, r454b unit with 0x004DB024): re-authored on the shared engine/CTCBase.h as the 0x004D393C pattern, same bytes (CTCBase is the
+004dc6fe	- //   first base, so the upcast needs no adjustment). Was the generated free function CTCSmashableBarrier_Alloc(void*) returning CTCSmashableBarrier*, calling the
+004dc6fe	+ // Naming (NF456, r454b unit with 0x004DB024): re-authored on shared headers as the 0x004D393C pattern, same bytes (CTCBase is the
+004dc6fe	+ //   first base, so the upcast needs no adjustment); since C_TCHOMES_1 the class derives from engine/CTCSmashableBase.h, which has all 0x18 bytes. Was the generated free function CTCSmashableBarrier_Alloc(void*) returning CTCSmashableBarrier*, calling the
+004dc6fe	- class CTCSmashableBarrier : public CTCBase {
+004dc6fe	+ class CTCSmashableBarrier : public CTCSmashableBase {        // Fable.exe RTTI; the base declares GetInterfaceType 0x004DB03C
+004dc6fe	-     unsigned char Members[0x18 - 0xC];              // the class's own members (not modelled); sizeof(CTCSmashableBarrier) = 0x18
+0073b110	- // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+0073b110	- extern "C" void ForwardTarget_0073af60();
+0073b110	- extern "C" void CTCCreatureModeManager_OnCreate() { ForwardTarget_0073af60(); }
+0073b110	+ // CTCCreatureModeManager::OnCreate() -- SetupDefaultMode()
+0073b110	+ // Leaf: ?OnCreate@CTCCreatureModeManager@@MAEXXZ
+0073b110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0073B110, 5 bytes (`jmp 0x0073AF60`), slot 4 of the class table 0x01268854 (RTTI .?AVCTCCreatureModeManager@@).
+0073b110	+ // Name: Ego_r.pdb and FableWin.pdb; so is the callee's, ?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ 0x0073AF60.
+0073b110	+ void CTCCreatureModeManager::OnCreate()
+0073b110	+     SetupDefaultMode();
+0073b120	- // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+0073b120	- extern "C" void ForwardTarget_0073afc0();
+0073b120	- extern "C" void CTCCreatureModeManager_InitialActivate() { ForwardTarget_0073afc0(); }
+0073b120	+ // CTCCreatureModeManager::InitialActivate() -- SetupInitialMode()
+0073b120	+ // Leaf: ?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+0073b120	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0073B120, 5 bytes (`jmp 0x0073AFC0`), slot 5 of the class table 0x01268854 (RTTI .?AVCTCCreatureModeManager@@).
+0073b120	+ // Name: Ego_r.pdb and FableWin.pdb; so is the callee's, ?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ 0x0073AFC0.
+0073b120	+ void CTCCreatureModeManager::InitialActivate()
+0073b120	+     SetupInitialMode();
+007710f0	- // CTCDegradableBarrier::GetInterfaceType() const -- the component's interface type: 103 (0x67)
+007710f0	- // Leaf: ?GetInterfaceType@CTCDegradableBarrier@@UBE?AW4ETCInterfaceType@@XZ
+007710f0	+ // CTCDegradableBase::GetInterfaceType() const -- the component's interface type: 103 (0x67)
+007710f0	+ // Leaf: ?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ
+007710f0	- // Identity (sweep3 GetInterfaceType family; was "CTCDegradableBarrier::vfunc_21"): slot 21 of the CTCDegradableBarrier vtable 0x0126A6A4, directly before
+007710f0	- //   GetClassTypeName (slot 22, named in 327 TC vtables): CTCBase declares GetInterfaceType then GetClassTypeName (Ego_r
+007710f0	- //   0x007B0610 / 0x007B0620 for CTCAssassinRush); every one of the 244 slot-21 bodies returns a per-class constant
+007710f0	- //   (CTCBoss = 0xAD agrees with the landed HasTC(0xad) / GetTC<CTCBoss>(0xad) callers). CTCDegradableBarrier is not in the Ego_r/FableWin name sets (a class without a PDB symbol here), so the name rests on the slot and the body alone.
+007710f0	- // The ETCInterfaceType enumerator names are not in the name sets, so the value is written as a cast.
+007710f0	- enum ETCInterfaceType { };
+007710f0	+ // Name: Ego_r.pdb and FableWin.pdb, which have this function for the base class only. Slot 21 of the class's own table 0x01287F2C (RTTI .?AVCTCDegradableBase@@);
+007710f0	+ //   CTCDegradableBarrier (0x0126A6A4) inherits it, and the row had the name of CTCDegradableBarrier before.
+007710f0	- class CTCDegradableBarrier {
+007710f0	- ETCInterfaceType CTCDegradableBarrier::GetInterfaceType() const
+007710f0	+ ETCInterfaceType CTCDegradableBase::GetInterfaceType() const
+007710f0	-     return (ETCInterfaceType)0x67;
+007710f0	+     return TCI_DEGRADABLE;
+007b7a70	- // Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: test exercises a hand-written stand-in, not the candidate)
+007b7a70	- // CTCOverheadDisplay::vfunc_9() -- age the damage/repair/renown overhead values one frame and erase the expired ones
+007b7a70	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007B7A70, 240 bytes; slot 9 of vtable 0x0126DA94 = CTCOverheadDisplay (rtti-vtables.tsv).
+007b7a70	- // Each list is an STLport list<pair<long,float> > (one header-node pointer; node = next, prev, pair); erased nodes go to
+007b7a70	- //   the CRT free import thunk 0x00BFEA14 (GOTCHAS: wave 25). The expiry threshold is an unnamed float global in .bss
+007b7a70	- //   at 0x013BAE68 (no label); a value is erased once its frame count is <= -threshold.
+007b7a70	- // Layout: PDB (Ego_r) CTCOverheadDisplay names: DamageValues +0x0c, RepairValues +0x10, RenownValues +0x14 (retail lists
+007b7a70	- //   are 4 bytes, PDB 12). Local model: no engine/ header exists for CTCOverheadDisplay.
+007b7a70	- #include <stddef.h>
+007b7a70	- extern "C" void __cdecl free(void*);                    // 0x00BFEA14
+007b7a70	- struct CLongFloatPair { long first; float second; };
+007b7a70	- struct CLongFloatListNode { CLongFloatListNode* next; CLongFloatListNode* prev; CLongFloatPair value; };
+007b7a70	- struct CLongFloatList { CLongFloatListNode* node; };    // STLport list<pair<long,float> >: the header node
+007b7a70	- class CTCOverheadDisplay { public:
+007b7a70	-     unsigned char _base04[8];                           // CTCBase: +0x04..+0x0b
+007b7a70	-     CLongFloatList DamageValues;                        // +0x0c
+007b7a70	-     CLongFloatList RepairValues;                        // +0x10
+007b7a70	-     CLongFloatList RenownValues;                        // +0x14
+007b7a70	-     void vfunc_9();
+007b7a70	+ // CTCOverheadDisplay::FrameUpdate() -- age the damage, repair and renown values shown over the thing by one frame and erase the expired ones
+007b7a70	+ // Leaf: ?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+007b7a70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007B7A70, 226 bytes, thiscall, slot 9 of the class table 0x0126DA94 (RTTI .?AVCTCOverheadDisplay@@).
+007b7a70	+ // Name: Ego_r.pdb and FableWin.pdb. Members: Ego_r.pdb, at retail's offsets (engine/CTCOverheadDisplay.h).
+007b7a70	+ // Callees: free 0x00BFEA14 (the erased list node). Data: 0x013BAE68, the number of frames that a value stays on the screen. Retail keeps it in an anonymous namespace
+007b7a70	+ //   (VALUE_DISPLAY_DURATION, see 0x0121F220), so no other unit can name it; the name used here is made up and shared with 0x007B7C30.
+007b7a70	+ // Shape: `--value->first` stands inside the comparison: retail converts the new count from the stack before it stores it in the node.
+007b7a70	- void CTCOverheadDisplay::vfunc_9()
+007b7a70	+ typedef std::list<std::pair<long, float> > CValueList;
+007b7a70	+ void CTCOverheadDisplay::FrameUpdate()
+007b7a70	-     CLongFloatListNode* n = DamageValues.node->next;
+007b7a70	-     while (n != DamageValues.node) {
+007b7a70	-         --n->value.first;
+007b7a70	-         if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
+007b7a70	-             CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
+007b7a70	-             prev->next = next; next->prev = prev; free(n); n = next;
+007b7a70	-         } else n = n->next;
+007b7a70	+     CValueList::iterator value = DamageValues.begin();
+007b7a70	+     while (value != DamageValues.end()) {
+007b7a70	+         if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+007b7a70	+             value = DamageValues.erase(value);
+007b7a70	+         else
+007b7a70	+             ++value;
+007b7a70	-     n = RepairValues.node->next;
+007b7a70	-     while (n != RepairValues.node) {
+007b7a70	-         --n->value.first;
+007b7a70	-         if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
+007b7a70	-             CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
+007b7a70	-             prev->next = next; next->prev = prev; free(n); n = next;
+007b7a70	-         } else n = n->next;
+007b7a70	+     value = RepairValues.begin();
+007b7a70	+     while (value != RepairValues.end()) {
+007b7a70	+         if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+007b7a70	+             value = RepairValues.erase(value);
+007b7a70	+         else
+007b7a70	+             ++value;
+007b7a70	-     n = RenownValues.node->next;
+007b7a70	-     while (n != RenownValues.node) {
+007b7a70	-         --n->value.first;
+007b7a70	-         if ((float)n->value.first <= -g_OverheadValueExpiryFrames) {
+007b7a70	-             CLongFloatListNode* next = n->next; CLongFloatListNode* prev = n->prev;
+007b7a70	-             prev->next = next; next->prev = prev; free(n); n = next;
+007b7a70	-         } else n = n->next;
+007b7a70	+     value = RenownValues.begin();
+007b7a70	+     while (value != RenownValues.end()) {
+007b7a70	+         if ((float)--value->first <= -g_OverheadValueExpiryFrames)
+007b7a70	+             value = RenownValues.erase(value);
+007b7a70	+         else
+007b7a70	+             ++value;
+008b8900	- // CCreatureAction_LeapLong::Clone() -- new CCreatureAction_LeapLong(*this) with the implicit copy constructor inlined (base copy + one member at +0x114)
+008b8900	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B8900, oracle length 59 bytes.
+008b8900	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+008b8900	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+008b8900	- //
+008b8900	- // Retail bytes:  push esi ; push edi ; push 0x118 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CBase_0062f3b0::CBase_0062f3b0(const CBase_0062f3b0&) ; mov dword ptr [esi],offset CCreatureAction_LeapLong::`vftable' ; mov al,[edi+0x114] ; mov [esi+0x114],al ; pop edi ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
+008b8900	- // Virtual clone of a class that adds one byte member at +0x114 to its base: the implicit
+008b8900	- // copy constructor is inlined as the base copy constructor @ 0x0062F3B0, this class's vtable
+008b8900	- // store (0x0127A9EC, named through rtti-vtables.tsv) and the member copy. sizeof = 0x118.
+008b8900	- // The member's exact type is not recoverable from the body; `unsigned char` models its size. One of 35 bodies.
+008b8900	- struct CBase_0062f3b0 {
+008b8900	-     unsigned char _body[0x114 - 4];     // sizeof(CBase_0062f3b0) = 0x114
+008b8900	-     CBase_0062f3b0(const CBase_0062f3b0& other);     // 0x0062F3B0
+008b8900	+ // CCreatureAction_LeapLong::Clone() const -- a copy of the action
+008b8900	+ // Leaf: ?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ
+008b8900	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008B8900, 59 bytes, thiscall, slot 11 of the class table 0x0127A9EC (RTTI .?AVCCreatureAction_LeapLong@@).
+008b8900	+ // Name: Ego_r.pdb and FableWin.pdb. Callees: operator new (0x118 bytes), the base's copy constructor ??0CCombatActionBase@@QAE@ABV0@@Z 0x0062F3B0.
+008b8900	+ // Shape: the class's implicit copy constructor, expanded in place: base copy, this class's table, then the one byte Landed at +0x114.
+008b8900	- class CCreatureAction_LeapLong : public CBase_0062f3b0 { public:
+008b8900	-     unsigned char m_extra;                          // +0x114
+008b8900	-     CBase_0062f3b0* Clone();
+008b8900	- CBase_0062f3b0* CCreatureAction_LeapLong::Clone()
+008b8900	+ CCreatureActionBase* CCreatureAction_LeapLong::Clone() const
+CCreatureAction_LeapLong.h	(header) see README
+CSteeringAgent.h	(header) see README
+CTCCreatureModeManager.h	(header) see README
+CTCDegradableBase.h	(header) see README
+CTCObstacle.h	(header) see README
+CTCOverheadDisplay.h	(header) see README

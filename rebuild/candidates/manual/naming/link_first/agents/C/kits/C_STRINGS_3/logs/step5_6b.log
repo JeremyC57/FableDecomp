@@ -1,0 +1,28 @@
+step4 regrade 15 / 15
+CALLTARGETS C_STRINGS_3: 31 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_STRINGS_3: 15 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_STRINGS_3 15 rows done
+new-self definers (N4_TOOLS3): 102 landed objects outside the kit define 10 of the 15 new selves (orphan cache census)
+strong-definition pre-check: 15 row objects, 0 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 15 new selves (0 homes define no copy, 0 anonymous-namespace), 323 candidate objects read (113 landed compiled, 0 not compilable), 106 define the self: 106 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 004a8fb0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CAtmosCopyInfo@@QAE@XZ
+SELECTION_CHANGE 004abc00 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z
+SELECTION_CHANGE 004af240 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CQuestCard@CQuestManager@@QAE@XZ
+SELECTION_CHANGE 004b65c0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ
+SELECTION_CHANGE 004b83b0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z
+SELECTION_CHANGE 004fad50 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CThingAICreatureInit@@QAE@XZ
+SELECTION_CHANGE 00525df0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CThingTypeInit@@QAE@XZ
+SELECTION_CHANGE 00564890 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ
+SELECTION_CHANGE 00566530 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z
+SELECTION_CHANGE 00566550 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z
+SELECTION_CHANGE 006f8fc0 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CSymbolInfo@CSymbolMap@@QAE@XZ
+SELECTION_CHANGE 00754b90 NODUPLICATES -> ANY NOT STATED (no template and no deleting destructor) ??1CEnginePrimitiveAttachmentInfo@@QAE@XZ
+SELECTION_CHANGE 007699e0 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z
+SELECTION_CHANGE 00cb6000 NODUPLICATES -> ANY NOT STATED (template) ??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ
+SELECTION_CHANGE 00cb6400 NODUPLICATES -> ANY NOT STATED (template) ??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z
+SELECTION_CHANGE summary: 15 rows measured, 0 unchanged, 15 changed, 0 not measured
+ 
+step6 C_STRINGS_3: 0 objects with class tables, exit 0

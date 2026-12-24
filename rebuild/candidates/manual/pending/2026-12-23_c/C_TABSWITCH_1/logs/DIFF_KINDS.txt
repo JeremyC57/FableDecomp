@@ -1,0 +1,10 @@
+# C_TABSWITCH_1: every changed line against 70cc95cc39: 74 source files, 192 lines. X is the class the row declares.
+# lines	files	pattern
+74	74	+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+42	42	+ public:
+42	42	+ virtual void Init();
+26	26	+ virtual void OnPersist(CPersistContext&);
+4	4	+ virtual void Main();
+4	4	+ virtual void RegisterMain();
+
+# lines that fit no pattern, in full: 0

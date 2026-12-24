@@ -1,0 +1,4 @@
+00477964	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z	RELOCATION_MATCH	??4CEngineLocalDetailObjectDef@@QAEAAV0@ABV0@@Z
+005bc746	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	MATCH	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ
+005e3e70	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ	RELOCATION_MATCH	?IsOverridingScreenFade@CTCQuestCompletionUI@@QBE_NXZ
+005e9c30	?IsBetting@CTCTavernGame@@QAE_NXZ	MATCH	?IsBetting@CTCTavernGame@@QAE_NXZ

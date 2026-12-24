@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+007b7a70	013bae68	?g_OverheadValueExpiryFrames@@3MA	-	made-up name: retail keeps this value in an anonymous namespace (VALUE_DISPLAY_DURATION, see 0x0121F220), so no other unit can bind a real name; three other landed rows use the same made-up name

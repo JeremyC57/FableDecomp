@@ -1,0 +1,9 @@
+address	leaf
+004d959d	?OnKill@CTCObstacle@@UAEXXZ
+004db03c	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+004dc6fe	?Alloc@CTCSmashableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z
+0073b110	?OnCreate@CTCCreatureModeManager@@MAEXXZ
+0073b120	?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+007710f0	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ
+007b7a70	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+008b8900	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ

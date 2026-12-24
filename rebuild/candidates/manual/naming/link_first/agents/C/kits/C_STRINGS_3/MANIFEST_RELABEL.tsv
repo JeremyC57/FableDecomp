@@ -1,0 +1,16 @@
+address	module	name	manifest_name_now	manifest_module_now
+004a8fb0	CAtmosCopyInfo	~CAtmosCopyInfo	Dtor_CCharStringBase_004a8fb0	_global
+004abc00	std	_Destroy	Dtor_CCharStringBase_004abc00	_global
+004af240	CQuestManager::CQuestCard	~CQuestCard	Dtor_CCharStringBase_004af240	_global
+004b65c0	NQuestManager::CRuntimeQuestPersistence::CPersistInfo	~CPersistInfo	Dtor_CCharStringBase_004b65c0	_global
+004b83b0	std	_Destroy	Dtor_CCharStringBase_004b83b0	_global
+004fad50	CThingAICreatureInit	~CThingAICreatureInit	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std
+00525df0	CThingTypeInit	~CThingTypeInit	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std
+00564890	CTCHeroOnlineScoreboard::CClanMember	~CClanMember	Dtor_CCharStringBase_00564890	_global
+00566530	std	_Destroy	Dtor_CCharStringBase_00566530	_global
+00566550	std	_Destroy	Dtor_CCharStringBase_00566550	_global
+006f8fc0	CSymbolMap::CSymbolInfo	~CSymbolInfo	Dtor_CCharStringBase_006f8fc0	_global
+00754b90	CEnginePrimitiveAttachmentInfo	~CEnginePrimitiveAttachmentInfo	_Dest_val<std::allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_>,std::pair<long,CMusicManager::CRegisteredMusicEntry>_>	std
+007699e0	std	_Destroy	Dtor_CCharStringBase_007699e0	_global
+00cb6000	std::pair<CCharString,CScriptInfo>	~pair	Dtor_CCharStringBase_00cb6000	_global
+00cb6400	std	_Destroy	Dtor_CCharStringBase_00cb6400	_global

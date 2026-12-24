@@ -1,0 +1,16 @@
+address	head_leaf	new_leaf	map_old	map_new
+004a8fb0	?Destroy@Pair@@QAEXXZ	??1CAtmosCopyInfo@@QAE@XZ	?Release_0099b510@Part@@QAEXXZ	??1CWideString@@QAE@XZ
+004abc00	?Destroy@Pair@@QAEXXZ	??$_Destroy@VCAtmosCopyInfo@@@std@@YIXPAVCAtmosCopyInfo@@@Z	?Release_0099b510@Part@@QAEXXZ	??1CWideString@@QAE@XZ
+004af240	?Destroy@Pair@@QAEXXZ	??1CQuestCard@CQuestManager@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+004b65c0	?Destroy@Pair@@QAEXXZ	??1CPersistInfo@CRuntimeQuestPersistence@NQuestManager@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+004b83b0	?Destroy@Pair@@QAEXXZ	??$_Destroy@VCQuestCard@CQuestManager@@@std@@YIXPAVCQuestCard@CQuestManager@@@Z	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+004fad50	?Destroy@Pair@@QAEXXZ	??1CThingAICreatureInit@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+00525df0	?Destroy@Pair@@QAEXXZ	??1CThingTypeInit@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+00564890	?Destroy@Pair@@QAEXXZ	??1CClanMember@CTCHeroOnlineScoreboard@@QAE@XZ	?Release_0099b510@Part@@QAEXXZ	??1CWideString@@QAE@XZ
+00566530	?_Dest_val_CSymbolInfo___SymPair@@YIXPAUSymPair@@@Z	??$_Destroy@VCClanInfo@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanInfo@CTCHeroOnlineScoreboard@@@Z	??1CSymOther@@QAE@XZ	??1CCharString@@QAE@XZ
+00566550	?Destroy@Pair@@QAEXXZ	??$_Destroy@VCClanMember@CTCHeroOnlineScoreboard@@@std@@YIXPAVCClanMember@CTCHeroOnlineScoreboard@@@Z	?Release_0099b510@Part@@QAEXXZ	??1CWideString@@QAE@XZ
+006f8fc0	?Destroy@Pair@@QAEXXZ	??1CSymbolInfo@CSymbolMap@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+00754b90	?Destroy@Pair@@QAEXXZ	??1CEnginePrimitiveAttachmentInfo@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+007699e0	?Destroy@Pair@@QAEXXZ	??$_Destroy@UParticleAndEndPoints@@@std@@YIXPAUParticleAndEndPoints@@@Z	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+00cb6000	?Destroy@Pair@@QAEXXZ	??1?$pair@VCCharString@@VCScriptInfo@@@std@@QAE@XZ	?Release@Part@@QAEXXZ	??1CCharString@@QAE@XZ
+00cb6400	@FableDestVal_00cb6400@4	??$_Destroy@U?$pair@VCCharString@@VCScriptInfo@@@std@@@std@@YIXPAU?$pair@VCCharString@@VCScriptInfo@@@0@@Z

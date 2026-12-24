@@ -1,0 +1,7 @@
+004d959d	?OnKill@CTCObstacle@@UAEXXZ	RELOCATION_MATCH	?OnKill@CTCObstacle@@UAEXXZ
+004db03c	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ
+0073b110	?OnCreate@CTCCreatureModeManager@@MAEXXZ	RELOCATION_MATCH	?OnCreate@CTCCreatureModeManager@@MAEXXZ
+0073b120	?InitialActivate@CTCCreatureModeManager@@MAEXXZ	RELOCATION_MATCH	?InitialActivate@CTCCreatureModeManager@@MAEXXZ
+007710f0	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	RELOCATION_MATCH	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ
+007b7a70	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ
+008b8900	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ

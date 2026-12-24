@@ -76,7 +76,7 @@ C_BASEDTOR_2	d8174e0b13	landed 316760a5c2
 C_PARAMDESC_1	863500e84c	handed over
 C_PARAMDESC_1	d4b38f0998	landed caf5b9be83
 C_ATEXIT_1	c747c831ab	handed over
-C_ATEXIT_1	6891254c82	queued
+C_ATEXIT_1	6891254c82	landed d663f8980e
 C_SCRIPTTAB_05	288073908e	handed over
 C_SCRIPTTAB_05	c1f7ced693	queued
 C_COMP_2	e9c43dbb87	handed over
@@ -88,3 +88,12 @@ C_STRINGS_4	f7f7211359	queued
 C_CLOTHREF_1	9b35a635b5	handed over
 C_CLOTHREF_1	9eb4fc162e	queued
 C_RES_1	e200b10bcc	handed over
+C_SCRIPTTAB_07	263da1005e	handed over
+C_STRINGS_3	22851eaadb	handed over
+C_RES_1	e200b10bcc	withdrawn (new version follows with 0x00BF6E20)
+C_STRINGS_3	3196cd12d2	queued
+C_SCRIPTTAB_07	561ed9cfa2	queued
+C_TCHOMES_1	693608a19c	handed over
+C_TCHOMES_1	92e47cf163	queued
+C_TABSWITCH_1	45db4bce68	handed over
+C_TABSWITCH_1	61839e8b40	queued
