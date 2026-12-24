@@ -34,7 +34,7 @@ def decl(sym):
         if c=='<': d+=1
         elif c=='>': d-=1
         elif c==':' and d==0: j=i
-    two='<' in nm[j+1:] and j>0 and '<' in nm[:j] and 'operator' not in nm
+    two=sym[:3] not in('??0','??1') and '<' in nm[j+1:] and j>0 and '<' in nm[:j] and 'operator' not in nm
     if two: t=head[:s]+nm[:j+1]+nm[j+1:].split('<')[0]+t[k:]
     while '>>' in t and 'operator>>' not in t: t=t.replace('>>','> >')
     t=re.sub(r'\b(class|struct|enum|union) ','',t)      # 'template <> struct X * f()' would be read as a specialization of X

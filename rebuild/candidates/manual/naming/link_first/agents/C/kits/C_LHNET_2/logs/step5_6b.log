@@ -1,0 +1,14 @@
+step4 regrade 62 / 62
+CALLTARGETS C_LHNET_2: 822 references, 0 BAD, 0 BAD VALUE, 3 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_LHNET_2: 39 rows read, 127 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_LHNET_2 39 rows done
+new-self definers (N4_TOOLS3): 37 landed objects outside the kit define 16 of the 32 new selves (orphan cache census)
+strong-definition pre-check: 39 row objects, 244 self hits compiled, 0 clashes, 5 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 32 new selves (0 homes define no copy, 0 anonymous-namespace), 1654 candidate objects read (469 landed compiled, 0 not compilable), 520 define the self: 520 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00841e90 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0LAddress@LHNetworkLib@@QAE@XZ
+SELECTION_CHANGE summary: 39 rows measured, 38 unchanged, 1 changed, 0 not measured
+ 
+step6 C_LHNET_2: 3 objects with class tables, exit 0

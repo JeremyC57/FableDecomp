@@ -5,6 +5,7 @@ K=os.environ['KEEP']+'/DEL_3/'; S=os.environ['S']; root=sys.argv[1]; F={x.rsplit
 rd=lambda p:open(p,encoding='utf-8',errors='surrogateescape',newline='').read()
 def wr(f,t): open(root+'/'+f,'w',encoding='utf-8',errors='surrogateescape',newline='').write(t)
 R=[]; FIX=__import__('importlib').import_module('fix') if os.path.exists(K+'fix.py') and not sys.path.insert(0,K) else None
+IMP=__import__('importlib').import_module('imp_forms') if os.path.exists(K+'imp_forms.py') else None
 for l in open(K+'pairs.txt'):
     if l.startswith('#') or not l.strip(): continue
     a,s,p,d,mode=l.split()[:5]; m=re.fullmatch(r'\?\?_G([\w@]+?)@@UAEPAXI@Z',s); cls=m[1].split('@')[0]; full='::'.join(reversed(m[1].split('@')))
@@ -13,6 +14,7 @@ for l in open(K+'pairs.txt'):
     if mode=='call' and not re.search(r'virtual ~%s\(\)'%cls,t):
         c=re.search(r'(?m)^(?:class|struct)\b[^;{]*\b%s\b[^;{]*\{'%cls,t) or re.search(r'(?m)^\s*(?:class|struct)\b[^;{]*\b%s\b[^;{]*\{'%cls,t); assert c,(p,cls); i=c.end(); j=re.compile(r'(?m)^[ \t]*virtual ').search(t,i); assert j,(p,'no virtual')
         t=t[:j.start()]+'    virtual ~%s();%s// 0x%s: retail calls it\n'%(cls,' '*max(1,40-len(cls)),d.upper())+t[j.start():]
+    if IMP and mode=='implicit' and IMP.imp(p,t): t=IMP.imp(p,t)
     if FIX: t=FIX.fix(p,t)
     wr(f,t.replace('\n',n)); R.append(p)
     f=F[a]; n='\r\n' if '\r\n' in rd(f) else '\n'

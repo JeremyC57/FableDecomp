@@ -38,5 +38,6 @@ if __name__=='__main__':
         a,s,*P=l.split(); got=0
         for p in P[:mx]:
             w=chk(obj(p),s,a); f='' if fl(a)==fl(p) else ' FLAGS row %s parent %s'%(fl(a),fl(p)); print(a,p,w+f,s[:70],flush=True)
-            if w.startswith('OK') and not f: out.write('%s %s %s\n'%(a,s,p)); got=1; n+=1; break
+            if w.startswith('OK') and not f: out.write('%s %s %s\n'%(a,s,p)); got=1; n+=1
+            if got and 'ALL' not in os.environ: break
     print('ok',n)

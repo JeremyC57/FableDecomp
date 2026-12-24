@@ -1,0 +1,2 @@
+owner	target	X	P	reason
+00560d00	00560d00	-	?LogOnToRegistrationServer@CTCHeroOnlineScoreboard@@AAE?AW4ENetworkSuccess@1@AAVCCharString@@@Z	owner source has no census cache entry at HEAD (run the census for it first)

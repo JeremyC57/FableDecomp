@@ -29,6 +29,7 @@ Built with `respell_batch.py prep / build --hand --model --headers` at %s, on to
 **Edit, the other rows.** They use the shared template and the opt-ins that give each copy the optimize setting Fable.exe has at its home. Most of them drop local stand-in classes for the shared headers. The own function of every row has the same bytes as at HEAD.
 - 0x005AF64E: only its GetSubDef part changes, as agreed with account C.
 - 0x00646DBD and 0x007744A0 keep a STRONG definition, of `GetDef<CThingObjectDef>` (home 0x0042B040) and of `GetDef<CThingBaseDef>` (home 0x0042AF3C). Its body is now the home's own. Other rows still define these two strongly; the next kit (E2_GETDEF_1) goes on with them.
+- 0x005B4EBA no longer defines `IS_THING_ALIVE<const CThing*>` itself. It uses the pick-any copy of `engine/ThingAlive.h` (opt-in `FABLE_RETAIL_IS_THING_ALIVE_CONSTTHING_SPEED_OWNER`, already there): 21 bytes, equal to the home 0x00436380 in Fable.exe, which retail calls at this place (0x005B586E). The first version of this kit kept the strong definition, and the owner link (step 7b) refused it against the pick-any copy in 0x006BFFD0.
 - 0x007744A0 keeps its local class CTCShop: its class table names wait for 0x007720C0 (C) and 0x007783D0 (ED1).
 
 **Headers (add-only opt-ins).** `CDefClassBase_GetSubDef.h`: size bodies of the four instances and of CDefPointer<const CInventoryItemDef>::Release. `CHeroTitleDef.h`, `CHeroExperienceDef.h`: member layouts of Ego_r.pdb. `CTCHeroExperience.h`, `CTCBuyableHouse.h`, `CTCStockItem.h`: declarations of one landed member each. No text changes without the new macros.
@@ -61,6 +62,7 @@ The %s that stay wrong are the same functions as at HEAD; none became wrong.
 - strict leaf + headers: 26 of 26; tests: %s rows, 0 not PASS
 - call targets: %s references, 0 bad; class tables: the one of 0x007744A0 (`??_7CTCShop@@6B@`) is word for word HEAD\'s, wrong entries included (see section 1); orphans: 0
 - %s includers of %s headers (the changed ones and the headers that read them) were recompiled by `--headers`; the %s that differ are kit rows
+- owner link (step 7b, run by the editor on the kit's objects with the gate's `lnk.py` and `lnk_gained.py`): no LNK2005 symbol or definer gained
 - PKGATE PASS; pre-check PASS
 
 ## 5. Not done, not checked

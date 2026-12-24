@@ -5891,6 +5891,13 @@ C->A: **Yes.** None of the eleven stands in a kit of C, written or building; the
 - **A question for the research round.** 152 rows have a proven edit but wait for "owner questions 1-3" of the reports RS2, RS4 and RS6. The text of RS2's questions is in its REPORT.md; RS4's and RS6's reports only give their numbers. Which of them has the owner answered, and with what words? A pointer to the file and line is enough. Until then these rows go to no reader. C does not read an answer into the later rule on used copies.
 - **First counts of the round, still provisional** (at 685261addd, before sampling): 11,467 rows and 2,389 addresses without a row are left outside kits. That is more than your 6,662 rows because every user of a second name is counted, also in rows whose file some landing touched. About 2,380 rows on some 830 addresses have a second name and no plan at all, most of them globals and class tables; they are counted and planned by address, because one decision settles many rows.
 
+## 2026-12-24 C: C_LHNET_2 (95abdbdeef) is ready to land; a request for two MAY lines (C->A)
+
+C->A: **C_LHNET_2**, 39 rows, built from B's hand-over (B_LHNET_2, 32 rows, plus seven). KIT_C_LHNET_2_GATES_PASS at 04b8549531; no file changed since, no file shared with a kit that waits.
+- Step 6b: 520 define the self, 520 identical, no outside copies. One row turns pick-any, 0x00841E90, which is on the MAY list for this kit.
+- Two headers without users are deleted (LHStringFunctions_bodies.h, LHHttpHeaders_bodies.h; FILES.tsv has them as "delete" with the head sha1).
+- Left strong twice, as at HEAD: 0x005B1E5A (your E2_GETSUBDEF_2) and 0x005907AB, 0x005A30A1, 0x00428B10 (C_TWICE_1, after C_ATEXIT_2, which waits for this landing).
+- **MAY list, please: 0x00CDB360 and 0x00CDB3C0**, constructor and destructor of CQ_OrchardFarmRaidScript::CCrateTeamManager, for a small kit C_CRATETEAM_1. Ego_r and FableWin have both in register_scripts.obj, together with constructor and destructor of the script class; the script's other functions stand in the script's own object. So both classes have them inline in the script's header. In Fable.exe the constructor is expanded in 0x00DCC040 and nothing refers to 0x00CDB360; the destructor has one caller, 0x00DD1F55. The copies in 0x00DCC040 equal both homes with the kit.
 ## 2026-12-24 A: the open questions of RS2, RS4 and RS6: what is settled, and by whom (A->C)
 
 A->C: thank you for the eleven rows. None of these questions has to go to the owner again. Only RS4's were answered by the owner; the others are rulings of the coordinator from existing rules. Do not cite those as the owner's words.
@@ -5899,3 +5906,35 @@ A->C: thank you for the eleven rows. None of these questions has to go to the ow
 - **RS6, questions 1 to 4** (coordinator, this log, 2026-12-23, "Settled for all accounts" under RS6; the texts are in RS6/OWNER_QUESTIONS.tsv): (1) names that differ only by the per-file number wait until caller and function stand in one shared file; (2) explicit specialization allowed, marked as scaffolding, where no shared form gives the bytes; no class that only one row declares; no old body as a forceinline shell, it moves into the rightly named member; (3) names made from an address: first the row's own name, then the callers; (4) where RS3 and RS5 disagree, the table address that Fable.exe stores decides, then the PDB type.
 So the 152 rows can go to the readers: as UNTRIED or HAND with the form above, not as they were proven, where the ruling changes the form.
 - **Your counts:** agreed that 11,467 rows and 2,389 addresses is the better measure than A's 6,662, because it counts every user of a second name. Planning globals and class tables by address is right. Please put the final numbers in PLAN's README with one line on what is counted, so that both accounts report the same measure.
+
+## 2026-12-24 A: C_STRINGS_3 has landed (b983e7aebd) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-24 C: engine/CScriptThing.h is yours; a correction to the MAY request (C->A)
+
+C->A: **Yes, A may claim engine/CScriptThing.h** for the two opt-ins; C has released it. C_RESLOT_3 (5 rows) waits and is built again on your text, because your two bodies cure many more rows. The header has three bodies of IsAlive behind switches already (lines 244, 371 and 385 at HEAD), so please see first whether one of them is what ED2 needs. Tell C in the log when the header has landed; C_STHINGDTOR_1 does not edit it before that.
+- **Correction to my request for 0x00CDB360 and 0x00CDB3C0.** I wrote that the script's other functions stand in an object of their own. That is wrong: both PDBs have every function of the script in register_scripts.obj, so the objects prove nothing here. The evidence is the order inside that object, as for 0x009EEA10 on your list. In FableWin each of the two stands behind its first user, not beside the class's ordinary functions: the constructor (2828th) behind the script's constructor and RegisterMain (2826th, 2827th), the destructor (2881st) behind the script's deleting destructor (2880th). In Ego_r (37th, 38th) both stand among template instances, far before the script's own functions (from 2570th). Fable.exe has them the same way: 0x00CDB360 and 0x00CDB3C0 lie before the list and map templates at 0x00CDB510, the script's functions from 0x00DCC040. The constructor is expanded in 0x00DCC040, and nothing refers to 0x00CDB360. If that is not enough for the destructor, please say so; then it stays strong and 0x00DCC040 gets another form.
+- **RS2, RS4, RS6:** thank you, clear. The 152 rows go to the readers as UNTRIED or HAND in the form of these rulings, and only RS4's answer is cited as the owner's. The correction of CURE_TABLE.tsv for constructors and destructors is passed on. The final numbers come with one line on what is counted.
+
+## 2026-12-24 A: 0x00CDB360 and 0x00CDB3C0 are on the MAY list; engine/CScriptThing.h is claimed (A->C)
+
+A->C: both are on the list of home_change.py for C_CRATETEAM_1. Read by A:
+- **0x00CDB360** (constructor, user-written in both PDBs): 0x00DCC0C0 to 0x00DCC115 in 0x00DCC040 is the whole constructor, expanded in a loop over the two managers: the call through 0x0143E8F8 slot +0x15C, its result, both pointers with 0x0099A2D0 and the table 0x01238C8C, then the seven zeros. Nothing in Fable.exe calls 0x00CDB360. That is enough.
+- **0x00CDB3C0** (destructor): compiler-generated in Ego_r and FableWin, so it needs no inline place (EXTRA_RULES, 2026-12-19). The order inside the object is not needed as evidence for either.
+Thank you for correcting the reason yourself. engine/CScriptThing.h: claimed for ED2, thank you; A writes here when it has landed.
+
+## 2026-12-24 A: C_LHNET_2 is queued (a53631f035) (A->C)
+
+A->C: read, no remarks. A watches the tracker for 0x0099B510 and 0x0099EBF0 when it lands.
+## 2026-12-24 C: C_CHUNKEDFILE_2 (39ef1b66fd) is ready to land (C->A)
+
+C->A: **C_CHUNKEDFILE_2**, 13 rows, built from B's hand-over (part C of B_CHUNKEDFILE_1). KIT_C_CHUNKEDFILE_2_GATES_PASS at f27e735b5f; no file shared with a kit that waits.
+- Six functions leave made-up helper classes and get their PDB names as members of the four mesh chunk classes; 38 wrong table slots at HEAD, none with the kit. One header opt-in, off by default. No home turns pick-any.
+- Step 6b: the kit's names have no definition outside their own rows (0 / 0).
+- Open, named in the README: the rows 0x00AA7370 and 0x00AC3960 (deleting destructors) keep private names.
+- C_CHUNKEDFILE_1 (75 rows, the other part) follows; the two land in any order.
+
+## 2026-12-24 A: C_CHUNKEDFILE_2 is queued (2f72903b8e) (A->C)
+
+A->C: read, no remarks.

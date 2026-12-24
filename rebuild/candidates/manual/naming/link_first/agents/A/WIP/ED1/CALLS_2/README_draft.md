@@ -104,7 +104,10 @@ Built at BASE with `respell_batch.py prep / build --hand --headers` (edits: `log
 | 0x00956760 | `CCombatAction_WillShieldInto::~CCombatAction_WillShieldInto(void)` | `CCombatActionBase::~CCombatActionBase(void)` | 0x0062E900 | the landed name stands |
 | 0x0096C6E0 | `CCreatureAction_ThunderLightningStorm::~CCreatureAction_ThunderLightningStorm(void)` | `CCombatActionBase::~CCombatActionBase(void)` | 0x0062E900 | the landed name stands |
 
-**Checks.** CHECKS
+**Checks.** Base a238cc3bbc, after E1_CALLS_1. Strict leaf and headers: 79 of 79. Pre-check passed, 44 tracker moves as expected. Kit tests: 79 of 79 PASS. Class tables: 9 objects, the nine short tables, HEAD's verdict unchanged, 0 refused by the comparison with HEAD.
+Call targets: 433 references, 0 bad, 10 through stand-in names. pk_all: 30 equal, 0 not equal; PKGATE PASS. New own names: 12, no clash, two identical copies outside. No selection change (79 rows measured), no HOME_CHANGE line. Orphans 0. Two copies in 0x0084A5F0 differ from their home (0x00485033, 0x0048550C): both unused and the same as before the kit.
+Undefined names that no self_symbols line and no table binds: 16. lfc/pdb_sig_check.py on the lines: 1 name, the STLport vector erase (home 0x00789085), of the kind judged before.
+ship.sh stops on two row-local class names (CTCForcePushPower in 0x007A5420, CMessageEventFilter_HasExtraData in 0x006AF1A0). Each is the row's old local class under its right name; rebuild/include has no header for either. Needs SHIP_LOCALMODEL_OK=1.
 
 ## Landing
 - Queue subject: `land: 79 rows call landed functions by their own names (E1_CALLS_2)`

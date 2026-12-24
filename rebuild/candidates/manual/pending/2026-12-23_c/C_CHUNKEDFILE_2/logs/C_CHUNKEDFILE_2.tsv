@@ -1,0 +1,14 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00aa5b30	CB2	self	self	hand_port	?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5b30	
+00aa6a60	CB2	self	self	hand_port	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa6a60	
+00aa9e10	CB2	self	self	hand_port	??0C3DMeshFileDummyObjectChunk@@QAE@XZ	00aa9e10	
+00aaa0c0	CB2	self	self	hand_port	?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	00aaa0c0	
+00abc780	CB2	self	self	hand_port	??0C3DMeshFileVerticesChunk@@QAE@XZ	00abc780	
+00abc7b0	CB2	self	self	hand_port	??1C3DMeshFileVerticesChunk@@UAE@XZ	00abc7b0	
+00abc800	CB2	self	self	hand_port	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc800	
+00abd150	CB2	self	self	hand_port	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00abd150	
+00abec70	CB2	self	self	hand_port	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ	00abec70	
+00abee10	CB2	self	self	hand_port	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	00abee10	
+00ac2920	CB2	self	self	hand_port	?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac2920	
+00ac2970	CB2	self	self	hand_port	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac2970	
+00ac29c0	CB2	self	self	hand_port	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac29c0	

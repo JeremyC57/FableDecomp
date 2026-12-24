@@ -2,7 +2,11 @@
 import os,sys,re,glob,subprocess
 K=sys.argv[1]; R=sys.argv[2:]; W=os.environ['W']; L=os.environ['L']; os.chdir(W); O=L+'/kit_%s'%K; os.makedirs(O+'/extra',exist_ok=True); BASE=os.environ.get('BASE','80f6f70eef')
 sh=lambda *a,**k:subprocess.run(a,capture_output=True,text=True,errors='surrogateescape',**k)
-Q={q[0]:q for q in (l.rstrip('\n').split('\t') for l in open(L+'/cure/CURE2.tsv'))}; P=L+'/gsd/cu_'+K; subprocess.run(['rm','-rf',P]); ss={}
+Q={}; TX=os.environ.get('TEXT',L+'/cure/text')      # TEXT=dir of the final texts (fitcure.py); SRC=files with the means, the last one counts
+for sf in os.environ.get('SRC','CURE2.tsv').split(): Q.update({q[0]:q for q in (l.rstrip('\n').split('\t') for l in open(L+'/cure/'+sf)) if len(q)>10})
+sys.path.insert(0,os.environ['KEEP']); SWH=set(open(L+'/cure/switch.lst').read().split()) if os.path.exists(L+'/cure/switch.lst') else set(); USED=set()
+if SWH: _a=sys.argv; sys.argv=sys.argv[:1]; import mkinst as MI; sys.argv=_a
+P=L+'/gsd/cu_'+K; subprocess.run(['rm','-rf',P]); ss={}
 for l in open('rebuild/oracles/self_symbols.tsv',errors='replace'):
     q=l.rstrip('\n').split('\t'); ss.setdefault(q[0].lower(),q[1])
 CM='// Declared, not defined here: Fable.exe calls the landed function; this object\'s own copy of the template differed from it.\n'
@@ -10,21 +14,30 @@ rows=[]
 for a in R:
     f=glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)
     if len(f)!=1: print(a,'no file'); continue
-    f=f[0]; h=sh('git','show','HEAD:'+f).stdout; b=sh('git','show',BASE+':'+f).stdout; t=open(L+'/cure/text/%s.cpp'%a,errors='surrogateescape').read(); q=Q[a]
+    f=f[0]; h=sh('git','show','HEAD:'+f).stdout; b=sh('git','show',BASE+':'+f).stdout; t=open(TX+'/%s.cpp'%a,errors='surrogateescape').read(); q=Q[a]
     # group the declaration lines under one comment, name the copies a pragma or an opt-in serves
-    ls=t.split('\n'); bl=set(b.split('\n')); out=[]; homes={}
+    ls=t.split('\n'); bl=set(b.split('\n')); out=[]; homes={}; sw=[]
     for x in q[10].split('; '):
         m=re.match(r'(\w{8}) by (\S+)',x)
         if m: homes.setdefault(m[2],[]).append('0x'+m[1].upper())
     seen=False
     for x in ls:
         new=x not in bl
+        md=re.search(r'^template <>.*;   // 0x([0-9A-F]{8})$',x) if new else None
+        if md and md[1].lower() in SWH:
+            h_=md[1].lower(); USED.add(h_)
+            if not any('fable_container_instances.h' in y for y in out): sw.append((len(out),h_))
+            else: sw.append((None,h_))
+            if not any(y=='@SW@' for y in out): out.append('@SW@')
+            continue
         if new and x.startswith('template <>') and x.rstrip().endswith(tuple('0123456789ABCDEF')) and '; ' in x:
             if not seen: out.append(CM.rstrip('\n')); seen=True
         elif new and re.match(r'#define FABLE_RETAIL_\w+$',x):
-            hs=next((v for k,v in homes.items() if k.endswith(':'+x.split()[1])),[]); x+='   // copy = the home '+', '.join(hs) if hs else ''; seen=False
+            hs=next((v for k,v in homes.items() if k.endswith(':'+x.split()[1])),[]); x+='   // for the home '+', '.join(hs) if hs else ''; seen=False
         else: seen=False
         out.append(x)
+    if sw:
+        i=out.index('@SW@'); out[i:i+1]=['#define %s   // called at its home 0x%s'%(MI.switch(h_)[0],h_.upper()) for _,h_ in sw]+['#include "stlport/fable_container_instances.h"']
     pr=[v for x,v in homes.items() if x.startswith('pragma:')]      # a new end state gets its comment
     if pr:
         j=len(out)
@@ -40,6 +53,11 @@ for a in R:
         t=open(d+'/t',errors='surrogateescape').read(); print(a,'merged')
     for n,v in (('a',h),('b',t)): p='%s/%s/%s'%(P,n,f); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w',errors='surrogateescape').write(v)
     rows.append(a)
+if USED or SWH:
+    hf='rebuild/include/stlport/fable_container_instances.h'; old=sh('git','show','HEAD:'+hf).stdout
+    for n,v in (('a',old),('b',MI.text(sorted(USED,key=lambda h:MI.switch(h)[0])))):
+        if v: pp='%s/%s/%s'%(P,n,hf); os.makedirs(os.path.dirname(pp),exist_ok=True); open(pp,'w').write(v)
+    if old: print('HEADER EXISTS AT HEAD: merge the switches by hand')
 r=subprocess.run('cd %s && diff -ruN a b > %s/edits.patch'%(P,O),shell=True); C=lambda a:re.search(r'(?m)^// Leaf: (\S+)',sh('git','show','HEAD:'+glob.glob('rebuild/src/compiled/*/*/*_%s.cpp'%a)[0]).stdout)
 with open(O+'/%s.tsv'%K,'w') as o, open(O+'/MODEL.tsv','w') as m:
     o.write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'); m.write('row\tedit\n')

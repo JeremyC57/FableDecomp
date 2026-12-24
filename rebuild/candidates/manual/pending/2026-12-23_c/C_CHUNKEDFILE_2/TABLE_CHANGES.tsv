@@ -1,0 +1,17 @@
+action	symbol	target	witness	note
+delete	??_7C3DMeshFilePartitionChunkRetail@@6B@	0129ef4c	00ac29c0	respell_batch C_CHUNKEDFILE_2: every binder of this spelling is respelt (00ac29c0)
+delete	?Erase@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@0@Z	00a96a90	00abd150	respell_batch C_CHUNKEDFILE_2: every binder of this spelling is respelt (00abd150)
+delete	?Insert@?$CArray@VC3DVertex2@@@@QAEXPAVC3DVertex2@@KABV2@@Z	00a97040	00abd150	respell_batch C_CHUNKEDFILE_2: every binder of this spelling is respelt (00abd150)
+delete	?N@C3DMeshPartitionElement@@QAEXPAX@Z	00ac27a0	00ac2920	respell_batch C_CHUNKEDFILE_2: every binder of this spelling is respelt (00ac2920)
+delete	?Resize@?$CArray@VC3DVector@@@@QAEXKABVC3DVector@@@Z	0075c040	00aa6a60	respell_batch C_CHUNKEDFILE_2: every binder of this spelling is respelt (00aa6a60)
+add	?CreateNewInstance@C3DMeshFileXUVTangentChunk@@UBEPAVCChunkedFileChunk@@XZ	00aa5b30	00aa5b30	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00aa5b30
+add	?ReadFromFile@C3DMeshFileXUVTangentChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00aa6a60	00aa6a60	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00aa6a60
+add	?CreateNewInstance@C3DMeshFileDummyObjectChunk@@UBEPAVCChunkedFileChunk@@XZ	00aaa0c0	00aaa0c0	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00aaa0c0
+add	?CreateNewInstance@C3DMeshFileVerticesChunk@@UBEPAVCChunkedFileChunk@@XZ	00abc800	00abc800	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00abc800
+add	?ReadFromFile@C3DMeshFileVerticesChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00abd150	00abd150	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00abd150
+add	?GetChunkDescription@C3DMeshFileVerticesChunk@@UBE?BVCCharString@@XZ	00abec70	00abec70	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00abec70
+add	??_GC3DMeshFileVerticesChunk@@UAEPAXI@Z	00abee10	00abee10	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00abee10
+add	?WriteToFile@C3DMeshFilePartitionChunk@@UBEXAAVCDataOutputStream@@AAVCChunkedFileSaver@@@Z	00ac2920	00ac2920	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00ac2920
+add	?ReadFromFile@C3DMeshFilePartitionChunk@@UAEXAAVCDataInputStream@@KAAVCChunkedFileLoader@@@Z	00ac2970	00ac2970	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00ac2970
+add	?CreateNewInstance@C3DMeshFilePartitionChunk@@UBEPAVCChunkedFileChunk@@XZ	00ac29c0	00ac29c0	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00ac29c0
+add	??_7C3DMeshFilePartitionChunk@@6B@	0129ef4c	00ac29c0	respell_batch C_CHUNKEDFILE_2: the PDB spelling, bound by 00ac29c0
