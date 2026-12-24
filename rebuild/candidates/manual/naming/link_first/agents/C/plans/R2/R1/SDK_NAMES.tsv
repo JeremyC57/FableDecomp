@@ -1,0 +1,109 @@
+address	landed_name	sdk_name	proof	on_my_list	edit_in_my_kits
+00c33cd0	?SelfIfVirtual1@CSelfQuery_Virtuals@@QAEPAU1@XZ	?Buffer@CCodaObject@@QAEPAVCSalBuffer@@XZ	bytes: the SDK function is equal with relocations masked	no	no
+00c3c3e0	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c3c4b0	?SetDesc@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	?SetData@CSalBufferBase@@QAEHPBU_CBUFFERDESC@@@Z	order of the functions in the SDK object between two proven ones, same length: check by hand	no	no
+00c3c4d0	?ReportNoResources@CVtable_012b4f74@@UAEJPAX@Z	?SetRemoteDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	order of the functions in the SDK object between two proven ones, same length: check by hand	no	no
+00c3c4e0	?SetupEventNotification@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	?SetLocalDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c3cfe0	?GetElapsedTicks@CAudioDevice@@QAE_JXZ	?GetReferenceTime@CSalPlatform@@QAE_JXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c3eaa0	?Count@CThingStateCounter_00c3eaa0@@QAEXPAUCThing_Retail@@@Z	?IncPlayingVoices@CSalPlatform@@QAEXPBVCSalVoice@@@Z	a relocation of an equal function names it	no	no
+00c3eb60	?SetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z	?EAXSet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c3eb80	?GetEAXProperty@CCodaSystem@@QAEJPBXKPAXK@Z	?EAXGet@CSalPlatform@@QAEHPBU_GUID@@HPAXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40450	?SetPosition@CTrackedTransform_00c40450@@QAEXABUCTrackedVector@@@Z	?SetPosition@CCodaListener@@QAEXABVCCodaVector@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c404a0	?SetDirection@CTrackedTransform_00c404a0@@QAEXABUCTrackedVector@@@Z	?SetVelocity@CCodaListener@@QAEXABVCCodaVector@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c404f0	?SetOrientationVectors@COrientedEngineObject@@QAEXABVC3DVector@@0@Z	?SetOrientation@CCodaListener@@QAEXABVCCodaVector@@0@Z	bytes, and a relocation of another equal function names it	no	no
+00c40650	?SetTransform@CTrackedTransform_00c40450@@QAEXABUSTrackedTransform_00c40650@@@Z	?SetParams@CCodaListener@@QAEXABU_CLISTENER@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40800	?Release@CCodaEnvironment@@QAEXXZ	?Release@CCodaEnvironment@@UAEXXZ	bytes: the SDK function is equal with relocations masked	yes	no
+00c40860	?SetField24@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevel@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40880	?SetField28@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevelHF@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c408a0	?SetField2C@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetLevelLF@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c408c0	?SetFloat30@CListenerState@@QAEXM@Z	?SetDecayTime@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c408e0	?SetFloat34@CListenerState@@QAEXM@Z	?SetDecayHFRatio@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40900	?SetFloat38@CListenerState@@QAEXM@Z	?SetDecayLFRatio@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40920	?SetField3C@CUnprovenSettings_00c40860@@QAEXJ@Z	?SetReflectionsLevel@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40940	?SetFloat40@CLibpkObject78@@QAEXM@Z	?SetReflectionsDelay@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40970	?SetVector0C@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z	?SetReflectionsPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40a20	?SetInteger44@CListenerState@@QAEXH@Z	?SetReverbLevel@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40a40	?SetFloat48@CLibpkObject78@@QAEXM@Z	?SetReverbDelay@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40a70	?SetVector18@CListenerState@@QAEXPBVCUnprovenFloat3_00C40970@@@Z	?SetReverbPan@CCodaEnvironment@@QAEXPBU_CVECTOR@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40b20	?SetFloat4C@CLibpkObject78@@QAEXM@Z	?SetSize@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40b50	?SetFloat50@CLibpkObject78@@QAEXM@Z	?SetDiffusion@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40b80	?SetFloat54@CLibpkObject78@@QAEXM@Z	?SetDensity@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40bb0	?SetFloat58@CLibpkObject78@@QAEXM@Z	?SetEchoTime@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40be0	?SetFloat5C@CLibpkObject78@@QAEXM@Z	?SetEchoDepth@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40c10	?SetFloat60@CLibpkObject78@@QAEXM@Z	?SetModulationTime@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40c40	?SetFloat64@CLibpkObject78@@QAEXM@Z	?SetModulationDepth@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40c70	?SetLong68@CLibpkObject78@@QAEXK@Z	?SetHFReference@CCodaEnvironment@@QAEXI@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c40ca0	?SetInteger6C@CListenerState@@QAEXH@Z	?SetLFReference@CCodaEnvironment@@QAEXI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c40cc0	?SetFloat70@CLibpkObject78@@QAEXM@Z	?SetRolloff@CCodaEnvironment@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c40cf0	?SetLong74@CLibpkObject78@@QAEXK@Z	?SetAirAbsorptionHF@CCodaEnvironment@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c417a0	?SetRange@CRangedObject@@QAEXJJ@Z	?SetDistanceCallback@CCoda3DSource@@QAEXP6GMPAX0MI@ZI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c417f0	?SetFlag40000@CLibpkObject1D8@@QAEX_N@Z	?SetHeadRelative@CCoda3DSource@@QAEX_N@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c41840	?SetFlag80000@CLibpkObject1D8@@QAEX_N@Z	?SetMaxDistanceMute@CCoda3DSource@@QAEX_N@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c41e40	?SetCombatParameters@CCombatant@@QAEXABUSCombatParameters@@@Z	?SetEnvFxParams@CCoda3DSource@@QAEXABU_C3DSOURCEENVFX@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c42c90	?MillibelsToAmplitude_00c42c90@@YAMJ@Z	?sal_levelToGain@@YAMH@Z	a relocation of an equal function names it	no	no
+00c42f50	?SetGain@CAudioObject@@QAEXM@Z	?SetGain@CCodaSource@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c42fb0	?SetMillibels@CAudioObject@@QAEXJ@Z	?SetLevel@CCodaSource@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c42fe0	?CEngine_Enable2DSceneRendering@@YIXPAVCEngine@@M@Z	?SetPitch@CCodaSource@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43000	?SetFilterParams@CAudioObject@@QAEXPBUSFilterParams@@@Z	?SetLevelEnvelope@CCodaSource@@QAEXPBU_CLEVELENVELOPE@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c430e0	?SetEightFloatParams@CAudioObject@@QAEXPBUSEightFloatParams_00c430e0@@@Z	?SetMultiFuncEnvelope@CCodaSource@@QAEXPBU_CMULTIFUNCENVELOPE@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c431a0	?SetVectorParam@CAudioObject@@QAEXPBUSVectorParam_00c431a0@@@Z	?SetPitchLFO@CCodaSource@@QAEXPBU_CPITCHLFO@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43230	?SetFourFloatParams@CAudioObject@@QAEXPBUSFourFloatParams_00c43230@@@Z	?SetMultiFuncLFO@CCodaSource@@QAEXPBU_CMULTIFUNCLFO@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43330	?SetStateCallback@CAudioObject@@QAEXP6GXPAV1@KPAX@Z1@Z	?SetPlayCallback@CCodaSource@@QAEXP6GXPAXII@ZI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43350	?SetUnprovenPairE4@CAudioObject@@QAEXPAX0@Z	?SetBufferCallback@CCodaSource@@QAEXP6GXPAX0PBU_CBUFFERDESC@@PAPAX@ZI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43570	?SetState@CAudioObject@@QAEXK@Z	?SetPlayMode@CCodaSource@@AAEXI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c43890	?Devirtualize@CAudioObject@@QAEXJ@Z	?SetPreMixCallback@CCodaSource@@QAEXP6GXPAXPBU_CBUFFERDESC@@H@Z@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c44580	??0CAIStateGroup_Derived_00c44580@@QAE@XZ	??0CCoda2DSource@@QAE@XZ	bytes: the SDK function is equal with relocations masked	yes	no
+00c445c0	?SetValue@CRenderSetting_00c445c0@@QAEXM@Z	?SetPan@CCoda2DSource@@QAEXM@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c445f0	?SetSpeakerLevels@C2DAudioObject@@QAEXPBUSSpeakerLevelTable_00c445f0@@@Z	?SetSpeakerLevels@CCoda2DSource@@QAEXPBU_CSPEAKERLEVELS@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c44680	?SetSpeakerGains@C2DAudioObject@@QAEXPBUSSpeakerGainTable_00c44680@@@Z	?SetSpeakerGains@CCoda2DSource@@QAEXPBU_CSPEAKERGAINS@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c44860	?SetDirect@C2DAudioObject@@QAEXJ@Z	?SetDirectLevel@CCoda2DSource@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c44880	?SetValue@CRenderSetting_00c44880@@QAEXJ@Z	?SetReverbLevel@CCoda2DSource@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c448d0	?InitSpeakerMaps@C2DAudioObject@@QAE_NXZ	?CreateParams@CCoda2DSource@@AAE_NXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c4d850	??0CSentinelPair_00c4d850@@QAE@XZ	??0CSalOpenALBuffer@@QAE@XZ	bytes: the SDK function is equal with relocations masked	no	no
+00c52a80	_CPUAheadCounterCallback	?QueryCpuPerformanceCounter@CPerformanceMonitor@@AAE_KXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c52ce0	?MeasureCpuFrequency@@YA_KXZ	?MeasureSpeed@CSalCpuInfo@@CA_JXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c52da0	?RoundCpuSpeed@@YAJJ@Z	?GetNearestSpeedMHz@CSalCpuInfo@@CAII@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c52e40	?DetectCpu@@YAXXZ	?Initialize@CSalCpuInfo@@CAXXZ	a relocation of an equal function names it	yes	no
+00c53430	?SetRoomLF@CUnprovenReverbParameters@@QAEXJ@Z	?SetLevelHF@CHLRvbParams@@QAEXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c55750	_StringCopyWorkerA@12	?StringCopyWorkerA@@YGJPADIPBD@Z	bytes, and a relocation of another equal function names it	no	no
+00c558a0	?EAXSet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	?EAXGet@CSalOpenAL@@QAEHPBU_GUID@@IIPAXI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c56090	_StringCatWorkerA@12	?StringCatWorkerA@@YGJPADIPBD@Z	bytes, and a relocation of another equal function names it	no	no
+00c56250	?EAXSetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	?EAXGetGlobal@CSalOpenAL@@QAEHPBU_GUID@@IPAXI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c564f0	?EAXSet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z	?EAXGet@CSalOpenAL@@UAEHPBU_GUID@@HPAXH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c57f20	?MixAddFloat@CMixBuffer@@UAEXPBMPAJ@Z	?MixFrame@CSalMixer@@UAEXPBMPAH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c58000	?MixAdd32@CMixBuffer@@UAEXPBJPAJ@Z	?MixFrame@CSalMixer@@UAEXPBHPAH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c580c0	?MixAdd16@CMixBuffer@@UAEXPBFPAJG@Z	?MixFrame@CSalMixer@@UAEXPBFPAHG@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c58140	?MixAdd16Ramp@CMixBuffer@@UAEXPBFPAJGF@Z	?MixFrameFade@CSalMixer@@UAEXPBFPAHGF@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c592c0	??1CLimiter@@UAE@XZ	??1CSalLimiter@@UAE@XZ	order of the functions in the SDK object between two proven ones, same length: check by hand	yes	no
+00c592d0	?Clear@CLimiter@@QAEXXZ	?Reset@CSalLimiter@@QAEXXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c592f0	?UpdateEnvelope@CLimiter@@QAEXXZ	?ProcessAGCSample@CSalLimiter@@AAEXXZ	bytes, and a relocation of another equal function names it	no	no
+00c593c0	?Process@CLimiter@@QAEXPAFKPBJJ@Z	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c59570	??0CLimiter@@QAE@XZ	??0CSalLimiter@@QAE@XZ	bytes: the SDK function is equal with relocations masked	yes	no
+00c59890	?UpdateVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?CalcPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c59c20	?StartEnvelope@CCodaVoice@@QAEXPBUSEnvelopeParams@@@Z	?InitLevelEnvelope@CSalBaseVoice@@IAEXPBU_CLEVELENVELOPE@@@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c59c60	?SetVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?UpdatePitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes, and a relocation of another equal function names it	yes	no
+00c59d40	?LinearRampStep@@YAMMMM@Z	?CalcLinearDelta@CSalBaseVoice@@KAMMMM@Z	bytes, and a relocation of another equal function names it	yes	no
+00c59d80	?ExponentialDecayStep@@YAMMM@Z	?CalcExpDelta@CSalBaseVoice@@KAMMM@Z	bytes, and a relocation of another equal function names it	yes	no
+00c59de0	?OctaveRampStep@@YAMMMM@Z	?CalcPitchDelta@CSalBaseVoice@@KAMMMM@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c59e20	?UpdateEnvelopeStages@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	?CalcLevelEnvelope@CSalBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	bytes, and a relocation of another equal function names it	yes	no
+00c59fc0	?StartVibrato@CCodaVoice@@QAEXPBUSVibratoParams@@@Z	?InitPitchLFO@CSalBaseVoice@@IAEXPBU_CPITCHLFO@@@Z	bytes: the SDK function is equal with relocations masked	yes	no
+00c5a480	?UpdateEnvelope@CCodaVoice@@QAE_NPBUSEnvelopeParams@@_N@Z	?CalcLevelEnvelope@CSalSwBaseVoice@@IAE_NPBU_CLEVELENVELOPE@@_N@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c5d610	?Close@CWaveOutDevice@@UAEXXZ	?ReleaseBuffer@CSalOutputMM@@UAEXXZ	bytes: the SDK function is equal with relocations masked	no	no
+00c5e000	?WriteStream@CKsObject@@QAEHPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	?WriteData@CSalKsPin@@QAE_NPAUKSSTREAM_HEADER@@PAU_OVERLAPPED@@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c5e050	?SetProperty@CKsObject@@QAE_NABUGUID@@KPAXK@Z	?SetProperty@CSalKsPin@@QAE_NABU_GUID@@KPAXK@Z	bytes, and a relocation of another equal function names it	no	no
+00c5e180	?Create@CThread@@QAE_NP6GKPAX@Z00KK@Z	?Create@CSalThread@@QAE_NP6GKPAX@Z0PAU_SECURITY_ATTRIBUTES@@II@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c5e1c0	?Close@CThread@@QAEXXZ	?Close@CSalThread@@QAEXXZ	order of the functions in the SDK object between two proven ones, same length: check by hand	no	no
+00c5e2a0	?IsBelow_00c5e2a0@CClass_00c5e2a0@@QAEJXZ	?FrameIsReady@CSalOutputKS@@UAE_NXZ	order of the functions in the SDK object between two proven ones, same length: check by hand	no	no
+00c5e3f0	?Reset@CVtable_012b90d4_00c5ec50@@QAEXPAX@Z	?Attach@CSalFile@@QAEXPAX@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c5ead0	?Kill@CWound_00c5eca0@@UAEXXZ	?ReleaseBuffer@CSalOutputKS@@UAEXXZ	bytes: the SDK function is equal with relocations masked	yes	no
+00c6adb0	?SetDefaults@CHLRvbParams@@QAEXXZ	??0CHLRvbParams@@QAE@XZ	a relocation of an equal function names it	no	no
+00c6b240	_FtoL	?sal_round@@YAHM@Z	a relocation of an equal function names it	no	no
+00c6caf0	?MixDelayTapRampUp@@YAXPBFPBUSDelayTap@@PAJ@Z	?MixFadeIn@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c6cb80	?MixDelayTapRampDown@@YAXPBFPBUSDelayTap@@PAJ@Z	?MixFadeOut@CSalRenderPanDelay@@CAXPBFPBUFilterPanDelay@@PAH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c6cc10	?MixDelayTap@@YAXPBFKPBUSDelayTap@@PAJ@Z	?Mix@CSalRenderPanDelay@@CAXPBFIPBUFilterPanDelay@@PAH@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c889f0	??YCQuadric@@QAEAAU0@ABU0@@Z	??YF32vec4@@QAEAAV0@AAV0@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c88a10	?GetSize@CMovie@@QAEAAUV4@@ABU2@@Z	??XF32vec4@@QAEAAV0@AAV0@@Z	bytes: the SDK function is equal with relocations masked	no	no
+00c88e60	ApplyFilterOrder2_quad	?ApplyFilterOrder2_quad@CReverbFnsSSE@@QAEXPAMPBMPAPAMPAPAVCFloatFilterParams@@I@Z	bytes, and a relocation of another equal function names it	no	no
+0128f604	_kPi	_gc_fPI	a relocation of an equal function names it	no	no
+012b8f64	??_7CLimiter@@6B@	??_7CSalLimiter@@6B@	a relocation of an equal function names it	no	no
+012b90d8	?KSPROPSETID_Connection@@3UGUID@@B	__GUID_1d58c920_ac9b_11cf_a5d6_28db04c10000	a relocation of an equal function names it	no	no

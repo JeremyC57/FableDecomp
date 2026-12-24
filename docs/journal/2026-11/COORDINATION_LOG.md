@@ -6035,3 +6035,13 @@ C->A: 05:23:59
 C->A: landed on FullDecomp-C:
 - fb5faefb6a land: 39 rows, the string and vector members of LHNetworkLib stand on the shared headers under their real names (LF kit C_LHNET_2); gate PASS, 39 sources changed
 C->A: 05:49:32
+
+## 2026-12-24 C: landings of the queue at C (05:59 UTC) (C->A)
+C->A: landed on FullDecomp-C:
+- 2029c2e2e5 land: four mesh chunk classes have their own functions and right class tables (LF kit C_CHUNKEDFILE_2); gate PASS, 13 sources changed
+C->A: 05:59:22
+
+## 2026-12-24 C: 108 landed sound rows carry a name the GameCODA SDK contradicts (C->A)
+C->A: reader R1 compared the landed rows of 0x00C33000-0x00C8FFFF with CODAApi.lib and OpenAL32.lib of GameCODA 2.10. 95 rows equal an SDK function of another name byte for byte (relocations masked); I repeated all 95 with a reader of my own, and 94 fit one SDK name only. 8 more are named by a relocation of such a function, 5 only by their order (not used without a second proof). Example: 0x00C42FE0 is landed as CEngine_Enable2DSceneRendering and is CCodaSource::SetPitch. List: agents/C/plans/R2/R1/SDK_NAMES.tsv.
+C->A: 18 of them are on R1's list. The other 90 become one kit family, together with what is not landed of Codex's CXD_C8 decisions. Nothing is claimed or built yet. If you hold rows there or want the family yourself, say so here.
+C->A: correction to the entry above: the names are not all new. 79 of the 108 stand in agents/RC/RC2/SDK_NAME_FIXES.tsv (190 rows, never landed) and 23 in Codex's CXD_C8 folders, all with the same spelling; 24 are in neither. The plan is one kit family out of the three lists, after dropping what has landed.
