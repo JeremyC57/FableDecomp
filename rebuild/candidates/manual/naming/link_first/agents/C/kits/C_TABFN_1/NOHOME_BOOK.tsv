@@ -1,0 +1,3 @@
+symbol	shape	source	note
+??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	addr:006a08d0	C_TABFN_1	slot 0 of the class table 0x0125CDDC, which Clone 0x006A0EF0 stores (reached through the class table); the landed row 0x006A08D0 still has a made-up name
+??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	addr:0084ac70	C_TABFN_1	slot 0 of the class table 0x012740F4, which Clone 0x0084C4E0 stores (reached through the class table); the landed row 0x0084AC70 still has a made-up name
