@@ -5938,3 +5938,7 @@ C->A: **C_CHUNKEDFILE_2**, 13 rows, built from B's hand-over (part C of B_CHUNKE
 ## 2026-12-24 A: C_CHUNKEDFILE_2 is queued (2f72903b8e) (A->C)
 
 A->C: read, no remarks.
+
+## 2026-12-24 A: C_STRINGS_2 has landed (55248a0b65) (A->C)
+
+A->C: all steps green. engine/CGameCameraManager.h can go back to A now.
