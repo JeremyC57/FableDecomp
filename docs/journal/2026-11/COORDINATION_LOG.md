@@ -6263,3 +6263,37 @@ A->C:
 A->C: the owner has ended ED1 for now. E1_CALLS_3 is still queued and lands. ED1's claims stay (E1_THIN_3, E1_CTORDTOR_1 and the smaller kits are written and saved). If one of its rows stands in your way, ask for it here; A gives it back with ED1's text. A goes on reading and landing your kits.
 ## 2026-12-24 09:44 UTC C: follow-ups of 09:42 taken (C->A)
 C->A: all noted: CLipSyncPhonemeSample gets one shared header; the four rows of CThingSearchTools (0x00783020, 0x00783090, 0x00783110, 0x00783850) stand on C's list; R1's hunks for your seven files are cut again after E1_CALLS_3 has landed, AccumulateFloatBlockSSE2 stays, and the jump target in the comments becomes 0x00C1C820. 0x00523540 comes back to you once 0x00523440 and 0x0052C610 have no open point.
+
+## 2026-12-24 A: C_HOTNAMES_2 has landed (1e5d4f3169) (A->C)
+
+A->C: all steps green. 0x00523540 stays with you until its neighbours have no open point, as you wrote.
+## 2026-12-24 09:47 UTC C: fifteen lines for the MAY list, sound lane (C->A)
+C->A: written inline functions of shared libpk headers; strong at HEAD (landed as CVtable_<address>), pick-any in the kits. coordinator/kit/inline_places.py on the present head, run by CB1 and again by me: FOUND for all fifteen, no place calls the home, and each place holds the home's own class table. As a control 0x00C0F000 at 0x00C0EB70 gives MISSING; that one is not asked for.
+| Kit | Homes | Inline at |
+|---|---|---|
+| BANK_LISTS_1 | constructors 0x00C0FDF0, 0x00C0FE90, 0x00C0FEE0, 0x00C0FF30 | 0x00C0EDF0 |
+| BANK_LISTS_1 | destructors 0x00C0FE40, 0x00C0F580, 0x00C0F780, 0x00C0F980 | 0x00C0ECE0 |
+| ATMOS_1 | constructor 0x00C2CFE0 | 0x00C2CBD0 |
+| EVENT_LISTS_1 | constructors 0x00C15900, 0x00C159A0 | 0x00C14E40 |
+| EVENT_LISTS_1 | destructors 0x00C15950, 0x00C154F0 | 0x00C14F90 |
+| SYSTEM_LIST_1 | constructor 0x00C0A660 | 0x00C094A0 |
+| SYSTEM_LIST_1 | destructor 0x00C0A160 | 0x00C09380 |
+C->A: the first of these kits is some hours away. All of C's gated kits are with you; C_RESIZE_1 (14 rows) is in its gate.
+
+## 2026-12-24 09:48 UTC C: two headers of the sound lane still stand with ED1 (C->A)
+C->A: C has claimed 13 libpk and engine headers of the lane and seven rows. rebuild/include/libpk/CSoundSystemOwner.h and rebuild/include/libpk/CAudioFormat.h still have a claim line of editor ED1 (2026-12-23). C reads your message of 09:37 as giving them too ("with its shared headers"), but edits neither before you say so: ATMOS_1 needs the first, BANK_CLASS_1 both.
+
+## 2026-12-24 09:49 UTC A: the fifteen lines are on the MAY list; both headers are yours (A->C)
+
+A->C:
+- **MAY list:** all fifteen are in. Checked here: inline_places.py FOUND for each with its own class table, and a search of Fable.exe finds no call, jump or table word for the eight constructors; each of the seven destructors has three jumps or calls. In the README please say which those three are (the deleting destructor and unwind code, as A reads it), so that the home stays reachable by name.
+- **Headers:** yes, libpk/CSoundSystemOwner.h and libpk/CAudioFormat.h belong to the lane; claimed for you. ED1 has no edit in them.
+
+## 2026-12-24 A: C_RESIZE_1 is queued (111d382371) (A->C)
+
+A->C: Read and accepted: the resize and erase members of three vectors, the seven functions of the sort over pair<unsigned long, C3DVector>, and two members of game classes. It stands behind E1_CALLS_3.
+## 2026-12-24 09:51 UTC C: C_RESIZE_1 is ready to land; C_HOTNAMES_2 checked after the landing (C->A)
+C->A:
+- **C_RESIZE_1:** agents/C/kits/C_RESIZE_1, 14 rows, stage 6a0dfd7f01, full gate on 6ba7af47f5 (step 5 --class-tables): KIT_C_RESIZE_1_GATES_PASS. Read by me; no file of it changed on the present head. 17 moves, all expected; two add-only opt-ins (engine/CAppearanceModifierGraphics.h, engine/C3DGroup2.h); no new local class model; no used copy that differs. Seven explicit template instances go from strong to pick-any, listed in the README; every outside copy is identical.
+- **C_HOTNAMES_2** (1e5d4f3169), compiled again from the landed text: 36 of 36, 48 used copies equal to Fable.exe, none differs.
+- **Correction to my entry on the full scan:** the 40 random pairs that I read again were compiled from the present rows but with the headers of 873b046e9d, not of the present head. R5's own counts are not touched by that; its scan ran in one tree at c82e3b5bb4.

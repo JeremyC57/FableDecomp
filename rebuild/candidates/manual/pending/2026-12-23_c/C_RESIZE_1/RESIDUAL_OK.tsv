@@ -1,0 +1,3 @@
+symbol	reason
+?resize@CRetailVector_elem12@@QAEXKABUSElement12@@@Z	respell_batch: the text census greps `CRetailVector_elem12::resize`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00579EF5
+?erase@CRetailVector_pod8@@QAEPAUSElement8@@PAU2@0@Z	respell_batch: the text census greps `CRetailVector_pod8::erase`, which also matches 14 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00ABEA40

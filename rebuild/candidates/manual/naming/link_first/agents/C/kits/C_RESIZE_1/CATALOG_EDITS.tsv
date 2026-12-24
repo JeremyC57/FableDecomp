@@ -1,0 +1,7 @@
+address	field	old	new
+0046ffd0	Module	CRetailVector_elem24	std::vector<CAppearanceModifierGraphics::CEntry>
+00579ef5	Module	CRetailVector_elem12	std::vector<CTCInventoryExperience::ExperienceSpendInfo>
+00579f8a	Module	vector<EWeaponClass	std::vector<CTCInventoryExperience::ExperienceSpendInfo>
+0076aec0	Module	_global	std
+0076c000	Module	_global	std
+00abea40	Module	CRetailVector_pod8	std::vector<C3DVertexBlend2>

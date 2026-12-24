@@ -1,0 +1,7 @@
+address	name	evidence
+0046ffd0	std::vector<CAppearanceModifierGraphics::CEntry>::resize	STLport instance of the shared header
+00579ef5	std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize	STLport instance of the shared header
+00579f8a	std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize	Ego_r.pdb and FableWin.pdb
+0076aec0	std::__insertion_sort<std::pair<unsigned long, C3DVector> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>	STLport instance of the shared header
+0076c000	std::sort<std::pair<unsigned long, C3DVector> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>	STLport instance of the shared header
+00abea40	std::vector<C3DVertexBlend2>::erase	STLport instance of the shared header
