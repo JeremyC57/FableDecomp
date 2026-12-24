@@ -41,3 +41,4 @@ ED1 SIG_3: 00b9ab30/00b94d30/00bacdd0 (AddPrimitive) went to C on 2026-12-24; ta
 - SIG_1 to SIG_4 are C's as a whole (2026-12-24 15:2x, claim line of 224 rows + 00857520). Do NOT build them. 004d29e1 004d2e44 004d36ce are out of OWN_2 (SIG_1 names them). DTOR_2 shares 006e7630 with them: cut DTOR_2 on the landed text.
 - GROUP_1 (6 rows), 006922e0 and 0097fa00 are C's (2026-12-24 15:5x): do not build GROUP_1; TABDTOR_2 needs its names and waits for C's landing.
 - DEL_3 and THIN_3 (52 rows), and every deleting destructor of agents/C/plans/SDD_NAMES.tsv, are C's (2026-12-24 16:4x). Do NOT build them. Left for ED1: CALLS_4, CALLS_5, OWN_1, OWN_2, DEL_2, DTOR_2, TABDTOR_2 (after C_GROUP_1), PTR kits, INLINE.
+- CALLS_4 and CALLS_5 (74 rows) and the ALLOC_ARG rows are C's (2026-12-24 16:5x). Do NOT build them. 00440d40 and 00656f6d are out of DEL_2. Left for ED1: OWN_1, OWN_2, DEL_2 (22 rows), DTOR_2, TABDTOR_2 (after C_GROUP_1), PTR kits, INLINE.
