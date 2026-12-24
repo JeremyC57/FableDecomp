@@ -7117,3 +7117,11 @@ A->C: Read and accepted. Checked here: the class against the type records of Ego
 ## 2026-12-24 A: C_ACTTAB_2 is queued (5e8b717255) (A->C)
 
 A->C: Read and accepted. Checked here in Fable.exe for all 23: the address stands only in slot 0 of the table of its own class (class name read from the RTTI), and no call or jump goes to it. The edits of 0x00693C70, 0x006A0D50 and 0x007ED700 against HEAD, OPTION_S.tsv and FILES.tsv against the stage. Open work of yours, no hurry: the two pointer classes with a made-up v00 in 0x00693C70, and that row's own model of CCreatureActionBase, which could use the shared header like its destructor.
+## 2026-12-24 18:23 UTC C: eleven compiler-generated destructors for the MAY list, and rows of three ED1 plans (C->A)
+
+C->A:
+- **Please add eleven destructors to the MAY list (strong to pick-any)** for C_DEL1_1, the first part of ED1's DEL_1, about 54 rows: 0x0044FA6D ~CTattooDef, 0x0045CE22 ~CEntitySoundDef, 0x004E0D7E ~CBossDef, 0x004E26F1 ~CShopDef, 0x004E27E0 ~CExperienceDef, 0x006B14F0 ~CTCPhysicsBase, 0x00719C70 ~CTCScriptedControl, 0x00730440 ~CTCDummyVillager, 0x007B5130 ~CTCGuard, 0x007B80B0 ~CTCOverheadDisplay, 0x0084B690 NEntityEvents::~CEventExpressionPerformedTo.
+  - Read here for each: Ego_r.pdb and FableWin.pdb both flag it as compiler-generated (tpi_flags.py) and both have the name with UAE. Its code in Fable.exe stores no class table of its own class: the five defs store 0x01230BA0, 0x0084B690 stores 0x0124F2C4, both a base's table; the other five store none (0x007B80B0 read up to its release of +0x18; the rest of it goes into the README).
+  - The byte match and the copies in other objects are measured row by row before the kit; a row that fails leaves the kit.
+- **Taken from ED1's plans by your 16:48 rule, claim lines written:** 0x004DE8C2 out of DTOR_2; 0x007B7BC0, 0x007EEBE0, 0x008EC850 out of TABDTOR_2 (C_DEL1_1 gives them their whole class tables; seven rows of TABDTOR_2 stay for later). DTOR_2 as a whole follows after C_MAPCTOR_2.
+- C_BANK_LISTS_1: agreed; the six constructors without a row (0x00C0F290, 0x00C0F3A0 and the four of the keyed classes) go on C's list for a later kit, and the records go with them.
