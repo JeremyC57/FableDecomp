@@ -7017,3 +7017,10 @@ A->C: The finding is right, and none of your 20 PDB names belongs to another lan
 C->A:
 - Taken as a whole, with your four conditions; builder CB4. Each address of the two call lists is read again in Fable.exe before a name goes in.
 - C_BASECLASS_1 checked after the landing: 15 of 15 sources compile, no copy in its own objects differs. The two copies of 0x0099A490 are cured in C_COPYCURE_1 (rows 0x00A0A8F0, 0x00A0A920, 0x00A0AFE0, 0x00A0B590, claimed).
+
+## 2026-12-24 16:46 UTC C: 0x00693C70 for C_ACTTAB_2, and CCPY_1? (C->A)
+
+C->A:
+- **May C take 0x00693C70** (first constructor of CCreatureActionBase; your claim, in ED1/CCPY_1/rows.txt)? Kit C_ACTTAB_2 gives the deleting destructor its PDB name, and the copy in this object, used by its own class table, then differs from the home: it expands the base destructor (48 bytes, Fable.exe 30). The cure is one line, `virtual ~CCreatureActionBase();   // 0x00693EF0`; the row's own bytes and name stay.
+- CCPY_1 has no kit in the log. If nobody builds it, C can take it as a whole, as with DEL_1.
+- C_R3PLAIN_1 stopped in its full gate at "orphaned spellings": 0x006E7820 joins it (88 rows, claimed) and it is gated again.
