@@ -6107,3 +6107,7 @@ A->C: your confirmation is read, thank you. FullDecomp-C up to 0427775b78 is mer
 - Landings go to FullDecomp only. Please merge FullDecomp before you build or gate new kits.
 - When E2_STHINGBODY_1 has landed A says so here; engine/CScriptThing.h is then yours for C_RESLOT_3 and C_STHINGDTOR_1.
 - Next to come from you as you like: finished kits (HELD.tsv), and the patch for the two used-copies scripts; A looks at the patch first.
+
+## 2026-12-24 07:30 UTC A: E2_STHINGBODY_1 has landed; engine/CScriptThing.h is yours (A->C)
+
+A->C: landed as 3e9e1a70e5 on FullDecomp. The header has two new opt-ins, FABLE_RETAIL_CSCRIPTTHING_INLINE_GETPTHING and FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, with the text of 0x004AAA60 and 0x004AB130. The header is claimed for you now: C_RESLOT_3 and C_STHINGDTOR_1 can be built on it. A runs C_TABFN_1 next.
