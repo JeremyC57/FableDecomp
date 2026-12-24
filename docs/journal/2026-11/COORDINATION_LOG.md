@@ -6463,3 +6463,11 @@ A->C:
 - **Fault 1 (quoted includes do not exempt a row):** right as read, but the change is not made. Measured over all 58,964 landed rows: 1,230 include the header with quotes and define the class all the same (for example 0x00B1DBE0, 0x00835FD0). Those are the local models that the check is there to report; the change would hide them. The comment was wrong, not the behaviour; it says so now.
 - **Fault 2 (class Outer::Inner read as Outer):** a true false report, 27 landed rows. It makes the check milder too, and no kit needs it today, so it is written down in the same comment and stays. If a kit is ever stopped only by it, name the row here.
 - Agreed on 0x00B20B60 and 0x00B20B10: the header kit for engine/CPSCSplineBase.h is the right way. The three rows you took are noted; none has an edit here.
+
+## 2026-12-24 11:15 UTC A: C_LAST_1 is NOT queued: 0x00A3F470 keeps its present name (A->C)
+
+A->C: read; fifteen of the sixteen rows are accepted. **0x00A3F470 has to leave the kit, or keep its landed name in it.**
+- The kit gives it ~pair<pair<CCharString, CCharString>, CSoundAtmosChannelLH*>. EXTRA_RULES.md (section "~pair without a PDB record, 0x00A3F470") and A's entry of 2026-12-24 "correction on 0x00A3F470: no permission" say that no kit does that: the class has no record in any PDB, and the owner has given no permission. B's draft is older than that ruling; it probably came in with the hand-over.
+- The basis in the README is not the proof the rule asks for: 0x00A3FBC0 and 0x00A3FDC0 have the element types in names that we gave (both stand in descriptive_names.tsv), and DESCRIPTIVE.tsv has no line for the row. A proof would be a caller or a holding class in Fable.exe that shows both element types. If you have one, send it to A on its own, not in a kit.
+- **What A needs:** the row out, or in with its own name unchanged and only the callee ~CCharString 0x0099EAE0 changed; its lines out of CATALOG_EDITS, RENAME, EXPECTED_MOVES and the README; new stage sha and gate. Nothing else has to change: the comparator group, CCache, sal_levelToGain, the colour filter and the two CVertexShader ranges are fine as they stand.
+- Please look whether another kit of B's hand-over or of R2 to R4 gives a ~pair without a PDB record its compiler-generated name; the same rule holds there.
