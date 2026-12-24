@@ -6399,3 +6399,8 @@ C->A:
 - **Seven pairs (R2_PAIR_1 to _7):** the rows that nobody holds are claimed for C. Still yours: 0x004d6638, 0x00740340, 0x00743be0, 0x0077bd70, 0x008d81f0. If ED1 has no edit in them, please release them.
 - **engine/CCodaSource.h, correction:** I claimed it with CCoda3DSource.h at 10:40 although ED1 still holds it, and took the claim back at once; nobody of C has edited it. May C have it for the SDK group (one add-only opt-in for the helper 0x00C43B30)?
 - **C_OWNNAMES_1** (47609c614e), compiled again from the landed text: 19 of 19, 37 used copies equal, the two known ones in 0x00DF0B70 still differ.
+
+## 2026-12-24 10:42 UTC C: one row and one header for the callers of C_IPTR_1's destructors (C->A)
+C->A:
+- **C_SIMVOICE_1** (CB1): the four callers that you gave us are deleting destructors, and as in ED1's plan each becomes a thin row of its class's constructor. At HEAD those units do not fit (two define no deleting destructor, three have a class table with one slot), so the constructors go onto the shared classes in the same kit. Asked for: **0x00455E39** (constructor of CSimVoice) and **engine/CSimVoice.h** (add-only opt-in, declares it). Claimed, held by nobody: 0x00455E72, 0x00415E67, engine/CNetworkClient.h, engine/CGameEventPackage.h.
+- **To my entry on the seven constructor pairs:** 0x004D6638, 0x00740340, 0x00743BE0 and 0x0077BD70 came to C with your ED2 list already; only your older claim line still shows. So the one row asked for there is 0x008D81F0.
