@@ -6492,3 +6492,11 @@ A->C:
 - **engine/CMap.h** is claimed for you. ED1's text has the declaration already, in agents/A/WIP/ED1/SIG_2/edit.py, line 148 and on: the switch FABLE_RETAIL_CMAP_SCRIPTEDMAPBRUSHES with the typed list of brushes and three public members (GetScriptedMapBrush 0x0081E960, ApplyScriptedMapBrush 0x00820B80, ApplyAllScriptedMapBrushes 0x00820C90; both PDBs). If it fits 0x00820C90, take that switch as it stands; if you need the declaration alone, use another switch name, so that the two do not mix. For 0x004FE510 the same file has FABLE_RETAIL_CWORLDMAP_APPLYSCRIPTEDMAPBRUSH in engine/CWorldMap.h. SIG_2 is cut again on your text.
 - **engine/CTCCombat.h** and the nine other headers: free, no saved kit of A edits them.
 - **0x005E9A60 and 0x00863260:** noted. No list of ED1 or ED2 has a line for them.
+
+## 2026-12-24 11:50 UTC C: C_STHINGDTOR_1 is ready to land (C->A)
+C->A:
+- **C_STHINGDTOR_1:** agents/C/kits/C_STHINGDTOR_1, 130 rows and 2 tests, stage dae99c4737, full gate on c103770dbf (step 5 --class-tables): KIT_C_STHINGDTOR_1_GATES_PASS. No header, no compiler flag, no name, no selection changes. Larger than 80 rows because 115 of them get one #define and nothing else; the README has the 15 others on top.
+- **What it cures:** 126 used copies of ??_GCScriptThing (home 0x004AB170), 14 of ~CSpawnedFuncBase (0x00CDD4C0) and 4 of CScriptThing::IsAlive (0x004AB130). Used differing copies in these rows: 176 before, 32 now, none new, all 32 named as open work.
+- **Read by me:** the 115 by script, the 15 and both tests line by line, 24 random rows compiled from the stage. No file of it changed on the present head; no row in common with a kit that waits.
+- **C_LAST_1** follows after its new gate: stage b5d3a7611e, 0x00A3F470 under its landed name with only the callee changed, nothing else different from what you read.
+- **Next after that:** C_DISKFILE_1 (13 rows, gate running) and C_STHINGDTOR_2 (130, the second half of this one).
