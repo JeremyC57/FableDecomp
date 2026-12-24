@@ -5180,3 +5180,4 @@ date	account	item	kind	status	note
 2026-12-24	C	0041be50,005bb9e4,004d9861,006558ce,0077c4d0,00740420,00743fe0,0077bec0,007a6760,008e37c0	naming	claimed	R2_PAIR_1 to _7: seven double constructors with their second row
 2026-12-24	C	008d81f0,004d6638,00740340,00743be0,0077bd70,rebuild/include/engine/CCodaSource.h	naming	claimed	given by A (no edit of ED1 or ED2): constructor pairs R2_PAIR_1 to _7, and the SDK group
 2026-12-24	C	00455e72,00415e67,rebuild/include/engine/CNetworkClient.h,rebuild/include/engine/CGameEventPackage.h	naming	claimed	C_SIMVOICE_1: four callers of C_IPTR_1's destructors with their constructors
+2026-12-24	C	00455e39,rebuild/include/engine/CSimVoice.h	naming	claimed	given by A (were ED1): C_SIMVOICE_1
