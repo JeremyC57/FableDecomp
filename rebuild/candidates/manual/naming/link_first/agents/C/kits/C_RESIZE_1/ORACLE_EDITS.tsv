@@ -1,0 +1,6 @@
+address	field	old	new
+0046ffd0	name	CRetailVector_elem24::resize	std::vector<CAppearanceModifierGraphics::CEntry>::resize
+00579ef5	name	CRetailVector_elem12::resize	std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize
+00579f8a	name	std::vector<EWeaponClass,std::allocator<EWeaponClass>_>::_Umove<EWeaponClass*>	std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize
+0076aec0	name	_global::InsertionSort_0076aec0	std::__insertion_sort<std::pair<unsigned long, C3DVector> *, NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long>>
+00abea40	name	CRetailVector_pod8::erase	std::vector<C3DVertexBlend2>::erase

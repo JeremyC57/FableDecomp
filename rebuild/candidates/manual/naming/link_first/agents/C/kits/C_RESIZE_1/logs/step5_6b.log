@@ -1,0 +1,22 @@
+step4 regrade 14 / 14
+CALLTARGETS C_RESIZE_1: 31 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_RESIZE_1: 14 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+step5 C_RESIZE_1 14 rows done
+new-self definers (N4_TOOLS3): 1 landed objects outside the kit define 1 of the 13 new selves (orphan cache census)
+strong-definition pre-check: 14 row objects, 1 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 13 new selves (0 homes define no copy, 0 anonymous-namespace), 193 candidate objects read (24 landed compiled, 0 not compilable), 1 define the self: 1 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 0046ffd0 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z
+SELECTION_CHANGE 00579ef5 NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXIABUExperienceSpendInfo@CTCInventoryExperience@@@Z
+SELECTION_CHANGE 00579f8a NODUPLICATES -> ANY NOT STATED (template) ?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXI@Z
+SELECTION_CHANGE 0076aae0 NODUPLICATES -> ANY NOT STATED (template) ??$__linear_insert@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0U10@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+SELECTION_CHANGE 0076aec0 NODUPLICATES -> ANY NOT STATED (template) ??$__insertion_sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+SELECTION_CHANGE 0076c000 NODUPLICATES -> ANY NOT STATED (template) ??$sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
+SELECTION_CHANGE 00abea40 NODUPLICATES -> ANY NOT STATED (template) ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z
+SELECTION_CHANGE summary: 14 rows measured, 7 unchanged, 7 changed, 0 not measured
+ 
+step6 C_RESIZE_1: 0 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
