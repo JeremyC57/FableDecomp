@@ -1,0 +1,21 @@
+address	field	old	new
+00578f1a	Module	std::list<SRecord0x1C>	std::list<CSliderAnimator>
+00592ccd	Module	_global	std::_List_base<std::pair<NUISystem::CComponent*, NUISystem::CComponent*>>
+0059aaf9	Module	std::_Deque_iterator<NUISystem::CComponent*>	std::_Deque_iterator_base<NUISystem::CComponent*>
+0059ac9f	Module	std::_Deque_base<CComponent*>	std::_Deque_base<NUISystem::CComponent*>
+005c1489	Module	_unattributed	std
+005f911d	Module	_unattributed	std
+006400a0	Module	_unattributed	CCountedPointer<NDisplayView::CViewBase>
+006400b0	Module	CCountedPointer_006400a0	CCountedPointer<NDisplayView::CViewBase>
+00654e46	Module	std::_Deque_base<C2DVector>	std::_Deque_base<std::pair<CCharString, long>>
+00655516	Module	std::_Deque_base<C2DVector>	std::_Deque_base<std::pair<CCharString, long>>
+00655af3	Module	_global	std::list<NPlayerGui::CDrawDamage::SDamageValue>
+00655eb4	Module	_global	std::list<NPlayerGui::CDrawDamage::SDamageValue>
+0065f37a	Module	_global	std::list<CCountedPointer<CVillageTaskHorn>>
+0065fd39	Module	_global	std::list<CCountedPointer<CVillageTaskHorn>>
+0065fecb	Module	CRetailList_CValue_0065d533	std::_List_base<CCountedPointer<CVillageTaskPickCrops>>
+0067cff0	Module	std::list<CReactionMatch_*>	std::list<CReactionMatch*>
+0067e650	Module	_global	std
+006d75c0	Module	_global	`anonymous namespace'
+00758fc0	Module	SGI	std
+006d7640	Module	_global	`anonymous namespace'

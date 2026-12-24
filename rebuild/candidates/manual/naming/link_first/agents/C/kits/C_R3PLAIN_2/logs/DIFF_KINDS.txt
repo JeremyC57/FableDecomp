@@ -1,0 +1,1402 @@
+# C_R3PLAIN_2: every changed line against bd957490f2: 70 source files, 1841 lines. X is the class the row declares.
+# lines	files	pattern
+74	32	- };
+67	24	- }
+53	19	- (empty line)
+46	45	+ (empty line)
+36	22	- {
+15	11	+ }
+15	7	- public:
+13	13	+ #include "stlport/fable_containers.h"
+10	10	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+10	5	+ public:
+9	9	+ #define FABLE_RETAIL_STLP_LIST
+9	9	- class CBaseObject;
+9	8	- namespace std {
+9	9	- virtual void v00(); // ...
+8	8	+ #include "engine/CIntelligentPointer.h"
+8	8	- virtual void v00();
+7	7	+ #include "engine/CCountedPointer.h"
+6	6	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+6	6	+ namespace std {
+5	5	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
+5	4	+ };
+4	4	+ #include "stlport/fable_map.h"
+4	3	+ {
+3	3	+ #define FABLE_RETAIL_NINVENTORY_CITEM_QUESTFLAG
+3	3	+ #include "engine/NPlayerGui_CDrawDamage.h"
+3	3	+ #include "stlport/fable_deque.h"
+3	3	+ protected:
+2	2	+ #define FABLE_RETAIL_CHUNK_READER_PASS29
+2	2	+ #define FABLE_RETAIL_CTCBASE
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYBASE
+2	2	+ #define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
+2	2	+ #define FABLE_RETAIL_EXPERIENCE_ORB_CREATE_PASS29 // ...
+2	2	+ #define FABLE_RETAIL_STLP_COPY_BACKWARD_NOINLINE
+2	2	+ #define FABLE_RETAIL_STLP_LIST_CREATE_NODE_NOINLINE
+2	2	+ #define FABLE_RETAIL_STLP_LIST_ERASE_DECL
+2	2	+ #define FABLE_RETAIL_STLP_MAP
+2	2	+ #define FABLE_RETAIL_STLP_MAP_EMPTY
+2	2	+ #define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
+2	2	+ #define FABLE_RETAIL_STLP_RB_GLOBAL_DECREMENT_SIZE_BODY
+2	2	+ #define FABLE_RETAIL_STLP_SET_EMPTY
+2	2	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+2	2	+ #define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+2	2	+ #define FABLE_RETAIL_STLP_TREE_DEC_OUTOFLINE // ...
+2	2	+ #define FABLE_RETAIL_STLP_UNINIT_FALSE_FASTCALL_DECL
+2	2	+ #define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
+2	2	+ #define FABLE_RETAIL_THEME_FILL_HELPERS_PASS30
+2	2	+ #include "engine/CDefPointer.h"
+2	2	+ #include "engine/CDegradableDef.h"
+2	2	+ #include "engine/CWoundMorphs.h"
+2	2	+ #include "engine/NInventory_CTCInventoryBase.h"
+2	2	+ #include "fable_string.h"
+2	2	+ #include "rebuild_abi.h"
+2	2	+ class CDefString;
+2	2	+ class CViewBase;
+2	2	+ namespace NDisplayView {
+2	2	+ public: // ...
+2	2	- #include "rebuild_abi.h"
+1	1	+ #define FABLE_RETAIL_BASE_OBJECT
+1	1	+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CDATASTREAM
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+1	1	+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+1	1	+ #define FABLE_RETAIL_CVILLAGETASKHORN
+1	1	+ #define FABLE_RETAIL_STLP_COPY_NOINLINE
+1	1	+ #define FABLE_RETAIL_STLP_COPY_PTRS_FALSE_NOINLINE
+1	1	+ #include "engine/CHeroAbilityDef.h"
+1	1	+ #include "engine/CItem.h"
+1	1	+ #include "engine/CSliderAnimator.h"
+1	1	+ #include "engine/CVillageTaskHorn.h"
+1	1	+ #include "stlport/fable_containers.h" // ...
+1	1	+ class CHeroAbilityDef;
+1	1	+ class CReactionMatch;
+1	1	+ class CVillageTaskHorn;
+1	1	+ namespace NCameraModes {
+1	1	+ private:
+1	1	+ virtual bool GetModuleFOV(float& fov) const;
+1	1	+ virtual bool IsActive(); // ...
+1	1	+ virtual bool Validate(X&) const;
+1	1	+ virtual long GetType(); // ...
+1	1	+ virtual void Clear(); // ...
+1	1	+ virtual void ProcessButtonYReleased(); // ...
+1	1	+ virtual void v00(); // ...
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_COPY_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	- #include "engine/CIntelligentPointer.h"
+1	1	- #include "engine/CItem.h"
+1	1	- #include "fable_compiler.h"
+1	1	- class CBaseObjectPointer;
+1	1	- class CShape;
+1	1	- class CWideString;
+1	1	- namespace FableList_00578f1a {
+1	1	- namespace N0067e650 {
+1	1	- namespace N0067f040 {
+1	1	- namespace NInventory {
+1	1	- namespace NPlayerGui {
+1	1	- namespace NShape {
+1	1	- struct CReactionMatch_;
+1	1	- struct FableUmoveElem_005c1140;
+1	1	- struct FableUmoveElem_005f9a29;
+1	1	- virtual bool IsActive(); // ...
+1	1	- virtual long GetType(); // ...
+1	1	- virtual void Clear(); // ...
+1	1	- { // ...
+
+# lines that fit no pattern, in full: 1294
+00578f1a	- // std::list<SRecord0x1C>::_M_create_node(const SRecord0x1C&) -- STLport list node factory: malloc a 0x24-byte node and copy a 28-byte POD record into it
+00578f1a	- // Leaf: _M_create_node
+00578f1a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00578f1a, 31 bytes (`ret 4`).
+00578f1a	- // Callee: malloc 0x00BFEA0E (STLport's node allocator), cdecl `pop ecx` cleanup.
+00578f1a	- // Identity: the catalog label `_Cons_val<allocator<CAppearanceModifierGraphics::CEntry>,..>` names
+00578f1a	- // only the inlined construct step, and its element type does not fit: no Ego_r.pdb CEntry is 0x1C
+00578f1a	- // bytes.  The only caller, 0x0057929A, is the list insert(where, value) (`this` left in ecx; it links
+00578f1a	- // the node before `where`: node+0 = where, node+4 = where->prev), i.e. an STLport _List_node
+00578f1a	- // {_M_next, _M_prev, _M_data +8} -- the same shape as 0x005BAC52.
+00578f1a	- // Shape: /Os TU (unaligned address, `pop ecx`, `push 7 ; pop ecx` count): `#pragma optimize("s", on)`;
+00578f1a	- // the placement new null-tests &node->_M_data, and the POD element copies as one `rep movsd`.
+00578f1a	- #pragma optimize("s", on)
+00578f1a	- extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
+00578f1a	- inline void* operator new(unsigned int, void* where) { return where; }
+00578f1a	+ // protected: struct std::_List_node<class CSliderAnimator> * __thiscall std::list<class CSliderAnimator, class std::allocator<class CSliderAnimator>>::_M_create_node(class CSliderAnimator const &)
+00578f1a	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00578F1A.
+00578f1a	+ // Leaf: ?_M_create_node@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@IAEPAU?$_List_node@VCSliderAnimator@@@2@ABVCSliderAnimator@@@Z
+00578f1a	+ #pragma optimize("s",on)
+00578f1a	+ template std::_List_node<CSliderAnimator> * std::list<CSliderAnimator, std::allocator<CSliderAnimator> >::_M_create_node(CSliderAnimator const &);
+00578f1a	- struct SRecord0x1C {                                       // 28-byte POD element (type not identified)
+00578f1a	-     long m_words[7];
+00578f1a	- struct _List_node_base {
+00578f1a	-     _List_node_base* _M_next;                              // +0x00
+00578f1a	-     _List_node_base* _M_prev;                              // +0x04
+00578f1a	- struct _List_node : _List_node_base {
+00578f1a	-     SRecord0x1C _M_data;                                   // +0x08
+00578f1a	- struct list {
+00578f1a	-     _List_node_base* _M_node;
+00578f1a	-     _List_node* _M_create_node(const SRecord0x1C& x);
+00578f1a	- _List_node* list::_M_create_node(const SRecord0x1C& x)
+00578f1a	-     _List_node* p = (_List_node*)malloc(sizeof(_List_node));
+00578f1a	-     new (&p->_M_data) SRecord0x1C(x);
+00578f1a	-     return p;
+00579a4b	- // Leaf: ?_M_insert_overflow@
+00579a4b	+ // Leaf: ?_M_insert_overflow@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@IAEXPAUExperienceSpendInfo@CTCInventoryExperience@@ABU34@ABU__false_type@2@I_N@Z
+00579a4b	+     _Tp* allocate(unsigned int __n, const void* __hint = 0);           // 0x00578BDE
+00579a4b	-     _Tp* allocate(unsigned int __n, const void* __hint = 0);                    // 0x00578BDE
+00592ccd	- #pragma optimize("s",on)
+00592ccd	- // Leaf: ?clear_00592ccd@List@@QAEXXZ
+00592ccd	- // Name: clear_00592ccd is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00592ccd	- //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00592ccd	- //   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::clear; later evidence replaces it.
+00592ccd	- //   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Clear@List@@QAEXXZ was a shared catalog label, also
+00592ccd	- //   defined at 0x0042A168, 0x0042A1E3, 0x004DA3E7, 0x0056CAD0, 0x0057F58E, 0x00592BA7 and 29 more. Callers resolve through the alias table: they keep their spelling (?clear@list_T_005932a3@std@@QAEXXZ), which only this address
+00592ccd	- //   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+00592ccd	- //   The body is an instance of _List_base<T>::clear (masked bytes equal to its named rows); T not determinable.
+00592ccd	- //   Rejected name evidence (PB1 review 2026-12-21, cheaper edit; owner "Yes to both"): caller spelling is a made-up class (list_T_<addr>): cheaper edit (generated / descriptive self). Evidence seen: -.
+00592ccd	- //   The class token List is a pre-existing stand-in, kept because renaming it would move other symbols.
+00592ccd	- // Circular doubly-linked list clear (mislabelled `SortTreeRecursively` in the manifest).
+00592ccd	- // __fastcall this=ecx. this+0 = sentinel node; node[0]=next, node[4]=prev.
+00592ccd	- // The head re-reads are faithful: the free helper may alias, so the loop test reloads it.
+00592ccd	- struct Node { Node* next; Node* prev; };
+00592ccd	- struct List { Node* head; void clear_00592ccd(); };
+00592ccd	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00592ccd	- void List::clear_00592ccd() {
+00592ccd	-     Node* n = this->head->next;
+00592ccd	-     while (n != this->head) {
+00592ccd	-         Node* cur = n;
+00592ccd	-         n = n->next;
+00592ccd	-         free(cur);
+00592ccd	-     this->head->next = this->head;
+00592ccd	-     this->head->prev = this->head;
+00592ccd	+ // public: void __thiscall std::_List_base<struct std::pair<class NUISystem::CComponent *, class NUISystem::CComponent *>, class std::allocator<struct std::pair<class NUISystem::CComponent *, class NUISystem::CComponent *>>>::clear(void)
+00592ccd	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00592CCD.
+00592ccd	+ // Leaf: ?clear@?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEXXZ
+00592ccd	+ namespace NUISystem { class CComponent; }
+00592ccd	+ #pragma optimize("s", on)
+00592ccd	+ template void std::_List_base<std::pair<NUISystem::CComponent *, NUISystem::CComponent *>, std::allocator<std::pair<NUISystem::CComponent *, NUISystem::CComponent *> > >::clear();
+0059310d	+ #pragma optimize("y", off)
+0059310d	- #pragma optimize("y", off)
+0059310d	- #include <stddef.h>
+0059310d	+ #include <new>
+0059310d	- struct __false_type { __false_type() { } };
+0059310d	- struct random_access_iterator_tag { random_access_iterator_tag() { } };
+0059310d	- template <class _Tp> class allocator { public: allocator() { } };
+0059310d	- template <class _T1, class _T2> struct pair {
+0059310d	-     _T1 first;
+0059310d	-     _T2 second;
+0059310d	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+0059310d	- class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0059310d	-     _Value _M_data;
+0059310d	- template <class _Tp, class _Alloc>
+0059310d	- class _Vector_base {
+0059310d	-     _Tp* _M_start;                                              // +0x00
+0059310d	-     _Tp* _M_finish;                                             // +0x04
+0059310d	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;     // +0x08
+0059310d	- template <class _RandomAccessIter, class _OutputIter, class _Distance>                  // 0x0059266B (same-TU body)
+0059310d	- __declspec(noinline) _OutputIter __fastcall __copy(_RandomAccessIter __first, _RandomAccessIter __last,
+0059310d	-                                                    _OutputIter __result, const random_access_iterator_tag&, _Distance*)
+0059310d	-     for (_Distance __n = __last - __first; __n > 0; --__n) {
+0059310d	-         *__result = *__first;
+0059310d	-         ++__first;
+0059310d	-         ++__result;
+0059310d	-     return __result;
+0059310d	- template <class _Tp>
+0059310d	- inline _Tp* __copy_ptrs(_Tp* __first, _Tp* __last, _Tp* __result, const __false_type&)
+0059310d	-     return __copy(__first, __last, __result, random_access_iterator_tag(), (ptrdiff_t*)0);
+0059310d	- template <class _Tp> inline void _Destroy(_Tp* __pointer) { __pointer->~_Tp(); }
+0059310d	- template <class _Tp, class _Alloc = allocator<_Tp> >
+0059310d	- class vector : protected _Vector_base<_Tp, _Alloc> {
+0059310d	-     typedef _Tp* iterator;
+0059310d	-     typedef __false_type _TrivialAss;
+0059310d	-     iterator end() { return this->_M_finish; }
+0059310d	-     iterator erase(iterator __position)
+0059310d	-         if (__position + 1 != end())
+0059310d	-             __copy_ptrs(__position + 1, this->_M_finish, __position, _TrivialAss());
+0059310d	-         --this->_M_finish;
+0059310d	-         _Destroy(this->_M_finish);
+0059310d	-         return __position;
+0059310d	- template std::vector<TElem>::iterator std::vector<TElem>::erase(std::vector<TElem>::iterator);
+0059310d	+ template CTCInventory::CContextSensitiveItem* std::vector<CTCInventory::CContextSensitiveItem>::erase(CTCInventory::CContextSensitiveItem*);
+0059aa43	- // Leaf: _M_create_nodes
+0059aa43	+ // Leaf: ?_M_create_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
+0059aa43	- #include <stdlib.h>
+0059aa43	- template <class T> class __malloc_node_allocator {      // STLport allocator over malloc/free (0x00BFEA0E / 0x00BFEA14)
+0059aa43	-     T* allocate(size_t n) { return (T*)malloc(n * sizeof(T)); }
+0059aa43	-     void deallocate(T* p, size_t) { if (p) free(p); }
+0059aa43	- inline size_t __deque_buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
+0059aa43	- template <class T> class _Deque_base {
+0059aa43	-     static size_t buffer_size() { return __deque_buf_size(sizeof(T)); }
+0059aa43	-     unsigned char             _M_start[0x10];          // +0x00 iterator
+0059aa43	-     unsigned char             _M_finish[0x10];         // +0x10 iterator
+0059aa43	-     T**                       _M_map;                  // +0x20
+0059aa43	-     __malloc_node_allocator<T> _M_node_alloc;
+0059aa43	-     size_t                    _M_map_size;             // +0x24
+0059aa43	-     void _M_create_nodes(T** nstart, T** nfinish)
+0059aa43	-         T** cur;
+0059aa43	-         for (cur = nstart; cur < nfinish; ++cur)
+0059aa43	-             *cur = _M_node_alloc.allocate(buffer_size());
+0059aa43	-     void _M_destroy_nodes(T** nstart, T** nfinish)
+0059aa43	-         for (T** n = nstart; n < nfinish; ++n)
+0059aa43	-             _M_node_alloc.deallocate(*n, buffer_size());
+0059aa43	- template void _Deque_base<NUISystem::CComponent*>::_M_create_nodes(NUISystem::CComponent***, NUISystem::CComponent***);
+0059aa43	+ template void std::_Deque_base<NUISystem::CComponent*, std::allocator<NUISystem::CComponent*> >::_M_create_nodes(NUISystem::CComponent***, NUISystem::CComponent***);
+0059aa64	- // Grade: DIFFER(33v34) -- catalog row also holds the separate 1-byte `ret` function at 0x0059AA85; this source is a RELOCATION_MATCH against the 33-byte retail body (qx.py). Re-bound the row to 33 bytes, then land.
+0059aa64	- // Leaf: _M_destroy_nodes
+0059aa64	+ // Leaf: ?_M_destroy_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
+0059aa64	- // Catalog row: 34 bytes -- it also swallows the separate 1-byte function at 0x0059AA85 (a lone `ret`), so no
+0059aa64	- // single compiled symbol can equal the catalog oracle; this source is the 33-byte body.
+0059aa64	+ // The lone `ret` at 0x0059AA85 is a function of its own.
+0059aa64	- template <class T> class _Deque_base {
+0059aa64	+ template <class T, class A = allocator<T> > class _Deque_base {
+0059aa64	- template <class T> void _Deque_base<T>::_M_destroy_nodes(_Map_pointer start, _Map_pointer finish)
+0059aa64	+ template <class T, class A> void _Deque_base<T, A>::_M_destroy_nodes(_Map_pointer start, _Map_pointer finish)
+0059aaf9	- // std::_Deque_iterator<NUISystem::CComponent*>::_M_increment() -- step to the next element, moving to the next 128-byte block at the end of one
+0059aaf9	- // Leaf: _M_increment
+0059aaf9	+ // std::_Deque_iterator_base<NUISystem::CComponent*>::_M_increment() -- step to the next element, moving to the next 128-byte block at the end of one
+0059aaf9	+ // Leaf: ?_M_increment@?$_Deque_iterator_base@PAVCComponent@NUISystem@@@std@@QAEXXZ
+0059aaf9	- #include <stddef.h>
+0059aaf9	- inline size_t __deque_buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
+0059aaf9	- template <class T> struct _Deque_iterator {
+0059aaf9	-     typedef T** _Map_pointer;
+0059aaf9	-     static size_t _S_buffer_size() { return __deque_buf_size(sizeof(T)); }
+0059aaf9	-     T*          _M_cur;                                  // +0x00
+0059aaf9	-     T*          _M_first;                                // +0x04
+0059aaf9	-     T*          _M_last;                                 // +0x08
+0059aaf9	-     _Map_pointer _M_node;                                // +0x0c
+0059aaf9	-     void _M_set_node(_Map_pointer new_node)
+0059aaf9	-         _M_last = (_M_first = *(_M_node = new_node)) + ptrdiff_t(_S_buffer_size());
+0059aaf9	-     void _M_increment()
+0059aaf9	-         if (++_M_cur == _M_last) {
+0059aaf9	-             _M_set_node(_M_node + 1);
+0059aaf9	-             _M_cur = _M_first;
+0059aaf9	- template struct _Deque_iterator<NUISystem::CComponent*>;
+0059aaf9	+ template struct std::_Deque_iterator_base<NUISystem::CComponent*>;
+0059ac9f	- // Leaf: _M_initialize_map
+0059ac9f	+ // Leaf: ?_M_initialize_map@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEXI@Z
+0059ac9f	- template <class _Tp> struct allocator {
+0059ac9f	+ template <class _Tp> class allocator {
+0059ac9f	- struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0059ac9f	+ class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+0059ac9f	- template <class _Tp> struct _Deque_base {
+0059ac9f	+ template <class _Tp, class _Alloc = allocator<_Tp> > class _Deque_base {
+0059ac9f	- template <class _Tp>
+0059ac9f	- void _Deque_base<_Tp>::_M_initialize_map(size_t __num_elements)
+0059ac9f	+ template <class _Tp, class _Alloc>
+0059ac9f	+ void _Deque_base<_Tp, _Alloc>::_M_initialize_map(size_t __num_elements)
+0059ac9f	- template struct _Deque_base<NUISystem::CComponent*>;
+0059ac9f	+ template class _Deque_base<NUISystem::CComponent*>;
+0059b4fe	+ // Copies: _M_destroy_nodes is declared `extern template`: it is the row 0x0059AA64. A copy written here has a frame pointer, because this
+0059b4fe	+ //   file is compiled with `optimize("y", off)`; the home has none.
+0059b4fe	+ extern template void std::_Deque_base<NUISystem::CComponent*, std::allocator<NUISystem::CComponent*> >::_M_destroy_nodes(NUISystem::CComponent***, NUISystem::CComponent***);   // 0x0059AA64
+005c10f7	- template <class _Tp> class allocator { public: allocator() { } };
+005c10f7	+ template <class _Tp> class allocator { public: allocator() { }
+005c10f7	+     _Tp* allocate(unsigned int __n, const void* = 0);           // 0x005C0436 for CItem
+005c10f7	-     _Value allocate(unsigned int __n, const void* = 0);
+005c1140	- #pragma optimize("s",on)
+005c1140	+ // class NInventory::CItem * __fastcall std::uninitialized_fill_n<class NInventory::CItem *, unsigned int, class NInventory::CItem>(class NInventory::CItem *, unsigned int, class NInventory::CItem const &)
+005c1140	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1140.
+005c1140	+ // Leaf: ??$uninitialized_fill_n@PAVCItem@NInventory@@IV12@@std@@YIPAVCItem@NInventory@@PAV12@IABV12@@Z
+005c1140	+ #pragma optimize("s", on)
+005c1140	+ template NInventory::CItem* __fastcall std::uninitialized_fill_n(NInventory::CItem*, unsigned int, const NInventory::CItem&);
+005c1140	- // vector<EWeaponClass>::_Umove @ 0x005c1140
+005c1140	- // push ebp; mov ebp,esp; lea eax,[ebp+0xb]; push eax; push [ebp+8];
+005c1140	- // call construct; pop ebp; ret 4   (stdcall, one pointer arg + stack local)
+005c1140	- void FABLE_STDCALL FableUmove_construct_005c1140(FableUmoveElem_005c1140* p, char* local);
+005c1140	- extern "C" void FABLE_STDCALL FableUmove_005c1140(FableUmoveElem_005c1140* p)
+005c1140	-     char local;
+005c1140	-     FableUmove_construct_005c1140(p, &local);
+005c1153	- // Leaf: ??$__find_if@
+005c1153	+ // Leaf: ??$__find_if@PBVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPBVCItem@NInventory@@PBV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+005c1153	- template const CItem* __fastcall std::__find_if(const CItem*, const CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, CItem, long> >, const std::random_access_iterator_tag&);
+005c1153	+ template const NInventory::CItem* __fastcall std::__find_if(const NInventory::CItem*, const NInventory::CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long> >, const std::random_access_iterator_tag&);
+005c11fa	- // Leaf: ??$__find_if@
+005c11fa	+ // Leaf: ??$__find_if@PAVCItem@NInventory@@V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@std@@@std@@YIPAVCItem@NInventory@@PAV12@0V?$binder2nd@V?$const_mem_fun1_ref_t@_NVCItem@NInventory@@J@std@@@0@ABUrandom_access_iterator_tag@0@@Z
+005c11fa	- template CItem* __fastcall std::__find_if(CItem*, CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, CItem, long> >, const std::random_access_iterator_tag&);
+005c11fa	+ template NInventory::CItem* __fastcall std::__find_if(NInventory::CItem*, NInventory::CItem*, std::binder2nd<std::const_mem_fun1_ref_t<bool, NInventory::CItem, long> >, const std::random_access_iterator_tag&);
+005c135e	- // Leaf: ??$__copy_backward@
+005c135e	+ // Leaf: ??$__copy_backward@PAVCItem@NInventory@@PAV12@H@std@@YIPAVCItem@NInventory@@PAV12@00ABUrandom_access_iterator_tag@0@PAH@Z
+005c135e	- struct input_iterator_tag {};
+005c135e	- struct forward_iterator_tag : public input_iterator_tag {};
+005c135e	- struct bidirectional_iterator_tag : public forward_iterator_tag {};
+005c135e	- struct random_access_iterator_tag : public bidirectional_iterator_tag {};
+005c135e	- struct CItem_Assignable : CItem {
+005c135e	-     CItem_Assignable& operator=(const CItem_Assignable& other);       // 0x005C0C24
+005c135e	- template <class RandomAccessIter, class BidirectionalIter, class Distance>
+005c135e	- BidirectionalIter __fastcall __copy_backward(RandomAccessIter first, RandomAccessIter last, BidirectionalIter result,
+005c135e	-                                              const random_access_iterator_tag&, Distance*)
+005c135e	-     for (Distance n = last - first; n > 0; --n)
+005c135e	-         *--result = *--last;
+005c135e	-     return result;
+005c135e	- template CItem_Assignable* __fastcall __copy_backward(CItem_Assignable*, CItem_Assignable*, CItem_Assignable*, const random_access_iterator_tag&, int*);
+005c135e	+ template NInventory::CItem* __fastcall std::__copy_backward(NInventory::CItem*, NInventory::CItem*, NInventory::CItem*, const std::random_access_iterator_tag&, int*);
+005c144a	- template <class _Tp> class allocator { public: allocator() { } };
+005c144a	+ template <class _Tp> class allocator { public: allocator() { }
+005c144a	+     _Tp* allocate(unsigned int __n, const void* = 0);           // 0x005C0436 for CItem
+005c144a	-     _Value allocate(unsigned int __n, const void* = 0);
+005c1489	- #pragma optimize("s",on)
+005c1489	- // CForwarder_005c1489::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x005C135E with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+005c1489	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1489, oracle length 21 bytes.
+005c1489	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005c1489	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005c1489	- //
+005c1489	- // Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
+005c1489	- // A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
+005c1489	- // are passed to the __fastcall helper @ 0x005C135E together with a 1-byte empty tag
+005c1489	- // temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
+005c1489	- // result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
+005c1489	- // One of 46 bodies of this shape.
+005c1489	- // NF419 (2026-11-25): no `#pragma optimize("y", off)`: this row's object is byte-identical without it (size mode keeps the
+005c1489	- //   leaf's frame; T3 nf416 audit).
+005c1489	+ // class NInventory::CItem * __fastcall std::__copy_backward_ptrs<class NInventory::CItem *, class NInventory::CItem *>(class NInventory::CItem *, class NInventory::CItem *, class NInventory::CItem *, struct std::__false_type const &)
+005c1489	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005C1489.
+005c1489	+ // Leaf: ??$__copy_backward_ptrs@PAVCItem@NInventory@@PAV12@@std@@YIPAVCItem@NInventory@@PAV12@00ABU__false_type@0@@Z
+005c1489	+ #pragma optimize("s", on)
+005c1489	+ template NInventory::CItem * std::__copy_backward_ptrs<NInventory::CItem *, NInventory::CItem * >(NInventory::CItem *, NInventory::CItem *, NInventory::CItem *, const std::__false_type&);
+005c1489	- struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+005c1489	- struct CForwarder_005c1489 {
+005c1489	-     void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x005C135E
+005c1489	-     void* Forward_CForwarder_005c1489(void* first, void* unused);
+005c1489	- void* CForwarder_005c1489::Forward_CForwarder_005c1489(void* first, void* unused)
+005c1489	-     return Helper(first, SScalarTag(), 0);
+005c2831	- struct random_access_iterator_tag { random_access_iterator_tag() {} };
+005c2831	+ namespace std { struct random_access_iterator_tag { random_access_iterator_tag() {} }; }
+005c2831	- CItem* __fastcall __copy_backward(CItem* first, CItem* last, CItem* result, const random_access_iterator_tag&, int*)   // 0x005C135E
+005c2831	+ template <class _RandomIter, class _BidiIter, class _Distance>
+005c2831	+ _BidiIter __fastcall __copy_backward(_RandomIter first, _RandomIter last, _BidiIter result, const random_access_iterator_tag&, _Distance*)
+005c2831	-     for (int n = int(last - first); n > 0; --n)
+005c2831	+     for (_Distance n = last - first; n > 0; --n)
+005c2831	-     return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+005c2831	+     return std::__copy_backward(first, last, result, std::random_access_iterator_tag(), (int*)0);
+005ccbbd	- // CTCInventoryStats::GetHeroSexualityAsString(long sexuality) -- the localised stats label for the hero's sexuality: TEXT_GUI_STATS_LABEL_SEX_UNKNOWN for 0, else the label for SEX_STRAIGHT (1), SEX_BI (2), SEX_GAY (3) or NONE
+005ccbbd	+ // CTCInventoryStats::GetHeroSexualityAsString(EHeroSexuality sexuality) -- the localised stats label for the hero's sexuality: TEXT_GUI_STATS_LABEL_SEX_UNKNOWN for 0, else the label for SEX_STRAIGHT (1), SEX_BI (2), SEX_GAY (3) or NONE
+005ccbbd	+ // Leaf: ?GetHeroSexualityAsString@CTCInventoryStats@@QAE?AVCWideString@@W4EHeroSexuality@@@Z
+005ccbbd	- struct CTCInventoryStats {
+005ccbbd	-     CWideString GetHeroSexualityAsString(long sexuality);
+005ccbbd	+ class CTCInventoryStats { public:
+005ccbbd	+     CWideString GetHeroSexualityAsString(EHeroSexuality sexuality);
+005ccbbd	- CWideString CTCInventoryStats::GetHeroSexualityAsString(long sexuality)
+005ccbbd	+ CWideString CTCInventoryStats::GetHeroSexualityAsString(EHeroSexuality sexuality)
+005ed260	- // CClass_005ed260::vfunc_5(long*) -- stores 0x3e4ccccd through the out-pointer and returns true
+005ed260	- // Leaf: vfunc_5
+005ed260	+ // NCameraModes::CScriptModuleTavernGame::GetModuleFOV(float& fov) const -- gives the fixed field of view 0.2f and returns true
+005ed260	+ // Leaf: ?GetModuleFOV@CScriptModuleTavernGame@NCameraModes@@UBE_NAAM@Z
+005ed260	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+005ed260	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+005ed260	- // Tiny-body shape `GetConstantOut` synthesised from the instruction pattern (the class comes from the
+005ed260	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+005ed260	- // placeholder); member names are descriptive.
+005ed260	- struct CClass_005ed260 {
+005ed260	-     bool vfunc_5(long* out);                  // the constant may be a float's bits; it is stored as a dword
+005ed260	+ // Name: Ego_r.pdb and FableWin.pdb.
+005ed260	+ class CScriptModuleTavernGame {
+005ed260	- bool CClass_005ed260::vfunc_5(long* out)
+005ed260	+ bool CScriptModuleTavernGame::GetModuleFOV(float& fov) const
+005ed260	-     *out = 0x3e4ccccd;
+005ed260	+     fov = 0.2f;
+005f911d	- #pragma optimize("s",on)
+005f911d	- // CForwarder_005f911d::Forward(void*, void*) -- frame-pointer forwarder to the __fastcall helper @ 0x005F8C63 with an empty tag (homed in the dead second slot) and a zero; the second argument is unused
+005f911d	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F911D, oracle length 21 bytes.
+005f911d	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+005f911d	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+005f911d	- //
+005f911d	- // Retail bytes:  push ebp ; mov ebp,esp ; push 0 ; lea eax,[ebp+0Bh] ; push eax ; push [ebp+8] ; call Helper ; pop ebp ; ret 8
+005f911d	- // A two-argument forwarder in a frame-pointer translation unit: the first argument and a zero
+005f911d	- // are passed to the __fastcall helper @ 0x005F8C63 together with a 1-byte empty tag
+005f911d	- // temporary that VC homes in the high byte of the (dead) second argument's slot; the helper's
+005f911d	- // result rides through eax. The manifest label (`_Copy_impl<CArray<...>>`) is propagated.
+005f911d	- // One of 46 bodies of this shape.
+005f911d	- #pragma optimize("y", off)              // frame pointer kept in this TU
+005f911d	+ // struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> * __fastcall std::__copy_ptrs<struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> const *, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *>(struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> const *, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> const *, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *, struct std::__false_type const &)
+005f911d	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F911D.
+005f911d	+ // Leaf: ??$__copy_ptrs@PBU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@PAU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PBU10@0PAU10@ABU__false_type@0@@Z
+005f911d	+ #pragma optimize("s", on)
+005f911d	+ template std::pair<long, CDefPointer<CHeroAbilityDef const> > * std::__copy_ptrs<std::pair<long, CDefPointer<CHeroAbilityDef const> > const *, std::pair<long, CDefPointer<CHeroAbilityDef const> > * >(std::pair<long, CDefPointer<CHeroAbilityDef const> > const *, std::pair<long, CDefPointer<CHeroAbilityDef const> > const *, std::pair<long, CDefPointer<CHeroAbilityDef const> > *, const std::__false_type&);
+005f911d	- struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
+005f911d	- struct CForwarder_005f911d {
+005f911d	-     void* Helper(void* first, const SScalarTag& tag, long zero);   // 0x005F8C63
+005f911d	-     void* Forward_CForwarder_005f911d(void* first, void* unused);
+005f911d	- void* CForwarder_005f911d::Forward_CForwarder_005f911d(void* first, void* unused)
+005f911d	-     return Helper(first, SScalarTag(), 0);
+005f9a29	- #pragma optimize("s",on)
+005f9a29	+ // struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> * __fastcall std::uninitialized_fill_n<struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *, unsigned int, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>>>(struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> *, unsigned int, struct std::pair<long, class CDefPointer<class CHeroAbilityDef const>> const &)
+005f9a29	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005F9A29.
+005f9a29	+ // Leaf: ??$uninitialized_fill_n@PAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@std@@IU12@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCHeroAbilityDef@@@@@0@PAU10@IABU10@@Z
+005f9a29	+ #pragma optimize("s", on)
+005f9a29	+ typedef std::pair<long, CDefPointer<const CHeroAbilityDef> > CEntry;
+005f9a29	+ template CEntry* __fastcall std::uninitialized_fill_n(CEntry*, unsigned int, const CEntry&);
+005f9a29	- // vector<EWeaponClass>::_Umove @ 0x005f9a29
+005f9a29	- // push ebp; mov ebp,esp; lea eax,[ebp+0xb]; push eax; push [ebp+8];
+005f9a29	- // call construct; pop ebp; ret 4   (stdcall, one pointer arg + stack local)
+005f9a29	- void FABLE_STDCALL FableUmove_construct_005f9a29(FableUmoveElem_005f9a29* p, char* local);
+005f9a29	- extern "C" void FABLE_STDCALL FableUmove_005f9a29(FableUmoveElem_005f9a29* p)
+005f9a29	-     char local;
+005f9a29	-     FableUmove_construct_005f9a29(p, &local);
+0061a170	- // CTCInventoryQuests::vfunc_61() -- in test-quest list mode, toggles "show all test quests" and rewinds the selection and the top of the list
+0061a170	+ // CTCInventoryQuests::ProcessButtonYReleased() -- in test-quest list mode, toggles "show all test quests" and rewinds the selection and the top of the list
+0061a170	+ // Leaf: ?ProcessButtonYReleased@CTCInventoryQuests@@UAEXXZ
+0061a170	- // 0x20 lower in retail (eight 12-byte vectors before them). The real method name is unknown (catalog label kept).
+0061a170	+ // 0x20 lower in retail (eight 12-byte vectors before them).
+0061a170	-     unsigned char _pad_0x00[0x157];
+0061a170	+     unsigned char _pad_0x04[0x153];
+0061a170	-     void vfunc_61();
+0061a170	- void CTCInventoryQuests::vfunc_61()
+0061a170	+ void CTCInventoryQuests::ProcessButtonYReleased()
+0061a1a0	- // CTCInventoryQuests::vfunc_71() -- steps the screen's static test-quest index forward, wrapping to 0 past the last entry
+0061a1a0	+ // CTCInventoryQuests::IncrementQuestCardItemSelection() -- steps the screen's static test-quest index forward, wrapping to 0 past the last entry
+0061a1a0	+ // Leaf: ?IncrementQuestCardItemSelection@CTCInventoryQuests@@UAEXXZ
+0061a1a0	- // The real method name is unknown (catalog label kept).
+0061a1a0	- class CTCInventoryQuests { public:
+0061a1a0	-     void vfunc_71();
+0061a1a0	+ class CTCInventoryQuests { public: virtual void IncrementQuestCardItemSelection();
+0061a1a0	- void CTCInventoryQuests::vfunc_71()
+0061a1a0	+ void CTCInventoryQuests::IncrementQuestCardItemSelection()
+0061a1d0	- // CTCInventoryQuests::vfunc_72() -- steps the screen's static test-quest index back, wrapping to the last entry below 0
+0061a1d0	+ // CTCInventoryQuests::DecrementQuestCardItemSelection() -- steps the screen's static test-quest index back, wrapping to the last entry below 0
+0061a1d0	+ // Leaf: ?DecrementQuestCardItemSelection@CTCInventoryQuests@@UAEXXZ
+0061a1d0	- // memory decrement and a sign test. `this` is unused. The real method name is unknown (catalog label kept).
+0061a1d0	+ // memory decrement and a sign test. `this` is unused.
+0061a1d0	- class CTCInventoryQuests { public:
+0061a1d0	-     void vfunc_72();
+0061a1d0	+ class CTCInventoryQuests { public: virtual void DecrementQuestCardItemSelection();
+0061a1d0	- void CTCInventoryQuests::vfunc_72()
+0061a1d0	+ void CTCInventoryQuests::DecrementQuestCardItemSelection()
+006253d0	- // Leaf: ?resize@?$vector@VCQuestCardItem@@@std@@QAEXI@Z
+006253d0	+ // Leaf: ?resize@?$vector@VCQuestCardItem@@V?$allocator@VCQuestCardItem@@@std@@@std@@QAEXI@Z
+006253d0	- template <class _Tp>
+006253d0	+ template <class T> class allocator;
+006253d0	+ template <class _Tp, class A_ = allocator<_Tp> >
+006400a0	- // CClass_006400a0::FreeSelf_006400a0() -- releases the object's own block through operator delete @ 0x00BFE9BC (no destructor runs)
+006400a0	+ // CCountedPointer<NDisplayView::CViewBase>::DeleteData(void* data) -- deletes the pointed-to object: operator delete @ 0x00BFE9BC, no destructor runs
+006400a0	- // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+006400a0	- //        13.10.4035 cl.exe); the batch README records the lane verdict.
+006400a0	+ // Leaf: ?DeleteData@?$CCountedPointer@VCViewBase@NDisplayView@@@@SIXPAX@Z
+006400a0	- // Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret
+006400a0	- // Tiny-body shape `FreeSelf` synthesised from the instruction pattern (the class comes from the
+006400a0	- // manifest label when it is a plain class name, else the method is landed under a descriptive
+006400a0	- // placeholder); member names are descriptive. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
+006400a0	- struct CClass_006400a0 {
+006400a0	-     void FreeSelf_006400a0();
+006400a0	+ // Retail bytes:  push ecx ; call 0xbfe9bc ; pop ecx ; ret
+006400a0	+ // Name: FableWin.pdb. The one-slot cleanup is `pop ecx`, which the lander's size-pragma sweep reproduces.
+006400a0	+ // Only the base of the views; its reference methods are not needed here.
+006400a0	+ template void FABLE_FASTCALL CCountedPointer<NDisplayView::CViewBase>::DeleteData(void*);
+006400a0	- void CClass_006400a0::FreeSelf_006400a0()
+006400a0	-     ::operator delete(this);
+006400b0	- // CCountedPointer_006400a0::Reset(T*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+006400b0	+ // CCountedPointer<NDisplayView::CViewBase>::Reset(CViewBase*) -- drop the shared count block (destroying the object on last reference), then adopt the new object
+006400b0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+006400b0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+006400b0	+ // Leaf: ?Reset@?$CCountedPointer@VCViewBase@NDisplayView@@@@QAEXPAVCViewBase@NDisplayView@@@Z
+006400b0	- // instantiation is named from the manifest label when unique, else from the destroy function.
+006400b0	+ // instantiation is the one FableWin.pdb names; its destroy function is DeleteData 0x006400A0.
+006400b0	- void __fastcall Destroy_006400a0(void* object);   // 0x006400A0: the per-type deleter stored in the block
+006400b0	+ // Only the base of the views; its reference methods are not needed here.
+006400b0	+ template void CCountedPointer<NDisplayView::CViewBase>::Reset(NDisplayView::CViewBase*);
+006400b0	- struct SCountBlock {
+006400b0	-     long m_references;                     // +0
+006400b0	-     void (__fastcall* m_pfnDestroy)(void*);// +4
+006400b0	-     void* m_pObject;                       // +8
+006400b0	-     SCountBlock(void* object) : m_references(1), m_pfnDestroy(Destroy_006400a0), m_pObject(object) { }
+006400b0	- struct CCountedPointer_006400a0 {
+006400b0	-     void* m_pObject;                       // +0
+006400b0	-     SCountBlock* m_pCount;                 // +4
+006400b0	-     void Reset(void* object);
+006400b0	- void CCountedPointer_006400a0::Reset(void* object)
+006400b0	-     if (m_pCount) {
+006400b0	-         --m_pCount->m_references;
+006400b0	-         if (m_pCount->m_references == 0) {
+006400b0	-             m_pCount->m_pfnDestroy(m_pCount->m_pObject);
+006400b0	-             delete m_pCount;
+006400b0	-     m_pCount = 0;
+006400b0	-     m_pObject = object;
+006400b0	-     if (object)
+006400b0	-         m_pCount = new SCountBlock(m_pObject);   // re-read through `this` (retail loads [esi] for the block), not the argument
+006472b2	- // Identity (proven): Ego_r.pdb ?AddDamageChange@CDrawDamage@NPlayerGui@@QAEXM_N@Z; its push_front 0x00655EB4 is the only caller of the
+006472b2	+ // Identity (proven): Ego_r.pdb ?AddDamageChange@CDrawDamage@NPlayerGui@@QAEXM_N@Z; its push_back 0x00655EB4 is the only caller of the
+006472b2	- // Callees: __ftol2 0x00BFEA70, std::list<SDamageValue>::push_front(const SDamageValue&) 0x00655EB4 (the landed body there is an
+006472b2	- //   invented ListWrapper_00655eb4::ListPushFrontWrapper_00655eb4 -> Review at landing).
+006472b2	+ // Callees: __ftol2 0x00BFEA70, std::list<SDamageValue>::push_back(const SDamageValue&) 0x00655EB4.
+006472b2	- // Naming (NF160, 2026-11-20, q4132): 0x013BA860 respelled from the descriptive ?g_fFramesPerSecond_013ba860@@3MA to
+006472b2	+ // Naming (NF160, 2026-11-20, q4132): 0x013BA860 is
+006472b2	-     void push_front(const _Tp& __x);               // 0x00655EB4
+006472b2	+     void push_back(const _Tp& __x);               // 0x00655EB4
+006472b2	-         DamageValues.push_front(value);
+006472b2	+         DamageValues.push_back(value);
+00647319	+ // Leaf: ?Clear@CDrawQuestInfo@NPlayerGui@@QAEXXZ
+00647319	- struct CQuestInfoElement {                         // NPlayerGui::CDrawQuestInfo::CQuestInfoElement (PDB 32 bytes, retail 0x1c)
+00647319	-     long                ID;                        // +0x04
+00647319	-     long                ScriptID;                  // +0x08
+00647319	-     float               Scale;                     // +0x0c
+00647319	-     CRetailHandleVector PrimitiveHandles;          // +0x10
+00647319	- struct CCountedElementPointer {                    // CCountedPointer<CQuestInfoElement>: object + count block
+00647319	-     CQuestInfoElement* m_pObject;
+00647319	-     void*              m_pBlock;
+00647319	- struct CRetailElementList {                        // VC6 Dinkumware list<CCountedPointer<CQuestInfoElement>>: one sentinel pointer
+00647319	-     struct node { node* next; node* prev; CCountedElementPointer value; };
+00647319	-     struct iterator {
+00647319	-         node* m_pNode;
+00647319	-         explicit iterator(node* n) : m_pNode(n) { }
+00647319	-         iterator(const iterator& o) : m_pNode(o.m_pNode) { }
+00647319	-         CCountedElementPointer& operator*() const { return m_pNode->value; }
+00647319	-         iterator& operator++() { m_pNode = m_pNode->next; return *this; }
+00647319	-         bool operator!=(const iterator& o) const { return m_pNode != o.m_pNode; }
+00647319	-         bool operator==(const iterator& o) const { return m_pNode == o.m_pNode; }
+00647319	-     node* head;
+00647319	-     iterator begin() { return iterator(head->next); }
+00647319	-     iterator end() { return iterator(head); }
+00647319	-     bool empty() const { return head->next == head; }
+00647319	-     iterator erase(iterator where);                // 0x00655EEA
+00647319	+     class CQuestInfoElement { public:                         // NPlayerGui::CDrawQuestInfo::CQuestInfoElement (PDB 32 bytes, retail 0x1c)
+00647319	+         long                ID;                        // +0x04
+00647319	+         long                ScriptID;                  // +0x08
+00647319	+         float               Scale;                     // +0x0c
+00647319	+         CRetailHandleVector PrimitiveHandles;          // +0x10
+00647319	-     CRetailElementList  Elements;                  // +0x58
+00647319	+     std::list<CCountedPointer<CQuestInfoElement> >  Elements;                  // +0x58
+00647319	-     CRetailElementList* list = &Elements;
+00647319	+     std::list<CCountedPointer<CQuestInfoElement> >* list = &Elements;
+00647319	-         (*list->begin()).m_pObject->Clear();
+00647319	+         (*list->begin())->Clear();
+00654e46	- // std::_Deque_base<C2DVector>::_M_create_nodes(T** nstart, T** nfinish) -- mallocs one 128-byte block per map slot
+00654e46	- // Leaf: _M_create_nodes
+00654e46	+ // std::_Deque_base<pair<CCharString, long> >::_M_create_nodes(T** nstart, T** nfinish) -- mallocs one 128-byte block per map slot
+00654e46	+ // Leaf: ?_M_create_nodes@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@IAEXPAPAU?$pair@VCCharString@@J@2@0@Z
+00654e46	- // only caller is a deque _M_initialize_map 0x00655516 (`shr ebx,4`: 16 elements per block, so 8-byte elements). The
+00654e46	- // element type is not pinned down; Ego_r.pdb's deque<C2DVector> is an 8-byte candidate and stands for it here.
+00654e46	+ // only caller is a deque _M_initialize_map 0x00655516 (`shr ebx,4`: 16 elements per block, so 8-byte elements),
+00654e46	+ // called only by the constructor 0x00655C55 of deque<pair<CCharString, long> >.
+00654e46	- #include <stdlib.h>
+00654e46	- class C2DVector { public: float X, Y; };
+00654e46	- template <class T> class __malloc_node_allocator {      // STLport allocator over malloc/free (0x00BFEA0E / 0x00BFEA14)
+00654e46	-     T* allocate(size_t n) { return (T*)malloc(n * sizeof(T)); }
+00654e46	-     void deallocate(T* p, size_t) { if (p) free(p); }
+00654e46	- inline size_t __deque_buf_size(size_t n) { return n < 128 ? (128 / n) : 1; }
+00654e46	- template <class T> class _Deque_base {
+00654e46	-     static size_t buffer_size() { return __deque_buf_size(sizeof(T)); }
+00654e46	-     unsigned char             _M_start[0x10];          // +0x00 iterator
+00654e46	-     unsigned char             _M_finish[0x10];         // +0x10 iterator
+00654e46	-     T**                       _M_map;                  // +0x20
+00654e46	-     __malloc_node_allocator<T> _M_node_alloc;
+00654e46	-     size_t                    _M_map_size;             // +0x24
+00654e46	-     void _M_create_nodes(T** nstart, T** nfinish)
+00654e46	-         T** cur;
+00654e46	-         for (cur = nstart; cur < nfinish; ++cur)
+00654e46	-             *cur = _M_node_alloc.allocate(buffer_size());
+00654e46	-     void _M_destroy_nodes(T** nstart, T** nfinish)
+00654e46	-         for (T** n = nstart; n < nfinish; ++n)
+00654e46	-             _M_node_alloc.deallocate(*n, buffer_size());
+00654e46	- template void _Deque_base<C2DVector>::_M_create_nodes(C2DVector**, C2DVector**);
+00654e46	+ typedef std::pair<CCharString, long> CMessage;
+00654e46	+ template void std::_Deque_base<CMessage, std::allocator<CMessage> >::_M_create_nodes(CMessage**, CMessage**);
+0065544c	- // Leaf: ?_M_create_node@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+0065544c	+ // Leaf: ?_M_create_node@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@IAEPAU?$_List_node@VSDamageValue@CDrawDamage@NPlayerGui@@@2@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+0065544c	- //   push_front 0x00655EB4 that NPlayerGui::CDrawDamage::AddDamageChange 0x006472B2 applies to its DamageValues list; Ego_r.pdb NPlayerGui::CDrawDamage::DamageValues is
+0065544c	+ //   push_back 0x00655EB4 that NPlayerGui::CDrawDamage::AddDamageChange 0x006472B2 applies to its DamageValues list; Ego_r.pdb NPlayerGui::CDrawDamage::DamageValues is
+0065544c	- #include <stdlib.h>
+0065544c	- inline void* operator new(unsigned int, void* p) { return p; }
+0065544c	- class CDrawDamage {
+0065544c	-     class SDamageValue {                                          // Ego_r.pdb, 12 bytes
+0065544c	-         unsigned long Members[3];
+0065544c	- template <class _T1, class _T2> inline void _Construct(_T1* __p, const _T2& __val) { new (__p) _T1(__val); }
+0065544c	- template <class _Tp> class allocator {
+0065544c	-     _Tp* allocate(unsigned int __n) { return (_Tp*)malloc(__n * sizeof(_Tp)); }
+0065544c	- struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
+0065544c	- template <class _Tp> struct _List_node : public _List_node_base { _Tp _M_data; };
+0065544c	- template <class _Value, class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc { public: _Value _M_data; };
+0065544c	- template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+0065544c	-     typedef _List_node<_Tp> _Node;
+0065544c	-     _STLP_alloc_proxy<_List_node_base*, _Node, allocator<_Node> > _M_node;
+0065544c	-     _Node* _M_create_node(const _Tp& __x)
+0065544c	-         _Node* __p = _M_node.allocate(1);
+0065544c	-         _Construct(&__p->_M_data, __x);
+0065544c	-         return __p;
+0065544c	- template std::list<NPlayerGui::CDrawDamage::SDamageValue>::_Node* std::list<NPlayerGui::CDrawDamage::SDamageValue>::_M_create_node(const NPlayerGui::CDrawDamage::SDamageValue&);
+0065544c	+ template std::_List_node<NPlayerGui::CDrawDamage::SDamageValue>* std::list<NPlayerGui::CDrawDamage::SDamageValue>::_M_create_node(const NPlayerGui::CDrawDamage::SDamageValue&);
+00655516	- // std::_Deque_base<C2DVector>::_M_initialize_map(unsigned int) -- size and allocate the block map for n elements, create the blocks and point start/finish at them
+00655516	- // Leaf: _M_initialize_map
+00655516	+ // std::_Deque_base<pair<CCharString, long> >::_M_initialize_map(unsigned int) -- size and allocate the block map for n elements, create the blocks and point start/finish at them
+00655516	+ // Leaf: ?_M_initialize_map@?$_Deque_base@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@QAEXI@Z
+00655516	- // the finish cursor). The landed _M_create_nodes 0x00654E46 names the element C2DVector (Ego_r.pdb's 8-byte deque
+00655516	- // element candidate); kept here so the pair stays consistent.
+00655516	+ // the finish cursor). The element is pair<CCharString, long>: the only caller is the constructor 0x00655C55 of that deque.
+00655516	+ #include <stdlib.h>                              // malloc 0x00BFEA0E
+00655516	- extern "C" void* __cdecl malloc(size_t size);   // 0x00BFEA0E
+00655516	- class C2DVector { public: float X, Y; };
+00655516	+ template <class T1, class T2> struct pair { T1 first; T2 second; };
+00655516	- template <class _Tp> struct allocator {
+00655516	+ template <class _Tp> class allocator {
+00655516	- struct _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00655516	+ class _STLP_alloc_proxy : public _MaybeReboundAlloc {
+00655516	- template <class _Tp> struct _Deque_base {
+00655516	+ template <class _Tp, class _Alloc = allocator<_Tp> > class _Deque_base {
+00655516	-     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish);              // 0x00654E46
+00655516	+     void _M_create_nodes(_Tp** __nstart, _Tp** __nfinish);
+00655516	- template <class _Tp>
+00655516	- void _Deque_base<_Tp>::_M_initialize_map(size_t __num_elements)
+00655516	+ template <class _Tp, class _Alloc>
+00655516	+ void _Deque_base<_Tp, _Alloc>::_M_initialize_map(size_t __num_elements)
+00655516	- template struct _Deque_base<C2DVector>;
+00655516	+ template class _Deque_base<pair<CCharString, long> >;
+00655af3	- #pragma optimize("s",on)
+00655af3	- struct InsertNode_00655af3{InsertNode_00655af3* next;InsertNode_00655af3* prev;unsigned long value;};
+00655af3	- InsertNode_00655af3* __stdcall AllocateInsertNode_00655af3(unsigned long value);
+00655af3	- InsertNode_00655af3** __stdcall std_list_insert_node_before(InsertNode_00655af3** output,InsertNode_00655af3* before,unsigned long value){InsertNode_00655af3* inserted=AllocateInsertNode_00655af3(value);InsertNode_00655af3* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+00655af3	+ // public: struct std::_List_iterator<class NPlayerGui::CDrawDamage::SDamageValue, struct std::_Nonconst_traits<class NPlayerGui::CDrawDamage::SDamageValue>> __thiscall std::list<class NPlayerGui::CDrawDamage::SDamageValue, class std::allocator<class NPlayerGui::CDrawDamage::SDamageValue>>::insert(struct std::_List_iterator<class NPlayerGui::CDrawDamage::SDamageValue, struct std::_Nonconst_traits<class NPlayerGui::CDrawDamage::SDamageValue>>, class NPlayerGui::CDrawDamage::SDamageValue const &)
+00655af3	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00655AF3.
+00655af3	+ // Leaf: ?insert@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAE?AU?$_List_iterator@VSDamageValue@CDrawDamage@NPlayerGui@@U?$_Nonconst_traits@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@2@U32@ABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+00655af3	+ #pragma optimize("s", on)
+00655af3	+ template std::list<NPlayerGui::CDrawDamage::SDamageValue>::iterator std::list<NPlayerGui::CDrawDamage::SDamageValue>::insert(std::list<NPlayerGui::CDrawDamage::SDamageValue>::iterator, const NPlayerGui::CDrawDamage::SDamageValue&);
+00655eb4	- #pragma optimize("s",on)
+00655eb4	- struct ListIterator_00655eb4{unsigned long node;FABLE_FORCEINLINE ListIterator_00655eb4(const ListIterator_00655eb4& other):node(other.node){}};class ListWrapper_00655eb4{public:ListIterator_00655eb4 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00655eb4 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00655eb4(unsigned long value);};
+00655eb4	- #pragma optimize("y",off)
+00655eb4	- void ListWrapper_00655eb4::ListPushFrontWrapper_00655eb4(unsigned long value){InsertBefore(&value,first,value);}
+00655eb4	- #pragma optimize("y",on)
+00655eb4	+ // public: void __thiscall std::list<class NPlayerGui::CDrawDamage::SDamageValue, class std::allocator<class NPlayerGui::CDrawDamage::SDamageValue>>::push_back(class NPlayerGui::CDrawDamage::SDamageValue const &)
+00655eb4	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00655EB4.
+00655eb4	+ // Leaf: ?push_back@?$list@VSDamageValue@CDrawDamage@NPlayerGui@@V?$allocator@VSDamageValue@CDrawDamage@NPlayerGui@@@std@@@std@@QAEXABVSDamageValue@CDrawDamage@NPlayerGui@@@Z
+00655eb4	+ #pragma optimize("s", on)
+00655eb4	+ template void std::list<NPlayerGui::CDrawDamage::SDamageValue>::push_back(const NPlayerGui::CDrawDamage::SDamageValue&);
+0065be6c	+ // Copies: _M_create_node and insert of list<CCountedPointer<CVillageTaskHorn> > are declared `extern template`: they are the rows 0x0065F37A and
+0065be6c	+ //   0x0065FD39. A copy written here has a frame pointer, because this file is compiled with `optimize("y", off)`; the homes have none.
+0065be6c	+ extern template std::_List_node<CCountedPointer<CVillageTaskHorn> >* std::list<CCountedPointer<CVillageTaskHorn> >::_M_create_node(const CCountedPointer<CVillageTaskHorn>&);   // 0x0065F37A
+0065be6c	+ extern template std::list<CCountedPointer<CVillageTaskHorn> >::iterator std::list<CCountedPointer<CVillageTaskHorn> >::insert(std::list<CCountedPointer<CVillageTaskHorn> >::iterator, const CCountedPointer<CVillageTaskHorn>&);   // 0x0065FD39
+0065ce9b	- // Leaf: ?OnSerialise@
+0065ce9b	+ // Leaf: ?OnSerialise@CTCVillage@@UAEXAAVCPersistContext@@_N@Z
+0065ce9b	- template <class C> struct back_insert_iterator {
+0065ce9b	+ template <class C> class back_insert_iterator { public:
+0065ce9b	- back_insert_iterator<vector<long> > __fastcall copy(_Rb_tree_iterator<long> first, _Rb_tree_iterator<long> last,
+0065ce9b	-                                                     back_insert_iterator<vector<long> > result);   // 0x00661287
+0065ce9b	+ template <class I, class O> O __fastcall copy(I first, I last, O result);   // 0x00661287
+0065e0f8	- // Leaf: ??0?$CIntelligentPointer@
+0065e0f8	+ // Leaf: ??0?$CIntelligentPointer@$$CBVCThingTrackNode@@@@QAE@PBVCThingTrackNode@@@Z
+0065e0f8	- #include <stddef.h>
+0065e0f8	- #pragma optimize("s", on)   // size-optimised TU: push dword ptr [esp+8]
+0065e0f8	+ #pragma optimize("s", on)   // size-optimised TU, as the home of this instantiation's ??_G
+0065e0f8	- struct CBaseIntelligentPointer {
+0065e0f8	-     CBaseIntelligentPointer();                           // 0x00A01B10
+0065e0f8	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+0065e0f8	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+0065e0f8	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+0065e0f8	-     CIntelligentPointer(T* item);
+0065e0f8	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+0065e0f8	- template class CIntelligentPointer<const CThingTrackNode>;
+0065e0f8	+ template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* pointer) { SetPItem((CBaseObject*)pointer); }
+0065e0f8	+ template CIntelligentPointer<const CThingTrackNode>::CIntelligentPointer(const CThingTrackNode*);
+0065e37e	- // Leaf: ??0?$CIntelligentPointer@
+0065e37e	+ // Leaf: ??0?$CIntelligentPointer@VCVillageTaskBase@@@@QAE@ABV0@@Z
+0065e37e	- #include <stddef.h>
+0065e37e	+ #pragma optimize("s", on)   // size-optimised TU, as the home of this instantiation's ??_G
+0065e37e	- struct CBaseIntelligentPointer {
+0065e37e	-     CBaseIntelligentPointer();                           // 0x00A01B10
+0065e37e	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+0065e37e	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+0065e37e	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+0065e37e	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+0065e37e	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+0065e37e	- template class CIntelligentPointer<CVillageTaskBase>;
+0065e37e	+ template CIntelligentPointer<CVillageTaskBase>::CIntelligentPointer(const CIntelligentPointer<CVillageTaskBase>&);
+0065ee50	- // Leaf: ?CVillageTaskHorn_IsTaskAvailable@@YI_NPAUS@@@Z
+0065ee50	+ // public: virtual bool __thiscall CVillageTaskHorn::IsTaskAvailable(void) const
+0065ee50	+ // Leaf: ?IsTaskAvailable@CVillageTaskHorn@@UBE_NXZ
+0065ee50	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065EE50.
+0065ee50	- struct S { char pad[0x10]; char sub[4]; };
+0065ee50	- bool __fastcall CVillageTaskHorn_IsTaskAvailable(S* task)
+0065ee50	+ bool CVillageTaskHorn::IsTaskAvailable() const
+0065ee50	-     return ((int)(((CBaseIntelligentPointer*)(reinterpret_cast<char*>(task) + 0x10))->GetPItem())) == 0;
+0065ee50	+     return CreatureAssignedToTask.GetPItem() == 0;
+0065f37a	- #pragma optimize("s",on)
+0065f37a	- // Leaf: ?Buynode@CRetailList_node0x10@@QAEPAUnode@1@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+0065f37a	- // CRetailList_node0x10::Buynode(const T&) -- malloc a 0x10-byte node and copy-construct the 8-byte value at +0x8 in place
+0065f37a	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065F37A, oracle length 33 bytes.
+0065f37a	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0065f37a	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0065f37a	- //
+0065f37a	- // Retail bytes:  push esi ; push 0x10 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x8] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+0065f37a	- // Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+0065f37a	- // copy-constructed in place with placement new (hence the null test on the value address) by the
+0065f37a	- // out-of-line copy constructor @ 0x0065D89B; the node is returned. `this` (the list) is unused.
+0065f37a	- // Naming (NF184, 2026-11-20, q6143): the 8-byte value is CCountedPointer<CVillageTaskHorn> (engine/CCountedPointer.h): its
+0065f37a	- //   out-of-line copy constructor 0x0065D89B is ??0?$CCountedPointer@VCVillageTaskHorn@@@@QAE@ABV0@@Z (FableWin.pdb name set + the
+0065f37a	- //   self row's Leaf; landed 0x0065F96D binds it). The header's copy constructor is declaration-only here
+0065f37a	- //   (FABLE_RETAIL_CCOUNTEDPOINTER_COPY_DECL_ONLY): retail calls the COMDAT. The list stand-in CRetailList_node0x10 (no shared header)
+0065f37a	- //   stays; its own leaf follows the value type (was ...ABUvalue_type_0065d89b@1@@Z; no landed row binds either spelling: the one
+0065f37a	- //   referencer 0x0065FD39 binds its own stand-in).
+0065f37a	- #include <new>
+0065f37a	+ // protected: struct std::_List_node<class CCountedPointer<class CVillageTaskHorn>> * __thiscall std::list<class CCountedPointer<class CVillageTaskHorn>, class std::allocator<class CCountedPointer<class CVillageTaskHorn>>>::_M_create_node(class CCountedPointer<class CVillageTaskHorn> const &)
+0065f37a	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065F37A.
+0065f37a	+ // Leaf: ?_M_create_node@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@IAEPAU?$_List_node@V?$CCountedPointer@VCVillageTaskHorn@@@@@2@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+0065f37a	- extern "C" void* __cdecl malloc(unsigned int size);
+0065f37a	+ #pragma optimize("s", on)
+0065f37a	+ template std::_List_node<CCountedPointer<CVillageTaskHorn> > * std::list<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::_M_create_node(CCountedPointer<CVillageTaskHorn> const &);
+0065f37a	- struct CRetailList_node0x10 {
+0065f37a	-     struct node { node* next; node* prev; CCountedPointer<CVillageTaskHorn> value; };
+0065f37a	-     node* head;
+0065f37a	-     node* Buynode(const CCountedPointer<CVillageTaskHorn>& value);
+0065f37a	- CRetailList_node0x10::node* CRetailList_node0x10::Buynode(const CCountedPointer<CVillageTaskHorn>& value)
+0065f37a	-     node* n = (node*)malloc(sizeof(node));
+0065f37a	-     new (&n->value) CCountedPointer<CVillageTaskHorn>(value);
+0065f37a	-     return n;
+0065fd39	- #pragma optimize("s",on)
+0065fd39	- // Leaf: ?ListNode_InsertBefore_0065fd39@@YGPAPAUInsertNode_0065fd39@@PAPAU1@PAU1@K@Z
+0065fd39	- struct InsertNode_0065fd39{InsertNode_0065fd39* next;InsertNode_0065fd39* prev;unsigned long value;};
+0065fd39	- InsertNode_0065fd39* __stdcall AllocateInsertNode_0065fd39(unsigned long value);
+0065fd39	- InsertNode_0065fd39** __stdcall ListNode_InsertBefore_0065fd39(InsertNode_0065fd39** output,InsertNode_0065fd39* before,unsigned long value){InsertNode_0065fd39* inserted=AllocateInsertNode_0065fd39(value);InsertNode_0065fd39* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+0065fd39	+ // public: struct std::_List_iterator<class CCountedPointer<class CVillageTaskHorn>, struct std::_Nonconst_traits<class CCountedPointer<class CVillageTaskHorn>>> __thiscall std::list<class CCountedPointer<class CVillageTaskHorn>, class std::allocator<class CCountedPointer<class CVillageTaskHorn>>>::insert(struct std::_List_iterator<class CCountedPointer<class CVillageTaskHorn>, struct std::_Nonconst_traits<class CCountedPointer<class CVillageTaskHorn>>>, class CCountedPointer<class CVillageTaskHorn> const &)
+0065fd39	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FD39.
+0065fd39	+ // Leaf: ?insert@?$list@V?$CCountedPointer@VCVillageTaskHorn@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CCountedPointer@VCVillageTaskHorn@@@@U?$_Nonconst_traits@V?$CCountedPointer@VCVillageTaskHorn@@@@@std@@@2@U32@ABV?$CCountedPointer@VCVillageTaskHorn@@@@@Z
+0065fd39	+ #pragma optimize("s", on)
+0065fd39	+ template std::_List_iterator<CCountedPointer<CVillageTaskHorn>, std::_Nonconst_traits<CCountedPointer<CVillageTaskHorn> > > std::list<CCountedPointer<CVillageTaskHorn>, std::allocator<CCountedPointer<CVillageTaskHorn> > >::insert(std::_List_iterator<CCountedPointer<CVillageTaskHorn>, std::_Nonconst_traits<CCountedPointer<CVillageTaskHorn> > >, CCountedPointer<CVillageTaskHorn> const &);
+0065fecb	- #pragma optimize("s",on)
+0065fecb	- // CRetailList_CValue_0065d533::clear() -- destroy every node's CValue_0065d533 value (@ 0x0065D533), free the node, re-link the head to itself
+0065fecb	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FECB, oracle length 49 bytes.
+0065fecb	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0065fecb	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0065fecb	- //
+0065fecb	- // Retail bytes:  push esi ; push edi ; mov edi,ecx ; mov eax,[edi] ; mov esi,[eax] ; cmp esi,eax ; je E ; push ebx ; L: mov ebx,esi ; mov esi,[esi] ; lea ecx,[ebx+0x8] ; call CValue_0065d533::~CValue_0065d533 ; push ebx ; call free ; cmp esi,[edi] ; pop ecx ; jne L ; pop ebx ; E: mov eax,[edi] ; mov [eax],eax ; mov edi,[edi] ; mov [edi+4],edi ; pop edi ; pop esi ; ret
+0065fecb	- // Retail std::list::clear for CValue_0065d533 values: walks from head->next to the head (re-read from
+0065fecb	- // `this` each iteration), advancing the cursor before the old node's value is destroyed
+0065fecb	- // (@ 0x0065D533) and the node freed (free @ 0x00BFEA14, the argument popped into ecx: a size
+0065fecb	- // TU), then links the head to itself. The manifest label is propagated. One of 11 bodies.
+0065fecb	- // Leaf: ?clear@CRetailList_CValue_0065d533@@QAEXXZ
+0065fecb	- // Naming (NF180, 2026-11-20): the node value was the CValue_0065d533 stand-in; it is the shared CCountedPointer<CVillageTaskPickCrops>
+0065fecb	- //   (engine/CCountedPointer.h, FABLE_RETAIL_CCOUNTEDPOINTER_DTOR_DECL_ONLY: the destructor called out of line), so the call binds
+0065fecb	- //   ??1?$CCountedPointer@VCVillageTaskPickCrops@@@@QAE@XZ, the spelling the self row 0x0065D533 defines (FableWin.pdb). The list is still the row-local
+0065fecb	- //   CRetailList_CValue_0065d533 (STLport list<CCountedPointer<CVillageTaskPickCrops> >::clear); its own leaf is unchanged (see NOTES).
+0065fecb	- extern "C" void __cdecl free(void* block);
+0065fecb	+ // public: void __thiscall std::_List_base<class CCountedPointer<class CVillageTaskPickCrops>, class std::allocator<class CCountedPointer<class CVillageTaskPickCrops>>>::clear(void)
+0065fecb	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0065FECB.
+0065fecb	+ // Leaf: ?clear@?$_List_base@V?$CCountedPointer@VCVillageTaskPickCrops@@@@V?$allocator@V?$CCountedPointer@VCVillageTaskPickCrops@@@@@std@@@std@@QAEXXZ
+0065fecb	+ #pragma optimize("s", on)
+0065fecb	+ template void std::_List_base<CCountedPointer<CVillageTaskPickCrops>, std::allocator<CCountedPointer<CVillageTaskPickCrops> > >::clear();
+0065fecb	- struct CRetailList_CValue_0065d533 {
+0065fecb	-     struct node {
+0065fecb	-         node* next;                        // +0
+0065fecb	-         node* prev;                        // +4
+0065fecb	-         CCountedPointer<CVillageTaskPickCrops> value;// +0x8
+0065fecb	-     node* head;
+0065fecb	-     void clear();
+0065fecb	- void CRetailList_CValue_0065d533::clear()
+0065fecb	-     node* n = head->next;
+0065fecb	-     while (n != head) {
+0065fecb	-         node* victim = n;
+0065fecb	-         n = n->next;
+0065fecb	-         victim->value.~CCountedPointer<CVillageTaskPickCrops>();
+0065fecb	-         free(victim);
+0065fecb	-     head->next = head;
+0065fecb	-     head->prev = head;
+0066124b	- #pragma optimize("s",on)
+0066124b	- // Leaf: ConstructString
+0066124b	- // Byte-exact reconstruction of ConstructString @ 0x0066124b
+0066124b	- // Retail is __fastcall (ecx=this, all 3 args on stack, ret 0xc). The harness
+0066124b	- // rewrites __fastcall->__fastcall, so model as a __fastcall free fn whose first
+0066124b	- // param is ecx(this) and whose second param is a dummy that consumes edx (unused
+0066124b	- // by the arg list), leaving a,b,c on the stack. It forwards to a helper, passing
+0066124b	- // a pointer to a frame-local byte in edx and (a,b,c,0) on the stack, then returns
+0066124b	- // this. Frame pointer is kept (retail uses ebp) via optimize("y",off).
+0066124b	+ // std::__copy_aux(_Rb_tree_iterator<long> first, _Rb_tree_iterator<long> last, back_insert_iterator<vector<long> > result, const __false_type&) -- STLport _algobase.h: forwards a set<long> range to std::__copy with an input_iterator_tag and a null distance pointer
+0066124b	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0066124B, 32 bytes, `ret 0Ch` (__fastcall: hidden result in ecx, the unused tag in edx).
+0066124b	+ // Leaf: ??$__copy_aux@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@ABU__false_type@0@@Z
+0066124b	+ // Callee: 0x006611F7 std::__copy (the loop that pushes each node value into the vector).
+0066124b	+ // Identity: its only caller 0x00661287 std::copy hands it a one-byte __false_type temporary in edx; that one is called by
+0066124b	+ //   CTCVillage::OnSerialise 0x0065CE9B with PlayersCrimes, set<long> in Ego_r.pdb.
+0066124b	+ // Shape: size TU with a frame pointer; the input_iterator_tag temporary is homed in the dead top byte of the last argument slot.
+0066124b	+ #pragma optimize("s", on)
+0066124b	+ struct __false_type { __false_type() { } };
+0066124b	+ struct input_iterator_tag { input_iterator_tag() { } };
+0066124b	+ template <class T> class allocator;
+0066124b	+ template <class T, class A = allocator<T> > class vector;
+0066124b	+ template <class T> struct _Rb_tree_iterator {
+0066124b	+     void* _M_node;
+0066124b	+     _Rb_tree_iterator(void* node) : _M_node(node) { }
+0066124b	+ template <class C> class back_insert_iterator { public:
+0066124b	+     C* container;
+0066124b	+     explicit back_insert_iterator(C& target) : container(&target) { }
+0066124b	+ template <class I, class O, class D> O __fastcall __copy(I first, I last, O result, const input_iterator_tag&, D*);
+0066124b	+ template <class I, class O> O __fastcall __copy_aux(I first, I last, O result, const __false_type&)
+0066124b	+     return __copy(first, last, result, input_iterator_tag(), (int*)0);
+0066124b	+ template std::back_insert_iterator<std::vector<long> > __fastcall std::__copy_aux(std::_Rb_tree_iterator<long>, std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long> >, const std::__false_type&);
+0066124b	- // Callee @ 0x6611f7: __fastcall (ecx=this, edx=&byte), stack args a,b,c,0.
+0066124b	- extern "C" void __fastcall ConstructString_helper(
+0066124b	-     CWideString* self, char* pByte, long a, long b, long c, long zero);
+0066124b	- // __fastcall member modelled as __fastcall(self=ecx, edxDummy, a, b, c).
+0066124b	- CWideString* __fastcall ConstructString(
+0066124b	-     CWideString* self, void* /*edxDummy*/, long a, long b, long c)
+0066124b	-     char local;
+0066124b	-     ConstructString_helper(self, &local, a, b, c, 0);
+0066124b	-     return self;
+00661287	- // std::copy(_Rb_tree_iterator<unsigned long> first, _Rb_tree_iterator<unsigned long> last, back_insert_iterator<vector<unsigned long> > result) -- STLport copy of a set<unsigned long> range into a vector through a back inserter: forwards to __copy_aux with a __false_type tag and returns the advanced inserter
+00661287	- // Leaf: copy
+00661287	+ // std::copy(_Rb_tree_iterator<long> first, _Rb_tree_iterator<long> last, back_insert_iterator<vector<long> > result) -- STLport copy of a set<long> range into a vector through a back inserter: forwards to __copy_aux with a __false_type tag and returns the advanced inserter
+00661287	+ // Leaf: ??$copy@U?$_Rb_tree_iterator@J@std@@V?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@2@@std@@YI?AV?$back_insert_iterator@V?$vector@JV?$allocator@J@std@@@std@@@0@U?$_Rb_tree_iterator@J@0@0V10@@Z
+00661287	- // in edx, `ret 0Ch`; landed as `ConstructString`), which in turn calls __copy(..., const input_iterator_tag&,
+00661287	+ // in edx, `ret 0Ch`; landed), which in turn calls __copy(..., const input_iterator_tag&,
+00661287	- // Identity: the manifest's `CPersistTraits<C2DVector>::TransferIn` is propagated. The only caller (0x0065CEE9, CTCVillage
+00661287	- // persistence) reserves a local vector<unsigned long>, calls this with (tree->leftmost, tree header, &vector) into a
+00661287	- // result slot, and hands the vector to CPersistContext::TransferVector<unsigned long> 0x005815D6.
+00661287	+ // Identity: the only caller (0x0065CEE9, CTCVillage
+00661287	+ // persistence) reserves a local vector<long>, calls this with (tree->leftmost, tree header, &vector) into a
+00661287	+ // result slot, and hands the vector to CPersistContext::TransferVector<long> 0x005815D6; the member is
+00661287	+ // PlayersCrimes, set<long> in Ego_r.pdb.
+00661287	- template <class T> struct vector {
+00661287	+ template <class T> class allocator;
+00661287	+ template <class T, class A = allocator<T> > class vector { public:
+00661287	- template <class C> struct back_insert_iterator {
+00661287	+ template <class C> class back_insert_iterator { public:
+00661287	- typedef _Rb_tree_iterator<unsigned long> TSetIterator;
+00661287	- typedef back_insert_iterator<vector<unsigned long> > TInserter;
+00661287	+ template <class I, class O> O __fastcall __copy_aux(I first, I last, O result, const __false_type& tag);   // 0x0066124B
+00661287	- TInserter __fastcall __copy_aux(TSetIterator first, TSetIterator last, TInserter result, const __false_type& tag);   // 0x0066124B
+00661287	- TInserter __fastcall copy(TSetIterator first, TSetIterator last, TInserter result)
+00661287	+ template <class I, class O> O __fastcall copy(I first, I last, O result)
+00661287	+ template std::back_insert_iterator<std::vector<long> > __fastcall std::copy(std::_Rb_tree_iterator<long>, std::_Rb_tree_iterator<long>, std::back_insert_iterator<std::vector<long> >);
+0067b5b0	+ // public: struct std::_List_iterator<class CReactionMatch *, struct std::_Nonconst_traits<class CReactionMatch *>> __thiscall std::list<class CReactionMatch *, class std::allocator<class CReactionMatch *>>::insert(struct std::_List_iterator<class CReactionMatch *, struct std::_Nonconst_traits<class CReactionMatch *>>, class CReactionMatch *const &)
+0067b5b0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0067B5B0.
+0067b5b0	- // Leaf: ?insert@?$list@PAVCReactionMatch@@
+0067b5b0	+ // Leaf: ?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAE?AU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@U32@ABQAVCReactionMatch@@@Z
+0067b5b0	- template <class _Tp> struct _List_iterator {
+0067b5b0	+ template <class _Tp> struct _Nonconst_traits;
+0067b5b0	+ template <class _Tp> class allocator;
+0067b5b0	+ template <class _Tp, class _Traits> struct _List_iterator {
+0067b5b0	- template <class _Tp> class list {
+0067b5b0	+ template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+0067b5b0	-     typedef _List_iterator<_Tp> iterator;
+0067b5b0	+     typedef _List_iterator<_Tp, _Nonconst_traits<_Tp> > iterator;
+0067b5b0	- template <class _Tp> typename list<_Tp>::iterator list<_Tp>::insert(iterator __position, const _Tp& __x)
+0067b5b0	+ template <class _Tp, class _Alloc> typename list<_Tp, _Alloc>::iterator list<_Tp, _Alloc>::insert(iterator __position, const _Tp& __x)
+0067cff0	- // std::list<CReactionMatch_*>::insert(iterator position, const_iterator first, const_iterator last) -- STLport range insert: insert each pointer of [first, last) before position
+0067cff0	- // Leaf: ?insert@?$list@PAUCReactionMatch_@@@std@@QAEXU
+0067cff0	+ // std::list<CReactionMatch*>::insert(iterator position, const_iterator first, const_iterator last) -- STLport range insert: insert each pointer of [first, last) before position
+0067cff0	+ // Leaf: ?insert@?$list@PAVCReactionMatch@@V?$allocator@PAVCReactionMatch@@@std@@@std@@QAEXU?$_List_iterator@PAVCReactionMatch@@U?$_Nonconst_traits@PAVCReactionMatch@@@std@@@2@U?$_List_iterator@PAVCReactionMatch@@U?$_Const_traits@PAVCReactionMatch@@@std@@@2@1@Z
+0067cff0	- // iterator, ...>" is propagated (byte twin of 0x0062F650). Its only caller is list<CReactionMatch_*>::operator= 0x0067CF40
+0067cff0	+ // iterator, ...>" is propagated (byte twin of 0x0062F650). Its only caller is list<CReactionMatch*>::operator= 0x0067CF40
+0067cff0	- template <class T> struct _List_iterator {  // STLport: user copy ctor -> by-value copies are built in their argument slots
+0067cff0	+ template <class T> struct _Nonconst_traits;
+0067cff0	+ template <class T> struct _Const_traits;
+0067cff0	+ template <class T> class allocator;
+0067cff0	+ template <class T, class Tr> struct _List_iterator {  // STLport: user copy ctor -> by-value copies are built in their argument slots
+0067cff0	-     _List_iterator(const _List_iterator& other) : _M_node(other._M_node) { }
+0067cff0	+     _List_iterator(const _List_iterator<T, _Nonconst_traits<T> >& other) : _M_node(other._M_node) { }
+0067cff0	- template <class T> class list {             // retail: the bare head-node pointer
+0067cff0	+ template <class T, class A = allocator<T> > class list {             // retail: the bare head-node pointer
+0067cff0	-     typedef _List_iterator<T> iterator;
+0067cff0	-     typedef _List_iterator<T> const_iterator;
+0067cff0	+     typedef _List_iterator<T, _Nonconst_traits<T> > iterator;
+0067cff0	+     typedef _List_iterator<T, _Const_traits<T> > const_iterator;
+0067cff0	- template <class T> void list<T>::insert(iterator position, const_iterator first, const_iterator last)
+0067cff0	+ template <class T, class A> void list<T, A>::insert(iterator position, const_iterator first, const_iterator last)
+0067cff0	- template class list<CReactionMatch_*>;
+0067cff0	+ template class list<CReactionMatch*>;
+0067e650	- // _global::_Push_heap(CDegradableInfo*, int, int, CDegradableInfo, CIsHealth1GTHealth2) -- STLport heap sift-up: move the hole toward the top while the parent orders before the value, then drop the value in
+0067e650	- // Leaf: _Push_heap
+0067e650	+ // std::__push_heap(CDegradableInfo*, int, int, CDegradableInfo, CDegradableDef::CIsHealth1GTHealth2) -- STLport heap sift-up: move the hole toward the top while the parent orders before the value, then drop the value in
+0067e650	+ // Leaf: ??$__push_heap@PAVCDegradableInfo@@HV1@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@HHV1@VCIsHealth1GTHealth2@CDegradableDef@@@Z
+0067e650	- struct CEngineGraphic {   // PDB: 14 bytes of data, 16 with the dword alignment
+0067e650	-     unsigned long BankIndex;      // +0x0
+0067e650	-     float AnimStep;               // +0x4
+0067e650	-     float RenderSizeX;            // +0x8
+0067e650	-     bool AdditiveAlpha;           // +0xc
+0067e650	-     unsigned char Type;           // +0xd
+0067e650	- struct CDegradableInfo {
+0067e650	-     float HealthPercentage;       // +0x0
+0067e650	-     CEngineGraphic EngineGraphic; // +0x4 (16 bytes)
+0067e650	-     long SmashParticleEmitter;    // +0x14
+0067e650	-     bool BlocksNavigation;        // +0x18
+0067e650	+ inline bool CDegradableDef::CIsHealth1GTHealth2::operator()(const CDegradableInfo& info1, const CDegradableInfo& info2) const
+0067e650	+     return info1.HealthPercentage > info2.HealthPercentage;
+0067e650	+ template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+0067e650	+ void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val, _Compare __comp)
+0067e650	+     _Distance __parent = (__holeIndex - 1) / 2;
+0067e650	+     while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
+0067e650	+         *(__first + __holeIndex) = *(__first + __parent);
+0067e650	+         __holeIndex = __parent;
+0067e650	+         __parent = (__holeIndex - 1) / 2;
+0067e650	+     *(__first + __holeIndex) = __val;
+0067e650	+ template void __fastcall __push_heap(CDegradableInfo*, int, int, CDegradableInfo, CDegradableDef::CIsHealth1GTHealth2);
+0067e650	- struct CIsHealth1GTHealth2 {
+0067e650	-     char m_tag;
+0067e650	-     bool operator()(const CDegradableInfo& a, const CDegradableInfo& b) const { return a.HealthPercentage > b.HealthPercentage; }
+0067e650	- void __fastcall _Push_heap(CDegradableInfo* first, int hole, int top, CDegradableInfo value, CIsHealth1GTHealth2 comp)
+0067e650	-     int parent = (hole - 1) / 2;
+0067e650	-     while (hole > top && comp(first[parent], value)) {
+0067e650	-         first[hole] = first[parent];
+0067e650	-         hole = parent;
+0067e650	-         parent = (hole - 1) / 2;
+0067e650	-     first[hole] = value;
+0067f040	- // Leaf: sort_heap
+0067f040	+ // Leaf: ??$sort_heap@PAVCDegradableInfo@@VCIsHealth1GTHealth2@CDegradableDef@@@std@@YIXPAVCDegradableInfo@@0VCIsHealth1GTHealth2@CDegradableDef@@@Z
+0067f040	- struct CEngineGraphic {                                   // 14 bytes (+2 pad)
+0067f040	-     unsigned long BankIndex;                              // +0x0
+0067f040	-     float AnimStep;                                       // +0x4
+0067f040	-     float RenderSizeX;                                    // +0x8
+0067f040	-     bool AdditiveAlpha;                                   // +0xC
+0067f040	-     unsigned char Type;                                   // +0xD
+0067f040	- struct CDegradableInfo {                                  // 0x1c bytes
+0067f040	-     float HealthPercentage;                               // +0x00
+0067f040	-     CEngineGraphic EngineGraphic;                         // +0x04
+0067f040	-     long SmashParticleEmitter;                            // +0x14
+0067f040	-     bool BlocksNavigation;                                // +0x18
+0067f040	- struct CDegradableDef {
+0067f040	-     struct CIsHealth1GTHealth2 {
+0067f040	-         bool operator()(const CDegradableInfo& a, const CDegradableInfo& b) const { return a.HealthPercentage > b.HealthPercentage; }
+0067f040	+ inline bool CDegradableDef::CIsHealth1GTHealth2::operator()(const CDegradableInfo& info1, const CDegradableInfo& info2) const
+0067f040	+     return info1.HealthPercentage > info2.HealthPercentage;
+006892a0	- // Leaf: ??0?$CIntelligentPointer@
+006892a0	+ // Leaf: ??0?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@QAE@PBVCThingPlayerCreature@@@Z
+006892a0	- #include <stddef.h>
+006892a0	- struct CBaseIntelligentPointer {
+006892a0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+006892a0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+006892a0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+006892a0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+006892a0	-     CIntelligentPointer(T* item);
+006892a0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+006892a0	- template class CIntelligentPointer<const CThingPlayerCreature>;
+006892a0	+ template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* pointer) { SetPItem((CBaseObject*)pointer); }
+006892a0	+ template CIntelligentPointer<const CThingPlayerCreature>::CIntelligentPointer(const CThingPlayerCreature*);
+006a6ab0	- // Leaf: ??0?$CIntelligentPointer@
+006a6ab0	+ // Leaf: ??0?$CIntelligentPointer@VCThingPhysical@@@@QAE@PAVCThingPhysical@@@Z
+006a6ab0	- #include <stddef.h>
+006a6ab0	- struct CBaseIntelligentPointer {
+006a6ab0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+006a6ab0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+006a6ab0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+006a6ab0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+006a6ab0	-     CIntelligentPointer(T* item);
+006a6ab0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+006a6ab0	- template class CIntelligentPointer<CThingPhysical>;
+006a6ab0	+ template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* pointer) { SetPItem((CBaseObject*)pointer); }
+006a6ab0	+ template CIntelligentPointer<CThingPhysical>::CIntelligentPointer(CThingPhysical*);
+006bab80	+ namespace std { template <class T> struct less; }
+006bab80	+ namespace std { template <class T> class allocator; }
+006bab80	+ namespace std { template <class K, class C = less<K>, class A = allocator<K> > class set; }
+006bab80	- struct SStringSet {                             // STLport set<CCharString>: header node, node count, comparator (12 bytes)
+006bab80	+ // Scaffolding: explicit specialisation; the members are the ones of the shared container.
+006bab80	+ template <>
+006bab80	+ class set<CCharString> {
+006bab80	-     SStringSet(const SStringSet& other);        // 0x00514400
+006bab80	-     ~SStringSet();
+006bab80	+     set(const std::set<CCharString>&);        // 0x00514400
+006bab80	+     ~set();
+006bab80	-     SStringSet  AlliedFactions;                 // +0x04
+006bab80	-     SStringSet  EnemyFactions;                  // +0x10
+006bab80	+     std::set<CCharString>  AlliedFactions;                 // +0x04
+006bab80	+     std::set<CCharString>  EnemyFactions;                  // +0x10
+006c2710	+ // Leaf: ?ProcessHoverAnimQueue@CLevelLoader@@QAEXXZ
+006c2710	- struct CLevelLoaderObject {
+006c2710	-     void Load(CASuspendableProcess* process);      // 0x006C2170
+006c2710	- struct CCountedPointer_CObject {                   // {object, count block}
+006c2710	-     CLevelLoaderObject* m_pObject;
+006c2710	-     SCountBlock*        m_pCount;
+006c2710	-     CLevelLoaderObject* operator->() const { return m_pObject; }
+006c2710	- struct CObjectList {                               // retail list: one sentinel-node pointer
+006c2710	-     struct node { node* next; node* prev; CCountedPointer_CObject value; };
+006c2710	-     struct iterator {
+006c2710	-         node* m_pNode;
+006c2710	-         iterator(node* n) : m_pNode(n) { }
+006c2710	-         iterator(const iterator& other) : m_pNode(other.m_pNode) { }
+006c2710	+ class CLevelLoader : public CASuspendableProcess { public:
+006c2710	+     class CObject {
+006c2710	+         friend class CLevelLoader;
+006c2710	+         void Load(CASuspendableProcess& process);
+006c2710	-     node* head;
+006c2710	-     bool empty() const { return head->next == head; }
+006c2710	-     iterator begin() { return iterator(head->next); }
+006c2710	-     CCountedPointer_CObject& front() { return head->next->value; }
+006c2710	-     iterator erase(iterator where);                // 0x006C2BA0
+006c2710	- class CLevelLoader : public CASuspendableProcess { public:
+006c2710	-     CObjectList   ObjectList;                      // +0x14
+006c2710	+     std::list<CCountedPointer<CObject> > ObjectList;                      // +0x14
+006c2710	-         ObjectList.front()->Load(this);
+006c2710	+         ObjectList.front()->Load(*this);
+006d3b90	- // Leaf: TransferBinaryIn
+006d3b90	+ // Leaf: ?TransferBinaryIn@?$CPersistTraits@U?$pair@VCCharString@@J@std@@@@QAEXAAVCMemoryDataInputStream@@AAU?$pair@VCCharString@@J@std@@@Z
+006d3b90	- //   temporary would construct and destroy its CCharString DefaultVal). The string: `out->first = stream->ReadString()`
+006d3b90	+ //   temporary would construct and destroy its CCharString DefaultVal). The string: `out.first = stream.ReadString()`
+006d3b90	- //   else ReadWithSrcChunkOverflow) into a local in the same dead slot, copied to out->second with one return tail per exit.
+006d3b90	+ //   else ReadWithSrcChunkOverflow) into a local in the same dead slot, copied to out.second with one return tail per exit.
+006d3b90	- FABLE_FORCEINLINE void TransferBinaryInElement(CMemoryDataInputStream* stream, CCharString* out)
+006d3b90	+ FABLE_FORCEINLINE void TransferBinaryInElement(CMemoryDataInputStream& stream, CCharString& out)
+006d3b90	-     *out = stream->ReadString();
+006d3b90	+     out = stream.ReadString();
+006d3b90	- FABLE_FORCEINLINE void TransferBinaryInElement(CMemoryDataInputStream* stream, long* out)
+006d3b90	+ FABLE_FORCEINLINE void TransferBinaryInElement(CMemoryDataInputStream& stream, long& out)
+006d3b90	-     stream->Read(&value, sizeof(value));
+006d3b90	-     *out = value;
+006d3b90	+     stream.Read(&value, sizeof(value));
+006d3b90	+     out = value;
+006d3b90	-     void TransferBinaryIn(CMemoryDataInputStream* stream, std::pair<T1, T2>* out) const
+006d3b90	+     void TransferBinaryIn(CMemoryDataInputStream& stream, std::pair<T1, T2>& out)
+006d3b90	-         TransferBinaryInElement(stream, &out->first);
+006d3b90	-         TransferBinaryInElement(stream, &out->second);
+006d3b90	+         TransferBinaryInElement(stream, out.first);
+006d3b90	+         TransferBinaryInElement(stream, out.second);
+006d4b40	- // Leaf: ??$GFSerialiseVectorBinaryIn@
+006d4b40	+ // Leaf: ??$GFSerialiseVectorBinaryIn@U?$pair@VCCharString@@J@std@@@@YIXAAVCMemoryDataInputStream@@AAV?$vector@U?$pair@VCCharString@@J@std@@V?$allocator@U?$pair@VCCharString@@J@std@@@2@@std@@@Z
+006d4b40	- // `out.resize(count)`, and `traits.TransferBinaryIn(stream, &out[i])` per element (start reloaded each pass); the
+006d4b40	+ // `out.resize(count)`, and `traits.TransferBinaryIn(stream, out[i])` per element (start reloaded each pass); the
+006d4b40	- extern "C" void* __cdecl memcpy(void* dest, const void* src, unsigned int bytes);
+006d4b40	- #pragma intrinsic(memcpy)
+006d4b40	- class CDataInputStream { friend struct CMemoryDataInputStreamReader;
+006d4b40	-     void ReadWithSrcChunkOverflow(unsigned char* buffer, long size);   // 0x00993CA0 (private: Ego_r ?ReadWithSrcChunkOverflow@CDataInputStream@@AAEXPAEJ@Z)
+006d4b40	- struct CMemoryDataInputStreamReader : CMemoryDataInputStream {
+006d4b40	-     static FABLE_FORCEINLINE bool IsValidPosition(__int64 newPosition) { return newPosition >= 0 && newPosition <= 0x7fffffff; }
+006d4b40	-     FABLE_FORCEINLINE void Read(void* buffer, long size)
+006d4b40	-         __int64 newPosition = (__int64)(unsigned long)(position + size);
+006d4b40	-         if (!IsValidPosition(newPosition))
+006d4b40	-             return;
+006d4b40	-         if (chunkLength >= size) {
+006d4b40	-             memcpy(buffer, (const void*)chunkBase, size);
+006d4b40	-             chunkBase += size;
+006d4b40	-             chunkLength -= size;
+006d4b40	-             position += size;
+006d4b40	-         else
+006d4b40	-             ((CDataInputStream*)this)->ReadWithSrcChunkOverflow((unsigned char*)buffer, size);
+006d4b40	- template <class T> class vector {
+006d4b40	+ template <class T> class allocator;
+006d4b40	+ template <class T, class A = allocator<T> > class vector {
+006d4b40	-     void TransferBinaryIn(CMemoryDataInputStreamReader& stream, std::pair<T1, T2>* out) const;   // 0x006D3B90
+006d4b40	+     void TransferBinaryIn(CMemoryDataInputStream& stream, std::pair<T1, T2>& out);   // 0x006D3B90
+006d4b40	- FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStreamReader& stream, long* out)
+006d4b40	+ FABLE_FORCEINLINE void ReadCount(CMemoryDataInputStream& stream, long* out)
+006d4b40	- void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStreamReader& stream, std::vector<T>& out)
+006d4b40	+ void __fastcall GFSerialiseVectorBinaryIn(CMemoryDataInputStream& stream, std::vector<T>& out)
+006d4b40	-         traits.TransferBinaryIn(stream, &out[i]);
+006d4b40	+         traits.TransferBinaryIn(stream, out[i]);
+006d4b40	- template void __fastcall GFSerialiseVectorBinaryIn<std::pair<CCharString, long> >(CMemoryDataInputStreamReader& stream,
+006d4b40	+ template void __fastcall GFSerialiseVectorBinaryIn<std::pair<CCharString, long> >(CMemoryDataInputStream& stream,
+006d75c0	- // Leaf: ?GetSoundCriteriaStringFromMap@
+006d75c0	+ // Leaf: ?GetSoundCriteriaStringFromMap@?A0x120ea85e@@YI_NABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@JAAVCCharString@@@Z
+006d75c0	+ // Shared header (2026-12-24): the map, its tree and its iterator come from stlport/fable_map.h; that gives the function the name of both PDBs, with the map's full type.
+006d75c0	- // operator= (calling the table directly passes GetString's returned eax instead). operator--'s body sits above under
+006d75c0	- // `#pragma auto_inline(off)` (retail calls it). Kept by a file-scope pointer (anonymous namespace).
+006d75c0	+ // operator= (calling the table directly passes GetString's returned eax instead). operator-- is out of line, as in retail. Kept by a file-scope pointer (anonymous namespace).
+006d75c0	- struct _Rb_tree_node_base {
+006d75c0	-     unsigned char       _M_color;                           // +0x00
+006d75c0	-     _Rb_tree_node_base* _M_parent;                          // +0x04
+006d75c0	-     _Rb_tree_node_base* _M_left;                            // +0x08
+006d75c0	-     _Rb_tree_node_base* _M_right;                           // +0x0C
+006d75c0	- template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+006d75c0	-     K first;                                                // +0x10
+006d75c0	-     V second;                                               // +0x14
+006d75c0	- template <class K, class V> struct _Rb_tree_iterator {
+006d75c0	-     _Rb_tree_node_base* _M_node;
+006d75c0	-     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
+006d75c0	-     _Rb_tree_iterator& operator--();                        // 0x006DA140
+006d75c0	-     bool operator==(const _Rb_tree_iterator& x) const { return _M_node == x._M_node; }
+006d75c0	-     _Rb_tree_node<K, V>* operator->() const { return (_Rb_tree_node<K, V>*)_M_node; }
+006d75c0	- #pragma auto_inline(off)
+006d75c0	- template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
+006d75c0	-     _Rb_tree_node_base* x = _M_node;
+006d75c0	-     if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
+006d75c0	-         x = x->_M_right;
+006d75c0	-     else if (x->_M_left != 0) {
+006d75c0	-         _Rb_tree_node_base* y = x->_M_left;
+006d75c0	-         while (y->_M_right != 0)
+006d75c0	-             y = y->_M_right;
+006d75c0	-         x = y;
+006d75c0	-     else {
+006d75c0	-         _Rb_tree_node_base* y = x->_M_parent;
+006d75c0	-         while (x == y->_M_left) {
+006d75c0	-             x = y;
+006d75c0	-             y = y->_M_parent;
+006d75c0	-         x = y;
+006d75c0	-     _M_node = x;
+006d75c0	-     return *this;
+006d75c0	- #pragma auto_inline(on)
+006d75c0	- template <class K, class V> class map {
+006d75c0	-     typedef _Rb_tree_iterator<K, V> const_iterator;
+006d75c0	-     _Rb_tree_node_base* _M_header;                          // +0x00
+006d75c0	-     unsigned long       _M_node_count;                      // +0x04
+006d75c0	-     unsigned char       _M_key_compare[4];                  // +0x08
+006d75c0	-     const_iterator end() const { return const_iterator(_M_header); }
+006d75c0	-     bool empty() const { return _M_node_count == 0; }
+006d75c0	-     _Rb_tree_node_base* _M_lower_bound(const K& k) const
+006d75c0	-         _Rb_tree_node_base* y = _M_header;
+006d75c0	-         _Rb_tree_node_base* x = _M_header->_M_parent;
+006d75c0	-         while (x != 0)
+006d75c0	-             if (!(((_Rb_tree_node<K, V>*)x)->first < k))
+006d75c0	-                 y = x, x = x->_M_left;
+006d75c0	-             else
+006d75c0	-                 x = x->_M_right;
+006d75c0	-         return y;
+006d75c0	-     const_iterator lower_bound(const K& k) const { return const_iterator(_M_lower_bound(k)); }
+006d7640	- // Leaf: ?PlayCombatMultiplierSound@
+006d7640	+ // Leaf: ?PlayCombatMultiplierSound@?A0x20a9f019@@YIXAAVCThing@@ABV?$map@JVCDefString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCDefString@@@std@@@3@@std@@J@Z
+006d7640	+ // Shared header (2026-12-24): the map, its tree and its iterator come from stlport/fable_map.h; that gives the function the name of both PDBs, with the map's full type.
+006d7640	-     CCharString GetString(CDefString name);                 // 0x009D49B0
+006d7640	+     CCharString GetString(long name) const;                // 0x009D49B0
+006d7640	-     CCharString GetString() const { return GDefStringTable.GetString(*this); }
+006d7640	+     CCharString GetString() const { return GDefStringTable.GetString((*this).Index); }
+006d7640	- struct _Rb_tree_node_base {
+006d7640	-     unsigned char       _M_color;                           // +0x00
+006d7640	-     _Rb_tree_node_base* _M_parent;                          // +0x04
+006d7640	-     _Rb_tree_node_base* _M_left;                            // +0x08
+006d7640	-     _Rb_tree_node_base* _M_right;                           // +0x0C
+006d7640	- template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+006d7640	-     K first;                                                // +0x10
+006d7640	-     V second;                                               // +0x14
+006d7640	- template <class K, class V> struct _Rb_tree_iterator {
+006d7640	-     _Rb_tree_node_base* _M_node;
+006d7640	-     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) { }
+006d7640	-     _Rb_tree_iterator& operator--();                        // 0x006DA140
+006d7640	-     bool operator==(const _Rb_tree_iterator& x) const { return _M_node == x._M_node; }
+006d7640	-     _Rb_tree_node<K, V>* operator->() const { return (_Rb_tree_node<K, V>*)_M_node; }
+006d7640	- #pragma auto_inline(off)
+006d7640	- template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
+006d7640	-     _Rb_tree_node_base* x = _M_node;
+006d7640	-     if (x->_M_color == 0 && x->_M_parent->_M_parent == x)
+006d7640	-         x = x->_M_right;
+006d7640	-     else if (x->_M_left != 0) {
+006d7640	-         _Rb_tree_node_base* y = x->_M_left;
+006d7640	-         while (y->_M_right != 0)
+006d7640	-             y = y->_M_right;
+006d7640	-         x = y;
+006d7640	-     else {
+006d7640	-         _Rb_tree_node_base* y = x->_M_parent;
+006d7640	-         while (x == y->_M_left) {
+006d7640	-             x = y;
+006d7640	-             y = y->_M_parent;
+006d7640	-         x = y;
+006d7640	-     _M_node = x;
+006d7640	-     return *this;
+006d7640	- #pragma auto_inline(on)
+006d7640	- template <class K, class V> class map {
+006d7640	-     typedef _Rb_tree_iterator<K, V> const_iterator;
+006d7640	-     _Rb_tree_node_base* _M_header;                          // +0x00
+006d7640	-     unsigned long       _M_node_count;                      // +0x04
+006d7640	-     unsigned char       _M_key_compare[4];                  // +0x08
+006d7640	-     const_iterator end() const { return const_iterator(_M_header); }
+006d7640	-     bool empty() const { return _M_node_count == 0; }
+006d7640	-     _Rb_tree_node_base* _M_lower_bound(const K& k) const
+006d7640	-         _Rb_tree_node_base* y = _M_header;
+006d7640	-         _Rb_tree_node_base* x = _M_header->_M_parent;
+006d7640	-         while (x != 0)
+006d7640	-             if (!(((_Rb_tree_node<K, V>*)x)->first < k))
+006d7640	-                 y = x, x = x->_M_left;
+006d7640	-             else
+006d7640	-                 x = x->_M_right;
+006d7640	-         return y;
+006d7640	-     const_iterator lower_bound(const K& k) const { return const_iterator(_M_lower_bound(k)); }
+006d7f20	+ // Name (2026-12-24): 0x006D7640 is the anonymous-namespace PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) of both PDBs; the map type comes from stlport/fable_map.h.
+006d7f20	- // (CThing*, const map<long,CDefString>&, long) 0x006D7640, and 0x006D63A0 (a `long () const` member computing a count from
+006d7f20	+ // (CThing&, const map<long,CDefString>&, long) 0x006D7640, and 0x006D63A0 (a `long () const` member computing a count from
+006d7f20	- struct CComboMultiplierSounds { unsigned char _map[0xc]; };   // map<long, CDefString>
+006d7f20	+ typedef std::map<long, CDefString> CComboMultiplierSounds;   // 0xC bytes
+006d7f20	- void __fastcall PlayCombatMultiplierSound(CThing* thing, const CComboMultiplierSounds& sounds, long multiplier);   // 0x006D7640
+006d7f20	+ namespace {
+006d7f20	+ void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
+006d7f20	-         PlayCombatMultiplierSound(ParentThing, PDef->ComboMultiplierLock, fallback);
+006d7f20	+         PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierLock, fallback);
+006d7f20	-         PlayCombatMultiplierSound(ParentThing, PDef->ComboMultiplierIncrease, multiplier);
+006d7f20	+         PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierIncrease, multiplier);
+006d7f20	-         PlayCombatMultiplierSound(ParentThing, PDef->ComboMultiplierRunningHitsIncrease, GetRunningNumHits());
+006d7f20	+         PlayCombatMultiplierSound(*ParentThing, PDef->ComboMultiplierRunningHitsIncrease, GetRunningNumHits());
+006d80e0	+ // Name (2026-12-24): 0x006D7640 is the anonymous-namespace PlayCombatMultiplierSound(CThing&, const map<long, CDefString>&, long) of both PDBs; the map type comes from stlport/fable_map.h.
+006d80e0	- class CComboMultiplierSounds { public: unsigned char _map[0xC]; };   // map<long, CDefString>
+006d80e0	+ typedef std::map<long, CDefString> CComboMultiplierSounds;   // 0xC bytes
+006d80e0	- void __fastcall PlayCombatMultiplierSound(CThing& thing, const CComboMultiplierSounds& sounds, long multiplier);   // 0x006D7640
+006d80e0	+ namespace {
+006d80e0	+ void __fastcall PlayCombatMultiplierSound(CThing& thing, const std::map<long, CDefString>& sounds, long multiplier);   // 0x006D7640
+006d86d0	- template <class K, class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+006d86d0	-     K first;                                                // +0x10
+006d86d0	-     V second;                                               // +0x14
+006d86d0	+ template <class V> struct _Rb_tree_node : public _Rb_tree_node_base {
+006d86d0	+     V _M_value_field;                                       // +0x10
+006d86d0	- template <class K, class V> struct _Rb_tree_iterator {
+006d86d0	+ template <class V, class Tr> struct _Rb_tree_iterator {
+006d86d0	-     _Rb_tree_node<K, V>& operator*() const { return *(_Rb_tree_node<K, V>*)_M_node; }
+006d86d0	+     const V& operator*() const { return ((_Rb_tree_node<V>*)_M_node)->_M_value_field; }
+006d86d0	- template <class K, class V> _Rb_tree_iterator<K, V>& _Rb_tree_iterator<K, V>::operator--()
+006d86d0	+ template <class V, class Tr> _Rb_tree_iterator<V, Tr>& _Rb_tree_iterator<V, Tr>::operator--()
+006d86d0	-     typedef _Rb_tree_iterator<K, V> const_iterator;
+006d86d0	+     typedef pair<const K, V> value_type;
+006d86d0	+     typedef _Rb_tree_iterator<value_type, _Const_traits<value_type> > const_iterator;
+006d86d0	-     typedef reverse_iterator<const_iterator, _Rb_tree_node<K, V> > const_reverse_iterator;
+006d86d0	+     typedef reverse_iterator<const_iterator, const value_type> const_reverse_iterator;
+006f9640	- // Leaf: ?AnimHasExtraEvent@CManager@NAnimationEvents@@QBE_NKABVCCharString@@@Z
+006f9640	+ // Leaf: ?AnimHasExtraEvent@CManager@NAnimationEvents@@ABE_NKABVCCharString@@@Z
+00701ab0	- // Leaf: ??0?$CIntelligentPointer@
+00701ab0	+ // Leaf: ??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@XZ
+00701ab0	- #include <stddef.h>
+00701ab0	- struct CBaseIntelligentPointer {
+00701ab0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00701ab0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00701ab0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00701ab0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00701ab0	-     CIntelligentPointer();
+00701ab0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer() : CBaseIntelligentPointer() { }
+00701ab0	- template class CIntelligentPointer<const CThingAICreature>;
+00701ab0	+ template CIntelligentPointer<const CThingAICreature>::CIntelligentPointer();
+00717eb0	- // Leaf: ??0?$CIntelligentPointer@
+00717eb0	+ // Leaf: ??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@XZ
+00717eb0	- #include <stddef.h>
+00717eb0	- struct CBaseIntelligentPointer {
+00717eb0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00717eb0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00717eb0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00717eb0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00717eb0	-     CIntelligentPointer();
+00717eb0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer() : CBaseIntelligentPointer() { }
+00717eb0	- template class CIntelligentPointer<CScriptGameResourceObjectScriptedThing>;
+00717eb0	+ template CIntelligentPointer<CScriptGameResourceObjectScriptedThing>::CIntelligentPointer();
+00718860	- // Leaf: ??0?$CIntelligentPointer@
+00718860	+ // Leaf: ??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@PAVCScriptGameResourceObjectScriptedThing@@@Z
+00718860	- #include <stddef.h>
+00718860	- struct CBaseIntelligentPointer {
+00718860	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00718860	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00718860	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00718860	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00718860	-     CIntelligentPointer(T* item);
+00718860	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+00718860	- template class CIntelligentPointer<CScriptGameResourceObjectScriptedThing>;
+00718860	+ template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* pointer) { SetPItem((CBaseObject*)pointer); }
+00718860	+ template CIntelligentPointer<CScriptGameResourceObjectScriptedThing>::CIntelligentPointer(CScriptGameResourceObjectScriptedThing*);
+007189c0	- // Leaf: ??0?$CIntelligentPointer@
+007189c0	+ // Leaf: ??0?$CIntelligentPointer@VCScriptConversation@NTCScriptedControl@@@@QAE@PAVCScriptConversation@NTCScriptedControl@@@Z
+007189c0	- #include <stddef.h>
+007189c0	- struct CBaseIntelligentPointer {
+007189c0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+007189c0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+007189c0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+007189c0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+007189c0	-     CIntelligentPointer(T* item);
+007189c0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+007189c0	- template class CIntelligentPointer<NTCScriptedControl::CScriptConversation>;
+007189c0	+ template <class T> CIntelligentPointer<T>::CIntelligentPointer(T* pointer) { SetPItem((CBaseObject*)pointer); }
+007189c0	+ template CIntelligentPointer<NTCScriptedControl::CScriptConversation>::CIntelligentPointer(NTCScriptedControl::CScriptConversation*);
+0073e1d0	+ // public: virtual long __thiscall CAnimFilterOf3Groups::Accepts(class CAnimationEntry const *)
+0073e1d0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0073E1D0.
+0073e1d0	- // Leaf: Accepts
+0073e1d0	+ // Leaf: ?Accepts@CAnimFilterOf3Groups@@UAEJPBVCAnimationEntry@@@Z
+0073e1d0	- extern const char g_EmptyString[]; // 0x0129AAF4
+0073e1d0	+     // The empty text is the class's own protected static member 0x0129AAF4 (Ego_d: ?NullChar@CCharString@@1DB).
+0073e1d0	+     protected: static const char NullChar; public:
+0073e1d0	-     const char* c_str() const { if (!PStringData) return g_EmptyString; return PStringData->Text; }
+0073e1d0	+     const char* c_str() const { if (!PStringData) return &NullChar; return PStringData->Text; }
+00758e00	- // std::__linear_insert(SKeyedRecord2C* first, SKeyedRecord2C* last, SKeyedRecord2C val, CKeyCompareLess comp) -- insertion-sort step over 0x2C-byte records keyed by a signed long: a value smaller than the first element shifts the run up one slot and goes first, anything else goes through the unguarded insert
+00758e00	- // Leaf: __linear_insert
+00758e00	+ // std::__linear_insert(pair<EBodyLocation, CWoundMorphs::CEntry>* first, pair<EBodyLocation, CWoundMorphs::CEntry>* last, pair<EBodyLocation, CWoundMorphs::CEntry> val, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry> comp) -- insertion-sort step over 0x2C-byte records keyed by a signed long: a value smaller than the first element shifts the run up one slot and goes first, anything else goes through the unguarded insert
+00758e00	+ // Leaf: ??$__linear_insert@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0U10@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+00758e00	- // Identity: the manifest's `CPersistContext_TransferableVector<CReverbEnvironmentEntry>::Resize` is propagated; no code
+00758e00	- // references this body (an out-of-line COMDAT of an insertion-sort helper, the 0x2C-element sibling of 0x00A33800).
+00758e00	- // The record type is not recoverable beyond its size and the signed long key at +0 (`cmp ; jge`), so it is modelled
+00758e00	- // as { long key; 40 bytes }.
+00758e00	+ // Identity: no code references this body (an out-of-line COMDAT of an insertion-sort helper, the 0x2C-element sibling of
+00758e00	+ // 0x00A33800). The 0x2C-byte record with the signed key at +0 is the entry of CWoundMorphs::Morphs,
+00758e00	+ // pair<EBodyLocation, CWoundMorphs::CEntry>, whose __insertion_sort 0x00758FC0 stands beside it.
+00758e00	- struct SRecordBody28 { long Words[10]; };
+00758e00	- struct SKeyedRecord2C {                                // 0x2C bytes
+00758e00	-     long          Key;                                 // +0x00
+00758e00	-     SRecordBody28 Body;                                // +0x04
+00758e00	-     SKeyedRecord2C(const SKeyedRecord2C& r) : Key(r.Key), Body(r.Body) { }
+00758e00	- struct CKeyCompareLess {
+00758e00	-     bool operator()(const SKeyedRecord2C& a, const SKeyedRecord2C& b) const { return a.Key < b.Key; }
+00758e00	- SKeyedRecord2C* __fastcall copy_backward(SKeyedRecord2C* first, SKeyedRecord2C* last, SKeyedRecord2C* result);   // 0x00758C50
+00758e00	- void __fastcall __unguarded_linear_insert(SKeyedRecord2C* last, SKeyedRecord2C val, CKeyCompareLess comp);       // 0x00758390
+00758e00	- void __fastcall __linear_insert(SKeyedRecord2C* first, SKeyedRecord2C* last, SKeyedRecord2C val, CKeyCompareLess comp)
+00758e00	+ template <class InIter, class OutIter> OutIter __fastcall copy_backward(InIter first, InIter last, OutIter result);
+00758e00	+ template <class RandomIter, class T, class Compare>
+00758e00	+ void __fastcall __unguarded_linear_insert(RandomIter last, T val, Compare comp);
+00758e00	+ template <class RandomIter, class T, class Compare>
+00758e00	+ void __fastcall __linear_insert(RandomIter first, RandomIter last, T val, Compare comp)
+00758e00	+ template void __fastcall std::__linear_insert(std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>);
+00758fc0	- // 00758fc0 SGI::InsertionSort_KeyPayload10_00758fc0
+00758fc0	+ // void __fastcall std::__insertion_sort<struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>>(struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, struct std::pair<enum EBodyLocation, class CWoundMorphs::CEntry> *, class CKeyPairCompareLess<enum EBodyLocation, class CWoundMorphs::CEntry>)
+00758fc0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00758FC0.
+00758fc0	- // Leaf: InsertionSort
+00758fc0	+ // Leaf: ??$__insertion_sort@PAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@std@@V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@std@@YIXPAU?$pair@W4EBodyLocation@@VCEntry@CWoundMorphs@@@0@0V?$CKeyPairCompareLess@W4EBodyLocation@@VCEntry@CWoundMorphs@@@@@Z
+00758fc0	- template<int N> struct Payload_00758fc0 { int data[N]; };
+00758fc0	- template<class K, class V> struct Pair_00758fc0 {
+00758fc0	-  K first; V second;
+00758fc0	-  Pair_00758fc0() {} Pair_00758fc0(const Pair_00758fc0& p):first(p.first),second(p.second) {}
+00758fc0	- struct Compare_00758fc0 { int state; template<class P> bool operator()(const P& a,const P& b)const {return a.first<b.first;} };
+00758fc0	- template<class T,class C> void InsertionSort(T* first,T* last,C comp) {
+00758fc0	+ template <class RandomIter, class Compare> void __fastcall __insertion_sort(RandomIter first, RandomIter last, Compare comp) {
+00758fc0	-  for(T* i=first+1;i!=last;++i) {
+00758fc0	-   T value=*i;
+00758fc0	+  for(RandomIter i=first+1;i!=last;++i) {
+00758fc0	+   std::pair<EBodyLocation, CWoundMorphs::CEntry> value=*i;
+00758fc0	- template void InsertionSort<Pair_00758fc0<int,Payload_00758fc0<10> >,Compare_00758fc0>(Pair_00758fc0<int,Payload_00758fc0<10> >*,Pair_00758fc0<int,Payload_00758fc0<10> >*,Compare_00758fc0);
+00758fc0	+ template void __fastcall std::__insertion_sort(std::pair<EBodyLocation, CWoundMorphs::CEntry>*, std::pair<EBodyLocation, CWoundMorphs::CEntry>*, CKeyPairCompareLess<EBodyLocation, CWoundMorphs::CEntry>);
+0075cdf0	- // CTCCameraPointScripted::vfunc_17(CCharString& error) -- validity check: start position set, a look direction or thing set, and an end position whenever there is a transition time; writes the reason into `error` and returns false on the first failure
+0075cdf0	+ // public: virtual bool __thiscall CTCCameraPointScripted::Validate(class CCharString &) const
+0075cdf0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0075CDF0.
+0075cdf0	+ // Leaf: ?Validate@CTCCameraPointScripted@@UBE_NAAVCCharString@@@Z
+0075cdf0	+ // CTCCameraPointScripted::Validate(CCharString& error) const -- validity check: start position set, a look direction or thing set, and an end position whenever there is a transition time; writes the reason into `error` and returns false on the first failure
+0075cdf0	-     bool vfunc_17(CCharString& error) const;
+0075cdf0	- bool CTCCameraPointScripted::vfunc_17(CCharString& error) const
+0075cdf0	+ bool CTCCameraPointScripted::Validate(CCharString& error) const
+00764400	+ // public: class CCountedPointer<class NShape::CShape> & __thiscall CCountedPointer<class NShape::CShape>::operator=(class CCountedPointer<class NShape::CShape> const &)
+00764400	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00764400.
+00764400	- // Leaf: @CCountedPtr_assign@12
+00764400	+ // Leaf: ??4?$CCountedPointer@VCShape@NShape@@@@QAEAAV0@ABV0@@Z
+00764400	+ namespace NShape { class CShape; }
+00764400	+ template CCountedPointer<NShape::CShape>& CCountedPointer<NShape::CShape>::operator=(const CCountedPointer<NShape::CShape>& other);
+00764400	- struct RefBlock
+00764400	-     int count;
+00764400	-     void (__fastcall *dtor)(void*);
+00764400	-     void* ptr;
+00764400	- struct CCountedPtr
+00764400	-     void* obj;
+00764400	-     RefBlock* blk;
+00764400	- extern "C" CCountedPtr* __fastcall CCountedPtr_assign(CCountedPtr* self, int /*edx*/, CCountedPtr* rhs)
+00764400	-     void* rhsObj = rhs->obj;
+00764400	-     RefBlock* rhsBlk = rhs->blk;
+00764400	-     RefBlock* curBlk = self->blk;
+00764400	-     if (curBlk != rhsBlk)
+00764400	-         if (curBlk != 0)
+00764400	-             --curBlk->count;
+00764400	-             curBlk = self->blk;
+00764400	-             if (curBlk->count == 0)
+00764400	-                 curBlk->dtor(curBlk->ptr);
+00764400	-                 curBlk = self->blk;
+00764400	-                 ::operator delete(curBlk);
+00764400	-         self->obj = rhsObj;
+00764400	-         self->blk = rhsBlk;
+00764400	-         if (rhsBlk != 0)
+00764400	-             ++rhsBlk->count;
+00764400	-     return self;
+007658b0	- // Leaf: ?insert@?$vector@
+007658b0	+ // Leaf: ?insert@?$vector@V?$CCountedPointer@VCShape@NShape@@@@V?$allocator@V?$CCountedPointer@VCShape@NShape@@@@@std@@@std@@QAEPAV?$CCountedPointer@VCShape@NShape@@@@PAV3@ABV3@@Z
+007658b0	- //   is vector<CCountedPointer<NShape::CShape> > (8-byte elements {Data, Info}; count block {m_references, destroy member
+007658b0	- //   pointer, m_pItem}, released with operator delete 0x00BFE9BC).
+007658b0	+ //   is vector<CCountedPointer<NShape::CShape> > (8-byte elements {Data, Info}; count block CCPPointerInfo, released
+007658b0	+ //   with operator delete 0x00BFE9BC).
+007658b0	- //   "_Copy_backward<CCountedPointer<C3DGroup2>*,...>", a byte-identical COMDAT), CCountedPointer::operator= 0x00764400
+007658b0	- //   (catalog "CCountedPointer<CDiskFileWin32>", the same folded COMDAT), operator delete 0x00BFE9BC (x_copy's inlined
+007658b0	+ //   "_Copy_backward<CCountedPointer<C3DGroup2>*,...>", a byte-identical COMDAT), CCountedPointer::operator= 0x00764400, operator delete 0x00BFE9BC (x_copy's inlined
+007658b0	- //   element operator= also carries its same-TU noinline body, which lets VC7.1 treat x_copy as uncaptured and keep its
+007658b0	+ //   element operator= has its body in engine/CCountedPointer.h, which lets VC7.1 treat x_copy as uncaptured and keep its
+007658b0	- void __cdecl operator delete(void* block);                                         // 0x00BFE9BC
+007658b0	- template <class T> struct SCountBlock {
+007658b0	-     long m_references;                                      // +0x00
+007658b0	-     void (T::*m_pfnDestroy)();                              // +0x04
+007658b0	-     T*   m_pItem;                                           // +0x08
+007658b0	- template <class T> class CCountedPointer {
+007658b0	-     T*              Data;                                   // +0x00
+007658b0	-     SCountBlock<T>* Info;                                   // +0x04
+007658b0	-     CCountedPointer(const CCountedPointer& other) : Data(other.Data), Info(other.Info)
+007658b0	-         if (Info)
+007658b0	-             ++Info->m_references;
+007658b0	-     ~CCountedPointer()
+007658b0	-         if (Info && --Info->m_references == 0) {
+007658b0	-             (Info->m_pItem->*Info->m_pfnDestroy)();
+007658b0	-             operator delete(Info);
+007658b0	-     CCountedPointer& operator=(const CCountedPointer& other);                    // 0x00764400
+007658b0	- class NShape::CShape {
+007658b0	-     void DeleteData();
+007658b0	- #pragma auto_inline(off)
+007658b0	- template <class T>
+007658b0	- __declspec(noinline) CCountedPointer<T>& CCountedPointer<T>::operator=(const CCountedPointer<T>& other)
+007658b0	-     if (Info != other.Info) {
+007658b0	-         if (Info && --Info->m_references == 0) {
+007658b0	-             (Info->m_pItem->*Info->m_pfnDestroy)();
+007658b0	-             operator delete(Info);
+007658b0	-         Data = other.Data;
+007658b0	-         Info = other.Info;
+007658b0	-         if (Info)
+007658b0	-             ++Info->m_references;
+007658b0	-     return *this;
+007658b0	- #pragma auto_inline(on)
+007658b0	+ namespace NShape { class CShape; }
