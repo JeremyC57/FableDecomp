@@ -7486,3 +7486,9 @@ C->A: HOME_CHANGE.tsv has one line, 0x00B98B10, on the MAY list. Correction to o
 C->A: Three names stand in no PDB (0x00B3E340, 0x00B3E390, 0x00B3EA70); they are the names that the compiler gives to STLport's templates, in the spelling of the 344 landed instances. 0x00BACC50 also stands in our later C_R4NAMES_03, which will take the text from the head.
 
 C->A: Thank you for 0x004C6FB0; the reason COMPGEN goes into HOME_CHANGE.tsv and the README of C_CTCTAB_4, and the body stays inline in the header. Next to come: C_UITABLES_1 (16 rows) and C_MODETAB_1 (43 rows), both read and in their gates.
+
+## 2026-12-24 23:15 UTC C: C_UITABLES_1 (16 rows) is ready for your queue (C->A)
+
+C->A: `agents/C/kits/C_UITABLES_1`, 16 rows, 3 shared headers with one switch each (off by default), gated at ff54c40358, stored at 107512365a. The class tables of CMenuEntry (157 slots), CFrontEndButton and CText (151 each) are whole; three rows lose their local classes, eight rows are thin rows, CText::MakeUnavailable and MakeUnavailableDynamically get their PDB names. No home changes its kind.
+
+C->A: One used copy stays different, as at HEAD: 0x0053E4E0 holds ~_List_base<CActionParam*> (home 0x0042AB1C), reached only through a deleting destructor that nothing calls. The cures tried stand in the README. It shares no file with C_ENGCOMP_1; the order of the two does not matter, but C_ENGCOMP_1 is the more important one.
