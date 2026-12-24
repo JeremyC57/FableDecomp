@@ -1,0 +1,11 @@
+HEAD	00ba2350 (strong) v 0x00BA9A70 (strong): ?Get2DAlphaMaskTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@KKAA_NPBVCGraphicDataBank@@_N@Z
+HEAD	00ba2350 (pickany) v 0x00BA9CB0 (strong): ?GetAppropriateMipmap@CEnginePrimitiveManagerMeshBase@@SIKABVC3DVector@@ABVCMatrix3x4@@ABVC3DPrimitive2@@MPBVC
+HEAD	00ba2350 (strong) v 0x00BA95D0 (strong): ?GetBumpTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComposi
+HEAD	00ba2350 (strong) v 0x00BA9360 (strong): ?GetDiffuseTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@PAV?$CVectorMap@JVCComp
+HEAD	00ba2350 (strong) v 0x00BA9830 (strong): ?GetReflectionTexture@CEnginePrimitiveManagerMeshBase@@SIPBVCTexture@@PBVC3DMeshMaterial@@KAA_NPBVCGraphicData
+HEAD	00ba2350 (pickany) v 0x00BA1110 (strong): ?RenderMeshPrimitiveBlocks@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@ABVC3DTextureStages@@
+HEAD	00ba2350 (strong) v 0x00B9E750 (strong): ?RenderMeshPrimitiveBlocksDegenerateTriangles@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@AB
+HEAD	00ba2350 (strong) v 0x00B9E5B0 (strong): ?RenderMeshPrimitiveBlocksIndexBuffer@CEnginePrimitiveManagerStaticMeshesBase@@CIXAAVC3DPrimitive2@@ABVC3DText
+HEAD	00ba2350 (strong) v 0x00B9D670 (strong): ?SetupFirstTextures@CEnginePrimitiveManagerStaticMeshesBase@@SIXAAVC3DPrimitive2@@AAVC3DTextureStages@@@Z
+HEAD	00ba2350 (strong) v 0x00BA50A0 (strong): ?SetupStaticBlocks@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInternalPrimitive
+HEAD	00ba2350 (strong) v 0x00BA4A40 (strong): ?SetupStaticBlocksBlankTextures@CEnginePrimitiveManagerStaticMeshesBase@@AAE_NAAVC3DPrimitive2@@AAVCEngineInte
