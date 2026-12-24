@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	013b8c50	split_pdb_multi	->	agree_pdb	1	
+MOVE	013ba8ec	split_pdb_multi	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

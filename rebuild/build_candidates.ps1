@@ -268881,6 +268881,7 @@ $catalog = @(
         Module = 'CEngineWaterRenderer'
         Source = '00/b7/CEngineWaterRenderer_SetupSeaBackgroundShaderConstantsAndFog_00b7c510.cpp'
         TestSource = '00/b7/CEngineWaterRenderer_SetupSeaBackgroundShaderConstantsAndFog_00b7c510_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /d2inlT128'
         PassPattern = '00b7c510_TEST PASS'
     }
     [pscustomobject]@{
@@ -364196,6 +364197,7 @@ $catalog = @(
         Module = '_global'
         Source = '00/c9/global_drfti1_00c96800.cpp'
         TestSource = '00/c9/global_drfti1_00c96800_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /Gr'
         PassPattern = '00c96800_TEST PASS'
     }
     [pscustomobject]@{

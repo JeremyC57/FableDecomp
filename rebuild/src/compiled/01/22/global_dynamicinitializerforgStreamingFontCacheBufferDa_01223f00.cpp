@@ -1,19 +1,5 @@
-// Leaf: _$E7
-// Flags: /O2 /Oy /W3
 // Select its own CRT entry from the four original globals.
+// Leaf: _$E7
 // lib_streaming_font_bank.obj. The debug PDB lists these four globals in this order.
-#define FABLE_RETAIL_PASS22_STREAMING_FONT_CTOR
-#define FABLE_RETAIL_STREAMING_FONT_CACHE_STORAGE_PASS31
-#define FABLE_RETAIL_CTEXTURE
-#define FABLE_RETAIL_CARRAY
-#include "rebuild_abi.h"
-#include "engine/CTexture.h"
-#include "engine/CArray.h"
-#include "engine/StreamingFontCache.h"
-namespace {
-CTexture GFontTextureCache;
-CArray<unsigned char> GFontPixelLookupTable;
-
-StreamingFontCacheBufferData_static<32, 32> g_StreamingFontCacheBufferData(0, &g_StreamingFontCacheBufferData2);
-StreamingFontCacheBufferData_static<64, 64> g_StreamingFontCacheBufferData2(&g_StreamingFontCacheBufferData, 0);
-}
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x01223F60, whose file defines the variable and holds this function; it has no code of its own.
+#include "../src/compiled/01/22/global_dynamicinitializerforgStreamingFontCacheBufferDa_01223f60.cpp"

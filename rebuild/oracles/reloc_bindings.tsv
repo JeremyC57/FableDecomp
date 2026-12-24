@@ -13050,7 +13050,6 @@ _kOctaveScale	0125a4dc	00c6bdc0
 ?GForcedStaticMapUpdateList@@3V?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@A	013b8678	012289b0
 ?RegisteredComponentDefaults@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c38	01229090
 ?RegisteredComponentsByType@CAnimationEntry@@2V?$CVectorMap@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@V?$CKeyPairCompareLess@W4EAnimComponent@@V?$CIVCountedPointer@VCAnimComponentBase@@@@@@@@A	013b8c28	01229120
-?ThemeWeights@?1??SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z@4V?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@A	013ba8ec	01229370
 ?sorted_combination_anims@?1??CalcInterpolatedMeshAnim@CAnimateThing@@ABE?AVC3DAnimationBlendState@@ABVCCompleteAnimation@2@ABVCDelayedAnimation@2@M@Z@4V?$vector@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@V?$allocator@U?$_List_iterator@VCAnimSet@@U?$_Const_traits@VCAnimSet@@@std@@@std@@@2@@std@@A	013bac20	01229630
 ?sphere_list@?1??CalcBoundingSphereAndFadeDistanceFromChildren@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ@4V?$vector@VC3DBoundingSphere@@V?$allocator@VC3DBoundingSphere@@@std@@@std@@A	0143b978	0122adb0
 ??$__copy@PAVCTestQuest@@PAV1@H@std@@YIPAVCTestQuest@@PAV1@00ABUrandom_access_iterator_tag@0@PAH@Z	004aa580	004adaa0
@@ -17499,7 +17498,6 @@ __imp__GetSystemDirectoryA@8	0143febc	00c565f0
 ??_7CVtable_012bedcc@@6B@	012bedcc	00c701d0
 ??_7CVtable_012bede0@@6B@	012bede0	00c70bb0
 ??$_M_find@VCCharString@@@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@3@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@W4EScriptActiveStatus@@@std@@@1@ABVCCharString@@@Z	00cd2b1c	00cbf9cf
-?no_text_entry@?4??SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@2@@Z@4V3@A	013b8c50	01229150
 ?no_text_entry@?1??GetText@CTCTavernGame@@QAE?AVCWideString@@K@Z@4V3@A	013b8c48	01229160
 ?interpolated_theme@?4??RenderUpdate@CEnvironment@@QAEXM@Z@4VCBlendedEnvironmentTheme@NEnvironmentInternal@@A	013ba900	01229390
 ?no_text_entry@?1??GetText@CTCBetting@@QAE?AVCWideString@@K@Z@4V3@A	013bae84	01229dd0
@@ -40759,11 +40757,6 @@ _$E2	0122a2e0	012219a0
 _$E2	0122a2f0	0092a3f0
 _$E2	0122a300	012219c0
 _$E2	0122a310	012219e0
-_$E2	0122a320	01221a00
-_$E2	0122a330	01221a20
-_$E2	0122a340	01221a40
-_$E2	0122a350	01221a60
-_$E2	0122a360	01221a80
 _$E2	0122a370	01221aa0
 _$E2	0122a380	01221ac0
 _$E2	0122a390	01221ae0

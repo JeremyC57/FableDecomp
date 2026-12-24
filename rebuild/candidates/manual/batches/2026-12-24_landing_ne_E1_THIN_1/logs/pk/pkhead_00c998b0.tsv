@@ -1,0 +1,14 @@
+# leaf _dradb4@28  source_a=yes  
+EQ	EQ	00c96800	a2	static	424	424	n	n	_drfti1@12
+EQ	EQ	00c969b0	a2	static	17	17	n	n	@fdrffti@12
+EQ	EQ	00c969d0	a2	static	836	836	n	n	_dradf2@20
+EQ	EQ	00c96d20	a2	static	2267	2267	n	n	_dradf4@28
+EQ	EQ	00c97600	a2	static	6263	6263	n	n	_dradfg@40
+EQ	EQ	00c98e80	a2	static	470	470	n	n	_drftf1@20
+EQ	EQ	00c99060	a2	static	917	917	n	n	_dradb2@20
+EQ	EQ	00c99400	a2	static	1190	1190	n	n	_dradb3@24
+EQ	EQ	00c9a230	a2	static	6071	6071	n	n	_dradbg@40
+EQ	EQ	00c9b9f0	a2	static	536	536	n	n	_drftb1@20
+EQ	EQ	00c9bc10	b	strong	30	30	n	n	@drft_forward@8
+EQ	EQ	00c9bc30	c	strong	29	29	n	n	@drft_backward@8
+EQ	EQ	00c9bc50	b	strong	53	53	n	n	@drft_init@8

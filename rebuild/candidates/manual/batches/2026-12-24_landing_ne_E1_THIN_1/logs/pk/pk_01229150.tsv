@@ -1,0 +1,21 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+EQ	EQ	005e9b20	b	strong	74	74	n	n	?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCFontBank@@@@QBEAAVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@JV?$allocator@J@std@@@std@@QBEPBJXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QBEPBVCGroupEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QBEPBVCTextEntry@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CMainGameComponent@@QBEABVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCGroupEntry@NGameText@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+EQ	EQ	005eb180	b	strong	536	536	n	n	?SetStateAfterInstructions@CTCTavernGame@@IAEXKVCWideString@@W4ETavernGameStates@1@@Z

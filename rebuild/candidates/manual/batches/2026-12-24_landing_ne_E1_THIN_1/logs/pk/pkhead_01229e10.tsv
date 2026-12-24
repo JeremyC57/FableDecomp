@@ -1,0 +1,7 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CIVRefCounted@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CIVRefCounted@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$CIVCountedPointer@$$CBVCTextEntry@NGameText@@@@QAE@XZ
+EQ	EQ	007e7580	b	strong	181	181	n	n	?GetText@CTCFireheartMinigame@@QAE?AVCWideString@@K@Z

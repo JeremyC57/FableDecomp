@@ -1,0 +1,31 @@
+rc=145 LNK2005/LNK1169 lines=30
+00c96d20.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c97600.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c97600.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c97600.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c98e80.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c98e80.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c98e80.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c99060.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c99060.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c99060.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c99400.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c99400.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c99400.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c998b0.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c998b0.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c998b0.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c9a230.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c9a230.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c9a230.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c9b9f0.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c9b9f0.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c9b9f0.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c9bc10.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c9bc10.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c9bc30.obj : error LNK2005: @drft_forward@8 already defined in 00c96d20.obj
+00c9bc30.obj : error LNK2005: @drft_backward@8 already defined in 00c96d20.obj
+00c9bc30.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+00c9bc50.obj : error LNK2005: @drft_init@8 already defined in 00c969b0.obj
+01229170.obj : error LNK2005: "public: class CWideString __thiscall CTCTavernGame::GetTextWithNarrator(unsigned long)" (?GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z) already defined in 005eb3a0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_ne_E1_THIN_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

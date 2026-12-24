@@ -1,0 +1,8 @@
+# leaf @drft_forward@8  source_a=yes  
+EQ	EQ	00c96800	a2	static	424	424	n	n	_drfti1@12
+EQ	EQ	00c969b0	a2	static	17	17	n	n	@fdrffti@12
+EQ	EQ	00c969d0	a2	static	836	836	n	y	_dradf2@20
+EQ	EQ	00c96d20	a2	static	2267	2267	n	y	_dradf4@28
+EQ	EQ	00c97600	a2	static	6263	6263	n	y	_dradfg@40
+EQ	EQ	00c98e80	a	static	470	470	y	y	_drftf1@20
+EQ	EQ	00c9bc50	b	strong	53	53	n	n	@drft_init@8

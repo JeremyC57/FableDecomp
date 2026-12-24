@@ -1,0 +1,19 @@
+orphan check: 13 symbols to census (--symbols)
+orphan check: 833 landed candidate objects
+orphan check: 1510 rows added by the symbol cache (it lists a definition the text rules do not show, or an older text had one)
+orphan check: 12 names no text rule can read, candidates from the symbol cache only: _$E1 _$E10 _$E11 _$E13 _$E14
+orphan check: preprocessor cache 833 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 833 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?SetupSeaBackgroundShaderConstantsAndFog@CEngineWaterRenderer@@AAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  _$E1: 780 landed objects define or reference it, 780 not cleared
+  _$E10: 2 landed objects define or reference it, 2 not cleared
+  _$E11: 3 landed objects define or reference it, 3 not cleared
+  _$E13: 3 landed objects define or reference it, 3 not cleared
+  _$E14: 2 landed objects define or reference it, 2 not cleared
+  _$E16: 2 landed objects define or reference it, 2 not cleared
+  _$E17: 2 landed objects define or reference it, 2 not cleared
+  _$E2: 682 landed objects define or reference it, 682 not cleared
+  _$E4: 13 landed objects define or reference it, 13 not cleared
+  _$E5: 12 landed objects define or reference it, 12 not cleared
+  _$E7: 6 landed objects define or reference it, 6 not cleared
+  _$E8: 3 landed objects define or reference it, 3 not cleared

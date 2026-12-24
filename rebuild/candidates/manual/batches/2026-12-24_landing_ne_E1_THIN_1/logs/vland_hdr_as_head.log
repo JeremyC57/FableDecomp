@@ -1,0 +1,30 @@
+addr       parity           behav  name
+005eb3a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+005eb3a0   WARN SHARED_HEADER_AVAILABLE CTCTavernGame (engine/CTCTavernGame.h)
+005eb3a0   WARN RELOC_NAME: _$E2 -> 01229170 labelled '_global::CCharString_Destructor_Stub3'
+005eb3a0   RELOCATION_MATCH PASS   GetTextWithNarrator
+01229160   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+01229dd0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+
+WINS: 3
+  005eb3a0 RELOCATION_MATCH CTCTavernGame::?GetTextWithNarrator@CTCTavernGame@@QAE?AVCWideString@@K@Z
+  01229160 RELOCATION_MATCH CTCTavernGame::_$E2
+  01229dd0 RELOCATION_MATCH CTCBetting::_$E2
+addr       parity           behav  name
+01221b60   RELOCATION_MATCH PASS   $E_MIN_TIME_TO_SIT
+01229170   RELOCATION_MATCH PASS   CCharString_Destructor_Stub3
+01229de0   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+
+WINS: 3
+  01221b60 RELOCATION_MATCH _global::_$E5
+  01229170 RELOCATION_MATCH _global::_$E2
+  01229de0 RELOCATION_MATCH CTCOracleMinigame::_$E2
+addr       parity           behav  name
+01221b80   RELOCATION_MATCH PASS   `dynamic initializer for 'RANGE_TIME_TO_SIT''
+01229370   RELOCATION_MATCH PASS   _$E2
+01229e10   RELOCATION_MATCH PASS   `dynamic atexit destructor for 'no_text_entry''
+
+WINS: 3
+  01221b80 RELOCATION_MATCH _global::_$E7
+  01229370 RELOCATION_MATCH _global::_$E2
+  01229e10 RELOCATION_MATCH CTCFireheartMinigame::_$E2

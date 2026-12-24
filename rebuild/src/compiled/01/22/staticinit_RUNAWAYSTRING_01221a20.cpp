@@ -1,5 +1,6 @@
 // dynamic initializer for CCharString `anonymous namespace'::RUN_AWAY_STRING @ 0x013BB6CC -- constructs it from the literal, then registers its destructor with atexit
-// Leaf: _$E1
+// Leaf: _$E7
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00932B50, whose file defines the variable and holds this function; it has no code of its own.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01221A20, oracle length 29 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -11,12 +12,4 @@
 // with _atexit @ 0x004012BC. Reconstructing the global definition below makes VC7.1 emit this
 // exact function (and the thunk) from the .CRT$XCU table; the object's name is its PDB name
 // (see Names below). One of 163 bodies of this shape.
-#include "fable_string.h"      // CCharString: ctor @ 0x0099EBF0 / default @ 0x0099AED0, ~CCharString @ 0x0099EAE0
-
-// Names (agentFAM09): Ego_r.pdb `dynamic initializer for '`anonymous namespace'::RUN_AWAY_STRING'' (0x01017450) + FableWin.pdb
-//   (0x03FFFF00); Ego_r runs REACTION_MANAGER_DEF_INSTANTIATION_NAME x2, HEED_STRING, IGNORE_STRING, RUN_AWAY_STRING,
-//   SEEN_MINOR/MODERATE/SERIOUS_CRIME_STRING = retail 0x012219A0 .. 0x01221A80 (TEXT_AI_GUARD_HEED_WARNING ..). Anniv360 Test
-//   PDB (third source): S_LDATA32 CCharString RUN_AWAY_STRING (internal linkage). Was g_CCharString_013bb6cc.
-namespace {
-CCharString RUN_AWAY_STRING("TEXT_AI_GUARD_RUN_AWAY_WHILE_WARNING", -1);    // 0x013BB6CC
-}
+#include "../src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_Update_00932b50.cpp"

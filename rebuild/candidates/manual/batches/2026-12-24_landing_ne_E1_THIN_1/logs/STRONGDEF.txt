@@ -1,0 +1,17 @@
+NOCOPY	0x012219E0: the home object defines no copy of its new self
+NOCOPY	0x01221A00: the home object defines no copy of its new self
+NOCOPY	0x01221A20: the home object defines no copy of its new self
+NOCOPY	0x01221A40: the home object defines no copy of its new self
+NOCOPY	0x01221A60: the home object defines no copy of its new self
+NOCOPY	0x01221A80: the home object defines no copy of its new self
+NOCOPY	0x01221B60: the home object defines no copy of its new self
+NOCOPY	0x01221B80: the home object defines no copy of its new self
+NOCOPY	0x0122A310: the home object defines no copy of its new self
+NOCOPY	0x0122A320: the home object defines no copy of its new self
+NOCOPY	0x0122A330: the home object defines no copy of its new self
+NOCOPY	0x0122A340: the home object defines no copy of its new self
+NOCOPY	0x0122A350: the home object defines no copy of its new self
+NOCOPY	0x0122A360: the home object defines no copy of its new self
+HEAD	00b7c510 (pickany) v 0x0041BDB0 (strong): ??1CGraphicFrameData@@QAE@XZ [the landed parent unit 0x00B70230 carries it]
+HEAD	00b7c510 (pickany) v 0x0041C090 (strong): ?Release@CGraphicFrameData@@QAEXXZ [the landed parent unit 0x00B70230 carries it]
+HEAD	01229150 (strong) v 0x005E9B20 (strong): ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z [the landed parent unit 0x005EB180 carries it]

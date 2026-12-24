@@ -1,5 +1,6 @@
 // `anonymous namespace'::`dynamic atexit destructor for 'RUN_AWAY_STRING'' -- destroys the static RUN_AWAY_STRING at exit (??1CCharString@@QAE@XZ)
-// Leaf: _$E2
+// Leaf: _$E8
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00932B50, whose file defines the variable and holds this function; it has no code of its own.
 // Retail: Fable.exe @ 0x0122A330, 10 bytes: b9 cc b6 3b 01 e9 a6 47 77 ff (the `_$E2` the initializer row 0x01221A20 registers with _atexit).
 // Name: Ego_r.pdb release\ai_state_group_minion_guard_react_to_criminal.obj proc 15 / FableWin.pdb debug\ai_state_group_minion_guard_react_to_criminal.obj proc 19: `anonymous namespace'::`dynamic atexit destructor for 'RUN_AWAY_STRING'' (two PDBs; the objects agree).
 //   The static: ?RUN_AWAY_STRING@?A0x80a28b83@@3VCCharString@@A (0x013BB6CC), defined by the initializer row's TU.
@@ -8,4 +9,4 @@
 //   thin row of the initializer 0x01221A20's unit: it includes that file below and has no code of its own. In a per-row link both objects
 //   define the static (the static-pair rule's known LNK2005); in the one-object-per-unit link they are one object.
 //   Was a stand-in (?GlobalMethodTailThunk_0122a330@@YIXXZ, ?Invoke@AutoTinyThunkTarget@@QAEXXZ, ?g_AutoTinyThunkObject_013bb6cc@@3UAutoTinyThunkTarget@@A).
-#include "../src/compiled/01/22/staticinit_RUNAWAYSTRING_01221a20.cpp"
+#include "../src/compiled/00/93/CAIStateGroupMinionGuardReactToCriminal_Update_00932b50.cpp"

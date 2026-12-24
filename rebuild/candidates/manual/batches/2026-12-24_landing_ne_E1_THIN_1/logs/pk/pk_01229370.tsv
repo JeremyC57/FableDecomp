@@ -1,0 +1,26 @@
+# leaf _$E2  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetLocalEnvironmentThemeIndexFromGlobal@CEnvironment@@QAEJJ@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?size@?$vector@VCEnvironmentThemeSetDay@NEnvironmentInternal@@V?$allocator@VCEnvironmentThemeSetDay@NEnvironmentInternal@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??A?$CArray@VCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@@QAEAAVCEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCEnvironmentThemePriorityStack@NEnvironmentInternal@@@@QAEAAVCEnvironmentThemePriorityStack@NEnvironmentInternal@@I@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAEPAU?$pair@JM@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$pair@JM@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$pair@JM@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??0?$pair@JM@std@@QAE@ABJABM@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$pair@JM@std@@U12@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$pair@JM@std@@@std@@QAEXPAU?$pair@JM@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$pair@JM@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@U?$pair@JM@std@@@std@@YAXPAU?$pair@JM@0@@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetCount@CEnvironmentThemeResourcePallette@NEnvironmentInternal@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?GetEntry@CEnvironmentThemePriorityStack@NEnvironmentInternal@@QAEAAVCEnvironmentThemePriorityStackEntry@2@J@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$pair@JM@std@@U12@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JM@std@@@1@PAU?$pair@JM@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAU?$pair@JM@std@@@std@@YAXPAU?$pair@JM@0@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JM@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAU?$pair@JM@std@@U12@@std@@YAXPAU?$pair@JM@0@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@JM@std@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAU?$pair@JM@std@@@std@@YAXPAU?$pair@JM@0@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@U?$pair@JM@std@@V?$allocator@U?$pair@JM@std@@@2@@std@@QAE@XZ
+EQ	EQ	006b3e60	b	strong	393	393	n	n	?SetWeightedThemes@CEnvironment@@QAEXJJPAJPAMJ@Z

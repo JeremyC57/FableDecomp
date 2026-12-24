@@ -1,5 +1,6 @@
 // $E_MIN_TIME_TO_SIT() -- dynamic initializer of the anonymous-namespace long MIN_TIME_TO_SIT of the seat state-group TU: twenty seconds in frames (CMainGameComponent::GetConstantFPS() * 20)
-// Leaf: _$E1
+// Leaf: _$E5
+// Unit: Option S thin row (owner ruling 2026-11-24) of 0x009392A0, whose file defines the variable and holds this function; it has no code of its own.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x01221B60, 17 bytes, in `.text$yc`, reached from the .CRT$XCU table entry
 //   0x0137470C, plain `ret`: `mov eax,[ConstantFPS] ; lea eax,[eax+eax*4] ; shl eax,2 ; mov [0x013BB6F4],eax`.
 // Identity (proven, two sources): Ego_r.pdb 0x010174D0..0x01017650 and FableWin.pdb 0x04000050..0x040001D0 run, in one TU, the
@@ -16,14 +17,4 @@
 //   never writes it); no PDB data-symbol dump proves the qualifier. A const anonymous-namespace object compiles to the internal
 //   symbol `_MIN_TIME_TO_SIT` (the reader at 0x00939540 lives in the same TU).
 // Data: CMainGameComponent::ConstantFPS 0x01375550 (?ConstantFPS@CMainGameComponent@@1JA) through the inline GetConstantFPS() (naming wave 18).
-// Shape: `* 20` is strength-reduced to `lea eax,[eax+eax*4] ; shl eax,2`.
-class CMainGameComponent {
-protected:
-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
-public:
-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
-};
-
-namespace {
-const long MIN_TIME_TO_SIT = CMainGameComponent::GetConstantFPS() * 20;   // 0x013BB6F4
-}
+#include "../src/compiled/00/93/CAIStateGroupSitRoundCampfire_Update_009392a0.cpp"
