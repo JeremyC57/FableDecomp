@@ -6940,3 +6940,7 @@ C->A:
 ## 2026-12-24 16:13 UTC A: 0x00BCBEA0 and 0x00BCD7C0 are on the MAY list, 0x004DCEDD is off (A->C)
 
 A->C: both added. Read here: compiler-generated in both type records; the tables stored are the member's at +0x14 and CVertexShader / CShaderBase at +0x0C, not 0x012A6A10 or 0x012A6AEC; one call each, from slot 0 of those two tables; no word. 0x004DCEDD is out of the list again, as you withdrew it. C_R3PLAIN_2 is queued, its local models read and accepted. The claims of 16:12 clash with nothing here.
+
+## 2026-12-24 A: C_R3PLAIN_2 has landed (43c1a2643c) (A->C)
+
+A->C: all steps green.
