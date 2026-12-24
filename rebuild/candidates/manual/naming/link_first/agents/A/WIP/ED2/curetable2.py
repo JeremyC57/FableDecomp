@@ -5,12 +5,15 @@
 A step is kept only when the own function and all class tables are the same as at HEAD, no landed copy that was at its home gets worse, and more pairs are cured. Output $L/cure/CURE2.tsv; the changed text of every row with a cure in $L/cure/text/ROW.cpp.
 pairs_cured_by: per pair the home and the means that cured it (placement:opt-in, or pragma:setting); '(gone)' = the object no longer holds the copy. A pair counts as cured only with the bytes and relocation names of the home's landed object, which is byte for byte Fable.exe's function."""
 import os,sys,re,time,collections
+os.environ.setdefault('TC_TIMEOUT','45')   # wine cl never ends on some '#error' lines; a normal compile takes a few seconds
 A_=sys.argv[1:]; sys.argv[1:]=[]; sys.path.insert(0,os.environ['KEEP'])
 import curetable as C
 T=C.T; D=C.D; ent=C.ent; os.makedirs(D+'/text',exist_ok=True); OP=collections.defaultdict(list)
 for l in open(D+'/OPT.tsv'):
     q=l.rstrip('\n').split('\t')
     if q[4]=='y': OP[q[0]].append((q[2],q[3][len('rebuild/include/'):]))
+for l in open(D+'/OPT3.tsv'):      # donors.py: opt-ins of rows whose copy is right, and opt-ins whose header block names the home; no pragma of their own: placement a only
+    q=l.rstrip('\n').split('\t'); OP[q[0]].append((q[1],''))
 OLD={q[0]:q[2] for q in (l.rstrip('\n').split('\t') for l in open(D+'/CURE.tsv'))}
 def place(s,m,h,how):
     if re.search(r'^#define %s\b'%m,s,re.M): return None
@@ -24,6 +27,7 @@ def place(s,m,h,how):
         for p in pr: body=body.replace(p,'',1)
         return body+'#include "%s"\n'%h+''.join(pr)+t[j:]
     return C.change(t,'dk')
+HIT=collections.Counter(); MISS=collections.Counter()   # per (home, opt-in): rows where it changed the pair to right / rows tried without that
 def row(a):
     kv=ent.get(a)
     if not kv: return [a,'','no catalog line']
@@ -48,22 +52,31 @@ def row(a):
     for h in dict.fromkeys(x[0] for x in todo):
         if best and h not in {x[0] for x in best['bad']}: continue
         ps=[x for x in todo if x[0]==h]
-        for m,hd in OP[h]:
-            hit=False
-            for how in 'abc':
-                t=place(cur,m,hd,how); r=ev(t)
+        for m,hd in sorted(OP[h],key=lambda x:-HIT[h,x[0]]):
+            if MISS[h,m]>=(6 if hd else 4) and not HIT[h,m]: continue      # tried in 6 rows, never right: left out from here on (stated in the table's header text)
+            hit=False; seen=False
+            for how in 'abc' if hd else 'a':
+                t=place(cur,m,hd,how); z=time.time(); r=ev(t)
+                if not r and time.time()-z>44: no.append('%s:%s compiler stopped after 45 s'%(how,m)); break
                 if not r: continue
                 if r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): best=r; cur=t; use.append('%s:%s'%(how,m)); note(r,use[-1]); hit=True; break
-                if any(x in r['cur'] for x in ps): no.append('%s:%s own %s, tables %s, worse %d'%(how,m,'same' if r['own'] else 'CHANGED','same' if r['vt'] else 'CHANGED',len(r['worse'])))
+                if any(x in r['cur'] for x in ps): seen=True; no.append('%s:%s own %s, tables %s, worse %d'%(how,m,'same' if r['own'] else 'CHANGED','same' if r['vt'] else 'CHANGED',len(r['worse'])))
+            if hit or seen: HIT[h,m]+=1
+            else: MISS[h,m]+=1
             if hit: break
-    if not (best and not best['bad']) and not OLD.get(a,'').startswith('none') or use and best['bad']:
+    left=[x for x in (best['bad'] if best else todo)]; cold=all(MISS[x[0],'pragma']>=8 and not HIT[x[0],'pragma'] for x in left)      # every open home had 8 rows without one right copy under any setting: not tried again
+    if cold and left: no.append('pragma settings not tried: 8 rows with these homes gave none')
+    elif not (best and not best['bad']) and not OLD.get(a,'').startswith('none') or use and best['bad']:
+        got=set()
         size='"s"' in ''.join(re.findall(r'^#pragma optimize.*',s,re.M)) or re.search(r'/O[1s]',kv.get('CompilerFlags','')); one='dtsf' if size else 'sftd'; b=cur; v0='k'; done=set()
         for v in [h+'k' for h in one]+['?'+e for e in one]:
             v=v.replace('?',v0)
             if v in done or best and not best['bad']: continue
             done.add(v); t=C.change(b,v); r=ev(t)
+            if r: got|={x[0] for x in r['cur']}
             if r and r['ok'] and len(r['cur'])>(len(best['cur']) if best else 0): best=r; cur=t; v0=v[0]; use=[u for u in use if not u.startswith('pragma:')]+['pragma:'+v]; note(r,'pragma:'+v)
-    if not best: return [a,'','none'+(': '+'; '.join(no[:3]) if no else ''),'0',str(len(todo)),'','','','',' '.join(x[0]+('*' if F0[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in todo)]
+        for h in {x[0] for x in left}: (HIT if h in got else MISS)[h,'pragma']+=1
+    if not best: return [a,'','none'+(': '+'; '.join(no[-3:]) if no else ''),'0',str(len(todo)),'','','','',' '.join(x[0]+('*' if F0[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in todo)]
     open(D+'/text/%s.cpp'%a,'w',errors='surrogateescape').write(cur); r=best; F=r['F']
     return [a,' '.join(use),'cure' if not r['bad'] else 'cure in part',str(len(r['cur'])),str(len(r['bad'])),str(len(r['better'])),str(r['same']),'0',str(len(r['nohome'])),' '.join(x[0]+('*' if x[1] in F and F[x[1]][0]==C.home(x[0]).get(x[1],(0,))[0] else '') for x in r['bad']),'; '.join('%s by %s'%(x[0],by.get(x[:2],'?')) for x in r['cur']),' '.join(r['nohome'])[:1500]]
 if __name__=='__main__':

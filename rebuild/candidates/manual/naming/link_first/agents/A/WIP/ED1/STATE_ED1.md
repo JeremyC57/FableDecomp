@@ -152,3 +152,8 @@ edit.py [ROOT] makes the edits; trial tree $L/tree2. cop.py ADDR OBJ checks ever
 - 00a96ae0 = std::vector<C3DIndexedBoneWeight>::erase(first,last): callers 00a97dc0/00a98280 (unlanded resize) call it and _M_fill_insert 00a97180 on the same this
 - LINK_1: edit.py + author.py + fix/ ready (31 rows; order: edit, git diff, author.py ., trial, real-size same-code check, README)
 - CALLS_1 third build run_C1c.log (004ab210 shared header, 004644fa test, full Leaf lines by bycode.py --leaf). For CALLS_2/3: edit, pin.sh, trial, bycode --leaf, git diff src include tests, doc.py
+- CALLS_1: pre-check, kit tests, targets pass; ship STOP on new local models (00c52980 00637ae0 004bb140 004bae90 00472e83 008685a0): curing over shared headers. Same check for CALLS_2/3 BEFORE the build.
+- CALLS_1 build 4 run_C1e.log (local models cured; 00472e83, 00c52980 need SHIP_LOCALMODEL_OK=1). localmodels.sh = the ship test before a build. fixmoves.py takes tracker findings over: after a stop run fixmoves + finish_pre.sh
+- WRONG LANDED NAMES found by modck.py (RS6 would hand them to callers): 005bc746 = CItem::IsQuestPersistentFlagSet, 004afdb0 (CQuestManager), 008b0600 (CCombatSequenceBase), 007f6150 (CTCTargetingAI): rename the rows, 005bc746 in CALLS_1, others in CALLS_2
+- CALLS_1 build 5 run_C1f.log (74 rows, 005bc746 renamed). Tools: modck.py KEEPFOLDER (names out of place), nb.py, dz.py, samecode.py, copyall.py, testnames.py. 007ea280 IsActiveThreadTerminating(S*) is propagated too (caller 006a84f0 CTCTargeted::IsTargetable)
+- modck.py over all RS6 lines: $L/modck_all.txt (keep/ALLRS6): many deleting destructors call made-up ??1 names; use before each calls kit

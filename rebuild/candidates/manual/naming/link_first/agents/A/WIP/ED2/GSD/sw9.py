@@ -1,0 +1,2 @@
+import os; exec(open(os.environ['L']+'/gsd/sweep.py').read())
+sweep('005bf654',[['','+CTHING_HASTC_FORCEINLINE','+CTHING_HASTC_SPEED_OWNER_PASS27','+CTHING_HASTC_MATERIALISED','+CTHING_HASTC_CLASSTYPE',('FABLE_RETAIL_CTHING_GETTC_EXPANDED','FABLE_RETAIL_X_X')],['','+CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY'],['',('add_quick_access, silent);\n            return true;\n        }','add_quick_access, silent);\n            return true;\n        }\n        return false;')]],top=8)

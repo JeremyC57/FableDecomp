@@ -1,19 +1,24 @@
-"""holder.py HEADDIR LIST ONLYFILE : rows whose own function does not name the copy. For each gone name: which other section of HEAD's object names it (the holder), the holder's landed address,
-whether the own function names the holder and where retail goes there, and what Fable.exe holds at the holder's address at the same offset: must be the gone name's home."""
-import sys,os
-KEEP=os.environ['KEEP'];src=open(KEEP+'/prove.py').read();i=src.index('ok=0\nfor a,g');exec(src[:i].replace('hd,nd,lst=sys.argv[1:4]; only=set(open(sys.argv[4]).read().split()) if len(sys.argv)>4 else None','hd,lst,oo=sys.argv[1:4]; only=set(open(oo).read().split())').replace('sys.argv[3]','sys.argv[2]'))
-at={}
-for k,v in self_.items(): at.setdefault(N(v),set()).add(k)
-def val(va,t): w=struct.unpack('<i',rd(va))[0]; return (va+4+w)&0xffffffff if t==0x14 else w&0xffffffff
+"""holder.py [--table] ROW... : who holds each row: C (also every former B row, main 2026-12-23), A:<editor> from the in-flight lists, or free. The newest claim line that names the row on origin/FullDecomp, -B, -C decides ('released' = nobody).
+as a module: H=holders() -> function row -> text. Address ranges in the item column (0x00980000-0x00BFFFFF style) are read too."""
+import subprocess,sys,os,glob,re
+def holders():
+    os.chdir(os.environ['W']); L=[]; seen=set(); st={}; rng=[]
+    for b in ('FullDecomp','FullDecomp-B','FullDecomp-C'):
+        t=subprocess.run(['git','show','origin/%s:rebuild/candidates/manual/COORDINATION_CLAIMS.tsv'%b],capture_output=True,text=True,errors='replace').stdout
+        for n,l in enumerate(t.splitlines()):
+            q=l.split('\t')
+            if len(q)>4 and l not in seen and re.match(r'\d{4}-',q[0]): seen.add(l); L.append((q[0],n,q[1],q[2],q[4]))
+    L.sort(key=lambda x:(x[0],x[1]))
+    for d,n,ac,item,s in L:
+        for a in re.findall(r'\b(?:0x)?([0-9a-fA-F]{8})\b',item): st[a.lower()]=(ac,s)
+    infl={}
+    for p in glob.glob(os.environ['S']+'/p7_inflight/*.txt'):
+        for a in open(p).read().split(): infl.setdefault(a.lower(),set()).add(os.path.basename(p)[:-4])
+    def h(a):
+        ac,s=st.get(a,('',''))
+        if ac in ('B','C') and not s.startswith('released') and not s.startswith('done') and not s.startswith('landed'): return 'C'
+        w=infl.get(a,set()); return 'A:'+'+'.join(sorted(w)) if w else 'free'
+    h.states=sorted({x[4].split()[0] for x in L if x[4]}); return h
 if __name__=='__main__':
-  for a,g in R.items():
-    hs,hy=DC.read(hd+'/'+a+'.obj'); leaf=N(self_[a])
-    own=[y for y in hy.values() if N(y['name'])==leaf and y['sec']>0][0]
-    for k,hm in g.items():
-        for si,s in enumerate(hs):
-            for o,x,t in s['rel']:
-                if N(hy[x]['name'])!=N(k) or s['name'].startswith('.debug'): continue
-                hn=s['leader'] or '?'; ha=sorted(at.get(hn,())); res=[]
-                for h in ha: res.append('%s+%x -> %08x %s'%(h,o,val(int(h,16)+o,t),'OK' if val(int(h,16)+o,t)==int(hm,16) else 'NOT '+hm))
-                c=[(o2,val(int(a,16)+o2-own['value'],t2)) for o2,x2,t2 in hs[own['sec']-1]['rel'] if N(hy[x2]['name'])==hn]
-                print(a,'home',hm,'| holder',hn[:75],'|',' ; '.join(res) or 'holder has no landed row','| own function names the holder %d times, retail goes to %s'%(len(c),sorted({'%08x'%z[1] for z in c})))
+    H=holders(); print(H.states)
+    for a in sys.argv[1:]: print(a,H(a))

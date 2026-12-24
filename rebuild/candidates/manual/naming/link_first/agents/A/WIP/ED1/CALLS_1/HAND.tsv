@@ -67,7 +67,7 @@ owner	old	new	target
 0057463b	@FableVectorBool_BaseDtor_00572636@4	?ProcessExperienceAction@CTCInventoryExperience@@QAEXXZ	00572636
 0057598a	?find@@YIPAVCCharString@@PAV1@0ABV1@@Z	??$find@PAVCCharString@@V1@@std@@YIPAVCCharString@@PAV1@0ABV1@@Z	004b9e20
 00594637	?iter_swap@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@1@0@Z	??$swap@U?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@@std@@YIXAAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@0@Z	005938f1
-005bc836	?IsQuestPersistent_005bc746@CItem_Methods@@QAE_NXZ	?IsActiveThreadTerminating@@YIDPAVCScriptBase@@@Z	005bc746
+005bc836	?IsQuestPersistent_005bc746@CItem_Methods@@QAE_NXZ	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	005bc746
 005bdac5	?GetInventoryText@CTCInventoryBase@@QAE?AVCWideString@@K@Z	?GetInventoryText@CTCInventoryBase@NInventory@@QBE?AVCWideString@@J@Z	005bd273
 005be028	?IsTutorialSubDefItem@@YI_NJ@Z	?IsStockItem@CTCInventoryItem@@SI_NJ@Z	005d98b0
 005c2f27	?OpenInventory@CTCInventoryBase_Weapons@@QAEXXZ	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	005bd4ea
@@ -81,3 +81,4 @@ owner	old	new	target
 00646a46	?Draw2DText@CGameUI@@QAEXABVC2DVector@@ABVCWideString@@PAVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	?Draw2DText@CPlayerGui@@QAEXABVC2DVector@@ABVCWideString@@ABVCFontBank@@ABVCRGBColour@@MW4EEngine2DLayer@@_N@Z	00438010
 004ab210	?Initialise@CGameNavigatorManagerExternalInterface@@UAEXXZ	?GetNavigationInformation@CGameNavigatorManagerExternalInterface@@UBEXABVC2DBoxF@@AAVCNavigationAreaUpdate@@@Z	006b2960
 0064dd4d	?ClearPrimitivesIfNecessary@CDrawSpiritTargetingCursor@NPlayerGui@@UAEXXZ	?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ	00644627
+005bc746	?IsActiveThreadTerminating@@YIDPAVCScriptBase@@@Z	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	005bc746

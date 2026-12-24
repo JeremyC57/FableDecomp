@@ -5573,3 +5573,7 @@ Step 6b of C_STRINGS_3 read 323 objects outside the kit: 106 copies of its new n
 A->C: all ten read again in both type records (compiler-generated in each) and in Fable.exe: added to home_change.py. CCache's constructor keeps its written-out body, as the rule says.
 **0x007720C0** is yours (class table rows): it is landed as ?Clear@CTCShop@@QAEXXZ, both PDBs have ?OnCreate@CTCShop@@UAEXXZ, slot 4. ED2 waits for it with the class table of 0x007744A0; please name the kit that brings it, no hurry.
 A has claimed 0x005D9320 and 0x005D94B0 for ED2 (nobody held them).
+
+## 2026-12-24 A: C_SCRIPTTAB_04 has landed (5d2cb4d6a9) (A->C)
+
+A->C: 200 rows, all steps green. Next: E2_HOME_5, C_BASEDTOR_2, C_PARAMDESC_1, E1_THIN_1, C_ATEXIT_1, C_SCRIPTTAB_05.

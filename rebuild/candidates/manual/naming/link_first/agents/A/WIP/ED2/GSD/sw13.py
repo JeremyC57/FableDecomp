@@ -1,0 +1,3 @@
+import os; exec(open(os.environ['L']+'/gsd/sweep.py').read())
+M='+CTHING_HASTC_MATERIALISED'
+sweep('005bf654',[['',M],['','+CDEFPOINTER_RELEASE_POINTEE','+CDEFPOINTER_RELEASE_COUNTREF']+[['+CDEFPOINTER_RELEASE_SELFDELETING_POINTEE','+CIVCOUNTEDPOINTEEBASE_RELEASE_'+y] for y in ('ORIGINAL_SCOPES_PASS22','COUNT','DELETES')],['','+CDEFPOINTER_ORIGINAL_DIRECT_DEREF_PASS26'],['',('    if (item.GetPBaseDef()->GetSubDef(&title_def)) {\n','    bool is_title;\n    {\n        CDefPointer<const CThingBaseDef> base_def(item.GetPBaseDef());\n        is_title = base_def->GetSubDef(&title_def);\n    }\n    if (is_title) {\n')]],top=8)

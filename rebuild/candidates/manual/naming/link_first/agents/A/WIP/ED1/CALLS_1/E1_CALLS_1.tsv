@@ -52,7 +52,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00594637	ED1	binder	binder	hand_port	??$__unguarded_partition@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@U12@VCContextSensitivePriorityCompare@@@std@@YIPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@PAU10@0U10@VCContextSensitivePriorityCompare@@@Z	00594e4d	
 00594de2	ED1	binder	binder	hand_port	??$partial_sort@PAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@std@@VCContextSensitivePriorityCompare@@@std@@YIXPAU?$pair@JV?$CDefPointer@$$CBVCContextSensitiveItemDef@@@@@0@00VCContextSensitivePriorityCompare@@@Z	00594e4d	
 00595582	ED1	binder	binder	hand_port	?GetInstance@CFrontEndManager@NUISystem@@SIPAV12@XZ	0042e98f	
-005bc746	ED1	binder	binder	hand_port	?IsActiveThreadTerminating@@YIDPAVCScriptBase@@@Z	005bc836	
+005bc746	ED1	self	self	hand_port	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	005bc746	
+005bc746	ED1	binder	binder	hand_port	?IsQuestPersistentFlagSet@CItem@NInventory@@QBE_NXZ	005bc836	
 005bd273	ED1	binder	binder	hand_port	?GetInventoryText@CTCInventoryBase@NInventory@@QBE?AVCWideString@@J@Z	005bdac5	
 005bd4ea	ED1	binder	binder	hand_port	?OpenInventory@CTCInventoryBase@NInventory@@UAEXXZ	005c2f27	
 005d84f2	ED1	binder	binder	hand_port	?_M_lower_bound@?$_Rb_tree@KU?$pair@$$CBKJ@std@@U?$_Select1st@U?$pair@$$CBKJ@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBKJ@std@@@2@ABK@Z	005d8933	

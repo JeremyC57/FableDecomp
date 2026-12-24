@@ -24,7 +24,7 @@ for a in rows:
     if (lab[1],lab[0])!=o: MR.append('\t'.join((a,lab[0],lab[1],o[0],o[1])))
     if a in PROVEN: why=PROVEN[a]; DS.append('\t'.join(('replace' if a in desc else 'add',a,s,'one-source:callee' if a not in('005b157d','00a96ae0') else 'one-source:caller',why)))
     else:
-        why='same code as 0x%s, which keeps the name; no caller'%HOME[a].upper() if a in HOME else 'three addresses had one name with the same code; no caller' if 'Attach' in s else 'the PDB name belongs to another function; no caller' if a=='00c52a80' else 'deleting destructor over 0x00A01C10; no table, no caller'
+        why='same shape as 0x004B8330, which keeps the name and copies a CWideString; this one copies a CCharString; no caller' if a=='00755c60' else 'same code as 0x%s, which keeps the name; no caller'%HOME[a].upper() if a in HOME else 'three addresses had one name with the same code; no caller' if 'Attach' in s else 'the PDB name belongs to another function; no caller' if a=='00c52a80' else 'deleting destructor over 0x00A01C10; no table, no caller'
         DS.append('\t'.join(('replace' if a in desc else 'add',a,s,'generated:link-only:dtor-shape' if 'ScalarDel' in s else 'generated:link-only'+(re.search(r'link-only(:template=\S+)',EV.get(a,'')) or [0,''])[1],'generated link-only stand-in, insufficient naming evidence: '+why)))
     T.append('| 0x%s | `%s` | `%s` | %s |'%(a.upper(),old[:110],s[:130],why))
 w=lambda n,l:open(K+n,'w').write('\n'.join(l)+'\n'); w('E1_LINK_1.tsv',KT); w('DESCRIPTIVE.tsv',DS); w('LABELS.tsv',LB); w('MANIFEST_RELABEL.tsv',MR); w('table.md',T); open(K+'HAND.tsv','w').write('owner\told\tnew\ttarget\n'); open(K+'MODEL.tsv','w').write('row\twhy\n')

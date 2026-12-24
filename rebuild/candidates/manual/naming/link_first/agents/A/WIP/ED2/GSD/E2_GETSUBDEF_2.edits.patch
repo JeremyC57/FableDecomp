@@ -1,0 +1,3766 @@
+diff -ruN a/rebuild/include/engine/CContainerRewardHeroDef.h b/rebuild/include/engine/CContainerRewardHeroDef.h
+--- a/rebuild/include/engine/CContainerRewardHeroDef.h	2026-12-23 23:59:13.347644332 +0000
++++ b/rebuild/include/engine/CContainerRewardHeroDef.h	2026-12-23 23:59:13.363454050 +0000
+@@ -6,7 +6,13 @@
+ #include "engine/CDefIndex.h"
+ class CContainerRewardHeroDef : public CSubDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CCONTAINERREWARDHERODEF_STATGETTYPENAME_INLINE
++    // Opt-in (ED2, 2026-12-23): inline, as GetSubDef<CContainerRewardHeroDef> 0x0074F6A0 builds the name in place.
++    // Name: FableWin.pdb ?StatGetTypeName@CContainerRewardHeroDef@@SI?AVCCharString@@XZ. No layout change.
++    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CContainerRewardHeroDef", -1); }
++#else
+     static CCharString __fastcall StatGetTypeName();
++#endif
+     CArray<CDefIndex> ObjectFamilies;
+ #ifdef FABLE_RETAIL_CCONTAINERREWARDHERODEF_ALLOC
+ // Opt-in (agent DEF, 2026-12-06, row 0x004E3C81 CContainerRewardHeroDef::Alloc): the static allocator ?Alloc@CContainerRewardHeroDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb).
+diff -ruN a/rebuild/include/engine/CDefClassBase_GetSubDef.h b/rebuild/include/engine/CDefClassBase_GetSubDef.h
+--- a/rebuild/include/engine/CDefClassBase_GetSubDef.h	2026-12-23 23:59:06.783643942 +0000
++++ b/rebuild/include/engine/CDefClassBase_GetSubDef.h	2026-12-23 23:59:06.793839174 +0000
+@@ -306,4 +306,83 @@
+ #pragma optimize("", on)
+ #endif
+ #endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CTRAPDEF_SIZE_BODY
++// Opt-in (ED2, 2026-12-23): the CTrapDef twin of the NF357 CWeaponDef block above, same device, same conditions and same ordering rule;
++// needs FABLE_RETAIL_CTRAPDEF_STATGETTYPENAME (the inline StatGetTypeName). Fidelity: scaffolding, not retail. Home 0x00788E53 (162 B;
++// optimize("y", off) / optimize("s", on)). The body is the template body above with T = CTrapDef, token for token.
++#include "engine/CTrapDef.h"
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefClassBase::GetSubDef<CTrapDef>(CDefPointer<const CTrapDef>* def)const {
++ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CTrapDef::StatGetTypeName());
++ if(psub_def_info){
++  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
++  def->SetDynamicCast(pbase);
++  return true;
++ }
++ return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
++#ifdef FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
++// Opt-in (ED2, 2026-12-23, row 0x00772250): the CDEFCLASSBASE_RELEASE_SIZE_BODY device of engine/CDefPointer.h for T = const CInventoryItemDef
++// (kept here: only a TU that names GetSubDef<CInventoryItemDef> needs it). Fidelity: scaffolding, not retail. The homes 0x004D69BC / 0x004D998F
++// are size-mode copies. Same conditions: no optimize pragma before this include, before the TU's first use.
++class CInventoryItemDef;
++#ifdef _MSC_VER
++#pragma optimize("s", on)
++#endif
++template<> FABLE_DEFPTR_INLINE void CDefPointer<const CInventoryItemDef>::Release()
++{
++#ifdef FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE   // the same two texts as the template's own Release (row 0x005D94B0)
++    if (Object) {
++        Object->Release();
++        Object = 0;
++    }
++#else
++    if (Object) {
++        CDefPointeeBase* object = Object;
++        if (--object->IVRefCount == 0)
++            object->Delete();
++        Object = 0;
++    }
++#endif
++}
++template<> FABLE_DEFPTR_INLINE CDefPointer<const CInventoryItemDef>::~CDefPointer() { Release(); }
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
++#endif
++#ifdef FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
++// Opt-in (ED2, 2026-12-23): the CInventoryItemDef twin of the NF357 CWeaponDef block above, same device, same conditions and same ordering rule;
++// needs FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE (the inline StatGetTypeName). Fidelity: scaffolding, not retail. Home 0x005BADE1 (162 B;
++// optimize("s", on)). The body is the template body above with T = CInventoryItemDef, token for token.
++#include "engine/CInventoryItemDef.h"
++#if defined(_MSC_VER)
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++template<> __declspec(noinline) inline
++#else
++template<> inline
++#endif
++bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* def)const {
++ const CSubDefInfo* psub_def_info=GetPSubDefInfo(CInventoryItemDef::StatGetTypeName());
++ if(psub_def_info){
++  CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
++  def->SetDynamicCast(pbase);
++  return true;
++ }
++ return false;
++}
++#if defined(_MSC_VER)
++#pragma optimize("", on)
++#endif
++#endif
+ #endif
+diff -ruN a/rebuild/include/engine/CHeroExperienceDef.h b/rebuild/include/engine/CHeroExperienceDef.h
+--- a/rebuild/include/engine/CHeroExperienceDef.h	2026-12-23 23:59:15.939644486 +0000
++++ b/rebuild/include/engine/CHeroExperienceDef.h	2026-12-23 23:59:15.961237171 +0000
+@@ -40,6 +40,13 @@
+  unsigned char ComboMultiplierIncrease[12],ComboMultiplierLock[12],ComboMultiplierLost[12],ComboMultiplierRunningHitsIncrease[12];
+  std::map<EDamageAttribute,CHeroStatIncreaseData> StatIncreasePerHitType;
+  unsigned char AttackHistoryCombos[12];
++#elif defined(FABLE_RETAIL_CHEROEXPERIENCEDEF_LEVELTITLES)
++ // Opt-in (ED2, 2026-12-23, row 0x006D7960 CTCHeroExperience::GetFullHeroTitle): the three leading std::vector<long> of the TRANSFER
++ // variant (Ego_r.pdb); the rest as in the default. Same size. Needs stlport/fable_containers.h.
++ std::vector<long> ExperienceLevelThresholds,HeroLevelTitles,FallbackMultipliers;
++ unsigned char SoundIntensityThresholds[12],ComboMultiplierMap[12];
++ float ExperienceMultiplierParamPerUnitComboMultiplier,ExperienceMultiplierRegionChangeMultiplier;
++ unsigned char ComboMultiplierIncrease[12],ComboMultiplierLock[12],ComboMultiplierLost[12],ComboMultiplierRunningHitsIncrease[12],StatIncreasePerHitType[12],AttackHistoryCombos[12];
+ #else
+  unsigned char ExperienceLevelThresholds[12],HeroLevelTitles[12],FallbackMultipliers[12];
+  unsigned char SoundIntensityThresholds[12],ComboMultiplierMap[12];
+diff -ruN a/rebuild/include/engine/CHeroTitleDef.h b/rebuild/include/engine/CHeroTitleDef.h
+--- a/rebuild/include/engine/CHeroTitleDef.h	2026-12-23 23:59:10.835644183 +0000
++++ b/rebuild/include/engine/CHeroTitleDef.h	2026-12-23 23:59:10.845673785 +0000
+@@ -45,6 +45,22 @@
+ #else
+     unsigned char _after_greet[0x50-0x34];
+ #endif
++#elif defined(FABLE_RETAIL_CHEROTITLEDEF_MEMBERS)
++    // Opt-in (ED2, 2026-12-23, row 0x006D7960 CTCHeroExperience::GetFullHeroTitle): the Ego_r.pdb members (struct_layouts_egor.tsv), as in
++    // the generated branch below. Same size.
++    unsigned char _before_title[0x28-0x25];
++    unsigned char Title[4];                                  // +0x28 EHeroTitle
++    long HeroTitleGuiTag;                                    // +0x2c
++    long HeroTitleGreetToHeroTag;                            // +0x30
++    long HeroTitleCommentAtHeroTag;                          // +0x34
++    long HeroTitleCommentToSelfTag;                          // +0x38
++    long RequiredRenownLevel;                                // +0x3c
++    long RequiredStrengthExpLevel;                           // +0x40
++    long RequiredSkillExpLevel;                              // +0x44
++    long RequiredWillExpLevel;                               // +0x48
++    bool IsBuyable;                                          // +0x4c
++    bool IsAutomatic;                                        // +0x4d
++    unsigned char _pad_0x4e[2];
+ #else
+     unsigned char _members[0x2b];                            // +0x25 .. +0x4f (Ego_r.pdb members, not modelled)
+ #endif
+diff -ruN a/rebuild/include/engine/CTCBuyableHouse.h b/rebuild/include/engine/CTCBuyableHouse.h
+--- a/rebuild/include/engine/CTCBuyableHouse.h	2026-12-23 23:59:16.559644523 +0000
++++ b/rebuild/include/engine/CTCBuyableHouse.h	2026-12-23 23:59:16.577193390 +0000
+@@ -112,6 +112,11 @@
+ #else
+     unsigned char _pad_0x13[0x4c - 0x13];                    // +0x13 DaySomeoneWillMoveIn .. IsResidential (opaque)
+ #endif
++#ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_GETVALUEOFTROPHIES
++    // Opt-in (ED2, 2026-12-23): Ego_r.pdb ?GetValueOfTrophies@CTCBuyableHouse@@QBEJXZ, out of line. Declaration only.
++public:
++    long GetValueOfTrophies() const;                                     // 0x006BFFD0
++#endif
+ #ifdef FABLE_RETAIL_CTCBUYABLEHOUSE_COLLECTABLERENT
+     // Opt-in (row 0x004A0370): Ego_r.pdb / FableWin.pdb ?GetCurrentCollectableRentValue@CTCBuyableHouse@@QBEJXZ and
+     // ?GetMaxCollectableRentValue@CTCBuyableHouse@@QBEJXZ, out of line. Declarations only.
+diff -ruN a/rebuild/include/engine/CTCExpression.h b/rebuild/include/engine/CTCExpression.h
+--- a/rebuild/include/engine/CTCExpression.h	2026-12-23 23:58:52.543763768 +0000
++++ b/rebuild/include/engine/CTCExpression.h	2026-12-23 23:58:52.556977151 +0000
+@@ -17,6 +17,10 @@
+     bool HasDef() const { return !PDef.IsNull(); }
+     const CExpressionDef& PeekDef() const { return *PDef; }
+     CDefPointer<const CExpressionDef> GetPDef() const { return PDef; }
++#ifdef FABLE_RETAIL_CTCEXPRESSION_ONCREATE_DECL
++    // Opt-in (ED2, 2026-12-23): declaration only, no layout change; overrides CTCBase::OnCreate (slot 4), retail 0x007EEFE0.
++    virtual void OnCreate();                                             // Ego_r.pdb ?OnCreate@CTCExpression@@UAEXXZ
++#endif
+ private:
+     CDefPointer<const CExpressionDef> PDef;                              // +0x0c
+ };
+diff -ruN a/rebuild/include/engine/CTCHeroExperience.h b/rebuild/include/engine/CTCHeroExperience.h
+--- a/rebuild/include/engine/CTCHeroExperience.h	2026-12-23 23:59:08.143644023 +0000
++++ b/rebuild/include/engine/CTCHeroExperience.h	2026-12-23 23:59:08.168343118 +0000
+@@ -287,6 +287,11 @@
+     // the hero's TCI_HERO_EXPERIENCE component). Declaration only.
+     void OnRegionLoad();                                                 // 0x006D7570
+ #endif // FABLE_RETAIL_CTCHEROEXPERIENCE_ONREGIONLOAD
++#ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_GETFULLHEROTITLE
++public:
++    // Opt-in (ED2, 2026-12-23): declaration only, no layout change; Ego_r.pdb ?GetFullHeroTitle@CTCHeroExperience@@QBE?AVCWideString@@XZ.
++    CWideString GetFullHeroTitle() const;                                // 0x006D7960
++#endif
+ #ifdef FABLE_RETAIL_CTCHEROEXPERIENCE_FRACTIONCOMPLETE
+ public:
+     // Opt-in (w23 e15, row 0x006D63F0): Ego_r.pdb 0x00587B20 / FableWin.pdb 0x01EEE540
+diff -ruN a/rebuild/include/engine/CTCStockItem.h b/rebuild/include/engine/CTCStockItem.h
+--- a/rebuild/include/engine/CTCStockItem.h	2026-12-23 23:58:57.767643406 +0000
++++ b/rebuild/include/engine/CTCStockItem.h	2026-12-23 23:58:57.780605774 +0000
+@@ -46,6 +46,10 @@
+ public:
+     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_STOCK_ITEM; }
+     bool IsForSale() const { return ForSale; }
++#ifdef FABLE_RETAIL_CTCSTOCKITEM_GETSELLERSBANTER
++    // Opt-in (ED2, 2026-12-23, row 0x007F4F40): Ego_r.pdb ?GetSellersBanter@CTCStockItem@@QAEKXZ. Declaration only.
++    unsigned long GetSellersBanter();                                    // 0x007F4F40
++#endif
+ #ifdef FABLE_RETAIL_BUY_FROM_SELLER_UPDATE_PASS30
+     unsigned long GetBuyersPhrase();
+ #endif
+diff -ruN a/rebuild/include/engine/CTrapDef.h b/rebuild/include/engine/CTrapDef.h
+--- a/rebuild/include/engine/CTrapDef.h	2026-12-23 23:59:14.431644397 +0000
++++ b/rebuild/include/engine/CTrapDef.h	2026-12-23 23:59:14.444819981 +0000
+@@ -10,6 +10,11 @@
+ enum ETrapTriggerType { TRAP_TRIGGER_MANUAL, TRAP_TRIGGER_PROXIMITY };
+ class CTrapDef : public CSubDefClassBase {
+ public:
++#ifdef FABLE_RETAIL_CTRAPDEF_STATGETTYPENAME
++    // Opt-in (ED2, 2026-12-23): inline, as GetSubDef<CTrapDef> 0x00788E53 builds the name in place.
++    // Name: FableWin.pdb ?StatGetTypeName@CTrapDef@@SI?AVCCharString@@XZ. No layout change.
++    static CCharString FABLE_FASTCALL StatGetTypeName() { return CCharString("CTrapDef", -1); }
++#endif
+     virtual void Transfer(CPersistContext&);
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+diff -ruN a/rebuild/src/compiled/00/51/CDefClassBase_GetSubDefCShopDef_005130a0.cpp b/rebuild/src/compiled/00/51/CDefClassBase_GetSubDefCShopDef_005130a0.cpp
+--- a/rebuild/src/compiled/00/51/CDefClassBase_GetSubDefCShopDef_005130a0.cpp	2026-12-23 23:58:46.115642714 +0000
++++ b/rebuild/src/compiled/00/51/CDefClassBase_GetSubDefCShopDef_005130a0.cpp	2026-12-23 23:58:46.127969450 +0000
+@@ -17,34 +17,29 @@
+ //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
+ //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
+ //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+-
+-#include "fable_string.h"
++// ED2 2026-12-23: on the shared headers; the template body is engine/CDefClassBase_GetSubDef.h, so this copy is a pick-any COMDAT as every
++//   other instance of it (it was a strong explicit specialization on local stand-ins). The unnamed-namespace helper only names it.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#define FABLE_RETAIL_CTCSHOP
++#define FABLE_RETAIL_STLP_LIST
++#include "fable_string.h"
+ #include "engine/CSubDefClassBase.h"
+ #include "engine/CDefPointer.h"
+-
+-class CShopDef : public CSubDefClassBase {                    // RTTI .?AVCShopDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CShopDef", -1); }   // ?StatGetTypeName@CShopDef@@SI?AVCCharString@@XZ (inline)
+-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CShopDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CShopDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CShopDef@@UAEKXZ
+-};
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
+-
+-template <>
+-bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CShopDef.h"
++namespace {
++bool (CDefClassBase::* ReferenceGetSubDefCShopDef())(CDefPointer<const CShopDef>*) const
+ {
+-    const CSubDefInfo* info = GetPSubDefInfo(CShopDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
++    return &CDefClassBase::GetSubDef<CShopDef>;
++}
+ }
+diff -ruN a/rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp b/rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp
+--- a/rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp	2026-12-23 23:58:46.339642727 +0000
++++ b/rebuild/src/compiled/00/59/CDefClassBase_GetSubDefCStockItemDef_0059350c.cpp	2026-12-23 23:58:46.360724805 +0000
+@@ -17,36 +17,30 @@
+ //   GetPSubDefInfo; the manager's CDefPointer<CDefClassBase> temporary converts (template ctor, addref) into a local
+ //   CDefPointer<const CDefClassBase> and is released (the `mov edi,[eax+4] ; dec edi` shape); SetDynamicCast<const
+ //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-
+-#include "fable_string.h"
++// ED2 2026-12-23: on the shared headers; the template body is engine/CDefClassBase_GetSubDef.h, so this copy is a pick-any COMDAT as every
++//   other instance of it (it was a strong explicit specialization on local stand-ins). The unnamed-namespace helper only names it.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#include "fable_string.h"
+ #include "engine/CSubDefClassBase.h"
+ #include "engine/CDefPointer.h"
+-
+-class CStockItemDef : public CSubDefClassBase {                    // RTTI .?AVCStockItemDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CStockItemDef", -1); }   // ?StatGetTypeName@CStockItemDef@@SI?AVCCharString@@XZ (inline)
+-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CStockItemDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CStockItemDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CStockItemDef@@UAEKXZ
+-};
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
+-
+-template <>
+-bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CStockItemDef.h"
++namespace {
++bool (CDefClassBase::* ReferenceGetSubDefCStockItemDef())(CDefPointer<const CStockItemDef>*) const
+ {
+-    const CSubDefInfo* info = GetPSubDefInfo(CStockItemDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
++    return &CDefClassBase::GetSubDef<CStockItemDef>;
+ }
++}
++// VC7.1 compiles the template instance with the optimize state at the end of the file.
++#pragma optimize("s", on)
+diff -ruN a/rebuild/src/compiled/00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp b/rebuild/src/compiled/00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp
+--- a/rebuild/src/compiled/00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp	2026-12-23 23:58:46.843642757 +0000
++++ b/rebuild/src/compiled/00/5a/CTCInventoryTrade_BuyItem_005af64e.cpp	2026-12-23 23:58:46.862885913 +0000
+@@ -87,6 +87,8 @@
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
+ #define FABLE_RETAIL_CHEROTITLEDEF
++#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
+ #define FABLE_RETAIL_CHAIRCARDDEF
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+ #include "engine/ETCInterfaceType.h"
+@@ -135,8 +137,12 @@
+ // Same-TU bodies of the callees retail emits in this TU and calls out of line (CTCInventoryTrade.cpp): with them visible VC7.1 knows
+ // the def handles' addresses do not escape (their scope-end releases are the fused `dec [ecx+4] ; jne` with the null store dropped)
+ // and that GetMenuBranchFromDefIndex's out-parameter is only written inside the call, so `type`'s frame word is reused after the
+-// switch (the symbol temporaries). Logic: engine/CDefinitionManager.h's GetDef, the landed GetSubDef<T> rows, the landed
++// switch (the symbol temporaries). Logic: engine/CDefinitionManager.h's GetDef, the shared GetSubDef<T> body, the landed
+ // GetMenuBranchFromDefIndex 0x0059B79A. Not inlined under /Os; only the row is graded.
++// GetSubDef<CHeroTitleDef> 0x005B1E5A: the shared size body; its block ends with optimize("", on), so the row's two settings follow again.
++#include "engine/CDefClassBase_GetSubDef.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ #pragma auto_inline(off)
+ template <class T> bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+ {
+@@ -148,16 +154,6 @@
+     out->SetDynamicCast(def);
+     return true;
+ }
+-template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
+-{
+-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CHeroTitleDef"));
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
+-}
+ CComponent* CTCInventoryTrade::GetMenuBranchFromDefIndex(long defIndex, CComponent* menu, EItem_Menu_Type& type)
+ {
+     CComponent* branch;
+diff -ruN a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCHeroTitleDef_005b1e5a.cpp b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCHeroTitleDef_005b1e5a.cpp
+--- a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCHeroTitleDef_005b1e5a.cpp	2026-12-23 23:58:46.691642748 +0000
++++ b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCHeroTitleDef_005b1e5a.cpp	2026-12-23 23:58:46.703957447 +0000
+@@ -19,35 +19,30 @@
+ //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+-
+-#include "fable_string.h"
++// ED2 2026-12-23: on the shared headers; the template body is engine/CDefClassBase_GetSubDef.h, so this copy is a pick-any COMDAT as every
++//   other instance of it (it was a strong explicit specialization on local stand-ins). The unnamed-namespace helper only names it.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CHEROTITLEDEF
++#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
++#include "fable_string.h"
+ #include "engine/CSubDefClassBase.h"
+ #include "engine/CDefPointer.h"
+-
+-class CHeroTitleDef : public CSubDefClassBase {                    // RTTI .?AVCHeroTitleDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CHeroTitleDef", -1); }   // ?StatGetTypeName@CHeroTitleDef@@SI?AVCCharString@@XZ (inline)
+-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CHeroTitleDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CHeroTitleDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CHeroTitleDef@@UAEKXZ
+-};
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
+-
+-template <>
+-bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CHeroTitleDef.h"
++namespace {
++bool (CDefClassBase::* ReferenceGetSubDefCHeroTitleDef())(CDefPointer<const CHeroTitleDef>*) const
+ {
+-    const CSubDefInfo* info = GetPSubDefInfo(CHeroTitleDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
++    return &CDefClassBase::GetSubDef<CHeroTitleDef>;
+ }
++}
++// VC7.1 compiles the template instance with the optimize state at the end of the file.
++#pragma optimize("s", on)
+diff -ruN a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCInventoryItemDef_005bade1.cpp b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCInventoryItemDef_005bade1.cpp
+--- a/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCInventoryItemDef_005bade1.cpp	2026-12-23 23:58:46.543642739 +0000
++++ b/rebuild/src/compiled/00/5b/CDefClassBase_GetSubDefCInventoryItemDef_005bade1.cpp	2026-12-23 23:58:46.556485735 +0000
+@@ -19,35 +19,31 @@
+ //   CDefClassBase> assigns it into *out (release old, store, addref); the local's destructor releases (`dec [esi+4] ; jne`).
+ // NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+ //   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
+-
+-#include "fable_string.h"
++// ED2 2026-12-23: on the shared headers; the template body is engine/CDefClassBase_GetSubDef.h, so this copy is a pick-any COMDAT as every
++//   other instance of it (it was a strong explicit specialization on local stand-ins). The unnamed-namespace helper only names it.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#include "fable_string.h"
+ #include "engine/CSubDefClassBase.h"
+ #include "engine/CDefPointer.h"
+-
+-class CInventoryItemDef : public CSubDefClassBase {                    // RTTI .?AVCInventoryItemDef@@ : CSubDefClassBase
+-public:
+-    static CCharString __fastcall StatGetTypeName() { return CCharString("CInventoryItemDef", -1); }   // ?StatGetTypeName@CInventoryItemDef@@SI?AVCCharString@@XZ (inline)
+-    virtual void Transfer(CPersistContext&);                      // ?Transfer@CInventoryItemDef@@UAEXAAVCPersistContext@@@Z
+-    virtual void Copy(const CDefClassBase*);                      // ?Copy@CInventoryItemDef@@UAEXPBVCDefClassBase@@@Z
+-    virtual unsigned long GetSizeofClass();                       // ?GetSizeofClass@CInventoryItemDef@@UAEKXZ
+-};
+-
+-class CDefinitionManager {
+-    friend class CDefClassBase;
+-protected:
+-    CDefPointer<CDefClassBase> GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (protected non-const overload; hidden result pointer)
+-};
+-
+-template <>
+-bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* out) const
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CInventoryItemDef.h"
++namespace {
++bool (CDefClassBase::* ReferenceGetSubDefCInventoryItemDef())(CDefPointer<const CInventoryItemDef>*) const
+ {
+-    const CSubDefInfo* info = GetPSubDefInfo(CInventoryItemDef::StatGetTypeName());
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
++    return &CDefClassBase::GetSubDef<CInventoryItemDef>;
+ }
++}
++// VC7.1 compiles the template instance with the optimize state at the end of the file.
++#pragma optimize("s", on)
+diff -ruN a/rebuild/src/compiled/00/5b/CItem_GetInventoryItemDef_005bd82e.cpp b/rebuild/src/compiled/00/5b/CItem_GetInventoryItemDef_005bd82e.cpp
+--- a/rebuild/src/compiled/00/5b/CItem_GetInventoryItemDef_005bd82e.cpp	2026-12-23 23:58:47.451642793 +0000
++++ b/rebuild/src/compiled/00/5b/CItem_GetInventoryItemDef_005bd82e.cpp	2026-12-23 23:58:47.461813158 +0000
+@@ -6,89 +6,45 @@
+ // Callees: CDefinitionManager::GetDef<CThingBaseDef>(long, CDefPointer<const CThingBaseDef>*) const @ 0x0042AF3C (the manager at
+ // CMainGameComponent::Get()(0x013B86A0) +0x24 -> +0x10), CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const ..>*) const @ 0x005BADE1
+ // (both landed); the defs' virtual slot 1 (Delete) on the last release.
+-// Model: NInventory::CItem over engine/CItem.h (ItemType +0, NumberOfItems +4; the landed 0x005BD931 pattern); the counted defs as the landed CItem::GetMaximumNumberOfItems
+-// 0x005BD931 (vptr, IVRefCount +4). Pragmas: the frame-pointer size TU of the CItem module (`optimize("s", on)`).
++// Model: NInventory::CItem over engine/CItem.h (ItemType +0, NumberOfItems +4; the landed 0x005BD931 pattern); the defs, the manager
++//   and CMainGameComponent are the shared headers. Pragmas: the frame-pointer size TU of the CItem module (`optimize("s", on)`).
+ // Shape: both def pointers are zeroed frame words (`and [ebp-4],0`); `CDefPtr sub; ...; return sub;` copies out with the
+ // merged `inc ; dec ; jne` (VC7.1 has no NRVO); the base def is read once into esi and released by hand after the copy.
+-#include "fable_compiler.h"
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
+-#pragma optimize("s", on)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_PEEKDEFINITIONMANAGER
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#include "fable_string.h"
+ #include "engine/CItem.h"
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);               // slot 0
+-    virtual void Delete();                         // slot 1
+-    unsigned long IVRefCount;                      // +4
+-};
+-class CDefClassBase;
+-template <class T> class CDefPointer { public:      // 4 bytes: the counted def pointer (the pointee as its counted base)
+-    CIVCountedPointeeBase* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE CDefPointer(const CDefPointer& other) : Object(other.Object)
+-    {
+-        if (Object)
+-            ++Object->IVRefCount;
+-    }
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->IVRefCount == 0)
+-            Object->Delete();
+-    }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-};
+-class CDefClassBase : public CIVCountedPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005BADE1 GetSubDef<CInventoryItemDef> (Ego_r / FableWin template)
+-};
+-class CInventoryItemDef : public CDefClassBase { public:
+-};
+-class CThingBaseDef : public CDefClassBase { public:
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef> (FableWin.pdb template)
+-};
+-void* FindDef_CDefinitionManager_GetDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+-{
+-    void* def = FindDef_CDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-struct CGameComponentDefs {
+-    unsigned char       _pad00[0x10];
+-    CDefinitionManager* DefinitionManager;         // +0x10
+-};
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char       _pad00[0x24];
+-    CGameComponentDefs* Defs;                      // +0x24
+-};
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
++#pragma optimize("s", on)
+ namespace NInventory {
+ class CItem : public ::CItem {                     // NInventory::CItem (Ego_r.pdb / FableWin.pdb) over the shared engine/CItem.h layout
+ private:
+-    CDefPointer<const CInventoryItemDef> GetInventoryItemDef() const;   // Ego_r.pdb ?GetInventoryItemDef@CItem@NInventory@@ABE?AV?$CDefPointer@$$CBVCInventoryItemDef@@@@XZ
++    CDefPointer<const CInventoryItemDef> GetInventoryItemDef() const;   // Ego_r.pdb
+ };
+ }
+ 
+@@ -96,7 +52,7 @@
+ {
+     if (NumberOfItems > 0) {
+         CDefPointer<const CThingBaseDef> def;
+-        CMainGameComponent::Get()->Defs->DefinitionManager->GetDef(ItemType, &def);
++        CMainGameComponent::Get()->PeekWorld().PeekDefinitionManager().GetDef(ItemType, &def);
+         CDefPointer<const CInventoryItemDef> sub;
+         def->GetSubDef(&sub);
+         return sub;
+diff -ruN a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp
+--- a/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp	2026-12-23 23:58:47.287642783 +0000
++++ b/rebuild/src/compiled/00/5b/CTCInventoryClothing_CalculateArmorValues_005b4eba.cpp	2026-12-23 23:58:47.298828923 +0000
+@@ -5,6 +5,10 @@
+ #ifdef _MSC_VER
+ #pragma optimize("s",on)
+ #endif
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
++#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
++#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CRESOURCELIST
+@@ -17,6 +21,9 @@
+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_ARMOUR
+ #define FABLE_RETAIL_CTCINVENTORYCLOTHING_CALCULATE
+ #define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
+ #define FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
+ #define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_LIST
+ #define FABLE_RETAIL_CTHING
+@@ -44,6 +51,11 @@
+ #include "engine/CTCHeroAttachableAppearanceModifiers.h"
+ #include "engine/CTCVolumeContainmentTracker.h"
+ #include "engine/CTCShop.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++// The shared LowerBound bodies end with optimize("", on): the row's size setting again.
++#ifdef _MSC_VER
++#pragma optimize("s",on)
++#endif
+ template<class T> bool FABLE_FASTCALL IS_THING_ALIVE(const T&);
+ template<> bool FABLE_FASTCALL IS_THING_ALIVE<const CThing*>(const CThing* const& thing)
+ {
+@@ -66,14 +78,6 @@
+     *output=definition;
+     return true;
+ }
+-template<> bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* output)const
+-{
+-    const CSubDefInfo* info=GetPSubDefInfo("CInventoryItemDef");
+-    if(!info)return false;
+-    CDefPointer<const CInventoryItemDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-    *output=definition;
+-    return true;
+-}
+ template<> bool CDefClassBase::GetSubDef<CAppearanceModifierDef>(CDefPointer<const CAppearanceModifierDef>* output)const
+ {
+     const CSubDefInfo* info=GetPSubDefInfo("CAppearanceModifierDef");
+@@ -82,14 +86,6 @@
+     *output=definition;
+     return true;
+ }
+-template<> bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* output)const
+-{
+-    const CSubDefInfo* info=GetPSubDefInfo("CStockItemDef");
+-    if(!info)return false;
+-    CDefPointer<const CStockItemDef> definition=PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-    *output=definition;
+-    return true;
+-}
+ void CTCInventoryClothing::CalculateArmorValues(ArgPasser& values,long itemDefIndex) const
+ {
+     values.is_suit=false;
+diff -ruN a/rebuild/src/compiled/00/5b/CTCInventoryTrade_BuyItemPC_005b0aac.cpp b/rebuild/src/compiled/00/5b/CTCInventoryTrade_BuyItemPC_005b0aac.cpp
+--- a/rebuild/src/compiled/00/5b/CTCInventoryTrade_BuyItemPC_005b0aac.cpp	2026-12-23 23:58:47.063642770 +0000
++++ b/rebuild/src/compiled/00/5b/CTCInventoryTrade_BuyItemPC_005b0aac.cpp	2026-12-23 23:58:47.092196957 +0000
+@@ -8,10 +8,16 @@
+ //   0x0059C447, RefreshBuyDescriptionsPC 0x005AE9DE, RefreshEntriesAmountsAndAvailabilitiesPC 0x0059FAFE) and PC strings
+ //   ("PC_MENU_ENTRY_TRADE_SELL", "PC_TRADING_SELL_TEXT", "PC_LIST_BUY_ACTIONS", "PC_UI_INACTIVE_FRAME", "PC_GOLD_AMOUNT_TRADE_SCREEN");
+ //   its only caller is 0x0041F5E5.
+-// Shape: the landed BuyItem 0x005AF64E source (same TU, same opt-ins and same-TU GetDef / GetSubDef<CHeroTitleDef> bodies); the gold
++// Shape: the landed BuyItem 0x005AF64E source (same TU; GetDef / GetSubDef<CHeroTitleDef> are the shared bodies, out of line); the gold
+ //   readouts are every PC_GOLD_AMOUNT_TRADE_SCREEN child of the open trade menu (FindAllChildren into a local list<CComponent*>).
+ // Callees: as 0x005AF64E, plus the PC ones named above, CComponent::FindAllChildren (slot 5, +0x14), list<CComponent*> ctor
+ //   0x0042ABAF / dtor 0x0042ABCA.
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
++#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
++#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
++#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY   // GetDef<T>(long, ...) from the shared header (PLAN3 S2_TBD1; was a same-TU copy of the template)
+ #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY   // NF349: GetDef<CThingBaseDef> pick-any copy = size-mode owner 0x0042AF3C (scaffolding, not retail)
+@@ -86,6 +92,7 @@
+ #include "engine/NUISystem_CText.h"
+ #include "engine/NUISystem_enums.h"
+ #include "engine/CCountedPointer.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ #pragma optimize("s", on)   // the TU's optimize pragmas again: the NF349 GetDef<CThingBaseDef> block above ends with optimize("", on)
+ using namespace NUISystem;
+ using NGameText::CDataBank;
+@@ -98,18 +105,6 @@
+ 
+ CWideString FABLE_FASTCALL GFIntToWideString(long value);                 // 0x00405F00
+ 
+-#pragma auto_inline(off)
+-template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
+-{
+-    const CSubDefInfo* info = GetPSubDefInfo(CCharString("CHeroTitleDef"));
+-    if (info) {
+-        CDefPointer<const CDefClassBase> def = PDefManager->GetPDefFromGlobalIndex(info->DefIndex);
+-        out->SetDynamicCast(def);
+-        return true;
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+ 
+ void CTCInventoryTrade::BuyItemPC(CComponent* entry, long count)
+ {
+diff -ruN a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_AddItemToInventory_005bf654.cpp b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_AddItemToInventory_005bf654.cpp
+--- a/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_AddItemToInventory_005bf654.cpp	2026-12-23 23:58:47.611642803 +0000
++++ b/rebuild/src/compiled/00/5b/NInventoryCTCInventoryBase_AddItemToInventory_005bf654.cpp	2026-12-23 23:58:47.624693403 +0000
+@@ -5,7 +5,7 @@
+ // Callees: CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>*) const 0x005B1E5A (on the item's def),
+ // std::bitset::test 0x00410DE0 + CVectorMap::LowerBound 0x0040F020 (inline GetInterface: the owner's hero component 0x29)
+ // and the const LowerBound 0x004365B0 (the item's inventory-item component 0x1A), CTCHero::SetTitle(long) 0x006CA400,
+-// CTCInventoryItem::GetCategoryIdentifier() const 0x005D91F0, FindCategory(first, last, identifier) 0x005C08D3
++// CTCInventoryItem::GetInventoryCategory() const 0x005D91F0, FindCategory(first, last, identifier) 0x005C08D3
+ // (__fastcall), NInventory::CCategory::AddItem(CThing*, bool, long) 0x005BF5A4, this's slot 84 (+0x150, OnItemAdded(long,
+ // bool, bool) 0x005BE028), the defs' slot 1 on release.
+ // Shape: the title sub-def out pointer is a zeroed frame word; the item's def pointer is copied (inline add-ref) for the
+@@ -14,173 +14,41 @@
+ // both exits release the title sub-def through the pointee's inline Release().
+ // Layout: ParentThing +0x04, Categories +0x20 (12-byte elements view: first/last); retail CThing PDef +0x70, def index
+ // word +0x8C.
+-#include "fable_compiler.h"
+-void ReleaseDef_s7(void* def);   // stand-in: the def's release (count decrement, Destroy on zero)
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// ED2 2026-12-23: CThing, the def classes, CTCHero and CTCInventoryItem are the shared headers now. The view of CTCInventoryBase and CCategory below
++//   stays local, as before: on engine/NInventory_CTCInventoryBase.h the calls Categories.begin() / end() give `this` another register.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CHEROTITLEDEF
++#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_TRADE_COMPONENT_QUERY_PASS33
++#define FABLE_RETAIL_CTHING_COMPONENT_QUERY_PASS27
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CVECTORMAP_LOWERBOUND_SPEED_OWNER
++#define FABLE_RETAIL_CVECTORMAP_CONST_LOWERBOUND_SPEED_OWNER_PASS27
++#define FABLE_RETAIL_STLP_BITSET_TEST_DECL
++#define FABLE_RETAIL_CTCHERO_TITLE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_INVENTORYCATEGORY_MEMBER
++#include "fable_string.h"
++#include "engine/ETCInterfaceType.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CHeroTitleDef.h"
++#include "engine/CTCHero.h"
++#include "engine/CTCInventoryItem.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ #pragma optimize("s", on)
+ 
+-namespace std {                                                       // STLport 4.6 <bitset>: _Base_bitset<9> words + bitset<274>
+-template <unsigned int _Nb> class bitset { public:
+-    // the row lays the 9 words (36 bytes) out itself: the stand-in was an empty class
+-    bool test(unsigned int __pos) const;                            // 0x00410DE0 ?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+-};
+-}
+-class CTCBase;
+-// agentNF16: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
+-//   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
+-enum ETCInterfaceType { };
+-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
+-template <class K, class V> class CKeyPairCompareLess;
+-template <class K, class V, class C> class CVectorMap;
+-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
+-    typedef std::pair<ETCInterfaceType, CTCBase*> value_type;
+-    value_type* _M_start;                                   // +0x00 (the STLport vector)
+-    value_type* _M_finish;                                  // +0x04
+-    const value_type* LowerBound(const ETCInterfaceType& key) const;   // 0x004365B0
+-    value_type* LowerBound(const ETCInterfaceType& key);    // 0x0040F020
+-};
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-#pragma auto_inline(off)
+-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound template member (compiled in the caller's TU):
+-// binary search for the first entry whose type is not below the key read through the pointer.
+-// inline + noinline: this TU's copy is pick-any (COMDAT selection 2), as the owners 0x0040F020 / 0x004365B0 and every other landed copy emit it (was a strong selection-1 copy).
+-#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+-inline __declspec(noinline) CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key)
+-{
+-    value_type* it = _M_start;
+-    long count = _M_finish - _M_start;
+-    while (count > 0) {
+-        long half = count / 2;
+-        if (it[half].first < key) {
+-            it += half + 1;
+-            count -= half + 1;
+-        } else
+-            count = half;
+-    }
+-    return it;
+-}
+-#pragma optimize("", on)
+-#pragma optimize("s", on)
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound template member (compiled in the caller's TU):
+-// binary search for the first entry whose type is not below the key read through the pointer.
+-#pragma optimize("ty", on)   // the /O2 body of 0x0040F020 / 0x004365B0 (60 bytes), not this size-mode TU's
+-inline __declspec(noinline) const CInterfaceMap::value_type* CInterfaceMap::LowerBound(const ETCInterfaceType& key) const
+-{
+-    const value_type* it = _M_start;
+-    long count = _M_finish - _M_start;
+-    while (count > 0) {
+-        long half = count / 2;
+-        if (it[half].first < key) {
+-            it += half + 1;
+-            count -= half + 1;
+-        } else
+-            count = half;
+-    }
+-    return it;
+-}
+-#pragma optimize("", on)
+-#pragma optimize("s", on)
+-#pragma auto_inline(on)
+-static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                          // slot 1
+-    long RefCount;                                   // +0x04
+-    void AddRef() { ++RefCount; }
+-    void Release() { if (DecRefToZero(RefCount)) Destroy(); }
+-};
+-class CHeroTitleDef : public CDefPointeeBase { public:};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) {}
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1E5A GetSubDef<CHeroTitleDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_s7r_0();
+-long TmplSink_s7_0(const void* self, long seen);   // stand-in: the work FindDef_s7r_0 does (outside the bytes graded here)
+-#pragma auto_inline(off)
+-// Same-TU stand-in for the FindDef_s7r_0 instantiation (template bodies are compiled in the caller's TU): reads the const-reference
+-// arguments (not the empty tags), stores the out pointers, lets no argument escape.
+-__declspec(noinline) void* FindDef_s7r_0()
+-{
+-    long r = TmplSink_s7_0(0, 0);
+-    return (void*)r;
+-}
+-#pragma auto_inline(on)
+-#pragma auto_inline(off)
+-// Same-TU body of GetSubDef (retail instantiates it in this TU): fetch the def, then assign it to the out pointer the way
+-// CDefPointer::operator= does (read the old pointer, release it when different, store the new one).
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
+-{
+-    void* def = FindDef_s7r_0();
+-    if (!def)
+-        return false;
+-    void* old = *(void**)out;
+-    if (old != def) {
+-        if (old)
+-            ReleaseDef_s7(old);
+-        *(void**)out = def;
+-    }
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CThing { public:
+-    unsigned char _pad_0x00[0x20];
+-    std::bitset<274> m_present;                         // +0x20
+-    unsigned char _pad_0x21[0x23];
+-    CInterfaceMap m_interfaces;                      // +0x44
+-    unsigned char _pad_0x4c[0x70 - 0x4c];
+-    CDefPointer<CDefClassBase> PDef;                 // +0x70
+-    unsigned char _pad_0x74[0x8c - 0x74];
+-    unsigned short DefIndex;                         // +0x8c
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted)
+-    {
+-        if (m_present.test(wanted)) {
+-            ETCInterfaceType type = (ETCInterfaceType)wanted;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->_M_finish || wanted < it->first)
+-                it = map->_M_finish;
+-            *out = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** out, long wanted) const
+-    {
+-        if (m_present.test(wanted)) {
+-            ETCInterfaceType type = (ETCInterfaceType)wanted;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            *out = (T*)((it == map->_M_finish || wanted < it->first) ? map->_M_finish : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CTCHero { public:                                     // interface type 0x29
+-    void SetTitle(long titleObjectDef);              // 0x006CA400
+-};
+-class CTCInventoryItem { public:                            // interface type 0x1A
+-    long GetCategoryIdentifier() const;              // 0x005D91F0
+-};
+ namespace NInventory {
+ class CCategory { public:
+     bool AddItem(CThing& thing, bool silent, long price);   // 0x005BF5A4
+@@ -293,22 +161,16 @@
+ bool CTCInventoryBase::AddItemToInventory(CThing& item, bool silent, bool fromShop, long price, bool noTutorials)
+ {
+     CDefPointer<const CHeroTitleDef> titleDef;
+-    bool isTitle;
+-    {
+-        CDefPointer<CDefClassBase> def(item.PDef);
+-        isTitle = def->GetSubDef(&titleDef);
+-    }
+-    if (isTitle) {
++    if (item.GetPBaseDef()->GetSubDef(&titleDef)) {
+         CTCHero* hero;
+-        if (ParentThing->GetInterface(&hero, 0x29))
+-            hero->SetTitle(item.DefIndex);
++        if (ParentThing->GetTC(&hero))
++            hero->SetTitle(item.GetDefGlobalIndex());
+     } else {
+-        const CThing* constItem = &item;
+-        CTCInventoryItem* inventoryItem = 0;
+-        constItem->GetInterface(&inventoryItem, 0x1a);
+-        CCategory* category = std::find_if(m_categoriesFirst, m_categoriesLast, CIsInventoryCategory(inventoryItem->GetCategoryIdentifier()));
++        const CTCInventoryItem* inventoryItem = 0;
++        item.PeekTC(&inventoryItem);
++        CCategory* category = std::find_if(m_categoriesFirst, m_categoriesLast, CIsInventoryCategory(inventoryItem->GetInventoryCategory()));
+         if (category->AddItem(item, silent, price)) {
+-            OnItemAdded(item.DefIndex, fromShop, noTutorials);
++            OnItemAdded(item.GetDefGlobalIndex(), fromShop, noTutorials);
+             return true;
+         }
+     }
+diff -ruN a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp	2026-12-23 23:58:47.787642813 +0000
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_CacheDef_005d94b0.cpp	2026-12-23 23:58:47.797393387 +0000
+@@ -11,113 +11,56 @@
+ // Globals: CTCInventoryItem's static def cache -- 0x013B8BC8 the cached def index, 0x013B8C14 the cached thing def,
+ //   0x013B8C18 the cached inventory-item def (descriptive member names, as the landed ClearCachedDefs binds them; data
+ //   symbols are not in the PDB name sets).
+-// Shape: the two out-pointer locals share the one `push ecx` frame word: the GetDef / GetSubDef stand-in bodies below
+-//   (same TU, noinline, real names) only fill their out slot, so VC keeps the thing def in edi once read and reuses the
+-//   word for the sub-def. The cache stores are the CDefPointer assignment (null-safe release, then add-ref).
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void Delete() const;                            // slot 1
+-    mutable unsigned long IVRefCount;                       // +0x04
+-    void AddRef() const { ++IVRefCount; }
+-    long GetRefCount() const { return (long)IVRefCount; }
+-    long Release() const
+-    {
+-        long result = (long)--IVRefCount;
+-        if (result == 0)
+-            Delete();
+-        return result;
+-    }
+-};
+-class CResourceList;
+-class CResource : public CIVCountedPointeeBase {
+-public:
+-    CResourceList* ResourceList;
+-    CResource*     PrevResource;
+-    CResource*     NextResource;
+-    unsigned long  ResourceSize;
+-    unsigned long  LastUsedFrame;
+-    virtual ~CResource();
+-};
+-class CDefPointeeBase : public CResource {
+-public:
+-};
+-enum ENullDef { NULL_DEF = 0 };
+-template <class T> class CDefPointer {
+-public:
+-    CDefPointeeBase* Object;
+-    CDefPointer(ENullDef = NULL_DEF) : Object(0) { }
+-    ~CDefPointer() { Release(); }
+-    void Release()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-    CDefPointer& operator=(const CDefPointer& other)
+-    {
+-        if (Object != other.Object) {
+-            Release();
+-            Object = other.Object;
+-            if (Object)
+-                Object->AddRef();
+-        }
+-        return *this;
+-    }
+-    T* operator->() const { return (T*)Object; }
+-};
+-class CDefClassBase : public CDefPointeeBase {
+-public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005BADE1 for CInventoryItemDef
+-};
+-class CThingBaseDef : public CDefClassBase { };
+-class CInventoryItemDef : public CDefClassBase { };
+-class CDefinitionManager {
+-public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C for CThingBaseDef
+-};
+-class CGameDefinitionManager : public CDefinitionManager {
+-public:
+-    static CGameDefinitionManager& __fastcall Get();        // 0x0044C6B0
+-};
+-// Same-TU stand-ins for the two retail template COMDATs (0x0042AF3C, 0x005BADE1): they only fill the out slot, which
+-// lets VC see that the out-pointer locals are not captured (layout-only bodies; the retail ones are linked).
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CDefinitionManager::GetDef(long index, CDefPointer<const T>* out) const
+-{
+-    out->Object = (CDefPointeeBase*)(this + index);
+-    return out->Object != 0;
+-}
+-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
+-{
+-    out->Object = (CDefPointeeBase*)this;
+-    return out->Object != 0;
+-}
+-#pragma auto_inline(on)
+-
+-class CTCInventoryItem {
+-private:
+-    static bool __fastcall CacheDef(long defIndex);
+-public:
+-    static long                                  s_CachedDefIndex;      // 0x013B8BC8
+-    static CDefPointer<const CThingBaseDef>      s_CachedThingDef;      // 0x013B8C14
+-    static CDefPointer<const CInventoryItemDef>  s_CachedItemDef;       // 0x013B8C18
+-};
++// Shape: the two out-pointer locals share the one `push ecx` frame word: the shared GetDef / GetSubDef bodies are visible and stay out of
++//   line, so VC keeps the thing def in edi once read and reuses the word for the sub-def. The cache stores are the CDefPointer assignment
++//   (null-safe release, then add-ref) with the pointee releasing itself (RELEASE_SELFDELETING_POINTEE).
++// ED2 2026-12-23: on the shared headers (was: local stand-in classes and stand-in template bodies).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_GLOBAL_BODY
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_CTHINGBASEDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CTCInventoryItem.h"
+ 
+ bool __fastcall CTCInventoryItem::CacheDef(long defIndex)
+ {
+-    if (defIndex > 0 && defIndex == s_CachedDefIndex)
++    if (defIndex > 0 && defIndex == MostRecentDefIndexCached)
+         return true;
+     CDefPointer<const CThingBaseDef> thingDef;
+     if (CGameDefinitionManager::Get().GetDef(defIndex, &thingDef)) {
+         CDefPointer<const CInventoryItemDef> itemDef;
+         if (thingDef->GetSubDef(&itemDef)) {
+-            s_CachedDefIndex = defIndex;
+-            s_CachedThingDef = thingDef;
++            MostRecentDefIndexCached = defIndex;
++            MostRecentThingDef = thingDef;
+             s_CachedItemDef = itemDef;
+             return true;
+         }
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp	2026-12-23 23:58:45.931642703 +0000
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_ClearCachedDefs_005d9320.cpp	2026-12-23 23:58:45.942331103 +0000
+@@ -5,48 +5,40 @@
+ // Globals: the CacheDef(long) @ 0x005D94B0 cache -- 0x013B8BC8 the cached def index, 0x013B8C14 the cached thing def
+ // (CDefPointer, filled by CDefinitionManager::GetDef), 0x013B8C18 the cached CInventoryItemDef (its sub-def; read by every
+ // static CTCInventoryItem getter: GetInventoryCategory +0x3C, GetDescription +0x34, ...).
+-// Body: s_CachedDefIndex = 0; then each def pointer `if (Object) Object->Release(); Object = 0;`.
++// Body: MostRecentDefIndexCached = 0; then each def pointer `if (Object) Object->Release(); Object = 0;`.
+ // Shape: speed TU (16-byte aligned, int3 padding); a zero register (esi) for the three stores; each release is the pointee's
+ // out-of-line-shaped Release() over two inline ref-count accessors (`mov edx,[eax+4] ; mov ecx,eax ; add eax,4 ; dec edx ;
+ // cmp edx,esi ; mov [eax],edx ; jne` then slot 1) -- the wave-18 DecRef()/GetRefCount() form; each global's zero store is
+ // scheduled after the next global's load.
+-// Layout: engine/CInventoryItemDef.h (retail offsets: ItemDescription +0x34, InventoryCategory +0x3C) names the cached def;
+-// the class itself is declared locally only for its static members (engine/CTCInventoryItem.h has the instance layout,
+-// which this static function never touches).
++// Names: FableWin.pdb private statics MostRecentDefIndexCached / MostRecentThingDef (engine/CTCInventoryItem.h); the cached
++// CInventoryItemDef pointer keeps the spelling that the landed getters bind.
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_CTCINVENTORYITEM_CACHEDEF
++#define FABLE_RETAIL_CTCINVENTORYITEM_CLEARCACHEDDEFS
++#define FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT
++#define FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_SELFDELETING_POINTEE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
++#define FABLE_RETAIL_INVENTORY_ITEM_CACHE_STORAGE_PASS33
++#include "fable_string.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingBaseDef.h"
+ #include "engine/CInventoryItemDef.h"
+-class CDefPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy() const;                         // slot 1 (+0x04)
+-    mutable long RefCount;                                // +0x04
+-    void DecRef() const { --RefCount; }
+-    long GetRefCount() const { return RefCount; }
+-    void Release() const
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-};
+-struct CThingDef;                                         // no engine header
+-template <class T> class CDefPointer { public:                   // CDefPointer<const T>: the pointee seen through its counted base
+-    CDefPointeeBase* Object;                              //   (the engine headers' `CDefPointeeBase* PDef_Object` convention)
+-    void Clear()
+-    {
+-        if (Object)
+-            Object->Release();
+-        Object = 0;
+-    }
+-};
+-class CTCInventoryItem {
+-public:
+-    static void __fastcall ClearCachedDefs();
+-    static long                                  s_CachedDefIndex;      // 0x013B8BC8
+-    static CDefPointer<const CThingDef>          s_CachedThingDef;      // 0x013B8C14
+-    static CDefPointer<const CInventoryItemDef>  s_CachedItemDef;       // 0x013B8C18
+-};
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CTCInventoryItem.h"
++
+ void __fastcall CTCInventoryItem::ClearCachedDefs()
+ {
+-    s_CachedDefIndex = 0;
+-    s_CachedThingDef.Clear();
+-    s_CachedItemDef.Clear();
+-}
+\ No newline at end of file
++    MostRecentDefIndexCached = 0;
++    MostRecentThingDef.Reset(0);
++    s_CachedItemDef.Reset(0);
++}
+diff -ruN a/rebuild/src/compiled/00/64/NPlayerGuiCAutoPickupBar_DrawStatBarOnLeft_00646dbd.cpp b/rebuild/src/compiled/00/64/NPlayerGuiCAutoPickupBar_DrawStatBarOnLeft_00646dbd.cpp
+--- a/rebuild/src/compiled/00/64/NPlayerGuiCAutoPickupBar_DrawStatBarOnLeft_00646dbd.cpp	2026-12-23 23:58:47.975642824 +0000
++++ b/rebuild/src/compiled/00/64/NPlayerGuiCAutoPickupBar_DrawStatBarOnLeft_00646dbd.cpp	2026-12-23 23:58:47.991170725 +0000
+@@ -6,99 +6,64 @@
+ //   ?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z.
+ // Callees: list<CAutoPickup>::pop_front 0x00655AA4, CMainGameComponent::PeekDefinitionManager
+ //   0x00415FBC (catalog "GFGetPreMainMemoryUsed"), CDefinitionManager::GetDef<CObjectDef> 0x0042B040 and
+-//   CDefClassBase::GetSubDef<CInventoryItemDef> 0x005BADE1 (catalog labels propagated; same-TU out-only stand-ins),
++//   CDefClassBase::GetSubDef<CInventoryItemDef> 0x005BADE1 (both the shared template bodies, out of line),
+ //   CStatBar::DrawStatBarOnLeft 0x00646762; the defs' slot 1.
+ // Layout: as the landed sibling CAutoPickupBar::AddObject 0x00647511 (state +0x28, pickups list +0x68, CurrentDefIndex +0x6c,
+ //   WaitingTimeLeft +0x78; the info's display/wait times +0x520/+0x524); CStatBar shown value +0x10, GraphicFrame +0x50;
+ //   CInventoryItemDef Graphic +0x25 (packed); CMainGameComponent::Get() 0x013B86A0 (+0x24 state, paused byte +0xa4).
+ // Shape: the countdowns as the landed CMultiStatBar::DrawStatBarOnLeft 0x00646C44 (`t -= frameTime / period`, tested <= 0),
+ //   the paused test repeated per statement; the defs held by CDefPointer locals.
+-#include "fable_compiler.h"
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CTCQUESTCOMPLETIONUI_DESCRIPTION
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_UPDATEINPUT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_WORLD
++#include "fable_compiler.h"
++#include "fable_string.h"
+ #include "stlport/fable_containers.h"
++#include "engine/CRGBColour.h"
++#include "engine/C2DVector.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThingObjectDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/CWorld.h"
++#include "engine/CMainGameComponent.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-
+-class CRGBColour { public: unsigned char B, G, R, A; };
+-class C2DVector { public: float X, Y; };
+-class CGraphicDataBank;
+-class CEnginePrimitivePrepareInfo { public:
+-    float FrameTime;                                        // +0x00
+-};
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void Destroy(int flags);                        // slot 0
+-    virtual void Delete();                                  // slot 1
+-    unsigned long IVRefCount;                               // +4
+-};
+-#pragma pack(push, 1)
+-class CInventoryItemDef : public CIVCountedPointeeBase { public:
+-    unsigned char _pad08[0x25 - 0x08];
+-    long          Graphic;                                  // +0x25 (CEngineGraphic)
+-};
+-#pragma pack(pop)
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->IVRefCount == 0)
+-            Object->Delete();
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CDefClassBase : public CIVCountedPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005BADE1 GetSubDef<CInventoryItemDef> (Ego_r.pdb member template)
+-};
+-class CThingObjectDef : public CDefClassBase { public:
+-};
+-void* FindDef_CObjectDef_GetSubDef();   // stand-in callee of the stand-in body below
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* out) const
+-{
+-    void* def = FindDef_CObjectDef_GetSubDef();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042B040 GetDef<CThingObjectDef> (Ego_r.pdb member template)
+-};
+-class CGameDefinitionManager : public CDefinitionManager
+-{
+-};
+-void* FindDef_CDefinitionManager_GetDef();   // stand-in callee of the stand-in body below
+-#pragma auto_inline(off)
++// GetDef<CThingObjectDef> 0x0042B040: the shared template's text (engine/CDefinitionManager.h) as a strong definition, as this row had one;
++// other landed rows still define the symbol strongly.
+ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingObjectDef>(long index, CDefPointer<const CThingObjectDef>* out) const
+ {
+-    void* def = FindDef_CDefinitionManager_GetDef();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
++    if (index > 0) {
++        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
++        if (def.Get()) {
++            out->SetDynamicCast(def);
++            return true;
++        }
++    }
++    return false;
+ }
+-#pragma auto_inline(on)
+ 
+-struct CGameState {
+-    unsigned char _pad00[0xa4];
+-    bool          Paused;                                   // +0xa4
+-};
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad00[0x24];
+-    CGameState*   GameState;                                // +0x24
+-public:
+-    const CGameDefinitionManager& PeekDefinitionManager() const;   // 0x00415FBC
++class CGraphicDataBank;
++class CEnginePrimitivePrepareInfo { public:
++    float FrameTime;                                        // +0x00
+ };
+ 
+ namespace NPlayerGui {
+@@ -147,11 +112,11 @@
+     if (!Pickups.empty()) {
+         if (m_state == 0) {
+             CAutoPickup& pickup = Pickups.front();
+-            if (!CMainGameComponent::Get()->GameState->Paused && pickup.DefIndex != CurrentDefIndex) {
++            if (!CMainGameComponent::Get()->PeekWorld().IsPaused() && pickup.DefIndex != CurrentDefIndex) {
+                 CurrentDefIndex = pickup.DefIndex;
+                 pickup.TimeRemaining = m_pInfo->PickupDisplayTime;
+             }
+-            if (!CMainGameComponent::Get()->GameState->Paused) {
++            if (!CMainGameComponent::Get()->PeekWorld().IsPaused()) {
+                 if ((pickup.TimeRemaining -= info.FrameTime / m_pInfo->PickupDisplayTime) <= 0.0f) {
+                     m_state = 3;
+                     WaitingTimeLeft = m_pInfo->PickupWaitTime;
+@@ -160,7 +125,7 @@
+                 }
+             }
+         } else if (m_state == 1) {
+-            if (!CMainGameComponent::Get()->GameState->Paused) {
++            if (!CMainGameComponent::Get()->PeekWorld().IsPaused()) {
+                 if ((WaitingTimeLeft -= info.FrameTime / m_pInfo->PickupWaitTime) <= 0.0f) {
+                     if (!Pickups.empty())
+                         Pickups.pop_front();
+@@ -176,7 +141,7 @@
+         CMainGameComponent::Get()->PeekDefinitionManager().GetDef(pickup.DefIndex, &def);
+         CDefPointer<const CInventoryItemDef> itemDef;
+         def->GetSubDef(&itemDef);
+-        GraphicFrame = itemDef->Graphic;
++        GraphicFrame = itemDef->Graphic.BankIndex;
+         Value = (float)pickup.Count;
+     }
+     CStatBar::DrawStatBarOnLeft(info, bank, pos, size, colour, alpha, flash);
+diff -ruN a/rebuild/src/compiled/00/6b/CTCBuyableHouse_GetValueOfTrophies_006bffd0.cpp b/rebuild/src/compiled/00/6b/CTCBuyableHouse_GetValueOfTrophies_006bffd0.cpp
+--- a/rebuild/src/compiled/00/6b/CTCBuyableHouse_GetValueOfTrophies_006bffd0.cpp	2026-12-23 23:58:48.139642834 +0000
++++ b/rebuild/src/compiled/00/6b/CTCBuyableHouse_GetValueOfTrophies_006bffd0.cpp	2026-12-23 23:58:48.158118871 +0000
+@@ -9,137 +9,57 @@
+ // Shape: the list walk of CountMoneyBags; the trophy's def is an inline-copied CDefPointer (add-ref after the out pointer
+ // is zeroed, register-held, released right after GetSubDef); the out CDefPointer is re-read from the frame for the value
+ // and its release.
+-// Shape (stand-ins): CDefClassBase::GetSubDef<CStockItemDef> (a template instantiation, out of line in retail) has a same-TU
+-//   stand-in body that writes the out slot only, and the CVectorMap LowerBound (const) instantiation has its same-TU
+-//   binary-search body; with both visible VC7.1 keeps the running value in ebp and releases the out def with one load.
+-#include "fable_compiler.h"
+-class CTCBase;
+-class CBaseObject;
+-class CDefPointeeBase { public:
+-    virtual void Destroy();                             // slot 0
+-    virtual void Delete();                              // slot 1 (+0x04)
+-    long m_refCount;                                    // +0x04
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->m_refCount; }
+-    ~CDefPointer()
+-    {
+-        if (Object && --Object->m_refCount == 0)
+-            Object->Delete();
+-    }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CStockItemDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    long          Value;                                // +0x28
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0059350C GetSubDef<CStockItemDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                               // +0x04
+-    CBaseObject* GetPItem() const;                      // 0x00A01B50
+-};
+-class CThing;
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    T* Get() const { return (T*)GetPItem(); }
+-};
+-// Naming (NF437, 2026-11-25): the LowerBound split -- the row-local map stand-in CInterfaceMap (?LowerBound@CInterfaceMap@@QBEPAUSEntry@1@PBJ@Z) replaced by the shared
+-//   CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<..> > typedef of engine/CVectorMap.h that the landed AI rows use (0x00929F10): CThing::Components at +0x44 (0x10 bytes),
+-//   so the call binds the established ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@...@@QBE spelling at 0x004365B0.
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-// Same-TU body of the CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound instantiation (a template member, compiled in the
+-// caller's TU): binary search for the first entry whose type is not below the key read through the pointer.
+-
+-struct SThingNode {
+-    SThingNode*                 next;
+-    SThingNode*                 prev;
+-    CIntelligentPointer<CThing> thing;                  // +0x08
+-};
+-struct CTCThingList_0x21 {
+-    unsigned char _pad_0x00[0xc];
+-    SThingNode*   m_head;                               // +0x0c
+-};
+-class CThing { public:
+-    unsigned char              _pad0[0x20];
+-    unsigned long              m_presentBits[9];        // +0x20
+-    CInterfaceMap              m_interfaces;            // +0x44
+-    unsigned char              _pad_0x54[0x70 - 0x54];  // CVectorMap is 0x10
+-    CDefPointer<CDefClassBase> PDef;                    // +0x70
+-    unsigned char              _pad_0x74[0x91 - 0x74];
+-    unsigned char              m_stateFlags;            // +0x91 (bit 0 = dead)
+-    CDefPointer<CDefClassBase> GetDef() const { return PDef; }
+-    unsigned long HasInterface(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    template <class T> bool GetInterface(T** ppOut, long interfaceType) const
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+-            const CInterfaceMap* map = &m_interfaces;
+-            const CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    template <class T> FABLE_FORCEINLINE T* GetTC(long type) const
+-    {
+-        ETCInterfaceType key = (ETCInterfaceType)type;
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound(key);
+-        return (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
+-    }
+-};
+-class CTCWallMount { public:
+-    const CThing* PeekObjectAttached() const;           // 0x007DE4F0 ?PeekObjectAttached@CTCWallMount@@QBEPBVCThing@@XZ (Ego_r.pdb; NF168 respelled in place)
+-};
+-inline bool IsThingAlive(const CIntelligentPointer<CThing>& p)
+-{
+-    return p.Get() && !(p.Get()->m_stateFlags & 1);
+-}
+-class CTCBuyableHouse {
+-public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04
+-    long GetValueOfTrophies() const;
+-};
++// GetSubDef<CStockItemDef> is the shared template's size body and the const LowerBound the shared speed body: both visible, both out of line.
++// ED2 2026-12-23: on the shared headers (was: local stand-in classes and stand-in template bodies).
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTCTHINGOWNER
++#define FABLE_RETAIL_WALLMOUNT_PERFORM_PASS30
++#define FABLE_RETAIL_CTCBUYABLEHOUSE
++#define FABLE_RETAIL_CTCBUYABLEHOUSE_GETVALUEOFTROPHIES
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/ThingAlive.h"
++#include "engine/CStockItemDef.h"
++#include "engine/CTCThingOwner.h"
++#include "engine/CTCWallMount.h"
++#include "engine/CTCBuyableHouse.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+ long CTCBuyableHouse::GetValueOfTrophies() const
+ {
+     long value = 0;
+-    CTCThingList_0x21* list;
+-    if (ParentThing->GetInterface(&list, 0x21)) {
+-        for (SThingNode* node = list->m_head->next; node != list->m_head; node = node->next) {
+-            CTCWallMount* mount;
+-            if (IsThingAlive(node->thing) && node->thing.Get()->GetInterface(&mount, 0xda)) {
+-                const CThing* trophy = mount->PeekObjectAttached();
+-                if (trophy && !(trophy->m_stateFlags & 1)) {
+-                    CDefPointer<const CStockItemDef> def;
+-                    if (mount->PeekObjectAttached()->GetDef()->GetSubDef(&def))
+-                        value += def->Value;
++    const CTCThingOwner* tc_thing_owner;
++    if (ParentThing->PeekTC(&tc_thing_owner)) {
++        const std::list<CIntelligentPointer<CThing> >& objects = tc_thing_owner->GetObjectList();
++        for (std::list<CIntelligentPointer<CThing> >::const_iterator it = objects.begin(); it != objects.end(); ++it) {
++            const CTCWallMount* wall_mount;
++            if (IS_THING_ALIVE(*it) && (*it)->PeekTC(&wall_mount)) {
++                const CThing* trophy = wall_mount->PeekObjectAttached();
++                if (IS_THING_ALIVE(trophy)) {
++                    CDefPointer<const CStockItemDef> stock_def;
++                    if (wall_mount->PeekObjectAttached()->GetPBaseDef()->GetSubDef(&stock_def))
++                        value += stock_def->DefaultPrice;
+                     else
+                         value += 50;
+                 }
+@@ -147,4 +67,4 @@
+         }
+     }
+     return value;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetFullHeroTitle_006d7960.cpp b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetFullHeroTitle_006d7960.cpp
+--- a/rebuild/src/compiled/00/6d/CTCHeroExperience_GetFullHeroTitle_006d7960.cpp	2026-12-23 23:58:48.287642843 +0000
++++ b/rebuild/src/compiled/00/6d/CTCHeroExperience_GetFullHeroTitle_006d7960.cpp	2026-12-23 23:58:48.296481038 +0000
+@@ -1,202 +1,71 @@
+ // SW2 sweep (advisor/006d7960/probe/t1.cpp), on the chunk-301 lane source.
+-// Naming wave 18: the global stand-in g_GameText (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+ // CTCHeroExperience::GetFullHeroTitle() const -- hero title text, plus " - " and the best earned title from the experience def's list
+ // Callees (NF14): CTCBase::GetDefinitionManager() const 0x006869D0, CDefinitionManager::GetPDefFromGlobalIndex(long) const 0x009AD9E0,
+ //   CDefClassBase::GetSubDef<CHeroTitleDef> const 0x005B1E5A (its StatGetTypeName literal is "CHeroTitleDef"; was CTitleDef).
+-// Name fix (agentNF7 2026-11-10): the local CInterfaceMap stand-in replaced by the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<...> > (engine/CVectorMap.h), so LowerBound binds the PDB spelling (0x0040F020 / const 0x004365B0).
+-#include "fable_compiler.h"
+-class CWideString {
+-public:
+-    void* Data;
+-    CWideString(const CWideString& other);              // 0x0099B720
+-    ~CWideString();                                     // 0x0099B510
+-    bool operator!=(const unsigned short* text) const;         // 0x0099B150
+-    const CWideString& operator+=(const unsigned short* text);       // 0x0099B940
+-    const CWideString& operator+=(const CWideString& other);  // 0x0099B8D0
+-};
+-template<class T> class CDefPointer;
+-class CDefClassBase {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable long RefCount;
+-    void DecRef() const { --RefCount; }
+-    long GetRefCount() const { return RefCount; }
+-    void Release() const
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005B1E5A GetSubDef<CHeroTitleDef> (Ego_r / FableWin template)
+-};
+-template<class T> class CDefPointer {
+-public:
+-    T* Object;
+-    FABLE_FORCEINLINE CDefPointer() : Object(0) {}
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object && --Object->RefCount == 0)
+-            Object->Destroy();
+-    }
+-    T* operator->() const { return Object; }
+-};
+-template<> class CDefPointer<const CDefClassBase> {   // GetPDefFromGlobalIndex's by-value result (released and cleared by its destructor)
+-public:
+-    const CDefClassBase* Object;
+-    FABLE_FORCEINLINE ~CDefPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-    const CDefClassBase* operator->() const { return Object; }
+-};
+-template<class T> class CIVCountedPointer {
+-public:
+-    T* Object;
+-    FABLE_FORCEINLINE ~CIVCountedPointer()
+-    {
+-        if (Object) {
+-            Object->Release();
+-            Object = 0;
+-        }
+-    }
+-    T* operator->() const { return Object; }
+-};
+-class CHeroTitleDef : public CDefClassBase {
+-public:
+-    unsigned char _pad08[0x2c - 0x08];
+-    long TextID;                                        // +0x2C
+-    unsigned char _pad30[0x3c - 0x30];
+-    long MinAge;                                        // +0x3C
+-    long MinStat[3];                                    // +0x40
+-    unsigned char _pad4c;
+-    bool Enabled;                                       // +0x4D
+-};
+-class CDefinitionManager {
+-public:
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (Ego_r.pdb QBE)
+-};
+-namespace NGameText {
+-class CTextEntry {
+-public:
+-    virtual void v00();
+-    virtual void Destroy() const;
+-    mutable long RefCount;
+-    void DecRef() const { --RefCount; }
+-    long GetRefCount() const { return RefCount; }
+-    void Release() const
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Destroy();
+-    }
+-    CWideString GetText() const;                        // 0x009C7A40
+-};
+-}
+-using NGameText::CTextEntry;
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    CIVCountedPointer<const CTextEntry> GetPTextEntry(unsigned long id, bool flag) const;   // 0x009C9070
+-};
+-}
+-using NGameText::CDataBank;
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad00[0x14];
+-    CDataBank* PDataBank;                               // +0x14
+-};
+-inline CDataBank* GetGameTextBank() { return CMainGameComponent::Get()->PDataBank; }
+-template<class T> struct vector { T* _M_start; T* _M_finish; T* _M_end_of_storage; const T* begin() const { return _M_start; } const T* end() const { return _M_finish; } long size() const { return end() - begin(); } const T& operator[](long n) const { return *(begin() + n); } };
+-class CHeroExperienceDef {
+-public:
+-    unsigned char _pad00[0x34];
+-    vector<long> Titles;                                // +0x34
+-};
+-class CTCBase;
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // LowerBound 0x0040F020 / const 0x004365B0
+-// same-TU stand-in for the interface-map LowerBound (VC7.1 then knows the entry is not derived from the key)
+-#pragma auto_inline(off)
+-// (the CVectorMap LowerBound bodies are the shared header's same-TU noinline templates)
+-#pragma auto_inline(on)
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long PresentBits[9];                       // +0x20
+-    CInterfaceMap Interfaces;                           // +0x44
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return PresentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
+-    {
+-        long key = type;
+-        const CInterfaceMap* map = &Interfaces;
+-        const CInterfaceMap::value_type* it = static_cast<const CInterfaceMap*>(map)->LowerBound(reinterpret_cast<const ETCInterfaceType&>(key));
+-        const CInterfaceMap::value_type* end = map->end();
+-        return (it == end || type < it->first ? end : it)->second;
+-    }
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                                // +0x04
+-    unsigned char _pad08[4];
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-};
+-class CTCHero : public CTCBase {
+-public:
+-    CWideString GetTitleGuiText() const;                // 0x006CA0A0
+-};
+-class CTCAge : public CTCBase {
+-public:
+-    unsigned char _pad0c[0x70 - 0x0c];
+-    long Age;                                           // +0x70
+-};
+-#include "engine/EHeroExperienceStatCategory.h"
+-class CTCHeroExperience : public CTCBase {
+-public:
+-    unsigned char _pad0c[0x54 - 0x0c];
+-    const CHeroExperienceDef* PDef;                     // +0x54
+-    long GetTotalStatLevel(EHeroExperienceStatCategory category) const;        // 0x006D6660
+-    CWideString GetFullHeroTitle() const;
+-};
+-
+-// Same-TU stand-in for the out-of-line GetSubDef (retail's link-time codegen saw that the out pointer does not escape).
+-#pragma auto_inline(off)
+-template <> bool CDefClassBase::GetSubDef<CHeroTitleDef>(CDefPointer<const CHeroTitleDef>* out) const
+-{
+-    out->Object = (const CHeroTitleDef*)this;
+-    return true;
+-}
+-#pragma auto_inline(on)
++// Shared headers (ED2 2026-12-23): GetSubDef<T> is the shared body of engine/CDefClassBase_GetSubDef.h, called out of line. Component 4 is TCI_HERO_STATS and
++//   +0x70 its RenownLevel; the tests read CHeroTitleDef IsAutomatic, RequiredRenownLevel and the three Required..ExpLevel, the list is
++//   CHeroExperienceDef::HeroLevelTitles +0x34 (Ego_r.pdb members).
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CHEROTITLEDEF_SIZE_BODY
++#define FABLE_RETAIL_CHEROTITLEDEF_TYPENAME
++#define FABLE_RETAIL_CHEROTITLEDEF
++#define FABLE_RETAIL_CHEROTITLEDEF_MEMBERS
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#define FABLE_RETAIL_CTCHEROSTATS
++#define FABLE_RETAIL_CTCHERO_TITLEGUITEXT
++#define FABLE_RETAIL_CHEROEXPERIENCEDEF_LEVELTITLES
++#define FABLE_RETAIL_CTCHEROSTATS_SERIALISE
++#define FABLE_RETAIL_CTCHEROSTATS_FOLLOWER_LIMIT
++#define FABLE_RETAIL_CTCHEROEXPERIENCE
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_TOTALSTAT
++#define FABLE_RETAIL_CTCHEROEXPERIENCE_GETFULLHEROTITLE
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CHeroTitleDef.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CTCHero.h"
++#include "engine/CTCHeroStats.h"
++#include "engine/CHeroExperienceDef.h"
++#include "engine/CTCHeroExperience.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+ CWideString CTCHeroExperience::GetFullHeroTitle() const
+ {
+-    CTCHero* hero;
+-    if (ParentThing->HasTC(0x29))
+-        hero = (CTCHero*)ParentThing->GetTC(0x29);
++    const CTCHero* hero;
++    ParentThing->PeekTC(TCI_HERO, &hero);
+     CWideString title = hero->GetTitleGuiText();
+-    CTCAge* age;
+-    if (ParentThing->HasTC(4))
+-        age = (CTCAge*)ParentThing->GetTC(4);
+-    for (long i = PDef->Titles.size() - 1; i >= 0; --i) {
+-        CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(PDef->Titles[i]);
+-        CDefPointer<const CHeroTitleDef> titleDef;
+-        def->GetSubDef(&titleDef);
+-        if (titleDef.Object && titleDef->Enabled && age->Age >= titleDef->MinAge && GetTotalStatLevel(HERO_STAT_STRENGTH) >= titleDef->MinStat[0]
+-            && GetTotalStatLevel(HERO_STAT_SKILL) >= titleDef->MinStat[1] && GetTotalStatLevel(HERO_STAT_WILL) >= titleDef->MinStat[2]) {
+-            CIVCountedPointer<const CTextEntry> text = GetGameTextBank()->GetPTextEntry(titleDef->TextID, true);
+-            if (text.Object) {
++    const CTCHeroStats* hero_stats;
++    ParentThing->PeekTC(TCI_HERO_STATS, &hero_stats);
++    for (long i = PDef->HeroLevelTitles.size() - 1; i >= 0; --i) {
++        CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(PDef->HeroLevelTitles[i]);
++        CDefPointer<const CHeroTitleDef> title_def;
++        def->GetSubDef(&title_def);
++        if (!title_def.IsNull() && title_def->IsAutomatic && hero_stats->GetRenownLevel() >= title_def->RequiredRenownLevel
++            && GetTotalStatLevel(HERO_STAT_STRENGTH) >= title_def->RequiredStrengthExpLevel
++            && GetTotalStatLevel(HERO_STAT_SKILL) >= title_def->RequiredSkillExpLevel
++            && GetTotalStatLevel(HERO_STAT_WILL) >= title_def->RequiredWillExpLevel) {
++            CIVCountedPointer<const NGameText::CTextEntry> text = CMainGameComponent::Get()->GetTextBank().GetPTextEntry(title_def->HeroTitleGuiTag, true);
++            if (!text.IsNull()) {
+                 if (title != (const unsigned short*)L"")
+                     title += (const unsigned short*)L" - ";
+                 title += text->GetText();
+@@ -205,4 +74,4 @@
+         }
+     }
+     return title;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooNames_0071ce80.cpp b/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooNames_0071ce80.cpp
+--- a/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooNames_0071ce80.cpp	2026-12-23 23:58:48.423642851 +0000
++++ b/rebuild/src/compiled/00/71/CTCHeroMorph_GetTattooNames_0071ce80.cpp	2026-12-23 23:58:48.434297388 +0000
+@@ -8,8 +8,8 @@
+ //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071CE80, 238 bytes (+ int3 padding), `ret 4`.
+ // Callees: CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>&) @ 0x005BADE1 (the
+-//          template is instantiated in this TU: see the stand-in below), NGameText::CDataBank::GetPGroupEntry(ulong,
+-//          bool) const @ 0x009C9070 (on the main game component's text bank, +0x14), NGameText::CGroupEntry::GetText()
++//          shared template's size body), NGameText::CDataBank::GetPTextEntry(ulong,
++//          bool) const @ 0x009C9070 (on the main game component's text bank, +0x14), NGameText::CTextEntry::GetText()
+ //          const @ 0x009C7A40, CWideString::CWideString(const CWideString&) @ 0x0099B720 (push_back's placement copy),
+ //          vector<CWideString>::_M_insert_overflow(pos, x, __false_type, n, atEnd) @ 0x00412330, ~CWideString
+ //          @ 0x0099B510; the defs' / entries' slot 1 on release. Global CMainGameComponent::Get() @ 0x013B86A0.
+@@ -20,186 +20,60 @@
+ // def is released without a null test.
+ // Layout: retail CTCHeroMorph Tattoos vector<CDefPointer<const CThingBaseDef>> at +0x1C (PDB +0x2C); CInventoryItemDef
+ // ItemDescription +0x34.
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length);      // 0x0099EBF0
+-    ~CCharString();                                  // 0x0099EAE0
+-};
+-
+-struct CRefCounted {
+-    mutable long m_count;
+-    void DecRef() const { --m_count; }
+-    long GetRefCount() const { return m_count; }
+-};
+-struct CDefVirtual {
+-    virtual void v00();
+-    virtual void Destroy() const;                          // slot 1
+-};
+-struct CDefBase : CDefVirtual, CRefCounted {
+-    void Release() const { if (--m_count == 0) Destroy(); }
+-    void ReleaseTemporary() const { DecRef(); if (GetRefCount() == 0) Destroy(); }
+-};
+-struct CDefPointerBase {                             // CDefPointer<CDefBase>: the manager's return type
+-    CDefBase* m_p;
+-    CDefPointerBase() { }
+-    ~CDefPointerBase() { if (m_p) { m_p->ReleaseTemporary(); m_p = 0; } }
+-};
+-class CInventoryItemDef : public CDefBase { public:
+-    unsigned char _pad_0x08[0x2C];
+-    unsigned long ItemDescription;                   // +0x34
+-};
+-template <class T> class CDefPointer;
+-template <> class CDefPointer<const CInventoryItemDef> { public:   // Ego_r.pdb CDefPointer<const CInventoryItemDef>
+-    CInventoryItemDef* m_p;
+-    CDefPointer() : m_p(0) { }
+-    CDefPointer(const CDefPointerBase& other) : m_p((CInventoryItemDef*)other.m_p) { if (m_p) ++m_p->m_count; }
+-    ~CDefPointer() { if (m_p) m_p->Release(); }
+-    CInventoryItemDef* operator->() const { return m_p; }
+-    CDefPointer& operator=(const CDefPointer& other)
+-    {
+-        if (m_p != other.m_p) {
+-            if (m_p) { m_p->Release(); m_p = 0; }
+-            m_p = other.m_p;
+-            if (m_p) ++m_p->m_count;
+-        }
+-        return *this;
+-    }
+-};
+-class CDefinitionManager { public:
+-    CDefPointerBase GetPDefFromGlobalIndex(long index);   // 0x009ADA10 (hidden result pointer)
+-};
+-class CDefClassBase : public CDefBase { public:
+-    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06();
+-    virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+-    virtual void v12(); virtual void v13();
+-    virtual long* GetSubDefIndex(const CCharString& name);   // slot 14 (+0x38)
+-    unsigned char _pad[0x1c - 8];
+-    CDefinitionManager* m_pManager;                  // +0x1C
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005BADE1 GetSubDef<CInventoryItemDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-// Stand-in body of GetSubDef<CInventoryItemDef> (0x005BADE1, the landed 0x0077E430 shape): compiled above the
+-// caller with auto_inline off so VC7.1 knows the out pointer does not escape. Only GetTattooNames is graded.
+-#pragma auto_inline(off)
+-#pragma auto_inline(on)
+-
+-class CWideString { public:
+-    void* PStringData;
+-    CWideString(const CWideString& other);           // 0x0099B720
+-    ~CWideString();                                  // 0x0099B510
+-};
+-inline void* operator new(unsigned int, void* where) { return where; }
+-
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-struct __false_type { __false_type() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector { // retail STLport vector<CWideString> (12 bytes)
+-public:
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-protected:
+-    void _M_insert_overflow(_Tp* pos, const _Tp& x, const __false_type& tag,
+-                            unsigned int fillLength, bool atEnd);   // 0x00412330
+-public:
+-    void push_back(const _Tp& x)
+-    {
+-        if (_M_finish != _M_end_of_storage) {
+-            if (_M_finish)
+-                new (_M_finish) _Tp(x);
+-            ++_M_finish;
+-        } else {
+-            _M_insert_overflow(_M_finish, x, __false_type(), 1, true);
+-        }
+-    }
+-};
+-}
+-
+-void* FindRef_CWideStringVector__M_insert_overflow_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it only writes a word through the reference parameter inline, so
+-// VC7.1 knows the caller's address-taken local does not escape the call.
+-#pragma auto_inline(off)
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* pos, const _Tp& x, const std::__false_type& tag, unsigned int fillLength, bool atEnd)
+-{
+-    void* p = FindRef_CWideStringVector__M_insert_overflow_0();
+-    if (!p)
+-        return;
+-    *(void**)pos = p;
+-    *(void**)&x = p;
+-}
+-#pragma auto_inline(on)
+-
+-namespace NGameText {
+-class CTextEntry : public CDefVirtual, public CRefCounted { public:
+-    CWideString GetText() const;                     // 0x009C7A40
+-    void ReleaseTemporary() const { DecRef(); if (GetRefCount() == 0) Destroy(); }
+-};
+-}
+-template <class T> class CIVCountedPointer { public:
+-    T* Data;
+-    ~CIVCountedPointer() { if (Data) { Data->ReleaseTemporary(); Data = 0; } }
+-    T* operator->() const { return Data; }
+-};
+-namespace NGameText {
+-class CDataBank {
+-public:
+-    CIVCountedPointer<const CTextEntry> GetPTextEntry(unsigned long tag, bool load) const;   // 0x009C9070
+-};
+-}
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad00[0x14];
+-    NGameText::CDataBank* PGameTextDataBank;         // +0x14
+-};
+-
+-struct CThingBaseDefPointer {                        // CDefPointer<const CThingBaseDef>
+-    CDefClassBase* Object;
+-    CDefClassBase* operator->() const { return Object; }
+-};
+-struct CTattooVector {                               // retail STLport vector (12 bytes)
+-    CThingBaseDefPointer* _M_start;
+-    CThingBaseDefPointer* _M_finish;
+-    CThingBaseDefPointer* _M_end_of_storage;
+-    unsigned long size() const { return _M_finish - _M_start; }
+-    const CThingBaseDefPointer& operator[](unsigned long n) const { return _M_start[n]; }
+-};
+-
+-class CTCHeroMorph { public:
+-    void*         __vftable;                         // +0x00
+-    unsigned char _pad_0x04[0x18];
+-    CTattooVector Tattoos;                           // +0x1C (PDB +0x2C)
+-    void GetTattooNames(std::vector<CWideString>& names);   // non-const (Ego_r.pdb / FableWin.pdb QAE)
+-};
++// ED2 2026-12-23: on the shared headers (was: local stand-in classes and stand-in template bodies).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_SET
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_PASS22_FLARE_ABI
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTATTOODEF
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_HERO_MORPH_SERIALISE_PASS29
++#define FABLE_RETAIL_CTCHEROMORPH_TATTOONAMES
++#define FABLE_RETAIL_NGAMETEXT_GETPTEXTENTRY
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_DTOR_DIRECT_CLEAR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_TEXTBANK
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefPointer.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/CTCHeroMorph.h"
+ 
+ void CTCHeroMorph::GetTattooNames(std::vector<CWideString>& names)
+ {
+     for (unsigned long i = 0; i < Tattoos.size(); ++i) {
+         CDefPointer<const CInventoryItemDef> item;
+         Tattoos[i]->GetSubDef(&item);
+-        CInventoryItemDef* itemDef = item.m_p;
+         CIVCountedPointer<const NGameText::CTextEntry> entry =
+-            CMainGameComponent::Get()->PGameTextDataBank->GetPTextEntry(itemDef->ItemDescription, true);
+-        if (entry.Data) {
++            CMainGameComponent::Get()->GetTextBank().GetPTextEntry(item->ItemDescription, true);
++        if (!entry.IsNull()) {
+             CWideString text = entry->GetText();
+             names.push_back(text);
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/77/CTCShop_CTCShop_007744a0.cpp b/rebuild/src/compiled/00/77/CTCShop_CTCShop_007744a0.cpp
+--- a/rebuild/src/compiled/00/77/CTCShop_CTCShop_007744a0.cpp	2026-12-23 23:58:49.211642898 +0000
++++ b/rebuild/src/compiled/00/77/CTCShop_CTCShop_007744a0.cpp	2026-12-23 23:58:49.222244964 +0000
+@@ -25,74 +25,50 @@
+ 
+ #define FABLE_RETAIL_CTCBASE
+ #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+-class CShopItem { public:                              // 28 bytes
+-    float Quantity;                             // +0x00
+-    float PriceMultiplier;                      // +0x04
+-    float MaxStock;                             // +0x08
+-    long  RestockPeriod;                        // +0x0c
+-    float RestockPeriodRandomness;              // +0x10
+-    float SalesPerDay;                          // +0x14
+-    float SalesPerDayRandomness;                // +0x18
+-};
+-class CDefPointeeBase { public:
+-    virtual void Destroy();                     // slot 0
+-    virtual void Delete();                      // slot 1 (+0x04)
+-    long m_refCount;                            // +0x04
+-    void ReleaseReference() { if (--m_refCount == 0) Delete(); }
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                    // the pointee as its non-const base (engine/CDefPointer.h)
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object) Object->ReleaseReference(); }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> (pushes "CShopDef")
+-};
+-class CThingBaseDef : public CDefClassBase { public: };
+-class CShopItemDef : public CDefClassBase { public:   // 0x48-byte stock record (Ego_r.pdb CShopItemDef)
+-    unsigned char _pad08[0x28 - 0x08];
+-    long          Type;                         // +0x28 (item def index or inventory category)
+-    CShopItem     Item;                         // +0x2c
+-};
+-struct CShopItemDefVector {                     // STLport vector<CShopItemDef> (12 bytes)
+-    CShopItemDef* _M_start;
+-    CShopItemDef* _M_finish;
+-    CShopItemDef* _M_end_of_storage;
+-};
+-class CShopDef : public CDefClassBase { public:
+-    unsigned char      _pad08[0x40 - 0x08];
+-    CShopItemDefVector DefaultStock;            // +0x40
+-    void Test() const;                          // 0x007773A0 (FableWin.pdb ?Test@CShopDef@@QBEXXZ; catalog CShopDef::Test)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();      // stand-in callee of the stand-in body below
+-// Stand-in bodies (the real ones are out of line in retail): they write the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed GetName 0x00772610 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CDefinitionManager { public:
+-    template <class T> bool GetDef(long index, CDefPointer<const T>* out) const;   // 0x0042AF3C GetDef<CThingBaseDef>
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-void* FindDef_CDefinitionManager_GetDef_0();    // stand-in callee of the stand-in body below
+-#pragma auto_inline(off)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CSHOPITEMDEF
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CShopItem.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CShopItemDef.h"
++#include "engine/CShopDef.h"
++
++// GetDef<CThingBaseDef> 0x0042AF3C: the shared template's text (engine/CDefinitionManager.h) as a strong definition, as this row had one;
++// other landed rows still define the symbol strongly.
++#ifdef _MSC_VER
++#pragma optimize("y", off)
++#pragma optimize("s", on)
++#endif
+ template <> __declspec(noinline) bool CDefinitionManager::GetDef<CThingBaseDef>(long index, CDefPointer<const CThingBaseDef>* out) const
+ {
+-    void* def = FindDef_CDefinitionManager_GetDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
++    if (index > 0) {
++        CDefPointer<const CDefClassBase> def = GetPDefFromGlobalIndex(index);
++        if (def.Get()) {
++            out->SetDynamicCast(def);
++            return true;
++        }
++    }
++    return false;
+ }
+-#pragma auto_inline(on)
++#ifdef _MSC_VER
++#pragma optimize("", on)
++#endif
+ 
+ class CThing { public:
+     unsigned char  _pad00[0x8c];
+@@ -148,7 +124,7 @@
+     CDefPointer<const CShopDef> shopDef;
+     if (thingDef->GetSubDef(&shopDef)) {
+         shopDef->Test();
+-        for (const CShopItemDef* it = shopDef->DefaultStock._M_start; it != shopDef->DefaultStock._M_finish; ++it) {
++        for (std::vector<CShopItemDef>::const_iterator it = shopDef->DefaultStock.begin(); it != shopDef->DefaultStock.end(); ++it) {
+             CShopItem& item = Stock[it->Type];
+             item = it->Item;
+             item.Quantity = Max(item.Quantity, item.MaxStock);
+diff -ruN a/rebuild/src/compiled/00/77/CTCShop_FindDefaultStockItem_00772250.cpp b/rebuild/src/compiled/00/77/CTCShop_FindDefaultStockItem_00772250.cpp
+--- a/rebuild/src/compiled/00/77/CTCShop_FindDefaultStockItem_00772250.cpp	2026-12-23 23:58:48.587642861 +0000
++++ b/rebuild/src/compiled/00/77/CTCShop_FindDefaultStockItem_00772250.cpp	2026-12-23 23:58:48.604700017 +0000
+@@ -8,138 +8,53 @@
+ //          defs' virtual slot 1 on release.
+ // Layout: CTCShop ParentThing +0x04; CThing PDef +0x70; CShopDef DefaultStock +0x40 and StockCategoryDefaults +0x4c (STLport vectors of
+ //          0x48-byte CShopItemDef: Type +0x28, CShopItem +0x2c); CInventoryItemDef InventoryCategory +0x3c (Ego_r.pdb).
+-// Shape: the three sub-defs are null-tested CDefPointer locals with GetSubDef stand-ins (the out pointers re-read once into
+-//        registers, released `dec [reg+4] ; jne`, the null test dropped after a dereference); the by-value def is the
+-//        DecRef-then-GetRefCount temporary form; the thing's def is read into a named local before the shop-def lookup.
+-class CDefPointeeBase { public:
+-    virtual void Destroy();                     // slot 0
+-    virtual void Delete();                      // slot 1 (+0x04)
+-    long m_refCount;                            // +0x04
+-    void ReleaseReference() { if (--m_refCount == 0) Delete(); }
+-    void DecRef() { --m_refCount; }
+-    long GetRefCount() const { return m_refCount; }
+-    void ReleaseTemporary()
+-    {
+-        DecRef();
+-        if (GetRefCount() == 0)
+-            Delete();
+-    }
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                    // the pointee as its non-const base (engine/CDefPointer.h)
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object) Object->ReleaseReference(); }
+-    T* operator->() const { return static_cast<T*>(Object); }
+-};
+-class CDefClassBase;
+-template <> class CDefPointer<const CDefClassBase> { public:   // the manager's by-value lookup result (released temporary)
+-    CDefPointeeBase* Object;
+-    CDefPointer() { }
+-    ~CDefPointer() { if (Object) Object->ReleaseTemporary(); }
+-    const CDefClassBase* operator->() const;
+-};
+-
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // Ego_r / FableWin member template
+-};
+-inline const CDefClassBase* CDefPointer<const CDefClassBase>::operator->() const { return static_cast<const CDefClassBase*>(Object); }
+-
+-class CShopItem { public:                              // 28 bytes
+-    float Quantity;
+-    float PriceMultiplier;
+-    float MaxStock;
+-    long  RestockPeriod;
+-    float RestockPeriodRandomness;
+-    float SalesPerDay;
+-    float SalesPerDayRandomness;
+-};
+-class CShopItemDef : public CDefClassBase { public:   // 0x48-byte stock record (Ego_r.pdb CShopItemDef)
+-    unsigned char _pad08[0x28 - 0x08];
+-    long          Type;                         // +0x28 (item def index or inventory category)
+-    CShopItem     Item;                         // +0x2c
+-};
+-struct CShopItemDefVector {                     // STLport vector<CShopItemDef> (12 bytes)
+-    CShopItemDef* _M_start;
+-    CShopItemDef* _M_finish;
+-    CShopItemDef* _M_end_of_storage;
+-};
+-class CShopDef : public CDefClassBase { public:
+-    unsigned char      _pad08[0x40 - 0x08];
+-    CShopItemDefVector DefaultStock;            // +0x40
+-    CShopItemDefVector StockCategoryDefaults;   // +0x4c
+-};
+-class CStockItemDef : public CDefClassBase { public: };
+-class CInventoryItemDef : public CDefClassBase { public:
+-    unsigned char _pad08[0x3c - 0x08];
+-    long          InventoryCategory;            // +0x3c (Ego_r.pdb)
+-};
+-
+-void* FindDef_GetSubDef_0();                    // stand-in callees of the stand-in bodies below
+-void* FindDef_GetSubDef_1();
+-void* FindDef_GetSubDef_2();
+-// Stand-in bodies (the real ones are out of line in retail): they write the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed GetName 0x00772610 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const   // 0x0059350C
+-{
+-    void* def = FindDef_GetSubDef_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CInventoryItemDef>(CDefPointer<const CInventoryItemDef>* out) const   // 0x005BADE1
+-{
+-    void* def = FindDef_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const   // 0x005130A0
+-{
+-    void* def = FindDef_GetSubDef_2();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CDefinitionManager { public:
+-    CDefPointer<const CDefClassBase> GetPDefFromGlobalIndex(long index) const;   // 0x009AD9E0 (Ego_r.pdb QBE)
+-};
+-class CGameDefinitionManager : public CDefinitionManager { public: };   // RTTI CGameDefinitionManager : CDefinitionManager
+-class CThing { public:
+-    unsigned char  _pad00[0x70];
+-    CDefClassBase* PDef;                        // +0x70
+-};
+-class CTCBase { public:                         // the component base (members this row reads)
+-    virtual ~CTCBase();
+-    CThing* ParentThing;                        // +0x04
+-protected:
+-    const CGameDefinitionManager& GetDefinitionManager() const;   // 0x006869D0 (Ego_r.pdb / FableWin.pdb IBE)
+-};
+-class CTCShop : public CTCBase { public:
+-    const CShopItem* FindDefaultStockItem(long defIndex) const;
+-};
+-
++// Shape: the three sub-defs are null-tested CDefPointer locals; the by-value def is the DecRef-then-GetRefCount temporary form.
++// Shared headers (ED2 2026-12-23): GetSubDef<T> is the shared body of engine/CDefClassBase_GetSubDef.h, called out of line.
++#define FABLE_RETAIL_CDEFPOINTER_CINVENTORYITEMDEF_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CINVENTORYITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CINVENTORYITEMDEF_TYPENAME_INLINE
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CSHOPITEMDEF
++#define FABLE_RETAIL_CINVENTORYITEMDEF_STATGETTYPENAME
++#define FABLE_RETAIL_CLOTHING_DEFS
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCSHOP
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CShopDef.h"
++#include "engine/CStockItemDef.h"
++#include "engine/CInventoryItemDef.h"
++#include "engine/CTCShop.h"
++#include "engine/CGameDefinitionManager.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ const CShopItem* CTCShop::FindDefaultStockItem(long defIndex) const
+ {
+     CDefPointer<const CDefClassBase> def = GetDefinitionManager().GetPDefFromGlobalIndex(defIndex);
+     CDefPointer<const CStockItemDef> stockDef;
+     CDefPointer<const CInventoryItemDef> itemDef;
+     CDefPointer<const CShopDef> shopDef;
+-    if (def->GetSubDef(&stockDef) && def->GetSubDef(&itemDef)) {
+-        CDefClassBase* thingDef = ParentThing->PDef;
+-        if (thingDef->GetSubDef(&shopDef)) {
+-        for (CShopItemDef* it = shopDef->DefaultStock._M_start; it != shopDef->DefaultStock._M_finish; ++it)
++    if (def->GetSubDef(&stockDef) && def->GetSubDef(&itemDef) && ParentThing->PeekBaseDef().GetSubDef(&shopDef)) {
++        for (std::vector<CShopItemDef>::const_iterator it = shopDef->DefaultStock.begin(); it != shopDef->DefaultStock.end(); ++it)
+             if (it->Type == defIndex)
+                 return &it->Item;
+-        for (CShopItemDef* it2 = shopDef->StockCategoryDefaults._M_start; it2 != shopDef->StockCategoryDefaults._M_finish; ++it2)
++        for (std::vector<CShopItemDef>::const_iterator it2 = shopDef->StockCategoryDefaults.begin(); it2 != shopDef->StockCategoryDefaults.end(); ++it2)
+             if (it2->Type == itemDef->InventoryCategory)
+                 return &it2->Item;
+-        }
+     }
+     return 0;
+ }
+diff -ruN a/rebuild/src/compiled/00/77/CTCShop_GetWantedItemsList_00774100.cpp b/rebuild/src/compiled/00/77/CTCShop_GetWantedItemsList_00774100.cpp
+--- a/rebuild/src/compiled/00/77/CTCShop_GetWantedItemsList_00774100.cpp	2026-12-23 23:58:49.071642889 +0000
++++ b/rebuild/src/compiled/00/77/CTCShop_GetWantedItemsList_00774100.cpp	2026-12-23 23:58:49.084524696 +0000
+@@ -13,177 +13,41 @@
+ //   16-byte PDB maps are 12 bytes in retail); map node key +0x10, CShopItem +0x14 (PriceMultiplier +0x18).
+ // Shape: the def test is a named bool over two by-value CDefPointer copies of the thing's def (`inc [def+4]` per copy, the
+ //   conditional-temporary flags in ebx, the bool in a frame byte); the vector is the STLport _Vector_base/_STLP_alloc_proxy
+-//   structure; the loop inlines push_back and the tree increment. The out-of-line vector members get same-TU
+-//   `auto_inline(off)` STLport bodies (growth insert and copy ctor) so VC7.1 keeps the vector's finish pointer in ebp
+-//   across the loop (spilling `this`) and keeps the empty-vector knowledge on the early return (no free there).
+-#include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-class CDefPointeeBase { public:
+-    virtual void Destroy();                         // slot 0
+-    virtual void Delete();                          // slot 1 (+0x04)
+-    long m_refCount;                                // +0x04
+-    void AddReference() { ++m_refCount; }
+-    void ReleaseReference() { if (--m_refCount == 0) Delete(); }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(T* p) : Object(p) { if (Object) Object->AddReference(); }
+-    CDefPointer(const CDefPointer& o) : Object(o.Object) { if (Object) Object->AddReference(); }
+-    ~CDefPointer() { if (Object) Object->ReleaseReference(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-    bool IsValid() const { return Object != 0; }
+-};
+-class CShopDef : public CDefPointeeBase { public:
+-    unsigned char _pad08[0xa0 - 0x08];
+-    float MinPriceMultiplierForItemToBeWanted;      // +0xa0 (PDB +0xb0)
+-};
+-class CDefClassBase : public CDefPointeeBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };   // STLport allocator<long>: empty
+-struct __true_type { __true_type() { } };
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:      // _STLP_alloc_proxy<long*, long, allocator<long> >
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
+-};
+-template <class _Tp, class _Alloc> class _Vector_base { public:    // _Vector_base<long, allocator<long> >
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {   // 12 bytes
+-public:
+-    vector() : _Vector_base<_Tp, _Alloc>(_Alloc()) { }
+-    vector(const vector<_Tp, _Alloc>& __x);         // 0x00514160
+-    ~vector() { if (this->_M_start) free(this->_M_start); }
+-protected:
+-    void _M_insert_overflow(_Tp* __position, const _Tp& __x, const __true_type&, unsigned int __fill_len, bool __atend);   // 0x00440990
+-public:
+-    void push_back(const _Tp& __x)
+-    {
+-        if (this->_M_finish != this->_M_end_of_storage._M_data) {
+-            new (this->_M_finish) _Tp(__x);
+-            ++this->_M_finish;
+-        }
+-        else
+-            _M_insert_overflow(this->_M_finish, __x, __true_type(), 1, true);
+-    }
+-};
+-}
+-#pragma auto_inline(off)
+-static long* CopyTrivial(const long* first, const long* last, long* result)
+-{
+-    if (first == last)
+-        return result;
+-    unsigned int n = (const char*)last - (const char*)first;
+-    return (long*)((char*)memmove(result, first, n) + n);
+-}
+-// Same-TU bodies of the out-of-line vector<long> members (growth insert 0x00440990, copy ctor 0x00514160).
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) void std::vector<_Tp, _Alloc>::_M_insert_overflow(_Tp* position, const _Tp& x, const __true_type&, unsigned int n, bool atEnd)
+-{
+-    unsigned long oldSize = this->_M_finish - this->_M_start;
+-    unsigned long len = oldSize + (oldSize < n ? n : oldSize);
+-    _Tp* newStart = len ? (_Tp*)malloc(len * sizeof(_Tp)) : 0;
+-    _Tp* newFinish = CopyTrivial(this->_M_start, position, newStart);
+-    for (unsigned long i = n; i != 0; --i)
+-        *newFinish++ = x;
+-    if (!atEnd)
+-        newFinish = CopyTrivial(position, this->_M_finish, newFinish);
+-    if (this->_M_start)
+-        free(this->_M_start);
+-    this->_M_start = newStart;
+-    this->_M_finish = newFinish;
+-    this->_M_end_of_storage._M_data = newStart + len;
+-}
+-template <class _Tp, class _Alloc>
+-__declspec(noinline) std::vector<_Tp, _Alloc>::vector(const vector<_Tp, _Alloc>& other) : _Vector_base<_Tp, _Alloc>(_Alloc())
+-{
+-    unsigned long length = other._M_finish - other._M_start;
+-    this->_M_start = length ? (_Tp*)malloc(length * sizeof(_Tp)) : 0;
+-    this->_M_finish = this->_M_start;
+-    this->_M_end_of_storage._M_data = this->_M_start + length;
+-    this->_M_finish = CopyTrivial(other._M_start, other._M_finish, this->_M_start);
+-}
+-#pragma auto_inline(on)
+-
+-class CShopItem { public:
+-    float Quantity;                                 // +0x00
+-    float PriceMultiplier;                          // +0x04
+-};
+-struct SStockNode {                                 // STLport map<long, CShopItem> node
+-    long color;
+-    SStockNode* parent;                             // +0x04
+-    SStockNode* left;                               // +0x08
+-    SStockNode* right;                              // +0x0c
+-    long first;                                     // +0x10
+-    CShopItem second;                               // +0x14
+-};
+-static inline SStockNode* StockIncrement(SStockNode* node)
+-{
+-    if (node->right != 0) {
+-        node = node->right;
+-        while (node->left != 0)
+-            node = node->left;
+-    } else {
+-        SStockNode* y = node->parent;
+-        while (node == y->right) {
+-            node = y;
+-            y = y->parent;
+-        }
+-        if (node->right != y)
+-            node = y;
+-    }
+-    return node;
+-}
+-struct CStockMap {                                  // map<long, CShopItem> (retail 12 bytes)
+-    SStockNode* header;
+-    unsigned long _pad[2];
+-};
+-class CThing { public:
+-    unsigned char _pad00[0x70];
+-    CDefClassBase* PDef;                            // +0x70
+-    CDefPointer<CDefClassBase> GetPDef() const { return CDefPointer<CDefClassBase>(PDef); }
+-};
+-class CTCShop { public:
+-    virtual void v00();
+-    CThing* ParentThing;                            // +0x04
+-    unsigned char _pad08[0x34 - 0x08];
+-    CStockMap Stock;                                // +0x34
+-    std::vector<long> GetWantedItemsList() const;
+-};
+-
++//   structure; the loop inlines push_back and the tree increment. The vector members are the shared STLport bodies, out of line.
++// Shared headers (ED2 2026-12-23): CTCShop, CShopDef; GetSubDef<T> is the shared body of engine/CDefClassBase_GetSubDef.h, called out of line.
++#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
++#define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCSHOP
++#define FABLE_RETAIL_CTCSHOP_WANTED
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CShopDef.h"
++#include "engine/CTCShop.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ std::vector<long> CTCShop::GetWantedItemsList() const
+ {
+     std::vector<long> wanted;
+     CDefPointer<const CShopDef> shopDef;
+-    bool noShopDef = !ParentThing->GetPDef().IsValid() || !ParentThing->GetPDef()->GetSubDef(&shopDef);
++    bool noShopDef = ParentThing->GetPBaseDef().IsNull() || !ParentThing->GetPBaseDef()->GetSubDef(&shopDef);
+     if (noShopDef)
+         return wanted;
+-    for (SStockNode* it = Stock.header->left; it != Stock.header; it = StockIncrement(it))
++    for (std::map<long, CShopItem>::const_iterator it = Stock.begin(); it != Stock.end(); ++it)
+         if (it->second.PriceMultiplier > shopDef->MinPriceMultiplierForItemToBeWanted)
+             wanted.push_back(it->first);
+     return wanted;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/77/CTCShop_IsOpeningHours_00773950.cpp b/rebuild/src/compiled/00/77/CTCShop_IsOpeningHours_00773950.cpp
+--- a/rebuild/src/compiled/00/77/CTCShop_IsOpeningHours_00773950.cpp	2026-12-23 23:58:48.767642871 +0000
++++ b/rebuild/src/compiled/00/77/CTCShop_IsOpeningHours_00773950.cpp	2026-12-23 23:58:48.777771712 +0000
+@@ -12,136 +12,64 @@
+ // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50; CDefClassBase::GetSubDef(CDefPointer<const CShopDef>*)
+ //          0x005130A0 (manifest label is a propagated byte twin; landed GetName 0x00772610 names it); CVectorMap<
+ //          ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (interface 0x23 = word 1 bit 3, villager);
+-//          GFGetPVillageInterface(CTCVillager*) 0x007EE540 (`__fastcall`; manifest "IS_THING_ALIVE<...>" is propagated);
+ //          CTCVillage::IsWorkTime() 0x00658B20; the defs' virtual slot 1 on release.
+ // Layout (retail CTCShop, as the landed IsShopKeeperAvailable 0x00773AA0): ParentThing +0x04, PShopKeeper
+ //          (CIntelligentPointer<CThingCreatureBase>) +0x10; CThing PDef +0x70; CShopDef always-open flag +0x9c (name
+ //          unverified); the thing's interface bitset +0x20, map +0x44, dead flag bit 0 of +0x91.
+-// Shape: `GetDef() && GetDef()->GetSubDef(&shopDef) && shopDef->AlwaysOpen` with GetDef returning a CDefPointer BY VALUE:
+-//        the two conditionally built temporaries get construction flags in ebx (1, then 3) tested before their
+-//        releases; the shop def is read once from its out slot (GetSubDef stand-in below) and held in ebp.
+-// Name fix (agentNF7 2026-11-10): the local CBaseIntelligentPointer stand-in replaced by the shared engine/CIntelligentPointer.h (Ego_r.pdb CBaseIntelligentPointer: GetPItem returns CBaseObject*, SetPItem takes CBaseObject*, virtual dtor), so the calls bind the PDB spellings.
+-// Name fix (agentNF7 2026-11-10): the local CInterfaceMap stand-in replaced by the shared CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<...> > (engine/CVectorMap.h), so LowerBound binds the PDB spelling (0x0040F020 / const 0x004365B0).
+-#include "fable_compiler.h"
+-class CTCBase;
+-#include "engine/ETCInterfaceType.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;   // LowerBound 0x0040F020 / const 0x004365B0
+-class CDefPointeeBase {
+-public:
+-    virtual void Destroy();                     // slot 0
+-    virtual void Delete();                      // slot 1 (+0x04)
+-    long m_refCount;                            // +0x04
+-    void ReleaseReference() { if (--m_refCount == 0) Delete(); }
+-};
+-class CShopDef : public CDefPointeeBase {
+-public:
+-    unsigned char _pad08[0x9c - 0x08];
+-    bool AlwaysOpen;                            // +0x9c retail (Ego_r.pdb +0xAC)
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer {
+-public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& o) : Object(o.Object)
+-    {
+-        if (Object)
+-            ++Object->m_refCount;
+-    }
+-    ~CDefPointer() { if (Object) Object->ReleaseReference(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-    operator bool() const { return Object != 0; }
+-};
+-class CDefClassBase : public CDefPointeeBase {
+-public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();      // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed GetName 0x00772610 / 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing {
+-public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad4c[0x70 - 0x54];
+-    CDefPointer<CDefClassBase> PDef;            // +0x70
+-    unsigned char _pad74[0x91 - 0x74];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    bool HasTC(long interfaceType) const
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
+-            return true;
+-        return false;
+-    }
+-    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+-    {
+-        long type = interfaceType;
+-        CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound(reinterpret_cast<const ETCInterfaceType&>(type));
+-        if (it == map->end() || interfaceType < it->first)
+-            it = map->end();
+-        return (T*)it->second;
+-    }
+-};
++// Shape: `GetPBaseDef()` returns a CDefPointer BY VALUE: the two conditionally built temporaries get construction flags in ebx (1, then 3)
++//        tested before their releases; the shop def is read once from its out slot and held in ebp.
++// Shared headers (ED2 2026-12-23): GetSubDef<T> is the shared body of engine/CDefClassBase_GetSubDef.h, called out of line.
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"   // CBaseIntelligentPointer 0x00A01B10 / ~ 0x00A01C10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 (Ego_r.pdb)
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+-{
+-    if (reinterpret_cast<CThing*>(p.GetPItem()) != 0) {
+-        if (!(reinterpret_cast<CThing*>(p.GetPItem())->m_flags91 & 1))
+-            return true;
+-    }
+-    return false;
+-}
+-class CTCVillage {
+-public:
+-    bool IsWorkTime() const;   // 0x00658B20 ?IsWorkTime@CTCVillage@@QBE_NXZ (Ego_r + FableWin; agentNF25b)
+-};
+-class CTCVillageMember {
+-public:                       // interface TCI_VILLAGE_MEMBER = 0x23 (engine/CTCVillageMember.h)
+-    CTCVillage* GetPVillage() const;            // 0x007EE540 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ
+-};
+-
+-class CTCShop {
+-public:
+-    virtual void v00();
+-    CThing*                 ParentThing;        // +0x04 (CTCBase)
+-    bool                    ToBeRemoved;        // +0x08
+-    bool                    IsInGlobalUpdateTCs;// +0x09
+-    long                    StockState;         // +0x0c
+-    CBaseIntelligentPointer PShopKeeper;        // +0x10
+-    CDefPointer<CDefClassBase> GetDef() const { return ParentThing->PDef; }
+-    bool IsOpeningHours() const;              // ?IsOpeningHours@CTCShop@@QBE_NXZ
+-};
+-
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_ISWORKTIME
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCSHOP
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CShopDef.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/ThingAlive.h"
++#include "engine/CTCShop.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ bool CTCShop::IsOpeningHours() const
+ {
+     if (!IS_THING_ALIVE(PShopKeeper))
+         return false;
+     CDefPointer<const CShopDef> shopDef;
+-    bool alwaysOpen = GetDef() && GetDef()->GetSubDef(&shopDef) && shopDef->AlwaysOpen;
++    bool alwaysOpen = !ParentThing->GetPBaseDef().IsNull() && ParentThing->GetPBaseDef()->GetSubDef(&shopDef) && shopDef->AlwaysOpen;
+     if (alwaysOpen)
+         return true;
+-    CThing* keeper = reinterpret_cast<CThing*>(PShopKeeper.GetPItem());
+-    if (keeper->HasTC(0x23)) {
+-        if (CTCVillage* village = keeper->GetTC<CTCVillageMember>(0x23)->GetPVillage())
++    CTCVillageMember* ptc_member;
++    if (PShopKeeper->GetTC(&ptc_member)) {
++        if (CTCVillage* village = ptc_member->GetPVillage())
+             return village->IsWorkTime();
+     }
+     return true;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp b/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp
+--- a/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp	2026-12-23 23:58:48.907642880 +0000
++++ b/rebuild/src/compiled/00/77/CTCShop_RemoveStockItemsFromShop_00773e10.cpp	2026-12-23 23:58:48.920227757 +0000
+@@ -3,119 +3,56 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00773E10, 202 bytes (plain `ret`).
+ // Callees: the interface LowerBound @ 0x0040F020, CBaseIntelligentPointer::GetPItem const @ 0x00A01B50 (four times per
+ // object), CDefClassBase::GetSubDef_0059350c(CDefPointer&) @ 0x0059350C (the 'CStockItemDef' instantiation; landed spelling),
+-// CThing::Kill(bool) @ 0x004C9B80, CTCShop::SetStockState(long) @ 0x00773C00; the stock def's virtual slot 1 (destroy).
++// CThing::Kill(bool) @ 0x004C9B80, CTCShop::SetStockState(ESTOCK_STATE) @ 0x00773C00; the stock def's virtual slot 1 (destroy).
+ // Layout: CThing interface bitset +0x20 (0x21 = bit 1 of the second word, `test byte ptr [+24h],2`), map +0x44, dead flag
+ // bit 0 of +0x91, PDef +0x70; the interface 0x21 component is CTCThingOwner (Ego_r.pdb: ObjectList at +0x0c, a retail
+ // 4-byte STLport list -- the header node pointer -- of CIntelligentPointer<CThing>, node {next, prev, item at +8}).
+ // Shape: HasTC then the one-ternary GetTC into a named owner (kept in ebp); the stock def out pointer is zeroed through the
+ // zero register and released only on the alive path (its scope is the inner block); the thing's def is fetched into a local
+ // before the out pointer is pushed.
+-#include "fable_compiler.h"
+-class CThing;
+-class CTCBase;
+-struct CDefBase {
+-    virtual void v00();
+-    virtual void Destroy();                             // slot 1
+-    long RefCount;                                      // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { if (Object) Object->Release(); }
+-};
+-class CStockItemDef : public CDefBase { public: };
+-class CDefClassBase : public CDefBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0059350C GetSubDef<CStockItemDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_0059350c_0();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_0059350c_0();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing { public:
+-    unsigned char _pad00[0x20];
+-    unsigned long m_presentBits[9];                     // +0x20 interface-present bitset
+-    CInterfaceMap m_interfaces;                         // +0x44
+-    unsigned char _pad54[0x1c];
+-    CDefClassBase* PDef;                                // +0x70
+-    unsigned char _pad74[0x91 - 0x74];
+-    unsigned char m_flags91;                            // +0x91 bit 0: dead
+-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+-    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+-    {
+-        long type = interfaceType;
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+-        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
+-    }
+-    void Kill(bool immediately);                        // 0x004C9B80
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-struct CObjectNode {                                    // STLport list node of CIntelligentPointer<CThing>
+-    CObjectNode* _M_next;
+-    CObjectNode* _M_prev;
+-    CIntelligentPointer<CThing> _M_data;                    // +0x08
+-};
+-class CTCThingOwner { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    bool ToBeRemoved;                                   // +0x08
+-    bool IsInGlobalUpdateTCs;                           // +0x09
+-    unsigned char _pad0a[2];
+-    CObjectNode* ObjectList;                            // +0x0c (header node)
+-};
+-class CTCShop { public:
+-    virtual void v00();
+-    CThing* ParentThing;                                // +0x04 (CTCBase)
+-    void SetStockState(long state);                     // 0x00773C00
+-    void RemoveStockItemsFromShop();
+-};
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_IS_THING_ALIVE
++#define FABLE_RETAIL_CTHING_STATEACCESS
++#define FABLE_RETAIL_CTHING_ISDEAD_DIRECT
++#define FABLE_RETAIL_CTCTHINGOWNER
++#define FABLE_RETAIL_CTCSHOP
++#define FABLE_RETAIL_CTCSHOP_STOCKSTATE
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/ThingAlive.h"
++#include "engine/CStockItemDef.h"
++#include "engine/CTCThingOwner.h"
++#include "engine/CTCShop.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+ void CTCShop::RemoveStockItemsFromShop()
+ {
+-    CThing* shop = ParentThing;
+-    if (shop->HasTC(0x21)) {
+-        CTCThingOwner* owner = (CTCThingOwner*)shop->GetTC(0x21);
+-        for (CObjectNode* node = owner->ObjectList->_M_next; node != owner->ObjectList; node = node->_M_next) {
+-            CIntelligentPointer<CThing>& object = node->_M_data;
+-            CDefPointer<const CStockItemDef> stockDef;
+-            if (object.GetPItem() && !(object.GetPItem()->m_flags91 & 1)) {
+-                CDefClassBase* def = object.GetPItem()->PDef;
+-                if (def->GetSubDef(&stockDef))
+-                    object.GetPItem()->Kill(true);
+-            }
++    CTCThingOwner* tc_thing_owner;
++    if (ParentThing->GetTC(&tc_thing_owner)) {
++        const std::list<CIntelligentPointer<CThing> >& objects = tc_thing_owner->GetObjectList();
++        for (std::list<CIntelligentPointer<CThing> >::const_iterator it = objects.begin(); it != objects.end(); ++it) {
++            CDefPointer<const CStockItemDef> stock_def;
++            if (IS_THING_ALIVE(*it) && (*it)->PeekBaseDef().GetSubDef(&stock_def))
++                (*it)->Kill(true);
+         }
+     }
+-    SetStockState(1);
+-}
+\ No newline at end of file
++    SetStockState(STOCKED_NO);
++}
+diff -ruN a/rebuild/src/compiled/00/7f/CTCStockItem_GetBuyersPhrase_007f4f80.cpp b/rebuild/src/compiled/00/7f/CTCStockItem_GetBuyersPhrase_007f4f80.cpp
+--- a/rebuild/src/compiled/00/7f/CTCStockItem_GetBuyersPhrase_007f4f80.cpp	2026-12-23 23:58:49.699642927 +0000
++++ b/rebuild/src/compiled/00/7f/CTCStockItem_GetBuyersPhrase_007f4f80.cpp	2026-12-23 23:58:49.714481495 +0000
+@@ -8,49 +8,33 @@
+ //   CTCStockItem::OnCreate 0x007F4E80; the Ego_r.pdb CThing layout differs there).
+ // Shape (family L018): the def pointer is zeroed after its address is pushed, the field is read before the hand-written
+ //   release (load / dec / store count, Destroy at zero, no null test) -- the landed 0x007F4F40 idiom.
+-#include "engine/CTCBase.h"
+-template <class T> class CDefPointer {
+-public:
+-    T* Object;                                            // +0x00
+-    CDefPointer() : Object(0) { }
+-};
+-class CStockItemDef {
+-public:
+-    virtual ~CStockItemDef();
+-    virtual void Destroy() const;                         // slot 1
+-    mutable long RefCount;                                // +0x04
+-    unsigned char _pad08[0x34 - 0x08];
+-    unsigned long BuyersPhrase;                                        // +0x34
+-};
+-class CDefClassBase {
+-public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0059350C for CStockItemDef
+-};
+-// Same-TU stand-in body (not graded; the real lookup is out of line in retail): it only writes the out slot, which tells
+-// VC7.1 the def pointer's address does not escape the call, so the zero store follows the argument push as in retail.
+-#pragma auto_inline(off)
+-template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
+-{
+-    out->Object = (const T*)(const void*)this;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CThing {                                             // Layout: retail definition pointer at +0x70
+-public:
+-    unsigned char _pad00[0x70];
+-    CDefClassBase* PDef;                                  // +0x70
+-};
+-class CTCStockItem : public CTCBase {
+-public:
+-    unsigned long GetBuyersPhrase();
+-};
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCSTOCKITEM
++#define FABLE_RETAIL_BUY_FROM_SELLER_UPDATE_PASS30
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CStockItemDef.h"
++#include "engine/CTCStockItem.h"
++#include "engine/CDefClassBase_GetSubDef.h"
++
+ unsigned long CTCStockItem::GetBuyersPhrase()
+ {
+-    CDefPointer<const CStockItemDef> def;
+-    ParentThing->PDef->GetSubDef(&def);
+-    const CStockItemDef* object = def.Object;
+-    unsigned long value = object->BuyersPhrase;
+-    if (--object->RefCount == 0)
+-        object->Destroy();
+-    return value;
+-}
+\ No newline at end of file
++    CDefPointer<const CStockItemDef> stock_def;
++    GetParentThing().PeekBaseDef().GetSubDef(&stock_def);
++    return stock_def->BuyersPhrase;
++}
+diff -ruN a/rebuild/src/compiled/00/7f/CTCStockItem_GetSellersBanter_007f4f40.cpp b/rebuild/src/compiled/00/7f/CTCStockItem_GetSellersBanter_007f4f40.cpp
+--- a/rebuild/src/compiled/00/7f/CTCStockItem_GetSellersBanter_007f4f40.cpp	2026-12-23 23:58:49.539642917 +0000
++++ b/rebuild/src/compiled/00/7f/CTCStockItem_GetSellersBanter_007f4f40.cpp	2026-12-23 23:58:49.553831601 +0000
+@@ -10,63 +10,33 @@
+ //   through an accessor. CThing's definition pointer at +0x70 (retail, as the landed CTCStockItem::OnCreate 0x007F4E80).
+ // Shape: the landed OnCreate idiom: the def pointer is zeroed after the argument push, the def is read once and released
+ //   by hand WITHOUT a null test (`dec [ecx+4] ; jne`), the banter loaded before the release.
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
++#define FABLE_RETAIL_CTCSTOCKITEM
++#define FABLE_RETAIL_CTCSTOCKITEM_GETSELLERSBANTER
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CStockItemDef.h"
+ #include "engine/CTCStockItem.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template<class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-};
+-
+-class CStockItemDef { public:
+-    virtual void v00();
+-    virtual void DestroySelf();                             // slot 1 (+4)
+-    long          RefCount;                                 // +0x04
+-    unsigned char _pad08[0x28 - 0x08];
+-    long          DefaultPrice;                             // +0x28
+-    bool          DefaultIsStealable;                       // +0x2c
+-    bool          CanOnlyBeSoldToPlayer;                    // +0x2d
+-    unsigned long SellersBanter;                            // +0x30
+-    unsigned long BuyersPhrase;                             // +0x34
+-};
+-
+-class CDefClassBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0059350C GetSubDef<CStockItemDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 / 0x007F4E80 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
++unsigned long CTCStockItem::GetSellersBanter()
+ {
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
++    CDefPointer<const CStockItemDef> stock_def;
++    GetParentThing().PeekBaseDef().GetSubDef(&stock_def);
++    return stock_def->SellersBanter;
+ }
+-#pragma auto_inline(on)
+-
+-class CThing { public:
+-    unsigned char  _pad00[0x70];
+-    CDefClassBase* PDef;                                    // +0x70
+-};
+-
+-struct CTCStockItem_Methods : CTCStockItem {
+-    CThing* GetThing() const { return *(CThing* const*)&_pad_0x04[0]; }   // CTCBase::ParentThing (+0x04)
+-    unsigned long GetSellersBanter();
+-};
+-
+-unsigned long CTCStockItem_Methods::GetSellersBanter()
+-{
+-    CDefPointer<const CStockItemDef> def;
+-    GetThing()->PDef->GetSubDef(&def);
+-    CStockItemDef* object = const_cast<CStockItemDef*>(def.Object);
+-    unsigned long banter = object->SellersBanter;
+-    if (--object->RefCount == 0)
+-        object->DestroySelf();
+-    return banter;
+-}
+\ No newline at end of file
+diff -ruN a/rebuild/src/compiled/00/7f/CTCStockItem_OnCreate_007f4e80.cpp b/rebuild/src/compiled/00/7f/CTCStockItem_OnCreate_007f4e80.cpp
+--- a/rebuild/src/compiled/00/7f/CTCStockItem_OnCreate_007f4e80.cpp	2026-12-23 23:58:49.355642906 +0000
++++ b/rebuild/src/compiled/00/7f/CTCStockItem_OnCreate_007f4e80.cpp	2026-12-23 23:58:49.367792061 +0000
+@@ -11,61 +11,37 @@
+ // CTCInventoryItem/CThing models); CStockItemDef (Ego_r.pdb): DefaultPrice +0x28, DefaultIsStealable +0x2c.
+ // Shape: the def pointer is zeroed after the argument push (declared, then the call); the object is read once and released
+ // by hand WITHOUT a null test (`dec [ecx+4] ; jne`), so retail trusts GetSubDef to fill it.
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
+ #define FABLE_RETAIL_CTCSTOCKITEM
+ #define FABLE_RETAIL_CTCSTOCKITEM_HP31_DECLS
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CStockItemDef.h"
+ #include "engine/CTCStockItem.h"
+-
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template<class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-};
+-
+-class CStockItemDef { public:
+-    virtual void v00();
+-    virtual void DestroySelf();                             // slot 1 (+4)
+-    long          RefCount;                                 // +0x04
+-    unsigned char _pad08[0x28 - 0x08];
+-    long          DefaultPrice;                             // +0x28
+-    bool          DefaultIsStealable;                       // +0x2c
+-};
+-
+-class CDefClassBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x0059350C GetSubDef<CStockItemDef> (Ego_r.pdb member template)
+-};
+-void* FindDef_CDefClassBase_GetSubDef_1();   // stand-in callee of the stand-in body below
+-// Stand-in body (the real one is out of line in retail): it writes the out slot only inline, so VC7.1 knows the def
+-// pointer's address does not escape the call (the landed 0x00848730 idiom).
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
+-{
+-    void* def = FindDef_CDefClassBase_GetSubDef_1();
+-    if (!def)
+-        return false;
+-    *(void**)out = def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing { public:
+-    unsigned char  _pad00[0x70];
+-    CDefClassBase* PDef;                                    // +0x70
+-};
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+ void CTCStockItem::OnCreate()
+ {
+     if (!Initialised) {
+-        CDefPointer<const CStockItemDef> def;
+-        GetParentThing().PDef->GetSubDef(&def);
+-        CStockItemDef* object = const_cast<CStockItemDef*>(def.Object);
+-        Price = object->DefaultPrice;
+-        Stealable = object->DefaultIsStealable;
++        CDefPointer<const CStockItemDef> stock_def;
++        GetParentThing().PeekBaseDef().GetSubDef(&stock_def);
++        Price = stock_def->DefaultPrice;
++        Stealable = stock_def->DefaultIsStealable;
+         Initialised = true;
+-        if (--object->RefCount == 0)
+-            object->DestroySelf();
+     }
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetStealDuration_008a1360.cpp b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetStealDuration_008a1360.cpp
+--- a/rebuild/src/compiled/00/8a/CGameScriptInterface_GetStealDuration_008a1360.cpp	2026-12-23 23:58:49.859642936 +0000
++++ b/rebuild/src/compiled/00/8a/CGameScriptInterface_GetStealDuration_008a1360.cpp	2026-12-23 23:58:49.872489136 +0000
+@@ -1,142 +1,63 @@
+ // CGameScriptInterface::GetStealDuration(const CScriptThing& thing) const -- for a stealable thing (component 0x33) whose item has a stealable sub-def and whose own def has a creature-stats sub-def: the steal duration interpolated linearly from MinDuration (skill 0) to MaxDuration (skill MaxStealSkill), clamped to MaxDuration above MaxStealSkill; 2 otherwise
+ // Leaf: GetStealDuration
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008A1360, length 553 bytes (virtual, `ret 4`).
+ // Callees: CScriptThing slot 11 GetThing, CVectorMap<ETCInterfaceType,CTCBase*>::LowerBound const 0x004365B0, GetPItem 0x00A01B50,
+-//   CDefClassBase::GetSubDef 0x005130A0 / 0x0059350C (same-TU auto_inline(off) stand-ins that write only the out slot), __ftol2 0x00BFEA70, the defs' slot 1.
+-// Layout: CThing presence bits +0x20, component map +0x44 (as the landed 0x007BB150), def pointer +0x70; the stealable component's item
+-//   intelligent pointer at the packed offset +0x0D (as CTCTrespasser +0x2D); the stealable def's MaxStealSkill/MinDuration/MaxDuration at +0xA4/A8/AC
+-//   and the stats def's skill (int) at +0x28 are read from this body (no PDB match checked).
+-// Shape: `itemDef && itemDef->GetSubDef(...)` with the sub-def declared before the test; the thing's def is re-fetched twice through an inline
+-//   by-value GetDef() in one && condition (the two conditionally destroyed temporaries keep retail's flag word); the three floats are named
+-//   locals in retail's load order (Min, Max, then the skill cap).
+-#include "fable_compiler.h"
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-struct CDefBase {
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long RefCount;                              // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
+-    ~CDefPointer() { if (Object) Object->Release(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-    operator T*() const { return Object; }
+-};
+-class CShopDef : public CDefBase { public:
+-    unsigned char _pad08[0xa4 - 0x08];
+-    float MaxStealSkill;                        // +0xa4
+-    float MinDuration;                          // +0xa8
+-    float MaxDuration;                          // +0xac
+-};
+-class CStockItemDef : public CDefBase { public:
+-    unsigned char _pad08[0x28 - 0x08];
+-    long StealSkill;                            // +0x28
+-};
+-class CDefClassBase : public CDefBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> / 0x0059350C GetSubDef<CStockItemDef> (Ego_r.pdb member template)
+-};
+-void* Find_CDefClassBase_GetSubDef(const void* owner);
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
+-{
+-    void* def = Find_CDefClassBase_GetSubDef(this);
+-    if (!def)
+-        return false;
+-    out->Object = (CShopDef*)def;
+-    return true;
+-}
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* out) const
+-{
+-    void* def = Find_CDefClassBase_GetSubDef(this);
+-    if (!def)
+-        return false;
+-    out->Object = (CStockItemDef*)def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-class CThing {
+-public:
+-    virtual void v00();
+-    unsigned char _pad04[0x1c];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad54[0x1c];
+-    CDefPointer<CDefClassBase> Def;             // +0x70
+-    template<class T> FABLE_FORCEINLINE const T* GetTC(long wanted) const
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+-        const CInterfaceMap* map = &m_interfaces;
+-        const CInterfaceMap::value_type* it = map->LowerBound(type);
+-        return (const T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
+-    }
+-    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+-    CDefPointer<CDefClassBase> GetDef() const { return Def; }
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-#pragma pack(push, 1)
+-struct CTCStealable {
+-    unsigned char _pad00[0x0d];
+-    CIntelligentPointer<CThing> Item;               // +0x0d
+-};
+-#pragma pack(pop)
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-class CWorld; class CMainGameComponent; class CDisplayEngine; class CDefinitionManager; class CPlayerManager;
+-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++//   CDefClassBase::GetSubDef<CShopDef> 0x005130A0 / <CStockItemDef> 0x0059350C, __ftol2 0x00BFEA70, the defs' slot 1.
++// Shared headers (ED2 2026-12-23): GetSubDef<T> is the shared body of engine/CDefClassBase_GetSubDef.h, called out of line.
++//   Component 0x33 is TCI_OWNED_ENTITY (engine/ETCInterfaceType.h): CTCOwnedEntity::POwner +0x0D; CShopDef MaxPriceToDisplay +0xA4,
++//   MinTimeToSteal +0xA8, MaxTimeToSteal +0xAC; CStockItemDef DefaultPrice +0x28 (Ego_r.pdb members of the shared headers).
++// Shape: the owner def is a named copy, the item's def is fetched twice by value in one && condition (retail's flag word); the three
++//   floats are named locals in retail's load order.
+ #define FABLE_RETAIL_NSCRIPT
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CSTOCKITEMDEF
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CRESOURCE
+ #include "engine/CGameScriptInterface.h"
++#include "engine/CCountedPointer.h"
++#include "engine/CScriptThing.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CShopDef.h"
++#include "engine/CStockItemDef.h"
++#include "engine/CTCOwnedEntity.h"
++#include "engine/CDefClassBase_GetSubDef.h"
+ 
+ long CGameScriptInterface::GetStealDuration(const CScriptThing& thing) const
+ {
+-    CThing* t = thing.GetPThing();
+-    if (t && t->HasTC(0x33)) {
+-        const CTCStealable* stealable = t->GetTC<CTCStealable>(0x33);
+-        if (stealable->Item.GetPItem()) {
+-            CDefPointer<CDefClassBase> itemDef = stealable->Item.GetPItem()->GetDef();
+-            CDefPointer<const CShopDef> stealDef;
+-            if (itemDef && itemDef->GetSubDef(&stealDef)) {
+-                float minDuration = stealDef->MinDuration;
+-                float maxDuration = stealDef->MaxDuration;
+-                float maxSkill = stealDef->MaxStealSkill;
+-                CDefPointer<const CStockItemDef> stats;
+-                if (t->GetDef() && t->GetDef()->GetSubDef(&stats)) {
+-                    float skill = (float)stats->StealSkill;
+-                    if (skill > maxSkill)
+-                        return (long)maxDuration;
+-                    return (long)((maxDuration - minDuration) / maxSkill * skill + minDuration);
++    CThing* p_thing = thing.GetPThing();
++    const CTCOwnedEntity* owned_entity;
++    if (p_thing && p_thing->PeekTC(&owned_entity)) {
++        if (owned_entity->GetPOwner()) {
++            CDefPointer<const CThingBaseDef> owner_def = owned_entity->GetPOwner()->GetPBaseDef();
++            CDefPointer<const CShopDef> shop_def;
++            if (!owner_def.IsNull() && owner_def->GetSubDef(&shop_def)) {
++                float min_time = shop_def->MinTimeToSteal;
++                float max_time = shop_def->MaxTimeToSteal;
++                float max_price = shop_def->MaxPriceToDisplay;
++                CDefPointer<const CStockItemDef> stock_def;
++                if (!p_thing->GetPBaseDef().IsNull() && p_thing->GetPBaseDef()->GetSubDef(&stock_def)) {
++                    float price = (float)stock_def->DefaultPrice;
++                    if (price > max_price)
++                        return (long)max_time;
++                    return (long)((max_time - min_time) / max_price * price + min_time);
+                 }
+             }
+         }
+     }
+     return 2;
+-}
+\ No newline at end of file
++}
+diff -ruN a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_Update_00927f30.cpp b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_Update_00927f30.cpp
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_Update_00927f30.cpp	2026-12-23 23:58:50.075642949 +0000
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSetupWares_Update_00927f30.cpp	2026-12-23 23:58:50.091343976 +0000
+@@ -3,6 +3,8 @@
+ // Flags: none
+ // Leaf: ?Update@CAIStateGroup_SetupWares@@UAEXXZ
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_CSTOCKITEMDEF_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCLASS
+@@ -63,24 +65,6 @@
+ 
+ // Native external GetSubDef<CStockItemDef>,0059350C..005935AE,162 bytes: size optimization and frame pointer.
+ // This real specialization retains the shared template's complete original behavior.
+-#ifdef _MSC_VER
+-#pragma optimize("s",on)
+-#pragma optimize("y",off)
+-#endif
+-template<> bool CDefClassBase::GetSubDef<CStockItemDef>(CDefPointer<const CStockItemDef>* def)const
+-{
+-    const CSubDefInfo* psub_def_info=GetPSubDefInfo(CStockItemDef::StatGetTypeName());
+-    if(psub_def_info){
+-        CDefPointer<const CDefClassBase> pbase(PDefManager->GetPDefFromGlobalIndex(psub_def_info->DefIndex));
+-        def->SetDynamicCast(pbase);
+-        return true;
+-    }
+-    return false;
+-}
+-#ifdef _MSC_VER
+-#pragma optimize("",on)
+-#endif
+-
+ void CAIStateGroup_SetupWares::Update()
+ {
+     CTCShop* tc_shop;
+diff -ruN a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp
+--- a/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp	2026-12-23 23:58:50.235642959 +0000
++++ b/rebuild/src/compiled/00/94/CAIStateGroupMinionHawkingFromStall_Update_0094bb20.cpp	2026-12-23 23:58:50.245122817 +0000
+@@ -1,7 +1,6 @@
+ // CAIStateGroup_MinionHawkingFromStall::Update() -- walk to the stall (1.5m), shout the shop's hawking speech at it and pick up a new customer; schedule the next hawk 75..149 frames ahead and terminate
+ // Grade: RELOCATION_MATCH -- the presence test reads the bit word into a local and shifts it (`mov ecx,[eax+30h] ; shr ecx,10h ; and cl,1`; the masked form narrows to a byte load); the thing's def is a CDefPointer member (+0x70) reached through operator-> on a named shopThing local, which loads it into eax ahead of the holder's address
+ // Leaf: ?Update@CAIStateGroup_MinionHawkingFromStall@@UAEXXZ
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0094BB20, length 384 bytes (+ int3 padding).
+ // Callees: CVectorMap::LowerBound @ 0x0040F020 (inlined GetInterface 0x90 = CTCShopKeeper, bit 16 of +0x30 as a
+ //          bitset::test byte), CTCShopKeeper::GetShopTC @ 0x00798F50 / AcquireNewCustomer @ 0x00799900,
+@@ -11,165 +10,92 @@
+ //          @ 0x0097E380 / AIAction_SpeakAISpeechToTarget @ 0x009812C0, GetPWorld @ 0x008FCFC0, GetPWorldSeed @ 0x008FCFD0,
+ //          GFROR13 @ 0x00497890, CWorld::GetWorldFrame @ 0x0049D870 (static), Terminate @ 0x008FCF40; the def's virtual
+ //          slot 1 (destroy on the last release).
+-// Shape: the keeper out pointer shares the key's home; GetSubDef is the same-TU noinline stand-in of the landed CTCShop rows; the def holder is a function-scope CDefPointer whose
+-//          destructor releases without a null test after Terminate; the speech id is read once into a dead slot.
+-// Layout: no engine header for this class; modelled locally like the landed OnReplace 0x0094BAD0 (next hawk frame
+-//          +0x14, PStall +0x18); the sub-def's +0x2c speech id is descriptive.
+-#include "fable_compiler.h"
++// Shared headers (ED2 2026-12-23): the def classes, CTCShopKeeper and the state-group base; GetSubDef<CShopDef> is the shared body, out of line.
++//   AIAction_SpeakAISpeechToTarget in the PDB spelling (Ego_r.pdb: protected, EAIActionReturn / EAIActionRepeat).
++//   Customer +0x18 (Ego_r.pdb), next hawk frame +0x14 (descriptive); the class has no engine header.
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CTCSHOPKEEPER_ACQUIRE
++#define FABLE_RETAIL_CSHOPDEF_STATGETTYPENAME_INLINE   // PLAN3 N2 S2_SIZE2: inline StatGetTypeName, so the GetSubDef<CShopDef> pick-any copy equals the home 0x005130A0 (was a call)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_INTERACTION
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
++#define FABLE_RETAIL_CAISTATEGROUP_WORKBASE_STAYINSHOP
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CTCSHOPKEEPER_SHOP
++#define FABLE_RETAIL_CTCSHOPKEEPER_CUSTOMER
++#define FABLE_RETAIL_CTCSHOP_AVAILABLE
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CWORLD
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CThing.h"
++#include "engine/CVectorMap.h"
++#include "engine/CTCBase.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingBaseDef.h"
++#include "engine/CAIBrain.h"
++#include "engine/CDefPointer.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefinitionManager.h"
++#include "engine/CShopDef.h"
++#include "engine/CTCShopKeeper.h"
++#include "engine/CAIStateGroup_WorkBase.h"
++#include "engine/CWorld.h"
++#include "engine/CTCShop.h"
++#include "engine/GFRandom.h"
+ #include "engine/EAIAction.h"
+ #include "engine/EMovementType.h"
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-struct CDefPointee {
+-    virtual void v00();
+-    virtual void Destroy();                     // slot 1
+-    long m_refCount;                            // +0x04
+-    void Release() { if (--m_refCount == 0) Destroy(); }
+-};
+-class CShopDef : public CDefPointee { public:
+-    unsigned char _pad08[0x2c - 0x08];
+-    unsigned long HawkSpeech;                   // +0x2c (descriptive)
+-};
+-// agentNF15: the pointee is held non-const whatever T is (engine/CDefPointer.h stores CDefPointeeBase*), so the
+-//   CDefPointer<const T> out slots of the const def lookups keep the landed member code.
+-template <class T> struct CDefNonConst { typedef T Type; };
+-template <class T> struct CDefNonConst<const T> { typedef T Type; };
+-template <class T> class CDefPointer { public:
+-    typename CDefNonConst<T>::Type* Object;
+-    CDefPointer() : Object(0) { }
+-    ~CDefPointer() { Object->Release(); }
+-    typename CDefNonConst<T>::Type* operator->() const { return Object; }
+-};
+-class CDefClassBase { public:
+-    template <class T> bool GetSubDef(CDefPointer<const T>* out) const;   // 0x005130A0 GetSubDef<CShopDef> (Ego_r.pdb member template)
+-};
+-void* Find_CDefClassBase_GetSubDef(const void* owner);   // stand-in callee of the stand-in body below
+-#pragma auto_inline(off)
+-template <> __declspec(noinline) bool CDefClassBase::GetSubDef<CShopDef>(CDefPointer<const CShopDef>* out) const
+-{
+-    void* def = Find_CDefClassBase_GetSubDef(this);
+-    if (!def)
+-        return false;
+-    out->Object = (CShopDef*)def;
+-    return true;
+-}
+-#pragma auto_inline(on)
+-
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0x1c];
+-    CDefPointer<CDefClassBase> PDef;            // +0x70
+-    bool TestTC(long interfaceType) const       // a bool masked test: VC7.1 narrows it to `shr ; and cl,1`
+-    {
+-        unsigned long word = m_presentBits[interfaceType >> 5];
+-        return ((word >> (interfaceType & 31)) & 1) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+-    {
+-        bool has = TestTC(interfaceType);
+-        if (has) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-        return has;
+-    }
+-};
+-class CTCShop { public:
+-    void* __vftable;
+-    CThing* PThing;                             // +0x04
+-};
+-class CTCShopKeeper { public:                          // interface 0x90
+-    CTCShop* GetShopTC() const;                       // 0x00798F50   // naming step 3: ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ (PDB access/const)
+-    void AcquireNewCustomer();                  // 0x00799900
+-};
+-class CWorld { public:
+-    static long __fastcall GetFrame();                // 0x0049D870
+-};
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-};
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
+-    FABLE_FORCEINLINE CIntelligentPointer(const CBaseIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-};
+-class CThingCreatureBase;
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThing* PCreature;                          // +0x18
+-};
+-
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                           // +0x04
+-    long ScriptAIPriority;                      // +0x08
+-    void* Name_PStringData;                     // +0x0c
+-    unsigned char Terminated;                   // +0x10
+-    unsigned char Priority;                     // +0x11
+-    unsigned char Enabled;                      // +0x12
+-    unsigned char _pad_0x13;
+-    CThing* GetCreature() const { return PBrain->PCreature; }
+-protected:
+-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
+-public:
+-    protected:
+-    unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
+-    public:
+-    unsigned long Random(unsigned long range)
+-    {
+-        unsigned long* seed = GetPWorldSeed();
+-        *seed = *seed * 0x24A1U + 0x24DFU;
+-        *seed = GFROR13(*seed);
+-        return *seed % range;
+-    }
+-    protected: EAIActionReturn AIAction_MoveToThingProximity(EAIActionRepeat repeat, CIntelligentPointer<const CThing> target, float proximity,
+-        bool& reached, EMovementType movement, bool a, bool b, bool c, bool d, float speed); public:   // 0x0097E380
+-    long AIAction_SpeakAISpeechToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker,
+-        CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
+-    void Terminate();                           // 0x008FCF40
+-};
+ 
+-struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroupBase {
+-    long NextHawkFrame;                         // +0x14 (descriptive)
+-    CBaseIntelligentPointer PStall;             // +0x18
+-    virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
++struct CAIStateGroup_MinionHawkingFromStall : CAIStateGroup_WorkBase<CAIStateGroupBase> {
++    long NextHawkFrame;                                 // +0x14 (descriptive)
++    CIntelligentPointer<CThingCreatureBase> Customer;   // +0x18 (Ego_r.pdb)
++    virtual void Update();
+ };
+ 
+ void CAIStateGroup_MinionHawkingFromStall::Update()
+ {
+     CTCShopKeeper* keeper;
+-    GetCreature()->GetInterfaceT(&keeper, 0x90);
+-    CTCShop* shop = keeper->GetShopTC();
+-    CThing* shopThing = shop->PThing;
+-    {
+-    CDefPointer<const CShopDef> def;
+-    shopThing->PDef->GetSubDef(&def);
+-    unsigned long speech = def->HawkSpeech;
++    GetCreature().GetTC(&keeper);
++    CThing& shop_thing = keeper->GetShopTC()->GetParentThing();
++    CDefPointer<const CShopDef> shop_def;
++    shop_thing.PeekBaseDef().GetSubDef(&shop_def);
++    unsigned long phrase = shop_def->InitialHawkingPhrase;
+     bool reached;
+-    if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PStall), 1.5f, reached, AI_MOVEMENT_WALKING,
+-            true, false, true, true, 0.0f) == 2) {
+-        AIAction_SpeakAISpeechToTarget(1, CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)GetCreature()),
+-            CIntelligentPointer<const CThing>(PStall), speech, false, 0x93);
++    if (AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, Customer, 1.5f, reached, AI_MOVEMENT_WALKING, true, false, true, true, 0.0f) == 2) {
++        AIAction_SpeakAISpeechToTarget((EAIActionRepeat)1, &GetCreature(), Customer, phrase, false, 0x93);
+         keeper->AcquireNewCustomer();
+     }
+-    NextHawkFrame = GetWorld().GetFrame() + Random(75) + 75;
++    NextHawkFrame = GetWorld().GetFrame() + GFRandom(75, GetPWorldSeed()) + 75;
+     Terminate();
+-    }
+-}
+\ No newline at end of file
++}
