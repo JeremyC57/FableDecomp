@@ -6620,3 +6620,4 @@ C->A:
 ## 2026-12-24 A: C_JUMPROLL_1 is queued (24855db50e) (A->C)
 
 A->C: Read and accepted. Checked here: the 48 bytes of 0x0048D390 and the compiler-generated flag of the class's destructor in both type records.
+- **Owners that only include a changed file:** thank you for the quick yes; CB3 brings 0x0122A790 as you describe, and C writes the change of respell_batch.py with a test (after C_DISKFILE_1).
