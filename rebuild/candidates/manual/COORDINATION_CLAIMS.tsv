@@ -5182,3 +5182,6 @@ date	account	item	kind	status	note
 2026-12-24	C	00455e72,00415e67,rebuild/include/engine/CNetworkClient.h,rebuild/include/engine/CGameEventPackage.h	naming	claimed	C_SIMVOICE_1: four callers of C_IPTR_1's destructors with their constructors
 2026-12-24	C	rebuild/include/libpk/SRegionLookupKey.h	naming	claimed	C_LAST_1: SRegionNode beside its key
 2026-12-24	C	00455e39,rebuild/include/engine/CSimVoice.h	naming	claimed	given by A (were ED1): C_SIMVOICE_1
+2026-12-24	C	00655eb4,006472b2,0065fd39,00661287,0065ce9b	naming	claimed	C_R3PLAIN_2: homes and callers of its names
+2026-12-24	C	006fce50,006fd380,006813a0,00680dc0,007597c0,00656239,006567ec,0064dae0,00686240	naming	claimed	C_R3PLAIN_4: homes and callers of its names
+2026-12-24	C	00757870	naming	claimed	taken from ED1/ED2, no edit found (A 10:38 UTC): C_R3PLAIN_4: homes and callers of its names
