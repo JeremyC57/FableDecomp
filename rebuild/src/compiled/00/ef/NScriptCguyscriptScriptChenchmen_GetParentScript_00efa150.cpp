@@ -39,12 +39,13 @@ public:
         {
             PMasterData = (Cjoss_test_scriptsData*)data;
         }
-        virtual ~Chenchmen();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(Cguy_scriptScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
 public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+private:
+    virtual void Init();
 };
 };
 

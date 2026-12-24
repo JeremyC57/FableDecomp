@@ -1,0 +1,5 @@
+addr       parity           behav  name
+00ec1c10   MATCH            PASS   GetParentScript
+
+WINS: 1
+  00ec1c10 MATCH NScript::CV_RandomPopulationSimScript::CRandomPopulationCreature::?GetParentScript@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@UBEPAVCScriptBase@@XZ

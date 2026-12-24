@@ -38,7 +38,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CAT_Phase3Guard();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_AmbushTradersScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -46,6 +45,9 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CAT_Phase3Guard@CQ_AmbushTradersScript@NScript@@EAEXXZ (slot 5)
+private:
+    virtual void Init();
+    virtual void OnPersist(CPersistContext&);
 };
 };
 

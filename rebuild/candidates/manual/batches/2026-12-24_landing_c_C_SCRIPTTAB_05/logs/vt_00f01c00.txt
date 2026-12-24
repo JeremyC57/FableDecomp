@@ -1,0 +1,8 @@
+00f01c00.obj ??_7CDummy@CQ_CinemaTestScript@NScript@@6B@ retail 012f7338 slots 7 OK notes 0
+  BOUND 012f7338 from the landed bindings; stored by the instruction at 00f01b94
+  0 OK 00f01c30 ??_ECDummy@CQ_CinemaTestScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f7354 starts here, stored by the instruction at 00f01da5
+00f01c00.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

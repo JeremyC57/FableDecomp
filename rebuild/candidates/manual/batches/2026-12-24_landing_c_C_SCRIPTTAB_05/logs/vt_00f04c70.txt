@@ -1,0 +1,8 @@
+00f04c70.obj ??_7CAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@6B@ retail 012f7e4c slots 7 OK notes 0
+  BOUND 012f7e4c from the landed bindings; stored by the instruction at 00f04c04
+  0 OK 00f04ca0 ??_ECAT_Phase3Archer@CQ_AmbushTradersScript@NScript@@UAEPAXI@Z ??_G by name
+  END next table 012f7e68 starts here, stored by the instruction at 00f05114
+00f04c70.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+GATE2 OK

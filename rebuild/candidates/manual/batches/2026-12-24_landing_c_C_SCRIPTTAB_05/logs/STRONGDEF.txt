@@ -1,0 +1,3 @@
+HEAD	00ec1c10 (strong) v 0x00EC1B70 (strong): ?Alloc@CRandomPopulationCreature@CV_RandomPopulationSimScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBa
+HEAD	00ef1c10 (strong) v 0x00EF1B70 (pickany): ?Alloc@CBanditWalker@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@P
+HEAD	00ef2030 (strong) v 0x00EF1F90 (pickany): ?Alloc@CCinemaMan@CPersonalScript_EmptyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVC

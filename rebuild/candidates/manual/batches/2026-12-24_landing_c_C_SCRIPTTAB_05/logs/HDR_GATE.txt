@@ -1,0 +1,2 @@
+NOTE	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCTestPos_Alloc_00ef3740.cpp: 1 declarations added to the local model of CTestPos, which has a shared header
+NOTE	rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScriptCTestPos_GetParentScript_00ef37e0.cpp: 1 declarations added to the local model of CTestPos, which has a shared header

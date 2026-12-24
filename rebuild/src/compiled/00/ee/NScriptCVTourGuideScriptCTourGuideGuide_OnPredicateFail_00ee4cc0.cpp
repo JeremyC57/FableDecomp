@@ -40,7 +40,6 @@ public:
         {
             PMasterData = (CQ_SunnyvaleMasterData*)data;
         }
-        virtual ~CTourGuideGuide();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_TourGuideScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
@@ -48,6 +47,8 @@ public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
 private:
     virtual void OnPredicateFail();   // PDB ?OnPredicateFail@CTourGuideGuide@CV_TourGuideScript@NScript@@EAEXXZ (slot 5)
+private:
+    virtual void Init();
 };
 };
 

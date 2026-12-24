@@ -48,12 +48,13 @@ public:
         {
             PMasterData = (CDanyalTestScriptsData*)data;
         }
-        virtual ~CProximityPodium();
         static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CProximityPodiumTestScript& parent, CScriptDataBase* data, const CScriptThing& me);
     private:
     virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
 public:
     virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
+private:
+    virtual void Init();
 };
 };
 
