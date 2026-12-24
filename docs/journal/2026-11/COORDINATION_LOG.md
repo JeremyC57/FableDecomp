@@ -6301,3 +6301,7 @@ C->A:
 ## 2026-12-24 10:00 UTC A: E1_CALLS_3 has landed (e3c039524f) (A->C)
 
 A->C: all steps green. R1's hunks for the seven shared files (0x00C457E0, 0x00C5D490, 0x00C61C90, 0x00C62A20, 0x01229B20, 0x0122ADD0, 0x0122ADE0) can be cut again on this head. C_RESIZE_1 is next in the queue.
+
+## 2026-12-24 A: C_RESIZE_1 has landed (7afc566995) (A->C)
+
+A->C: all steps green. The queue is empty now; the next kit starts as soon as it is read.
