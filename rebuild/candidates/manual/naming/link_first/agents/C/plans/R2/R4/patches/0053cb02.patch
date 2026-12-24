@@ -1,16 +1,39 @@
-diff --git a/00/53/CRetailList0053cb02_Insert_0053cb02.cpp b/00/53/CRetailList0053cb02_Insert_0053cb02.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/53/CRetailList0053cb02_Insert_0053cb02.cpp
-@@ -0,0 +1,11 @@
+diff --git a/rebuild/src/compiled/00/53/CRetailList0053cb02_Insert_0053cb02.cpp b/rebuild/src/compiled/00/53/CRetailList0053cb02_Insert_0053cb02.cpp
+--- a/rebuild/src/compiled/00/53/CRetailList0053cb02_Insert_0053cb02.cpp
++++ b/rebuild/src/compiled/00/53/CRetailList0053cb02_Insert_0053cb02.cpp
+@@ -1,24 +1,11 @@
+-#pragma optimize("y", off)
 +// public: void __thiscall std::list<std::pair<long, long>, std::allocator<std::pair<long, long>>>::insert<std::_List_iterator<std::pair<long, long>, std::_Const_traits<std::pair<long, long>>>>(std::_List_iterator<std::pair<long, long>, std::_Nonconst_traits<std::pair<long, long>>>, std::_List_iterator
 +// Leaf: ??$insert@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@std@@@?$list@U?$pair@JJ@std@@V?$allocator@U?$pair@JJ@std@@@2@@std@@QAEXU?$_List_iterator@U?$pair@JJ@std@@U?$_Nonconst_traits@U?$pair@JJ@std@@@2@@1@U?$_List_iterator@U?$pair@JJ@std@@U?$_Const_traits@U?$pair@JJ@std@@@2@@1@1@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0053CB02.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +#define FABLE_RETAIL_STLP_LIST_INSERT_OUTOFLINE
 +#define FABLE_RETAIL_STLP_LIST_INSERT_DISPATCH_DECL_PASS33
 +#define FABLE_RETAIL_STLP_LIST
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
-+#pragma optimize("s", on)
+ #pragma optimize("s", on)
+-// CRetailList_0053cb02::Insert(SIterator where, SIterator first, SIterator last) -- the range insert forwarder: the three 4-byte iterator classes by value and an uninitialised one-byte tag temporary homed in a dead argument slot (`lea eax,[ebp+13h]`)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0053CB02, length 30 bytes.
+-// Callees: the range insert @ 0x0053CAA0 (on the list: the position iterator by value -- its copy constructed in place in the reserved slot (`push ecx ; mov eax,esp ;
+-// mov [eax],edx`) -- the two range words and the tag's address). Shape: a frame pointer (the game module), no frame beyond the saved ebp, `ret 0Ch`. The chunk label
+-// "CEngineSceneGrid::GetCellBoundingBox" is propagated across the family; named by effect.
+-struct STag_0053cb02 { STag_0053cb02() { } };            // a user constructor: nothing is written, the temporary is homed in the dead argument slot
+-
+-struct SIterator_0053cb02 {                           // a 4-byte iterator class with a user copy constructor (passed by value through a reserved slot)
+-    void* m_pNode;
+-    SIterator_0053cb02(const SIterator_0053cb02& other) : m_pNode(other.m_pNode) { }
+-};
+-
+-struct CRetailList_0053cb02 {
+-    void* m_pHead;
+-    void InsertRange(SIterator_0053cb02 where, void* first, void* last, const STag_0053cb02& tag);   // 0x0053CAA0
+-    void Insert(SIterator_0053cb02 where, void* first, void* last);
+-};
+-
+-void CRetailList_0053cb02::Insert(SIterator_0053cb02 where, void* first, void* last)
+-{
+-    InsertRange(where, first, last, STag_0053cb02());
+-}
+\ No newline at end of file
 +template void std::list<std::pair<long, long>, std::allocator<std::pair<long, long> > >::insert<std::_List_iterator<std::pair<long, long>, std::_Const_traits<std::pair<long, long> > > >(std::_List_iterator<std::pair<long, long>, std::_Nonconst_traits<std::pair<long, long> > >, std::_List_iterator<std::pair<long, long>, std::_Const_traits<std::pair<long, long> > >, std::_List_iterator<std::pair<long, long>, std::_Const_traits<std::pair<long, long> > >);

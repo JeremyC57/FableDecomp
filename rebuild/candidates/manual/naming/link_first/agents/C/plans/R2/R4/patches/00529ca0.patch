@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/52/CThingPhysicalSwitch_scalardeletingdestructor_00529ca0.cpp b/rebuild/src/compiled/00/52/CThingPhysicalSwitch_scalardeletingdestructor_00529ca0.cpp
+--- a/rebuild/src/compiled/00/52/CThingPhysicalSwitch_scalardeletingdestructor_00529ca0.cpp
++++ b/rebuild/src/compiled/00/52/CThingPhysicalSwitch_scalardeletingdestructor_00529ca0.cpp
+@@ -1,22 +1,14 @@
+-// CThingPhysicalSwitch::`vector_deleting_destructor' @ 0x00529ca0
+-// Standard MSVC deleting destructor:
+-//   push esi; mov esi,ecx; call <dtor>; test [esp+8],1; je +; mov ecx,esi; call <delete>; mov eax,esi; ret 4
+-// Naming (NF460, queue nf453): the callee 0x0083D6D0 is CThingPhysicalSwitch::~CThingPhysicalSwitch, ??1CThingPhysicalSwitch@@UAE@XZ (Ego_r +
+-//   FableWin; that row's Leaf), called non-virtually (was the free stand-in CThingPhysicalSwitch_dtor). Same bytes (NF456 b1u recipe).
+-
+-class CThingPhysicalSwitch { public:
+-    virtual ~CThingPhysicalSwitch();                // 0x0083D6D0
++// public: virtual void * __thiscall CThingPhysicalSwitch::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCThingPhysicalSwitch@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00529CA0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CThing { public:
++    virtual ~CThing();
++protected:
++    static void __fastcall operator delete(void* p);        // 0x004C73B0
+ };
+-
+-// Base/class destructor forwarded to (direct call, this in ecx).
+-// Fable operator-delete wrapper: pointer passed in ecx (thiscall-style).
+-void __fastcall CThingPhysicalSwitch_del(void *p);
+-
+-void * __fastcall CThingPhysicalSwitch_scalar_deleting_destructor(
+-    CThingPhysicalSwitch *physicalSwitch, int /*edx*/, unsigned int flags)
+-{
+-    physicalSwitch->CThingPhysicalSwitch::~CThingPhysicalSwitch();
+-    if (flags & 1)
+-        CThingPhysicalSwitch_del(physicalSwitch);
+-    return physicalSwitch;
+-}
+\ No newline at end of file
++class CThingPhysicalSwitch : public CThing { public:
++    CThingPhysicalSwitch();
++    virtual ~CThingPhysicalSwitch();                        // 0x0083D6D0
++};
++CThingPhysicalSwitch::CThingPhysicalSwitch() { }

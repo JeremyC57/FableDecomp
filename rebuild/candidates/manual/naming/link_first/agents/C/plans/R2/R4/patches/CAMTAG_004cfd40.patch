@@ -1,0 +1,174 @@
+diff --git a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp
+--- a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp
++++ b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfd40.cpp
+@@ -1,34 +1,17 @@
+-// _global::__unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp) -- SGI insertion-sort step over 28-byte records keyed by a leading float: shift every larger key up one slot, drop `value` into the hole
+-// Leaf: __unguarded_linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFD40, length 56 bytes (+ int3 padding), `ret 20h` (/Gr algorithm TU:
+-// `last` in ecx, the 28-byte value and the empty comparator on the stack).
+-// Caller: the landed __linear_insert 0x004D1000, which declares this body with exactly these types (SFloatKeyedRecord,
+-// SFloatKeyLess); the model is reused unchanged so the symbol it references is the one defined here.
+-// Shape: SGI `next = last; --next; while (comp(value, *next)) { *last = *next; last = next; --next; } *last = value;`
+-// with the comparator inlined to `fld value.key ; fcomp [next] ; test ah,5 ; jp` (value.key < next->key). The implicit
+-// assignment is a 7-dword `rep movsd` (edi = last, esi = next), the final store copies from the argument slot. The loop
+-// head is aligned by the speed TU (`lea esp,[esp]` filler).
+-// Label correction: the catalog's `_Copy_backward<CEngineCamera::CDebugScriptElement*>` is propagated.
+-struct SPayload {                                 // 24 bytes, POD
+-    long m_words[6];
+-};
+-struct SFloatKeyedRecord {                        // 28 bytes
+-    float    key;                                 // +0x00
+-    SPayload payload;                             // +0x04
+-    SFloatKeyedRecord(const SFloatKeyedRecord& o) : key(o.key), payload(o.payload) { }
+-};
+-struct SFloatKeyLess {
+-    bool operator()(const SFloatKeyedRecord& a, const SFloatKeyedRecord& b) const { return a.key < b.key; }
+-};
++// void std::__unguarded_linear_insert<std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag>, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>(std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag>, CKeyP
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@U10@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFD40.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
+ 
+-void __fastcall __unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
+-{
+-    SFloatKeyedRecord* next = last;
+-    --next;
+-    while (comp(value, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = value;
+-}
+\ No newline at end of file
++typedef std::pair<float, CSubtitledMessage::CCameraTag> CTagPair;
++template void __fastcall std::__unguarded_linear_insert(std::pair<float, CSubtitledMessage::CCameraTag>*, std::pair<float, CSubtitledMessage::CCameraTag>, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>);
+diff --git a/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp b/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp
+--- a/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp
++++ b/rebuild/src/compiled/00/4d/global_linearinsert_004d1000.cpp
+@@ -1,44 +1,16 @@
+-// _global::__linear_insert(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp) -- STLport insertion-sort step over 28-byte records keyed by a leading float: a value sorting before the first element shifts [first, last) up one slot and goes first, otherwise it sinks from `last` with __unguarded_linear_insert
+-// Leaf: __linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D1000, length 123 bytes (`ret 20h`: the 28-byte value and the comparator on
+-// the stack; first/last in ecx/edx -- a /Gr algorithm TU).
+-// Label correction: the catalog's "CJoystick::EventScanStart" is propagated and wrong (no CJoystick member is touched; the
+-// body is the 0x0081BDA0 __linear_insert skeleton).
+-// Callees: __copy_backward(first, last, result, random_access_iterator_tag, Distance*) @ 0x004CF5C0 (`rep movsd` x7 per
+-// element; manifest "_Copy_backward<pair<CCharString,C3DDummyObject>*>" is propagated), __unguarded_linear_insert(last,
+-// value, comp) @ 0x004CFD40 (float keys, `fcomp ; test ah,5 ; jp`).
+-// Element: a float key followed by a 24-byte POD payload whose memberwise user copy constructor rebuilds the record in
+-// the argument area word by word (the key, then the payload through a re-based pointer); the implicit assignment is the
+-// 7-dword `rep movsd`. The comparator is an empty functor `a.key < b.key`.
+-// Shape: as the landed 0x0081BDA0 (the empty iterator tag a const-ref temporary homed in the dead comparator slot).
+-struct SPayload {                                 // 24 bytes, POD
+-    long m_words[6];
+-};
+-struct SFloatKeyedRecord {                        // 28 bytes
+-    float    key;                                 // +0x00
+-    SPayload payload;                             // +0x04
+-    SFloatKeyedRecord(const SFloatKeyedRecord& o) : key(o.key), payload(o.payload) { }
+-};
+-struct SFloatKeyLess {
+-    bool operator()(const SFloatKeyedRecord& a, const SFloatKeyedRecord& b) const { return a.key < b.key; }
+-};
+-struct SRandomAccessIteratorTag { SRandomAccessIteratorTag() { } };
++// void std::__linear_insert<std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag>, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>(std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<flo
++// Leaf: ??$__linear_insert@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@U12@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0U10@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D1000.
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
+ 
+-SFloatKeyedRecord* __fastcall __copy_backward(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord* result,
+-                                              const SRandomAccessIteratorTag& category, long* distance);   // 0x004CF5C0
+-void __fastcall __unguarded_linear_insert(SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp);   // 0x004CFD40
+-
+-static inline SFloatKeyedRecord* copy_backward(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord* result)
+-{
+-    return __copy_backward(first, last, result, SRandomAccessIteratorTag(), (long*)0);
+-}
+-
+-void __fastcall __linear_insert(SFloatKeyedRecord* first, SFloatKeyedRecord* last, SFloatKeyedRecord value, SFloatKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = value;
+-    }
+-    else
+-        __unguarded_linear_insert(last, value, comp);
+-}
+\ No newline at end of file
++typedef std::pair<float, CSubtitledMessage::CCameraTag> CTagPair;
++template void __fastcall std::__linear_insert(std::pair<float, CSubtitledMessage::CCameraTag>*, std::pair<float, CSubtitledMessage::CCameraTag>*, std::pair<float, CSubtitledMessage::CCameraTag>, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>);
+diff --git a/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp b/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp
+--- a/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp
++++ b/rebuild/src/compiled/00/4d/global_InsertionSort004d1530_004d1530.cpp
+@@ -1,36 +1,16 @@
+-// _global::InsertionSort_004d1530(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x1c-byte {key, 6-word POD} elements by linear insertion of each element
+-// Leaf: InsertionSort_004d1530
++// void std::__insertion_sort<std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>>(std::pair<float, CSubtitledMessage::CCameraTag> *, std::pair<float, CSubtitledMessage::CCameraTag> *, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>)
++// Leaf: ??$__insertion_sort@PAU?$pair@MVCCameraTag@CSubtitledMessage@@@std@@V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@std@@YIXPAU?$pair@MVCCameraTag@CSubtitledMessage@@@0@0V?$CKeyPairCompareLess@MVCCameraTag@CSubtitledMessage@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D1530, length 101 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x004D1000 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
+-// Callers: the __final_insertion_sort helper 0x004D1AE0 (two calls).
+-// Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+-//   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+-//   `__linear_insert(first, i, *i, comp)` is called with the element passed BY VALUE (STLport supplies `*__i` as `__val`):
+-//   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+-//   STLport pair user copy constructor: key first, then the 6-word POD second through `add eax,4 ; mov edx,edi`; here
+-//   the key word is loaded before the functor (`mov ecx,[esi] ; mov eax,[esp+14h]`) -- the same source as 0x0086C830.
+-struct SRecord24 {                              // 6-word POD (implicit copy: block copy through pointer registers)
+-    long m_a, m_b, m_c, m_d, m_e, m_f;
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CSUBTITLEDMESSAGE_PASS29
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#include "stlport/fable_containers.h"
++#include "fable_string.h"
++#include "engine/CVectorMap.h"
++#include "engine/CSubtitledMessage.h"
+ 
+-struct SPair {                                  // 0x1c-byte {key, POD record} element
+-    long        first;                          // +0x00
+-    SRecord24   second;                         // +0x04
+-    SPair(const SPair& p) : first(p.first), second(p.second) { }   // STLport pair's user copy constructor
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_004d1000(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x004D1000
+-
+-void __fastcall InsertionSort_004d1530(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_004d1000(first, i, *i, comp);
+-}
+\ No newline at end of file
++typedef std::pair<float, CSubtitledMessage::CCameraTag> CTagPair;
++template void __fastcall std::__insertion_sort(std::pair<float, CSubtitledMessage::CCameraTag>*, std::pair<float, CSubtitledMessage::CCameraTag>*, CKeyPairCompareLess<float, CSubtitledMessage::CCameraTag>);

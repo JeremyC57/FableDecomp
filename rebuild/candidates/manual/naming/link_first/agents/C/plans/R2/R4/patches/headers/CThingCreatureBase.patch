@@ -1,0 +1,17 @@
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -52,6 +52,13 @@
+ public:
+     // Both original symbol tables; native caller targets 00663490.
+     void SetBodyReorienterActive(bool active);
++private:
++#endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_PEEKINITIALPOS
++// Opt-in (row 0x007483E0, the stealth sort's comparator, in the unit of 0x00747C70): FableWin.pdb ?PeekInitialPos@CThingCreatureBase@@QBEABVC3DVector@@XZ;
++// inline in retail (`fld [creature+0E8h]`, 0x00748471). One PDB. No layout change.
++public:
++    const C3DVector& PeekInitialPos() const { return InitialPos; }
+ private:
+ #endif
+ #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_ONDIE

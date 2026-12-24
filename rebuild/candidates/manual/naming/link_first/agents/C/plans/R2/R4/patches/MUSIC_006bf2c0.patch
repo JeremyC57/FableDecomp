@@ -1,0 +1,173 @@
+diff --git a/rebuild/src/compiled/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp b/rebuild/src/compiled/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp
+--- a/rebuild/src/compiled/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp
++++ b/rebuild/src/compiled/00/6b/global_InsertionSort006bf2c0_006bf2c0.cpp
+@@ -1,45 +1,15 @@
+-// _global::InsertionSort_006bf2c0(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 0x18-byte {key, {2 wide strings, 2 words, flag}} elements by linear insertion of each element
+-// Leaf: InsertionSort_006bf2c0
++// void std::__insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManag
++// Leaf: ??$__insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF2C0, length 118 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x006BF020 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
+-// Callers: the landed __final_insertion_sort 0x006BF480 (two calls).
+-// Callees: CWideString::CWideString(const CWideString&) 0x0099B720 (twice per element, into the argument slot).
+-// Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+-//   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+-//   `__linear_insert(first, i, *i, comp)` is called with the element passed BY VALUE (STLport supplies `*__i` as `__val`):
+-//   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+-//   The implicit copy constructor builds the value in the argument slot: key word, then the nested value with
+-//   `lea edi,[eax+4]` as its this (two wide-string copies, two words, a flag byte); `first` is kept in a frame slot.
+-class CWideString { public:                            // 4-byte counted wide-string handle
+-    void* m_pData;
+-    CWideString(const CWideString& other);      // 0x0099B720
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
+ 
+-struct SValue {                                 // 0x14-byte value
+-    CWideString m_a;                            // +0x00
+-    CWideString m_b;                            // +0x04
+-    long        m_c;                            // +0x08
+-    long        m_d;                            // +0x0c
+-    bool        m_e;                            // +0x10
+-};
+-
+-struct SPair {                                  // 0x18-byte {key, value} element
+-    long        first;                          // +0x00
+-    SValue      second;                         // +0x04
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_006bf020(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x006BF020
+-
+-void __fastcall InsertionSort_006bf2c0(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_006bf020(first, i, *i, comp);
+-}
+\ No newline at end of file
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__insertion_sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/rebuild/src/compiled/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp b/rebuild/src/compiled/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp
+--- a/rebuild/src/compiled/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp
++++ b/rebuild/src/compiled/00/6b/global_FinalInsertionSortSElement24006bf480_006bf480.cpp
+@@ -1,32 +1,15 @@
+-// SGI __final_insertion_sort<SElement24*, Compare>(24-byte elements) -- insertion sort of the first 16, unguarded insertion sort of the rest
++// void std::__final_insertion_sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusi
++// Leaf: ??$__final_insertion_sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF480, oracle length 81 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,edx ; sub edx,ecx ; (divide by 24) ; cmp eax,10h ; jle S ; push ebx ; mov ebx,[comp] ; push edi ; lea edi,[ecx+0x180] ; push ebx ; mov edx,edi ; call __insertion_sort ; push ebx ; push 0 ; mov edx,esi ; mov ecx,edi ; call __unguarded_insertion_sort_aux ; pop edi ; pop ebx ; pop esi ; ret 4 ; S: mov edx,[comp] ; push edx ; mov edx,esi ; call __insertion_sort ; pop esi ; ret 4
+-// SGI-STL `__final_insertion_sort(first, last, comp)`: ranges longer than __stl_threshold (16)
+-// get `__insertion_sort(first, first + 16, comp)` @ 0x006BF2C0 followed by
+-// `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)` @ 0x006BEB80; shorter
+-// ones a single `__insertion_sort`. The comparator is a 4-byte functor passed by value. /Gr TU
+-// (__fastcall: first in ecx, last in edx, comp on the stack). The manifest label (`make_heap`)
+-// is propagated; the body is SGI's. One of 25 bodies of this shape.
+-struct SElement24 {
+-    unsigned char _body[0x18];
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_FINAL_INSERTION_SORT_BODY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall InsertionSort_006bf2c0(SElement24* first, SElement24* last, SCompare comp);   // 0x006BF2C0
+-void __fastcall UnguardedInsertionSortAux_006beb80(SElement24* first, SElement24* last, SElement24* valueType, SCompare comp);   // 0x006BEB80
+-
+-void __fastcall FinalInsertionSort_SElement24_006bf480(SElement24* first, SElement24* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_006bf2c0(first, first + 16, comp);
+-        UnguardedInsertionSortAux_006beb80(first + 16, last, (SElement24*)0, comp);
+-    }
+-    else
+-        InsertionSort_006bf2c0(first, last, comp);
+-}
+\ No newline at end of file
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::__final_insertion_sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);
+diff --git a/rebuild/src/compiled/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp b/rebuild/src/compiled/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp
+--- a/rebuild/src/compiled/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp
++++ b/rebuild/src/compiled/00/6b/global_SortSElement24006bf6a0_006bf6a0.cpp
+@@ -1,40 +1,17 @@
+-// SGI sort<SElement24*, Compare>(24-byte elements) -- introsort loop @ 0x006BF570 to depth 2*lg(n), then the final insertion sort @ 0x006BF480
++// void std::sort<std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>>(std::pair<long, CMusicManager::CRegisteredMusicEntry> *, std::pair<long, CMusicManager::CRegisteredMusicEntry> *, CKeyPairCompareLess<long, CMusicManager::CRegiste
++// Leaf: ??$sort@PAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@std@@V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@std@@YIXPAU?$pair@JVCRegisteredMusicEntry@CMusicManager@@@0@0V?$CKeyPairCompareLess@JVCRegisteredMusicEntry@CMusicManager@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006BF6A0, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 24) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; push ebx ; mov edx,esi ; mov ecx,edi ; call __final_insertion_sort ; pop ebx ; E: pop edi ; pop esi ; ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort` out of line @ 0x006BF480.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 10 bodies of this shape.
+-struct SElement24 {
+-    unsigned char _body[0x18];
+-};
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_SORT_FINAL_INSERTION_OUTOFLINE
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "stlport/fable_containers.h"
++#include "engine/CMusicManager.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_006bf570(SElement24* first, SElement24* last, SElement24* valueType, long depthLimit, SCompare comp);   // 0x006BF570
+-
+-
+-void __fastcall FinalInsertionSort_006bf480(SElement24* first, SElement24* last, SCompare comp);   // 0x006BF480
+-
+-void __fastcall Sort_SElement24_006bf6a0(SElement24* first, SElement24* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_006bf570(first, last, (SElement24*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort_006bf480(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++typedef std::pair<long, CMusicManager::CRegisteredMusicEntry> CMusicEntryPair;
++template void __fastcall std::sort(std::pair<long, CMusicManager::CRegisteredMusicEntry>*, std::pair<long, CMusicManager::CRegisteredMusicEntry>*, CKeyPairCompareLess<long, CMusicManager::CRegisteredMusicEntry>);

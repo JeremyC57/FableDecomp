@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/ad/stdRbtree_insertunique_00adb740.cpp b/rebuild/src/compiled/00/ad/stdRbtree_insertunique_00adb740.cpp
+--- a/rebuild/src/compiled/00/ad/stdRbtree_insertunique_00adb740.cpp
++++ b/rebuild/src/compiled/00/ad/stdRbtree_insertunique_00adb740.cpp
+@@ -142,4 +142,4 @@
+ typedef std::pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo > _TreeValue;
+ typedef _Rb_tree<_TreeKey, _TreeValue, _Select1st<pair<unsigned long const, CVertexGroupBlockOptimiser::CGroupInfo > >, less<_TreeKey>, allocator<_TreeValue> > _Tree;
+ template pair<_Tree::iterator, bool> _Tree::insert_unique(const _TreeValue&);
+-}
+\ No newline at end of file
++}

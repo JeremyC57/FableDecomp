@@ -1,21 +1,24 @@
-diff --git a/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp b/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp
-@@ -0,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp b/rebuild/src/compiled/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp
+--- a/rebuild/src/compiled/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp
++++ b/rebuild/src/compiled/00/6b/UcopystdTreeconstiteratorstdTreevalstdTsettraitsCCharStringstdlessCCharStringstd_allocatorCCharString0_006b8370.cpp
+@@ -1,21 +1,27 @@
+-// _Ucopy forwarder. __fastcall, this=vector* (ecx). 3 stack params (ret 0xc).
 +// public: void * __thiscall CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeTo(float, NScreenEffect::ScreenEffectPriority, CRGBFloatColour const &)
 +// Leaf: ?DisplacementMonochromeEffectColourFadeTo@CEnvironmentSpellEffectInterpolator@@QAEPAXMW4ScreenEffectPriority@NScreenEffect@@ABVCRGBFloatColour@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x006B8370.
-+// Forwards to a helper subobject at this+0x90, reordering the args.
+ // Forwards to a helper subobject at this+0x90, reordering the args.
+-class CCharString;
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +namespace NScreenEffect { enum ScreenEffectPriority; }
 +class CRGBFloatColour;
-+
-+struct TreeIter { void* _Ptr; };
-+
+ 
+ struct TreeIter { void* _Ptr; };
+ 
+-struct CopyHelper {
 +namespace NScreenEffect {
 +class CScreenEffectPriorityStack { public:
-+    // callee at this+0x90; __fastcall(self, first, dest, last) -> CCharString*
+     // callee at this+0x90; __fastcall(self, first, dest, last) -> CCharString*
+-    CCharString* Do(TreeIter first, CCharString* dest, TreeIter last);
 +    void* InsertDisplacementEntry(float, CRGBFloatColour const&, NScreenEffect::ScreenEffectPriority);
 +};
 +}
@@ -24,9 +27,19 @@ new file mode 100644
 +    char _pad[0x90];
 +    NScreenEffect::CScreenEffectPriorityStack helper;   // at offset 0x90
 +    void* DisplacementMonochromeEffectColourFadeTo(float, NScreenEffect::ScreenEffectPriority, CRGBFloatColour const&);
-+};
-+
+ };
+ 
+-struct VecObj {
+-    char _pad[0x90];
+-    CopyHelper helper;   // at offset 0x90
+-    CCharString* _Ucopy(TreeIter first, TreeIter last, CCharString* dest);
+-};
+-
+-CCharString* VecObj::_Ucopy(TreeIter first, TreeIter last, CCharString* dest)
 +void* CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeTo(float first, NScreenEffect::ScreenEffectPriority last, CRGBFloatColour const& dest)
-+{
+ {
+-    return helper.Do(first, dest, last);
+-}
+\ No newline at end of file
 +    return helper.InsertDisplacementEntry(first, dest, last);
 +}

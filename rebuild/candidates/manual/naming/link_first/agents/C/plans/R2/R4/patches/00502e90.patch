@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp b/rebuild/src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp
+--- a/rebuild/src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_PopulateRegionWithVillagers_00502e90.cpp
+@@ -1125,4 +1125,4 @@
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}

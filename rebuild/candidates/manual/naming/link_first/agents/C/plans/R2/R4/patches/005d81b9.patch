@@ -1,20 +1,24 @@
-diff --git a/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp b/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
-@@ -0,0 +1,15 @@
-+// Leaf: ?AdvanceIteratorReturnOld_005d81b9@@YIXPAVCRegion@@HPAHH@Z
-+// Name: AdvanceIteratorReturnOld_005d81b9 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-+//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-+//   <stem>_<address>; the stem (AdvanceIteratorReturnOld) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+diff --git a/rebuild/src/compiled/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp b/rebuild/src/compiled/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
+--- a/rebuild/src/compiled/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
++++ b/rebuild/src/compiled/00/5d/CRegion_SetMiniMapRegionExitTextOffsetX_005d81b9.cpp
+@@ -1,13 +1,15 @@
+-#pragma optimize("s",on)
+ // Leaf: ?AdvanceIteratorReturnOld_005d81b9@@YIXPAVCRegion@@HPAHH@Z
+ // Name: AdvanceIteratorReturnOld_005d81b9 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+ //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+ //   <stem>_<address>; the stem (AdvanceIteratorReturnOld) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
 +#define FABLE_RETAIL_STLP_TREE_NODES_ONLY_PASS32
 +#define FABLE_RETAIL_STLP_RB_GLOBAL_INCREMENT_SIZE_BODY_PASS27
 +#include "stlport/fable_map.h"
 +#pragma optimize("s", on)
-+class CRegion { public: int field0; };
-+void __fastcall AdvanceIteratorReturnOld_005d81b9(CRegion* self, int edx_dummy, int* out, int unused)
-+{
-+    int old = self->field0;
+ class CRegion { public: int field0; };
+-extern "C" int __cdecl RegionExitTextHelper(int v);
+ void __fastcall AdvanceIteratorReturnOld_005d81b9(CRegion* self, int edx_dummy, int* out, int unused)
+ {
+     int old = self->field0;
+-    self->field0 = RegionExitTextHelper(old);
 +    self->field0 = (int)std::_Rb_global<bool>::_M_increment((std::_Rb_tree_node_base*)old);
-+    *out = old;
+     *out = old;
+-}
+\ No newline at end of file
 +}

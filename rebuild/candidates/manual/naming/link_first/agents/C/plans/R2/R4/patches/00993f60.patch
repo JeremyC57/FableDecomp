@@ -1,75 +1,68 @@
-diff --git a/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp b/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
-@@ -0,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp b/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
+--- a/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
++++ b/rebuild/src/compiled/00/99/CDataOutputStream_WritePixelFormat_00993f60.cpp
+@@ -1,4 +1,5 @@
+-// CDataOutputStream::WritePixelFormat(CPixelFormat*)
 +// public: void __thiscall CDataOutputStream::WritePixelFormat(CPixelFormat const &)
 +// Leaf: ?WritePixelFormat@CDataOutputStream@@QAEXABVCPixelFormat@@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00993F60, oracle length 41 bytes.
-+// Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
-+//        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
-+//
-+// Retail bytes:  sub esp,8 ; push esi ; lea eax,[esp+4] ; mov esi,ecx ; mov ecx,[esp+10h] ; push eax ; call CPixelFormat::GetInit ; mov edx,[esi] ; push 6 ; lea eax,[esp+8] ; push eax ; mov ecx,esi ; call [edx+10h] ; pop esi ; add esp,8 ; ret 4
-+// Serialises a pixel format: CPixelFormat::GetInit @ 0x009E3870 fills an 8-byte init record
-+// (returned through a hidden pointer, hence the local), of which the first 6 bytes are written
-+// through the stream's virtual slot 4 (WriteBytes(const void*, long)).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00993F60, oracle length 41 bytes.
+ // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+ //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+@@ -7,6 +8,7 @@
+ // Serialises a pixel format: CPixelFormat::GetInit @ 0x009E3870 fills an 8-byte init record
+ // (returned through a hidden pointer, hence the local), of which the first 6 bytes are written
+ // through the stream's virtual slot 4 (WriteBytes(const void*, long)).
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#define FABLE_RETAIL_CPIXELFORMAT_FLAT_GETINIT   // NF302: ?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ (both PDBs) from the header
-+#include "engine/CPixelFormat.h"
-+
-+class CPixelFormatInit { public:
-+    unsigned char Raw[8];           // 6 significant bytes + padding
-+    CPixelFormatInit();
-+};
-+
-+struct CPixelFormat_Calls : CPixelFormat {   // GetInit is CPixelFormat::GetInit() const 0x009E3870 (header opt-in above; NF302)
-+};
-+
-+struct CDataOutputStreamVirtuals {
-+    virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
-+    virtual void WriteBytes(const void* data, long byteCount);     // slot 4 (+0x10)
-+};
-+
+ #define FABLE_RETAIL_CPIXELFORMAT_FLAT_GETINIT   // NF302: ?GetInit@CPixelFormat@@QBE?AVCPixelFormatInit@@XZ (both PDBs) from the header
+ #include "engine/CPixelFormat.h"
+ 
+@@ -23,12 +25,14 @@
+     virtual void WriteBytes(const void* data, long byteCount);     // slot 4 (+0x10)
+ };
+ 
+-struct CDataOutputStream_Methods {
+-    void WritePixelFormat(CPixelFormat_Calls* format);
 +class CPixelFormat;
 +class CDataOutputStream { public:
 +    public: void WritePixelFormat(CPixelFormat const &);
-+};
-+
+ };
+ 
+-void CDataOutputStream_Methods::WritePixelFormat(CPixelFormat_Calls* format)
 +void CDataOutputStream::WritePixelFormat(CPixelFormat const & format_)
-+{
+ {
 +    CPixelFormat_Calls* format = (CPixelFormat_Calls*)&(format_);
-+    CPixelFormatInit init = format->GetInit();
-+    reinterpret_cast<CDataOutputStreamVirtuals*>(this)->WriteBytes(&init, 6);
+     CPixelFormatInit init = format->GetInit();
+     reinterpret_cast<CDataOutputStreamVirtuals*>(this)->WriteBytes(&init, 6);
+-}
+\ No newline at end of file
 +}
-diff --git a/00/9f/CGraphicHeader_Save_009fd1e0.cpp b/00/9f/CGraphicHeader_Save_009fd1e0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/9f/CGraphicHeader_Save_009fd1e0.cpp
-@@ -0,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp b/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp
+--- a/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicHeader_Save_009fd1e0.cpp
+@@ -1,3 +1,8 @@
 +// CGraphicHeader::Save(CDataOutputStream* stream) -- write the 0x1c-byte header through the stream's virtual slot 4, then the pixel format at +0xc (CDataOutputStream::WritePixelFormat @ 0x00993F60)
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD1E0, length 34 bytes.
 +// Callees: the stream's virtual slot 4 (+0x10: `this`, 0x1c), CDataOutputStream::WritePixelFormat @ 0x00993F60 (the format at +0xc by address). Shape: the stream in edi,
 +// `this` in esi, the format address by `add esi,0Ch`, `ret 4`.
 +class CPixelFormat;
-+// CGraphicHeader::Save(CDataOutputStream* stream) -- write the 0x1c-byte header through the stream's virtual slot 4, then the pixel format at +0xc (CDataOutputStream::WritePixelFormat @ 0x00993F60)
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD1E0, length 34 bytes.
-+// Callees: the stream's virtual slot 4 (+0x10: `this`, 0x1c), CDataOutputStream::WritePixelFormat @ 0x00993F60 (the format at +0xc by address). Shape: the stream in edi,
-+// `this` in esi, the format address by `add esi,0Ch`, `ret 4`.
-+struct SPixelFormat_009fd1e0 { unsigned char _body[16]; };
-+class CDataOutputStream { public:
-+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-+    virtual void Write(const void* data, long length);   // slot 4 (+0x10)
+ // CGraphicHeader::Save(CDataOutputStream* stream) -- write the 0x1c-byte header through the stream's virtual slot 4, then the pixel format at +0xc (CDataOutputStream::WritePixelFormat @ 0x00993F60)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009FD1E0, length 34 bytes.
+ // Callees: the stream's virtual slot 4 (+0x10: `this`, 0x1c), CDataOutputStream::WritePixelFormat @ 0x00993F60 (the format at +0xc by address). Shape: the stream in edi,
+@@ -6,7 +11,7 @@
+ class CDataOutputStream { public:
+     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
+     virtual void Write(const void* data, long length);   // slot 4 (+0x10)
+-    void WritePixelFormat(SPixelFormat_009fd1e0* format);   // 0x00993F60
 +    public: void WritePixelFormat(CPixelFormat const &);
-+};
-+
-+struct CGraphicHeader {                            // 0x1c bytes
-+    unsigned char          _pad[0xc];
-+    SPixelFormat_009fd1e0  m_format;               // +0x0c
-+    void Save(CDataOutputStream* stream);
-+};
-+
-+void CGraphicHeader::Save(CDataOutputStream* stream)
-+{
-+    stream->Write(this, 0x1c);
+ };
+ 
+ struct CGraphicHeader {                            // 0x1c bytes
+@@ -18,5 +23,5 @@
+ void CGraphicHeader::Save(CDataOutputStream* stream)
+ {
+     stream->Write(this, 0x1c);
+-    stream->WritePixelFormat(&m_format);
+-}
+\ No newline at end of file
 +    ((CDataOutputStream*)stream)->CDataOutputStream::WritePixelFormat(*(CPixelFormat const*)(&m_format));
 +}

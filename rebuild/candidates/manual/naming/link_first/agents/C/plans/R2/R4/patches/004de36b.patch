@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/4d/COpinionOfHeroDef_Transfer_004de36b.cpp b/rebuild/src/compiled/00/4d/COpinionOfHeroDef_Transfer_004de36b.cpp
+--- a/rebuild/src/compiled/00/4d/COpinionOfHeroDef_Transfer_004de36b.cpp
++++ b/rebuild/src/compiled/00/4d/COpinionOfHeroDef_Transfer_004de36b.cpp
+@@ -1,8 +1,8 @@
+ // Leaf: ?Transfer@COpinionOfHeroDef@@UAEXAAVCPersistContext@@@Z
+ #pragma optimize("s",on)
+ struct Field { unsigned char b[4]; };
++class CDefIndex;
+ class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    void Transfer_004522f4(void* value);            // 0x004522F4 per-type transfer instantiation, element type not attributed
+     template <class T> void Transfer(T& value);                 // 0x0043314A Transfer(bool&)
+ };
+ class COpinionOfHeroDef { public:
+@@ -17,7 +17,7 @@
+ 
+ void COpinionOfHeroDef::Transfer(CPersistContext& ctx)
+ {
+-    ctx.Transfer_004522f4(&f0);
++    ctx.Transfer(*(CDefIndex*)(&f0));
+     ctx.Transfer(*(bool*)(&f1));
+     ctx.Transfer(*(long*)(&f2));
+     ctx.Transfer(*(long*)(&f3));

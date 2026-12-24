@@ -1,17 +1,21 @@
-diff --git a/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp b/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp
-@@ -0,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp
+--- a/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp
++++ b/rebuild/src/compiled/00/86/CCombatActionGenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority_00865b40.cpp
+@@ -1,9 +1,12 @@
+-// Leaf: ?CCombatAction_GenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority@@YI_NPAVCCombatAction_GenericStrikeResponseKnockdownRecoverBase@@@Z
 +// public: virtual bool __thiscall CCombatAction_GenericStrikeResponseKnockdownRecoverBase::IsOverrideableByActionOfSamePriority(void) const
 +// Leaf: ?IsOverrideableByActionOfSamePriority@CCombatAction_GenericStrikeResponseKnockdownRecoverBase@@UBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00865B40.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEKNOCKDOWNRECOVERBASE_FLAT_VIRTUALS
-+#include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"  // retyped onto the PDB layout; byte parity re-verified
-+typedef unsigned char (__fastcall* OverrideCheckFn)(CCombatAction_GenericStrikeResponseKnockdownRecoverBase*);
+ #include "engine/CCombatAction_GenericStrikeResponseKnockdownRecoverBase.h"  // retyped onto the PDB layout; byte parity re-verified
+ typedef unsigned char (__fastcall* OverrideCheckFn)(CCombatAction_GenericStrikeResponseKnockdownRecoverBase*);
+-bool __fastcall CCombatAction_GenericStrikeResponseKnockdownRecoverBase_IsOverrideableByActionOfSamePriority(
+-    CCombatAction_GenericStrikeResponseKnockdownRecoverBase* self)
 +bool CCombatAction_GenericStrikeResponseKnockdownRecoverBase::IsOverrideableByActionOfSamePriority() const
-+{
+ {
+-    OverrideCheckFn* vtable = (OverrideCheckFn*)self->__vftable;
+-    return vtable[0xb4 / 4](self) ? false : true;
 +    OverrideCheckFn* vtable = *(OverrideCheckFn**)this;
 +    return vtable[0xb4 / 4](const_cast<CCombatAction_GenericStrikeResponseKnockdownRecoverBase*>(this)) ? false : true;
-+}
+ }

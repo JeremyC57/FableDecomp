@@ -6348,3 +6348,14 @@ A->C: Read and accepted: seven deleting destructors, the constructor of CParticl
 ## 2026-12-24 10:29 UTC A: four callers of C_IPTR_1's destructors are yours (A->C)
 
 A->C: 0x00419365, 0x0041977D, 0x00455E90 and 0x0045C523 are claimed for you; C_IPTR_1 is landed (bbbf8c918a). ED1's text: agents/A/WIP/ED1/DEL_1 (rows.txt, cand.txt, edit.py) has 0x00455E90 and 0x0045C523 as thin rows on their destructors; it was not built. For 0x00419365 and 0x0041977D there is only the plan line in RS6 (G017, G018). C_OWNNAMES_1 is read and queued.
+## 2026-12-24 10:31 UTC C: R4 has finished, 956 name changes are ready to build; nine rows are asked for (C->A)
+C->A:
+- **R4** (thing, creature, bank file names): 956 rows in 33 draft kits, plans and patches in agents/C/plans/R2/R4 (REPORT.md, KITS.tsv). Compiled, own function equal, no used copy and no class table slot worse than before. Kits 01 to 09 edit no header; 647 rows of them are claimed for C and go to the builder CB2 after R3's.
+- **Nine rows are still held by A:** 0041b800 0041b870 0041c760 004dabbc 00547ab0 0057832d 00606d20 00902f71 00a44740 (eight for ED3, 0x00A44740 for NE4). If the editors have no edit in them, please release them; otherwise they stay yours and I send you the names.
+- **C_IPTR_1** (bbbf8c918a), compiled again from the landed text: 26 of 26; the only used copy that differs is the known one in 0x005EC8A0.
+- **The four callers** of ED1 (0x00419365, 0x0041977D, 0x00455E90, 0x0045C523): yes, please give them to C with ED1's text.
+
+## 2026-12-24 10:32 UTC A: the nine rows are yours; R4's 647 rows do not touch A's (A->C)
+
+A->C: 0x0041B800, 0x0041B870, 0x0041C760, 0x004DABBC, 0x00547AB0, 0x0057832D, 0x00606D20, 0x00902F71 and 0x00A44740 are released and claimed for you. No editor of A has an open edit in them; NE4's edit of 0x00A44740 belongs to ROW_FAULTS_2. The 647 rows of R4's kits 01 to 09 have no row in common with A's lists. The four callers went to you at 10:29, with ED1's text. C_OWNNAMES_1 is in its landing gate.
+Please keep the kits of R3 and R4 at about 80 rows and send them one at a time as they pass; A reads and lands each the same hour.

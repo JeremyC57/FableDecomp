@@ -1,0 +1,28 @@
+diff --git a/rebuild/include/engine/CCreatureAction_PerformExpression.h b/rebuild/include/engine/CCreatureAction_PerformExpression.h
+--- a/rebuild/include/engine/CCreatureAction_PerformExpression.h
++++ b/rebuild/include/engine/CCreatureAction_PerformExpression.h
+@@ -57,7 +57,14 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_PerformExpression {
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_PERFORMEXPRESSION_FLAT_VIRTUALS
++    // Opt-in (rows 0x00842C20 0x00842C30): declarations only, in the place of the flattened vptr; no layout change.
++    virtual bool IsToHaveEmptyHands() const;                      // 0x00842C20
++    virtual bool IsToReplaceItemIfRemoved() const;                // 0x00842C30
++public:
++#else
+     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char    _pad_0x04[0x4];                         // +0x04
+     unsigned char    _pad_0x08[0x4];                         // +0x08
+     unsigned char    _pad_0x0c[0x4];                         // +0x0c
+@@ -105,7 +112,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(100, sizeof(CCreatureAction_PerformExpression) == 0xc8);
++#ifndef FABLE_RETAIL_CCREATUREACTION_PERFORMEXPRESSION_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(101, offsetof(CCreatureAction_PerformExpression, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(102, offsetof(CCreatureAction_PerformExpression, PExpressionDef_Object) == 0xa8);
+ FABLE_STATIC_ASSERT_AT(103, offsetof(CCreatureAction_PerformExpression, PPerformToThing) == 0xac);
+ FABLE_STATIC_ASSERT_AT(104, offsetof(CCreatureAction_PerformExpression, ExpressionItemDefIndex) == 0xb4);

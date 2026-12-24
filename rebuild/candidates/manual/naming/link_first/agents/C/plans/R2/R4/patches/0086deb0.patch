@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/86/global_GFReadVectorMapMemDump_0086deb0.cpp b/rebuild/src/compiled/00/86/global_GFReadVectorMapMemDump_0086deb0.cpp
+--- a/rebuild/src/compiled/00/86/global_GFReadVectorMapMemDump_0086deb0.cpp
++++ b/rebuild/src/compiled/00/86/global_GFReadVectorMapMemDump_0086deb0.cpp
+@@ -1,5 +1,5 @@
+-// GFReadVectorMapMemDump(CMemoryDataInputStream&, CVectorMap&) -- read a vector map's memory dump: the entry count, the byte size (skipped), resize the entries to the count, read the raw entry bytes straight into them, then the Dirty flag
+-// Leaf: ??$GFReadVectorMapMemDump@
++// void GFReadVectorMapMemDump<CRandomAppearanceMorph::CTextureMorph, unsigned long, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph>>(CMemoryDataInputStream &, CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearance
++// Leaf: ??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@YIXAAVCMemoryDataInputStream@@AAV?$CVectorMap@KVCTextureMorph@CRandomAppearanceMorph@@V?$CKeyPairCompareLess@KVCTextureMorph@CRandomAppearanceMorph@@@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0086DEB0, 433 bytes (padded to 448), `__fastcall` (ecx stream, edx map), plain `ret`.
+ // Name: Ego_r.pdb `??$GFReadVectorMapMemDump@VCTextureMorph@CRandomAppearanceMorph@@KV?$CKeyPairCompareLess@K...@@@@YIXAAV
+ //   CMemoryDataInputStream@@AAV?$CVectorMap@KVCTextureMorph@...@@@Z` -- the reader twin of the landed GFWriteVectorMapMemDump
+@@ -15,6 +15,7 @@
+ //   element is a pair temporary whose CTextureMorph has a user zeroing ctor (VC then keeps one zero register, esi, for the
+ //   temporary's stores and every 64-bit range compare; a POD value-init zeroes through eax and the compares turn into `test`);
+ //   ReadBool returns `byte != 0`. 3 grades.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ #include "engine/CMemoryDataInputStream.h"
+ extern "C" void* __cdecl memcpy(void*, const void*, unsigned int);
+@@ -52,7 +53,8 @@
+     T2 second;
+     pair() : first(T1()), second(T2()) { }
+ };
+-template <class T> class vector {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
+ public:
+     T* _M_start;
+     T* _M_finish;
+@@ -73,8 +75,9 @@
+ };
+ 
+ template <class V, class K, class C>
+-void __fastcall GFReadVectorMapMemDump(CMemoryDataInputStreamReader& stream, CVectorMap<K, V, C>& map)
++void __fastcall GFReadVectorMapMemDump(CMemoryDataInputStream& data, CVectorMap<K, V, C>& map)
+ {
++    CMemoryDataInputStreamReader& stream = (CMemoryDataInputStreamReader&)data;
+     long count = stream.ReadLong();
+     long bytes = stream.ReadLong();
+     map.Entries.resize(count, typename CVectorMap<K, V, C>::value_type());
+@@ -82,5 +85,5 @@
+     map.Dirty = stream.ReadBool();
+ }
+ template void __fastcall GFReadVectorMapMemDump<CRandomAppearanceMorph::CTextureMorph, unsigned long,
+-    CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >(CMemoryDataInputStreamReader& stream,
+-    CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >& map);
+\ No newline at end of file
++    CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >(CMemoryDataInputStream& data,
++    CVectorMap<unsigned long, CRandomAppearanceMorph::CTextureMorph, CKeyPairCompareLess<unsigned long, CRandomAppearanceMorph::CTextureMorph> >& map);

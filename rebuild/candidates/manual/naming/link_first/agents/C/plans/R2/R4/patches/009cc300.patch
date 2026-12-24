@@ -1,21 +1,19 @@
-diff --git a/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp b/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
-@@ -0,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp b/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
+--- a/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
++++ b/rebuild/src/compiled/00/9c/CBankFile_EntrySetUpdate_009cc300.cpp
+@@ -1,4 +1,5 @@
+-// CBankFile::EntrySetUpdate(unsigned long, bool) -- swap the entry's update flag, returning the old one
 +// public: bool __thiscall CBankFile::EntrySetUpdate(unsigned long, bool)
 +// Leaf: ?EntrySetUpdate@CBankFile@@QAE_NK_N@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC300.
-+// Callees: none.
-+//
-+// Retail bytes:  mov eax,[ecx+20h] ; mov edx,[ecx+24h] ; sub edx,eax ; mov eax,2AAAAAABh ; imul edx ; mov eax,[esp+4] ; sar edx,1 ; push esi ; mov esi,edx ; shr esi,1Fh ; add esi,edx ; cmp eax,esi ; jae F ; mov esi,[ecx+20h] ; push ebx ; lea edx,[eax+eax*2] ; mov bl,[esi+edx*4+9] ; test bl,bl ; pop ebx ; je F ; mov ecx,[ecx+2Ch] ; mov ecx,[ecx+eax*4] ; mov dl,[esp+0Ch] ; mov al,[ecx+14h] ; mov [ecx+14h],dl ; pop esi ; ret 8 ; F: xor al,al ; pop esi ; ret 8
-+// The bound is the RuntimeData element count (a signed 12-byte pointer difference: the 0x2AAAAAAB
-+// reciprocal with the sign fix-up) compared unsigned against the index; a valid record's update
-+// object (UpdateData[index], a pointer array) has its byte flag at +0x14 exchanged for the argument.
-+// Retail CBankFile layout (see the landed CBankFile::Align @ 0x009CBB90): in the shipped binary every
-+// CArray / std::vector / map is 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so from +0x38
-+// on each member sits 0x10 lower than the PDB offset.  The PDB member names are kept at their retail
-+// offsets; the header itself cannot be included because its offsets disagree with the bytes.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009CC300.
+ // Callees: none.
+ //
+@@ -10,69 +11,42 @@
+ // CArray / std::vector / map is 4 bytes smaller than in Ego_r.pdb (engine/CBankFile.h), so from +0x38
+ // on each member sits 0x10 lower than the PDB offset.  The PDB member names are kept at their retail
+ // offsets; the header itself cannot be included because its offsets disagree with the bytes.
+-struct CDiskFileCalls;
+-class CBankFileEntryUpdateData;
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
@@ -44,46 +42,96 @@ new file mode 100644
 +#include "engine/CCountedPointer.h"
 +#include "engine/CBankFileEntryUpdateData.h"
 +#include "engine/CBankFile.h"
-+
+ 
+-struct CRuntimeData {                   // CBankFile::CRuntimeData, 12 bytes, RuntimeData[0] is unused
+-    unsigned long DataOffset;           // +0x00
+-    unsigned long DataSize;             // +0x04
+-    unsigned char DataType;             // +0x08
+-    bool          Valid;                // +0x09
+-    unsigned char _pad[2];
+-};
+-
+-struct CPackedUIntArray {               // 16 bytes; m_pData == 0 means "not packed, use RuntimeData"
+-    unsigned long  m_bitsPerValue;      // +0x00
+-    unsigned long* m_pData;             // +0x04
+-    unsigned long  m_count;             // +0x08
+-    unsigned long  m_capacity;          // +0x0c
+-    unsigned long operator[](unsigned long index) const;   // 0x00A629F0
+-    bool IsPacked() const { return m_pData != 0; }
+-};
+-
+-template <class T> class CArray { public:      // retail CArray: 12 bytes
+-    T* m_pFirst;
+-    T* m_pLast;
+-    T* m_pEnd;
+-    long GetCount() const { return m_pLast - m_pFirst; }
+-    T& operator[](unsigned long index) const { return m_pFirst[index]; }
+-};
+-
+-struct CBankFile_Retail {        // the retail layout; engine/CBankFile.h (PDB) disagrees with the bytes
+-    void*                     __vftable;            // +0x00
+-    unsigned long             Size;                 // +0x04 entry count (index 0 is reserved)
+-    unsigned char             Symbols[0x0c];        // +0x08 CArray<CCharString>
+-    unsigned char             Checksums[0x0c];      // +0x14 CArray<unsigned long>
+-    CArray<CRuntimeData>      RuntimeData;          // +0x20 1-based: entry i is RuntimeData[i]
+-    CArray<CBankFileEntryUpdateData*> UpdateData;   // +0x2c 0-based
+-    CPackedUIntArray          PackedDataOffset;     // +0x38 0-based: entry i is [i-1]
+-    CPackedUIntArray          PackedDataSize;       // +0x48
+-    CPackedUIntArray          PackedDataType;       // +0x58
+-    CPackedUIntArray          PackedValid;          // +0x68
+-    unsigned long             OpenFlags;            // +0x78
+-    CDiskFileCalls*           BankFile_Data;        // +0x7c CCountedPointer<CDiskFileWin32>::Data
+-    void*                     BankFile_Info;        // +0x80
+-    void*                     Filename_PStringData; // +0x84 CWideString
+-    void*                     BankHandle_PStringData; // +0x88 CCharString
+-    bool                      RetailMode;           // +0x8c
+-    bool                      ReadOnly;             // +0x8d
+-    bool                      WrittenToFile;        // +0x8e
+-    bool                      Solid;                // +0x8f
+-    bool EntrySetUpdate(unsigned long index, bool update);   // 0x009CC300
+-};
+-
+-class CBankFileEntryUpdateData { public:
+-    unsigned char _pad[0x14];
+-    bool m_update;                 // +0x14
+-};
+-
+-bool CBankFile_Retail::EntrySetUpdate(unsigned long index, bool update)
 +bool CBankFile::EntrySetUpdate(unsigned long index, bool update)
-+{
+ {
+-    if (index < (unsigned long)RuntimeData.GetCount() && RuntimeData[index].Valid) {
 +    if (index < RuntimeData.size() && RuntimeData[index].Valid) {
-+        CBankFileEntryUpdateData* data = UpdateData[index];
+         CBankFileEntryUpdateData* data = UpdateData[index];
+-        bool old = data->m_update;
+-        data->m_update = update;
 +        bool old = data->RequiresUpdate;
 +        data->RequiresUpdate = update;
-+        return old;
-+    }
-+    return false;
+         return old;
+     }
+     return false;
+-}
+\ No newline at end of file
 +}
-diff --git a/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp b/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp
-@@ -0,0 +1,27 @@
-+// CStreamingFontDataBank::AdjustUpdateEntries() -- flags every existing bank entry for update and returns how many entries refused the update flag
-+// Leaf: AdjustUpdateEntries
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5EEA0, 57 bytes; slot 9 of the CStreamingFontDataBank vtable 0x0129D5CC
-+// (protected virtual, ?AdjustUpdateEntries@CStreamingFontDataBank@@MAEKXZ). Callees (inherited CBankFile members, both
-+// landed): CBankFile::EntryExists(unsigned long) @ 0x009CC190, CBankFile::EntrySetUpdate(unsigned long, bool) @ 0x009CC300.
-+// Layout: the loop bound is CBankFile::Size (+0x4), modelled through engine/CBankFile.h (the class's own header,
-+// engine/CStreamingFontDataBank.h, flattens the CBankFile base into padding).
-+// Shape: the count lives in ebx, the index in esi, `this` in edi; Size is re-read after each iteration (the calls may
-+// change the bank), the `&&` gives the two short-circuit tests with the increment on the fall-through.
-+#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY   // NF294: CBankFile::EntryExists 0x009CC190 (Ego_r + FableWin ?EntryExists@CBankFile@@QBE_NK@Z) from the header
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_AdjustUpdateEntries_00a5eea0.cpp
+@@ -8,6 +8,7 @@
+ // Shape: the count lives in ebx, the index in esi, `this` in edi; Size is re-read after each iteration (the calls may
+ // change the bank), the `&&` gives the two short-circuit tests with the increment on the fall-through.
+ #define FABLE_RETAIL_CBANKFILE_ENTRYQUERY   // NF294: CBankFile::EntryExists 0x009CC190 (Ego_r + FableWin ?EntryExists@CBankFile@@QBE_NK@Z) from the header
 +#define FABLE_RETAIL_CBANKFILE_ENTRY_TOTALS
-+#include "engine/CBankFile.h"
-+
-+struct CStreamingFontDataBank_Methods : CBankFile {
-+    bool EntrySetUpdate(unsigned long index, bool update);    // 0x009CC300 (CBankFile)
-+    unsigned long AdjustUpdateEntries();
-+};
-+
-+unsigned long CStreamingFontDataBank_Methods::AdjustUpdateEntries()
-+{
-+    unsigned long failed = 0;
-+    for (unsigned long index = 0; index < Size; ++index) {
+ #include "engine/CBankFile.h"
+ 
+ struct CStreamingFontDataBank_Methods : CBankFile {
+@@ -19,8 +20,8 @@
+ {
+     unsigned long failed = 0;
+     for (unsigned long index = 0; index < Size; ++index) {
+-        if (EntryExists(index) && !EntrySetUpdate(index, true))
 +        if (EntryExists(index) && !((CBankFile*)this)->CBankFile::EntrySetUpdate(index, true))
-+            ++failed;
-+    }
-+    return failed;
+             ++failed;
+     }
+     return failed;
+-}
+\ No newline at end of file
 +}

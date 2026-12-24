@@ -1,8 +1,11 @@
-diff --git a/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp b/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
-@@ -0,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp b/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
+--- a/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
++++ b/rebuild/src/compiled/00/5d/CAnimComponentDelayTime_Clone_005db230.cpp
+@@ -1,10 +1,13 @@
+-// Leaf: ?CAnimComponentDelayTime_Clone@@YIPAVCAnimComponentDelayTime@@PAV1@@Z
+-#include "engine/CAnimComponentDelayTime.h"  // retyped onto the PDB layout; byte parity re-verified
+-typedef CAnimComponentDelayTime* (__fastcall* CloneDelayFn)(CAnimComponentDelayTime*);
+-CAnimComponentDelayTime* __fastcall CAnimComponentDelayTime_Clone(CAnimComponentDelayTime* component)
 +// public: virtual CAnimComponentBase * __thiscall CAnimComponentDelayTime::Clone(void) const
 +// Leaf: ?Clone@CAnimComponentDelayTime@@UBEPAVCAnimComponentBase@@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x005DB230.
@@ -11,8 +14,12 @@ new file mode 100644
 +#include "engine/CAnimComponentDelayTime.h"
 +
 +CAnimComponentBase* CAnimComponentDelayTime::Clone() const
-+{
+ {
+-    CloneDelayFn* vtable = (CloneDelayFn*)component->__vftable;
+-    CAnimComponentDelayTime* copy = vtable[0x10 / 4](component);
+-    copy->Delay = component->Delay;
+-    return copy;
 +    CAnimComponentDelayTime* component = static_cast<CAnimComponentDelayTime*>(Alloc());
 +    component->Delay = Delay;
 +    return component;
-+}
+ }

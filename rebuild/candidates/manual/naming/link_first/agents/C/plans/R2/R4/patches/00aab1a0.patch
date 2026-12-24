@@ -1,8 +1,16 @@
-diff --git a/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp b/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
+--- a/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
++++ b/rebuild/src/compiled/00/aa/C3DMeshFileDummyObjectChunk_scalardeletingdestructor_00aab1a0.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class C3DMeshFileDummyObjectChunk { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* C3DMeshFileDummyObjectChunk::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall C3DMeshFileDummyObjectChunk::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GC3DMeshFileDummyObjectChunk@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00AAB1A0.

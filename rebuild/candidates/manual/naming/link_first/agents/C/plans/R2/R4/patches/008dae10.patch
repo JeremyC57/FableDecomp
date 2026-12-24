@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeSummonerLightningOrb_OnActivate_008dae10.cpp
+@@ -30,7 +30,7 @@
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_BODY
+ #include "engine/CSpecialEffectsDef.h"
+ #include "engine/CDefinitionManager.h"
+-namespace NCreatureMode { struct CModeBase; }
++struct CModeBase;
+ class CThingAICreature { public:
+     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+ };
+@@ -95,7 +95,6 @@
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+ 
+-namespace NCreatureMode {
+ struct CModeBase {                                    // vtable 0x012673CC
+     virtual ~CModeBase();
+     CThing*       m_pThing;                           // +0x04
+@@ -103,8 +102,9 @@
+ };
+ struct CModeStandBase : CModeBase {
+     unsigned char _pad1c[0x4c];                       // +0x1c .. +0x68
+-    void OnActivate();                                // 0x008621A0
++    virtual void OnActivate();                                // 0x008621A0
+ };
++namespace NCreatureMode {
+ struct CModeSummonerLightningOrb : CModeStandBase {
+     unsigned char            _filter[0xc];            // +0x68 CAnimFilterOfGroup Filter
+     CIntelligentPointer<CThing> PTarget;                 // +0x74
+@@ -138,4 +138,4 @@
+     m_pThing->AddTC("CTCElectrocuteOnTouch", true, 0);
+     Timer = (long)(CMainGameComponent::GetConstantFPS() * 3.0f);
+ }
+-}
+\ No newline at end of file
++}

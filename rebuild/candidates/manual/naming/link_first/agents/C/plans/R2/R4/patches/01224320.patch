@@ -1,0 +1,20 @@
+diff --git a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122aaa0_0122aaa0.cpp
+@@ -1,10 +1,5 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122aaa0@@YIXXZ
+-{
+-    void Invoke_00a47ef0();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013d2834;
+-void __fastcall GlobalMethodTailThunk_0122aaa0()
+-{
+-    g_AutoTinyThunkObject_013d2834.Invoke_00a47ef0();
+-}
+\ No newline at end of file
++// _$E2
++// Leaf: _$E2
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0122AAA0.
++// Name: descriptive; no PDB name set holds this function (see descriptive_names.tsv).
++#include "../src/compiled/01/22/staticinit_glist013d2834_01224320.cpp"

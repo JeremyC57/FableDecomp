@@ -1,0 +1,15 @@
+diff --git a/rebuild/include/engine/NUISystem_CZoomingComponent.h b/rebuild/include/engine/NUISystem_CZoomingComponent.h
+--- a/rebuild/include/engine/NUISystem_CZoomingComponent.h
++++ b/rebuild/include/engine/NUISystem_CZoomingComponent.h
+@@ -48,6 +48,11 @@
+     float InputDelay;                            // +0x17c
+     float ScrollingSpeed;                        // +0x180
+ #endif
++#ifdef FABLE_RETAIL_CZOOMINGCOMPONENT_INITIALISE
++    // Opt-in (row 0x00546690): declarations only; no layout change.
++public:
++    virtual void Initialise();                                      // 0x00546690
++#endif
+ };
+ }
+ #ifdef FABLE_RETAIL_CZOOMINGCOMPONENT_MEMBERS

@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/6e/CCombatManager_SetupDefenderPlacementWheel_006ecea0.cpp b/rebuild/src/compiled/00/6e/CCombatManager_SetupDefenderPlacementWheel_006ecea0.cpp
+--- a/rebuild/src/compiled/00/6e/CCombatManager_SetupDefenderPlacementWheel_006ecea0.cpp
++++ b/rebuild/src/compiled/00/6e/CCombatManager_SetupDefenderPlacementWheel_006ecea0.cpp
+@@ -42,4 +42,4 @@
+         defender_info.CombatWheel.Init(*this, GetWorld().GetWorldMap(), attackers_map, *combat_info.Parent);
+     }
+     defender_info.CombatWheel.Update();
+-}
+\ No newline at end of file
++}

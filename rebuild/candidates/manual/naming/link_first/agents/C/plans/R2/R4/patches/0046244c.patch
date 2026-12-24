@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Copy_0046244c.cpp b/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Copy_0046244c.cpp
+--- a/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Copy_0046244c.cpp
++++ b/rebuild/src/compiled/00/46/CMeleeCombatAbilityDef_Copy_0046244c.cpp
+@@ -1,16 +1,14 @@
+-#include "rebuild_abi.h"
+-
+-// 0x0046244c CMeleeCombatAbilityDef::Copy (5-byte thunk: jmp rel32)
+-// Retail is a single tail-call jump into the real implementation.
+-// Modeled as a free __fastcall (this-only member accessor style); the
+-// relocation-masked jmp target is an extern callee.
+-
+-class CMeleeCombatAbilityDef;
+-
+-// The real copy implementation this thunk tail-jumps to.
+-extern void __fastcall CMeleeCombatAbilityDef_Copy_impl(CMeleeCombatAbilityDef* thisptr, void* other);
+-
+-void __fastcall CMeleeCombatAbilityDef_Copy(CMeleeCombatAbilityDef* thisptr, void* other)
++// public: virtual void __thiscall CMeleeCombatAbilityDef::Copy(CDefClassBase const *)
++// Leaf: ?Copy@CMeleeCombatAbilityDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046244C.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CDefClassBase { public: virtual ~CDefClassBase(); };
++class CMeleeCombatAbilityDef : public CDefClassBase {
++public:
++    CMeleeCombatAbilityDef& operator=(const CMeleeCombatAbilityDef& other);   // 0x00462451
++    virtual void Copy(const CDefClassBase* other);
++};
++void CMeleeCombatAbilityDef::Copy(const CDefClassBase* other)
+ {
+-    CMeleeCombatAbilityDef_Copy_impl(thisptr, other);
+-}
+\ No newline at end of file
++    *this = *(const CMeleeCombatAbilityDef*)other;
++}

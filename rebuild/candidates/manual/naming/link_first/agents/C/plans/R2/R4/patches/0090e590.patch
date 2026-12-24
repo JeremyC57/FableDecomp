@@ -1,0 +1,35 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_OnReplace_0090e590.cpp
+@@ -15,15 +15,14 @@
+ // .ret:
+ //   pop esi
+ //   ret
+-
+ // external targets (become masked relocations in the .obj compare)
+ class CThingCreatureBase {
+ public:
+     void UnsheatheDefaultWeapon();   // 0x00664A50
+ };
+-extern "C" void __fastcall BaseGroupOnReplace(void* stateGroup);     // 0x90ca60
++class CAIStateGroup_MinionGossip { protected: virtual void OnReplace(); };   // 0x0090CA60
+ 
+-struct CAIStateGroup_BanditGossip {
++class CAIStateGroup_BanditGossip : public CAIStateGroup_MinionGossip { public:
+         void** owner;         // +0x04  (owner; owner[0x18/4] loaded into ecx)
+     char   pad08[0x24 - 0x08];
+     char   flag;          // +0x24
+@@ -34,10 +33,10 @@
+ 
+ void CAIStateGroup_BanditGossip::OnReplace()
+ {
+-    BaseGroupOnReplace(this);
++    CAIStateGroup_MinionGossip::OnReplace();
+     if (this->flag) {
+         // owner+0x18 dereferenced -> ecx target for tail call
+         void* target = this->owner[0x18 / sizeof(void*)];
+         ((CThingCreatureBase*)(target))->UnsheatheDefaultWeapon();
+     }
+-}
+\ No newline at end of file
++}

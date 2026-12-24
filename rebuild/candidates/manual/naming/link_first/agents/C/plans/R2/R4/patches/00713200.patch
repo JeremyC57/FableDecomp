@@ -1,29 +1,34 @@
-diff --git a/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp b/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp
-@@ -0,0 +1,24 @@
-+// Leaf: ??0CActionPickUpGenericBox@NTCScriptedControl@@QAE@AAVCThing@@@Z
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ??0CActionPickUpGenericBox@NTCScriptedControl@@QAE@AAVCThing@@@Z
 +#define FABLE_RETAIL_CACTIONBASE_IMPLICIT_DTOR
-+#define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CCLASS
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_CTCBASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHING_STATEACCESS
-+#define FABLE_RETAIL_NSCRIPT
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE
-+#define FABLE_RETAIL_CTCSCRIPTEDCONTROL_ACTIONBASE_INLINE_CTOR
-+#define FABLE_RETAIL_CACTIONMOVETO_ONACTIVATE
-+#include "fable_string.h"
-+#include "engine/CThing.h"
-+#include "engine/CCountedPointer.h"
-+#include "engine/CScriptThing.h"
-+#include "engine/NTCScriptedControl_CActionMoveTo.h"
-+inline CScriptThing::CScriptThing() : CBaseClass() { }
-+inline CScriptThing::~CScriptThing() { }
-+
-+#include "engine/NTCScriptedControl_CActionPickUpGenericBox.h"
-+NTCScriptedControl::CActionPickUpGenericBox::CActionPickUpGenericBox(CThing& box)
-+    : PBox(box.GetScriptThing()), ActionID(-1), ActionPluggedIn(false) { }
+ #define FABLE_RETAIL_CACTIONMOVETO_CONSTRUCTORS
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp b/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp
+--- a/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp
++++ b/rebuild/src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_scalardeletingdestructor_00719150.cpp
+@@ -1,15 +1,5 @@
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-#pragma optimize("t", on)
+-#include "engine/CCountedPointer.h"
+-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
+-#define FABLE_RETAIL_NSCRIPT
+-#include "engine/CScriptThing.h"
+-extern void __fastcall CActionPickUpGenericBox_Destruct(void* action);
+-void* __fastcall CActionPickUpGenericBox_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
+-{
+-    ((CScriptThing*)(static_cast<unsigned char*>(action) + 12))->CScriptThing::~CScriptThing();
+-    CActionPickUpGenericBox_Destruct(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// public: virtual void * __thiscall NTCScriptedControl::CActionPickUpGenericBox::`scalar deleting dtor'(unsigned int)
++// Leaf: ??_GCActionPickUpGenericBox@NTCScriptedControl@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00719150.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "../src/compiled/00/71/NTCScriptedControlCActionPickUpGenericBox_CActionPickUpGenericBox_00713200.cpp"

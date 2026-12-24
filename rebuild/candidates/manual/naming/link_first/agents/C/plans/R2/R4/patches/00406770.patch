@@ -1,8 +1,9 @@
-diff --git a/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp b/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
-@@ -0,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
+--- a/rebuild/src/compiled/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
++++ b/rebuild/src/compiled/00/40/CUserProfileManager_DeleteTempSavesForProfile_00406770.cpp
+@@ -1,6 +1,13 @@
+-#include "rebuild_abi.h"
+-// Leaf: $E2
 +// public: void __thiscall CUserProfileManager::DeleteTempSavesForProfile(CWideString const &)
 +// Leaf: ?DeleteTempSavesForProfile@CUserProfileManager@@QAEXABVCWideString@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00406770.
@@ -12,7 +13,8 @@ new file mode 100644
 +#define FABLE_RETAIL_CWIDESTRING
 +#include "fable_string.h"
 +#include "engine/CUserProfileManager.h"
-+
+ 
+-void FABLE_STDCALL $E2(void*)
 +void CUserProfileManager::DeleteTempSavesForProfile(CWideString const&)
-+{
-+}
+ {
+ }

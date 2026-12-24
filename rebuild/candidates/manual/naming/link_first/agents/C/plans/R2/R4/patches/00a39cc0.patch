@@ -1,0 +1,88 @@
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
+--- a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39cc0.cpp
+@@ -1,5 +1,5 @@
+-// CWADFile::Open(const CWideString&, FileAccessType, unsigned long) -- finds the named entry in the WAD bank (CRC of the narrowed name) and rewinds the file position
+-// Leaf: ?Open@CWADFile@@
++// private: void __thiscall CWADFile::InternalOpen(CWideString const &, FileAccessType, unsigned long)
++// Leaf: ?InternalOpen@CWADFile@@AAEXABVCWideString@@W4FileAccessType@@K@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A39CC0, 85 bytes (`ret 0Ch`). CWADFile vtable 0x0129CF8C slot 1 reaches it
+ // through the `jmp` at 0x00A39DC0; CWADFile::CWADFile (0x00A39D80) calls it directly.
+ // Callees: CWideString::ToCharString() const @ 0x0099B2C0 (CCharString through the hidden pointer),
+@@ -17,6 +17,7 @@
+ //   the WAD bank (Ego_r CWADFile::Bank +4, a CBankFileAsync* ; CBankFileAsync : CBankFile, engine/CBankFileAsync.h); was the made-up
+ //   CBankFileAsync::LookupValue (in neither PDB). The local CCharString / CWideString / CCRC / CBankFileAsync models are replaced by
+ //   fable_string.h (inline GetCRC) and engine/CBankFileAsync.h on the polymorphic engine/CBankFile.h.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+ #define FABLE_RETAIL_CWIDESTRING
+@@ -27,16 +28,16 @@
+ 
+ enum FileAccessType { FILE_ACCESS_READ };
+ 
+-class CWADFile { public:
++class CWADFile { private:
+     void*           m_vtable;                        // +0x00
+     CBankFileAsync* Bank;                            // +0x04
+     unsigned long   Index;                           // +0x08
+     long            FilePos;                         // +0x0c
+-    void Open(const CWideString& name, FileAccessType access, unsigned long flags);
++    void InternalOpen(const CWideString& name, FileAccessType access, unsigned long flags);
+ };
+ 
+-void CWADFile::Open(const CWideString& name, FileAccessType access, unsigned long flags)
++void CWADFile::InternalOpen(const CWideString& name, FileAccessType access, unsigned long flags)
+ {
+     Index = Bank->FindIndexBySymbolCRC(name.ToCharString().GetCRC());
+     FilePos = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
+--- a/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_CWADFile_00a39d80.cpp
+@@ -23,12 +23,14 @@
+     unsigned long   Index;                  // +0x08
+     long            FilePos;                // +0x0c
+     CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags);
+-    void Open(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39CC0
++private:
++    void InternalOpen(const CWideString& name, FileAccessType access, unsigned long flags);   // 0x00A39CC0
++public:
+     virtual CWADFile* Clone();              // slot 14
+ };
+ 
+ CWADFile::CWADFile(CBankFileAsync* bank, const CWideString& name, FileAccessType access, unsigned long flags)
+     : Bank(bank), Index(0), FilePos(0)
+ {
+-    Open(name, access, flags);
+-}
+\ No newline at end of file
++    InternalOpen(name, access, flags);
++}
+diff --git a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
+--- a/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
++++ b/rebuild/src/compiled/00/a3/CWADFile_Open_00a39dc0.cpp
+@@ -1,5 +1,16 @@
+-// Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+-// Leaf: _CWADFile_Open
+-extern "C" void ForwardTarget_00a39cc0();
+-extern "C" void CWADFile_Open() { ForwardTarget_00a39cc0(); }
+-// Stand-in (owner rule 2026-11-05): CWADFile_Open for CWADFile::Open; RTTI vtable slot ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z + PDB name set (egor/fablewin).
++// public: virtual void __thiscall CWADFile::Open(CWideString const &, FileAccessType, unsigned long)
++// Leaf: ?Open@CWADFile@@UAEXABVCWideString@@W4FileAccessType@@K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A39DC0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CWideString;
++enum FileAccessType { FILE_ACCESS_READ };
++class CWADFile { public:                                                                            // vtable 0x0129CF8C, slot 1
++    virtual ~CWADFile();
++    virtual void Open(const CWideString& name, FileAccessType access, unsigned long flags);         // 0x00A39DC0
++private:
++    void InternalOpen(const CWideString& name, FileAccessType access, unsigned long flags);         // 0x00A39CC0
++};
++void CWADFile::Open(const CWideString& name, FileAccessType access, unsigned long flags)
++{
++    InternalOpen(name, access, flags);
++}

@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/a0/CArray_pushback_00a03af0.cpp b/rebuild/src/compiled/00/a0/CArray_pushback_00a03af0.cpp
+--- a/rebuild/src/compiled/00/a0/CArray_pushback_00a03af0.cpp
++++ b/rebuild/src/compiled/00/a0/CArray_pushback_00a03af0.cpp
+@@ -12,7 +12,18 @@
+ // Leaf: ?push_back@?$CArray@VCHandleInfo@CHandleBasedMemoryPool@@@@QAEXXZ
+ #include <new>
+ 
+-struct SScalarTag { SScalarTag() { } };   // user constructor: no zero-initialisation of the 1-byte temporary
++namespace std {
++struct __false_type { __false_type() { } };
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;                                    // +0x00
++    T* _M_finish;                                   // +0x04
++    T* _M_end_of_storage;                           // +0x08
++protected:
++    void _M_insert_overflow(T* pos, const T& x, const __false_type& tag, unsigned int fill_len, bool at_end);   // 0x00A03900
++};
++}   // user constructor: no zero-initialisation of the 1-byte temporary
+ 
+ class CHandleBasedMemoryPool {
+ public:
+@@ -26,12 +37,8 @@
+     };
+ };
+ 
+-template <class T> class CArray {         // TLC CArray<T>: the STLport vector words {start, finish, end of storage}, 12 bytes
++template <class T> class CArray : public std::vector<T> {
+ public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    void _M_insert_overflow(T* pos, const T& x, const SScalarTag& tag, unsigned long fillLen, bool atEnd);   // 0x00A03900
+     void push_back(const T& x)
+     {
+         if (_M_finish != _M_end_of_storage) {
+@@ -39,9 +46,9 @@
+             ++_M_finish;
+         }
+         else
+-            _M_insert_overflow(_M_finish, x, SScalarTag(), 1, true);
++            _M_insert_overflow(_M_finish, x, std::__false_type(), 1, true);
+     }
+     void push_back() { push_back(T()); }
+ };
+ 
+-template void CArray<CHandleBasedMemoryPool::CHandleInfo>::push_back();
+\ No newline at end of file
++template void CArray<CHandleBasedMemoryPool::CHandleInfo>::push_back();

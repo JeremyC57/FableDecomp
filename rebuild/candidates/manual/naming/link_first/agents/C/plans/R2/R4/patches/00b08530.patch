@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Update_00b08530.cpp b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Update_00b08530.cpp
+--- a/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Update_00b08530.cpp
++++ b/rebuild/src/compiled/00/b0/NParticleEngineCPSCSingleSprite_Update_00b08530.cpp
+@@ -70,4 +70,4 @@
+     }
+     ++Lifetimer;
+ }
+-}
+\ No newline at end of file
++}

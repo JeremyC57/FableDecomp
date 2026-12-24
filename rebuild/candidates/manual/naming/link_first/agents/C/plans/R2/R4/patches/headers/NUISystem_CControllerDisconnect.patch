@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/NUISystem_CControllerDisconnect.h b/rebuild/include/engine/NUISystem_CControllerDisconnect.h
+--- a/rebuild/include/engine/NUISystem_CControllerDisconnect.h
++++ b/rebuild/include/engine/NUISystem_CControllerDisconnect.h
+@@ -8,6 +8,10 @@
+ #include "engine/NUISystem_CChangingStateComponent.h"
+ namespace NUISystem {
+ class CControllerDisconnect : public CChangingStateComponent {
++#ifdef FABLE_RETAIL_CCONTROLLERDISCONNECT_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x0042992B
++public: virtual ~CControllerDisconnect();
++private:
++#endif
+ public:
+     CControllerDisconnect(long);                                                       // 0x0041CBE4
+ #ifdef FABLE_RETAIL_CCONTROLLERDISCONNECT_OVERRIDES

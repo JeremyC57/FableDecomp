@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_OnActivate_008d66e0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_OnActivate_008d66e0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_OnActivate_008d66e0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeUnderground_OnActivate_008d66e0.cpp
+@@ -9,8 +9,6 @@
+     unsigned char m_flags1c8;                      // +0x1c8 (bit 0x40)
+ };
+ 
+-namespace NCreatureMode {
+-unsigned long __fastcall GetOldTargetFlagsAndReplaceWith(CThing& thing, ETargetingType targetingType);   // 0x0085F830
+ 
+ struct CModeBase {                                 // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
+     virtual ~CModeBase();
+@@ -19,9 +17,10 @@
+ 
+ struct CModeStandBase : CModeBase {
+     unsigned char _pad08[0x60];                    // +0x08 .. +0x68
+-    void OnActivate();                             // 0x008621A0
++    virtual void OnActivate();                             // 0x008621A0
+ };
+-
++namespace NCreatureMode {
++unsigned long __fastcall GetOldTargetFlagsAndReplaceWith(CThing& thing, ETargetingType targetingType);   // 0x0085F830
+ struct CModeUnderground : CModeStandBase {
+     unsigned char _pad68[0xc];                     // +0x68 .. +0x74
+     unsigned long m_oldTargetFlags;                // +0x74
+@@ -35,4 +34,4 @@
+     if (m_pThing->m_flags6c & 0x10)
+         m_pThing->m_flags1c8 |= 0x40;
+ }
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,29 @@
+diff --git a/rebuild/include/engine/CTCPhysicsStandard.h b/rebuild/include/engine/CTCPhysicsStandard.h
+--- a/rebuild/include/engine/CTCPhysicsStandard.h
++++ b/rebuild/include/engine/CTCPhysicsStandard.h
+@@ -184,7 +184,15 @@
+ 
+ #pragma pack(push, 1)
+ struct CTCPhysicsStandard {
++#ifndef FABLE_RETAIL_CTCPHYSICSSTANDARD_DTOR
++#ifdef FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAT_VIRTUALS
++    // Opt-in (row 0x00723A60): declarations only, in the place of the flattened vptr; no layout change.
++    virtual bool IsOnAnyStationarySurface() const;                // 0x00723A60
++public:
++#else
+     void*                  __vftable;                        // +0x00 vptr, or first dword of a flattened base subobject
++#endif
++#endif
+     long                   owner;                            // +0x04 retail-only long (previous header)
+     unsigned char          _pad_0x08[0x4];                   // +0x08
+     long                   ground;                           // +0x0c retail-only long (previous header)
+@@ -213,7 +221,9 @@
+ #pragma pack(pop)
+ 
+ FABLE_STATIC_ASSERT_AT(153, sizeof(CTCPhysicsStandard) == 0x88);
++#ifndef FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAT_VIRTUALS
+ FABLE_STATIC_ASSERT_AT(154, offsetof(CTCPhysicsStandard, __vftable) == 0x0);
++#endif
+ FABLE_STATIC_ASSERT_AT(155, offsetof(CTCPhysicsStandard, owner) == 0x4);
+ FABLE_STATIC_ASSERT_AT(156, offsetof(CTCPhysicsStandard, ground) == 0xc);
+ FABLE_STATIC_ASSERT_AT(157, offsetof(CTCPhysicsStandard, PPhysicsMeshInfo) == 0x40);

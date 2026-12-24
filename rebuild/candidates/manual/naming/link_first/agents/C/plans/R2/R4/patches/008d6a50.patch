@@ -1,0 +1,30 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_OnActivate_008d6a50.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_OnActivate_008d6a50.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_OnActivate_008d6a50.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_OnActivate_008d6a50.cpp
+@@ -4,7 +4,6 @@
+ class CThingAICreature { public:
+     void SuspendAI(bool suspend, void* suspender);   // 0x00833A10 (Ego_r.pdb CThingAICreature::SuspendAI)
+ };
+-namespace NCreatureMode {
+ struct CModeBase;
+ struct CThing {
+     unsigned char _pad00[0x10];
+@@ -18,9 +17,9 @@
+ 
+ struct CModeStandBase : CModeBase {
+     unsigned char _pad08[0x60];                    // +0x08 .. +0x68
+-    void OnActivate();                             // 0x008621A0
++    virtual void OnActivate();                             // 0x008621A0
+ };
+-
++namespace NCreatureMode {
+ struct CModeDragonFireBeam : CModeStandBase {
+     unsigned char _pad68[0x24];                    // +0x68 .. +0x8c
+     long          m_beamState;                     // +0x8c
+@@ -36,4 +35,4 @@
+     m_beamState = 0;
+     m_beamFlag = false;
+ }
+-}
+\ No newline at end of file
++}

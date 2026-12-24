@@ -1,0 +1,102 @@
+diff --git a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f338.cpp b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f338.cpp
+--- a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f338.cpp
++++ b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f338.cpp
+@@ -1,28 +1,26 @@
+-#pragma optimize("s",on)
+-// Leaf: Buynode
+-// CRetailList_node0x10::Buynode(const T&) -- malloc a 0x10-byte node and copy-construct the 8-byte value at +0x8 in place
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065F338, oracle length 33 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x10 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x8] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+-// copy-constructed in place with placement new (hence the null test on the value address) by the
+-// out-of-line copy constructor @ 0x0065D795; the node is returned. `this` (the list) is unused.
+-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
++// public: std::_List_node<CIntelligentPointer<CThingObject>> * __thiscall std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::_M_create_node(CIntelligentPointer<CThingObject> const &)
++// Leaf: ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingObject@@@@@2@ABV?$CIntelligentPointer@VCThingObject@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F338.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
+ #include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0x10 {
+-    struct value_type_0065d795 { unsigned char _body[0x8]; value_type_0065d795(const value_type_0065d795& other); };   // copy ctor 0x0065D795
+-    struct node { node* next; node* prev; value_type_0065d795 value; };
+-    node* head;
+-    node* Buynode(const value_type_0065d795& value);
++extern "C" void* __cdecl malloc(unsigned int size);              // 0x00BFEA0E
++class CThingObject;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#include "engine/CIntelligentPointer.h"
++namespace std {
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class list { public:
++    _List_node_base* _M_node;
++    _List_node<T>* _M_create_node(const T& x)
++    {
++        _List_node<T>* p = (_List_node<T>*)malloc(sizeof(_List_node<T>));
++        new (&p->_M_data) T(x);
++        return p;
++    }
+ };
+-
+-CRetailList_node0x10::node* CRetailList_node0x10::Buynode(const value_type_0065d795& value)
+-{
+-    node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type_0065d795(value);
+-    return n;
+-}
+\ No newline at end of file
++}
++template class std::list<CIntelligentPointer<CThingObject> >;
+diff --git a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcef_0065fcef.cpp b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcef_0065fcef.cpp
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcef_0065fcef.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcef_0065fcef.cpp
+@@ -1,5 +1,12 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0065fcef@@YGPAPAUInsertNode_0065fcef@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0065fcef{InsertNode_0065fcef* next;InsertNode_0065fcef* prev;unsigned long value;};
+-InsertNode_0065fcef* __stdcall AllocateInsertNode_0065fcef(unsigned long value);
+-InsertNode_0065fcef** __stdcall ListNode_InsertBefore_0065fcef(InsertNode_0065fcef** output,InsertNode_0065fcef* before,unsigned long value){InsertNode_0065fcef* inserted=AllocateInsertNode_0065fcef(value);InsertNode_0065fcef* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: std::_List_iterator<CIntelligentPointer<CThingObject>, std::_Nonconst_traits<CIntelligentPointer<CThingObject>>> __thiscall std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::insert(std::_List_iterator<CIntelligentPointer<CThingObject>, std::_Non
++// Leaf: ?insert@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingObject@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingObject@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingObject@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065FCEF.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThingObject;
++#pragma optimize("s", on)
++template std::_List_iterator<CIntelligentPointer<CThingObject>, std::_Nonconst_traits<CIntelligentPointer<CThingObject> > > std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::insert(std::_List_iterator<CIntelligentPointer<CThingObject>, std::_Nonconst_traits<CIntelligentPointer<CThingObject> > >, CIntelligentPointer<CThingObject> const &);
+diff --git a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660505_00660505.cpp b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660505_00660505.cpp
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660505_00660505.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper00660505_00660505.cpp
+@@ -1,6 +1,12 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_00660505{unsigned long node;FABLE_FORCEINLINE ListIterator_00660505(const ListIterator_00660505& other):node(other.node){}};class ListWrapper_00660505{public:ListIterator_00660505 first;void InsertBefore(unsigned long* valueAddress,ListIterator_00660505 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_00660505(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_00660505::ListPushFrontWrapper_00660505(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// public: void __thiscall std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::push_back(CIntelligentPointer<CThingObject> const &)
++// Leaf: ?push_back@?$list@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingObject@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00660505.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThingObject;
++#pragma optimize("s", on)
++template void std::list<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::push_back(CIntelligentPointer<CThingObject> const &);

@@ -1,12 +1,14 @@
-diff --git a/00/43/global_FreePointerArray_0043f510.cpp b/00/43/global_FreePointerArray_0043f510.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/43/global_FreePointerArray_0043f510.cpp
-@@ -0,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/43/global_FreePointerArray_0043f510.cpp b/rebuild/src/compiled/00/43/global_FreePointerArray_0043f510.cpp
+--- a/rebuild/src/compiled/00/43/global_FreePointerArray_0043f510.cpp
++++ b/rebuild/src/compiled/00/43/global_FreePointerArray_0043f510.cpp
+@@ -1,2 +1,16 @@
+-#include <cstdlib>
+-void __stdcall FreePointerArray(void** begin,void** end){for(;begin<end;++begin){if(*begin!=0)std::free(*begin);}}
+\ No newline at end of file
 +// protected: void __thiscall std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::_M_destroy_nodes(CSubtitleRenderer::CSetTextInfo **, CSubtitleRenderer::CSetTextInfo **)
 +// Leaf: ?_M_destroy_nodes@?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@IAEXPAPAVCSetTextInfo@CSubtitleRenderer@@0@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0043F510.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
 +#define FABLE_RETAIL_STLP_DEQUE_ALLOCATOR_CTOR
 +#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
@@ -19,3 +21,60 @@ new file mode 100644
 +#include "stlport/fable_deque.h"
 +#include "engine/CSubtitleRenderer.h"
 +template void std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo> >::_M_destroy_nodes(CSubtitleRenderer::CSetTextInfo **, CSubtitleRenderer::CSetTextInfo **);
+diff --git a/rebuild/src/compiled/00/43/CBankFileAsyncData_FreeBuffer_0043fdc0.cpp b/rebuild/src/compiled/00/43/CBankFileAsyncData_FreeBuffer_0043fdc0.cpp
+--- a/rebuild/src/compiled/00/43/CBankFileAsyncData_FreeBuffer_0043fdc0.cpp
++++ b/rebuild/src/compiled/00/43/CBankFileAsyncData_FreeBuffer_0043fdc0.cpp
+@@ -1,25 +1,28 @@
+-// Leaf: ?dtor_0043fdc0@T@@QAEXXZ
+-// Name: dtor_0043fdc0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Deque_base::~_Deque_base; later evidence replaces it.
+-//   The body is an instance of _Deque_base<T>::~_Deque_base (masked bytes equal to its named rows); T not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// FreeBuffer — hand the buffer back to the owner, then release it through the engine
+-// free helper (0xbfea14). __fastcall this=ecx, no args. The second `this->m20` read is
+-// faithful: the member call may clear it.
+-struct T {
+-    char pad00[0x0c];
+-    void* mC;
+-    char pad10[0x0c];
+-    char* m1C;
+-    void* m20;
+-    void dtor_0043fdc0();
+-    void Release(void* a, void* b);
++// public: __thiscall std::_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>::~_Deque_base<CSubtitleRenderer::CSetTextInfo, std::allocator<CSubtitleRenderer::CSetTextInfo>>(void)
++// Leaf: ??1?$_Deque_base@VCSetTextInfo@CSubtitleRenderer@@V?$allocator@VCSetTextInfo@CSubtitleRenderer@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0043FDC0.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++class CSubtitleRenderer { public: class CSetTextInfo; };
++extern "C" void __cdecl free(void* block);   // 0x00BFEA14
++namespace std {
++template <class T> class allocator;
++template <class T, class A> class _Deque_base {
++public:
++    ~_Deque_base()
++    {
++        if (_M_map) {
++            _M_destroy_nodes(_M_start._M_node, _M_finish._M_node + 1);
++            if (_M_map)
++                free(_M_map);
++        }
++    }
++protected:
++    void _M_destroy_nodes(T** first, T** last);   // 0x0043F510
++    struct iterator { T* _M_cur; T* _M_first; T* _M_last; T** _M_node; };
++    iterator _M_start;                            // +0x00
++    iterator _M_finish;                           // +0x10
++    T** _M_map;                                   // +0x20
++    unsigned int _M_map_size;
+ };
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void T::dtor_0043fdc0() {
+-    if (this->m20) {
+-        this->Release(this->mC, this->m1C + 4);
+-        if (this->m20) free(this->m20);
+-    }
+-}
+\ No newline at end of file
++template _Deque_base<CSubtitleRenderer::CSetTextInfo, allocator<CSubtitleRenderer::CSetTextInfo> >::~_Deque_base();
++}

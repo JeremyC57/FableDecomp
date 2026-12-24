@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp b/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp
+--- a/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp
++++ b/rebuild/src/compiled/00/70/CAnimateThing_CAnimateThing_0070e710.cpp
+@@ -13,4 +13,4 @@
+     LastAnimRefreshStamp=0;
+     while(DelayedAnimQueue.size()!=3)
+         DelayedAnimQueue.push_back(CDelayedAnimation());
+-}
+\ No newline at end of file
++}

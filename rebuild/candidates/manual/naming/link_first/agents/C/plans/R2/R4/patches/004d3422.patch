@@ -1,0 +1,32 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCClock_Alloc_004d3422.cpp b/rebuild/src/compiled/00/4d/CTCClock_Alloc_004d3422.cpp
+--- a/rebuild/src/compiled/00/4d/CTCClock_Alloc_004d3422.cpp
++++ b/rebuild/src/compiled/00/4d/CTCClock_Alloc_004d3422.cpp
+@@ -1,4 +1,7 @@
+-// Leaf: ?CTCClock_Alloc@@YIPAVCTCClock@@J@Z
++// public: static CTCBase * CTCClock::Alloc(CThing &)
++// Leaf: ?Alloc@CTCClock@@SIPAVCTCBase@@AAVCThing@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D3422.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #pragma optimize("s",on)
+ // CTCClock::Alloc(CThing&) -- factory: new CTCClock(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D3422, oracle length 29 bytes.
+@@ -12,13 +15,15 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ 
+ class CThing;
++class CTCBase;
+ class CTCClock { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0x14];       // sizeof(CTCClock) = 0x14
+     // Naming (N3 S1_SIG4): Ego_r + FableWin ??0CTCClock@@QAE@AAVCThing@@@Z (the registered constructor).
+     CTCClock(CThing& owner);                   // 0x00732780
+ };
+ 
+-CTCClock* __fastcall CTCClock_Alloc(long owner)
++CTCBase* __fastcall CTCClock::Alloc(CThing& thing)
+ {
+-    return new CTCClock(*(CThing*)owner);
+-}
+\ No newline at end of file
++    return (CTCBase*)new CTCClock(thing);
++}

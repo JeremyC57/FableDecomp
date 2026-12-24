@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/64/CTCLight_SetLightDef_00640e60.cpp b/rebuild/src/compiled/00/64/CTCLight_SetLightDef_00640e60.cpp
+--- a/rebuild/src/compiled/00/64/CTCLight_SetLightDef_00640e60.cpp
++++ b/rebuild/src/compiled/00/64/CTCLight_SetLightDef_00640e60.cpp
+@@ -7,14 +7,6 @@
+ void __cdecl operator delete(void* block);          // 0x00BFE9BC
+ void* __cdecl operator new(unsigned int size);      // 0x00BFEA1A
+ class CRGBColour { public: unsigned char B, G, R, A; };    // D3DCOLOR byte order
+-struct CLightInfo {                                 // CTCLight::CLightInfo (0x18, no ctor)
+-    CRGBColour    Colour;                           // +0x00
+-    float         InnerRadius;                      // +0x04
+-    float         OuterRadius;                      // +0x08
+-    float         Flicker;                          // +0x0c
+-    unsigned long LightingChannelsEffected;         // +0x10
+-    bool          Inverted;                         // +0x14
+-};
+ class CCPPointerInfo { public:                             // PDB: RefCount +0, DeleteFunc +4, Data +8
+     unsigned long RefCount;
+     void (__fastcall* DeleteFunc)(void* data);
+@@ -54,6 +46,14 @@
+ };
+ class CThing;
+ class CTCLight { public:
++    class CLightInfo { public:                                 // CTCLight::CLightInfo (0x18, no ctor)
++    CRGBColour    Colour;                           // +0x00
++    float         InnerRadius;                      // +0x04
++    float         OuterRadius;                      // +0x08
++    float         Flicker;                          // +0x0c
++    unsigned long LightingChannelsEffected;         // +0x10
++    bool          Inverted;                         // +0x14
++};
+     virtual void v00();
+     CThing* ParentThing;                            // +0x04 (CTCBase)
+     unsigned char _base08[0x10 - 0x08];             // CTCBase flags, CAGraphicAppearanceComponent vptr +0x0c
+@@ -82,4 +82,4 @@
+     PLightInfo->OuterRadius = def->OuterRadius;
+     PLightInfo->Flicker = def->Flicker;
+     PLightInfo->Inverted = def->Inverted;
+-}
+\ No newline at end of file
++}

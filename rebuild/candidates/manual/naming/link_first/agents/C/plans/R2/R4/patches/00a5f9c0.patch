@@ -1,13 +1,18 @@
-diff --git a/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp b/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp
-@@ -0,0 +1,8 @@
+diff --git a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp
+--- a/rebuild/src/compiled/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp
++++ b/rebuild/src/compiled/00/a5/CStreamingFontDataBank_IsDiskFile_00a5f9c0.cpp
+@@ -1,8 +1,8 @@
+-// Constant-return member: returns false. __fastcall this=ecx.
+-// Leaf: ?IsDiskFile@CStreamingFontDataBank_Methods@@QAE_NHH@Z
 +// protected: virtual bool __thiscall CStreamingFontDataBank::IsDiskFile(unsigned long, unsigned long)
 +// Leaf: ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00A5F9C0.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +#define FABLE_RETAIL_CSTREAMINGFONTDATABANK_FLAT_VIRTUALS
-+#include "engine/CStreamingFontDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
+ #include "engine/CStreamingFontDataBank.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CStreamingFontDataBank_Methods : CStreamingFontDataBank {
+-    bool IsDiskFile(int a0, int a1);
+-};
+-bool CStreamingFontDataBank_Methods::IsDiskFile(int a0, int a1) { return false; }
 +bool CStreamingFontDataBank::IsDiskFile(unsigned long a0, unsigned long a1) { return false; }
-+// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z); evidence: RTTI vtable slot + PDB name set.
+ // Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsDiskFile@CStreamingFontDataBank@@MAE_NKK@Z); evidence: RTTI vtable slot + PDB name set.

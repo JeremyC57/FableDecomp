@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0.cpp b/rebuild/src/compiled/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0.cpp
+--- a/rebuild/src/compiled/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0.cpp
++++ b/rebuild/src/compiled/00/74/vectorEWeaponClass_UmoveEWeaponClass_0074ddb0.cpp
+@@ -1,21 +1,20 @@
+-// std::vector<EWeaponClass>::_Umove-ish reconstruction @ 0x0074ddb0
+-// Leaf: ?vec_Umove@@YIPAUEWeaponClass@@PAUvec@@PAXPAU1@@Z
+-struct EWeaponClass { int v; };
+-
+-// The move helper at 0x4e8a87 is a __fastcall member on the element pointer
+-// block: this=ecx (= vector::_Myfirst), two stack args (source, &dest_local).
+-struct EWBlock {
+-    EWeaponClass* helper_4e8a87(EWeaponClass* arg, EWeaponClass** dest);
++// private: virtual void __thiscall CPersistContext_TransferableVector<CDefIndex>::Resize(long)
++// Leaf: ?Resize@?$CPersistContext_TransferableVector@VCDefIndex@@@@EAEXJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0074DDB0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CDefIndex { public: long Index; CDefIndex() : Index(0) { } };
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector { public:
++    void resize(unsigned int size, const T& x);   // 0x004E8A87
+ };
+-
+-struct vec {
+-    EWeaponClass* _dummy0;   // +0
+-    EWeaponClass* _Myfirst;  // +4  -> passed as `this` (ecx) to the helper
++}
++template <class T> class CPersistContext_TransferableVector {
++public:
++    virtual long Size();
++private:
++    virtual void Resize(long size);
++    std::vector<T>& Value;                        // +0x04
+ };
+-
+-EWeaponClass* __fastcall vec_Umove(vec* self /*ecx*/, void* edx_dummy,
+-                                   EWeaponClass* arg)
+-{
+-    EWeaponClass* local = 0;
+-    return ((EWBlock*)self->_Myfirst)->helper_4e8a87(arg, &local);
+-}
+\ No newline at end of file
++template <class T> void CPersistContext_TransferableVector<T>::Resize(long size) { Value.resize(size, T()); }
++template class CPersistContext_TransferableVector<CDefIndex>;

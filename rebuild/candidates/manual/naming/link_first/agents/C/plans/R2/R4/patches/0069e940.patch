@@ -1,0 +1,42 @@
+diff --git a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
+--- a/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
++++ b/rebuild/src/compiled/00/69/NDisplayViewCView3DThirdPerson_CView3DThirdPerson_0069e940.cpp
+@@ -7,12 +7,14 @@
+ // the word at +0x18 and the bytes at +0x1c, +0x44, +0x45, +0x7c, +0x7d (init list, declaration order),
+ // then the body `m_pCameraManager = GetDisplayEngine()->m_2c` -- and the derived class adds only its vtable.
+ // No engine header for the NDisplayView classes; the layout is modelled from the stores.
++class CDisplayEngine { public:
++    unsigned char _pad00[0x2c];
++    void*         m_pCameraManager;                // +0x2c
++};
+ namespace NDisplayView {
++class CViewBase { protected: friend struct CView3DBase; CDisplayEngine& GetDisplayEngine(); };   // 0x00640030
+ 
+-struct CDisplayEngine {
+-    unsigned char _pad00[0x2c];
+-    void*         m_pCameraManager;           // +0x2c
+-};
++
+ 
+ struct CView3DBase {                          // vtable 0x0125C7E0
+     virtual void v00();
+@@ -26,11 +28,10 @@
+     unsigned char _pad46[0x36];               // +0x46..+0x7b
+     unsigned char m_flag7c;                   // +0x7c
+     unsigned char m_flag7d;                   // +0x7d
+-    CDisplayEngine* GetDisplayEngine();       // 0x00640030
+     CView3DBase()
+         : m_pTarget(0), m_targetLocked(0), m_flag44(0), m_flag45(0), m_flag7c(0), m_flag7d(0)
+     {
+-        m_pCameraManager = GetDisplayEngine()->m_pCameraManager;
++        m_pCameraManager = ((CViewBase*)this)->GetDisplayEngine().m_pCameraManager;
+     }
+ };
+ 
+@@ -44,4 +45,4 @@
+ {
+ }
+ 
+-}
+\ No newline at end of file
++}

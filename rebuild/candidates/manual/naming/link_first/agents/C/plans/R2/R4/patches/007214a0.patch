@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0.cpp b/rebuild/src/compiled/00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0.cpp
+--- a/rebuild/src/compiled/00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0.cpp
++++ b/rebuild/src/compiled/00/72/SortheapstdpairlongCTCHeroMorphCTextureLayerCKeyPairCompareLesslongCTCHeroMorph_CTextureLayer_007214a0.cpp
+@@ -1,20 +1,42 @@
+-// 007214a0 N007214a0::sort_heap<Element,CKeyPairCompareLess> (STLport; catalog: _Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::_Sort_heap<std::pair<long,CTCHeroMorph::CTextureLayer>*,CKeyPairCompareLess<long,CTCHeroMorph::CTextureLa)
++// void std::sort_heap<std::pair<long, CTCHeroMorph::CTextureLayer> *, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>>(std::pair<long, CTCHeroMorph::CTextureLayer> *, std::pair<long, CTCHeroMorph::CTextureLayer> *, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>)
++// Leaf: ??$sort_heap@PAU?$pair@JVCTextureLayer@CTCHeroMorph@@@std@@V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@std@@YIXPAU?$pair@JVCTextureLayer@CTCHeroMorph@@@0@0V?$CKeyPairCompareLess@JVCTextureLayer@CTCHeroMorph@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007214A0.
+ // Flags: /O2 /Oy /W3 /Gr
+-// Leaf: sort_heap
+ // Layout: PDB8268-8275 physical Colour B0,G1,R2,A3; retail721561-7215a0 copies components at2,1,0,3. Stride24; enclosing payload identity descriptive because manifest type conflicts with observed colors.
+-#include "fable_compiler.h"
+-#include <new>
+-namespace N007214a0 {
+-
+-struct CKeyPairCompareLess {unsigned int State;};
+-
+-struct Colour {unsigned char B,G,R,A;Colour(){}FABLE_FORCEINLINE void Set(unsigned char red,unsigned char green,unsigned char blue,unsigned char alpha){R=red;G=green;B=blue;A=alpha;}FABLE_FORCEINLINE Colour(const Colour& o){Set(o.R,o.G,o.B,o.A);}};
+-struct Element {int Key;unsigned int A,B,C;Colour D,E;Element(){} FABLE_FORCEINLINE Element(const Element& o):Key(o.Key),A(o.A),B(o.B),C(o.C),D(o.D),E(o.E) {}};
+-template<class T,class C> void __fastcall __adjust_heap(T*,int,int,T,C);
+-template<class T,class C> FABLE_FORCEINLINE void __pop_heap(T* first,T* last,C comp){T* result=last-1;T value=*result;*result=*first;__adjust_heap(first,0,int(result-first),value,comp);}
+-template<class T,class C> void __fastcall sort_heap(T* first,T* last,C comp) {
+- while(last-first>1) __pop_heap(first,last--,comp);
+-}
+-template void __fastcall sort_heap<Element,CKeyPairCompareLess>(Element*,Element*,CKeyPairCompareLess);
+-
+-}
+\ No newline at end of file
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<long, CTCHeroMorph::CTextureLayer> TMorphPair;
++typedef CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CTextureMorphEntry, TMorphLess> TMorphMap;
++template void __fastcall std::sort_heap(std::pair<long, CTCHeroMorph::CTextureLayer>*, std::pair<long, CTCHeroMorph::CTextureLayer>*, CKeyPairCompareLess<long, CTCHeroMorph::CTextureLayer>);

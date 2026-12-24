@@ -1,0 +1,1225 @@
+diff --git a/rebuild/src/compiled/00/80/STL_median_00805fe0.cpp b/rebuild/src/compiled/00/80/STL_median_00805fe0.cpp
+--- a/rebuild/src/compiled/00/80/STL_median_00805fe0.cpp
++++ b/rebuild/src/compiled/00/80/STL_median_00805fe0.cpp
+@@ -1,75 +1,7 @@
+-// std::__median(const CIntelligentPointer<CThing>& a, const CIntelligentPointer<CThing>& b, const CIntelligentPointer<CThing>& c, CDoNotUseBinaryPredicate comp) -- SGI median-of-three for the introsort pivot of a thing-pointer array under the coin-flip predicate: each comparison advances the world's random seed and answers "low bit clear", so the pick is random
+-// Leaf: __median
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00805FE0, 220 bytes, `ret 8` (__fastcall: a in ecx, b in edx, c and the
+-// predicate's slot on the stack -- the SGI/STLport algorithm TUs are /Gr). Callee: GFROR13 @ 0x00497890 (landed,
+-// __fastcall). Global: the world @ 0x013B86A0, its random seed at +0x1613C (the landed 0x00807520 model).
+-// Shape: STLport `if (comp(a, b)) { if (comp(b, c)) return b; else if (comp(a, c)) return c; else return a; } else if
+-// (comp(a, c)) return a; else if (comp(b, c)) return c; else return b;` -- the predicate ignores both pointers:
+-// `seed = ROR13(seed * 0x24A1 + 0x24DF); if (seed & 1) return false; return true;` inlined at every call -- the
+-// if/return form is what gives retail's bare `test al,1` (`return (x & 1) == 0` / `!(x & 1)` / `?:` all compile to
+-// `not al ; test al,1`; the same form also matches the sibling __unguarded_linear_insert @ 0x00806910). VC7.1 hoists the
+-// next `seed * 0x24A1 + 0x24DF` store above each branch, since both arms call it again; the result is the address in eax.
+-// Label: catalogued as Dinkumware `_Med3<CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate>`; the body returns a
+-// reference and never swaps, i.e. SGI's `__median`.
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-struct PointerLink { CBaseObject* item; int refs; };
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        if (CMainGameComponent::Get()->RandomSeed.Random() & 1)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-const ThingPointer& __fastcall __median(const ThingPointer& a, const ThingPointer& b, const ThingPointer& c, CDoNotUseBinaryPredicate comp)
+-{
+-    if (comp(a, b))
+-        if (comp(b, c))
+-            return b;
+-        else if (comp(a, c))
+-            return c;
+-        else
+-            return a;
+-    else if (comp(a, c))
+-        return a;
+-    else if (comp(b, c))
+-        return c;
+-    else
+-        return b;
+-}
+\ No newline at end of file
++// CIntelligentPointer<CThing> const & std::__median<CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> const &, CIntelligentPointer<CThing> const &, CIntelligentPointer<CThing> const &, CDoNotUseBinaryPredicate)
++// Leaf: ??$__median@V?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIABV?$CIntelligentPointer@VCThing@@@@ABV1@00VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00805FE0, 220 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/std_unguardedlinearinsert_00806910.cpp b/rebuild/src/compiled/00/80/std_unguardedlinearinsert_00806910.cpp
+--- a/rebuild/src/compiled/00/80/std_unguardedlinearinsert_00806910.cpp
++++ b/rebuild/src/compiled/00/80/std_unguardedlinearinsert_00806910.cpp
+@@ -1,90 +1,7 @@
+-// std::__unguarded_linear_insert(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate) -- insertion-sort inner loop: shift intelligent thing pointers right while the coin-flip predicate says the value goes first, then drop the value in
+-// Leaf: __unguarded_linear_insert
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
++// void std::__unguarded_linear_insert<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00806910, 113 bytes (128 with padding), `ret 0xc`.
+-// Label correction: the catalog "_Push_heap<CIntelligentPointer<CThing>*,int,...,CDoNotUseBinaryPredicate>"
+-// names the template arguments only; the body is SGI/STLport `__unguarded_linear_insert(last, val, comp)`,
+-// called by the landed `__unguarded_insertion_sort_aux` @ 0x00807320 (which already names it so).
+-// Callees: 0x00497890 GFROR13 (landed, __fastcall), GetPItem 0x00A01B50, SetPItem 0x00A01B90,
+-// ~CBaseIntelligentPointer 0x00A01C10 (model of the landed sibling _Adjust_heap 0x00807520; the
+-// same TU's _Push_heap is 0x00806990).  Global: the world @ 0x013B86A0, random seed at +0x1613c.
+-// Link-time __fastcall (/Gr algorithm TU): last in ecx (edx unused), the 8-byte pointer by value
+-// and the 4-byte predicate on the stack (8 + 4 = 0xc); the callee destroys its own by-value
+-// pointer at the end (`lea ecx,[esp+10h] ; call 0x00A01C10`).
+-// CDoNotUseBinaryPredicate (anonymous namespace) ignores both things: it advances the world seed
+-// (`seed = ROR13(seed * 0x24a1 + 0x24df)`) and answers "low bit clear" (`test al,1 ; jne`).
+-// The predicate is the `if (Random() & 1) return false; return true;` form of the sibling 0x00806990.
+-// Element moves are CIntelligentPointer::operator= = `SetPItem(other.GetPItem())`.
+-// Shape: SGI/STLport `next = last; --next; while (comp(val, *next)) { *last = *next; last = next; --next; }`
+-// -- the pointer pair lives in ebx/edi (`lea edi,[ebx-8]`), one move per iteration.
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-struct PointerLink { CBaseObject* item; int refs; };
+-class CBaseIntelligentPointer {
+-public:
+-    PointerLink* link;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* p) { CBaseIntelligentPointer::SetPItem((CBaseObject*)p); }
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); return *this; }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        if (CMainGameComponent::Get()->RandomSeed.Random() & 1)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-namespace std {
+-void __fastcall __unguarded_linear_insert(ThingPointer* last, ThingPointer value, CDoNotUseBinaryPredicate comp)
+-{
+-    ThingPointer* next = last;
+-    --next;
+-    while (comp(value, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = value;
+-}
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/global_Pushheap_00806990.cpp b/rebuild/src/compiled/00/80/global_Pushheap_00806990.cpp
+--- a/rebuild/src/compiled/00/80/global_Pushheap_00806990.cpp
++++ b/rebuild/src/compiled/00/80/global_Pushheap_00806990.cpp
+@@ -1,85 +1,7 @@
+-// _global::_Push_heap(CIntelligentPointer<CThing>*, long, long, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate) -- heap sift-up of intelligent thing pointers under the coin-flip predicate (random shuffle helper)
+-// Leaf: _Push_heap
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
++// void std::__push_heap<CIntelligentPointer<CThing> *, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, int, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__push_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00806990, 147 bytes, `ret 0x10`.
+-// Callees: 0x00497890 GFROR13 (landed, __fastcall), GetPItem 0x00A01B50, SetPItem 0x00A01B90,
+-// ~CBaseIntelligentPointer 0x00A01C10 (model of the landed sibling _Adjust_heap 0x00807520, which
+-// calls this body).  Global: the world @ 0x013B86A0, random seed at +0x1613c.
+-// Link-time __fastcall (/Gr algorithm TU): first in ecx, hole in edx, then top, the 8-byte pointer
+-// by value and the 4-byte predicate on the stack (4 + 8 + 4 = 0x10); the callee destroys its own
+-// by-value pointer at the end (`lea ecx,[esp+14h] ; call 0x00A01C10`).
+-// CDoNotUseBinaryPredicate (anonymous namespace) ignores both things: it advances the world seed
+-// (`seed = ROR13(seed * 0x24a1 + 0x24df)`) and answers "low bit clear" (`test al,1 ; jne`).
+-// The predicate is written `if (Random() & 1) return false; return true;`: `(Random() & 1) == 0`
+-// materialises the bool (`not al ; test al,1 ; je`) and the sibling's const-ref coin spills it to
+-// a frame dword (`push ecx`, `and eax,1 ; mov [esp+10h],eax`) -- both graded DIFFER here.
+-// Element moves are CIntelligentPointer::operator= = `SetPItem(other.GetPItem())`.
+-// Shape: SGI/STLport `__push_heap` (`parent = (hole - 1) / 2; while (hole > top && comp(...))`).
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-struct PointerLink { CBaseObject* item; int refs; };
+-class CBaseIntelligentPointer {
+-public:
+-    PointerLink* link;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* p) { CBaseIntelligentPointer::SetPItem((CBaseObject*)p); }
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); return *this; }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        if (CMainGameComponent::Get()->RandomSeed.Random() & 1)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-void __fastcall _Push_heap(ThingPointer* first, long hole, long top, ThingPointer value, CDoNotUseBinaryPredicate comp)
+-{
+-    long parent = (hole - 1) / 2;
+-    while (hole > top && comp(first[parent], value)) {
+-        first[hole] = first[parent];
+-        hole = parent;
+-        parent = (hole - 1) / 2;
+-    }
+-    first[hole] = value;
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/std_unguardedinsertionsortaux_00807320.cpp b/rebuild/src/compiled/00/80/std_unguardedinsertionsortaux_00807320.cpp
+--- a/rebuild/src/compiled/00/80/std_unguardedinsertionsortaux_00807320.cpp
++++ b/rebuild/src/compiled/00/80/std_unguardedinsertionsortaux_00807320.cpp
+@@ -1,40 +1,7 @@
+-// std::__unguarded_insertion_sort_aux(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate comp) -- unguarded insertion sort of intelligent thing pointers under the random "do not use" predicate
++// void std::__unguarded_insertion_sort_aux<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_insertion_sort_aux@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00807320, length 71 bytes (padded to 80).
+-// Leaf: __unguarded_insertion_sort_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The body is SGI/STLport
+-// `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)` calling `__unguarded_linear_insert(i, _Tp(*i), comp)`
+-// @ 0x00806910 (manifest label "_Push_heap<CIntelligentPointer<CThing>*, int, CIntelligentPointer<CThing>,
+-// (anonymous)::CDoNotUseBinaryPredicate>" names the template arguments; the body is the linear insert: it draws a random
+-// number for every comparison, `ret 0Ch` = 8-byte value + comparator). Caller 0x00807C27 (NPlayerTargeting
+-// _Remove_if area) and two more.
+-// Convention: LTCG register form -- first in ecx, last in edx; the unused value-type pointer and the 4-byte empty
+-// comparator on the stack (`ret 8`).
+-// Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10, GetPItem @ 0x00A01B50, SetPItem @ 0x00A01B90,
+-//          std::__unguarded_linear_insert @ 0x00806910. Vtable: CIntelligentPointer 0x01238C6C (rtti-vtables).
+-// Shape: the by-value CIntelligentPointer is copy-constructed in the argument slot: base constructor, own vtable store,
+-// then `SetPItem(other.GetPItem())` (GOTCHAS 24m chain); the comparator is loaded once into ebp and pushed first.
+-class CThing;
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* PItem;                          // +0x04
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-};
+-namespace {
+-struct CDoNotUseBinaryPredicate { };        // empty comparator (random order)
+-}
+-typedef CIntelligentPointer<CThing> PThing;
+-namespace std {
+-void __fastcall __unguarded_linear_insert(PThing* last, PThing val, CDoNotUseBinaryPredicate comp);   // 0x00806910
+-void __fastcall __unguarded_insertion_sort_aux(PThing* first, PThing* last, PThing*, CDoNotUseBinaryPredicate comp)
+-{
+-    for (PThing* i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, PThing(*i), comp);
+-}
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/global_Adjustheap_00807520.cpp b/rebuild/src/compiled/00/80/global_Adjustheap_00807520.cpp
+--- a/rebuild/src/compiled/00/80/global_Adjustheap_00807520.cpp
++++ b/rebuild/src/compiled/00/80/global_Adjustheap_00807520.cpp
+@@ -1,96 +1,7 @@
+-// _global::_Adjust_heap(CIntelligentPointer<CThing>*, long, long, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate) -- heap sift-down of intelligent thing pointers under a coin-flip predicate (random shuffle helper), then _Push_heap @ 0x00806990
+-// Flags: /Gr
+-// Leaf: _Adjust_heap
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
++// void std::__adjust_heap<CIntelligentPointer<CThing> *, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, int, int, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__adjust_heap@PAV?$CIntelligentPointer@VCThing@@@@HV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@HHV1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00807520, 217 bytes.
+-// Callees: 0x00497890 GFROR13 (landed, __fastcall), CBaseIntelligentPointer ctor 0x00A01B10,
+-// GetPItem 0x00A01B50, SetPItem 0x00A01B90, dtor 0x00A01C10 (the model of the landed sibling
+-// 0x00926850), 0x00806990 _Push_heap (same instantiation).  Global: the world @ 0x013B86A0, whose
+-// random generator seed sits at +0x1613c (same hop as the landed 0x0077C490 / 0x008FCFD0).
+-// Link-time __fastcall: first in ecx, hole in edx, then bottom, the 8-byte pointer by value (built
+-// in the _Push_heap slot by the copy constructor: base ctor, vtable store, SetPItem(GetPItem())),
+-// and the 4-byte predicate; the callee destroys its own by-value pointer (`call 0x00A01C10`).
+-// CDoNotUseBinaryPredicate (anonymous namespace) ignores both things: it advances the world seed
+-// (`seed = ROR13(seed * 0x24a1 + 0x24df)`) and answers "low bit clear" -- a random ordering.
+-// The coin is a named local tested with an `if` (`bit = Random() & 1; if (bit != 0) return false; return true;`): that
+-// is what parks `seed & 1` in the second frame dword (`and eax,1 ; mov [esp+0x14],eax`) and makes the frame
+-// `sub esp,8`; a plain `(Random() & 1) == 0` keeps it in eax and the frame shrinks to `push ecx`.
+-// Fixed (rename1, 2026-10-24): the predicate was written as a temporary bound to a const reference
+-//   (`const unsigned long& bit = Random() & 1; return bit == 0;`); the plain `if` form above gives the same bytes.
+-// Shape: VC7.1 <algorithm> `_Adjust_heap`; the bottom case reuses idx (`first[idx - 1]`).
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-struct PointerLink { CBaseObject* item; int refs; };
+-class CBaseIntelligentPointer {
+-public:
+-    PointerLink* link;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* p) { CBaseIntelligentPointer::SetPItem((CBaseObject*)p); }
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); return *this; }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        unsigned long bit = CMainGameComponent::Get()->RandomSeed.Random() & 1;
+-        if (bit != 0)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-void __fastcall _Push_heap(ThingPointer* first, long hole, long top, ThingPointer value, CDoNotUseBinaryPredicate pred);   // 0x00806990
+-
+-void __fastcall _Adjust_heap(ThingPointer* first, long hole, long bottom, ThingPointer value, CDoNotUseBinaryPredicate pred)
+-{
+-    long top = hole;
+-    long idx = 2 * hole + 2;
+-    for (; idx < bottom; idx = 2 * idx + 2) {
+-        if (pred(first[idx], first[idx - 1]))
+-            --idx;
+-        first[hole] = first[idx], hole = idx;
+-    }
+-    if (idx == bottom) {
+-        first[hole] = first[idx - 1];
+-        hole = idx - 1;
+-    }
+-    _Push_heap(first, hole, top, value, pred);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp b/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
+--- a/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
++++ b/rebuild/src/compiled/00/80/global_popheap_008081b0.cpp
+@@ -1,34 +1,7 @@
+-// _global::__pop_heap(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>* result, CIntelligentPointer<CThing> value, CDoNotUseBinaryPredicate comp, int*) -- SGI pop_heap core: *result = *first, then sift `value` down from the root
+-// Leaf: __pop_heap
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x008081B0, length 92 bytes. The catalog label "CTCInventoryBase::GetItemDescription"
+-// is propagated over a byte-identical skeleton and wrong: this is the SGI
+-//   __pop_heap(first, last, result, T value, Compare comp, Distance*) { *result = *first;
+-//                                                                      __adjust_heap(first, Distance(0), Distance(last - first), value, comp); }
+-// instantiated for CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C + item) with the anonymous-namespace
+-// CDoNotUseBinaryPredicate (callers 0x00808437 / 0x00808CB7 are the matching pop_heap/sort_heap front ends).
+-// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50, ::SetPItem @ 0x00A01B90, ::CBaseIntelligentPointer() @ 0x00A01B10,
+-// ::~CBaseIntelligentPointer @ 0x00A01C10, __adjust_heap<CIntelligentPointer<CThing>*, int, ..., CDoNotUseBinaryPredicate> @ 0x00807520.
+-// Shape: the SGI algorithm TUs are /Gr (free templates are __fastcall: first in ecx, the second argument in edx, `ret 14h` for
+-// result + the 8-byte value + comp + Distance*); this TU is speed-optimised (`mov eax,[esp+1Ch] ; push eax` for comp, no
+-// "s" pass-through push). The element copy for __adjust_heap is built in the argument area by the inlined user copy
+-// constructor (base constructor, vtable store, SetPItem(other.GetPItem())); the assignment and the copy constructor must be
+-// __forceinline. The by-value `value` parameter is destroyed by this callee at the end (`lea ecx,[esp+14h] ; call ~`).
+-#include "fable_compiler.h"
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerThing(const CIntelligentPointerThing& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-    FABLE_FORCEINLINE CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem(other.GetPItem()); return *this; }
+-};
+-struct CDoNotUseBinaryPredicate { };
+-void __fastcall __adjust_heap(CIntelligentPointerThing* first, long holeIndex, long len,
+-                              CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp);   // 0x00807520
+-void __fastcall __pop_heap(CIntelligentPointerThing* first, CIntelligentPointerThing* last, CIntelligentPointerThing* result,
+-                           CIntelligentPointerThing value, CDoNotUseBinaryPredicate comp, long*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, 0, long(last - first), value, comp);
+-}
+\ No newline at end of file
++// void std::__pop_heap<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int *)
++// Leaf: ??$__pop_heap@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00V1@VCDoNotUseBinaryPredicate@?A0x00000000@@PAH@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x008081B0.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/STL_makeheap_00808230.cpp b/rebuild/src/compiled/00/80/STL_makeheap_00808230.cpp
+--- a/rebuild/src/compiled/00/80/STL_makeheap_00808230.cpp
++++ b/rebuild/src/compiled/00/80/STL_makeheap_00808230.cpp
+@@ -1,5 +1,5 @@
+-// std::__make_heap(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CDoNotUseBinaryPredicate comp, CIntelligentPointer<CThing>*, int*) -- STLport make_heap of intelligent thing pointers under the coin-flip predicate (sift every parent down, last parent first)
+-// Leaf: ??$__make_heap@
++// void std::__make_heap<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing>, int>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing> *, int *)
++// Leaf: ??$__make_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@V1@H@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@0PAH@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00808230, 102 bytes, /Gr `__fastcall` (first in ecx -- spilled to the
+ //   `push ecx` frame word, last in edx), the 4-byte predicate and the two type pointers on the stack, `ret 0Ch`.
+ // Name: STLport `__make_heap<CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate, CIntelligentPointer<CThing>, int>`
+@@ -10,49 +10,7 @@
+ //   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }` -- the
+ //   value is copy-constructed in its argument slot (base ctor, vtable store, SetPItem(GetPItem())); `first + parent`
+ //   is strength-reduced to a pointer stepping down by 8.
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-};
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const CIntelligentPointer<CThing>&, const CIntelligentPointer<CThing>&) const;
+-};
+-}
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __value,
+-                              _Compare __comp);   // 0x00807520
+-
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*, _Distance*)
+-{
+-    if (__last - __first < 2) return;
+-    _Distance __len = __last - __first;
+-    _Distance __parent = (__len - 2) / 2;
+-
+-    for (;;) {
+-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
+-        if (__parent == 0) return;
+-        __parent--;
+-    }
+-}
+-
+-template void __fastcall __make_heap(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate,
+-                                     CIntelligentPointer<CThing>*, int*);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/STL_unguardedpartition_00808950.cpp b/rebuild/src/compiled/00/80/STL_unguardedpartition_00808950.cpp
+--- a/rebuild/src/compiled/00/80/STL_unguardedpartition_00808950.cpp
++++ b/rebuild/src/compiled/00/80/STL_unguardedpartition_00808950.cpp
+@@ -1,104 +1,7 @@
+-// std::__unguarded_partition(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing> pivot, CDoNotUseBinaryPredicate comp) -- STLport introsort partition step of the thing-pointer shuffle: every comparison is a coin flip from the world's random seed; returns the cut
+-// Leaf: ??$__unguarded_partition@
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808950, 217 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
+-//   last in edx), the 8-byte pivot and the 4-byte predicate by value on the stack, `ret 0Ch`; the pivot is destroyed
+-//   by the callee.
+-// Name: STLport `__unguarded_partition<CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>,
+-//   `anonymous namespace'::CDoNotUseBinaryPredicate>`; the catalog's "std_partition_Generic" is descriptive.
+-// Callees: GFROR13 0x00497890 (landed, __fastcall), CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 /
+-//   SetPItem 0x00A01B90 / dtor 0x00A01C10; CIntelligentPointer<CThing> vtable 0x01238C6C. Global: the world
+-//   0x013B86A0, random seed at +0x1613C.
+-// Shape: STLport `for (;;) { while (comp(*first, pivot)) ++first; --last; while (comp(pivot, *last)) --last; if
+-//   (!(first < last)) return first; iter_swap(first, last); ++first; }` with the coin-flip predicate inlined (the
+-//   landed 0x00805FE0 form: `seed = ROR13(seed * 0x24A1 + 0x24DF); if (seed & 1) return false; return true;`);
+-//   iter_swap is STLport's swap through a frame temporary (copy ctor, two SetPItem assignments, base destructor).
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& p)
+-    {
+-        SetPItem(p.GetPItem());
+-        return *this;
+-    }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        if (CMainGameComponent::Get()->RandomSeed.Random() & 1)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-namespace std {
+-template <class _Tp> inline void swap(_Tp& __a, _Tp& __b)
+-{
+-    _Tp __tmp = __a;
+-    __a = __b;
+-    __b = __tmp;
+-}
+-template <class _ForwardIter1, class _ForwardIter2> inline void iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2)
+-{
+-    swap(*__i1, *__i2);
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
+-{
+-    for (;;) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-
+-template ThingPointer* __fastcall __unguarded_partition(ThingPointer*, ThingPointer*, ThingPointer, CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// CIntelligentPointer<CThing> * std::__unguarded_partition<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__unguarded_partition@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIPAV?$CIntelligentPointer@VCThing@@@@PAV1@0V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00808950, 217 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/std_linearinsert_00809650.cpp b/rebuild/src/compiled/00/80/std_linearinsert_00809650.cpp
+--- a/rebuild/src/compiled/00/80/std_linearinsert_00809650.cpp
++++ b/rebuild/src/compiled/00/80/std_linearinsert_00809650.cpp
+@@ -1,94 +1,7 @@
+-// std::__linear_insert(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing> val, CDoNotUseBinaryPredicate comp) -- STLport insertion-sort step under the coin-flip predicate: either shift [first, last) up one and put val first, or hand val to __unguarded_linear_insert
+-// Leaf: ??$__linear_insert@
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00809650, 172 bytes, /Gr `__fastcall` (first ecx, last edx, the 8-byte pointer and the
+-//   4-byte predicate on the stack, `ret 0Ch`); the callee destroys its by-value pointer.
+-// Identity (proven): bound ??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@UCDoNotUseBinaryPredicate@...; the only
+-//   caller is the landed __insertion_sort 0x00809F30, which names it so.
+-// Callees: GFROR13 0x00497890 (the predicate's seed step, inlined), __copy_backward<CIntelligentPointer<CThing>*, ..., int>
+-//   0x00655884 (the random_access_iterator_tag homed in the dead predicate slot), __unguarded_linear_insert 0x00806910,
+-//   CBaseIntelligentPointer ctor 0x00A01B10 / GetPItem 0x00A01B50 / SetPItem 0x00A01B90 / dtor 0x00A01C10; vtable 0x01238C6C.
+-// Shape: STLport 4.6 _algo.c `if (__comp(__val, *__first)) { copy_backward(__first, __last, __last + 1); *__first = __val; }
+-//   else __unguarded_linear_insert(__last, __val, __comp);` with the predicate of the landed _Adjust_heap 0x00807520.
+-//   The empty tag's no-op user ctor is a modelling device (an implicit one stores its byte before the call), not a PDB fact.
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); return *this; }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        unsigned long bit = CMainGameComponent::Get()->RandomSeed.Random() & 1;
+-        if (bit != 0)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-namespace std {
+-struct random_access_iterator_tag { random_access_iterator_tag() { } };   // user ctor: no tag-byte store (see Shape)
+-template <class _RandomAccessIter, class _BidirectionalIter, class _Distance>
+-_BidirectionalIter __fastcall __copy_backward(_RandomAccessIter __first, _RandomAccessIter __last, _BidirectionalIter __result,
+-                                              const random_access_iterator_tag&, _Distance*);   // 0x00655884
+-template <class _BI1, class _BI2>
+-inline _BI2 copy_backward(_BI1 __first, _BI1 __last, _BI2 __result)
+-{
+-    return __copy_backward(__first, __last, __result, random_access_iterator_tag(), (int*)0);
+-}
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00806910
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp)
+-{
+-    if (__comp(__val, *__first)) {
+-        copy_backward(__first, __last, __last + 1);
+-        *__first = __val;
+-    }
+-    else
+-        __unguarded_linear_insert(__last, __val, __comp);
+-}
+-
+-template void __fastcall __linear_insert(ThingPointer*, ThingPointer*, ThingPointer, CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// void std::__linear_insert<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate)
++// Leaf: ??$__linear_insert@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00809650, 172 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/STL_sortheap_00809700.cpp b/rebuild/src/compiled/00/80/STL_sortheap_00809700.cpp
+--- a/rebuild/src/compiled/00/80/STL_sortheap_00809700.cpp
++++ b/rebuild/src/compiled/00/80/STL_sortheap_00809700.cpp
+@@ -1,5 +1,5 @@
+-// std::sort_heap(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CDoNotUseBinaryPredicate comp) -- STLport heap sort of intelligent thing pointers under the coin-flip predicate: pop the root to the back until one element remains
+-// Leaf: ??$sort_heap@
++// void std::sort_heap<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$sort_heap@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00809700, 174 bytes, /Gr `__fastcall` (first in ecx, last in edx), the
+ //   4-byte predicate by value, `ret 4`; an `and esp,-8` aligned frame (the 8-byte pointer temporary in the loop).
+ // Name: STLport `sort_heap<CIntelligentPointer<CThing>*, `anonymous namespace'::CDoNotUseBinaryPredicate>` (the
+@@ -12,67 +12,7 @@
+ //   __pop_heap all inlined: `_Tp val(*(last - 1)); *(last - 1) = *first; __adjust_heap(first, 0, (last - 1) - first,
+ //   val, comp);` -- val is a frame temporary (copy ctor: base ctor, vtable store, SetPItem(GetPItem())), copied again
+ //   into the callee's argument slot, and destroyed after the call.
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& p)
+-    {
+-        SetPItem(p.GetPItem());
+-        return *this;
+-    }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const;
+-};
+-}
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __value,
+-                              _Compare __comp);   // 0x00807520
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare>
+-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
+-{
+-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
+-}
+-
+-template <class _RandomAccessIterator, class _Compare>
+-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __pop_heap_aux(__first, __last, (ThingPointer*)0, __comp);
+-}
+-
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    while (__last - __first > 1)
+-        pop_heap(__first, __last--, __comp);
+-}
+-
+-template void __fastcall sort_heap(ThingPointer*, ThingPointer*, CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/std_insertionsort_00809f30.cpp b/rebuild/src/compiled/00/80/std_insertionsort_00809f30.cpp
+--- a/rebuild/src/compiled/00/80/std_insertionsort_00809f30.cpp
++++ b/rebuild/src/compiled/00/80/std_insertionsort_00809f30.cpp
+@@ -1,5 +1,5 @@
+-// std::__insertion_sort(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CDoNotUseBinaryPredicate comp) -- STLport insertion sort of intelligent thing pointers under the coin-flip predicate: every element after the first goes through the out-of-line __linear_insert(first, i, *i, comp)
+-// Leaf: ??$__insertion_sort@
++// void std::__insertion_sort<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__insertion_sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00809F30, 80 bytes, /Gr `__fastcall` (first ecx, last edx, the 4-byte predicate on the
+ //   stack, `ret 4`).
+ // Identity (probable): the player-targeting TU's thing-pointer shuffle (`anonymous namespace'::CDoNotUseBinaryPredicate, as the
+@@ -8,43 +8,7 @@
+ //   by-value argument slot. Callers 0x0080A800 / 0x0080A81E (__final_insertion_sort) and 0x0080B53D / 0x0080B557.
+ // Callees: STLport __linear_insert(first, last, value, comp) 0x00809650, CBaseIntelligentPointer ctor 0x00A01B10 /
+ //   GetPItem 0x00A01B50 / SetPItem 0x00A01B90 (the callee destroys its by-value argument).
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const;
+-};
+-}
+-
+-namespace std {
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __linear_insert(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00809650
+-
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__first == __last)
+-        return;
+-    for (_RandomAccessIter __i = __first + 1; __i != __last; ++__i)
+-        __linear_insert(__first, __i, ThingPointer(*__i), __comp);
+-}
+-
+-template void __fastcall __insertion_sort(ThingPointer*, ThingPointer*, CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/std_partialsort_0080a240.cpp b/rebuild/src/compiled/00/80/std_partialsort_0080a240.cpp
+--- a/rebuild/src/compiled/00/80/std_partialsort_0080a240.cpp
++++ b/rebuild/src/compiled/00/80/std_partialsort_0080a240.cpp
+@@ -1,111 +1,7 @@
+-// std::__partial_sort(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* middle, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate comp) -- STLport partial sort of the thing-pointer shuffle (heap-sort fallback of the introsort): heapify [first, middle), pop every later element the coin-flip predicate prefers into the heap, then sort the heap
+-// Leaf: ??$__partial_sort@
+-// Naming wave 18: the global stand-in g_pWorld (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
+-//   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0080A240, 252 bytes, /Gr `__fastcall` (first ecx, middle edx; last, the
+-//   value-type pointer and the 4-byte predicate on the stack, `ret 0Ch`), `and esp,-8` frame.
+-// Identity: called from the landed __introsort_loop 0x0080AF70 (its depth-limit `partial_sort(first, last, last, comp)`,
+-//   which names this address) and 0x0080B01B. Template arguments as the PDB name set's
+-//   `(anonymous namespace)::CDoNotUseBinaryPredicate` instantiations; the catalog's "std_introsort_TargetPointHeapsort"
+-//   is descriptive.
+-// Callees: __make_heap(first, last, comp, _Tp*, int*) 0x00808230 (landed), __adjust_heap(first, hole, len, value, comp)
+-//   0x00807520 (landed), sort_heap(first, last, comp) 0x00809700, GFROR13 0x00497890 (the inline predicate),
+-//   CBaseIntelligentPointer ctor / GetPItem / SetPItem / dtor 0x00A01B10 / 0x00A01B50 / 0x00A01B90 / 0x00A01C10;
+-//   CIntelligentPointer<CThing> vtable 0x01238C6C. Global: the world 0x013B86A0 (random seed +0x1613C).
+-// Shape: STLport `make_heap(first, middle, comp); for (i = middle; i < last; ++i) if (comp(*i, *first))
+-//   __pop_heap(first, middle, i, _Tp(*i), comp, (int*)0); sort_heap(first, middle, comp);` -- the predicate inline (the
+-//   landed 0x00807520 named-local coin: `and eax,1` parked in a frame word), __pop_heap `__forceinline` (assign
+-//   *first to *i, then __adjust_heap with the temporary copied into its argument slot), the temporary destroyed after.
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+-struct CRandomSeed {
+-    unsigned long Seed;
+-    unsigned long Random()
+-    {
+-        Seed = Seed * 0x24a1 + 0x24df;
+-        Seed = GFROR13(Seed);
+-        return Seed;
+-    }
+-};
+-
+-class CMainGameComponent {
+-protected:
+-    static CMainGameComponent* PMainGameComponent;      // 0x013B86A0 ?PMainGameComponent@CMainGameComponent@@1PAV1@A (protected static; ESTABLISHED_SPELLINGS)
+-public:
+-    static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
+-private: public:
+-    unsigned char _pad[0x1613c];
+-    CRandomSeed RandomSeed;                     // +0x1613c
+-};
+-
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); return *this; }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const
+-    {
+-        unsigned long bit = CMainGameComponent::Get()->RandomSeed.Random() & 1;
+-        if (bit != 0)
+-            return false;
+-        return true;
+-    }
+-};
+-}
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*,
+-                            _Distance*);                                                             // 0x00808230
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);                                                      // 0x00807520
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp);   // 0x00809700
+-
+-template <class _RandomAccessIterator, class _Compare>
+-inline void make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __make_heap(__first, __last, __comp, (ThingPointer*)0, (int*)0);
+-}
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-FABLE_FORCEINLINE void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last,
+-                              _RandomAccessIterator __result, _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp)
+-{
+-    make_heap(__first, __middle, __comp);
+-    for (_RandomAccessIter __i = __middle; __i < __last; ++__i)
+-        if (__comp(*__i, *__first))
+-            __pop_heap(__first, __middle, __i, _Tp(*__i), __comp, (int*)0);
+-    sort_heap(__first, __middle, __comp);
+-}
+-
+-template void __fastcall __partial_sort(ThingPointer*, ThingPointer*, ThingPointer*, ThingPointer*,
+-                                        CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// void std::__partial_sort<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$__partial_sort@PAV?$CIntelligentPointer@VCThing@@@@V1@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@000VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0080A240, 252 bytes.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/STL_introsortloop_0080af70.cpp b/rebuild/src/compiled/00/80/STL_introsortloop_0080af70.cpp
+--- a/rebuild/src/compiled/00/80/STL_introsortloop_0080af70.cpp
++++ b/rebuild/src/compiled/00/80/STL_introsortloop_0080af70.cpp
+@@ -1,5 +1,5 @@
+-// std::__introsort_loop(CIntelligentPointer<CThing>* first, CIntelligentPointer<CThing>* last, CIntelligentPointer<CThing>*, int depth_limit, CDoNotUseBinaryPredicate comp) -- STLport introsort recursion of the thing-pointer shuffle: partition around a coin-flip median, recurse on the right part, loop on the left; heap-sort fallback when the depth runs out
+-// Leaf: ??$__introsort_loop@
++// void std::__introsort_loop<CIntelligentPointer<CThing> *, CIntelligentPointer<CThing>, int, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, int, CDoNotUseBinaryPredicate)
++// Leaf: ??$__introsort_loop@PAV?$CIntelligentPointer@VCThing@@@@V1@HVCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@00HVCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080AF70, 181 bytes (+ int3 padding), /Gr `__fastcall` (first in ecx,
+ //   last in edx), the value-type pointer, the depth limit and the 4-byte predicate on the stack, `ret 0Ch`.
+ // Name: STLport `__introsort_loop<CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, int,
+@@ -13,63 +13,7 @@
+ //   first) / 2), *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }`
+ //   -- the comparator is loaded once (ebp) and pushed before the depth test; the pivot is copy-constructed in its
+ //   argument slot from the median's reference (parked in the dead comparator slot across the base constructor).
+-#include "fable_compiler.h"
+-class CThing;
+-class CBaseObject;
+-
+-class CBaseIntelligentPointer {
+-public:
+-    void* PData;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();         // 0x00A01C10
+-    CBaseObject* GetPItem() const;              // 0x00A01B50
+-    void SetPItem(CBaseObject* item);           // 0x00A01B90
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C for CThing
+-public:
+-    FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer& p) { SetPItem(p.GetPItem()); }
+-};
+-typedef CIntelligentPointer<CThing> ThingPointer;
+-
+-namespace {
+-struct CDoNotUseBinaryPredicate {
+-    char m_tag;
+-    bool operator()(const ThingPointer&, const ThingPointer&) const;
+-};
+-}
+-
+-namespace std {
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp);   // 0x00805FE0
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot,
+-                                                   _Compare __comp);   // 0x00808950
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp);   // 0x0080A240
+-template <class _RandomAccessIter, class _Compare>
+-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
+-{
+-    __partial_sort(__first, __middle, __last, (ThingPointer*)0, __comp);
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp)
+-{
+-    _RandomAccessIter __cut;
+-    while (__last - __first > 16) {
+-        if (__depth_limit == 0) {
+-            partial_sort(__first, __last, __last, __comp);
+-            return;
+-        }
+-        --__depth_limit;
+-        __cut = __unguarded_partition(__first, __last,
+-                                      _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+-                                      __comp);
+-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+-        __last = __cut;
+-    }
+-}
+-
+-template void __fastcall __introsort_loop(ThingPointer*, ThingPointer*, ThingPointer*, int, CDoNotUseBinaryPredicate);
+-}
+\ No newline at end of file
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: Option S thin row: this function stands in the unit of 0x0080B4F0, its retail object file.
++#include "../src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp"
+diff --git a/rebuild/src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp b/rebuild/src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp
+--- a/rebuild/src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp
++++ b/rebuild/src/compiled/00/80/global_SortSElement80080b4f0_0080b4f0.cpp
+@@ -1,48 +1,57 @@
+-// SGI sort<SElement8*, Compare>(8-byte elements) -- introsort loop @ 0x0080AF70 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
++// void std::sort<CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate>(CIntelligentPointer<CThing> *, CIntelligentPointer<CThing> *, CDoNotUseBinaryPredicate)
++// Leaf: ??$sort@PAV?$CIntelligentPointer@VCThing@@@@VCDoNotUseBinaryPredicate@?A0x00000000@@@std@@YIXPAV?$CIntelligentPointer@VCThing@@@@0VCDoNotUseBinaryPredicate@?A0x00000000@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0080B4F0, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 8) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x80] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 12 bodies of this shape.
++// Name: the STLport function of this body; class and element names as in Ego_r.pdb / FableWin.pdb, whose library has the
++//   counterpart (_X for STLport's __x).
++// TU: one unit with 0x00805FE0, 0x00806910, 0x00806990, 0x00807320, 0x00807520, 0x008081B0, 0x00808230, 0x00808950, 0x00809650,
++//   0x00809700, 0x00809F30, 0x0080A240, 0x0080AF70 (Option S thin rows): caller and function carry the same names, as in one
++//   retail object file.
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SAMPLEBANK_WORLDSEED
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "fable_compiler.h"
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CMainGameComponent.h"
++#include "engine/GFRandom.h"
+ 
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
++class CThing;
+ 
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
++namespace std {
++template <> CIntelligentPointer<CThing>* FABLE_FASTCALL __copy_backward(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*,
++                                                                        CIntelligentPointer<CThing>*, const random_access_iterator_tag&, int*);   // 0x00655884
+ }
+ 
+-void __fastcall IntrosortLoop_0080af70(SElement8* first, SElement8* last, SElement8* valueType, long depthLimit, SCompare comp);   // 0x0080AF70
+-void __fastcall InsertionSort_00809f30(SElement8* first, SElement8* last, SCompare comp);   // 0x00809F30
+-void __fastcall UnguardedInsertionSortAux_00807320(SElement8* first, SElement8* last, SElement8* valueType, SCompare comp);   // 0x00807320
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_00809f30(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00807320(first + 16, last, (SElement8*)0, comp);
++namespace {
++class CDoNotUseBinaryPredicate {   // Ego_r.pdb / FableWin.pdb: the comparator of a random order
++public:
++    bool operator()(const CIntelligentPointer<CThing>& a, const CIntelligentPointer<CThing>& b) const
++    {
++        if (GFRandom(2, CMainGameComponent::Get()->GetWorldSeed()))
++            return false;
++        return true;
+     }
+-    else
+-        InsertionSort_00809f30(first, last, comp);
++};
+ }
+-void __fastcall Sort_SElement8_0080b4f0(SElement8* first, SElement8* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0080af70(first, last, (SElement8*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++
++namespace std { template void FABLE_FASTCALL sort(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CDoNotUseBinaryPredicate); }
++namespace std { template void FABLE_FASTCALL __pop_heap(CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>*, CIntelligentPointer<CThing>, CDoNotUseBinaryPredicate, int*); }

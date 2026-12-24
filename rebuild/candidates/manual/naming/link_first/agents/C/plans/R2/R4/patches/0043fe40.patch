@@ -1,0 +1,184 @@
+diff --git a/rebuild/src/compiled/00/43/stdListbaseCWideString_clear_0043fe40.cpp b/rebuild/src/compiled/00/43/stdListbaseCWideString_clear_0043fe40.cpp
+--- a/rebuild/src/compiled/00/43/stdListbaseCWideString_clear_0043fe40.cpp
++++ b/rebuild/src/compiled/00/43/stdListbaseCWideString_clear_0043fe40.cpp
+@@ -1,42 +1,49 @@
+-// std::_List_base<CWideString>::clear() -- destroy and free every node, leave the sentinel linked to itself
+-// Leaf: ?clear@?$_List_base@
+-// Retail: Fable.exe @ 0x0043FE40, 56 bytes, plain `ret`; callers 0x0043A5EE, 0x00440653, 0x00440D43. Catalog label
++// public: void __thiscall std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage>>::clear(void)
++// Leaf: ?clear@?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAEXXZ
++// Retail: Fable.exe @ 0x0043FE40, 56 bytes.
+ // CGuiControlTreePane::SortTreeRecursively is wrong: STLport _List_base::clear -- walk from the sentinel's _M_next,
+ // for each node ~CWideString on its value (node +8, 0x0099B510) and free(node) (0x00BFEA14), then point the sentinel's
+ // _M_next / _M_prev back at itself. The sibling rows 0x00440730 / 0x00440770 / 0x0043F230 are the same template over
+ // other element types.
+ // Layout: STLport list -- one sentinel-node pointer; node {_M_next +0, _M_prev +4, _M_data +8}.
+ // Shape: /O2 (`lea ecx,[ecx]` loop-head pad, end re-read from the sentinel pointer every pass).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include <stdlib.h>
+-class CWideString {
+-public:
+-    void* PData;
+-    ~CWideString();                                      // 0x0099B510
++class CWideString { public: void* PData; ~CWideString(); };   // 0x0099B510
++namespace NPlayerGui {
++class CScreenMessage { public:                      // 24-byte list node, Ego_r.pdb
++    CWideString Text;                                // +0x00
++    long FramesToShowFor;                            // +0x04
++    long NumberOfCharactersShowing;                  // +0x08
++    long LinesInText;                                // +0x0c
+ };
++}
+ namespace std {
+-struct _List_node_base {
+-    _List_node_base* _M_next;                            // +0x00
+-    _List_node_base* _M_prev;                            // +0x04
+-};
+-template <class T> struct _List_node : public _List_node_base {
+-    T _M_data;                                           // +0x08
+-};
+-template <class T> inline void _Destroy(T* p) { p->~T(); }
+-template <class T> class _List_base {
+-public:
+-    _List_node<T>* _M_node;                              // sentinel
+-    void clear()
++template <class T> class allocator;
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };   // +0x08
++template <class T, class A> class _List_base { public:
++    _List_node_base* _M_node;                            // sentinel
++    void clear();
++    ~_List_base()
+     {
+-        _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
+-        while (cur != _M_node) {
+-            _List_node<T>* tmp = cur;
+-            cur = (_List_node<T>*)cur->_M_next;
+-            _Destroy(&tmp->_M_data);
+-            free(tmp);
+-        }
+-        _M_node->_M_next = _M_node;
+-        _M_node->_M_prev = _M_node;
++        clear();
++        if (_M_node)
++            free(_M_node);
+     }
+ };
++template <class T, class A = allocator<T> > class list : public _List_base<T, A> { };
+ }
+-template class std::_List_base<CWideString>;
+\ No newline at end of file
++template <class T, class A> void std::_List_base<T, A>::clear()
++{
++    _List_node<T>* cur = (_List_node<T>*)_M_node->_M_next;
++    while (cur != _M_node) {
++        _List_node<T>* tmp = cur;
++        cur = (_List_node<T>*)cur->_M_next;
++        tmp->_M_data.~T();
++        free(tmp);
++    }
++    _M_node->_M_next = _M_node;
++    _M_node->_M_prev = _M_node;
++}
++template void std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage> >::clear();
+diff --git a/rebuild/src/compiled/00/44/std_list_T_00440650_dtor_00440650.cpp b/rebuild/src/compiled/00/44/std_list_T_00440650_dtor_00440650.cpp
+--- a/rebuild/src/compiled/00/44/std_list_T_00440650_dtor_00440650.cpp
++++ b/rebuild/src/compiled/00/44/std_list_T_00440650_dtor_00440650.cpp
+@@ -1,19 +1,31 @@
+-// std::list<T_00440650>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x0043FE40) then free the sentinel node
+-// Leaf: ??1list_T_00440650@std@@
+-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/44/CActiveFile_OnReadFinished_00440650.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x0043FE40) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder
++// public: __thiscall std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage>>::~_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage>>(void)
++// Leaf: ??1?$_List_base@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00440650, 25 bytes.
+-
+-extern "C" void __cdecl free(void*);
+-namespace std {
+-struct list_T_00440650 {
+-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
+-    void clear();                                    // 0x0043FE40 (_List_base::clear, out of line)
+-    ~list_T_00440650();
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#include <stdlib.h>
++class CWideString { public: void* PData; ~CWideString(); };   // 0x0099B510
++namespace NPlayerGui {
++class CScreenMessage { public:                      // 24-byte list node, Ego_r.pdb
++    CWideString Text;                                // +0x00
++    long FramesToShowFor;                            // +0x04
++    long NumberOfCharactersShowing;                  // +0x08
++    long LinesInText;                                // +0x0c
+ };
+ }
+-std::list_T_00440650::~list_T_00440650()
+-{
+-    clear();
+-    if (_M_node)
+-        free(_M_node);
++namespace std {
++template <class T> class allocator;
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };   // +0x08
++template <class T, class A> class _List_base { public:
++    _List_node_base* _M_node;                            // sentinel
++    void clear();
++    ~_List_base()
++    {
++        clear();
++        if (_M_node)
++            free(_M_node);
++    }
++};
++template <class T, class A = allocator<T> > class list : public _List_base<T, A> { };
+ }
++template std::_List_base<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage> >::~_List_base();
+diff --git a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440d40.cpp b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440d40.cpp
+--- a/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440d40.cpp
++++ b/rebuild/src/compiled/00/44/CActiveFile_OnReadFinished_00440d40.cpp
+@@ -1,16 +1,31 @@
+-struct CActiveFile {
+-// Leaf: OnReadFinished
+-    void* p; // +0x0
+-    void* q; // +0x4
++// public: __thiscall std::list<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage>>::~list<NPlayerGui::CScreenMessage, std::allocator<NPlayerGui::CScreenMessage>>(void)
++// Leaf: ??1?$list@VCScreenMessage@NPlayerGui@@V?$allocator@VCScreenMessage@NPlayerGui@@@std@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00440D40.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include <stdlib.h>
++class CWideString { public: void* PData; ~CWideString(); };   // 0x0099B510
++namespace NPlayerGui {
++class CScreenMessage { public:                      // 24-byte list node, Ego_r.pdb
++    CWideString Text;                                // +0x00
++    long FramesToShowFor;                            // +0x04
++    long NumberOfCharactersShowing;                  // +0x08
++    long LinesInText;                                // +0x0c
+ };
+-
+-extern "C" void __fastcall CActiveFile_Helper_0043fe40(CActiveFile* self);
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-
+-void __fastcall CActiveFile_OnReadFinished(CActiveFile* self)
+-{
+-    CActiveFile_Helper_0043fe40(self);
+-    void* p = self->p;
+-    if (p)
+-        free(p);
+-}
+\ No newline at end of file
++}
++namespace std {
++template <class T> class allocator;
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };   // +0x08
++template <class T, class A> class _List_base { public:
++    _List_node_base* _M_node;                            // sentinel
++    void clear();
++    ~_List_base()
++    {
++        clear();
++        if (_M_node)
++            free(_M_node);
++    }
++};
++template <class T, class A = allocator<T> > class list : public _List_base<T, A> { };
++}
++void EmitListDestructor_00440d40(std::list<NPlayerGui::CScreenMessage>* object) { object->~list(); }   // forces the implicit destructor into the object; not part of the retail body

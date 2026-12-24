@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/45/CExpressionDef_Transfer_004569a7.cpp b/rebuild/src/compiled/00/45/CExpressionDef_Transfer_004569a7.cpp
+--- a/rebuild/src/compiled/00/45/CExpressionDef_Transfer_004569a7.cpp
++++ b/rebuild/src/compiled/00/45/CExpressionDef_Transfer_004569a7.cpp
+@@ -7,12 +7,12 @@
+ #pragma optimize("s",on)
+ #include <stddef.h>
+ class CDefString;
++class CDefIndex;
+ enum EOpinionDeedType { };
+ enum EGameEventType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
+ enum EExpressionInventoryType { };   // PLAN5 P4A_TR1: the Transfer<T> argument type
+ class CPersistContext { public:
+  template <class T> void Transfer(T& value); //0045228f
+- void TransferDefIndex(int&); //004522f4
+  
+  
+ };
+@@ -45,7 +45,7 @@
+  c.Transfer(*(CDefString*)&(SpriteOverrideText_TablePos));
+  c.Transfer(*(CDefString*)&(SoundCriteria_TablePos));
+  c.Transfer(*(CDefString*)&(LoopSoundCriteria_TablePos));
+- c.TransferDefIndex(DummyObject_Val);
++ c.Transfer(*(CDefIndex*)&(DummyObject_Val));
+  c.Transfer(*(EGameEventType*)&(GameEventType));
+  c.Transfer(*(CDefString*)&(ScriptName_TablePos));
+  c.Transfer(ScriptLoadResources);
+@@ -57,4 +57,4 @@
+  c.Transfer(ReplaceHeldItemWhenDone);
+  c.Transfer(*(unsigned long*)&(TextTag));
+  c.Transfer(*(EExpressionInventoryType*)&(ExpressionType));
+-}
+\ No newline at end of file
++}

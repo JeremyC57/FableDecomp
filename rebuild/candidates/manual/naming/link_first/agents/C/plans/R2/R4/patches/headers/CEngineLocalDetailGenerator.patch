@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/CEngineLocalDetailGenerator.h b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+--- a/rebuild/include/engine/CEngineLocalDetailGenerator.h
++++ b/rebuild/include/engine/CEngineLocalDetailGenerator.h
+@@ -11,6 +11,10 @@
+ #include "engine/CEngineComponent.h"
+ class CEngineInit;
+ class CEngineLocalDetailGenerator : public CEngineComponent {
++#ifdef FABLE_RETAIL_CENGINELOCALDETAILGENERATOR_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00B5A090
++public: virtual ~CEngineLocalDetailGenerator();
++private:
++#endif
+ public:
+     CEngineLocalDetailGenerator(bool);         // 0x00B59B60 ??0CEngineLocalDetailGenerator@@QAE@_N@Z
+     virtual unsigned long PeekSceneFilterFlags() const;

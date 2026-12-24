@@ -1,0 +1,99 @@
+diff --git a/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp b/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp
+--- a/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp
++++ b/rebuild/src/compiled/00/81/STL_unguardedpartition_0081b800.cpp
+@@ -1,5 +1,5 @@
+-// std::__unguarded_partition(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40 pivot, CKeyPairCompareLess comp) -- quicksort partition of the (long key, 36-byte payload) pairs around a by-value pivot; returns the cut
+-// Leaf: __unguarded_partition
++// std::pair<EHeroMorphType, CParticleMorphs::CEntry> * std::__unguarded_partition<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *
++// Leaf: ??$__unguarded_partition@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@PAU10@0U10@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0081B800, 109 bytes, `ret 2Ch` (link-time __fastcall /Gr TU: first in ecx, last in
+ //   edx, the 0x28-byte pivot and the empty comparator on the stack: 0x28 + 4 = 0x2C). No callees.
+ // Label: the catalog's "std_partition_10ElementSwap" is descriptive; the body is STLport `__unguarded_partition`, the
+@@ -9,49 +9,40 @@
+ //   < last)) return first; iter_swap(first, last); ++first; }` with the pivot key held in ebx; the inlined `__iter_swap`
+ //   temporary (pair copy ctor: key dword, then `rep movsd` x9) is homed in the dead pivot argument slot, the two
+ //   assignments are the implicit `rep movsd` x10.
+-struct SPayload36 {                         // 36-byte POD payload (copied as one block)
+-    unsigned long m_words[9];
+-};
+-
+-namespace std {
+-template <class A, class B> struct pair {
+-    A first;                                // +0x00
+-    B second;                               // +0x04
+-    pair(const pair& other) : first(other.first), second(other.second) {}
+-};
+-
+-typedef pair<long, SPayload36> SKeyedBlock40;
+-
+-struct CKeyPairCompareLess {                // empty, passed by value
+-    bool operator()(const SKeyedBlock40& a, const SKeyedBlock40& b) const { return a.first < b.first; }
+-};
+-
+-template <class ForwardIter1, class ForwardIter2, class T>
+-inline void __iter_swap(ForwardIter1 a, ForwardIter2 b, T*)
+-{
+-    T tmp = *a;
+-    *a = *b;
+-    *b = tmp;
+-}
+-
+-template <class ForwardIter1, class ForwardIter2>
+-inline void iter_swap(ForwardIter1 a, ForwardIter2 b)
+-{
+-    __iter_swap(a, b, (SKeyedBlock40*)0);
+-}
+-
+-SKeyedBlock40* __fastcall __unguarded_partition(SKeyedBlock40* first, SKeyedBlock40* last, SKeyedBlock40 pivot, CKeyPairCompareLess comp)
+-{
+-    for (;;) {
+-        while (comp(*first, pivot))
+-            ++first;
+-        --last;
+-        while (comp(pivot, *last))
+-            --last;
+-        if (!(first < last))
+-            return first;
+-        iter_swap(first, last);
+-        ++first;
+-    }
+-}
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 function of this body on the real element and comparator types, as its landed callers and callees spell
++//   it.
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_OUTOFLINE_CONVERSION
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
++#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPH_CTORS
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
++#define FABLE_RETAIL_CENGINETEXTUREMORPHSET_ADDTEXTUREMORPH_PASS26
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_CRGBCOLOUR
++#define FABLE_RETAIL_CRGBCOLOUR_CURSOR_COPY_INLINE_PASS22
++#define FABLE_RETAIL_CCOMPOSITEBLENDDESC_COPY_OWNER_PASS26
++#define FABLE_RETAIL_CTCHEROMORPH_TEXTURELAYERS
++#define FABLE_RETAIL_CTEXTUREMORPHS_ADD
++#define FABLE_RETAIL_CPARTICLEMORPHS_ADD
++#define FABLE_RETAIL_CVECTORMAP_INSERT_KEYVALUE
++#define FABLE_RETAIL_CVECTORMAP_INSERT_VALUE_TYPE
++#define FABLE_RETAIL_CVECTORMAP_SORT
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CTCHeroMorph.h"
++typedef std::pair<EHeroMorphType, CParticleMorphs::CEntry> TMorphPair;
++typedef CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry> TMorphLess;
++typedef CVectorMap<EHeroMorphType, CParticleMorphs::CEntry, TMorphLess> TMorphMap;
++template std::pair<EHeroMorphType, CParticleMorphs::CEntry>* __fastcall std::__unguarded_partition(std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>*, std::pair<EHeroMorphType, CParticleMorphs::CEntry>, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>);

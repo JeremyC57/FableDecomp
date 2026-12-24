@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp b/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
+--- a/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
++++ b/rebuild/src/compiled/00/64/CQuestInfoElementBar_CQuestInfoElementBar_0064a450.cpp
+@@ -1,5 +1,5 @@
+-// CQuestInfoElementBar::CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale) -- a quest-info bar tracking a thing: empty value range, one colour for both bar colours, the thing pointer, UID and map number recorded
+-// Leaf: ??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z
++// public: __thiscall NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::CQuestInfoElementBar(CThingPhysical const &, CRGBColour const &, long, float)
++// Leaf: ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0064A450, length 153 bytes, `ret 10h`.
+ // Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (catalog label "CVsyncCallbackTimerInfo" is
+ // propagated), CIntelligentPointer<const CThingPhysical>::CIntelligentPointer(const CThingPhysical*) @ 0x00655145.
+@@ -7,6 +7,7 @@
+ // at +0x48); the thing's UID at +0x18 and its map number (a short) at +0x8e.
+ // Shape: size TU (`optimize("s", on)` + `("y", off)`): each zero float is its own `fldz ; fstp`, the zero Graphic2 is
+ // `and dword [esi+34h],0`; both colours copy the same argument through the __forceinline CRGBColour copy ctor / Set.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+@@ -30,7 +31,10 @@
+     void* _M_finish;
+     void* _M_end_of_storage;
+ };
+-struct CQuestInfoElement {                         // 0x1c bytes in retail
++namespace NPlayerGui {
++class CDrawQuestInfo {
++public:
++class CQuestInfoElement { public:                         // 0x1c bytes in retail
+     virtual void v00();
+     long  ID;                                      // +0x04
+     long  ScriptID;                                // +0x08
+@@ -38,7 +42,8 @@
+     CEnginePrimitiveHandleVector PrimitiveHandles; // +0x10
+     CQuestInfoElement(float scale);                // 0x00656795 (catalog label "CVsyncCallbackTimerInfo" is propagated)
+ };
+-struct CQuestInfoElementBar : CQuestInfoElement {  // vtable 0x0125A444
++
++class CQuestInfoElementBar : public CQuestInfoElement { public:  // vtable 0x0125A444
+     float         Value;                           // +0x1c
+     float         MaxValue;                        // +0x20
+     float         MinValue;                        // +0x24
+@@ -50,13 +55,15 @@
+     CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
+     unsigned __int64 ThingUID;                     // +0x48 (8-aligned)
+     long          ThingMapNumber;                  // +0x50
+-    CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale);
++    CQuestInfoElementBar(const CThingPhysical& thing, const CRGBColour& colour, long graphic, float scale);
+     CQuestInfoElementBar(float maxValue, float minValue, const CRGBColour& colour, const CRGBColour& fadeColour,
+                          long graphic1, long graphic2, float scale);
+ };
+-CQuestInfoElementBar::CQuestInfoElementBar(CThingPhysical* thing, const CRGBColour& colour, long graphic, float scale)
++};
++}
++NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::CQuestInfoElementBar(const CThingPhysical& thing, const CRGBColour& colour, long graphic, float scale)
+     : CQuestInfoElement(scale), Value(0.0f), MaxValue(0.0f), MinValue(0.0f), Colour(colour), FadeColour(colour),
+-      Graphic1(graphic), Graphic2(0), ThingValid(true), PThing(thing), ThingUID(thing->m_UID),
+-      ThingMapNumber(thing->m_MapNumber)
++      Graphic1(graphic), Graphic2(0), ThingValid(true), PThing(&thing), ThingUID(thing.m_UID),
++      ThingMapNumber(thing.m_MapNumber)
+ {
+-}
+\ No newline at end of file
++}

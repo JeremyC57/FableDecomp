@@ -1,12 +1,36 @@
-diff --git a/00/57/global_ContainerEraseAndFree_0057fe82.cpp b/00/57/global_ContainerEraseAndFree_0057fe82.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/57/global_ContainerEraseAndFree_0057fe82.cpp
-@@ -0,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/57/global_ContainerEraseAndFree_0057fe82.cpp b/rebuild/src/compiled/00/57/global_ContainerEraseAndFree_0057fe82.cpp
+--- a/rebuild/src/compiled/00/57/global_ContainerEraseAndFree_0057fe82.cpp
++++ b/rebuild/src/compiled/00/57/global_ContainerEraseAndFree_0057fe82.cpp
+@@ -1,24 +1,10 @@
+-#pragma optimize("s",on)
+-#include <cstdlib>
+-
+-struct MapEraseState
+-{
+-    unsigned char* allocatorBase;
+-    long count;
+-    void Container_EraseAndFree(unsigned long node);
+-};
+-
+-extern "C" void* __cdecl EraseTreeNode(
+-    unsigned long node,
+-    unsigned char* linkA,
+-    unsigned char* linkB,
+-    unsigned char* linkC);
+-
+-void MapEraseState::Container_EraseAndFree(unsigned long node)
+-{
+-    unsigned char* base = allocatorBase;
+-    void* memory = EraseTreeNode(node, base + 4, base + 8, base + 12);
+-    if (memory != 0)
+-        std::free(memory);
+-    --count;
+-}
+\ No newline at end of file
 +// public: void __thiscall std::_Rb_tree< std::pair<void *const, float>, std::_Select1st<std::pair<void *const, float>>, std::less<void *>, std::allocator<std::pair<void *const, float>>>::erase(std::_Rb_tree_iterator<std::pair<void *const, float>, std::_Nonconst_traits<std::pair<void *const, float>>>)
 +// Leaf: ?erase@?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAEXU?$_Rb_tree_iterator@U?$pair@QAXM@std@@U?$_Nonconst_traits@U?$pair@QAXM@std@@@2@@2@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0057FE82.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +#define FABLE_RETAIL_STLP_TREE_ERASE
 +#define FABLE_RETAIL_STLP_TREE_ERASE_BODY
 +#include "stlport/fable_map.h"

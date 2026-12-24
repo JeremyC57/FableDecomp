@@ -1,0 +1,52 @@
+diff --git a/rebuild/src/compiled/00/66/CThingSearchTools_GetAllThings_0066e5a0.cpp b/rebuild/src/compiled/00/66/CThingSearchTools_GetAllThings_0066e5a0.cpp
+--- a/rebuild/src/compiled/00/66/CThingSearchTools_GetAllThings_0066e5a0.cpp
++++ b/rebuild/src/compiled/00/66/CThingSearchTools_GetAllThings_0066e5a0.cpp
+@@ -1,22 +1,8 @@
+-// CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) [TThing = CThingBuilding, TContainer = std::vector<CThingBuilding*>, TFilter = CThingFilter_None] -- append every scan-visible building (type mask 0x47) to the result vector
+-// Leaf: GetAllThings
+-// Naming (NF448, 2026-11-25): callee-only rebind of the list getter 0x0049C770 from the stand-in CThingSearchToolsMethods::PeekAllThings
+-// to its PDB spelling (Ego_r.pdb / FableWin.pdb) CThingSearchTools::PeekClassList() const (protected; this row's caller derives from
+-// CThingSearchTools), declared by the engine/CThingSearchTools.h add-only opt-in FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST; the row
+-// keeps its CThingList view of the returned std::list<CClass*>. Leaf bytes and relocation offsets unchanged.
++// public: void __thiscall CThingSearchTools::GetAllThings<CThingBuilding, std::vector<CThingBuilding *, std::allocator<CThingBuilding *>>, CThingFilter_None>(CThingFilter_None const &, std::vector<CThingBuilding *, std::allocator<CThingBuilding *>> &) const
++// Leaf: ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@VCThingFilter_None@@@CThingSearchTools@@QBEXABVCThingFilter_None@@AAV?$vector@PAVCThingBuilding@@V?$allocator@PAVCThingBuilding@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0066E5A0, 131 bytes (+ int3 padding to 144) (`ret 8`).
+-// Callees: PeekClassList() 0x0049C770, vector::_M_insert_overflow 0x004AC530; CThingFilter_None inlines to true.
+-// Identity (sweep3): TThing = CThingBuilding (the landed row invented a mask-0x47 placeholder type). CThingBuilding derives from
+-//   CThingGameObject (RTTI 0x0124509C: CThingBuilding, CThingGameObject, CThingPhysical, CThing, ...; CThingGameObject's mask is 7)
+-//   and adds the building bit 0x40; the overflow 0x004AC530 is shared with GetAllLeafThings<CThingBuilding, vector<CThingBuilding*>,
+-//   CThingFilter_None> 0x004AD700 (type list 3 = CThingBuilding). Ego_r/FableWin name GetAllThings with CThingFilter_None for a
+-//   non-zero mask only as ??$GetAllThings@VCThingBuilding@@V?$vector@PAVCThingBuilding@@...VCThingFilter_None@@@CThingSearchTools@@QBEX...
+-// Model: CThingSearchTools from engine/CThingSearchTools.h (`this` is only passed through to the list getter);
+-// CThing, the thing lists, the result container and the filters are local retail-layout models.
+-// Shape: scan test, then the type-mask test (mask copied into a local), then the filter on the thing reference.
+-// A vector push takes a by-value ThingCast<T> temporary (homed in the dead argument slot and shared with the
+-// __true_type tag: the same-TU noinline overflow stand-in shows VC7.1 the tag is never read); a list push
+-// inserts before end() reading end()->prev once; an intelligent-pointer push builds a named temporary.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGS_DECL
+ #define FABLE_RETAIL_CTHINGSEARCHTOOLS_PEEKCLASSLIST
+ #include "engine/CThingSearchTools.h"
+ #include <stdlib.h>
+@@ -168,13 +154,10 @@
+     bool operator()(const CThing&) const { return true; }
+ };
+ 
+-struct CThingSearchToolsMethods : CThingSearchTools {
+-    template <class TThing, class TContainer, class TFilter> void GetAllThings(const TFilter& filter, TContainer& result);
+-};
+ 
+ // Every scan-visible thing of the whole thing list that is of type TThing and passes the filter.
+ template <class TThing, class TContainer, class TFilter>
+-void CThingSearchToolsMethods::GetAllThings(const TFilter& filter, TContainer& result)
++void CThingSearchTools::GetAllThings(const TFilter& filter, TContainer& result) const
+ {
+     CThingList* things = const_cast<CThingList*>(reinterpret_cast<const CThingList*>(&PeekClassList()));
+     for (CThingList::iterator it = things->begin(); it != things->end(); ++it)
+@@ -185,4 +168,4 @@
+     }
+ }
+ 
+-template void CThingSearchToolsMethods::GetAllThings<CThingBuilding, std::vector<CThingBuilding*>, CThingFilter_None >(const CThingFilter_None&, std::vector<CThingBuilding*>&);
+\ No newline at end of file
++template void CThingSearchTools::GetAllThings<CThingBuilding, std::vector<CThingBuilding*>, CThingFilter_None >(const CThingFilter_None&, std::vector<CThingBuilding*>&) const;

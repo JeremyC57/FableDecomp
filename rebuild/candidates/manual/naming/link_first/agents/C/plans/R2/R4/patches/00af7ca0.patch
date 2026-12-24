@@ -1,18 +1,22 @@
-diff --git a/00/af/CDecal_Delete_00af7ca0.cpp b/00/af/CDecal_Delete_00af7ca0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/af/CDecal_Delete_00af7ca0.cpp
-@@ -0,0 +1,13 @@
-+#include "engine/CDecal.h"  // retyped onto the PDB layout; byte parity re-verified
-+void __fastcall CDecal_Dtor(CDecal* decal);
-+
+diff --git a/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp b/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
+--- a/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
++++ b/rebuild/src/compiled/00/af/CDecal_Delete_00af7ca0.cpp
+@@ -1,13 +1,13 @@
+-
+ #include "engine/CDecal.h"  // retyped onto the PDB layout; byte parity re-verified
+ void __fastcall CDecal_Dtor(CDecal* decal);
+-void __fastcall CDecal_OpDelete(CDecal* decal);
+ 
 +
 +namespace NParticleEngine { class CDecal { public: static void __fastcall operator delete(void *); }; }  // PDB declaration (bodiless)
-+void __fastcall CDecal_Delete(CDecal* decal)
-+{
-+    if (decal)
-+    {
-+        CDecal_Dtor(decal);
+ void __fastcall CDecal_Delete(CDecal* decal)
+ {
+     if (decal)
+     {
+         CDecal_Dtor(decal);
+-        CDecal_OpDelete(decal);
 +        NParticleEngine::CDecal::operator delete((void *)(decal));
-+    }
+     }
+-}
+\ No newline at end of file
 +}

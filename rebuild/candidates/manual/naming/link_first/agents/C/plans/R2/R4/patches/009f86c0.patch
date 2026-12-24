@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp b/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp
+--- a/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp
++++ b/rebuild/src/compiled/00/9f/CGraphicBankManager_CGraphicBankManager_009f86c0.cpp
+@@ -37,37 +37,42 @@
+ class CCharString { public:
+     void* m_pData;
+ };
+-struct SBankEntry {                                // the list element (node +0x08)
+-    unsigned char                 _pad00[0x2c];
+-    CCharString                   m_name;          // node +0x34
+-    CCountedPointer<CGraphicBank> m_pBank;         // node +0x38
+-};
+-struct _List_node {
++
++namespace std {
++template <class T> struct _List_node {
+     _List_node* _M_next;
+     _List_node* _M_prev;
+-    SBankEntry  _M_data;
++    T _M_data;                                     // +0x08
+ };
+-struct list {
+-    _List_node* _M_node;
++template <class T> class allocator;
++template <class T, class A> class _List_base { public:
++    _List_node<T>* _M_node;
+     void clear();                                  // 0x009F89B0
+-    ~list()
++    ~_List_base()
+     {
+         clear();
+         if (_M_node)
+             free(_M_node);
+     }
+ };
++template <class T, class A = allocator<T> > class list : public _List_base<T, A> { };
++}
+ class CBaseClassNonCopyable {
+ protected:
+     virtual ~CBaseClassNonCopyable();                              // 0x0099A300
+ };
+ class CGraphicBankManager : public CBaseClassNonCopyable { public:
+-    list m_banks;                                  // +0x04
++    class CGraphicDataBankInfo { public:            // 0x38 bytes, Ego_r.pdb
++        unsigned char _pad00[0x2c];
++        CCharString m_name;                         // +0x2c
++        CCountedPointer<CGraphicBank> m_pBank;      // +0x30
++    };
++    std::list<CGraphicDataBankInfo> m_banks;                                  // +0x04
+     virtual ~CGraphicBankManager();
+ };
+ 
+ CGraphicBankManager::~CGraphicBankManager()
+ {
+-    for (_List_node* node = m_banks._M_node->_M_next; node != m_banks._M_node; node = node->_M_next)
++    for (std::_List_node<CGraphicDataBankInfo>* node = m_banks._M_node->_M_next; node != m_banks._M_node; node = node->_M_next)
+         node->_M_data.m_pBank.Reset();
+-}
+\ No newline at end of file
++}

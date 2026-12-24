@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetButtonAbilityIsSetTo_005edf33.cpp b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetButtonAbilityIsSetTo_005edf33.cpp
+--- a/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetButtonAbilityIsSetTo_005edf33.cpp
++++ b/rebuild/src/compiled/00/5e/CTCInventoryAbilities_GetButtonAbilityIsSetTo_005edf33.cpp
+@@ -1,4 +1,7 @@
+-// CTCInventoryAbilities::GetButtonAbilityIsSetTo(EHeroAbility, long*) -- finds which button the ability is assigned to; writes the button (or -1) and returns whether one was found
++// public: bool __thiscall CTCInventoryAbilities::GetButtonAbilityIsSetTo(EHeroAbility, long &) const
++// Leaf: ?GetButtonAbilityIsSetTo@CTCInventoryAbilities@@QBE_NW4EHeroAbility@@AAJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005EDF33.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ #pragma optimize("s", on)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005EDF33, length 67 bytes.
+@@ -21,10 +24,10 @@
+     SButtonEntry* last;                           // +0x04
+     SButtonEntry* end_of_storage;                 // +0x08
+     SButtonEntry* begin() { return first; }
+-    SButtonEntry* end() { return last; }
++    SButtonEntry* end() const { return last; }
+ };
+ 
+-FABLE_FORCEINLINE SButtonEntry* FindAbility(CButtonMap& map, long ability)
++FABLE_FORCEINLINE SButtonEntry* FindAbility(const CButtonMap& map, long ability)
+ {
+     SButtonEntry* it = map.first;
+     SButtonEntry* last = map.last;
+@@ -35,20 +38,22 @@
+     return last;
+ }
+ 
+-struct CTCInventoryAbilities_Retail {
++enum EHeroAbility { };
++class CTCInventoryAbilities {
++public:
+     unsigned char _pad_0x000[0x16C];
+     CButtonMap    AbilityButtons;                 // +0x16C (PDB +0x190)
+ 
+-    bool GetButtonAbilityIsSetTo(long ability, long* button);
++    bool GetButtonAbilityIsSetTo(EHeroAbility ability, long& button) const;
+ };
+ 
+-bool CTCInventoryAbilities_Retail::GetButtonAbilityIsSetTo(long ability, long* button)
++bool CTCInventoryAbilities::GetButtonAbilityIsSetTo(EHeroAbility ability, long& button) const
+ {
+     SButtonEntry* it = FindAbility(AbilityButtons, ability);
+     if (it != AbilityButtons.end()) {
+-        *button = it->Button;
++        button = it->Button;
+         return true;
+     }
+-    *button = -1;
++    button = -1;
+     return false;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+@@ -1,28 +1,25 @@
+ // CTCInventoryItem::RemoveFromInventory  retail 0x005d8e20
+ // __fastcall void(CTCInventoryItem* this)
+-
+-struct COwner
+-{
+-    // non-virtual member called at 0x5bc499, __fastcall, one int arg
+-    void Release(int slot);
++class CThing;
++class CTCInventoryItem;
++namespace NInventory {
++class CTCInventoryBase {
++    friend class ::CTCInventoryItem;
++protected:
++    void RemoveItemFromInventory(CThing& item);             // 0x005BC499
+ };
+-
+-class CTCInventoryItem
+-{ public:
+-    int    field0;      // +0x00
+-    int    slot;        // +0x04  (arg pushed to the call)
+-    int    field8;      // +0x08
+-    int    fieldC;      // +0x0C
+-    COwner* owner;      // +0x10  (this for the call; zeroed after)
+-
++}
++class CTCInventoryItem { public:
++    void* _vptr;                                            // +0x00
++    CThing* ParentThing;                                    // +0x04
++    unsigned char _pad08[8];
++    NInventory::CTCInventoryBase* PInventory;               // +0x10 (descriptive)
+     void RemoveFromInventory();
+ };
+-
+ void CTCInventoryItem::RemoveFromInventory()
+ {
+-    if (this->owner != 0)
+-    {
+-        this->owner->Release(this->slot);
+-        this->owner = 0;
++    if (PInventory != 0) {
++        PInventory->RemoveItemFromInventory(*ParentThing);
++        PInventory = 0;
+     }
+-}
+\ No newline at end of file
++}

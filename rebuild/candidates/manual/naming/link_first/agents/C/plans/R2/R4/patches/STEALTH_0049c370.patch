@@ -1,0 +1,1094 @@
+diff --git a/rebuild/src/compiled/00/49/stdvector_Minsertoverflow_0049c370.cpp b/rebuild/src/compiled/00/49/stdvector_Minsertoverflow_0049c370.cpp
+--- a/rebuild/src/compiled/00/49/stdvector_Minsertoverflow_0049c370.cpp
++++ b/rebuild/src/compiled/00/49/stdvector_Minsertoverflow_0049c370.cpp
+@@ -10,85 +10,5 @@
+ // Shape: speed TU (the fill loop head aligned with `lea esp,[esp]`): `(max)` through its references (`lea ecx,[esp+20h]` /
+ //   `jb` / `lea ecx,[esp+0Ch]`), new_start homed in the dead fill_len slot and len in the pushed-ecx local, the fill
+ //   re-reading x through its reference each pass, then `_M_clear()` and `_M_set()`.
+-extern "C" void* __cdecl malloc(unsigned int size);                              // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);                                       // 0x00BFEA14
+-extern "C" void* __cdecl memmove(void* dst, const void* src, unsigned int size); // 0x00BFEAE6
+-
+-class CThing;
+-
+-namespace std {
+-
+-struct __true_type { };
+-
+-template <class _Tp> inline const _Tp& (max)(const _Tp& __a, const _Tp& __b) { return __a < __b ? __b : __a; }
+-
+-inline void* __copy_trivial(const void* __first, const void* __last, void* __result)
+-{
+-    return (__last == __first) ? __result
+-                               : ((char*)memmove(__result, __first, ((const char*)__last - (const char*)__first)))
+-                                     + ((const char*)__last - (const char*)__first);
+-}
+-
+-template <class _OutputIter, class _Size, class _Tp>
+-inline _OutputIter fill_n(_OutputIter __first, _Size __n, const _Tp& __value)
+-{
+-    for (; __n > 0; --__n, ++__first)
+-        *__first = __value;
+-    return __first;
+-}
+-
+-template <class _Tp> class allocator {
+-public:
+-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
+-    void deallocate(_Tp* __p, unsigned int) { if (__p != 0) free(__p); }
+-};
+-
+-template <class _Value, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+-public:
+-    _Value _M_data;
+-};
+-
+-template <class _Tp, class _Alloc> class _Vector_base {
+-public:
+-    _Tp* _M_start;                                          // +0x00
+-    _Tp* _M_finish;                                         // +0x04
+-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;      // +0x08
+-};
+-
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+-public:
+-    typedef _Tp* pointer;
+-    typedef unsigned int size_type;
+-    size_type size() const { return size_type(this->_M_finish - this->_M_start); }
+-protected:
+-    void _M_clear()
+-    {
+-        this->_M_end_of_storage.deallocate(this->_M_start, this->_M_end_of_storage._M_data - this->_M_start);
+-    }
+-    void _M_set(pointer __s, pointer __f, pointer __e)
+-    {
+-        this->_M_start = __s;
+-        this->_M_finish = __f;
+-        this->_M_end_of_storage._M_data = __e;
+-    }
+-    void _M_insert_overflow(pointer __position, const _Tp& __x, const __true_type&, size_type __fill_len,
+-                            bool __atend = false)
+-    {
+-        const size_type __old_size = size();
+-        const size_type __len = __old_size + (max)(__old_size, __fill_len);
+-
+-        pointer __new_start = this->_M_end_of_storage.allocate(__len);
+-        pointer __new_finish = (pointer)__copy_trivial(this->_M_start, __position, __new_start);
+-        // handle insertion
+-        __new_finish = fill_n(__new_finish, __fill_len, __x);
+-        if (!__atend)
+-            // copy remainder
+-            __new_finish = (pointer)__copy_trivial(__position, this->_M_finish, __new_finish);
+-        _M_clear();
+-        _M_set(__new_start, __new_finish, __new_start + __len);
+-    }
+-};
+-
+-template void vector<const CThing* >::_M_insert_overflow(const CThing**, const CThing* const&, const __true_type&, unsigned int, bool);
+-
+-} // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp b/rebuild/src/compiled/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp
+--- a/rebuild/src/compiled/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_GetNumberOfAttackersOverMaximum_00747890.cpp
+@@ -16,100 +16,5 @@
+ // the STLport _M_insert_overflow(__true_type) 0x0049C370 (its stl/_vector.c body visible, called out of line); the local vector's
+ // destructor is the header's. The definition now carries the Ego_r.pdb signature (private, const, vector<const CThing*>*).
+ // DangerThings keeps the row's CRetailVector model.
+-#define FABLE_RETAIL_STLP_VECTOR
+-#include "stlport/fable_containers.h"
+-#include <new>
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-struct SScalarTag { SScalarTag() { } };                 // STLport __true_type
+-template <class T> struct CRetailVector {               // STLport vector: {start, finish, end_of_storage}
+-    T* first;
+-    T* last;
+-    T* end;
+-    CRetailVector() : first(0), last(0), end(0) {}
+-    ~CRetailVector() { if (first) free(first); }
+-    unsigned int size() const { return last - first; }
+-    void reserve(unsigned int count);                   // 0x007463E0
+-    void InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail);   // 0x0049C370
+-    void push_back(const T& value)
+-    {
+-        if (last != end) {
+-            new (last) T(value);
+-            ++last;
+-        }
+-        else
+-            InsertGrow(last, value, SScalarTag(), 1, true);
+-    }
+-};
+-void* GrowVectorStorage_747890(void* vector, unsigned long count);   // stand-in callee of the stand-in below
+-#pragma auto_inline(off)
+-// Same-TU body of the vector growth template (InsertGrow, instantiated in retail's TU): reads the value through its const
+-// reference into the new storage and never touches the empty tag (the landed push_back idiom).
+-template <class T>
+-__declspec(noinline) void CRetailVector<T>::InsertGrow(T* where, const T& value, const SScalarTag& tag, unsigned long count, bool noTail)
+-{
+-    T* p = (T*)GrowVectorStorage_747890(this, count);
+-    if (p)
+-        *p = value;
+-}
+-#pragma auto_inline(on)
+-class CThing;
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-namespace NStealth {
+-class CDangerStatus { public:
+-    long Status;                                        // +0x00 (2, 3 = attacking)
+-    long Timer;                                         // +0x04
+-};
+-}
+-struct SDangerThing {                                   // pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>
+-    CIntelligentPointer<CThing> first;
+-    NStealth::CDangerStatus second;
+-};
+-extern long g_maxNumberOfAttackers;                     // 0x01375728
+-class CTCStealth { public:
+-    virtual void v00();
+-    CThing*       ParentThing;                          // +0x04 (CTCBase)
+-    unsigned char _pad08[0x38 - 0x08];
+-    CRetailVector<SDangerThing> DangerThings;           // +0x38
+-    long          MaxNumberOfDangerThings;              // +0x44
+-    long          RegionBasedMaxNumberOfDangerThings;   // +0x48
+-private:                                                // Ego_r.pdb: private const
+-    long GetNumberOfAttackersOverMaximum(std::vector<const CThing*>* attackers) const;
+-};
+-
+-long CTCStealth::GetNumberOfAttackersOverMaximum(std::vector<const CThing*>* attackers) const
+-{
+-    std::vector<const CThing*> localAttackers;
+-    if (!attackers)
+-        attackers = &localAttackers;
+-    attackers->reserve(DangerThings.size());
+-    for (SDangerThing* it = DangerThings.first; it != DangerThings.last; ++it) {
+-        if (it->second.Status == 3 || it->second.Status == 2)
+-            attackers->push_back(it->first.GetPItem());
+-    }
+-    long count = attackers->size();
+-    long maximum = -1;
+-    if (g_maxNumberOfAttackers != -1)
+-        maximum = g_maxNumberOfAttackers;
+-    if (MaxNumberOfDangerThings != -1 && (maximum == -1 || MaxNumberOfDangerThings < maximum))
+-        maximum = MaxNumberOfDangerThings;
+-    if (RegionBasedMaxNumberOfDangerThings != -1 && (maximum == -1 || RegionBasedMaxNumberOfDangerThings < maximum))
+-        maximum = RegionBasedMaxNumberOfDangerThings;
+-    if (maximum != -1 && count > maximum)
+-        return count - maximum;
+-    return -1;
+-}
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp b/rebuild/src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp
+--- a/rebuild/src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp
++++ b/rebuild/src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp
+@@ -1,3 +1,45 @@
++// CTCStealth::UpdateDangerInfo() -- per update: drop dead danger things; with danger things left, tell the attackers beyond the allowed maximum (furthest from their initial position first) not to attack this thing and restart the danger cool-off timer; with none, count the cool-off down (clearing the danger status when it runs out); count the running-away timer down
++// Leaf: ?UpdateDangerInfo@CTCStealth@@AAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00747C70, 303 bytes, thiscall, plain `ret`.
++// Identity: Ego_r.pdb / FableWin.pdb ?UpdateDangerInfo@CTCStealth@@AAEXXZ (private); Ego_d.pdb tc_stealth.obj record (num_to_send_home,
++//   real_threat_list; it; pthing, ptc_targeting_ai -- Ego_d puts `it` in its own block, the do-while here keeps it in the if block:
++//   byte-identical either way, an explicit bare block was graded RELOCATION_MATCH too).
++// Callees: std::__find_if<pair<CIntelligentPointer<const CThing>, NStealth::CDangerStatus>*, CDeadDangerThing> 0x00748E40 and
++//   std::remove_copy_if 0x00748D80 (out of line, __fastcall: the inline STLport remove_if), vector<...>::erase(first, last) 0x00749280,
++//   CTCStealth::GetNumberOfAttackersOverMaximum 0x00747890 (same TU, body below), std::sort<const CThing**, CCompare_FurthestFromInitPos2D>
++//   0x00749740 (__fastcall), CVectorMap<ETCInterfaceType, CTCBase*>::LowerBound 0x0040F020 (GetTC<CTCTargetingAI>, interface 8),
++//   CTCTargetingAI::AddThingToNotAttack 0x007F61B0, __ftol2 0x00BFEA70, free 0x00BFEA14, CTCStealth::ClearDangerStatus 0x00747090.
++//   Data: CMainGameComponent::ConstantFPS 0x01375550, 1.0f 0x0122DED8 (the inline GetDangerFeedbackHangtimeFrames, body below).
++// Shape: retail keeps real_threat_list's start in esi from the GetNumberOfAttackersOverMaximum call to the final free (0x00747CDC ..
++//   0x00747D6E) and zeroes the list through esi: VC7.1 does that only when it sees the callee's body (same TU, defined before the row
++//   as in Ego_d's object order) AND that body's vector::reserve (FABLE_RETAIL_STLP_VECTOR_RESERVE: visible, out of line). The helper
++//   body itself grades RELOCATION_MATCH against 0x00747890.
++// Headers: overlay FABLE_RETAIL_CSTEALTHDEF_SUBDEF (CStealthDef : CSubDefClassBase, Ego_d), FABLE_RETAIL_NSTEALTH_EDANGERSTATUS (Ego_d
++//   enumerators); existing FABLE_RETAIL_CTCTARGETINGAI_ATTACK, FABLE_RETAIL_STLP_SORT_FASTCALL, FABLE_RETAIL_STLP_VECTOR(_RESERVE),
++//   FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE, FABLE_RETAIL_CTHING_GETTC_EXPANDED.
++// Names: CDeadDangerThing / CCompare_FurthestFromInitPos2D are Ego_d's anonymous-namespace classes (also FableWin _Remove_if<CDeadDangerThing>);
++//   g_maxNumberOfAttackers 0x01375728 is the bound DESCRIPTIVE spelling (no PDB data name found).
++// TU: one unit with 0x0049C370, 0x00747890, 0x007483E0, 0x00748760, 0x00748810, 0x00748880, 0x00748B60, 0x00748C10, 0x00748C90,
++//   0x00749050, 0x00749170, 0x00749390, 0x00749530, 0x007496B0, 0x00749740 (Option S thin rows): caller and function carry the
++//   same names, as in one retail object file.
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_MINION_SORT_POINTER_TRAITS_PASS31
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#define FABLE_RETAIL_STLP_PARTIAL_SORT_BODY
++#define FABLE_RETAIL_STLP_HEAP
++#define FABLE_RETAIL_STLP_ADJUST_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_BODY
++#define FABLE_RETAIL_STLP_MAKE_HEAP_FRONT_BODY
++#define FABLE_RETAIL_STLP_SORT_HEAP_BODY
++#define FABLE_RETAIL_STLP_ASTAR_PUSHHEAP_PASS23
++#define FABLE_RETAIL_STLP_ASTAR_REAL_PUSH_HEAP_PASS23
++#define FABLE_RETAIL_SOUND_ATMOS_MEDIAN_OUTOFLINE
+ // CTCStealth::UpdateDangerInfo() -- per update: drop dead danger things; with danger things left, tell the attackers beyond the allowed maximum (furthest from their initial position first) not to attack this thing and restart the danger cool-off timer; with none, count the cool-off down (clearing the danger status when it runs out); count the running-away timer down
+ // Leaf: ?UpdateDangerInfo@CTCStealth@@AAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00747C70, 303 bytes, thiscall, plain `ret`.
+@@ -34,8 +76,25 @@
+ #define FABLE_RETAIL_NSTEALTH_EDANGERSTATUS
+ #define FABLE_RETAIL_STLP_VECTOR
+ #define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY   // the body of the home 0x007463E0
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_PEEKINITIALPOS
++#define FABLE_RETAIL_CTHING_IS_THING_ALIVE_PASS30
++#define FABLE_RETAIL_COIN_GOLF_ALIVE_RETURN_PASS32
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_C2DVECTOR_FROM3D
++#include <math.h>
++#include "fable_compiler.h"
++#include "stlport/fable_containers.h"
+ #include "engine/C3DVector.h"
++#include "engine/C2DVector.h"
+ #include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CTCStealth.h"
+ #include "engine/CTargetingDef.h"
+ #include "engine/CTCTargetingAI.h"
+@@ -78,6 +137,32 @@
+ 
+ // Same-TU body (Ego_d tc_stealth.obj: defined just before the row; the landed row 0x00747890's logic with Ego_d's names). Visible, it
+ // tells VC7.1 the callee keeps no address of real_threat_list, so the row keeps the list's start in esi across the loop.
++inline const CThingCreatureBase* AsCreature(const CThing* thing)
++{
++    const CThingCreatureBase* creature = 0;
++    if (thing && (thing->GetTypeFlags() & 8))
++        creature = static_cast<const CThingCreatureBase*>(thing);
++    return creature;
++}
++bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
++{
++    if (a == b)
++        return false;
++    const CThingCreatureBase* creatureA = AsCreature(a);
++    const CThingCreatureBase* creatureB = AsCreature(b);
++    if (IS_THING_ALIVE(creatureA) || IS_THING_ALIVE(creatureB)) {
++        if (IS_THING_ALIVE(creatureA)) {
++            if (!IS_THING_ALIVE(creatureB))
++                return true;
++            C3DVector offsetA = creatureA->PeekInitialPos() - creatureA->GetPos();
++            C3DVector offsetB = creatureB->PeekInitialPos() - creatureB->GetPos();
++            if (C2DVector(offsetA).GetSquaredMagnitude() > C2DVector(offsetB).GetSquaredMagnitude())
++                return true;
++        }
++    }
++    return false;
++}
++
+ long CTCStealth::GetNumberOfAttackersOverMaximum(std::vector<const CThing*>* preal_danger_things) const
+ {
+     std::vector<const CThing*> rdt_prop;
+@@ -133,4 +218,4 @@
+     }
+     if (RunningAwayFromCombatTimer >= 0)
+         --RunningAwayFromCombatTimer;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+--- a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
++++ b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_operator_007483e0.cpp
+@@ -10,67 +10,5 @@
+ //   `!alive(a) && !alive(b) -> false`, `!alive(a) -> false`, `!alive(b) -> true`; the 2D offsets are C2DVector
+ //   temporaries (the first spilled across the second GetPos call), squared as X*X + Y*Y and compared `>`.
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace and takes const CThing*, as in both PDBs. Bytes unchanged.
+-#include "engine/C3DVector.h"
+-
+-class C2DVector { public:
+-    float X, Y, Z;
+-    C2DVector(float x, float y) : X(x), Y(y) { }
+-    float GetLengthSquared() const { float r = Y * Y; r += X * X; return r; }
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x6c];
+-    unsigned char m_flags6c;                    // +0x6c bit 3: creature
+-    unsigned char _pad6d[0x91 - 0x6d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    unsigned char _pad92[0xe8 - 0x92];
+-    float InitialPosX;                          // +0xe8
+-    float InitialPosY;                          // +0xec
+-    C2DVector GetOffsetFromInitialPos2D() const
+-    {
+-        const C3DVector& position = GetPos();
+-        return C2DVector(InitialPosX - position.X, InitialPosY - position.Y);
+-    }
+-};
+-
+-inline CThingCreatureBase* AsCreature(const CThing* thing)
+-{
+-    CThingCreatureBase* creature = 0;
+-    if (thing && (thing->m_flags6c & 8))
+-        creature = (CThingCreatureBase*)thing;
+-    return creature;
+-}
+-
+-inline bool IsAlive(const CThing* thing)
+-{
+-    return thing && !(thing->m_flags91 & 1);
+-}
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;
+-};
+-}
+-
+-bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+-{
+-    if (a == b)
+-        return false;
+-    CThingCreatureBase* creatureA = AsCreature(a);
+-    CThingCreatureBase* creatureB = AsCreature(b);
+-    if (IsAlive(creatureA) || IsAlive(creatureB)) {
+-        if (IsAlive(creatureA)) {
+-            if (!IsAlive(creatureB))
+-                return true;
+-            C2DVector offsetA = creatureA->GetOffsetFromInitialPos2D();
+-            C2DVector offsetB = creatureB->GetOffsetFromInitialPos2D();
+-            if (offsetA.GetLengthSquared() > offsetB.GetLengthSquared())
+-                return true;
+-        }
+-    }
+-    return false;
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+--- a/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
++++ b/rebuild/src/compiled/00/74/CCompareFurthestFromInitPos2D_Median_00748760.cpp
+@@ -10,33 +10,5 @@
+ // argument slot). Returns a pointer to the median element (`ret 8`). The comparator carries state
+ // (it is not empty: `lea ecx,[esp+1Ch]` is its own slot), modelled as one word.
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-class CThing;
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-
+-namespace std {
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& a, const _Tp& b, const _Tp& c, _Compare comp)
+-{
+-    if (comp(a, b)) {
+-        if (comp(b, c))
+-            return b;
+-        else if (comp(a, c))
+-            return c;
+-        else
+-            return a;
+-    } else if (comp(a, c)) {
+-        return a;
+-    } else if (comp(b, c)) {
+-        return c;
+-    } else {
+-        return b;
+-    }
+-}
+-
+-template const CThing* const& __fastcall __median(const CThing* const&, const CThing* const&, const CThing* const&, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_unguardedlinearinsert_00748810.cpp b/rebuild/src/compiled/00/74/std_unguardedlinearinsert_00748810.cpp
+--- a/rebuild/src/compiled/00/74/std_unguardedlinearinsert_00748810.cpp
++++ b/rebuild/src/compiled/00/74/std_unguardedlinearinsert_00748810.cpp
+@@ -4,15 +4,5 @@
+ // Flags: /Gr
+ // Identity: own comparator007483e0 and its full PDB symbol establish const CThing* with CCompare_FurthestFromInitPos2D.
+ // Layout: named comparator is empty or contains Pos at0,12bytes; owner is not accessed by this algorithm.
+-#ifndef _MSC_VER
+-#define __fastcall
+-#endif
+-class CThing;class CThingObject;
+-#include "engine/C3DVector.h"
+-namespace std {
+-template<class Iter,class T,class Compare>void __fastcall __unguarded_linear_insert(Iter last,T value,Compare comp){Iter next=last;--next;while(comp(value,*next)){*last=*next;last=next;--next;}*last=value;}
+-}
+-namespace {class CCompare_FurthestFromInitPos2D {public:bool operator()(const CThing*,const CThing*)const;};}
+-typedef const CThing* Element;
+-typedef CCompare_FurthestFromInitPos2D Compare;
+-template void __fastcall std::__unguarded_linear_insert<Element*,Element,Compare>(Element*,Element,Compare);
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp b/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
+--- a/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
++++ b/rebuild/src/compiled/00/74/std_pushheap_00748880.cpp
+@@ -6,28 +6,5 @@
+ // Shape (family K019, representative 0x00748880): STLport 4.6 _heap.c `parent = (hole - 1) / 2; while (hole > top &&
+ //   comp(*(first + parent), val)) { *(first + hole) = *(first + parent); hole = parent; parent = (hole - 1) / 2; }
+ //   *(first + hole) = val;` (SGI `hole > top`, signed divides by 2 through cdq/sub/sar).
+-class CThing;
+-// The landed 0x007483E0 predicate (an empty functor: one argument dword).
+-// B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;          // 0x007483E0
+-};
+-}
+-typedef CCompare_FurthestFromInitPos2D TComp;
+-
+-namespace std {
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __push_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __topIndex, _Tp __val,
+-                            _Compare __comp)
+-{
+-    _Distance __parent = (__holeIndex - 1) / 2;
+-    while (__holeIndex > __topIndex && __comp(*(__first + __parent), __val)) {
+-        *(__first + __holeIndex) = *(__first + __parent);
+-        __holeIndex = __parent;
+-        __parent = (__holeIndex - 1) / 2;
+-    }
+-    *(__first + __holeIndex) = __val;
+-}
+-template void __fastcall __push_heap<const CThing**, int, const CThing*, TComp>(const CThing**, int, int, const CThing*, TComp);
+-} // namespace std
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_unguardedpartition_00748b60.cpp b/rebuild/src/compiled/00/74/std_unguardedpartition_00748b60.cpp
+--- a/rebuild/src/compiled/00/74/std_unguardedpartition_00748b60.cpp
++++ b/rebuild/src/compiled/00/74/std_unguardedpartition_00748b60.cpp
+@@ -9,42 +9,5 @@
+ // Body: STLport 4.6 _algo.c `for (;;) { while (__comp(*__first, __pivot)) ++__first; --__last; while (__comp(__pivot, *__last))
+ //   --__last; if (!(__first < __last)) return __first; iter_swap(__first, __last); ++__first; }` (the J052 model) with the inline
+ //   STLport iter_swap (__iter_swap through the value type: a pointer swap).
+-class CThing;
+-namespace {
+-class CCompare_FurthestFromInitPos2D {                   // Ego_r.pdb: empty, anonymous namespace (?A0xae0dd725 there)
+-public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-namespace std {
+-template <class _Tp> inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
+-template <class _ForwardIter1, class _ForwardIter2, class _Tp>
+-inline void __iter_swap(_ForwardIter1 __a, _ForwardIter2 __b, _Tp*)
+-{
+-    _Tp __tmp = *__a;
+-    *__a = *__b;
+-    *__b = __tmp;
+-}
+-template <class _ForwardIter1, class _ForwardIter2>
+-inline void iter_swap(_ForwardIter1 __a, _ForwardIter2 __b)
+-{
+-    __iter_swap(__a, __b, __value_type(__a));
+-}
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
+-{
+-    for (;;) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-typedef const CThing* TElement_00748b60;
+-template TElement_00748b60* __fastcall __unguarded_partition<TElement_00748b60*, TElement_00748b60, CCompare_FurthestFromInitPos2D >(TElement_00748b60*, TElement_00748b60*, TElement_00748b60, CCompare_FurthestFromInitPos2D);
+-}   // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp b/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+--- a/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
++++ b/rebuild/src/compiled/00/74/STL_unguardedinsertionsortaux_00748c10.cpp
+@@ -17,93 +17,5 @@
+ //   `auto_inline(off)`. With an external declaration VC7.1 byte-copies the empty functor into a separate slot (100v96),
+ //   and a by-reference comparator calls through the argument slot (96v96).
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-#include "engine/C3DVector.h"
+-
+-class C2DVector { public:
+-    float X, Y, Z;
+-    C2DVector(float x, float y) : X(x), Y(y) { }
+-    float GetLengthSquared() const { float r = Y * Y; r += X * X; return r; }
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x6c];
+-    unsigned char m_flags6c;                    // +0x6c bit 3: creature
+-    unsigned char _pad6d[0x91 - 0x6d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    unsigned char _pad92[0xe8 - 0x92];
+-    float InitialPosX;                          // +0xe8
+-    float InitialPosY;                          // +0xec
+-    C2DVector GetOffsetFromInitialPos2D() const
+-    {
+-        const C3DVector& position = GetPos();
+-        return C2DVector(InitialPosX - position.X, InitialPosY - position.Y);
+-    }
+-};
+-
+-inline CThingCreatureBase* AsCreature(const CThing* thing)
+-{
+-    CThingCreatureBase* creature = 0;
+-    if (thing && (thing->m_flags6c & 8))
+-        creature = (CThingCreatureBase*)thing;
+-    return creature;
+-}
+-
+-inline bool IsAlive(const CThing* thing)
+-{
+-    return thing && !(thing->m_flags91 & 1);
+-}
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;
+-};
+-}
+-
+-#pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+-{
+-    if (a == b)
+-        return false;
+-    CThingCreatureBase* creatureA = AsCreature(a);
+-    CThingCreatureBase* creatureB = AsCreature(b);
+-    if (IsAlive(creatureA) || IsAlive(creatureB)) {
+-        if (IsAlive(creatureA)) {
+-            if (!IsAlive(creatureB))
+-                return true;
+-            C2DVector offsetA = creatureA->GetOffsetFromInitialPos2D();
+-            C2DVector offsetB = creatureB->GetOffsetFromInitialPos2D();
+-            if (offsetA.GetLengthSquared() > offsetB.GetLengthSquared())
+-                return true;
+-        }
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-namespace std {
+-template <class RandomAccessIter, class T, class Compare>
+-inline void __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp)
+-{
+-    RandomAccessIter next = last;
+-    --next;
+-    while (comp(val, *next)) {
+-        *last = *next;
+-        last = next;
+-        --next;
+-    }
+-    *last = val;
+-}
+-
+-template <class RandomAccessIter, class T, class Compare>
+-void __fastcall __unguarded_insertion_sort_aux(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
+-{
+-    for (RandomAccessIter i = first; i != last; ++i)
+-        __unguarded_linear_insert(i, T(*i), comp);
+-}
+-
+-template void __fastcall __unguarded_insertion_sort_aux(const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp b/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
+--- a/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
++++ b/rebuild/src/compiled/00/74/STL_adjustheap_00748c90.cpp
+@@ -12,36 +12,5 @@
+ //   argument slot (`lea ecx,[esp+28h]`) with the two child pointers pushed right to left; `dec esi` picks the left child;
+ //   the tail passes the value and the comparator dword straight from their argument slots to __push_heap.
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-class CThing;
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;              // 0x007483E0
+-};
+-}
+-
+-namespace std {
+-template <class RandomAccessIter, class Distance, class T, class Compare>
+-void __fastcall __push_heap(RandomAccessIter first, Distance holeIndex, Distance topIndex, T val, Compare comp);   // 0x00748880
+-
+-template <class RandomAccessIter, class Distance, class T, class Compare>
+-void __fastcall __adjust_heap(RandomAccessIter first, Distance holeIndex, Distance len, T val, Compare comp)
+-{
+-    Distance topIndex = holeIndex;
+-    Distance secondChild = 2 * holeIndex + 2;
+-    while (secondChild < len) {
+-        if (comp(*(first + secondChild), *(first + (secondChild - 1))))
+-            secondChild--;
+-        *(first + holeIndex) = *(first + secondChild);
+-        holeIndex = secondChild;
+-        secondChild = 2 * (secondChild + 1);
+-    }
+-    if (secondChild == len) {
+-        *(first + holeIndex) = *(first + (secondChild - 1));
+-        holeIndex = secondChild - 1;
+-    }
+-    __push_heap(first, holeIndex, topIndex, val, comp);
+-}
+-
+-template void __fastcall __adjust_heap(const CThing**, int, int, const CThing*, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_makeheap_00749050.cpp b/rebuild/src/compiled/00/74/std_makeheap_00749050.cpp
+--- a/rebuild/src/compiled/00/74/std_makeheap_00749050.cpp
++++ b/rebuild/src/compiled/00/74/std_makeheap_00749050.cpp
+@@ -9,31 +9,5 @@
+ // Shape: STLport 4.6 _heap.c `if (last - first < 2) return; len = last - first; parent = (len - 2) / 2; for (;;) {
+ //   __adjust_heap(first, parent, len, _Tp(*(first + parent)), comp); if (parent == 0) return; parent--; }`; the signed
+ //   halving is `cdq / sub / sar`. Model: the landed 0x005176D0 (CThingBuilding*, CIsHouseLargerThan).
+-class CThing;
+-namespace {
+-class CCompare_FurthestFromInitPos2D {              // Ego_r.pdb: empty, anonymous namespace
+-public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-typedef CCompare_FurthestFromInitPos2D TComp;
+-namespace std {
+-
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x00748C90
+-
+-template <class _RandomAccessIterator, class _Compare, class _Tp, class _Distance>
+-void __fastcall __make_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp, _Tp*, _Distance*)
+-{
+-    if (__last - __first < 2) return;
+-    _Distance __len = __last - __first;
+-    _Distance __parent = (__len - 2) / 2;
+-    for (;;) {
+-        __adjust_heap(__first, __parent, __len, _Tp(*(__first + __parent)), __comp);
+-        if (__parent == 0) return;
+-        __parent--;
+-    }
+-}
+-template void __fastcall __make_heap<const CThing**, TComp, const CThing*, int>(const CThing**, const CThing**, TComp, const CThing**, int*);
+-}   // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp b/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
+--- a/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
++++ b/rebuild/src/compiled/00/74/STL_insertionsort_00749170.cpp
+@@ -18,113 +18,5 @@
+ //   TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`); with
+ //   an external declaration VC7.1 copies the empty functor into a second frame slot (125v113).
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-extern "C" void* __cdecl memmove(void* dest, const void* src, unsigned int count);   // 0x00BFEAE6
+-
+-#include "engine/C3DVector.h"
+-
+-class C2DVector { public:
+-    float X, Y, Z;
+-    C2DVector(float x, float y) : X(x), Y(y) { }
+-    float GetLengthSquared() const { float r = Y * Y; r += X * X; return r; }
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x6c];
+-    unsigned char m_flags6c;                    // +0x6c bit 3: creature
+-    unsigned char _pad6d[0x91 - 0x6d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    unsigned char _pad92[0xe8 - 0x92];
+-    float InitialPosX;                          // +0xe8
+-    float InitialPosY;                          // +0xec
+-    C2DVector GetOffsetFromInitialPos2D() const
+-    {
+-        const C3DVector& position = GetPos();
+-        return C2DVector(InitialPosX - position.X, InitialPosY - position.Y);
+-    }
+-};
+-
+-inline CThingCreatureBase* AsCreature(const CThing* thing)
+-{
+-    CThingCreatureBase* creature = 0;
+-    if (thing && (thing->m_flags6c & 8))
+-        creature = (CThingCreatureBase*)thing;
+-    return creature;
+-}
+-
+-inline bool IsAlive(const CThing* thing)
+-{
+-    return thing && !(thing->m_flags91 & 1);
+-}
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;
+-};
+-}
+-
+-#pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+-{
+-    if (a == b)
+-        return false;
+-    CThingCreatureBase* creatureA = AsCreature(a);
+-    CThingCreatureBase* creatureB = AsCreature(b);
+-    if (IsAlive(creatureA) || IsAlive(creatureB)) {
+-        if (IsAlive(creatureA)) {
+-            if (!IsAlive(creatureB))
+-                return true;
+-            C2DVector offsetA = creatureA->GetOffsetFromInitialPos2D();
+-            C2DVector offsetB = creatureB->GetOffsetFromInitialPos2D();
+-            if (offsetA.GetLengthSquared() > offsetB.GetLengthSquared())
+-                return true;
+-        }
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-namespace std {
+-inline void* __copy_trivial_backward(const void* first, const void* last, void* result)
+-{
+-    const int num = (const char*)last - (const char*)first;
+-    return (num > 0) ? memmove((char*)result - num, first, num) : result;
+-}
+-
+-template <class RandomAccessIter>
+-inline RandomAccessIter copy_backward(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result)
+-{
+-    return (RandomAccessIter)__copy_trivial_backward(first, last, result);
+-}
+-
+-template <class RandomAccessIter, class T, class Compare>
+-void __fastcall __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp);   // 0x00748810
+-
+-template <class RandomAccessIter, class T, class Compare>
+-inline void __linear_insert(RandomAccessIter first, RandomAccessIter last, T*, Compare comp)
+-{
+-    T val = *last;
+-    if (comp(val, *first)) {
+-        copy_backward(first, last, last + 1);
+-        *first = val;
+-    }
+-    else
+-        __unguarded_linear_insert(last, val, comp);
+-}
+-
+-template <class T> inline T* __value_type(T*) { return (T*)0; }
+-
+-template <class RandomAccessIter, class Compare>
+-void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (RandomAccessIter i = first + 1; i != last; ++i)
+-        __linear_insert(first, i, __value_type(first), comp);
+-}
+-
+-template void __fastcall __insertion_sort(const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_sortheap_00749390.cpp b/rebuild/src/compiled/00/74/std_sortheap_00749390.cpp
+--- a/rebuild/src/compiled/00/74/std_sortheap_00749390.cpp
++++ b/rebuild/src/compiled/00/74/std_sortheap_00749390.cpp
+@@ -9,43 +9,5 @@
+ // Shape: STLport 4.6 `while (last - first > 1) pop_heap(first, last--, comp);` with pop_heap / __pop_heap_aux / __pop_heap
+ //   inline (the landed sort_heap 0x0097B2C0 model): `*(last - 1)` is read into the value before `*(last - 1) = *first`, the
+ //   comparator word is cached in ebx and pushed straight from it.
+-class CThing;
+-namespace {
+-class CCompare_FurthestFromInitPos2D {              // Ego_r.pdb: empty, anonymous namespace (?A0xae0dd725)
+-public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-typedef CCompare_FurthestFromInitPos2D TComp;
+-namespace std {
+-
+-template <class _RandomAccessIterator, class _Distance, class _Tp, class _Compare>
+-void __fastcall __adjust_heap(_RandomAccessIterator __first, _Distance __holeIndex, _Distance __len, _Tp __val,
+-                              _Compare __comp);   // 0x00748C90
+-
+-template <class _RandomAccessIterator, class _Tp, class _Compare, class _Distance>
+-inline void __pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _RandomAccessIterator __result,
+-                       _Tp __val, _Compare __comp, _Distance*)
+-{
+-    *__result = *__first;
+-    __adjust_heap(__first, _Distance(0), _Distance(__last - __first), __val, __comp);
+-}
+-template <class _RandomAccessIterator, class _Tp, class _Compare>
+-inline void __pop_heap_aux(_RandomAccessIterator __first, _RandomAccessIterator __last, _Tp*, _Compare __comp)
+-{
+-    __pop_heap(__first, __last - 1, __last - 1, _Tp(*(__last - 1)), __comp, (int*)0);
+-}
+-template <class _Tp> inline _Tp* __value_type(_Tp* const&) { return (_Tp*)0; }
+-template <class _RandomAccessIterator, class _Compare>
+-inline void pop_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    __pop_heap_aux(__first, __last, __value_type(__first), __comp);
+-}
+-template <class _RandomAccessIterator, class _Compare>
+-void __fastcall sort_heap(_RandomAccessIterator __first, _RandomAccessIterator __last, _Compare __comp)
+-{
+-    while (__last - __first > 1)
+-        pop_heap(__first, __last--, __comp);
+-}
+-template void __fastcall sort_heap<const CThing**, TComp>(const CThing**, const CThing**, TComp);
+-}   // namespace std
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp b/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
+--- a/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
++++ b/rebuild/src/compiled/00/74/STL_partialsort_00749530.cpp
+@@ -17,105 +17,5 @@
+ //   the TU (retail 0x007483E0 is part of this sort TU; its landed body is reproduced below under `auto_inline(off)`);
+ //   with an external declaration VC7.1 keeps `last` in ebp and re-reads the comparator (108v104).
+ // B_SH_FPTARGETSORT (2026-12-22): the predicate is a class of the file's anonymous namespace over const CThing*, as in Ego_r.pdb, and the function is an explicit instantiation of the STLport template. Bytes unchanged.
+-#include "engine/C3DVector.h"
+-
+-class C2DVector { public:
+-    float X, Y, Z;
+-    C2DVector(float x, float y) : X(x), Y(y) { }
+-    float GetLengthSquared() const { float r = Y * Y; r += X * X; return r; }
+-};
+-
+-class CThing { public:
+-    unsigned char _pad00[0x6c];
+-    unsigned char m_flags6c;                    // +0x6c bit 3: creature
+-    unsigned char _pad6d[0x91 - 0x6d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    const C3DVector& GetPos() const;       // 0x004C73D0
+-};
+-
+-class CThingCreatureBase : public CThing { public:
+-    unsigned char _pad92[0xe8 - 0x92];
+-    float InitialPosX;                          // +0xe8
+-    float InitialPosY;                          // +0xec
+-    C2DVector GetOffsetFromInitialPos2D() const
+-    {
+-        const C3DVector& position = GetPos();
+-        return C2DVector(InitialPosX - position.X, InitialPosY - position.Y);
+-    }
+-};
+-
+-inline CThingCreatureBase* AsCreature(const CThing* thing)
+-{
+-    CThingCreatureBase* creature = 0;
+-    if (thing && (thing->m_flags6c & 8))
+-        creature = (CThingCreatureBase*)thing;
+-    return creature;
+-}
+-
+-inline bool IsAlive(const CThing* thing)
+-{
+-    return thing && !(thing->m_flags91 & 1);
+-}
+-
+-namespace {
+-class CCompare_FurthestFromInitPos2D { public:
+-    bool operator()(const CThing* a, const CThing* b) const;
+-};
+-}
+-
+-#pragma auto_inline(off)
+-bool CCompare_FurthestFromInitPos2D::operator()(const CThing* a, const CThing* b) const
+-{
+-    if (a == b)
+-        return false;
+-    CThingCreatureBase* creatureA = AsCreature(a);
+-    CThingCreatureBase* creatureB = AsCreature(b);
+-    if (IsAlive(creatureA) || IsAlive(creatureB)) {
+-        if (IsAlive(creatureA)) {
+-            if (!IsAlive(creatureB))
+-                return true;
+-            C2DVector offsetA = creatureA->GetOffsetFromInitialPos2D();
+-            C2DVector offsetB = creatureB->GetOffsetFromInitialPos2D();
+-            if (offsetA.GetLengthSquared() > offsetB.GetLengthSquared())
+-                return true;
+-        }
+-    }
+-    return false;
+-}
+-#pragma auto_inline(on)
+-
+-namespace std {
+-template <class RandomAccessIter, class Compare, class T, class Distance>
+-void __fastcall __make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp, T*, Distance*);          // 0x00749050
+-template <class RandomAccessIter, class Distance, class T, class Compare>
+-void __fastcall __adjust_heap(RandomAccessIter first, Distance holeIndex, Distance len, T val, Compare comp);  // 0x00748C90
+-template <class RandomAccessIter, class Compare>
+-void __fastcall sort_heap(RandomAccessIter first, RandomAccessIter last, Compare comp);                            // 0x00749390
+-
+-template <class T> inline T* __value_type(T*) { return (T*)0; }
+-
+-template <class RandomAccessIter, class Compare>
+-inline void make_heap(RandomAccessIter first, RandomAccessIter last, Compare comp)
+-{
+-    __make_heap(first, last, comp, __value_type(first), (int*)0);
+-}
+-
+-template <class RandomAccessIter, class T, class Compare, class Distance>
+-inline void __pop_heap(RandomAccessIter first, RandomAccessIter last, RandomAccessIter result, T val, Compare comp, Distance*)
+-{
+-    *result = *first;
+-    __adjust_heap(first, Distance(0), Distance(last - first), val, comp);
+-}
+-
+-template <class RandomAccessIter, class T, class Compare>
+-void __fastcall __partial_sort(RandomAccessIter first, RandomAccessIter middle, RandomAccessIter last, T*, Compare comp)
+-{
+-    make_heap(first, middle, comp);
+-    for (RandomAccessIter i = middle; i < last; ++i)
+-        if (comp(*i, *first))
+-            __pop_heap(first, middle, i, T(*i), comp, (int*)0);
+-    sort_heap(first, middle, comp);
+-}
+-
+-template void __fastcall __partial_sort(const CThing**, const CThing**, const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/std_introsortloop_007496b0.cpp b/rebuild/src/compiled/00/74/std_introsortloop_007496b0.cpp
+--- a/rebuild/src/compiled/00/74/std_introsortloop_007496b0.cpp
++++ b/rebuild/src/compiled/00/74/std_introsortloop_007496b0.cpp
+@@ -7,45 +7,5 @@
+ //   itself (the right-part recursion).
+ // Shape (family L006): STLport 4.6 _algo.c `__introsort_loop` verbatim; the median's reference result is dereferenced into
+ //   the by-value pivot, partial_sort is the inline front end over __partial_sort(first, middle, last, value type, comp).
+-class CThing;
+-namespace {
+-class CCompare_FurthestFromInitPos2D {                      // Ego_r.pdb, anonymous namespace of the CTCStealth TU (empty)
+-public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-namespace std {
+-template <class _Tp, class _Compare>
+-const _Tp& __fastcall __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp);              // 0x00748760
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last,
+-                                                   _Tp __pivot, _Compare __comp);                              // 0x00748B60
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last,
+-                               _Tp*, _Compare __comp);                                                         // 0x00749530
+-template <class _Tp> inline _Tp* __value_type(_Tp*) { return (_Tp*)0; }
+-template <class _RandomAccessIter, class _Compare>
+-inline void partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Compare __comp)
+-{
+-    __partial_sort(__first, __middle, __last, __value_type(__first), __comp);
+-}
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit,
+-                                 _Compare __comp)
+-{
+-    while (__last - __first > 16) {                       // __stl_threshold
+-        if (__depth_limit == 0) {
+-            partial_sort(__first, __last, __last, __comp);
+-            return;
+-        }
+-        --__depth_limit;
+-        _RandomAccessIter __cut =
+-            __unguarded_partition(__first, __last,
+-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+-                                  __comp);
+-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+-        __last = __cut;
+-    }
+-}
+-}
+-template void __fastcall std::__introsort_loop<const CThing**, const CThing*, int, CCompare_FurthestFromInitPos2D >(const CThing**, const CThing**, const CThing**, int, CCompare_FurthestFromInitPos2D);
+\ No newline at end of file
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"
+diff --git a/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp b/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
+--- a/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
++++ b/rebuild/src/compiled/00/74/global_SortSElement400749740_00749740.cpp
+@@ -15,46 +15,5 @@
+ // Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 4) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x40] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+ // Shape: STLport 4.6 sort(first, last, comp): __introsort_loop to depth 2 * __lg(n), then __final_insertion_sort expanded in place
+ //   (threshold 16). /Gr algorithm unit: __fastcall, the comparator by value on the stack.
+-#include "fable_compiler.h"
+-class CThing;
+-namespace {
+-class CCompare_FurthestFromInitPos2D {                      // Ego_r.pdb, file-local in the CTCStealth unit (empty)
+-public:
+-    bool operator()(const CThing* a, const CThing* b) const;   // 0x007483E0
+-};
+-}
+-namespace std {
+-template <class _Tp> inline _Tp* __value_type(_Tp*) { return (_Tp*)0; }
+-template <class _Size> inline _Size __lg(_Size __n)
+-{
+-    _Size __k;
+-    for (__k = 0; __n != 1; __n >>= 1)
+-        ++__k;
+-    return __k;
+-}
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit, _Compare __comp);   // 0x007496B0
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall __insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x00749170
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp);   // 0x00748C10
+-template <class _RandomAccessIter, class _Compare>
+-FABLE_FORCEINLINE void __final_insertion_sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__last - __first > 16) {                       // __stl_threshold
+-        __insertion_sort(__first, __first + 16, __comp);
+-        __unguarded_insertion_sort_aux(__first + 16, __last, __value_type(__first), __comp);
+-    }
+-    else
+-        __insertion_sort(__first, __last, __comp);
+-}
+-template <class _RandomAccessIter, class _Compare>
+-void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp)
+-{
+-    if (__first != __last) {
+-        __introsort_loop(__first, __last, __value_type(__first), __lg(__last - __first) * 2, __comp);
+-        __final_insertion_sort(__first, __last, __comp);
+-    }
+-}
+-template void __fastcall sort(const CThing**, const CThing**, CCompare_FurthestFromInitPos2D);
+-}
++// TU: Option S thin row: this function stands in the unit of 0x00747C70, its retail object file.
++#include "../src/compiled/00/74/CTCStealth_UpdateDangerInfo_00747c70.cpp"

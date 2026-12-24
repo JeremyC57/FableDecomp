@@ -1,0 +1,263 @@
+diff --git a/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_insertunique_00431606.cpp b/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_insertunique_00431606.cpp
+--- a/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_insertunique_00431606.cpp
++++ b/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_insertunique_00431606.cpp
+@@ -1,103 +1,101 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, ...>::insert_unique(const value_type&) -- insert a (string, long) pair into the map unless the key is present
+-// Grade: RELOCATION_MATCH (near-miss retry agent901) -- the inlined comparator's eq test is a goto into the !b arm's result=false block (the merged false block then sits after the !b test with the eq je forward, as retail; early returns place it there too but jump-thread the bool)
+-// Leaf: ?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2@ABQAV?$CBasicString@D@@@Z
+-// TYPE NOTE (found after the 4 grades were spent): the tree is map<CCharString, long> -- its _M_insert is the next row 0x004316CF
+-// (matched with a CCharString key and an inlined CCharString::operator<) and its _M_create_node is the landed 0x00431773. The
+-// model below was graded as a set of CBasicString<char>* under CComparePointer, which loads the same words (value.first's data
+-// pointer, then the C string at the block's +0) and is byte-equivalent; Fable 5.1 should re-model it with the 0x004316CF types.
++// public: std::pair<std::_Rb_tree_iterator<std::pair<CCharString const, long>, std::_Nonconst_traits<std::pair<CCharString const, long>>>, bool> __thiscall std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>, std::a
++// Leaf: ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@_N@2@ABU?$pair@$$CBVCCharString@@J@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00431606, length 201 bytes, `ret 8` (__fastcall: hidden pair<iterator,bool> result + the value).
+-// Name: STLport 4.x `_Rb_tree::insert_unique(const value_type&)` of the map<CCharString, long> tree (see TYPE NOTE; the graded
+-// stand-in borrows the landed 0x007AD060 set<CBasicString<char>*> model); eight callers (0x004315E2, 0x004751D4, 0x00516B1B, ...) share this
+-// folded body. The catalog's "Map_InsertStringKeyNode" is a label.
+-// Callees: _Rb_tree::_M_insert(x, y, v, w) @ 0x004316CF (next row), _Rb_global<bool>::_M_decrement(node) @ 0x004294E2 (landed,
+-// static __cdecl: `push ; call ; pop ecx`), Compare(const char*, const char*) @ 0x00411570 (landed, __fastcall).
+-// Pragmas: #pragma optimize("y", off) + #pragma optimize("s", on) -- frame pointer, `this` parked in [ebp-4] across the loop.
+-// Shape: STLport verbatim: `y = header, x = root, comp = true; while (x) { y = x; comp = cmp(v, key(x)); x = comp ? left : right; }`,
+-// then the leftmost test, the decrement and the second compare. The comparator is CComparePointer<CBasicString<char> > (null
+-// pointers first, equal pointers never less) whose inner `*a < *b` is CBasicString<char>::operator< INLINED here as
+-// `Compare(a->PData, b->PData) < 0` (`setl al`) -- in the landed 0x007AD060 TU it is an out-of-line strcmp loop. Both _M_insert
+-// calls reuse the value's stack slot [ebp+0xC] for their hidden iterator result.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+-long __fastcall Compare(const char* a, const char* b);  // 0x00411570
+ 
+-template <class C> class CBasicString { public:
+-    C* PData;                                            // +0x00
+-    FABLE_FORCEINLINE bool operator<(const CBasicString& other) const { return Compare(PData, other.PData) < 0; }
++template <class C> class CBasicString {
++protected:
++    struct CData { const C* PString; unsigned long Length; };
++    CData* PStringData;                                  // +0x00
++    static long __fastcall Compare(const C* a, const C* b);   // 0x00411570
+ };
+-
+-template <class T> struct CComparePointer {
+-    FABLE_FORCEINLINE bool operator()(const T* a, const T* b) const
++class CCharString : protected CBasicString<char> {
++public:
++    FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+     {
+         bool result;
+-        if (b == a)
++        if (other.PStringData == PStringData)
+             goto isFalse;
+-        if (!a)
++        if (!PStringData)
+             result = true;
+-        else if (!b) {
++        else if (!other.PStringData) {
+         isFalse:
+             result = false;
+         }
+         else
+-            result = *a < *b;
++            result = Compare(PStringData->PString, other.PStringData->PString) < 0;
+         return result;
+     }
+ };
+ 
+ namespace std {
+-struct _Rb_tree_node {
+-    char           _M_color;                             // +0x00
+-    _Rb_tree_node* _M_parent;                            // +0x04
+-    _Rb_tree_node* _M_left;                              // +0x08
+-    _Rb_tree_node* _M_right;                             // +0x0C
+-    CBasicString<char>* _M_value_field;                  // +0x10
++template <class T1, class T2> struct pair {
++    typedef T1 first_type;
++    T1 first;
++    T2 second;
++    pair(const T1& a, const T2& b) : first(a), second(b) {}
+ };
+-struct _Rb_global_inst {
+-    static _Rb_tree_node* __cdecl _M_decrement(_Rb_tree_node* x);   // 0x004294E2
++template <class T> struct less { FABLE_FORCEINLINE bool operator()(const T& x, const T& y) const { return x < y; } };
++template <class T> class allocator;
++template <class V> struct _Select1st { FABLE_FORCEINLINE const typename V::first_type& operator()(const V& x) const { return x.first; } };
++template <class V> struct _Nonconst_traits;
++struct _Rb_tree_node_base {
++    bool                _M_color;                        // +0x00
++    _Rb_tree_node_base* _M_parent;                       // +0x04
++    _Rb_tree_node_base* _M_left;                         // +0x08
++    _Rb_tree_node_base* _M_right;                        // +0x0C
+ };
+-struct _Rb_tree_iterator {
+-    _Rb_tree_node* _M_node;
+-    _Rb_tree_iterator() {}
+-    _Rb_tree_iterator(_Rb_tree_node* x) : _M_node(x) {}
+-    void _M_decrement() { _M_node = _Rb_global_inst::_M_decrement(_M_node); }
++template <class V> struct _Rb_tree_node : _Rb_tree_node_base { V _M_value_field; };   // +0x10
++template <class Dummy> struct _Rb_global {
++    static _Rb_tree_node_base* __cdecl _M_decrement(_Rb_tree_node_base* x);   // 0x004294E2
+ };
+-template <class A, class B> struct pair {
+-    A first;
+-    B second;
+-    pair(const A& a, const B& b) : first(a), second(b) {}
++struct _Rb_tree_base_iterator {
++    _Rb_tree_node_base* _M_node;
++    void _M_decrement() { _M_node = _Rb_global<bool>::_M_decrement(_M_node); }
+ };
+-class _Rb_tree {
++template <class V, class Traits> struct _Rb_tree_iterator : _Rb_tree_base_iterator {
++    _Rb_tree_iterator(_Rb_tree_node_base* x) { _M_node = x; }
++};
++template <class K, class V, class KoV, class C, class A> class _Rb_tree {
+ public:
+-    typedef CBasicString<char>* value_type;
+-    _Rb_tree_node*                       _M_header;      // +0x00
+-    unsigned long                        _M_node_count;  // +0x04
+-    CComparePointer<CBasicString<char> > _M_key_compare;
++    typedef V value_type;
++    typedef _Rb_tree_node_base* _Base_ptr;
++    typedef _Rb_tree_node<V>* _Link_type;
++    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
++    _Base_ptr     _M_header;                             // +0x00
++    unsigned int  _M_node_count;                         // +0x04
++    C             _M_key_compare;                        // +0x08
++    static const K& _S_key(_Base_ptr x) { return KoV()(((_Link_type)x)->_M_value_field); }
+ private:
+-    _Rb_tree_iterator _M_insert(_Rb_tree_node* x, _Rb_tree_node* y, const value_type& v, _Rb_tree_node* w);   // 0x004316CF
++    iterator _M_insert(_Base_ptr x, _Base_ptr y, const V& v, _Base_ptr w);   // 0x004316CF
+ public:
+-    pair<_Rb_tree_iterator, bool> insert_unique(const value_type& v);
++    pair<iterator, bool> insert_unique(const value_type& v);
+ };
+-
+-pair<_Rb_tree_iterator, bool> _Rb_tree::insert_unique(const value_type& v)
++template <class K, class V, class KoV, class C, class A>
++pair<typename _Rb_tree<K, V, KoV, C, A>::iterator, bool> _Rb_tree<K, V, KoV, C, A>::insert_unique(const V& v)
+ {
+-    _Rb_tree_node* y = _M_header;
+-    _Rb_tree_node* x = _M_header->_M_parent;
++    _Base_ptr y = _M_header;
++    _Base_ptr x = _M_header->_M_parent;
+     bool comp = true;
+     while (x != 0) {
+         y = x;
+-        comp = _M_key_compare(v, x->_M_value_field);
++        comp = _M_key_compare(KoV()(v), _S_key(x));
+         x = comp ? x->_M_left : x->_M_right;
+     }
+-    _Rb_tree_iterator j(y);
++    iterator j(y);
+     if (comp) {
+         if (j._M_node == _M_header->_M_left)
+-            return pair<_Rb_tree_iterator, bool>(_M_insert(y, y, v, 0), true);
++            return pair<iterator, bool>(_M_insert(y, y, v, 0), true);
+         else
+             j._M_decrement();
+     }
+-    if (_M_key_compare(j._M_node->_M_value_field, v))
+-        return pair<_Rb_tree_iterator, bool>(_M_insert(x, y, v, 0), true);
+-    return pair<_Rb_tree_iterator, bool>(j, false);
++    if (_M_key_compare(_S_key(j._M_node), KoV()(v)))
++        return pair<iterator, bool>(_M_insert(x, y, v, 0), true);
++    return pair<iterator, bool>(j, false);
+ }
+-}
+\ No newline at end of file
++typedef _Rb_tree<CCharString, pair<const CCharString, long>, _Select1st<pair<const CCharString, long> >, less<CCharString>, allocator<pair<const CCharString, long> > > TStringToLongTree;
++template pair<TStringToLongTree::iterator, bool> TStringToLongTree::insert_unique(const pair<const CCharString, long>&);
++}
+diff --git a/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_Minsert_004316cf.cpp b/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_Minsert_004316cf.cpp
+--- a/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_Minsert_004316cf.cpp
++++ b/rebuild/src/compiled/00/43/stdRbtreeCCharStringpairconstCCharStringlong_Minsert_004316cf.cpp
+@@ -1,5 +1,5 @@
+-// std::_Rb_tree<CCharString, pair<const CCharString, long>, ...>::_M_insert(_Rb_tree_node_base*, _Rb_tree_node_base*, const value_type&, _Rb_tree_node_base*) -- link a new node for the value under y (left or right by the key order) and rebalance
+-// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z
++// private: std::_Rb_tree_iterator<std::pair<CCharString const, long>, std::_Nonconst_traits<std::pair<CCharString const, long>>> __thiscall std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>, std::allocator<std::pa
++// Leaf: ?_M_insert@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@J@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@J@std@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBVCCharString@@J@2@0@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004316CF, length 164 bytes, `ret 0x14` (__fastcall: hidden iterator result, x, y, v, w).
+ // Name: STLport 4.x `_Rb_tree::_M_insert(x, y, v, w)` of the map<CCharString, long> tree whose _M_create_node is the landed 0x00431773;
+ // called by that tree's insert_unique 0x00431606 (previous row, both exits). The catalog's "BinaryTree_InsertDigScriptNode" is a label.
+@@ -12,6 +12,7 @@
+ // inlined: same data block -> false, null left -> true, null right -> false, else Compare(chars, chars) < 0 (`setl al`).
+ // Layout: STLport _Rb_tree_node (color +0, parent +4, left +8, right +0xc, value +0x10); tree {header +0, node count +4};
+ // CCharString is one CCharStringData* whose block starts with the C string (the landed 0x0099E900 model).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ #include "fable_compiler.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+@@ -19,8 +20,8 @@
+     const char*   Chars;                                 // +0x00
+     unsigned long Length;                                // +0x04
+ };
+-long __fastcall Compare(const char* a, const char* b);  // 0x00411570
+-class CCharString {
++template <class C> class CBasicString { protected: static long __fastcall Compare(const C* a, const C* b); };  // 0x00411570
++class CCharString : protected CBasicString<char> {
+ public:
+     CCharStringData* PStringData;
+     FABLE_FORCEINLINE bool operator<(const CCharString& other) const
+@@ -64,7 +65,8 @@
+     static void __cdecl _Rebalance(_Rb_tree_node_base* x, _Rb_tree_node_base*& root);   // 0x0042971D
+ };
+ typedef _Rb_global<bool> _Rb_global_inst;
+-template <class V> struct _Rb_tree_iterator {
++template <class V> struct _Nonconst_traits;
++template <class V, class Traits> struct _Rb_tree_iterator {
+     _Rb_tree_node_base* _M_node;
+     _Rb_tree_iterator(_Rb_tree_node_base* x) : _M_node(x) {}
+ };
+@@ -72,7 +74,7 @@
+ public:
+     typedef _Rb_tree_node_base* _Base_ptr;
+     typedef _Rb_tree_node<V>*   _Link_type;
+-    typedef _Rb_tree_iterator<V> iterator;
++    typedef _Rb_tree_iterator<V, _Nonconst_traits<V> > iterator;
+     _Base_ptr _M_header;                                 // +0x00
+     size_t    _M_node_count;                             // +0x04
+     C         _M_key_compare;
+@@ -128,4 +130,4 @@
+ 
+ template class _Rb_tree<CCharString, pair<const CCharString, long>, _Select1st<pair<const CCharString, long> >,
+                         less<CCharString>, allocator<pair<const CCharString, long> > >;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/98/CIndexedArrayCCharString_pushback_0098db20.cpp b/rebuild/src/compiled/00/98/CIndexedArrayCCharString_pushback_0098db20.cpp
+--- a/rebuild/src/compiled/00/98/CIndexedArrayCCharString_pushback_0098db20.cpp
++++ b/rebuild/src/compiled/00/98/CIndexedArrayCCharString_pushback_0098db20.cpp
+@@ -66,15 +66,21 @@
+ };
+ 
+ struct _Rb_tree_node_base;
+-template <class V> struct _Rb_tree_iterator { _Rb_tree_node_base* _M_node; };
++template <class V> struct _Nonconst_traits;
++template <class V> struct _Select1st;
++template <class V, class Traits> struct _Rb_tree_iterator { _Rb_tree_node_base* _M_node; };
++template <class K, class V, class KoV, class C, class A> class _Rb_tree { public:
++    _Rb_tree_node_base* _M_header;                       // +0x00
++    size_t _M_node_count;                                // +0x04
++    C _M_key_compare;                                    // +0x08
++    pair<_Rb_tree_iterator<V, _Nonconst_traits<V> >, bool> insert_unique(const V& value);   // 0x00431606
++};
+ 
+ template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map {
+ public:
+     typedef pair<const K, V> value_type;
+-    _Rb_tree_node_base* _M_header;              // +0x00
+-    size_t _M_node_count;                       // +0x04
+-    C _M_key_compare;                           // +0x08
+-    pair<_Rb_tree_iterator<value_type>, bool> insert(const value_type& value);   // 0x00431606
++    _Rb_tree<K, value_type, _Select1st<value_type>, C, A> _M_t;
++    pair<_Rb_tree_iterator<value_type, _Nonconst_traits<value_type> >, bool> insert(const value_type& value) { return _M_t.insert_unique(value); }
+ };
+ 
+ }   // namespace std
+@@ -92,4 +98,4 @@
+     }
+ };
+ 
+-template void CIndexedArray<CCharString>::push_back(const CCharString&);
+\ No newline at end of file
++template void CIndexedArray<CCharString>::push_back(const CCharString&);

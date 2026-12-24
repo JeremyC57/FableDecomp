@@ -1,8 +1,11 @@
-diff --git a/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp b/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp
-@@ -0,0 +1,16 @@
+diff --git a/rebuild/src/compiled/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp b/rebuild/src/compiled/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp
+--- a/rebuild/src/compiled/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp
++++ b/rebuild/src/compiled/00/7b/GetCanItemBeQuickAssigned_GetCanItemBeQuickAssigned_007bed80.cpp
+@@ -1,3 +1,16 @@
+-struct C_007bed80 { char pad[0x67]; unsigned char f; unsigned char M(); };
+-// Leaf: ?M@C_007bed80@@QAEEXZ
+-unsigned char C_007bed80::M(){ return this->f; }
+\ No newline at end of file
 +// public: bool __thiscall NThingShot::CTCShotDefinitionBase::IsDecapitate(void) const
 +// Leaf: ?IsDecapitate@CTCShotDefinitionBase@NThingShot@@QBE_NXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x007BED80.

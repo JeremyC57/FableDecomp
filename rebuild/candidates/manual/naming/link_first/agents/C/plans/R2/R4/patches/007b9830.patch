@@ -1,8 +1,40 @@
-diff --git a/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp b/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
-@@ -0,0 +1,9 @@
+diff --git a/rebuild/src/compiled/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp b/rebuild/src/compiled/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
+--- a/rebuild/src/compiled/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
++++ b/rebuild/src/compiled/00/7b/vectorCConversationstd_allocatorCConversation_007b9830.cpp
+@@ -1,32 +1,9 @@
+-// Leaf: ?DestroyElements_007b9830@Vec@@QAEXXZ
+-// Name: DestroyElements_007b9830 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (DestroyElements) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_Vector_base::_M_clear|_Vector_base::~_Vector_base; later evidence replaces it.
+-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?Destroy@Vec@@QAEXXZ was a shared catalog label, also
+-//   defined at 0x00440A70, 0x00AF7210. Callers resolve through the alias table: they keep their spelling (?DestructSecondMember_007b9830@@YIXPAX@Z), which only this address
+-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
+-//   The body equals several template members (_Vector_base::_M_clear, _Vector_base::~_Vector_base; * = matched only through descriptive rows); the member and
+-//   its T are not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 007b9870 agree_std vector<class CIntelligentPointer<class CThingObject>, class std::al.
+-//   The class token Vec is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// ~vector<T>: destroy every element through its vtable slot 0 (flag arg 0, stride 8),
+-// then release the block. __fastcall this=ecx, no args.
+-struct Elem {
+-    virtual void Destroy(int flags);
+-    int extra;                       // stride 8
+-};
+-struct Vec {
+-    Elem* first;
+-    Elem* last;
+-    void DestroyElements_007b9830();
+-};
+-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+-void Vec::DestroyElements_007b9830() {
+-    Elem* p = this->first;
+-    Elem* end = this->last;
+-    while (p != end) {
+-        p->Destroy(0);
+-        ++p;
+-    }
+-    if (this->first) free(this->first);
+-}
+\ No newline at end of file
 +// public: __thiscall std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>::~vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject>>>(void)
 +// Leaf: ??1?$vector@V?$CIntelligentPointer@VCThingObject@@@@V?$allocator@V?$CIntelligentPointer@VCThingObject@@@@@std@@@std@@QAE@XZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x007B9830.
@@ -12,13 +44,34 @@ new file mode 100644
 +#include "engine/CIntelligentPointer.h"
 +class CThingObject;
 +template std::vector<CIntelligentPointer<CThingObject>, std::allocator<CIntelligentPointer<CThingObject> > >::~vector();
-diff --git a/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp b/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp b/rebuild/src/compiled/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
+--- a/rebuild/src/compiled/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
++++ b/rebuild/src/compiled/00/7b/CTCTavernBar_scalardeletingdestructor_007bab30.cpp
+@@ -1,20 +1,8 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
 +// public: virtual void * __thiscall CTCTavernBar::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCTCTavernBar@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x007BAB30.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32   // the pointer's scalar deleting destructor stays in the speed form of its home
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-class CTCBase {
+-public:
+-    virtual ~CTCBase();   // 0x00686830
+-};
+-extern void __fastcall DestructSecondMember_007b9830(void* member);
+-void* __fastcall CTCTavernBar_CompositeScalarDeletingDestructor(void* bar, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(bar) + 24))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    DestructSecondMember_007b9830(static_cast<unsigned char*>(bar) + 12);
+-    ((CTCBase*)(bar))->CTCBase::~CTCBase();
+-    if (flags & 1)
+-        operator delete(bar);
+-    return bar;
+-}
+\ No newline at end of file
 +#include "../src/compiled/00/7b/CTCTavernBar_CTCTavernBar_007b9fc0.cpp"

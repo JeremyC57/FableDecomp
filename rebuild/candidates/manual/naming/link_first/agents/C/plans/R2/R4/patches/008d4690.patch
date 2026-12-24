@@ -1,15 +1,17 @@
-diff --git a/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp b/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
-@@ -0,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp b/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
+--- a/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
++++ b/rebuild/src/compiled/00/8d/CGameScriptThing_GetScriptCounter_008d4690.cpp
+@@ -1,4 +1,10 @@
+-int __fastcall CGameScriptThing_GetScriptCounter(const unsigned char* thing)
 +// public: virtual long __thiscall CGameScriptThing::GetScriptCounter(void)
 +// Leaf: ?GetScriptCounter@CGameScriptThing@@UAEJXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008D4690.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
 +class CGameScriptThing { public: virtual long GetScriptCounter(); };  // PDB declaration (bodiless)
 +long CGameScriptThing::GetScriptCounter()
-+{
+ {
 +    const unsigned char* thing = (const unsigned char*)this;
-+    return *reinterpret_cast<const int*>(thing + 20);
+     return *reinterpret_cast<const int*>(thing + 20);
+-}
+\ No newline at end of file
 +}

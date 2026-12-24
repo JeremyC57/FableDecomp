@@ -1,0 +1,141 @@
+diff --git a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+--- a/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
++++ b/rebuild/src/compiled/00/a3/CClassFactory_CClassFactory_00a37360.cpp
+@@ -1,5 +1,4 @@
+ // CClassFactory::~CClassFactory() -- store the vtable, destroy ClassList, destroy and free the ClassTypeInfo vector, then ~CBaseClassNonCopyable
+-// Leaf: ??1CClassFactory@@MAE@XZ
+ // Retail 0x00A37360, 60 bytes. Stores the CClassFactory vtable 0x0129CF70 (rtti-vtables: CClassFactory
+ // slot 0 = 0x00A38080); reached from the deleting destructor at 0x00A175A0 and a jump at 0x00523535
+ // (ICF-shared bodies); the manifest label "CTCInventoryItem::OnDie" is propagated.
+@@ -10,22 +9,42 @@
+ // by const reference -- homed in the high byte of the `push ecx` frame slot, `lea eax,[esp+7]`), then
+ // `free` 0x00BFEA14 of the block under a null test; finally CBaseClassNonCopyable::~CBaseClassNonCopyable 0x0099A300 (manifest label "CBase") (not a tail jump:
+ // the frame slot is popped after it).
++// Leaf: ??1CClassFactory@@UAE@XZ
+ #define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL           // 0x00A37AF0
+-#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL                   // 0x00A38150
+-#define FABLE_RETAIL_CCLASSFACTORY
+-#define FABLE_RETAIL_CCLASSFACTORY_CLASSLIST
+-#define FABLE_RETAIL_CCHARSTRING
+-#include "fable_string.h"
+-#include "engine/CClassFactory.h"
++#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
++#include "stlport/fable_containers.h"
+ 
+-// 0x00A373B0 (row of its own, which includes this file)
+-CClassFactory::CClassFactory(unsigned char maxClassTypeID)
+-    : MaxClassTypeID(maxClassTypeID)
+-{
+-    NoAllocatedClasses = 0;
+-    ClassTypeInfo.resize(MaxClassTypeID);
+-}
++class CClassTypeInfo;
++namespace std { template <> void __fastcall __destroy_aux(CClassTypeInfo* first, CClassTypeInfo* last, const __false_type&); }   // 0x00A37AF0
++
++struct SClassTypeInfoVector {
++    CClassTypeInfo* _M_start;
++    CClassTypeInfo* _M_finish;
++    CClassTypeInfo* _M_end_of_storage;
++    ~SClassTypeInfoVector()
++    {
++        std::__destroy_aux(_M_start, _M_finish, std::__false_type());
++        if (_M_start)
++            free(_M_start);
++    }
++};
++
++class CClass;
++
++struct CBaseClassNonCopyable {
++protected:
++    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
++public:
++};
++
++class CClassFactory : public CBaseClassNonCopyable { public:                     // vtable 0x0129CF70
++    SClassTypeInfoVector ClassTypeInfo;            // +0x04
++    unsigned long MaxClassTypeID;                  // +0x10
++    unsigned long NoAllocatedClasses;              // +0x14
++    std::list<CClass*> ClassList;                  // +0x18, ~_List_base 0x00A376A0
++    virtual void v00();
++    ~CClassFactory();
++};
+ 
+ CClassFactory::~CClassFactory()
+ {
+diff --git a/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp b/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
+--- a/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
++++ b/rebuild/src/compiled/00/a3/std_destroyaux_00a37af0.cpp
+@@ -1,13 +1,60 @@
+-// std::__destroy_aux for CClassTypeInfo -- STLport 4.6
++// void std::__destroy_aux<CClassTypeInfo *>(CClassTypeInfo *, CClassTypeInfo *, std::__false_type const &)
+ // Leaf: ??$__destroy_aux@PAVCClassTypeInfo@@@std@@YIXPAVCClassTypeInfo@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A37AF0, length 88 bytes (padded to 96).
+-// under a null test). The list holds a trivially destructible type (no per-node destructor). Nine callers
+-// Callees: CCharString::~CCharString @ 0x0099EAE0, free @ 0x00BFEA14 (nodes and sentinel).
+-// Form: explicit instantiation of the shared stlport/fable_containers.h template on the real element type.
+-#define FABLE_RETAIL_STLP_DESTROY_AUX_NOINLINE_FASTCALL
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_STLP_LIST
+-#include "stlport/fable_containers.h"
+-#include "fable_string.h"
+-#include "engine/CClassTypeInfo.h"
+-template void __fastcall std::__destroy_aux(CClassTypeInfo*, CClassTypeInfo*, const std::__false_type&);
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++extern "C" void __cdecl free(void* p);      // 0x00BFEA14
++class CCharString { public:
++    void* m_pData;
++    ~CCharString();                         // 0x0099EAE0
++};
++namespace std {
++struct __false_type { };
++template <class T> inline void _Destroy(T* p) { p->~T(); }
++struct _List_node_base {
++    _List_node_base* _M_next;
++    _List_node_base* _M_prev;
++};
++template <class T> struct _List_node : _List_node_base {
++    T _M_data;
++};
++template <class T> struct allocator {
++    void deallocate(T* p, unsigned int) { if (p) free(p); }
++};
++template <class T, class A> struct _STLP_alloc_proxy : A {
++    T _M_data;
++};
++template <class T> struct _List_base {
++    _STLP_alloc_proxy<_List_node<T>*, allocator<_List_node<T> > > _M_node;
++    void clear()
++    {
++        _List_node<T>* cur = (_List_node<T>*)_M_node._M_data->_M_next;
++        while (cur != _M_node._M_data) {
++            _List_node<T>* tmp = cur;
++            cur = (_List_node<T>*)cur->_M_next;
++            _M_node.deallocate(tmp, 1);
++        }
++        _M_node._M_data->_M_next = _M_node._M_data;
++        _M_node._M_data->_M_prev = _M_node._M_data;
++    }
++    ~_List_base()
++    {
++        clear();
++        _M_node.deallocate(_M_node._M_data, 1);
++    }
++};
++template <class T> struct list : _List_base<T> { };
++}
++class CClassTypeInfo { public:                        // 20-byte element
++    std::list<long> m_items;                // +0x00
++    long m_values[3];                       // +0x04
++    CCharString m_name;                     // +0x10
++};
++namespace std {
++template <class _ForwardIter>
++void __fastcall __destroy_aux(_ForwardIter first, _ForwardIter last, const __false_type&)
++{
++    for (; first != last; ++first)
++        _Destroy(&*first);
++}
++template void __fastcall __destroy_aux(CClassTypeInfo*, CClassTypeInfo*, const __false_type&);
++}

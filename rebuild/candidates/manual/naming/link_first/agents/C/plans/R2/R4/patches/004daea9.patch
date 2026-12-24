@@ -1,55 +1,39 @@
-diff --git a/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp b/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp
-@@ -0,0 +1,42 @@
-+// CTCInventoryItem::CTCInventoryItem(CThing& owner) -- CTCBase(owner), then a null def, no inventory, UID 0, not a default item
-+// Retail 0x004DAEA9, 41 bytes, ret 4. Called from the factory 0x004DC5C7 (CTCInventoryItem_allocate).
-+// Shape: the base constructor CTCBase::CTCBase(CThing&) 0x00686800 gets the owner through the
-+// pass-through `push dword ptr [esp+8]` (/Os), then the CTCInventoryItem vtable 0x01240004 is stored and
-+// every member is zeroed from one `xor eax,eax`: PDef (CDefPointer<const CInventoryItemDef>, +0x0C),
-+// PInventory (+0x10), InventoryUIDToAttachTo (unsigned __int64, +0x18/+0x1C) and DefaultItem (+0x20).
-+// Layout = engine/CTCInventoryItem.h (Ego_r.pdb, 0x28 bytes); that header flattens the polymorphic
-+// CTCBase base into a POD, so the class is modelled locally with the same offsets.
-+// Leaf: ??0CTCInventoryItem
-+#pragma optimize("s", on)
-+
-+class CThing;
-+struct CTCInventoryBase;
-+class CInventoryItemDef;
-+
-+class CTCBase { public:
-+    virtual void v00();
-+    CThing* ParentThing;                           // +0x04
-+    bool    ToBeRemoved;                           // +0x08
-+    bool    IsInGlobalUpdateTCs;                   // +0x09
-+    CTCBase(CThing& owner);                        // 0x00686800
-+};
-+
-+struct CInventoryItemDefPointer {                  // CDefPointer<const CInventoryItemDef>
-+    const CInventoryItemDef* Object;
-+    CInventoryItemDefPointer() : Object(0) { }
-+};
-+
+diff --git a/rebuild/src/compiled/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp b/rebuild/src/compiled/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp
+--- a/rebuild/src/compiled/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInventoryItem_CTCInventoryItem_004daea9.cpp
+@@ -26,7 +26,8 @@
+     CInventoryItemDefPointer() : Object(0) { }
+ };
+ 
+-class CTCInventoryItem : public CTCBase { public:                // vtable 0x01240004
 +class CTCInventoryItem : public CTCBase { public:
 +    virtual ~CTCInventoryItem();                // vtable 0x01240004
-+    CInventoryItemDefPointer PDef;                 // +0x0C
-+    CTCInventoryBase* PInventory;                  // +0x10
-+    unsigned __int64 InventoryUIDToAttachTo;       // +0x18
-+    bool DefaultItem;                              // +0x20
-+    virtual void v00();
-+    CTCInventoryItem(CThing& owner);
-+};
-+
-+CTCInventoryItem::CTCInventoryItem(CThing& owner)
-+    : CTCBase(owner), PInventory(0), InventoryUIDToAttachTo(0), DefaultItem(false)
-+{
+     CInventoryItemDefPointer PDef;                 // +0x0C
+     CTCInventoryBase* PInventory;                  // +0x10
+     unsigned __int64 InventoryUIDToAttachTo;       // +0x18
+@@ -38,4 +39,4 @@
+ CTCInventoryItem::CTCInventoryItem(CThing& owner)
+     : CTCBase(owner), PInventory(0), InventoryUIDToAttachTo(0), DefaultItem(false)
+ {
+-}
+\ No newline at end of file
 +}
-diff --git a/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp b/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp b/rebuild/src/compiled/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp
+--- a/rebuild/src/compiled/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp
++++ b/rebuild/src/compiled/00/4d/CTCInventoryItem_scalardeletingdestructor_004dc5e4.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004DC600 now binds its PDB spelling ??1CTCInventoryItem@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCInventoryItem_Destruct@@YIXPAX@Z.
+-class CTCInventoryItem { public: virtual ~CTCInventoryItem(); };
+-void* __fastcall CTCInventoryItem_ScalarDeletingDestructor(void* item, int, unsigned int flags)
+-{
+-    reinterpret_cast<CTCInventoryItem*>(item)->CTCInventoryItem::~CTCInventoryItem();
+-    if (flags & 1)
+-        operator delete(item);
+-    return item;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall CTCInventoryItem::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCTCInventoryItem@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004DC5E4.

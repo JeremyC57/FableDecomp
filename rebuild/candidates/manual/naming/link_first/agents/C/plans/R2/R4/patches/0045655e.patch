@@ -1,17 +1,19 @@
-diff --git a/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp b/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp
-@@ -0,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp b/rebuild/src/compiled/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp
+--- a/rebuild/src/compiled/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp
++++ b/rebuild/src/compiled/00/45/CCameraModeDef_GetSizeofClass_0045655e.cpp
+@@ -1,6 +1,12 @@
 +// public: virtual unsigned long __thiscall CCameraModeDef::GetSizeofClass(void)
 +// Leaf: ?GetSizeofClass@CCameraModeDef@@UAEKXZ
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0045655E.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+class CCameraModeDef;
+ class CCameraModeDef;
+-unsigned long __fastcall CCameraModeDef_GetSizeofClass(CCameraModeDef* self)
 +class CCameraModeDef { public: virtual unsigned long GetSizeofClass(); };  // PDB declaration (bodiless)
 +unsigned long CCameraModeDef::GetSizeofClass()
-+{
+ {
 +    CCameraModeDef* self = (CCameraModeDef*)this;
-+    (void)self;
-+    return 0xd8;
+     (void)self;
+     return 0xd8;
+-}
+\ No newline at end of file
 +}

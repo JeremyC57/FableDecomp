@@ -1,15 +1,42 @@
-diff --git a/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp b/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
-@@ -0,0 +1,47 @@
+diff --git a/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp b/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
+--- a/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
++++ b/rebuild/src/compiled/00/81/SGI_InsertionSortKeyPayload90081c4f0_0081c4f0.cpp
+@@ -1,29 +1,47 @@
+-// 0081c4f0 SGI::InsertionSort_KeyPayload9_0081c4f0
 +// void std::__insertion_sort<std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorphs::CEntry>>(std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, std::pair<EHeroMorphType, CParticleMorphs::CEntry> *, CKeyPairCompareLess<EHeroMorphType, CParticleMorp
 +// Leaf: ??$__insertion_sort@PAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCEntry@CParticleMorphs@@@@@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x0081C4F0.
-+// Flags: /O2 /Oy /Gr
-+// Layout: retail stride 40; first dword key, remaining 9 dwords copied by rep movsd.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
+ // Flags: /O2 /Oy /Gr
+-// Leaf: InsertionSort
+ // Layout: retail stride 40; first dword key, remaining 9 dwords copied by rep movsd.
+-#include "fable_compiler.h"
+-template<int N> struct Payload_0081c4f0 { int data[N]; };
+-template<class K, class V> struct Pair_0081c4f0 {
+- K first; V second;
+- Pair_0081c4f0() {} Pair_0081c4f0(const Pair_0081c4f0& p):first(p.first),second(p.second) {}
+-};
+-struct Compare_0081c4f0 { int state; template<class P> bool operator()(const P& a,const P& b)const {return a.first<b.first;} };
+-template<class T, class C> inline void Unguarded(T* last,T value,C comp) {
+- T* next=last; --next;
+- while(comp(value,*next)) { *last=*next; last=next; --next; }
+- *last=value;
+-}
+-template<class T> FABLE_FORCEINLINE T* CopyBackward(T* first,T* last,T* result) {
+- for(int count=last-first; count>0; --count) *--result=*--last;
+- return result;
+-}
+-template<class T,class C> void InsertionSort(T* first,T* last,C comp) {
+- if(first==last)return;
+- for(T* i=first+1;i!=last;++i) {
+-  T value=*i;
+-  if(comp(value,*first)) {CopyBackward(first,i,i+1); *first=value;}
+-  else Unguarded(i,value,comp);
+- }
+-}
+-template void InsertionSort<Pair_0081c4f0<int,Payload_0081c4f0<9> >,Compare_0081c4f0>(Pair_0081c4f0<int,Payload_0081c4f0<9> >*,Pair_0081c4f0<int,Payload_0081c4f0<9> >*,Compare_0081c4f0);
+\ No newline at end of file
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_DECL_ONLY
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE

@@ -1,0 +1,90 @@
+diff --git a/rebuild/src/compiled/00/bd/CRetailTreeerase00bd8a10_Erase_00bd8a10.cpp b/rebuild/src/compiled/00/bd/CRetailTreeerase00bd8a10_Erase_00bd8a10.cpp
+--- a/rebuild/src/compiled/00/bd/CRetailTreeerase00bd8a10_Erase_00bd8a10.cpp
++++ b/rebuild/src/compiled/00/bd/CRetailTreeerase00bd8a10_Erase_00bd8a10.cpp
+@@ -1,5 +1,5 @@
+-// CRetailTree_erase00bd8a10::Erase(node* root) -- STLport _Rb_tree::_M_erase: frees a subtree without rebalancing (recurse right, destroy the value, free the node, continue left)
+-// Leaf: ?Erase@CRetailTree_erase00bd8a10@@QAEXPAUnode@1@@Z
++// private: void __thiscall std::_Rb_tree<unsigned long, std::pair<unsigned long const, CArray<C3DVector>>, std::_Select1st<std::pair<unsigned long const, CArray<C3DVector>>>, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, CArray<C3DVector>>>>::_M_erase(std::_Rb_tree_node<std::
++// Leaf: ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CArray@VC3DVector@@@@@std@@@2@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00BD8A10, 67 bytes, `__fastcall`, `ret 4`, self-recursive.
+ // Identity: the manifest label LTextTreeWalkThrough::BuildTreeArray is propagated across every byte-similar tree erase. The
+ // landed tree destructors that call this address bind it as CRetailTree_erase00bd8a10::Erase(node*) (the catalog convention for
+@@ -8,45 +8,44 @@
+ // Layout: STLport node -- colour +0, parent +4, left +8, right +0x0C, value +0x10: a dword key and a malloc-allocated buffer.
+ // Shape: `while (x) { Erase(x->right); y = x->left; destroy(value); free(x); x = y; }` rotated into a guarded do-while;
+ // the value's member destructors are inline (out-of-line string destructors called on their addresses).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ extern "C" void __cdecl free(void* block);         // 0x00BFEA14
+-
+-struct CRetailBuffer {                             // STLport vector body (start, finish, end of storage), malloc storage
+-    void* _M_start;
+-    void* _M_finish;
+-    void* _M_end_of_storage;
+-    ~CRetailBuffer()
+-    {
+-        if (_M_start)
+-            free(_M_start);
+-    }
++class C3DVector;
++template <class T> class CArray {                  // the STLport vector, 12 bytes
++public:
++    T* _M_start;
++    T* _M_finish;
++    T* _M_end_of_storage;
++    ~CArray() { if (_M_start) free(_M_start); }
+ };
+-
+-struct SNodeValue_00bd8a10 {
+-    unsigned long  key;                        // +0x10
+-    CRetailBuffer  second;                     // +0x14
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class T> class allocator;
++template <class T> struct less;
++template <class T> struct _Select1st;
++template <class V> struct _Rb_tree_node {
++    unsigned char _M_color;
++    _Rb_tree_node* _M_parent;                      // +0x04
++    _Rb_tree_node* _M_left;                        // +0x08
++    _Rb_tree_node* _M_right;                       // +0x0C
++    V _M_value_field;                              // +0x10
+ };
+-
+-struct CRetailTree_erase00bd8a10 {
+-    struct node {
+-        unsigned char colour;
+-        unsigned char _pad[3];
+-        node*         parent;                      // +0x04
+-        node*         left;                        // +0x08
+-        node*         right;                       // +0x0C
+-        SNodeValue_00bd8a10 value;                // +0x10
+-    };
+-    node*         head;
+-    unsigned long size;
+-    void Erase(node* root);
++template <class K, class V, class KoV, class C, class A = allocator<V> > class _Rb_tree {
++    _Rb_tree_node<V>* _M_header;
++    unsigned int _M_node_count;
++private:
++    void _M_erase(_Rb_tree_node<V>* x);
+ };
+-
+-void CRetailTree_erase00bd8a10::Erase(node* x)
++template <class K, class V, class KoV, class C, class A> void _Rb_tree<K, V, KoV, C, A>::_M_erase(_Rb_tree_node<V>* x)
+ {
+     while (x != 0) {
+-        Erase(x->right);
+-        node* y = x->left;
+-        x->value.~SNodeValue_00bd8a10();
++        _M_erase(x->_M_right);
++        _Rb_tree_node<V>* y = x->_M_left;
++        x->_M_value_field.~V();
+         free(x);
+         x = y;
+     }
+-}
+\ No newline at end of file
++}
++typedef pair<const unsigned long, CArray<C3DVector> > TValue;
++template class _Rb_tree<unsigned long, TValue, _Select1st<TValue>, less<unsigned long> >;
++}

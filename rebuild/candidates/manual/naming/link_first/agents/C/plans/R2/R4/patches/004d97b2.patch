@@ -1,10 +1,76 @@
-diff --git a/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp b/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
-@@ -0,0 +1,5 @@
+diff --git a/rebuild/src/compiled/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp b/rebuild/src/compiled/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
+--- a/rebuild/src/compiled/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
++++ b/rebuild/src/compiled/00/4d/CTCAvoidRegionExit_scalardeletingdestructor_004d97b2.cpp
+@@ -1,9 +1,10 @@
+-#pragma optimize("s", on)
+-extern void __fastcall CTCAvoidRegionExit_Destruct(void* exit);
+-void* __fastcall CTCAvoidRegionExit_ScalarDeletingDestructor(void* exit, int, unsigned int flags)
+-{
+-    CTCAvoidRegionExit_Destruct(exit);
+-    if (flags & 1)
+-        operator delete(exit);
+-    return exit;
+-}
+\ No newline at end of file
 +// public: virtual void * __thiscall CTCAvoidRegionExit::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCTCAvoidRegionExit@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x004D97B2.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_SPEED_DELETE   // the pointer's scalar deleting destructor stays in the speed form of its home
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObject;
++class CBaseObjectPointer;
++#include "engine/CIntelligentPointer.h"
 +#include "../src/compiled/00/4d/CTCAvoidRegionExit_CTCAvoidRegionExit_004d975c.cpp"
+diff --git a/rebuild/src/compiled/00/4d/unattributed_CAggregate004d97ce_004d97ce.cpp b/rebuild/src/compiled/00/4d/unattributed_CAggregate004d97ce_004d97ce.cpp
+--- a/rebuild/src/compiled/00/4d/unattributed_CAggregate004d97ce_004d97ce.cpp
++++ b/rebuild/src/compiled/00/4d/unattributed_CAggregate004d97ce_004d97ce.cpp
+@@ -1,30 +1,20 @@
+-// CAggregate_004d97ce::~CAggregate_004d97ce() -- implicit destructor: members at +0x14, +0xc destroyed out of line, the +0 member by tail call
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++// public: virtual __thiscall CTCAvoidRegionExit::~CTCAvoidRegionExit(void)
++// Leaf: ??1CTCAvoidRegionExit@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D97CE, oracle length 27 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; lea ecx,[esi+0x14] ; call CMember_00a01c10::~CMember_00a01c10 ; lea ecx,[esi+0xc] ; call CMember_00a01c10::~CMember_00a01c10 ; mov ecx,esi ; pop esi ; jmp CMember_00686830::~CMember_00686830
+-// Implicit (compiler-generated) destructor of a non-polymorphic aggregate: members are destroyed
+-// in reverse declaration order through their out-of-line destructors and the first member's
+-// destructor (@ 0x00686830) is reached by tail call. Member types are named from the destructor
+-// labels when unique, else by the destructor address. The manifest label (`_Dest_val<...>` /
+-// `~CSymbolInfo>_>`) is propagated. One of 19 bodies of this shape.
+-class CTCBase { public:
+-    virtual ~CTCBase();                            // 0x00686830
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CTCBase {
++public:
++    unsigned char _pad04[0x8];
++    virtual ~CTCBase();                                  // 0x00686830
++};
++class CTCAvoidRegionExit : public CTCBase {
++public:
++    CBaseIntelligentPointer First;                        // +0x0c (names descriptive)
++    CBaseIntelligentPointer Second;                       // +0x14
+ };
+ 
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CAggregate_004d97ce {
+-    CTCBase m_first;            // +0 (its destructor is the tail call)
+-    unsigned char _gap0[0x8];
+-    CBaseIntelligentPointer m_0c;            // +0xc
+-    CBaseIntelligentPointer m_14;            // +0x14
+-    ~CAggregate_004d97ce();
+-};
+-
+-CAggregate_004d97ce::~CAggregate_004d97ce()
+-{
+-}
+\ No newline at end of file
++#pragma inline_depth(0)
++void EmitDestructor_004d97ce(CTCAvoidRegionExit* object) { object->CTCAvoidRegionExit::~CTCAvoidRegionExit(); }   // forces the implicit destructor into the object; not part of the retail body
++#pragma inline_depth()

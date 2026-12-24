@@ -1,0 +1,163 @@
+diff --git a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp
+--- a/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp
++++ b/rebuild/src/compiled/00/4c/global_unguardedlinearinsert_004cfcb0.cpp
+@@ -1,24 +1,17 @@
+-// _global::__unguarded_linear_insert(SFloatKeyedPair* last, SFloatKeyedPair value, SFloatKeyPairLess comp) -- SGI insertion-sort step over 8-byte {float key, word} pairs: shift every larger key up one slot, drop `value` into the hole
+-// Leaf: __unguarded_linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFCB0, length 49 bytes (+ int3 padding), `ret 0Ch` (/Gr algorithm TU:
+-// `last` in ecx, the 8-byte value and the empty comparator on the stack).
+-// Caller: 0x004D0F6F inside the insertion sort 0x004D0F10 (catalog "InsertionSort_MoveElementBackward").
+-// Shape: SGI `next = last; --next; while (comp(value, *next)) { *last = *next; last = next; --next; } *last = value;`,
+-// no callee-saved registers: `last` stays in ecx, `next` in edx, the comparator inlines to `fld value.key ;
+-// fcomp [next] ; test ah,5 ; jp` (value.key < next->key) and each assignment is two word moves through eax.
+-// The element type is not recovered beyond its size and float key (descriptive names).
+-// Label correction: the catalog's `_Copy_backward<CLandscapeBackgroundPatch::CEdgeToFanBaseMapperElement*>` is propagated.
+-struct SFloatKeyedPair {                          // 8 bytes
+-    float key;                                    // +0x00
+-    long  value;                                  // +0x04
++// void std::__unguarded_linear_insert<std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>>(std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttit
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@MW4EConversationAttitude@@@std@@U12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@U10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x004CFCB0.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++enum EConversationAttitude { };
++template <class K, class V> class CKeyPairCompareLess { public:
++    template <class P> bool operator()(const P& a, const P& b) const { return a.first < b.first; }
+ };
+-struct SFloatKeyPairLess {
+-    bool operator()(const SFloatKeyedPair& a, const SFloatKeyedPair& b) const { return a.key < b.key; }
+-};
+-
+-void __fastcall __unguarded_linear_insert(SFloatKeyedPair* last, SFloatKeyedPair value, SFloatKeyPairLess comp)
++namespace std {
++template <class T1, class T2> struct pair { T1 first; T2 second; };
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __unguarded_linear_insert(RandomAccessIter last, T value, Compare comp)
+ {
+-    SFloatKeyedPair* next = last;
++    RandomAccessIter next = last;
+     --next;
+     while (comp(value, *next)) {
+         *last = *next;
+@@ -26,4 +19,7 @@
+         --next;
+     }
+     *last = value;
+-}
+\ No newline at end of file
++}
++typedef pair<float, EConversationAttitude> TAttitude;
++template void __fastcall __unguarded_linear_insert(TAttitude*, TAttitude, CKeyPairCompareLess<float, EConversationAttitude>);
++}
+diff --git a/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp b/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp
+--- a/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp
++++ b/rebuild/src/compiled/00/4d/STL_linearinsert_004d0f10.cpp
+@@ -1,20 +1,10 @@
+-// std::__linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp) -- STLport insertion-sort step over the CSubtitledMessage attitude map's 8-byte pair<float, EConversationAttitude>: a value whose key is below the first element shifts [first, last) up one slot and goes first, anything else goes through the unguarded insert
+-// Leaf: __linear_insert
++// void std::__linear_insert<std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude>, CKeyPairCompareLess<float, EConversationAttitude>>(std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude>, CKeyPairComp
++// Leaf: ??$__linear_insert@PAU?$pair@MW4EConversationAttitude@@@std@@U12@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@0U10@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D0F10, 105 bytes (+ int3 padding), `ret 0Ch`.
+-// Callee: __unguarded_linear_insert(last, val, comp) 0x004CFCB0 (`__fastcall`, last in ecx, the 8-byte value and the
+-//   comparator on the stack).
+-// Label correction: the catalog's `InsertionSort_MoveElementBackward` is descriptive; the body is STLport's
+-//   `__linear_insert` for the CVectorMap<float, EConversationAttitude, CKeyPairCompareLess<...>> element (Ego_r.pdb).
+-// The algorithm TUs are /Gr (link-time __fastcall): first in ecx, last in edx, the value and the empty comparator on
+-//   the stack (8 + 4 = 0x0C).
+-// Shape: `if (comp(val, *first)) { copy_backward(first, last, last + 1); *first = val; } else
+-//   __unguarded_linear_insert(last, val, comp);` with copy_backward inlined to STLport's random-access
+-//   `__copy_backward` (`for (n = last - first; n > 0; --n) *--result = *--last;`, the pair's implicit operator= as
+-//   two dword moves); the by-value argument of the else arm is built in the argument area through pair's memberwise
+-//   copy constructor. `fld val.first ; fcomp [first] ; test ah,5 ; jp` = val.first < first->first.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++enum EConversationAttitude { ATTITUDE_NONE };
+ namespace std {
+ 
+-enum EConversationAttitude { ATTITUDE_NONE };
+ 
+ struct random_access_iterator_tag { random_access_iterator_tag() { } };
+ 
+@@ -25,9 +15,13 @@
+ };
+ typedef pair<float, EConversationAttitude> SAttitudeEntry;   // 8 bytes
+ 
+-struct CKeyPairCompareLess {                    // CKeyPairCompareLess<float, EConversationAttitude>
++}
++template <class K, class V> class CKeyPairCompareLess { public:
++    typedef std::pair<K, V> SAttitudeEntry;
+     bool operator()(const SAttitudeEntry& a, const SAttitudeEntry& b) const { return a.first < b.first; }
+ };
++typedef CKeyPairCompareLess<float, EConversationAttitude> TAttitudeLess;
++namespace std {
+ 
+ template <class RandomAccessIter, class BidirectionalIter, class Distance>
+ inline BidirectionalIter __copy_backward(RandomAccessIter first, RandomAccessIter last, BidirectionalIter result,
+@@ -43,9 +37,9 @@
+     return __copy_backward(first, last, result, random_access_iterator_tag(), (int*)0);
+ }
+ 
+-void __fastcall __unguarded_linear_insert(SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp);   // 0x004CFCB0
++template <class RandomAccessIter, class T, class Compare> void __fastcall __unguarded_linear_insert(RandomAccessIter last, T val, Compare comp);   // 0x004CFCB0
+ 
+-void __fastcall __linear_insert(SAttitudeEntry* first, SAttitudeEntry* last, SAttitudeEntry val, CKeyPairCompareLess comp)
++template <class RandomAccessIter, class T, class Compare> void __fastcall __linear_insert(RandomAccessIter first, RandomAccessIter last, T val, Compare comp)
+ {
+     if (comp(val, *first)) {
+         copy_backward(first, last, last + 1);
+@@ -55,4 +49,5 @@
+         __unguarded_linear_insert(last, val, comp);
+ }
+ 
+-}
+\ No newline at end of file
++template void __fastcall __linear_insert(SAttitudeEntry*, SAttitudeEntry*, SAttitudeEntry, TAttitudeLess);
++}
+diff --git a/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp b/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp
+--- a/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp
++++ b/rebuild/src/compiled/00/4d/global_InsertionSortSElement8004d14a0_004d14a0.cpp
+@@ -1,28 +1,20 @@
+-// STLport __insertion_sort<SElement8*, Compare> -- __linear_insert(first, i, T(*i), comp) @ 0x004D0F10 for every element after the first
++// void std::__insertion_sort<std::pair<float, EConversationAttitude> *, CKeyPairCompareLess<float, EConversationAttitude>>(std::pair<float, EConversationAttitude> *, std::pair<float, EConversationAttitude> *, CKeyPairCompareLess<float, EConversationAttitude>)
++// Leaf: ??$__insertion_sort@PAU?$pair@MW4EConversationAttitude@@@std@@V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@std@@YIXPAU?$pair@MW4EConversationAttitude@@@0@0V?$CKeyPairCompareLess@MW4EConversationAttitude@@@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D14A0, oracle length 62 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push ebp ; push esi ; push edi ; mov edi,edx ; mov ebx,ecx ; cmp ebx,edi ; je E ; lea esi,[ebx+0x8] ; cmp esi,edi ; je E ; mov ebp,[comp] ; L: (push comp ; build the 8-byte copy of *i in the argument area) ; mov edx,esi ; mov ecx,ebx ; call __linear_insert ; add esi,0x8 ; cmp esi,edi ; jne L ; E: pop edi ; pop esi ; pop ebp ; pop ebx ; ret 4
+-// STLport `__insertion_sort(first, last, comp)`: `if (first != last) for (i = first + 1; i != last;
+-// ++i) __linear_insert(first, i, T(*i), comp);` -- the value travels BY VALUE (copied into the
+-// argument area) with the 4-byte comparator functor. /Gr TU (`__fastcall`: first in ecx, last in
+-// edx, comp on the stack). The manifest label (`_Insertion_sort1`) is propagated. One of 9 bodies.
+-struct SElement8 {
+-    long m_00;
+-    long m_04;
+-    SElement8(const SElement8& o) : m_00(o.m_00), m_04(o.m_04) { }   // user copy constructor: the by-value argument is built in the argument area
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_004d0f10(SElement8* first, SElement8* last, SElement8 value, SCompare comp);   // 0x004D0F10
+-
+-void __fastcall InsertionSort_SElement8_004d14a0(SElement8* first, SElement8* last, SCompare comp)
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; pair(const pair& other) : first(other.first), second(other.second) { } }; }
++template <class K, class V> class CKeyPairCompareLess { };
++enum EConversationAttitude { ATTITUDE_NONE };
++namespace std {
++template <class RandomAccessIter, class T, class Compare>
++void __fastcall __linear_insert(RandomAccessIter first, RandomAccessIter last, T value, Compare comp);                  // 0x004D0F10
++template <class RandomAccessIter, class Compare>
++void __fastcall __insertion_sort(RandomAccessIter first, RandomAccessIter last, Compare comp)
+ {
+     if (first != last)
+-        for (SElement8* i = first + 1; i != last; ++i)
+-            LinearInsert_004d0f10(first, i, SElement8(*i), comp);
+-}
+\ No newline at end of file
++        for (RandomAccessIter i = first + 1; i != last; ++i)
++            __linear_insert(first, i, std::pair<float, EConversationAttitude>(*i), comp);
++}
++}
++typedef std::pair<float, EConversationAttitude> TElement;
++template void __fastcall std::__insertion_sort(TElement*, TElement*, CKeyPairCompareLess<float, EConversationAttitude>);

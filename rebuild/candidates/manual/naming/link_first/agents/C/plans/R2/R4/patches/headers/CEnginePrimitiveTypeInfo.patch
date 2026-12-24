@@ -1,0 +1,24 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveTypeInfo.h b/rebuild/include/engine/CEnginePrimitiveTypeInfo.h
+--- a/rebuild/include/engine/CEnginePrimitiveTypeInfo.h
++++ b/rebuild/include/engine/CEnginePrimitiveTypeInfo.h
+@@ -15,6 +15,10 @@
+ class CEngineInit;
+ class CEnginePrimitiveManager;
+ class CEnginePrimitiveTypeInfo : public CEngineComponent, public CBaseClassNonCopyable {
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x00B8FB60
++public: virtual ~CEnginePrimitiveTypeInfo();
++private:
++#endif
+ public:
+     CEnginePrimitiveTypeInfo();                // 0x00B8FAA0 ??0CEnginePrimitiveTypeInfo@@QAE@XZ
+     virtual unsigned long PeekSceneFilterFlags() const;
+@@ -50,7 +54,9 @@
+ #pragma pack(push, 1)
+ class CEnginePrimitiveTypeInfo {
+ public:
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVETYPEINFO_VIRTUAL_DTOR
+     void*                    __vftable;                      // +0x00 vptr, or first dword of a flattened base subobject
++#endif
+     unsigned char            _pad_0x04[0x4];                 // +0x04
+     unsigned char            _pad_0x08[0x4];                 // +0x08
+     unsigned char            _pad_0x0c[0x4];                 // +0x0c

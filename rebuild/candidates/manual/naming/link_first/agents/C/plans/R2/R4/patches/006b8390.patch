@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/6b/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_006b8390.cpp b/rebuild/src/compiled/00/6b/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_006b8390.cpp
+--- a/rebuild/src/compiled/00/6b/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_006b8390.cpp
++++ b/rebuild/src/compiled/00/6b/ConsvalstdallocatorstdpairunsignedlongCAnimationEntrystdpairunsignedlongCAnimati_pairunsignedlongclassCAnimationEntry_006b8390.cpp
+@@ -1,9 +1,22 @@
+-// The subobject at self+0x90 whose member (0x881820) is called with two stack args.
+-struct Sub {
+-    void M_00881860(void* a, void* b);  // __fastcall: this in ecx, a & b on stack, ret 8
++// public: void __thiscall CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeOut(float, void *)
++// Leaf: ?DisplacementMonochromeEffectColourFadeOut@CEnvironmentSpellEffectInterpolator@@QAEXMPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006B8390.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++namespace NScreenEffect {
++class CScreenEffectPriorityStack {
++public:
++    struct CDisplacementMonochromeEffectColourEntry;
++    void DeleteDisplacementEntry(CDisplacementMonochromeEffectColourEntry* entry, float time);                  // 0x00881860
++};
++}
++class CEnvironmentSpellEffectInterpolator {
++public:
++    unsigned char _pad00[0x90];
++    NScreenEffect::CScreenEffectPriorityStack PriorityStack;   // +0x90
++    void DisplacementMonochromeEffectColourFadeOut(float time, void* effect);
+ };
+ 
+-void __fastcall _Cons_val_pair_ulong_CAnimationEntry(void* self, int /*edx*/, void* a, void* b)
++void CEnvironmentSpellEffectInterpolator::DisplacementMonochromeEffectColourFadeOut(float time, void* effect)
+ {
+-    ((Sub*)((char*)self + 0x90))->M_00881860(b, a);
+-}
+\ No newline at end of file
++    PriorityStack.DeleteDisplacementEntry((NScreenEffect::CScreenEffectPriorityStack::CDisplacementMonochromeEffectColourEntry*)effect, time);
++}

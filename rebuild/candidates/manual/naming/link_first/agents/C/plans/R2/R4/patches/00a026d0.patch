@@ -1,0 +1,38 @@
+diff --git a/rebuild/src/compiled/00/a0/CDefinitionManager_GetDefClassIndexFromGlobalIndex_00a026d0.cpp b/rebuild/src/compiled/00/a0/CDefinitionManager_GetDefClassIndexFromGlobalIndex_00a026d0.cpp
+--- a/rebuild/src/compiled/00/a0/CDefinitionManager_GetDefClassIndexFromGlobalIndex_00a026d0.cpp
++++ b/rebuild/src/compiled/00/a0/CDefinitionManager_GetDefClassIndexFromGlobalIndex_00a026d0.cpp
+@@ -1,20 +1,16 @@
+-struct CDefEntry
+-{
+-    void* pad0;
+-    void* pad1;
+-    long classIndex;
++// public: unsigned long __thiscall CHandleBasedMemoryPool::GetSizeFromHandle(long)
++// Leaf: ?GetSizeFromHandle@CHandleBasedMemoryPool@@QAEKJ@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A026D0.
++// Name: as in the PDB name sets; the class is the one of the shared header.
++class CHandleBasedMemoryPool {
++public:
++    unsigned long GetSizeFromHandle(long handle);
++    struct CHandleInfo { unsigned long Words[2]; unsigned long Size; };   // +0x08 (name descriptive)
++    unsigned char _pad00[0x438];
++    CHandleInfo** Handles;                               // +0x438 (name descriptive)
+ };
+ 
+-class CDefinitionManager
++unsigned long CHandleBasedMemoryPool::GetSizeFromHandle(long handle)
+ {
+-public:
+-    char pad[0x438];
+-    CDefEntry** m_globalEntries;
+-
+-    long __fastcall GetDefClassIndexFromGlobalIndex(void* /*edx*/, long globalIndex);
+-};
+-
+-long __fastcall CDefinitionManager::GetDefClassIndexFromGlobalIndex(void* /*edx*/, long globalIndex)
+-{
+-    return m_globalEntries[globalIndex]->classIndex;
+-}
+\ No newline at end of file
++    return Handles[handle]->Size;
++}

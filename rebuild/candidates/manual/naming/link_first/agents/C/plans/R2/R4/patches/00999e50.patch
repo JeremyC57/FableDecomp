@@ -1,12 +1,194 @@
-diff --git a/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp b/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
-@@ -0,0 +1,7 @@
+diff --git a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+--- a/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
++++ b/rebuild/src/compiled/00/99/unattributed_FreeTreeCTreeOwner00999e50_00999e50.cpp
+@@ -1,31 +1,7 @@
+-// CTreeOwner_00999e50::FreeTree(SNode*) -- recursive free of a child-linked (+0xc) / sibling-linked (+0x8) node list
 +// private: void __thiscall std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::_M_erase(std::_Rb_tree_node<char> *)
 +// Leaf: ?_M_erase@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@AAEXPAU?$_Rb_tree_node@D@2@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, oracle length 51 bytes.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00999E50, oracle length 51 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push esi ; mov esi,[esp+0Ch] ; test esi,esi ; mov ebx,ecx ; je E ; push edi ; L: mov eax,[esi+0xc] ; push eax ; mov ecx,ebx ; call FreeTree ; mov edi,[esi+0x8] ; push esi ; call free ; add esp,4 ; test edi,edi ; mov esi,edi ; jne L ; pop edi ; E: pop esi ; pop ebx ; ret 4
+-// Walks a sibling list: recurses into each node's child list at +0xc, remembers the sibling at
+-// +0x8, frees the node (free @ 0x00BFEA14) and continues with the sibling. `this` is only
+-// needed for the recursive call. The manifest label (`LTextTreeWalkThrough::BuildTreeArray`) is
+-// propagated; the owner is named descriptively. One of 23 bodies of this shape.
+-extern "C" void __cdecl free(void* block);
+-
+-struct SNode {
+-    unsigned char _pad[0x8];
+-    SNode* m_next;                       // +0x8
+-    SNode* m_child;                       // +0xc
+-};
+-
+-struct CTreeOwner_00999e50 {
+-    void FreeTree_CTreeOwner_00999e50(SNode* node);
+-};
+-
+-void CTreeOwner_00999e50::FreeTree_CTreeOwner_00999e50(SNode* node)
+-{
+-    while (node) {
+-        FreeTree_CTreeOwner_00999e50(node->m_child);
+-        SNode* next = node->m_next;
+-        free(node);
+-        node = next;
+-    }
+-}
+\ No newline at end of file
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
 +#include "stlport/fable_map.h"
 +#include "stlport/fable_containers.h"
 +template void std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::_M_erase(std::_Rb_tree_node<char> *);
+diff --git a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
+--- a/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
++++ b/rebuild/src/compiled/00/99/CTCCarryable_OnKill_00999f50.cpp
+@@ -1,41 +1,39 @@
+-// CTCCarryable::OnKill @ 0047c880  (51 bytes)
+-// Leaf: ?clear_00999f50@@YIXPAVCTCCarryable@@@Z
+-// Name: clear_00999f50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (clear) says what the body does. descriptive_names.tsv basis generated:link-only:template=_Rb_tree::clear; later evidence replaces it.
+-//   The body is an instance of _Rb_tree<T>::clear (masked bytes equal to its named rows); T not determinable.
+-// __fastcall, void, modeled as __fastcall(this in ecx).
+-//
+-// Retail idiom:
+-//   esi = this
+-//   if (this->m4 != 0) {
+-//       this->Detach( this->m0->f4 );   // __fastcall, one int arg
+-//       this->m0->f8 = this->m0;        // reloads this->m0 each store
+-//       this->m0->f4 = 0;
+-//       this->m0->fc = this->m0;
+-//       this->m4 = 0;
+-//   }
+-
+-struct CTCCarryableNode {
+-    void*        f0;   /* +0x0 */
+-    unsigned int f4;   /* +0x4 */
+-    void*        f8;   /* +0x8 */
+-    void*        fc;   /* +0xc */
++// public: void __thiscall std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::clear(void)
++// Leaf: ?clear@?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00999F50.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++extern "C" void __cdecl free(void* p);             // 0x00BFEA14
++namespace std { template <class T> struct _Identity; template <class T> class allocator; template <class T> struct less; }
++namespace std {
++template <class T1, class T2> struct pair;
++template <class T> class allocator;
++template <class V> struct _Rb_tree_node {
++    bool _M_color;
++    _Rb_tree_node* _M_parent;                      // +0x04
++    _Rb_tree_node* _M_left;                        // +0x08
++    _Rb_tree_node* _M_right;                       // +0x0C
+ };
+-
+-class CTCCarryable { public:
+-    CTCCarryableNode* m0;   /* +0x0 */
+-    unsigned int      ParentThing;   /* +0x4 */
+-    void Detach_00999e50(unsigned int a);   /* masked __fastcall callee */
++template <class K, class V, class KoV, class C, class A = allocator<V> > class _Rb_tree {
++    _Rb_tree_node<V>* _M_header;
++    unsigned int _M_node_count;
++    void _M_erase(_Rb_tree_node<V>* x);            // 0x00999E50
++public:
++    void clear()
++    {
++        if (_M_node_count != 0) {
++            _M_erase(_M_header->_M_parent);
++            _M_header->_M_left = _M_header;
++            _M_header->_M_parent = 0;
++            _M_header->_M_right = _M_header;
++            _M_node_count = 0;
++        }
++    }
++    ~_Rb_tree()
++    {
++        clear();
++        if (_M_header != 0)
++            free(_M_header);
++    }
+ };
+-
+-void __fastcall clear_00999f50(CTCCarryable* self)
+-{
+-    if (self->ParentThing != 0) {
+-        self->Detach_00999e50(self->m0->f4);
+-        self->m0->f8 = self->m0;
+-        self->m0->f4 = 0;
+-        self->m0->fc = self->m0;
+-        self->ParentThing = 0;
+-    }
+-}
+\ No newline at end of file
++template void _Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> >::clear();
++}
+diff --git a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
+--- a/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
++++ b/rebuild/src/compiled/00/99/CRetailTreeerase00999e50_CRetailTreeerase00999e50_0099a0f0.cpp
+@@ -1,33 +1,7 @@
+-// CRetailTree_erase00999e50::~CRetailTree_erase00999e50() -- std::map/set destructor: erase all nodes through 0x00999E50, reset the head, free it
++// public: __thiscall std::set<char, std::less<char>, std::allocator<char>>::~set<char, std::less<char>, std::allocator<char>>(void)
++// Leaf: ??1?$set@DU?$less@D@std@@V?$allocator@D@2@@std@@QAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0099A0F0, oracle length 66 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; mov eax,[esi+4] ; test eax,eax ; je F ; mov eax,[esi] ; mov ecx,[eax+4] ; push ecx ; mov ecx,esi ; call Erase ; (re-read head) mov [eax+8],eax ; mov dword ptr [edx+4],0 ; mov [eax+0Ch],eax ; mov dword ptr [esi+4],0 ; F: mov esi,[esi] ; test esi,esi ; je R ; push esi ; call free ; add esp,4 ; R: pop esi ; ret
+-// Destructor of the retail red-black tree {head, size}: when the tree holds nodes the recursive
+-// erase @ 0x00999E50 (a __fastcall member taking the root, head->parent) frees them, then the
+-// head's left/parent/right are reset through `head` re-read per store and size is zeroed; finally
+-// the head node itself is released with free @ 0x00BFEA14 (null-checked). Only the erase callee
+-// distinguishes the instantiations, so the class is named by it. One of 119 bodies.
+-extern "C" void __cdecl free(void* block);
+-
+-struct CRetailTree_erase00999e50 {
+-    struct node { unsigned char colour; unsigned char _pad[3]; node* parent; node* left; node* right; };
+-    node* head;
+-    unsigned long size;
+-    void Erase(node* root);                // 0x00999E50
+-    ~CRetailTree_erase00999e50();
+-};
+-
+-CRetailTree_erase00999e50::~CRetailTree_erase00999e50()
+-{
+-    if (size) {
+-        Erase(head->parent);
+-        head->left = head;
+-        head->parent = 0;
+-        head->right = head;
+-        size = 0;
+-    }
+-    if (head)
+-        free(head);
+-}
+\ No newline at end of file
++// Name: as in the PDB name sets; the class is the one of the shared header.
++#include "stlport/fable_map.h"
++// forces the implicit destructor of set into the object; not part of the retail body
++void DestroySet_0099a0f0(std::set<char>* container) { container->std::set<char>::~set(); }
+diff --git a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
+--- a/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
++++ b/rebuild/src/compiled/00/99/stdRbtree_operator_0099a1f0.cpp
+@@ -1,9 +1,7 @@
+-// std::_Rb_tree::operator=(const Container& other) -- replace the destination tree with a deep copy.
+-// Leaf: ??4?$_Rb_tree@UCUnprovenKey_00999e50@@UCUnprovenValue_00999e50@@UCUnprovenKeyOfValue_00999e50@@U?$less@UCUnprovenKey_00999e50@@@std@@V?$allocator@UCUnprovenValue_00999e50@@@5@@std@@QAEAAV01@ABV01@@Z
+-// Identity: descriptive; unreferenced assignment of same instantiation as current descriptive constructor0x99A0B0; _M_erase0x999E50,_M_copy0x99A140; key/value unknown, preserve shared address-suffixed instantiation names.
+-struct CUnprovenKey_00999e50 { long _M_unproven; };
+-struct CUnprovenValue_00999e50 { CUnprovenKey_00999e50 _M_key; };
+-struct CUnprovenKeyOfValue_00999e50 { const CUnprovenKey_00999e50& operator()(const CUnprovenValue_00999e50& v) const { return v._M_key; } };
++// public: std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>> & __thiscall std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>>::operator=(std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char>> const &
++// Leaf: ??4?$_Rb_tree@DDU?$_Identity@D@std@@U?$less@D@2@V?$allocator@D@2@@std@@QAEAAV01@ABV01@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0099A1F0.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ namespace std {
+ template<class T> class allocator {};
+ template<class T> struct less { bool operator()(const T& a,const T& b) const { return a<b; } };
+@@ -36,4 +34,5 @@
+ };
+ }
+ 
+-template class std::_Rb_tree<CUnprovenKey_00999e50,CUnprovenValue_00999e50,CUnprovenKeyOfValue_00999e50,std::less<CUnprovenKey_00999e50>,std::allocator<CUnprovenValue_00999e50> >;
+\ No newline at end of file
++typedef std::_Rb_tree<char, char, std::_Identity<char>, std::less<char>, std::allocator<char> > TCharTree;
++template TCharTree& TCharTree::operator=(const TCharTree&);

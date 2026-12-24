@@ -1,11 +1,42 @@
-diff --git a/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp b/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
-@@ -0,0 +1,6 @@
+diff --git a/rebuild/src/compiled/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp b/rebuild/src/compiled/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
+--- a/rebuild/src/compiled/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
++++ b/rebuild/src/compiled/00/8f/CAIStateGroupSitForMeal_scalardeletingdestructor_008fff98.cpp
+@@ -1,28 +1,12 @@
+-// CAIStateGroup_SitForMeal::`scalar deleting destructor' (free __fastcall stand-in, unchanged leaf) -- the implicit ~CAIStateGroup_SitForMeal expanded (its
+-//   CIntelligentPointer member +0x34, then the base ~CAIStateGroup_UsesSeat), then operator delete when bit 0 of flags is set; returns this.
+-// Leaf: ?CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
 +// public: virtual void * __thiscall CAIStateGroup_SitForMeal::`scalar deleting dtor'(unsigned int)
 +// Leaf: ??_GCAIStateGroup_SitForMeal@@UAEPAXI@Z
-+// Retail: slot 0 of vftable 0x0128BD34 (RTTI .?AVCAIStateGroup_SitForMeal@@ : CAIStateGroup_UsesSeat).
+ // Retail: slot 0 of vftable 0x0128BD34 (RTTI .?AVCAIStateGroup_SitForMeal@@ : CAIStateGroup_UsesSeat).
+-// NF471 (T3 nf303 0x008FD288, callee-only respell): the call at 0x008FFFA5 (retail -> 0x008FD544) now names the real implicit base destructor
+-//   ??1CAIStateGroup_UsesSeat@@UAE@XZ on the shared retail class (engine/CAIStateGroup_UsesSeat.h; both PDBs flag it compiler-generated), not the
+-//   free stand-in CAIStateGroup_SitForMeal_Destruct (a second name for 0x008FD544). VC7.1 also emits that destructor here as a pick-any COMDAT
+-//   byte- and relocation-equal to retail 0x008FD544; the row's own bytes are unchanged.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+#pragma optimize("s", on)
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHING_SPEED_DELETE   // the pointer's scalar deleting destructor stays in the speed form of its home
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++class CBaseObjectPointer;
++#pragma pack(push, 1)
++#include "engine/CIntelligentPointer.h"
++#pragma pack(pop)
+ #pragma optimize("s", on)
+-#define FABLE_RETAIL_CAISTATEGROUPBASE
+-#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#define FABLE_RETAIL_C3DVECTOR
+-class CThing; class CWorld; class CThingAICreature;
+-#include "engine/CAIStateGroupBase.h"
+-#include "fable_string.h"
+-#include "engine/C3DVector.h"
+-#include "engine/CIntelligentPointer.h"
+-#include "engine/CAIStateGroup_UsesSeat.h"
+-void* __fastcall CAIStateGroup_SitForMeal_CompositeScalarDeletingDestructor(void* stateGroup, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(stateGroup) + 52))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    static_cast<CAIStateGroup_UsesSeat*>(stateGroup)->CAIStateGroup_UsesSeat::~CAIStateGroup_UsesSeat();
+-    if (flags & 1)
+-        operator delete(stateGroup);
+-    return stateGroup;
+-}
 +#include "../src/compiled/00/8f/CAIStateGroupSitForMeal_CAIStateGroupSitForMeal_008fff74.cpp"

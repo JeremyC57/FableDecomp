@@ -1,0 +1,198 @@
+diff --git a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f317.cpp b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f317.cpp
+--- a/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f317.cpp
++++ b/rebuild/src/compiled/00/65/CRetailListnode0x10_Buynode_0065f317.cpp
+@@ -1,28 +1,26 @@
+-#pragma optimize("s",on)
+-// Leaf: Buynode
+-// CRetailList_node0x10::Buynode(const T&) -- malloc a 0x10-byte node and copy-construct the 8-byte value at +0x8 in place
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065F317, oracle length 33 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x10 ; call malloc ; mov esi,eax ; pop ecx ; lea ecx,[esi+0x8] ; test ecx,ecx ; je S ; push [esp+8] ; call T::T(const T&) ; S: mov eax,esi ; pop esi ; ret 4
+-// Retail std::list node factory: one malloc'd node (malloc @ 0x00BFEA0E) whose value is
+-// copy-constructed in place with placement new (hence the null test on the value address) by the
+-// out-of-line copy constructor @ 0x0065D7D6; the node is returned. `this` (the list) is unused.
+-// The element type is not recoverable beyond its 8-byte size. One of 28 bodies.
++// public: std::_List_node<CIntelligentPointer<CThingBuilding>> * __thiscall std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding>>>::_M_create_node(CIntelligentPointer<CThingBuilding> const &)
++// Leaf: ?_M_create_node@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingBuilding@@@@@2@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065F317.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#pragma optimize("s", on)
+ #include <new>
+-extern "C" void* __cdecl malloc(unsigned int size);
+-
+-struct CRetailList_node0x10 {
+-    struct value_type_0065d7d6 { unsigned char _body[0x8]; value_type_0065d7d6(const value_type_0065d7d6& other); };   // copy ctor 0x0065D7D6
+-    struct node { node* next; node* prev; value_type_0065d7d6 value; };
+-    node* head;
+-    node* Buynode(const value_type_0065d7d6& value);
++extern "C" void* __cdecl malloc(unsigned int size);              // 0x00BFEA0E
++class CThingBuilding;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#include "engine/CIntelligentPointer.h"
++namespace std {
++struct _List_node_base { _List_node_base* _M_next; _List_node_base* _M_prev; };
++template <class T> struct _List_node : public _List_node_base { T _M_data; };
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class list { public:
++    _List_node_base* _M_node;
++    _List_node<T>* _M_create_node(const T& x)
++    {
++        _List_node<T>* p = (_List_node<T>*)malloc(sizeof(_List_node<T>));
++        new (&p->_M_data) T(x);
++        return p;
++    }
+ };
+-
+-CRetailList_node0x10::node* CRetailList_node0x10::Buynode(const value_type_0065d7d6& value)
+-{
+-    node* n = (node*)malloc(sizeof(node));
+-    new (&n->value) value_type_0065d7d6(value);
+-    return n;
+-}
+\ No newline at end of file
++}
++template class std::list<CIntelligentPointer<CThingBuilding> >;
+diff --git a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcca_0065fcca.cpp b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcca_0065fcca.cpp
+--- a/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcca_0065fcca.cpp
++++ b/rebuild/src/compiled/00/65/global_ListNodeInsertBefore0065fcca_0065fcca.cpp
+@@ -1,5 +1,13 @@
+-#pragma optimize("s",on)
+-// Leaf: ?ListNode_InsertBefore_0065fcca@@YGPAPAUInsertNode_0065fcca@@PAPAU1@PAU1@K@Z
+-struct InsertNode_0065fcca{InsertNode_0065fcca* next;InsertNode_0065fcca* prev;unsigned long value;};
+-InsertNode_0065fcca* __stdcall AllocateInsertNode_0065fcca(unsigned long value);
+-InsertNode_0065fcca** __stdcall ListNode_InsertBefore_0065fcca(InsertNode_0065fcca** output,InsertNode_0065fcca* before,unsigned long value){InsertNode_0065fcca* inserted=AllocateInsertNode_0065fcca(value);InsertNode_0065fcca* previous=before->prev;inserted->next=before;inserted->prev=previous;previous->next=inserted;before->prev=inserted;*output=inserted;return output;}
+\ No newline at end of file
++// public: std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding>>> __thiscall std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding>>>::insert(std::_List_iterator<CIntelligentPointer<CThingBuilding>,
++// Leaf: ?insert@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAE?AU?$_List_iterator@V?$CIntelligentPointer@VCThingBuilding@@@@U?$_Nonconst_traits@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@2@U32@ABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0065FCCA.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGBUILDING_SPEED_DELETE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_OUTOFLINE
++#include "stlport/fable_containers.h"
++#include "engine/CIntelligentPointer.h"
++class CThingBuilding;
++#pragma optimize("s", on)
++template std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding> > > std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding> > >::insert(std::_List_iterator<CIntelligentPointer<CThingBuilding>, std::_Nonconst_traits<CIntelligentPointer<CThingBuilding> > >, CIntelligentPointer<CThingBuilding> const &);
+diff --git a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper006604d1_006604d1.cpp b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper006604d1_006604d1.cpp
+--- a/rebuild/src/compiled/00/66/global_ListPushFrontWrapper006604d1_006604d1.cpp
++++ b/rebuild/src/compiled/00/66/global_ListPushFrontWrapper006604d1_006604d1.cpp
+@@ -1,6 +1,107 @@
+-#include "fable_compiler.h"
+-#pragma optimize("s",on)
+-struct ListIterator_006604d1{unsigned long node;FABLE_FORCEINLINE ListIterator_006604d1(const ListIterator_006604d1& other):node(other.node){}};class ListWrapper_006604d1{public:ListIterator_006604d1 first;void InsertBefore(unsigned long* valueAddress,ListIterator_006604d1 firstNode,unsigned long valueCopy);void ListPushFrontWrapper_006604d1(unsigned long value);};
+-#pragma optimize("y",off)
+-void ListWrapper_006604d1::ListPushFrontWrapper_006604d1(unsigned long value){InsertBefore(&value,first,value);}
+-#pragma optimize("y",on)
+\ No newline at end of file
++// public: void __thiscall std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding>>>::push_back(CIntelligentPointer<CThingBuilding> const &)
++// Leaf: ?push_back@?$list@V?$CIntelligentPointer@VCThingBuilding@@@@V?$allocator@V?$CIntelligentPointer@VCThingBuilding@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingBuilding@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006604D1.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
++#define FABLE_RETAIL_STLP_FIND_IF_GUARD_BODY_PASS23
++#define FABLE_RETAIL_CTHING_GETTC_DONOR_NAMES_PASS23
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D_ORIGINAL_SUM_PASS23
++#define FABLE_RETAIL_C3DVECTOR_SQUARED2D_ONE_EXPRESSION_PASS23
++#define FABLE_RETAIL_STLP_BINARY_COMPOSE
++#define FABLE_RETAIL_STLP_FIND_IF_INPUT
++#define FABLE_RETAIL_STLP_COUNT_IF_CALLED_FASTCALL_PASS23
++#define FABLE_RETAIL_STLP_FIND_IF_CALLED_PASS23
++#define FABLE_RETAIL_SECURITY_SWEEP_LIFETIMES_PASS23
++#define FABLE_RETAIL_KID_EVADE_LIFETIMES_PASS23
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ORIGINAL_SETPTR_PASS22
++#define FABLE_RETAIL_CVECTORMAP_FORCEINLINE_FIND
++#define FABLE_RETAIL_CWORLD_DEFINITION_REFERENCE_PASS23
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE_SQUARE_HELPER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_MAGNITUDE2D
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY_ORIGINAL_CHAIN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
++#define FABLE_RETAIL_SCOPED_PTR_RESET
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CBASICSTRING_EQ_OUTOFLINE
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFSTRING_GETSTRING
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_CDEFINITIONMANAGER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_VILLAGE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTHINGBUILDING_SPEED_DELETE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_PROPERTY
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCTHINGOWNER
++#define FABLE_RETAIL_CTCVILLAGE
++#define FABLE_RETAIL_CTCVILLAGE_MEMBERS
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CWORLD_TYPED_MEMBERS
++#define FABLE_RETAIL_CWORLD_GAMETIME
++#define FABLE_RETAIL_CTCBASE_GETWORLD
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_BESTTHING_BODY_NULLTEST
++#define FABLE_RETAIL_CTHINGFILTER_HASTC_OUTOFLINE
++#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
++#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
++#define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
++#define FABLE_RETAIL_CTCCREATURENAVIGATION
++#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
++#define FABLE_RETAIL_C3DVECTOR_NORMALISE
++#define FABLE_RETAIL_CPLAYERMANAGER
++#define FABLE_RETAIL_PLAYER
++#define FABLE_RETAIL_CGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_SMART_POINTER_ACCESSORS
++#define FABLE_RETAIL_CMAINGAMECOMPONENT_GETWORLD
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_CVILLAGETASKPATROL_CTOR
++#define FABLE_RETAIL_CVILLAGETASKPICKCROPS_CTOR
++#define FABLE_RETAIL_CVILLAGETASKSECURITYSWEEP
++#include "fable_string.h"
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#include "engine/CCountedPointer.h"
++#include "engine/CTCBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CSubDefClassBase.h"
++#include "engine/CDefString.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CThingMarker.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCThingOwner.h"
++#include "engine/CTCVillageMember.h"
++#include "engine/CTCVillage.h"
++#include "engine/CWorld.h"
++#include "engine/CThingPlayerCreature.h"
++#include "engine/CPlayerManager.h"
++#include "engine/CPlayer.h"
++#include "engine/CThingSearchTools.h"
++#include "engine/CThingFilter_HasTC.h"
++#include "engine/CTCCreatureNavigation.h"
++#include "engine/CVillageTaskSecuritySweep.h"
++#include "engine/CMainGameComponent.h"
++#include <math.h>
++#include "engine/CThingCompare_Nearest.h"
++#include "engine/HasGuardProperty.h"
++#include "stlport/fable_count_if.h"
++#include "stlport/fable_algorithm.h"
++#pragma optimize("s", on)
++template void std::list<CIntelligentPointer<CThingBuilding>, std::allocator<CIntelligentPointer<CThingBuilding> > >::push_back(CIntelligentPointer<CThingBuilding> const &);

@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a37e20.cpp b/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a37e20.cpp
+--- a/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a37e20.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_Minsertoverflow_00a37e20.cpp
+@@ -124,4 +124,4 @@
+ };
+ typedef CClassTypeInfo TElement_00a37e20;
+ template void std::vector<TElement_00a37e20 >::_M_insert_overflow(TElement_00a37e20*, const TElement_00a37e20&, const std::__false_type&,
+-                                                               unsigned int, bool);
+\ No newline at end of file
++                                                               unsigned int, bool);

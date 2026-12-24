@@ -1,0 +1,10 @@
+diff --git a/rebuild/src/compiled/00/a3/stdvector_resize_00a380e0.cpp b/rebuild/src/compiled/00/a3/stdvector_resize_00a380e0.cpp
+--- a/rebuild/src/compiled/00/a3/stdvector_resize_00a380e0.cpp
++++ b/rebuild/src/compiled/00/a3/stdvector_resize_00a380e0.cpp
+@@ -93,4 +93,4 @@
+     CCharString Name;                                      // +0x10
+ };
+ typedef CClassTypeInfo TElement_00a380e0;
+-template void std::vector<TElement_00a380e0 >::resize(unsigned int, const TElement_00a380e0&);
+\ No newline at end of file
++template void std::vector<TElement_00a380e0 >::resize(unsigned int, const TElement_00a380e0&);

@@ -1,32 +1,32 @@
-diff --git a/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp b/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
-@@ -0,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
+--- a/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
++++ b/rebuild/src/compiled/00/a0/CHandleBasedMemoryPool_Lock_00a026f0.cpp
+@@ -1,4 +1,7 @@
+-// Leaf: ?CHandleBasedMemoryPool_Lock@@YIXPAVCHandleBasedMemoryPool@@HJ@Z
 +// public: void __thiscall CHandleBasedMemoryPool::Lock(long)
 +// Leaf: ?Lock@CHandleBasedMemoryPool@@QAEXJ@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00A026F0.
 +// Name: as in the PDB name sets; the class is the one of the shared header.
-+struct PoolEntry {
-+    char pad[0xf];
-+    unsigned char locked;   // +0xf
-+};
-+
-+class CHandleBasedMemoryPool { public:
-+    char pad0[0x18];
-+    unsigned long lockCount;    // +0x18
-+    char pad1[0x438 - 0x18 - 4];
-+    PoolEntry** entries;        // +0x438
+ struct PoolEntry {
+     char pad[0xf];
+     unsigned char locked;   // +0xf
+@@ -9,13 +12,16 @@
+     unsigned long lockCount;    // +0x18
+     char pad1[0x438 - 0x18 - 4];
+     PoolEntry** entries;        // +0x438
 +
 +    public: void Lock(long);
-+};
-+
+ };
+ 
+-void __fastcall CHandleBasedMemoryPool_Lock(CHandleBasedMemoryPool* self, int edxDummy, long handle)
 +void CHandleBasedMemoryPool::Lock(long handle)
-+{
+ {
 +    CHandleBasedMemoryPool* self = (CHandleBasedMemoryPool*)this;
-+    PoolEntry* e = self->entries[handle];
-+    if (e->locked == 0) {
-+        e->locked = 1;
-+        self->lockCount++;
-+    }
+     PoolEntry* e = self->entries[handle];
+     if (e->locked == 0) {
+         e->locked = 1;
+         self->lockCount++;
+     }
+-}
+\ No newline at end of file
 +}

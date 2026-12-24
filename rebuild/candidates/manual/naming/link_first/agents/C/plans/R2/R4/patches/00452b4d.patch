@@ -1,46 +1,26 @@
-diff --git a/00/45/CScrollingComponent_ChangeState_00452b4d.cpp b/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
-@@ -0,0 +1,41 @@
+diff --git a/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp b/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
+--- a/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
++++ b/rebuild/src/compiled/00/45/CScrollingComponent_ChangeState_00452b4d.cpp
+@@ -1,3 +1,6 @@
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_CCOMBATABILITYDATA
 +#include "engine/CCombatAbilityData.h"
-+#pragma optimize("gs",on)
-+// Leaf: ChangeState
-+
-+struct IVisitor {
-+    virtual void f00();
-+    virtual void f01(void* a, void* b);   /* vtbl +0x4 */
-+    virtual void f02(void* a, void* b);   /* vtbl +0x8 */
-+};
-+
-+struct CScrollingComponent {
-+    char pad[0x18];
-+    int  state;    /* +0x18 */
-+    char pad2[0x08];
-+    void* field24; /* +0x24 */
-+    void* field28; /* +0x28 */
-+};
-+
-+struct ScopeGuard { char buf[0x18]; void init(int flag); };
-+
-+extern void __stdcall SomeGlobalFunc(const void* arg);
-+
-+void __fastcall CScrollingComponent_ChangeState(CScrollingComponent* component, void* edx, IVisitor* p)
-+{
-+    // Literal (NF414, 2026-11-25): HEAD cast the retail address (const void*)0x0122D70E (no relocation; missed by purity, NF413
-+    //   typedef_cast_scan); it is now the literal "", retail's pooled empty string at 0x0122D70E (.rdata, a lone NUL).
-+    SomeGlobalFunc("");
-+    ScopeGuard g;
+ #pragma optimize("gs",on)
+ // Leaf: ChangeState
+ 
+@@ -25,7 +28,7 @@
+     //   typedef_cast_scan); it is now the literal "", retail's pooled empty string at 0x0122D70E (.rdata, a lone NUL).
+     SomeGlobalFunc("");
+     ScopeGuard g;
+-    g.init(0);
 +    ((CCombatAbilityData*)&g)->CCombatAbilityData::CCombatAbilityData((ECombatAbilityInterfaceType)(0));
-+    int s = component->state;
-+    switch (s) {
-+    case 2:
-+        p->f01(component->field24, p);
-+        break;
-+    case 3:
-+        p->f02(component->field28, p);
-+        break;
-+    }
+     int s = component->state;
+     switch (s) {
+     case 2:
+@@ -35,4 +38,4 @@
+         p->f02(component->field28, p);
+         break;
+     }
+-}
+\ No newline at end of file
 +}

@@ -1,38 +1,57 @@
-diff --git a/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp b/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
-@@ -0,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp b/rebuild/src/compiled/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
+--- a/rebuild/src/compiled/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
++++ b/rebuild/src/compiled/00/78/global_UninitCopyNamedRecord1200786e40_00786e40.cpp
+@@ -1,36 +1,33 @@
+-// _global::UninitCopy_NamedRecord12_00786e40(const SNamedRecord12_00786e40* first, const SNamedRecord12_00786e40* last, SNamedRecord12_00786e40* result, const __false_type&) -- STLport __uninitialized_copy over 12-byte {long, CCharString, long} records: placement copy-construct [first, last), return the advanced result
+-// Leaf: UninitCopy_NamedRecord12_00786e40
 +// CTCSkeletalMorph::CSkeletalMorph * std::__uninitialized_copy<CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph *>(CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph const *, CTCSkeletalMorph::CSkeletalMorph *, std::__false_type const &)
 +// Leaf: ??$__uninitialized_copy@PBVCSkeletalMorph@CTCSkeletalMorph@@PAV12@@std@@YIPAVCSkeletalMorph@CTCSkeletalMorph@@PBV12@0PAV12@ABU__false_type@0@@Z
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00786E40, length 60 bytes, `ret 8`.
-+// Name: as in the PDB name sets; the class is the one of the shared header.
-+inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
-+
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00786E40, length 60 bytes, `ret 8`.
+-// Callers: 0x0078723E / 0x007872EA in the landed vector<12-byte>::operator= 0x007871D0 (catalog "CCombatWheel_Assign",
+-//   modelled there by size only) and 0x00786FCC.
+-// Callees: CCharString::CCharString(const CCharString&) @ 0x0099EC30.
+-// Identity: the catalog label `_Uninit_copy<_Vector_const_iterator<..unsigned int..>, ...>` is propagated. The record is a
+-//   word, a CCharString (+4) and a word (+8) with an implicit memberwise copy constructor; Ego_r.pdb has several 12-byte
+-//   records of that shape (e.g. CTCSkeletalMorph::CSkeletalMorph {ID, Name, Strength}), none proven here -- descriptive.
+-// Shape: STLport 4.x `__uninitialized_copy(first, last, result, const __false_type&)`, `__fastcall` (first in ecx -> esi,
+-//   last in edx -> ebx, result + the tag reference on the stack -> edi). The named `cur = result` copy makes VC7.1 load
+-//   result into edi before the empty-range test and return it from the one shared epilogue (GOTCHAS 009f6c00). The
+-//   implicit copy constructor copies the first word, calls the out-of-line CCharString copy on `this+4`, then copies the
+-//   last word; placement-new null test on the destination.
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ inline void* operator new(unsigned int, void* p) { return p; }   // placement new (the null test on the destination)
+ 
+-struct __false_type { __false_type() { } };     // STLport empty tag; passed by const reference (one stack slot)
 +namespace std {
 +struct __false_type { __false_type() { } };
 +}     // STLport empty tag; passed by const reference (one stack slot)
-+
-+class CCharString { public:
-+    void* m_pStringData;                        // +0x00
-+    CCharString(const CCharString& other);      // 0x0099EC30
-+};
-+
+ 
+ class CCharString { public:
+     void* m_pStringData;                        // +0x00
+     CCharString(const CCharString& other);      // 0x0099EC30
+ };
+ 
+-struct SNamedRecord12_00786e40 {                // 12 bytes
 +class CTCSkeletalMorph { public:
 +class CSkeletalMorph { public:                // 12 bytes
-+    long        m_id;                           // +0x00
-+    CCharString m_name;                         // +0x04
-+    long        m_value;                        // +0x08
+     long        m_id;                           // +0x00
+     CCharString m_name;                         // +0x04
+     long        m_value;                        // +0x08
+ };
 +};
-+};
-+
+ 
+-SNamedRecord12_00786e40* __fastcall UninitCopy_NamedRecord12_00786e40(const SNamedRecord12_00786e40* first, const SNamedRecord12_00786e40* last, SNamedRecord12_00786e40* result, const __false_type&)
 +namespace std {
 +template <class T0, class T1> T1 __fastcall __uninitialized_copy(T0, T0, T1, std::__false_type const&);
 +template <> CTCSkeletalMorph::CSkeletalMorph* __fastcall __uninitialized_copy<CTCSkeletalMorph::CSkeletalMorph const*, CTCSkeletalMorph::CSkeletalMorph* >(CTCSkeletalMorph::CSkeletalMorph const* first, CTCSkeletalMorph::CSkeletalMorph const* last, CTCSkeletalMorph::CSkeletalMorph* result, std::__false_type const&)
-+{
+ {
+-    SNamedRecord12_00786e40* cur = result;
 +    CTCSkeletalMorph::CSkeletalMorph* cur = result;
-+    for (; first != last; ++first, ++cur)
+     for (; first != last; ++first, ++cur)
+-        new (cur) SNamedRecord12_00786e40(*first);
 +        new (cur) CTCSkeletalMorph::CSkeletalMorph(*first);
-+    return cur;
+     return cur;
+-}
+\ No newline at end of file
 +}
 +}

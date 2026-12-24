@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
+--- a/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
++++ b/rebuild/src/compiled/00/56/DestvalstdallocatorstdpairCCharStringCSymbolMapCSymbolInfostdpairCCharStringCSym_CSymbolInfo_0056c820.cpp
+@@ -1,4 +1,6 @@
+-// Leaf: ??1SymPair@@QAE@XZ
++// public: __thiscall std::pair<NUISystem::CMenuEntry *, CQuestManager::CBoast>::~pair<NUISystem::CMenuEntry *, CQuestManager::CBoast>(void)
++// Leaf: ??1?$pair@PAVCMenuEntry@NUISystem@@VCBoast@CQuestManager@@@std@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0056C820.
+ // Faithful reconstruction of the compiler-generated destroy helper at 0x0056c820.
+ // Naming (naming wave 22, ws): the string type is the PDB CWideString (was StrB); name-only.
+ // Retail body inlines ~pair<CCharString, CSymbolMap::CSymbolInfo>():
+@@ -7,23 +9,26 @@
+ //   +0x18 : CWideString leaf (dtor 0x99b510)  destroyed first
+ //   +0x14 : CWideString leaf (dtor 0x99b510)  destroyed second
+ //   +0x10 : CCharString leaf (dtor 0x99eae0)  destroyed last (tail jmp)
+-
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ // Leaves: dtors are DECLARED ONLY (defined in another TU) so the compiler must
+ // emit real out-of-line calls, matching the two distinct dtor targets.
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CCHARSTRING
+ #include "fable_string.h"
+-
+-struct SymPair {
+-    char   _pad[0x10];  // 0x00..0x0F
+-    CCharString   first;       // +0x10
+-    CWideString   subA;        // +0x14
+-    CWideString   subB;        // +0x18
+-    ~SymPair();
++namespace NUISystem { class CMenuEntry; }
++class CQuestManager {
++public:
++    class CBoast {                       // 0x18 bytes
++    public:
++        unsigned char _pad00[0xc];
++        CCharString ScriptName;          // +0x0c
++        CWideString Text;                // +0x10
++        CWideString Title;               // +0x14
++    };
+ };
+-
+-SymPair::~SymPair()
+-{
+-    // Compiler emits: ~subB (+0x18), ~subA (+0x14) [both CWideString, 0x99b510],
+-    // then ~first (+0x10) [CCharString, 0x99eae0] as the tail call.
++namespace std {
++template <class T1, class T2> struct pair {
++    T1 first;
++    T2 second;
++    ~pair() { }
++};
++template pair<NUISystem::CMenuEntry*, CQuestManager::CBoast>::~pair();
+ }

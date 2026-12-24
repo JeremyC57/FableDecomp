@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_Transfer_00625630.cpp b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_Transfer_00625630.cpp
+--- a/rebuild/src/compiled/00/62/NUISystemCUIStateDef_Transfer_00625630.cpp
++++ b/rebuild/src/compiled/00/62/NUISystemCUIStateDef_Transfer_00625630.cpp
+@@ -14,7 +14,16 @@
+ // transfers after UpdateTime (retail order 0x3c, 0x48..0x68, 0x44, 0x78, 0x40, 0x6c).
+ class C2DVector { public: float X; float Y; };
+ class CRGBFloatColour { public: float R; float G; float B; float A; };
+-struct CULongVector { unsigned long* _M_start; unsigned long* _M_finish; unsigned long* _M_end_of_storage; };
++namespace std {
++template <class T> class allocator;
++template <class T, class A = allocator<T> > class vector {
++public:
++    T* _M_start;                                    // +0x00
++    T* _M_finish;                                   // +0x04
++    T* _M_end_of_storage;                           // +0x08
++};
++}
++
+ 
+ namespace NUISystem {
+ enum EStateChangeType { STATE_CHANGE_TYPE_NONE };
+@@ -22,7 +31,7 @@
+ 
+ class CPersistContext { public:
+     template <class T> void Transfer(T& value);                  // 0x00431020
+-    void Transfer(CULongVector& value);                   // 0x00464841
++    template <class T> void TransferVector(std::vector<T>& value);                   // 0x00464841
+ };
+ 
+ class CDefClassBase { public:
+@@ -40,7 +49,7 @@
+     C2DVector        Zoom;                          // +0x50
+     CRGBFloatColour  Colour;                        // +0x58
+     float            UpdateTime;                    // +0x68
+-    CULongVector     ChildrenNotAffected;           // +0x6c
++    std::vector<unsigned long> ChildrenNotAffected;           // +0x6c
+     bool             LinearChange;                  // +0x78
+     virtual void Transfer(CPersistContext& context);
+ };
+@@ -60,7 +69,7 @@
+     context.Transfer(StateChangeType);
+     context.Transfer(LinearChange);
+     context.Transfer(StateChangeFlag);
+-    context.Transfer(ChildrenNotAffected);
++    context.TransferVector(ChildrenNotAffected);
+ }
+ 
+-}
+\ No newline at end of file
++}

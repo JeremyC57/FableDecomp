@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0.cpp
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingVulnerable_Recover_008df3a0.cpp
+@@ -54,12 +54,13 @@
+     unsigned char _own[0xc];
+ };
+ 
++class Pair { public: void DestroyPairMembers_0070d510(); };  // PDB declaration (bodiless)
+ void NCreatureMode::CModeScorpionKingVulnerable::Recover()
+ {
+     if (PCreature->SetCurrentAction(CCreatureAction_ScorpionTailPlunge(*PCreature, *PTarget.Get()))) {
+         CTCAnimationComplex* animComplex = 0;
+         ParentThing.GetTC(TCI_ANIMATION, &animComplex);
+-        animComplex->GetAnimation().ClearQueues();
++        ((Pair*)(&animComplex->GetAnimation()))->Pair::DestroyPairMembers_0070d510();
+         CTCCreatureModeManager* modeManager = 0;
+         PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager);
+         modeManager->RemoveMode(0x37);

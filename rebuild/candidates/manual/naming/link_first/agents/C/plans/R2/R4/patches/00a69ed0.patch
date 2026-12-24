@@ -1,45 +1,28 @@
-diff --git a/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp b/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
-new file mode 100644
---- /dev/null
-+++ b/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
-@@ -0,0 +1,40 @@
-+// CPreallocTexturePool::GetTexturesInUse(unsigned long) const -- count the pool's allocated textures that were used within the given number of frames
-+// Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
-+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A69ED0, length 61 bytes.
-+// Callees: CResource::GetUnusedFrames @ 0x009FBF70 (landed). Ego_r.pdb ?GetTexturesInUse@CPreallocTexturePool@@QBEKK@Z.
-+// Layout (Ego_r.pdb, retail CArray 12 bytes): Count +0x3c, Textures (CArray<CIVCountedPointer<
-+// CManagedTextureData> >, one word per entry) +0x48; CManagedTextureData::Allocated +0x48.
-+// Shape: `if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames) ++inUse;` with the
-+// limit in ebp, Count re-read at the bottom, unsigned `ja`.
-+#include "engine/CManagedTextureData.h"                    // Allocated at +0x48 (PDB = retail here)
-+
+diff --git a/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp b/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
+--- a/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
++++ b/rebuild/src/compiled/00/a6/CPreallocTexturePool_GetTexturesInUse_00a69ed0.cpp
+@@ -8,7 +8,7 @@
+ // limit in ebp, Count re-read at the bottom, unsigned `ja`.
+ #include "engine/CManagedTextureData.h"                    // Allocated at +0x48 (PDB = retail here)
+ 
+-struct CManagedTextureData_Calls : CManagedTextureData {
 +class CResource : CManagedTextureData { friend class CPreallocTexturePool;
-+    unsigned long GetUnusedFrames() const;                  // CResource::GetUnusedFrames 0x009FBF70
-+};
-+
-+template <class T> class CIVCountedPointer { public:               // intrusive counted pointer: one word
-+    T* Data;
-+    T* operator->() const { return Data; }
-+};
-+
-+#include "engine/CArray.h"
-+
-+struct CPreallocTexturePool {
-+    void*                                        __vftable; // +0x00
-+    unsigned char                                _pad04[0x38];
-+    unsigned long                                Count;     // +0x3c
-+    unsigned long                                MaxSize;   // +0x40
-+    long                                         PoolIndex; // +0x44
+     unsigned long GetUnusedFrames() const;                  // CResource::GetUnusedFrames 0x009FBF70
+ };
+ 
+@@ -25,7 +25,7 @@
+     unsigned long                                Count;     // +0x3c
+     unsigned long                                MaxSize;   // +0x40
+     long                                         PoolIndex; // +0x44
+-    CArray<CIVCountedPointer<CManagedTextureData_Calls> > Textures; // +0x48
 +    CArray<CIVCountedPointer<CResource> > Textures; // +0x48
-+    unsigned long GetTexturesInUse(unsigned long maxUnusedFrames) const;
-+};
-+
-+unsigned long CPreallocTexturePool::GetTexturesInUse(unsigned long maxUnusedFrames) const
-+{
-+    unsigned long inUse = 0;
-+    for (unsigned long i = 0; i < Count; ++i) {
-+        if (Textures[i]->Allocated && Textures[i]->GetUnusedFrames() <= maxUnusedFrames)
-+            ++inUse;
-+    }
-+    return inUse;
+     unsigned long GetTexturesInUse(unsigned long maxUnusedFrames) const;
+ };
+ 
+@@ -37,4 +37,4 @@
+             ++inUse;
+     }
+     return inUse;
+-}
+\ No newline at end of file
 +}

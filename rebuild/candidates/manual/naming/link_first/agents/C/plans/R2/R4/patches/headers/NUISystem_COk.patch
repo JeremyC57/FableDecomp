@@ -1,0 +1,14 @@
+diff --git a/rebuild/include/engine/NUISystem_COk.h b/rebuild/include/engine/NUISystem_COk.h
+--- a/rebuild/include/engine/NUISystem_COk.h
++++ b/rebuild/include/engine/NUISystem_COk.h
+@@ -8,6 +8,10 @@
+ #include "engine/NUISystem_CChangingStateComponent.h"
+ namespace NUISystem {
+ class COk : public CChangingStateComponent {
++#ifdef FABLE_RETAIL_COK_VIRTUAL_DTOR // opt-in: Fable.exe calls the destructor out of line in the deleting destructor 0x0042990F
++public: virtual ~COk();
++private:
++#endif
+ public:
+     COk(long);                                                       // 0x0041CB70
+ #ifdef FABLE_RETAIL_COK_VSLOTS

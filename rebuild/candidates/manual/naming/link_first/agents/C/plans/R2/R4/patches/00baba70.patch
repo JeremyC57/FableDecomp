@@ -1,0 +1,81 @@
+diff --git a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
+--- a/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
++++ b/rebuild/src/compiled/00/ba/CEnginePrimitiveManagerRepeatedZSprites_CreatePrimitive_00baba70.cpp
+@@ -1,5 +1,8 @@
+-// Leaf: ?CreatePrimitive@CEnginePrimitiveManagerRepeatedZSpritesMethods@@QAE?AUCEnginePrimitiveHandleNative@@ABUCRepeatedSpriteDescription@@@Z
++// public: CEnginePrimitiveHandle __thiscall CEnginePrimitiveManagerRepeatedZSprites::AddRepeatedZSprite(NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc const &)
++// Leaf: ?AddRepeatedZSprite@CEnginePrimitiveManagerRepeatedZSprites@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00BABA70.
+ // CEnginePrimitiveManagerRepeatedZSprites::CreatePrimitive -- allocate repeated Z sprite, adopt into temporary handle, update/register, return counted handle copy; retail00baba70 224bytes. Calls new00bfea1a,base00b8ff00,handlebase0099a2d0/dtor0099a2e0,update00baa780,register00bacdd0. Native polymorphic views complement actual flat shared headers; native primitive size94, count+4,Type+8,OcclusionInfo+48,bounds+64.
++// Name: as in the PDB name sets; the class is the one of the shared header.
+ #include "fable_compiler.h"
+ #ifdef _MSC_VER
+ // Link-first (LF6, 2026-12-20, lead from LF3_RENDER_2): the UpdateRepeatedZSprite callee 0x00BAA780 is the header's Ego_r.pdb + FableWin.pdb
+@@ -7,6 +10,7 @@
+ //   (guarded opt-in, the row 0x00BAA780 defines it); this row bound the made-up Methods-view spelling. The native handle / description views
+ //   pass by reference unchanged.
+ #define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_UPDATEREPEATEDZSPRITE
++#define FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_ADDREPEATEDZSPRITE
+ #include "engine/CEnginePrimitiveManagerRepeatedZSprites.h"
+ #else
+ class C3DMeshInfo;
+@@ -55,12 +59,12 @@
+ #endif
+ #include <stddef.h>
+ void* __cdecl operator new(size_t);
+-struct CEnginePrimitiveHandleNative;
++class CEnginePrimitiveHandle;
+ struct CEngineInternalPrimitiveNative {
+  virtual ~CEngineInternalPrimitiveNative();
+  virtual void Destroy();
+  virtual void ReservedSlot2();
+- virtual void OnLastHandleReleased(CEnginePrimitiveHandleNative*);
++ virtual void OnLastHandleReleased(CEnginePrimitiveHandle*);
+  long IVRefCount;long Type;unsigned long EnginePrimitiveFlags;float AlphaMipBias;float FadeBeginDistance,MaxDrawDistance;unsigned long OcclusionLayerBitMask;void* GridCell;signed char GridLevel;unsigned char GridX,GridY,Alpha,AlphaRef,PreloadStat;unsigned short Reserved2a;unsigned long InterpolationSet,RenderLayerMask;unsigned short PostRenderEnable,LastFrameRendered;void* NextPrimitive;void* RefPrimitive;void* NextLayerMask;void* RefLayerMask;
+  CEngineInternalPrimitiveNative(long,unsigned long); //00b8ff00
+  long RemoveReference(){return --IVRefCount;}
+@@ -78,28 +82,29 @@
+  CEngineInternalPrimitiveNative* Object;
+  CPrimitiveCountedPointerNative(CEngineInternalPrimitiveNative* p):Object(p){}
+  CPrimitiveCountedPointerNative(const CPrimitiveCountedPointerNative& o):Object(o.Object){if(Object)++Object->IVRefCount;}
+- FABLE_FORCEINLINE ~CPrimitiveCountedPointerNative(){if(Object){CEngineInternalPrimitiveNative* p=Object;if(!p->RemoveReference())p->Destroy();}Object=0;}
++ long GetRefCount()const{return Object?Object->IVRefCount:0;}
++ FABLE_FORCEINLINE CPrimitiveCountedPointerNative& operator=(CEngineInternalPrimitiveNative* p){Release();Object=p;if(p)++p->IVRefCount;return *this;}
++ FABLE_FORCEINLINE void Release(){CEngineInternalPrimitiveNative* p=Object;if(p){if(!p->RemoveReference())p->Destroy();Object=0;}}
++ FABLE_FORCEINLINE ~CPrimitiveCountedPointerNative(){Release();}
+ };
+-struct CEnginePrimitiveHandleNative:CBaseClass {
++class CEnginePrimitiveHandle:public CBaseClass { public:
+  CPrimitiveCountedPointerNative Data;
+- CEnginePrimitiveHandleNative(CEngineInternalPrimitiveNative* p):Data(p){}
+- CEnginePrimitiveHandleNative(const CEnginePrimitiveHandleNative& o):CBaseClass(o),Data(o.Data){}
+- FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandleNative(){if(Data.Object && Data.Object->IVRefCount==1)Data.Object->OnLastHandleReleased(this);}
++ CEnginePrimitiveHandle(CEngineInternalPrimitiveNative* p):Data(p){}
++ CEnginePrimitiveHandle(const CEnginePrimitiveHandle& o):CBaseClass(o),Data(o.Data){}
++ FABLE_FORCEINLINE void Clear(){if(Data.GetRefCount()==1)Data.Object->OnLastHandleReleased(this);Data=0;}
++ FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle(){Clear();}
+ };
+-struct CRepeatedSpriteDescription;
+-struct CEnginePrimitiveManagerRepeatedZSpritesMethods:CEnginePrimitiveManagerRepeatedZSprites {
++struct CEnginePrimitiveManagerNative {
+  void RegisterPrimitive(CEngineInternalPrimitiveNative*,bool); //00bacdd0
+- CEnginePrimitiveHandleNative CreatePrimitive(const CRepeatedSpriteDescription&);
+ };
+-CEnginePrimitiveHandleNative CEnginePrimitiveManagerRepeatedZSpritesMethods::CreatePrimitive(const CRepeatedSpriteDescription& description)
++CEnginePrimitiveHandle CEnginePrimitiveManagerRepeatedZSprites::AddRepeatedZSprite(const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc& description)
+ {
+  CEngineInternalRepeatedZSpriteNative* primitive=new CEngineInternalRepeatedZSpriteNative;
+- CEnginePrimitiveHandleNative handle(primitive);
+- UpdateRepeatedZSprite(reinterpret_cast<const CEnginePrimitiveHandle&>(handle),
+-                       reinterpret_cast<const NEnginePrimitiveManagerRepeatedZSprites::CAddPrimitiveDesc&>(description));   // 0x00BAA780
+- RegisterPrimitive(primitive,true);
++ CEnginePrimitiveHandle handle(primitive);
++ UpdateRepeatedZSprite(handle,description);   // 0x00BAA780
++ reinterpret_cast<CEnginePrimitiveManagerNative*>(this)->RegisterPrimitive(primitive,true);
+  return handle;
+ }
+ #ifdef _MSC_VER
+ FABLE_STATIC_ASSERT(sizeof(CEngineInternalRepeatedZSpriteNative)==sizeof(CEngineInternalPrimitiveRepeatedZSprite));
+-#endif
+\ No newline at end of file
++#endif

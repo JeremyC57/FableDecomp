@@ -1,0 +1,294 @@
+diff --git a/rebuild/src/compiled/00/a5/CShaderResource_CShaderResource_00a5d800.cpp b/rebuild/src/compiled/00/a5/CShaderResource_CShaderResource_00a5d800.cpp
+--- a/rebuild/src/compiled/00/a5/CShaderResource_CShaderResource_00a5d800.cpp
++++ b/rebuild/src/compiled/00/a5/CShaderResource_CShaderResource_00a5d800.cpp
+@@ -21,18 +21,17 @@
+     virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+ };
+ 
+-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
+-
+-struct CStreamInfo;
+-void __fastcall DestroyRange(CStreamInfo* first, CStreamInfo* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A5E900
+-
+-struct CStreamInfoArray {
+-    CStreamInfo* m_pFirst;
+-    CStreamInfo* m_pLast;
+-    CStreamInfo* m_pEnd;
++namespace std {
++struct __false_type { __false_type() { } };
++template <class T> void __fastcall __destroy_aux(T first, T last, const __false_type&);
++}
++template <class T> struct CStreamInfoArray {               // STLport vector<CVertexShaderInput::CStreamInfo>
++    T* m_pFirst;
++    T* m_pLast;
++    T* m_pEnd;
+     ~CStreamInfoArray()
+     {
+-        DestroyRange(m_pFirst, m_pLast, SNonscalarPtrIteratorTag());
++        std::__destroy_aux(m_pFirst, m_pLast, std::__false_type());
+         if (m_pFirst != 0)
+             free(m_pFirst);
+     }
+@@ -47,7 +46,8 @@
+ 
+ struct D3DVERTEXELEMENT9;
+ struct __declspec(novtable) CVertexShaderInput : CBaseClass {   // vtable 0x0129EA08
+-    CStreamInfoArray              DataStreams;     // +0x04
++    class CStreamInfo;
++    CStreamInfoArray<CStreamInfo>              DataStreams;     // +0x04
+     CPodArray<D3DVERTEXELEMENT9>  D3DDeclaration;  // +0x10
+     virtual void v00();
+ };
+@@ -74,4 +74,4 @@
+ CShaderResource::~CShaderResource()
+ {
+     Close();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a5/std_destroyaux_00a5e900.cpp b/rebuild/src/compiled/00/a5/std_destroyaux_00a5e900.cpp
+--- a/rebuild/src/compiled/00/a5/std_destroyaux_00a5e900.cpp
++++ b/rebuild/src/compiled/00/a5/std_destroyaux_00a5e900.cpp
+@@ -1,15 +1,7 @@
+-// std::__destroy_aux(std::pair<unsigned long, CArrayHolder>* first, std::pair<unsigned long, CArrayHolder>* last, const __false_type&) -- destroy a range of {key, CBaseClass-derived array holder} entries
++// void std::__destroy_aux<CVertexShaderInput::CStreamInfo *>(CVertexShaderInput::CStreamInfo *, CVertexShaderInput::CStreamInfo *, std::__false_type const &)
++// Leaf: ??$__destroy_aux@PAVCStreamInfo@CVertexShaderInput@@@std@@YIXPAVCStreamInfo@CVertexShaderInput@@0ABU__false_type@0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A5E900, length 55 bytes.
+-// Leaf: __destroy_aux
+-// Label correction: the catalog "_Destroy_range<std::allocator<CSpeechFrame>>" is propagated. The stride is 0x14; the
+-// inlined element destructor frees a vector block at +0x08 and then calls 0x0099A2E0 on +0x04, which only stores vtable
+-// 0x01231710 = CBaseClass (rtti-vtables): the value is a CBaseClass-derived class holding one CArray, destroyed by its
+-// compiler-generated destructor (which drops its own vtable reset). 25 callers (CPatchTesselationEdgeStrip area,
+-// 0x00A91074 ...); the value class is not identified, so it is modelled as CArrayHolder.
+-// Convention: LTCG register form -- first in ecx, last in edx, the tag pointer on the stack (`ret 4`).
+-// Callees: free @ 0x00BFEA14 (vector block), CBaseClass::~CBaseClass @ 0x0099A2E0.
+-// Shape: as 0x009B8070 -- the real STLport ~vector / ~_Vector_base chain gives the strength-reduced element pointer
+-// (`lea esi,[edi+8]`, the base destructor at `[esi-4]`).
++// Name: the STLport 4.6 form of this body on its real element types (no PDB name set lists this instance).
+ extern "C" void __cdecl free(void* p);      // 0x00BFEA14
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ namespace std {
+@@ -37,22 +29,26 @@
+ template <class T> struct vector : _Vector_base<T> {
+     ~vector() { _Destroy(this->_M_start, this->_M_finish); }
+ };
+-template <class T1, class T2> struct pair {
+-    T1 first;
+-    T2 second;
+-};
+ }
+ template <class T> class CArray : public std::vector<T> { public: };
+ class CArrayHolder : public CBaseClass {    // 16 bytes: vptr +0, array +4
+ public:
+     CArray<long> m_array;
+ };
+-typedef std::pair<unsigned long, CArrayHolder> SArrayHolderEntry;
++class CVertexShaderInput { public:
++    class CStreamInfo {                     // 20 bytes (Ego_r.pdb)
++    public:
++        unsigned long Key;                   // +0x00
++        CArrayHolder  Elements;              // +0x04
++    };
++};
+ 
+ namespace std {
+-void __fastcall __destroy_aux(SArrayHolderEntry* first, SArrayHolderEntry* last, const __false_type&)
++template <class _ForwardIter>
++void __fastcall __destroy_aux(_ForwardIter first, _ForwardIter last, const __false_type&)
+ {
+     for (; first != last; ++first)
+         _Destroy(&*first);
+ }
+-}
+\ No newline at end of file
++template void __fastcall __destroy_aux(CVertexShaderInput::CStreamInfo*, CVertexShaderInput::CStreamInfo*, const __false_type&);
++}
+diff --git a/rebuild/src/compiled/00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70.cpp b/rebuild/src/compiled/00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70.cpp
+--- a/rebuild/src/compiled/00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70.cpp
++++ b/rebuild/src/compiled/00/a5/CVertexShaderInput_CVertexShaderInput_00a5eb70.cpp
+@@ -15,22 +15,12 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
++namespace std {
++struct __false_type { __false_type() { } };
++template <class ForwardIterator> void __fastcall __destroy_aux(ForwardIterator first, ForwardIterator last, const __false_type&);   // 0x00A5E900
++}
+ 
+-struct CStreamInfo;
+-void __fastcall DestroyRange(CStreamInfo* first, CStreamInfo* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A5E900
+ 
+-struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
+-    CStreamInfo* m_pFirst;
+-    CStreamInfo* m_pLast;
+-    CStreamInfo* m_pEnd;
+-    ~CStreamInfoArray()
+-    {
+-        DestroyRange(m_pFirst, m_pLast, SNonscalarPtrIteratorTag());
+-        if (m_pFirst != 0)
+-            free(m_pFirst);
+-    }
+-};
+ 
+ struct D3DVERTEXELEMENT9;
+ struct CVertexElementArray {                       // retail CArray<_D3DVERTEXELEMENT9>: first / last / end
+@@ -41,6 +31,18 @@
+ };
+ 
+ struct __declspec(novtable) CVertexShaderInput : CBaseClass {   // vtable 0x0129EA08
++    class CStreamInfo;
++    struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
++        CStreamInfo* m_pFirst;
++        CStreamInfo* m_pLast;
++        CStreamInfo* m_pEnd;
++        ~CStreamInfoArray()
++        {
++            std::__destroy_aux(m_pFirst, m_pLast, std::__false_type());
++            if (m_pFirst != 0)
++                free(m_pFirst);
++        }
++    };
+     CStreamInfoArray    DataStreams;               // +0x04
+     CVertexElementArray D3DDeclaration;            // +0x10
+     virtual void v00();
+@@ -49,4 +51,4 @@
+ 
+ CVertexShaderInput::~CVertexShaderInput()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640.cpp
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputStatic_CVertexShaderInputStatic_00a98640.cpp
+@@ -16,22 +16,12 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
++namespace std {
++struct __false_type { __false_type() { } };
++template <class ForwardIterator> void __fastcall __destroy_aux(ForwardIterator first, ForwardIterator last, const __false_type&);   // 0x00A5E900
++}
+ 
+-struct CStreamInfo;
+-void __fastcall DestroyRange(CStreamInfo* first, CStreamInfo* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A5E900
+ 
+-struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
+-    CStreamInfo* m_pFirst;
+-    CStreamInfo* m_pLast;
+-    CStreamInfo* m_pEnd;
+-    ~CStreamInfoArray()
+-    {
+-        DestroyRange(m_pFirst, m_pLast, SNonscalarPtrIteratorTag());
+-        if (m_pFirst != 0)
+-            free(m_pFirst);
+-    }
+-};
+ 
+ struct D3DVERTEXELEMENT9;
+ struct CVertexElementArray {                       // retail CArray<_D3DVERTEXELEMENT9>: first / last / end
+@@ -42,6 +32,18 @@
+ };
+ 
+ struct __declspec(novtable) CVertexShaderInput : CBaseClass {   // vtable 0x0129EA08
++    class CStreamInfo;
++    struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
++        CStreamInfo* m_pFirst;
++        CStreamInfo* m_pLast;
++        CStreamInfo* m_pEnd;
++        ~CStreamInfoArray()
++        {
++            std::__destroy_aux(m_pFirst, m_pLast, std::__false_type());
++            if (m_pFirst != 0)
++                free(m_pFirst);
++        }
++    };
+     CStreamInfoArray    DataStreams;               // +0x04
+     CVertexElementArray D3DDeclaration;            // +0x10
+     virtual void v00();
+@@ -57,4 +59,4 @@
+ 
+ N3DPrimitive::CVertexShaderInputStatic::~CVertexShaderInputStatic()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0.cpp b/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0.cpp
+--- a/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0.cpp
++++ b/rebuild/src/compiled/00/a9/N3DPrimitiveCVertexShaderInputAnimated_CVertexShaderInputAnimated_00a986d0.cpp
+@@ -16,22 +16,12 @@
+ 
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+-struct SNonscalarPtrIteratorTag { SNonscalarPtrIteratorTag() { } };
++namespace std {
++struct __false_type { __false_type() { } };
++template <class ForwardIterator> void __fastcall __destroy_aux(ForwardIterator first, ForwardIterator last, const __false_type&);   // 0x00A5E900
++}
+ 
+-struct CStreamInfo;
+-void __fastcall DestroyRange(CStreamInfo* first, CStreamInfo* last, const SNonscalarPtrIteratorTag& tag);   // 0x00A5E900
+ 
+-struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
+-    CStreamInfo* m_pFirst;
+-    CStreamInfo* m_pLast;
+-    CStreamInfo* m_pEnd;
+-    ~CStreamInfoArray()
+-    {
+-        DestroyRange(m_pFirst, m_pLast, SNonscalarPtrIteratorTag());
+-        if (m_pFirst != 0)
+-            free(m_pFirst);
+-    }
+-};
+ 
+ struct D3DVERTEXELEMENT9;
+ struct CVertexElementArray {                       // retail CArray<_D3DVERTEXELEMENT9>: first / last / end
+@@ -42,6 +32,18 @@
+ };
+ 
+ struct __declspec(novtable) CVertexShaderInput : CBaseClass {   // vtable 0x0129EA08
++    class CStreamInfo;
++    struct CStreamInfoArray {                          // retail CArray<CVertexShaderInput::CStreamInfo>: first / last / end
++        CStreamInfo* m_pFirst;
++        CStreamInfo* m_pLast;
++        CStreamInfo* m_pEnd;
++        ~CStreamInfoArray()
++        {
++            std::__destroy_aux(m_pFirst, m_pLast, std::__false_type());
++            if (m_pFirst != 0)
++                free(m_pFirst);
++        }
++    };
+     CStreamInfoArray    DataStreams;               // +0x04
+     CVertexElementArray D3DDeclaration;            // +0x10
+     virtual void v00();
+@@ -57,4 +59,4 @@
+ 
+ N3DPrimitive::CVertexShaderInputAnimated::~CVertexShaderInputAnimated()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp b/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp
+--- a/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineResourceManager_CEngineResourceManager_00b3cb30.cpp
+@@ -62,6 +62,10 @@
+ #define FABLE_RETAIL_CAFILE_CONVERTDIRECTORYANDFILENAMETOPATH
+ #define FABLE_RETAIL_CENGINE_PEEKVIDEOOPTIONSDEF
+ #define FABLE_RETAIL_CENGINEVIDEOOPTIONSDEF_HIRESTEXTUREMEMORY
++struct __false_type;
++class CEngineResourceManagerNative;
++class CShaderRenderManagerRegisterLayoutView;
++struct CEngineResourcePoolSizes;
+ extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
+ extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+ #include "fable_string.h"
+@@ -304,4 +308,4 @@
+     SatRGBATexture.GetSurfaceLevel(0).Clear(CRGBColour(255, 255, 255, 255));
+     GPUScratchBufferTextureManager.AddScratchPool(0);
+     CAsyncLoadingMemoryPool::AddLoadingCallback(this);
+-}
+\ No newline at end of file
++}
