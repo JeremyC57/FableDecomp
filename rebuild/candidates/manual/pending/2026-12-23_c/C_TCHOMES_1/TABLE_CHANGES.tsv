@@ -1,0 +1,11 @@
+action	symbol	target	witness	note
+delete	??1CSurfaceOwner_00a1c950@@QAE@XZ	00a1c950	004d959d	respell_batch C_TCHOMES_1: every binder of this spelling is respelt (004d959d)
+delete	_ForwardTarget_0073af60	0073af60	0073b110	respell_batch C_TCHOMES_1: every binder of this spelling is respelt (0073b110)
+delete	_ForwardTarget_0073afc0	0073afc0	0073b120	respell_batch C_TCHOMES_1: every binder of this spelling is respelt (0073b120)
+add	?OnKill@CTCObstacle@@UAEXXZ	004d959d	004d959d	respell_batch C_TCHOMES_1: the PDB spelling, bound by 004d959d
+add	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	004db03c	004db03c	respell_batch C_TCHOMES_1: the PDB spelling, bound by 004db03c
+add	?OnCreate@CTCCreatureModeManager@@MAEXXZ	0073b110	0073b110	respell_batch C_TCHOMES_1: the PDB spelling, bound by 0073b110
+add	?InitialActivate@CTCCreatureModeManager@@MAEXXZ	0073b120	0073b120	respell_batch C_TCHOMES_1: the PDB spelling, bound by 0073b120
+add	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	007710f0	007710f0	respell_batch C_TCHOMES_1: the PDB spelling, bound by 007710f0
+add	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	007b7a70	007b7a70	respell_batch C_TCHOMES_1: the PDB spelling, bound by 007b7a70
+add	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	008b8900	008b8900	respell_batch C_TCHOMES_1: the PDB spelling, bound by 008b8900

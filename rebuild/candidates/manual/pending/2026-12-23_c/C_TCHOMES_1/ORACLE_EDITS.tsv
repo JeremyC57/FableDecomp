@@ -1,0 +1,5 @@
+address	field	old	new
+004d959d	name	CPoolSurfaceOwner_004d959d::ReleaseDefaultPoolSurfaces	CTCObstacle::OnKill
+004db03c	name	CTCSmashableBarrier::GetInterfaceType	CTCSmashableBase::GetInterfaceType
+007710f0	name	CTCDegradableBarrier::GetInterfaceType	CTCDegradableBase::GetInterfaceType
+007b7a70	name	CTCOverheadDisplay::vfunc_9	CTCOverheadDisplay::FrameUpdate

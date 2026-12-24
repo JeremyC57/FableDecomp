@@ -1,0 +1,12 @@
+old	new	address	note
+?ReleaseDefaultPoolSurfaces@CPoolSurfaceOwner_004d959d@@QAEXXZ	?OnKill@CTCObstacle@@UAEXXZ	004d959d	the self (respell_batch)
+??1CSurfaceOwner_00a1c950@@QAE@XZ	??1CSteeringAgent@@QAE@XZ	004d959d	the call / reference to 0x00A1C950 (respell_batch)
+?GetInterfaceType@CTCSmashableBarrier@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCSmashableBase@@UBE?AW4ETCInterfaceType@@XZ	004db03c	the self (respell_batch)
+_CTCCreatureModeManager_OnCreate	?OnCreate@CTCCreatureModeManager@@MAEXXZ	0073b110	the self (respell_batch)
+_ForwardTarget_0073af60	?SetupDefaultMode@CTCCreatureModeManager@@AAEXXZ	0073b110	the call / reference to 0x0073AF60 (respell_batch)
+_CTCCreatureModeManager_InitialActivate	?InitialActivate@CTCCreatureModeManager@@MAEXXZ	0073b120	the self (respell_batch)
+_ForwardTarget_0073afc0	?SetupInitialMode@CTCCreatureModeManager@@AAEXXZ	0073b120	the call / reference to 0x0073AFC0 (respell_batch)
+?GetInterfaceType@CTCDegradableBarrier@@UBE?AW4ETCInterfaceType@@XZ	?GetInterfaceType@CTCDegradableBase@@UBE?AW4ETCInterfaceType@@XZ	007710f0	the self (respell_batch)
+?vfunc_9@CTCOverheadDisplay@@QAEXXZ	?FrameUpdate@CTCOverheadDisplay@@UAEXXZ	007b7a70	the self (respell_batch)
+?Clone@CCreatureAction_LeapLong@@QAEPAUCBase_0062f3b0@@XZ	?Clone@CCreatureAction_LeapLong@@UBEPAVCCreatureActionBase@@XZ	008b8900	the self (respell_batch)
+??0CBase_0062f3b0@@QAE@ABU0@@Z	??0CCombatActionBase@@QAE@ABV0@@Z	008b8900	the call / reference to 0x0062F3B0 (respell_batch)
