@@ -1,0 +1,62 @@
+[step 0] 17:55:33 +1s
+[step 0b] 17:56:02 +30s
+[step 0e] 17:56:06 +34s
+header snapshot: 40 staged sources / tests (0 new); HDR_AS_HEAD 23 rows
+[step 1] 17:56:08 +36s
+include_gate: 40 changed path(s), 18 includer line(s) (0 not carried, 0 flags_differ); 18 src/compiled include(s) checked in 92 file(s)
+placeholder_gate: 48 staged files, 0 new placeholder identifiers
+[step 1e] 17:56:27 +55s
+header policy: 40 staged sources / tests, 0 gained warnings, 9 notes (HDR_GATE.txt)
+[step 1b] 17:56:28 +56s
+catalog edits 4
+oracle edits 0
+rows: 0; owners: 42
+[step 2] 17:56:30 +58s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 17:56:36 +64s
+strict headers: 42 rows, 23 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 42 owners, 0 the regrade refuses
+[step 3] 17:56:42 +70s
+table lines 46 to apply; 0 adds already in the table
+{'delete': 16, 'rewitness': 1, 'add': 29} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 11 replaced (in-place rows) 29
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 739, now 739; widened or new 0
+respelt selves 29; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3b] 17:56:47 +75s
+# residual binders: 0
+[step 8] 17:57:49 +137s
+moves 23 expected 22
+UNEXPECTED 0122aad0 ('agree_std', 'standin')
+MOVE	00994470	rtti_identified	->	agree_pdb	1	?Close@CFileDataOutputStream@@UAEXXZ
+MOVE	00a64530	rtti_identified	->	agree_pdb	1	?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ
+MOVE	00a65390	split_fixable	->	agree_pdb	1	?DeleteChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65690	split_unknown	->	agree_pdb	1	??1CMemoryAllocatorVariableSize@@UAE@XZ
+MOVE	00a658e0	split_fixable	->	agree_pdb	1	?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z
+MOVE	00a65c60	rtti_identified	->	agree_pdb	1	??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
+MOVE	00a65e70	split_unknown	->	agree_pdb	1	?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65ec0	split_unknown	->	agree_pdb	1	?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65f00	split_unknown	->	agree_pdb	1	?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a65f40	split_fixable	->	agree_pdb	1	?InternalAlloc@CMemoryAllocatorFixedSize@@IAEKKPAPAX@Z
+MOVE	00a66160	split_unknown	->	agree_pdb	1	?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
+MOVE	00a661d0	split_unknown	->	agree_pdb	1	?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+MOVE	00a662a0	rtti_identified	->	agree_pdb	1	?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
+MOVE	00a663d0	split_unknown	->	agree_pdb	1	?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
+MOVE	00a66450	rtti_identified	->	agree_pdb	1	?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
+MOVE	00a66750	split_unknown	->	agree_pdb	1	??3CMemoryAllocatorBase@@SIXPAX@Z
+MOVE	00a75be0	rtti_identified	->	agree_pdb	1	?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ
+MOVE	00a76270	rtti_identified	->	agree_pdb	1	?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
+MOVE	00a76530	rtti_identified	->	agree_pdb	1	?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ
+MOVE	00a77b80	rtti_conflict	->	agree_pdb	1	?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+MOVE	00a84e40	rtti_identified	->	agree_pdb	1	?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z
+MOVE	00a84e80	split_unknown	->	agree_std	1	?LowerBound@?$CVectorMap@_K_NV?$CKeyPairCompareLess@_K_N@@@@QBEPBU?$pair@_K_N@std@@AB_K@Z
+MOVE	0122aad0	agree_std	->	standin	1	_$E2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step stop] 17:58:28 +176s
+CHAIN_STOP tracker

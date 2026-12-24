@@ -1,0 +1,2584 @@
+diff --git a/rebuild/include/engine/CANavQuadTreeNode.h b/rebuild/include/engine/CANavQuadTreeNode.h
+index daf467af9f..69af59011d 100644
+--- a/rebuild/include/engine/CANavQuadTreeNode.h
++++ b/rebuild/include/engine/CANavQuadTreeNode.h
+@@ -1,3 +1,52 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CANAVQUADTREENODE
++#ifndef FABLE_ENGINE_CANAVQUADTREENODE_H
++#define FABLE_ENGINE_CANAVQUADTREENODE_H
++#include "rebuild_abi.h"
++class C2DVector;
++class CAFile;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#include "engine/CBaseClassNonCopyable.h"
++class CANavQuadTreeNode : public CBaseClassNonCopyable {
++public:
++    virtual ~CANavQuadTreeNode();                                                                                            // slot 0
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;                                          // slot 2 (new)
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();                                                      // slot 1 (new)
++    virtual bool HasNeighbours() const = 0;                                                                                  // slot 3 (new)
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4 (new)
++    virtual long GetRegionID() const = 0;                                                                                    // slot 5 (new)
++    virtual ENavQuadTreeNodeType GetNodeType() const = 0;                                                                    // slot 6 (new)
++    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7 (new)
++    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8 (new)
++    virtual bool IsSwitchable() const;                                                                                       // slot 9 (new)
++    virtual bool IsSwitchableOn(unsigned __int64) const;                                                                     // slot 10 (new)
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;                                              // slot 11 (new)
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;    // slot 12 (new)
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0; // slot 13 (new)
++    virtual bool RemoveRegionZero() = 0;                                                                                     // slot 14 (new)
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;          // slot 15 (new)
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                        // slot 16 (new)
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                                // slot 17 (new)
++    virtual void CalculateChildrenNeighbours();                                                                              // slot 18 (new)
++    virtual void RemoveNeighbours();                                                                                         // slot 19 (new)
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0; // slot 20 (new)
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0; // slot 21 (new)
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0; // slot 22 (new)
++public:   // members: flat class of this header
++    float         Position_X;                                // +0x04 C2DVector::X
++    float         Position_Y;                                // +0x08 C2DVector::Y
++    unsigned char QuadTreeLevel;                             // +0x0c
++    unsigned char NavLayer;                                  // +0x0d
++    bool          LeafNode;                                  // +0x0e
++    bool          Blocked;                                   // +0x0f
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CANAVQUADTREENODE_H
+ #define FABLE_ENGINE_CANAVQUADTREENODE_H
+ #ifdef FABLE_RETAIL_CANAVQUADTREENODE
+diff --git a/rebuild/include/engine/CMemoryAllocatorBase.h b/rebuild/include/engine/CMemoryAllocatorBase.h
+index 15a7079256..ef3812ee8e 100644
+--- a/rebuild/include/engine/CMemoryAllocatorBase.h
++++ b/rebuild/include/engine/CMemoryAllocatorBase.h
+@@ -14,8 +14,31 @@
+ inline unsigned long FABLE_FASTCALL GFAlignShift(unsigned long value,unsigned long alignment,unsigned long shift)
+ {return ((value+alignment-1)>>shift)<<shift;}
+ class CMemoryAllocatorBase {
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++ // Retail opt-in (rows 0x00A65AD0, 0x00A65930): the constructor, Ego_r.pdb and FableWin.pdb ??0CMemoryAllocatorBase@@QAE@K@Z (declaration
++ // only), and the member class whose inline constructor it expands, FableWin.pdb ??0CPerformanceStats@CMemoryAllocatorBase@@QAE@XZ.
++public:
++ class CPerformanceStats {
++ public:
++  unsigned long AllocsThisFrame;
++  unsigned long TotalAllocs;
++  unsigned long TotalFrames;
++  unsigned long MaxAllocsPerFrame;
++  unsigned long TotalAllocsPerID[256];
++  unsigned long TotalAllocsPerIDLastFrame[256];
++  unsigned long TotalAllocsPerIDThisFrame[256];
++  CPerformanceStats() : AllocsThisFrame(0), TotalAllocs(0), TotalFrames(0), MaxAllocsPerFrame(0)
++  {
++   for (int i = 0; i < 256; ++i) TotalAllocsPerID[i] = 0;
++  }
++ };
++ CMemoryAllocatorBase(unsigned long alignment);                           // 0x00A65AD0
++protected:
++ CPerformanceStats PerformanceStats;
++#else
+ protected:
+  unsigned char PerformanceStats[0xc10];
++#endif
+  unsigned long Alignment,AlignmentShift;
+  static unsigned long CurrentAlignment,CurrentAlignmentShift;
+ public:
+@@ -39,6 +62,10 @@ public:
+  // public static __fastcall class allocation function. Declaration only.
+  static void* FABLE_FASTCALL operator new(unsigned int size);
+ #endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++ // Retail opt-in (row 0x00A66750): Ego_r.pdb and FableWin.pdb ??3CMemoryAllocatorBase@@SIXPAX@Z. Declaration only.
++ static void FABLE_FASTCALL operator delete(void* p);
++#endif
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
+  // Retail opt-in (Codex pass 17): original SetCurrentAlignment body, both PDBs.
+  void SetCurrentAlignment(){CurrentAlignmentShift=AlignmentShift;CurrentAlignment=Alignment;}
+@@ -46,7 +73,7 @@ public:
+  static unsigned long FABLE_FASTCALL StaticAlign(unsigned long value){return GFAlignShift(value,CurrentAlignment,CurrentAlignmentShift);}
+  unsigned long Align(unsigned long value)const{return GFAlignShift(value,Alignment,AlignmentShift);}
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==0xc1c);
++FABLE_STATIC_ASSERT_AT(49, sizeof(CMemoryAllocatorBase)==0xc1c);
+ #else
+ #pragma pack(push, 1)
+ struct CMemoryAllocatorBase {
+@@ -57,11 +84,11 @@ struct CMemoryAllocatorBase {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase) == 0xc1c);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
+-FABLE_STATIC_ASSERT(offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
++FABLE_STATIC_ASSERT_AT(60, sizeof(CMemoryAllocatorBase) == 0xc1c);
++FABLE_STATIC_ASSERT_AT(61, offsetof(CMemoryAllocatorBase, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(62, offsetof(CMemoryAllocatorBase, PerformanceStats) == 0x4);
++FABLE_STATIC_ASSERT_AT(63, offsetof(CMemoryAllocatorBase, Alignment) == 0xc14);
++FABLE_STATIC_ASSERT_AT(64, offsetof(CMemoryAllocatorBase, AlignmentShift) == 0xc18);
+ 
+ #endif
+ #endif // FABLE_ENGINE_CMEMORYALLOCATORBASE_H
+diff --git a/rebuild/include/engine/CMemoryAllocatorVariableSize.h b/rebuild/include/engine/CMemoryAllocatorVariableSize.h
+index 45c18818f0..d4cea7354e 100644
+--- a/rebuild/include/engine/CMemoryAllocatorVariableSize.h
++++ b/rebuild/include/engine/CMemoryAllocatorVariableSize.h
+@@ -1,3 +1,9 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#ifndef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
+ #define FABLE_ENGINE_CMEMORYALLOCATORVARIABLESIZE_H
+ #include "engine/CMemoryAllocatorBase.h"
+@@ -5,7 +11,27 @@
+ class CDeletedNodeChildInfo;
+ #endif
+ // Original PDB nested types and complete storage; native field offsets preserved.
++#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#endif
+ class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase {   // Ego_r.pdb: 0xc38 bytes
++#ifdef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++public:
++    virtual void* Allocate(unsigned long);                                                                                   // slot 0 0x00A659C0
++    virtual void Deallocate(void*);                                                                                          // slot 1 0x00A65A50
++    virtual unsigned long GetAllAllocatedAreas(void**, unsigned long);                                                       // slot 2 0x00A65260
++    virtual unsigned long GetAllocationSize(void*);                                                                          // slot 3 0x00A651B0
++    virtual unsigned long GetAllocationSizeIncludingHeader(void*);                                                           // slot 4 0x00A651E0
++    virtual unsigned long GetLargestFreeAreaSize();                                                                          // slot 5 0x00A64500
++    virtual unsigned long GetTotalMemoryControlledByAllocator();                                                             // slot 6 0x00A65210
++    virtual unsigned long GetTotalMemoryAllocated();                                                                         // slot 7 0x00A64DB0
++    virtual unsigned long GetNoFreeAreas();                                                                                  // slot 8 0x00A64530
++    virtual unsigned long GetNoAllocatedAreas();                                                                             // slot 9 0x00A64560
++    virtual float GetFragmentation();                                                                                        // slot 10 0x00A64590
++    virtual void* GetAllocatedArea(long);                                                                                    // slot 11 0x00A652D0
++    virtual unsigned long GetHeaderOverhead();                                                                               // slot 12 0x00A64E20
++    virtual void Validate();                                                                                                 // slot 14 0x00A65330
++private:
++#endif
+ public:
+     class CMemoryArea;
+     class CMemoryAreaChunk {                    // Ego_r.pdb: 52 bytes
+@@ -37,6 +63,10 @@ public:
+     public:
+ #endif
+         void Init(void* memory, long size, CMemoryAllocatorVariableSize* parent);   // 0x00A65410
++#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
++        // Retail opt-in (row 0x00A65A50): ?FreeArea@CMemoryAreaChunk@CMemoryAllocatorVariableSize@@QAEXPAVCMemoryArea@2@@Z.
++        void FreeArea(CMemoryArea* area);   // 0x00A658E0
++#endif
+     };
+     class CMemoryArea {                         // Ego_r.pdb: 32 bytes
+     public:
+@@ -80,7 +110,9 @@ protected:
+     CMemoryArea*      PTreeRoot;                // +0xc34
+ public:
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual void* Allocate(unsigned long size);
++#endif
+     CMemoryArea* AllocateMemoryFromExistingChunks(unsigned long size)
+     {
+         unsigned long data_size = Align(size);
+@@ -102,25 +134,61 @@ public:
+     CMemoryAllocatorVariableSize(void* heap,long min_chunk_size,void* pbase,long initial_size,unsigned long alignment,unsigned long flags,unsigned long internal_flags);
+     virtual ~CMemoryAllocatorVariableSize();
+ #ifndef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual void* Allocate(unsigned long size);
+ #endif
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual void Deallocate(void*);
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetAllAllocatedAreas(void**,unsigned long);
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetAllocationSize(void*);
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetAllocationSizeIncludingHeader(void*);
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetLargestFreeAreaSize();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetTotalMemoryControlledByAllocator();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetTotalMemoryAllocated();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetNoFreeAreas();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetNoAllocatedAreas();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual float GetFragmentation();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual void* GetAllocatedArea(long);
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual unsigned long GetHeaderOverhead();
++#endif
++#ifndef FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
+     virtual void Validate();
++#endif
+ #endif
+     long InternalAlloc(long no_bytes,void** pdata);
+ protected:
+     CMemoryAreaChunk* NewChunk(long request_size);
++#ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
++    // Retail opt-in (rows 0x00A65690, 0x00A65A50): Ego_r.pdb and FableWin.pdb ?DeleteChunk@CMemoryAllocatorVariableSize@@IAEXPAVCMemoryAreaChunk@1@@Z.
++    void DeleteChunk(CMemoryAreaChunk* chunk);   // 0x00A65390
++#endif
++#ifdef FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++    // Retail opt-in (row 0x00A65930): Ego_r.pdb and FableWin.pdb ?NewChunkDemandPaged@..@@IAEPAVCMemoryAreaChunk@1@PAXJ@Z.
++    CMemoryAreaChunk* NewChunkDemandPaged(void* memory, long size);   // 0x00A65830
++#endif
+ };
+ 
+ #ifdef FABLE_RETAIL_ALLOCATOR_REMOVE_TREE_PASS32
+@@ -132,7 +200,7 @@ public:
+     unsigned char Colour;
+     bool Valid;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CDeletedNodeChildInfo) == 12);
++FABLE_STATIC_ASSERT_AT(135, sizeof(CDeletedNodeChildInfo) == 12);
+ #endif
+ 
+ #ifdef FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOC_FROM_AREA
+diff --git a/rebuild/include/engine/CNavBlockedQuadTreeNode.h b/rebuild/include/engine/CNavBlockedQuadTreeNode.h
+index 9505010400..69264ea128 100644
+--- a/rebuild/include/engine/CNavBlockedQuadTreeNode.h
++++ b/rebuild/include/engine/CNavBlockedQuadTreeNode.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
++#ifndef FABLE_RETAIL_VT_CANAVQUADTREENODE
++#define FABLE_RETAIL_VT_CANAVQUADTREENODE
++#endif
++#ifndef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#define FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVBLOCKEDQUADTREENODE_H
+ #define FABLE_ENGINE_CNAVBLOCKEDQUADTREENODE_H
+ #ifdef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE
+@@ -8,54 +17,122 @@
+ #define FABLE_RETAIL_CANAVQUADTREENODE
+ #endif
+ #include "engine/CANavQuadTreeNode.h"
++#ifdef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
++class C2DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNodeType;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#endif
+ class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
++#ifdef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
++public:
++    virtual bool HasNeighbours() const;                                                                                      // slot 3 0x00A7D920
++    virtual long GetRegionID() const;                                                                                        // slot 5 0x00A7D930
++    virtual ENavQuadTreeNodeType GetNodeType() const;                                                                        // slot 6 0x00A7D940
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;                                                  // slot 11 0x00A76270
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);        // slot 12 0x00A7D950
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&); // slot 13 0x00A7D960
++    virtual bool RemoveRegionZero();                                                                                         // slot 14 0x00A7D970
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;              // slot 15 0x00A76290
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const; // slot 20 0x00A76280
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const; // slot 21 0x00A76950
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&); // slot 22 0x00A7D980
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool HasNeighbours() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual long GetRegionID() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual ENavQuadTreeNodeType GetNodeType() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
++#endif
+ protected:
+ #ifndef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
+ #endif
++#endif
+ protected:
+ #ifndef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_RTTI_DECLS
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
+ #endif
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool RemoveRegionZero();
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void AddToIndexTable(long&, std::map<const CANavQuadTreeNode*, long>&) const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void SaveToFile(CAFile&, const std::map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void ConvertIndexesToPointers(const std::map<long, CANavQuadTreeNode*>&);
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_NAV_NODETYPE_ORIGINAL_POLYMORPHISM_PASS23
+     // Both original PDBs: concrete override; native129dd3c+18 ->00a7d940 returns2.
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual ENavQuadTreeNodeType GetNodeType()const;
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_NAV_WIDTH_NODE_DTOR_PASS30
+     // Concrete final overrides of the pure slots in the 0x0129CBBC base table.
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool HasNeighbours() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual long GetRegionID() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool RemoveRegionZero();
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void AddToIndexTable(long&, std::map<const CANavQuadTreeNode*, long>&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void SaveToFile(CAFile&, const std::map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual void ConvertIndexesToPointers(const std::map<long, CANavQuadTreeNode*>&);
++#endif
+ public:
+ #endif
+     CNavBlockedQuadTreeNode(unsigned char, unsigned char);                               // 0x00A768C0
+@@ -72,25 +149,37 @@ public:
+     // 0x00A7D950 vtable 0x0129DD3C slot 12: ?MakeRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+     // 0x00A7D960 vtable 0x0129DD3C slot 13: ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavBlockedQuadTreeNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);                                   // 0x00A7D950
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);   // 0x00A7D960
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_CNAVBLOCKEDQUADTREENODE_SELFROWS_AP_NBQ_1
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+     // row 0x00A7D920: ?HasNeighbours@CNavBlockedQuadTreeNode@@UBE_NXZ
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool HasNeighbours() const;
++#endif
+     // row 0x00A7D930: ?GetRegionID@CNavBlockedQuadTreeNode@@UBEJXZ
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual long GetRegionID() const;
++#endif
+     // row 0x00A7D940: ?GetNodeType@CNavBlockedQuadTreeNode@@UBE?AW4ENavQuadTreeNodeType@@XZ
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual enum ENavQuadTreeNodeType GetNodeType() const;
++#endif
+     // row 0x00A7D970: ?RemoveRegionZero@CNavBlockedQuadTreeNode@@MAE_NXZ
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
+     virtual bool RemoveRegionZero();
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(21, sizeof(CNavBlockedQuadTreeNode) == 0x10);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+diff --git a/rebuild/include/engine/CNavNavigableLeafNode.h b/rebuild/include/engine/CNavNavigableLeafNode.h
+index 3900f5e30d..8966a14cd0 100644
+--- a/rebuild/include/engine/CNavNavigableLeafNode.h
++++ b/rebuild/include/engine/CNavNavigableLeafNode.h
+@@ -1,3 +1,51 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#ifndef FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
++#define FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
++#include "rebuild_abi.h"
++class C2DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#ifndef FABLE_RETAIL_VT_CANAVQUADTREENODE
++#define FABLE_RETAIL_VT_CANAVQUADTREENODE
++#endif
++#include "engine/CANavQuadTreeNode.h"
++class CNavNavigableLeafNode : public CANavQuadTreeNode {
++public:
++    virtual ~CNavNavigableLeafNode();                                                                                        // slot 0
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;                                          // slot 2
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();                                                      // slot 1
++    virtual bool HasNeighbours() const;                                                                                      // slot 3
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4
++    virtual long GetRegionID() const;                                                                                        // slot 5
++    virtual ENavQuadTreeNodeType GetNodeType() const;                                                                        // slot 6
++    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7
++    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;                                                  // slot 11
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);        // slot 12
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&); // slot 13
++    virtual bool RemoveRegionZero();                                                                                         // slot 14
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;              // slot 15
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                        // slot 16
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);                                                // slot 17
++    virtual void RemoveNeighbours();                                                                                         // slot 19
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const; // slot 20
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const; // slot 21
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&); // slot 22
++public:   // members: flat class of this header
++    CNavRegion*   PRegion;                                   // +0x10
++    unsigned char Neighbours[0x8];                           // +0x14 CSmallVector<CANavQuadTreeNode_const_*,8>
++    unsigned char PreferabilityCost;                         // +0x1c
++    unsigned char _pad_0x1d[0x3];                            // +0x1d
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
+ #define FABLE_ENGINE_CNAVNAVIGABLELEAFNODE_H
+ #ifdef FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+diff --git a/rebuild/include/engine/CNavSwitchableLeafNode.h b/rebuild/include/engine/CNavSwitchableLeafNode.h
+index f38e337b00..8f90ea9e69 100644
+--- a/rebuild/include/engine/CNavSwitchableLeafNode.h
++++ b/rebuild/include/engine/CNavSwitchableLeafNode.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++#ifndef FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_VT_CNAVNAVIGABLELEAFNODE
++#endif
++#ifndef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVSWITCHABLELEAFNODE_H
+ #define FABLE_ENGINE_CNAVSWITCHABLELEAFNODE_H
+ #ifdef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
+@@ -10,26 +19,77 @@
+ #endif
+ #include "engine/CNavNavigableLeafNode.h"
+ #include "engine/CVectorMap.h"
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++class C2DVector;
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNodeType;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
++#endif
+ class CNavSwitchableLeafNode : public CNavNavigableLeafNode {
++#ifdef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++public:
++    virtual bool HasNeighbours() const;                                                                                      // slot 3 0x00A76530
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                                                              // slot 4 0x00A76C70
++    virtual long GetRegionID() const;                                                                                        // slot 5 0x00A75BE0
++    virtual ENavQuadTreeNodeType GetNodeType() const;                                                                        // slot 6 0x00A84E00
++    virtual const CNavRegion* GetRegion() const;                                                                             // slot 7 0x00A75C00
++    virtual unsigned char GetPreferabilityCost() const;                                                                      // slot 8 0x00A75C10
++    virtual bool IsSwitchable() const;                                                                                       // slot 9 0x00A84E10
++    virtual bool IsSwitchableOn(unsigned __int64) const;                                                                     // slot 10 0x00A84E40
++protected:
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);        // slot 12 0x00A77B80
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&); // slot 13 0x00A84E20
++    virtual bool RemoveRegionZero();                                                                                         // slot 14 0x00A84E30
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;              // slot 15 0x00A76550
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const; // slot 21 0x00A77C30
++private:
++#endif
+ public:
+ #ifdef FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool HasNeighbours() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual long GetRegionID() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual ENavQuadTreeNodeType GetNodeType() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode*>&);
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool RemoveRegionZero();
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual void SaveToFile(CAFile&, const std::map<const CANavQuadTreeNode*, long>&, bool, const C2DVector&) const;
++#endif
+ public:
++#ifdef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_TABLE
++    // Retail opt-in (row 0x00A79930), with the PASS30 set above: the other five functions that this class overrides in its table
++    // 0x0129DE04. Names: Ego_r.pdb and FableWin.pdb.
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;                  // slot 4 0x00A76C70
++    virtual const CNavRegion* GetRegion() const;                                 // slot 7 0x00A75C00
++    virtual unsigned char GetPreferabilityCost() const;                          // slot 8 0x00A75C10
++    virtual bool IsSwitchable() const;                                           // slot 9 0x00A84E10
++    virtual bool IsSwitchableOn(unsigned __int64) const;                         // slot 10 0x00A84E40
++#endif
+ #endif
+     CNavSwitchableLeafNode(const C2DVector& position, unsigned char quadTreeLevel, unsigned char navLayer, CAFile& file,
+                            const std::list<CNavRegion>& regions, bool readPreferability);          // 0x00A79A30
+@@ -56,27 +116,41 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x00A75C10: ?GetPreferabilityCost@CNavSwitchableLeafNode@@UBEEXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual unsigned char GetPreferabilityCost() const;
++#endif
+     // 0x00A76530: ?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ (Ego_r.pdb + FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool HasNeighbours() const;
++#endif
+     // 0x00A84E00: ?GetNodeType@CNavSwitchableLeafNode@@UBE?AW4ENavQuadTreeNodeType@@XZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual ENavQuadTreeNodeType GetNodeType() const;
++#endif
+     // 0x00A84E10: ?IsSwitchable@CNavSwitchableLeafNode@@UBE_NXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool IsSwitchable() const;
++#endif
+     // 0x00A84E30: ?RemoveRegionZero@CNavSwitchableLeafNode@@MAE_NXZ (FableWin.pdb)
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool RemoveRegionZero();
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_SELFROWS_PL_A2_1
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+     // row 0x00A75C00: ?GetRegion@CNavSwitchableLeafNode@@UBEPBVCNavRegion@@XZ
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual class CNavRegion const * GetRegion() const;
++#endif
+     // row 0x00A84E20: ?AddNavigableNodeNeighbouringSwitchableNodeToRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ protected:
++#ifndef FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+     virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(class CNavRegion const * region, class std::list<class CANavQuadTreeNode *, class std::allocator<class CANavQuadTreeNode *> > & a1);
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(20, sizeof(CNavSwitchableLeafNode) == 0x30);
+ #else // flattened Ego_r layout (the landed default, unchanged)
+diff --git a/rebuild/include/engine/CShaderLight.h b/rebuild/include/engine/CShaderLight.h
+index c7f2144314..1b42ace97e 100644
+--- a/rebuild/include/engine/CShaderLight.h
++++ b/rebuild/include/engine/CShaderLight.h
+@@ -6,6 +6,10 @@ class CShaderGenericLight;
+ class CShaderLight:public CBaseClassNonCopyable {
+ public:
+     virtual void ConvertToGenericLight(CShaderGenericLight& light) const=0;
++#ifdef FABLE_RETAIL_CSHADERLIGHT_CTOR
++    // Retail opt-in (row 0x00B492C0): FableWin.pdb ??0CShaderLight@@QAE@XZ. Declaration only.
++    CShaderLight();
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CShaderLight)==4);
++FABLE_STATIC_ASSERT_AT(10, sizeof(CShaderLight)==4);
+ #endif
+diff --git a/rebuild/include/engine/CShaderPointLight.h b/rebuild/include/engine/CShaderPointLight.h
+new file mode 100644
+index 0000000000..4842b760c9
+--- /dev/null
++++ b/rebuild/include/engine/CShaderPointLight.h
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_CSHADERPOINTLIGHT_H
++#define FABLE_ENGINE_CSHADERPOINTLIGHT_H
++#include <stddef.h>
++#include "engine/CShaderLight.h"
++#include "engine/C3DVector.h"
++#include "engine/CRGBFloatColour.h"
++// Ego_r.pdb and FableWin.pdb records: bases, members, access and signatures. Class table 0x012A2114: slot 0 the deleting destructor, slot 1 below.
++class CShaderLightAttenuation {   // 16 bytes
++public:
++    float Attenuation0;                         // +0x00
++    float Attenuation1;                         // +0x04
++    float Attenuation2;                         // +0x08
++    float AttenuationBase;                      // +0x0C
++};
++class CShaderPointLight : public CShaderLight {   // 64 bytes; the destructor is implicit in both PDBs
++public:
++    CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity, const CShaderLightAttenuation& attenuation);   // 0x00B49320
++    virtual void ConvertToGenericLight(CShaderGenericLight& light) const;                                                                       // 0x00F39D90
++    C3DVector Direction;                        // +0x04
++    C3DVector Position;                         // +0x10
++    CRGBFloatColour Colour;                     // +0x1C
++    float Intensity;                            // +0x2C
++    CShaderLightAttenuation Attenuation;        // +0x30
++};
++FABLE_STATIC_ASSERT(sizeof(CShaderPointLight)==0x40);
++FABLE_STATIC_ASSERT(offsetof(CShaderPointLight,Colour)==0x1C);
++FABLE_STATIC_ASSERT(offsetof(CShaderPointLight,Attenuation)==0x30);
++#endif
+diff --git a/rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp b/rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp
+index 4c0c7d23e1..807fe75be5 100644
+--- a/rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp
++++ b/rebuild/src/compiled/00/98/CVertexShaderConstantLayout_CVertexShaderConstantLayout_0098d490.cpp
+@@ -10,6 +10,8 @@
+ // Leaf: ??0CVertexShaderConstantLayout@@QAE@XZ
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ 
++// Types that the virtual functions below name (declarations only)
++class CCharString;
+ class CShaderConstantRange : public CBaseClass { public:
+     long Offset;                                   // +0x04
+     unsigned long Count;                           // +0x08
+@@ -25,7 +27,11 @@ struct CVertexShaderConstantArray {
+     CVertexShaderConstantArray() : Data(0), Count(0), Allocated(0) {}
+ };
+ 
+-class CVertexShaderConstantLayout : public CBaseClass { public:
++class CVertexShaderConstantLayout : public CBaseClass {
++public:
++    virtual CCharString PeekName() const;
++private:
++ public:
+     CShaderConstantRange Reserved;                 // +0x04
+     CShaderConstantRange User;                     // +0x10
+     CShaderConstantRange Compression;              // +0x1c
+diff --git a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
+index 96c47718a2..e6450ef41c 100644
+--- a/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataInputStream_CFileDataInputStream_00994780.cpp
+@@ -13,14 +13,30 @@
+ // polymorphic hierarchy (rtti-vtables.tsv), so the classes are modelled locally with the PDB data members.
+ class CAFile;
+ #include "engine/CBaseClassNonCopyable.h"             // ~CBaseClassNonCopyable 0x0099A300 (CBaseClass: ~CBaseClass 0x0099A2E0)
++// Types that the virtual functions below name (declarations only)
++class CCharString;
++class CWideString;
+ class CDataStream : public CBaseClassNonCopyable {
+ public:
+     virtual ~CDataStream() {}
+-    virtual void _slot01();
+-    virtual void _slot02();
+-    virtual void Close() = 0;                            // slot 3
++    virtual void SetPosition(unsigned long) = 0;
++    virtual unsigned long GetPosition() const = 0;
++    virtual void Close() = 0;
++    
+ };
+ class CDataInputStream : public CDataStream {
++public:
++    virtual void SetPosition(unsigned long);
++    virtual unsigned long GetPosition() const;
++    virtual void Close();
++    virtual void ReadCompressed(void*, long);
++    virtual void ReadZlibCompressed(void*, long);
++    virtual CCharString ReadNullTerminatedString();
++    virtual CWideString ReadNullTerminatedWString();
++private:
++    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
++    virtual bool NeedsBufferedRead(long);
++    virtual void InternalReadUnbuffered(unsigned char*, long);
+ public:
+     unsigned long  StreamPos;                            // +0x04
+     long           StreamSize;                           // +0x08
+@@ -34,7 +50,13 @@ public:
+     unsigned char* Buffer;                               // +0x1c
+     long           BufferSize;                           // +0x20
+     virtual ~CFileDataInputStream();
+-    virtual void Close();                                // slot 3, 0x00994300
++    virtual void Close();
++private:
++    virtual void InternalReadNextSourceChunk(const unsigned char*&, long&);
++    virtual bool NeedsBufferedRead(long);
++    virtual void InternalReadUnbuffered(unsigned char*, long);
++public:
++    
+ };
+ CFileDataInputStream::~CFileDataInputStream()
+ {
+diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
+index 39ece23504..ac5d2b41b6 100644
+--- a/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_CFileDataOutputStream_00994430.cpp
+@@ -26,6 +26,10 @@ protected:
+ class CDataStream : public CBaseClassNonCopyable {
+ public:
+     virtual ~CDataStream() { }
++    virtual void SetPosition(unsigned long) = 0;
++    virtual unsigned long GetPosition() const = 0;
++    virtual void Close() = 0;
++
+ };
+ 
+ class __declspec(novtable) CDataOutputStream : public CDataStream {
+@@ -37,6 +41,11 @@ public:
+ class CFileDataOutputStream : public CDataOutputStream {
+ public:
+     virtual ~CFileDataOutputStream();
++    virtual void SetPosition(unsigned long);
++    virtual unsigned long GetPosition() const;
++    virtual void Close();
++    virtual void Write(const void*, long);
++
+     CAFile* File;                                     // +0x08
+ };
+ 
+diff --git a/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp b/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
+index 63d0ff5d34..5631b9a7ba 100644
+--- a/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
++++ b/rebuild/src/compiled/00/99/CFileDataOutputStream_Close_00994470.cpp
+@@ -1 +1,11 @@
+-void __fastcall CFileDataOutputStream_Close() {}
+\ No newline at end of file
++// CFileDataOutputStream::Close() -- nothing to do for a file stream.
++// Leaf: ?Close@CFileDataOutputStream@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00994470, 1 byte (`ret`); slot 3 of the table 0x0129A6F8. Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_FILE_DATA_OUTPUT_STREAM
++#include "engine/CDataOutputStream.h"
++#include "engine/CFileDataOutputStream.h"
++
++void CFileDataOutputStream::Close()
++{
++}
+diff --git a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+index 942913e862..ba74a04ecb 100644
+--- a/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
++++ b/rebuild/src/compiled/00/9f/CMemoryAllocator_CMemoryAllocator_009f2310.cpp
+@@ -1,16 +1,16 @@
+ // CMemoryAllocator::~CMemoryAllocator() -- tear down the global allocator: free the audit buffer, release every sub-allocator of the allocator-info table, free the fifteen size-to-allocator maps and delete the allocator lock
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009F2310, length 116 bytes.
+ // Leaf: ??1CMemoryAllocator@@IAE@XZ
+-// Callees: free @ 0x00BFEA14, the sub-allocator release @ 0x00A66750 (`__fastcall`, the allocator in ecx; the class operator delete
+-//   that the landed CMemoryAllocatorFixedSize `??_G` also calls), KERNEL32 DeleteCriticalSection (IAT 0x0143FDE4) on the lock 0x013CAA70.
++// Callees: free @ 0x00BFEA14, CMemoryAllocatorBase::operator delete @ 0x00A66750 (`__fastcall`, the allocator in ecx), KERNEL32 DeleteCriticalSection (IAT 0x0143FDE4) on the lock 0x013CAA70.
+ // Globals: CMemoryAllocator::AllocatorInfo 0x01396868 (Ego_r.pdb + FableWin.pdb; 28-byte records, PAllocator of record 0 at 0x01396880). Was a global stand-in.
+ // Layout (PDB CMemoryAllocator, 0x49c, no vtable): MemoryAuditBuffer +0x404, NoAllocators +0x410, AllocSizeToAllocator*[15] +0x460.
+ // Shape: the info loop re-reads NoAllocators after each call (table walked by ebx += 0x1c); the 15-entry loop becomes a pointer walk with a countdown.
+ extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);   // IAT 0x0143FDE4
+ extern "C" void __cdecl free(void* p);                                               // 0x00BFEA14
+ extern unsigned char g_allocatorLock[24];   // 0x013CAA70
+-struct CMemoryAllocatorBase;
+-void __fastcall ReleaseAllocator(CMemoryAllocatorBase* allocator);   // 0x00A66750
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#include "engine/CMemoryAllocatorBase.h"
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_CTOR
+ #define FABLE_RETAIL_CMEMORYALLOCATOR_DEALLOCATE
+ #include "engine/CMemoryAllocator.h"
+@@ -20,7 +20,7 @@ CMemoryAllocator::~CMemoryAllocator()
+     if (MemoryAuditBuffer)
+         free(MemoryAuditBuffer);
+     for (unsigned long i = 0; i < NoAllocators; ++i)
+-        ReleaseAllocator(AllocatorInfo[i].PAllocator);
++        delete AllocatorInfo[i].PAllocator;   // no virtual destructor in the base: only the class operator delete 0x00A66750
+     for (int j = 0; j < 15; ++j)
+         if (AllocSizeToAllocator[j])
+             free(AllocSizeToAllocator[j]);
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_CMemoryAllocatorBase_00a65ad0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_CMemoryAllocatorBase_00a65ad0.cpp
+index 9fc557eb1e..60a9933c75 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_CMemoryAllocatorBase_00a65ad0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorBase_CMemoryAllocatorBase_00a65ad0.cpp
+@@ -3,29 +3,12 @@
+ // Layout (PDB): vptr, PerformanceStats (CPerformanceStats, 0xc10) +0x04, Alignment +0xc14, AlignmentShift +0xc18.
+ //   CPerformanceStats: AllocsThisFrame, TotalAllocs, TotalFrames, MaxAllocsPerFrame, TotalAllocsPerID[256], TotalAllocsPerIDLastFrame[256],
+ //   TotalAllocsPerIDThisFrame[256]; its inline constructor clears only the four counters and TotalAllocsPerID.
+-//   (engine/CMemoryAllocatorBase.h flattens PerformanceStats into bytes, so the constructor-bearing member is modelled locally.)
+ // Shape: the per-ID clear is a plain zeroing loop -- VC turns it into `lea edi ; mov ecx,100h ; rep stosd` (a memset intrinsic loads
+ //   ecx first); the switch default folds into `sete ; dec ; and ; add`.
+-struct CPerformanceStats {
+-    unsigned long AllocsThisFrame;
+-    unsigned long TotalAllocs;
+-    unsigned long TotalFrames;
+-    unsigned long MaxAllocsPerFrame;
+-    unsigned long TotalAllocsPerID[256];
+-    unsigned long TotalAllocsPerIDLastFrame[256];
+-    unsigned long TotalAllocsPerIDThisFrame[256];
+-    CPerformanceStats() : AllocsThisFrame(0), TotalAllocs(0), TotalFrames(0), MaxAllocsPerFrame(0)
+-    {
+-        for (int i = 0; i < 256; ++i) TotalAllocsPerID[i] = 0;
+-    }
+-};
+-struct CMemoryAllocatorBase {
+-    virtual void ConsolidateFreeAreas();           // the class is polymorphic (vtable 0x0129DADC)
+-    CPerformanceStats PerformanceStats;
+-    unsigned long Alignment;
+-    unsigned long AlignmentShift;
+-    CMemoryAllocatorBase(unsigned long alignment);
+-};
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++#include "engine/CMemoryAllocatorBase.h"
++
+ CMemoryAllocatorBase::CMemoryAllocatorBase(unsigned long alignment)
+     : Alignment(alignment)
+ {
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp
+index bef9450..267d19f 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_scalardeletingdestructor_00a66600.cpp
+@@ -1,18 +1,7 @@
+-// CMemoryAllocatorFixedSize::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x0129DB64), then for flag bit 0 the object released through the class's `__fastcall` operator delete (0x00A66750: VirtualFree(this, 0, MEM_RELEASE))
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66600, length 27 bytes.
++// CMemoryAllocatorFixedSize::`scalar deleting destructor'(unsigned int) -- the destructor (this class's table only), then the class's
++// operator delete for flag bit 0.
+ // Leaf: ??_GCMemoryAllocatorFixedSize@@UAEPAXI@Z
+-// Shape: the flag tested before the vtable store, `this` in esi passed in ecx to the release, `ret 4`.
+-#include "fable_compiler.h"
+-void __fastcall ReleaseAllocator_00a66750(void* block);   // 0x00A66750: VirtualFree(block, 0, MEM_RELEASE)
+-
+-struct CMemoryAllocatorFixedSize {                 // vtable 0x0129DB64
+-    virtual void v00();
+-    unsigned char _pad04[0xc30 - 4];
+-    FABLE_FORCEINLINE virtual ~CMemoryAllocatorFixedSize() { }
+-    static void operator delete(void* block) { ReleaseAllocator_00a66750(block); }
+-};
+-
+-void* MakeOne_00a66600()                           // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+-{
+-    return new CMemoryAllocatorFixedSize;
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A66600, 27 bytes; in the table 0x0129DB64. Callee: CMemoryAllocatorBase::operator delete 0x00A66750.
++// Unit: the compiler makes this function with the class table, in the file of the constructor 0x00A65FF0, which is included below (no code of
++//   its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp
+index 4048af694f..7b2c6754ec 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp
+@@ -1,29 +1,18 @@
+-// CMemoryAllocatorVariableSize::~CMemoryAllocatorVariableSize() -- publish the two usage counters to the allocator statistics globals, then free every memory chunk still on the chain
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65690, length 74 bytes.
+-// Callees: the chunk release @ 0x00A65390 (on `this`, one argument: the chunk; manifest "CMemoryAllocatorVariableSize_Deallocate"). Globals 0x013D28D8 /
+-// 0x013D28D4 (the last allocator's counters). Vtable 0x0129DB1C = CMemoryAllocatorVariableSize (rtti-vtables.tsv): a destructor storing its own vtable;
+-// the chunk label "CDrawGuildSeal::ClearMessages" is propagated. PDB CMemoryAllocatorVariableSize (3128 bytes): PFirstChunk +0xc1c; the two counters at
+-// +0xc14 / +0xc18 are unnamed in the PDB. Shape: `while (PFirstChunk) ReleaseChunk(PFirstChunk)` re-reads the member after every call (the release
+-// unlinks it); the loop head is aligned with a `lea ebx,[ebx]` nop.
+-struct CMemoryAreaChunk;
+-
+-extern CMemoryAreaChunk* g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern long g_LastAllocatorUsage_013d28d4;                       // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:              // vtable 0x0129DB1C
+-    virtual void v00();
+-    unsigned char     _pad04[0xc14 - 4];
+-    long              m_usage;                     // +0xc14
+-    CMemoryAreaChunk* m_chunkCounter;              // +0xc18
+-    CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+-    void ReleaseChunk(CMemoryAreaChunk* chunk);    // 0x00A65390
+-    ~CMemoryAllocatorVariableSize();
+-};
++// CMemoryAllocatorVariableSize::~CMemoryAllocatorVariableSize() -- set the current alignment, then delete every chunk.
++// Leaf: ??1CMemoryAllocatorVariableSize@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65690, 74 bytes; the deleting destructor 0x00A65C60 (slot 15 of the table 0x0129DB1C) calls it.
++// Name: Ego_r.pdb and FableWin.pdb. Callee: DeleteChunk 0x00A65390. 0x00A65C60 is a row on this file.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_NEW
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ CMemoryAllocatorVariableSize::~CMemoryAllocatorVariableSize()
+ {
+-    g_LastAllocatorChunkCounter_013d28d8 = m_chunkCounter;
+-    g_LastAllocatorUsage_013d28d4 = m_usage;
++    SetCurrentAlignment();
+     while (PFirstChunk)
+-        ReleaseChunk(PFirstChunk);
+-}
+\ No newline at end of file
++        DeleteChunk(PFirstChunk);
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
+index c9fb11baeb..f324b0db67 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65930.cpp
+@@ -8,74 +8,13 @@
+ // initial size the first chunk is made from the caller's block (NewChunkDemandPaged 0x00A65830) or
+ // allocated (NewChunk 0x00A65720) and marked Permanent (+0x1c); the size is pushed once for both arms.
+ // The first argument is not read by this body.
+-class CMemoryAllocatorVariableSize;
+-
+-// Process-wide copies of the active allocator's alignment, refreshed on entry to the allocator's
+-// public methods (0x013D28D4 alignment, 0x013D28D8 alignment shift).
+-extern unsigned long g_CurrentAlignment;        // 0x013D28D4
+-extern unsigned long g_CurrentAlignmentShift;   // 0x013D28D8
+-
+-// Round a header size up to the current alignment: ((size + align - 1) >> shift) << shift.
+-#define ALIGNED_SIZE(size) ((((size) + g_CurrentAlignment - 1) >> g_CurrentAlignmentShift) << g_CurrentAlignmentShift)
+-
+-// Nested (naming wave 12): Ego_r.pdb nests CMemoryArea / CMemoryAreaChunk in CMemoryAllocatorVariableSize.
+-struct CMemoryAllocatorBase {                   // PDB: 3100 bytes
+-    virtual void v00();
+-    unsigned char     PerformanceStats[0xc10];  // +0x04 CPerformanceStats
+-    unsigned long     Alignment;                // +0xc14
+-    unsigned long     AlignmentShift;           // +0xc18
+-    CMemoryAllocatorBase(unsigned long alignment);   // 0x00A65AD0
+-};
+-class CMemoryAllocatorVariableSize : public CMemoryAllocatorBase { public:   // PDB: 3128 bytes, vtable 0x0129DB1C
+-    class CMemoryArea;
+-    class CMemoryAreaChunk;
+-    friend class CMemoryAreaChunk;
+-    CMemoryAreaChunk* PFirstChunk;              // +0xc1c
+-    long              MinChunkSize;             // +0xc20
+-    long              NoFreesSinceConsolidation;// +0xc24
+-    unsigned long     Flags;                    // +0xc28
+-    unsigned long     InternalFlags;            // +0xc2c
+-    unsigned long     ExtraMemUsedByOS;         // +0xc30
+-    CMemoryArea*      PTreeRoot;                // +0xc34
+-    CMemoryAllocatorVariableSize(void* name, long minChunkSize, void* initialMemory, long initialSize,
+-                                 unsigned long alignment, unsigned long flags, unsigned long internalFlags);
+-protected:
+-    CMemoryAreaChunk* NewChunk(long size);                              // 0x00A65720
+-    CMemoryAreaChunk* NewChunkDemandPaged(void* memory, long size);     // 0x00A65830
+-public:
+-};
+-class CMemoryAllocatorVariableSize::CMemoryArea { public:                            // PDB: 32 bytes
+-    CMemoryArea*      PNextArea;                // +0x00
+-    CMemoryArea*      PRightChild;              // +0x04
+-    CMemoryArea*      PPreviousArea;            // +0x08
+-    CMemoryArea*      PParentArea;              // +0x0c
+-    CMemoryArea*      PLeftChild;               // +0x10
+-    CMemoryAreaChunk* PParentChunk;             // +0x14
+-    long              DataSize;                 // +0x18
+-    unsigned char     Colour;                   // +0x1c
+-    unsigned char     ID;                       // +0x1d
+-};
+-class CMemoryAllocatorVariableSize::CMemoryAreaChunk { public:                       // PDB: 52 bytes
+-    long              TotalDataSize;            // +0x00
+-    long              NoFreeAreas;              // +0x04
+-    long              NoAllocatedAreas;         // +0x08
+-    long              FreeDataSize;             // +0x0c
+-    long              LargestFreeAreaSize;      // +0x10
+-    long              SmallestFreeAreaSize;     // +0x14
+-    CMemoryAllocatorVariableSize* PParentAllocator;   // +0x18
+-    bool              Permanent;                // +0x1c
+-    bool              DemandPaged;              // +0x1d
+-    CMemoryAreaChunk* PNextChunk;               // +0x20
+-    CMemoryAreaChunk* PPreviousChunk;           // +0x24
+-    CMemoryArea*      PFirstFreeArea;           // +0x28
+-    CMemoryArea*      PLastFreeArea;            // +0x2c
+-    CMemoryArea*      PFirstAllocatedArea;      // +0x30
+-};
+-typedef CMemoryAllocatorVariableSize::CMemoryArea CMemoryArea;
+-typedef CMemoryAllocatorVariableSize::CMemoryAreaChunk CMemoryAreaChunk;
+-
+-
+-
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_NEW
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ CMemoryAllocatorVariableSize::CMemoryAllocatorVariableSize(void* name, long minChunkSize, void* initialMemory, long initialSize,
+                                                            unsigned long alignment, unsigned long flags, unsigned long internalFlags)
+@@ -86,8 +25,7 @@ CMemoryAllocatorVariableSize::CMemoryAllocatorVariableSize(void* name, long minC
+     , InternalFlags(internalFlags)
+     , PTreeRoot(0)
+ {
+-    g_CurrentAlignmentShift = AlignmentShift;
+-    g_CurrentAlignment = Alignment;
++    SetCurrentAlignment();
+     if (initialSize != 0) {
+         if (initialMemory != 0)
+             NewChunkDemandPaged(initialMemory, initialSize)->Permanent = true;
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Deallocate_00a65a50.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Deallocate_00a65a50.cpp
+index dddfa2d101..f42d464a30 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Deallocate_00a65a50.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_Deallocate_00a65a50.cpp
+@@ -1,40 +1,21 @@
+-// CMemoryAllocatorVariableSize::Deallocate(void* block) -- publish the two usage counters to the statistics globals, find the area header (block minus the aligned header size) and its chunk (+0x14), remove the area from the chunk's free list (0x00A658E0), and when the chunk has no areas left (+8) and is not pinned (byte +0x1c) release the chunk (0x00A65390)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65A50, length 78 bytes.
++// CMemoryAllocatorVariableSize::Deallocate(void* block) -- free the area of this block; a chunk without allocated areas is deleted,
++// unless it is permanent.
+ // Leaf: ?Deallocate@CMemoryAllocatorVariableSize@@UAEXPAX@Z
+-// Callees: CMemoryAreaChunk::RemoveAreaFromFreeList @ 0x00A658E0 (thiscall on the chunk), the chunk release @ 0x00A65390 (thiscall on `this`). Shape: `this` in edi, the chunk in esi, `ret 4`.
+-struct SVarChunk_00a65a50;
+-struct SAreaHeader_00a65a50 {
+-    unsigned char       _pad00[0x14];
+-    SVarChunk_00a65a50* m_pChunk;                  // +0x14
+-};
+-struct SVarChunk_00a65a50 {
+-    unsigned char _pad00[8];
+-    long          m_noAreas;                       // +0x08
+-    unsigned char _pad0c[0x10];
+-    bool          m_pinned;                        // +0x1c
+-    void RemoveAreaFromFreeList(SAreaHeader_00a65a50* area);   // 0x00A658E0
+-};
+-extern unsigned long g_LastAllocatorChunkCounter_013d28d8;   // 0x013D28D8
+-extern unsigned long g_LastAllocatorUsage_013d28d4;          // 0x013D28D4
+-
+-class CMemoryAllocatorVariableSize { public:
+-    virtual void v000();
+-    unsigned char _pad04[0xc14 - 4];
+-    unsigned long m_usage;                         // +0xc14: the header size
+-    unsigned long m_alignmentShift;                // +0xc18
+-    void ReleaseChunk(SVarChunk_00a65a50* chunk);  // 0x00A65390
+-    virtual void Deallocate(void* block);
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65A50, 78 bytes; slot 1 of the table 0x0129DB1C.
++// Callees: CMemoryAreaChunk::FreeArea 0x00A658E0 (thiscall on the chunk), DeleteChunk 0x00A65390 (thiscall on `this`).
++// Shape: `this` in edi, the chunk in esi, `ret 4`. The area header stands in front of the block; its size is rounded up with the
++//   alignment that SetCurrentAlignment has just stored (0x013D28D8, 0x013D28D4).
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_DELETECHUNK
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+ void CMemoryAllocatorVariableSize::Deallocate(void* block)
+ {
+-    unsigned long shift = m_alignmentShift;
+-    g_LastAllocatorChunkCounter_013d28d8 = shift;
+-    unsigned long usage = m_usage;
+-    g_LastAllocatorUsage_013d28d4 = usage;
+-    SAreaHeader_00a65a50* area = (SAreaHeader_00a65a50*)((char*)block - (((usage + 0x1f) >> shift) << shift));
+-    SVarChunk_00a65a50* chunk = area->m_pChunk;
+-    chunk->RemoveAreaFromFreeList(area);
+-    if (chunk->m_noAreas == 0 && !chunk->m_pinned)
+-        ReleaseChunk(chunk);
+-}
+\ No newline at end of file
++    SetCurrentAlignment();
++    CMemoryArea* area = (CMemoryArea*)((char*)block - CMemoryArea::GetHeaderSize());
++    CMemoryAreaChunk* chunk = area->PParentChunk;
++    chunk->FreeArea(area);
++    if (chunk->NoAllocatedAreas == 0 && !chunk->Permanent)
++        DeleteChunk(chunk);
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAreas_00a64530.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAreas_00a64530.cpp
+index cf8bef98b4..6fd59db80c 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAreas_00a64530.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_GetNoAreas_00a64530.cpp
+@@ -1,37 +1,16 @@
+-// CMemoryAllocatorVariableSize::GetNoAreas() -- publish the two usage counters (+0xc18 / +0xc14) to the allocator statistics globals (0x013D28D8 / 0x013D28D4), then sum the area counts (+4) of the chunks on the list at +0xc1c (next at +0x20)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A64530, length 48 bytes.
+-// Leaf: GetNoAreas
+-// The chunk label (GetNoFreeAreas) is propagated. Shape: no frame, the sum in eax, `ret`.
+-struct SVarChunk_00a64530 {                           // a chunk of the variable-size allocator: areas +4, largest free +0x10, next at +0x20, first free area at +0x30
+-    long               m_0;
+-    long               m_noAreas;                  // +0x04
+-    long               m_8;
+-    long               m_c;
+-    unsigned long      m_largestFreeArea;          // +0x10
+-    unsigned char      _pad14[0xc];
+-    SVarChunk_00a64530*   m_pNext;                    // +0x20
+-    unsigned char      _pad24[0xc];
+-    void*              m_pFirstFreeArea;           // +0x30
+-};
+-// Naming (NF481 gen): 0x013D28D8 ?CurrentAlignmentShift@CMemoryAllocatorBase@@1KA (was ?g_LastAllocatorChunkCounter_013d28d8@@3JA, DATA); 0x013D28D4 ?CurrentAlignment@CMemoryAllocatorBase@@1KA (was ?g_LastAllocatorUsage_013d28d4@@3JA, DATA)
+-class CMemoryAllocatorVariableSize;  // NF481: forward declaration
+-class CMemoryAllocatorBase { friend class ::CMemoryAllocatorVariableSize; protected: static unsigned long CurrentAlignmentShift; friend class ::CMemoryAllocatorVariableSize; protected: static unsigned long CurrentAlignment; };  /* NF481: PDB declaration (bodiless, r3) */   // 0x013D28D8
+-// NF481: CMemoryAllocatorBase member declared in the declaration above          // 0x013D28D4
++// CMemoryAllocatorVariableSize::GetNoFreeAreas() -- the number of free areas in all chunks.
++// Leaf: ?GetNoFreeAreas@CMemoryAllocatorVariableSize@@UAEKXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A64530, 48 bytes; slot 8 of the table 0x0129DB1C. Name: Ego_r.pdb and FableWin.pdb.
++// Shape: no frame; the current alignment is set first (0x013D28D8, 0x013D28D4), as in the class's other public methods.
++#define FABLE_RETAIL_VT_CMEMORYALLOCATORVARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE_ALLOCATE
++#include "engine/CMemoryAllocatorVariableSize.h"
+ 
+-class CMemoryAllocatorVariableSize { public:
+-    unsigned char     _pad00[0xc14];
+-    long              m_usage;                     // +0xc14
+-    long              m_chunkCounter;              // +0xc18
+-    SVarChunk_00a64530*  m_pFirstChunk;               // +0xc1c
+-    long GetNoAreas();
+-};
+-
+-long CMemoryAllocatorVariableSize::GetNoAreas()
++unsigned long CMemoryAllocatorVariableSize::GetNoFreeAreas()
+ {
+-    CMemoryAllocatorBase::CurrentAlignmentShift = m_chunkCounter;
+-    CMemoryAllocatorBase::CurrentAlignment = m_usage;
+-    long total = 0;
+-    for (SVarChunk_00a64530* chunk = m_pFirstChunk; chunk; chunk = chunk->m_pNext)
+-        total += chunk->m_noAreas;
++    SetCurrentAlignment();
++    unsigned long total = 0;
++    for (CMemoryAreaChunk* chunk = PFirstChunk; chunk; chunk = chunk->PNextChunk)
++        total += chunk->NoFreeAreas;
+     return total;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp
+index da007a0507..972f994ab4 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorVariableSize_scalardeletingdestructor_00a65c60.cpp
+@@ -1,24 +1,5 @@
+-// CMemoryAllocatorVariableSize::`vector deleting destructor'
+-// Retail 0x005298c0. Standard MSVC vector-deleting-destructor thunk:
+-//   push esi; mov esi,ecx; call <scalar dtor>; test [esp+8],1; je L;
+-//   mov ecx,esi; call <thiscall free>; L: mov eax,esi; pop esi; ret 4
+-//
+-// Scalar destructor @0x838a00 is a direct (non-virtual) member call.
+-// Deallocator @0x4c73b0 is called thiscall (self in ecx).
+-// Both callees are declared but NOT defined in this TU so /O2 cannot
+-// inline them away -- the compiler must emit a real `call`.
+-
+-class CMemoryAllocatorVariableSize
+-{ public:
+-    void Destroy();                 // @0x838a00
+-    void FreeSelf();                // @0x4c73b0
+-    void *ScalarDeletingDestructor(unsigned int flags);
+-};
+-
+-void *CMemoryAllocatorVariableSize::ScalarDeletingDestructor(unsigned int flags)
+-{
+-    Destroy();
+-    if (flags & 1)
+-        FreeSelf();
+-    return this;
+-}
+\ No newline at end of file
++// CMemoryAllocatorVariableSize::`scalar deleting destructor'(unsigned int) -- the destructor, then the class's operator delete for flag bit 0.
++// Leaf: ??_GCMemoryAllocatorVariableSize@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65C60, 28 bytes; slot 15 of the table 0x0129DB1C. Name: Ego_r.pdb (FableWin.pdb has the ??_E form).
++// The compiler emits it with the table in the file of the destructor 0x00A65690.
++#include "../src/compiled/00/a6/CMemoryAllocatorVariableSize_CMemoryAllocatorVariableSize_00a65690.cpp"
+diff --git a/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp b/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp
+index 46359b0a53..7fa40fd888 100644
+--- a/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp
++++ b/rebuild/src/compiled/00/a6/global_operatordelete_00a66750.cpp
+@@ -1,2 +1,10 @@
++// CMemoryAllocatorBase::operator delete(void*) -- release the pages of an allocator object.
++// Leaf: ??3CMemoryAllocatorBase@@SIXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A66750, 15 bytes. Name: Ego_r.pdb 0x00C085C0 and FableWin.pdb 0x033BECC0, both right behind
++// CMemoryAllocatorBase::operator new, as here (0x00A66730).
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#include "engine/CMemoryAllocatorBase.h"
+ extern "C" __declspec(dllimport) int __stdcall VirtualFree(void*, unsigned long, unsigned long);   // IAT 0x0143FD40 = KERNEL32.dll!VirtualFree
+-void __fastcall operator_delete(void* p){ VirtualFree(p, 0, 0x8000); }
+\ No newline at end of file
++
++void FABLE_FASTCALL CMemoryAllocatorBase::operator delete(void* p) { VirtualFree(p, 0, 0x8000 /* MEM_RELEASE */); }
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp
+index c55676e477..b0e982245f 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_CNavBlockedQuadTreeNode_00a76900.cpp
+@@ -8,6 +8,14 @@
+ //   CNavBlockedQuadTreeNode adds nothing (0x10 bytes).
+ // Shape: the by-value level and layer are read before the inline base constructor runs (the level parked in the dead
+ //   argument slot, the layer in ebx); Blocked = true in the body merges with the base's Blocked = false.
++// Types that the virtual functions below name (declarations only)
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+ class C2DVector {
+ public:
+     float X;                                            // +0x00
+@@ -41,9 +49,49 @@ public:
+         Blocked = false;
+     }
+     virtual ~CANavQuadTreeNode() { }
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();
++    virtual bool HasNeighbours() const = 0;
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;
++    virtual long GetRegionID() const = 0;
++    virtual ENavQuadTreeNodeType GetNodeType() const = 0;
++    virtual const CNavRegion* GetRegion() const;
++    virtual unsigned char GetPreferabilityCost() const;
++    virtual bool IsSwitchable() const;
++    virtual bool IsSwitchableOn(unsigned __int64) const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool RemoveRegionZero() = 0;
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void CalculateChildrenNeighbours();
++    virtual void RemoveNeighbours();
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0;
++public:
++
+ };
+ 
+-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {   // vtable 0x0129DD3C, 0x10 bytes
++class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
++public:
++    virtual bool HasNeighbours() const;
++    virtual long GetRegionID() const;
++    virtual ENavQuadTreeNodeType GetNodeType() const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool RemoveRegionZero();
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&);
++private:
++   // vtable 0x0129DD3C, 0x10 bytes
+ public:
+     CNavBlockedQuadTreeNode(const CNavBlockedQuadTreeNode& other);
+     virtual ~CNavBlockedQuadTreeNode() { }
+diff --git a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetLeafNodeAt_00a76270.cpp b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetLeafNodeAt_00a76270.cpp
+index 73f6d0bdbc..e222a818a4 100644
+--- a/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetLeafNodeAt_00a76270.cpp
++++ b/rebuild/src/compiled/00/a7/CNavBlockedQuadTreeNode_GetLeafNodeAt_00a76270.cpp
+@@ -1,4 +1,10 @@
+-void* __fastcall CNavBlockedQuadTreeNode_GetLeafNodeAt(void* node, int, int)
++// CNavBlockedQuadTreeNode::GetLeafNodeAt(const C2DVector&) const -- a blocked node is its own leaf at every position.
++// Leaf: ?GetLeafNodeAt@CNavBlockedQuadTreeNode@@MBEPBVCANavQuadTreeNode@@ABVC2DVector@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A76270, 5 bytes; slot 11 of the table 0x0129DD3C. Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CNAVBLOCKEDQUADTREENODE
++#include "engine/CNavBlockedQuadTreeNode.h"
++
++const CANavQuadTreeNode* CNavBlockedQuadTreeNode::GetLeafNodeAt(const C2DVector&) const
+ {
+-    return node;
+-}
+\ No newline at end of file
++    return this;
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp
+index ef7a42aa5c..6e07194992 100644
+--- a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp
++++ b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79930.cpp
+@@ -18,6 +18,12 @@
+ #define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+ #define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_GENERATOR_CTOR
+ #define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_TABLE
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
++#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+ #define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_GENERATOR_CTOR
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #define FABLE_RETAIL_CAFILE
+diff --git a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp
+index 5f6d77d410..92cad92fae 100644
+--- a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp
++++ b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp
+@@ -20,6 +20,12 @@
+ #define FABLE_RETAIL_CANAVQUADTREENODE
+ #define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
+ #define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_TABLE
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
++#define FABLE_RETAIL_NAV_LEAF_DTOR_PASS33
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE_REGION
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_STLP_VECTOR
+diff --git a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_GetRegionID_00a75be0.cpp b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_GetRegionID_00a75be0.cpp
+index 6ebb5dd64f..6cb0dac345 100644
+--- a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_GetRegionID_00a75be0.cpp
++++ b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_GetRegionID_00a75be0.cpp
+@@ -1,16 +1,15 @@
++// CNavSwitchableLeafNode::GetRegionID() const -- the ID of the leaf's region; 0 while it is blocked or has none.
++// Leaf: ?GetRegionID@CNavSwitchableLeafNode@@UBEJXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A75BE0, 20 bytes; slot 5 of the table 0x0129DE04. Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
+ #include "engine/CNavSwitchableLeafNode.h"
++#include "engine/CNavRegion.h"
+ 
+-struct CNavSwitchableLeafNode_Methods : CNavSwitchableLeafNode {
+-    long GetRegionID();
+-};
+-
+-long CNavSwitchableLeafNode_Methods::GetRegionID()
++long CNavSwitchableLeafNode::GetRegionID() const
+ {
+-    if (!this->m_disabled) {
+-        long* linkedRegion = *(long**)&this->_pad_0x10[0];
+-        if (linkedRegion) {
+-            return *linkedRegion;
+-        }
++    if (!Blocked) {
++        if (PRegion)
++            return PRegion->RegionID;
+     }
+     return 0;
+ }
+diff --git a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_HasNeighbours_00a76530.cpp b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_HasNeighbours_00a76530.cpp
+index ad5a20afea..f8ab8dce49 100644
+--- a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_HasNeighbours_00a76530.cpp
++++ b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_HasNeighbours_00a76530.cpp
+@@ -1,8 +1,13 @@
++// CNavSwitchableLeafNode::HasNeighbours() const -- only an unblocked leaf counts its neighbours.
++// Leaf: ?HasNeighbours@CNavSwitchableLeafNode@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A76530, 21 bytes; slot 3 of the table 0x0129DE04. Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE_RTTI_DECLS
++#include "engine/CNavSwitchableLeafNode.h"
+ 
+-#include "engine/CNavSwitchableLeafNode.h"  // retyped onto the PDB layout; byte parity re-verified
+-bool __fastcall CNavSwitchableLeafNode_HasNeighbours(CNavSwitchableLeafNode* node)
++bool CNavSwitchableLeafNode::HasNeighbours() const
+ {
+-  if (!node->m_disabled)
+-    return node->f_18 != 0;
+-  return false;
+-}
+\ No newline at end of file
++    if (!Blocked)
++        return Neighbours.Size != 0;
++    return false;
++}
+diff --git a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_MakeRegion_00a77b80.cpp b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_MakeRegion_00a77b80.cpp
+index e2bcd12f19..888eaf45b3 100644
+--- a/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_MakeRegion_00a77b80.cpp
++++ b/rebuild/src/compiled/00/a7/CNavSwitchableLeafNode_MakeRegion_00a77b80.cpp
+@@ -1,104 +1,34 @@
+ // CNavSwitchableLeafNode::MakeRegion(const CNavRegion*, list<CANavQuadTreeNode*>&) -- claim an unassigned switchable leaf for the region being flooded and queue every unassigned switchable neighbour on the open list
+-// Leaf: ?MakeRegion@CNavSwitchableLeafNode
++// Leaf: ?MakeRegion@CNavSwitchableLeafNode@@MAE_NPBVCNavRegion@@AAV?$list@PAVCANavQuadTreeNode@@V?$allocator@PAVCANavQuadTreeNode@@@std@@@std@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A77B80, 168 bytes (+ int3 padding; `ret 8`). Protected virtual (MAE) slot 12 of the
+ //   CNavSwitchableLeafNode vtable 0x0129DE04.
+ // Callees: virtual slots 1 GetNeighbours (+4, 0x00A7F2A0 `lea eax,[ecx+0x14]`), 5 GetRegionID (+0x14, 0x00A75BE0) and 6 GetNodeType
+-//   (+0x18; the switchable leaf's 0x00A84E00 returns 3); malloc 0x00BFEA0E for the 12-byte STLport list node.
++//   (+0x18; the switchable leaf's 0x00A84E00 returns 3); operator new 0x00BFEA0E for the 12-byte STLport list node.
+ // Layout = Ego_r.pdb: CANavQuadTreeNode {vptr, Position +4, QuadTreeLevel +0xc, NavLayer +0xd, LeafNode +0xe, Blocked +0xf};
+ //   CNavNavigableLeafNode {PRegion +0x10, Neighbours +0x14 (CSmallVector: data +0, signed char size +4)}.
+ // Shape: a node that already has a region ID refuses; otherwise PRegion is set and Blocked cleared (VC reuses the zero in al).
+ //   The neighbour walk takes begin() once and re-calls GetNeighbours() for every end() test; push_back is the inline STLport
+-//   insert(end(), x): node from the allocator (malloc), placement-constructed value, linked before the header.
+-extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
+-inline void* operator new(unsigned int, void* where) { return where; }
+-class C2DVector { public: float X, Y; };
+-class CNavRegion;
+-class CANavQuadTreeNode;
+-namespace std {
+-template <class T> struct allocator { };
+-template <class T> struct _List_node {
+-    _List_node* _M_next;                           // +0x00
+-    _List_node* _M_prev;                           // +0x04
+-    T           _M_data;                           // +0x08
+-};
+-template <class T, class A = allocator<T> > class list {
+-public:
+-    _List_node<T>* _M_node;                        // the header node
+-    struct iterator {
+-        _List_node<T>* _M_node;
+-        iterator(_List_node<T>* node) : _M_node(node) { }
+-        iterator(const iterator& o) : _M_node(o._M_node) { }
+-    };
+-    iterator end() { return iterator(_M_node); }
+-    _List_node<T>* _M_create_node(const T& x)
+-    {
+-        _List_node<T>* p = (_List_node<T>*)malloc(sizeof(_List_node<T>));
+-        new (&p->_M_data) T(x);
+-        return p;
+-    }
+-    iterator insert(iterator position, const T& x)
+-    {
+-        _List_node<T>* tmp = _M_create_node(x);
+-        _List_node<T>* n = position._M_node;
+-        _List_node<T>* prev = n->_M_prev;
+-        tmp->_M_next = n;
+-        tmp->_M_prev = prev;
+-        prev->_M_next = tmp;
+-        n->_M_prev = tmp;
+-        return iterator(tmp);
+-    }
+-    void push_back(const T& x) { insert(end(), x); }
+-};
+-}
+-template <class T, int N> class CSmallVector { public:
+-    T*          m_data;                            // +0
+-    signed char m_size;                            // +4
+-    signed char m_capacity;                        // +5
+-    T* begin() const { return m_data; }
+-    T* end() const { return m_data + m_size; }
+-};
+-typedef CSmallVector<const CANavQuadTreeNode*, 8> CNeighbourVector;
+-class CANavQuadTreeNode {
+-public:
+-    virtual void v000();
+-    virtual const CNeighbourVector* GetNeighbours() const;                    // slot 2 (overloads sit in reverse order)
+-    virtual CNeighbourVector* GetNeighbours();                                // slot 1 (+0x04)
+-    virtual void v003();
+-    virtual void v004();
+-    virtual long GetRegionID() const;                                         // slot 5 (+0x14)
+-    virtual long GetNodeType() const;                                         // slot 6 (+0x18)
+-    virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+-protected:
+-    virtual bool MakeRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& openList);   // slot 12 (+0x30)
+-public:
+-    C2DVector     Position;                        // +0x04
+-    unsigned char QuadTreeLevel;                   // +0x0c
+-    unsigned char NavLayer;                        // +0x0d
+-    bool          LeafNode;                        // +0x0e
+-    bool          Blocked;                         // +0x0f
+-};
+-class CNavNavigableLeafNode : public CANavQuadTreeNode {
+-public:
+-    const CNavRegion* PRegion;                     // +0x10
+-    CNeighbourVector  Neighbours;                  // +0x14
+-    unsigned char     PreferabilityCost;           // +0x1c
+-};
+-class CNavSwitchableLeafNode : public CNavNavigableLeafNode {
+-protected:
+-    virtual bool MakeRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& openList);
+-};
++//   insert(end(), x): node from the allocator (operator new), placement-constructed value, linked before the header.
++// Name: Ego_r.pdb and FableWin.pdb (STLport `class allocator`).
++#define FABLE_RETAIL_CNAVSWITCHABLELEAFNODE
++#define FABLE_RETAIL_CNAVNAVIGABLELEAFNODE
++#define FABLE_RETAIL_NAVQUADTREE_BUILD_PASS30
++#define FABLE_RETAIL_NAV_BUILD_LEAF_VTABLE_PASS30
++#define FABLE_RETAIL_CANAVQUADTREENODE_LOADSLOTS
++#define FABLE_RETAIL_CSMALLVECTOR_RESIZE
++#include "engine/CNavSwitchableLeafNode.h"
+ 
+-bool CNavSwitchableLeafNode::MakeRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& openList)
++bool CNavSwitchableLeafNode::MakeRegion(const CNavRegion* region, std::list<CANavQuadTreeNode*>& nodes)
+ {
+     if (GetRegionID() == 0) {
+-        PRegion = region;
++        PRegion = (CNavRegion*)region;
+         Blocked = false;
+         for (const CANavQuadTreeNode** it = GetNeighbours()->begin(); it != GetNeighbours()->end(); ++it) {
+             CANavQuadTreeNode* neighbour = (CANavQuadTreeNode*)*it;
+             if (neighbour->GetRegionID() == 0 && neighbour->GetNodeType() == 3)
+-                openList.push_back(neighbour);
++                nodes.push_back(neighbour);
+         }
+         return true;
+     }
+     return false;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp
+index 69c6698cc4..3393647b22 100644
+--- a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp
++++ b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a84f00.cpp
+@@ -1,50 +1,9 @@
+-// CNavSwitchableLeafNode::~CNavSwitchableLeafNode() -- compiler-generated destructor: free the UniqueIDsOpen vector-map block, then ~CNavNavigableLeafNode
++// CNavSwitchableLeafNode::~CNavSwitchableLeafNode() -- compiler-generated destructor: free the UniqueIDsOpen block, then the base destructor.
+ // Leaf: ??1CNavSwitchableLeafNode@@UAE@XZ
+-// Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
++// Flags: /O2 /Oy /W3 /Gr
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00A84F00, 27 bytes, thiscall, tail jump to CNavNavigableLeafNode::~CNavNavigableLeafNode 0x00A76A80.
+-// Identity (proven): the sole caller 0x00A84EE3 is the scalar deleting destructor 0x00A84EE0, slot 0 of vtable 0x0129DE04
+-//   (rtti-vtables.tsv, RTTI .?AVCNavSwitchableLeafNode@@ : CNavNavigableLeafNode : CANavQuadTreeNode : CBaseClassNonCopyable).
+-//   No vtable store inside: the destructor is compiler-generated (Ego_r.pdb ??1CNavSwitchableLeafNode@@UAE@XZ). The member
+-//   freed (+0x20) is Ego_r CNavSwitchableLeafNode::UniqueIDsOpen (CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<..> >).
+-//   The tail target 0x00A76A80 is the base destructor called by the CNavNavigableLeafNode ??_G 0x00A80340 (slot 0 of 0x0129DDA4).
+-//   The catalog label "CTCInventoryItem::OnDie" is propagated.
++// Name: FableWin.pdb. The only caller, 0x00A84EE3, is the deleting destructor 0x00A84EE0. No table store inside: the class declares no
++//   destructor. The freed member (+0x20) is UniqueIDsOpen (CVectorMap<unsigned __int64, bool>).
+ // Callees: free 0x00BFEA14 (STLport allocator<T>::deallocate), ??1CNavNavigableLeafNode@@UAE@XZ 0x00A76A80 (tail jump).
+-// Layout: retail CNavSwitchableLeafNode 0x30 (engine/CNavSwitchableLeafNode.h, flattened): the CNavNavigableLeafNode base
+-//   (0x20), UniqueIDsOpen +0x20 = CVectorMap (STLport vector<pair<unsigned __int64, bool> > 12 bytes + Compare +0x0C + Dirty
+-//   +0x0D, as the landed CVectorMap::Insert 0x00A83770). The base is opaque here (its own dtor is out of line).
+-// TU: the PDB constructor ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z is defined
+-//   with an empty body only to emit the vtable, the ??_G and this implicit ??1 (not graded).
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-
+-#include "engine/CVectorMap.h"
+-
+-
+-#include "engine/CBaseClassNonCopyable.h"
+-
+-class C2DVector;
+-class CANavQuadTreeNode : public CBaseClassNonCopyable {
+-public:
+-    unsigned char _body[0x10 - 4];
+-};
+-class CNavRegion;
+-class CNavNavigableLeafNode : public CANavQuadTreeNode {    // vtable 0x0129DDA4
+-public:
+-    CNavNavigableLeafNode(const C2DVector& centre, unsigned char level, unsigned char cost, unsigned char flags);
+-    virtual ~CNavNavigableLeafNode();                       // 0x00A76A80
+-    CNavRegion*   PRegion;                                  // +0x10
+-    unsigned char Neighbours[8];                            // +0x14 CSmallVector<const CANavQuadTreeNode*, 8>
+-    unsigned char PreferabilityCost;                        // +0x1C
+-};
+-
+-class CNavSwitchableLeafNode : public CNavNavigableLeafNode {   // vtable 0x0129DE04
+-public:
+-    CNavSwitchableLeafNode(const C2DVector& centre, unsigned char level, unsigned char cost, unsigned char flags,
+-                           const std::vector<unsigned __int64>& uniqueIDs);
+-    CVectorMap<unsigned __int64, bool, CKeyPairCompareLess<unsigned __int64, bool> > UniqueIDsOpen;   // +0x20
+-};
+-
+-CNavSwitchableLeafNode::CNavSwitchableLeafNode(const C2DVector& centre, unsigned char level, unsigned char cost,
+-                                               unsigned char flags, const std::vector<unsigned __int64>& uniqueIDs)
+-    : CNavNavigableLeafNode(centre, level, cost, flags)
+-{
+-}
+\ No newline at end of file
++// The compiler emits it with the table in the file of the constructor 0x00A79A30.
++#include "../src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp"
+diff --git a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp
+index bbe433f987..26cf6a7ba5 100644
+--- a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp
++++ b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_IsSwitchableOn_00a84e40.cpp
+@@ -1,28 +1,11 @@
+-// CNavSwitchableLeafNode::IsSwitchableOn(unsigned __int64 key) -- true when the 64-bit key is in the sorted vector map at +0x20 (LowerBound @ 0x00A84E80, then the end / `key < found` check with the high word compared first)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A84E40, length 64 bytes.
+-// Leaf: IsSwitchableOn
+-// The chunk label (CNavSwitchableLeafNode::IsSwitchableOn) is propagated; named by address. Shape: the map in esi, the two-word compare, the result as `setne cl ; mov al,cl`, `ret 8`.
+-struct SKeyEntry_00a84e40 {
+-    unsigned __int64 m_key;                        // +0x00
+-};
+-struct CVectorMap_00a84e40 {
+-    SKeyEntry_00a84e40* m_first;
+-    SKeyEntry_00a84e40* m_last;
+-    SKeyEntry_00a84e40* LowerBound(const unsigned __int64& key);   // 0x00A84E80
+-    SKeyEntry_00a84e40* Find(const unsigned __int64& key)         // the inline map find: end() read through the map, re-read by the caller
+-    {
+-        SKeyEntry_00a84e40* found = LowerBound(key);
+-        return (found == m_last || key < found->m_key) ? m_last : found;
+-    }
+-};
++// CNavSwitchableLeafNode::IsSwitchableOn(unsigned __int64 unique_id) const -- true when the leaf has an entry for this unique ID.
++// Leaf: ?IsSwitchableOn@CNavSwitchableLeafNode@@UBE_N_K@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A84E40, 64 bytes; slot 10 of the table 0x0129DE04. Name: Ego_r.pdb and FableWin.pdb.
++// Callee: the const CVectorMap<unsigned __int64, bool>::LowerBound 0x00A84E80. The map's Find is expanded.
++#define FABLE_RETAIL_VT_CNAVSWITCHABLELEAFNODE
++#include "engine/CNavSwitchableLeafNode.h"
+ 
+-class CNavSwitchableLeafNode { public:
+-    unsigned char       _pad00[0x20];
+-    CVectorMap_00a84e40 m_states;                  // +0x20
+-    bool IsSwitchableOn(unsigned __int64 key);
+-};
+-
+-bool CNavSwitchableLeafNode::IsSwitchableOn(unsigned __int64 key)
++bool CNavSwitchableLeafNode::IsSwitchableOn(unsigned __int64 unique_id) const
+ {
+-    return m_states.Find(key) != m_states.m_last;
+-}
+\ No newline at end of file
++    return UniqueIDsOpen.Find(unique_id) != UniqueIDsOpen.end();
++}
+diff --git a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp
+index 2872248563..b29381405f 100644
+--- a/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp
++++ b/rebuild/src/compiled/00/a8/CNavSwitchableLeafNode_scalardeletingdestructor_00a84ee0.cpp
+@@ -1,21 +1,7 @@
+-// CNavSwitchableLeafNode::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
++// CNavSwitchableLeafNode::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set.
+ // Leaf: ??_GCNavSwitchableLeafNode@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00A84EE0, 30 bytes, thiscall, `ret 4`.
+-// Identity (proven, chunk c671): slot 0 of vtable 0x0129DE04; Ego_r.pdb name set; calls 0x00A84F00.
+-// Callees: CNavSwitchableLeafNode::~CNavSwitchableLeafNode 0x00A84F00 (??1CNavSwitchableLeafNode@@UAE@XZ), operator delete 0x00BFE9BC.
+-// Naming wave 16: landed as the free __fastcall CNavSwitchableLeafNode_scalar_deleting_destructor
+-//   calling CNavSwitchableLeafNode_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-namespace std { template <class _Tp> class allocator; template <class _Tp, class _Alloc> class vector; }
+-class C2DVector;
+-
+-class CNavSwitchableLeafNode {
+-public:
+-    CNavSwitchableLeafNode(const C2DVector&, unsigned char, unsigned char, unsigned char, const std::vector<unsigned __int64, std::allocator<unsigned __int64> >&);   // ??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z
+-    virtual ~CNavSwitchableLeafNode();                  // 0x00A84F00 (??1CNavSwitchableLeafNode@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CNavSwitchableLeafNode@@QAE@ABVC2DVector@@EEEABV?$vector@_KV?$allocator@_K@std@@@std@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CNavSwitchableLeafNode::CNavSwitchableLeafNode(const C2DVector&, unsigned char, unsigned char, unsigned char, const std::vector<unsigned __int64, std::allocator<unsigned __int64> >&) { }
++// Flags: /O2 /Oy /W3 /Gr
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A84EE0, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x0129DE04. Name: FableWin.pdb (Ego_r.pdb has the ??_E form).
++// Callees: CNavSwitchableLeafNode::~CNavSwitchableLeafNode 0x00A84F00, operator delete 0x00BFE9BC.
++// The compiler emits it with the table in the file of the constructor 0x00A79A30.
++#include "../src/compiled/00/a7/CNavSwitchableLeafNode_CNavSwitchableLeafNode_00a79a30.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp b/rebuild/src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp
+index 60c91fb660..65b56a850d 100644
+--- a/rebuild/src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp
+@@ -1,6 +1,5 @@
+ // CShaderDirectionalLight::CShaderDirectionalLight(const C3DVector& direction, const CRGBFloatColour& colour, const CRGBFloatColour& backColour) -- constructor: CBase, then direction, colour and back colour (the position is left unset)
+ // Leaf: ??0CShaderDirectionalLight
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B49950, length 112 bytes (99 + int3 padding).
+ // Callees: CBaseClassNonCopyable::CBaseClassNonCopyable() @ 0x0099A2F0.
+ // Vtable: 0x012A221C (CShaderDirectionalLight, rtti-vtables.tsv).
+@@ -9,28 +8,5 @@
+ // `lea`). `ret 0Ch`.
+ // Layout: PDB CShaderDirectionalLight (60 bytes): Direction +4, Position +0x10, Colour +0x1c, BackColour +0x2c
+ // (as the landed ConvertToGenericLight 0x00F39D40).
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                     // 0x0099A2F0
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-class CRGBFloatColour { public:
+-    float R, G, B, A;
+-};
+-
+-struct CShaderDirectionalLight : CBaseClassNonCopyable {         // vtable 0x012A221C
+-    C3DVector       Direction;                   // +0x04
+-    C3DVector       Position;                    // +0x10
+-    CRGBFloatColour Colour;                      // +0x1c
+-    CRGBFloatColour BackColour;                  // +0x2c
+-    CShaderDirectionalLight(const C3DVector& direction, const CRGBFloatColour& colour, const CRGBFloatColour& backColour);
+-};
+-
+-CShaderDirectionalLight::CShaderDirectionalLight(const C3DVector& direction, const CRGBFloatColour& colour,
+-                                                 const CRGBFloatColour& backColour)
+-    : Direction(direction), Colour(colour), BackColour(backColour)
+-{
+-}
+\ No newline at end of file
++// The code stands in the file of 0x00B492C0; retail has the three constructors in engine_lighting.obj (FableWin.pdb).
++#include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CShaderDirectionalLight_scalardeletingdestructor_00b499c0.cpp b/rebuild/src/compiled/00/b4/CShaderDirectionalLight_scalardeletingdestructor_00b499c0.cpp
+index eeac10ec1d..d1e8d487d4 100644
+--- a/rebuild/src/compiled/00/b4/CShaderDirectionalLight_scalardeletingdestructor_00b499c0.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderDirectionalLight_scalardeletingdestructor_00b499c0.cpp
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B499C0, 30 bytes, thiscall, `ret 4`; vftable 0x012A221C slot 0.
+ // Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+ //   Was ?CShaderDirectionalLight_scalar_deleting_destructor@@YIPAXPAUCShaderDirectionalLight@@HI@Z.
+-// TU: VC7.1 emits ??_GCShaderDirectionalLight@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B49950
+-//   ??0CShaderDirectionalLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@1@Z stores vftable 0x012A221C, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b4/CShaderDirectionalLight_CShaderDirectionalLight_00b49950.cpp"
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the class table, in the object whose code stores that table. The constructor 0x00B49950 does it
++//   (one unit with the two other light constructors, as in retail's engine_lighting.obj), so the row only includes the file of that unit.
++#include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp b/rebuild/src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp
+index db2d9ccc8a..b217bf9fcb 100644
+--- a/rebuild/src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp
+@@ -9,17 +9,28 @@
+ // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A2108
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-class CShaderLight : public CBaseClassNonCopyable { public:
+-    CShaderLight();
+-};
++// This file is the unit of retail's engine_lighting.obj constructors (FableWin.pdb): 0x00B49320 and 0x00B49950 are rows on it. Both derived
++// constructors expand this one; its table store is dead there.
++#define FABLE_RETAIL_CSHADERLIGHT_CTOR
++#include "engine/CShaderLight.h"
++#include "engine/CShaderPointLight.h"
++#include "engine/CShaderDirectionalLight.h"
+ 
+ CShaderLight::CShaderLight()
+     : CBaseClassNonCopyable()
+ {
+-}
+\ No newline at end of file
++}
++
++// 0x00B49320
++CShaderPointLight::CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity,
++                                     const CShaderLightAttenuation& attenuation)
++    : Position(position), Colour(colour), Intensity(intensity), Attenuation(attenuation)
++{
++}
++
++// 0x00B49950
++CShaderDirectionalLight::CShaderDirectionalLight(const C3DVector& direction, const CRGBFloatColour& colour,
++                                                 const CRGBFloatColour& back_colour)
++    : Direction(direction), Colour(colour), BackColour(back_colour)
++{
++}
+diff --git a/rebuild/src/compiled/00/b4/CShaderLight_scalardeletingdestructor_00b49300.cpp b/rebuild/src/compiled/00/b4/CShaderLight_scalardeletingdestructor_00b49300.cpp
+index 069ea004bd..d6ee12f72f 100644
+--- a/rebuild/src/compiled/00/b4/CShaderLight_scalardeletingdestructor_00b49300.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderLight_scalardeletingdestructor_00b49300.cpp
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B49300, 30 bytes, thiscall, `ret 4`; vftable 0x012A2108 slot 0.
+ // Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+ //   Was ?CShaderLight_scalar_deleting_destructor@@YIPAXPAVCShaderLight@@HI@Z.
+-// TU: VC7.1 emits ??_GCShaderLight@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B492C0
+-//   ??0CShaderLight@@QAE@XZ stores vftable 0x012A2108, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the class table, in the object whose code stores that table. The constructor 0x00B492C0 does it
++//   (one unit with the two other light constructors, as in retail's engine_lighting.obj), so the row only includes the file of that unit.
+ #include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp b/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp
+index 33e25037a8..32d26e5d7e 100644
+--- a/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp
+@@ -1,6 +1,5 @@
+ // CShaderPointLight::CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity, const CShaderLightAttenuation& attenuation) -- constructor: CBase, then position, colour, intensity and attenuation (the direction is left unset)
+ // Leaf: ??0CShaderPointLight
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00B49320, length 106 bytes.
+ // Label correction: the catalog calls this a CShaderDirectionalLight ctor; the vtable it stores (0x012A2114)
+ // is CShaderPointLight (rtti-vtables.tsv), and the argument list matches its PDB layout.
+@@ -10,37 +9,5 @@
+ // re-based with `lea ecx,[esi+N]`). `ret 10h`.
+ // Layout: PDB CShaderPointLight (0x40 bytes): Direction +4, Position +0x10, Colour +0x1c, Intensity +0x2c,
+ // Attenuation +0x30 (Attenuation0/1/2, AttenuationBase).
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                                     // 0x0099A2F0
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-class CRGBFloatColour { public:
+-    float R, G, B, A;
+-};
+-
+-class CShaderLightAttenuation { public:
+-    float Attenuation0;                          // +0x00
+-    float Attenuation1;                          // +0x04
+-    float Attenuation2;                          // +0x08
+-    float AttenuationBase;                       // +0x0C
+-};
+-
+-struct CShaderPointLight : CBaseClassNonCopyable {               // vtable 0x012A2114
+-    C3DVector               Direction;           // +0x04
+-    C3DVector               Position;            // +0x10
+-    CRGBFloatColour         Colour;              // +0x1c
+-    float                   Intensity;           // +0x2c
+-    CShaderLightAttenuation Attenuation;         // +0x30
+-    CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity,
+-                      const CShaderLightAttenuation& attenuation);
+-};
+-
+-CShaderPointLight::CShaderPointLight(const C3DVector& position, const CRGBFloatColour& colour, float intensity,
+-                                     const CShaderLightAttenuation& attenuation)
+-    : Position(position), Colour(colour), Intensity(intensity), Attenuation(attenuation)
+-{
+-}
+\ No newline at end of file
++// The code stands in the file of 0x00B492C0; retail has the three constructors in engine_lighting.obj (FableWin.pdb).
++#include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"
+diff --git a/rebuild/src/compiled/00/b4/CShaderPointLight_scalardeletingdestructor_00b499e0.cpp b/rebuild/src/compiled/00/b4/CShaderPointLight_scalardeletingdestructor_00b499e0.cpp
+index 39808f0625..91c56a6885 100644
+--- a/rebuild/src/compiled/00/b4/CShaderPointLight_scalardeletingdestructor_00b499e0.cpp
++++ b/rebuild/src/compiled/00/b4/CShaderPointLight_scalardeletingdestructor_00b499e0.cpp
+@@ -4,7 +4,6 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00B499E0, 30 bytes, thiscall, `ret 4`; vftable 0x012A2114 slot 0.
+ // Identity (NF424, S1 local model): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+ //   Was ?ScalarDeletingDestructor@CShaderPointLight@@QAEPAXI@Z.
+-// TU: VC7.1 emits ??_GCShaderPointLight@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B49320
+-//   ??0CShaderPointLight@@QAE@ABVC3DVector@@ABVCRGBFloatColour@@MABVCShaderLightAttenuation@@@Z stores vftable 0x012A2114, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b4/CShaderPointLight_CShaderPointLight_00b49320.cpp"
++// TU: VC7.1 emits this function as a pick-any COMDAT beside the class table, in the object whose code stores that table. The constructor 0x00B49320 does it
++//   (one unit with the two other light constructors, as in retail's engine_lighting.obj), so the row only includes the file of that unit.
++#include "../src/compiled/00/b4/CShaderLight_CShaderLight_00b492c0.cpp"
+diff --git a/rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp b/rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp
+index 57cea1d08a..c93457f269 100644
+--- a/rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp
++++ b/rebuild/src/compiled/01/22/CNavQuadTree_EBlockedNode_012243d0.cpp
+@@ -12,6 +12,14 @@
+ // Shape: the PDB constructors CNavBlockedQuadTreeNode(unsigned char, unsigned char) over
+ //   CANavQuadTreeNode(const C2DVector&, unsigned char, unsigned char) (landed 0x00A768C0 / 0x00A76370), inline: the
+ //   base's Blocked = false is dead under the derived body's Blocked = true; the base vtable store is dead.
++// Types that the virtual functions below name (declarations only)
++class CAFile;
++class CANavQuadTreeNode;
++class CNavRegion;
++enum ENavQuadTreeNeighbours;
++enum ENavQuadTreeNodeType;
++template<class, int> class CSmallVector;
++namespace std { template<class, class, class, class> class map; template<class, class> class list; template<class, class> struct pair; template<class> class allocator; template<class> struct less; }
+ class C2DVector {
+ public:
+     float X, Y;
+@@ -35,9 +43,49 @@ public:
+     CANavQuadTreeNode(const C2DVector& position, unsigned char level, unsigned char layer)
+         : Position(position), QuadTreeLevel(level), NavLayer(layer), LeafNode(true), Blocked(false) { }
+     virtual ~CANavQuadTreeNode() { }
++    virtual const CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours() const;
++    virtual CSmallVector<CANavQuadTreeNode const *,8>* GetNeighbours();
++    virtual bool HasNeighbours() const = 0;
++    virtual bool IsNeighbourOf(const CANavQuadTreeNode*) const;
++    virtual long GetRegionID() const = 0;
++    virtual ENavQuadTreeNodeType GetNodeType() const = 0;
++    virtual const CNavRegion* GetRegion() const;
++    virtual unsigned char GetPreferabilityCost() const;
++    virtual bool IsSwitchable() const;
++    virtual bool IsSwitchableOn(unsigned __int64) const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const = 0;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&) = 0;
++    virtual bool RemoveRegionZero() = 0;
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const = 0;
++    virtual void SetUpNeighboursWithLeaf(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void SetUpNeighbours(ENavQuadTreeNeighbours, CANavQuadTreeNode*);
++    virtual void CalculateChildrenNeighbours();
++    virtual void RemoveNeighbours();
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const = 0;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const = 0;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&) = 0;
++public:
++
+ };
+ 
+-class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {  // vtable 0x0129DD3C
++class CNavBlockedQuadTreeNode : public CANavQuadTreeNode {
++public:
++    virtual bool HasNeighbours() const;
++    virtual long GetRegionID() const;
++    virtual ENavQuadTreeNodeType GetNodeType() const;
++protected:
++    virtual const CANavQuadTreeNode* GetLeafNodeAt(const C2DVector&) const;
++    virtual bool MakeRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool AddNavigableNodeNeighbouringSwitchableNodeToRegion(const CNavRegion*, std::list<CANavQuadTreeNode *,std::allocator<CANavQuadTreeNode *> >&);
++    virtual bool RemoveRegionZero();
++    virtual unsigned long GetMemoryUsage(unsigned long&, unsigned long&, unsigned long&, unsigned long&) const;
++    virtual void AddToIndexTable(long&, std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&) const;
++    virtual void SaveToFile(CAFile&, const std::map<CANavQuadTreeNode const *,long,std::less<CANavQuadTreeNode const *>,std::allocator<std::pair<CANavQuadTreeNode const * const,long> > >&, bool, const C2DVector&) const;
++    virtual void ConvertIndexesToPointers(const std::map<long,CANavQuadTreeNode *,std::less<long>,std::allocator<std::pair<long const ,CANavQuadTreeNode *> > >&);
++private:
++  // vtable 0x0129DD3C
+ public:
+     CNavBlockedQuadTreeNode(unsigned char level, unsigned char layer)
+         : CANavQuadTreeNode(C2DVector(-1.0f, -1.0f), level, layer) { Blocked = true; }
+diff --git a/rebuild/src/compiled/01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0.cpp b/rebuild/src/compiled/01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0.cpp
+index 87167def04..300d336ec7 100644
+--- a/rebuild/src/compiled/01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0.cpp
++++ b/rebuild/src/compiled/01/22/CNavQuadTree_dynamicatexitdestructorBlockedNode_0122aad0.cpp
+@@ -1,5 +1,5 @@
+ // `dynamic atexit destructor for 'CNavQuadTree::BlockedNode'' -- the implicit ~CNavBlockedQuadTreeNode on the static node: the inline
+-// ~CANavQuadTreeNode (its vftable store), then ~CBaseClassNonCopyable 0x0099A300 as the tail jump
++// ~CANavQuadTreeNode (it stores the class table 0x0129CBBC of CANavQuadTreeNode), then ~CBaseClassNonCopyable 0x0099A300 as the tail jump
+ // Leaf: _$E2
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0122AAD0, 20 bytes, registered with atexit by the dynamic initializer 0x012243D0.
+ // Identity: Ego_r.pdb / FableWin.pdb `dynamic atexit destructor for 'CNavQuadTree::BlockedNode'` (undecorated; the VS2010 builds name
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+index 478c9dd63d..56498b5977 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindowToFront_00a65f00.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindowToFront(CGuiWindow* window) -- insert the window at the head of the manager's doubly linked window list (+0xc20 head, +0xc1c tail; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00, length 64 bytes.
+-// Callees: none. Shape: the head re-read from `this` after every store through the window (no alias analysis), the empty test taken before the head store and resolved after it.
+-// The twin @ 0x00A65EC0 (the chunk's "AddWindow") links at the tail. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindowToFront(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindowToFront(CGuiWindow* window)
+-{
+-    window->PNextWindow = PFirstWindow;
+-    if (PFirstWindow)
+-        PFirstWindow->PPrevWindow = window;
+-    window->PPrevWindow = 0;
+-    CGuiWindow* first = PFirstWindow;
+-    PFirstWindow = window;
+-    if (!first)
+-        PLastWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk*) -- links a chunk at the tail of the chunk list
++// Leaf: ?InsertChunkAtListTail@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65F00.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+index be515689a9..66f7c5c0d3 100644
+--- a/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
++++ b/rebuild/src/compiled/00/a6/CGuiWindowManager_AddWindow_00a65ec0.cpp
+@@ -1,28 +1,5 @@
+-// CGuiWindowManager::AddWindow(CGuiWindow* window) -- append the window to the tail of the manager's doubly linked window list (+0xc1c tail, +0xc20 head; window links at +8 prev / +0xc next)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0, length 64 bytes.
+-// Callees: none. Shape: the tail re-read from `this` after every store through the window (no alias analysis), the empty test taken before the tail store and resolved after it.
+-// The twin @ 0x00A65F00 links at the head instead. No PDB layout for the retail CGuiWindowManager at +0xc1c; member names are descriptive.
+-class CGuiWindow { public:
+-    unsigned char _pad[8];
+-    CGuiWindow* PPrevWindow;                       // +0x08
+-    CGuiWindow* PNextWindow;                       // +0x0c
+-};
+-
+-class CGuiWindowManager { public:
+-    unsigned char _pad[0xc1c];
+-    CGuiWindow* PLastWindow;                       // +0xc1c (the tail of the window list)
+-    CGuiWindow* PFirstWindow;                      // +0xc20 (the head)
+-    void AddWindow(CGuiWindow* window);
+-};
+-
+-void CGuiWindowManager::AddWindow(CGuiWindow* window)
+-{
+-    window->PPrevWindow = PLastWindow;
+-    if (PLastWindow)
+-        PLastWindow->PNextWindow = window;
+-    window->PNextWindow = 0;
+-    CGuiWindow* last = PLastWindow;
+-    PLastWindow = window;
+-    if (!last)
+-        PFirstWindow = window;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk*) -- links a chunk at the head of the chunk list
++// Leaf: ?InsertChunkAtListHead@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65EC0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+index 91fb69d36a..f583eab932 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp
+@@ -1,48 +1,141 @@
+-// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- remove a free area and link it allocated.
+-// Native 0x00a66450, 250 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
++// CMemoryAllocatorFixedSize::Allocate(unsigned long) -- hands out an area of the current chunk
++// Leaf: ?Allocate@CMemoryAllocatorFixedSize@@UAEPAXK@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66450.
++// Unit: the chunk-list half of retail's CMemoryAllocatorFixedSize unit, in retail's order: RemoveChunkFromList 0x00A65E70, InsertChunkAtListHead 0x00A65EC0,
++//   InsertChunkAtListTail 0x00A65F00, DeleteChunk 0x00A66160, Deallocate 0x00A662A0, NewChunk 0x00A663D0, Allocate 0x00A66450. The other six rows include this file.
++// Names: Ego_r.pdb has all seven with the nested types CMemoryArea and CMemoryAreaChunk; the class, its two nested records and the protected methods stand in
++//   engine/CMemoryAllocatorFixedSize.h (opt-ins _CLASS and _CHUNKS).
++// Shape: retail calls the three list functions from Deallocate and Allocate (auto_inline off keeps the calls) but has the insertion expanded in NewChunk and the
++//   removal expanded in DeleteChunk; both are written out there.
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
+ #include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID; };
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void* Allocate(unsigned long);
+-};
++#include "engine/CMemoryAllocator.h"
++extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
++extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+ #pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
++
++void CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk* chunk)      // 0x00A65E70
++{
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListHead(CMemoryAreaChunk* chunk)    // 0x00A65EC0
++{
++    chunk->PNextChunk = PFirstChunk;
++    if (PFirstChunk)
++        PFirstChunk->PPreviousChunk = chunk;
++    chunk->PPreviousChunk = 0;
++    CMemoryAreaChunk* first = PFirstChunk;
++    PFirstChunk = chunk;
++    if (!first)
++        PLastChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::InsertChunkAtListTail(CMemoryAreaChunk* chunk)    // 0x00A65F00
++{
++    chunk->PPreviousChunk = PLastChunk;
++    if (PLastChunk)
++        PLastChunk->PNextChunk = chunk;
++    chunk->PNextChunk = 0;
++    CMemoryAreaChunk* last = PLastChunk;
++    PLastChunk = chunk;
++    if (!last)
++        PFirstChunk = chunk;
++}
++void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)              // 0x00A66160: retail has the list removal expanded here
++{
++    if (PCurrentAllocatorChunk == chunk)
++        PCurrentAllocatorChunk = 0;
++    if (chunk->PNextChunk)
++        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
++    if (chunk->PPreviousChunk)
++        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
++    if (PFirstChunk == chunk)
++        PFirstChunk = chunk->PNextChunk;
++    if (PLastChunk == chunk)
++        PLastChunk = chunk->PPreviousChunk;
++    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
++}
++void CMemoryAllocatorFixedSize::Deallocate(void* p)                               // 0x00A662A0
++{
++    CMemoryArea* a = (CMemoryArea*)p - 1;
++    CMemoryAreaChunk* c = !a ? 0 : (CMemoryAreaChunk*)((char*)a - a->AreaID * StatAreaSize - ChunkHeaderSize);
++    if (a->PreviousAreaID != 255) {
++        a->GetPrevious(StatAreaSize)->SetNextAreaID(a->NextAreaID);
++    } else
++        c->PFirstAllocatedArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++    if (a->NextAreaID != 255)
++        a->GetNext(StatAreaSize)->SetPreviousAreaID(a->PreviousAreaID);
++    if (c->PFirstFreeArea) {
++        c->PFirstFreeArea->PreviousAreaID = a->AreaID;
++        a->NextAreaID = c->PFirstFreeArea->AreaID;
++    } else
++        a->NextAreaID = 255;
++    c->PFirstFreeArea = a;
++    --c->NoAllocatedAreas;
++    if (NoAreasPerChunk - c->NoAllocatedAreas == 1 && PFirstChunk != c) {
++        RemoveChunkFromList(c);
++        InsertChunkAtListHead(c);
++    }
++    if (c->NoAllocatedAreas == 0 && ++NoEmptyChunks > 1)
++        DeleteChunk(c);
++}
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::NewChunk()   // 0x00A663D0: the insertion at the head is expanded here
++{
++    void* mem;
++    if (InternalAlloc(ChunkSize, &mem)) {
++        CMemoryAreaChunk* chunk = CreateChunk(mem);
++        chunk->PNextChunk = PFirstChunk;
++        if (PFirstChunk)
++            PFirstChunk->PPreviousChunk = chunk;
++        chunk->PPreviousChunk = 0;
++        if (!PFirstChunk)
++            PLastChunk = chunk;
++        PFirstChunk = chunk;
++        ++NoEmptyChunks;
++        return chunk;
++    }
++    CMemoryAllocator::Get()->OnFailedAllocation();
++    return 0;
++}
++void* CMemoryAllocatorFixedSize::Allocate(unsigned long)                          // 0x00A66450
++{
++    if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++        PCurrentAllocatorChunk = PFirstChunk;
++        if (!PCurrentAllocatorChunk || NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            NewChunk();
++            PCurrentAllocatorChunk = PFirstChunk;
++        }
++    }
++    CMemoryAreaChunk* c = PCurrentAllocatorChunk;
++    CMemoryArea* a = c->PFirstFreeArea;
++    long previous = c->NoAllocatedAreas;
++    if (a) {
++        c->PFirstFreeArea = a->NextAreaID != 255 ? (CMemoryArea*)((char*)a + (a->NextAreaID - a->AreaID) * StatAreaSize) : 0;
++        if (c->PFirstAllocatedArea) {
++            a->NextAreaID = c->PFirstAllocatedArea->AreaID;
++            c->PFirstAllocatedArea->PreviousAreaID = a->AreaID;
++        } else
++            a->NextAreaID = 255;
++        c->PFirstAllocatedArea = a;
++        ++c->NoAllocatedAreas;
++        a->PreviousAreaID = 255;
++        if (!previous)
++            --NoEmptyChunks;
++        if (NoAreasPerChunk - PCurrentAllocatorChunk->NoAllocatedAreas == 0) {
++            RemoveChunkFromList(PCurrentAllocatorChunk);
++            InsertChunkAtListTail(PCurrentAllocatorChunk);
++        }
++        PCurrentAllocatorChunk = PFirstChunk;
++        return a + 1;
++    }
++    return 0;
+ }
+-void* FixedSizeAllocator::Allocate(unsigned long) {
+- if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  PCurrentAllocatorChunk=PFirstChunk;
+-  if (!PCurrentAllocatorChunk || NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-   NewChunk(); PCurrentAllocatorChunk=PFirstChunk;
+-  }
+- }
+- CMemoryAreaChunk* c=PCurrentAllocatorChunk;
+- CMemoryArea* a=c->PFirstFreeArea;
+- long previous=c->NoAllocatedAreas;
+- if (a) {
+- c->PFirstFreeArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if (c->PFirstAllocatedArea) {
+-  a->NextAreaID=c->PFirstAllocatedArea->AreaID;
+-  c->PFirstAllocatedArea->PreviousAreaID=a->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstAllocatedArea=a; ++c->NoAllocatedAreas; a->PreviousAreaID=255;
+- if (!previous) --NoEmptyChunks;
+- if (NoAreasPerChunk-PCurrentAllocatorChunk->NoAllocatedAreas==0) {
+-  UnlinkChunk(PCurrentAllocatorChunk); AppendChunk(PCurrentAllocatorChunk);
+- }
+- PCurrentAllocatorChunk=PFirstChunk;
+- return a+1;
+- }
+- return 0;
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+index 8cd075de5f..5a1a9d570b 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CreateChunk_00a661d0.cpp
+@@ -1,37 +1,17 @@
+ // CMemoryAllocatorFixedSize::CreateChunk(void* mem) -- carve a chunk out of a raw heap block: align the header up to the allocator's alignment, clear it, then thread every area of the chunk onto the chunk's free list (each new area pushed at the head; area header = own index, next index, previous index, allocated flag; 0xFF ends a chain); returns the chunk
++// Leaf: ?CreateChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@PAX@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A661D0, length 137 bytes. No callees.
+ // Layout (PDB): CMemoryAllocatorBase Alignment +0xc14, AlignmentShift +0xc18; CMemoryAllocatorFixedSize StatAreaSize +0xc2c (the area stride,
+ //   as in the landed GetAllocatedArea 0x00A66100), ChunkHeaderSize +0xc30, NoAreasPerChunk +0xc34; CMemoryAreaChunk (0x18) as in DeleteChunk.
+ // Shape: the header address is `(mem + Alignment - 1) >> shift << shift`; the area's four header bytes are stored next, previous, own index,
+ //   flag (in that source order); the head's own index is read into the next byte through an if/else, and ebx doubles as the zero register.
+-struct CMemoryArea {
+-    unsigned char Index;                           // +0 the area's index within its chunk
+-    unsigned char NextIndex;                       // +1 next area on the free/allocated chain (0xFF = none)
+-    unsigned char PrevIndex;                       // +2 previous area on the chain
+-    unsigned char Allocated;                       // +3
+-};
+-struct CMemoryAreaChunk {
+-    void* ThisChunkMem;
+-    long NoAllocatedAreas;
+-    CMemoryAreaChunk* PNextChunk;
+-    CMemoryAreaChunk* PPreviousChunk;
+-    CMemoryArea* PFirstFreeArea;
+-    CMemoryArea* PFirstAllocatedArea;
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char _base[0xc14];                    // vptr + CPerformanceStats
+-    unsigned long Alignment;          // +0xc14
+-    unsigned long AlignmentShift;     // +0xc18
+-    CMemoryAreaChunk* PFirstChunk;
+-    CMemoryAreaChunk* PLastChunk;
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;
+-    unsigned long AreaSize;           // +0xc28 (PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24 above)
+-    unsigned long StatAreaSize;       // +0xc2c
+-    unsigned long ChunkHeaderSize;    // +0xc30
+-    unsigned long NoAreasPerChunk;    // +0xc34
+-    CMemoryAreaChunk* CreateChunk(void* mem);
+-};
+-CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CHUNKS
++#include "fable_compiler.h"
++#include "engine/CMemoryAllocatorFixedSize.h"
++
++CMemoryAllocatorFixedSize::CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+ {
+     CMemoryAreaChunk* chunk = (CMemoryAreaChunk*)((((unsigned long)mem + Alignment - 1) >> AlignmentShift) << AlignmentShift);
+     chunk->ThisChunkMem = mem;
+@@ -42,18 +22,18 @@ CMemoryAreaChunk* CMemoryAllocatorFixedSize::CreateChunk(void* mem)
+     chunk->NoAllocatedAreas = 0;
+     CMemoryArea* area = (CMemoryArea*)((unsigned char*)chunk + ChunkHeaderSize);
+     for (unsigned long i = 0; i < NoAreasPerChunk; ++i) {
+-        area->NextIndex = 0xff;
+-        area->PrevIndex = 0xff;
+-        area->Index = (unsigned char)i;
+-        area->Allocated = 0;
++        area->NextAreaID = 0xff;
++        area->PreviousAreaID = 0xff;
++        area->AreaID = (unsigned char)i;
++        area->AllocatorID = 0;
+         if (chunk->PFirstFreeArea == 0)
+-            area->NextIndex = 0xff;
++            area->NextAreaID = 0xff;
+         else
+-            area->NextIndex = chunk->PFirstFreeArea->Index;
++            area->NextAreaID = chunk->PFirstFreeArea->AreaID;
+         if (chunk->PFirstFreeArea)
+-            chunk->PFirstFreeArea->PrevIndex = (unsigned char)i;
++            chunk->PFirstFreeArea->PreviousAreaID = (unsigned char)i;
+         chunk->PFirstFreeArea = area;
+         area = (CMemoryArea*)((unsigned char*)area + StatAreaSize);
+     }
+     return chunk;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+index d440eb90eb..e3e8d68f6c 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_Deallocate_00a662a0.cpp
+@@ -1,51 +1,5 @@
+-// CMemoryAllocatorFixedSize::Deallocate(void*) -- return an area to its chunk free list.
+-// Native 0x00a662a0, 242 bytes. PDB fixed-size CMemoryArea is four bytes (distinct from variable-size area).
+-// Actual allocator header is complete; extension adds methods without changing layout.
+-#include "fable_compiler.h"
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-struct CMemoryArea { unsigned char AreaID, NextAreaID, PreviousAreaID, AllocatorID;
+- FABLE_FORCEINLINE CMemoryArea* GetNext(unsigned long size) { return NextAreaID!=255 ? (CMemoryArea*)((char*)this+(NextAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE CMemoryArea* GetPrevious(unsigned long size) { return PreviousAreaID!=255 ? (CMemoryArea*)((char*)this+(PreviousAreaID-AreaID)*size) : 0; }
+- FABLE_FORCEINLINE void SetNext(unsigned char id) { NextAreaID=id; }
+- FABLE_FORCEINLINE void SetPrevious(unsigned char id) { PreviousAreaID=id; }
+-};
+-struct CMemoryAreaChunk {
+- void* ThisChunkMem; long NoAllocatedAreas; CMemoryAreaChunk *PNextChunk,*PPreviousChunk;
+- CMemoryArea *PFirstFreeArea,*PFirstAllocatedArea;
+-};
+-struct FixedSizeAllocator : CMemoryAllocatorFixedSize {
+- CMemoryAreaChunk* NewChunk(); // 0x00a663d0
+- void UnlinkChunk(CMemoryAreaChunk*); // 0x00a65e70
+- void AppendChunk(CMemoryAreaChunk*); // 0x00a65f00, this retained from UnlinkChunk native callee
+- void Deallocate(void*);
+- void PrependChunk(CMemoryAreaChunk*); // 0x00a65ec0
+- void DeleteEmptyChunk(CMemoryAreaChunk*); // 0x00a66160
+-};
+-#pragma auto_inline(off)
+-void FixedSizeAllocator::UnlinkChunk(CMemoryAreaChunk* c) {
+- if(c->PNextChunk) c->PNextChunk->PPreviousChunk=c->PPreviousChunk;
+- if(c->PPreviousChunk) c->PPreviousChunk->PNextChunk=c->PNextChunk;
+- if(PFirstChunk==c) PFirstChunk=c->PNextChunk;
+- if(PLastChunk==c) PLastChunk=c->PPreviousChunk;
+-}
+-void FixedSizeAllocator::PrependChunk(CMemoryAreaChunk* c) {
+- c->PNextChunk=PFirstChunk; if(PFirstChunk) PFirstChunk->PPreviousChunk=c;
+- c->PPreviousChunk=0; CMemoryAreaChunk* oldFirst=PFirstChunk; PFirstChunk=c; if(!oldFirst) PLastChunk=c;
+-}
+-void FixedSizeAllocator::Deallocate(void* p) {
+- CMemoryArea* a=(CMemoryArea*)p-1;
+- CMemoryAreaChunk* c=!a ? 0 : (CMemoryAreaChunk*)((char*)a-a->AreaID*StatAreaSize-ChunkHeaderSize);
+- if(a->PreviousAreaID!=255) {
+-  a->GetPrevious(StatAreaSize)->SetNext(a->NextAreaID);
+- } else c->PFirstAllocatedArea=a->NextAreaID!=255 ? (CMemoryArea*)((char*)a+(a->NextAreaID-a->AreaID)*StatAreaSize) : 0;
+- if(a->NextAreaID!=255) {
+-  a->GetNext(StatAreaSize)->SetPrevious(a->PreviousAreaID);
+- }
+- if(c->PFirstFreeArea) {
+-  c->PFirstFreeArea->PreviousAreaID=a->AreaID;
+-  a->NextAreaID=c->PFirstFreeArea->AreaID;
+- } else a->NextAreaID=255;
+- c->PFirstFreeArea=a; --c->NoAllocatedAreas;
+- if(NoAreasPerChunk-c->NoAllocatedAreas==1 && PFirstChunk!=c) { UnlinkChunk(c); PrependChunk(c); }
+- if(c->NoAllocatedAreas==0 && ++NoEmptyChunks>1) DeleteEmptyChunk(c);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::Deallocate(void*) -- gives an area back to its chunk
++// Leaf: ?Deallocate@CMemoryAllocatorFixedSize@@UAEXPAX@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A662A0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+index ef6f1d3d5e..44b831bade 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a65e70.cpp
+@@ -1,30 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(SChunk* chunk) -- unlink a chunk from the allocator's doubly linked chunk list (+8 prev, +0xc next): the neighbours re-linked, then the head (+0xc1c) and tail (+0xc20) advanced when they pointed at it
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70, length 80 bytes.
+-// Leaf: DeleteChunk
+-// Shape: no frame, the chunk in eax, `ret 4`.
+-struct SFixedChunk_00a65e70 {                      // a chunk of the fixed-size allocator: a doubly linked list (+8 prev, +0xc next), areas at +0x14
+-    unsigned char       _pad00[8];
+-    SFixedChunk_00a65e70* m_pPrev;                 // +0x08
+-    SFixedChunk_00a65e70* m_pNext;                 // +0x0c
+-    unsigned char       _pad10[4];
+-    unsigned char*      m_pFirstArea;              // +0x14
+-};
+-
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char       _pad00[0xc1c];
+-    SFixedChunk_00a65e70* m_pFirstChunk;           // +0xc1c
+-    SFixedChunk_00a65e70* m_pLastChunk;            // +0xc20
+-    void DeleteChunk(SFixedChunk_00a65e70* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(SFixedChunk_00a65e70* chunk)
+-{
+-    if (chunk->m_pPrev)
+-        chunk->m_pPrev->m_pNext = chunk->m_pNext;
+-    if (chunk->m_pNext)
+-        chunk->m_pNext->m_pPrev = chunk->m_pPrev;
+-    if (m_pFirstChunk == chunk)
+-        m_pFirstChunk = chunk->m_pPrev;
+-    if (m_pLastChunk == chunk)
+-        m_pLastChunk = chunk->m_pNext;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::RemoveChunkFromList(CMemoryAreaChunk*) -- unlinks a chunk from the chunk list
++// Leaf: ?RemoveChunkFromList@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A65E70.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+index 59c00a658e..b0660417ad 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_DeleteChunk_00a66160.cpp
+@@ -1,41 +1,5 @@
+-// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk) -- retire one chunk: clear the current-allocation chunk if it is this one, unlink it from the doubly linked chunk list (head/tail advanced), and return its raw block to the process heap
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160, length 105 bytes.
+-// Callees: KERNEL32 GetProcessHeap (IAT 0x0143FD3C), HeapFree (IAT 0x0143FE8C) -- HeapFree(GetProcessHeap(), HEAP_NO_SERIALIZE, chunk->ThisChunkMem).
+-// Layout (PDB): CMemoryAreaChunk (fixed-size flavour, 0x18) ThisChunkMem +0, NoAllocatedAreas +4, PNextChunk +8, PPreviousChunk +0xc,
+-//   PFirstFreeArea +0x10, PFirstAllocatedArea +0x14; CMemoryAllocatorFixedSize PFirstChunk +0xc1c, PLastChunk +0xc20, PCurrentAllocatorChunk +0xc24.
+-//   (engine/CMemoryAllocatorFixedSize.h is all padding for this range, so the PDB members are modelled locally.)
+-// Shape: member-first compares (`cmp [ecx+0C24h],eax`), the imports through their IAT slots (`__declspec(dllimport)`), `ret 4`.
+-extern "C" __declspec(dllimport) void* __stdcall GetProcessHeap();                                    // IAT 0x0143FD3C
+-extern "C" __declspec(dllimport) int __stdcall HeapFree(void* heap, unsigned long flags, void* mem);   // IAT 0x0143FE8C
+-
+-struct CMemoryArea;
+-struct CMemoryAreaChunk {
+-    void*             ThisChunkMem;                // +0x00 the raw heap block the chunk was carved from
+-    long              NoAllocatedAreas;            // +0x04
+-    CMemoryAreaChunk* PNextChunk;                  // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;              // +0x0c
+-    CMemoryArea*      PFirstFreeArea;              // +0x10
+-    CMemoryArea*      PFirstAllocatedArea;         // +0x14
+-};
+-struct CMemoryAllocatorFixedSize {
+-    unsigned char     _base[0xc1c];                // CMemoryAllocatorBase (vptr, CPerformanceStats, Alignment, AlignmentShift)
+-    CMemoryAreaChunk* PFirstChunk;                 // +0xc1c
+-    CMemoryAreaChunk* PLastChunk;                  // +0xc20
+-    CMemoryAreaChunk* PCurrentAllocatorChunk;      // +0xc24
+-    void DeleteChunk(CMemoryAreaChunk* chunk);
+-};
+-
+-void CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk* chunk)
+-{
+-    if (PCurrentAllocatorChunk == chunk)
+-        PCurrentAllocatorChunk = 0;
+-    if (chunk->PNextChunk)
+-        chunk->PNextChunk->PPreviousChunk = chunk->PPreviousChunk;
+-    if (chunk->PPreviousChunk)
+-        chunk->PPreviousChunk->PNextChunk = chunk->PNextChunk;
+-    if (PFirstChunk == chunk)
+-        PFirstChunk = chunk->PNextChunk;
+-    if (PLastChunk == chunk)
+-        PLastChunk = chunk->PPreviousChunk;
+-    HeapFree(GetProcessHeap(), 1, chunk->ThisChunkMem);
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::DeleteChunk(CMemoryAreaChunk*) -- unlinks a chunk and gives its block back to the process heap
++// Leaf: ?DeleteChunk@CMemoryAllocatorFixedSize@@IAEXPAVCMemoryAreaChunk@1@@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A66160.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+index bdd0c467d4..e624f7dee3 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_NewChunk_00a663d0.cpp
+@@ -1,58 +1,5 @@
+-// CMemoryAllocatorFixedSize::NewChunk() -- allocate ChunkSize bytes from the OS, build a chunk in them and link it at the head of the chunk list as one more empty chunk; on failure poke the global memory manager's out-of-memory hook and return 0
+-// Leaf: NewChunk
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0, 122 bytes, plain `ret` (PDB ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ).
+-// Callees: CMemoryAllocatorFixedSize::InternalAlloc(unsigned long, void**) @ 0x00A65F40, CreateChunk(void*) @ 0x00A661D0,
+-//   the global memory manager (pointer @ 0x013CAA90) hook @ 0x009F1F00 (an empty `ret` in the retail build).
+-//   Caller: CMemoryAllocatorFixedSize::Allocate @ 0x00A66450 (landed, which names this NewChunk too).
+-// Layout: engine/CMemoryAllocatorFixedSize.h (PFirstChunk +0xc1c, PLastChunk +0xc20, ChunkSize +0xc38, NoEmptyChunks
+-//   +0xc48); the fixed-size CMemoryAreaChunk is the PDB's 24-byte record (PNextChunk +8, PPreviousChunk +0xc).
+-// Shape: `void* mem; if (InternalAlloc(ChunkSize, &mem)) { chunk = CreateChunk(mem); InsertChunkAtListHead(chunk);
+-//   ++NoEmptyChunks; return chunk; }` with the list insert inline (PFirstChunk re-read after each store); the out-of-
+-//   memory hook path returns 0 at the end.
+-// Naming (NF161, 2026-11-20, q4196): the global allocator 0x013CAA90 is the protected static ?PMemoryAllocator@CMemoryAllocator@@1PAV1@A
+-//   (Ego_r.pdb / FableWin.pdb / Ego_d.pdb), reached through the public inline ?Get@CMemoryAllocator@@SIPAV1@XZ (FableWin.pdb / Ego_d.pdb) of
+-//   the shared engine/CMemoryAllocator.h; the out-of-memory hook 0x009F1F00 is ?OnFailedAllocation@CMemoryAllocator@@QAEXXZ (the header's VARIABLESIZE spelling, bound by
+-//   the landed 0x00A65720). Was ?OnOutOfMemory@CGlobalMemoryManager@@QAEXXZ on ?g_pGlobalMemoryManager@@3PAUCGlobalMemoryManager@@A.
+-#include "engine/CMemoryAllocatorFixedSize.h"
+-
+-struct CMemoryAreaChunk {                               // CMemoryAllocatorFixedSize::CMemoryAreaChunk (24 bytes)
+-    void*             ThisChunkMem;                     // +0x00
+-    long              NoAllocatedAreas;                 // +0x04
+-    CMemoryAreaChunk* PNextChunk;                       // +0x08
+-    CMemoryAreaChunk* PPreviousChunk;                   // +0x0c
+-    void*             PFirstFreeArea;                   // +0x10
+-    void*             PFirstAllocatedArea;              // +0x14
+-};
+-
+-#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
+-#include "rebuild_abi.h"
+-#include "engine/CMemoryAllocator.h"   // NF161 (q4196): was the stand-in CGlobalMemoryManager + extern g_pGlobalMemoryManager
+-
+-struct CMemoryAllocatorFixedSizeChunks : CMemoryAllocatorFixedSize {
+-    unsigned long InternalAlloc(unsigned long size, void** mem);    // 0x00A65F40
+-    CMemoryAreaChunk* CreateChunk(void* mem);                        // 0x00A661D0
+-    void InsertChunkAtListHead(CMemoryAreaChunk* chunk)
+-    {
+-        chunk->PNextChunk = PFirstChunk;
+-        if (PFirstChunk)
+-            PFirstChunk->PPreviousChunk = chunk;
+-        chunk->PPreviousChunk = 0;
+-        if (!PFirstChunk)
+-            PLastChunk = chunk;
+-        PFirstChunk = chunk;
+-    }
+-    CMemoryAreaChunk* NewChunk();
+-};
+-
+-CMemoryAreaChunk* CMemoryAllocatorFixedSizeChunks::NewChunk()
+-{
+-    void* mem;
+-    if (InternalAlloc(ChunkSize, &mem)) {
+-        CMemoryAreaChunk* chunk = CreateChunk(mem);
+-        InsertChunkAtListHead(chunk);
+-        ++NoEmptyChunks;
+-        return chunk;
+-    }
+-    CMemoryAllocator::Get()->OnFailedAllocation();
+-    return 0;
+-}
+\ No newline at end of file
++// CMemoryAllocatorFixedSize::NewChunk() -- allocates a chunk and links it at the head
++// Leaf: ?NewChunk@CMemoryAllocatorFixedSize@@IAEPAVCMemoryAreaChunk@1@XZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A663D0.
++// Unit: one retail compiland with 0x00A66450, whose source is included below (no code of its own).
++#include "../src/compiled/00/a6/CMemoryAllocatorFixedSize_Allocate_00a66450.cpp"
+diff --git a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
+index bfe5889..d0a01e2 100644
+--- a/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
++++ b/rebuild/src/compiled/00/a6/CMemoryAllocatorFixedSize_CMemoryAllocatorFixedSize_00a65ff0.cpp
+@@ -1,45 +1,32 @@
+-// 00a65ff0 CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize
++// CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void* heap, unsigned long chunk_size, unsigned long area_size, unsigned long alignment,
++//   unsigned long flags, unsigned long internal_flags) -- derive the area, header and chunk sizes from the alignment; the chunk list starts empty
+ // Leaf: ??0CMemoryAllocatorFixedSize@@QAE@PAXKKKKK@Z
+-// Flags:
+-#include "rebuild_abi.h"
+-#define CMemoryAllocatorBase CMemoryAllocatorBaseFields
+-#include "engine/CMemoryAllocatorBase.h"
+-#undef CMemoryAllocatorBase
+-#define CMemoryAllocatorFixedSize CMemoryAllocatorFixedSizeFields
+-#define CMemoryAreaChunk CMemoryAreaChunkFields
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A65FF0. Class table 0x0129DB64. Callee: CMemoryAllocatorBase::CMemoryAllocatorBase(unsigned long).
++#define FABLE_RETAIL_CMEMORYALLOCATOR_VARIABLESIZE
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_CTOR
++#define FABLE_RETAIL_CMEMORYALLOCATORBASE_OPERATOR_DELETE
++#define FABLE_RETAIL_CMEMORYALLOCATORFIXEDSIZE_CLASS
+ #include "engine/CMemoryAllocatorFixedSize.h"
+-#undef CMemoryAreaChunk
+-#undef CMemoryAllocatorFixedSize
+-// Layout: true polymorphic base restored; unread statistics storage retains its original physical extent.
+-class CMemoryAllocatorBase{
+-public:
+- class CPerformanceStats{public:unsigned long AllocsThisFrame,TotalAllocs,TotalFrames,MaxAllocsPerFrame;unsigned long TotalAllocsPerID[256],TotalAllocsPerIDLastFrame[256],TotalAllocsPerIDThisFrame[256];CPerformanceStats(){Clear();}void Clear(){AllocsThisFrame=TotalAllocs=TotalFrames=MaxAllocsPerFrame=0;for(unsigned long i=0;i<256;++i)TotalAllocsPerID[i]=0;}};
+-protected:CPerformanceStats PerformanceStats;unsigned long Alignment,AlignmentShift;
+-public:CMemoryAllocatorBase(unsigned long);
+- virtual void*Allocate(unsigned long)=0;
+- virtual void Deallocate(void*)=0;
+- virtual unsigned long GetAllAllocatedAreas(void**,unsigned long)=0;
+- virtual unsigned long GetAllocationSize(void*)=0;
+- virtual unsigned long GetAllocationSizeIncludingHeader(void*)=0;
+- virtual unsigned long GetLargestFreeAreaSize()=0;
+- virtual unsigned long GetTotalMemoryControlledByAllocator()=0;
+- virtual unsigned long GetTotalMemoryAllocated()=0;
+- virtual unsigned long GetNoFreeAreas()=0;
+- virtual unsigned long GetNoAllocatedAreas()=0;
+- virtual float GetFragmentation()=0;
+- virtual void*GetAllocatedArea(long)=0;
+- virtual unsigned long GetHeaderOverhead()=0;
+- virtual void ConsolidateFreeAreas();
+- virtual void Validate()=0;
+- unsigned long Align(unsigned long size)const{return((size+Alignment-1)>>AlignmentShift)<<AlignmentShift;}
+-};
+-class CMemoryAllocatorFixedSize:public CMemoryAllocatorBase{
+-protected:class CMemoryAreaChunk;
+- CMemoryAreaChunk*PFirstChunk,*PLastChunk,*PCurrentAllocatorChunk;unsigned long AreaSize,StatAreaSize,ChunkHeaderSize,NoAreasPerChunk,ChunkSize,Flags,InternalFlags,ExtraMemUsedByOS;long NoEmptyChunks;
+-public:CMemoryAllocatorFixedSize(void*,unsigned long,unsigned long,unsigned long,unsigned long,unsigned long);
+- virtual unsigned long GetNoAllocatedAreas();virtual unsigned long GetNoFreeAreas();virtual void Validate();
+- virtual~CMemoryAllocatorFixedSize();
+- virtual void*Allocate(unsigned long);virtual void Deallocate(void*);virtual unsigned long GetAllocationSizeIncludingHeader(void*);virtual void*GetAllocatedArea(long);virtual unsigned long GetHeaderOverhead();virtual unsigned long GetLargestFreeAreaSize();virtual unsigned long GetAllocationSize(void*);virtual void ConsolidateFreeAreas();virtual unsigned long GetTotalMemoryControlledByAllocator();virtual unsigned long GetTotalMemoryAllocated();virtual unsigned long GetAllAllocatedAreas(void**,unsigned long);virtual float GetFragmentation();
+-};
+-CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void*,unsigned long chunkSize,unsigned long areaSize,unsigned long alignment,unsigned long flags,unsigned long internalFlags):CMemoryAllocatorBase(alignment),PCurrentAllocatorChunk(0),AreaSize((areaSize+4+alignment-1)/alignment*alignment-4),StatAreaSize(AreaSize+4),ChunkHeaderSize(Align(0x1c)-4),NoAreasPerChunk((chunkSize-ChunkHeaderSize)/StatAreaSize),ChunkSize(NoAreasPerChunk*StatAreaSize+ChunkHeaderSize),Flags(flags),InternalFlags(internalFlags),ExtraMemUsedByOS(0),NoEmptyChunks(0){PFirstChunk=0;PLastChunk=0;}
+-FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorBase)==sizeof(CMemoryAllocatorBaseFields));FABLE_STATIC_ASSERT(sizeof(CMemoryAllocatorFixedSize)==sizeof(CMemoryAllocatorFixedSizeFields));
+\ No newline at end of file
++
++// The destructor is expanded in the deleting destructor 0x00A66600, which the compiler writes here with the class table.
++inline CMemoryAllocatorFixedSize::~CMemoryAllocatorFixedSize()
++{
++}
++
++CMemoryAllocatorFixedSize::CMemoryAllocatorFixedSize(void*, unsigned long chunk_size, unsigned long area_size, unsigned long alignment,
++                                                     unsigned long flags, unsigned long internal_flags)
++    : CMemoryAllocatorBase(alignment)
++    , PCurrentAllocatorChunk(0)
++    , AreaSize((area_size + 4 + alignment - 1) / alignment * alignment - 4)
++    , StatAreaSize(AreaSize + 4)
++    , ChunkHeaderSize(Align(0x1c) - 4)
++    , NoAreasPerChunk((chunk_size - ChunkHeaderSize) / StatAreaSize)
++    , ChunkSize(NoAreasPerChunk * StatAreaSize + ChunkHeaderSize)
++    , Flags(flags)
++    , InternalFlags(internal_flags)
++    , ExtraMemUsedByOS(0)
++    , NoEmptyChunks(0)
++{
++    PFirstChunk = 0;
++    PLastChunk = 0;
++}
