@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScript_Main_00ef0090.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCPersonalScriptEmptyScript_Main_00ef0090.cpp
+@@ -15,9 +15,11 @@
+ //   FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES for the 27 entity classes the header did not declare.
+ // Shape: the landed quest-Main binding model (CQ_RansomVictimScript::Main 0x00DE0850): each new-expression's CCharString temporary is
+ //   conditional, so VC7.1 keeps one flag bit per binding in ebx. ReachedGoalInStealthMission = false is InitialiseVariables' store.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
++#define FABLE_RETAIL_CSPAWNEDFUNCBASE_PREDICATE_DTOR_DECL_ONLY
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CPERSONALSCRIPT_EMPTYSCRIPT_ENTITIES
+ #include "fable_string.h"
+@@ -29,7 +31,6 @@
+ #include "engine/CEntityScriptBinding.h"
+ #include "engine/CSpawnedFuncBase.h"
+ #include "engine/CSpawnedFunc.h"
+-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+ inline CScriptThing::~CScriptThing() { }
+ 
+ void NScript::CPersonalScript_EmptyScript::Main()

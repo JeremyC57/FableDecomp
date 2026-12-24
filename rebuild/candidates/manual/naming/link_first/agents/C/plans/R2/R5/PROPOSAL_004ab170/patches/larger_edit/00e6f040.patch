@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp
++++ b/rebuild/src/compiled/00/e6/NScriptCVDemonDoorsScript_FadeOutFaceAndOpenDoor_00e6f040.cpp
+@@ -23,27 +23,17 @@
+ };
+ 
+ #include "engine/fable_slot_types.h"
++#include "engine/CCountedPointer.h"
+ class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+-    void*             PImp_Data;                            // +0x04
+-    SScriptThingInfo* PImp_Info;                            // +0x08
++    CCountedPointer<CScriptThing> PImp;                            // +0x08
+     CScriptThing(const CScriptThing& other);
+-    ~CScriptThing()
+-    {
+-        if (PImp_Info) {
+-            --PImp_Info->m_references;
+-            if (PImp_Info->m_references == 0) {
+-                PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+-                delete PImp_Info;
+-            }
+-        }
+-        PImp_Data = 0;
+-        PImp_Info = 0;
+-    }
++    ~CScriptThing();
+ public:
+ #define FABLE_SLOT_FIRST 1
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
++inline CScriptThing::~CScriptThing() { }
+ void __fastcall FadeOutAndKillEntity(const CScriptThing& thing, float seconds, bool kill, bool fadeIn);   // 0x00CBE716
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).

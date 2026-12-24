@@ -1,0 +1,39 @@
+--- a/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSpeakingMarker_Main_00dc8890.cpp
++++ b/rebuild/src/compiled/00/dc/NScriptCQOpeningGraveyardSecretPassageScriptCSpeakingMarker_Main_00dc8890.cpp
+@@ -22,6 +22,8 @@
+ // NF48 (round 7): the ambush list is STLport 4.6.2 std::vector<CScriptThing> from the shared stlport/fable_containers.h (a local
+ // CScriptThingVector<T> stand-in before), included first so the overlay opt-in applies; its destructor is ~vector<CScriptThing>
+ // 0x008AC970, called out of line at every exit (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE).
++class CScriptThing;
++#include "engine/CCountedPointer.h"
+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+ #include "stlport/fable_containers.h"
+ namespace NScript { class CPredicateBase; }
+@@ -32,11 +34,6 @@
+     ~CCharString();                                    // 0x0099EAE0
+ };
+ void operator delete(void* p);                          // 0x00BFE9BC
+-class CCPPointerInfo { public:
+-    long RefCount;                                      // +0
+-    void (__fastcall* DeleteFunc)(void* data);          // +4
+-    void* Data;                                         // +8
+-};
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:
+@@ -44,12 +41,12 @@
+ #define FABLE_SLOT_FIRST 1
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+-    void*           PImp_Data;                          // +0x04
+-    CCPPointerInfo* PImp_Info;                          // +0x08
+-    CScriptThing() : PImp_Data(0), PImp_Info(0) {}
++    CCountedPointer<CScriptThing> PImp;                          // +0x08
++    CScriptThing() : PImp() {}
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+     virtual ~CScriptThing();                                    // 0x004AA840
+ };
++inline CScriptThing::~CScriptThing() { }
+ long __fastcall GFCharStringToInt(const CCharString& text);   // 0x0099E7F0
+ bool __fastcall IsDistanceBetweenThingsUnder(const CScriptThing& a, const CScriptThing& b, float distance);   // 0x00CBE2FF
+ class CGameScriptInterface { public:

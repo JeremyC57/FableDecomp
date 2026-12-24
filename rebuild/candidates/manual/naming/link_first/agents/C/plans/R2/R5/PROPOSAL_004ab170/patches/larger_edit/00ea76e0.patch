@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_CVMazeResearchScript_00ea76e0.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMazeResearchScript_CVMazeResearchScript_00ea76e0.cpp
+@@ -83,7 +83,7 @@
+ };
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+-    CCountedPointer_CScriptThing PImp;             // +0x04
++    CCountedPointer<CScriptThing> PImp;             // +0x04
+     CScriptThing() { }
+     virtual ~CScriptThing();
+ public:
+@@ -91,6 +91,7 @@
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
++inline CScriptThing::~CScriptThing() { }
+ namespace NScript {
+ class CV_MazeResearchScript : public CQuestScriptObject {
+ public:   // vtable 0x012EE444

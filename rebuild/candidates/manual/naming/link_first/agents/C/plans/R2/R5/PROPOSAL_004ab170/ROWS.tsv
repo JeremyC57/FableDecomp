@@ -1,0 +1,261 @@
+row	home_of_the_copy	edit	patch	kit	holder	holder_note
+006e7740	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/006e7740.patch	C_STHINGDTOR_1	free: claim before a kit	
+00ce11b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ce11b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00cf67f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00cf67f0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00cf68c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00cf68c0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00cf88c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00cf88c0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00cfa660	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00cfa660.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00cfdf50	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00cfdf50.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d01590	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d01590.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d03270	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d03270.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d04a60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d04a60.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d04ae0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d04ae0.patch	C_STHINGDTOR_1	C	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
+00d059e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d059e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d060b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d060b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d072c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d072c0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d07410	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d07410.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d0b3e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d0b3e0.patch	C_STHINGDTOR_1	C	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
+00d0c390	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d0c390.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d0ed60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d0ed60.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d16460	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d16460.patch	C_STHINGDTOR_1	C	C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00d16780	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d16780.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d17290	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d17290.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d1e1b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d1e1b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d20710	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d20710.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d23dc0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d23dc0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d245c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d245c0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d26110	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d26110.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d29790	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d29790.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d2d530	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d2d530.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d2d680	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d2d680.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d2d930	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d2d930.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d2f6b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d2f6b0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d2ffb0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d2ffb0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d34440	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d34440.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d38ca0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d38ca0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d41d00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d41d00.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d445d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d445d0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d50bc0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d50bc0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d52420	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d52420.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d58410	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d58410.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d5add0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d5add0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d5dfd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d5dfd0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d64320	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d64320.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d671f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d671f0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d68e20	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d68e20.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d68f00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d68f00.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d69450	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d69450.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d6b6a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d6b6a0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d6d670	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00d6d670.patch	C_STHINGDTOR_2	free: claim before a kit	
+00d6ed40	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d6ed40.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d6ef20	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d6ef20.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00d706e0	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00d706e0.patch	C_STHINGDTOR_2	C	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
+00d72af0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d72af0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d732f0	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00d732f0.patch	C_STHINGDTOR_2	C	C_BASEDTOR: callers of the base class destructors with home 0x0099A300 (plans/C3, G01; released by B)
+00d76030	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00d76030.patch	C_STHINGDTOR_2	C	C_SPAWNEDHDR_1: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00d7a9b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d7a9b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d7c3f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d7c3f0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d7fbc0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d7fbc0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d82320	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d82320.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d845b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d845b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d87250	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d87250.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d89690	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d89690.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d8aa70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d8aa70.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d8fd90	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d8fd90.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d900e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d900e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d916c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d916c0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d973d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00d973d0.patch	C_SPAWNEDHDR_4	C	C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00d9da40	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d9da40.patch	C_STHINGDTOR_1	free: claim before a kit	
+00d9e210	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00d9e210.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00da00e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00da00e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00da77f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00da77f0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00da8430	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00da8430.patch	C_STHINGDTOR_1	free: claim before a kit	
+00daed30	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00daed30.patch	C_STHINGDTOR_1	free: claim before a kit	
+00db8290	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00db8290.patch	C_STHINGDTOR_1	free: claim before a kit	
+00db8630	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00db8630.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dbf190	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dbf190.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dc0280	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dc0280.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dc24e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dc24e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dc8810	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dc8810.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dcf8a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dcf8a0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dd9410	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dd9410.patch	C_STHINGDTOR_1	free: claim before a kit	
+00ddc8e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ddc8e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dddc90	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dddc90.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00dddcd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dddcd0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ddeff0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ddeff0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00de0290	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de0290.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00de02f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de02f0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00de1b60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de1b60.patch	C_STHINGDTOR_1	free: claim before a kit	
+00de25d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de25d0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00de4590	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de4590.patch	C_STHINGDTOR_1	free: claim before a kit	
+00de9690	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00de9690.patch	C_STHINGDTOR_1	C	C_THINGALIVE_1: used copies of ~CIsThingAlive that differ
+00dec6c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dec6c0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00def330	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00def330.patch	C_STHINGDTOR_1	free: claim before a kit	
+00df3660	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df3660.patch	C_STHINGDTOR_1	free: claim before a kit	
+00df40f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df40f0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00df4210	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df4210.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00df4b60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df4b60.patch	C_STHINGDTOR_1	free: claim before a kit	
+00df5c00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df5c00.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00df5c60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df5c60.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00df9b00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00df9b00.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dfa450	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00dfa450.patch	C_SPAWNEDHDR_2	C	C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00dfb1b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dfb1b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00dfc210	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00dfc210.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e04b50	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e04b50.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e05130	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e05130.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e05280	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e05280.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e0b160	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/spawned_both/00e0b160.patch	C_SPAWNEDHDR_2	C	C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e0daa0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00e0daa0.patch	C_SPAWNEDHDR_2	C	C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e0dbb0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e0dbb0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e0de50	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e0de50.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e0e6b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e0e6b0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e12280	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e12280.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e13c20	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e13c20.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e13ee0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e13ee0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e18330	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e18330.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e183b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e183b0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e18410	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e18410.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e18440	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e18440.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e194e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e194e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e1a770	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e1a770.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e1a7d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e1a7d0.patch	C_STHINGDTOR_1	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e1c070	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e1c070.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e1f5e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e1f5e0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e1f730	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e1f730.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e25ea0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e25ea0.patch	C_STHINGDTOR_1	free: claim before a kit	
+00e25f70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e25f70.patch	C_STHINGDTOR_2	free: claim before a kit	reserved for Account B by A on the owner's instruction (2026-11-20: "reserve 25 parked rows for B account to f
+00e26bd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e26bd0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e26d60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e26d60.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e27dc0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e27dc0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e27e90	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e27e90.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e29220	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e29220.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2a0f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e2a0f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2a280	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e2a280.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2bd80	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e2bd80.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2e8c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e2e8c0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2ea10	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e2ea10.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2eac0	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00e2eac0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e2f170	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/spawned_both/00e2f170.patch	C_SPAWNEDHDR_2	C	C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e2ff00	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/spawned_both/00e2ff00.patch	C_SPAWNEDHDR_4	C	C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e33720	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e33720.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e33ea0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00e33ea0.patch	C_SPAWNEDHDR_2	C	C_SPAWNEDHDR_2: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e36970	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e36970.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e37450	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e37450.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e38ce0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e38ce0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e398f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e398f0.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e3af30	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e3af30.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e3b060	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e3b060.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e3b850	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e3b850.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e3bb70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e3bb70.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e3eb10	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e3eb10.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e46bd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e46bd0.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e47720	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e47720.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e4b2e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e4b2e0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e50fd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00e50fd0.patch	C_SPAWNEDHDR_3	C	C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00e53f60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e53f60.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e54060	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e54060.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e541b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e541b0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e547e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e547e0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e58d40	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e58d40.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e5b3b0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e5b3b0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e5d030	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e5d030.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e5de80	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e5de80.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e5ebd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e5ebd0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e5f110	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e5f110.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e621f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e621f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e64130	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e64130.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e6af20	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00e6af20.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e6b200	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e6b200.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e6b350	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e6b350.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e74cd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e74cd0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e766a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e766a0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e775f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e775f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e7c670	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e7c670.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e7c7c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e7c7c0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e7ee70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e7ee70.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e81d10	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e81d10.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e81f60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e81f60.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e836f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e836f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e83cd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e83cd0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e8a2b0	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00e8a2b0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e8d0a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e8d0a0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e8d1f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e8d1f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e909a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e909a0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e90b40	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e90b40.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e93b70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e93b70.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e96090	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e96090.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e98570	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e98570.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e98fb0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e98fb0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e9a1f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e9a1f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e9aeb0	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00e9aeb0.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00e9def0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e9def0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e9e040	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e9e040.patch	C_STHINGDTOR_2	free: claim before a kit	
+00e9e420	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00e9e420.patch	C_STHINGDTOR_2	free: claim before a kit	reserved for Account B by A on the owner's instruction (2026-11-20: "reserve 25 parked rows for B account to f
+00e9fbd0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00e9fbd0.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ea1010	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ea1010.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ea2c60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ea2c60.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ea2cc0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ea2cc0.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ea5890	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ea5890.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ea8000	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ea8000.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ead970	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ead970.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eaee80	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eaee80.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb1ec0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb1ec0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb2070	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb2070.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb3ba0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb3ba0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb3e40	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb3e40.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb53a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb53a0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb5500	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb5500.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb6480	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb6480.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eb6b90	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb6b90.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00eb9820	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eb9820.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ebcc10	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ebcc10.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ebcc70	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ebcc70.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ebed00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ebed00.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ec1110	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec1110.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ec16e0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec16e0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ec2970	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec2970.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ec48d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec48d0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ec4a00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00ec4a00.patch	C_SPAWNEDHDR_3	C	C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00ec5010	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00ec5010.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ec80c0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec80c0.patch	C_STHINGDTOR_2	C	C_SCRIPTNAMES: names of script entity functions (RS1, G00_NAMES, C's range)
+00ec8300	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ec8300.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ecd710	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ecd710.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ecf7f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ecf7f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed29d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed29d0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed49a0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed49a0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed5450	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed5450.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed5830	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed5830.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed7320	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00ed7320.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ed7580	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed7580.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed7e00	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed7e00.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed8320	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ed8320.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ed8680	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00ed8680.patch	C_SPAWNEDHDR_3	C	C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00ed9790	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00ed9790.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00edcb80	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00edcb80.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00edce60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00edce60.patch	C_STHINGDTOR_2	free: claim before a kit	
+00edcfb0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00edcfb0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ee1500	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00ee1500.patch	C_STHINGDTOR_2	C	C_SCRIPTTABLES: class tables of the script classes (A's research RS1), in one kit per row group with C_SCRIPTD
+00ee1d20	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ee1d20.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ee2490	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00ee2490.patch	C_SPAWNEDHDR_3	C	C_SPAWNEDHDR_3: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00ee3140	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ee3140.patch	C_STHINGDTOR_2	free: claim before a kit	B12A: landed RELOCATION_MATCH (batches/2026-12-08_landing_acctB_b12a4)
+00ee41f0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ee41f0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ee5680	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ee5680.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ee7650	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ee7650.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eedb50	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eedb50.patch	C_STHINGDTOR_2	free: claim before a kit	
+00ef0090	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/spawned_both/00ef0090.patch	C_SPAWNEDHDR_4	C	C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00ef5180	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00ef5180.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efa320	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efa320.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efae90	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efae90.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efb570	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efb570.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efbad0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efbad0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efc090	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efc090.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efdba0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efdba0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00efef60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00efef60.patch	C_STHINGDTOR_2	free: claim before a kit	
+00eff6d0	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00eff6d0.patch	C_STHINGDTOR_2	free: claim before a kit	
+00f01260	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00f01260.patch	C_STHINGDTOR_2	free: claim before a kit	
+00f01e30	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00f01e30.patch	C_STHINGDTOR_2	free: claim before a kit	
+00f09420	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00f09420.patch	C_SPAWNEDHDR_4	C	C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00f09530	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/spawned_both/00f09530.patch	C_SPAWNEDHDR_4	C	C_SPAWNEDHDR_4: used copy of ~CSpawnedFuncBase expands the pointer's destructor; one #define per row (A's form
+00f09c20	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00f09c20.patch	C_STHINGDTOR_2	free: claim before a kit	
+00f0c140	004ab130	#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE, the row's own IsAlive body out	patches/rows/00f0c140.patch	C_STHINGDTOR_2	C	given by A from B's hand-over: B_FILLN_1 (agents/B/state/HANDOVER_2026-12-23/B_FILLN_1)
+00f1cc60	004ab170	one #define: FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY	patches/rows/00f1cc60.patch	C_STHINGDTOR_2	free: claim before a kit	

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
++++ b/rebuild/src/compiled/00/df/NScriptCQTentacleKrakenBossFightScript_Alloc_00df5c00.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_TentacleKrakenBossFightScript (0x6C; retail 0x58 = Ego_r - 0x14): CLevelScriptBase<T> {Game, MasterScriptData} at
+ //   retail +0x40 / +0x44, TheKraken (CScriptThing) Ego_r +0x60 -> retail +0x4C.
+ // Model: the J036 constructor of the same class made inline (agent952 H037 shape); local classes -- Review at landing.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVFisticuffsClubScript_CVFisticuffsClubScript_00e81f60.cpp
+@@ -22,6 +22,7 @@
+ //   class-keyed); this row's class is now declared there (wrapped, struct->class). Same bytes.
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CGameScriptInterface.h"
+ extern CGameScriptInterfaceBase* pDSTGame;   // 0x0143E8F8 ?pDSTGame@@3PAVCGameScriptInterfaceBase@@A (ESTABLISHED_SPELLINGS: the SetDSTGame writer)

@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420.cpp
++++ b/rebuild/src/compiled/00/e9/NScriptCVIntroductionToTrophiesScriptCBriarRose_Main_00e9e420.cpp
+@@ -37,6 +37,7 @@
+ //   `==true`, the generated scripts' comparison (landed 0x00ECF7F0, 0x00D58490). Retail-only, not in Ego_d: Ego_d's later revision (141 line
+ //   records, statements merged on macro lines) has no terminate-check-sized line with the /Od surplus this read costs (+47 bytes over the 87
+ //   of a plain check at VC7.1 /Od). Without it DIFFER(5923v5915), 187 diff lines.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+@@ -72,7 +73,6 @@
+ inline long CTimer::GetTime() const { return pDSTGame->GetTimer(TimerIndex); }
+ inline CScriptThing::CScriptThing() {}
+ inline CScriptThing::~CScriptThing() {}
+-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+ inline NScript::CIsThingAlive::CIsThingAlive(const CScriptThing& thing):Thing(thing) {}
+ void NScript::CV_IntroductionToTrophiesScript::CBriarRose::Main()
+ {

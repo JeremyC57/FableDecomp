@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMNotThisWay_Main_00da6740.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQMinionClifftopChaseScriptCMNotThisWay_Main_00da6740.cpp
+@@ -5,6 +5,8 @@
+ // All declared virtuals are native signatures and ordering, including reversed overloads.
+ // Naming wave 35: identity reg 00da3be0 "M_NotThisWay" in 00da34b0; Alloc 00da6670; vtable 012d7670 slot 1; PDB ?Main@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CM_NotThisWay::Main (wave3/labels_alloc.tsv); PDB ?Main@CM_NotThisWay@CQ_MinionClifftopChaseScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Main@CM_NotThisWay@@UAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++class CScriptThing;
++#include "engine/CCountedPointer.h"
+ #include "fable_compiler.h"
+ #define CScriptThing CScriptThingDonor
+ #include "engine/CScriptThing.h"
+@@ -29,17 +31,16 @@
+ class CScriptGameResourceObjectScriptedThingBase;
+ class CCharString { public:char* Data; CCharString(const char*,long=-1); CCharString(const CCharString&); ~CCharString();}; // 0099EBF0/0099EAE0
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-class CCPPointerInfo { public:unsigned long References;void (__fastcall *Delete)(void*);void* Data;};
+ void operator delete(void*);
+ class CScriptThing : public CBaseClass { public:
+- CScriptThing* PImp_Data; CCPPointerInfo* PImp_Info;
++    CCountedPointer<CScriptThing> PImp;
+  CScriptThing();
+  CScriptThing(const CScriptThing&); //004ABE90 owning-copy constructor
+  virtual CCharString const& GetName()const; // slot1 004AA8B0
+  virtual CCharString GetDefName()const; // slot2 004AA8D0
+  virtual CCharString GetDataString()const; // slot3 004AA900
+  // NF326 one-definition respell: the body in the shape of the self row 0x004AA930 (retail's out-of-line copy), so this TU's pick-any COMDAT equals it.
+- virtual void SetDataString(CCharString const& s){ CScriptThing* imp = PImp_Data; if (imp) imp->SetDataString(s); } // slot4 004AA930
++ virtual void SetDataString(CCharString const& s){ CScriptThing* imp = PImp.Data; if (imp) imp->SetDataString(s); } // slot4 004AA930
+  virtual C3DVector GetFocalPos()const; // slot5 004AA940
+  virtual C3DVector const& GetPos()const; // slot6 004AA980
+ virtual C3DVector GetHomePos() const; //slot7 0x004AA9A0
+@@ -114,11 +115,9 @@
+ virtual bool IsDead() const; //slot76 0x004AA890
+ virtual bool IsNull() const; //slot77 0x004AB150
+ virtual bool IsEqualTo(const CScriptThing&) const; //slot78 0x004AA8A0
+- FABLE_FORCEINLINE virtual ~CScriptThing(){
+- if(PImp_Info){--PImp_Info->References;if(PImp_Info->References==0){PImp_Info->Delete(PImp_Info->Data);::operator delete(PImp_Info);}}
+- PImp_Data=0;PImp_Info=0;
+-}
++ virtual ~CScriptThing();
+ };
++inline CScriptThing::~CScriptThing() { }
+ // Native CGameScriptInterface virtual prefix: all100 entries use recovered PDB
+ // signatures and native raw VT01260F0C order. No fabricated padding slots.
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:

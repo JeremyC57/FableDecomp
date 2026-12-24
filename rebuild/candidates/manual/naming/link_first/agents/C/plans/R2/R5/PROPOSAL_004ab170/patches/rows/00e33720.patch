@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScriptCACOwner_Init_00e33720.cpp
++++ b/rebuild/src/compiled/00/e3/NScriptCVArcheryCompetitionScriptCACOwner_Init_00e33720.cpp
+@@ -19,6 +19,7 @@
+ //   lastRandomSpeechIdx1/2 +0x1c/+0x20; parent AttackedByHero +0x4f) and engine/CEntityScriptBase.h (Game +0x04, Me +0x08).
+ // Naming wave 35: identity reg 00e325a3 "AC_Owner" in 00e32540; Alloc 00e335b0; vtable 012e30f8 slot 2; PDB ?Init@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); replaces CAT_ConvoySpy::Init: current name also held by 00f04410; CAT_ConvoySpy::Init is at 00f04410 (its own vtable slot) (wave3/labels_alloc.tsv); PDB ?Init@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Init@CAT_ConvoySpy@@QAEXXZ`; this source now defines the PDB member (class CAT_ConvoySpy renamed CAC_Owner); same bytes.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ 
+ #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+ #define FABLE_RETAIL_NSCRIPT

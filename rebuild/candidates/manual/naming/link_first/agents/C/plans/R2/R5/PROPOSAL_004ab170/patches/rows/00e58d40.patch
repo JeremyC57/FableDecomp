@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e5/NScriptCVBeggarAndChildScriptCLookoutPointBeggar_Main_00e58d40.cpp
++++ b/rebuild/src/compiled/00/e5/NScriptCVBeggarAndChildScriptCLookoutPointBeggar_Main_00e58d40.cpp
+@@ -6,6 +6,7 @@
+ //   landed CBeggarBully::Alloc starts: the catalog row's 9808 bytes run on over Alloc, GetParentScript 0x00E5B370 and Init 0x00E5B380 (SPLITS.tsv).
+ // Identity (proven): slot 1 (Main) of the CLookoutPointBeggar entity vtable 0x012E68C4 that Alloc 0x00E58C60 stores (slot 0 the landed
+ //   scalar deleting dtor 0x00E58D20, slot 2 Init 0x00E58D10); Ego_r.pdb / FableWin.pdb ?Main@CLookoutPointBeggar@CV_BeggarAndChildScript@NScript@@EAEXXZ.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #include "fable_compiler.h"
+ #ifdef _MSC_VER
+ #define FABLE_ROW_NOINLINE __declspec(noinline)

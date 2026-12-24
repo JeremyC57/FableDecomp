@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScript_scalardeletingdestructor_00d34440.cpp
+@@ -8,6 +8,7 @@
+ //   the PDB constructor ??0CQ_EndGameBossBattleScript@NScript@@QAE@PAVCScriptDataBase@@AAVCGameScriptInterfaceBase@@@Z of the landed row 0x00D2F6B0 (rebuild/src/compiled/00/d2/NScriptCQEndGameBossBattleScript_CQ_EndGameBossBattleScript_00d2f6b0.cpp), its own source unchanged; its user-declared destructor dropped (retail expands the destructor into the ??_G). The constructor body is not part of this graded body.
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptBase.h"
+ 

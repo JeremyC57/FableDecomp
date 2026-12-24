@@ -1,0 +1,24 @@
+other_kit	row	in_this_proposal	what_to_do
+C_RESLOT_3	004aaee0	no	none
+C_RESLOT_3	00d2c810	no	none
+C_RESLOT_3	00dd6440	no	none
+C_RESLOT_3	00ece460	no	none
+C_RESLOT_3	00ef5200	left out	none
+R4 (30 rows, scriptthing_rows.txt)	-	no row cured here	none
+C_STHINGDTOR_1	-	planned only, no row list was built	this proposal takes the name
+C_SPAWNEDHDR_1	00d16460	yes	landed; the patch here starts from its text
+C_SPAWNEDHDR_1	00d76030	yes	landed; the patch here starts from its text
+C_SPAWNEDHDR_4	00d973d0	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_2	00dfa450	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_2	00e0b160	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_2	00e0daa0	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_2	00e2f170	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_4	00e2ff00	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_2	00e33ea0	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_3	00e50fd0	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_3	00ec4a00	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_3	00ed8680	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_3	00ee2490	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_4	00ef0090	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_4	00f09420	yes	row goes with that kit only; patch with both lines in patches/spawned_both
+C_SPAWNEDHDR_4	00f09530	yes	row goes with that kit only; patch with both lines in patches/spawned_both

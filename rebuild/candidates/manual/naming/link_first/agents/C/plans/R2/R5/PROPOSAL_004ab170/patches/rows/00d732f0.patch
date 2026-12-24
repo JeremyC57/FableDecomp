@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp
++++ b/rebuild/src/compiled/00/d7/NScriptCQHangingTreeGoodScript_RemoveParty_00d732f0.cpp
+@@ -16,6 +16,7 @@
+ // NScript (sweep 3): the script classes live in namespace NScript (Ego_r/FableWin name sets, e.g.
+ //   ?IsHeroDressedAsLady@CV_BordelloScript@NScript@@QAE_NXZ; every CV_/CQ_ script class is spelled ...@NScript@@ and
+ //   class-keyed); this row's class is now declared there (struct->class; already NScript). Same bytes.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_ISALIVE
+ #include "fable_compiler.h"
+ class CCharString { public:
+     void* PStringData;
+@@ -30,7 +31,6 @@
+ #include "engine/CScriptThing.h"
+ // Retail expands these at this row's sites (the local model had them in class): defined inline after the header.
+ inline CScriptThing::~CScriptThing() {}
+-inline bool CScriptThing::IsAlive() const { return PImp.Data && PImp.Data->IsAlive(); }
+ inline CScriptThing::CScriptThing(const CScriptThing& other) : CBaseClass(other), PImp(other.PImp) { }
+ inline CScriptThing& CScriptThing::operator=(const CScriptThing& other) { PImp = other.PImp; return *this; }
+ namespace std {

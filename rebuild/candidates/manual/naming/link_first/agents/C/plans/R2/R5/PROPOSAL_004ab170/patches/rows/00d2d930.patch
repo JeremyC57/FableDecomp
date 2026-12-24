@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameJackOfBlades_Main_00d2d930.cpp
++++ b/rebuild/src/compiled/00/d2/NScriptCQEndGameFocalSitesScriptCEndGameJackOfBlades_Main_00d2d930.cpp
+@@ -9,6 +9,7 @@
+ //   0x00D2D830). CScriptThing::operator= forced inline over the out-of-line CCountedPointer<CScriptThing>::operator= 0x00704580
+ //   (all four HeroMarker sites expand and tail-merge as retail; plain inline expands only the first). Layout:
+ //   engine/CQ_EndGameFocalSitesScript.h opt-in FABLE_RETAIL_CQ_ENDGAMEFOCALSITESSCRIPT_JACKOFBLADES (hdr overlay).
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+ #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+ #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS

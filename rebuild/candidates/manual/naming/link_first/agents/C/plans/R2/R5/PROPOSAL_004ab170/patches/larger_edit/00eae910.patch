@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp
++++ b/rebuild/src/compiled/00/ea/NScriptCVMurderTwistFinalScript_CV_MurderTwistFinalScript_00eae910.cpp
+@@ -60,7 +60,7 @@
+ };
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                      // vtable 0x01238C8C, 12 bytes
+-    CCountedPointer_CScriptThing PImp;             // +0x04
++    CCountedPointer<CScriptThing> PImp;             // +0x04
+     CScriptThing() { }
+     virtual ~CScriptThing();
+ public:
+@@ -68,6 +68,7 @@
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
++inline CScriptThing::~CScriptThing() { }
+ namespace NScript {
+ class CV_MurderTwistFinalScript : public CQuestScriptObject {
+ public:   // vtable 0x012EF978

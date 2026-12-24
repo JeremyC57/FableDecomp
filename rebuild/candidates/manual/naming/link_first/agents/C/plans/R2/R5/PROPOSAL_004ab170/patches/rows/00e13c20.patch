@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
++++ b/rebuild/src/compiled/00/e1/NScriptCQWhiteBalverineKnotholeGladeScript_CQWhiteBalverineKnotholeGladeScript_00e13c20.cpp
+@@ -8,6 +8,7 @@
+ // Layout: Ego_r.pdb CQ_WhiteBalverineKnotholeGladeScript: CLevelScriptBase<T> {CGameScriptInterfaceBase* Game, T* MasterScriptData} at retail +0x40 / +0x44,
+ //   KG_Chief (CScriptThing) Ego_r +0x68 -> retail +0x54 (quest-script members sit 0x14 lower in retail).
+ // Model: agent952 H037 (the one-CTimer constructors) with a CScriptThing member; local classes -- Review at landing.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ class CScriptDataBase;
+ class CGameScriptInterfaceBase;

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp
++++ b/rebuild/src/compiled/00/cf/NScriptCLadyGreyWifeManagerScript_CLadyGreyWifeManagerScript_00cf88c0.cpp
+@@ -14,6 +14,7 @@
+ class CGameScriptInterfaceBase;
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptBase.h"
+ class CScriptDataBase;

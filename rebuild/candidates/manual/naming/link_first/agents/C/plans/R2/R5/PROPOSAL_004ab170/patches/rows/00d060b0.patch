@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCAssassin3_Init_00d060b0.cpp
++++ b/rebuild/src/compiled/00/d0/NScriptCQBanditCampBossBattleScriptCAssassin3_Init_00d060b0.cpp
+@@ -15,6 +15,7 @@
+     CCharString(const char* text, long length = -1);   // 0x0099EBF0
+     ~CCharString();                                     // 0x0099EAE0
+ };
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ #include "engine/CCountedPointer.h"
+ // CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).

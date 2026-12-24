@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Init_00e2a0f0.cpp
++++ b/rebuild/src/compiled/00/e2/NScriptCQSScytheInfoScriptCScytheNearOracle_Init_00e2a0f0.cpp
+@@ -15,6 +15,7 @@
+ // reads [edi+4]/[edi+8] where retail reads [esi+0Ch]/[esi+10h].
+ // Naming wave 35: identity reg 00e29bcc "ScytheNearOracle" in 00e29b20; Alloc 00e2a020; vtable 012e23b8 slot 2; PDB ?Init@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@; refs=1; Anniversary RTTI agrees (confirmed); was under-qualified CScytheNearOracle::Init (wave3/labels_alloc.tsv); PDB ?Init@CScytheNearOracle@CQS_ScytheInfoScript@NScript@@EAEXXZ in Ego_r.pdb / FableWin.pdb.
+ //   Was `?Init@CScytheNearOracle@@QAEXXZ`; this source now defines the PDB member (class model unchanged); same bytes.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+ 
+ #include "engine/CCountedPointer.h"

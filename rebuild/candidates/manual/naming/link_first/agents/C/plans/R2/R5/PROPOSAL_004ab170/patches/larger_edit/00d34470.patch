@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScript_CQFireHeartScript_00d34470.cpp
+@@ -40,7 +40,7 @@
+ };
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                        // vtable 0x01238C8C
+-    CCountedPointer_CScriptThing PImp;               // +0x04
++    CCountedPointer<CScriptThing> PImp;               // +0x04
+     CScriptThing() { }
+     virtual ~CScriptThing();
+ public:
+@@ -48,6 +48,7 @@
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
++inline CScriptThing::~CScriptThing() { }
+ class CCharString { public:
+     void* PStringData;
+     CCharString();                                   // 0x0099E4B0

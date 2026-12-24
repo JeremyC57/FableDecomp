@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Main_00ecf7f0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCWomanToAttract_Main_00ecf7f0.cpp
+@@ -11,6 +11,7 @@
+ //   the call has no side effects, so it keeps the expression text pointer in esi across the inline == chains as retail does
+ //   (907 -> 204 lines). FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ + FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE give the inline ==.
+ // Attempts: 13 distinct source strategies; see PROBES.md. Donor loop shape and scoped final cleanup reproduce all 4885 bytes outside relocation operands.
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE_ORIGINAL_MEMBERS
+ #define FABLE_RETAIL_CISTHINGALIVE_ORIGINAL_ACCESS
+ #define FABLE_RETAIL_CENTITYSCRIPTBASE_ORIGINAL_MEMBERS

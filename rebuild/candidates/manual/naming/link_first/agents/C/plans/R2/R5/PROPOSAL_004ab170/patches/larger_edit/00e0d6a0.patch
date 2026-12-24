@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp
++++ b/rebuild/src/compiled/00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp
+@@ -24,25 +24,15 @@
+     void* m_pObject;                                        // +8
+ };
+ 
++#include "engine/CCountedPointer.h"
+ class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
+-    void*             PImp_Data;                            // +0x04
+-    SScriptThingInfo* PImp_Info;                            // +0x08
++    CCountedPointer<CScriptThing> PImp;                            // +0x08
+     CScriptThing(const CScriptThing& other);
+-    ~CScriptThing()
+-    {
+-        if (PImp_Info) {
+-            --PImp_Info->m_references;
+-            if (PImp_Info->m_references == 0) {
+-                PImp_Info->m_pfnDestroy(PImp_Info->m_pObject);
+-                delete PImp_Info;
+-            }
+-        }
+-        PImp_Data = 0;
+-        PImp_Info = 0;
+-    }
++    ~CScriptThing();
+     virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+     virtual const C3DVector& GetPos() const;                // slot 6 (+0x18)
+ };
++inline CScriptThing::~CScriptThing() { }
+ // CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
+ //   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
+ #define FABLE_RETAIL_NSCRIPT

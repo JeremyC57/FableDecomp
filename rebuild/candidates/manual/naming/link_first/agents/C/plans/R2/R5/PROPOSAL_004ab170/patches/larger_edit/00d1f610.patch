@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_Main_00d1f610.cpp
++++ b/rebuild/src/compiled/00/d1/NScriptCQBreakSiegeScriptCBanditAttacker_Main_00d1f610.cpp
+@@ -29,26 +29,15 @@
+ #include "engine/fable_slot_types.h"
+ class CScriptThing : public CBaseClass { public:                           // vtable 0x01238C8C, 12 bytes
+ 
+-    void*           PImp_Data;                          // +0x04
+-    CCPPointerInfo* PImp_Info;                          // +0x08
++    CCountedPointer<CScriptThing> PImp;                          // +0x08
+     CScriptThing(const CScriptThing& other);            // 0x004ABE90
+-    ~CScriptThing()                                     // inline here; out-of-line copy 0x004AA840
+-    {
+-        if (PImp_Info) {
+-            --PImp_Info->RefCount;
+-            if (PImp_Info->RefCount == 0) {
+-                PImp_Info->DeleteFunc(PImp_Info->Data);
+-                delete PImp_Info;
+-            }
+-        }
+-        PImp_Data = 0;
+-        PImp_Info = 0;
+-    }
++    ~CScriptThing();
+ public:
+ #define FABLE_SLOT_FIRST 1
+ #define FABLE_SLOT_LAST 78
+ #include "engine/CScriptThingSlots.h"
+ };
++inline CScriptThing::~CScriptThing() { }
+ enum EScriptEntityMoveType { SCRIPT_ENTITY_MOVE_TYPE_WALK };
+ enum EScriptAIPriority { SCRIPT_AI_PRIORITY_NONE };
+ enum ETextGroupSelectionMethod { TEXT_GROUP_SELECTION_RANDOM };

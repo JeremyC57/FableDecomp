@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_LookAfterHealth_00e0dbb0.cpp
++++ b/rebuild/src/compiled/00/e0/NScriptCQUndeadRisingScript_LookAfterHealth_00e0dbb0.cpp
+@@ -8,6 +8,7 @@
+     CCharString(const char* text, long length = -1);    // 0x0099EBF0
+     ~CCharString();                                     // 0x0099EAE0
+ };
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ 
+ #include "engine/CCountedPointer.h"
+ 

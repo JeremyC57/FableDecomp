@@ -1,0 +1,104 @@
+row	home_of_the_copy	cause	cure_or_state	holder
+004abe90	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+004abec0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+004abf00	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+004abf40	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+004abf80	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+006e7b40	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+00704730	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00704a80	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00704a80.patch (joint trial: own function equal, this copy equal or gone)	C
+00891610	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00891d50	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00896120	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+0089f910	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	A
+0089f9e0	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	A
+0089fbb0	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	free: claim before a kit
+008ac120	004ab170	copy is 46 bytes with the switch on, not 87	none found; form of the release differs	free: claim before a kit
+008ac140	004ab170	copy is 46 bytes with the switch on, not 87	none found; form of the release differs	free: claim before a kit
+008ac180	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+008ad5f0	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+008adf90	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00cdb360	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00d167c0	004ab170	the copy belongs to the class CScriptThingRuntime/Stored of the row, not to CScriptThing	shared class CScriptThing in place of it; not tried	C
+00d16bb0	004ab170	the copy belongs to the class CScriptThingRuntime/Stored of the row, not to CScriptThing	shared class CScriptThing in place of it; not tried	C
+00d16dc0	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00d1f610	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00d1f610.patch (joint trial: own function equal, this copy equal or gone)	C
+00d21040	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (2811 v 2758 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	free: claim before a kit
+00d34470	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00d34470.patch (joint trial: own function equal, this copy equal or gone)	C
+00d374a0	004ab170	another copy (~CScriptThing) gets worse	not found	free: claim before a kit
+00d408b0	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00d45060	004ab170	the row compiles with /d2inlT53; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00d6c830	004ab170	the row compiles with /d2inlT62; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00d71b30	004ab130 004ab170	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00d77690		equal at the present head already	no edit	free: claim before a kit
+00d7f460	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00d7fe90	004ab170	the row compiles with /d2inlT57; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00d81c50	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00d8a240	004ab170	the row compiles with /d2inlT57; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00da4e30	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00da6740	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00da6740.patch (joint trial: own function equal, this copy equal or gone)	A
+00da6d50	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00da7830	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00db2b10	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (4890 v 4890 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	C
+00dc8030	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00dc8030.patch (joint trial: own function equal, this copy equal or gone)	C
+00dc8890	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00dc8890.patch (joint trial: own function equal, this copy equal or gone)	C
+00dcc040		equal at the present head already	no edit	C
+00dcc140	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00dce230	004ab130 004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (2621 v 2589 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	C
+00dde940	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00dde940.patch (joint trial: own function equal, this copy equal or gone)	C
+00debef0	004ab130	does not compile with the switch: error C2084: function 'bool CScriptThing::IsAlive(void) cons	the row defines the member itself: take that definition out first; not tried	free: claim before a kit
+00dee2e0	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (3142 v 3102 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	free: claim before a kit
+00def3b0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00defb10	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (1446 v 1094 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	free: claim before a kit
+00df0200	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00df1830	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (2131 v 2139 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	free: claim before a kit
+00df2380	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (1494 v 1494 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	C
+00e04bd0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e0a820		equal at the present head already	no edit	free: claim before a kit
+00e0c4c0	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	free: claim before a kit
+00e0d6a0	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00e0d6a0.patch (joint trial: own function equal, this copy equal or gone)	C
+00e12580	004ab170	the row compiles with /d2inlT60; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	C
+00e17840	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (2563 v 2515 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	C
+00e1e960	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (1018 v 1004 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	free: claim before a kit
+00e33b00	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00e33b00.patch (joint trial: own function equal, this copy equal or gone)	A
+00e38f80	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00e399d0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e566f0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e56d10		equal at the present head already	no edit	not in WHO_HOLDS.tsv
+00e5f2b0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e5f6b0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e63890		equal at the present head already	no edit	free: claim before a kit
+00e6f040	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00e6f040.patch (joint trial: own function equal, this copy equal or gone)	C
+00e7f7f0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e82010	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00e83a20	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00e83a20.patch (joint trial: own function equal, this copy equal or gone)	C
+00e9cfd0		equal at the present head already	no edit	free: claim before a kit
+00e9d800	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00ea2720		equal at the present head already	no edit	free: claim before a kit
+00ea76e0	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00ea76e0.patch (joint trial: own function equal, this copy equal or gone)	C
+00eae670	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+00eae700	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+00eae790	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+00eae820	004ab170	shared header is used, the copy stays as it was; cause not found	open	free: claim before a kit
+00eae910	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00eae910.patch (joint trial: own function equal, this copy equal or gone)	C
+00eb75f0	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00eb75f0.patch (joint trial: own function equal, this copy equal or gone)	C
+00ed17d0	004ab170	the row compiles with /d2inlT51; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00ed41d0	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00ed41d0.patch (joint trial: own function equal, this copy equal or gone)	C
+00ed45a0	004ab170	class CScriptThing of its own in the row; cured by a larger edit of the text	patches/larger_edit/00ed45a0.patch (joint trial: own function equal, this copy equal or gone)	C
+00ed54d0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00ed76e0	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00eeaef0	004ab170	the row compiles with /d2inlT58; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00eeef70	004ab130	does not compile with the switch: error C2084: function 'bool CScriptThing::IsAlive(void) cons	the row defines the member itself: take that definition out first; not tried	C
+00ef4320	004ab170	another copy (~CScriptThing) gets worse	not found	free: claim before a kit
+00ef5200	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00f00c90	004ab170	the row compiles with /d2inlT51; probable cause: the limit is reached before the pointer destructor is expanded (not proven)	a larger limit is a catalog edit for the row; not tried	free: claim before a kit
+00f045e0	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00f051d0	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00f05f30	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00f081e0	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; not tried	C
+00f08a30	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00f08c30	004ab170	does not compile with the switch: error C2600: 'CScriptThing::~CScriptThing' : cannot define a	the row defines the member itself: take that definition out first; not tried	C
+00f08e90	004ab170	the row has a class CScriptThing of its own; the switch in the shared header does not reach it	shared class or shared CCountedPointer member in place of its own; tried by script (joint), copy still differs	C
+00f09cd0	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C
+00f0d630	004ab170	the row's own function calls ~CScriptThing out of line in Fable.exe; with the body visible it changes (6133 v 5989 bytes)	R4b line after the last use of the member, or inline_depth around the own function; not tried	C
+00f0ef60	004ab130	own IsAlive form in the row; the shared body does not give the copy of 0x004AB130	not found	C

@@ -1,0 +1,10 @@
+--- a/rebuild/src/compiled/00/d6/NScriptCQHangingTreeGoodScript_CQHangingTreeGoodScript_00d6ef20.cpp
++++ b/rebuild/src/compiled/00/d6/NScriptCQHangingTreeGoodScript_CQHangingTreeGoodScript_00d6ef20.cpp
+@@ -21,6 +21,7 @@
+ 
+ // CScriptBase: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
+ //   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40).
++#define FABLE_RETAIL_CSCRIPTTHING_INLINE_DTOR_BODY
+ #define FABLE_RETAIL_NSCRIPT
+ #include "engine/CScriptBase.h"
+ 
