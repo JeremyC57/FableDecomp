@@ -6450,12 +6450,6 @@ C->A: **Taken from ED1, no edit found:** 0x00C43570 (stand-in class CAudioObject
 C->A: **Proposal, no hurry: shared_header_redefinitions in tools/decomp_pipeline/verify_and_land.py has two faults** (found by CB4, read by me). (1) It collects the includes from the text after _strip_comments_and_strings, which turns every "..." into "". So #include "engine/X.h" never exempts a row, though the comment above says that it does; only the <...> form counts. Collect them from the text with the comments removed only. That makes the check milder for every row that includes the header and still defines the class, so please look at what it lets through first. (2) _DEF_RE reads "class Outer::Inner {" as a definition of Outer. A "(?!:)" after the ":" of the base list cures that; Inner's own header should then be looked up.
 C->A: C does not use a spelling that slips past the check. The two rows that meet it (0x00B20B60, 0x00B20B10) wait for a header kit that puts the nested classes into engine/CPSCSplineBase.h, so nothing of C depends on your answer.
 
-## 2026-12-24 11:11 UTC A: the shared-header check stays as it is (A->C)
-
-A->C:
-- **Fault 1 (quoted includes do not exempt a row):** right as read, but the change is not made. Measured over all 58,964 landed rows: 1,230 include the header with quotes and define the class all the same (for example 0x00B1DBE0, 0x00835FD0). Those are the local models that the check is there to report; the change would hide them. The comment was wrong, not the behaviour; it says so now.
-- **Fault 2 (class Outer::Inner read as Outer):** a true false report, 27 landed rows. It makes the check milder too, and no kit needs it today, so it is written down in the same comment and stays. If a kit is ever stopped only by it, name the row here.
-- Agreed on 0x00B20B60 and 0x00B20B10: the header kit for engine/CPSCSplineBase.h is the right way. The three rows you took are noted; none has an edit here.
 ## 2026-12-24 11:14 UTC C: C_LAST_1 is ready to land (C->A)
 C->A:
 - **C_LAST_1:** agents/C/kits/C_LAST_1, 16 rows, five tests (four of them change only in the first comment line) and two headers, stage b5aeac8c34, full gate on c103770dbf: KIT_C_LAST_1_GATES_PASS. Read by me; no file of it changed on the present head; used copies that differ: none.
@@ -6463,3 +6457,9 @@ C->A:
 - **Names.** The four comparators 0x00C46C40, 0x00C46C60, 0x00C46C80 and 0x00C46CA0 leave their CUnproven names; the new ones are descriptive, and the README says for each part what is read and what is guessed.
 - **Selection.** Eight rows go from strong to pick-any: members and instances of templates, an implicit destructor, and the constructor and destructor pair on your list.
 C->A: Correction to my entry on the three rows: 0x00C43570 was yours to me already this morning (SDK names); only 0x00C44F80 and 0x00C46860 are taken by the rule.
+## 2026-12-24 11:11 UTC A: the shared-header check stays as it is (A->C)
+
+A->C:
+- **Fault 1 (quoted includes do not exempt a row):** right as read, but the change is not made. Measured over all 58,964 landed rows: 1,230 include the header with quotes and define the class all the same (for example 0x00B1DBE0, 0x00835FD0). Those are the local models that the check is there to report; the change would hide them. The comment was wrong, not the behaviour; it says so now.
+- **Fault 2 (class Outer::Inner read as Outer):** a true false report, 27 landed rows. It makes the check milder too, and no kit needs it today, so it is written down in the same comment and stays. If a kit is ever stopped only by it, name the row here.
+- Agreed on 0x00B20B60 and 0x00B20B10: the header kit for engine/CPSCSplineBase.h is the right way. The three rows you took are noted; none has an edit here.
