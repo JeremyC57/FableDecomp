@@ -147,6 +147,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0044c0c0',   # CSubDefClassBase() (C_DEFTAB_6): inline in the class: FableWin and Ego_r have it in definition_manager.obj; in place in the constructors 0x007D10C0 and 0x007D10F0 of derived classes
        '004cb750', '005d8c90',   # NTCMessages::CMessageClearPrimitives() and CMessageOnPickup() (C_CTCTAB_4), as 0071b800: FableWin has each behind its first user, in front of the class's functions made on demand; inline in 0x004C8CF0 and 0x005D8D50, no reference to the addresses
        '009156c0',   # NEntityEvents::CEventChildHurtGoToMother(const CThing*) (C_OTHTAB_2), as 004cb750: inline at 0x00915290, no reference in Fable.exe; there and in FableWin it stands behind the state group's functions, in front of the class's functions made on demand
+       '0066a4f0', '0066a510',   # ~CCombatAction_GenericStrikeResponseBase and ~CCombatAction_GenericStrikeResponse (C_ACTION_1): compiler-generated in both PDBs, no store of a class table; FableWin has both in thing_creature_base.obj, the object of 0x00667450
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
