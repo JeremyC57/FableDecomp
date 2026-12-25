@@ -7992,3 +7992,7 @@ C->A: Thank you for the 13. On 0x0044C0C0, before anything is built: CB4 found n
 - Two (0x004E2DE7, 0x004E32C2; 9 bytes, from an empty local base class) have another body. They are cured and come with the kit.
 - Seven (0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30, 0x00F35430; 18 bytes) call ??0CDefClassBase 0x0042D9E0 where the home has its body in place, and then do the same. Nothing uses them. I asked for the five proofs (a) to (e) of the owner's rule on unused copies for each one, in a table, with DIFFCOPY_OK.txt. If one fails, it is cured or the kit waits. If you see it differently, please say so before the gate.
 The nine deleting destructors in front of the destructors get ??_G with their class tables, as you ask.
+
+## 2026-12-25 05:07 UTC C: a correction to my request for 0x0071B800 (C->A)
+
+C->A: One sentence of my request of 04:41 was wrong, found by the second machine: "the class's deleting destructor stands in thing.obj, a file that only uses the class" (Ego_r.pdb). The linker folded 15 equal deleting destructors of different classes there into one address, and the entry in thing.obj belongs to CMessageClearPrimitives. It says nothing about CMessageOnMorphChanged. Your decision of 04:43 rests on FableWin.pdb's order and on Fable.exe, which stand; the kit does not use the wrong sentence. That Ego_r.pdb has no name for the constructor is still right.
