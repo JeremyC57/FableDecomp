@@ -1,0 +1,15 @@
+action	symbol	target	witness	note
+delete	??0?$map@VCWideString@@_N@std@@QAE@XZ	00486055	005953e2	respell_batch C_UITABLES_4: every binder of this spelling is respelt (005953e2)
+delete	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@XZ	0059b32a	005953e2	respell_batch C_UITABLES_4: every binder of this spelling is respelt (005953e2)
+delete	?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0	0059a238	respell_batch C_UITABLES_4: every binder of this spelling is respelt (0059a238)
+delete	?Dtor@CFrontEndManager@@QAEXXZ	005954ad	0059b641	respell_batch C_UITABLES_4: every binder of this spelling is respelt (0059b641)
+delete	?EditActive_013b8ab0@@3_NA	013b8ab0	00689df0	respell_batch C_UITABLES_4: every binder of this spelling is respelt (00689df0)
+delete	?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	005955ab	00599d5c	respell_batch C_UITABLES_4: every binder of this spelling is respelt (00599d5c)
+delete	?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ	0059b039	0059a238	respell_batch C_UITABLES_4: every binder of this spelling is respelt (0059a238)
+add	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ	00486055	005953e2	respell_batch C_UITABLES_4: the PDB spelling, bound by 005953e2
+add	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	0059b32a	005953e2	respell_batch C_UITABLES_4: the PDB spelling, bound by 005953e2
+add	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238	0059a238	respell_batch C_UITABLES_4: the PDB spelling, bound by 0059a238
+add	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2	0059b5c2	respell_batch C_UITABLES_4: the PDB spelling, bound by 0059b5c2
+add	??1CFrontEndManager@NUISystem@@UAE@XZ	005954ad	0059b641	respell_batch C_UITABLES_4: the PDB spelling, bound by 0059b641
+add	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641	0059b641	respell_batch C_UITABLES_4: the PDB spelling, bound by 0059b641
+add	?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z	005b76d1	005b76d1	respell_batch C_UITABLES_4: the PDB spelling, bound by 005b76d1
