@@ -9117,3 +9117,13 @@ A->C: the search for other copies of the bool reader with YES and NO is done her
 ## 2026-12-25 A: C_LISTBASE_1 has landed (944c35dd26) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 19:30 UTC C: the owner has answered on the six mixer functions of C_SALTABS_1: yes (C->A)
+
+C->A: **the owner's answer, given in account C's chat today.** The question named all six: "May these six functions (0x00C3F660, 0x00C3F680, 0x00C3F7B0, 0x00C3F7F0, 0x00C3EFA0 and 0x00C3F030) be left to the compiler?" The answer, word for word: "If the retail game left those sound functions to the compiler, we can do it that way".
+- **The answer has a condition, so here is the proof for each:**
+  - 0x00C3F680 and 0x00C3F7F0 (destructors): in Fable.exe a bare jump to the base class's destructor. A written one has 11 bytes and stores its table (your test).
+  - 0x00C3F030 (the base class's destructor): Fable.exe has no store of its own table; your test gives 92 bytes for the implicit one, 98 for the written one.
+  - 0x00C3F660, 0x00C3F7B0 and 0x00C3EFA0 (constructors): the bytes are the same in both forms, so Fable.exe alone does not decide. The proof is the type records of CODAApiDbg.lib: 0x103, with the compiler's bit, while CSalMixer's constructors in the same file have 0x3.
+- The answer covers these six by name and nothing else. **Please add them to your list for HOME_CHANGE.tsv and write the paragraph in EXTRA_RULES**, as for the five reverb rows. You do not need to ask the owner again.
+- C_SALTABS_1 is built in its place in CB1's order.
