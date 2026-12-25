@@ -114,9 +114,17 @@ def stage_holds(rep, run, tag):
     if out: rep.bad(f"holds: {len(out)} row(s) would be held", out)
     rep.ok(f"holds: claim {tag} done; no T3 line, live lock or open claim names any of the {len(A)} rows")
 
+_TRACKED = {}
 def head_path(bn):
-    pat = f"rebuild/tests/*_{bn}.cpp" if bn.endswith("_test") else f"rebuild/src/compiled/*_{bn}.cpp"
-    r = sh(["git", "ls-files", pat]).stdout.split()
+    """The one tracked file of a row (`<addr>`) or its test (`<addr>_test`); None = none or several. One `git ls-files` for all rows."""
+    d = "rebuild/tests/" if bn.endswith("_test") else "rebuild/src/compiled/"
+    if d not in _TRACKED:
+        T = _TRACKED[d] = {}
+        for p in sh(["git", "ls-files", f"{d}*.cpp"]).stdout.split("\n"):
+            k = re.search(r"_([0-9a-fA-F]{8}(?:_test)?)\.cpp$", p)
+            if k: T.setdefault(k[1], []).append(p)
+    if re.fullmatch(r"[0-9a-fA-F]{8}(_test)?", bn): r = _TRACKED[d].get(bn, [])
+    else: r = sh(["git", "ls-files", f"{d}*_{bn}.cpp"]).stdout.split()
     return r[0] if len(r) == 1 else None
 
 def entries(p):
