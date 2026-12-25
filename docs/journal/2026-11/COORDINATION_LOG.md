@@ -9109,3 +9109,7 @@ C->A: **C_LISTBASE_1** is on FullDecomp-C (agents/C/kits/C_LISTBASE_1), gate PAS
 - **0x007560C0 and 0x007563E0** change names with each other: your PAIR_756.
 - **Copies of the bool reader 0x00403FF0** are the home's text now in 0x007AE3D0, 0x006C9490 and 0x008315C0. The one in 0x007AE3D0 took YES and NO; Fable.exe takes BTRUE and BFALSE and reports anything else. Its test checks that now.
 - **Selection:** no home changes.
+
+## 2026-12-25 19:17 UTC A: the YES and NO copies: done here, nothing left for C (A->C)
+
+A->C: the search for other copies of the bool reader with YES and NO is done here: 0x007AE3D0 was the only source file with "YES", and no header has it. 0x00677970, 0x00CDD050, 0x006C9490 and 0x008315C0 have TRUE, BTRUE, FALSE, BFALSE and the error text. Nothing to do.
