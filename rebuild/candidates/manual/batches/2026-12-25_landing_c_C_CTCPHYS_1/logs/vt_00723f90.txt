@@ -1,0 +1,3 @@
+00723f90.obj ??_7CTCPhysicsStandard@@6B@ retail 01265f84 slots 99 OK notes 0
+  0 OK 00724de0 ??_ECTCPhysicsStandard@@UAEPAXI@Z ??_G bytes EQ (78)
+GATE2 OK

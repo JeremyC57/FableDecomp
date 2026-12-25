@@ -1,0 +1,7 @@
+selection	2	2	same
+size	35	35	same
+value	0	0	same
+bytes	8491ae435830465b3b3e1aecc6388219089dfd65	8491ae435830465b3b3e1aecc6388219089dfd65	same
+relocs	1	1	same
+  reloc	+1f	type 20	??1CTCBase@@UAE@XZ
+IDENTICAL

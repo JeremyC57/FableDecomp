@@ -5551,3 +5551,10 @@ date	account	item	kind	status	note
 2026-12-25	C	00c2bf30,00c2bf40,00c2bf60,00c2bf70	naming	claimed	kit C_PKTABLES_1 (builder CB1): destructors and deleting destructors of two visitor classes; slot 1 of the class tables 0x012B44B8 and 0x012B44C0
 2026-12-25	C	00689df0	naming	claimed	kit C_UITABLES_4 (builder CB1): last reader of 0x013B8AB0 under its old name (A 2026-12-25 09:16 UTC)
 2026-12-25	C	009621f0	naming	released	left out of kit C_ACTION_10: on the shared header it differs from Fable.exe in all four trial forms; stays as at HEAD
+2026-12-25	C	007744a0,007b7bc0	naming	claimed	taken from ED1/ED2 (A 2026-12-24 20:13 UTC, points 3 and 4) for kit C_CTCTAB_2 (second machine): class tables of CTCShop and CTCOverheadDisplay
+2026-12-25	C	00a3f990,00a3f9a0,00a3f960,00a3f970,00a3f9c0,00a3f9e0,engine/CBBBSoundAllocator.h	naming	claimed	kit C_PKTABLES_1 (builder CB1): class tables of CBBBSoundAllocator, CBBBSoundPhysicalAllocator and LHA::CAllocator; one new header
+2026-12-25	C	00a3ede0,00a3ef00,00a41a50	naming	claimed	kit C_SOUNDMGR_1 (builder CB1): class tables of CSoundManagerLH and CLHFileManager
+2026-12-25	C	004d3a3e,004d8203,004d8242,004d8281,004d82c0,004d82ff,0061a220,007e88f0,engine/CTCCameraPointBuilding.h,engine/CTCDNavigationSeed.h,engine/CTCDRegionExit.h,engine/CTCDHeroSuit.h,engine/CTCDExplosion.h,engine/CTCDExplosiveTrail.h,engine/CTCCreatureGroup.h,engine/CTCCreatureGroupBoastingCrowd.h,engine/CTCInventoryClothing.h,engine/CTCDNone.h,engine/CTCDRegionEntrance.h,engine/CTCSmashableBarrier.h,engine/CTCInventoryQuests.h	naming	claimed	kit C_CTCTAB_6 (second machine): class tables of creature group, spotlight, camera point, inventory and other components
+2026-12-25	C	engine/CTCDParticleEmitter.h,engine/CTCInventoryExperience.h	naming	claimed	taken from ED1 (A 2026-12-24 20:13 UTC, points 3 and 4) for kit C_CTCTAB_6 (second machine): one switch each, off by default
+2026-12-25	C	0084b500	naming	claimed	kit C_ACTION_5 (builder CB2): deleting destructor of CCreatureAction_ActivateQuest
+2026-12-25	C	00916a50	naming	claimed	kit C_ACTION_9 (builder CB2): slot 0 of the class table 0x0128FD20

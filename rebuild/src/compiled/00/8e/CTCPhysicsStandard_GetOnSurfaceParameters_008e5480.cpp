@@ -1,5 +1,6 @@
-// CTCPhysicsStandard::GetOnSurfaceParameters(const vector<CThing*>& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface) -- when this body collides with things, probe each colliding thing's physics for a surface just under the position (within 0.15 above it and above the lowest reachable height) and record it; on the ground when within 0.04 of the ground height
-// Leaf: ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+// CTCPhysicsStandard::GetOnSurfaceParameters(vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const -- when this body collides with things, probe each colliding thing's physics for a surface just under the position (within 0.15 above it and above the lowest reachable height) and record it; on the ground when within 0.04 of the ground height
+// Leaf: ?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+// Name: Ego_r.pdb and FableWin.pdb.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E5480, 352 bytes (`ret 0x14`).
 // Callees: CTCPhysicsBase::GetGroundSizeZAt 0x00880200 (Ego_r.pdb / FableWin.pdb, protected const; wfn3 2026-12-01: was GetGroundHeight);
 //          virtual slots 57 (+0xe4, CollidesWithThings) and 58 (+0xe8, CollidesWithThingsOneWay) on this and on each thing's
@@ -22,11 +23,8 @@ struct CSurfaceHit {                                // descriptive: the probe's 
 };
 class CTCPhysicsBase;
 #include "engine/CThing.h"
-struct CThingVector {                               // STLport vector<CThing*>
-    CThing** _M_start;
-    CThing** _M_finish;
-    CThing** _M_end_of_storage;
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
 class CTCPhysicsBase {
 public:
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
@@ -39,26 +37,26 @@ public:
     virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
     virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53();
     virtual void v54(); virtual void v55(); virtual void v56();
-    virtual bool CollidesWithThings();              // slot 57 (+0xe4)
-    virtual bool CollidesWithThingsOneWay();        // slot 58 (+0xe8)
+    virtual bool CollidesWithThings() const;        // slot 57 (+0xe4)
+    virtual bool CollidesWithThingsOneWay() const;        // slot 58 (+0xe8)
     virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64();
     virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70();
     virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76();
     virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82();
     virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88();
     virtual void v89();
-    virtual bool ProbeSurface(CTCPhysicsBase* other, const C3DVector& pos, const C3DVector& start, CSurfaceHit& hit);   // slot 90 (+0x168)
+    virtual bool ProbeSurface(CTCPhysicsBase* other, const C3DVector& pos, const C3DVector& start, CSurfaceHit& hit) const;   // slot 90 (+0x168)
     unsigned char _pad04[0x34 - 0x04];
     float         Radius;                           // +0x34
 protected:
     float GetGroundSizeZAt(const C3DVector& pos) const;   // 0x00880200 Ego_r.pdb / FableWin.pdb ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z (wfn3: was the public non-const GetGroundHeight, in no PDB set)
 };
 class CTCPhysicsStandard : public CTCPhysicsBase {
-public:
-    void GetOnSurfaceParameters(const CThingVector& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface);
+protected:
+    void GetOnSurfaceParameters(std::vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const;
 };
 
-void CTCPhysicsStandard::GetOnSurfaceParameters(const CThingVector& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface)
+void CTCPhysicsStandard::GetOnSurfaceParameters(std::vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const
 {
     surface = 0;
     float groundHeight = GetGroundSizeZAt(pos);
@@ -70,7 +68,7 @@ void CTCPhysicsStandard::GetOnSurfaceParameters(const CThingVector& things, bool
         C3DVector down(0.0f, 0.0f, -radius);
         CSurfaceHit hit;
         float lowest = down.Z * 2.0f + pos.Z;
-        for (CThing** it = things._M_start; it != things._M_finish; ++it) {
+        for (std::vector<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
             CTCPhysicsBase* physics = (*it)->GetPhysicsTC();
             if (physics->CollidesWithThings()) {
                 C3DVector start(pos.X, pos.Y, down.Z + pos.Z);

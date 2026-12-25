@@ -1,0 +1,11 @@
+# leaf ?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_fabsf
+EQ	EQ	00415a10	c	pickany	7	7	n	n	?fabs@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??HC3DVector@@QBE?BV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	??0CPhysicsCollideResponse@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRadius@CTCPhysicsBase@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ

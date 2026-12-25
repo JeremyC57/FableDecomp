@@ -1,0 +1,4 @@
+# leaf ??0CTCPhysicsBase@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCPhysicsDef@@@@QAE@XZ
+EQ	EQ	006b14d0	b,c	pickany	30	30	n	y	??_GCTCPhysicsBase@@UAEPAXI@Z

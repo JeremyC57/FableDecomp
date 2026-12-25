@@ -208,7 +208,9 @@ protected:
 protected:
     virtual void UpdateOldPos();
 public:
+#ifndef FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR   // opt-in (row 0x006B0730): the class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (0x006B14F0)
     virtual ~CTCPhysicsBase();
+#endif
 protected:
     C3DVector Position;
     C3DVector OldPosition;
@@ -291,6 +293,17 @@ protected:
     void ImpulseRespondToCollision(const CPhysicsCollideResponse& response, C3DVector& velocity) const;              // 0x006AF7D0
     bool ImpulseRespondToCollisonWithCylinder(const CPhysicsCollideResponse& response, C3DVector& velocity) const;   // 0x006AFA40
     void ModifyResponseForNearVerticalSlopes(CPhysicsCollideResponse& response) const;                             // 0x006B0610
+public:
+#endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON
+    // Opt-in (rows 0x006AF6D0, 0x00723630): Ego_r.pdb and FableWin.pdb ?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z. Declaration only.
+    void SetThingStandingOn(const CTCPhysicsBase* other) const;      // 0x006AF6D0
+#endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SPHERESPHERE
+    // Opt-in (rows 0x008803E0, 0x00880510, 0x00880800): the protected sphere tests, Ego_r.pdb and FableWin.pdb. Declarations only.
+protected:
+    bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const;   // 0x008803E0
+    bool HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const;   // 0x00880510
 public:
 #endif
     const C3DVector& GetPosition() const { return Position; }

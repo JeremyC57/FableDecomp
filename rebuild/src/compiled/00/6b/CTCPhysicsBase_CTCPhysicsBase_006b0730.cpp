@@ -1,30 +1,16 @@
+// CTCPhysicsBase::CTCPhysicsBase(CThing&) -- base constructor, then zero position / old position / velocity, Radius = -1, null definition pointer, clear the two moving bits
 // Leaf: ??0CTCPhysicsBase@@QAE@AAVCThing@@@Z
-// Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
-//   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCPhysicsBase@@QAE@AAVCThing@@@Z).
-// CTCPhysicsBase::CTCPhysicsBase(CThing&) -- base ctor, then zero position/old position/velocity, Radius = -1, null def pointer, clear the two moving bits
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B0730; stores the class table 0x0125D2C4. Callee: CTCBase::CTCBase(CThing&) 0x00686800.
+// TU: the class is that of engine/CTCPhysicsBase.h with every virtual function. Its destructor is the compiler's own (both PDBs), so VC7.1 writes 0x006B14F0 and the
+//   deleting destructor 0x006B14D0 beside the class table of this file.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-class CDefPointeeBase;
-#include "engine/C3DVector.h"
-template <class T> class CDefPointer { public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-class CPhysicsDef;
-class CTCPhysicsBase : public CTCBase { public:
-    C3DVector                       Position;                  // +0x0c
-    C3DVector                       OldPosition;               // +0x18
-    long                            OldPositionLastFrameSet;   // +0x24
-    C3DVector                       Velocity;                  // +0x28
-    float                           Radius;                    // +0x34
-    CDefPointer<const CPhysicsDef>  PhysicsDef;                // +0x38
-    bool                            Moving : 1;                // +0x3c bit 0
-    bool                            OldMoving : 1;             // +0x3c bit 1
-    CTCPhysicsBase(CThing& thing);
-    virtual ~CTCPhysicsBase();
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+#define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+#include "engine/CTCPhysicsBase.h"
 
 CTCPhysicsBase::CTCPhysicsBase(CThing& thing)
     : CTCBase(thing),

@@ -166278,7 +166278,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '006b14f0'
-        Module = '_unattributed'
+        Module = 'CTCPhysicsBase'
         Source = '00/6b/unattributed_CSharedOwner006b14f0_006b14f0.cpp'
         TestSource = '00/6b/unattributed_CSharedOwner006b14f0_006b14f0_test.cpp'
         CompilerFlags = '/O2 /Oy /W3 /Oa'

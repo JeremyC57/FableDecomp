@@ -1,0 +1,6 @@
+SELECTION_CHANGE 006b14d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPhysicsBase@@UAEPAXI@Z
+SELECTION_CHANGE 006b14f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CTCPhysicsBase@@UAE@XZ
+SELECTION_CHANGE 00723450 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPhysicsLight@@UAEPAXI@Z
+SELECTION_CHANGE 00725ef0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPhysicsControlled@@UAEPAXI@Z
+SELECTION_CHANGE 00727200 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPhysicsNavigator@@UAEPAXI@Z
+SELECTION_CHANGE summary: 30 rows measured, 25 unchanged, 5 changed, 0 not measured

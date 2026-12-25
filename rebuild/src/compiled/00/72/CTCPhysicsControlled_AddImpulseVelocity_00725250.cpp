@@ -1,28 +1,32 @@
-// CTCPhysicsControlled::AddImpulseVelocity(const C3DVector& v) -- ImpulseVelocity += v
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00725250, 51 bytes, CTCPhysicsControlled vtable 0x0126616C slot 81 (catalogued as vfunc_81). No callees.
-// Layout: CTCPhysicsStandard (engine/CTCPhysicsStandard.h, 0x88) -> CTCPhysicsControlled (PDB 0xac, no engine header):
-//   ImpulseVelocity +0x88, ForcedMoveToPos +0x94, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xa0,
-//   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names; C3DVector modelled locally with its inline +=).
-// Shape: the inline C3DVector::operator+= (X member-first, Y/Z argument-first is the compiler's own operand choice).
-// Leaf: AddImpulseVelocity
-// Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-#include "engine/CTCPhysicsStandard.h"
+// CTCPhysicsControlled::ApplyControlledImpulse(const C3DVector& impulse) -- ImpulseVelocity += impulse
+// Leaf: ?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z
+// Name: slot 81 of the class table 0x0126616C, Ego_r.pdb and FableWin.pdb.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00725250, 51 bytes. No callees.
+// Shape: the inline C3DVector::operator+= (X member first, Y and Z argument first is the compiler's own operand choice).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+#define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_SETPHYSICSMESHBANKINDEX
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_VSLOTS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHONGROUND
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_UPDATEINTERPOLATION
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE_OVERRIDE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED_VTABLE
+#include "engine/CTCPhysicsControlled.h"
 
-#include "engine/C3DVector.h"
-
-struct CTCPhysicsControlled : CTCPhysicsStandard {
-    C3DVector ImpulseVelocity;              // +0x88
-    C3DVector ForcedMoveToPos;              // +0x94
-    unsigned char ForcedMoveToPosSet : 1;   // +0xa0 bit 0
-    unsigned char ForcedMoveToPosUsePhysics : 1; // +0xa0 bit 1
-    float RenderZOffset;                    // +0xa4
-    float LastRenderZOffset;                // +0xa8
-    void AddImpulseVelocity(const C3DVector& v);
-    void ClearMovement();
-    void SetForcedMoveToPos(const C3DVector& pos, bool usePhysics);
-};
-
-void CTCPhysicsControlled::AddImpulseVelocity(const C3DVector& v)
+void CTCPhysicsControlled::ApplyControlledImpulse(const C3DVector& impulse)
 {
-    ImpulseVelocity += v;
+    ImpulseVelocity += impulse;
 }

@@ -16404,7 +16404,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006af7d0	ImpulseRespondToCollision	CTCPhysicsBase	__thiscall	void	3	CTCPhysicsBase *,CPhysicsCollideResponse *,C3DVector *	1	yes	accepted									
 006afa40	ImpulseRespondToCollisonWithCylinder	CTCPhysicsBase	unknown	undefined	0		0	yes	accepted									
 006afaf0	ImpulseRespondToCollisonWithImpassableObject	CTCPhysicsBase	__thiscall	void	4	CTCPhysicsBase *,CPhysicsCollideResponse *,CTCPhysicsBase *,C3DVector *	1	yes	accepted									
-006afbf0	GetPhysicsStateFlags	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+006afbf0	DrawGetPhysicsDebugInfo	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006afca0	OnAddedToUpdateList	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006afcb0	GetMapwhoPosition	CTCPhysicsBase	__thiscall	C3DVector	1	CTCPhysicsBase *	1	yes	accepted									
 006afd30	IsPhysicsMeshTypeMesh	CTCPhysicsBase	__thiscall	bool	1	CCombatSequenceBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6a\CCombatSequenceBase_IsInterruptable_006afd30.cpp
@@ -16419,7 +16419,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006aff40	GetTurnSpeedAngleXY	CTCPhysicsBase	unknown	undefined	0		0	yes	accepted									
 006b0020	GetTurnSpeedAngleYZ	CTCPhysicsBase	unknown	undefined	0		0	yes	accepted									
 006b0130	SetAsMoving	CTCPhysicsBase	__thiscall	void	2	CTCPhysicsBase *,bool	1	yes	accepted									
-006b0150	ClearGraphicPersistenceFlags	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+006b0150	OnDroppedFromUpdateList	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006b0170	IsPhysicsMeshTypeCylinder	CTCPhysicsBase	__thiscall	bool	1	CTCPhysicsBase *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CTCPhysicsBase_IsPhysicsMeshTypeCylinder_006b0170.cpp
 006b0190	IsPhysicsMeshTypeSphere	CTCPhysicsBase	__thiscall	bool	1	CTCPhysicsBase *	1	yes	accepted									
 006b01d0	ResetPosition	CTCPhysicsBase	__thiscall	void	2	CTCPhysicsBase *,C3DVector *	1	yes	accepted									
@@ -16503,7 +16503,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 006b1490	GetImpulse	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006b14b0	HasPositiveMass	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006b14d0	`scalar_deleting_destructor'	CTCPhysicsBase	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\6b\CLandscapeBackgroundPatch_vectordeletingdestructor_006b14d0.cpp
-006b14f0	~CSharedOwner_006b14f0	_unattributed	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
+006b14f0	~CTCPhysicsBase	CTCPhysicsBase	__thiscall	void	1	C3DAnimationBlendState *	1	yes	accepted									
 006b1550	~CAtmosProcess	CAtmosProcess	__thiscall	CCounter *	2	CCounter *,float	1	yes	accepted									
 006b1580	GetBlockValue	CAtmosProcess::CMyAtmosMap	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 006b15c0	GetBlockHeight	CAtmosProcess::CMyAtmosMap	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -18955,11 +18955,11 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00724e30	reserve	std::vector<float, std::allocator<float>>	unknown	undefined	0		0	yes	accepted									
 00724f50	CTCPhysicsControlled	CTCPhysicsControlled	__thiscall	undefined	2	CTCPhysicsControlled *,CThing *	0	yes	accepted									
 00724f80	OnCreate	CTCPhysicsControlled	__thiscall	void	1	CTCPhysicsControlled *	1	yes	accepted									
-00724fc0	ClearMovement	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00724fc0	ResetMovementState	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00725000	SetForcedMoveToPos	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00725040	FillPhysicsDebugInfoForSelf	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00725060	ApplyControlledAcceleration	CTCPhysicsControlled	__thiscall	void	3	CTCPhysicsControlled *,C3DVector *,float	1	yes	accepted									
-00725250	AddImpulseVelocity	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00725250	ApplyControlledImpulse	CTCPhysicsControlled	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00725290	UpdateOnSurface	CTCPhysicsControlled	__thiscall	void	3	CTCPhysicsControlled *,vector<CThing*,std::allocator<CThing*>_> *,C3DVector *	1	yes	accepted									
 007254b0	AdjustThingListForDebugHelpers	CTCPhysicsControlled	__thiscall	void	2	CTCPhysicsControlled *,vector<CThing*,std::allocator<CThing*>_> *	1	yes	accepted									
 00725500	PerformImpulseBasedMovement	CTCPhysicsControlled	__thiscall	void	3	CTCPhysicsControlled *,vector<CThing*,std::allocator<CThing*>_> *,C3DVector *	1	yes	accepted									
@@ -18978,7 +18978,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007266c0	CTCPhysicsNavigator	CTCPhysicsNavigator	__thiscall	undefined	2	CTCPhysicsBase *,CThing *	0	yes	accepted	PASS	wave3			D:\Documents\FableTLC\lift\reports\wave3\code\00\72\0x007266C0_CTCPhysicsBase_CTCPhysicsBase.cpp				
 00726700	ResetPosition	CTCPhysicsNavigator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00726750	SetPosition	CTCPhysicsNavigator	__thiscall	void	2	CTCPhysicsNavigator *,C3DVector *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\72\CTCPhysicsNavigator_SetPosition_00726750.cpp
-00726780	AddImpulse	CTCPhysicsNavigator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00726780	ApplyControlledImpulse	CTCPhysicsNavigator	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007267c0	GetPossibleCollidedWithAreaWithImpulse	CTCPhysicsNavigator	__thiscall	C2DBoxI	1	CTCPhysicsRigidBody *	1	yes	accepted									
 007268d0	OnCreate	CTCPhysicsNavigator	__thiscall	void	1	CTCPhysicsNavigator *	1	yes	accepted									
 00726920	SetPositionToNavigateTo	CTCPhysicsNavigator	__thiscall	void	2	CTCPhysicsNavigator *,C3DVector *	1	yes	accepted									
@@ -26339,7 +26339,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00880220	HasCollidedWithLandscapeAt	CTCPhysicsBase	__thiscall	bool	3	CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
 008802b0	HasSphereCylinderCollidedAt	CTCPhysicsBase	__thiscall	bool	4	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
 008803e0	HasSphereSphereCollidedAt	CTCPhysicsBase	__thiscall	bool	4	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
-00880510	HasSphereSphereCollidedAt	CTCPhysicsBase	__thiscall	bool	4	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
+00880510	HasSphereSphereCollidedFromTo	CTCPhysicsBase	__thiscall	bool	4	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
 00880640	HasSphereMeshCollidedFromTo	CTCPhysicsBase	__thiscall	bool	5	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									
 00880730	HasCollidedWithThingFromTo	CTCPhysicsBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00880800	HasCollidedWithThingAt	CTCPhysicsBase	__thiscall	bool	4	CTCPhysicsBase *,CTCPhysicsBase *,C3DVector *,CPhysicsCollideResponse *	1	yes	accepted									

@@ -1,0 +1,26 @@
+moves 23 expected 23
+
+MOVE	006af6d0	split_unknown	->	agree_pdb	1	?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z
+MOVE	006af790	split_fixable	->	agree_pdb	1	?ResetInterpolation@CTCPhysicsBase@@UAEXXZ
+MOVE	006afbf0	agree_descriptive	->	agree_pdb	1	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+MOVE	006b0150	standin	->	agree_pdb	1	?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ
+MOVE	006b0c10	split_fixable	->	agree_pdb	1	?SetPosition@CTCPhysicsBase@@UAEXABVC3DVector@@@Z
+MOVE	006b1450	standin	->	agree_pdb	1	?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z
+MOVE	006b14d0	agree_unverified	->	agree_pdb	1	??_GCTCPhysicsBase@@UAEPAXI@Z
+MOVE	006b14f0	split_unknown	->	agree_pdb	1	??1CTCPhysicsBase@@UAE@XZ
+MOVE	00723450	agree_unverified	->	agree_pdb	1	??_GCTCPhysicsLight@@UAEPAXI@Z
+MOVE	00723a60	agree_unverified	->	agree_pdb	1	?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ
+MOVE	00723f90	split_fixable	->	agree_pdb	1	??1CTCPhysicsStandard@@UAE@XZ
+MOVE	00724fc0	agree_descriptive	->	agree_pdb	1	?ResetMovementState@CTCPhysicsControlled@@UAEXXZ
+MOVE	00725250	agree_descriptive	->	agree_pdb	1	?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z
+MOVE	00725290	agree_unverified	->	agree_pdb	1	?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+MOVE	00725ef0	agree_unverified	->	agree_pdb	1	??_GCTCPhysicsControlled@@UAEPAXI@Z
+MOVE	00726750	agree_unverified	->	agree_pdb	1	?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+MOVE	00726780	standin	->	agree_pdb	1	?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+MOVE	00727200	agree_unverified	->	agree_pdb	1	??_GCTCPhysicsNavigator@@UAEPAXI@Z
+MOVE	008803e0	split_unknown	->	agree_pdb	1	?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+MOVE	00880510	agree_unverified	->	agree_pdb	1	?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+MOVE	00880800	standin	->	agree_pdb	1	?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+MOVE	008e5480	agree_unverified	->	agree_pdb	1	?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+MOVE	008e55e0	agree_unverified	->	agree_pdb	1	?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

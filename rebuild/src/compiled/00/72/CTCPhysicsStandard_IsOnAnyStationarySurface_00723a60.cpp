@@ -1,44 +1,45 @@
-#include "engine/CTCPhysicsStandard.h"  // retyped onto the PDB layout; byte parity re-verified
+// CTCPhysicsStandard::IsOnAnyStationarySurface() const -- on the ground, or on a mesh whose thing is immoveable or not moving (or that has no thing with physics)
+// Leaf: ?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ
+// Name: slot 54 of the class table 0x01265F84, in the virtual function order of both PDBs.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00723A60.
+// Virtual slots called: IsOnGroundSurface 56 and IsOnMeshSurface 55 of this body; CThing::GetThingStandingOn 38 (+0x98) of the parent thing; IsImmoveable 52 of the other body.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+#define FABLE_RETAIL_CTCPHYSICSBASE_SETASMOVING
+#define FABLE_RETAIL_CTCPHYSICSBASE_MOVE_ACCESSORS
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_SETPHYSICSMESHBANKINDEX
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_VSLOTS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHONGROUND
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_UPDATEINTERPOLATION
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE_OVERRIDE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+#include "engine/CThing.h"
+#include "engine/CTCPhysicsStandard.h"
 
-struct CStationarySurfaceView {
-    unsigned char _pad_0x00[0x3c];
-    unsigned char Flags;
-};
-struct CPhysicsOwnerObjectView {
-    unsigned char _pad_0x00[0x60];
-    CStationarySurfaceView* Surface;
-};
-struct CPhysicsOwnerView;
-struct CPhysicsOwnerVTable {
-    unsigned char _pad_0x00[0x98];
-    CPhysicsOwnerObjectView* (__fastcall* GetPhysicsObject)(CPhysicsOwnerView*);
-};
-struct CPhysicsOwnerView { CPhysicsOwnerVTable* __vftable; };
-struct CStationarySurfaceVTable {
-    unsigned char _pad_0x00[0xd0];
-    bool (__fastcall* IsStationary)(CStationarySurfaceView*);
-};
-struct CTCPhysicsStandardVTable {
-    unsigned char _pad_0x00[0xdc];
-    bool (__fastcall* HasStationarySurface)(CTCPhysicsStandard*);
-    bool (__fastcall* IsAlwaysOnSurface)(CTCPhysicsStandard*);
-};
-
-bool __fastcall CTCPhysicsStandard_IsOnAnyStationarySurface(
-    CTCPhysicsStandard* self)
+bool CTCPhysicsStandard::IsOnAnyStationarySurface() const
 {
-    if (((CTCPhysicsStandardVTable*)self->__vftable)->IsAlwaysOnSurface(self))
+    if (IsOnGroundSurface())
         return true;
-    if (((CTCPhysicsStandardVTable*)self->__vftable)->HasStationarySurface(self)) {
-        CPhysicsOwnerView* owner = (CPhysicsOwnerView*)self->owner;
-        CPhysicsOwnerObjectView* physics =
-            owner->__vftable->GetPhysicsObject(owner);
-        if (physics) {
-            CStationarySurfaceView* surface = physics->Surface;
-            if (surface) {
-                if (((CStationarySurfaceVTable*)*(void**)surface)->IsStationary(surface))
+    if (IsOnMeshSurface()) {
+        CThing* surface = ParentThing->GetThingStandingOn();
+        if (surface) {
+            CTCPhysicsBase* physics = surface->GetPhysicsTC();
+            if (physics) {
+                if (physics->IsImmoveable())
                     return true;
-                if (physics->Surface->Flags & 1)
+                if (surface->GetPhysicsTC()->IsMoving())
                     return false;
             }
         }

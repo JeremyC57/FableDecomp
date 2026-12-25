@@ -1,0 +1,25 @@
+orphan check: 21 symbols to census (--symbols)
+orphan check: 24157 landed candidate objects
+orphan check: preprocessor cache 25049 hits, 59 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24132 hits (951 of them thin rows read from their unit), 25 compiled ($S/orphan_cache)
+  ??1CTCPhysicsBase@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCPhysicsBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPhysicsControlled@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPhysicsLight@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPhysicsNavigator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ResetInterpolation@CTCPhysicsBase@@UAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?ResetMovementState@CTCPhysicsControlled@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

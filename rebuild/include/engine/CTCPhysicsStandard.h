@@ -177,6 +177,37 @@ public:
 public:
     virtual void SetRHSetAsFlushOnGround();
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+    // Opt-in (row 0x00723FD0): constructor, destructor and the overrides that the switches above lack, so that the class table 0x01265F84 has all its functions.
+    // Use it with _FLAGS, _OVERRIDES, _SETPHYSICSMESHBANKINDEX, _VSLOTS, _FLUSHNORMAL_PASS26, _FLUSHONGROUND, _UPDATEINTERPOLATION, _MOVE and _MOVE_OVERRIDE.
+    // Names and access: Ego_r.pdb and FableWin.pdb. Declarations only.
+public:
+    CTCPhysicsStandard(CThing& owner);                                                       // 0x00723FD0
+    virtual ~CTCPhysicsStandard();                                                           // 0x00723F90
+    virtual void OnSerialise(CPersistContext&, bool);                                        // slot 1, 0x00724290
+    virtual void ConstructFromParams(const CTCParamsBase&);                                  // slot 3, 0x00723570
+    virtual void OnCreate();                                                                 // slot 4, 0x00724010
+    virtual CCharString GetClassTypeName() const;                                            // slot 22, 0x00724B80
+    virtual void ResetRHSet(const CRightHandedSet&);                                         // slot 32, 0x00723980
+    virtual void EnablePhysics(bool);                                                        // slot 36, 0x00723630
+    virtual void SetInteractionFlags(long);                                                  // slot 43, 0x007234C0
+    virtual void ReturnToDefaultInteractionFlags();                                          // slot 44, 0x00723A50
+    virtual bool IsOnAnyStationarySurface() const;                                           // slot 54, 0x00723A60
+    virtual float GetFacingAngleXY() const;                                                  // slot 63, 0x00723B30
+    virtual float GetFacingAngleYZ() const;                                                  // slot 64, 0x00723B90
+    virtual float GetFacingAngleXZ() const;                                                  // slot 65, 0x00723750
+    virtual void SetFacingAngleXY(float);                                                    // slot 66, 0x00723760
+    virtual void SetFacingAngleYZ(float);                                                    // slot 67, 0x007237E0
+    virtual void SetFacingAngleXZ(float);                                                    // slot 68, 0x00723860
+    virtual C3DVector GetFacingVector(float) const;                                          // slot 69, 0x00723C20
+    virtual CRightHandedSet GetRHSet(float) const;                                           // slot 71, 0x00723C80
+    virtual void SetFacingAnglesFromRHSet(const CRightHandedSet&);                           // slot 74, 0x007238E0
+    virtual void SetRHSet(const CRightHandedSet&);                                           // slot 75, 0x007239C0
+    virtual void FillPhysicsDebugInfoForSelf(CPhysicsDebugInfo&) const;                      // slot 89, 0x007236C0
+protected:
+    virtual C3DVector GetOffsetVector3D() const;                                             // slot 29, 0x00724D50
+    virtual void UpdateOldRHSet();                                                           // slot 95, 0x00723930
+#endif
 };
 FABLE_STATIC_ASSERT_AT(119, sizeof(CTCPhysicsStandard) == 0x88);
 #else // flattened Ego_r layout (the landed default)

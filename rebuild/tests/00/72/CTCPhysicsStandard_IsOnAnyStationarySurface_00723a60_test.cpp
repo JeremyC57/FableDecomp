@@ -1,82 +1,28 @@
+// Behaviour test for 0x00723A60 CTCPhysicsStandard::IsOnAnyStationarySurface: runs the row's own function through every branch.
 #include <cstdio>
-struct Surface { char pad[0x3c]; unsigned char flags; };
-struct PhysObj { char pad0[0x60]; Surface* surface; };
-struct Owner;
-struct OwnerVtbl { char pad0[0x98]; PhysObj* (__fastcall* getPhysObj)(Owner*); };
-struct Owner { OwnerVtbl* vt; };
-struct SurfVtbl { char pad0[0xd0]; bool (__fastcall* isStationary)(Surface*); };
-struct PhysStd;
-struct PhysStdVtbl { char pad0[0xdc]; bool (__fastcall* v_dc)(PhysStd*); bool (__fastcall* v_e0)(PhysStd*); };
-struct PhysStd { PhysStdVtbl* vt; Owner* owner; };
-
-static bool g_e0, g_dc, g_stat;
-bool __fastcall e0_impl(PhysStd*){return g_e0;}
-bool __fastcall dc_impl(PhysStd*){return g_dc;}
-bool __fastcall stat_impl(Surface*){return g_stat;}
-
-bool __fastcall CTCPhysicsStandard_IsOnAnyStationarySurface(PhysStd* self)
+#include <cstring>
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static bool g_ground = false, g_mesh = false, g_immoveable = false; static void* g_standing = 0; static int g_things = 0;
+static bool __fastcall OnGround(void*) { return g_ground; }
+static bool __fastcall OnMesh(void*) { return g_mesh; }
+static bool __fastcall Immoveable(void*) { return g_immoveable; }
+static void* __fastcall StandingOn(void*) { ++g_things; return g_standing; }
+class CTCPhysicsStandard { public: virtual bool IsOnAnyStationarySurface() const; };
+int main()
 {
-    if (self->vt->v_e0(self))
-        return true;
-    if (self->vt->v_dc(self)) {
-        PhysObj* po = self->owner->vt->getPhysObj(self->owner);
-        if (po) {
-            Surface* s = po->surface;
-            if (s) {
-                if (((SurfVtbl*)*(void**)s)->isStationary(s))
-                    return true;
-                if (po->surface->flags & 1)
-                    return false;
-            }
-        }
-        return true;
-    }
-    return false;
-}
-
-static PhysObj* g_po_ptr;
-static PhysObj* __fastcall getpo(Owner*){return g_po_ptr;}
-
-int main(){
-    static char surfvt[0xd8];
-    *(void**)(surfvt+0xd0) = (void*)stat_impl;
-    static char surfmem[0x40];
-    *(void**)surfmem = surfvt;
-    Surface* sp = (Surface*)surfmem;
-
-    static PhysObj po;
-    po.surface = sp;
-    g_po_ptr = &po;
-
-    static char physvt[0xe8];
-    *(void**)(physvt+0xdc) = (void*)dc_impl;
-    *(void**)(physvt+0xe0) = (void*)e0_impl;
-    static char ownvt[0xa0];
-    *(void**)(ownvt+0x98) = (void*)getpo;
-    Owner ow; ow.vt = (OwnerVtbl*)ownvt;
-    PhysStd ps; ps.vt = (PhysStdVtbl*)physvt; ps.owner = &ow;
-
-    // e0 true -> true
-    g_e0=true; g_dc=false; g_stat=false; sp->flags=0;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=true){printf("FAIL1\n");return 1;}
-    // e0 false, dc false -> false
-    g_e0=false; g_dc=false;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=false){printf("FAIL2\n");return 1;}
-    // e0 false, dc true, stationary true -> true
-    g_e0=false; g_dc=true; g_stat=true;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=true){printf("FAIL3\n");return 1;}
-    // not stationary, flag set -> false
-    g_stat=false; sp->flags=1;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=false){printf("FAIL4\n");return 1;}
-    // not stationary, flag clear -> true
-    sp->flags=0;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=true){printf("FAIL5\n");return 1;}
-    // po null -> true
-    g_po_ptr=0;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=true){printf("FAIL6\n");return 1;}
-    // po ok, surface null -> true
-    g_po_ptr=&po; po.surface=0;
-    if (CTCPhysicsStandard_IsOnAnyStationarySurface(&ps)!=true){printf("FAIL7\n");return 1;}
-    printf("CTCPhysicsStandard_00723a60_TEST PASS\n");
-    return 0;
+    static void* table[99]; table[56] = (void*)OnGround; table[55] = (void*)OnMesh; static void* other[99]; other[52] = (void*)Immoveable; static void* things[64]; things[38] = (void*)StandingOn;
+    static unsigned char body[0x88], thing[0x98], surface[0x98], physics[0x88]; *(void**)body = table; *(void**)(body + 4) = thing; *(void**)thing = things; *(void**)physics = other;
+    const CTCPhysicsStandard* self = (const CTCPhysicsStandard*)body;
+    CHECK(!self->CTCPhysicsStandard::IsOnAnyStationarySurface() && g_things == 0);          // in the air
+    g_ground = true;  CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface() && g_things == 0);
+    g_ground = false; g_mesh = true;
+    CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface() && g_things == 1);           // a mesh that belongs to no thing
+    g_standing = surface; CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface());      // a thing without physics
+    *(void**)(surface + 0x60) = physics; CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface());   // it does not move
+    physics[0x3c] = 1; CHECK(!self->CTCPhysicsStandard::IsOnAnyStationarySurface());        // it moves
+    g_immoveable = true; CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface());
+    g_immoveable = false; physics[0x3c] = 2; CHECK(self->CTCPhysicsStandard::IsOnAnyStationarySurface());   // it moved before
+    std::printf(g_failed ? "00723a60_TEST FAIL\n" : "CTCPhysicsStandard_00723a60_TEST PASS\n");
+    return g_failed;
 }

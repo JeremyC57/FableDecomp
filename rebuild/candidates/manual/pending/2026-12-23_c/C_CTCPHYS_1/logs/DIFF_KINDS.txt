@@ -1,0 +1,933 @@
+# C_CTCPHYS_1: every changed line against 1e7dee9a42: 30 source files, 1307 lines. X is the class the row declares.
+# lines	files	pattern
+54	24	- };
+47	19	- (empty line)
+18	13	- }
+17	17	+ #define FABLE_RETAIL_CTCPHYSICSBASE
+16	16	+ #define FABLE_RETAIL_CTCBASE
+16	12	- {
+12	12	+ #define FABLE_RETAIL_CCHARSTRING
+11	10	+ (empty line)
+11	11	- #include "engine/C3DVector.h"
+10	10	+ #define FABLE_RETAIL_STLP_VECTOR
+9	9	+ #define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+9	9	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD
+9	9	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHONGROUND
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE_OVERRIDE
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_SETPHYSICSMESHBANKINDEX
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_UPDATEINTERPOLATION
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_VSLOTS
+7	7	+ #define FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+7	7	+ }
+7	7	- class CThing;
+6	6	+ {
+6	2	- public:
+6	3	- virtual void v000();
+5	5	+ protected:
+4	4	+ #include "engine/ETCInterfaceType.h"
+4	3	- virtual void v00();
+3	3	+ #define FABLE_RETAIL_CTCPHYSICSCONTROLLED
+3	3	+ #define FABLE_RETAIL_CTCPHYSICSCONTROLLED_VTABLE
+3	3	+ #define FABLE_RETAIL_CTCPHYSICSNAVIGATOR
+3	3	+ #define FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE
+3	3	+ #define FABLE_RETAIL_CTHING
+3	3	+ #include "engine/CTCPhysicsBase.h"
+3	3	+ #include "engine/CTCPhysicsControlled.h"
+3	3	+ #include "engine/CTCPhysicsStandard.h"
+3	3	+ #include "engine/CThing.h"
+3	3	+ #include "stlport/fable_containers.h"
+3	3	- class CThingPhysicsMeshInfo;
+3	3	- virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005();
+3	3	- virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009(); virtual void v010(); virtual void v011();
+3	3	- virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017();
+3	3	- virtual void v018(); virtual void v019(); virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023();
+3	3	- virtual void v024(); virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+3	3	- virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034(); virtual void v035();
+2	2	+ #define FABLE_RETAIL_CCLASS
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSBASE_SETASMOVING
+2	2	+ #define FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON
+2	2	+ #define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
+2	2	+ #include "../src/compiled/00/6b/CTCPhysicsBase_CTCPhysicsBase_006b0730.cpp"
+2	2	+ #include "../src/compiled/00/72/CTCPhysicsStandard_CTCPhysicsStandard_00723fd0.cpp"
+2	2	+ #include "engine/CTCPhysicsNavigator.h"
+2	2	- #include "engine/CTCPhysicsBase.h"
+2	2	- class CPhysicsDef;
+2	2	- virtual void Destroy(); // ...
+2	2	- virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039(); virtual void v040(); virtual void v041();
+2	2	- virtual void v042(); virtual void v043(); virtual void v044(); virtual void v045(); virtual void v046(); virtual void v047();
+2	2	- virtual ~X();
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_C3DVECTOR_CLEAR
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_MOVE_ACCESSORS
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSBASE_SPHERESPHERE
+1	1	+ #define FABLE_RETAIL_CTCPHYSICSNAVIGATOR_CTOR
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICAL_DEBUGDRAW_PASS24
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICSMESHINFO
+1	1	+ #include "../src/compiled/00/72/CTCPhysicsControlled_CTCPhysicsControlled_00724f50.cpp"
+1	1	+ #include "../src/compiled/00/72/CTCPhysicsLight_CTCPhysicsLight_00723400.cpp"
+1	1	+ #include "../src/compiled/00/72/CTCPhysicsNavigator_CTCPhysicsNavigator_007266c0.cpp"
+1	1	+ #include "engine/CTCPhysicsLight.h"
+1	1	+ #include "engine/CThingPhysicsMeshInfo.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "fable_string.h"
+1	1	+ private:
+1	1	+ public:
+1	1	+ virtual bool CollidesWithThings() const; // ...
+1	1	+ virtual bool CollidesWithThingsOneWay() const; // ...
+1	1	+ virtual bool ProbeSurface(X* other, const C3DVector& pos, const C3DVector& start, X& hit) const; // ...
+1	1	+ virtual void UpdateOnSurface(std::vector<CThing*>& nearbyThings, C3DVector& position);
+1	1	+ virtual void UpdateOnSurface(std::vector<CThing*>& things, C3DVector& pos);
+1	1	- #define FABLE_RETAIL_CTHING
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CDefPointer.h"
+1	1	- #include "engine/CTCBase.h" // ...
+1	1	- #include "engine/CTCPhysicsStandard.h"
+1	1	- #include "engine/CTCPhysicsStandard.h" // ...
+1	1	- #include "engine/CThing.h"
+1	1	- #include "fable_compiler.h"
+1	1	- #include "rebuild_abi.h"
+1	1	- #undef CTCPhysicsBase
+1	1	- class CDefPointeeBase;
+1	1	- class CWorld;
+1	1	- protected:
+1	1	- struct CPhysicsOwnerView;
+1	1	- struct CThingCalls;
+1	1	- virtual CThingPhysicsMeshInfo* GetPhysicsMeshInfo(); // ...
+1	1	- virtual bool CollidesWithThings(); // ...
+1	1	- virtual bool CollidesWithThingsOneWay(); // ...
+1	1	- virtual bool GetCollidesWithThings(); // ...
+1	1	- virtual bool GetInteractsWithThings(); // ...
+1	1	- virtual bool GetPhysicsStateFlags(SPhysicsStateFlags* out); // ...
+1	1	- virtual bool IsImmoveable(); // ...
+1	1	- virtual bool IsOnGround(); // ...
+1	1	- virtual bool IsOnMesh(); // ...
+1	1	- virtual bool ProbeSurface(X* other, const C3DVector& pos, const C3DVector& start, X& hit); // ...
+1	1	- virtual void EnablePhysics(bool enabled);
+1	1	- virtual void EnablePhysics(bool enabled); // ...
+1	1	- virtual void SetThingStandingOn(CThingVirtuals* thing); // ...
+1	1	- virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051();
+1	1	- virtual void v048(); virtual void v049(); virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053();
+1	1	- virtual void v053(); virtual void v054();
+1	1	- virtual void v054(); virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+1	1	- virtual void v058(); virtual void v059();
+1	1	- virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065();
+1	1	- virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064(); virtual void v065(); virtual void v066();
+1	1	- virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071();
+1	1	- virtual void v067(); virtual void v068(); virtual void v069(); virtual void v070(); virtual void v071(); virtual void v072();
+1	1	- virtual void v072(); virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077();
+1	1	- virtual void v073(); virtual void v074(); virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078();
+1	1	- virtual void v078(); virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083();
+1	1	- virtual void v079(); virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084();
+1	1	- virtual void v084(); virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
+1	1	- virtual void v085(); virtual void v086(); virtual void v087();
+1	1	- virtual void v090(); virtual void v091(); virtual void v092();
+1	1	- virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c();
+1	1	- virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c();
+1	1	- virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c();
+1	1	- virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c();
+1	1	- virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c();
+1	1	- virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c();
+1	1	- virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c();
+1	1	- virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c();
+1	1	- virtual void v90();
+
+# lines that fit no pattern, in full: 790
+006af6d0	- // CTCPhysicsBase::SetThingStandingOn(CTCPhysicsBase*)
+006af6d0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AF6D0, oracle length 40 bytes.
+006af6d0	- // Grade: landed -- byte-exact (MATCH/RELOCATION_MATCH) and behaviour PASS under the Linux lane
+006af6d0	- //        (Wine + DDK 13.10.4035 cl.exe, 2026-10-13); the lander's winning pragma, if any, heads the file.
+006af6d0	- //
+006af6d0	- // Retail bytes:  mov eax,[esp+4] ; test eax,eax ; mov ecx,[ecx+4] ; mov edx,[ecx] ; je N ; mov eax,[eax+4] ; mov [esp+4],eax ; jmp [edx+94h] ; N: mov dword ptr [esp+4],0 ; jmp [edx+94h]
+006af6d0	- // engine/CTCPhysicsBase.h: +0x04 is the owning CThing (retail-only member `sub`). Forwards to the
+006af6d0	- // owning thing's virtual slot 37 with the other component's owning thing (or null): VC7.1 turns
+006af6d0	- // both branches into argument-slot overwrite + tail jump through the vtable.
+006af6d0	+ // CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase* other) const -- tell the parent thing which thing it stands on: the other body's parent thing, or none
+006af6d0	+ // Leaf: ?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z
+006af6d0	+ // Name: Ego_r.pdb and FableWin.pdb.
+006af6d0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006AF6D0, 40 bytes. Callee: CThing::SetThingStandingOn, slot 37 (+0x94) of the parent thing.
+006af6d0	+ // Shape: VC7.1 turns both calls into an overwrite of the argument slot and a tail jump through the class table.
+006af6d0	- struct CThingVirtuals {
+006af6d0	+ void CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase* other) const
+006af6d0	+     if (other)
+006af6d0	+         ParentThing->SetThingStandingOn(other->ParentThing);
+006af6d0	+     else
+006af6d0	+         ParentThing->SetThingStandingOn(0);
+006af6d0	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006af6d0	-     void SetThingStandingOn(CTCPhysicsBase_Methods* other);
+006af6d0	- void CTCPhysicsBase_Methods::SetThingStandingOn(CTCPhysicsBase_Methods* other)
+006af6d0	-     CThingVirtuals* thing = reinterpret_cast<CThingVirtuals*>(this->sub);
+006af6d0	-     if (other)
+006af6d0	-         thing->SetThingStandingOn(reinterpret_cast<CThingVirtuals*>(other->sub));
+006af6d0	-     else
+006af6d0	-         thing->SetThingStandingOn(0);
+006af790	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006AF790, 59 bytes, CTCPhysicsBase vtable slot 80.
+006af790	- // Callees: 0x00686A70 (this-ignoring member returning g_pMainGameComponent->+0x24, the world; manifest "CViewBase::GetDisplayEngine",
+006af790	- //   propagated) and 0x0049D870 (static: returns the global frame counter 0x013B89BC; manifest "GFGetPreMainMemoryUsed", propagated).
+006af790	- // Layout: engine/CTCPhysicsBase.h; the PDB bool:1 pair Moving (bit 0) / OldMoving (bit 1) at +0x3c, which the header carries as
+006af790	- //   the opaque OldMoving[4] bytes, is reached through a bit-field view.
+006af790	- // Shape: `GetWorld()->GetFrame()` -- a STATIC member called through an object expression: the world call is made and its result
+006af790	- //   dropped; the bit copy is the shl/xor/and/xor insert through ONE reference to the flag byte (two view calls re-read it).
+006af790	- // Leaf: ResetInterpolation
+006af790	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+006af790	- #define CTCPhysicsBase CTCPhysicsBaseLayout
+006af790	+ // Leaf: ?ResetInterpolation@CTCPhysicsBase@@UAEXXZ
+006af790	+ // Name: slot 80 of the class table 0x0125D2C4 of CTCPhysicsBase, in the virtual function order of both PDBs (Ego_r.pdb and FableWin.pdb).
+006af790	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006AF790, 59 bytes, thiscall.
+006af790	+ // Callees: CTCBase::GetWorld() const 0x00686A70 (its result is not used), CWorld::GetFrame() 0x0049D870 (a static member called through an object).
+006af790	- class CTCBase
+006af790	+ void CTCPhysicsBase::ResetInterpolation()
+006af790	-     CWorld& GetWorld() const;   // 0x00686A70
+006af790	- class CTCPhysicsBase : public CTCBase, public CTCPhysicsBaseLayout
+006af790	+     OldPosition = Position;
+006af790	+     OldPositionLastFrameSet = GetWorld().GetFrame();
+006af790	+     OldMoving = Moving;
+006af790	- struct SPhysicsBaseFlags {                  // CTCPhysicsBase +0x3c bool:1 group
+006af790	-     bool Moving : 1;                        // bit 0
+006af790	-     bool OldMoving : 1;                     // bit 1
+006af790	- class CWorld { public:
+006af790	-     static long __fastcall GetFrame();                 // 0x0049D870
+006af790	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006af790	-     C3DVector& PositionVector()    { return *reinterpret_cast<C3DVector*>(&Position_X); }
+006af790	-     C3DVector& OldPositionVector() { return *reinterpret_cast<C3DVector*>(&OldPosition_X); }
+006af790	-     SPhysicsBaseFlags& Flags()     { return *reinterpret_cast<SPhysicsBaseFlags*>(OldMoving); }
+006af790	-     void ResetInterpolation();
+006af790	- void CTCPhysicsBase_Methods::ResetInterpolation()
+006af790	-     OldPositionVector() = PositionVector();
+006af790	-     OldPositionLastFrameSet = GetWorld().GetFrame();
+006af790	-     SPhysicsBaseFlags& flags = Flags();
+006af790	-     flags.OldMoving = flags.Moving;
+006afbf0	- // CTCPhysicsBase::GetPhysicsStateFlags(SPhysicsStateFlags* out) -- when the global physics-state switch is on, fill a flag record from the Moving bit and five boolean virtual queries and return true; otherwise return false (vtable slot 88, catalog "vfunc_88"; name descriptive)
+006afbf0	- // Leaf: GetPhysicsStateFlags
+006afbf0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006AFBF0, 100 bytes. CTCPhysicsBase vtable slot 88 (0x006AFBF0 in the RTTI table).
+006afbf0	- // Callees: CTCPhysicsBase virtual slots 52 (+0xd0), 55 (+0xdc), 56 (+0xe0), 57 (+0xe4), 60 (+0xf0); the base bodies of 54..60 are
+006afbf0	- //   `xor al,al ; ret`; the CTCPhysicsStandard overrides read the PDB bits (52 Immoveable +0x85 bit 3, 55 OnMesh +0x84 bit 5,
+006afbf0	- //   56 OnGround bit 4, 57 CollidesWithThings bit 7, 60 InteractsWithThings bit 6), which name them. Global byte 0x013B83C5.
+006afbf0	- // Layout: CTCPhysicsBase +0x3c bit 0 = Moving (engine/CTCPhysicsBase.h bitfield group). The out record holds bools at
+006afbf0	- //   +0, +1, +8, +9, +0xa, +0xb (descriptive model).
+006afbf0	- // Shape: stores in source order (Moving first, then slot 56, 55, 57, 60, 52); the virtual calls reuse esi = this.
+006afbf0	- // 0x013B83C5 GDisplayPhysicsDebug (C32X unit b1: Ego_d.pdb public ?GDisplayPhysicsDebug@@3_NA, one PDB set; was the descriptive
+006afbf0	- //   ?g_bPhysicsStateFlagsEnabled@@3_NA; the Codex pass 32 row 0x006A64D0 reads it too), declared by the shared header's opt-in.
+006afbf0	+ // CTCPhysicsBase::DrawGetPhysicsDebugInfo(CThingPhysicalDebugInfo& info) const -- when physics debug drawing is on, fill the record from the Moving bit and five virtual functions
+006afbf0	+ // Leaf: ?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+006afbf0	+ // Name: slot 88 of the class table 0x0125D2C4 of CTCPhysicsBase, in the virtual function order of both PDBs.
+006afbf0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006AFBF0, 100 bytes, thiscall, `ret 4`.
+006afbf0	+ // Virtual slots called: 56 IsOnGroundSurface, 55 IsOnMeshSurface, 57 CanCollideWithThings, 60 CanInteractWithThings, 52 IsImmoveable.
+006afbf0	+ // Global: GDisplayPhysicsDebug 0x013B83C5 (Ego_d.pdb and FableWin.pdb).
+006afbf0	+ // Shape: stores in source order (Moving first); the virtual calls reuse esi = this.
+006afbf0	- struct SPhysicsStateFlags {
+006afbf0	-     bool IsOnMesh;                               // +0x00
+006afbf0	-     bool IsOnGround;                               // +0x01
+006afbf0	-     unsigned char _pad02[6];
+006afbf0	-     bool Moving;                                // +0x08
+006afbf0	-     bool GetCollidesWithThings;                               // +0x09
+006afbf0	-     bool GetInteractsWithThings;                               // +0x0a
+006afbf0	-     bool IsImmoveable;                               // +0x0b
+006afbf0	- class CTCPhysicsBase { public:
+006afbf0	-     void*         ParentThing;                  // +0x04
+006afbf0	-     unsigned char _pad08[0x34];
+006afbf0	-     unsigned char Moving : 1;                   // +0x3c bit 0
+006afbf0	-     unsigned char OldMoving : 1;                // +0x3c bit 1
+006afbf0	- bool CTCPhysicsBase::GetPhysicsStateFlags(SPhysicsStateFlags* out)
+006afbf0	+ bool CTCPhysicsBase::DrawGetPhysicsDebugInfo(CThingPhysicalDebugInfo& info) const
+006afbf0	-         out->Moving = Moving;
+006afbf0	-         out->IsOnGround = IsOnGround();
+006afbf0	-         out->IsOnMesh = IsOnMesh();
+006afbf0	-         out->GetCollidesWithThings = GetCollidesWithThings();
+006afbf0	-         out->GetInteractsWithThings = GetInteractsWithThings();
+006afbf0	-         out->IsImmoveable = IsImmoveable();
+006afbf0	+         info.Moving = Moving;
+006afbf0	+         info.OnGround = IsOnGroundSurface();
+006afbf0	+         info.OnMesh = IsOnMeshSurface();
+006afbf0	+         info.Collidable = CanCollideWithThings();
+006afbf0	+         info.Interactable = CanInteractWithThings();
+006afbf0	+         info.Immoveable = IsImmoveable();
+006b0150	- // CTCPhysicsBase::ClearGraphicPersistenceFlags() -- if the parent thing has a graphic appearance, reset its active persistence flags (argument 0 = the def default)
+006b0150	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006B0150, 18 bytes, CTCPhysicsBase vtable slot 45 (catalogued as vfunc_45).
+006b0150	+ // CTCPhysicsBase::OnDroppedFromUpdateList() -- if the parent thing has a graphic appearance, reset its active persistence flags (argument 0 = the def default)
+006b0150	+ // Leaf: ?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ
+006b0150	+ // Name: slot 45 of the class table 0x0125D2C4 of CTCPhysicsBase, in the virtual function order of both PDBs.
+006b0150	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B0150, 18 bytes, thiscall.
+006b0150	- // Layout: engine/CTCPhysicsBase.h (+0x04 the parent thing); CThing +0x64 = the graphic-appearance TC pointer.
+006b0150	- // Shape: the pointer read into ecx, null-tested, then the call with the zero pushed; void, no tail call (a `push`).
+006b0150	- // Leaf: ClearGraphicPersistenceFlags
+006b0150	+ // Shape: the pointer read into ecx, null-tested, then the call with the zero pushed; no tail call (a `push`).
+006b0150	- struct CTCGraphicAppearance {
+006b0150	+ class CTCGraphicAppearance { public:
+006b0150	- using NGraphicAppearance::CTCGraphicAppearance;
+006b0150	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006b0150	-     CThing* GetThing() { return reinterpret_cast<CThing*>(sub); }
+006b0150	-     void ClearGraphicPersistenceFlags();
+006b0150	- void CTCPhysicsBase_Methods::ClearGraphicPersistenceFlags()
+006b0150	+ void CTCPhysicsBase::OnDroppedFromUpdateList()
+006b0150	-     CTCGraphicAppearance* appearance = GetThing()->GetTCGraphicAppearance();
+006b0150	+     NGraphicAppearance::CTCGraphicAppearance* appearance = ParentThing->GetTCGraphicAppearance();
+006b0730	+ // CTCPhysicsBase::CTCPhysicsBase(CThing&) -- base constructor, then zero position / old position / velocity, Radius = -1, null definition pointer, clear the two moving bits
+006b0730	- // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+006b0730	- //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCPhysicsBase@@QAE@AAVCThing@@@Z).
+006b0730	- // CTCPhysicsBase::CTCPhysicsBase(CThing&) -- base ctor, then zero position/old position/velocity, Radius = -1, null def pointer, clear the two moving bits
+006b0730	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+006b0730	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B0730; stores the class table 0x0125D2C4. Callee: CTCBase::CTCBase(CThing&) 0x00686800.
+006b0730	+ // TU: the class is that of engine/CTCPhysicsBase.h with every virtual function. Its destructor is the compiler's own (both PDBs), so VC7.1 writes 0x006B14F0 and the
+006b0730	+ //   deleting destructor 0x006B14D0 beside the class table of this file.
+006b0730	- template <class T> class CDefPointer { public:
+006b0730	-     T* Object;
+006b0730	-     CDefPointer() : Object(0) { }
+006b0730	- class CTCPhysicsBase : public CTCBase { public:
+006b0730	-     C3DVector                       Position;                  // +0x0c
+006b0730	-     C3DVector                       OldPosition;               // +0x18
+006b0730	-     long                            OldPositionLastFrameSet;   // +0x24
+006b0730	-     C3DVector                       Velocity;                  // +0x28
+006b0730	-     float                           Radius;                    // +0x34
+006b0730	-     CDefPointer<const CPhysicsDef>  PhysicsDef;                // +0x38
+006b0730	-     bool                            Moving : 1;                // +0x3c bit 0
+006b0730	-     bool                            OldMoving : 1;             // +0x3c bit 1
+006b0730	-     CTCPhysicsBase(CThing& thing);
+006b1450	- // CTCPhysicsBase::GetRHSet(float interpolation) -- the base physics body has no orientation of its own: return a copy of the default right-handed set
+006b1450	- // Retail: Fable.exe (TLC, VC7.1) @ 0x006B1450, 60 bytes, CTCPhysicsBase vtable slot 71 (catalogued as vfunc_71; CTCPhysicsStandard
+006b1450	- //   0x00723C80 / CTCPhysicsRigidBody 0x00759B40 are the GetRHSet overrides, the Standard one lerping OldRHSet->RHSet by the float).
+006b1450	- // Callees: none. Global: the default CRightHandedSet at 0x0137F9B4 (24 bytes: Up, Forward).
+006b1450	- // Layout: engine/CTCPhysicsBase.h for the class (no member read); PDB CRightHandedSet = { C3DVector Up; C3DVector Forward; }.
+006b1450	- // Shape: C3DVector carries a user memberwise copy constructor and CRightHandedSet copies implicitly: the first float goes
+006b1450	- //   through the x87 (`fld ; fstp`), the remaining five dwords through ecx/edx -- a POD C3DVector copies all six as dwords.
+006b1450	- // Leaf: GetRHSet
+006b1450	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+006b1450	+ // CTCPhysicsBase::GetRHSet(float interpolation) const -- the base physics body has no orientation of its own: return a copy of the default right-handed set
+006b1450	+ // Leaf: ?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z
+006b1450	+ // Name: slot 71 of the class table 0x0125D2C4 of CTCPhysicsBase, in the virtual function order of both PDBs; CTCPhysicsStandard 0x00723C80 and
+006b1450	+ //   CTCPhysicsRigidBody 0x00759B40 override it.
+006b1450	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x006B1450, 60 bytes, thiscall. Callees: none. Global: DummyRHSet 0x0137F9B4 (24 bytes: Up, Forward).
+006b1450	+ // Shape: C3DVector has a memberwise copy constructor of its own and CRightHandedSet copies implicitly: the first float goes
+006b1450	+ //   through the x87 (`fld ; fstp`), the remaining five dwords through ecx/edx.
+006b1450	+ CRightHandedSet CTCPhysicsBase::GetRHSet(float) const
+006b1450	+     return DummyRHSet;                      // 0x0137F9B4 (FableWin.pdb dynamic initializer)
+006b1450	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+006b1450	-     CRightHandedSet GetRHSet(float interpolation) const;
+006b1450	- CRightHandedSet CTCPhysicsBase_Methods::GetRHSet(float interpolation) const
+006b1450	-     return DummyRHSet;                      // CTCPhysicsBase::DummyRHSet 0x0137F9B4 (FableWin.pdb dynamic initializer)
+006b14d0	- class CTCPhysicsBase { public:
+006b14d0	-     void* vftable;
+006b14d0	+ // CTCPhysicsBase::`scalar deleting destructor'(unsigned int flags) -- ~CTCPhysicsBase 0x006B14F0, then operator delete when bit 0 of flags is set; returns this
+006b14d0	+ // Leaf: ??_GCTCPhysicsBase@@UAEPAXI@Z
+006b14d0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B14D0, slot 0 of the class table 0x0125D2C4 of CTCPhysicsBase and in no other slot.
+006b14d0	+ // TU: VC7.1 writes the function beside the class table. The file of 0x006B0730 stores the table; that file is included with no code of its own.
+006b14d0	- void __fastcall CTCPhysicsBase_dtor(CTCPhysicsBase* physics);
+006b14d0	- void operator delete(void*);
+006b14d0	- void* __fastcall CTCPhysicsBase_scalar_deleting_destructor(CTCPhysicsBase* physics, int edx_unused, unsigned int flags)
+006b14d0	-     CTCPhysicsBase_dtor(physics);
+006b14d0	-     if (flags & 1)
+006b14d0	-         operator delete(physics);
+006b14d0	-     return physics;
+006b14f0	- // CSharedOwner_006b14f0::~CSharedOwner_006b14f0() -- releases the shared block at +0x38 (--refs, virtual destroy at zero, member nulled), then CBase_00686830::~CBase_00686830 by tail call
+006b14f0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B14F0, oracle length 35 bytes.
+006b14f0	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+006b14f0	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+006b14f0	- //
+006b14f0	- // Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+0x38] ; test ecx,ecx ; je T ; dec dword ptr [ecx+4] ; jne N ; mov eax,[ecx] ; call [eax+4] ; N: mov dword ptr [esi+0x38],0 ; T: mov ecx,esi ; pop esi ; jmp CBase_00686830::~CBase_00686830
+006b14f0	- // Implicit/empty destructor: the shared-pointer member at +0x38 is released inline (its control
+006b14f0	- // block carries a vtable whose slot 1 destroys it when the reference count at +4 drops to zero,
+006b14f0	- // and the member is nulled only when it was set), then the base class destructor @ 0x00686830
+006b14f0	- // runs by tail call. The manifest label (`~C3DAnimationBlendState`) is propagated. One of 12 bodies.
+006b14f0	- struct SSharedBlock {
+006b14f0	-     long m_references;                     // +4
+006b14f0	+ // CTCPhysicsBase::~CTCPhysicsBase() -- the compiler's own destructor (both PDBs): releases the physics definition, then the base class
+006b14f0	+ // Leaf: ??1CTCPhysicsBase@@UAE@XZ
+006b14f0	+ // Flags: /O2 /Oy /W3 /Oa
+006b14f0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006B14F0, 35 bytes. Name: FableWin.pdb. Called by the deleting destructors 0x006B14D0 (CTCPhysicsBase) and 0x00723450 (CTCPhysicsLight).
+006b14f0	+ // TU: the file of the constructor 0x006B0730 stores the class table 0x0125D2C4, so the compiler makes the destructor there; that file is included with no code of its own.
+006b14f0	- struct CSharedPointer {
+006b14f0	-     SSharedBlock* m_pBlock;
+006b14f0	-     ~CSharedPointer()
+006b14f0	-         if (m_pBlock) {
+006b14f0	-             if (--m_pBlock->m_references == 0)
+006b14f0	-                 m_pBlock->Destroy();
+006b14f0	-             m_pBlock = 0;
+006b14f0	- struct CBase_00686830 {
+006b14f0	-     unsigned char _body[0x38];
+006b14f0	-     ~CBase_00686830();                             // 0x00686830
+006b14f0	- struct CSharedOwner_006b14f0 : CBase_00686830 {
+006b14f0	-     CSharedPointer m_pointer;              // +0x38
+006b14f0	-     ~CSharedOwner_006b14f0();
+006b14f0	- CSharedOwner_006b14f0::~CSharedOwner_006b14f0()
+00723400	- // CTCPhysicsLight::CTCPhysicsLight(CThing* thing) -- CTCPhysicsBase base, AffectedByGravity cleared
+00723400	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00723400, 29 bytes. Stores vtable 0x01265DFC = CTCPhysicsLight (rtti-vtables.tsv).
+00723400	- // Callees: CTCPhysicsBase::CTCPhysicsBase @ 0x006B0730.
+00723400	- // Layout (PDB CTCPhysicsLight, 0x44; no engine header): CTCPhysicsBase 0x40 (engine/CTCPhysicsBase.h is a flat non-polymorphic
+00723400	- //   struct, so the polymorphic base is modelled locally for the constructor), AffectedByGravity bool:1 at +0x40.
+00723400	- // Shape: the bit cleared (`and byte ptr [esi+40h],0FEh`) before the vtable store.
+00723400	+ // CTCPhysicsLight::CTCPhysicsLight(CThing& thing) -- CTCPhysicsBase base, AffectedByGravity cleared
+00723400	- // Respelled 2026-11-16: CTCPhysicsBase(CThing&) (0x006B0730, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
+00723400	- class CTCPhysicsBase { public:
+00723400	-     unsigned char _base[0x3c];              // +0x04 .. +0x40
+00723400	-     CTCPhysicsBase(CThing& thing);          // 0x006B0730
+00723400	- struct CTCPhysicsLight : CTCPhysicsBase {
+00723400	-     bool AffectedByGravity : 1;             // +0x40 bit 0
+00723400	-     CTCPhysicsLight(CThing& thing);
+00723400	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00723400, 29 bytes; stores the class table 0x01265DFC. Callee: CTCPhysicsBase::CTCPhysicsBase(CThing&) 0x006B0730.
+00723400	+ // Shape: the bit cleared (`and byte ptr [esi+40h],0FEh`) before the class table store.
+00723400	-     : CTCPhysicsBase(thing)
+00723400	+     : CTCPhysicsBase(thing), AffectedByGravity(false)
+00723400	-     AffectedByGravity = false;
+00723450	- // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+00723450	- struct CTCPhysicsLight { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+00723450	- void __cdecl operator delete(void* p);
+00723450	- void* CTCPhysicsLight::ScalarDeletingDestructor(unsigned flags) {
+00723450	-     this->Dtor();
+00723450	-     if (flags & 1) ::operator delete(this);
+00723450	-     return this;
+00723450	+ // CTCPhysicsLight::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class is the compiler's own and does nothing itself: ~CTCPhysicsBase 0x006B14F0, then operator delete when bit 0 of flags is set; returns this
+00723450	+ // Leaf: ??_GCTCPhysicsLight@@UAEPAXI@Z
+00723450	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723450, slot 0 of the class table 0x01265DFC of CTCPhysicsLight and in no other slot.
+00723450	+ // TU: VC7.1 writes the function beside the class table. The file of 0x00723400 stores the table; that file is included with no code of its own.
+00723630	- // CTCPhysicsStandard::EnablePhysics(bool enabled) -- store the PhysicsEnabled flag; enabling clears the velocity, marks the thing moving, clears OnGround/OnMesh and the thing stood on; disabling stops it (Moving off, OldMoving on)
+00723630	+ // CTCPhysicsStandard::EnablePhysics(bool enabled) -- store the PhysicsEnabled flag; enabling clears the velocity, marks the body moving, clears OnGround / OnMesh and the thing stood on; disabling stops it
+00723630	- // NF539 (2026-11-30; item 5): the registered descriptive self ?SetPhysicsEnabled@CTCPhysicsStandard@@UAEX_N@Z respelled to Ego_r.pdb /
+00723630	- //   FableWin.pdb ?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z. Second source: vtable slot 36; engine/CTCPhysicsBase.h declares the
+00723630	- //   physics virtuals EnablePhysics / IsPhysicsEnabled / EnableGravity in that order and engine/CTCPhysicsStandard.h puts EnableGravity
+00723630	- //   (0x007235E0) at slot 38, so slot 36 is EnablePhysics; Ego_r tc_physics_standard.obj #15 (88 B v 99 here).
+00723630	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00723630	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00723630, 99 bytes. CTCPhysicsStandard vtable 0x01265F84 slot 36 (catalog "vfunc_36"; the
+00723630	- //   name follows the PDB bit it stores: +0x85 bit 2 = PhysicsEnabled).
+00723630	- // Callees: CTCPhysicsBase::SetAsMoving(bool) @ 0x006B0130, CTCPhysicsBase::SetThingStandingOn(CTCPhysicsBase*) @ 0x006AF6D0.
+00723630	- // Layout: PDB CTCPhysicsBase / CTCPhysicsStandard (as the landed 0x00723930): Velocity +0x28, Moving/OldMoving +0x3c bits 0/1,
+00723630	- //   OnGround/OnMesh +0x84 bits 4/5, PhysicsEnabled +0x85 bit 2.
+00723630	- // Shape: the velocity is cleared by a chained `Z = Y = X = 0` style store run (highest address first); the two OnGround/OnMesh
+00723630	- //   clears merge into one `and byte ptr [esi+84h],0CFh`, the two Moving bits into one load/and/or/store.
+00723630	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+00723630	- class CTCPhysicsBase { public:
+00723630	-     void*     ParentThing;                      // +0x04 (CTCBase)
+00723630	-     unsigned char _pad08[0x4];
+00723630	-     C3DVector Position;                         // +0x0c
+00723630	-     C3DVector OldPosition;                      // +0x18
+00723630	-     long      OldPositionLastFrameSet;          // +0x24
+00723630	-     C3DVector Velocity;                         // +0x28
+00723630	-     float     Radius;                           // +0x34
+00723630	-     void*     PhysicsDef;                       // +0x38 CDefPointer<CPhysicsDef const>::Object
+00723630	-     bool Moving : 1;                            // +0x3c bit 0
+00723630	-     bool OldMoving : 1;                         // +0x3c bit 1
+00723630	-     void SetAsMoving(bool moving);              // 0x006B0130
+00723630	-     void SetThingStandingOn(CTCPhysicsBase* standingOn);   // 0x006AF6D0
+00723630	- struct CTCPhysicsStandard : CTCPhysicsBase {
+00723630	-     CThingPhysicsMeshInfo* PPhysicsMeshInfo;    // +0x40
+00723630	-     C3DVector       OffsetVector3D;             // +0x44
+00723630	-     CRightHandedSet RHSet;                      // +0x50
+00723630	-     CRightHandedSet OldRHSet;                   // +0x68
+00723630	-     long            RHSetLastFrameSet;          // +0x80
+00723630	-     bool AlwaysFacingMovementDirection : 1;     // +0x84 bit 0
+00723630	-     bool AngledWithGround : 1;                  //       bit 1
+00723630	-     bool FeelsGravity : 1;                      //       bit 2
+00723630	-     bool FeelsAirResistance : 1;                //       bit 3
+00723630	-     bool OnGround : 1;                          //       bit 4
+00723630	-     bool OnMesh : 1;                            //       bit 5
+00723630	-     bool InteractsWithThings : 1;               //       bit 6
+00723630	-     bool CollidesWithThings : 1;                //       bit 7
+00723630	-     bool CollidesWithThingsOneWay : 1;          // +0x85 bit 0
+00723630	-     bool CollidesWithLandscape : 1;             //       bit 1
+00723630	-     bool PhysicsEnabled : 1;                    //       bit 2
+00723630	-     bool Immoveable : 1;                        //       bit 3
+00723630	-     bool NavigationLayers : 1;                  //       bit 4
+00723630	-     bool PushableByHero : 1;                    //       bit 5
+00723630	-     bool ExcludingCreatures : 1;                //       bit 6
+00723630	-     bool Impassable : 1;                        //       bit 7
+00723630	+ // Name: slot 36 of the class table 0x01265F84, Ego_r.pdb and FableWin.pdb.
+00723630	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00723630, 99 bytes. Callees: CTCPhysicsBase::SetAsMoving(bool) 0x006B0130, CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase*) const 0x006AF6D0.
+00723630	+ // Shape: the velocity is cleared by a chained store run (highest address first); the two OnGround / OnMesh clears merge into one
+00723630	+ //   `and byte ptr [esi+84h],0CFh`, the two Moving bits into one load / and / or / store.
+00723a60	+ // CTCPhysicsStandard::IsOnAnyStationarySurface() const -- on the ground, or on a mesh whose thing is immoveable or not moving (or that has no thing with physics)
+00723a60	+ // Leaf: ?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ
+00723a60	+ // Name: slot 54 of the class table 0x01265F84, in the virtual function order of both PDBs.
+00723a60	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00723A60.
+00723a60	+ // Virtual slots called: IsOnGroundSurface 56 and IsOnMeshSurface 55 of this body; CThing::GetThingStandingOn 38 (+0x98) of the parent thing; IsImmoveable 52 of the other body.
+00723a60	- struct CStationarySurfaceView {
+00723a60	-     unsigned char _pad_0x00[0x3c];
+00723a60	-     unsigned char Flags;
+00723a60	- struct CPhysicsOwnerObjectView {
+00723a60	-     unsigned char _pad_0x00[0x60];
+00723a60	-     CStationarySurfaceView* Surface;
+00723a60	- struct CPhysicsOwnerVTable {
+00723a60	-     unsigned char _pad_0x00[0x98];
+00723a60	-     CPhysicsOwnerObjectView* (__fastcall* GetPhysicsObject)(CPhysicsOwnerView*);
+00723a60	- struct CPhysicsOwnerView { CPhysicsOwnerVTable* __vftable; };
+00723a60	- struct CStationarySurfaceVTable {
+00723a60	-     unsigned char _pad_0x00[0xd0];
+00723a60	-     bool (__fastcall* IsStationary)(CStationarySurfaceView*);
+00723a60	- struct CTCPhysicsStandardVTable {
+00723a60	-     unsigned char _pad_0x00[0xdc];
+00723a60	-     bool (__fastcall* HasStationarySurface)(CTCPhysicsStandard*);
+00723a60	-     bool (__fastcall* IsAlwaysOnSurface)(CTCPhysicsStandard*);
+00723a60	- bool __fastcall CTCPhysicsStandard_IsOnAnyStationarySurface(
+00723a60	-     CTCPhysicsStandard* self)
+00723a60	+ bool CTCPhysicsStandard::IsOnAnyStationarySurface() const
+00723a60	-     if (((CTCPhysicsStandardVTable*)self->__vftable)->IsAlwaysOnSurface(self))
+00723a60	+     if (IsOnGroundSurface())
+00723a60	-     if (((CTCPhysicsStandardVTable*)self->__vftable)->HasStationarySurface(self)) {
+00723a60	-         CPhysicsOwnerView* owner = (CPhysicsOwnerView*)self->owner;
+00723a60	-         CPhysicsOwnerObjectView* physics =
+00723a60	-             owner->__vftable->GetPhysicsObject(owner);
+00723a60	-         if (physics) {
+00723a60	-             CStationarySurfaceView* surface = physics->Surface;
+00723a60	-             if (surface) {
+00723a60	-                 if (((CStationarySurfaceVTable*)*(void**)surface)->IsStationary(surface))
+00723a60	+     if (IsOnMeshSurface()) {
+00723a60	+         CThing* surface = ParentThing->GetThingStandingOn();
+00723a60	+         if (surface) {
+00723a60	+             CTCPhysicsBase* physics = surface->GetPhysicsTC();
+00723a60	+             if (physics) {
+00723a60	+                 if (physics->IsImmoveable())
+00723a60	-                 if (physics->Surface->Flags & 1)
+00723a60	+                 if (surface->GetPhysicsTC()->IsMoving())
+00723f90	- // CTCPhysicsStandard::~CTCPhysicsStandard() -- delete the owned physics mesh info, then (the implicit CTCPhysicsBase destructor) release PhysicsDef and run the CTCBase base destructor
+00723f90	+ // CTCPhysicsStandard::~CTCPhysicsStandard() -- delete the owned physics mesh info, then the compiler's own ~CTCPhysicsBase in line: release the physics definition, ~CTCBase
+00723f90	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00723f90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723F90, 57 bytes, thiscall, tail `jmp ~CTCBase`.
+00723f90	- // Identity (proven): stores vtable 0x01265F84 first -- RTTI .?AVCTCPhysicsStandard@@ : CTCPhysicsBase : CTCBase
+00723f90	- //   (rtti-vtables.tsv / rtti_bases.tsv; its own slot-0 `??_G` 0x00724DE0 expands this body). The two callers are the slot-0
+00723f90	- //   `??_G`s of the derived CTCPhysicsControlled (vtable 0x0126616C, 0x00725EF0) and CTCPhysicsNavigator (0x01266314,
+00723f90	- //   0x00727200), whose implicit destructors add nothing: siblings calling one distant dtor call the base's (chunk 660).
+00723f90	- //   Ego_r.pdb (0x0073AF80) and FableWin.pdb (0x02524EB0) spell ??1CTCPhysicsStandard@@UAE@XZ. The catalog label
+00723f90	- //   "~CEngineInternalPrimitiveMeshBase" is propagated.
+00723f90	- // Callees: operator delete 0x00BFE9BC, the PhysicsDef pointee's slot-1 Delete through the vtable, CTCBase::~CTCBase 0x00686830.
+00723f90	- // Shape: user destructor `if (PPhysicsMeshInfo) delete PPhysicsMeshInfo;` (CThingPhysicsMeshInfo is trivially destructible, so
+00723f90	- //   the test/je is the source's own `if`, chunk 664; the pointer is loaded before the vtable store). CTCPhysicsBase's
+00723f90	- //   destructor is implicit (no CTCPhysicsBase vtable store), so its PhysicsDef CDefPointer release (engine/CDefPointer.h,
+00723f90	- //   Object copied to a local, `dec [obj+4]`, Delete at zero, zeroed) is expanded before the tail jump.
+00723f90	- // Layout: Ego_r.pdb CTCPhysicsBase (0x40): CTCBase 0xC, Position +0xC, OldPosition +0x18, OldPositionLastFrameSet +0x24,
+00723f90	- //   Velocity +0x28, Radius +0x34, PhysicsDef CDefPointer<const CPhysicsDef> +0x38, Moving/OldMoving bits +0x3C;
+00723f90	- //   CTCPhysicsStandard (0x88): PPhysicsMeshInfo +0x40, OffsetVector3D +0x44, RHSet +0x50, OldRHSet +0x68, RHSetLastFrameSet
+00723f90	- //   +0x80, flag bits +0x84. Local CTCBase / CTCPhysicsBase / CTCPhysicsStandard models: engine/CTCBase.h and
+00723f90	- //   engine/CTCPhysicsStandard.h flatten the vptr into a data member (header debt).
+00723f90	- void __cdecl operator delete(void* block);              // 0x00BFE9BC
+00723f90	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723F90, 57 bytes, tail `jmp ~CTCBase` 0x00686830. Name: Ego_r.pdb and FableWin.pdb.
+00723f90	+ //   Called by the deleting destructors 0x00725EF0 (CTCPhysicsControlled) and 0x00727200 (CTCPhysicsNavigator), whose own destructors are the compiler's.
+00723f90	+ // TU: the function stands in the file of the constructor 0x00723FD0, in front of it; that file is included with no code of its own.
+00723f90	- class CRightHandedSet {
+00723f90	-     C3DVector Up;                                        // +0x00
+00723f90	-     C3DVector Forward;                                   // +0x0C
+00723f90	- class CThingPhysicsMeshInfo {                            // Ego_r 0x1C, trivially destructible
+00723f90	-     unsigned short BankIndex;                            // +0x00
+00723f90	-     float RenderSizeX;                                   // +0x04
+00723f90	-     C3DVector ToCentre;                                  // +0x08
+00723f90	-     float BoundingRadius;                                // +0x14
+00723f90	-     float BoundingCircleRadius;                          // +0x18
+00723f90	- class CTCBase : public CBaseClassNonCopyable {
+00723f90	-     CThing* ParentThing;                                 // +0x04
+00723f90	-     bool ToBeRemoved;                                    // +0x08
+00723f90	-     bool IsInGlobalUpdateTCs;                            // +0x09
+00723f90	- class CTCPhysicsBase : public CTCBase {
+00723f90	-     C3DVector Position;                                  // +0x0C
+00723f90	-     C3DVector OldPosition;                               // +0x18
+00723f90	-     long OldPositionLastFrameSet;                        // +0x24
+00723f90	-     C3DVector Velocity;                                  // +0x28
+00723f90	-     float Radius;                                        // +0x34
+00723f90	-     CDefPointer<const CPhysicsDef> PhysicsDef;           // +0x38
+00723f90	-     bool Moving : 1;                                     // +0x3C
+00723f90	-     bool OldMoving : 1;
+00723f90	- class CTCPhysicsStandard : public CTCPhysicsBase {       // vtable 0x01265F84, 0x88 bytes
+00723f90	-     CThingPhysicsMeshInfo* PPhysicsMeshInfo;             // +0x40
+00723f90	-     C3DVector OffsetVector3D;                            // +0x44
+00723f90	-     CRightHandedSet RHSet;                               // +0x50
+00723f90	-     CRightHandedSet OldRHSet;                            // +0x68
+00723f90	-     long RHSetLastFrameSet;                              // +0x80
+00723f90	-     bool AlwaysFacingMovementDirection : 1;                     // +0x84
+00723f90	-     bool AngledWithGround : 1;
+00723f90	-     bool FeelsGravity : 1;
+00723f90	-     bool FeelsAirResistance : 1;
+00723f90	-     bool OnGround : 1;
+00723f90	-     bool OnMesh : 1;
+00723f90	-     bool InteractsWithThings : 1;
+00723f90	-     bool CollidesWithThings : 1;
+00723f90	-     bool CollidesWithThingsOneWay : 1;                     // +0x85
+00723f90	-     bool CollidesWithLandscape : 1;
+00723f90	-     bool PhysicsEnabled : 1;
+00723f90	-     bool Immoveable : 1;
+00723f90	-     bool NavigationLayers : 1;
+00723f90	-     bool PushableByHero : 1;
+00723f90	-     bool ExcludingCreatures : 1;
+00723f90	-     bool Impassable : 1;
+00723f90	- CTCPhysicsStandard::~CTCPhysicsStandard()
+00723f90	-     if (PPhysicsMeshInfo)
+00723f90	-         delete PPhysicsMeshInfo;
+00723fd0	- // CTCPhysicsStandard::CTCPhysicsStandard(CThing& owner) -- CTCPhysicsBase(owner), no physics mesh info, RHSetLastFrameSet 0, all physics flags clear except FeelsGravity and PhysicsEnabled, then this class's vtable
+00723fd0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723FD0, length 50 bytes.
+00723fd0	- // Leaf: ??0CTCPhysicsStandard
+00723fd0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00723fd0	- // Callees: CTCPhysicsBase::CTCPhysicsBase(CThing&) @ 0x006B0730. Vtable 0x01265F84 = CTCPhysicsStandard (rtti-vtables.tsv); the
+00723fd0	- // chunk label "CTCActivationTrigger::CTCActivationTrigger" is propagated and rejected. Ego_r.pdb CTCPhysicsStandard (0x88
+00723fd0	- // bytes): PPhysicsMeshInfo +0x40, OffsetVector3D +0x44, RHSet +0x50, OldRHSet +0x68, RHSetLastFrameSet +0x80, then sixteen
+00723fd0	- // `bool : 1` flags in the bytes +0x84 / +0x85 (FeelsGravity and PhysicsEnabled are bit 2 of each).
+00723fd0	- // Shape: every bitfield of both bytes is initialised, so VC7.1 folds each byte's eight bit stores into one constant store
+00723fd0	- // (`mov al,4` shared by the two bytes); all initialisers sit before the vtable store (plain members, no member-object
+00723fd0	- // constructors). engine/CTCPhysicsStandard.h / CTCPhysicsBase.h are flattened PDB PODs (no virtuals, opaque bitfield bytes),
+00723fd0	- // so the polymorphic classes are modelled locally with the same offsets.
+00723fd0	- class CRightHandedSet { public: C3DVector Up; C3DVector Forward; };
+00723fd0	+ // CTCPhysicsStandard::CTCPhysicsStandard(CThing& owner) -- CTCPhysicsBase(owner), no physics mesh info, RHSetLastFrameSet 0, all flags clear except FeelsGravity and PhysicsEnabled
+00723fd0	+ // Leaf: ??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z
+00723fd0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00723FD0, 50 bytes; stores the class table 0x01265F84. Callee: CTCPhysicsBase::CTCPhysicsBase(CThing&) 0x006B0730.
+00723fd0	+ // Shape: every bit field of both bytes is initialised, so VC7.1 folds each byte's eight stores into one (`mov al,4` for both).
+00723fd0	+ // TU: the destructor 0x00723F90 stands in front of this constructor in Fable.exe. With both in one file the deleting destructor 0x00724DE0 beside the class table
+00723fd0	+ //   0x01265F84 takes the destructor in line (78 bytes), as Fable.exe has it.
+00723fd0	- class CTCPhysicsBase { public:                        // vtable 0x0125D2C4, 0x40 bytes
+00723fd0	-     unsigned char _body[0x3c];                 // +0x04 CTCBase .. +0x3c Moving/OldMoving
+00723fd0	-     CTCPhysicsBase(CThing& owner);             // 0x006B0730
+00723fd0	- struct CTCPhysicsStandard : CTCPhysicsBase {   // vtable 0x01265F84
+00723fd0	-     CThingPhysicsMeshInfo* PPhysicsMeshInfo;   // +0x40
+00723fd0	-     C3DVector       OffsetVector3D;            // +0x44
+00723fd0	-     CRightHandedSet RHSet;                     // +0x50
+00723fd0	-     CRightHandedSet OldRHSet;                  // +0x68
+00723fd0	-     long            RHSetLastFrameSet;         // +0x80
+00723fd0	-     bool AlwaysFacingMovementDirection : 1;    // +0x84 bit 0
+00723fd0	-     bool AngledWithGround : 1;
+00723fd0	-     bool FeelsGravity : 1;
+00723fd0	-     bool FeelsAirResistance : 1;
+00723fd0	-     bool OnGround : 1;
+00723fd0	-     bool OnMesh : 1;
+00723fd0	-     bool InteractsWithThings : 1;
+00723fd0	-     bool CollidesWithThings : 1;
+00723fd0	-     bool CollidesWithThingsOneWay : 1;         // +0x85 bit 0
+00723fd0	-     bool CollidesWithLandscape : 1;
+00723fd0	-     bool PhysicsEnabled : 1;
+00723fd0	-     bool Immoveable : 1;
+00723fd0	-     bool NavigationLayers : 1;
+00723fd0	-     bool PushableByHero : 1;
+00723fd0	-     bool ExcludingCreatures : 1;
+00723fd0	-     bool Impassable : 1;
+00723fd0	-     CTCPhysicsStandard(CThing& owner);
+00723fd0	+ CTCPhysicsStandard::~CTCPhysicsStandard()
+00723fd0	+     if (PPhysicsMeshInfo)
+00723fd0	+         delete PPhysicsMeshInfo;
+00724de0	- // CTCPhysicsStandard::`scalar deleting destructor'(unsigned int) -- destructor body frees PPhysicsMeshInfo (+0x40); then the CTCPhysicsBase PhysicsDef counted pointer (+0x38) is released and CTCBase's destructor runs; free when bit 0 of the flags is set
+00724de0	- // Leaf: ??_GCTCPhysicsStandard
+00724de0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Member accesses x/y/z respelled to the PDB X/Y/Z.
+00724de0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00724DE0, length 78 bytes (+ int3 padding). CTCPhysicsStandard vtable
+00724de0	- // 0x01265F84 slot 0.
+00724de0	- // Callees: operator delete @ 0x00BFE9BC (the mesh info, then the object), the def's virtual slot 1 (`call [eax+4]`),
+00724de0	- // CTCBase::~CTCBase @ 0x00686830 (stores the CTCBase vtable 0x0125BE0C; the manifest's "~CChunkedFileChunk" label is
+00724de0	- // propagated).
+00724de0	- // Label correction: the manifest's "CThingHolySite::`vector_deleting_destructor'" is propagated; the vtable names the class.
+00724de0	- // Layout: local model. PDB CTCPhysicsBase { Position +0xC, OldPosition +0x18, OldPositionLastFrameSet +0x24, Velocity
+00724de0	- // +0x28, Radius +0x34, CDefPointer<CPhysicsDef> PhysicsDef +0x38, flag bits +0x3C } and CTCPhysicsStandard
+00724de0	- // PPhysicsMeshInfo +0x40 match the retail offsets; engine/CTCPhysicsStandard.h / CTCBase.h model the vptr as a data
+00724de0	- // word, which cannot carry the virtual destructor, so the hierarchy is restated here.
+00724de0	- // Shape: CTCPhysicsStandard declares the destructor (its vtable store comes first, scheduled after the member load);
+00724de0	- // CTCPhysicsBase is an abstract `__declspec(novtable)` class with a `__forceinline` destructor (no CTCPhysicsBase vtable
+00724de0	- // reset; a generated one was called out of line); the mesh info's delete is guarded explicitly (`delete p` of a
+00724de0	- // trivially destructible type emits no null test); the def pointer's release and the destructors are `__forceinline`;
+00724de0	- // a `new` factory pulls the vtable and the ??_G into the TU.
+00724de0	- class CThingPhysicsMeshInfo { public: long m_data; };
+00724de0	+ // CTCPhysicsStandard::`scalar deleting destructor'(unsigned int flags) -- ~CTCPhysicsStandard in line, then operator delete when bit 0 of flags is set; returns this
+00724de0	+ // Leaf: ??_GCTCPhysicsStandard@@UAEPAXI@Z
+00724de0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00724DE0, slot 0 of the class table 0x01265F84 of CTCPhysicsStandard and in no other slot.
+00724de0	+ // TU: VC7.1 writes the function beside the class table. The file of 0x00723FD0 stores the table; that file is included with no code of its own.
+00724de0	- class CPhysicsDef { public:
+00724de0	-     long m_refCount;                                // +0x04
+00724de0	- template <class T> class CDefPointer { public:
+00724de0	-     T* m_p;
+00724de0	-     CDefPointer() : m_p(0) {}
+00724de0	-     FABLE_FORCEINLINE ~CDefPointer()
+00724de0	-         T* p = m_p;
+00724de0	-         if (p) {
+00724de0	-             if (--p->m_refCount == 0)
+00724de0	-                 p->Destroy();
+00724de0	-             m_p = 0;
+00724de0	- class CTCBase { public:
+00724de0	-     CTCBase();
+00724de0	-     CThing* ParentThing;                            // +0x04
+00724de0	-     bool    ToBeRemoved;                            // +0x08
+00724de0	-     bool    IsInGlobalUpdateTCs;                    // +0x09
+00724de0	- struct __declspec(novtable) CTCPhysicsBase : CTCBase {
+00724de0	-     C3DVector                Position;              // +0x0c
+00724de0	-     C3DVector                OldPosition;           // +0x18
+00724de0	-     long                     OldPositionLastFrameSet;   // +0x24
+00724de0	-     C3DVector                Velocity;              // +0x28
+00724de0	-     float                    Radius;                // +0x34
+00724de0	-     CDefPointer<CPhysicsDef> PhysicsDef;            // +0x38
+00724de0	-     unsigned long            m_flags;               // +0x3c Moving / OldMoving bits
+00724de0	-     FABLE_FORCEINLINE virtual ~CTCPhysicsBase() {}
+00724de0	- struct CTCPhysicsStandard : CTCPhysicsBase {
+00724de0	-     CThingPhysicsMeshInfo* PPhysicsMeshInfo;        // +0x40
+00724de0	-     FABLE_FORCEINLINE virtual ~CTCPhysicsStandard()
+00724de0	-         if (PPhysicsMeshInfo)
+00724de0	-             delete PPhysicsMeshInfo;
+00724de0	- CTCPhysicsStandard* NewCTCPhysicsStandard()
+00724de0	-     return new CTCPhysicsStandard;
+00724f50	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00724F50, 45 bytes. Stores vtable 0x0126616C = CTCPhysicsControlled (rtti-vtables.tsv).
+00724f50	- // Callees: CTCPhysicsStandard::CTCPhysicsStandard @ 0x00723FD0 (manifest "CTCActivationTrigger::CTCActivationTrigger", propagated).
+00724f50	- // Layout (PDB CTCPhysicsControlled, 0xac; no engine header): ImpulseVelocity +0x88, ForcedMoveToPos +0x94,
+00724f50	- //   {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xa0, RenderZOffset +0xa4, LastRenderZOffset +0xa8.
+00724f50	- // Shape: everything is stored before the vtable as body assignments in source order: the bit pair cleared in one `and 0FCh`,
+00724f50	+ // Leaf: ??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z
+00724f50	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00724F50, 45 bytes; stores the class table 0x0126616C. Callee: CTCPhysicsStandard::CTCPhysicsStandard(CThing&) 0x00723FD0.
+00724f50	+ // Shape: everything is stored before the class table as body assignments in source order: the bit pair cleared in one `and 0FCh`,
+00724f50	- // Leaf: ??0CTCPhysicsControlled
+00724f50	- // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCPhysicsControlled@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+00724f50	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00724f50	- struct CTCPhysicsStandard {
+00724f50	-     unsigned char _base[0x84];              // +0x04 CTCPhysicsBase + CTCPhysicsStandard members
+00724f50	-     CTCPhysicsStandard(CThing& thing);      // 0x00723FD0
+00724f50	- struct CTCPhysicsControlled : CTCPhysicsStandard {
+00724f50	-     C3DVector ImpulseVelocity;              // +0x88
+00724f50	-     C3DVector ForcedMoveToPos;              // +0x94
+00724f50	-     bool      ForcedMoveToPosSet : 1;       // +0xa0 bit 0
+00724f50	-     bool      ForcedMoveToPosUsePhysics : 1;// +0xa0 bit 1
+00724f50	-     float     RenderZOffset;                // +0xa4
+00724f50	-     float     LastRenderZOffset;            // +0xa8
+00724f50	-     CTCPhysicsControlled(CThing& thing);
+00724fc0	- // CTCPhysicsControlled::ClearMovement() -- zero ImpulseVelocity, clear ForcedMoveToPosSet, set ForcedMoveToPosUsePhysics, zero Velocity
+00724fc0	- // Retry 10: RELOCATION_MATCH -- ImpulseVelocity zeroed through an inline C3DVector::Set(x, y, z) storing Z, Y, X (stores through the member-function this keep the flag byte load after them).
+00724fc0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00724FC0, 48 bytes, CTCPhysicsControlled vtable 0x0126616C slot 35 (catalogued as vfunc_35). No callees.
+00724fc0	- // Layout: CTCPhysicsBase (engine/CTCPhysicsBase.h, 0x40) -> CTCPhysicsStandard (PDB 0x88) -> CTCPhysicsControlled (PDB 0xac):
+00724fc0	- //   ImpulseVelocity +0x88, ForcedMoveToPos +0x94, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xa0,
+00724fc0	- //   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names; C3DVector modelled locally with its inline +=).
+00724fc0	- // Shape: one xor zero register for all six float stores (Z, Y, X order), the bitfield pair updated in one byte read-modify-write.
+00724fc0	- // Leaf: ClearMovement
+00724fc0	+ // CTCPhysicsControlled::ResetMovementState() -- zero ImpulseVelocity, clear ForcedMoveToPosSet, set ForcedMoveToPosUsePhysics, zero Velocity
+00724fc0	+ // Leaf: ?ResetMovementState@CTCPhysicsControlled@@UAEXXZ
+00724fc0	+ // Name: slot 35 of the class table 0x0126616C, Ego_r.pdb and FableWin.pdb.
+00724fc0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00724FC0, 48 bytes. No callees.
+00724fc0	+ // Shape: C3DVector::Clear in line (FableWin.pdb); one xor zero register for all six float stores (Z, Y, X order), the bit pair updated in one byte read-modify-write.
+00724fc0	- class C3DVector { public:
+00724fc0	-     float X, Y, Z;
+00724fc0	-     void Set(float x, float y, float z) { Z = z; Y = y; X = x; }
+00724fc0	-     C3DVector& operator+=(const C3DVector& v) { X += v.X; Y += v.Y; Z += v.Z; return *this; }
+00724fc0	- struct CTCPhysicsStandard : CTCPhysicsBase {
+00724fc0	-     unsigned char _standard[0x48];          // +0x40 PPhysicsMeshInfo, OffsetVector3D, RHSet, OldRHSet, flags
+00724fc0	- struct CTCPhysicsControlled : CTCPhysicsStandard {
+00724fc0	-     C3DVector ImpulseVelocity;              // +0x88
+00724fc0	-     C3DVector ForcedMoveToPos;              // +0x94
+00724fc0	-     bool ForcedMoveToPosSet : 1;     // +0xa0 bit 0
+00724fc0	-     bool ForcedMoveToPosUsePhysics : 1;   // +0xa0 bit 1
+00724fc0	-     float RenderZOffset;                    // +0xa4
+00724fc0	-     float LastRenderZOffset;                // +0xa8
+00724fc0	-     void AddImpulseVelocity(const C3DVector& v);
+00724fc0	-     void ClearMovement();
+00724fc0	-     void SetForcedMoveToPos(const C3DVector& pos, bool usePhysics);
+00724fc0	- void CTCPhysicsControlled::ClearMovement()
+00724fc0	+ void CTCPhysicsControlled::ResetMovementState()
+00724fc0	-     ImpulseVelocity.Set(0.0f, 0.0f, 0.0f);
+00724fc0	+     ImpulseVelocity.Clear();
+00724fc0	-     Velocity_X = Velocity_Y = Velocity_Z = 0.0f;
+00724fc0	+     Velocity.X = Velocity.Y = Velocity.Z = 0.0f;
+00725250	- // CTCPhysicsControlled::AddImpulseVelocity(const C3DVector& v) -- ImpulseVelocity += v
+00725250	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00725250, 51 bytes, CTCPhysicsControlled vtable 0x0126616C slot 81 (catalogued as vfunc_81). No callees.
+00725250	- // Layout: CTCPhysicsStandard (engine/CTCPhysicsStandard.h, 0x88) -> CTCPhysicsControlled (PDB 0xac, no engine header):
+00725250	- //   ImpulseVelocity +0x88, ForcedMoveToPos +0x94, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xa0,
+00725250	- //   RenderZOffset +0xa4, LastRenderZOffset +0xa8 (PDB names; C3DVector modelled locally with its inline +=).
+00725250	- // Shape: the inline C3DVector::operator+= (X member-first, Y/Z argument-first is the compiler's own operand choice).
+00725250	- // Leaf: AddImpulseVelocity
+00725250	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00725250	+ // CTCPhysicsControlled::ApplyControlledImpulse(const C3DVector& impulse) -- ImpulseVelocity += impulse
+00725250	+ // Leaf: ?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z
+00725250	+ // Name: slot 81 of the class table 0x0126616C, Ego_r.pdb and FableWin.pdb.
+00725250	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00725250, 51 bytes. No callees.
+00725250	+ // Shape: the inline C3DVector::operator+= (X member first, Y and Z argument first is the compiler's own operand choice).
+00725250	+ void CTCPhysicsControlled::ApplyControlledImpulse(const C3DVector& impulse)
+00725250	+     ImpulseVelocity += impulse;
+00725250	- struct CTCPhysicsControlled : CTCPhysicsStandard {
+00725250	-     C3DVector ImpulseVelocity;              // +0x88
+00725250	-     C3DVector ForcedMoveToPos;              // +0x94
+00725250	-     unsigned char ForcedMoveToPosSet : 1;   // +0xa0 bit 0
+00725250	-     unsigned char ForcedMoveToPosUsePhysics : 1; // +0xa0 bit 1
+00725250	-     float RenderZOffset;                    // +0xa4
+00725250	-     float LastRenderZOffset;                // +0xa8
+00725250	-     void AddImpulseVelocity(const C3DVector& v);
+00725250	-     void ClearMovement();
+00725250	-     void SetForcedMoveToPos(const C3DVector& pos, bool usePhysics);
+00725250	- void CTCPhysicsControlled::AddImpulseVelocity(const C3DVector& v)
+00725250	-     ImpulseVelocity += v;
+00725290	- // CTCPhysicsControlled::UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos) -- snap the position onto the highest physics mesh under it among the nearby things (sweeping the body sphere down through each mesh) and onto the ground, then update OnMesh / OnGround, the thing stood on and the render Z offset
+00725290	- // Leaf: ?UpdateOnSurface@CTCPhysicsControlled@@QAEXABU?$vector@PAVCThing@@@@AAVC3DVector@@@Z
+00725290	+ // CTCPhysicsControlled::UpdateOnSurface(vector<CThing*>& things, C3DVector& pos) -- snap the position onto the highest physics mesh under it among the nearby things (sweeping the body sphere down through each mesh) and onto the ground, then update OnMesh / OnGround, the thing stood on and the render Z offset
+00725290	+ // Leaf: ?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+00725290	+ // Name: slot 97 of the class table 0x0126616C, Ego_r.pdb and FableWin.pdb.
+00725290	- template <class T> struct vector {                      // STLport vector, 12 bytes
+00725290	-     T* _M_start; T* _M_finish; T* _M_end_of_storage;
+00725290	-     T* begin() const { return _M_start; }
+00725290	-     T* end() const { return _M_finish; }
+00725290	-     void SetThingStandingOn(CTCPhysicsBase* other);     // 0x006AF6D0
+00725290	+     void SetThingStandingOn(const CTCPhysicsBase* other) const;     // 0x006AF6D0
+00725290	- struct CTCPhysicsControlled : CTCPhysicsStandard {
+00725290	+ class CTCPhysicsControlled : public CTCPhysicsStandard { public:
+00725290	-     void UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos);
+00725290	- void CTCPhysicsControlled::UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos)
+00725290	+ void CTCPhysicsControlled::UpdateOnSurface(std::vector<CThing*>& things, C3DVector& pos)
+00725290	-         for (CThing** it = things.begin(); it != things.end(); ++it) {
+00725290	+         for (std::vector<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
+00725ef0	- struct CTCPhysicsControlled {
+00725ef0	-     void* vftable;
+00725ef0	+ // CTCPhysicsControlled::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class is the compiler's own and does nothing itself: ~CTCPhysicsStandard 0x00723F90, then operator delete when bit 0 of flags is set; returns this
+00725ef0	+ // Leaf: ??_GCTCPhysicsControlled@@UAEPAXI@Z
+00725ef0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00725EF0, slot 0 of the class table 0x0126616C of CTCPhysicsControlled and in no other slot.
+00725ef0	+ // TU: VC7.1 writes the function beside the class table. The file of 0x00724F50 stores the table; that file is included with no code of its own.
+00725ef0	- void __fastcall CTCPhysicsControlled_dtor(CTCPhysicsControlled* controlled);
+00725ef0	- void operator delete(void*);
+00725ef0	- void* __fastcall CTCPhysicsControlled_scalar_deleting_destructor(CTCPhysicsControlled* controlled, int edx_unused, unsigned int flags)
+00725ef0	-     CTCPhysicsControlled_dtor(controlled);
+00725ef0	-     if (flags & 1)
+00725ef0	-         operator delete(controlled);
+00725ef0	-     return controlled;
+007266c0	- // CTCPhysicsNavigator::CTCPhysicsNavigator(CThing* thing) -- CTCPhysicsStandard base, not navigating, AdditionalImpulse zeroed, both forced-move bits cleared
+007266c0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x007266C0, 58 bytes. Stores vtable 0x01266314 = CTCPhysicsNavigator (rtti-vtables.tsv), so the
+007266c0	- //   catalogue's "CTCPhysicsBase::CTCPhysicsBase" label is wrong.
+007266c0	- // Callees: CTCPhysicsStandard::CTCPhysicsStandard @ 0x00723FD0 (manifest "CTCActivationTrigger::CTCActivationTrigger", propagated;
+007266c0	- //   CTCPhysicsControlled's constructor calls it too).
+007266c0	- // Layout (PDB CTCPhysicsNavigator, 0xb0, packed 1 -- engine/CTCPhysicsNavigator.h carries the same offsets as a flat struct, so the
+007266c0	- //   polymorphic class is modelled locally for its constructor): Navigating +0x88, PositionToNavigateTo +0x89, AdditionalImpulse +0x95,
+007266c0	- //   ForcedMoveToPos +0xa1, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xad.
+007266c0	- // Shape: Navigating (a plain initialiser) is stored before the vtable; AdditionalImpulse is a C3DVector member built by its inline
+007266c0	- //   value constructor (after the vtable, from the shared zero register); the two bits are body assignments (one `and 0FCh`).
+007266c0	+ // CTCPhysicsNavigator::CTCPhysicsNavigator(CThing& thing) -- CTCPhysicsStandard base, not navigating, AdditionalImpulse zeroed, both forced-move bits cleared
+007266c0	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+007266c0	- #pragma pack(push, 1)
+007266c0	- struct CTCPhysicsStandard {
+007266c0	-     unsigned char _base[0x84];              // +0x04 CTCPhysicsBase + CTCPhysicsStandard members
+007266c0	-     CTCPhysicsStandard(CThing& thing);      // 0x00723FD0
+007266c0	- struct CTCPhysicsNavigator : CTCPhysicsStandard {
+007266c0	-     bool      Navigating;                   // +0x88
+007266c0	-     C3DVector PositionToNavigateTo;         // +0x89
+007266c0	-     C3DVector AdditionalImpulse;            // +0x95
+007266c0	-     C3DVector ForcedMoveToPos;              // +0xa1
+007266c0	-     bool      ForcedMoveToPosSet : 1;       // +0xad bit 0
+007266c0	-     bool      ForcedMoveToPosUsePhysics : 1;// +0xad bit 1
+007266c0	-     CTCPhysicsNavigator(CThing& thing);
+007266c0	- #pragma pack(pop)
+007266c0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007266C0, 58 bytes; stores the class table 0x01266314. Callee: CTCPhysicsStandard::CTCPhysicsStandard(CThing&) 0x00723FD0.
+007266c0	+ // Shape: Navigating (a plain initialiser) is stored before the class table; AdditionalImpulse is a C3DVector member built by its inline
+007266c0	+ //   value constructor (after the class table, from the shared zero register); the two bits are body assignments (one `and 0FCh`).
+00726750	- struct Vec3 { float x, y, z; };
+00726750	- extern int __fastcall CTCPhysicsNavigator_Notify(void* navigator, int edxpass, const Vec3* v);
+00726750	- void __fastcall CTCPhysicsNavigator_SetPosition(void* navigator, int edxpass, const Vec3* v)
+00726750	+ // CTCPhysicsNavigator::SetPosition(const C3DVector& pos) -- the base function, then the target of the navigation becomes the same
+00726750	+ // Leaf: ?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00726750	+ // Name: slot 30 of the class table 0x01266314, Ego_r.pdb and FableWin.pdb.
+00726750	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00726750, 41 bytes. Callee: CTCPhysicsBase::SetPosition 0x006B0C10 (CTCPhysicsStandard does not override it).
+00726750	+ void CTCPhysicsNavigator::SetPosition(const C3DVector& pos)
+00726750	-     CTCPhysicsNavigator_Notify(navigator, edxpass, v);
+00726750	-     *(Vec3*)((char*)navigator + 0x89) = *v;
+00726750	+     CTCPhysicsBase::SetPosition(pos);
+00726750	+     PositionToNavigateTo = pos;
+00726780	- // CTCPhysicsNavigator::AddImpulse(const C3DVector& impulse) -- AdditionalImpulse += impulse
+00726780	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00726780, 51 bytes, CTCPhysicsNavigator vtable 0x01266314 slot 81 (catalogued as vfunc_81;
+00726780	- //   CTCPhysicsControlled 0x00725250 is the same slot on ImpulseVelocity). No callees.
+00726780	- // Layout: engine/CTCPhysicsNavigator.h (packed 1: AdditionalImpulse_X/Y/Z at +0x95/+0x99/+0x9d), viewed as a C3DVector.
+00726780	- // Shape: the inline C3DVector += (X member-first, Y/Z argument-first is the compiler's operand choice).
+00726780	- // Leaf: AddImpulse
+00726780	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00726780	+ // CTCPhysicsNavigator::ApplyControlledImpulse(const C3DVector& impulse) -- AdditionalImpulse += impulse
+00726780	+ // Leaf: ?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00726780	+ // Name: slot 81 of the class table 0x01266314, Ego_r.pdb and FableWin.pdb.
+00726780	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00726780, 51 bytes. No callees.
+00726780	+ // Shape: the inline C3DVector::operator+= (X member first, Y and Z argument first is the compiler's own operand choice).
+00726780	+ void CTCPhysicsNavigator::ApplyControlledImpulse(const C3DVector& impulse)
+00726780	+     AdditionalImpulse += impulse;
+00726780	- struct CTCPhysicsNavigator_Methods : CTCPhysicsNavigator {
+00726780	-     C3DVector& AdditionalImpulseVector() { return *reinterpret_cast<C3DVector*>(&AdditionalImpulse_X); }
+00726780	-     void AddImpulse(const C3DVector& impulse);
+00726780	- void CTCPhysicsNavigator_Methods::AddImpulse(const C3DVector& impulse)
+00726780	-     AdditionalImpulseVector() += impulse;
+00727200	- struct CTCPhysicsNavigator {
+00727200	-     void* vftable;
+00727200	+ // CTCPhysicsNavigator::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class is the compiler's own and does nothing itself: ~CTCPhysicsStandard 0x00723F90, then operator delete when bit 0 of flags is set; returns this
+00727200	+ // Leaf: ??_GCTCPhysicsNavigator@@UAEPAXI@Z
+00727200	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00727200, slot 0 of the class table 0x01266314 of CTCPhysicsNavigator and in no other slot.
+00727200	+ // TU: VC7.1 writes the function beside the class table. The file of 0x007266C0 stores the table; that file is included with no code of its own.
+00727200	- void __fastcall CTCPhysicsNavigator_dtor(CTCPhysicsNavigator* navigator);
+00727200	- void operator delete(void*);
+00727200	- void* __fastcall CTCPhysicsNavigator_scalar_deleting_destructor(CTCPhysicsNavigator* navigator, int edx_unused, unsigned int flags)
+00727200	-     CTCPhysicsNavigator_dtor(navigator);
+00727200	-     if (flags & 1)
+00727200	-         operator delete(navigator);
+00727200	-     return navigator;
+008803e0	- // CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const -- sphere/sphere test of this body placed at pos against other; on contact fill the response with the unit normal and the contact position
+008803e0	+ // Leaf: ?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+008803e0	+ // CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const -- sphere/sphere test of this body placed at pos against other; on contact fill the response with the unit normal and the contact position
+008803e0	-     bool HasSphereSphereCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const;
+008803e0	+     bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const;
+008803e0	- bool CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase* other, const C3DVector& pos, CPhysicsCollideResponse* response) const
+008803e0	+ bool CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const
+008803e0	-     float otherRadius = other->Radius;
+008803e0	+     float otherRadius = other.Radius;
+008803e0	-     C3DVector d(pos.X - other->Position.X, pos.Y - other->Position.Y, (radius + pos.Z) - (otherRadius + other->Position.Z));
+008803e0	+     C3DVector d(pos.X - other.Position.X, pos.Y - other.Position.Y, (radius + pos.Z) - (otherRadius + other.Position.Z));
+008803e0	-         response->CollideNormal = d;
+008803e0	-         response->CollidePos = pos;
+008803e0	+         response.CollideNormal = d;
+008803e0	+         response.CollidePos = pos;
+00880510	- // CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const -- the sphere test at 'to' (0x008803E0); on contact move the contact point back along the from->to direction by both radii and drop it by this radius
+00880510	+ // Leaf: ?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+00880510	+ // Name: Ego_r.pdb and FableWin.pdb; HasSphereSphereCollidedAt is 0x008803E0.
+00880510	+ // CTCPhysicsBase::HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const -- the sphere test at 'to' (0x008803E0); on contact move the contact point back along the from->to direction by both radii and drop it by this radius
+00880510	-     bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const;
+00880510	+     bool HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const;
+00880510	- bool CTCPhysicsBase::HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const
+00880510	+ bool CTCPhysicsBase::HasSphereSphereCollidedFromTo(const CTCPhysicsBase& other, const C3DVector& from, const C3DVector& to, CPhysicsCollideResponse& response) const
+00880800	- // CTCPhysicsBase::HasCollidedWithThingAt(CTCPhysicsBase* other, const C3DVector& pos, const C3DVector& otherPos) -- a body with a physics mesh never collides here; otherwise the sphere/sphere test
+00880800	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00880800, 52 bytes, CTCPhysicsBase vtable slot 91.
+00880800	- // Callees: virtual slot 93 (+0x174) on the OTHER body (its physics-mesh info), CTCPhysicsBase::HasSphereSphereCollidedAt @ 0x008803E0.
+00880800	- // Layout: only the vtable is touched (engine/CTCPhysicsBase.h for the class; a vtable-shaped view for the slot).
+00880800	- // Shape: `if (info) return false;` (an `xor al,al` exit with its own epilogue) then the forwarded call; bool result.
+00880800	- // Leaf: HasCollidedWithThingAt
+00880800	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+00880800	+ // CTCPhysicsBase::HasCollidedWithThingAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const -- a body with a physics mesh never collides here; otherwise the sphere test
+00880800	+ // Leaf: ?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+00880800	+ // Name: slot 91 of the class table 0x0125D2C4, Ego_r.pdb and FableWin.pdb.
+00880800	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00880800, 52 bytes. Callees: slot 93 (+0x174, GetPhysicsMeshInfo) of the OTHER body, CTCPhysicsBase::HasSphereSphereCollidedAt 0x008803E0.
+00880800	+ // Shape: `if (info) return false;` (an `xor al,al` exit with its own epilogue), then the forwarded call.
+00880800	+ bool CTCPhysicsBase::HasCollidedWithThingAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const
+00880800	+     if (other.GetPhysicsMeshInfo())
+00880800	+         return false;
+00880800	+     return HasSphereSphereCollidedAt(other, pos, response);
+00880800	- struct CTCPhysicsBaseVirtuals {                    // vtable-shaped view of `this` (slot = offset / 4)
+00880800	- struct CTCPhysicsBase_Methods : CTCPhysicsBase {
+00880800	-     bool HasSphereSphereCollidedAt(CTCPhysicsBase_Methods* other, const C3DVector& pos, const C3DVector& otherPos);   // 0x008803E0
+00880800	-     bool HasCollidedWithThingAt(CTCPhysicsBase_Methods* other, const C3DVector& pos, const C3DVector& otherPos);
+00880800	- bool CTCPhysicsBase_Methods::HasCollidedWithThingAt(CTCPhysicsBase_Methods* other, const C3DVector& pos, const C3DVector& otherPos)
+00880800	-     if (reinterpret_cast<CTCPhysicsBaseVirtuals*>(other)->GetPhysicsMeshInfo())
+00880800	-         return false;
+00880800	-     return HasSphereSphereCollidedAt(other, pos, otherPos);
+008e5480	- // CTCPhysicsStandard::GetOnSurfaceParameters(const vector<CThing*>& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface) -- when this body collides with things, probe each colliding thing's physics for a surface just under the position (within 0.15 above it and above the lowest reachable height) and record it; on the ground when within 0.04 of the ground height
+008e5480	- // Leaf: ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+008e5480	+ // CTCPhysicsStandard::GetOnSurfaceParameters(vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const -- when this body collides with things, probe each colliding thing's physics for a surface just under the position (within 0.15 above it and above the lowest reachable height) and record it; on the ground when within 0.04 of the ground height
+008e5480	+ // Leaf: ?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+008e5480	+ // Name: Ego_r.pdb and FableWin.pdb.
+008e5480	- struct CThingVector {                               // STLport vector<CThing*>
+008e5480	-     CThing** _M_start;
+008e5480	-     CThing** _M_finish;
+008e5480	-     CThing** _M_end_of_storage;
+008e5480	-     void GetOnSurfaceParameters(const CThingVector& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface);
+008e5480	+     void GetOnSurfaceParameters(std::vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const;
+008e5480	- void CTCPhysicsStandard::GetOnSurfaceParameters(const CThingVector& things, bool& onSurface, bool& onGround, const C3DVector& pos, CTCPhysicsBase*& surface)
+008e5480	+ void CTCPhysicsStandard::GetOnSurfaceParameters(std::vector<CThing*>& things, bool& onSurface, bool& onGround, C3DVector& pos, CTCPhysicsBase*& surface) const
+008e5480	-         for (CThing** it = things._M_start; it != things._M_finish; ++it) {
+008e5480	+         for (std::vector<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
+008e55e0	- // CTCPhysicsStandard::UpdateOnSurface(const vector<CThing*>& nearbyThings, const C3DVector& position) -- recompute the on-mesh / on-ground state and the thing stood on at the position, store the two flags, and record the thing stood on (none while on the ground)
+008e55e0	- // Leaf: UpdateOnSurface
+008e55e0	+ // CTCPhysicsStandard::UpdateOnSurface(vector<CThing*>& nearbyThings, C3DVector& position) -- recompute the on-mesh / on-ground state and the thing stood on at the position, store the two flags, and record the thing stood on (none while on the ground)
+008e55e0	+ // Leaf: ?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+008e55e0	+ // Name: slot 97 of the class table 0x01265F84, Ego_r.pdb and FableWin.pdb.
+008e55e0	- // Callees: CTCPhysicsStandard::GetOnSurfaceParameters(const vector<CThing*>&, bool&, bool&, const C3DVector&, CTCPhysicsBase*&)
+008e55e0	- //   @ 0x008E5480, CTCPhysicsBase::SetThingStandingOn(CTCPhysicsBase*) @ 0x006AF6D0.
+008e55e0	+ // Callees: CTCPhysicsStandard::GetOnSurfaceParameters(vector<CThing*>&, bool&, bool&, C3DVector&, CTCPhysicsBase*&) const
+008e55e0	+ //   @ 0x008E5480, CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase*) const @ 0x006AF6D0.
+008e55e0	- struct CThingVector { CThing** _M_start; CThing** _M_finish; CThing** _M_end_of_storage; };   // STLport vector<CThing*>
+008e55e0	-     void SetThingStandingOn(CTCPhysicsBase* standingOn);   // 0x006AF6D0
+008e55e0	+     void SetThingStandingOn(const CTCPhysicsBase* other) const;   // 0x006AF6D0
+008e55e0	- struct CTCPhysicsStandard : CTCPhysicsBase {
+008e55e0	+ class CTCPhysicsStandard : public CTCPhysicsBase { public:
+008e55e0	-     void GetOnSurfaceParameters(const CThingVector& nearbyThings, bool& onMesh, bool& onGround, const C3DVector& position, CTCPhysicsBase*& standingOn);   // 0x008E5480
+008e55e0	-     void UpdateOnSurface(const CThingVector& nearbyThings, const C3DVector& position);
+008e55e0	+     void GetOnSurfaceParameters(std::vector<CThing*>& nearbyThings, bool& onMesh, bool& onGround, C3DVector& position, CTCPhysicsBase*& standingOn) const;   // 0x008E5480
+008e55e0	- void CTCPhysicsStandard::UpdateOnSurface(const CThingVector& nearbyThings, const C3DVector& position)
+008e55e0	+ void CTCPhysicsStandard::UpdateOnSurface(std::vector<CThing*>& nearbyThings, C3DVector& position)
+CTCPhysicsBase.h	(header) see README
+CTCPhysicsControlled.h	(header) see README
+CTCPhysicsNavigator.h	(header) see README
+CTCPhysicsStandard.h	(header) see README
+CTCPhysicsLight.h	(header) see README

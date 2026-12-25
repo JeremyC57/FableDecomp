@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	013b8adc	?g_mousePositionY@@3MA	the address is the Y inside the PDB object GPosition 0x013B8AD8 now, no name of its own	was:?g_mousePositionY@@3MA

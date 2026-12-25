@@ -1,0 +1,4 @@
+address	field	old	new
+0053fe50	name	CEditBox::AddCharacter	NUISystem::CEditBox::AddCharacter
+00542330	name	CIconText::CIconText	NUISystem::CIconText::CIconText
+0055aef0	name	CClickable::OnUnhovered	NUISystem::CClickable::OnUnhovered

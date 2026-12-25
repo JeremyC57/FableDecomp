@@ -1,5 +1,6 @@
-// CTCPhysicsControlled::UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos) -- snap the position onto the highest physics mesh under it among the nearby things (sweeping the body sphere down through each mesh) and onto the ground, then update OnMesh / OnGround, the thing stood on and the render Z offset
-// Leaf: ?UpdateOnSurface@CTCPhysicsControlled@@QAEXABU?$vector@PAVCThing@@@@AAVC3DVector@@@Z
+// CTCPhysicsControlled::UpdateOnSurface(vector<CThing*>& things, C3DVector& pos) -- snap the position onto the highest physics mesh under it among the nearby things (sweeping the body sphere down through each mesh) and onto the ground, then update OnMesh / OnGround, the thing stood on and the render Z offset
+// Leaf: ?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+// Name: slot 97 of the class table 0x0126616C, Ego_r.pdb and FableWin.pdb.
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: the shared const float 1e-4f at 0x0129BA3C is ?DELTA_NOTIONAL_ZERO@@3MB (raw Ego_r public + typed data record; was EPSILON).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00725290, length 481 bytes (+ int3 padding), esp frame, `ret 8`.
@@ -34,11 +35,8 @@ public:
 };
 class CTCPhysicsBase;
 #include "engine/CThing.h"
-template <class T> struct vector {                      // STLport vector, 12 bytes
-    T* _M_start; T* _M_finish; T* _M_end_of_storage;
-    T* begin() const { return _M_start; }
-    T* end() const { return _M_finish; }
-};
+#define FABLE_RETAIL_STLP_VECTOR
+#include "stlport/fable_containers.h"
 extern const float DELTA_NOTIONAL_ZERO;     // 0x0129BA3C (1e-4f)
 
 #define FILL10(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3(); \
@@ -69,7 +67,7 @@ protected:
     CWorldMap& GetWorldMap();   // 0x006AF620 Ego_r.pdb (was GetWorldMap)
     void ModifyResponseForNearVerticalSlopes(CPhysicsCollideResponse& response) const;   // 0x006B0610 (Ego_r 0x006ED540 + FableWin: protected const, reference; NF33)
 public:
-    void SetThingStandingOn(CTCPhysicsBase* other);     // 0x006AF6D0
+    void SetThingStandingOn(const CTCPhysicsBase* other) const;     // 0x006AF6D0
 };
 struct CTCPhysicsStandard : CTCPhysicsBase {
     unsigned char _pad38[0x84 - 0x38];
@@ -83,17 +81,18 @@ struct CTCPhysicsStandard : CTCPhysicsBase {
     bool CollidesWithThings : 1;                        // bit 7
     unsigned char _pad85[3];
 };
-struct CTCPhysicsControlled : CTCPhysicsStandard {
+class CTCPhysicsControlled : public CTCPhysicsStandard { public:
     C3DVector ImpulseVelocity;                          // +0x88
     C3DVector ForcedMoveToPos;                          // +0x94
     bool      ForcedMoveToPosSet : 1;                   // +0xa0 bit 0
     bool      ForcedMoveToPosUsePhysics : 1;            // +0xa0 bit 1
     float     RenderZOffset;                            // +0xa4
     float     LastRenderZOffset;                        // +0xa8
-    void UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos);
+private:
+    virtual void UpdateOnSurface(std::vector<CThing*>& things, C3DVector& pos);
 };
 
-void CTCPhysicsControlled::UpdateOnSurface(const vector<CThing*>& things, C3DVector& pos)
+void CTCPhysicsControlled::UpdateOnSurface(std::vector<CThing*>& things, C3DVector& pos)
 {
     LastRenderZOffset = RenderZOffset;
     CTCPhysicsBase* standingOn = 0;
@@ -104,7 +103,7 @@ void CTCPhysicsControlled::UpdateOnSurface(const vector<CThing*>& things, C3DVec
             radius = 0.5f;
         C3DVector down(0.0f, 0.0f, -radius);
         CPhysicsCollideResponse response;
-        for (CThing** it = things.begin(); it != things.end(); ++it) {
+        for (std::vector<CThing*>::iterator it = things.begin(); it != things.end(); ++it) {
             CTCPhysicsBase* other = (*it)->GetPhysicsTC();
             if (other->IsSolidSurface() && other->GetPhysicsMeshInfo()) {
                 C3DVector to = pos + down;

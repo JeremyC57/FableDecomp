@@ -1,0 +1,4 @@
+address	module	name	manifest_name_now	manifest_module_now
+0053fe50	NUISystem::CEditBox	AddCharacter	AddCharacter	CEditBox
+00542330	NUISystem::CIconText	CIconText	CIconText	CIconText
+0055aef0	NUISystem::CClickable	OnUnhovered	OnUnhovered	CClickable
