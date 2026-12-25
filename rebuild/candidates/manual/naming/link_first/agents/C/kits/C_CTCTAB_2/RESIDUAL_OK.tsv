@@ -1,0 +1,5 @@
+symbol	reason
+??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z	respell_batch: the text census greps `CRetailList_node0x10::CRetailList_node0x10`, which also matches 68 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004DB60E
+?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z	respell_batch: the text census greps `CDefClassBase::GetSubDef`, which also matches 772 other landed rows and 363 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007EA960
+?OnInitialActivate@CTCTargetingBase@@QAEXXZ	respell_batch: the text census greps `CTCTargetingBase::OnInitialActivate`, which also matches 0 other landed rows and 4 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007F59C0
+?_M_erase@CCharStringSet@@QAEXPAU_Rb_tree_node_base@@@Z	respell_batch: the text census greps `CCharStringSet::_M_erase`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004ABA70
