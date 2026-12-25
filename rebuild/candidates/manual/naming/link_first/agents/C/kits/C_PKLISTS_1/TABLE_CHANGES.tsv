@@ -1,0 +1,194 @@
+action	symbol	target	witness	note
+delete	??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ	00c24990	00c24990	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24990,00c249c0,01213050)
+delete	??8@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25ce0	00c24760	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24760,00c247a0)
+delete	??M@YI_NABVCUnprovenKey_00c24760@@0@Z	00c25d50	00c24780	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24780,00c247c0)
+delete	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	012b3ba0	00c24940	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24940)
+delete	??_G?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z	00c249c0	00c249c0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c249c0)
+delete	?Add_00c235b0@T@@QAEXH@Z	00c235b0	00c235b0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c235b0)
+delete	?Add_00c236c0@T@@QAEXH@Z	00c236c0	00c236c0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c236c0)
+delete	?Add_00c237d0@T@@QAEXH@Z	00c237d0	00c237d0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c237d0)
+delete	?Add_00c238e0@T@@QAEXH@Z	00c238e0	00c238e0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c238e0)
+delete	?Find@?$PKCTRList@UCSoundEventEntry@@@@UAEPAUCSoundEventEntry@@PBU2@@Z	00c238a0	00c238a0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c238a0)
+delete	?Find_00c23570@T@@QAE_NPAX@Z	00c23570	00c23570	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23570)
+delete	?Find_00c23680@T@@QAE_NPAX@Z	00c23680	00c23680	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23680)
+delete	?Find_00c23790@T@@QAE_NPAX@Z	00c23790	00c23790	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23790)
+delete	?ForwardToMemberVirtual_00c245e0@T@@QAEXH@Z	00c245e0	00c245e0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c245e0)
+delete	?ForwardToMemberVirtual_00c24740@T@@QAEXH@Z	00c24740	00c24740	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24740)
+delete	?ForwardToMemberVirtual_00c248a0@T@@QAEXH@Z	00c248a0	00c248a0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c248a0)
+delete	?ForwardToMemberVirtual_00c24aa0@T@@QAEXH@Z	00c24aa0	00c24aa0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24aa0)
+delete	?ForwardToMemberVirtual_00c24cf0@T@@QAEXH@Z	00c24cf0	00c24cf0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24cf0)
+delete	?ForwardToMemberVirtual_00c24e50@T@@QAEXH@Z	00c24e50	00c24e50	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24e50)
+delete	?ForwardToMemberVirtual_00c24fb0@T@@QAEXH@Z	00c24fb0	00c24fb0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24fb0)
+delete	?ForwardToMemberVirtual_00c300a0@T@@QAEXH@Z	00c300a0	00c300a0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c300a0)
+delete	?ForwardToMemberVirtual_00c301f0@T@@QAEXH@Z	00c301f0	00c301f0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c301f0)
+delete	?ForwardToMemberVirtual_00c3b4b0@T@@QAEXH@Z	00c3b4b0	00c3b4b0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c3b4b0)
+delete	?GetBlock@SEventKey@@QBEPAUSEventBlock@@XZ	00c25c60	00c25ce0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c25ce0,00c25d50)
+delete	?GetIntMember_00c25c60@T@@QAEHXZ	00c25c60	00c25c60	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c25c60)
+delete	?IsEqual@CSampleIndexMap@@UBEHPBX0@Z	00c3b4d0	00c3b4d0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c3b4d0)
+delete	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z	00c3b520	00c3b520	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c3b520)
+delete	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z	00c3b540	00c3b540	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c3b540)
+delete	?IsLess@CSampleIndexMap@@UBEHPBX0@Z	00c3b500	00c3b500	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c3b500)
+delete	?MorphToArray_00c23550@T@@QAEXXZ	00c23550	00c23550	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23550)
+delete	?MorphToArray_00c23660@T@@QAEXXZ	00c23660	00c23660	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23660)
+delete	?MorphToArray_00c23770@T@@QAEXXZ	00c23770	00c23770	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23770)
+delete	?MorphToArray_00c23880@T@@QAEXXZ	00c23880	00c23880	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23880)
+delete	?MorphToTree_00c23560@T@@QAEXXZ	00c23560	00c23560	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23560)
+delete	?MorphToTree_00c23670@T@@QAEXXZ	00c23670	00c23670	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23670)
+delete	?MorphToTree_00c23780@T@@QAEXXZ	00c23780	00c23780	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23780)
+delete	?MorphToTree_00c23890@T@@QAEXXZ	00c23890	00c23890	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23890)
+delete	?PKCTRList_IsEqual_00c23200@@YG_NPAX0@Z	00c23200	00c23200	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23200)
+delete	?PKCTRList_IsEqual_00c23340@@YG_NPAX0@Z	00c23340	00c23340	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23340)
+delete	?PKCTRList_IsEqual_00c24600@@YG_NPAX0@Z	00c24600	00c24600	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24600)
+delete	?PKCTRList_IsEqual_00c248c0@@YG_NPAX0@Z	00c248c0	00c248c0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c248c0)
+delete	?PKCTRList_IsEqual_00c24ac0@@YG_NPAUT@@0@Z	00c24ac0	00c24ac0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24ac0)
+delete	?PKCTRList_IsEqual_00c24fd0@@YG_NPAX0@Z	00c24fd0	00c24fd0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24fd0)
+delete	?PKCTRList_IsEqual_00c300c0@@YG_NPAUT@@0@Z	00c300c0	00c300c0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c300c0)
+delete	?PKCTRList_IsKeyEqual_00c23240@@YG_NPAUA@@PAUB@@@Z	00c23240	00c23240	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23240)
+delete	?PKCTRList_IsKeyEqual_00c24640@@YG_NPAUA@@PAUB@@@Z	00c24640	00c24640	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24640)
+delete	?PKCTRList_IsKeyEqual_00c24900@@YG_NPAUA@@PAUB@@@Z	00c24900	00c24900	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24900)
+delete	?PKCTRList_IsKeyEqual_00c24b00@@YG_NPAUT@@0@Z	00c24b00	00c24b00	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24b00)
+delete	?PKCTRList_IsKeyEqual_00c25010@@YG_NPAUA@@PAUB@@@Z	00c25010	00c25010	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c25010)
+delete	?PKCTRList_IsKeyEqual_00c30100@@YG_NPAUT@@0@Z	00c30100	00c30100	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c30100)
+delete	?PKCTRList_IsKeyLess_00c23260@@YGHPAUA@@PAUB@@@Z	00c23260	00c23260	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23260)
+delete	?PKCTRList_IsKeyLess_00c24660@@YGHPAUA@@PAUB@@@Z	00c24660	00c24660	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24660)
+delete	?PKCTRList_IsKeyLess_00c24920@@YGHPAUA@@PAUB@@@Z	00c24920	00c24920	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24920)
+delete	?PKCTRList_IsKeyLess_00c24b20@@YGHPAUT@@0@Z	00c24b20	00c24b20	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24b20)
+delete	?PKCTRList_IsKeyLess_00c25030@@YGHPAUA@@PAUB@@@Z	00c25030	00c25030	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c25030)
+delete	?PKCTRList_IsKeyLess_00c30120@@YGHPAUT@@0@Z	00c30120	00c30120	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c30120)
+delete	?PKCTRList_IsLess_00c23360@@YGHII@Z	00c23360	00c23360	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c23360)
+delete	?PKCTRList_IsLess_00c24ae0@@YGHPAUT@@0@Z	00c24ae0	00c24ae0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c24ae0)
+delete	?PKCTRList_IsLess_00c300e0@@YGHPAUT@@0@Z	00c300e0	00c300e0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c300e0)
+delete	?Remove@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAUCSoundEventEntry@@@Z	00c238c0	00c238c0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c238c0)
+delete	?Visit@?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEXPAX@Z	00c249a0	00c249a0	respell_batch C_PKLISTS_1: every binder of this spelling is respelt (00c249a0)
+add	?MorphToArray@?$PKCTRList@UCStreamBuffer@@@@UAEXXZ	00c22f40	00c22f40	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22f40
+add	?MorphToTree@?$PKCTRList@UCStreamBuffer@@@@UAEXXZ	00c22f50	00c22f50	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22f50
+add	?Find@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@PBU2@@Z	00c22f60	00c22f60	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22f60
+add	?Remove@?$PKCTRList@UCStreamBuffer@@@@UAEXPAUCStreamBuffer@@@Z	00c22f80	00c22f80	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22f80
+add	?Add@?$PKCTRList@UCStreamBuffer@@@@UAEXPAUCStreamBuffer@@@Z	00c22fa0	00c22fa0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22fa0
+add	?GetFirst@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@XZ	00c22fc0	00c22fc0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22fc0
+add	?GetLast@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@XZ	00c22fd0	00c22fd0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22fd0
+add	?GetItemByIndex@?$PKCTRList@UCStreamBuffer@@@@UAEPAUCStreamBuffer@@J@Z	00c22fe0	00c22fe0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22fe0
+add	?Reserve@?$PKCTRList@UCStreamBuffer@@@@UAEXJ@Z	00c22ff0	00c22ff0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c22ff0
+add	?GetCount@?$PKCTRList@UCStreamBuffer@@@@UAEJXZ	00c23000	00c23000	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23000
+add	?TransferAllFrom@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z	00c23010	00c23010	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23010
+add	?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UAEPAUCStreamBuffer@@ABK@Z	00c23080	00c23080	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23080
+add	?IsEqual@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z	00c230a0	00c230a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c230a0
+add	?IsLess@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z	00c230c0	00c230c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c230c0
+add	?IsKeyEqual@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z	00c230e0	00c230e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c230e0
+add	?IsKeyLess@?$PKCTRKeyedList@UCStreamBuffer@@K$1?GetLastUse@1@QBEABKXZ@@UBEHPBX0@Z	00c23100	00c23100	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23100
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z	00c23170	00c23170	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23170
+add	?FindByKey@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UAEPAUCStreamBuffer@@ABK@Z	00c231e0	00c231e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c231e0
+add	?IsEqual@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z	00c23200	00c23200	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23200
+add	?IsLess@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z	00c23220	00c23220	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23220
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z	00c23240	00c23240	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23240
+add	?IsKeyLess@?$PKCTRMultiKeyedList@UCStreamBuffer@@K$1?GetUsers@1@QBEABKXZ@@UBEHPBX0@Z	00c23260	00c23260	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23260
+add	?TransferAllFrom@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z	00c232d0	00c232d0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c232d0
+add	?IsEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	00c23340	00c23340	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23340
+add	?IsLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	00c23360	00c23360	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23360
+add	?IsKeyEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	00c23370	00c23370	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23370
+add	?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	00c23420	00c23420	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23420
+add	?MorphToArray@?$PKCTRList@VCPooledResource@@@@UAEXXZ	00c23550	00c23550	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23550
+add	?MorphToTree@?$PKCTRList@VCPooledResource@@@@UAEXXZ	00c23560	00c23560	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23560
+add	?Find@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@PBV2@@Z	00c23570	00c23570	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23570
+add	?Add@?$PKCTRList@VCPooledResource@@@@UAEXPAVCPooledResource@@@Z	00c235b0	00c235b0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c235b0
+add	?GetFirst@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@XZ	00c235d0	00c235d0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c235d0
+add	?GetLast@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@XZ	00c235e0	00c235e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c235e0
+add	?GetItemByIndex@?$PKCTRList@VCPooledResource@@@@UAEPAVCPooledResource@@J@Z	00c235f0	00c235f0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c235f0
+add	?Reserve@?$PKCTRList@VCPooledResource@@@@UAEXJ@Z	00c23600	00c23600	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23600
+add	?GetCount@?$PKCTRList@VCPooledResource@@@@UAEJXZ	00c23610	00c23610	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23610
+add	?MorphToArray@?$PKCTRList@VCSoundControl@@@@UAEXXZ	00c23660	00c23660	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23660
+add	?MorphToTree@?$PKCTRList@VCSoundControl@@@@UAEXXZ	00c23670	00c23670	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23670
+add	?Find@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@PBV2@@Z	00c23680	00c23680	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23680
+add	?Add@?$PKCTRList@VCSoundControl@@@@UAEXPAVCSoundControl@@@Z	00c236c0	00c236c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c236c0
+add	?GetFirst@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@XZ	00c236e0	00c236e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c236e0
+add	?GetLast@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@XZ	00c236f0	00c236f0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c236f0
+add	?GetItemByIndex@?$PKCTRList@VCSoundControl@@@@UAEPAVCSoundControl@@J@Z	00c23700	00c23700	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23700
+add	?Reserve@?$PKCTRList@VCSoundControl@@@@UAEXJ@Z	00c23710	00c23710	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23710
+add	?GetCount@?$PKCTRList@VCSoundControl@@@@UAEJXZ	00c23720	00c23720	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23720
+add	?MorphToArray@?$PKCTRList@UCSoundEvent@@@@UAEXXZ	00c23770	00c23770	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23770
+add	?MorphToTree@?$PKCTRList@UCSoundEvent@@@@UAEXXZ	00c23780	00c23780	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23780
+add	?Find@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@PBU2@@Z	00c23790	00c23790	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23790
+add	?Add@?$PKCTRList@UCSoundEvent@@@@UAEXPAUCSoundEvent@@@Z	00c237d0	00c237d0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c237d0
+add	?GetFirst@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ	00c237f0	00c237f0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c237f0
+add	?GetLast@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@XZ	00c23800	00c23800	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23800
+add	?GetItemByIndex@?$PKCTRList@UCSoundEvent@@@@UAEPAUCSoundEvent@@J@Z	00c23810	00c23810	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23810
+add	?Reserve@?$PKCTRList@UCSoundEvent@@@@UAEXJ@Z	00c23820	00c23820	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23820
+add	?GetCount@?$PKCTRList@UCSoundEvent@@@@UAEJXZ	00c23830	00c23830	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23830
+add	?MorphToArray@?$PKCTRList@UCCodaPlayback@@@@UAEXXZ	00c23880	00c23880	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23880
+add	?MorphToTree@?$PKCTRList@UCCodaPlayback@@@@UAEXXZ	00c23890	00c23890	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23890
+add	?Find@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@PBU2@@Z	00c238a0	00c238a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c238a0
+add	?Remove@?$PKCTRList@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z	00c238c0	00c238c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c238c0
+add	?Add@?$PKCTRList@UCCodaPlayback@@@@UAEXPAUCCodaPlayback@@@Z	00c238e0	00c238e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c238e0
+add	?GetFirst@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ	00c23900	00c23900	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23900
+add	?GetLast@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@XZ	00c23910	00c23910	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23910
+add	?GetItemByIndex@?$PKCTRList@UCCodaPlayback@@@@UAEPAUCCodaPlayback@@J@Z	00c23920	00c23920	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23920
+add	?Reserve@?$PKCTRList@UCCodaPlayback@@@@UAEXJ@Z	00c23930	00c23930	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23930
+add	?GetCount@?$PKCTRList@UCCodaPlayback@@@@UAEJXZ	00c23940	00c23940	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c23940
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	00c24570	00c24570	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24570
+add	?FindByKey@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UAEPAUCSoundEvent@@ABK@Z	00c245e0	00c245e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c245e0
+add	?IsEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24600	00c24600	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24600
+add	?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24620	00c24620	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24620
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24640	00c24640	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24640
+add	?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24660	00c24660	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24660
+add	?TransferAllFrom@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	00c246d0	00c246d0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c246d0
+add	?FindByKey@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UAEPAUCSoundEvent@@ABVCSampleRef@@@Z	00c24740	00c24740	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24740
+add	?IsEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z	00c24760	00c24760	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24760
+add	??8@YI_NABVCSampleRef@@0@Z	00c25ce0	00c24760	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24760
+add	?IsLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z	00c24780	00c24780	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24780
+add	??M@YI_NABVCSampleRef@@0@Z	00c25d50	00c24780	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24780
+add	?IsKeyEqual@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z	00c247a0	00c247a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c247a0
+add	?IsKeyLess@?$PKCTRKeyedList@UCSoundEvent@@VCSampleRef@@$1?GetSampleRef@1@QBEABV2@XZ@@UBEHPBX0@Z	00c247c0	00c247c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c247c0
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEXPAV?$PKCTRList@UCCodaPlayback@@@@@Z	00c24830	00c24830	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24830
+add	?FindByKey@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UAEPAUCCodaPlayback@@ABK@Z	00c248a0	00c248a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c248a0
+add	?IsEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c248c0	00c248c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c248c0
+add	?IsLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c248e0	00c248e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c248e0
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24900	00c24900	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24900
+add	?IsKeyLess@?$PKCTRMultiKeyedList@UCCodaPlayback@@K$1?GetPriority@1@QBEABKXZ@@UBEHPBX0@Z	00c24920	00c24920	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24920
+add	?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z	00c24940	00c24940	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24940
+add	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@	012b3ba0	00c24940	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24940
+add	??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ	00c24990	00c24990	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24990
+add	?Visit@?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEXPAX@Z	00c249a0	00c249a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c249a0
+add	??_G?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z	00c249c0	00c249c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c249c0
+add	?TransferAllFrom@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEXPAV?$PKCTRList@UCStreamBuffer@@@@@Z	00c24a30	00c24a30	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24a30
+add	?FindByKey@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UAEPAUCStreamBuffer@@ABQAUCSample@@@Z	00c24aa0	00c24aa0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24aa0
+add	?IsEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z	00c24ac0	00c24ac0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ac0
+add	?IsLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z	00c24ae0	00c24ae0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ae0
+add	?IsKeyEqual@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z	00c24b00	00c24b00	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24b00
+add	?IsKeyLess@?$PKCTRKeyedList@UCStreamBuffer@@PAUCSample@@$1?GetSample@1@QBEABQAU2@XZ@@UBEHPBX0@Z	00c24b20	00c24b20	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24b20
+add	?TransferAllFrom@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCPooledResource@@@@@Z	00c24c80	00c24c80	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24c80
+add	?FindByKey@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UAEPAVCPooledResource@@ABK@Z	00c24cf0	00c24cf0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24cf0
+add	?IsEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24d10	00c24d10	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24d10
+add	?IsLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24d40	00c24d40	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24d40
+add	?IsKeyEqual@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24d60	00c24d60	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24d60
+add	?IsKeyLess@?$PKCTRKeyedList@VCPooledResource@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24d80	00c24d80	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24d80
+add	?TransferAllFrom@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEXPAV?$PKCTRList@VCSoundControl@@@@@Z	00c24de0	00c24de0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24de0
+add	?FindByKey@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UAEPAVCSoundControl@@ABK@Z	00c24e50	00c24e50	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24e50
+add	?IsEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24e70	00c24e70	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24e70
+add	?IsLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24ea0	00c24ea0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ea0
+add	?IsKeyEqual@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24ec0	00c24ec0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ec0
+add	?IsKeyLess@?$PKCTRKeyedList@VCSoundControl@@K$1??_9@$BA@AE@@UBEHPBX0@Z	00c24ee0	00c24ee0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ee0
+add	?TransferAllFrom@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEXPAV?$PKCTRList@UCSoundEvent@@@@@Z	00c24f40	00c24f40	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24f40
+add	?FindByKey@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UAEPAUCSoundEvent@@ABQAVCSoundSample@@@Z	00c24fb0	00c24fb0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24fb0
+add	?IsEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z	00c24fd0	00c24fd0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24fd0
+add	?IsLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z	00c24ff0	00c24ff0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c24ff0
+add	?IsKeyEqual@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z	00c25010	00c25010	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c25010
+add	?IsKeyLess@?$PKCTRMultiKeyedList@UCSoundEvent@@PAVCSoundSample@@$1?GetSample@1@QBEABQAV2@XZ@@UBEHPBX0@Z	00c25030	00c25030	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c25030
+add	?GetSample@CSampleRef@@QBEPAUCSample@@XZ	00c25c60	00c25c60	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c25c60
+add	?TransferAllFrom@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USDriverRecord@@@@@Z	00c30030	00c30030	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30030
+add	?FindByKey@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UAEPAUSDriverRecord@@ABK@Z	00c300a0	00c300a0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c300a0
+add	?IsEqual@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z	00c300c0	00c300c0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c300c0
+add	?IsLess@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z	00c300e0	00c300e0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c300e0
+add	?IsKeyEqual@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z	00c30100	00c30100	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30100
+add	?IsKeyLess@?$PKCTRKeyedList@USDriverRecord@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z	00c30120	00c30120	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30120
+add	?TransferAllFrom@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEXPAV?$PKCTRList@UCEventRecord@@@@@Z	00c30180	00c30180	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30180
+add	?FindByKey@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UAEPAUCEventRecord@@ABVCString@@@Z	00c301f0	00c301f0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c301f0
+add	?IsEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z	00c30210	00c30210	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30210
+add	?IsLess@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z	00c30230	00c30230	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30230
+add	?IsKeyEqual@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z	00c30250	00c30250	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30250
+add	?IsKeyLess@?$PKCTRKeyedList@UCEventRecord@@VCString@@$1?GetName@1@QBEABV2@XZ@@UBEHPBX0@Z	00c30270	00c30270	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c30270
+add	?TransferAllFrom@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEXPAV?$PKCTRList@USSampleIndexNode@@@@@Z	00c3b440	00c3b440	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b440
+add	?FindByKey@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAEPAUSSampleIndexNode@@ABK@Z	00c3b4b0	00c3b4b0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b4b0
+add	?IsEqual@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b4d0	00c3b4d0	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b4d0
+add	?IsLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b500	00c3b500	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b500
+add	?IsKeyEqual@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b520	00c3b520	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b520
+add	?IsKeyLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b540	00c3b540	respell_batch C_PKLISTS_1: the PDB spelling, bound by 00c3b540
