@@ -20,3 +20,7 @@ owner	old	new	target
 007eddf0	??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843610
 004cb780	?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z	004cb780
 005d9f50	?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z	005d9f50
+004cb750	??0CMessageClearPrimitives@@QAE@XZ	??0CMessageClearPrimitives@NTCMessages@@QAE@XZ	004cb750
+005d8c90	??0CMessageOnPickup@@QAE@XZ	??0CMessageOnPickup@NTCMessages@@QAE@XZ	005d8c90
+004cb750	??_7CMessageClearPrimitives@@6B@	??_7CMessageClearPrimitives@NTCMessages@@6B@	01239a8c
+005d8c90	??_7CMessageOnPickup@@6B@	??_7CMessageOnPickup@NTCMessages@@6B@	012554e0

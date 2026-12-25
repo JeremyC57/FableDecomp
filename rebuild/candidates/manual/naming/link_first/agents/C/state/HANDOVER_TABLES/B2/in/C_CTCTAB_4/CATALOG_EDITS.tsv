@@ -1,0 +1,4 @@
+address	field	old	new
+0071b800	Module	CMessageOnMorphChanged	NTCMessages::CMessageOnMorphChanged
+004cb750	Module	CMessageClearPrimitives	NTCMessages::CMessageClearPrimitives
+005d8c90	Module	CMessageOnPickup	NTCMessages::CMessageOnPickup

@@ -20,7 +20,7 @@
 #include "engine/NTCMessages_CMessageBase.h"
 namespace NTCMessages {
 class CMessageClearPrimitives : public CMessageBase { public:             // vtable 0x01239A8C
-    CMessageClearPrimitives() { }
+    CMessageClearPrimitives() { }                          // 0x004CB750, in line here
     virtual unsigned long GetType() const;                 // slot 1, the row of its own
 };
 }

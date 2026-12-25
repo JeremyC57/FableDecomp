@@ -1,0 +1,3 @@
+action	address	symbol	basis	note
+delete	00724fc0	?ClearMovement@CTCPhysicsControlled@@QAEXXZ	the row has its real name now (Ego_r.pdb and FableWin.pdb)	was:?ClearMovement@CTCPhysicsControlled@@QAEXXZ
+delete	00725250	?AddImpulseVelocity@CTCPhysicsControlled@@QAEXABVC3DVector@@@Z	the row has its real name now (Ego_r.pdb and FableWin.pdb)	was:?AddImpulseVelocity@CTCPhysicsControlled@@QAEXABVC3DVector@@@Z

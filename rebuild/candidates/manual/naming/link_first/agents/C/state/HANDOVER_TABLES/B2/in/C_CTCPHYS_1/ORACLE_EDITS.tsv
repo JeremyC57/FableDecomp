@@ -1,0 +1,5 @@
+address	field	old	new
+006afbf0	name	CTCPhysicsBase::GetPhysicsStateFlags	CTCPhysicsBase::DrawGetPhysicsDebugInfo
+006b0150	name	CTCPhysicsBase::ClearGraphicPersistenceFlags	CTCPhysicsBase::OnDroppedFromUpdateList
+006b14f0	name	_unattributed::~CSharedOwner_006b14f0	CTCPhysicsBase::~CTCPhysicsBase
+00880510	name	CTCPhysicsBase::HasSphereSphereCollidedAt	CTCPhysicsBase::HasSphereSphereCollidedFromTo

@@ -20,13 +20,16 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 
 5. The table tool needs two things more: `ego_r.exe` beside the PDBs (C's main session has the source), then `pdbvt.py` with `S` = the `r2s` folder of the lane; and a link `wt_cb4_t` to `wt_gen`.
 
+6. The first build fills `orphan_cache` (about 28,000 compiles, more than an hour); later builds use it. Do not start a second build beside the first one.
+7. `tools/`: helper scripts of the builders (build line, checks, table reader).
+
 ## Kits
 | Kit | Builder | State |
 |---|---|---|
-| C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 59 rows, 19 headers, 23 tests, all input and census checks clean. 004cb750 and 005d8c90 join as pick-any (61 rows; claimed, on the MAY list since a5a606fdc8; both descriptive lines go). NOT built: waits for C_CTCTAB_5 to land (then rebase 81187dbf5f -> new head and all checks again) |
+| C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 61 rows, 19 headers, all claims and MAY lines there, all input and census checks clean. NOT built: waits for C_CTCTAB_5 to land (then rebase 81187dbf5f -> new head and all checks again) |
 | C_CTCTAB_2 | D2 | inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
 | C_CTCPHYS_1 | D1 | inputs complete in `in/C_CTCPHYS_1`: 22 rows, 3 headers, claims complete, all input and census checks clean. Built after C_CTCTAB_2. NOT built |
-| C_CTCPHYS_2 | D1, after its other tasks | tables 0126616c CTCPhysicsControlled (00724f50, slot 0 00725ef0) and 01266314 CTCPhysicsNavigator (007266c0, slot 0 00727200); on top of C_CTCPHYS_1. Rows and headers go to C for the claims |
+| C_CTCPHYS_2 | D1 | drafted in `in/C_CTCPHYS_2` on top of C_CTCPHYS_1 (its headers for the base classes): 8 rows, 2 headers, both tables right. Asked C: claims for 00724fc0 00725250 00726780 CTCPhysicsControlled.h; 00726750 to leave the R2_PLAIN list. NOT built |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits

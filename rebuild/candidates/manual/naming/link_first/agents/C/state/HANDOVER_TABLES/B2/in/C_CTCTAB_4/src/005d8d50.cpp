@@ -18,6 +18,7 @@
 #include "engine/NTCMessages_CMessageBase.h"
 namespace NTCMessages {
 class CMessageOnPickup : public CMessageBase { public:             // vtable 0x012554E0
+    CMessageOnPickup() { }                                 // 0x005D8C90, in line here
     virtual unsigned long GetType() const;                 // slot 1, 0x005D8CB0
 };
 }

@@ -1,0 +1,8 @@
+00724f50	??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z
+00724fc0	?ResetMovementState@CTCPhysicsControlled@@UAEXXZ
+00725250	?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z
+00725ef0	??_GCTCPhysicsControlled@@UAEPAXI@Z
+007266c0	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
+00726750	?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00726780	?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+00727200	??_GCTCPhysicsNavigator@@UAEPAXI@Z

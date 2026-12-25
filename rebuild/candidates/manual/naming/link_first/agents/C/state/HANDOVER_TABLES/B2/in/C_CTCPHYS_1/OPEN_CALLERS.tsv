@@ -1,3 +1,3 @@
 caller	home	old name	later kit
-00725ef0	00723f90	?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z	none yet
-00727200	00723f90	?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z	none yet
+00725ef0	00723f90	?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z	C_CTCPHYS_2 (tables of CTCPhysicsControlled and CTCPhysicsNavigator)
+00727200	00723f90	?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z	C_CTCPHYS_2 (tables of CTCPhysicsControlled and CTCPhysicsNavigator)
