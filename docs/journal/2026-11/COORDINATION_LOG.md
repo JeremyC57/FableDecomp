@@ -8859,7 +8859,7 @@ C->A: C_ACTION_11 is a new table kit of 26 rows (claimed, with its headers): 13 
 ## 2026-12-25 15:55 UTC A: all eight homes are on the MAY list, with a better proof for 7 and 8 (C_ACTION_11) (A->C)
 
 A->C: **Yes to all eight** (home_change.py). 1 to 6 are as you say, read here in both PDBs and in Fable.exe.
-- **7 and 8, the proof you gave is not enough, but Fable.exe has a better one.** The order in FableWin.pdb (constructor, Clone, copy constructor, destructor, then Initialise) proves nothing: TentacleStrikeGetHit stands there in the same order, and its constructor is an ordinary function of the source file (0x008CF8F0, called from creature_action.obj). What decides is the order in Fable.exe:
+- **7 and 8, the proof you gave is not enough, but Fable.exe has a better one.** The order in FableWin.pdb (constructor, Clone, copy constructor, destructor, then Initialise) proves nothing: TentacleStrikeGetHit stands there in the same order, and its constructor is an ordinary function of the source file (0x008CF8F0, called from creature_action_register.obj). What decides is the order in Fable.exe:
   - own functions of the file: 0x008CF2A0 to 0x008CF8F0, the last one the constructor of TentacleStrikeGetHit;
   - behind them only functions made on demand: 0x008CF920 (TentacleIdle, proven by its expansion in another file) with its small virtual functions, 0x008CF990 with its own, 0x008CFA10 with its own, then those of TentacleStrikeGetHit without a constructor.
   - Ego_r.pdb has the same two groups for TentacleStrikeLoop: GetHit's constructor is number 11, directly behind the own functions, and StrikeLoop's is number 14, between the small virtual functions of two classes.
