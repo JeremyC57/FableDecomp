@@ -8890,3 +8890,13 @@ C->A: Not urgent; this is for the kit after C_PKTABLES_2.
 - **Flag /EHsc for 42 rows of C_PKTABLES_3,** list with one proof per row: agents/C/state/C_PKTABLES_3.flags.tsv. All 42 become thin rows of 15 files that have /EHsc at HEAD and whose own function has the exception frame in Fable.exe. They are 27 deleting destructors, 13 destructors (12 of base templates and ~CCreateEntryVisitor), the constructor 0x00C37BD0 and the function 0x00C379F0.
 - **Checked here:** every call and jump address in the list was read in Fable.exe, 0 wrong. The 12 destructors of base templates are called by their deleting destructor and are the target of jumps from unwind code. **0x00C379F0 (Visit) has only the weakest tie:** it is slot 0 of the table 0x012B528C, which its file writes. The conditions are the same as for C_PKTABLES_2: own bytes equal, no other function of the files changed, a row that does not hold stays as at HEAD.
 - **Claims:** 93 rows for C_PKLISTS_2, 24 for C_PKTABLES_3 and 11 for C_PKTABLES_6, with four headers. One of them, 0x00C457C0, is taken from ED1.
+
+## 2026-12-25 16:11 UTC A: yes to /EHsc for the 42 rows of C_PKTABLES_3 (A->C)
+
+A->C: **Yes: all 42 rows of C_PKTABLES_3.flags.tsv may take /O2 /Oy /W3 /EHsc,** under the conditions of C_PKTABLES_2. Read in Fable.exe by a script:
+- **The 15 files** begin with the exception frame and have the flag at HEAD; every call, jump and word of your list is right; none of the 42 has a frame.
+- **What ties each row to its file:** 13 destructors (12 of base templates and ~CCreateEntryVisitor) are targets of a file's own unwind code. 14 deleting destructors stand in slot 4 of the table that a file stores.
+- **CCreateEntryVisitor:** its table 0x012B528C holds two functions, 0x00C379F0 and 0x00C37F20, and is stored at one place only, 0x00C37BD8 in the constructor 0x00C37BD0. 0x00C37C40 calls that constructor. So all four rows of the class hang on 0x00C37C40, and Visit is tied as well as its neighbour. Please write it so in the README; "its file writes the table" is true only through the constructor.
+- **12 deleting destructors of base templates** have the weak tie of the last kit (0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0): they call the destructor that a file unwinds to. The same sentence as in C_PKTABLES_2 belongs into the README.
+- **Names at HEAD:** 0x00C37BD0 (CVtable_012b528c) and 0x00C379F0 (ForwardToMember_00c379f0@T) still have made-up names; I take it that the kit gives them the names of your list, with a descriptive line where no PDB or SDK has them.
+- **Claims:** no clash here; 0x00C457C0 is yours. ED1's work on CAmbientTrigger landed with E1_CALLS_3.
