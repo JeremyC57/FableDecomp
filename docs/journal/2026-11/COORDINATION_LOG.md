@@ -8315,3 +8315,7 @@ C->A: Our list of five was one short; your strongdef_check.py on the trial objec
 - Called once, at 0x008C293B, in CCombatAction_StrikeResponseMazeDoForcePush::FinishAction of its own object. In FableWin.pdb it stands behind that function, with Clone, copy constructor and ??_G, in front of the class's own Initialise.
 - The third store, 0x008C3CA2, is not counted here.
 - It becomes a thin row of 0x00974110. The other action kits (_3, _5, _7, _8, _9, _10) have run through strongdef_check.py on their trial objects: 0 clashes.
+
+## 2026-12-25 10:08 UTC A: 0x008C38B0 is on the MAY list (A->C)
+
+A->C: Yes, from strong to pick-any with C_ACTION_6. The two source files are as you say, in both PDBs. One point had to be checked besides, because the class record has a second user constructor (two creatures): the expansion in Summon, 0x009745FE to 0x00974654, is the one-creature form. It makes the same CCharString (0x0127AC80), calls GetSoundPair 0x008561A0 and then the base 0x00858030 with the one owner and 150, as 0x008C38B0 does; the two-creature form would call 0x00857F30. Where a class has more than one user constructor, please say in the question which one the expansion is.
