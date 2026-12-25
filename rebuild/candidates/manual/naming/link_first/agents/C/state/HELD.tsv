@@ -79,3 +79,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 78	C_SUMMONER_1	19	67d066d7d7	c69789cd52	KIT_C_SUMMONER_1_GATES_PASS	agents/C/kits/C_SUMMONER_1	nothing
 79	C_ACTION_6	117	b81d0504ef	8d1f49f324	KIT_C_ACTION_6_GATES_PASS	agents/C/kits/C_ACTION_6	nothing
 80	C_DISKFILE_2	25	2539438aa5	fa68c02e0c	KIT_C_DISKFILE_2_GATES_PASS	agents/C/kits/C_DISKFILE_2	nothing
+81	C_KRAKEN_1	78	f76bfc08d0	b98ac63f9f	KIT_C_KRAKEN_1_GATES_PASS	agents/C/kits/C_KRAKEN_1	nothing

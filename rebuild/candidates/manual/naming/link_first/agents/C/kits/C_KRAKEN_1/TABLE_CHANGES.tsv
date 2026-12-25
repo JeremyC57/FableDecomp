@@ -1,0 +1,94 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_KrakenHighAttackInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925700	00924c70	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924c70)
+delete	??0CCreatureAction_KrakenHighAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z	00925820	00924a90	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924a90)
+delete	??0CCreatureAction_KrakenLowAttackInto@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	00925560	00924720	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924720,00925560)
+delete	??0CCreatureAction_KrakenLowAttackLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	009255e0	00924670	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924670)
+delete	??0CCreatureAction_KrakenLowAttackOutOf@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924670	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924670,00924720,00924880)
+delete	??0CCreatureAction_KrakenLowChargeLoop@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	009254c0	00924880	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924880)
+delete	??0CCreatureAction_KrakenLowChargeLoop@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	009254c0	00924720	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924720,009254c0)
+delete	??0CCreatureAction_KrakenLowPoseInto@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925440	00924c70	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924c70)
+delete	??0CCreatureAction_KrakenRiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925330	00924c70	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924c70)
+delete	??0CCreatureAction_KrakenRoarInto@@QAE@AAVCThingCreatureBase@@@Z	009258a0	00924c70	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924c70)
+delete	??_7CCreatureAction_KrakenHighAttackInto@@6B@	01290f1c	00925700	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925700,00925e10)
+delete	??_7CCreatureAction_KrakenHighAttackOutOf@@6B@	012911dc	00925820	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925820,00925e90)
+delete	??_7CCreatureAction_KrakenLowAttackInto@@6B@	01290b0c	00925560	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925560,00925d60)
+delete	??_7CCreatureAction_KrakenLowAttackLoop@@6B@	01290c64	009255e0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (009255e0)
+delete	??_7CCreatureAction_KrakenLowAttackOutOf@@6B@	01290dbc	00925680	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925680,00925de0)
+delete	??_7CCreatureAction_KrakenLowChargeLoop@@6B@	012909c4	009254c0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (009254c0,00925d10)
+delete	??_7CCreatureAction_KrakenLowPoseInto@@6B@	01290854	00925440	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925440,00925ce0)
+delete	??_7CCreatureAction_KrakenReturnToWater@@6B@	012906f4	009253c0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00924c70,009253c0,00925cb0)
+delete	??_7CCreatureAction_KrakenRiseUp@@6B@	01290594	00925330	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925330,00925c80)
+delete	??_7CCreatureAction_KrakenRoarInto@@6B@	0129133c	009258a0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (009258a0,00925ec0)
+delete	??_7CCreatureAction_KrakenRoarLoop@@6B@	01291494	00925ef0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (00925ef0)
+delete	??_7CCreatureAction_KrakenRoarOutOf@@6B@	012915ec	009259b0	respell_batch C_KRAKEN_1: every binder of this spelling is respelt (009259b0,00925f30)
+add	?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ	00923cd0	00923cd0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923cd0
+add	?Initialise@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ	00923cf0	00923cf0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923cf0
+add	?FinishAction@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ	00923da0	00923da0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923da0
+add	?Initialise@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEXXZ	00923e10	00923e10	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923e10
+add	?FinishAction@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEXXZ	00923ec0	00923ec0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923ec0
+add	?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEXXZ	00923f60	00923f60	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923f60
+add	?Initialise@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ	00923fd0	00923fd0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00923fd0
+add	?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ	00924040	00924040	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924040
+add	?Initialise@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ	009240c0	009240c0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009240c0
+add	?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ	00924120	00924120	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924120
+add	?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEXXZ	00924180	00924180	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924180
+add	?Initialise@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ	00924200	00924200	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924200
+add	?Initialise@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ	00924260	00924260	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924260
+add	?FrameUpdate@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ	009242d0	009242d0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009242d0
+add	?Initialise@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEXXZ	00924350	00924350	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924350
+add	?Initialise@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEXXZ	009243b0	009243b0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009243b0
+add	?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEXXZ	00924520	00924520	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924520
+add	?FinishAction@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ	00924670	00924670	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924670
+add	?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEXXZ	00924720	00924720	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924720
+add	??0CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	009254c0	00924720	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924720
+add	??0CCreatureAction_KrakenLowAttackInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925560	00924720	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924720
+add	?FinishAction@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ	00924880	00924880	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924880
+add	?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ	00924930	00924930	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924930
+add	?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEXXZ	00924a90	00924a90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924a90
+add	?FinishAction@CCreatureAction_KrakenRoarInto@?A0x29922355@@UAEXXZ	00924b40	00924b40	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924b40
+add	?FinishAction@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEXXZ	00924b90	00924b90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924b90
+add	??0CCreatureAction_KrakenRiseUp@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925330	00924c70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924c70
+add	??0CCreatureAction_KrakenRoarInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z	009258a0	00924c70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924c70
+add	??0CCreatureAction_KrakenHighAttackInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925700	00924c70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924c70
+add	??0CCreatureAction_KrakenLowPoseInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00925440	00924c70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924c70
+add	??_7CCreatureAction_KrakenReturnToWater@?A0x29922355@@6B@	012906f4	00924c70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00924c70
+add	??_7CCreatureAction_KrakenRiseUp@?A0x29922355@@6B@	01290594	00925330	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925330
+add	??0CCreatureAction_KrakenReturnToWater@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z	009253c0	009253c0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009253c0
+add	??_7CCreatureAction_KrakenLowPoseInto@?A0x29922355@@6B@	01290854	00925440	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925440
+add	??_7CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@6B@	012909c4	009254c0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009254c0
+add	??_7CCreatureAction_KrakenLowAttackInto@?A0x29922355@@6B@	01290b0c	00925560	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925560
+add	??_7CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@6B@	01290dbc	00925680	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925680
+add	??_7CCreatureAction_KrakenHighAttackInto@?A0x29922355@@6B@	01290f1c	00925700	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925700
+add	??_7CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@6B@	012911dc	00925820	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925820
+add	??_7CCreatureAction_KrakenRoarInto@?A0x29922355@@6B@	0129133c	009258a0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009258a0
+add	??_7CCreatureAction_KrakenRoarOutOf@?A0x29922355@@6B@	012915ec	009259b0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 009259b0
+add	??_GCCreatureAction_KrakenRiseUp@?A0x29922355@@UAEPAXI@Z	00925a70	00925a70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925a70
+add	??_GCCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEPAXI@Z	00925a90	00925a90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925a90
+add	??_GCCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEPAXI@Z	00925ab0	00925ab0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925ab0
+add	??_GCCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UAEPAXI@Z	00925ad0	00925ad0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925ad0
+add	??_GCCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEPAXI@Z	00925af0	00925af0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925af0
+add	??_GCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UAEPAXI@Z	00925b10	00925b10	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925b10
+add	??_GCCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEPAXI@Z	00925b30	00925b30	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925b30
+add	??_GCCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEPAXI@Z	00925b50	00925b50	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925b50
+add	??_GCCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEPAXI@Z	00925b70	00925b70	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925b70
+add	??_GCCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UAEPAXI@Z	00925b90	00925b90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925b90
+add	??_GCCreatureAction_KrakenRoarInto@?A0x29922355@@UAEPAXI@Z	00925bb0	00925bb0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925bb0
+add	??_GCCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEPAXI@Z	00925bd0	00925bd0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925bd0
+add	??_GCCreatureAction_KrakenRoarOutOf@?A0x29922355@@UAEPAXI@Z	00925bf0	00925bf0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925bf0
+add	?Clone@CCreatureAction_KrakenRiseUp@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925c80	00925c80	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925c80
+add	?Clone@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925cb0	00925cb0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925cb0
+add	?Clone@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925ce0	00925ce0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925ce0
+add	?Clone@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925d10	00925d10	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925d10
+add	?Clone@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925d60	00925d60	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925d60
+add	?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925d90	00925d90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925d90
+add	?Clone@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925de0	00925de0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925de0
+add	?Clone@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925e10	00925e10	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925e10
+add	?Clone@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925e40	00925e40	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925e40
+add	?Clone@CCreatureAction_KrakenHighAttackOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925e90	00925e90	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925e90
+add	?Clone@CCreatureAction_KrakenRoarInto@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925ec0	00925ec0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925ec0
+add	?Clone@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925ef0	00925ef0	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925ef0
+add	?Clone@CCreatureAction_KrakenRoarOutOf@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ	00925f30	00925f30	respell_batch C_KRAKEN_1: the PDB spelling, bound by 00925f30
+delete	??0CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	009255e0	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI goes before the PDBs' (EXTRA_RULES)
+add	??0CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	009255e0	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI, bound by 00924520
+delete	??0CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI goes before the PDBs' (EXTRA_RULES)
+add	??0CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI, bound by 00924520
