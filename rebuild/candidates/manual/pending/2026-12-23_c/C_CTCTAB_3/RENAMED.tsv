@@ -1,0 +1,7 @@
+old_symbol	target
+?RequestAppearanceUpdate@CTCLight@@QAEXXZ	00640d00
+?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z	00642670
+?CTCHeroAttachableAppearanceModifiers_HandleMessage@@YIXPAVCTCHeroAttachableAppearanceModifiers@@HPAUMsg@@@Z	00705fe0
+?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	00709970
+?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	007ece60
+?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	007edfd0

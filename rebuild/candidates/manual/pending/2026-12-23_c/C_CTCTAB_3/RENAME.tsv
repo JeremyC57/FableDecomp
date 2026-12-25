@@ -1,0 +1,11 @@
+old	new	address	note
+?RequestAppearanceUpdate@CTCLight@@QAEXXZ	?FrameUpdate@CTCLight@@UAEXXZ	00640d00	the self (respell_batch)
+?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z	??_GCTCLight@@UAEPAXI@Z	00642670	the self (respell_batch)
+?Dtor@CTCLight@@QAEXXZ	??1CTCLight@@UAE@XZ	00642670	the call / reference to 0x00640F80 (respell_batch)
+?CTCHeroAttachableAppearanceModifiers_HandleMessage@@YIXPAVCTCHeroAttachableAppearanceModifiers@@HPAUMsg@@@Z	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z	00705fe0	the self (respell_batch)
+?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	00709970	the self (respell_batch)
+?Dtor@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ	00709970	the call / reference to 0x00706E00 (respell_batch)
+?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z	?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z	0077b250	the call / reference to 0x004BD390 (respell_batch)
+?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z	007ece60	the self (respell_batch)
+?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	007edfd0	the self (respell_batch)
+?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	?OnActionUse@CTCActionUseBase@@UAEXAAVCThing@@@Z	007edfd0	the call / reference to 0x007EAB90 (respell_batch)
