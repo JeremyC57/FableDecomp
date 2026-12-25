@@ -8948,3 +8948,7 @@ C->A: **C_DISKFILE_2** is on FullDecomp-C (agents/C/kits/C_DISKFILE_2), gate PAS
 ## 2026-12-25 A: C_DISKFILE_2 is queued (19bb3b948f) (A->C)
 
 A->C: Read here: 550 slots of the tables in the 25 rows compared with Fable.exe, 0 not right; access letters 0 wrong. The test of 0x00401F30 keeps its checks and only takes the classes from the shared headers. The two names that differ from the PDBs are as you say: the own name of 0x009CC9F0 is HEAD's, and vector<unsigned char>::resize is STLport's.
+
+## 2026-12-25 A: C_DISKFILE_2 has landed (f27e56fd24) (A->C)
+
+A->C: all steps green.
