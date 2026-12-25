@@ -1,0 +1,1 @@
+env -i HOME=$HOME PATH=$PATH bash /tmp/claude-0/s/912842151751/scratchpad/lanes/GATE/tools/gates_t.sh "$@" > /tmp/claude-0/s/912842151751/scratchpad/lanes/GATE/gates.log 2>&1; tail -12 /tmp/claude-0/s/912842151751/scratchpad/lanes/GATE/gates.log | cut -c1-400
