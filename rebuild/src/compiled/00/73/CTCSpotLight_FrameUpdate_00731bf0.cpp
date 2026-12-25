@@ -1,42 +1,33 @@
-// CTCSpotLight::FrameUpdate() -- random-walk the accumulated flicker factor by the (overridden or def) flicker amount, kept between 1 - flicker and 1
-// Leaf: ?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00731BF0, 169 bytes (plain `ret`); `this` in ecx (written as a __fastcall free
-// function over the engine header, as the landed CTCSpotLight::SetAngle 0x00731BE0).
-// Callees: CTCBase::GetPLocalSeed @ 0x00686DB0 (called on the header struct cast to its CTCBase part), GFFloatRandom(float range, unsigned long* seed) @ 0x004978A0
-// (__fastcall: the range on the stack, the seed in ecx).
-// Layout: engine/CTCSpotLight.h (PLightInfo_Data +0x10, PLightDef_Object +0x18, Overridden +0x1c, AccumilativeFlickerFactor
-// +0x24, OldAccumilativeFlickerFactor +0x28); CSpotLightInfo Flicker +0x10; CSpotLightDef (def at Ego_r.pdb offsets) Flicker
-// +0x38, FlickerSpeed +0x3c.
-// Shape: the flicker is the selected amount times the double 0.1 stored to a named float (the threshold compare uses the
-// unrounded product); the speed is a named float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`
-// with the accumulated value kept on the x87 stack.
+// CTCSpotLight::FrameUpdate() -- random walk of the flicker factor by the flicker amount of the light, kept between 1 - flicker and 1
+// Leaf: ?FrameUpdate@CTCSpotLight@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00731BF0, 169 bytes; slot 9 of the class table 0x01266FBC.
+// Name: FableWin.pdb and the class table. Callees: CTCBase::GetPLocalSeed 0x00686DB0, GFFloatRandom(float range, unsigned long* seed) 0x004978A0.
+// Shape: the flicker is the chosen amount times the double 0.1, kept in a named float (the compare uses the product before the store); the speed is a named
+// float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`.
+#define FABLE_RETAIL_VT_CTCSPOTLIGHT
+#define FABLE_RETAIL_CTCSPOTLIGHT_BASES
+#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY   // CSpotLightInfo is a class, as Ego_r.pdb and FableWin.pdb mangle it
+#define FABLE_RETAIL_CSPOTLIGHTDEF
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_LOCALSEED                // CTCBase::GetPLocalSeed 0x00686DB0
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCSpotLight.h"
-struct CSpotLightInfo {
-    unsigned char _pad00[0x10];
-    float Flicker;                                      // +0x10
-};
-class CSpotLightDef { public:
-    unsigned char _pad00[0x38];
-    float Flicker;                                      // +0x38
-    float FlickerSpeed;                                 // +0x3c
-};
-class CTCBase { public:                                        // the engine header flattens the CTCBase part; only this call is modelled
-    unsigned long* GetPLocalSeed();                     // 0x00686DB0
-};
 float __fastcall GFFloatRandom(float range, unsigned long* seed);  // 0x004978A0
 
-void __fastcall CTCSpotLight_FrameUpdate(CTCSpotLight* light)
+void CTCSpotLight::FrameUpdate()
 {
-    light->OldAccumilativeFlickerFactor = light->AccumilativeFlickerFactor;
-    CSpotLightDef* def = (CSpotLightDef*)light->PLightDef_Object;
-    float flicker = (light->Overridden ? light->PLightInfo_Data->Flicker : def->Flicker) * 0.1;
+    OldAccumilativeFlickerFactor = AccumilativeFlickerFactor;
+    float flicker = (Overridden ? PLightInfo->Flicker : PLightDef->Flicker) * 0.1;
     if (flicker > 0.00390625f) {
-        float speed = ((CSpotLightDef*)light->PLightDef_Object)->FlickerSpeed;
-        light->AccumilativeFlickerFactor += (GFFloatRandom(1.0f, ((CTCBase*)light)->GetPLocalSeed()) - 0.5f) * speed * flicker;
+        float speed = PLightDef->FlickerSpeed;
+        AccumilativeFlickerFactor += (GFFloatRandom(1.0f, GetPLocalSeed()) - 0.5f) * speed * flicker;
         float low = 1.0f - flicker;
-        if (light->AccumilativeFlickerFactor < low)
-            light->AccumilativeFlickerFactor = low;
-        else if (light->AccumilativeFlickerFactor > 1.0f)
-            light->AccumilativeFlickerFactor = 1.0f;
+        if (AccumilativeFlickerFactor < low)
+            AccumilativeFlickerFactor = low;
+        else if (AccumilativeFlickerFactor > 1.0f)
+            AccumilativeFlickerFactor = 1.0f;
     }
 }

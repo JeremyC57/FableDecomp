@@ -15,7 +15,33 @@
 #ifdef FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_FRAMEUPDATE
 #include "engine/CEnginePrimitiveHandle.h"
 #endif
+#ifdef FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
+#include "stlport/fable_containers.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CIntelligentPointer.h"
+class CCharString;
+#endif
 class CTCDPhysicalObstruction : public CTCDriverBase {
+#ifdef FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record, and the members with their own types (no layout
+// change). The class declares no destructor: 0x004E160C is the compiler's own. Needs FABLE_RETAIL_VT_CTCDRIVERBASE.
+public:
+    CTCDPhysicalObstruction(CThing& parent_thing);                        // 0x004DF14B ??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
+    virtual ETCInterfaceType GetInterfaceType() const;                    // slot 23 0x004DF1A6
+    virtual CCharString GetClassTypeName() const;                         // slot 24 0x004DF1AC
+    virtual void OnInitialActivate();                                     // slot 6 0x007FD3C0
+    virtual void FrameUpdate();                                           // slot 9 0x007FD650
+    virtual bool HasFrameUpdate() const;                                  // slot 8 0x004DF1C9
+    virtual bool IsDriverType(long type) const;                           // slot 28 0x004DF1BC
+    C3DVector              StartPos;                                      // +0x0c
+    C3DVector              EndPos;                                        // +0x18
+    long                   LifeTimer;                                     // +0x24
+    float                  Radius;                                        // +0x28
+    std::vector<CIntelligentPointer<CThing> > ThingsToIgnoreObstruction;  // +0x2c
+    CEnginePrimitiveHandle line1;                                         // +0x38
+    CEnginePrimitiveHandle line2;                                         // +0x40
+    CEnginePrimitiveHandle line3;                                         // +0x48
+#else
 public:
 #ifdef FABLE_RETAIL_POWERUP_SWORD_FIXTURE_PASS27
     CTCDPhysicalObstruction(CThing& thing);
@@ -69,6 +95,7 @@ public:
 public:
     virtual bool IsDriverType(long type) const;
 #endif // FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_DRIVERSLOTS
+#endif // FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
 };
 FABLE_STATIC_ASSERT_AT(65, sizeof(CTCDPhysicalObstruction) == 0x50);
 #endif // FABLE_ENGINE_CTCDPHYSICALOBSTRUCTION_H

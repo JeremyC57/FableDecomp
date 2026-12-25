@@ -26,7 +26,28 @@ struct CSpotLightInfo;
 #include "engine/CThing.h"
 #include "engine/CSpotLightDef.h"
 namespace NGraphicAppearance { class CPrimitive; }
+#ifdef FABLE_RETAIL_VT_CTCSPOTLIGHT
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CTCGraphicAppearance; }
+#endif
 class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+#ifdef FABLE_RETAIL_VT_CTCSPOTLIGHT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCSpotLight(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCSpotLight();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void OnAppearanceClear();
+    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnCreate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+#endif
 public:
 #ifdef FABLE_RETAIL_JACK_FLASH_FRAME_PASS29
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_SPOT_LIGHT;}
@@ -48,12 +69,16 @@ public:
         float Flicker;                                       // +0x10
         CRGBColour Colour;                                   // +0x14
     };
+#ifndef FABLE_RETAIL_VT_CTCSPOTLIGHT
     virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance& p0, const NGraphicAppearance::CGraphicAppearanceDrawInfo& p1);
+#endif
 #ifdef FABLE_RETAIL_CTCSPOTLIGHT_ONAPPEARANCECLEAR
     // Opt-in (PLAN5 agent A, E3, row 0x00731AA0): the override of NGraphicAppearance::CAGraphicAppearanceComponent's pure virtual, Ego_r.pdb +
     // FableWin.pdb ?OnAppearanceClear@CTCSpotLight@@UAEXXZ (retail RTTI, the component-base vftable 0x01266FA4; clears LightPrimitive +0x20).
     // Declaration only; no layout change, no new slot.
+#ifndef FABLE_RETAIL_VT_CTCSPOTLIGHT
     virtual void OnAppearanceClear();
+#endif
 #endif
     // Accessors: Ego_r ?GetColour@CTCSpotLight@@QAE?AVCRGBColour@@XZ / ?GetWidth / ?GetInnerRadius / ?GetOuterRadius @@QAEMXZ (non-const,
     // by value), inline in retail. The if/else spelling is the one that reproduces retail's register assignment (row 0x00731EA0).
@@ -71,7 +96,28 @@ public:
 };
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCSPOTLIGHT
+class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CTCGraphicAppearance; }
+#endif
 class CTCSpotLight {
+#ifdef FABLE_RETAIL_VT_CTCSPOTLIGHT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCSpotLight(CThing &);
+public:
+    virtual ~CTCSpotLight();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void OnAppearanceClear();
+    virtual void EditorDrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnCreate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+#endif
 public:
 #ifndef FABLE_RETAIL_CTCSPOTLIGHT_VSLOTS
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
@@ -91,11 +137,17 @@ public:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCSPOTLIGHT
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007325C0
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCSPOTLIGHT
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x007325B0
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCSPOTLIGHT
     virtual void EditorDrawPreparePrimitivesForRendering(CEnginePrimitivePrepareInfo const &);  // slot 28, 0x00731AB0
+#endif
 public:
 #endif
 };

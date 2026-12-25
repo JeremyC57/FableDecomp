@@ -4425,7 +4425,6 @@ __aullshr	00bfecf0	00779340
 ??0CTCTargetingBase@@QAE@AAVCThing@@@Z	007f58e0	004e2250
 ??0CTargetPoint@NPlayerTargeting@@QAE@XZ	004d7a76	004e2250
 ??_7CTCTargetingPlayer@@6B@	0124280c	004e2250
-?GetPLocalSeed@CTCBase@@QAEPAKXZ	00686db0	00731bf0
 ?SetShopKeeper@CTCShop@@QAEXPAVCThingCreatureBase@@@Z	007751a0	00799000
 ?SetOpinionDeedMask@CTCCreatureOpinionOfHero@@QAEXABVCCharString@@@Z	006822e0	007996b0
 ?SetOpinionReactionMask@CTCCreatureOpinionOfHero@@QAEXABVCCharString@@@Z	00681e30	007996b0
@@ -47416,3 +47415,5 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	0041c500
 ??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	005bb32e	005bb32e
 ??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	005bb9e4	005bb9e4
+?FrameUpdate@CTCSpotLight@@UAEXXZ	00731bf0	00731bf0
+?GetPLocalSeed@CTCBase@@IBEPAKXZ	00686db0	00731bf0

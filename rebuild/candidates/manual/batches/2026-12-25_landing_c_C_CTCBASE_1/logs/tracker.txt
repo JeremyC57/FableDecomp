@@ -1,0 +1,5 @@
+moves 2 expected 2
+
+MOVE	00686db0	split_fixable	->	agree_pdb	1	?GetPLocalSeed@CTCBase@@IBEPAKXZ
+MOVE	00731bf0	agree_unverified	->	agree_pdb	1	?FrameUpdate@CTCSpotLight@@UAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

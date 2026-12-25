@@ -1,6 +1,5 @@
 // CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing* parent) -- CTCDriverBase(parent), own vtable, empty ignore list, three null primitive handles
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base (m_pEnd an _STLP_alloc_proxy with its own ctor); three plain pointers put `mov ecx,edi` one store too early.
 // Leaf: ??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: CTCDriverBase(CThing&) (0x00771200, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (Ego_r.pdb and FableWin.pdb).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DF14B, length 91 bytes.
@@ -15,6 +14,7 @@
 // constructor (three zero stores through ebp), then each handle's inline default constructor: the
 // CBaseClass call, the handle vtable (kept in ebx across the three) and the null CIVCountedPointer.
 #include "fable_compiler.h"
+// TU: the compiler writes the implicit destructor 0x004E160C and the deleting destructor 0x004E15F0 beside the class table; both are thin rows of this file or have their own.
 // The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
@@ -30,53 +30,18 @@
 #define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
 #define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
-#include "engine/CEnginePrimitiveHandle.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_VT_CTCDRIVERBASE
+#define FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/CTCDPhysicalObstruction.h"
 #pragma optimize("s", on)
-class CThing;
-struct CThingConst;
+extern template std::vector<CIntelligentPointer<CThing> >::~vector();     // 0x004406D0
 
-struct CTCDriverBase {
-    virtual void v00();
-    unsigned char _body[0x8];                               // ParentThing +4, ToBeRemoved +8, IsInGlobalUpdateTCs +9
-    CTCDriverBase(CThing& parent);                    // 0x00771200
-};
-
-#include "engine/C3DVector.h"
-
-template <class P> struct CAllocProxy {      // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
-    P p;
-    CAllocProxy(P v) : p(v) { }
-    operator P() const { return p; }
-    CAllocProxy& operator=(P v) { p = v; return *this; }
-};
-template<class T> struct CRetailVector {                    // retail Dinkumware vector: 3 pointers
-    T* m_pFirst;
-    T* m_pLast;
-    CAllocProxy<T*> m_pEnd;
-    CRetailVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
-};
-
-struct CIntelligentPointerThing {                           // CIntelligentPointer<CThing>, 8 bytes
-    void* __vftable;
-    void* PData;
-};
-
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-class CTCDPhysicalObstruction : public CTCDriverBase { public:
-    C3DVector                               StartPos;                   // +0x0c
-    C3DVector                               EndPos;                     // +0x18
-    long                                    LifeTimer;                  // +0x24
-    float                                   Radius;                     // +0x28
-    CRetailVector<CIntelligentPointerThing> ThingsToIgnoreObstruction;  // +0x2c
-    CEnginePrimitiveHandle                  line1;                      // +0x38
-    CEnginePrimitiveHandle                  line2;                      // +0x40
-    CEnginePrimitiveHandle                  line3;                      // +0x48
-    virtual void v00();                                     // own vtable 0x01241C0C
-    CTCDPhysicalObstruction(CThing& parent);
-};
-
-CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing& parent)
-    : CTCDriverBase(parent)
+CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing& parent_thing)
+    : CTCDriverBase(parent_thing)
 {
 }

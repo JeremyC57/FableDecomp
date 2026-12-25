@@ -1,0 +1,11 @@
+# leaf ??0CTCSpotLight@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCSpotLightDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	00732440	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXXZ
+EQ	EQ	00732530	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCSpotLightDef@@@@QAE@XZ
+EQ	EQ	00732550	b,c	pickany	45	45	n	n	?Reset@?$CDefPointer@$$CBVCSpotLightDef@@@@QAEXPBVCSpotLightDef@@@Z
+EQ	EQ	00732690	c	pickany	30	30	n	y	??_GCTCSpotLight@@UAEPAXI@Z

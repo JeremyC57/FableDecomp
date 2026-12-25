@@ -1,0 +1,4 @@
+# leaf ?FrameUpdate@CTCSpotLight@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCSpotLightInfo@CTCSpotLight@@@@QBEPAVCSpotLightInfo@CTCSpotLight@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCSpotLightDef@@@@QBEPBVCSpotLightDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCSpotLightDef@@@@QBEPBVCSpotLightDef@@XZ

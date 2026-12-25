@@ -7,53 +7,20 @@
 //   CAGraphicAppearanceComponent's own vtable (its inline user dtor), as in the landed ~CTCLight 0x00640F80.
 // Callees: the def's virtual Delete (slot 1), the info block's __fastcall DeleteFunc, operator delete 0x00BFE9BC,
 //   CTCBase::~CTCBase 0x00686830 (tail jump).
-// Layout: engine/CTCSpotLight.h offsets (flattened header: vptr words, counted pointer split in two words), so the class is a
-//   local model with the PDB member names: PLightInfo +0x10 (CCountedPointer<CTCSpotLight::CSpotLightInfo>), PLightDef +0x18,
+// Layout: engine/CTCSpotLight.h: PLightInfo +0x10 (CCountedPointer<CTCSpotLight::CSpotLightInfo>), PLightDef +0x18,
 //   Overridden +0x1C, LightPrimitive +0x20, AccumilativeFlickerFactor +0x24, OldAccumilativeFlickerFactor +0x28.
-//   CAGraphicAppearanceComponent's slot order (OnAppearanceDraw / OnAppearanceClear, both in CTCSpotLight's PDB set) is unproven.
 // Shape: the body is `LightPrimitive = 0;` (one zero register for every clear); members in reverse order.
+#define FABLE_RETAIL_VT_CTCSPOTLIGHT                     // every virtual function of the class, in the order of the FableWin.pdb class record
+#define FABLE_RETAIL_CTCSPOTLIGHT_BASES                  // the class with its two bases
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY   // CSpotLightInfo is a class, as Ego_r.pdb and FableWin.pdb mangle it
+#define FABLE_RETAIL_CSPOTLIGHTDEF
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CDefPointer.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CBaseClassNonCopyable.h"
-
-class CThing;
-class CSpotLightDef;
-class CEnginePrimitivePrepareInfo;
-namespace NGraphicAppearance {
-class CPrimitive;
-class CTCGraphicAppearance;
-class CGraphicAppearanceDrawInfo;
-class CAGraphicAppearanceComponent {                        // vtable 0x0125A170
-public:
-    virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info) = 0;
-    virtual void OnAppearanceClear() = 0;
-    ~CAGraphicAppearanceComponent() { }
-};
-}
-
-class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
-
-class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {   // vtables 0x01266FBC / 0x01266FA4
-public:
-    class CSpotLightInfo;
-    virtual ~CTCSpotLight();
-    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance& appearance, const NGraphicAppearance::CGraphicAppearanceDrawInfo& info);
-    virtual void OnAppearanceClear();
-    CCountedPointer<CSpotLightInfo>     PLightInfo;                     // +0x10
-    CDefPointer<const CSpotLightDef>    PLightDef;                      // +0x18
-    bool                                Overridden;                     // +0x1C
-    NGraphicAppearance::CPrimitive*     LightPrimitive;                 // +0x20
-    float                               AccumilativeFlickerFactor;      // +0x24
-    float                               OldAccumilativeFlickerFactor;   // +0x28
-};
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCSpotLight.h"
 
 CTCSpotLight::~CTCSpotLight()
 {
