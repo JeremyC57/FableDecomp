@@ -28,7 +28,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|---|
 | C_CTCTAB_4 | D1 | KIT_C_CTCTAB_4_GATES_PASS at 1e7dee9a42 (09:13 UTC, 289 s), sha d50fe358f8, in `kits/C_CTCTAB_4`; C stores it, A lands it |
 | C_CTCTAB_2 | D2 | FIRST BUILD 07:49 UTC NOT GOOD: 6b 19 clashes (007744a0 emits GetDef<CThingBaseDef> pick-any), step 6 at 007e3450 (table name gone), two catalog names missing (004df9a0 007099e0); cured, then built again. inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
-| C_CTCPHYS_1 | D1 | BUILT at 1e7dee9a42, pre-check PASS, read by B2, sha ec1a765957, in `kits/C_CTCPHYS_1`; waits for C's reading, then the full gate |
+| C_CTCPHYS_1 | D1 | KIT_C_CTCPHYS_1_GATES_PASS at 4ba6975308, sha ec1a765957, in `kits/C_CTCPHYS_1`; C stores it, A lands it |
 | C_SCRIPTSLOTS_1 | D1 | started 09:20 UTC: SCRIPT order 1, 31 tables with wrong slots, about 85 rows; sample of five first |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 

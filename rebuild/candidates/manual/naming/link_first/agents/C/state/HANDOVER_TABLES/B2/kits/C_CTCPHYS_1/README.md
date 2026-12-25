@@ -1,6 +1,6 @@
 # C_CTCPHYS_1: class tables of the physics components CTCPhysicsBase, CTCPhysicsStandard, CTCPhysicsLight, CTCPhysicsControlled and CTCPhysicsNavigator
 
-Account C kit, made on C's second machine. 30 rows, 5 headers (4 of `engine/` changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 1e7dee9a42, gated at GATEDSHA.
+Account C kit, made on C's second machine. 30 rows, 5 headers (4 of `engine/` changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 1e7dee9a42, gated at 4ba6975308.
 
 - **Five class tables are whole and right now:** 0x0125D2C4 `CTCPhysicsBase` (97 functions, before 28), 0x01265F84 `CTCPhysicsStandard` (99, before 1), 0x01265DFC `CTCPhysicsLight` (97, before 1), 0x0126616C `CTCPhysicsControlled` (99, before 1) and 0x01266314 `CTCPhysicsNavigator` (99, before 1), in every row that writes them.
 - **The home 0x006B14F0 goes from strong to pick-any** (`HOME_CHANGE.tsv`): it is `~CTCPhysicsBase`, which both PDBs mark as compiler-generated.
