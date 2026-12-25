@@ -64,16 +64,21 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {pdbset.slot0('C_ACTION_6')}**Local classes replaced by shared headers.** These rows wrote their own copies of classes that have a shared header, or that more than one row needs. A small unused function in some files makes the compiler write a copy of a constructor that is inline in the class.
 
 {npl}
-**Four constructors change from strong to pick-any (HOME_CHANGE.tsv), with the agreement of account A (their MAY list, 1c90ef17bf, and f50f7fdc38 for 0x008C38B0):**
+**Five constructors and one destructor change from strong to pick-any (HOME_CHANGE.tsv), with the agreement of account A (their MAY list: 1c90ef17bf; f50f7fdc38 for 0x008C38B0; 221e99fb7c for 0x007ED420; 38e3487f63 for 0x00982210):**
 
 | Address | Constructor of | Its object in FableWin.pdb | Object of the class's Initialise | File that includes it now |
 |---|---|---|---|---|
 | 0x008E4800 | CCreatureAction_ForcePushOutOf | creature_modes | creature_action_will | 0x008DFF50, CModeChargeForcePush::FrameUpdate, a row of this kit |
 | 0x00953750 | CCreatureAction_DragonFireBlastForward | ai_state_group_dragon | combat_action_dragon | 0x00953A00, the deleting destructor of the class |
 | 0x0074DD20 | CCreatureAction_UndeadIdleUnderground | tc_creature_generator (Ego_r.pdb too) | combat_action_undead | 0x008EC700, CCreatureAction_UndeadReturnToEarth::FinishAction, a row of this kit |
+| 0x00982210 | CCreatureAction_SendMessage | ai_state_group_actions (Ego_r.pdb too: class table and Clone) | creature_action (its PerformAction) | its own file, with the body in the class |
 | 0x008C38B0 | CCombatAction_WillForcePushInto | combat_action_rival_heroes (Ego_r.pdb too) | combat_action_rival_heroes | 0x00974110, CAIStateGroup_JackOfBladesBase::Summon, a row of this kit |
 
 The constructor, the copy constructor, the deleting destructor and Clone of the first three classes stand in the object of the code that uses them, and Initialise in the object of the class. So the constructor was written in the class, not in the class's own source file. 0x008EC700 stands in another object, combat_action_undead.obj, than the separate copy of 0x0074DD20, and has the body expanded in place. The same holds for 0x008C38B0: 0x00974110 stands in ai_state_group_jack_of_blades_stage1.obj and has the body expanded in place. That class has a second user constructor, with two creatures. The expansion (0x009745FE to 0x00974654) is the one with one creature: it calls the base constructor 0x00858030 with the owner and 150, and the other one would call 0x00857F30. The file of 0x00974110 sets `FABLE_RETAIL_WHISPER_JUMP_FILTERS_PASS30` now, so that its copies of 0x008AABC0 and 0x008AB710 (the distance filter) are equal to Fable.exe; at HEAD they differed. At HEAD each name was defined twice: strongly by its own row, and as a pick-any copy by the rows that expand it. Now each is a thin row of a file whose object makes the function with Fable.exe's bytes.
+
+0x00982210 has one call in Fable.exe, 0x00981213 in 0x009810B0 (CAIStateGroupBase::AIAction_FindAGuardAndGiveMessage), and is not expanded there. At HEAD there are two strong definitions of it: its own row and a copy with `__declspec(noinline)` in 0x009810B0, whose register use needs the body in the same file. With the body in the class both rows stay equal without `noinline`.
+
+0x007ED420 is the implicit destructor of CCreatureAction_GiveMoneyToThing (both PDBs mark it as compiler-made). Its caller 0x007ED560 (CTCCarriedActionUseGoldBag::OnActionUse) builds the action with 0x007ED450, gives it to SetCurrentAction 0x006644F0 and destroys it with the call at 0x007ED677. The row is a thin row of 0x007ED560 now, whose object writes the function. The deleting destructor 0x007ED4E0 does not call it.
 
 **New headers** (one class each, used by more than one row):
 
@@ -90,6 +95,7 @@ The constructor, the copy constructor, the deleting destructor and Clone of the 
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
+- 0x009810B0 also writes two one-slot tables whose function has its real name in the row but an old name at its home, as at HEAD: 0x0128FD20 (home 0x00916A50, renamed in C_ACTION_9) and 0x01299350 (home 0x009825F0, `??RCAIFilter_NoOtherYellForHelp@@UBE_NXZ` in the PDBs; claimed for another kit).
 - The other tables of the group ACTION are in C_ACTION_1, C_ACTION_2, C_ACTION_3, C_ACTION_5, C_ACTION_7, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

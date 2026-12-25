@@ -17,7 +17,7 @@ for l in open(sys.argv[1]):
 rg=lambda s:'%d'%min(s) if len(set(s))==1 else '%d to %d'%(min(s),max(s))
 tot=0
 for k,t in T.items():
-    if not t['obj'] : print('ONLYOLD',k,t['obj_old']); continue
+    if not t['obj'] : print('ONLYOLD',k,t['obj_old'],file=sys.stderr); continue
     b=[v for v in t['obj_old'].values()]; n=[v for v in t['obj'].values()]
     bad=sum(len(v[1]) for v in n)
     if 'md' in sys.argv: print('| %s | 0x%s | %d | %s | %s | %s | %s |'%(sorted(t['n'])[0].split('@')[0][4:]+{'I':'','O':'','A':''}.get('', ''),k.upper(),len(n),rg([v[0] for v in b]) if b else '-',rg([len(v[1]) for v in b]) if b else '-',rg([v[0] for v in n]),rg([len(v[1]) for v in n])))

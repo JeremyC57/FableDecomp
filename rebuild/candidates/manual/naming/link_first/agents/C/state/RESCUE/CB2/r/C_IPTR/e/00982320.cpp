@@ -13,8 +13,6 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CCountedPointer.h"
 struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
     virtual void v00();
     long m_eventType;                              // +0x04
@@ -26,6 +24,8 @@ struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEven
 #include "engine/CThingAICreature.h"
 class CThingAICreature;
 
+#include "stlport/fable_containers.h"
+#include "engine/CCountedPointer.h"
 
 struct CIVCountedPointer {
     CIVCountedPointeeBase* Object;

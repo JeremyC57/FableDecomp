@@ -9,7 +9,6 @@
 #include "engine/CSubDefClassBase.h"
 class CStockItemDef:public CSubDefClassBase {public:
     static CCharString __fastcall StatGetTypeName() { return CCharString("CStockItemDef", -1); }
-    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;
 #ifdef FABLE_RETAIL_CSTOCKITEMDEF_DEF_OVERRIDES
     // Opt-in (row 0x004D8482): the class's own functions in the class table 0x0123B74C of Fable.exe, as the PDB class record declares them. Declarations only.
 public:
@@ -22,7 +21,7 @@ public:
 public:
     static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
-};
+    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;};
 FABLE_STATIC_ASSERT_AT(13, sizeof(CStockItemDef)==0x40);
 FABLE_STATIC_ASSERT_AT(14, offsetof(CStockItemDef, DefaultPrice)==0x28);
 #elif defined(FABLE_RETAIL_CLOTHING_DEFS)

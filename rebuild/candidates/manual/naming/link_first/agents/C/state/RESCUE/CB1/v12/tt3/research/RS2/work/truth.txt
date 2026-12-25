@@ -1,4 +1,0 @@
-Counter({'FableWin': 62, 'none': 37})
-Counter({'no pdb name': 1859, 'equal': 1851, 'row name differs': 31}) 30 rows
-rows with two proven names 0
-

@@ -24,9 +24,9 @@
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CTCBASE
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
 #include <stddef.h>
 class CThing;
 class CThingObject;
@@ -46,12 +46,12 @@ class CRightHandedSet { public:
     void Set(const C3DVector& up, const C3DVector& forward) { Up = up; Forward = forward; }
 };
 
-#pragma pack(push, 1)
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
+#include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
 #include "engine/CThing.h"
 #include "engine/CThingObject.h"
+#pragma pack(push, 1)
+#include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 struct SItemNode { SItemNode* _M_next; SItemNode* _M_prev; };
 struct CItemList {                                      // STLport list (retail: the node pointer only)
@@ -120,5 +120,5 @@ void CTCHeroReceiveItems::PrepareToShowItems(const C3DVector& position)
     ReceivingItems = true;
     OldItemRHSet.Set(g_ItemUp, C3DVector(0.0f, 0.0f, -1.0f));
     CurrentItemRHSet = OldItemRHSet;
-    PCurrentItem = CIntelligentPointer<CThingObject>(0);
+    PCurrentItem = CIntelligentPointer<CThingObject>((CThingObject*)0);
 }

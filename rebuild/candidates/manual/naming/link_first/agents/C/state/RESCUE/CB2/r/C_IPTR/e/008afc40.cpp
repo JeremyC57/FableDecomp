@@ -8,7 +8,10 @@
 // LastBattleCryFrame +0x20. CThing interface bits at +0x20, the interface CVectorMap at +0x44, Dead = +0x91 bit 0.
 // Shape: the success body inside a positive `if (CanSaySpeech(...))` (retail's `je fail` to the tail); the talker is set by
 // assigning a temporary CIntelligentPointer<CThingCreatureBase>(&creature) (inline ctor: base ctor, own vtable, SetPItem).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -63,8 +66,6 @@ struct CInterfaceMap {                      // CVectorMap<ETCInterfaceType, CTCB
 #include "engine/CThingPlayerCreature.h"
 
 #pragma pack(push, 1)
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
 #pragma pack(pop)

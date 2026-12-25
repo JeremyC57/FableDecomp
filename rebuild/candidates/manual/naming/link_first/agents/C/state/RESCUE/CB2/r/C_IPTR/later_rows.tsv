@@ -1,0 +1,2 @@
+009236c0	0125a858 slot 0 and v00 (0x0133D820); local class CIntelligentPointerThingObject -> engine/CIntelligentPointer.h, after C_ACTION_1 landed
+00883a30 008840b0	class not found yet: a CIntelligentPointer<CThing> + bool at +8 (9 bytes), constructors () and (long, never read); no call in Fable.exe; candidates of Ego_r.pdb NScreenEffect::CScreenEffectPriorityStack::CThingGraphicArgPasser / CScreenFilterEntry::CThingGraphicByPassFlagState (both have () and (CThing*, bool) only)

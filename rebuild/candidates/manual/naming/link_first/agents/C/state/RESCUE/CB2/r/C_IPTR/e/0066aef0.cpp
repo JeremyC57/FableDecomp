@@ -18,9 +18,6 @@
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGSOUNDEMITTER
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThingSoundEmitter.h"
 class CThing;
 class CBaseObject;
 #include "engine/C3DVector.h"
@@ -42,6 +39,9 @@ class CWorld { public:
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 class CThingSoundEmitter;
+#include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
+#include "engine/CThingSoundEmitter.h"
 class CTCSoundPlayer : public CTCBase { public:
     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;   // +0x0c
     private:

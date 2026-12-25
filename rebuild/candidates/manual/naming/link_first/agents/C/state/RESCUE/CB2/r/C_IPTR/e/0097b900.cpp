@@ -21,29 +21,41 @@
 //          pointer's address escape -- with an external declaration VC loads the arena pointer into edi before the name
 //          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
 // Name fix (agentNF6 2026-11-10): NCreatureAI::IsAwareOfThing 0x008645E0 is ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (Ego_r.pdb / FableWin.pdb), was a free CanCreatureSeeCreature(const CThing*, const CThing*, bool).
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
-class CTCBase;
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "fable_compiler.h"
+class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+class CCharString { public:
+    void* m_pData;
+    CCharString(const char* text, long length); // 0x0099EBF0
+    CCharString(const CCharString& other);      // 0x0099EC30
+    ~CCharString();                             // 0x0099EAE0
+};
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad9[0x60];
+    long Health;                                // +0xb4 (float bits copied)
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
+class CBaseObject;
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingCreatureBase.h"
-class CThing;
 class CThingCreatureBase;
 class CThingFilter_HasScriptName { public:
     CCharString ScriptName;
@@ -127,7 +139,7 @@ bool CAIStateGroup_ScorpionKing::IsRunnable()
     CThing* enemy = source->GetEnemy();
     if (enemy != 0) {
         if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)(PBrain->PCreature), enemy, false)) {
-            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+            PEnemy = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)enemy);
             HealthAtLastTailStrike = PBrain->PCreature->Health;
             CThing* creature = PBrain->PCreature;
             CCombatManager* combat = GetWorld().PCombatManager;

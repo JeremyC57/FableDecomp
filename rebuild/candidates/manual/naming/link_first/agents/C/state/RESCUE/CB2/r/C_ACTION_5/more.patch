@@ -247,36 +247,6 @@ index 7014761..785acf1 100644
  public:
      CCreatureAction_PickupGameObject(CThingCreatureBase& creature, CThing& object);   // 0x007EB030 (Ego_r.pdb / FableWin.pdb ??0CCreatureAction_PickupGameObject@@QAE@...)
      CIntelligentPointer<CThing> PObject;                        // +0xA8
-diff --git a/b/rebuild/include/engine/CCreatureAction_SendMessage.h b/rebuild/include/engine/CCreatureAction_SendMessage.h
-new file mode 100644
-index 0000000..dc34254
---- /dev/null
-+++ b/rebuild/include/engine/CCreatureAction_SendMessage.h
-@@ -0,0 +1,24 @@
-+#ifndef FABLE_ENGINE_CCREATUREACTION_SENDMESSAGE_H
-+#define FABLE_ENGINE_CCREATUREACTION_SENDMESSAGE_H
-+// CCreatureAction_SendMessage (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
-+// Table 0x0129947C, 70 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
-+// Names and order: FableWin.pdb and Ego_r.pdb class records. Members: Ego_r.pdb.
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CIntelligentPointer.h"
-+#include "engine/CDefPointer.h"
-+#include "engine/C3DVector.h"
-+class CThing; class CThingCreatureBase;
-+class CCreatureAction_SendMessage : public CCreatureActionBase {
-+public:
-+    CCreatureAction_SendMessage(CThingCreatureBase& creature, const CDefPointer<const CMessageEventDef>& def, CThingCreatureBase* target, const C3DVector& position, long extra_data);   // 0x00982210
-+    CCreatureAction_SendMessage(const CCreatureAction_SendMessage& other);   // 0x00982750
-+    virtual void PerformAction();    // slot 3
-+    virtual CCreatureActionBase* Clone() const;    // slot 11
-+private:
-+    CDefPointer<const CMessageEventDef> PDef;    // +0xA8
-+    C3DVector Pos;    // +0xAC
-+    CIntelligentPointer<CThingCreatureBase> PTarget;    // +0xB8
-+    long ExtraData;    // +0xC0
-+};
-+FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SendMessage) == 0xc4);
-+#endif
 diff --git a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h b/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h
 index 23cb078..38c7b77 100644
 --- a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForDivineWrath.h
@@ -302,6 +272,20 @@ index 23cb078..38c7b77 100644
  #else
  #pragma pack(push, 1)
  class CCreatureAction_SheatheItemToInventory_ForDivineWrath {
+diff --git a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h b/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h
+index ea4711c..1baf78f 100644
+--- a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h
++++ b/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h
+@@ -21,7 +21,9 @@ class CCreatureAction_SheatheItemToInventory_ForEnflame : public CCreatureAction
+ public:
+     CCreatureAction_SheatheItemToInventory_ForEnflame(CThingCreatureBase& creature, const CCharString& animation,
+                                                       CCreatureActionBase* followUp, long priority);   // 0x0069F060
++#ifndef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_IMPLICIT_DTOR   // opt-in (account C, 2026-12-25), off by default: leaves the destructor to the compiler; the deleting destructor 0x006A0950 then calls 0x0048C950, as in Fable.exe
+     virtual ~CCreatureAction_SheatheItemToInventory_ForEnflame();   // 0x0072D390 (FableWin.pdb ??1..@@UAE@XZ; called out of line, 0x0072C8E5)
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_VIRTUALS
+     // Opt-in (naming kit n03, 2026-12-15, rows 0x0069F740 / 0x006A0C90): this class's overrides at retail vftable 0x0125C95C (RTTI), the slots and
+     // spellings the DivineWrath / UnholyPower VIRTUAL_MODEL opt-ins give their twins: slot 3 PerformAction 0x0069F740, slot 4 FinishAction
 diff --git a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h b/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h
 index 38d11f1..ea54a25 100644
 --- a/rebuild/include/engine/CCreatureAction_SheatheItemToInventory_ForUnholyPower.h

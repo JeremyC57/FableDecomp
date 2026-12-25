@@ -18,14 +18,17 @@
 // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
 // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+class CCharString {
+public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    CCharString(const CCharString& other);             // 0x0099EC30
+    ~CCharString();                                    // 0x0099EAE0
+};
 class CThingFilter_HasScriptName {
 public:
     CCharString ScriptName;
@@ -71,9 +74,28 @@ template <class T> __declspec(noinline) bool CDefClassBase::GetSubDef(T** out)
     return true;
 }
 #pragma auto_inline(on)
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x10 - 0x08];
+    unsigned char ThingClass;                   // +0x10 (2: creature)
+    unsigned char _pad11[0x20 - 0x11];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x1c];
+    CDefClassBase* m_pDef;                      // +0x70
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            long type = interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
 struct CTCTargeting {                           // interface 8
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -137,7 +159,7 @@ bool CAIStateGroup_Thunder::IsRunnable()
     CThing* target;
     {
         CTCTargeting* targeting;
-        PBrain->PCreature->GetInterface(&targeting, TCI_TARGETING);
+        PBrain->PCreature->GetInterface(&targeting, 8);
         target = targeting->GetTarget();
     }
     if (target == 0 || target->ThingClass != 2)
@@ -162,7 +184,7 @@ bool CAIStateGroup_Thunder::IsRunnable()
         }
     }
     CTCEnvironmentValue* env;
-    PBrain->PCreature->GetInterface(&env, TCI_BOSS);
+    PBrain->PCreature->GetInterface(&env, 0xad);
     if (env->GetValue() > def->EnvironmentThreshold) {
         PTargetThing = CIntelligentPointerCreature(target);
         if (--def->RefCount == 0)

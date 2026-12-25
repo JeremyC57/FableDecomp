@@ -8,6 +8,7 @@
 // inline; PTargetThing = CIntelligentPointer<CThing>(target) (vtable 0x01238C6C) through SetPItem(GetPItem()).
 // Layout: PTargetThing +0x14, next-use frame +0x1c (local model; the header is byte-flattened).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -38,12 +39,7 @@ class CTCBase;
 
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 #include "engine/CThing.h"
@@ -92,7 +88,7 @@ bool CAIStateGroup_BriarRoseWillUse::IsRunnable()
 {
     if (GetWorld().GetFrame() >= NextUseFrame && PBrain->Creature->HasTC(TCI_TARGETING))
     {
-        CThing* target = ((CTCAttackTarget*)PBrain->Creature->FindEntry(8)->second)->GetTarget();
+        CThing* target = ((CTCAttackTarget*)&PBrain->Creature->GetTC(TCI_TARGETING))->GetTarget();
         if (target && !(target->IsDead()))
         {
             PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThing>(target).GetPItem())));

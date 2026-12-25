@@ -9,7 +9,9 @@
 006a08d0	??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
 006a0c50	??0CCreatureAction_SheatheItemToInventory@@QAE@ABV0@@Z
 006a0e80	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z
+006df800	??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
 006df920	??1CCreatureAction_SheatheTrophy@@UAE@XZ
+006df970	??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z
 006dfc50	??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@ABV0@@Z
 007186e0	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
 00719d50	??0CCreatureAction_AimMissileWeapon@@QAE@ABV0@@Z
@@ -28,14 +30,17 @@
 00842db0	??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N3JJ@Z
 00842df0	??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z
 00842e40	??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N3JJ@Z
+00843310	??0CCreatureAction_PerformExpressionExtended@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@J_NKJJ@Z
 00843f50	??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z
 0084ac70	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
 0084b300	??_GCCreatureAction_UseLamp@@UAEPAXI@Z
 0084b330	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
 0084b500	??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z
+0084b620	??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z
 0084be30	??0CCreatureAction_PerformExpressionExtended@@QAE@ABV0@@Z
 0084c070	??0CCreatureAction_UseLamp@@QAE@ABV0@@Z
 0084c0f0	??0CCreatureAction_UseWallMount@@QAE@ABV0@@Z
+0084c4e0	?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ
 0084c900	??0CCreatureAction_ActivateQuest@@QAE@ABV0@@Z
 00855100	??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z
 00855260	??0CCreatureAction_SpiritAttack@@QAE@ABV0@@Z
@@ -50,5 +55,4 @@
 0092b3e0	?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
 00933cc0	??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z
 00941b20	??0CCreatureAction_PlayHopscotch@@QAE@AAVCThingCreatureBase@@@Z
-00982750	??0CCreatureAction_SendMessage@@QAE@ABV0@@Z
 0069f1f0	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z

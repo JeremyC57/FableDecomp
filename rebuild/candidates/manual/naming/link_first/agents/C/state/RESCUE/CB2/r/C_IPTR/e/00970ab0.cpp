@@ -14,34 +14,29 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
 class CThingCreatureBase;
 class CThing;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingCreatureBase.h"
 
 
 class CTCBase;
 
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#include "engine/CThing.h"
 
 class CAIBrain
 { public:
@@ -83,9 +78,9 @@ struct CAIStateGroup_CreatureUseCoverBase
 bool CAIStateGroup_CreatureUseCoverBase::IsRunnable()
 {
     CThing* creature = PBrain->Creature;
-    if (creature->HasTC(8))
+    if (creature->HasTC(TCI_TARGETING))
     {
-        CThing* target = ((CTCInterface8*)creature->FindEntry(8)->second)->GetTarget();
+        CThing* target = ((CTCInterface8*)&creature->GetTC(TCI_TARGETING))->GetTarget();
         if (target && NCreatureAI::IsToAttackTarget((CThingAICreature*)PBrain->Creature, (const CThingCreatureBase*)target))
         {
             PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)target).GetPItem())));

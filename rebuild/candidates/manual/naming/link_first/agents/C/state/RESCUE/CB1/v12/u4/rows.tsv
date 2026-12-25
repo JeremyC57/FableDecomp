@@ -13,3 +13,11 @@
 0059b641	x	rebuild/src/compiled/00/59/NUISystemCFrontEndManager_scalardeletingdestructor_0059b641.cpp	none
 0055b9d0	CHoverable	this	none
 00689df0	-	rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp	/GS
+0044c72b	-	rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp	/O2 /Oy /W3 /Gr
+005ad571	-	rebuild/src/compiled/00/5a/CTCInventoryTrade_ConstructTradeDescription_005ad571.cpp	/O2 /Oy /W3 /GS
+005b76d1	-	rebuild/src/compiled/00/5b/CTCInventoryClothing_ConstructScreen_005b76d1.cpp	none
+005b8743	-	rebuild/src/compiled/00/5b/CTCInventoryClothing_ConstructScreenPC_005b8743.cpp	none
+005ce0e6	-	rebuild/src/compiled/00/5c/CTCInventoryStats_ConstructPersonalityList_005ce0e6.cpp	none
+005d1f0c	-	rebuild/src/compiled/00/5d/CTCInventoryStats_ConstructPersonalityListPC_005d1f0c.cpp	none
+009aef60	-	rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp	none
+009af480	-	rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp	none

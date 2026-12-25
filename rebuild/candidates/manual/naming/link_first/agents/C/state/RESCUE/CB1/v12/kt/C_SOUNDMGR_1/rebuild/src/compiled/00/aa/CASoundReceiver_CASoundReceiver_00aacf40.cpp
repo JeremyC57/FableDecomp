@@ -9,9 +9,6 @@
 // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x0129E754
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
 // bodies of this shape.
-#define FABLE_RETAIL_CASOUNDRECEIVER_CTOR_DECL
-#include "engine/CSoundReceiverLH.h"
-
-CASoundReceiver::CASoundReceiver()
-{
-}
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the compiler's own constructor, written in the file of 0x00AAD020, whose constructor expands it (Option S). Nothing in
+// Fable.exe calls it.
+#include "../src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp"

@@ -1,0 +1,20 @@
+006d50c0	@D	CTHING_STATEACCESS
+007df130	@D	CTHING_STATEACCESS
+007ba1d0	CThingObject* item = jug.GetPItem();	CThingObject* item = jug.Get();
+007ba8c0	CThingObject* item = jug.GetPItem();	CThingObject* item = jug.Get();
+009352c0	&perceive);	&perceive);
+0080ca20	thing.ThingTypeFlags	thing.GetTypeFlags()
+00812890	CBaseObject* member	const CThingAICreature* member
+00960f80	CBaseObject* creature	CThingAICreature* creature
+0084b010	void* target	CThingCreatureBase* target
+00982320	void* villager	CThingAICreature* villager
+00959a60	CBaseIntelligentPointer PThing; 	CIntelligentPointer<const CThingGameObject> PThing; 
+00959a60	CIntelligentPointer<const CThing>(PThing)	PThing
+009357f0	CBaseIntelligentPointer PHero; 	CIntelligentPointer<CThing> PHero; 
+009357f0	CIntelligentPointer<const CThing>(PHero)	PHero
+009857d0	PBrain->PCreature, target	(CThingCreatureBase*)PBrain->PCreature, target
+009859a0	PBrain->PCreature, target	(CThingCreatureBase*)PBrain->PCreature, target
+006d50c0	@D	CTHING_SCRIPTSUPERVISION
+00937da0	PEnemy.GetPItem()))	(const CThingCreatureBase*)PEnemy.GetPItem()))
+00959a60	@D	CINTELLIGENTPOINTER_CONVERT_MUTABLE
+009357f0	@D	CINTELLIGENTPOINTER_CONVERT_MUTABLE

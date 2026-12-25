@@ -16,10 +16,6 @@
 //   its 12-byte map/vector: Position +0x02, Direction +0x0E, PHitLocation +0x48, PWeapon +0x58; the multi-strike def's
 //   DelayTimeSecs vector at +0x6C (retail).
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 // NF49 (round 7): the def classes come from the shared headers (were local CCharString / CDefPointeeBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Lookup_CSpecialEffectsDef_CalcAndLookup / FindDef_CDefClassBase_GetSubDef_0 callees): the call at
 // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
 // (Ego_r.pdb / FableWin.pdb), its body visible and kept out of line (FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE, the 0x0066BC10
@@ -52,6 +48,7 @@ public:
     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
 };
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -87,8 +84,52 @@ class CPlayer {
 public:
     bool IsMainPlayer() const;                         // 0x00487520
 };
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x20 - 0x08];
+    unsigned long m_presentBits[9];                    // +0x20
+    CInterfaceMap m_interfaces;                        // +0x44
+    FABLE_FORCEINLINE bool HasTC(long type) const
+    {
+        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+            return true;
+        return false;
+    }
+    FABLE_FORCEINLINE CTCBase* GetTC(long type)
+    {
+        ETCInterfaceType key = (ETCInterfaceType)(type);
+        CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::SEntry* it = map->LowerBound(key);
+        CInterfaceMap::SEntry* end = map->last;
+        return (it == end || type < it->first ? end : it)->second;
+    }
+    FABLE_FORCEINLINE CTCBase* GetTC(long type) const
+    {
+        ETCInterfaceType key = (ETCInterfaceType)(type);
+        const CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::SEntry* it = map->LowerBound(key);
+        CInterfaceMap::SEntry* end = map->last;
+        return (it == end || type < it->first ? end : it)->second;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::SEntry* it = map->LowerBound(type);
+            if (it == map->last || interfaceType < it->first)
+                it = map->last;
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+    const C3DVector& GetPos() const;              // 0x004C73D0
+    CPlayer& GetPlayer();                        // 0x004C7A30
+    long GetJoystickDeviceNumber() const;              // 0x004C7CA0
+};
 // NF49 (round 7): CreateParticleEffect 0x0072AB70 is the public static __fastcall
 // ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z (Ego_r.pdb / FableWin.pdb), declared by
 // engine/CTCSpecialAbilities.h; was a free stand-in.
@@ -189,8 +230,8 @@ void CTCMultiStrike::StartMultiHit(const CHitParameters& hit, CThing* target)
     if (found)
         CTCSpecialAbilities::CreateParticleEffect(effect, target->GetPos());
     const CThing* parentThing = ParentThing;
-    if (parentThing->HasTC(TCI_INVENTORY_WEAPONS)) {
-        CThing* weapon =((CThing*) ((CTCWeaponHolder*)parentThing->GetTC(TCI_INVENTORY_WEAPONS))->PWeapon.GetPItem());
+    if (parentThing->HasTC(0x13)) {
+        CThing* weapon =((CThing*) ((CTCWeaponHolder*)parentThing->GetTC(0x13))->PWeapon.GetPItem());
         if (weapon)
             RemoveEffectOnWeapon(weapon);
     }
@@ -200,6 +241,6 @@ void CTCMultiStrike::StartMultiHit(const CHitParameters& hit, CThing* target)
         input->GetJoystick(parent->GetJoystickDeviceNumber())->Rumble(4, CRumbleParams(1.0f, 0.5f, 0.0f, 0.4f, true), 0);
     }
     CTCExperienceCombo* combo;
-    if (ParentThing->GetInterface(&combo, TCI_HERO_EXPERIENCE))
+    if (ParentThing->GetInterface(&combo, 0x68))
         reinterpret_cast<CTCHeroExperience*>(combo)->AddSuccessfulMultistrikeHit(hit);
 }

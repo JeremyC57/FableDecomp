@@ -1,5 +1,6 @@
 0074dd20	??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z
 0074ddf0	??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+007ed420	??1CCreatureAction_GiveMoneyToThing@@UAE@XZ
 00855c40	??0CCreatureAction_BlockCounter@@QAE@AAVCThingCreatureBase@@0@Z
 00855db0	??_GCCreatureAction_BlockCounter@@UAEPAXI@Z
 0085b8a0	?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ
@@ -48,5 +49,9 @@
 00957480	??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z
 009619c0	??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 00974110	?Summon@CAIStateGroup_JackOfBladesBase@@IAEXJ_N@Z
+009810b0	?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z
+00982210	??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z
+00982550	??_GCCreatureAction_SendMessage@@UAEPAXI@Z
+00982750	??0CCreatureAction_SendMessage@@QAE@ABV0@@Z
 00982c10	??0CCreatureAction_BeetleTakeOff@@QAE@AAVCThingCreatureBase@@@Z
 00982c70	??0CCreatureAction_BeetleLand@@QAE@AAVCThingCreatureBase@@@Z

@@ -14,18 +14,27 @@
 //        user destructor in the derived class, so no vtable re-store); `village ? true : false` written at both uses
 //        gives one `setne bl` pushed whole for the call and merged into the bit field (a named bool goes through the
 //        frame).
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-class CBaseObject;
-
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+class CBaseObject;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad_0x00[0x10 - 0x08];
+    unsigned char ThingType;                    // +0x10 (descriptive; 1 = creature)
+    unsigned char _pad_0x11[0x81];
+    unsigned char DeletedOnOwnerLevelOutOfScope : 1;   // +0x92 bit 0
+    unsigned char Drawable : 1;
+    unsigned char Dying : 1;
+    unsigned char ForceFrameUpdate : 1;
+    unsigned char LevelPersistent : 1;          // bit 4
+    unsigned char GameStatePersisted : 1;
+    unsigned char PersistOnUnloadWhenInLimbo : 1;
+    unsigned char PausedDuringCutscenes : 1;
+    void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
+};
+
 #include "engine/CIntelligentPointer.h"
-class CThing;
 
 class CTCVillage { public:
     void*   __vftable;                          // +0x00

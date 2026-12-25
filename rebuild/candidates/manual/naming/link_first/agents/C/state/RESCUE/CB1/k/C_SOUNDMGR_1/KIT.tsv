@@ -51,3 +51,10 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c087c0	C_SOUNDMGR_1	binder	binder	hand_port	?SetGainSendFader@CInitialiseMusicOptions@LHA@@QAEXI_N@Z	00a3ef00	
 00c08800	C_SOUNDMGR_1	binder	binder	hand_port	??0CInitialiseMusicOptions@LHA@@QAE@XZ	00a3ef00	
 0129f06c	C_SOUNDMGR_1	binder	binder	hand_port	??_7CFile@LHA@@6B@	00add0e0	
+00a3f960	C_SOUNDMGR_1	self	self	hand_port	?Malloc@CBBBSoundAllocator@@UAEPAXI@Z	00a3f960	
+00a3f970	C_SOUNDMGR_1	self	self	hand_port	?Free@CBBBSoundAllocator@@UAEXPAX@Z	00a3f970	
+00a3f990	C_SOUNDMGR_1	self	self	hand_port	?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f990	
+00a3f9a0	C_SOUNDMGR_1	self	self	hand_port	?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z	00a3f9a0	
+00a3f9c0	C_SOUNDMGR_1	self	self	hand_port	??_GCBBBSoundAllocator@@UAEPAXI@Z	00a3f9c0	
+00a3f9e0	C_SOUNDMGR_1	self	self	hand_port	??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f9e0	
+0129d264	C_SOUNDMGR_1	binder	binder	hand_port	??_7CAllocator@LHA@@6B@	00a3f9c0,00a3f9e0	

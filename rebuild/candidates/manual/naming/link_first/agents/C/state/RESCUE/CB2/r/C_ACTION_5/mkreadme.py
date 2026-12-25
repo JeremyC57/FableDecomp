@@ -79,11 +79,20 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 **0x0084B500 joins as a thin row.** It is the deleting destructor of CCreatureAction_ActivateQuest, slot 0 of the table 0x012752C4. At HEAD its own file makes it through a helper that copies an object, and so the object also holds a second copy of the copy constructor 0x0084C900, which its own row defines strongly. It includes the file of the constructor 0x00843F50 now, whose object writes the table and makes the deleting destructor with Fable.exe's bytes; the helper is gone.
 
+The two rows also wrote the one-slot table of CIntelligentPointer<const CThing> (0x01237F1C) under the name of a local class, CIntelligentPointerConstThing. They take the pointer class from engine/CIntelligentPointer.h now; the bytes of both rows stay equal.
+
+**0x0084C4E0, 0x006DF800 and 0x00843310 join because of a copy.** 0x0084C4E0 is CCreatureAction_PlayAnimationWithLookTurning::Clone; the other two are the ordinary constructors of CCreatureAction_UnsheatheToShowToSheatheTrophy and CCreatureAction_PerformExpressionExtended. Landed, each writes an unused copy of the deleting destructor of its class that differs from Fable.exe, because the destructor was declared as a written one or was not expanded. The homes of these functions (0x0084AC70, 0x006DF970, 0x0084B620) have their real names with this kit, so the copies would be outside copies that differ. One switch line, and in 0x00843310 the unused helper that 0x0084BE30 has too, make them equal.
+
+**Two deleting destructors join as thin rows.** 0x006DF970 and 0x0084B620 are slot 0 of the tables of CCreatureAction_UnsheatheToShowToSheatheTrophy and CCreatureAction_PerformExpressionExtended. Each had a name of its own kind and its own body. Each includes the file of the copy constructor of its class (0x006DFC50, 0x0084BE30) now, whose object makes the function with Fable.exe's bytes.
+
+**One line in VT_GONE.tsv.** 0x0084B500 wrote the table of CBaseIntelligentPointer, wrong at HEAD, and does not write it any more. 0x00A01C50, landed, writes it whole.
+
+**One line in EXPECTED_MOVES.tsv written by hand.** 0x007ED420, the destructor of CCreatureAction_GiveMoneyToThing, keeps its stand-in name here, while the row 0x007ED560 calls it by its real name now. So the tracker shows it as a name with two spellings until C_ACTION_6, which renames the home.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- 0x0092A8A0 and 0x0092B3E0 write the one-slot table of CIntelligentPointer<const CThing> (0x01237F1C) under the name of a local class, CIntelligentPointerConstThing, as at HEAD. It is part of the old spelling of AIAction_LookAtThing in these rows and goes together with that name.
 - The other tables of the group ACTION are in C_ACTION_1, C_ACTION_2, C_ACTION_3, C_ACTION_6, C_ACTION_7 to C_ACTION_10, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

@@ -24,13 +24,6 @@
 //         retail). Retail CThing: interface bitset +0x20 (TC 0x89 = CTCBurntEffect: word +0x30 bit 9), map +0x44,
 //         ThingTypeFlags +0x6C (bit 3 tested here).
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CCHARSTRING
 #include "engine/EDamageAttribute.h"                // NF70 (round 7, q10800): the attribute parameter is the PDB enum, as engine/CHitParameters.h declares it
 class CTCBase;
 class CTCParamsBase;
@@ -38,6 +31,11 @@ class CBaseObject;
 class CThing;
 namespace NHitLocations { class CHitLocation; }
 
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length);     // 0x0099EBF0
+    ~CCharString();                                 // 0x0099EAE0
+};
 
 #include "engine/C3DVector.h"
 
@@ -56,14 +54,47 @@ public:
     void Reset();                                   // 0x007CDD10
 };
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingGameObject.h"
+class CThing {
+public:
+    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
+    virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014();
+    virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024();
+    virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
+    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034();
+    virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
+    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044();
+    virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
+    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054();
+    virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
+    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
+    virtual void OnHit(CHitParameters& hit);        // slot 65 (+0x104)
+    unsigned char _pad04[0x20 - 0x04];
+    unsigned long UsingComponents[9];               // +0x20 bitset<274>
+    CInterfaceMap Interfaces;                       // +0x44
+    unsigned char _pad54[0x18];
+    unsigned long ThingTypeFlags;                   // +0x6C
+    CTCBase* AddTC(const CCharString& name, bool activate, const CTCParamsBase* params);   // 0x004C9D60
+    const C3DVector& GetPos() const;           // 0x004C73D0
+    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return UsingComponents[type >> 5] & (1UL << (type & 31)); }
+    template <class T> FABLE_FORCEINLINE T* GetTC(long type)
+    {
+        ETCInterfaceType key = (ETCInterfaceType)(type);
+        CInterfaceMap* map = &Interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(key);
+        if (it == map->end() || type < it->first)
+            it = map->end();
+        return (T*)it->second;
+    }
+};
 
+class CThingGameObject : public CThing {
+};
 
 namespace NCreatureMode {
     bool __fastcall IsToEvadeAllHits(const CThing& thing);                  // 0x0085FA00
@@ -150,8 +181,8 @@ void CTCDExplosion::GiveDamageToThing(CThingGameObject& thing)
     hit.AddDamageWithAttribute(DAMAGE_EXPLOSION, damage);
     thing.OnHit(hit);
     HitThings.push_back(CIntelligentPointer<CThing>(&thing));
-    if (PExplosionDef->CauseFireEffectOnHitCreatures && (thing.ThingTypeFlags & 8)) {
-        if (thing.HasTC(TCI_BURNT_EFFECT))
+    if (PExplosionDef->CauseFireEffectOnHitCreatures && (thing.GetTypeFlags() & 8)) {
+        if (thing.HasTC(0x89))
             thing.GetTC<CTCBurntEffect>(0x89)->Reset();
         else {
             CCharString name("CTCBurntEffect", -1);

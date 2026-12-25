@@ -1,11 +1,5 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
 00a3e290	C_PKTABLES_1	self	self	hand_port	??_GCAllocator@LHA@@UAEPAXI@Z	00a3e290	
-00a3f960	C_PKTABLES_1	self	self	hand_port	?Malloc@CBBBSoundAllocator@@UAEPAXI@Z	00a3f960	
-00a3f970	C_PKTABLES_1	self	self	hand_port	?Free@CBBBSoundAllocator@@UAEXPAX@Z	00a3f970	
-00a3f990	C_PKTABLES_1	self	self	hand_port	?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f990	
-00a3f9a0	C_PKTABLES_1	self	self	hand_port	?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z	00a3f9a0	
-00a3f9c0	C_PKTABLES_1	self	self	hand_port	??_GCBBBSoundAllocator@@UAEPAXI@Z	00a3f9c0	
-00a3f9e0	C_PKTABLES_1	self	self	hand_port	??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z	00a3f9e0	
 00c09b40	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b1aa8@@UAEPAXI@Z	00c09b40	
 00c0a100	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b1c90@@UAEPAXI@Z	00c0a100	
 00c16620	C_PKTABLES_1	self	self	hand_port	??1CDefaultAllocator@@UAE@XZ	00c16620	
@@ -228,7 +222,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c4d9b0	C_PKTABLES_1	binder	binder	hand_port	?Release@CSalOpenALBuffer@@QAEXXZ	00c3c720,00c3c7a0	
 00c4dc40	C_PKTABLES_1	binder	binder	hand_port	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	00c3c6b0,00c4e1b0	
 00c61be0	C_PKTABLES_1	binder	binder	hand_port	?Add@CPKArray@@QAEXK@Z	00c44b50	
-0129d264	C_PKTABLES_1	binder	binder	hand_port	??_7CAllocator@LHA@@6B@	00a3e290,00a3f9c0,00a3f9e0,00c16620	
+0129d264	C_PKTABLES_1	binder	binder	hand_port	??_7CAllocator@LHA@@6B@	00a3e290,00c16620	
 012b260c	C_PKTABLES_1	binder	binder	hand_port	??_7CItemVisitor@@6B@	00c19d90,00c19f00,00c19f10	
 012b2ab8	C_PKTABLES_1	binder	binder	hand_port	??_7CDefaultAllocator@@6B@	00c166f0	
 012b2f88	C_PKTABLES_1	binder	binder	hand_port	??_7CTextEventTriggerVisitor@@6B@	00c19d90	

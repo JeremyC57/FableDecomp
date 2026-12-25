@@ -87,6 +87,10 @@ public:
 };
 #include "engine/CLHFile.h"
 
+CLHFile::~CLHFile()                                                  // 0x00ADD1F0
+{
+}
+
 CLHFile::CLHFile(CLHFileManager*, const char* fileName)
     : Unknown0C(0)
 {

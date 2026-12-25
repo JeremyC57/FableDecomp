@@ -15,6 +15,8 @@
 // Shape: each lookup is the `T* p; GetInterface(type, &p);` out-parameter form whose miss path reads the never-written
 // local (it shares the dead defIndex argument slot with the key and the string temporaries).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING

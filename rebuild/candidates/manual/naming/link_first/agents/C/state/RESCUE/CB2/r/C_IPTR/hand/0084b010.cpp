@@ -1,4 +1,4 @@
-// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the target, the counted data copied at +0x10 (reference added), the three words at +0x14 / +0x18 / +0x1c
+// NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* target, long expression, const CIVCountedPointer& data, long a, long b) -- the event base (type 0), this class's vtable, the intelligent pointer at +8 set to the target, the counted data copied at +0x10 (reference added), the three words at +0x14 / +0x18 / +0x1c
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084B010, length 87 bytes.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x0123E7D8 stored between
 // them). Vtable 0x01274240 = NEntityEvents::CEventExpressionPerformedTo (rtti-vtables.tsv). Shape: the base's type word precedes the vtable, the counted copy is
@@ -50,11 +50,11 @@ class CEventExpressionPerformedTo : public CEventBase_NEntityEvents { public:   
     long                m_a;                       // +0x18
     long                m_b;                       // +0x1c
     virtual void v00();
-    CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b);
+    CEventExpressionPerformedTo(CThingCreatureBase* target, long expression, const CIVCountedPointer& data, long a, long b);
 };
 }
 
-NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(void* target, long expression, const CIVCountedPointer& data, long a, long b)
+NEntityEvents::CEventExpressionPerformedTo::CEventExpressionPerformedTo(CThingCreatureBase* target, long expression, const CIVCountedPointer& data, long a, long b)
     : CEventBase_NEntityEvents()
     , m_target(target)
     , m_data(data)

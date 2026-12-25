@@ -1,9 +1,0 @@
-address	field	old	new
-004dbcb0	Module	_global	std::_Rb_tree_base<std::pair<EQuakeStrength const, float>>
-004dbcfd	Module	_global	std::_Rb_tree_base<std::pair<EQuakeLength const, float>>
-004dd583	Module	_global	std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>>
-004dd5c4	Module	_global	std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>>
-004dfac5	Module	std::map<T_004dfac5>	std::map<EQuakeStrength, float, std::less<EQuakeStrength>>
-004dfae3	Module	std::map<T_004dfae3>	std::map<EQuakeLength, float, std::less<EQuakeLength>>
-004e9c39	Module	_global	std
-00f25cb0	Module	CUnprovenDef_00f25cb0	CArenaWaveDef

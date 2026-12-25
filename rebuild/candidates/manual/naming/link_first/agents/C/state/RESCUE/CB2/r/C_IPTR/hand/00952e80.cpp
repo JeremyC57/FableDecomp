@@ -133,7 +133,7 @@ void CAIStateGroup_JackDragon::Update()
     PEnemy = CIntelligentPointerCreature(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
     CTCBoss* boss;
     while (IS_THING_ALIVE(PEnemy) && !IsStopping()) {
-        GetCreature()->GetInterface(&boss, TCI_BOSS);
+        GetCreature()->GetTC(TCI_BOSS, &boss);
         if (boss->IsReadyForPhaseChange())
             boss->IncrementBossPhase();
         switch (CurrentState) {

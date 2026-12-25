@@ -22,7 +22,8 @@ for a in rows:
             m=re.search(r'(?m)^[ \t]*(?:struct|class)\s+(?:__declspec\(\w+\)\s*)?%s\s*(:[^{;]*)?(//[^\n]*\n\s*)?\{'%n,t)
             if not m: break
             t=t[:m.start()]+('' if gone else '@@INC@@\n')+t[span(t,m.end()):]; gone.append(n)
-    if not gone: print(a,'nothing removed'); continue
+    if not gone and a not in {l.split('\t')[0] for l in open(R+'/post.tsv')}: print(a,'nothing removed'); continue
+    if not gone: t='@@INC@@\n'.join([t[:(k:=t.index('#'))],t[k:]]) if '#' in t else '@@INC@@\n'+t
     t=re.sub(r'(?m)^[ \t]*enum\s+ETCInterfaceType\s*\{\s*\}\s*;[^\n]*\n','',t) if any(g.startswith('CT') for g in gone) else t
     need=[n for n in ORD if n in gone]; d=[]
     for n in need:
@@ -46,7 +47,27 @@ for a in rows:
             if m[1]: e=t.index('\n',m.end())+1
             t=t[:m.start()]+t[e:]; gone.append(n)
             if n=='CDefPointer' and 'CDefPointer.h' not in t: t=t.replace(inc,'#define FABLE_RETAIL_CDEFPOINTER\n'+inc+'#include "engine/CDefPointer.h"\n',1)
+    m=re.search(r'(?m)^[ \t]*template\s*<>\s*class CVectorMap<ETCInterfaceType[^\n{]*\{',t)
+    if m: t=t[:m.start()]+'#include "engine/CVectorMap.h"\n'*('engine/CVectorMap.h' not in t)+t[span(t,m.end()):]; gone.append('CVectorMap')
+    if 'ETCInterfaceType' in t and 'engine/ETCInterfaceType.h' not in t:
+        i=t.index('#define FABLE_RETAIL_'); t=t[:i]+'#include "engine/ETCInterfaceType.h"\n'+t[i:]
+    t=re.sub(r'(CIntelligentPointer<([\w ]+)>)\(0\)',r'\1((\2*)0)',t)
+    if re.search(r'\bCCharString\b',t) and '#define FABLE_RETAIL_CCHARSTRING\n' not in t[:t.index('#include')+1]:
+        i=t.index('#define FABLE_RETAIL_'); t=t[:i]+'#define FABLE_RETAIL_CCHARSTRING\n'+t[i:]
+    tn=lambda s:TCI.get(int(s,0),s) if re.match(r'\d',s) else s
+    t=re.sub(r'\bGetInterface[VXC]?\(\s*(&\w+)\s*,\s*(\w+)\)',lambda m:'GetTC(%s, %s)'%(tn(m[2]),m[1]),t)
+    t=re.sub(r'((?:\w+(?:\(\))?(?:->|\.))*\w+(?:\(\))?)->FindEntry\((\w+)\)->second',lambda m:'&%s->GetTC(%s)'%(m[1],tn(m[2])),t)
+    t=re.sub(r'(\w+\*\))((?:\w+(?:\(\))?(?:->|\.))*\w+(?:\(\))?)->GetTC\((TCI_\w+)\)(?=\))',lambda m:'%s&%s->GetTC(%s)'%(m[1],m[2],m[3]),t)
+    if 'C3DVector' in gone or ('engine/C3DVector.h' in inc+t and 'C2DVector' not in t): t=re.sub(r'\.([xyz])\b',lambda m:'.'+m[1].upper(),t)
+    t=re.sub(r'(\(const CThing\*\)\w+\)|static_cast<const CThing\*>\(\w+\))->GetTC\((TCI_\w+), ',r'\1->PeekTC(\2, ',t)
     if 'engine/C3DVector.h' in inc+t or 'CThing.h' in inc:
         m=re.search(r'(?m)^(?:class|struct) C3DVector\s*\{',t)
         if m: t=t[:m.start()]+t[span(t,m.end()):]; gone.append('C3DVector')
+    for l in open(R+'/post.tsv'):
+        q=l.rstrip('\n').split('\t')
+        if q[0]==a:
+            if q[1]=='@D': i=re.search(r'(?m)^(?!//)',t).start(); t=t[:i]+'#define FABLE_RETAIL_%s\n'%q[2]+t[i:]; continue
+            o,n=[s.replace('\\n','\n') for s in q[1:3]]
+            if o in t: t=t.replace(o,n)
+            else: print(a,'POST not found',o[:60])
     open(R+'/hand/%s.cpp'%a,'w').write(t); print(a,'removed',' '.join(gone))

@@ -19,20 +19,18 @@
 //   the slot the keeper's CTCCarrying is searched with.
 // Shape: RemoveMode(0x2b) belongs to the carrying-jug branch (the retail not-carrying `je` skips it); the ternary
 //   GetInterface form puts the 0x47 component straight into ecx.
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CTHINGBUILDING
-#define FABLE_RETAIL_CTHINGOBJECT
-#include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "fable_compiler.h"
 class CTCBase;
 #include "engine/C3DVector.h"
 class CRightHandedSet { public: float m[6]; };
@@ -45,7 +43,6 @@ class CRightHandedSet { public: float m[6]; };
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CThingBuilding.h"
@@ -150,6 +147,10 @@ class CTCCreatureModeManager { public:                 // interface 0x31
 };
 // Name fix (naming agent NF21, 2026-11-11): both callees are CThingCreatureBase members (Ego_r.pdb / FableWin.pdb):
 //   ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ 0x006622A0 and ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ.
+class CThingCreatureBase : public CThing { public:
+    bool IsPerformingAnyAction() const;         // 0x006622A0
+    void FinishCurrentAction();                 // 0x00662650
+};
 struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>

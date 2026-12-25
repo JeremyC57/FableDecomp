@@ -18,34 +18,58 @@
 // perception lookup goes through a const creature (const LowerBound); the misses read the never-written slots.
 // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCHARSTRING
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 long TmplSink(const void* self, long key);      // stand-in: the callee's own work (outside the graded bytes)
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    unsigned char HasTC(long interfaceType) const { return (unsigned char)((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1); }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        const unsigned char& present = HasTC(interfaceType);
+        if (present) {
+            long type = interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+        }
+        return present != 0;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        const unsigned char& present = HasTC(interfaceType);
+        if (present) {
+            long type = interfaceType;
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+        }
+        return present != 0;
+    }
+};
+class CThingCreatureBase : public CThing { public: };
+class CThingPlayerCreature : public CThingCreatureBase { };
 FABLE_FORCEINLINE bool IsAlive(const CThing* thing)
 {
-    if (thing != 0 && !(thing->IsDead()))
+    if (thing != 0 && !(thing->m_flags91 & 1))
         return true;
     return false;
 }
 class CTCPerceiveThing { public:                       // interface 0x34
     const CThing* GetPerceivedThing() const;                // 0x007446A0 Ego_r/FableWin ?GetPerceivedThing@CTCPerceiveThing@@QBEPBVCThing@@XZ (agentNF16)
+};
+class CCharString { public:
+    void* m_pData;
+    CCharString(const CCharString& other);      // 0x0099EC30
+    ~CCharString();                             // 0x0099EAE0
 };
 class CTCAIScratchpad { public:                        // interface 0xAA
     unsigned char _pad[0x38];
@@ -123,9 +147,9 @@ void CAIStateGroup_PerformAction::Update()
     CThingCreatureBase* hero = PeekPlayerManager().GetMainPlayer().GetPControlledCreature();
     CThingCreatureBase* creature = GetCreature();
     CTCPerceiveThing* perceive;
-    static_cast<const CThing*>(creature)->GetInterface(&perceive, TCI_PERCEIVE_THING);
+    static_cast<const CThing*>(creature)->GetInterface(&perceive, 0x34);
     CTCAIScratchpad* scratchpad;
-    creature->GetInterface(&scratchpad, TCI_AI_SCRATCHPAD);
+    creature->GetInterface(&scratchpad, 0xaa);
     if (IsAlive(perceive->GetPerceivedThing()) && scratchpad->FaceHeroForAction) {
         do {
             if (scratchpad->ScriptingStateGroup == 0) {

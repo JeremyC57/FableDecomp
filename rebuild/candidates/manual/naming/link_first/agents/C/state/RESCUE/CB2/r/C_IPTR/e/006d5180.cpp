@@ -25,8 +25,6 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "engine/CThing.h"
-#include "engine/CThingAICreature.h"
 class CThing;
 class CBaseObject;
 class CThingAICreature;
@@ -36,18 +34,16 @@ class CThingAICreature;
 
 namespace std {
 template <class _Tp> class allocator;
-template <class T, class _Alloc = allocator<T> > class list { public:              // STLport 4.6 std::list: one sentinel pointer
-    void* m_head;
-    void remove(const T& value);                    // 0x0065DE8A (CThing) / 0x0065DE48 (CThingAICreature)
-};
 }
 
+#include "engine/CThing.h"
+#include "engine/CThingAICreature.h"
 
 
 FABLE_FORCEINLINE bool IsThingAlive(const CBaseIntelligentPointer& p)   // one GetPItem per pointer here
 {
     CThing* thing = ((CThing*)p.GetPItem());
-    if (thing && !thing->Dead)
+    if (thing && !thing->IsDead())
         return true;
     return false;
 }

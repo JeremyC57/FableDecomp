@@ -16,24 +16,122 @@
 //   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
 //   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
 class CTCBase;
 class CWorld;
 
 // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
 // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
 // GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingPhysical.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad9[0xc];
+    void* m_pSub60;                             // +0x60 (typed per use below)
+    unsigned char _pad2[0x91 - 0x64];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    unsigned char m_flags92;                    // +0x92
+    unsigned long HasTC(long interfaceType) const
+    {
+        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+    }
+    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
+    {
+        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
+    FABLE_FORCEINLINE const CInterfaceMap::value_type* FindEntry(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        const CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::value_type* it = map->LowerBound(type);
+        const CInterfaceMap::value_type* sel;
+        if (it == map->end()) sel = map->end();
+        else if (it->first <= interfaceType) sel = it;
+        else sel = map->end();
+        return sel;
+    }
+    // the bitset::test form: the test's bool is materialised (`shr ; and dl,1 ; mov [esp+x],dl`) and returned
+    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+    {
+        bool has = TestTC(interfaceType);
+        if (has) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+        }
+        return has;
+    }
+    // the ternary form (landed 0x00954690): the end/hit choice is ONE ternary, so the component lands straight in
+    // the register of its use (ecx for a call on it); the miss path reads the never-written slot
+    template<class T> FABLE_FORCEINLINE bool GetInterfaceX(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+    // the KidCleanup form (landed 0x00915190): `if (mask) *pp = Lookup();` with an entry-value lookup
+    FABLE_FORCEINLINE CTCBase* LookupValue(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        const CInterfaceMap::value_type* p = m_interfaces.LowerBound(type);
+        if (p == m_interfaces.end()) p = m_interfaces.end();
+        else if (p->first > interfaceType) p = m_interfaces.end();
+        return p->second;
+    }
+    template<class T> FABLE_FORCEINLINE void GetInterfaceK(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)))
+            *ppOut = (T*)LookupValue(interfaceType);
+    }
+    // GetInterface<T>() returning the component: hit = the entry's component, miss = the never-written local
+    template<class T> FABLE_FORCEINLINE T* PeekInterface(long interfaceType)
+    {
+        T* component;
+        if (HasTC(interfaceType))
+            component = (T*)FindEntry(interfaceType)->second;
+        return component;
+    }
+    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
+    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+        }
+    }
+};
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -49,7 +147,7 @@ struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPoi
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -101,6 +199,7 @@ protected:
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 extern "C" double __cdecl sqrt(double);
 #pragma intrinsic(sqrt)
+class C3DVector { public: float x, y, z; };
 class C2DVector { public:
     float x, y;
     float GetLength() const { return (float)sqrt(x * x + y * y); }
@@ -116,6 +215,9 @@ inline CTCEnemyTracker* GetEnemyTracker(CThing* thing)
     thing->GetInterfaceX(&tracker, 8);
     return tracker;
 }
+class CThingPhysical : public CThing { public:
+    const C3DVector& PeekPos() const;      // 0x006A4D00 (the +0x60 physics sub-object's position)
+};
 struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>
     virtual void v00();
     CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
@@ -140,7 +242,7 @@ struct CAIStateGroup_RockTroll : CAIStateGroup_TrollBase {
 bool CAIStateGroup_RockTroll::IsRunnable()
 {
     CThing* enemy = GetEnemyTracker(PBrain->PCreature)->GetEnemy();
-    if (enemy && !(enemy->IsDead())) {
+    if (enemy && !(enemy->m_flags91 & 1)) {
         CThingPhysical* creature = (CThingPhysical*)PBrain->PCreature;
         const C3DVector& enemyPos = ((CThingPhysical*)enemy)->PeekPos();
         const C3DVector& creaturePos = creature->PeekPos();

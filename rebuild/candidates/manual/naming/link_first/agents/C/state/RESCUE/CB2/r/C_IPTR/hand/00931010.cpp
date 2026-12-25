@@ -21,25 +21,33 @@
 // CThingAICreature HomeBuilding +0x168 / WorkBuilding +0x170 as in the landed 0x00831F80; CTCShop StockState +0x0c,
 // StallLike +0x50 (12-byte retail containers). The engine header flattens the base, so the model is local.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 class CTCBase;
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingAICreature.h"
-#include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad9[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
+    {
+        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+    }
+    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+    }
+};
+class CThingPlayerCreature : public CThing { };
 class CThingBuilding;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
@@ -54,6 +62,11 @@ struct CIntelligentPointerPlayer : CBaseIntelligentPointer {    // CIntelligentP
     CIntelligentPointerPlayer& operator=(const CIntelligentPointerPlayer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
 };
 
+class CThingAICreature : public CThing { public:
+    unsigned char _pad94[0x168 - 0x94];
+    CBaseIntelligentPointer HomeBuilding;       // +0x168
+    CBaseIntelligentPointer WorkBuilding;       // +0x170
+};
 namespace NCreatureAI { bool __fastcall IsAwareOfThingIndirectly(const CThingAICreature* creature, const CThing* thing, bool flag); }   // 0x00864700  NF37: Ego_r + FableWin ?IsAwareOfThingIndirectly@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
 
 class CPlayer { public:
@@ -114,7 +127,7 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
     const CThingAICreature* me = PBrain->PCreature;
     PHome = ((CThingBuilding*)me->HomeBuilding.GetPItem());
     CThingAICreature* creature = PBrain->PCreature;
-    if (creature->HasTC(TCI_SHOP_KEEPER)) {
+    if (creature->HasTC(0x90)) {
         CTCShopKeeper* keeper = creature->GetTC<CTCShopKeeper>(0x90);
         if (keeper->GetShopTC() != 0 && keeper->GetShopTC()->StockState != 1) {
             if (keeper->GetShopTC()->StallLike)
@@ -123,9 +136,9 @@ bool CAIStateGroup_MinionReactToCriminal::IsRunnable()
             PHome = ((CThingBuilding*)worker->WorkBuilding.GetPItem());
         }
     }
-    if (((CThing*)PHome.GetPItem()) != 0 && !(((CThing*)PHome.GetPItem())->IsDead()) && ((CThing*)PHome.GetPItem())->HasTC(TCI_TAVERN))
+    if (((CThing*)PHome.GetPItem()) != 0 && !(((CThing*)PHome.GetPItem())->m_flags91 & 1) && ((CThing*)PHome.GetPItem())->HasTC(0xab))
         return false;
-    if (((CThing*)PHero.GetPItem()) != 0 && !(((CThing*)PHero.GetPItem())->IsDead())) {
+    if (((CThing*)PHero.GetPItem()) != 0 && !(((CThing*)PHero.GetPItem())->m_flags91 & 1)) {
         me = PBrain->PCreature;
         if (NCreatureAI::IsAwareOfThingIndirectly(me, ((CThing*)PHero.GetPItem()), false))
             return IsValid();

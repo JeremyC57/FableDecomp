@@ -22,6 +22,8 @@ Account C link-first kit, 19 rows (13 edited, 6 unwind rows of edited parents). 
 
 0x00CA62D0 is an inline member of CBaseFilter (amfilter.h, the DECLARE_IUNKNOWN macro). At HEAD its row held a class body of its own and an empty CBaseRenderer constructor only to emit it, and wrote short tables with it. Now it is a thin row of 0x00CA61D0: the tables of the CBaseRenderer constructor refer to the member, so the compiler writes it in that file. The file of 0x00CA61D0 is compiled with /EHsc, so 0x00CA62D0 gets the same flag in the catalog; its 15 bytes are equal with it. 0x00CA6370, 0x00CA7310 and 0x00CAA410 also write tables of these classes; they stand outside the kit and had them right. After the kit no landed row outside it holds a faulty form of one of these tables.
 
+Three invented tables leave the objects (VT_GONE.tsv): `CVtable_012bf6bc` and `CReleasingRoot_00cab120` of 0x00CAB120, `CBufferedReader_00cab6d0` of 0x00CAB6D0. The first and the third stood for 0x012BF6BC and 0x012BF6E0. CReleasingRoot_00cab120 was an invented base in the place of the interface IEnumMediaTypes, which has no table in Fable.exe; its only table pointer is the one at +0, which holds 0x012BF6BC.
+
 The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it.
 
 ## Names

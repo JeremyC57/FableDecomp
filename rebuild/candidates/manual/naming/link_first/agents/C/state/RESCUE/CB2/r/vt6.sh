@@ -8,5 +8,5 @@ for a in ${@:-$(cat $R/in.txt)}; do o=$R/e/$a.obj; h=$R/cmp/$a.head.obj; [ -f $o
  VTG_EXTRA=$X timeout 300 nice -n 12 python3 -B $LC/vtgate2.py $o > $D/now_$a.txt 2>&1; v=$(tail -1 $D/now_$a.txt)
  timeout 300 nice -n 12 python3 -B $LC/vtgate2.py $h > $D/head_$a.txt 2>&1
  for e in $(python3 -B $LC/vtbetter.py --emitters $a $G); do [ -f $R/e/$e.obj ] && VTG_EXTRA=$X python3 -B $LC/vtgate2.py $R/e/$e.obj > $D/em/vt_$e.txt 2>&1; done
- if [ "$v" = "GATE2 OK" ]; then b=OK; else VTB_HEAD_OBJ=$h python3 -B $LC/vtbetter.py $a $D/head_$a.txt $D/now_$a.txt $G $D/em > $D/b_$a.txt 2>&1 && b=BETTER || b=STOP; fi
+ if [ "$v" = "GATE2 OK" ]; then b=OK; VTB_HEAD_OBJ=$h python3 -B $LC/vtbetter.py $a $D/head_$a.txt $D/now_$a.txt $G $D/em > $D/b_$a.txt 2>&1; [ "$(grep -c "??_7" $D/now_$a.txt)" -lt "$(grep -c "??_7" $D/head_$a.txt)" ] && grep -q "STOP GONE" $D/b_$a.txt && b=STOP; else VTB_HEAD_OBJ=$h python3 -B $LC/vtbetter.py $a $D/head_$a.txt $D/now_$a.txt $G $D/em > $D/b_$a.txt 2>&1 && b=BETTER || b=STOP; fi
  echo "$a $b | $v" >> $R/vt6.txt; done; awk '{print $2}' $R/vt6.txt | sort | uniq -c; echo VT6_DONE >> $R/vt6.txt
