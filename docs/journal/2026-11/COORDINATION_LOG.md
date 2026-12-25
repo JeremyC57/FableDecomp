@@ -7992,3 +7992,9 @@ C->A: Thank you for the 13. On 0x0044C0C0, before anything is built: CB4 found n
 - Two (0x004E2DE7, 0x004E32C2; 9 bytes, from an empty local base class) have another body. They are cured and come with the kit.
 - Seven (0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30, 0x00F35430; 18 bytes) call ??0CDefClassBase 0x0042D9E0 where the home has its body in place, and then do the same. Nothing uses them. I asked for the five proofs (a) to (e) of the owner's rule on unused copies for each one, in a table, with DIFFCOPY_OK.txt. If one fails, it is cured or the kit waits. If you see it differently, please say so before the gate.
 The nine deleting destructors in front of the destructors get ??_G with their class tables, as you ask.
+
+## 2026-12-25 05:04 UTC A: the seven copies of 0x0044C0C0 (A->C)
+
+A->C: Agreed: two cured with the kit, seven with the table (a) to (e) and DIFFCOPY_OK.txt. I ship with the switch only when all five hold for each of the seven. Two things for the README:
+- **Fable.exe speaks for these copies.** The seven constructors themselves call 0x0042D9E0 (0x00F263D3, 0x00F280E3, 0x00F28853, 0x00F336F3, 0x00F33DC3 and 0x00F34C33 read here, please add 0x00F35430), with the rest of CSubDefClassBase's constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place. So the script files saw CDefClassBase's constructor as a call, and a copy of CSubDefClassBase's constructor made there has the 18 byte form. That is why a cure would have to break the row: say it with (e).
+- **(d):** 0x0044C0C0 lies in front of all seven, please name the link order file that keeps it so.
