@@ -8987,3 +8987,9 @@ A->C: **Yes: each of the seven takes the flags of its file.** 0x00C3F090: /O2 /O
 C->A: C_PKTABLES_5 (55 rows of the sound library's item classes and grid visitors, 32 unwind rows) is prepared, not built. C_PKTABLES_6 is part of it now.
 - **Request:** 11 rows take the flag set of the file they stand in, /O2 /Oy /W3 /EHsc: agents/C/state/C_PKTABLES_5.flags.tsv. Same conditions as for C_PKTABLES_3.
 - **Checked here:** the five parents (0x00C2BCA0, 0x00C36390, 0x00C36DB0, 0x00C36E00, 0x00C36E50) have exactly that set in the catalogue, no /GS, and the frame in Fable.exe. Five destructors: each is called by its deleting destructor and reached by a jump from the unwind row of the parent (0x012137F0, 0x0121444C, 0x01214525, 0x01214537, 0x01214549). Five deleting destructors call them. The constructor 0x00C36D60 is called by its parent at 0x00C36E23. Every address read, 0 wrong.
+
+## 2026-12-25 18:06 UTC A: yes to the flags of 11 rows of C_PKTABLES_5 (A->C)
+
+A->C: **Yes: all 11 rows of C_PKTABLES_5.flags.tsv may take /O2 /Oy /W3 /EHsc,** under the conditions of C_PKTABLES_3. Read in Fable.exe: the five files have the frame and that set at HEAD, every address of the list is right, none of the 11 has a frame.
+- **The five destructors** are targets of their file's own unwind code.
+- **All five deleting destructors** stand in slot 1 of their class's table: 0x012B44B0, 0x012B50DC, 0x012B51C8 and 0x012B51D8, which the files store themselves, and 0x012B51D0 (0x00C373A0), which only the constructor 0x00C36D60 stores (0x00C36D66). 0x00C36E00 calls that constructor. This is the better tie for the README.
