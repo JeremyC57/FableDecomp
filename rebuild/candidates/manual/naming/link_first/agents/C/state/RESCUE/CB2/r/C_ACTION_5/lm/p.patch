@@ -370,10 +370,10 @@ index 92d5e7f..994e4d7 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp b/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
-index 5a75165..4372b43 100644
+index 5a75165..20241aa 100644
 --- a/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
 +++ b/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
-@@ -4,19 +4,31 @@
+@@ -4,19 +4,30 @@
  // Identity (proven): it stores vtable 0x0125C95C (RTTI .?AVCCreatureAction_SheatheItemToInventory_ForEnflame@@, direct base CCreatureAction_SheatheItemToInventory) after calling the base constructor 0x0069EF80 with its four arguments; Ego_r.pdb ??0CCreatureAction_SheatheItemToInventory_ForEnflame@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z; caller CTCSpecialAbilities::SetupEnflameSpell 0x0072C790; bound only as the stand-in ??0CCombatAction_GenericStrikeResponse@@QAE@PAVCThing@@ABVCCharString@@PAVCCombatActionBase@@J@Z.
  // Callee: CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory 0x0069EF80.
  // Shape (family L037): the four stack arguments re-pushed in reverse, base ctor call, `mov [esi], vtable`.
@@ -407,7 +407,6 @@ index 5a75165..4372b43 100644
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_CLASS
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_VIRTUALS
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_RTTI_DECLS
-+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_CONSTRUCTORS
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -938,7 +937,7 @@ index 442cc9d..b6757e2 100644
 +// Unit (account C, 2026-12-25): the file of the copy constructor 0x00719D50, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp"
 diff --git a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
-index c16f7a7..2be42f5 100644
+index c16f7a7..ff741b5 100644
 --- a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
 +++ b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
 @@ -1,4 +1,5 @@
@@ -947,7 +946,7 @@ index c16f7a7..2be42f5 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00719D50, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,31 @@
+@@ -9,34 +10,32 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0125A858),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 30 bodies of this shape.
@@ -994,6 +993,7 @@ index c16f7a7..2be42f5 100644
 +#define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON_CONSTRUCTORS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -1009,10 +1009,10 @@ index c16f7a7..2be42f5 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
-index d27b703..f936100 100644
+index d27b703..7ddcc46 100644
 --- a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
 +++ b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
-@@ -12,67 +12,35 @@
+@@ -12,67 +12,36 @@
  //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
  // Shape: the landed BanditKingChangeWeapons constructor (0x008C7F60) with end time 1.0f, then two inline
  //   CIntelligentPointer<T>(T*) member constructors (base ctor, own vtable, SetPItem).
@@ -1038,6 +1038,7 @@ index d27b703..f936100 100644
 +#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
 +#define FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_RTTI_DECLS
 +#define FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_CONSTRUCTORS
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -1408,6 +1409,46 @@ index e4be6dc..d3fa95f 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/7e/CTCCarriedActionUseGoldBag_OnActionUse_007ed560.cpp b/rebuild/src/compiled/00/7e/CTCCarriedActionUseGoldBag_OnActionUse_007ed560.cpp
+index 9cbca02..85eafaf 100644
+--- a/rebuild/src/compiled/00/7e/CTCCarriedActionUseGoldBag_OnActionUse_007ed560.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCarriedActionUseGoldBag_OnActionUse_007ed560.cpp
+@@ -63,19 +63,14 @@ class CThing { public:
+         return (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
+     }
+ };
+-class CCreatureActionBase { public:                                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _pad04[0xa8 - 0x04];
+-    ~CCreatureActionBase();                                 // 0x00693EF0
+-};
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ class CThingCreatureBase;
+-class CCreatureAction_GiveMoneyToThing : public CCreatureActionBase { public:
+-    unsigned char _body[0xb4 - 0xa8];
+-    CCreatureAction_GiveMoneyToThing(CThingCreatureBase* giver, CThing* receiver, long amount);   // 0x007ED450
+-    ~CCreatureAction_GiveMoneyToThing();                    // 0x007ED420
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_GiveMoneyToThing.h"   // ctor 0x007ED450, sizeof 0xb4
+ class CThingAICreature : public CThing { public:
+     bool SetCurrentAction(CCreatureActionBase* action);     // 0x006644F0 (CThingCreatureBase)
+ };
+@@ -128,8 +123,8 @@ void CTCCarriedActionUseGoldBag::OnActionUse(CThing& thing)
+             if (receiver->HasTC(0x80))
+                 amount = receiver->GetTCConst<CTCGoldReceiver>(0x80)->GetGoldGiftAmount();
+             if (amount > 0)
+-                user->SetCurrentAction(&CCreatureAction_GiveMoneyToThing((CThingCreatureBase*)user,
+-                                                                         targeting->GetTargetedThing(), amount));
++                user->SetCurrentAction(&CCreatureAction_GiveMoneyToThing(*(CThingCreatureBase*)user,
++                                                                         *targeting->GetTargetedThing(), amount));
+         }
+     }
+     if (ParentThing->HasTC(0x1a))
 diff --git a/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp b/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp
 index 31c09e2..3c22e59 100644
 --- a/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp
@@ -2287,10 +2328,10 @@ index 22bad7e..69449a9 100644
 +// Unit (account C, 2026-12-25): the file of the copy constructor 0x0084C0F0, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/84/CCreatureActionUseWallMount_CCreatureActionUseWallMount_0084c0f0.cpp"
 diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
-index 58d7c51..725cfdf 100644
+index 58d7c51..b1385d5 100644
 --- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
 +++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
-@@ -1,59 +1,35 @@
+@@ -1,59 +1,36 @@
  // CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExtended(const CCreatureAction_PerformExpressionExtended&) -- copy constructor: base copy, add-ref'd expression def, the target pointer, then the expression settings
 +// Leaf: ??0CCreatureAction_PerformExpressionExtended@@QAE@ABV0@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084BE30, length 146 bytes (+ int3 padding). Vtable 0x012744FC.
@@ -2366,6 +2407,7 @@ index 58d7c51..725cfdf 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
 +#include "fable_compiler.h"
@@ -2375,7 +2417,7 @@ index 58d7c51..725cfdf 100644
  CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExtended(const CCreatureAction_PerformExpressionExtended& other)
      : CCreatureActionBase(other)
      , PExpressionDef(other.PExpressionDef)
-@@ -64,4 +40,8 @@ CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExte
+@@ -64,4 +41,8 @@ CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExte
      , ReplacedAction(other.ReplacedAction)
      , SoundEffectID(other.SoundEffectID)
  {
@@ -3208,6 +3250,166 @@ index a663c48..8c5dba0 100644
 -}
 \ No newline at end of file
 +}
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
+index d0013b4..0761e12 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
+@@ -10,24 +10,16 @@
+ // Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_ApprenticeHero);
+ //   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#include "fable_string.h"
+ #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
+ class CThing;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-    const CCharString& operator=(const char* text);            // 0x0099EFE0
+-    bool operator!=(const char* text) const;             // 0x0099E960
+-};
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
++#include "engine/CIntelligentPointer.h"
+ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     virtual void v00();
+     FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
+@@ -39,23 +31,20 @@ class CCombatManager { public:
+ class CThingCreatureBase { public:
+     CCombatManager& GetCombatManager();         // 0x00661ED0
+ };
+-class CCreatureActionBase { public:                    // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    virtual ~CCreatureActionBase();                     // 0x00693EF0
+-};
+-class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:    // retail sizeof 0xb0
+-    CBaseIntelligentPointer PTarget;            // +0xa8
+-    CCreatureAction_AimMissileWeapon(CThingCreatureBase* creature);   // 0x00718710
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
+ class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
+     unsigned char _fire[0xc8 - 0xa8];
+     CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
+     ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
+     unsigned char _combat[0x114 - 0xa8];
+     virtual ~CCombatActionBase();                       // 0x0062E900
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
+     long Loop;                                  // +0x114
+@@ -140,7 +129,7 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
+         bool stepFailed;
+         if (DummyType == 1) {
+             stepFailed = firstAnim != ""
+-                && AIAction_PerformActionAndWait(CCreatureAction_AimMissileWeapon(GetCreature()), false) != 2;
++                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(*GetCreature()), false) != 2;
+             if (stepFailed)
+                 goto failed;
+             stepFailed = secondAnim != ""
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
+index a4fbc8b..d486c5d 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
+@@ -11,7 +11,7 @@
+ // 0x008FCFD0, GFROR13 @ 0x00497890, MoveToAppropriateDummy @ 0x0092A220, IsDummyTypeLegal @ 0x00929F70 (the "ApprenticeHero"
+ // labels are the propagated sibling names), CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / dtor @
+ // 0x00A01C10 (by-value CIntelligentPointer<const CThing>, vtable 0x01237F1C), AIAction_LookAtThing @ 0x0097D6F0,
+-// CCreatureAction_AimMissileWeapon ctor @ 0x00718710, CCreatureAction_FireMissileWeapon ctor @ 0x008D5110 / dtor @
++// CCreatureAction_ReloadMissileWeapon ctor @ 0x00718710, CCreatureAction_FireMissileWeapon ctor @ 0x008D5110 / dtor @
+ // 0x0078ADF0, CCreatureAction_PlayCombatAnimation ctor @ 0x008B7FF0 / ~CCombatActionBase @ 0x0062E900,
+ // ~CCreatureActionBase @ 0x00693EF0, AIAction_PerformActionAndWait @ 0x0097DB70, AIAction_MinionWander @ 0x0097F870.
+ // Data: "ST_TRAINEE_STRIKE_DUMMY" @ 0x01291AD8, "ST_TRAINEE_FIRE_BOW_LOAD" @ 0x01291B20, "ST_TRAINEE_FIRE_BOW_RELEASE" @
+@@ -22,25 +22,17 @@
+ // temporaries, ebx flag bits 1/2/4/8, the bool in a frame byte); the failure exits are gotos to one `success = false`.
+ // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#include "fable_string.h"
+ #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
+ #include "engine/EUnsheatheWeaponType.h"
+ class CThing;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-    const CCharString& operator=(const char* text);            // 0x0099EFE0
+-    bool operator!=(const char* text) const;             // 0x0099E960
+-};
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
++#include "engine/CIntelligentPointer.h"
+ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     virtual void v00();
+     FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
+@@ -52,23 +44,20 @@ class CCombatManager { public:
+ class CThingCreatureBase { public:
+     CCombatManager& GetCombatManager();         // 0x00661ED0
+ };
+-class CCreatureActionBase { public:                    // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    virtual ~CCreatureActionBase();                     // 0x00693EF0
+-};
+-class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:    // retail sizeof 0xb0
+-    CBaseIntelligentPointer PTarget;            // +0xa8
+-    CCreatureAction_AimMissileWeapon(CThingCreatureBase* creature);   // 0x00718710
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
+ class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
+     unsigned char _fire[0xc8 - 0xa8];
+     CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
+     ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
+     unsigned char _combat[0x114 - 0xa8];
+     virtual ~CCombatActionBase();                       // 0x0062E900
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
+     long Loop;                                  // +0x114
+@@ -149,7 +138,7 @@ bool CAIStateGroup_SkillPractice::PracticeSkills()
+         bool stepFailed;
+         if (DummyType == 1) {
+             stepFailed = firstAnim != ""
+-                && AIAction_PerformActionAndWait(CCreatureAction_AimMissileWeapon(GetCreature()), false) != 2;
++                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(*GetCreature()), false) != 2;
+             if (stepFailed)
+                 goto failed;
+             stepFailed = secondAnim != ""
 diff --git a/rebuild/src/compiled/00/93/CCreatureActionCallSpouseHome_CCreatureActionCallSpouseHome_00933cc0.cpp b/rebuild/src/compiled/00/93/CCreatureActionCallSpouseHome_CCreatureActionCallSpouseHome_00933cc0.cpp
 index 880b115..5a85482 100644
 --- a/rebuild/src/compiled/00/93/CCreatureActionCallSpouseHome_CCreatureActionCallSpouseHome_00933cc0.cpp
@@ -3350,7 +3552,7 @@ index d719373..c9d3e37 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp b/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
-index f6abdee..1ad08e9 100644
+index f6abdee..c9aab74 100644
 --- a/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
 +++ b/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
 @@ -1,4 +1,5 @@
@@ -3359,7 +3561,7 @@ index f6abdee..1ad08e9 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00982750, length 134 bytes.
  // Callees: CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&) @ 0x0062EBC0, CBaseIntelligentPointer::CBaseIntelligentPointer
  // @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (the inline
-@@ -7,63 +8,38 @@
+@@ -7,63 +8,39 @@
  // then the inline AddRef `inc dword ptr [eax+4]` on the def's reference count), the three Position words through eax/ecx/edx with no base
  // register (separate scalar members: a C3DVector member is copied through `lea` base pointers),
  // the intelligent pointer (its address in ebx), the Extra word. `ret 4`.
@@ -3429,6 +3631,7 @@ index f6abdee..1ad08e9 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

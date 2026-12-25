@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
-index 94c9b49..7ec99a6 100644
+index 94c9b49..4415992 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8bb0.cpp
-@@ -8,50 +8,32 @@
+@@ -8,50 +8,33 @@
  // the member address rides in edi. `ret 0Ch`: three arguments.
  // The retail layout is byte-packed (bool members followed by unaligned dwords/vectors: +0x115, +0x125...), as the
  // PDB-derived engine headers also declare (#pragma pack(push, 1)); the pragma here reproduces that real layout.
@@ -66,6 +66,7 @@ index 94c9b49..7ec99a6 100644
 +#define FABLE_RETAIL_KRAKEN_ROAR
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSECONCENTRATEINTO
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSECONCENTRATEINTO_CONSTRUCTORS
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

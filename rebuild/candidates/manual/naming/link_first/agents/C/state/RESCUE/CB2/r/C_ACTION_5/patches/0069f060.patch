@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp b/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
-index 5a75165..4372b43 100644
+index 5a75165..20241aa 100644
 --- a/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
 +++ b/rebuild/src/compiled/00/69/CCreatureActionSheatheItemToInventoryForEnflame_CCreatureActionSheatheItemToInventoryForEnflame_0069f060.cpp
-@@ -4,19 +4,31 @@
+@@ -4,19 +4,30 @@
  // Identity (proven): it stores vtable 0x0125C95C (RTTI .?AVCCreatureAction_SheatheItemToInventory_ForEnflame@@, direct base CCreatureAction_SheatheItemToInventory) after calling the base constructor 0x0069EF80 with its four arguments; Ego_r.pdb ??0CCreatureAction_SheatheItemToInventory_ForEnflame@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z; caller CTCSpecialAbilities::SetupEnflameSpell 0x0072C790; bound only as the stand-in ??0CCombatAction_GenericStrikeResponse@@QAE@PAVCThing@@ABVCCharString@@PAVCCombatActionBase@@J@Z.
  // Callee: CCreatureAction_SheatheItemToInventory::CCreatureAction_SheatheItemToInventory 0x0069EF80.
  // Shape (family L037): the four stack arguments re-pushed in reverse, base ctor call, `mov [esi], vtable`.
@@ -36,7 +36,6 @@ index 5a75165..4372b43 100644
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_CLASS
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_VIRTUALS
 +#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_RTTI_DECLS
-+#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_CONSTRUCTORS
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

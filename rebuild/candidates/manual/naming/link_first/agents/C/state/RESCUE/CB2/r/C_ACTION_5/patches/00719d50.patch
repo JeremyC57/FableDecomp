@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
-index c16f7a7..2be42f5 100644
+index c16f7a7..ff741b5 100644
 --- a/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
 +++ b/rebuild/src/compiled/00/71/CCreatureActionAimMissileWeapon_CCreatureActionAimMissileWeapon_00719d50.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index c16f7a7..2be42f5 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00719D50, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,31 @@
+@@ -9,34 +10,32 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0125A858),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 30 bodies of this shape.
@@ -55,6 +55,7 @@ index c16f7a7..2be42f5 100644
 +#define FABLE_RETAIL_CCREATUREACTION_AIMMISSILEWEAPON_CONSTRUCTORS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

@@ -1,0 +1,85 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
+index a4fbc8b..d486c5d 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupSkillPractice_PracticeSkills_0092b3e0.cpp
+@@ -11,7 +11,7 @@
+ // 0x008FCFD0, GFROR13 @ 0x00497890, MoveToAppropriateDummy @ 0x0092A220, IsDummyTypeLegal @ 0x00929F70 (the "ApprenticeHero"
+ // labels are the propagated sibling names), CBaseIntelligentPointer ctor @ 0x00A01B10 / SetPItem @ 0x00A01B90 / dtor @
+ // 0x00A01C10 (by-value CIntelligentPointer<const CThing>, vtable 0x01237F1C), AIAction_LookAtThing @ 0x0097D6F0,
+-// CCreatureAction_AimMissileWeapon ctor @ 0x00718710, CCreatureAction_FireMissileWeapon ctor @ 0x008D5110 / dtor @
++// CCreatureAction_ReloadMissileWeapon ctor @ 0x00718710, CCreatureAction_FireMissileWeapon ctor @ 0x008D5110 / dtor @
+ // 0x0078ADF0, CCreatureAction_PlayCombatAnimation ctor @ 0x008B7FF0 / ~CCombatActionBase @ 0x0062E900,
+ // ~CCreatureActionBase @ 0x00693EF0, AIAction_PerformActionAndWait @ 0x0097DB70, AIAction_MinionWander @ 0x0097F870.
+ // Data: "ST_TRAINEE_STRIKE_DUMMY" @ 0x01291AD8, "ST_TRAINEE_FIRE_BOW_LOAD" @ 0x01291B20, "ST_TRAINEE_FIRE_BOW_RELEASE" @
+@@ -22,25 +22,17 @@
+ // temporaries, ebx flag bits 1/2/4/8, the bool in a frame byte); the failure exits are gotos to one `success = false`.
+ // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#include "fable_string.h"
+ #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
+ #include "engine/EUnsheatheWeaponType.h"
+ class CThing;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-    const CCharString& operator=(const char* text);            // 0x0099EFE0
+-    bool operator!=(const char* text) const;             // 0x0099E960
+-};
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
++#include "engine/CIntelligentPointer.h"
+ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     virtual void v00();
+     FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
+@@ -52,23 +44,20 @@ class CCombatManager { public:
+ class CThingCreatureBase { public:
+     CCombatManager& GetCombatManager();         // 0x00661ED0
+ };
+-class CCreatureActionBase { public:                    // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    virtual ~CCreatureActionBase();                     // 0x00693EF0
+-};
+-class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:    // retail sizeof 0xb0
+-    CBaseIntelligentPointer PTarget;            // +0xa8
+-    CCreatureAction_AimMissileWeapon(CThingCreatureBase* creature);   // 0x00718710
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
+ class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
+     unsigned char _fire[0xc8 - 0xa8];
+     CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
+     ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
+     unsigned char _combat[0x114 - 0xa8];
+     virtual ~CCombatActionBase();                       // 0x0062E900
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
+     long Loop;                                  // +0x114
+@@ -149,7 +138,7 @@ bool CAIStateGroup_SkillPractice::PracticeSkills()
+         bool stepFailed;
+         if (DummyType == 1) {
+             stepFailed = firstAnim != ""
+-                && AIAction_PerformActionAndWait(CCreatureAction_AimMissileWeapon(GetCreature()), false) != 2;
++                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(*GetCreature()), false) != 2;
+             if (stepFailed)
+                 goto failed;
+             stepFailed = secondAnim != ""

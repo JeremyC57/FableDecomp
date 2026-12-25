@@ -1,0 +1,944 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
+index a3373c3..c7839f8 100644
+--- a/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
++++ b/rebuild/include/engine/CAIStateGroup_WhisperPotionCombat.h
+@@ -43,6 +43,9 @@ public:
+ protected:
+     bool GetValidJumpPosition(C3DVector&);
+     void DisappearJump();
++#ifdef FABLE_RETAIL_WHISPER_POTION_COMBAT_JUMP_HELPER
++    bool JumpIntoSky();   // off by default (account C, 2026-12-25, row 0x0096AF60): the first part of DisappearJump, always expanded there. In no PDB; descriptive name of the row. Fable.exe's block order needs it.
++#endif
+     std::vector<CIntelligentPointer<CThing> > TrapThings;
+     long FrameLastRun;
+     C3DVector Jump_to_pos;
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
+index 79631ae..1c25610 100644
+--- a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombat.h
+@@ -31,6 +31,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineBreakOffFromCombat : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBAT_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BalverineBreakOffFromCombat();   // 0x008CCCB0
++    CCreatureAction_BalverineBreakOffFromCombat(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008CCCD0
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3A0 ?Clone@CCreatureAction_BalverineBreakOffFromCombat@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008CC720 ?Initialise@CCreatureAction_BalverineBreakOffFromCombat@@UAEXXZ
+@@ -38,7 +44,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BalverineBreakOffFromCombat) == 0x114);
++FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_BalverineBreakOffFromCombat) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineBreakOffFromCombat {
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombatLong.h b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombatLong.h
+index cad0db1..4305deb 100644
+--- a/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombatLong.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineBreakOffFromCombatLong.h
+@@ -31,6 +31,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineBreakOffFromCombatLong : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEBREAKOFFFROMCOMBATLONG_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BalverineBreakOffFromCombatLong();   // 0x008CCD10
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD3D0 ?Clone@CCreatureAction_BalverineBreakOffFromCombatLong@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008CC760 ?Initialise@CCreatureAction_BalverineBreakOffFromCombatLong@@UAEXXZ
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineDropInFromSky.h b/rebuild/include/engine/CCreatureAction_BalverineDropInFromSky.h
+index 86fd872..7a580ae 100644
+--- a/rebuild/include/engine/CCreatureAction_BalverineDropInFromSky.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineDropInFromSky.h
+@@ -20,6 +20,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineDropInFromSky : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEDROPINFROMSKY_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner);   // 0x008CCBD0
++    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner, CThing& thing);   // 0x008CCC10
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINEDROPINFROMSKY_CTORS
+     // Opt-in (row 0x008CCD70): the two ctors of both PDBs. Both retail bodies store this class's vtable 0x0128390C. Declarations only.
+diff --git a/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h b/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
+index 670aaea..ace2ac7 100644
+--- a/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
++++ b/rebuild/include/engine/CCreatureAction_BalverineLungeAttack.h
+@@ -39,6 +39,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BalverineLungeAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BALVERINELUNGEATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BalverineLungeAttack();   // 0x008CCC50
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008CC8A0 ?FinishAction@CCreatureAction_BalverineLungeAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CD370 ?Clone@CCreatureAction_BalverineLungeAttack@@UBEPAVCCreatureActionBase@@XZ
+diff --git a/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h b/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
+index a9b15de..e144962 100644
+--- a/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
++++ b/rebuild/include/engine/CCreatureAction_BattleChargeImpact.h
+@@ -17,9 +17,20 @@
+ class CSoundPair;
+ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++#include "engine/CIntelligentPointer.h"
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++#include "engine/CIntelligentPointer.h"
++#endif
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BattleChargeImpact : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BattleChargeImpact(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);   // 0x008CE4B0
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008CEC30 ?PerformAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x008CD820 ?FinishAction@CCreatureAction_BattleChargeImpact@@UAEXXZ
+@@ -28,13 +39,23 @@ public:
+     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC60 ?IsToCauseRecoil@CCreatureAction_BattleChargeImpact@@UBE_NXZ
+     virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC50 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeImpact@@UBE_NXZ
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++    CIntelligentPointer<CThing> Left;   // the member in its own type
++#else
+     unsigned char Left[0x8];                                 // +0x114 CIntelligentPointer<CThing>
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++    CIntelligentPointer<CThing> Right;   // the member in its own type
++#else
+     unsigned char Right[0x8];                                // +0x11c CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BattleChargeImpact) == 0x124);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeImpact, Left) == 0x114);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeImpact, Right) == 0x11c);
++FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureAction_BattleChargeImpact) == 0x124);
++#ifndef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEIMPACT_CONSTRUCTORS
++FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_BattleChargeImpact, Left) == 0x114);
++FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureAction_BattleChargeImpact, Right) == 0x11c);
++#endif
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_BattleChargeImpact {
+diff --git a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
+index 0bb4fcd..19ab822 100644
+--- a/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
++++ b/rebuild/include/engine/CCreatureAction_BattleChargeMiss.h
+@@ -17,9 +17,20 @@
+ class CSoundPair;
+ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++#include "engine/CIntelligentPointer.h"
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++#include "engine/CIntelligentPointer.h"
++#endif
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_BattleChargeMiss : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);   // 0x008CE570
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008CEC70 ?PerformAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x008CDA30 ?FinishAction@CCreatureAction_BattleChargeMiss@@UAEXXZ
+@@ -27,13 +38,23 @@ public:
+     virtual bool IsToCauseRecoil() const;                                 // slot 46 0x008CEC90 ?IsToCauseRecoil@CCreatureAction_BattleChargeMiss@@UBE_NXZ
+     virtual bool IsAbleToBeAttacked() const;                              // slot 47 0x008CEC80 ?IsAbleToBeAttacked@CCreatureAction_BattleChargeMiss@@UBE_NXZ
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++    CIntelligentPointer<CThing> Left;   // the member in its own type
++#else
+     unsigned char Left[0x8];                                 // +0x114 CIntelligentPointer<CThing>
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++    CIntelligentPointer<CThing> Right;   // the member in its own type
++#else
+     unsigned char Right[0x8];                                // +0x11c CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BattleChargeMiss) == 0x124);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeMiss, Left) == 0x114);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BattleChargeMiss, Right) == 0x11c);
++FABLE_STATIC_ASSERT_AT(34, sizeof(CCreatureAction_BattleChargeMiss) == 0x124);
++#ifndef FABLE_RETAIL_CCREATUREACTION_BATTLECHARGEMISS_CONSTRUCTORS
++FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_BattleChargeMiss, Left) == 0x114);
++FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_BattleChargeMiss, Right) == 0x11c);
++#endif
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_BattleChargeMiss {
+diff --git a/rebuild/include/engine/CCreatureAction_BlockBase.h b/rebuild/include/engine/CCreatureAction_BlockBase.h
+index 01a9a3d..1629609 100644
+--- a/rebuild/include/engine/CCreatureAction_BlockBase.h
++++ b/rebuild/include/engine/CCreatureAction_BlockBase.h
+@@ -17,9 +17,20 @@
+ class CSoundPair;
+ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++#include "engine/C3DVector.h"
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++#include "engine/C3DVector.h"
++#endif
+ class C3DVector;
+ #pragma pack(push, 1)
+ class CCreatureAction_BlockBase : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_BlockBase(CThingCreatureBase& owner, CThingCreatureBase& target, long actionCode, long blowStrength);   // 0x00855AF0
++#endif
+ public:
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x00855D10 ?GetAnimationTransitionInTime@CCreatureAction_BlockBase@@UBEJXZ
+     virtual void Initialise();                                            // slot 12 0x00855430 ?Initialise@CCreatureAction_BlockBase@@UAEXXZ
+@@ -30,16 +41,22 @@ public:
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00855D00 ?IsToFaceTarget@CCreatureAction_BlockBase@@UBE_NXZ
+ public:
+     long          BlowStrength;                              // +0x114
++#ifdef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++    C3DVector     MovementDirection;   // the member in its own type
++#else
+     float         MovementDirection_X;                       // +0x118 C3DVector::X
+     float         MovementDirection_Y;                       // +0x11c C3DVector::Y
+     float         MovementDirection_Z;                       // +0x120 C3DVector::Z
++#endif
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BlockBase) == 0x124);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
++FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_BlockBase) == 0x124);
++FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_BlockBase, BlowStrength) == 0x114);
++#ifndef FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_BlockBase, MovementDirection_X) == 0x118);
++FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_BlockBase, MovementDirection_Y) == 0x11c);
++FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_BlockBase, MovementDirection_Z) == 0x120);
++#endif
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_BlockBase {
+diff --git a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h b/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
+index 44abcf1..b470b2d 100644
+--- a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
++++ b/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
+@@ -18,6 +18,13 @@
+ #pragma pack(push, 1)
+ class CCreatureAction_CastAssassinRush:public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_CASTASSASSINRUSH
++    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
++public:
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();   // FableWin.pdb only
++#endif
+  // Both PDBs: ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
+  // (Ego_r 0x00905670, FableWin 0x017C5939 / 0x029F92D0); retail 0x008CE1B0.
+  CCreatureAction_CastAssassinRush(CThingCreatureBase&,const C3DVector&,float,bool,long,CCountedPointer<CCreatureActionBase>);
+diff --git a/rebuild/include/engine/CCreatureAction_CastBattleCharge.h b/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
+index 2ad9f3e..175f669 100644
+--- a/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
++++ b/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
+@@ -6,8 +6,24 @@
+ // operator new size 0x130 at the call site.
+ #include "engine/CCombatActionBase.h"
+ #include "engine/C3DVector.h"
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
++#pragma pack(push, 1)   // Dir stands at +0x115 (Ego_r.pdb +0x12d)
++#endif
+ class CCreatureAction_CastBattleCharge : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, long level);   // 0x008CE2F0
++    CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level);   // 0x008CE340
++#endif
+ public:
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_CASTBATTLECHARGE
++    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
++public:
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();   // FableWin.pdb only
++#endif
+     CCreatureAction_CastBattleCharge();                                   // 0x008CE3C0
+ #ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CTOR
+     // Opt-in (agent BEH47, 2026-12-07, run uON3, row 0x00909070): declaration only, no layout change. Ego_r.pdb (0x00905760) + FableWin.pdb (0x029F96F0)
+@@ -16,9 +32,15 @@ public:
+ #endif
+     bool Override;
+     C3DVector Dir;
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
++    unsigned char _pad121[3];
++#endif
+     float Distance;
+     long Level;
+     bool IsZTargetting;
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
++    unsigned char _pad12d[3];
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_RTTI_DECLS
+     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
+     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual
+@@ -28,6 +50,9 @@ public:
+     virtual void PerformAction();
+ #endif
+ };
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
++#pragma pack(pop)
++#endif
+ FABLE_STATIC_ASSERT_AT(18, sizeof(CCreatureAction_CastBattleCharge) == 0x130);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CCreatureAction_CastSkillMultiArrow.h b/rebuild/include/engine/CCreatureAction_CastSkillMultiArrow.h
+index 6ff52d9..cc7f9bc 100644
+--- a/rebuild/include/engine/CCreatureAction_CastSkillMultiArrow.h
++++ b/rebuild/include/engine/CCreatureAction_CastSkillMultiArrow.h
+@@ -20,6 +20,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_CastSkillMultiArrow : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSKILLMULTIARROW_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature);   // 0x008CE6F0
++    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level);   // 0x008CE900
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008CD460 ?PerformAction@CCreatureAction_CastSkillMultiArrow@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x008CDCF0 ?FinishAction@CCreatureAction_CastSkillMultiArrow@@UAEXXZ
+@@ -29,8 +35,8 @@ public:
+     long          Level;                                     // +0x114
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastSkillMultiArrow) == 0x118);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastSkillMultiArrow, Level) == 0x114);
++FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_CastSkillMultiArrow) == 0x118);
++FABLE_STATIC_ASSERT_AT(33, offsetof(CCreatureAction_CastSkillMultiArrow, Level) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_CastSkillMultiArrow {
+diff --git a/rebuild/include/engine/CCreatureAction_CastStrengthMultiStrike.h b/rebuild/include/engine/CCreatureAction_CastStrengthMultiStrike.h
+index a3d15ed..f6865cb 100644
+--- a/rebuild/include/engine/CCreatureAction_CastStrengthMultiStrike.h
++++ b/rebuild/include/engine/CCreatureAction_CastStrengthMultiStrike.h
+@@ -40,6 +40,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_CastStrengthMultiStrike : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_CASTSTRENGTHMULTISTRIKE_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_CastStrengthMultiStrike(CThingCreatureBase& owner, CThing& target, long numberOfStrikes);   // 0x008E6A70
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008E6AE0 ?FinishAction@CCreatureAction_CastStrengthMultiStrike@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E6F10 ?Clone@CCreatureAction_CastStrengthMultiStrike@@UBEPAVCCreatureActionBase@@XZ
+@@ -49,8 +54,8 @@ public:
+     long          NumberOfStrikes;                           // +0x114
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastStrengthMultiStrike) == 0x118);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_CastStrengthMultiStrike, NumberOfStrikes) == 0x114);
++FABLE_STATIC_ASSERT_AT(52, sizeof(CCreatureAction_CastStrengthMultiStrike) == 0x118);
++FABLE_STATIC_ASSERT_AT(53, offsetof(CCreatureAction_CastStrengthMultiStrike, NumberOfStrikes) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_CastStrengthMultiStrike {
+diff --git a/rebuild/include/engine/CCreatureAction_DragonLand.h b/rebuild/include/engine/CCreatureAction_DragonLand.h
+index 89a53f1..b5f59e1 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonLand.h
++++ b/rebuild/include/engine/CCreatureAction_DragonLand.h
+@@ -31,6 +31,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_DragonLand : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONLAND_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_DragonLand(CThingCreatureBase& owner, CThing& thing);   // 0x00953370
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008F3C00 ?FinishAction@CCreatureAction_DragonLand@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00953B60 ?Clone@CCreatureAction_DragonLand@@UBEPAVCCreatureActionBase@@XZ
+@@ -39,7 +44,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonLand) == 0x114);
++FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_DragonLand) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_DragonLand {
+diff --git a/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h b/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
+index b68145d..6fe9a5f 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
++++ b/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
+@@ -11,6 +11,14 @@
+ class CThingCreatureBase; class CThing;
+ class CCreatureAction_DragonRearUpFull : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONREARUPFULL
++    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
++public:
++    virtual CCreatureActionBase* Clone() const;
++    virtual bool IsMovementUsingPhysics() const;   // FableWin.pdb only
++    virtual void Initialise();
++    virtual void PerformAction();
++#endif
+     CCreatureAction_DragonRearUpFull(CThingCreatureBase& creature, CThing& target);   // 0x00953120
+ #ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONREARUPFULL_PERFORMACTION
+     // NF74 opt-in (row 0x008F3630): Ego_r.pdb / FableWin.pdb ?PerformAction@CCreatureAction_DragonRearUpFull@@UAEXXZ (0x008F3630).
+diff --git a/rebuild/include/engine/CCreatureAction_DragonRetreat.h b/rebuild/include/engine/CCreatureAction_DragonRetreat.h
+index 23ea49d..43a618d 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonRetreat.h
++++ b/rebuild/include/engine/CCreatureAction_DragonRetreat.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_DragonRetreat : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONRETREAT_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName);   // 0x008F4EF0
++#endif
+ public:
+     virtual long GetAnimDelayTime() const;                                // slot 6 0x008F5620 ?GetAnimDelayTime@CCreatureAction_DragonRetreat@@UBEJXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008F5790 ?Clone@CCreatureAction_DragonRetreat@@UBEPAVCCreatureActionBase@@XZ
+@@ -28,7 +33,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DragonRetreat) == 0x114);
++FABLE_STATIC_ASSERT_AT(31, sizeof(CCreatureAction_DragonRetreat) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_DragonRetreat {
+diff --git a/rebuild/include/engine/CCreatureAction_DragonRoar.h b/rebuild/include/engine/CCreatureAction_DragonRoar.h
+index ffecf77..848f86e 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonRoar.h
++++ b/rebuild/include/engine/CCreatureAction_DragonRoar.h
+@@ -8,6 +8,13 @@
+ class CThingCreatureBase; class CThing;
+ class CCreatureAction_DragonRoar : public CCombatActionBase {
+ public:
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONROAR
++    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
++public:
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();
++#endif
+     CCreatureAction_DragonRoar(CThingCreatureBase& creature, CThing& target);   // 0x00953300
+ };
+ #endif
+diff --git a/rebuild/include/engine/CCreatureAction_DragonSwoop.h b/rebuild/include/engine/CCreatureAction_DragonSwoop.h
+index 8887229..cd8b806 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonSwoop.h
++++ b/rebuild/include/engine/CCreatureAction_DragonSwoop.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_DragonSwoop : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONSWOOP_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_DragonSwoop(CThingCreatureBase& owner, const CCharString& animation, const C3DVector& point0, const C3DVector& point1, const C3DVector& point2);   // 0x008F4F40
++#endif
+ public:
+     virtual long GetAnimDelayTime() const;                                // slot 6 0x008F5650 ?GetAnimDelayTime@CCreatureAction_DragonSwoop@@UBEJXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008F57C0 ?Clone@CCreatureAction_DragonSwoop@@UBEPAVCCreatureActionBase@@XZ
+diff --git a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+index 1b16087..247b745 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+@@ -31,6 +31,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_GenericAimProjectileWeapon();   // 0x008BFB00
++    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFB20
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0120 ?Clone@CCreatureAction_GenericAimProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008BF740 ?Initialise@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
+@@ -40,7 +46,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
++FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericAimProjectileWeapon {
+diff --git a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+index 8eaf96d..55202cc 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+@@ -54,6 +54,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_GenericFireProjectileWeapon();   // 0x008BFA40
++    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFA60
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008BF280 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+     virtual void FinishAction();                                          // slot 4 0x008BF500 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+diff --git a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h b/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
+index 8114f03..5c24346 100644
+--- a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
++++ b/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
+@@ -41,6 +41,12 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_HobbeLungeAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBELUNGEATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_HobbeLungeAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008C9CC0
++    CCreatureAction_HobbeLungeAttack();   // 0x008C9D20
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C9D90 ?Clone@CCreatureAction_HobbeLungeAttack@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008C9980 ?Initialise@CCreatureAction_HobbeLungeAttack@@UAEXXZ
+@@ -50,7 +56,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_HobbeLungeAttack) == 0x114);
++FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_HobbeLungeAttack) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_HobbeLungeAttack {
+diff --git a/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h b/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
+index 5147ad2..97ff190 100644
+--- a/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
++++ b/rebuild/include/engine/CCreatureAction_IceTrollIcicleAttack.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_IceTrollIcicleAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_ICETROLLICICLEATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_IceTrollIcicleAttack(CThingCreatureBase& owner, CThing& thing);   // 0x00962920
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008C6DB0 ?PerformAction@CCreatureAction_IceTrollIcicleAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00962A30 ?Clone@CCreatureAction_IceTrollIcicleAttack@@UBEPAVCCreatureActionBase@@XZ
+@@ -29,7 +34,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
++FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_IceTrollIcicleAttack) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_IceTrollIcicleAttack {
+diff --git a/rebuild/include/engine/CCreatureAction_JackShotFloat.h b/rebuild/include/engine/CCreatureAction_JackShotFloat.h
+index 63015f8..ee49f16 100644
+--- a/rebuild/include/engine/CCreatureAction_JackShotFloat.h
++++ b/rebuild/include/engine/CCreatureAction_JackShotFloat.h
+@@ -30,13 +30,18 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_JackShotFloat : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_JACKSHOTFLOAT_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_JackShotFloat(CThingCreatureBase& owner, CThingCreatureBase& thing, const CCharString& animationName);   // 0x00976F30
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00977530 ?Clone@CCreatureAction_JackShotFloat@@UBEPAVCCreatureActionBase@@XZ
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x00976FA0 ?IsToFaceTarget@CCreatureAction_JackShotFloat@@UBE_NXZ
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackShotFloat) == 0x114);
++FABLE_STATIC_ASSERT_AT(39, sizeof(CCreatureAction_JackShotFloat) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_JackShotFloat {
+diff --git a/b/rebuild/include/engine/CCreatureAction_PutDownJug.h b/rebuild/include/engine/CCreatureAction_PutDownJug.h
+new file mode 100644
+index 0000000..63a5fcf
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_PutDownJug.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_PUTDOWNJUG_H
++#define FABLE_ENGINE_CCREATUREACTION_PUTDOWNJUG_H
++// CCreatureAction_PutDownJug (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012964DC, 70 slots: slot 0 the deleting destructor, PerformAction 3 and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_PutDownJug : CCreatureAction_PutDownThingAtTable. Layout: no member of its own.
++#include "engine/CCreatureAction_Tankard.h"    // the base class
++class CCreatureAction_PutDownJug : public CCreatureAction_PutDownThingAtTable {
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_PUTDOWNJUG_INLINE_CTOR
++    // Off by default. FableWin.pdb ??0CCreatureAction_PutDownJug@@QAE@AAVCThingCreatureBase@@@Z; expanded in place in 0x00967A20.
++    CCreatureAction_PutDownJug(CThingCreatureBase& creature)
++        : CCreatureAction_PutDownThingAtTable(creature, "PUT_EMPTY_JUG_ON_BAR", NCreatureMode::MODE_HOLD_JUG) { }
++#endif
++    virtual void PerformAction();    // slot 3, 0x0084A200
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x00968100
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PutDownJug) == 0xac);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_QueenHornetShootBabies.h b/rebuild/include/engine/CCreatureAction_QueenHornetShootBabies.h
+index c432509..6809dd9 100644
+--- a/rebuild/include/engine/CCreatureAction_QueenHornetShootBabies.h
++++ b/rebuild/include/engine/CCreatureAction_QueenHornetShootBabies.h
+@@ -44,6 +44,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_QueenHornetShootBabies : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_QUEENHORNETSHOOTBABIES_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_QueenHornetShootBabies(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x0095CB80
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0095CD00 ?Clone@CCreatureAction_QueenHornetShootBabies@@UBEPAVCCreatureActionBase@@XZ
+     virtual bool IsStrikeAction() const;                                  // slot 15 0x0095CC00 ?IsStrikeAction@CCreatureAction_QueenHornetShootBabies@@UBE_NXZ
+@@ -51,7 +56,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_QueenHornetShootBabies) == 0x114);
++FABLE_STATIC_ASSERT_AT(54, sizeof(CCreatureAction_QueenHornetShootBabies) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_QueenHornetShootBabies {
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionSummon.h b/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
+index 4b5299f..212859c 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionSummon.h
+@@ -50,6 +50,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionSummon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONSUMMON_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_ScorpionSummon(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x008E46D0
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008C52B0 ?FinishAction@CCreatureAction_ScorpionSummon@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E4FD0 ?Clone@CCreatureAction_ScorpionSummon@@UBEPAVCCreatureActionBase@@XZ
+@@ -58,7 +63,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionSummon) == 0x114);
++FABLE_STATIC_ASSERT_AT(61, sizeof(CCreatureAction_ScorpionSummon) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionSummon {
+diff --git a/b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h
+new file mode 100644
+index 0000000..1176640
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_ScorpionTailPlunge.h
+@@ -0,0 +1,17 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_SCORPIONTAILPLUNGE_H
++#define FABLE_ENGINE_CCREATUREACTION_SCORPIONTAILPLUNGE_H
++// CCreatureAction_ScorpionTailPlunge (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01286494, 81 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
++// Names and order: FableWin.pdb and Ego_r.pdb class records. No member of its own.
++#include "engine/CCombatActionBase.h"
++class CThing; class CThingCreatureBase;
++class CCreatureAction_ScorpionTailPlunge : public CCombatActionBase {
++public:
++    CCreatureAction_ScorpionTailPlunge(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008E4640
++    virtual CCreatureActionBase* Clone() const;
++    virtual void FinishAction();
++    virtual void Initialise();
++    virtual void PerformAction();
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionTailPlunge) == 0x114);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionTailWithdraw.h b/rebuild/include/engine/CCreatureAction_ScorpionTailWithdraw.h
+index 266d2cd..ad0b91c 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionTailWithdraw.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionTailWithdraw.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionTailWithdraw : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONTAILWITHDRAW_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008E45B0
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008C4780 ?FinishAction@CCreatureAction_ScorpionTailWithdraw@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E4EF0 ?Clone@CCreatureAction_ScorpionTailWithdraw@@UBEPAVCCreatureActionBase@@XZ
+@@ -30,10 +35,10 @@ public:
+     float         TargetPos_Z;                               // +0x11c C3DVector::Z
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionTailWithdraw) == 0x120);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_X) == 0x114);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Y) == 0x118);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Z) == 0x11c);
++FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_ScorpionTailWithdraw) == 0x120);
++FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_X) == 0x114);
++FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Y) == 0x118);
++FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_ScorpionTailWithdraw, TargetPos_Z) == 0x11c);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionTailWithdraw {
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionUnblockableLeftTurnAttack.h b/rebuild/include/engine/CCreatureAction_ScorpionUnblockableLeftTurnAttack.h
+index d84beff..1c8a4a3 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionUnblockableLeftTurnAttack.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionUnblockableLeftTurnAttack.h
+@@ -42,6 +42,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionUnblockableLeftTurnAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONUNBLOCKABLELEFTTURNATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_ScorpionUnblockableLeftTurnAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x0097C760
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008C43B0 ?FinishAction@CCreatureAction_ScorpionUnblockableLeftTurnAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097CA20 ?Clone@CCreatureAction_ScorpionUnblockableLeftTurnAttack@@UBEPAVCCreatureActionBase@@XZ
+@@ -53,7 +58,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionUnblockableLeftTurnAttack) == 0x114);
++FABLE_STATIC_ASSERT_AT(56, sizeof(CCreatureAction_ScorpionUnblockableLeftTurnAttack) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionUnblockableLeftTurnAttack {
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionUnblockableRightTurnAttack.h b/rebuild/include/engine/CCreatureAction_ScorpionUnblockableRightTurnAttack.h
+index da47564..63420e2 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionUnblockableRightTurnAttack.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionUnblockableRightTurnAttack.h
+@@ -42,6 +42,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionUnblockableRightTurnAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONUNBLOCKABLERIGHTTURNATTACK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_ScorpionUnblockableRightTurnAttack(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x0097C830
++#endif
+ public:
+     virtual void FinishAction();                                          // slot 4 0x008C4430 ?FinishAction@CCreatureAction_ScorpionUnblockableRightTurnAttack@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0097CA50 ?Clone@CCreatureAction_ScorpionUnblockableRightTurnAttack@@UBEPAVCCreatureActionBase@@XZ
+@@ -53,7 +58,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionUnblockableRightTurnAttack) == 0x114);
++FABLE_STATIC_ASSERT_AT(56, sizeof(CCreatureAction_ScorpionUnblockableRightTurnAttack) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_ScorpionUnblockableRightTurnAttack {
+diff --git a/rebuild/include/engine/CCreatureAction_SnapDragon.h b/rebuild/include/engine/CCreatureAction_SnapDragon.h
+index 533b191..0b1db73 100644
+--- a/rebuild/include/engine/CCreatureAction_SnapDragon.h
++++ b/rebuild/include/engine/CCreatureAction_SnapDragon.h
+@@ -42,6 +42,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SNAPDRAGON_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_SnapDragon(CThingCreatureBase& owner, CThing& thing);   // 0x009531C0
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008F5060 ?PerformAction@CCreatureAction_SnapDragon@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00953AD0 ?Clone@CCreatureAction_SnapDragon@@UBEPAVCCreatureActionBase@@XZ
+@@ -52,7 +57,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SnapDragon) == 0x114);
++FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_SnapDragon) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragon {
+diff --git a/rebuild/include/engine/CCreatureAction_SnapDragonFast.h b/rebuild/include/engine/CCreatureAction_SnapDragonFast.h
+index 2160495..c37e6b6 100644
+--- a/rebuild/include/engine/CCreatureAction_SnapDragonFast.h
++++ b/rebuild/include/engine/CCreatureAction_SnapDragonFast.h
+@@ -42,6 +42,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragonFast : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SNAPDRAGONFAST_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_SnapDragonFast(CThingCreatureBase& owner, CThing& thing);   // 0x00953260
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x008F5220 ?PerformAction@CCreatureAction_SnapDragonFast@@UAEXXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00953B00 ?Clone@CCreatureAction_SnapDragonFast@@UBEPAVCCreatureActionBase@@XZ
+@@ -52,7 +57,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SnapDragonFast) == 0x114);
++FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_SnapDragonFast) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragonFast {
+diff --git a/rebuild/include/engine/CCreatureAction_SnapDragonOutOf.h b/rebuild/include/engine/CCreatureAction_SnapDragonOutOf.h
+index 54d8b44..296c2eb 100644
+--- a/rebuild/include/engine/CCreatureAction_SnapDragonOutOf.h
++++ b/rebuild/include/engine/CCreatureAction_SnapDragonOutOf.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragonOutOf : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_SNAPDRAGONOUTOF_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_SnapDragonOutOf(CThingCreatureBase& owner, CThing& thing);   // 0x008E49C0
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008E5100 ?Clone@CCreatureAction_SnapDragonOutOf@@UBEPAVCCreatureActionBase@@XZ
+     virtual void Initialise();                                            // slot 12 0x008F3A50 ?Initialise@CCreatureAction_SnapDragonOutOf@@UAEXXZ
+@@ -29,7 +34,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SnapDragonOutOf) == 0x114);
++FABLE_STATIC_ASSERT_AT(32, sizeof(CCreatureAction_SnapDragonOutOf) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_SnapDragonOutOf {
+diff --git a/rebuild/include/engine/CCreatureAction_TrollGetProjectile.h b/rebuild/include/engine/CCreatureAction_TrollGetProjectile.h
+index 9583f0d..04ce423 100644
+--- a/rebuild/include/engine/CCreatureAction_TrollGetProjectile.h
++++ b/rebuild/include/engine/CCreatureAction_TrollGetProjectile.h
+@@ -20,13 +20,18 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_TrollGetProjectile : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_TROLLGETPROJECTILE_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_TrollGetProjectile(CThingCreatureBase& owner, CThingCreatureBase& thing);   // 0x009082D0
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00908690 ?Clone@CCreatureAction_TrollGetProjectile@@UBEPAVCCreatureActionBase@@XZ
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x00908330 ?IsToFaceTargetAtStart@CCreatureAction_TrollGetProjectile@@UBE_NXZ
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TrollGetProjectile) == 0x114);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_TrollGetProjectile) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_TrollGetProjectile {
+diff --git a/b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
+new file mode 100644
+index 0000000..52611ed
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_WASPQUEENDIE_H
++#define FABLE_ENGINE_CCREATUREACTION_WASPQUEENDIE_H
++// CCreatureAction_WaspQueenDie (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01280D84, 82 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
++// Names and order: FableWin.pdb and Ego_r.pdb class records. LoopNum: both.
++#include "engine/CCombatActionBase.h"
++#include "engine/CSoundPair.h"
++class CThing; class CThingCreatureBase;
++class CCreatureAction_WaspQueenDie : public CCombatActionBase {
++public:
++    CCreatureAction_WaspQueenDie(CThingCreatureBase& creature, long loop_num)   // 0x008C5B30, FableWin.pdb: inline
++        : CCombatActionBase(creature, 250, CSoundPair())
++        , LoopNum(loop_num)
++    {
++    }
++    virtual CCreatureActionBase* Clone() const;
++    virtual bool HasFrameUpdate() const;   // FableWin.pdb only
++    virtual void FinishAction();
++    virtual void FrameUpdate();
++    virtual void Initialise();
++protected:
++    long LoopNum;    // +0x114
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WaspQueenDie) == 0x118);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h b/rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h
+index 6eba0ba..6dee52f 100644
+--- a/rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h
++++ b/rebuild/include/engine/CCreatureAction_WhisperJumpIntoSky.h
+@@ -20,6 +20,11 @@ class CAnimationEntry;
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_WhisperJumpIntoSky : public CCombatActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_WHISPERJUMPINTOSKY_INLINE_CTOR
++public:
++    // Opt-in (account C, 2026-12-25, row 0x0096AF60), off by default: the same constructor, which Fable.exe expands in place there.
++    FABLE_FORCEINLINE CCreatureAction_WhisperJumpIntoSky(CThingCreatureBase& owner, CThing& thing) : CCombatActionBase(owner, thing, 0x96, CSoundPair()) { SetCombatAnimation("JUMP_INTO_SKY"); }
++#endif
+ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0096C180 ?Clone@CCreatureAction_WhisperJumpIntoSky@@UBEPAVCCreatureActionBase@@XZ
+     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x0096C080 ?IsToEvadeAllHits@CCreatureAction_WhisperJumpIntoSky@@UBE_NXZ
+@@ -27,7 +32,7 @@ public:
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WhisperJumpIntoSky) == 0x114);
++FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_WhisperJumpIntoSky) == 0x114);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_WhisperJumpIntoSky {
+diff --git a/rebuild/include/engine/CThingCreatureBase.h b/rebuild/include/engine/CThingCreatureBase.h
+index 2799393..d785d94 100644
+--- a/rebuild/include/engine/CThingCreatureBase.h
++++ b/rebuild/include/engine/CThingCreatureBase.h
+@@ -338,6 +338,11 @@ public:
+     bool UseMovementInActions:1,UpdateMovementVectorThisFrame:1,AbortingCurrentAction:1,DemonDoor:1,
+         Oracle:1,HadFacingAngleYZSetByBodyOrientation:1,UnderInfluenceOfEpicSpell:1,HiddenOnMiniMap:1;
+     bool IsShowingDebugInfo:1;
++#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_UNSHEATHEDEFAULTWEAPON_DECL
++    // Opt-in (account C, 2026-12-25), off by default: declaration only, the name the home 0x00664A50 is bound under (row 0x0093AFC0).
++public:
++    void UnsheatheDefaultWeapon();
++#endif
+ #ifdef FABLE_RETAIL_BODY_REORIENT_SLOPE_PASS29
+ public:
+     void SetHadFacingAngleYZSetByBodyOrientation(bool value) { HadFacingAngleYZSetByBodyOrientation=value; }

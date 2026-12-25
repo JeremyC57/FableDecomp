@@ -1,0 +1,43 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_FinishAction_008c5370.cpp b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_FinishAction_008c5370.cpp
+index 33b8baa..f5f2991 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_FinishAction_008c5370.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_FinishAction_008c5370.cpp
+@@ -9,13 +9,14 @@
+ // LoopNum at +0x114 from the argument) above the zeroed 8-byte CSoundPair; the early `return` duplicates the epilogue.
+ // The creature is a named local fetched before the temporary, so LoopNum is re-read after that call (retail
+ // `mov esi,[esi+114h]`) and the incremented value is not kept in a callee-saved register (`mov eax,ecx ; cmp eax,5`).
+-// LoopNum (Ego_r.pdb +0x12c) is +0x114 in retail (CCombatActionBase is 0x114 bytes); modelled locally.
++// LoopNum (Ego_r.pdb +0x12c) is +0x114 in retail (CCombatActionBase is 0x114 bytes).
+ // Port (NF93, q11261 / q11262): the local CSoundPair / CBaseIntelligentPointer / CIntelligentPointer / CCombatActionBase / CThingCreatureBase
+ //   stand-ins replaced by the shared headers (the 0x008C2980 recipe: retail CCombatActionBase with the SOUNDCTOR (creature, priority, sound) ctor
+ //   0x00858030, engine/CSoundPair.h, CThing::Kill(bool) 0x004C9B80): SetCurrentAction 0x006644F0 and ~CCombatActionBase 0x0062E900 now bind the
+-//   PDB spellings; own leaf QAE -> UAE (slot-4 override). CCreatureAction_WaspQueenDie has no shared header: it stays a row-local class on the
+-//   shared CCombatActionBase with its FableWin.pdb inline ctor ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z (not in Ego_r).
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
++//   PDB spellings; own leaf QAE -> UAE (slot-4 override). The class has the FableWin.pdb inline ctor ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z (not in Ego_r).
++// Class (account C, 2026-12-25): the shared header in place of the local class; the class table has retail's whole list.
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+@@ -51,18 +52,8 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CSoundPair.h"
+ #include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_WaspQueenDie.h"
+ 
+-class CCreatureAction_WaspQueenDie : public CCombatActionBase {        // retail sizeof 0x118, vtable 0x01280D84 (no shared header)
+-public:
+-    CCreatureAction_WaspQueenDie(CThingCreatureBase& creature, long loop_num)   // FableWin.pdb inline ctor
+-        : CCombatActionBase(creature, 250, CSoundPair())
+-        , LoopNum(loop_num)
+-    {
+-    }
+-    virtual void FinishAction();                                         // slot 4, 0x008C5370
+-protected:
+-    long LoopNum;                                                        // +0x114 (Ego_r.pdb +0x12c)
+-};
+ 
+ void CCreatureAction_WaspQueenDie::FinishAction()
+ {

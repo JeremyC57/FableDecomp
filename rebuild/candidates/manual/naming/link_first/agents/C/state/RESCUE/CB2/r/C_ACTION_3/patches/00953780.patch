@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_CCreatureActionDragonFireBlastLeft_00953780.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_CCreatureActionDragonFireBlastLeft_00953780.cpp
-index 6a56ef8..1199edf 100644
+index 6a56ef8..b8f7429 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_CCreatureActionDragonFireBlastLeft_00953780.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_CCreatureActionDragonFireBlastLeft_00953780.cpp
 @@ -1,5 +1,4 @@
@@ -8,7 +8,7 @@ index 6a56ef8..1199edf 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953780, 32 bytes (+ int3 padding), thiscall, `ret 8`. Vtable 0x0129422C.
  // Identity (proven): CCreatureAction_DragonFireBlastLeft::CCreatureAction_DragonFireBlastLeft(CThingCreatureBase& creature, CThing& target); evidence: the stored vtable 0x0129422C's RTTI is CCreatureAction_DragonFireBlastLeft (<- CCreatureAction_DragonFireBlastBase <- CCombatActionBase <- CCreatureActionBase); the base call is CCreatureAction_DragonFireBlastBase(CThingCreatureBase&, CThing&) 0x00953630; built by CAIStateGroup_JackDragon::UpdateHover 0x00951FB0; FableWin.pdb ??0CCreatureAction_DragonFireBlastLeft@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z.
  // Label: the manifest's "CDrawAutoPickups" is propagated (family J100: five byte-identical two-argument forwarding constructors;
-@@ -7,28 +6,36 @@
+@@ -7,28 +6,35 @@
  // Callees: CCreatureAction_DragonFireBlastBase::CCreatureAction_DragonFireBlastBase(CThingCreatureBase&, CThing&) 0x00953630.
  // Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
  //   with the vptr as a data word); the class adds no members.
@@ -57,7 +57,6 @@ index 6a56ef8..1199edf 100644
 +#define FABLE_RETAIL_CIVCOUNTEDPOINTER
 +#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 +#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-+#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTLEFT_CONSTRUCTORS
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

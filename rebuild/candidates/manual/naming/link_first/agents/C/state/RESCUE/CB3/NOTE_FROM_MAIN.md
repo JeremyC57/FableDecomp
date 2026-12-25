@@ -18,3 +18,5 @@
 06:25 main: 0070cad0 0070cc70 007108e0 00710900 00a3be70 leave the resting kit C_NONAME_3 (now CB4's C_OTHTAB_2, with CB3's texts)
 06:41 main: 00811be0 0083af30 00982320 009825c0 and the headers NEntityEvents_CEventHitBase.h, _CEventVillagerInteraction.h leave C_NONAME_3 too (CB4's C_OTHTAB_2)
 06:52 main: 008116d0 0084aee0 0084b690 0084b670 00812130 leave C_DEL1_1 (CB4's C_OTHTAB_3); 0084b010 and 009041a0 go there too
+
+main, 09:34 UTC 25 Dec: the second machine builds C_SCRIPTSLOTS_1 (31 script tables, 84 rows). 46 of them stand in your drafts: C_NONAME_1 (40), C_NONAME_2 (5), C_SPAWNEDHDR_4 (1). They leave your kits. Before you build one of the three, take its rows.txt minus the rows.txt of C_SCRIPTSLOTS_1.

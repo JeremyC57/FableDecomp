@@ -46,12 +46,23 @@ class CThingCreatureBase { public:
 };
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
-#define FABLE_RETAIL_KRAKEN_ROAR
-#include "engine/CCombatActionBase.h"
-#define FABLE_RETAIL_CCREATUREACTION_FIREMISSILEWEAPON
-#include "engine/CCreatureAction_FireMissileWeapon.h"     // ctor 0x008D5110 / dtor 0x0078ADF0, sizeof 0xc8
-#define FABLE_RETAIL_CCREATUREACTION_PLAYCOMBATANIMATION
-#include "engine/CCreatureAction_PlayCombatAnimation.h"   // ctor 0x008B7FF0, sizeof 0x118
+class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
+    unsigned char _fire[0xc8 - 0xa8];
+    CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
+    ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
+    virtual void PerformAction();
+    virtual CCreatureActionBase* Clone() const;
+};
+class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
+    unsigned char _combat[0x114 - 0xa8];
+    virtual ~CCombatActionBase();                       // 0x0062E900
+    virtual void PerformAction();
+    virtual CCreatureActionBase* Clone() const;
+};
+class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
+    long Loop;                                  // +0x114
+    CCreatureAction_PlayCombatAnimation(CThingCreatureBase& creature, const CCharString& animation, bool loop);   // 0x008B7FF0
+};
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
 class CAIBrain { public:
     unsigned char _pad[0x18];

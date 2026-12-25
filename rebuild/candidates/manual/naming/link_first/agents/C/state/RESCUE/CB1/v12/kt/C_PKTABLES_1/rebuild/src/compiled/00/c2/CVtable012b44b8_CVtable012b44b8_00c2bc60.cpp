@@ -1,5 +1,6 @@
 // CEmitterCreateEntryVisitor::CEmitterCreateEntryVisitor(void*) -- root polymorphic class: vtable, first argument kept at +0x4
 // Leaf: ??0CEmitterCreateEntryVisitor@@QAE@PAX@Z
+// Flags: /EHsc
 // Naming (kit R1_VISITORS, 2026-12-24): the self was ??0CVtable_012b44b8@@QAE@PAX@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2BC60, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK

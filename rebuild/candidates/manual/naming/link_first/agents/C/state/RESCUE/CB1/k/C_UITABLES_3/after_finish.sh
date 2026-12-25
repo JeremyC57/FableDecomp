@@ -1,1 +1,0 @@
-sed -i 's/by hand: the text hit is another instance of the same template; the compiled object of/by hand: the text hit names the function by its class and method, as the new name does; the compiled object of/' $KITS/$N/RESIDUAL_OK.tsv

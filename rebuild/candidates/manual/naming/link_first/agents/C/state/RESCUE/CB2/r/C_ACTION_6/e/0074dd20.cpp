@@ -11,30 +11,6 @@
 // stores: an embedded object's inline ctor), then this class's vtable (0x0126908C,
 // rtti-vtables.tsv).
 // One of 6 bodies of this shape.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_KRAKEN_ROAR
-#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS
-#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS2
-#define FABLE_RETAIL_VT_CCREATUREACTION_UNDEADIDLEUNDERGROUND
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CCreatureAction_UndeadIdleUnderground.h"
-CCreatureAction_UndeadIdleUnderground::CCreatureAction_UndeadIdleUnderground(CThingCreatureBase& creature)
-    : CCombatActionBase(creature, 50, CSoundPair())
-{
-}
+// Body: written in the class: FableWin.pdb has it in tc_creature_generator.obj, whose CTCCreatureGenerator::CreateCreaturesUndead calls it, and 0x008EC700 of combat_action_undead.obj has it expanded in place.
+// Unit (account C, 2026-12-25): CCreatureAction_UndeadReturnToEarth::FinishAction, whose file has the body expanded in place (no code of its own).
+#include "../src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_FinishAction_008ec700.cpp"

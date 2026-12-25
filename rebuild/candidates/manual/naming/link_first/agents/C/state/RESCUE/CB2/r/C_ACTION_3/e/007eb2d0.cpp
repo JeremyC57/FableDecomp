@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
 #define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"

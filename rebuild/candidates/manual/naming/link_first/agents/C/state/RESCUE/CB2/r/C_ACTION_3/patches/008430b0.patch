@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp
-index 8b366af..65c49d6 100644
+index 8b366af..17fa7a4 100644
 --- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp
 +++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_008430b0.cpp
-@@ -9,107 +9,46 @@
+@@ -9,107 +9,47 @@
  // Layout: engine/CCreatureAction_PerformExpression.h is a flat PDB-offset view (base 0xb4); the retail CCreatureActionBase
  //   is 0xa8 bytes (landed 0x0084BD40), so members sit at PDB - 0x0c. CExpressionDef: retail offsets are PDB - 4
  //   (Animation +0x3c, AnimationInto +0x40, AnimationToOther +0x4c, AnimationToOtherInto +0x50, Extendable +0x84).
@@ -127,6 +127,7 @@ index 8b366af..65c49d6 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_SETANIMATION
 +#include "engine/CThingCreatureBase.h"
@@ -147,7 +148,7 @@ index 8b366af..65c49d6 100644
  {
      if (duration == 0.0f) {
          TotalTime = 0;
-@@ -117,15 +56,15 @@ CCreatureAction_PerformExpression::CCreatureAction_PerformExpression(CThingCreat
+@@ -117,15 +57,15 @@ CCreatureAction_PerformExpression::CCreatureAction_PerformExpression(CThingCreat
      }
      if (PExpressionDef->Extendable) {
          if (PPerformToThing.GetPItem() && PExpressionDef->AnimationToOtherInto != "") {

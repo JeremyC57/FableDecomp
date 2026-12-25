@@ -1,0 +1,141 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_GetUpFromSeat_00938a10.cpp b/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_GetUpFromSeat_00938a10.cpp
+index ef28ffb..c5152c0 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_GetUpFromSeat_00938a10.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupUsesSeat_GetUpFromSeat_00938a10.cpp
+@@ -18,81 +18,54 @@
+ //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
+ //   0x013BB6E8 GET_UP_FROM_BENCH_ANIM_NAME (anonymous namespace; initializer 0x01221B00), was g_GetUpNameAlternate.
+ //   0x013BB6E0 GET_UP_FROM_CHAIR_ANIM_NAME (anonymous namespace; initializer 0x01221AC0), was g_GetUpName.
+-class CCharStringData;
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table 0x01276C2C has retail's 81 slots.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_CTOR_INLINE
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
++#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
++#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
++#define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
++#define FABLE_RETAIL_CTCUSERACTIONPOINTBASE
++#define FABLE_RETAIL_CAISTATEGROUP_USESSEAT
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
+-namespace { extern CCharString GET_UP_FROM_CHAIR_ANIM_NAME; }                         // 0x013BB6E0 (descriptive)
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_GetUpFromSitting.h"
++#include "engine/CTCCreatureModeManager.h"
++#include "engine/CAIStateGroupBase.h"
++#include "engine/CAIBrain.h"
++#include "engine/CThingObject.h"
++#include "engine/CTCUserActionPointBase.h"
++#include "engine/CAIStateGroup_UsesSeat.h"
++namespace { extern CCharString GET_UP_FROM_CHAIR_ANIM_NAME; }                // 0x013BB6E0 (descriptive)
+ namespace { extern CCharString GET_UP_FROM_BENCH_ANIM_NAME; }                // 0x013BB6E8 (descriptive)
+ 
+-class CTCBase;
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThingCreatureBase : public CThing { public: };
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-class CThingObject : public CThing { public: };
+-class CTCUserActionPointBase { public:                  // interface 0x2D
+-    void SetActionPointAsFree(long index);              // 0x007FEF40
+-};
+-class CTCCreatureModeManager { public:                  // interface 0x31
+-    void RemoveMode(unsigned long mode);                // 0x0073ABA0
+-};
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) {}
+-};
+-class CCreatureActionBase { public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CCombatActionBase : public CCreatureActionBase { public:   // retail 0x114 bytes
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-    void SetCombatAnimation(const CCharString& animation);      // 0x008574D0
+-};
+-class CCreatureAction_GetUpFromSitting : public CCombatActionBase { public:   // vtable 0x01276C2C
+-    long SittingMode;                                   // +0x114
+-    bool RemoveOnPerformAction;                         // +0x118
+-    CCreatureAction_GetUpFromSitting(CThingCreatureBase& creature, const CCharString& animation, long sitting_mode,
+-                                     bool remove_on_perform_action)
+-        : CCombatActionBase(creature, 50, CSoundPair()), SittingMode(sitting_mode),
+-          RemoveOnPerformAction(remove_on_perform_action)
+-    {
+-        SetCombatAnimation(animation);
+-    }
+-    virtual CCreatureActionBase* Clone() const;
+-};
+-enum EAIActionReturn { };
+-class CAIBrain { public:
+-    unsigned char _pad[0x18];
+-    CThingCreatureBase* PCreature;                      // +0x18
+-};
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();
+-    CAIBrain* PBrain;                                   // +0x04
+-    unsigned char _pad08[0x0c];
+-    CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+-protected:
+-    EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool interruptable);   // 0x0097DB70
+-};
+-class CAIStateGroup_UsesSeat : public CAIStateGroupBase { public:
+-    CIntelligentPointer<CThingObject> PSeat;            // +0x14
+-    bool GotSeatPos;                                    // +0x1C
+-    bool Sitting;                                       // +0x1D
+-    long SeatPosIndex;                                  // +0x20
+-    float SeatPos[3];                                   // +0x24 C3DVector
+-    bool SittingOnBench;                                // +0x30
+-protected:
+-    bool GetUpFromSeat();
+-};
+-
+ bool CAIStateGroup_UsesSeat::GetUpFromSeat()
+ {
+     CCharString animation;
+@@ -110,9 +83,9 @@ bool CAIStateGroup_UsesSeat::GetUpFromSeat()
+     action_point->SetActionPointAsFree(SeatPosIndex);
+     GotSeatPos = false;
+     SeatPosIndex = -1;
+-    if (AIAction_PerformActionAndWait(CCreatureAction_GetUpFromSitting(*GetCreature(), animation, sitting_mode, false), false) != 2) {
++    if (AIAction_PerformActionAndWait(CCreatureAction_GetUpFromSitting(GetCreature(), animation, sitting_mode, false), false) != 2) {
+         CTCCreatureModeManager* modes;
+-        GetCreature()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
++        GetCreature().GetTC(TCI_ENTITY_MODE_MANAGER, &modes);
+         modes->RemoveMode(sitting_mode);
+         return false;
+     }

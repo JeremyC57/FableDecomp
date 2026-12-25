@@ -17,3 +17,6 @@
 0059b5c2	?Update@CFrontEndManager@@QAEXH@Z	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2
 0059b641	?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641
 0059b641	?Dtor@CFrontEndManager@@QAEXXZ	??1CFrontEndManager@NUISystem@@UAE@XZ	005954ad
+00689df0	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00689df0
+00689df0	?EditActive_013b8ab0@@3_NA	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA	013b8ab0
+0055b9d0	?CHoverable_ProcessEvent@@YIXPAXHH@Z	?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	0055b9d0

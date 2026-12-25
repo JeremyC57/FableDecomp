@@ -73,7 +73,9 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ht}
 **Right name against the old home name.** The rows call the constructor of CCreatureActionBase 0x00693B30 by its PDB name `??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z`, as at HEAD. The home still has an old name; C_SIG_3 gives it this one.
 
-**Tests.** TESTS?
+**Five rows that are not creature actions.** 0x00843C10, 0x0097FA00 and 0x00915890 call constructors that get their PDB names here, by old names; they take the classes from the shared headers now. 0x00915890 (CAIStateGroup_MoveGoodsBase::FetchGoods) gets its own PDB name too, and 0x00917130 calls it, so it is in the kit as well. 0x00917130 writes the table 0x0128FD20 of the nested class CAIStateGroupBase::CAIFilterBase; its one function, 0x00916A50, had the made-up name `?Get@CAIFilterBase@@QAE_NXZ` and is `operator()` (Ego_r.pdb and FableWin.pdb).
+
+**Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]

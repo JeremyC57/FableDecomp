@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8260.cpp b/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8260.cpp
-index 1fd44c5..a2342f4 100644
+index 1fd44c5..627d6a3 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8260.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionProjectileCrouch_CCreatureActionProjectileCrouch_008b8260.cpp
 @@ -14,6 +14,12 @@
@@ -259,7 +259,7 @@ index 1fd44c5..a2342f4 100644
  class CSoundPair {
  public:
      CSoundPair() : FirstSound(0), LastSound(0) { }
-@@ -240,16 +189,63 @@ public:
+@@ -240,16 +189,64 @@ public:
      long LastSound;                                              // +0x04
  };
  class CMeleeCombatAbilityDef : public CDefClassBase { };
@@ -267,6 +267,7 @@ index 1fd44c5..a2342f4 100644
 +class CCombatActionBase : public CCreatureActionBase {
 +// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 +public:
++    virtual ~CCombatActionBase();                                // 0x0062E900
 +    virtual void FrameUpdate();
 +    virtual void UpdateActionRunningTime();
 +    virtual float GetFrameUpdateTime() const;
@@ -326,7 +327,7 @@ index 1fd44c5..a2342f4 100644
      void SetPMeleeAbility(CDefPointer<const CMeleeCombatAbilityDef> def) { PMeleeAbilityDef = def; }
  public:
      void SetCombatAnimation(const CCharString& animName);        // 0x008574D0
-@@ -259,6 +255,12 @@ public:
+@@ -259,6 +256,12 @@ public:
      unsigned char _padBC[0x114 - 0xBC];
  };
  class CCreatureAction_ProjectileCrouch : public CCombatActionBase {

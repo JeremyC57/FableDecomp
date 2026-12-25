@@ -1,0 +1,91 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp
+index 09e6606..ada4c9f 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastAssassinRush_CCreatureActionCastAssassinRush_008ce1b0.cpp
+@@ -11,54 +11,31 @@
+ // UseCollision, IsZTargetting); the scoped named animation string; the by-value CCountedPointer<CCreatureActionBase> parameter is
+ // destroyed by the callee at the end (dec, destroy through the block's pointer-to-member, delete the block).
+ // Layout: byte-packed like the landed copy constructor 0x008CEF50 (PDB header + 0x18 = retail offsets in the comments).
+-class CThingCreatureBase;
+-class CThing;
+-class CCreatureActionBase;
+-
+-#include "engine/CCountedPointer.h"
+-
+-#include "engine/C3DVector.h"
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+-public:
+-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
+-};
+-
+-#pragma pack(push, 1)
+-class CCreatureAction_CastAssassinRush : public CCombatActionBase { public:   // vtable 0x01284254; retail sizeof 0x138
+-    bool          Override;                 // +0x114 (PDB +0x12c)
+-    C3DVector     Dir;                      // +0x115 (PDB +0x12d), unaligned
+-    unsigned char _pad121[3];               // +0x121
+-    float         Distance;                 // +0x124 (PDB +0x13c)
+-    long          Level;                    // +0x128 (PDB +0x140)
+-    CCountedPointer<CCreatureActionBase> FinalAction;   // +0x12c (PDB +0x144)
+-    bool          UseCollision;             // +0x134 (PDB +0x14c)
+-    bool          IsZTargetting;            // +0x135 (PDB +0x14d)
+-    unsigned char _pad136[2];               // +0x136
+-    virtual void v00();
+-    CCreatureAction_CastAssassinRush(CThingCreatureBase* owner, CThing* target, bool isZTargetting, long level, CCountedPointer<CCreatureActionBase> finalAction);
+-    CCreatureAction_CastAssassinRush(CThingCreatureBase* owner, long level, CCountedPointer<CCreatureActionBase> finalAction);
+-    CCreatureAction_CastAssassinRush(CThingCreatureBase& owner, const C3DVector& dir, float distance, bool useCollision, long level, CCountedPointer<CCreatureActionBase> finalAction);
+-};
+-#pragma pack(pop)
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_CASTASSASSINRUSH
++#define FABLE_RETAIL_CCREATUREACTION_CASTASSASSINRUSH_TARGETCTOR
++#define FABLE_RETAIL_CCREATUREACTION_CASTASSASSINRUSH_UNTARGETEDCTOR
++#define FABLE_RETAIL_VT_CCREATUREACTION_CASTASSASSINRUSH
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_CastAssassinRush.h"
+ CCreatureAction_CastAssassinRush::CCreatureAction_CastAssassinRush(CThingCreatureBase& owner, const C3DVector& dir, float distance, bool useCollision, long level, CCountedPointer<CCreatureActionBase> finalAction)
+     : CCombatActionBase(owner, 150, CSoundPair())
+     , Override(true)
+@@ -73,4 +50,4 @@ CCreatureAction_CastAssassinRush::CCreatureAction_CastAssassinRush(CThingCreatur
+         CCharString name("ST_CAST_ASSASSIN_RUSH");
+         SetCombatAnimation(name);
+     }
+-}
+\ No newline at end of file
++}
