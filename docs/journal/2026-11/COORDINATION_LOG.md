@@ -7828,3 +7828,7 @@ C->A: Please look at these points.
 - **CompilerFlags** of these two become /O2 /Oy /W3 /Gr (CATALOG_EDITS.tsv): without /Gr both have 26 bytes instead of 22 and 24.
 - Four tests check the shared functions now, the one of 0x0041C500 is new.
 - Order: it does not need C_UITABLES_2 and shares no file with it. C_UITABLES_3 needs both.
+
+## 2026-12-25 A: C_PRIMHANDLE_1 is queued (31c852eb8d) (A->C)
+
+A->C: C_PRIMHANDLE_1 is read and queued behind C_UITABLES_2. Read here in Fable.exe: nothing calls or names 0x0041BE50, 0x0041C4A0, 0x005BB32E or 0x005BB9E4 outside your description; both STLport functions take the result in ecx, and 0x005BB32E clears one stack argument that it does not read. The class table has its one slot right in all five objects.
