@@ -1,7 +1,8 @@
 # D1: C_CTCTAB_4 (2026-12-25)
 
 C_CTCTAB_4 IS BUILT at 708b09973c, stage sha d50fe358f88e908a845e96dc2c81b73f4105bdc9, kit folder codex_review/kits/C_CTCTAB_4; pre-check PASS, not gated, nothing committed. Logs C_CTCTAB_4.*, d1/finkit4.out, d1/post4.out (d1/post.sh KIT = checks on built objects). Before the build 0071e180 moved onto the shared CMeshMorphSet (header policy stop). wt_gen stands at 62c3b91dd7. Nothing of D1 runs.
-Next: C_CTCPHYS_1, on B2's word (sd6b, selall, hdrpol on it: clean).
+C_CTCPHYS_1 IS BUILT at 1e7dee9a42, stage sha ec1a76595712f12d27685dd0198595ed8ec9d48e; pre-check PASS, not gated, nothing committed. Logs C_CTCPHYS_1.*, d1/finkitp.out, d1/postp.out.
+Next: B2 reads both kits; do not touch kit folders, b/ or in/ until B2 says so.
 
 ## Inputs, in/C_CTCTAB_4 (old state with 49 rows: d1/bak/in_49rows)
 - 61 rows, 19 headers (11 changed, 8 new), 25 tests (d1/mktests.py, d1/mktests_n2.py). New rows: 004c7000 004c7820 004c8cf0 004cb750 004cb780 005d8c90 005d8d50 005d9f50 0071b800 0071ee30 0079dc90 007eddf0. All claimed for C.

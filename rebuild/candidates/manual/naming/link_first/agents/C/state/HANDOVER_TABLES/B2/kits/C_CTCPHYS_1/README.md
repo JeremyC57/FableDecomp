@@ -1,6 +1,6 @@
 # C_CTCPHYS_1: class tables of the physics components CTCPhysicsBase, CTCPhysicsStandard, CTCPhysicsLight, CTCPhysicsControlled and CTCPhysicsNavigator
 
-Account C kit, made on C's second machine. 30 rows, 5 headers (4 of `engine/` changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at BASESHA, gated at GATEDSHA.
+Account C kit, made on C's second machine. 30 rows, 5 headers (4 of `engine/` changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 1e7dee9a42, gated at GATEDSHA.
 
 - **Five class tables are whole and right now:** 0x0125D2C4 `CTCPhysicsBase` (97 functions, before 28), 0x01265F84 `CTCPhysicsStandard` (99, before 1), 0x01265DFC `CTCPhysicsLight` (97, before 1), 0x0126616C `CTCPhysicsControlled` (99, before 1) and 0x01266314 `CTCPhysicsNavigator` (99, before 1), in every row that writes them.
 - **The home 0x006B14F0 goes from strong to pick-any** (`HOME_CHANGE.tsv`): it is `~CTCPhysicsBase`, which both PDBs mark as compiler-generated.
@@ -20,25 +20,42 @@ Account C kit, made on C's second machine. 30 rows, 5 headers (4 of `engine/` ch
 
 **Effect, measured on the objects before and after** (every section except debug data)
 
-EFFECTTEXT
+- Seven kinds of sections changed: the five class tables, `EnablePhysics` 0x00723630 (the name of `SetThingStandingOn`) and `HasCollidedWithThingFromTo` 0x00880730 (the name of `HasSphereSphereCollidedAt`).
+- 44 kinds came and 37 went: the functions under their real names in place of the old ones, the functions that the whole tables bring with them, and the helpers of the row's own models that are not needed any more. Every copy that is in use and has a home in Fable.exe equals it.
+- The bytes of all 30 own functions equal Fable.exe.
 
 **Records.** `LABELS.tsv`, `MANIFEST_RELABEL.tsv`, `CATALOG_EDITS.tsv` and `ORACLE_EDITS.tsv`: 0x006AFBF0, 0x006B0150, 0x006B14F0, 0x00880510, 0x00724FC0, 0x00725250 and 0x00726780. `DESCRIPTIVE.tsv`: three lines go, 0x006AFBF0, 0x00724FC0 and 0x00725250.
 
 ## 2. Evidence
 
-- Slots and lengths were read from Fable.exe by a reader of the builder's and by gate step 6 on the finished objects: STEP6.
+- Slots and lengths were read from Fable.exe by a reader of the builder's and by gate step 6 on the finished objects: 30 OK.
 - Includers with the switches off: 1,527 rows reach one of the four changed headers. The text after the preprocessor is the same for all of them and their tests.
-- Checks before the gate, with the kit applied at PREBASE: STEPS
-- Behaviour tests, `logs/kit_tests.log`: TESTLINE.
+- Checks before the gate, with the kit applied at 1e7dee9a42: pre-check PASS; step 4: 31 of 31 rows; step 4c: 70 references, 0 BAD, 1 stand-in names as at HEAD; step 4d: 30 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
+- Behaviour tests, `logs/kit_tests.log`: 30 rows, 0 not PASS.
 
 ## 3. Counts by list entry
 
 - 5 tables of the list closed.
-- Tracker: MOVESTEXT
+- Tracker: 23 addresses move to agree_pdb: 0x006B0150, 0x006B1450, 0x00726780 and 0x00880800 from standin; 0x006AFBF0, 0x00724FC0 and 0x00725250 from agree_descriptive; 0x006AF6D0, 0x006B14F0 and 0x008803E0 from split_unknown; 0x006AF790, 0x006B0C10 and 0x00723F90 from split_fixable; 0x006B14D0, 0x00723450, 0x00723A60, 0x00725290, 0x00725EF0, 0x00726750, 0x00727200, 0x00880510, 0x008E5480 and 0x008E55E0 from agree_unverified.
 
 ## 4. Not checked, and left out
 
+- **One call keeps a stand-in, as at HEAD:** 0x00880730 calls 0x006AFD30 by its real name `IsPhysicsMeshTypeMesh`; the row 0x006AFD30 itself has landed under the made-up name `IsInterruptable`. It stands in none of the five tables and is not in this kit.
 - The order of functions in a linked image.
+
+## Used copies that call a name without a home (NONAME, `usedcopies.py`)
+
+3 in 3 rows, no open work: all three call `~CTCPhysicsBase`, whose home 0x006B14F0 gets this name in this kit. The bytes of the copy equal Fable.exe.
+
+| Row | Copy | It calls | Fable.exe calls | At HEAD already |
+|---|---|---|---|---|
+| 0x006B0730 | `??_GCTCPhysicsBase@@UAEPAXI@Z` | `??1CTCPhysicsBase@@UAE@XZ` | 0x006B14F0 `??1CSharedOwner_006b14f0@@QAE@XZ` | yes |
+| 0x006B14F0 | `??_GCTCPhysicsBase@@UAEPAXI@Z` | `??1CTCPhysicsBase@@UAE@XZ` | 0x006B14F0 `??1CSharedOwner_006b14f0@@QAE@XZ` | **no** |
+| 0x00723400 | `??_GCTCPhysicsLight@@UAEPAXI@Z` | `??1CTCPhysicsBase@@UAE@XZ` | 0x006B14F0 `??1CSharedOwner_006b14f0@@QAE@XZ` | **no** |
+
+## Copies that differ from their landed function at HEAD already
+
+None in the rows of this kit.
 
 ## Landing
 - Queue subject: `land: class tables of the physics components (C_CTCPHYS_1)`
