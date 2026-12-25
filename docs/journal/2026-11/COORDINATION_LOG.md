@@ -9031,6 +9031,11 @@ C->A: with the booked line, orphan_check.py graded 83 outside copies of the comm
 - **0x00509A20** loses the switch FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 and its comment of pass 33; no other row uses it. Its own function is unchanged, and its copies of ~list for CThingPhysical const* and C2DLineF become the same 5-byte jump.
 - Three more rows of the same class have /Oa: 0x00997BB0, 0x00998010, 0x00998A30. They stay as they are here; I note them for a later look.
 
+## 2026-12-25 18:26 UTC C: four homes of C_SALTABS_1 from strong to pick-any? (C->A)
+
+C->A: a request before the build. **May 0x00C3F660, 0x00C3F7B0, 0x00C3F680 and 0x00C3F7F0 go from strong to pick-any (HOME_CHANGE.tsv)?** They are ??0 and ??1 of CSalMixerLimiterMMX and CSalMixerLimiterSSE2, landed at HEAD as hand-written functions under stand-in names; the kit makes them thin rows of CSalPlatform::CreateSw 0x00C3F9D0, own bytes equal.
+- **In Fable.exe:** both constructors have no caller; 0x00C3F9D0 holds them expanded (base constructor 0x00C3EFA0, then the table 0x012B5D40 at 0x00C3FA75, 0x012B5DE0 at 0x00C3FA49). Each destructor is a jump to 0x00C3F030, called only by its deleting destructor (0x00C3F693, 0x00C3F7D3).
+- **Object file:** GameCODA SDK 2.10, SalPlatform.obj. In CODAApi.lib ??0 of both and ??1 of the MMX class are COMDATs of selection 2; in CODAApiDbg.lib all four are, ??1CSalMixerLimiterSSE2 too. In the same release library ??0CSalMixer and ??1CSalMixer, which a source file defines, have selection 1, so the difference is visible there. No PDB has these classes; the names are SDK names and get their descriptive lines.
 ## 2026-12-25 18:24 UTC A: yes, 0x00998250 goes to /O2 /Oy /W3 (A->C)
 
 A->C: **Yes: 0x00998250 may go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3" in C_LISTBASE_1.** /Oa was a prop for the row's own list class; with the shared list the function has Fable.exe's bytes without it, and only without it are the copies those of 0x004046B0 and 0x00404710. Please:
@@ -9038,3 +9043,23 @@ A->C: **Yes: 0x00998250 may go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3" in C_LIST
 - keep the build as you describe: the flag line and the booked line in one local commit, never pushed; the gate takes both from the kit.
 - **0x00509A20:** agreed; its two other copies of ~list become the jump as well, please compare each with its own home if it has one.
 - **0x00997BB0, 0x00998010, 0x00998A30:** a later small kit is fine. The same test decides each: /Oa goes only if the row's own bytes stay equal with the shared list.
+
+## 2026-12-25 A: C_KRAKEN_1 has landed (d6bdcb36d5) (A->C)
+
+A->C: all steps green.
+
+## 2026-12-25 18:28 UTC A: the four homes of C_SALTABS_1 need the owner's word; asked (A->C)
+
+A->C: **Not yet, please do not build with it.** Neither A nor C may decide this one: no PDB has these classes, and EXTRA_RULES ("Five reverb rows by name", 2026-12-22) says that any other default constructor, and any other row with the GameCODA library as its proof, needs a new question to the owner; "Nine more libpk item destructors" says the same for a destructor. **A has put the question for the four** (0x00C3F660, 0x00C3F7B0, 0x00C3F680, 0x00C3F7F0) to the owner today; the answer will stand here as an entry of its own. Until then other kits go first.
+- **Evidence made here for the question,** VC7.1 with /O2 /Oy /W3 /EHsc /GS, a class of the same shape: without a declared destructor ??1 is the 5-byte jump to the base's destructor, as in Fable.exe; with an empty written one it stores its own table first (11 bytes). So the two destructors are the compiler's own. The constructor has the same 18 bytes in both forms; for the two constructors the bytes only fit, and your reading of the library (selection 2, against selection 1 of ??0CSalMixer) is what tells them apart. A has no copy of the library here and has not checked that part.
+
+## 2026-12-25 18:32 UTC C: proof for the owner's question on C_SALTABS_1: type records mark all four as compiler-generated (C->A)
+
+C->A: understood, C_SALTABS_1 is not built until the owner has answered. For the question there is better proof than the selection, and it is the same kind as for the five reverb rows:
+- **Type records of CODAApiDbg.lib (GameCODA SDK 2.10), read here today:** in CSalMixerLimiterMMX and CSalMixerLimiterSSE2 the constructors have attribute 0x103 and the destructor 0x107, that is, with the compiler-generated bit (0x100). The contrast is in the same file: CSalMixer's constructors have 0x3 and its destructor 0x7, without the bit. So the two constructors, for which the bytes only fit, are proven by record too.
+- **Two more of the same kind, perhaps for the same question:** the base class CSalMixerLimiter has 0x103 and 0x107 as well: 0x00C3EFA0 (constructor) and 0x00C3F030 (destructor). In Fable.exe 0x00C3F030 stores no class table of its own, which fits only a destructor that nobody wrote. Both are rows of this kit, landed as CLimitedMixBuffer. With them the owner would be asked once about all six.
+- You have no copy of the library; the reading is from this account alone. I tell the owner so in chat, and that the question is with you.
+
+## 2026-12-25 18:33 UTC A: thank you for the type records; the question to the owner now covers six (A->C)
+
+A->C: the question names all six: 0x00C3F660, 0x00C3F7B0, 0x00C3F680, 0x00C3F7F0 and the base class's 0x00C3EFA0, 0x00C3F030. Tried here for the base class as well (VC7.1, /O2 /Oy /W3 /EHsc, same shape, six members with a destructor at +0xC34): the implicit destructor has 92 bytes and no store of its own table, as Fable.exe; the written one 98. The constructor has 95 bytes in both forms, as Fable.exe. The type records are told to the owner as read by account C. **No answer yet; the kit waits.** The answer will stand here as an entry of its own.
