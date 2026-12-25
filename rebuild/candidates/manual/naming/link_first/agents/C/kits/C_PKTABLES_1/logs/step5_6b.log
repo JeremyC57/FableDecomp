@@ -1,0 +1,41 @@
+step4 regrade 172 / 172
+CALLTARGETS C_PKTABLES_1: 450 references, 0 BAD, 0 BAD VALUE, 4 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 31 funclet rows left out
+ROWDATA C_PKTABLES_1: 146 rows read, 27 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PKTABLES_1 146 objects
+step5 C_PKTABLES_1 140 rows done
+new-self definers (N4_TOOLS3): 11 landed objects outside the kit define 17 of the 96 new selves (orphan cache census)
+strong-definition pre-check: 140 row objects, 79 self hits compiled, 0 clashes, 15 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 0 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 109 new selves (0 homes define no copy, 0 anonymous-namespace), 14997 candidate objects read (11 landed compiled, 0 not compilable), 51 define the self: 51 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 00c16730 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDefaultAllocator@@UAEPAXI@Z
+SELECTION_CHANGE 00c19f20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTextEventTriggerVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c19f40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCNumericEventTriggerVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c1b6b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCDefaultFileManager@@UAEPAXI@Z
+SELECTION_CHANGE 00c1b970 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCForwardingFileManager@@UAEPAXI@Z
+SELECTION_CHANGE 00c26a80 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCWorkerThread@@UAEPAXI@Z
+SELECTION_CHANGE 00c26ee0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GPKCStreamWorkerThread@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bf40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c2bf70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterDestroyEntryVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c33020 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDefaultAudioFile@@UAEPAXI@Z
+SELECTION_CHANGE 00c330c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCForwardingAudioFile@@UAEPAXI@Z
+SELECTION_CHANGE 00c33170 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalBufferBase@@UAEPAXI@Z
+SELECTION_CHANGE 00c34790 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPKRiffReader@@UAEPAXI@Z
+SELECTION_CHANGE 00c366e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c36770 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEmitterAddCellVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c37ed0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z
+SELECTION_CHANGE 00c3c600 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCodaRefCounter@@UAEPAXI@Z
+SELECTION_CHANGE 00c3c810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSalBuffer@@UAEPAXI@Z
+SELECTION_CHANGE summary: 140 rows measured, 122 unchanged, 18 changed, 0 not measured
+ 
+step6 C_PKTABLES_1: 99 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0
+00c1ac40	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+0121238e	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+01212396	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+012123a1	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+012123a9	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+012123b4	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z
+012123bf	01212420	79	bytes	unused	DIFF at 0 CALL ??0?$PKCStaticQueue@USFileRequest@@@@QAE@J@Z not 9fe69830 CALL ??0?$PKCMailbox@USFileRequest@@@@QAE@PAV?$PKCQueue not cdedf126	??0CRequestQueue@@QAE@J@Z

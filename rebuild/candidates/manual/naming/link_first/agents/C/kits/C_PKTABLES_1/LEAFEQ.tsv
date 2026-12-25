@@ -1,0 +1,208 @@
+address	head_leaf	new_leaf	map_old	map_new
+00a3e290	??_GCAllocator@@UAEPAXI@Z	??_GCAllocator@LHA@@UAEPAXI@Z	??_7CAllocator@@6B@	??_7CAllocator@LHA@@6B@
+00c09b40	??_GCVtable_012b1aa8@@UAEPAXI@Z	??_GCVtable_012b1aa8@@UAEPAXI@Z
+00c0a100	??_GCVtable_012b1c90@@UAEPAXI@Z	??_GCVtable_012b1c90@@UAEPAXI@Z
+00c16620	??1T@@QAE@XZ	??1CDefaultAllocator@@UAE@XZ	??_7T@@6B@	??_7CAllocator@LHA@@6B@
+00c166f0	??0CDefaultAllocator_00c166f0@@QAE@XZ	??0CDefaultAllocator@@QAE@XZ	??_7CDefaultAllocator_00c166f0@@6B@	??_7CDefaultAllocator@@6B@
+00c16730	?ScalarDeletingDestructor_00c16730@T@@QAEPAXI@Z	??_GCDefaultAllocator@@UAEPAXI@Z	?Dtor_00c16620@T@@QAEXXZ	??1CDefaultAllocator@@UAE@XZ
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	??_7CVisitorBase_00c19d90@@6B@	??_7CItemVisitor@@6B@
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	??_7CPartVisitor_00c19d90@@6B@	??_7CTextEventTriggerVisitor@@6B@
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	??_7CNodeVisitor_00c19d90@@6B@	??_7CNumericEventTriggerVisitor@@6B@
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	??1CPartVisitor_00c19d90@@QAE@XZ	??1CTextEventTriggerVisitor@@UAE@XZ
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	??1CNodeVisitor_00c19d90@@QAE@XZ	??1CNumericEventTriggerVisitor@@UAE@XZ
+00c19d90	?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z	__ehhandler$?VisitPart@CClothingSuitMap_00c19d90@@QAEJPAX0@Z	__ehhandler$?GetEventTriggers@PKCEventTriggers@@UAEHPAVCBank@LHA@@AAVCCallback@CEventTriggers@3@@Z
+00c19e90	?Compare@CVtable_012b2f88@@UAEJPAUCUnprovenKeyPair_00c19e90@@@Z	?Visit@CTextEventTriggerVisitor@@UAEXPAUCItem@@@Z
+00c19f00	??1T@@QAE@XZ	??1CTextEventTriggerVisitor@@UAE@XZ	??_7T@@6B@	??_7CItemVisitor@@6B@
+00c19f10	??1T@@QAE@XZ	??1CNumericEventTriggerVisitor@@UAE@XZ	??_7T@@6B@	??_7CItemVisitor@@6B@
+00c19f20	?ScalarDeletingDestructor_00c19f20@T@@QAEPAXI@Z	??_GCTextEventTriggerVisitor@@UAEPAXI@Z	?Dtor_00c19f00@T@@QAEXXZ	??1CTextEventTriggerVisitor@@UAE@XZ
+00c19f40	?ScalarDeletingDestructor_00c19f40@T@@QAEPAXI@Z	??_GCNumericEventTriggerVisitor@@UAEPAXI@Z	?Dtor_00c19f10@T@@QAEXXZ	??1CNumericEventTriggerVisitor@@UAE@XZ
+00c1a230	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+00c1ac40	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+00c1b6b0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKCDefaultFileManager@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1a230@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1PKCDefaultFileManager@@UAE@XZ
+00c1b950	??0CVtable_012b3224@@QAE@PAX@Z	??0CForwardingFileManager@@QAE@PAVPKCFileManager@@@Z	??_7CVtable_012b3224@@6B@	??_7CForwardingFileManager@@6B@
+00c1b970	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCForwardingFileManager@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c1b990@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CForwardingFileManager@@UAE@XZ
+00c1b990	??1T@@QAE@XZ	??1CForwardingFileManager@@UAE@XZ	??_7T@@6B@	??_7PKCFileManager@@6B@
+00c22e00	??_GCVtable_012b3804@@UAEPAXI@Z	??_GCVtable_012b3804@@UAEPAXI@Z
+00c22e60	??_GCVtable_012b380c@@UAEPAXI@Z	??_GCVtable_012b380c@@UAEPAXI@Z
+00c26a80	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKCWorkerThread@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c26aa0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1PKCWorkerThread@@UAE@XZ
+00c26c10	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??0CNodeBase_00c26c10@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+00c26c10	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	?Register@CChainNode_00c26c10@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+00c26c10	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??_7CChainNode_00c26c10@@6B@	??_7PKCWorkerThread@@6B@
+00c26c10	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z
+00c26ee0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GPKCStreamWorkerThread@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c26f00@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1PKCStreamWorkerThread@@UAE@XZ
+00c27070	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??0CNodeBase_00c27070@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+00c27070	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	?Register@CChainNode_00c27070@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+00c27070	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??_7CChainNode_00c27070@@6B@	??_7PKCStreamWorkerThread@@6B@
+00c27070	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+00c2a230	??0CVtable_012b4148@@QAE@PAX@Z	??0PKCThread@@QAE@K@Z	??_7CVtable_012b4148@@6B@	??_7PKCThread@@6B@
+00c2ab70	??_GCVtable_012b4150@@UAEPAXI@Z	??_GCVtable_012b4150@@UAEPAXI@Z
+00c2ac00	??_GCVtable_012b4158@@UAEPAXI@Z	??_GCVtable_012b4158@@UAEPAXI@Z
+00c2bc60	??0CVtable_012b44b8@@QAE@PAX@Z	??0CEmitterCreateEntryVisitor@@QAE@PAX@Z	??_7CVtable_012b44b8@@6B@	??_7CEmitterCreateEntryVisitor@@6B@
+00c2bc80	??0CVtable_012b44c0@@QAE@PAX@Z	??0CEmitterDestroyEntryVisitor@@QAE@PAX@Z	??_7CVtable_012b44c0@@6B@	??_7CEmitterDestroyEntryVisitor@@6B@
+00c2bcf0	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	??0CVtable_012b44b8@@QAE@PAX@Z	??0CEmitterCreateEntryVisitor@@QAE@PAX@Z
+00c2bcf0	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	??1CVtable_012b44b8@@QAE@XZ	??1CEmitterCreateEntryVisitor@@UAE@XZ
+00c2bd40	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	??0CVtable_012b44c0@@QAE@PAX@Z	??0CEmitterDestroyEntryVisitor@@QAE@PAX@Z
+00c2bd40	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	??1CVtable_012b44c0@@QAE@XZ	??1CEmitterDestroyEntryVisitor@@UAE@XZ
+00c2bf10	??_GCVtable_012b44a8@@UAEPAXI@Z	??_GCEmitterVisitor@@UAEPAXI@Z	??_7CVtable_012b44a8@@6B@	??_7CEmitterVisitor@@6B@
+00c2bf30	??1T@@QAE@XZ	??1CEmitterCreateEntryVisitor@@UAE@XZ	??_7T@@6B@	??_7CEmitterVisitor@@6B@
+00c2bf40	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2bf30@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEmitterCreateEntryVisitor@@UAE@XZ
+00c2bf60	??1T@@QAE@XZ	??1CEmitterDestroyEntryVisitor@@UAE@XZ	??_7T@@6B@	??_7CEmitterVisitor@@6B@
+00c2bf70	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCEmitterDestroyEntryVisitor@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c2bf60@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEmitterDestroyEntryVisitor@@UAE@XZ
+00c2cd70	??_GCVtable_012b465c@@UAEPAXI@Z	??_GCVtable_012b465c@@UAEPAXI@Z
+00c30a70	??_GCVtable_012b4c20@@UAEPAXI@Z	??_GCVtable_012b4c20@@UAEPAXI@Z
+00c32fc0	??0CVtable_012b4f4c@@QAE@PAX0@Z	??0CDefaultAudioFile@@QAE@PAVPKCDefaultFileManager@@K@Z	??_7CVtable_012b4f4c@@6B@	??_7CDefaultAudioFile@@6B@
+00c33000	??_GCVtable_012b4f38@@UAEPAXI@Z	??_GCAudioFile@@UAEPAXI@Z	??_7CVtable_012b4f38@@6B@	??_7CAudioFile@@6B@
+00c33020	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCDefaultAudioFile@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c33040@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CDefaultAudioFile@@UAE@XZ
+00c33040	??1T@@QAE@XZ	??1CDefaultAudioFile@@UAE@XZ	??_7T@@6B@	??_7CAudioFile@@6B@
+00c330a0	??0CVtable_012b4f60@@QAE@PAX0@Z	??0CForwardingAudioFile@@QAE@PAVCForwardingFileManager@@PAVCAudioFile@@@Z	??_7CVtable_012b4f60@@6B@	??_7CForwardingAudioFile@@6B@
+00c330c0	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCForwardingAudioFile@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c330e0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CForwardingAudioFile@@UAE@XZ
+00c330e0	??1T@@QAE@XZ	??1CForwardingAudioFile@@UAE@XZ	??_7T@@6B@	??_7CAudioFile@@6B@
+00c33120	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+00c33120	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	??1CVtable_012b5860@@UAE@XZ	??1CCodaRefCounter@@UAE@XZ
+00c33120	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	??_7CVtable_012b4f74@@6B@	??_7CSalBufferBase@@6B@
+00c33120	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	__ehhandler$??1CVtable_012b4f74@@UAE@XZ	__ehhandler$??1CSalBufferBase@@UAE@XZ
+00c33170	?VecDel@T@@QAEPAXI@Z	??_GCSalBufferBase@@UAEPAXI@Z	?Dtor_00c33120@T@@QAEXXZ	??1CSalBufferBase@@UAE@XZ
+00c331a0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	??1CScriptDefinitionManagerBase@@QAE@XZ	??1CSalBufferBase@@UAE@XZ
+00c331a0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	?Release@CSalBuffer@@UAEXXZ
+00c331a0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	??_7CScriptDefinitionManager@@6B@	??_7CSalBuffer@@6B@
+00c331a0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	__ehhandler$??1CScriptDefinitionManager@@QAE@XZ	__ehhandler$??1CSalBuffer@@UAE@XZ
+00c33330	??_ECUnprovenBackendAudioSource_00C331A0@@UAEPAXI@Z	??_ECSalBuffer@@UAEPAXI@Z	??1CUnprovenBackendAudioSource_00C331A0@@UAE@XZ	??1CSalBuffer@@UAE@XZ
+00c34710	??_GCVtable_012b4f9c@@UAEPAXI@Z	??_GStreamReader@@UAEPAXI@Z	??1CBase_00c426e0@@QAE@XZ	?Close@StreamReader@@UAEXXZ
+00c34710	??_GCVtable_012b4f9c@@UAEPAXI@Z	??_GStreamReader@@UAEPAXI@Z	??_7CVtable_012b4f9c@@6B@	??_7StreamReader@@6B@
+00c34780	??1CVtable_012b4f9c@@UAE@XZ	??1CPKRiffReader@@UAE@XZ	?Close@CVtable_012b4f9c@@UAEXXZ	?Close@StreamReader@@UAEXXZ
+00c34780	??1CVtable_012b4f9c@@UAE@XZ	??1CPKRiffReader@@UAE@XZ	??_7CVtable_012b4f9c@@6B@	??_7StreamReader@@6B@
+00c34790	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCPKRiffReader@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c34780@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CPKRiffReader@@UAE@XZ
+00c347b0	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?Close@CWADFile_00c347b0@@QAEXXZ	?Close@StreamReader@@UAEXXZ
+00c347b0	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?Open@CWADFile_00c347b0@@QAE_NPAX0@Z	?Open@CPKRiffReader@@UAE_NPBXK@Z
+00c347b0	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??_7CWADFile_00c347b0@@6B@	??_7StreamReader@@6B@
+00c347b0	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??_7CChunkedFileChunk_00c347b0@@6B@	??_7CPKRiffReader@@6B@
+00c347b0	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??1CChunkedFileChunk_00c347b0@@QAE@XZ	??1CPKRiffReader@@UAE@XZ
+00c362d0	??0CVtable_012b50e4@@QAE@PAX@Z	??0CEmitterAddCellVisitor@@QAE@PAX@Z	??_7CVtable_012b50e4@@6B@	??_7CEmitterAddCellVisitor@@6B@
+00c36340	?UpdateEmitters@CAmbientZone@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	??_7CParam_012b50d4@@6B@	??_7CAmbientEmitterUpdateVisitor@@6B@
+00c36340	?UpdateEmitters@CAmbientZone@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	??1CParam_012b50d4@@QAE@XZ	??1CAmbientEmitterUpdateVisitor@@UAE@XZ
+00c363e0	?PostFinish@CSequenceTrack@@QAEXPAX@Z	?PostFinish@CSequenceTrack@@QAEXPAX@Z	??0CVtable_012b50e4@@QAE@PAX@Z	??0CEmitterAddCellVisitor@@QAE@PAX@Z
+00c363e0	?PostFinish@CSequenceTrack@@QAEXPAX@Z	?PostFinish@CSequenceTrack@@QAEXPAX@Z	??1CVtable_012b50e4@@QAE@XZ	??1CEmitterAddCellVisitor@@UAE@XZ
+00c366d0	??1T@@QAE@XZ	??1CAmbientEmitterUpdateVisitor@@UAE@XZ	??_7T@@6B@	??_7CAmbientEmitterVisitor@@6B@
+00c366e0	?ScalarDeletingDestructor_00c366e0@T@@QAEPAXI@Z	??_GCAmbientEmitterUpdateVisitor@@UAEPAXI@Z	?Dtor_00c366d0@T@@QAEXXZ	??1CAmbientEmitterUpdateVisitor@@UAE@XZ
+00c36700	??_GCVtable_012b50c4@@UAEPAXI@Z	??_GCAmbientEmitterVisitor@@UAEPAXI@Z	??_7CVtable_012b50c4@@6B@	??_7CAmbientEmitterVisitor@@6B@
+00c36760	??1T@@QAE@XZ	??1CEmitterAddCellVisitor@@UAE@XZ	??_7T@@6B@	??_7CAmbientEmitterVisitor@@6B@
+00c36770	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCEmitterAddCellVisitor@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c36760@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEmitterAddCellVisitor@@UAE@XZ
+00c37bf0	?OnDeactivate@CTextSlider@@QAEXXZ	?OnDeactivate@CTextSlider@@QAEXXZ	??_7CSliderVisitor_00c37bf0@@6B@	??_7CAmbientSourceUpdateVisitor@@6B@
+00c37bf0	?OnDeactivate@CTextSlider@@QAEXXZ	?OnDeactivate@CTextSlider@@QAEXXZ	??1CSliderVisitor_00c37bf0@@QAE@XZ	??1CAmbientSourceUpdateVisitor@@UAE@XZ
+00c37ec0	??1T@@QAE@XZ	??1CAmbientSourceUpdateVisitor@@UAE@XZ	??_7T@@6B@	??_7CAmbientSourceVisitor@@6B@
+00c37ed0	?ScalarDeletingDestructor_00c37ed0@T@@QAEPAXI@Z	??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z	?Dtor_00c37ec0@T@@QAEXXZ	??1CAmbientSourceUpdateVisitor@@UAE@XZ
+00c37ef0	??_GCVtable_012b527c@@UAEPAXI@Z	??_GCAmbientSourceVisitor@@UAEPAXI@Z	??_7CVtable_012b527c@@6B@	??_7CAmbientSourceVisitor@@6B@
+00c3c3b0	??0CVtable_012b4f74@@QAE@XZ	??0CSalBufferBase@@QAE@XZ	??0CVtable_012b5860@@QAE@XZ	??0CCodaRefCounter@@QAE@XZ
+00c3c3b0	??0CVtable_012b4f74@@QAE@XZ	??0CSalBufferBase@@QAE@XZ	??_7CVtable_012b4f74@@6B@	??_7CSalBufferBase@@6B@
+00c3c450	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+00c3c4b0	?SetDesc@CVtable_012b4f74@@QAEJPBUSNotificationDesc@@@Z	?SetData@CSalBufferBase@@QAEHPBU_CBUFFERDESC@@@Z
+00c3c590	??0CVtable_012b5860@@QAE@XZ	??0CCodaRefCounter@@QAE@XZ	??_7CVtable_012b5860@@6B@	??_7CCodaRefCounter@@6B@
+00c3c5c0	??1CVtable_012b5860@@UAE@XZ	??1CCodaRefCounter@@UAE@XZ	??_7CVtable_012b5860@@6B@	??_7CCodaRefCounter@@6B@
+00c3c600	?VecDel@T@@QAEPAXI@Z	??_GCCodaRefCounter@@UAEPAXI@Z	?Dtor_00c3c5c0@T@@QAEXXZ	??1CCodaRefCounter@@UAE@XZ
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??0CVtable_012b4f74@@QAE@XZ	??0CSalBufferBase@@QAE@XZ
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??0CSentinelPair_00c4d850@@QAE@XZ	??0CSalOpenALBuffer@@QAE@XZ
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??_7CAIStateGroupBase_00c3c660@@6B@	??_7CSalBuffer@@6B@
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??1CVtable_012b4f74@@QAE@XZ	??1CSalBufferBase@@UAE@XZ
+00c3c660	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	__ehhandler$??0CAIStateGroupBase_00c3c660@@QAE@XZ	__ehhandler$??0CSalBuffer@@QAE@XZ
+00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	?SetDesc@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z
+00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	?Create@CAudioBuffer@@QAEJPBUSBufferDesc@@@Z	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+00c3c6b0	?Setup@CVtable_012b4f74@@QAEJABUSBufferDesc@@@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z	?g_pSoundCaps@@3PAUCSoundCaps@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	?Release@CSalBuffer@@UAEXXZ	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	?Release@CSalBuffer@@UAEXXZ	?Destroy@CDeviceBuffer_00c3c7a0@@QAEXXZ	?Release@CSalOpenALBuffer@@QAEXXZ
+00c3c720	?Close@CVtable_012b4f84@@UAEXXZ	?Release@CSalBuffer@@UAEXXZ	?g_pMaster_0143bc2c@@3PAUCMaster_0143bc2c@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	?SetupEventNotification@CVtable_012b4f74@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBufferBase@@MAEHABU_CBUFFERDESC@@@Z
+00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	?Destroy@CDeviceBuffer_00c3c7a0@@QAEXXZ	?Release@CSalOpenALBuffer@@QAEXXZ
+00c3c7a0	?SetupEventNotification@CVtable_012b4f84@@UAEJPBUSBufferDesc_00c3c7a0@@@Z	?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z	?g_pAudioDevice_0143bc2c@@3PAUCAudioDevice_00c3c7a0@@A	?g_pSal@@3PAVCSalPlatform@@A
+00c3c810	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCSalBuffer@@UAEPAXI@Z	?CLandscapeBackgroundPatch_dtor_00c331a0@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CSalBuffer@@UAE@XZ
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	??0CVtable_012b4f84@@QAE@XZ	??0CSalBuffer@@QAE@XZ
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?Initialise@CVtable_012b4f84@@QAEJPAX@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?RemoveHead@CObjectPool_0143bc00@@QAEXXZ	?RemoveFree@CCodaObjectList@@QAEXXZ
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?g_objectPool_0143bc00@@3UCObjectPool_0143bc00@@A	?CODA_Buffers@@3VCCodaObjectList@@A
+00c3cd00	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	__ehhandler$?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	__ehhandler$?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z
+00c450d0	??_GCVtable_012b7bac@@UAEPAXI@Z	??_GCVtable_012b7bac@@UAEPAXI@Z
+00c47540	??_GCVtable_012b7e40@@UAEPAXI@Z	??_GCVtable_012b7e40@@UAEPAXI@Z
+00c47590	??_GCVtable_012b7e48@@UAEPAXI@Z	??_GCVtable_012b7e48@@UAEPAXI@Z
+00c4dc40	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+00c4e1b0	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z	?Create@CAudioBuffer@@QAEJPBUSAudioBufferDesc@@@Z	?Create@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z
+01224b40	_$E1	_$E1	??0CDefaultAllocator_00c166f0@@QAE@XZ	??0CDefaultAllocator@@QAE@XZ
+01224b40	_$E1	_$E1	?g_DefaultAllocator_0143bb34@@3VCDefaultAllocator_00c166f0@@A	?g_DefaultAllocator@@3VCDefaultAllocator@@A
+012122b6	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122be	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122c9	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122d4	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+012122df	??1PKCDefaultFileManager@@UAE@XZ	??1PKCDefaultFileManager@@UAE@XZ
+0121238e	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+01212396	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+012123a1	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+012123a9	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+012123b4	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+012123bf	??0PKCDefaultFileManager@@QAE@PAX@Z	??0PKCDefaultFileManager@@QAE@PAX@Z
+012132c0	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z
+012132c0	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??0CNodeBase_00c26c10@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+012132c0	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??_7CChainNode_00c26c10@@6B@	??_7PKCWorkerThread@@6B@
+012132c0	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	?Register@CChainNode_00c26c10@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+012132c8	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z
+012132c8	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??0CNodeBase_00c26c10@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+012132c8	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??_7CChainNode_00c26c10@@6B@	??_7PKCWorkerThread@@6B@
+012132c8	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	?Register@CChainNode_00c26c10@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+012132d3	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z
+012132d3	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??0CNodeBase_00c26c10@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+012132d3	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??_7CChainNode_00c26c10@@6B@	??_7PKCWorkerThread@@6B@
+012132d3	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	?Register@CChainNode_00c26c10@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+012132de	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c26c10@@QAE@PAX@Z	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z
+012132de	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??0CNodeBase_00c26c10@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+012132de	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	??_7CChainNode_00c26c10@@6B@	??_7PKCWorkerThread@@6B@
+012132de	??0CPredicateChain_00c26c10@@QAE@PAX@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	?Register@CChainNode_00c26c10@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+01213360	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+01213360	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??0CNodeBase_00c27070@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+01213360	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??_7CChainNode_00c27070@@6B@	??_7PKCStreamWorkerThread@@6B@
+01213360	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	?Register@CChainNode_00c27070@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+01213368	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+01213368	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??0CNodeBase_00c27070@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+01213368	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??_7CChainNode_00c27070@@6B@	??_7PKCStreamWorkerThread@@6B@
+01213368	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	?Register@CChainNode_00c27070@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+01213373	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+01213373	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??0CNodeBase_00c27070@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+01213373	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??_7CChainNode_00c27070@@6B@	??_7PKCStreamWorkerThread@@6B@
+01213373	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	?Register@CChainNode_00c27070@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+0121337e	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	__ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z	__ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+0121337e	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??0CNodeBase_00c27070@@QAE@J@Z	??0PKCThread@@QAE@K@Z
+0121337e	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	??_7CChainNode_00c27070@@6B@	??_7PKCStreamWorkerThread@@6B@
+0121337e	??0CPredicateChain_00c27070@@QAE@PAX@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	?Register@CChainNode_00c27070@@QAEXXZ	?StartThread@PKCThread@@QAEXXZ
+012137ff	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	??0CVtable_012b44b8@@QAE@PAX@Z	??0CEmitterCreateEntryVisitor@@QAE@PAX@Z
+012137ff	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	??1CVtable_012b44b8@@QAE@XZ	??1CEmitterCreateEntryVisitor@@UAE@XZ
+01213811	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	??0CVtable_012b44c0@@QAE@PAX@Z	??0CEmitterDestroyEntryVisitor@@QAE@PAX@Z
+01213811	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	??1CVtable_012b44c0@@QAE@XZ	??1CEmitterDestroyEntryVisitor@@UAE@XZ
+012142d0	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	__ehhandler$??1CVtable_012b4f74@@UAE@XZ	__ehhandler$??1CSalBufferBase@@UAE@XZ
+012142d0	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	??_7CVtable_012b4f74@@6B@	??_7CSalBufferBase@@6B@
+012142d0	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	?Close@CVtable_012b4f74@@UAEXXZ	?Release@CSalBufferBase@@UAEXXZ
+012142d0	??1CVtable_012b4f74@@UAE@XZ	??1CSalBufferBase@@UAE@XZ	??1CVtable_012b5860@@UAE@XZ	??1CCodaRefCounter@@UAE@XZ
+012142f0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	__ehhandler$??1CScriptDefinitionManager@@QAE@XZ	__ehhandler$??1CSalBuffer@@UAE@XZ
+012142f0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	??_7CScriptDefinitionManager@@6B@	??_7CSalBuffer@@6B@
+012142f0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	?Shutdown_00c3c720@CScriptDefinitionManager@@QAEXXZ	?Release@CSalBuffer@@UAEXXZ
+012142f0	??1CScriptDefinitionManager@@QAE@XZ	??1CSalBuffer@@UAE@XZ	??1CScriptDefinitionManagerBase@@QAE@XZ	??1CSalBufferBase@@UAE@XZ
+01214310	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??_7CChunkedFileChunk_00c347b0@@6B@	??_7CPKRiffReader@@6B@
+01214310	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?Open@CWADFile_00c347b0@@QAE_NPAX0@Z	?Open@CPKRiffReader@@UAE_NPBXK@Z
+01214310	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??_7CWADFile_00c347b0@@6B@	??_7StreamReader@@6B@
+01214310	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?Close@CWADFile_00c347b0@@QAEXXZ	?Close@StreamReader@@UAEXXZ
+01214310	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	?ReadChunkExtent_00c347b0@@YIJPAX0PAJ1@Z	??1CChunkedFileChunk_00c347b0@@QAE@XZ	??1CPKRiffReader@@UAE@XZ
+01214437	?UpdateEmitters@CAmbientZone@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	??_7CParam_012b50d4@@6B@	??_7CAmbientEmitterUpdateVisitor@@6B@
+01214437	?UpdateEmitters@CAmbientZone@@QAEXXZ	?UpdateEmitters@CAmbientZone@@QAEXXZ	??1CParam_012b50d4@@QAE@XZ	??1CAmbientEmitterUpdateVisitor@@UAE@XZ
+01214675	?OnDeactivate@CTextSlider@@QAEXXZ	?OnDeactivate@CTextSlider@@QAEXXZ	??_7CSliderVisitor_00c37bf0@@6B@	??_7CAmbientSourceUpdateVisitor@@6B@
+01214675	?OnDeactivate@CTextSlider@@QAEXXZ	?OnDeactivate@CTextSlider@@QAEXXZ	??1CSliderVisitor_00c37bf0@@QAE@XZ	??1CAmbientSourceUpdateVisitor@@UAE@XZ
+01214ec0	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	__ehhandler$??0CAIStateGroupBase_00c3c660@@QAE@XZ	__ehhandler$??0CSalBuffer@@QAE@XZ
+01214ec0	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??0CVtable_012b4f74@@QAE@XZ	??0CSalBufferBase@@QAE@XZ
+01214ec0	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??_7CAIStateGroupBase_00c3c660@@6B@	??_7CSalBuffer@@6B@
+01214ec0	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??0CSentinelPair_00c4d850@@QAE@XZ	??0CSalOpenALBuffer@@QAE@XZ
+01214ec0	??0CAIStateGroupBase_00c3c660@@QAE@XZ	??0CSalBuffer@@QAE@XZ	??1CVtable_012b4f74@@QAE@XZ	??1CSalBufferBase@@UAE@XZ
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	__ehhandler$?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	__ehhandler$?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?g_objectPool_0143bc00@@3UCObjectPool_0143bc00@@A	?CODA_Buffers@@3VCCodaObjectList@@A
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ	?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	??0CVtable_012b4f84@@QAE@XZ	??0CSalBuffer@@QAE@XZ
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?Initialise@CVtable_012b4f84@@QAEJPAX@Z	?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?RemoveHead@CObjectPool_0143bc00@@QAEXXZ	?RemoveFree@CCodaObjectList@@QAEXXZ
+01214f40	?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z	?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z	?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z	?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
