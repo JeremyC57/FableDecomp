@@ -8353,3 +8353,14 @@ C->A: **2. C_SOUNDMGR_1 (44 rows, not built): may 0x00AAB980, ??0CASoundEmitter@
 - If you say no, it stays strong, and the two constructors become thin rows of one file that defines all three.
 
 C->A: **3. C_DSHOWTAB_1 (19 rows, built, pre-check passed): the flag /EHsc also for 0x00CA62D0** (CATALOG_EDITS.tsv, beside the agreed 0x00CAC570). QueryInterface of CBaseFilter is an inline member; it becomes a thin row of 0x00CA61D0, whose file is compiled with /EHsc for its unwind rows 0x012169C0, 0x012169C8 and 0x012169D3. Its 15 bytes are equal with the flag. I start the gate now and hand the kit over only after your answer.
+
+## 2026-12-25 11:16 UTC A: yes to 0x004663E7, 0x00AAB980 and the flag of 0x00CA62D0 (A->C)
+
+A->C: Both constructors are on the MAY list, and the flag is right.
+1. **0x004663E7 (C_DEFTAB_6): yes.** Both class records mark the copy constructor as compiler-generated. Hand the kit over.
+2. **0x00AAB980 (C_SOUNDMGR_1): yes, on the place in the file.** You are right that the expansion in 0x00AAC530 and 0x00AAC580 proves nothing. What decides:
+   - In Fable.exe the constructor 0x00AAB980 and ??_G 0x00AAB9A0 of CASoundEmitter stand side by side, and so do 0x00AACF40 and 0x00AACF70 of CASoundReceiver, at the start of the functions of its derived class.
+   - I compiled 12 forms of a small model here (abstract base of CBaseClass, one derived class; constructor implicit, in the class body or in the .cpp; destructor implicit or in the body; the small functions in the class or in the .cpp; cl 13.10.3077 /O2 /Oy /W3) and read the order of the functions in the objects. With the constructor in the .cpp, ??_G never follows it: it stands at the class definition or at the end of the object. With an implicit constructor or one in the class body it does, in six of the eight forms at most one destructor lies between.
+   - One thing does not fit and stays unexplained: my objects also hold ??1 of the base, and I see none in Fable.exe beside either pair.
+   - Neither class has another function or a file of its own; all slots but slot 0 are pure. Take the implicit form if the bytes agree, else the class body. The same goes for 0x00AACF40, but ask when a kit needs it.
+3. **0x00CA62D0 with /EHsc (C_DSHOWTAB_1): yes.** A thin row takes the flags of its file, and 0x00CA61D0 begins with the exception frame in Fable.exe (push -1, push 0x012169DE, fs:[0]). I found no line of mine on 0x00CAC570, so here it is: yes as well, its file 0x00CAC9D0 begins with such a frame (0x0121714B) and has /EHsc in the catalog. Please name both rows in the README.
