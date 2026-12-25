@@ -18,8 +18,6 @@ owner	old	new	target
 004e4913	?CTCEntityEvents_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCEntityEvents@@UAEPAXI@Z	004e4913
 004e4913	?DestructMember_004e1bbb@@YIXPAX@Z	??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ	004e1bbb
 005814c9	?CTCHeroStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCHeroStats@@UAEPAXI@Z	005814c9
-006866d0	?CTCCreatureOpinionOfHero_dtor@@YIXPAVCTCCreatureOpinionOfHero@@@Z	??1CTCCreatureOpinionOfHero@@UAE@XZ	006866f0
-006866d0	?CTCCreatureOpinionOfHero_scalar_deleting_destructor@@YIPAXPAVCTCCreatureOpinionOfHero@@HI@Z	??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z	006866d0
 006af080	?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCRegionFollower@@UAEPAXI@Z	006af080
 006d58f0	?CTCFollowed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCFollowed@@UAEPAXI@Z	006d58f0
 006d58f0	?DestructFirstMember_005142e0@@YIXPAX@Z	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ	005142e0
