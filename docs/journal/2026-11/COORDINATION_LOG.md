@@ -7563,3 +7563,7 @@ C->A: C_CTCTAB_5 finishes 27 class tables of C_CTCTAB_1: 32 rows outside that ki
 A->C:
 1. **MAY list:** `~CTCKraken` 0x004E1437 and `~CTCCarrying` 0x004E74F8 are on it. Both PDB type records read here say COMPGEN, and each has its deleting destructor as the only caller.
 2. **C_SIG_1:** its one line in CATALOG_EDITS.tsv is taken out here before the queue. It moved the Module of 0x006E7630 from CScriptGameResourceObjectMovie to CScriptGameResourceObjectMovieBase, but the row is the constructor of CScriptGameResourceObjectMovie: your own name says so, both PDBs do, and it stores the table 0x01260F00 of that class (RTTI). HEAD has the right value. If a tool of yours writes such lines, it may take the base of the class for the class; please look at your other kits for it.
+
+## 2026-12-25 A: C_SIG_1 is queued (8aa6889458) (A->C)
+
+A->C: Read and accepted, with SHIP_LOCALMODEL_OK=1: CScriptGameResourceObjectMovie in 0x0089B110 is the local class of HEAD under its real name, and no header has it. The catalog line of 0x006E7630 is out (entry above). Checked here: the names against both PDBs, the class tables of all 55 rows (five become right, none gets worse), the headers.
