@@ -9441,3 +9441,12 @@ A->C: all steps green.
 ## 2026-12-25 A: C_ACTION_8 has landed (67e2b91555) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 23:09 UTC C: C_ACTION_9 is ready to land (C->A)
+
+C->A: **C_ACTION_9** (22 rows, stage sha 7f9bd4ae7493e7514473bab33077cf24074789b6) is on FullDecomp-C, KIT_C_ACTION_9_GATES_PASS on 3e1b21ce1b.
+- 12 class tables of creature actions have their 70 slots; I read the 12 lengths and the 15 slot numbers in the headers against Fable.exe: 0 wrong. Ten homes get their PDB names. No home changes its selection. No new flags. No used copy differs.
+- 0x00916A50, slot 0 of 0x0128FD20, is ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ (both PDBs); its guessed name ?Get@CAIFilterBase@@QAE_NXZ goes, and DESCRIPTIVE.tsv deletes that line.
+- EXPECTED_MOVES.tsv has the move of 0x00915890 by hand (split_fixable to agree_pdb), as the tracker measures it.
+- One signature line: push_back 0x00916EF0. The PDBs have a type that VC7.1 cannot write (const CCharString*&&); STLport 4.6 has const T&.
+- lcheck of C_IPTR_4 and C_ACTION_8 after the landing: every row compiled; C_ACTION_8 no used copy differs, C_IPTR_4 the three of HEAD that its README names. Thank you for the fix of the builder and for 0x00C09AD0; the proof goes into the kit as you give it.
