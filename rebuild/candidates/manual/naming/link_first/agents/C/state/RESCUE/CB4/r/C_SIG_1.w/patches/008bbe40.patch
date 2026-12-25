@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionBuildHealLifeSpell_CCreatureActionBuildHealLifeSpell_008bbe40.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionBuildHealLifeSpell_CCreatureActionBuildHealLifeSpell_008bbe40.cpp
+@@ -32,11 +32,11 @@
+ 
+ class CCreatureAction_BuildHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CBC4; sizeof 0x114 (no members of its own)
+     virtual void v00();
+-    CCreatureAction_BuildHealLifeSpell(CThingCreatureBase* owner, bool healSelf);
++    CCreatureAction_BuildHealLifeSpell(CThingCreatureBase& owner, bool healSelf);
+ };
+ 
+-CCreatureAction_BuildHealLifeSpell::CCreatureAction_BuildHealLifeSpell(CThingCreatureBase* owner, bool healSelf)
+-    : CCombatActionBase(*owner, 140, CSoundPair())
++CCreatureAction_BuildHealLifeSpell::CCreatureAction_BuildHealLifeSpell(CThingCreatureBase& owner, bool healSelf)
++    : CCombatActionBase(owner, 140, CSoundPair())
+ {
+     SetCombatAnimation(healSelf ? "ST_BUILD_UP_HEAL_SELF" : "ST_BUILD_UP_HEAL");
+ }
+\ No newline at end of file

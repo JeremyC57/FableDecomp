@@ -1,0 +1,4 @@
+address	field	old	new
+004e26f1	Module	CDefPointeeBase_Derived_004e26f1	CShopDef
+007b5130	Module	CTCCountedComponent_007b5130	CTCGuard
+0084b690	Module	CEvent_0084b690	NEntityEvents::CEventExpressionPerformedTo

@@ -1,0 +1,56 @@
+--- a/rebuild/src/compiled/00/45/CTargetingDef_CTargetingDef_004538cb.cpp
++++ b/rebuild/src/compiled/00/45/CTargetingDef_CTargetingDef_004538cb.cpp
+@@ -1,35 +1,23 @@
++// CTargetingDef::CTargetingDef() -- the CSubDefClassBase base, this def's vtable, then the constructor of TargetingRanges (0x00453429)
+ // Leaf: ??0CTargetingDef@@QAE@XZ
+-// CTargetingDef::CTargetingDef() -- base CSubDefClassBase(), this vtable, then the map TargetingRanges at +0x74
+-// Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CTargetingDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004538CB, oracle length 26 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; lea ecx,[esi+0x74] ; mov dword ptr [esi],offset CTargetingDef::`vftable' ; call std::map<ETargetingType, float>::map ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CSubDefClassBase() @ 0x0044C0C0, this class's vtable (0x01232D84, named
+-// through rtti-vtables.tsv), then the map TargetingRanges at +0x74 (its type in Ego_r.pdb: std::map<ETargetingType, float>) is
+-// constructed out of line @ 0x00453429. One of 16 bodies of this shape.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004538CB, 26 bytes.
++// Name: Ego_r.pdb 0x0045D7B3, FableWin.pdb 0x0193B1FF. It stores the class table 0x01232D84 (RTTI name CTargetingDef).
++// Class: engine/CTargetingDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
++// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+-#include "stlport/fable_map.h"
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
+-
++#define FABLE_RETAIL_STLP_MAP_CTOR_NOINLINE
++#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_CTARGETINGDEF_ALLOC
++#define FABLE_RETAIL_CTARGETINGDEF_RTTI_DECLS
++#define FABLE_RETAIL_CTARGETINGDEF_DEF_OVERRIDES
++#include "fable_string.h"
+ #include "engine/ETargetingType.h"
+-typedef std::map<ETargetingType, float > CTargetingRangeMap;
+-template <> std::map<ETargetingType, float >::map();   // 0x00453429
+-
+-class CTargetingDef : public CSubDefClassBase { public:
+-    unsigned char _pad[0x70];
+-    CTargetingRangeMap TargetingRanges;                      // +0x74
+-    virtual void v00();
+-    CTargetingDef();
+-};
++#include "engine/CTargetingDef.h"
++#pragma optimize("s", on)
+ 
+ CTargetingDef::CTargetingDef()
+-    : CSubDefClassBase()
+-    , TargetingRanges()
+ {
+-}
+\ No newline at end of file
++}

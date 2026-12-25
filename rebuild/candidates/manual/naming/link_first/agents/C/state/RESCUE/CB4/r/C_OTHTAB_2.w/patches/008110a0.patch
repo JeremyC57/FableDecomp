@@ -1,0 +1,60 @@
+--- a/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
++++ b/rebuild/src/compiled/00/81/NEntityEventsCEventHitThing_CEventHitThing_008110a0.cpp
+@@ -4,42 +4,19 @@
+ // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +8; the CIntelligentPointer vtable 0x01238C6C stored between
+ // them). Vtable 0x01272390 = NEntityEvents::CEventHitThing (rtti-vtables.tsv). Shape: the five bytes are loaded into cl/dl/al in pairs and stored in order; the
+ // first and sixth arguments are unused; `ret 20h`.
+-struct __declspec(novtable) CEventBase_NEntityEvents {   // NEntityEvents::CEventBase (vtable 0x0124F2C4, never stored by a derived constructor)
+-    virtual void v00();
+-    long m_eventType;                              // +0x04
+-    CEventBase_NEntityEvents() : m_eventType(0) { }
+-};
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++#include "engine/CThing.h"
++class CBaseObjectPointer;
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CEVENTHITTHING_CANONICAL_BASE
++#include "engine/NEntityEvents_CEventHitThing.h"
+ 
+-struct CBaseIntelligentPointer {                   // 8 bytes: vptr + the pointee link
+-    virtual void v00();
+-    void* m_pItem;                                 // +0x04
+-    CBaseIntelligentPointer();                     // 0x00A01B10
+-    void SetPItem(void* item);                     // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(void* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-};
+-
+-class CThing;
+-namespace NEntityEvents {
+-class CEventHitThing : public CEventBase_NEntityEvents { public: // vtable 0x01272390
+-    CIntelligentPointer m_thing;                   // +0x08
+-    bool                m_a;                       // +0x10
+-    bool                m_b;                       // +0x11
+-    bool                m_c;                       // +0x12
+-    bool                m_d;                       // +0x13
+-    bool                m_e;                       // +0x14
+-    virtual void v00();
+-    CEventHitThing(const CThing& unused1, CThing& thing, bool a, bool b, bool c, const CThing* unused6, bool d, bool e);
+-};
+-}
+-
+-// Naming (N3 S1_SIG4): Ego_r + FableWin ??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z.
+-NEntityEvents::CEventHitThing::CEventHitThing(const CThing& unused1, CThing& thing, bool a, bool b, bool c, const CThing* unused6, bool d, bool e)
+-    : CEventBase_NEntityEvents()
+-    , m_thing(&thing)
+-    , m_a(a), m_b(b), m_c(c), m_d(d), m_e(e)
++// Ego_r + FableWin ??0CEventHitThing@NEntityEvents@@QAE@ABVCThing@@AAV2@_N22PBV2@22@Z; the first and the sixth argument are not used.
++NEntityEvents::CEventHitThing::CEventHitThing(const CThing&, CThing& thing, bool hit_enemy, bool used_melee_weapon, bool used_ranged_weapon,
++    const CThing*, bool flourish, bool decapitate)
++    : PThingHit(&thing), HitEnemy(hit_enemy), UsedMeleeWeapon(used_melee_weapon), UsedRangedWeapon(used_ranged_weapon), Flourish(flourish),
++      Decapitate(decapitate)
+ {
+-}
+\ No newline at end of file
++}

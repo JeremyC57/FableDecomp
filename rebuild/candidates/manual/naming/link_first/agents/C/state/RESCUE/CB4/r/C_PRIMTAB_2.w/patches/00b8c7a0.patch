@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_scalardeletingdestructor_00b8c7a0.cpp
+@@ -5,14 +5,7 @@
+ // Callees: CEngineBillboardGenerator::~CEngineBillboardGenerator 0x00B8C7C0 (??1CEngineBillboardGenerator@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the free __fastcall CEngineBillboardGenerator_scalar_deleting_destructor
+ //   calling CEngineBillboardGenerator_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CEngineBillboardGenerator {
+-public:
+-    CEngineBillboardGenerator();   // ??0CEngineBillboardGenerator@@QAE@XZ
+-    virtual ~CEngineBillboardGenerator();               // 0x00B8C7C0 (??1CEngineBillboardGenerator@@UAE@XZ)
+-};
+-
+-// TU emitter: the PDB constructor (??0CEngineBillboardGenerator@@QAE@XZ) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CEngineBillboardGenerator::CEngineBillboardGenerator() { }
++// Option S thin row: the row of the constructor 0x00B8B630, ??0CEngineBillboardGenerator@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"

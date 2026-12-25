@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
++++ b/rebuild/src/compiled/00/a3/CACompressor_CACompressor_00a3aea0.cpp
+@@ -1,5 +1,5 @@
+ // CACompressor::CACompressor(long) -- construct a compressor that owns a zero-filled workspace of the given size
+-// Leaf: ??0CACompressor
++// Leaf: ??0CACompressor@@QAE@J@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3AEA0, length 68 bytes.
+ // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (vtable 0x01231710), std::vector<unsigned char>::resize(n,
+ // const value&) @ 0x00486189. Vtable 0x0129B424 = CACompressor (RTTI); Ego_r.pdb ??0CACompressor@@QAE@J@Z.
+@@ -10,27 +10,19 @@
+ // Shape: the vector's inline constructor zeroes its three words through edi; the `0` fill value is a byte
+ // temporary in the `push ecx` frame slot (`mov [esp+0Fh],al`); Workspace = the vector's first pointer and
+ // WorkspaceSize stored after the resize.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#include "engine/CACompressor.h"
+ 
+-struct CByteVector {                                        // retail std::vector<unsigned char> (12 bytes)
+-    unsigned char* m_pFirst;
+-    unsigned char* m_pLast;
+-    unsigned char* m_pEnd;
+-    CByteVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+-    void resize(unsigned int size, const unsigned char& value);   // 0x00486189
+-};
++namespace {
++// Scaffolding, not retail: with one expanded use VC7.1 expands the destructor in the deleting destructor 0x009C6F40 of the class table too, as Fable.exe has it.
++void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }
++}
+ 
+-class CACompressor : public CBaseClass { public:                          // vtable 0x0129B424
+-    void*         Workspace;                                // +0x04
+-    unsigned long WorkspaceSize;                            // +0x08
+-    bool          CompressionOn;                            // +0x0c
+-    CByteVector   OwnWorkspace;                             // +0x10
+-    CACompressor(long workspaceSize);
+-};
+-
+-CACompressor::CACompressor(long workspaceSize)
++CACompressor::CACompressor(long workspace_size)
+ {
+-    OwnWorkspace.resize(workspaceSize, 0);
+-    Workspace = OwnWorkspace.m_pFirst;
+-    WorkspaceSize = workspaceSize;
+-}
+\ No newline at end of file
++    OwnWorkspace.resize(workspace_size, 0);
++    Workspace = OwnWorkspace.begin();
++    WorkspaceSize = workspace_size;
++}

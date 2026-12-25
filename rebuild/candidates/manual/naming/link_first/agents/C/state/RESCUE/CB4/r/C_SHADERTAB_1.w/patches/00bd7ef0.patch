@@ -1,0 +1,59 @@
+--- a/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp
++++ b/rebuild/src/compiled/00/bd/CEnginePrimitiveManagerAnimatedMeshesBase_CEnginePrimitiveManagerAnimatedMeshesBase_00bd7ef0.cpp
+@@ -8,43 +8,13 @@
+ //   ~CEnginePrimitiveManagerParticleDecalGroup 0x00BB99A0 (twin: ~CEnginePrimitiveManagerStaticMeshesBase 0x00BA8C70).
+ // Shape: no user destructor (no own vtable store); each CVertexShader[4] is the eh-vector destructor loop (`mov edi,4`,
+ //   pointer walked down by 8); the base destructor is tail-jumped.
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ #include "fable_compiler.h"
+-struct CPixelShaderData {
+-    virtual ~CPixelShaderData();                   // slot 0: the deleting destructor is called with 1
+-    void* m_pShader;                               // +0x04
+-    long  m_refCount;                              // +0x08
+-};
+-struct CVertexShaderData {
+-    virtual ~CVertexShaderData();                  // slot 0
+-    unsigned char _pad04[0xc];
+-    long  m_refCount;                              // +0x10
+-};
+-
+-class CShaderBase { public:                               // vtable 0x0129A030
+-    virtual ~CShaderBase() { }
+-};
+-class CPixelShader : public CShaderBase { public:                // vtable 0x0129A054
+-    CPixelShaderData* Data;                        // +0x04
+-    FABLE_FORCEINLINE virtual ~CPixelShader()
+-    {
+-        CPixelShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-};
+-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0
+-    CVertexShaderData* Data;                       // +0x04
+-    FABLE_FORCEINLINE virtual ~CVertexShader()
+-    {
+-        CVertexShaderData* data = Data;
+-        if (data) {
+-            if (--data->m_refCount == 0)
+-                delete data;
+-        }
+-    }
+-};
++#include "fable_compiler.h"
++#include "engine/CShaderBase.h"
++#include "engine/CVertexShader.h"
+ 
+ struct CEnginePrimitiveManagerOcclusionBase {      // 0x20 bytes (landed 0x00B38590)
+     virtual ~CEnginePrimitiveManagerOcclusionBase();   // 0x00B38590
+@@ -99,4 +69,4 @@
+ void DestroyAnimatedMeshesBase_00bd7ef0(CEnginePrimitiveManagerAnimatedMeshesBase* manager)   // emits the implicit destructor; not part of the retail body
+ {
+     manager->CEnginePrimitiveManagerAnimatedMeshesBase::~CEnginePrimitiveManagerAnimatedMeshesBase();
+-}
+\ No newline at end of file
++}

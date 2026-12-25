@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionReleaseStrengthBerserk_CCreatureActionReleaseStrengthBerserk_008e68e0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionReleaseStrengthBerserk_CCreatureActionReleaseStrengthBerserk_008e68e0.cpp
+index a7a8767..b8cb630 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionReleaseStrengthBerserk_CCreatureActionReleaseStrengthBerserk_008e68e0.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionReleaseStrengthBerserk_CCreatureActionReleaseStrengthBerserk_008e68e0.cpp
+@@ -12,33 +12,33 @@
+ // One of 35 bodies of this shape.
+ // Identity: Ego_r.pdb / Ego_d.pdb ??0CCreatureAction_ReleaseStrengthBerserk@@QAE@AAVCThingCreatureBase@@@Z (the creature by
+ // reference; b12 landing re-port onto engine/CCreatureAction_ReleaseStrengthBerserk.h, was a local model taking a pointer).
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTHING
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CTHINGPHYSICAL
+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+ #define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+-#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+-#define FABLE_RETAIL_CCREATUREACTION_RELEASESTRENGTHBERSERK
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_RELEASESTRENGTHBERSERK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_RELEASESTRENGTHBERSERK_CONSTRUCTORS
+ #include "fable_string.h"
+-#include "engine/CThing.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CCreatureActionBase.h"
+-#include "engine/CSoundPair.h"
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CCreatureAction_ReleaseStrengthBerserk.h"
+-
+ CCreatureAction_ReleaseStrengthBerserk::CCreatureAction_ReleaseStrengthBerserk(CThingCreatureBase& creature)
+     : CCombatActionBase(creature, 145, CSoundPair())
+ {
+     {
+-        CCharString name("STRENGTH_CAST_BERSERK", -1);       // scoped named local (a bare temporary would reuse eax, GOTCHAS)
+-        SetCombatAnimation(name);            // 0x008574D0
++        CCharString name("STRENGTH_CAST_BERSERK", -1);
++        SetCombatAnimation(name);
+     }
+ }

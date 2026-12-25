@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp
+index 15f78e7..1e1b741 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCombatAction_WillForcePushInto { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCombatAction_WillForcePushInto_scalar_deleting_destructor(CCombatAction_WillForcePushInto* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCombatAction_WillForcePushInto::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C3B50, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x012804FC (RTTI .?AVCCombatAction_WillForcePushInto@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackOfBladesBase::Summon 0x00974110, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp"

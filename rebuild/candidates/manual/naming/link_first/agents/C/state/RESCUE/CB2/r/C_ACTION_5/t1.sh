@@ -1,0 +1,1 @@
+. /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/e.sh; S=/tmp/claude-0/s/912842151751/scratchpad; A=$S/lanes/CB2/r/C_ACTION_5; cd $S/wt_cb2_h; TT=wt_cb2_h XF="-IZ:$A/inc"  nice -n 19 bash $S/lanes/CB2/tools/try1.sh C_ACTION_5 $@ > $A/try2.out 2>&1; echo T_DONE >> $A/try2.out

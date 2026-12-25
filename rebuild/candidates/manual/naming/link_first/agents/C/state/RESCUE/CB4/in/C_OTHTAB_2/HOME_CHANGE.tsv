@@ -1,0 +1,5 @@
+address	from	to	rule
+00710900	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+009825c0	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+00a3d460	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+009156c0	NODUPLICATES	ANY	inline member function: in FableWin.pdb and in Fable.exe it stands behind the functions of the .cpp file, between the class-body functions (GetType, StatGetType, IsReadyToDie, the deleting destructor); Ego_r.pdb has no symbol for it; no call and no table entry in Fable.exe

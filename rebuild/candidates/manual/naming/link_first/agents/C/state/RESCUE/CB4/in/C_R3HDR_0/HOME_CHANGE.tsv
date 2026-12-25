@@ -1,0 +1,2 @@
+address	from	to	rule
+009eea10	NODUPLICATES	ANY	home_change.py MAY list: the constructor is inline in retail, expanded in CConsole::SendMessageToUser 0x009EB260; in FableWin.pdb it stands directly behind that function, in Ego_r.pdb and in Fable.exe among template instances

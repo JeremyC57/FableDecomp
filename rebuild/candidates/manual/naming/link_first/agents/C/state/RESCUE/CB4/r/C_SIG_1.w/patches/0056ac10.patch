@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/56/CTCBoastUI_CTCBoastUI_0056ac10.cpp
++++ b/rebuild/src/compiled/00/56/CTCBoastUI_CTCBoastUI_0056ac10.cpp
+@@ -75,11 +75,11 @@
+     bool             ActivationRequested;           // +0x2a
+     bool             ActivateLater;                 // +0x2b
+     virtual void v00();
+-    CTCBoastUI(CThing* parent);
++    CTCBoastUI(CThing& parent);
+ };
+ 
+-CTCBoastUI::CTCBoastUI(CThing* parent)
+-    : CTCBase(*parent)
++CTCBoastUI::CTCBoastUI(CThing& parent)
++    : CTCBase(parent)
+     , Active(false)
+     , Quitting(false)
+     , AllowedToOpen(true)

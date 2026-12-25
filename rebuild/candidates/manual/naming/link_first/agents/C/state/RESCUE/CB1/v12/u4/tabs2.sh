@@ -1,0 +1,2 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; D=$L/v12/u3; U=$L/v12/u4; cd $W/tools/decomp_pipeline/linux_lane/lane_tools
+for a in $(cat $U/all.lst); do echo "## $a obj_old"; W=$D/vtree0 VTG_HEAD_BINDINGS=$D/vtree0/rebuild/oracles/reloc_bindings.tsv nice -n 19 python3 $PWD/coordinator/vtgate2.py $U/obj_old/$a.obj 2>&1; echo "## $a obj"; W=$U/vtree VTG_HEAD_BINDINGS=$U/rb.tsv nice -n 19 python3 $PWD/coordinator/vtgate2.py $U/obj/$a.obj 2>&1; done

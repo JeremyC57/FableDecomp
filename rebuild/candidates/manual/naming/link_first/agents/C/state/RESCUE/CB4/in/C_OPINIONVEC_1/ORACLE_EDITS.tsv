@@ -1,0 +1,3 @@
+address	field	old	new
+0047200d	name	COpinionDeedReactionDef::`scalar_deleting_destructor'	COpinionDeedReactionDef::`scalar deleting destructor'
+00472033	name	_global::TailJmp_OnReadFinished_00472033	std::vector<EOpinionAttitudeType>::~vector<EOpinionAttitudeType>

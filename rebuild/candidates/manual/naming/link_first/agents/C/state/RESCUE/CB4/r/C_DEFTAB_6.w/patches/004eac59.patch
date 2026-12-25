@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/4e/CPrizeScoreDef_scalardeletingdestructor_004eac59.cpp
++++ b/rebuild/src/compiled/00/4e/CPrizeScoreDef_scalardeletingdestructor_004eac59.cpp
+@@ -1,20 +1,5 @@
+-// Leaf: ?CPrizeScoreDef_scalar_deleting_destructor@@YIPAXPAVCPrizeScoreDef@@HI@Z
+-#pragma optimize("s", on)
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-class CPrizeScoreDef
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CPrizeScoreDef_vftable;
+-void operator delete(void*);
+-void* __fastcall CPrizeScoreDef_scalar_deleting_destructor(CPrizeScoreDef* def, int, unsigned int flags)
+-{
+-    def->vftable = (void*)&g_CPrizeScoreDef_vftable;
+-    ((CResource*)(def))->CResource::~CResource();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CPrizeScoreDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CPrizeScoreDef: end the object, then free it when flag bit 0 is set
++// Leaf: ??_GCPrizeScoreDef@@UAEPAXI@Z
++// Name: written by the compiler; FableWin.pdb 0x01C2E8EC has it.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004EAC30, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/std_Construct_004eac30.cpp"

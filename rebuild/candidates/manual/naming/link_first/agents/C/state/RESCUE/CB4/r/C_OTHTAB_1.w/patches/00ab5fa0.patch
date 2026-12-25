@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/ab/CMouseDX_scalardeletingdestructor_00ab5fa0.cpp
++++ b/rebuild/src/compiled/00/ab/CMouseDX_scalardeletingdestructor_00ab5fa0.cpp
+@@ -5,16 +5,7 @@
+ // Callees: CMouseDX::~CMouseDX 0x00AB5320 (??1CMouseDX@@UAE@XZ), operator delete 0x00BFE9BC.
+ // Naming wave 16: landed as the free __fastcall CMouseDX_scalar_deleting_destructor
+ //   calling CMouseDX_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+-void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+-
+-class CInputManagerDX;
+-
+-class CMouseDX {
+-public:
+-    CMouseDX(CInputManagerDX&, bool);   // 0x00AB5D00
+-    virtual ~CMouseDX();                                // 0x00AB5320 (??1CMouseDX@@UAE@XZ)
+-};
+-
+ // TU emitter: the PDB constructor (??0CMouseDX@@QAE@AAVCInputManagerDX@@_N@Z 0x00AB5D00) defined with an empty body emits the vtable and with it this
+ //   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CMouseDX::CMouseDX(CInputManagerDX&, bool) { }
++// Thin row: the function stands in the unit of 0x00AB5D00, which writes the class table; no code of its own here.
++#include "../src/compiled/00/ab/CMouseDX_CMouseDX_00ab5d00.cpp"

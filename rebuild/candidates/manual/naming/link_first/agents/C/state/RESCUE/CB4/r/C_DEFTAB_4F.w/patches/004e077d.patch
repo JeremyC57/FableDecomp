@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/4e/CGiftDef_Copy_004e077d.cpp
++++ b/rebuild/src/compiled/00/4e/CGiftDef_Copy_004e077d.cpp
+@@ -1,23 +1,21 @@
+-#pragma optimize("s",on)
+-// CGiftDef::Copy @ 0x004e077d
+-class CDefClassBase;
++// CGiftDef::Copy(const CDefClassBase* other) -- copy every member of another CGiftDef
++// Leaf: ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E077D.
++// Name: slot 19 of the class table 0x0123B8B4; FableWin.pdb 0x01BA89AD (one PDB).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CGIFTDEF_ALLOC
++#define FABLE_RETAIL_CGIFTDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CGIFTDEF_RTTI_DECLS
++#include "fable_string.h"
++#include "engine/CGiftDef.h"
++#pragma optimize("s", on)
+ 
+-class CDefClassBase { public:
+-    // base copy is a real thiscall member: this in ecx, src on stack
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-    char basepad[0x28];
+-};
+-
+-class CGiftDef : public CDefClassBase { public:
+-    unsigned int Type;   // +0x28
+-    unsigned char IsWeddingRing;  // +0x2c
+-    void Copy(const CDefClassBase* src);
+-};
+-
+-void CGiftDef::Copy(const CDefClassBase* src)
++void CGiftDef::Copy(const CDefClassBase* other)
+ {
+-    CDefClassBase::operator=(*(const CDefClassBase*)(src));
+-    const CGiftDef* s = (const CGiftDef*)src;
+-    this->Type = s->Type;
+-    this->IsWeddingRing = s->IsWeddingRing;
+-}
+\ No newline at end of file
++    const CGiftDef& source = *(const CGiftDef*)other;
++    CDefClassBase::operator=(source);
++    Type = source.Type;
++    IsWeddingRing = source.IsWeddingRing;
++}

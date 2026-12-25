@@ -1,0 +1,414 @@
+diff --git a/rebuild/include/engine/CArmourDef.h b/rebuild/include/engine/CArmourDef.h
+index d343d87..081b7d3 100644
+--- a/rebuild/include/engine/CArmourDef.h
++++ b/rebuild/include/engine/CArmourDef.h
+@@ -6,7 +6,7 @@
+ #ifdef FABLE_RETAIL_CARMOURDEF_AUGMENTATIONRESPONSE
+ #include "engine/EObjectAugmentationType.h"
+ #endif
+-#ifdef FABLE_RETAIL_CARMOURDEF_DTOR
++#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) || defined(FABLE_RETAIL_CARMOURDEF_DTOR_DECL)
+ #include "engine/EObjectAugmentationType.h"
+ #endif
+ #if defined(FABLE_RETAIL_CARMOURDEF_DTOR) && defined(_MSC_VER)
+@@ -17,7 +17,7 @@ class __declspec(novtable) CArmourDef:public CParentDefClassBase {
+ #else
+ class CArmourDef:public CParentDefClassBase {
+ #endif
+-#ifdef FABLE_RETAIL_CARMOURDEF_DTOR
++#if defined(FABLE_RETAIL_CARMOURDEF_DTOR) || defined(FABLE_RETAIL_CARMOURDEF_DTOR_DECL)   // _DTOR_DECL: opt-in (row 0x00458573), the same without novtable
+ // NF84 opt-in (round 7, q11044 binder, row 0x004585BD itself): the destructor ??1CArmourDef@@UAE@XZ (Ego_r.pdb 0x00465A8E, FableWin.pdb
+ // 0x0194A5A8; retail 0x004585BD, called by the scalar deleting destructor 0x004585A1) and the three maps it destroys as their real
+ // member types: AugmentationResponse map<EObjectAugmentationType,float> (+0x3C, tree dtor 0x00451A85), DamageTypeResponse and
+diff --git a/rebuild/include/engine/CBrainDef.h b/rebuild/include/engine/CBrainDef.h
+index 978e088..0e90cd2 100644
+--- a/rebuild/include/engine/CBrainDef.h
++++ b/rebuild/include/engine/CBrainDef.h
+@@ -43,6 +43,9 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+     //   ?GetSizeofClass@CBrainDef@@UAEKXZ 0x00459A9E (Ego_r.pdb + FableWin.pdb)
+ public:
+     CBrainDef();
++#ifdef FABLE_RETAIL_CBRAINDEF_DTOR_DECL
++    virtual ~CBrainDef();                                // opt-in (row 0x00459A6F): ??1CBrainDef@@UAE@XZ 0x00459ABE stays a call in the deleting destructor 0x00459AA2
++#endif
+     virtual void Transfer(CPersistContext&);
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+diff --git a/rebuild/include/engine/CCombatTypeDef.h b/rebuild/include/engine/CCombatTypeDef.h
+index 22ba8bc..201d6e1 100644
+--- a/rebuild/include/engine/CCombatTypeDef.h
++++ b/rebuild/include/engine/CCombatTypeDef.h
+@@ -46,6 +46,12 @@ public:
+     CCombatTypeDef();
+     virtual void Copy(const CDefClassBase*);
+ #endif
++#ifdef FABLE_RETAIL_CCOMBATTYPEDEF_DTOR_DECL
++    // Opt-in (row 0x00455DA3): the destructor ??1CCombatTypeDef@@UAE@XZ 0x00455DFF (Ego_r.pdb 0x00471512, FableWin.pdb 0x019334E0) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CCombatTypeDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(19, sizeof(CCombatTypeDef)==0xac);
+ #else
+diff --git a/rebuild/include/engine/CExpressionDef.h b/rebuild/include/engine/CExpressionDef.h
+index 6162639..ecc98a4 100644
+--- a/rebuild/include/engine/CExpressionDef.h
++++ b/rebuild/include/engine/CExpressionDef.h
+@@ -127,6 +127,9 @@ public:
+     bool          ReplaceHeldItemWhenDone;                           // +0x86
+     unsigned long TextTag;                                           // +0x88
+     EExpressionInventoryType ExpressionType;                         // +0x8c
++#ifdef FABLE_RETAIL_CEXPRESSIONDEF_CTOR_DECL
++    CExpressionDef();                                                // 0x00456964, opt-in (that row): ??0CExpressionDef@@QAE@XZ (both PDBs)
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(125, sizeof(CExpressionDef) == 0x90);
+ FABLE_STATIC_ASSERT_AT(126, offsetof(CExpressionDef, ExpressionType) == 0x8c);
+diff --git a/rebuild/include/engine/CHeroStatsDef.h b/rebuild/include/engine/CHeroStatsDef.h
+index e636824..e660147 100644
+--- a/rebuild/include/engine/CHeroStatsDef.h
++++ b/rebuild/include/engine/CHeroStatsDef.h
+@@ -7,6 +7,12 @@
+ // 4 below the PDB, as here). Container members are opaque bytes with their real type in the comment.
+ #include "rebuild_abi.h"
+ #include "engine/CParentDefClassBase.h"
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS   // opt-in (row 0x004560E1): every table as the STLport vector of its Ego_r.pdb type; same offsets
++#define FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
++#define FABLE_RETAIL_CHEROSTATSDEF_RENOWNLEVELS
++#define FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
++#define FABLE_RETAIL_HUD_STAMINA_PASS30
++#endif
+ #ifdef FABLE_RETAIL_CHEROSTATSDEF_APPEARANCESCALING
+ class CAppearanceModifierScalingDef;
+ #include "stlport/fable_containers.h"
+@@ -56,7 +62,11 @@ public:
+     // Opt-in (kit P2_HS_2, rows 0x0057AAD9 CTCHeroStats::GetPercentageThroughRenownLevel / 0x0057AB6A GetMaxBoastingCrowdForRenownLevel):
+     // the renown tables as Ego_r.pdb types them (STLport vector<long>, 0xC: size() at 0x0057AAEE `mov edx,[eax+0B0h] ; add eax,0ACh ; sub edx,[eax] ; sar edx,2`). No layout change.
+     std::vector<long> RenownLevelCosts;                          // +0xac
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++    std::vector<long> RenownLevelMaxFollowers;
++#else
+     unsigned char RenownLevelMaxFollowers[0xc];                  // +0xb8 vector<long>
++#endif
+     std::vector<long> RenownLevelMaxBoastingCrowd;               // +0xc4
+ #else
+     unsigned char RenownLevelCosts[0xc];                         // +0xac vector<long>
+@@ -71,20 +81,36 @@ public:
+     long          MoralityChangeOnTheftFromShop;                 // +0xe4
+     long          MoralityChangeOnPicklock;                      // +0xe8
+     long          MoralityChangeOnVandalism;                     // +0xec
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++    std::vector<float> TradeSkillForGuileLevel;
++#else
+     unsigned char TradeSkillForGuileLevel[0xc];                  // +0xf0 vector<float>
++#endif
+ #ifdef FABLE_RETAIL_CHEROSTATSDEF_STATLEVELS
+     std::vector<CAbilityTrackDef> StatLevels;
+ #else
+     unsigned char StatLevels[0xc];                               // +0xfc vector<CAbilityTrackDef>
+ #endif
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++    std::vector<float> MaxHitPointsPerHealthLevel;
++#else
+     unsigned char MaxHitPointsPerHealthLevel[0xc];               // +0x108 vector<float>
++#endif
+ #ifdef FABLE_RETAIL_HUD_STAMINA_PASS30
+     std::vector<long> MaxStaminaPointsPerMagicPowerLevel;        // +0x114
+ #else
+     unsigned char MaxStaminaPointsPerMagicPowerLevel[0xc];       // +0x114 vector<long>
+ #endif
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++    std::vector<float> SoundDistanceMultiplierPerStealthLevel;
++#else
+     unsigned char SoundDistanceMultiplierPerStealthLevel[0xc];   // +0x120 vector<float>
++#endif
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_VECTORS
++    std::vector<float> VisibilityMultiplierPerStealthLevel;
++#else
+     unsigned char VisibilityMultiplierPerStealthLevel[0xc];      // +0x12c vector<float>
++#endif
+ #ifdef FABLE_RETAIL_CHEROSTATSDEF_ALLOC
+ // Opt-in (wfE11, 2026-11-15, row 0x0044C72B CGameDefinitionManager::InitAndCompile, which registers its address): the static allocator
+ // ?Alloc@CHeroStatsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb + FableWin.pdb). Declaration only (elaborated `class`: needs no include); no layout change.
+@@ -107,6 +133,12 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CHEROSTATSDEF_DTOR_DECL
++    // Opt-in (row 0x004560E1): the destructor ??1CHeroStatsDef@@UAE@XZ 0x0045619E (Ego_r.pdb 0x00472160, FableWin.pdb 0x019364FF) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CHeroStatsDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(71, sizeof(CHeroStatsDef) == 0x138);
+ #endif
+diff --git a/rebuild/include/engine/CSoundDef.h b/rebuild/include/engine/CSoundDef.h
+index 02d9fe6..e111186 100644
+--- a/rebuild/include/engine/CSoundDef.h
++++ b/rebuild/include/engine/CSoundDef.h
+@@ -87,6 +87,12 @@ public:
+     CSoundDef();
+     virtual void Transfer(CPersistContext&);
+ #endif
++#ifdef FABLE_RETAIL_CSOUNDDEF_DTOR_DECL
++    // Opt-in (row 0x00458413): the destructor ??1CSoundDef@@UAE@XZ 0x00458476 (FableWin.pdb 0x01949860) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSoundDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(30, sizeof(CSoundBankEntry)==20);
+ FABLE_STATIC_ASSERT_AT(31, sizeof(CAtmosBankEntry)==8);
+diff --git b/rebuild/include/engine/CSpecialAbilitiesBattleChargeDef.h b/rebuild/include/engine/CSpecialAbilitiesBattleChargeDef.h
+new file mode 100644
+index 0000000..edcc071
+--- /dev/null
++++ b/rebuild/include/engine/CSpecialAbilitiesBattleChargeDef.h
+@@ -0,0 +1,37 @@
++#ifndef FABLE_ENGINE_CSPECIALABILITIESBATTLECHARGEDEF_H
++#define FABLE_ENGINE_CSPECIALABILITIESBATTLECHARGEDEF_H
++// CSpecialAbilitiesBattleChargeDef (new shared header, row 0x004570D3): members in the order, type and spelling of Ego_r.pdb and FableWin.pdb (Ego_r 0xB8 bytes with 16-byte
++// vectors), 0xA4 bytes in Fable.exe (GetSizeofClass 0x00457110) on the 0x39-byte CParentDefClassBase. Class table 0x012340C4, 25 slots; its own functions:
++// slot 0 0x00457116, slot 18 Transfer 0x0046A178, slot 19 Copy 0x0045F630, slot 20 GetSizeofClass 0x00457110; the rest is the base's. The destructor
++// 0x00457132 is a call in slot 0, so it is declared here. Needs FABLE_RETAIL_DEF_CLASS_BASE before the first include.
++#include "engine/CParentDefClassBase.h"
++#include "stlport/fable_containers.h"
++class CPersistContext;
++class CSpecialAbilitiesBattleChargeDef : public CParentDefClassBase {
++public:
++    CSpecialAbilitiesBattleChargeDef();                                  // 0x004570D3 ??0CSpecialAbilitiesBattleChargeDef@@QAE@XZ (Ego_r.pdb 0x0045FA3E, FableWin.pdb 0x01940270)
++    virtual ~CSpecialAbilitiesBattleChargeDef();                         // 0x00457132 ??1CSpecialAbilitiesBattleChargeDef@@UAE@XZ (0x0045FC55, 0x0194070F)
++    virtual void Transfer(CPersistContext& context);                        // slot 18 0x0046A178
++    virtual void Copy(const CDefClassBase* other);                          // slot 19 0x0045F630
++    virtual unsigned long GetSizeofClass();                                 // slot 20 0x00457110
++    float RunSpeed;                                                         // +0x3C
++    std::vector<float,std::allocator<float> > DashDistance;                 // +0x40
++    std::vector<float,std::allocator<float> > RadiusOfEffect;               // +0x4C
++    std::vector<float,std::allocator<float> > BattleChargeDamage;           // +0x58
++    float BattleChargeCombatMultiplierFactor;                               // +0x64
++    float BattleChargeRadialStartSeconds;                                   // +0x68
++    float BattleChargeRadialEndSeconds;                                     // +0x6C
++    float BattleChargeRadialThreshold;                                      // +0x70
++    float BattleChargeRadialLength;                                         // +0x74
++    float BattleChargeRadialIntensity;                                      // +0x78
++    float BattleChargeRadialFade;                                           // +0x7C
++    float BattleChargeRadialRange;                                          // +0x80
++    float BattleChargeRadialTwist;                                          // +0x84
++    float PoseDelaySecs;                                                    // +0x88
++    float ChargeDelay;                                                      // +0x8C
++    std::vector<long,std::allocator<long> > NumPeopleHit;                   // +0x90
++    float DragonExtraGumphRadiusMultiplier;                                 // +0x9C
++    float DragonExtraGumphRadius;                                           // +0xA0
++};
++FABLE_STATIC_ASSERT_AT(12, sizeof(CSpecialAbilitiesBattleChargeDef) == 0xa4);
++#endif // FABLE_ENGINE_CSPECIALABILITIESBATTLECHARGEDEF_H
+diff --git a/rebuild/include/engine/CSpecialAbilitiesDivineWrathDef.h b/rebuild/include/engine/CSpecialAbilitiesDivineWrathDef.h
+index 6c5e22e..58c27a3 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesDivineWrathDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesDivineWrathDef.h
+@@ -56,5 +56,11 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DTOR_DECL
++    // Opt-in (row 0x00458033): the destructor ??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ 0x00458111 (Ego_r.pdb 0x00462F61, FableWin.pdb 0x01947A01) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesDivineWrathDef();
++#endif
+ };
+ #endif
+diff --git a/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h b/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
+index 39089ef..569edf1 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesDrainLifeDef.h
+@@ -37,6 +37,16 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_ASSIGN_DECL
++    // Opt-in (row 0x004600C6, Copy, slot 19): the assignment 0x004600CB ??4CSpecialAbilitiesDrainLifeDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb 0x0047819F, FableWin.pdb 0x01944CB0) is the target of its jump. Declaration only.
++    CSpecialAbilitiesDrainLifeDef& operator=(const CSpecialAbilitiesDrainLifeDef&);
++#endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DTOR_DECL
++    // Opt-in (row 0x004578DE): the destructor ??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ 0x00457936 (Ego_r.pdb 0x00461A51, FableWin.pdb 0x01944D76) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesDrainLifeDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(15, offsetof(CSpecialAbilitiesDrainLifeDef,SpellRange)==0x54);
+ FABLE_STATIC_ASSERT_AT(16, sizeof(CSpecialAbilitiesDrainLifeDef)==0x70);
+diff --git a/rebuild/include/engine/CSpecialAbilitiesHealLifeDef.h b/rebuild/include/engine/CSpecialAbilitiesHealLifeDef.h
+index 73892a5..7246418 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesHealLifeDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesHealLifeDef.h
+@@ -38,6 +38,12 @@ public:
+     virtual void Transfer(CPersistContext&);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DTOR_DECL
++    // Opt-in (row 0x00457973): the destructor ??1CSpecialAbilitiesHealLifeDef@@UAE@XZ 0x004579C2 (Ego_r.pdb 0x0046A6C3, FableWin.pdb 0x0194501B) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesHealLifeDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(13, sizeof(CSpecialAbilitiesHealLifeDef)==0x60);
+ #else
+diff --git a/rebuild/include/engine/CSpecialAbilitiesMultiStrikeDef.h b/rebuild/include/engine/CSpecialAbilitiesMultiStrikeDef.h
+index 2249871..ff91394 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesMultiStrikeDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesMultiStrikeDef.h
+@@ -35,5 +35,19 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     CSpecialAbilitiesMultiStrikeDef& operator=(const CSpecialAbilitiesMultiStrikeDef&);
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DTOR_DECL
++    // Opt-in (row 0x00457178): the destructor ??1CSpecialAbilitiesMultiStrikeDef@@UAE@XZ 0x0045720A (Ego_r.pdb 0x0045FD1E, FableWin.pdb 0x01940BEC) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesMultiStrikeDef();
++#endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DEF_OVERRIDES
++    // Opt-in (row 0x00457178): the default constructor and the overrides of slots 18 and 20 of the class table 0x0123412C, as both PDBs' class records
++    // declare them (0x00457178, 0x00472415, 0x004571E8). Declarations only.
++public:
++    CSpecialAbilitiesMultiStrikeDef();
++    virtual void Transfer(CPersistContext&);
++    virtual unsigned long GetSizeofClass();
++#endif
+ };
+ #endif
+diff --git a/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h b/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h
+index d55fca8..bb5fbb7 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesPhysicalShieldDef.h
+@@ -65,6 +65,16 @@ public:
+     virtual void Copy(const CDefClassBase*);
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL
++    // Opt-in (row 0x0045FEDE, Copy, slot 19): the assignment 0x0045FEE3 ??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z (Ego_r.pdb 0x00477F6C, FableWin.pdb 0x01944453) is the target of its jump. Declaration only.
++    CSpecialAbilitiesPhysicalShieldDef& operator=(const CSpecialAbilitiesPhysicalShieldDef&);
++#endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DTOR_DECL
++    // Opt-in (row 0x00457776): the destructor ??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ 0x0045784B (Ego_r.pdb 0x0046199A, FableWin.pdb 0x019449EB) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesPhysicalShieldDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(900,sizeof(CSpecialAbilitiesPhysicalShieldDef)==0x148);
+ #else
+diff --git a/rebuild/include/engine/CSpecialAbilitiesTurncoatSpellDef.h b/rebuild/include/engine/CSpecialAbilitiesTurncoatSpellDef.h
+index 1872f47..31f9afc 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesTurncoatSpellDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesTurncoatSpellDef.h
+@@ -54,5 +54,11 @@ public:
+ public:
+     CSpecialAbilitiesTurncoatSpellDef();
+ #endif
++#ifdef FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_DTOR_DECL
++    // Opt-in (row 0x00457A83): the destructor ??1CSpecialAbilitiesTurncoatSpellDef@@UAE@XZ 0x00457AE4 (Ego_r.pdb 0x00461C6F, FableWin.pdb 0x0194558A) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CSpecialAbilitiesTurncoatSpellDef();
++#endif
+ };
+ #endif
+diff --git a/rebuild/include/engine/CSpecialAbilitiesUnholyPowerDef.h b/rebuild/include/engine/CSpecialAbilitiesUnholyPowerDef.h
+index 328e3a0..50f5733 100644
+--- a/rebuild/include/engine/CSpecialAbilitiesUnholyPowerDef.h
++++ b/rebuild/include/engine/CSpecialAbilitiesUnholyPowerDef.h
+@@ -82,6 +82,9 @@ public:
+     //   ?Transfer@CSpecialAbilitiesUnholyPowerDef@@UAEXAAVCPersistContext@@@Z 0x00465B41 (Ego_r.pdb + FableWin.pdb)
+ public:
+     CSpecialAbilitiesUnholyPowerDef();
++#ifdef FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DTOR_DECL
++    virtual ~CSpecialAbilitiesUnholyPowerDef();          // opt-in (row 0x004581F8): 0x004582D6 stays a call in the deleting destructor 0x004582BA
++#endif
+     virtual void Transfer(CPersistContext&);
+ #endif
+ };
+diff --git a/rebuild/include/engine/CThingBaseDef.h b/rebuild/include/engine/CThingBaseDef.h
+index b4c19b9..522ff76 100644
+--- a/rebuild/include/engine/CThingBaseDef.h
++++ b/rebuild/include/engine/CThingBaseDef.h
+@@ -48,6 +48,9 @@ public:
+     float MeshHeight;                                            // +0x5C
+     float MeshRadius;                                            // +0x60
+     float ApproxMaxMeshHeight;                                   // +0x64
++#ifdef FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
++    virtual ~CThingBaseDef();                                    // 0x00454B4C, opt-in: ??1CThingBaseDef@@UAE@XZ (FableWin.pdb), called by the deleting destructors of the derived defs
++#endif
+ #ifdef FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
+     // NF355 opt-in (2026-11-24, row 0x0045C5F6): declaration only, no layout change. ??0CThingBaseDef@@QAE@XZ (Ego_r.pdb + FableWin.pdb)
+     // is 0x006772D0, which the CThingNoiseDef constructor 0x00455EF0 calls out of line (landed table line ??0CThingBaseDef@@QAE@XZ).
+diff --git a/rebuild/include/engine/CThingCreatureDef.h b/rebuild/include/engine/CThingCreatureDef.h
+index 488ee9e..81a5849 100644
+--- a/rebuild/include/engine/CThingCreatureDef.h
++++ b/rebuild/include/engine/CThingCreatureDef.h
+@@ -193,6 +193,12 @@ public:
+     CThingCreatureDef();
+     virtual void Copy(const CDefClassBase*);
+ #endif
++#ifdef FABLE_RETAIL_CTHINGCREATUREDEF_DTOR_DECL
++    // Opt-in (row 0x00670F70): the destructor ??1CThingCreatureDef@@UAE@XZ 0x00671100 (Ego_r.pdb 0x006A4280, FableWin.pdb 0x01FB51F0) stays a call in the deleting destructor, slot 0, as in Fable.exe.
++    // Declaration only; slot 0 is the base's.
++public:
++    virtual ~CThingCreatureDef();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(91, sizeof(CThingCreatureDef)==0x14c);
+ #ifdef FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+diff --git b/rebuild/include/engine/CThingGroupDef.h b/rebuild/include/engine/CThingGroupDef.h
+new file mode 100644
+index 0000000..448920e
+--- /dev/null
++++ b/rebuild/include/engine/CThingGroupDef.h
+@@ -0,0 +1,19 @@
++#ifndef FABLE_ENGINE_CTHINGGROUPDEF_H
++#define FABLE_ENGINE_CTHINGGROUPDEF_H
++// CThingGroupDef (new shared header, row 0x00459537): Ego_r.pdb and FableWin.pdb: CParentDefClassBase and one member, `bool Dummy` (Ego_r +0x3D, here +0x39, the byte behind the packed base).
++// 0x3A bytes in Fable.exe (Alloc 0x00462864). Class table 0x01234F8C, 25 slots; its own functions: slot 0 0x00459550, slot 18 Transfer 0x0045954D,
++// slot 19 Copy 0x0046284B, slot 20 GetSizeofClass 0x00459549 (`return 58`); the rest is the base's. The destructor is implicit: slot 0 calls ~CParentDefClassBase
++// 0x00430300 directly. Needs FABLE_RETAIL_DEF_CLASS_BASE before the first include.
++#include "engine/CParentDefClassBase.h"
++class CPersistContext;
++class CThingGroupDef : public CParentDefClassBase {
++public:
++    // implicit constructor 0x00459537 ??0CThingGroupDef@@QAE@XZ (FableWin.pdb 0x0191D9D7, one PDB)
++    static CDefClassBase* FABLE_FASTCALL Alloc();                        // 0x00462864 ?Alloc@CThingGroupDef@@SIPAVCDefClassBase@@XZ (both PDBs)
++    virtual void Transfer(CPersistContext& context);                     // slot 18 0x0045954D
++    virtual void Copy(const CDefClassBase* other);                       // slot 19 0x0046284B
++    virtual unsigned long GetSizeofClass();                              // slot 20 0x00459549
++    bool Dummy;                                                          // +0x39
++};
++FABLE_STATIC_ASSERT_AT(12, sizeof(CThingGroupDef) == 0x3a);
++#endif // FABLE_ENGINE_CTHINGGROUPDEF_H
+diff --git a/rebuild/include/engine/CThingObjectDef.h b/rebuild/include/engine/CThingObjectDef.h
+index 629196f..45654a1 100644
+--- a/rebuild/include/engine/CThingObjectDef.h
++++ b/rebuild/include/engine/CThingObjectDef.h
+@@ -13,7 +13,9 @@ public:
+  virtual void Transfer(CPersistContext & p0);
+  CThingObjectDef(const CThingObjectDef & p0);
+  CThingObjectDef();
++#ifndef FABLE_RETAIL_CTHINGOBJECTDEF_IMPLICIT_DTOR   // retail: the compiler's own; the deleting destructor 0x004592EC calls ~CThingBaseDef 0x00454B4C
+  virtual ~CThingObjectDef();
++#endif
+  CThingObjectDef & operator=(const CThingObjectDef & p0);
+ public:
+  CEngineGraphic Graphic;
+@@ -25,7 +27,7 @@ public:
+  long DieOffTimer;
+  bool IsFragile:1,IsClothing:1,IsSelfIlluminating:1,UseHighDetailQuadTree:1,Electrocutable:1;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CThingObjectDef)==0x9c);
++FABLE_STATIC_ASSERT_AT(28, sizeof(CThingObjectDef)==0x9c);
+ 
+ #else
+ // CThingObjectDef (new shared header, chunk 867, row 0x00590F0B CTCInventory::GetItemsListUIComponentPC): the def class of a

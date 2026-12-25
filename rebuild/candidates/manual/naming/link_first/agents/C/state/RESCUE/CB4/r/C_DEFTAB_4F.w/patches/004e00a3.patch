@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp
++++ b/rebuild/src/compiled/00/4e/CReadableDef_Copy_004e00a3.cpp
+@@ -1,19 +1,20 @@
+-// CReadableDef::Copy @ 004e00a3
+-class CDefClassBase { public: char pad[0x40]; 
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-};
++// CReadableDef::Copy(const CDefClassBase* other) -- copy every member of another CReadableDef
++// Leaf: ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E00A3.
++// Name: slot 19 of the class table 0x0123E9F4; FableWin.pdb 0x01B98B61 (one PDB).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREADABLEDEF_ALLOC
++#define FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
++#include "fable_string.h"
++#include "engine/CReadableDef.h"
++#pragma optimize("s", on)
+ 
+-struct CReadableBase {
+-};
+-
+-class CReadableDef : public CReadableBase { public:
+-    unsigned char field25pad[0x25];
+-    unsigned char UseInfoDisplay; // 0x25
+-    void Copy(CDefClassBase const* src);
+-};
+-
+-void __fastcall CReadableDef_Copy(CReadableDef* self, int /*edx*/, CDefClassBase const* src)
++void CReadableDef::Copy(const CDefClassBase* other)
+ {
+-    ((CDefClassBase*)(self))->operator=(*(const CDefClassBase*)(src));
+-    self->UseInfoDisplay = ((const CReadableDef*)src)->UseInfoDisplay;
+-}
+\ No newline at end of file
++    const CReadableDef& source = *(const CReadableDef*)other;
++    CDefClassBase::operator=(source);
++    UseInfoDisplay = source.UseInfoDisplay;
++}

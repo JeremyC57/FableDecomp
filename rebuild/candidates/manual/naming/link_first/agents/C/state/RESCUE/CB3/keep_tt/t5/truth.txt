@@ -1,0 +1,11 @@
+Counter({'FableWin': 33, 'none': 2})
+28 (12, '?EditFrameUpdate@CTCBase@@UAEXXZ')
+27 (29, '?GetPropertiesStruct@CTCBase@@UBEXAAVCGuiVarTransferStruct@@@Z')
+27 (13, '?EditorDrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z')
+27 (30, '?SetFromPropertiesStruct@CTCBase@@UAEXABVCGuiVarTransferStruct@@@Z')
+1 (29, '?GetPropertiesStruct@CTCHeroCentreDoorMarker@@UBEXAAVCGuiVarTransferStruct@@@Z')
+1 (13, '?EditorDrawPreparePrimitivesForRendering@CTCHeroCentreDoorMarker@@UAEXABVCEnginePrimitivePrepareInfo@@@Z')
+1 (30, '?SetFromPropertiesStruct@CTCHeroCentreDoorMarker@@UAEXABVCGuiVarTransferStruct@@@Z')
+Counter({'equal': 785, 'row name differs': 16, 'no pdb name': 2}) 16 rows
+rows with two proven names 0
+

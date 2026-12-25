@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
++++ b/rebuild/src/compiled/00/9b/CDefinitionManager_CDefinitionManager_009b02e0.cpp
+@@ -1,6 +1,6 @@
+ // CDefinitionManager::~CDefinitionManager() -- the definition manager destructor: set the vtable, ClearInstantiatedDefs, then destroy the members in reverse order (the recompiled-defs tree, the two strings, the three arrays / POD vector maps, the CDefClassInfo vector map, the two counted symbol maps, the two CWideString path vectors) and run the CResourceList base destructor
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pCount->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pfnDestroy->DeleteFunc, m_pObject->Data are the header CCPPointerInfo's (same offsets).
+-// Leaf: ??1CDefinitionManager@@QAE@XZ
++// Leaf: ??1CDefinitionManager@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009B02E0, length 387 bytes (+ int3 padding), `ret`. Vtable 0x0129B28C (CDefinitionManager).
+ // Label: the manifest calls this `CDefinitionManager::Cleanup`; the body stores the vtable first, destroys every member in reverse
+ // declaration order and chains to the CResourceList destructor @ 0x009FC5C0, i.e. it is the (non-deleting) destructor.
+@@ -101,10 +101,11 @@
+ };
+ class CSymbolMap;
+ #include "engine/CCountedPointer.h"
+-class CResourceList { public:                                        // the manager's base (0x40 bytes with the vptr)
+-    virtual void v00();
++#include "engine/CFailedAllocationHandler.h"
++class CResourceList : public CFailedAllocationHandler { public:       // the manager's base (0x40 bytes with the vptr)
++    virtual bool HandleFailedAllocation(unsigned long);       // slot 1, 0x009FC540
+     unsigned char _body[0x40 - 4];
+-    ~CResourceList();                                         // 0x009FC5C0
++    virtual ~CResourceList();                                 // 0x009FC5C0
+ };
+ struct CInstantiatedDefInfo;
+ class CDefinitionManager : public CResourceList {             // vtable 0x0129B28C
+@@ -133,7 +134,8 @@
+     // NF386 (2026-11-24): ?ClearInstantiatedDefs@CDefinitionManager@@IAEXXZ (Ego_r.pdb + FableWin.pdb; landed self 0x009AD950): protected.
+     void ClearInstantiatedDefs();                                     // 0x009AD950
+ public:
+-    ~CDefinitionManager();
++    virtual ~CDefinitionManager();
++    virtual void InitAndCompile() = 0;                                // slot 2
+ };
+ 
+ CDefinitionManager::~CDefinitionManager()

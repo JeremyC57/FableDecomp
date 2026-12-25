@@ -1,0 +1,268 @@
+diff --git a/rebuild/include/engine/CBuyHouseDef.h b/rebuild/include/engine/CBuyHouseDef.h
+index a338916..8116858 100644
+--- a/rebuild/include/engine/CBuyHouseDef.h
++++ b/rebuild/include/engine/CBuyHouseDef.h
+@@ -21,12 +21,17 @@ public:
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DDB56 ?Transfer@CBuyHouseDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E01A7 ?Copy@CBuyHouseDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D325D ?GetSizeofClass@CBuyHouseDef@@UAEKXZ
++#ifdef FABLE_RETAIL_CBUYHOUSEDEF_ALLOC
++    // Opt-in (row 0x004D7B5B): the static allocator ?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F32B8, FableWin.pdb 0x01B9D7F6). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ public:
+     bool          Main;                                      // +0x25
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CBuyHouseDef) == 0x26);
+-FABLE_STATIC_ASSERT(offsetof(CBuyHouseDef, Main) == 0x25);
++FABLE_STATIC_ASSERT_AT(28, sizeof(CBuyHouseDef) == 0x26);
++FABLE_STATIC_ASSERT_AT(29, offsetof(CBuyHouseDef, Main) == 0x25);
+ #else
+ #pragma pack(push, 1)
+ class CBuyHouseDef {
+diff --git a/rebuild/include/engine/CCameraCollisionDef.h b/rebuild/include/engine/CCameraCollisionDef.h
+index 4fb5885..b20e7eb 100644
+--- a/rebuild/include/engine/CCameraCollisionDef.h
++++ b/rebuild/include/engine/CCameraCollisionDef.h
+@@ -21,14 +21,19 @@ public:
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DF31C ?Transfer@CCameraCollisionDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E187E ?Copy@CCameraCollisionDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D624B ?GetSizeofClass@CCameraCollisionDef@@UAEKXZ
++#ifdef FABLE_RETAIL_CCAMERACOLLISIONDEF_ALLOC
++    // Opt-in (row 0x004D9465): the static allocator ?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F422D, FableWin.pdb 0x01BBE90E). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ public:
+     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
+     long          CameraCollisionMesh;                       // +0x28
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCameraCollisionDef) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
+-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CCameraCollisionDef) == 0x2c);
++FABLE_STATIC_ASSERT_AT(30, offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
++FABLE_STATIC_ASSERT_AT(31, offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
+ #else
+ #pragma pack(push, 1)
+ class CCameraCollisionDef {
+diff --git a/rebuild/include/engine/CConfigOptionsDefaultsDef.h b/rebuild/include/engine/CConfigOptionsDefaultsDef.h
+index 9ec49c2..e4eefbf 100644
+--- a/rebuild/include/engine/CConfigOptionsDefaultsDef.h
++++ b/rebuild/include/engine/CConfigOptionsDefaultsDef.h
+@@ -18,6 +18,18 @@ public:
+     float         MaxMeshDetail;                                     // +0x68
+     float         EffectsDetail;                                     // +0x6c
+     float         MaxEffectsDetail;                                  // +0x70
++#ifdef FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_DEF_OVERRIDES
++    // Opt-in (row 0x00434660): the class's own functions in the class table 0x0123125C of Fable.exe, as the PDB class record declares them. Declarations only.
++public:
++    virtual void Transfer(class CPersistContext&);            // slot 18, Ego_r.pdb 0x00442750, FableWin.pdb 0x0194B9F9
++    virtual void Copy(const class CDefClassBase*);            // slot 19, Ego_r.pdb 0x00442C00, FableWin.pdb 0x0194B9CF
++    virtual unsigned long GetSizeofClass();                   // slot 20, Ego_r.pdb 0x00442740, FableWin.pdb 0x0194B9EA
++#endif
++#ifdef FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_ALLOC
++    // Opt-in (row 0x00434660): the static allocator ?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004429A0, FableWin.pdb 0x0194B93B). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ };
+ 
+ #else
+diff --git a/rebuild/include/engine/CContextSensitiveItemDef.h b/rebuild/include/engine/CContextSensitiveItemDef.h
+index c7ce701..2044873 100644
+--- a/rebuild/include/engine/CContextSensitiveItemDef.h
++++ b/rebuild/include/engine/CContextSensitiveItemDef.h
+@@ -47,6 +47,17 @@ public:
+ public:
+     virtual unsigned long GetSizeofClass();
+ #endif
++#ifdef FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_DEF_OVERRIDES
++    // Opt-in (row 0x0044F969): the class's own functions in the class table 0x0123227C of Fable.exe, as the PDB class record declares them. Declarations only.
++public:
++    virtual void Transfer(class CPersistContext&);            // slot 18, Ego_r.pdb 0x00457403, FableWin.pdb 0x0194B0A7
++    virtual void Copy(const class CDefClassBase*);            // slot 19, Ego_r.pdb 0x00458B7F, FableWin.pdb 0x0194B07D
++#endif
++#ifdef FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_ALLOC
++    // Opt-in (row 0x0044F969): the static allocator ?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x0045482E, FableWin.pdb 0x0194AFE9). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(1032, sizeof(CContextSensitiveItemDef) == 0x3c);
+ FABLE_STATIC_ASSERT_AT(1034, offsetof(CContextSensitiveItemDef, Type) == 0x28);
+diff --git b/rebuild/include/engine/CDragonActionHoverDef.h b/rebuild/include/engine/CDragonActionHoverDef.h
+new file mode 100644
+index 0000000..c4b038c
+--- /dev/null
++++ b/rebuild/include/engine/CDragonActionHoverDef.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CDRAGONACTIONHOVERDEF_H
++#define FABLE_ENGINE_CDRAGONACTIONHOVERDEF_H
++// CDragonActionHoverDef : CSubDefClassBase (RTTI of Fable.exe, class table 0x01232814): the hover action of a dragon. Member and functions from the class
++// record of Ego_r.pdb and FableWin.pdb; sizeof 0x2C (GetSizeofClass 0x0044C5FB).
++// Needs FABLE_RETAIL_DEF_CLASS_BASE (engine/CSubDefClassBase.h).
++#include "rebuild_abi.h"
++#include "engine/CSubDefClassBase.h"
++class CPersistContext;
++class CDragonActionHoverDef : public CSubDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                  // slot 18 0x00452CCD
++    virtual void Copy(const CDefClassBase*);                  // slot 19 0x0045406A
++    virtual unsigned long GetSizeofClass();                   // slot 20 0x0044C5FB
++    static CDefClassBase* FABLE_FASTCALL Alloc();             // 0x0044FEC7
++    float WindSpeed;                                          // +0x28
++};
++FABLE_STATIC_ASSERT(sizeof(CDragonActionHoverDef) == 0x2c);
++#endif
+diff --git a/rebuild/include/engine/CEngineDef.h b/rebuild/include/engine/CEngineDef.h
+index e2ebf93..027d080 100644
+--- a/rebuild/include/engine/CEngineDef.h
++++ b/rebuild/include/engine/CEngineDef.h
+@@ -7,6 +7,37 @@
+ // 0x25-byte CDefClassBase; the quarantined generated model engine/_quarantine/CEngineDef.h lists the Ego_r names).
+ #include "rebuild_abi.h"
+ #include "engine/CDefClassBase.h"
++#ifdef FABLE_RETAIL_CENGINEDEF_CLASS
++// Opt-in (rows 0x004343F0 and 0x00433F90; needs FABLE_RETAIL_DEF_CLASS_BASE): the class on its base CParentDefClassBase (RTTI of Fable.exe, class table 0x0123118C;
++// Alloc 0x004343F0 expands the constructor of that base), with the members of Ego_r.pdb (offsets there + 4) and the functions of the PDB class record.
++#include "engine/CParentDefClassBase.h"
++class CPersistContext;
++class CEngineDef : public CParentDefClassBase {
++public:
++    virtual void Transfer(CPersistContext&);                  // slot 18 0x00433FE0
++    virtual void Copy(const CDefClassBase*);                  // slot 19 0x00434360
++    virtual unsigned long GetSizeofClass();                   // slot 20 0x00433FD0
++    static CDefClassBase* FABLE_FASTCALL Alloc();             // 0x004343F0
++    float LODErrorTolerance;                                  // +0x3c
++    float CharacterLODErrorTolerance;                         // +0x40
++    float LODErrorFactor;                                     // +0x44
++    float SeaHeight;                                          // +0x48
++    float GamePrimitiveDefaultFadeStart;                      // +0x4c
++    float GamePrimitiveDefaultFadeRangeRatio;                 // +0x50
++    float LocalDetailDefaultFadeStart;                        // +0x54
++    float LocalDetailDefaultFadeRangeRatio;                   // +0x58
++    float FOV_2D;                                             // +0x5c
++    long  LocalDetailBooleanAlphaDefaultAlphaRef;             // +0x60
++    long  DefaultPrimitiveAlphaRef;                           // +0x64
++    long  TestStaticMesh;                                     // +0x68
++    long  TestAnimatedMesh;                                   // +0x6c
++    long  TestAnim;                                           // +0x70
++    long  TestGraphic;                                        // +0x74
++    long  InvalidTextureStandin;                              // +0x78
++    long  InvalidThemeStandin;                                // +0x7c
++};
++FABLE_STATIC_ASSERT(sizeof(CEngineDef) == 0x80);
++#else
+ class CEngineDef : public CDefClassBase {
+ #if defined(FABLE_RETAIL_LANDSCAPE_BUILD_DEFAULT_SECTION_PASS28)
+     // Ego_r names SeaHeight at +0x48, confirmed by the 0x00BE6880 sea plane load.
+@@ -57,4 +88,5 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
+ #endif
+ };
+ FABLE_STATIC_ASSERT_AT(24, sizeof(CEngineDef) == 0x80);
++#endif // FABLE_RETAIL_CENGINEDEF_CLASS
+ #endif // FABLE_ENGINE_CENGINEDEF_H
+diff --git a/rebuild/include/engine/COccupiableDef.h b/rebuild/include/engine/COccupiableDef.h
+index 752a7a3..b02a9d8 100644
+--- a/rebuild/include/engine/COccupiableDef.h
++++ b/rebuild/include/engine/COccupiableDef.h
+@@ -21,6 +21,11 @@ public:
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE8B2 ?Transfer@COccupiableDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0D33 ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D4E78 ?GetSizeofClass@COccupiableDef@@UAEKXZ
++#ifdef FABLE_RETAIL_COCCUPIABLEDEF_ALLOC
++    // Opt-in (row 0x004D88FC): the static allocator ?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F3B80, FableWin.pdb 0x01BAFA51). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ #ifdef FABLE_RETAIL_COCCUPIABLEDEF_STATGETTYPENAME
+     // Opt-in (requested by agent BEH27, 2026-12-06, row 0x0087C420 CTCSinglePersonOccupiable::IsOfType): FableWin.pdb (one PDB set; 0x0280E440)
+     // ?StatGetTypeName@COccupiableDef@@SI?AVCCharString@@XZ (inline: the class-name key the same-TU GetSubDef<COccupiableDef> 0x0087C490
+diff --git a/rebuild/include/engine/CStockItemDef.h b/rebuild/include/engine/CStockItemDef.h
+index 6f164a9..d3bbbde 100644
+--- a/rebuild/include/engine/CStockItemDef.h
++++ b/rebuild/include/engine/CStockItemDef.h
+@@ -9,13 +9,26 @@
+ #include "engine/CSubDefClassBase.h"
+ class CStockItemDef:public CSubDefClassBase {public:
+     static CCharString __fastcall StatGetTypeName() { return CCharString("CStockItemDef", -1); }
+-    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;};
+-FABLE_STATIC_ASSERT(sizeof(CStockItemDef)==0x40);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, DefaultPrice)==0x28);
++    long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;
++#ifdef FABLE_RETAIL_CSTOCKITEMDEF_DEF_OVERRIDES
++    // Opt-in (row 0x004D8482): the class's own functions in the class table 0x0123B74C of Fable.exe, as the PDB class record declares them. Declarations only.
++public:
++    virtual void Transfer(class CPersistContext&);            // slot 18, Ego_r.pdb 0x004F8E2C, FableWin.pdb 0x01BA8383
++    virtual void Copy(const class CDefClassBase*);            // slot 19, Ego_r.pdb 0x004FA005, FableWin.pdb 0x01BA8359
++    virtual unsigned long GetSizeofClass();                   // slot 20, FableWin.pdb 0x01BA8374 (one PDB)
++#endif
++#ifdef FABLE_RETAIL_CSTOCKITEMDEF_ALLOC
++    // Opt-in (row 0x004D8482): the static allocator ?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F38B6, FableWin.pdb 0x01BA82C5). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
++};
++FABLE_STATIC_ASSERT_AT(13, sizeof(CStockItemDef)==0x40);
++FABLE_STATIC_ASSERT_AT(14, offsetof(CStockItemDef, DefaultPrice)==0x28);
+ #elif defined(FABLE_RETAIL_CLOTHING_DEFS)
+ #include "engine/CSubDefClassBase.h"
+ class CStockItemDef:public CSubDefClassBase {public:long DefaultPrice;bool DefaultIsStealable,CanOnlyBeSoldToPlayer;unsigned long SellersBanter,BuyersPhrase;float ChanceOfBecomingAvailable;bool CanBeDisplayedInShop;};
+-FABLE_STATIC_ASSERT(sizeof(CStockItemDef)==0x40);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CStockItemDef)==0x40);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CStockItemDef = 0x40.
+@@ -50,15 +63,15 @@ public:
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CStockItemDef) == 0x40);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, DefaultPrice) == 0x28);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, DefaultIsStealable) == 0x2c);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, CanOnlyBeSoldToPlayer) == 0x2d);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, SellersBanter) == 0x30);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, BuyersPhrase) == 0x34);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, ChanceOfBecomingAvailable) == 0x38);
+-FABLE_STATIC_ASSERT(offsetof(CStockItemDef, CanBeDisplayedInShop) == 0x3c);
++FABLE_STATIC_ASSERT_AT(53, sizeof(CStockItemDef) == 0x40);
++FABLE_STATIC_ASSERT_AT(54, offsetof(CStockItemDef, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(55, offsetof(CStockItemDef, DefaultPrice) == 0x28);
++FABLE_STATIC_ASSERT_AT(56, offsetof(CStockItemDef, DefaultIsStealable) == 0x2c);
++FABLE_STATIC_ASSERT_AT(57, offsetof(CStockItemDef, CanOnlyBeSoldToPlayer) == 0x2d);
++FABLE_STATIC_ASSERT_AT(58, offsetof(CStockItemDef, SellersBanter) == 0x30);
++FABLE_STATIC_ASSERT_AT(59, offsetof(CStockItemDef, BuyersPhrase) == 0x34);
++FABLE_STATIC_ASSERT_AT(60, offsetof(CStockItemDef, ChanceOfBecomingAvailable) == 0x38);
++FABLE_STATIC_ASSERT_AT(61, offsetof(CStockItemDef, CanBeDisplayedInShop) == 0x3c);
+ 
+ 
+ #endif
+diff --git a/rebuild/include/engine/CVillageMemberDef.h b/rebuild/include/engine/CVillageMemberDef.h
+index 11bd24f..e2157f4 100644
+--- a/rebuild/include/engine/CVillageMemberDef.h
++++ b/rebuild/include/engine/CVillageMemberDef.h
+@@ -21,12 +21,17 @@ public:
+     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DD989 ?Transfer@CVillageMemberDef@@UAEXAAVCPersistContext@@@Z
+     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004DFFA5 ?Copy@CVillageMemberDef@@UAEXPBVCDefClassBase@@@Z
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D7A21 ?GetSizeofClass@CVillageMemberDef@@UAEKXZ
++#ifdef FABLE_RETAIL_CVILLAGEMEMBERDEF_ALLOC
++    // Opt-in (row 0x004DA7AD): the static allocator ?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F4854, FableWin.pdb 0x01B96400). Declaration only.
++public:
++    static class CDefClassBase* FABLE_FASTCALL Alloc();
++#endif
+ public:
+     bool          NeedsVillageToFunctionCorrectly;           // +0x25
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CVillageMemberDef) == 0x26);
+-FABLE_STATIC_ASSERT(offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
++FABLE_STATIC_ASSERT_AT(28, sizeof(CVillageMemberDef) == 0x26);
++FABLE_STATIC_ASSERT_AT(29, offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
+ #else
+ #pragma pack(push, 1)
+ class CVillageMemberDef {

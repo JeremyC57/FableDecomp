@@ -1,0 +1,49 @@
+--- a/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
++++ b/rebuild/src/compiled/00/4e/CDefPointeeBaseDerived004e27e0_CDefPointeeBaseDerived004e27e0_004e27e0.cpp
+@@ -1,39 +1,6 @@
+-// CDefPointeeBase_Derived_004e27e0::~CDefPointeeBase_Derived_004e27e0() -- destroy the three container members at +0x44, +0x38, +0x2c, then the inlined CDefPointeeBase destructor stores its vtable and tail-calls the CMemoryBlock base destructor
+-// Leaf: ??1CDefPointeeBase_Derived_004e27e0@@UAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004E27E0, length 41 bytes.
+-// Callees: std::_Rb_tree<long, pair<const long,float>, ...>::~_Rb_tree @ 0x004DD42F (x2: +0x44, +0x2c, two map<long,float>),
+-// std::_Rb_tree<long, pair<const long,long>, ...>::~_Rb_tree @ 0x004DD2B1 (+0x38, the map<long,long>) -- both destroy their elements
+-// and free the buffer (manifest labels "CActiveFile::OnReadFinished" are propagated garbage);
+-// CBase_009fc550::~CBase_009fc550 @ 0x009FC550 tail-called. Vtable 0x01230BA0 = CDefPointeeBase.
+-// The manifest label "~CBossDef" is propagated (the PDB CBossDef has its vectors at +0x28/+0x38/
+-// +0x48, not +0x2c/+0x38/+0x44); the derived class is named by its address. Same shape as the
+-// landed 0x004D9861: `__declspec(novtable)` derived class, members destroyed in reverse order.
+-// NF64 (round 7, q10672): the +0x38 member is a std::map<long,long> (stlport/fable_map.h): its tree destructor 0x004DD2B1 is the
+-//   STLport ~_Rb_tree of that map, kept out of line (FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE) as retail calls it; was the stand-in
+-//   CContainer_004dd2b1.
+-#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+-#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+-#include "stlport/fable_map.h"
+-
+-class CResource { public:
+-    virtual void v00();
+-    virtual ~CResource();                          // 0x009FC550
+-};
+-
+-class CDefPointeeBase : public CResource { public:       // vtable 0x01230BA0
+-    virtual void v00();
+-    ~CDefPointeeBase() { }                      // inline: inlined into every derived destructor
+-};
+-
+-struct __declspec(novtable) CDefPointeeBase_Derived_004e27e0 : CDefPointeeBase {
+-    unsigned char        _pad0[0x28];           // +0x04..+0x2b
+-    std::map<long, float> m_items0;             // +0x2c
+-    std::map<long, long> m_items1;              // +0x38
+-    std::map<long, float> m_items2;             // +0x44
+-    virtual void v00();
+-    ~CDefPointeeBase_Derived_004e27e0();
+-};
+-
+-CDefPointeeBase_Derived_004e27e0::~CDefPointeeBase_Derived_004e27e0()
+-{
+-}
+\ No newline at end of file
++// CExperienceDef::~CExperienceDef() -- the destructor the compiler makes: the members with a destructor in reverse order, then the base classes
++// Leaf: ??1CExperienceDef@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E27E0.
++// Name: Ego_r.pdb 0x00502429, FableWin.pdb 0x01BA993B; both flag it as compiler-generated. The deleting destructor 0x004E27C4, slot 0 of the class table, calls it.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004E0860, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/CExperienceDef_CExperienceDef_004e0860.cpp"

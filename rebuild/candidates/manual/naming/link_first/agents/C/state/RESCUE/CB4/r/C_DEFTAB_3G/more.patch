@@ -1,0 +1,145 @@
+diff --git a/rebuild/include/engine/CActionUseDef.h b/rebuild/include/engine/CActionUseDef.h
+index b9c64d9..2ab76a6 100644
+--- a/rebuild/include/engine/CActionUseDef.h
++++ b/rebuild/include/engine/CActionUseDef.h
+@@ -11,6 +11,10 @@
+ #include "engine/ETutorialCategory.h"
+ #endif
+ 
++#ifdef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
++#include "fable_string.h"
++#include "engine/CDefString.h"
++#endif
+ #ifdef FABLE_RETAIL_CACTIONUSEDEF_VIRTUAL_MODEL
+ // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
+ // 0x0123200C (RTTI .?AVCActionUseDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CActionUseDef); every other slot stays the base's.
+@@ -33,7 +37,12 @@ public:
+     virtual unsigned long GetSizeofClass();                               // slot 20 0x0044C269 ?GetSizeofClass@CActionUseDef@@UAEKXZ
+ public:
+     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
++#ifdef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
++    // Opt-in (row 0x0044C253): the member with its original type (Ego_r.pdb), whose inline constructor sets it. No layout change.
++    CDefString    AnimationGroup;                            // +0x28
++#else
+     long          AnimationGroup_TablePos;                   // +0x28 CDefString::TablePos
++#endif
+     bool          SnapToActionPoint;                         // +0x2c
+     bool          IgnoreActionPoints;                        // +0x2d
+     unsigned char _pad_0x2e[0x2];                            // +0x2e
+@@ -54,7 +63,9 @@ public:
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(40, sizeof(CActionUseDef) == 0x34);
+ FABLE_STATIC_ASSERT_AT(41, offsetof(CActionUseDef, _pad_0x25) == 0x25);
++#ifndef FABLE_RETAIL_CACTIONUSEDEF_MEMBER_TYPES
+ FABLE_STATIC_ASSERT_AT(42, offsetof(CActionUseDef, AnimationGroup_TablePos) == 0x28);
++#endif
+ FABLE_STATIC_ASSERT_AT(43, offsetof(CActionUseDef, SnapToActionPoint) == 0x2c);
+ FABLE_STATIC_ASSERT_AT(44, offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
+ FABLE_STATIC_ASSERT_AT(45, offsetof(CActionUseDef, _pad_0x2e) == 0x2e);
+diff --git a/rebuild/include/engine/CAnimationSet.h b/rebuild/include/engine/CAnimationSet.h
+index 013980e..e3f8e50 100644
+--- a/rebuild/include/engine/CAnimationSet.h
++++ b/rebuild/include/engine/CAnimationSet.h
+@@ -23,11 +23,23 @@ class CMemoryDataInputStream;
+ #endif
+ class CAnimationSet {
+ public:
++#ifdef FABLE_RETAIL_CANIMATIONSET_CTOR_DECL
++    // Opt-in (row 0x0046A130): the default constructor. Declaration only.
++    CAnimationSet();                                         // 0x005DD2E0
++#endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
++    // Opt-in (row 0x004EBBF2): Ego_r.pdb / FableWin.pdb ??4CAnimationSet@@QAEAAV0@ABV0@@Z, called out of line. Declaration only.
++    CAnimationSet& operator=(const CAnimationSet&);          // 0x00471832
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
+     // Opt-in (row 0x005DD440): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z. With it
+     // DefaultGroup has its Ego_r.pdb type CDefString (same 4 bytes at +0x1C). Declaration only.
+     void TransferBinaryIn(CMemoryDataInputStream&);          // 0x005DD440
+ #endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYOUT
++    // Opt-in (row 0x0047367A): Ego_r.pdb / FableWin.pdb ?TransferBinaryOut@CAnimationSet@@QBEXAAVCDataOutputStream@@@Z. Declaration only.
++    void TransferBinaryOut(class CDataOutputStream&) const;  // 0x005DC070
++#endif
+ #ifdef FABLE_RETAIL_CANIMATIONSET_ANIMEXISTS
+     bool AnimExists(const CCharString&,const CAnimFilterBase&)const;
+ #endif
+diff --git a/rebuild/include/engine/CObjectAugmentationParticleSet.h b/rebuild/include/engine/CObjectAugmentationParticleSet.h
+index 877bb7c..c5bfc5e 100644
+--- a/rebuild/include/engine/CObjectAugmentationParticleSet.h
++++ b/rebuild/include/engine/CObjectAugmentationParticleSet.h
+@@ -6,7 +6,12 @@
+ class CObjectAugmentationParticleSet{
+ public:
+  CObjectAugmentationParticleSet(const CObjectAugmentationParticleSet & p0);
++#ifdef FABLE_RETAIL_COBJECTAUGMENTATIONPARTICLESET_INLINE_CTOR
++ // Opt-in (row 0x004E2612 CWeaponDef::CWeaponDef, which has it expanded): the default constructor; FableWin.pdb 0x01BA52BF.
++ CObjectAugmentationParticleSet() : PeriodSecs(0.0f) {}
++#else
+  CObjectAugmentationParticleSet();
++#endif
+  float PeriodSecs;
+  long ParticleEffect;
+  long ParticleEffectToBlendTo;
+@@ -17,5 +22,5 @@ public:
+  ~CObjectAugmentationParticleSet();
+  CObjectAugmentationParticleSet & operator=(const CObjectAugmentationParticleSet & p0);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CObjectAugmentationParticleSet)==44);
++FABLE_STATIC_ASSERT_AT(20, sizeof(CObjectAugmentationParticleSet)==44);
+ #endif
+diff --git a/rebuild/include/engine/CSmashableDef.h b/rebuild/include/engine/CSmashableDef.h
+index 38a1871..92d7ced 100644
+--- a/rebuild/include/engine/CSmashableDef.h
++++ b/rebuild/include/engine/CSmashableDef.h
+@@ -8,6 +8,10 @@
+ #include <stddef.h>
+ #include "rebuild_abi.h"
+ 
++#ifdef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
++#include "fable_string.h"
++#include "engine/CDefIndex.h"
++#endif
+ #ifdef FABLE_RETAIL_CSMASHABLEDEF_VIRTUAL_MODEL
+ // Opt-in (NF330, 2026-11-24; generator NF322 genmodel.py, NF325 style): the polymorphic retail class, declarations only (no bodies, no layout change). Retail vftable
+ // 0x01231F7C (RTTI .?AVCSmashableDef@@ : CSubDefClassBase), 25 slots; the declared slots are this class's overrides (RTTI-port labels name CSmashableDef); every other slot stays the base's.
+@@ -31,7 +35,12 @@ public:
+ public:
+     bool          Smashable;                                 // +0x25
+     unsigned char _pad_0x26[0x2];                            // +0x26
++#ifdef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
++    // Opt-in (row 0x0044C213): the member with its original type (Ego_r.pdb), whose inline constructor sets it. No layout change.
++    CDefIndex     ReplacementObject;                         // +0x28
++#else
+     long          ReplacementObject_Val;                     // +0x28 CDefIndex::Val
++#endif
+     long          SmashParticleEmitter;                      // +0x2c
+ #ifdef FABLE_RETAIL_CSMASHABLEDEF_CTOR_DECL
+     // Opt-in (agent DEF, 2026-12-06, row 0x0044F775 CSmashableDef::Alloc): declaration only, no layout change. ??0CSmashableDef@@QAE@XZ (FableWin.pdb name set only: one PDB) is the
+@@ -46,7 +55,9 @@ public:
+ FABLE_STATIC_ASSERT_AT(38, sizeof(CSmashableDef) == 0x30);
+ FABLE_STATIC_ASSERT_AT(39, offsetof(CSmashableDef, Smashable) == 0x25);
+ FABLE_STATIC_ASSERT_AT(40, offsetof(CSmashableDef, _pad_0x26) == 0x26);
++#ifndef FABLE_RETAIL_CSMASHABLEDEF_MEMBER_TYPES
+ FABLE_STATIC_ASSERT_AT(41, offsetof(CSmashableDef, ReplacementObject_Val) == 0x28);
++#endif
+ FABLE_STATIC_ASSERT_AT(42, offsetof(CSmashableDef, SmashParticleEmitter) == 0x2c);
+ #else
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CWeaponDef.h b/rebuild/include/engine/CWeaponDef.h
+index 443a273..4c9e19f 100644
+--- a/rebuild/include/engine/CWeaponDef.h
++++ b/rebuild/include/engine/CWeaponDef.h
+@@ -104,7 +104,12 @@ public:
+ #else
+     unsigned char ArrowTrails[0xc];                                  // +0xb0 map<EObjectAugmentationType,long>
+ #endif
++#ifdef FABLE_RETAIL_CWEAPONDEF_RELOADSPEEDRANGE
++    // Opt-in (row 0x004E2612): the member with its original type (Ego_r.pdb); engine/CFloatRange.h stands before this header. No layout change.
++    CFloatRange   ReloadSpeedRange;                                  // +0xbc
++#else
+     float         ReloadSpeedRange[2];                               // +0xbc CFloatRange {HighValue, LowValue}
++#endif
+     bool          ProjectileWeaponAutoReload;                        // +0xc4
+     bool          ProjectileWeaponStartLoaded;                       // +0xc5
+     bool          UseExtendedProjectileTrails;                       // +0xc6

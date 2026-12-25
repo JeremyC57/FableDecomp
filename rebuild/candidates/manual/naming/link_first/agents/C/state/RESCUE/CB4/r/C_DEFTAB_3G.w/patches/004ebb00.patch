@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/4e/CHeroExperienceDef_scalardeletingdestructor_004ebb00.cpp
++++ b/rebuild/src/compiled/00/4e/CHeroExperienceDef_scalardeletingdestructor_004ebb00.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004EBB1C now binds its PDB spelling ??1CHeroExperienceDef@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CHeroExperienceDef_Destruct@@YIXPAX@Z.
+-class CHeroExperienceDef { public: virtual ~CHeroExperienceDef(); };
+-void* __fastcall CHeroExperienceDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    reinterpret_cast<CHeroExperienceDef*>(def)->CHeroExperienceDef::~CHeroExperienceDef();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CHeroExperienceDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0124390C: run the destructor 0x004EBB1C, then free the object when flag bit 0 is set
++// Leaf: ??_GCHeroExperienceDef@@UAEPAXI@Z
++// Name: written by the compiler; FableWin.pdb 0x01B9BFAD has it, Ego_r.pdb 0x0050C5E8 has the ??_E form.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004EB9E8, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/CHeroExperienceDef_CHeroExperienceDef_004eb9e8.cpp"

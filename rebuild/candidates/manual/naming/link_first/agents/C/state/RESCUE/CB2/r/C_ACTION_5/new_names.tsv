@@ -1,0 +1,8 @@
+0069f1f0	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+006a08d0	??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
+007186e0	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+007ed450	??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+0084ac70	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
+0084b300	??_GCCreatureAction_UseLamp@@UAEPAXI@Z
+0084b330	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+00910c90	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z

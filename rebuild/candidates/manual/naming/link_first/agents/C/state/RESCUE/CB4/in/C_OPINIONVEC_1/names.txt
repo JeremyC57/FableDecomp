@@ -1,0 +1,4 @@
+00471f60=??0COpinionDeedReactionDef@@QAE@ABV0@@Z
+0047200d=??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+00479574=??0COpinionDeedReactionDef@@QAE@XZ
+00472033=??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ

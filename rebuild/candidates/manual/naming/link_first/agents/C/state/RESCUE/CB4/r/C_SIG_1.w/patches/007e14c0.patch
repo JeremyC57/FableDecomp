@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_CTCGraphicAppearanceMultipleStaticMeshes_007e14c0.cpp
++++ b/rebuild/src/compiled/00/7e/NGraphicAppearanceCTCGraphicAppearanceMultipleStaticMeshes_CTCGraphicAppearanceMultipleStaticMeshes_007e14c0.cpp
+@@ -72,11 +72,11 @@
+     CRetailVector_CPrimitivePtr     PrimHandles;        // +0x10
+     CDefPointer_CMultiStaticMeshDef PDef;               // +0x1c
+     virtual void v00();
+-    CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner);
++    CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner);
+ };
+ 
+-CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner)
+-    : CTCBase(*owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
++CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner)
++    : CTCBase(owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
+ {
+     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
+ }

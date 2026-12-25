@@ -1,0 +1,9 @@
+00c088d0	CSoundSystem	DeleteAtmosSystem	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d (NE4 2026-12-23); called on the sound system by its destructor 0x00C09380 and by PKCDeferredBank::DeleteMe 0x00C14C30; deletes the member +0x64 that LHA::CSystem::GetAtmosSystem returns; the compiled name of the row is ?DeleteAtmosSystem@CSoundSystem@@QAEXXZ
+00c147f0	PKCDeferredBank	GetGeneralMixerConfiguration	slot 11 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?GetGeneralMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+00c14800	PKCDeferredBank	GetAmbientMixerConfiguration	slot 12 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?GetAmbientMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+00c14810	PKCDeferredBank	GetSFXMixerConfiguration	slot 13 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?GetSFXMixerConfiguration@PKCDeferredBank@@UAEPAVCMixerConfiguration@LHA@@XZ
+00c148c0	PKCDeferredBank	SetMapHandleGain	slot 4 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?SetMapHandleGain@PKCDeferredBank@@UAEXIM@Z
+00c14b50	PKCDeferredBank	MuteMaps	slot 1 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?MuteMaps@PKCDeferredBank@@UAEX_N@Z
+00c14bc0	PKCDeferredBank	FreezeMaps	slot 2 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?FreezeMaps@PKCDeferredBank@@UAEX_N@Z
+00c14c30	PKCDeferredBank	DeleteMe	slot 10 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?DeleteMe@PKCDeferredBank@@UAEXXZ
+00c14c40	PKCDeferredBank	NewAtmos	slot 14 of LHA::CAtmosSystem (PDB type records), table 0x012B29F8; the compiled name of the row is ?NewAtmos@PKCDeferredBank@@UAEPAVCAtmos@LHA@@XZ

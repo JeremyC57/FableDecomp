@@ -1,0 +1,77 @@
+--- a/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8c7c0.cpp
+@@ -18,66 +18,10 @@
+ //   PDB's private ?Release@CPixelShaderData@@AAEXXZ = `if (--ReferenceCount == 0) delete this;` (private virtual ??1..EAE: `push 1 ;
+ //   call [vtbl]`); ??1CShaderBase@@MAE@XZ protected virtual (its vtable store). VC7.1's generated destructor converts `this` to the
+ //   CEngineComponent base with the null-checked adjustment (`test esi,esi ; je -> xor ecx,ecx`), which duplicates the tail.
+-//   The implicit ??1 is emitted, as in retail, by defining the PDB constructor ??0CEngineBillboardGenerator@@QAE@XZ in the TU
+-//   (vtable -> ??_G -> ??1); its empty body here is not retail's (not graded).
+-#include "engine/CBaseClassNonCopyable.h"
+-struct IDirect3DPixelShader9;
+-struct IDirect3DVertexShader9;
+-struct IDirect3DVertexDeclaration9;
+-struct _D3DVERTEXELEMENT9;
+-class CShaderBase {
+-protected:
+-    CShaderBase() { }
+-    virtual ~CShaderBase() { }                               // ??1CShaderBase@@MAE@XZ
+-};
+-class CPixelShaderData {
+-    friend class CPixelShader;
+-    IDirect3DPixelShader9* PixelShader;                      // +0x04
+-    unsigned long          ReferenceCount;                   // +0x08
+-    unsigned long          ConstCount;                       // +0x0c
+-    long*                  ConstIndices;                     // +0x10
+-    virtual ~CPixelShaderData();                             // ??1CPixelShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CPixelShaderData@@AAEXXZ
+-};
+-class CVertexShaderData {
+-    friend class CVertexShader;
+-    IDirect3DVertexDeclaration9* VertexDeclaration;          // +0x04
+-    IDirect3DVertexShader9*      VertexShader;               // +0x08
+-    _D3DVERTEXELEMENT9*          FormatDecl;                 // +0x0c
+-    unsigned long                ReferenceCount;             // +0x10
+-    virtual ~CVertexShaderData();                            // ??1CVertexShaderData@@EAE@XZ
+-    void Release() { if (--ReferenceCount == 0) delete this; }   // ?Release@CVertexShaderData@@AAEXXZ
+-};
+-class CPixelShader : public CShaderBase {
+-public:
+-    CPixelShader() : Data(0) { }
+-    virtual ~CPixelShader() { if (Data) Data->Release(); }   // ??1CPixelShader@@UAE@XZ
+-    CPixelShaderData* Data;                                  // +0x04
+-};
+-class CVertexShader : public CShaderBase {
+-public:
+-    CVertexShader() : Data(0) { }
+-    virtual ~CVertexShader() { if (Data) Data->Release(); }  // ??1CVertexShader@@UAE@XZ
+-    CVertexShaderData* Data;                                 // +0x04
+-};
+-class CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable {   // RTTI; vtable never stored here (implicit dtor)
+-public:
+-    CEnginePrimitiveRenderUtil() { }
+-};
+-class CEngineComponent {
+-public:
+-    CEngineComponent();
+-    virtual ~CEngineComponent();                             // 0x00B59730 ??1CEngineComponent@@UAE@XZ
+-    void**        GlobalPointerAddress;                      // +0x04
+-    bool          RenderEnabled;                             // +0x08
+-    unsigned char KeepAlive;                                 // +0x09
+-};
+-class CEngineBillboardGenerator : public CEnginePrimitiveRenderUtil, public CEngineComponent {
+-public:
+-    CEngineBillboardGenerator();
+-    CVertexShader VertexShader;                              // +0x10
+-    CPixelShader  PixelShader;                               // +0x18
+-};
+-CEngineBillboardGenerator::CEngineBillboardGenerator()       // ??0CEngineBillboardGenerator@@QAE@XZ (emits the vtable, ??_G and the implicit ??1)
+-{
+-}
+\ No newline at end of file
++// Compiler-generated destructor (EXTRA_RULES 2026-12-19), four conditions: (1) Ego_r.pdb and FableWin.pdb both flag ~CEngineBillboardGenerator compgen=1; (2) the body
++//   stores only the tables of its members CPixelShader and CVertexShader and of CShaderBase; (3) the class declares no destructor and the compiler's own equals
++//   retail; (4) the PDB spelling, called by slot 0 of the class's table 0x012A3BF4 (0x00B8C7A0).
++// Option S thin row: the row of the constructor 0x00B8B630, ??0CEngineBillboardGenerator@@QAE@XZ, stores the class's tables, so VC7.1 makes this function there
++//   as a pick-any COMDAT, with retail's bytes; it is included below with no code of its own. The row defined that function a second time before,
++//   only to make the compiler write the tables.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"

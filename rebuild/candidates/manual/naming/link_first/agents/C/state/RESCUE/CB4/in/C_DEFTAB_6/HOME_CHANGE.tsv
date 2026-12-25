@@ -1,0 +1,2 @@
+address	from	to	rule
+0044c0c0	NODUPLICATES	ANY	inline function of engine/CSubDefClassBase.h; Fable.exe has it inline at 0x007D10C0, 0x007D10F0 and 0x007D26E0 (on the MAY list at f0cee2c959)

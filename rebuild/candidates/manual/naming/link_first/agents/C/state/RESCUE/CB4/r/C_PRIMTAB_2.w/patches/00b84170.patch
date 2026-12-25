@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineClothSimulationStaticMesh_scalardeletingdestructor_00b84170.cpp
+@@ -1,10 +1,6 @@
+-// CEngineClothSimulationStaticMesh::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineClothSimulationStaticMesh, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CEngineClothSimulationStaticMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84170, 30 bytes, thiscall, `ret 4`; vftable 0x012A3998 slot 0.
+-// Identity (NF424, S1 local model): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?CEngineClothSimulationStaticMesh_scalar_deleting_destructor@@YIPAXPAUCEngineClothSimulationStaticMesh@@HI@Z.
+-// TU: VC7.1 emits ??_GCEngineClothSimulationStaticMesh@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B81EA0
+-//   ??0CEngineClothSimulationStaticMesh@@QAE@PBVC3DMeshInfo@@KPAVCEngineInternalPrimitiveStaticMesh@@@Z stores vftable 0x012A3998, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CEngineClothSimulationStaticMesh_CEngineClothSimulationStaticMesh_00b81ea0.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B84170, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A3998 (RTTI .?AVCEngineClothSimulationStaticMesh@@).
++// Shape: the implicit destructor does nothing of its own; the one of the base, 0x00B81E60, is called.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"

@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
++++ b/rebuild/src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_scalardeletingdestructor_00bd94c0.cpp
+@@ -1,14 +1,7 @@
+-class CEngineInternalPrimitiveAnimatedMesh { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CEngineInternalPrimitiveAnimatedMesh_dtor(CEngineInternalPrimitiveAnimatedMesh* mesh);
+-void operator delete(void*);
+-
+-void* __fastcall CEngineInternalPrimitiveAnimatedMesh_scalar_deleting_destructor(CEngineInternalPrimitiveAnimatedMesh* mesh, int edx_unused, unsigned int flags)
+-{
+-    CEngineInternalPrimitiveAnimatedMesh_dtor(mesh);
+-    if (flags & 1)
+-        operator delete(mesh);
+-    return mesh;
+-}
+\ No newline at end of file
++// CEngineInternalPrimitiveAnimatedMesh::`scalar deleting destructor'(unsigned int) -- calls ~CEngineInternalPrimitiveAnimatedMesh (0x00BD9250), then deletes when bit 0 of the flags is set
++// Leaf: ??_GCEngineInternalPrimitiveAnimatedMesh@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00BD94C0.
++// Identity: 0x00BD94C0 is slot 0 of the vftable 0x012A79B4, which RTTI gives to CEngineInternalPrimitiveAnimatedMesh, and stands nowhere else in the image; Ego_d.pdb gives the name (one PDB); Ego_r.pdb and FableWin.pdb and Ego_d.pdb name the class.
++// Option S thin row: the landed unit 0x00BD92E0 constructs the class, stores its vftable and emits this destructor as a pick-any COMDAT with
++//   retail's bytes; it is included below with no code of its own.
++#include "../src/compiled/00/bd/CEngineInternalPrimitiveAnimatedMesh_CEngineInternalPrimitiveAnimatedMesh_00bd92e0.cpp"

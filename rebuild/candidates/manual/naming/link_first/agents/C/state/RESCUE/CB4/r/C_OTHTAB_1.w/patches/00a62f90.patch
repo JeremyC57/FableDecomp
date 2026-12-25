@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_scalardeletingdestructor_00a62f90.cpp
++++ b/rebuild/src/compiled/00/a6/CMovableResourceMemoryPool_scalardeletingdestructor_00a62f90.cpp
+@@ -1,14 +1,4 @@
+-class CMovableResourceMemoryPool { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CMovableResourceMemoryPool_dtor(CMovableResourceMemoryPool* pool);
+-void operator delete(void*);
+-
+-void* __fastcall CMovableResourceMemoryPool_scalar_deleting_destructor(CMovableResourceMemoryPool* pool, int edx_unused, unsigned int flags)
+-{
+-    CMovableResourceMemoryPool_dtor(pool);
+-    if (flags & 1)
+-        operator delete(pool);
+-    return pool;
+-}
+\ No newline at end of file
++// Leaf: ??_GCMovableResourceMemoryPool@@UAEPAXI@Z
++// CMovableResourceMemoryPool::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0129D6A0. The destructor of the class is the
++// compiler's own (it stores no class table): the function calls ~CHandleBasedMemoryPool 0x00A02DB0 directly, then operator delete 0x00BFE9BC.
++#include "../src/compiled/00/a6/CMovableResourceMemoryPool_CMovableResourceMemoryPool_00a62e20.cpp"

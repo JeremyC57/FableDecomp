@@ -1,0 +1,5 @@
+address	field	old	new
+00bd91c0	Module	std::_Rb_tree<T_node0x20_00bd91c0>	CEngineInternalPrimitiveAnimatedMesh::CCache
+00bd9200	Module	CRetailTree_erase00bd8a10	CEngineInternalPrimitiveAnimatedMesh::CCache
+00b6bab0	Module	_global	std
+00a3f470	Module	_global	std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH *>

@@ -1,0 +1,13 @@
+Counter({'FableWin': 38})
+30 (13, '?EditorDrawPreparePrimitivesForRendering@CTCBase@@UAEXABVCEnginePrimitivePrepareInfo@@@Z')
+29 (12, '?EditFrameUpdate@CTCBase@@UAEXXZ')
+28 (29, '?GetPropertiesStruct@CTCBase@@UBEXAAVCGuiVarTransferStruct@@@Z')
+28 (30, '?SetFromPropertiesStruct@CTCBase@@UAEXABVCGuiVarTransferStruct@@@Z')
+1 (29, '?GetPropertiesStruct@CTCLight@@UBEXAAVCGuiVarTransferStruct@@@Z')
+1 (30, '?SetFromPropertiesStruct@CTCLight@@UAEXABVCGuiVarTransferStruct@@@Z')
+1 (12, '?EditFrameUpdate@CTCHeroAttachableAppearanceModifiers@@UAEXXZ')
+1 (29, '?GetPropertiesStruct@CTCActionUseScriptedHook@@UBEXAAVCGuiVarTransferStruct@@@Z')
+1 (30, '?SetFromPropertiesStruct@CTCActionUseScriptedHook@@UAEXABVCGuiVarTransferStruct@@@Z')
+Counter({'equal': 951, 'row name differs': 16}) 8 rows
+rows with two proven names 0
+

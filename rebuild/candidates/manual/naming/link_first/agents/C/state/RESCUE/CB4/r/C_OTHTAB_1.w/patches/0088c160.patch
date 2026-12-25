@@ -1,0 +1,150 @@
+--- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088c160.cpp
+@@ -15,107 +15,41 @@
+ //   respelled in place on the row's existing local CAIBrain model (was the pointer form); its only landed caller 0x00833010 moves with it.
+ //   The PDB member Component is a non-const CMainGameComponent* (Ego_r.pdb CAIBrain +0x14), so the const reference is stored through a cast.
+ // Inferred: the `(CMainGameComponent*)&component` store (both PDBs: const CMainGameComponent& parameter, non-const pointer member); same bytes.
+-class CMainGameComponent;
+-class CWorld;
+-class CThingManager;
+-class CPlayerManager;
+-class CThingAICreature;
+-class CAIStateGroupBase;
+-class CBrainUpdateZone;
+-
+-template <class T> struct _STLP_alloc_proxy        // STLport allocator proxy holding end_of_storage
+-{
+-    T* _M_data;
+-    _STLP_alloc_proxy(T* p) : _M_data(p) { }
+-};
+-
+-template <class T> struct _Vector_base
+-{
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T> _M_end_of_storage;
+-    _Vector_base() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-};
+-
+-struct CBrainUpdateZoneVector : _Vector_base<CBrainUpdateZone>   // vector<CBrainUpdateZone>
+-{
+-    CBrainUpdateZoneVector& operator=(const CBrainUpdateZoneVector& other);   // 0x00462CB0
+-};
+-
+-class CBrainDef
+-{ public:
+-    virtual void v00();
+-    virtual void Destroy() const;                   // slot 1 (+0x04)
+-    mutable long RefCount;                          // +0x04
+-    unsigned char _pad08[0x54 - 0x08];
+-    CBrainUpdateZoneVector UpdateZones;             // +0x54
+-};
+-
+-template <class T>
+-class CDefPointer
+-{ public:
+-    T* Object;
+-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) ++Object->RefCount; }
+-    ~CDefPointer() { if (Object && --Object->RefCount == 0) Object->Destroy(); }
+-    T* operator->() const { return Object; }
+-};
+-
+-struct CStateGroupMap                               // CVectorMap<long, CAIStateGroupBase*, CKeyPairCompareGreater<..> >
+-{
+-    _Vector_base<CAIStateGroupBase*> Entries;       // +0x00 vector of pairs
+-    unsigned char Compare;                          // +0x0c
+-    bool Sorted;                                    // +0x0d
+-    CStateGroupMap() : Sorted(false) { }
+-};
+-
+-class CBrainOutput                                 // 0x48 bytes
+-{ public:
+-    unsigned char _data[0x48];
+-    CBrainOutput();                                 // 0x00835620
+-};
+-
+-struct CAIBrainBase                                 // the brain's base class (0x14 bytes)
+-{
+-    virtual void v00();
+-    unsigned char _base[0x10];
+-    CAIBrainBase(long a, long b, float c);          // 0x00A44740
+-};
+-
+-class CAIBrain : public CAIBrainBase
+-{ public:
+-    CMainGameComponent* Component;                  // +0x14
+-    CThingAICreature* Creature;                     // +0x18
+-    CThingManager* ThingManager;                    // +0x1c
+-    CPlayerManager* PlayerManager;                  // +0x20
+-    CWorld* World;                                  // +0x24
+-    CStateGroupMap StateGroupList;                  // +0x28
+-    CAIStateGroupBase* PActiveStateGroup;           // +0x38
+-    CAIStateGroupBase* PLastStateGroup;             // +0x3c
+-    CAIStateGroupBase* PPendingStateGroup;          // +0x40
+-    CBrainOutput Output;                            // +0x44
+-    bool OutputValid;                               // +0x8c
+-    bool UpdatingStateGroup;                        // +0x8d
+-    bool StateGroupUpdated;                         // +0x8e
+-    bool InitialisedCreaturePosition;               // +0x8f
+-    CDefPointer<const CBrainDef> PBrainDef;         // +0x90
+-    CBrainUpdateZoneVector UpdateZones;             // +0x94
+-    CBrainUpdateZone* PCurrentUpdateZone;           // +0xa0
+-    bool OnKillCalled;                              // +0xa4
+-
+-    CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thingManager,
+-             CPlayerManager& playerManager, CThingAICreature& creature, CDefPointer<const CBrainDef> def);
+-    virtual void v00();
+-    private: void InitStateGroups(CDefPointer<const CBrainDef> def); public:   // 0x0088BF30
+-};
+-
+-CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thingManager,
+-                   CPlayerManager& playerManager, CThingAICreature& creature, CDefPointer<const CBrainDef> def)
+-    : CAIBrainBase(0, 32000, 0.1f),
+-      Component((CMainGameComponent*)&component), Creature(&creature), ThingManager(&thingManager), PlayerManager(&playerManager),
+-      World(&world), PBrainDef(def), OnKillCalled(false)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
++#define FABLE_RETAIL_FLIGHT_PASS29
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
++#define FABLE_RETAIL_CAIBRAIN_LIFETIME
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#define FABLE_RETAIL_STLP_VECTOR_ASSIGN
++#include "fable_string.h"
++#include "engine/campfire_types.h"
++#include "engine/CBrainUpdateZone.h"
++#include "engine/CAIBrain.h"
++template <> std::vector<CBrainUpdateZone>& std::vector<CBrainUpdateZone>::operator=(const std::vector<CBrainUpdateZone>& other);   // 0x00462CB0
++
++CAIBrain::CAIBrain(const CMainGameComponent& component, CWorld& world, CThingManager& thing_manager, CPlayerManager& player_manager,
++                   CThingAICreature& creature, CDefPointer<const CBrainDef> pbrain_def)
++    : CSuspendableProcessMicrothread(false, 32000, 0.1f)
++    , Component((CMainGameComponent*)&component)
++    , Creature(creature)
++    , ThingManager(&thing_manager)
++    , PlayerManager(&player_manager)
++    , World(&world)
++    , PBrainDef(pbrain_def)
++    , OnKillCalled(false)
+ {
+     InitStateGroups(PBrainDef);
+-    UpdateZones = def->UpdateZones;
++    UpdateZones = pbrain_def->UpdateZones;
+     PActiveStateGroup = 0;
+     PLastStateGroup = 0;
+     PPendingStateGroup = 0;
+@@ -123,4 +57,4 @@
+     OutputValid = false;
+     UpdatingStateGroup = false;
+     InitialisedCreaturePosition = true;
+-}
+\ No newline at end of file
++}

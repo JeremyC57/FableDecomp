@@ -1,0 +1,2 @@
+0084b690	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README)
+0084b010	NODUPLICATES	ANY	inline member function: in Ego_r.pdb (creature_action.obj) it stands at 1:00125270 among the class-body functions of the event classes (constructor, GetType and deleting destructor of CEventShownItem and CEventSoldItem before it, constructor and GetType of CEventTalkedToAnyone behind it); Fable.exe has the same order (0x0084AE00 to 0x0084B150)

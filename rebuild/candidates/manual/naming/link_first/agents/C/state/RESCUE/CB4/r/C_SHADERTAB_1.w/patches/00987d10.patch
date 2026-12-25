@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
++++ b/rebuild/src/compiled/00/98/CShaderBase_ScalarDeletingDestructor_00987d10.cpp
+@@ -10,17 +10,16 @@
+ // the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+ // inline destructor is re-emitted in every translation unit that needs it, which is why 72
+ // byte-identical copies exist; this file is the copy at this address.
+-class CShaderBase { public:
+-    virtual ~CShaderBase() { }
+-};
++#include "engine/CShaderBase.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// Scaffolding, not retail: CShaderBase is abstract, so the unit destroys it through a derived class of its own. The implicit ??_G of that
++// class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
+ namespace {
++class __declspec(novtable) CAnyShader : public CShaderBase {
++    virtual unsigned long CountReferences() { return 0; }
++};
+ void* MakeOne()
+ {
+-    return new CShaderBase;
++    return new CAnyShader;
++}
+ }
+-}
+\ No newline at end of file

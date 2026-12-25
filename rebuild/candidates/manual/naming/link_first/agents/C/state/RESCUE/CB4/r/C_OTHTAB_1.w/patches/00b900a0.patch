@@ -1,0 +1,14 @@
+--- a/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive_00b900a0.cpp
+@@ -1 +1,9 @@
+-void __stdcall CEngineSceneEnumeratorResetVisibilityRatio_ProcessPrimitive(int primitive) {}
+\ No newline at end of file
++// CEngineSceneEnumeratorResetVisibilityRatio::ProcessPrimitive(CEngineInternalPrimitiveBase&) -- empty in retail
++// Leaf: ?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B900A0, slot 1 of the class table 0x012A12F4 and of no other table.
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO
++#include "engine/CEngineSceneEnumeratorResetVisibilityRatio.h"
++
++void CEngineSceneEnumeratorResetVisibilityRatio::ProcessPrimitive(CEngineInternalPrimitiveBase&)
++{
++}

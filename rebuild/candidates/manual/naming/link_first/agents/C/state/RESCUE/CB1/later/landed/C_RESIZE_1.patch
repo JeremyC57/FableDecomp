@@ -1,0 +1,917 @@
+diff --git a/rebuild/include/engine/C3DGroup2.h b/rebuild/include/engine/C3DGroup2.h
+index d022542b51..0119d7bb1a 100644
+--- a/rebuild/include/engine/C3DGroup2.h
++++ b/rebuild/include/engine/C3DGroup2.h
+@@ -25,6 +25,10 @@ public:
+     const C3DVertexBlend2* PeekVertexBlends() const;         // 0x00AC40A0
+ #endif
+     void SetBoneIndex(long bone_index);                      // 0x00AC4070
++#ifdef FABLE_RETAIL_C3DGROUP2_RESIZE
++    // Opt-in (row 0x00AC41D0): Ego_r.pdb and FableWin.pdb ?Resize@C3DGroup2@@QAEXK@Z. Declaration only.
++    void Resize(unsigned long size);                         // 0x00AC41D0
++#endif
+ private:
+     long BoneIndex;                                          // +0x00
+     CArray<C3DVertexBlend2> VertexBlends;                    // +0x04
+diff --git a/rebuild/include/engine/CAppearanceModifierGraphics.h b/rebuild/include/engine/CAppearanceModifierGraphics.h
+index 5ced64516b..3f36163b24 100644
+--- a/rebuild/include/engine/CAppearanceModifierGraphics.h
++++ b/rebuild/include/engine/CAppearanceModifierGraphics.h
+@@ -23,6 +23,10 @@ public:
+     };
+     long GetNoGraphics() const { return Graphics.size(); }
+     const CEntry& GetGraphic(long n) const { return Graphics[n]; }
++#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_TRANSFERBINARYIN
++    // Opt-in (row 0x0046FEE9): Ego_r.pdb and FableWin.pdb ?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z. Declaration only.
++    void TransferBinaryIn(class CMemoryDataInputStream& stream);         // 0x0046FEE9
++#endif
+ protected:
+     CArray<CEntry> Graphics;
+ };
+diff --git a/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_TransferBinaryIn_0046fee9.cpp b/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_TransferBinaryIn_0046fee9.cpp
+index 6959a8ea11..e16f610579 100644
+--- a/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_TransferBinaryIn_0046fee9.cpp
++++ b/rebuild/src/compiled/00/46/CAppearanceModifierGraphics_TransferBinaryIn_0046fee9.cpp
+@@ -1,10 +1,8 @@
+-// CPODVector_0046fee9::TransferBinaryIn(CDataInputStream*) -- read a vector of 0x18-byte POD elements: the count, a resize filled with zeroed elements, then the raw element block
+-// Leaf: TransferBinaryIn
++// CAppearanceModifierGraphics::TransferBinaryIn(CMemoryDataInputStream& stream) -- read the entries: the count, a resize filled with zeroed entries, the raw block
++// Leaf: ?TransferBinaryIn@CAppearanceModifierGraphics@@QAEXAAVCMemoryDataInputStream@@@Z
++// Name: Ego_r.pdb and FableWin.pdb; landed caller CPersistContext::Transfer<CAppearanceModifierGraphics> 0x0046FE40. The class is its one vector (Graphics +0x00).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0046FEE9, 231 bytes, `ret 4` (__fastcall on the vector itself, the stream on the stack).
+-// Label: the catalog name "CPersistTraits<NGraphicAppearance::CReplaceableMeshes>::TransferBinaryIn" is propagated:
+-//   `this` is the vector, not a traits object -- its only caller, the persist-context transfer helper 0x0046FE40,
+-//   calls it as `value->TransferBinaryIn(inputStream)` with the value in ecx (the write twin is 0x0046FE8A). The
+-//   element type is unknown; it is modelled by size (0x18 bytes) and the class named by address.
++// Callers: 0x0046FE40 with the value in ecx; the write twin is 0x0046FE8A.
+ // Callees: CDataInputStream::ReadWithSrcChunkOverflow @ 0x00993CA0 (the inline Read's slow path, x2),
+ //   vector::resize(unsigned long, const T&) @ 0x0046FFD0.
+ // Layout: engine/CDataInputStream.h (StreamPos +4, CurrentSourcePtr +0xC, SourceChunkBytesRemaining +0x14).
+@@ -13,6 +11,10 @@
+ //   `if (bytes > 0)` Read(data, bytes) with the `size <= remaining` test and the intrinsic memcpy; `this` is spilled
+ //   to [ebp-4] across the first read. Size-optimised TU: #pragma optimize("s", on) (ebp frame, `leave`).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#define FABLE_RETAIL_APPEARANCE_MODIFIER_TRANSFERBINARYIN
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY      // resize(n, x) 0x0046FFD0 out of line
++#include "engine/CAppearanceModifierGraphics.h"
+ #pragma optimize("s", on)
+ #define FABLE_CDATAINPUTSTREAM_FRIEND struct CDataInputStreamReader   // reaches the private CDataInputStream::ReadWithSrcChunkOverflow (0x00993CA0)
+ #include "engine/CDataInputStream.h"
+@@ -37,26 +39,14 @@ struct CDataInputStreamReader : CDataInputStream {
+     }
+ };
+ 
+-struct SPODElement_0046fee9 { long _words[6]; };
+-
+-struct CPODVector_0046fee9 {            // STLport vector, 12 bytes
+-    SPODElement_0046fee9* _M_start;
+-    SPODElement_0046fee9* _M_finish;
+-    SPODElement_0046fee9* _M_end_of_storage;
+-    FABLE_FORCEINLINE unsigned long size() const { return _M_finish - _M_start; }
+-    FABLE_FORCEINLINE SPODElement_0046fee9* data() { return size() > 0 ? _M_start : (SPODElement_0046fee9*)this; }
+-    void resize(unsigned long count, const SPODElement_0046fee9& value);   // 0x0046FFD0
+-    void TransferBinaryIn(CDataInputStream* stream);
+-};
+-
+-void CPODVector_0046fee9::TransferBinaryIn(CDataInputStream* stream)
++void CAppearanceModifierGraphics::TransferBinaryIn(CMemoryDataInputStream& stream)
+ {
+-    CDataInputStreamReader* in = (CDataInputStreamReader*)stream;
++    CDataInputStreamReader* in = (CDataInputStreamReader*)&stream;
+     unsigned long count;
+     in->Read(&count, sizeof(count));
+-    resize(count, SPODElement_0046fee9());
+-    SPODElement_0046fee9* elements = data();
+-    long bytes = size() * sizeof(SPODElement_0046fee9);
++    Graphics.resize(count, CEntry());
++    CEntry* elements = Graphics.size() > 0 ? &*Graphics.begin() : (CEntry*)this;
++    long bytes = Graphics.size() * sizeof(CEntry);
+     if (bytes > 0)
+         in->Read(elements, bytes);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/46/CRetailVectorelem24_resize_0046ffd0.cpp b/rebuild/src/compiled/00/46/CRetailVectorelem24_resize_0046ffd0.cpp
+index d4f7f6bc7d..78ee4bdf94 100644
+--- a/rebuild/src/compiled/00/46/CRetailVectorelem24_resize_0046ffd0.cpp
++++ b/rebuild/src/compiled/00/46/CRetailVectorelem24_resize_0046ffd0.cpp
+@@ -1,33 +1,11 @@
+-#pragma optimize("s",on)
+-// CRetailVector_elem24::resize(unsigned long, const T&) -- Erase @ 0x00470019 of the tail or Insert @ 0x0047005B of the missing elements (24-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0046FFD0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0x18 ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0x18 ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 24-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x00470019, otherwise
+-// Insert(last, n - size, value) @ 0x0047005B appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement24 {
+-    unsigned char _body[0x18];
+-};
+-
+-struct CRetailVector_elem24 {
+-    SElement24* first;
+-    SElement24* last;
+-    SElement24* end;
+-    SElement24* Erase(SElement24* f, SElement24* l);   // 0x00470019
+-    void Insert(SElement24* where, unsigned long count, const SElement24& value);   // 0x0047005B
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement24& value);
+-};
+-
+-void CRetailVector_elem24::resize(unsigned long n, const SElement24& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase(first + n, last);
+-    else
+-        Insert(last, n - size(), value);
+-}
+\ No newline at end of file
++// std::vector<CAppearanceModifierGraphics::CEntry>::resize(unsigned int new_size, const CEntry& x) -- erase the surplus or insert copies of x
++// Leaf: ?resize@?$vector@UCEntry@CAppearanceModifierGraphics@@V?$allocator@UCEntry@CAppearanceModifierGraphics@@@std@@@std@@QAEXIABUCEntry@CAppearanceModifierGraphics@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0046FFD0, 73 bytes, thiscall, `ret 8`; size-optimised TU.
++// Callees: erase 0x00470019, _M_fill_insert 0x0047005B (both landed under this element type). Caller: CAppearanceModifierGraphics::TransferBinaryIn 0x0046FEE9.
++// Shape: STLport 4.6 resize; the element count is a signed division by 24 (`cdq ; idiv`).
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE    // 0x00470019
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY    // 0x0047005B
++#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
++#include "engine/CAppearanceModifierGraphics.h"
++#pragma optimize("s", on)
++template void std::vector<CAppearanceModifierGraphics::CEntry>::resize(unsigned int, const CAppearanceModifierGraphics::CEntry&);
+diff --git a/rebuild/src/compiled/00/57/CRetailVectorelem12_resize_00579ef5.cpp b/rebuild/src/compiled/00/57/CRetailVectorelem12_resize_00579ef5.cpp
+index 20e610736b..fae531e6fe 100644
+--- a/rebuild/src/compiled/00/57/CRetailVectorelem12_resize_00579ef5.cpp
++++ b/rebuild/src/compiled/00/57/CRetailVectorelem12_resize_00579ef5.cpp
+@@ -1,33 +1,14 @@
+-#pragma optimize("s",on)
+-// CRetailVector_elem12::resize(unsigned long, const T&) -- Erase @ 0x005798A3 of the tail or Insert @ 0x00579B3C of the missing elements (12-byte elements, signed size)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00579EF5, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; mov ebx,[ecx+4] ; push esi ; push edi ; mov edi,[ecx] ; mov eax,ebx ; sub eax,edi ; push 0xc ; cdq ; pop esi ; idiv esi ; mov esi,[n] ; cmp esi,eax ; jae G ; lea eax,[esi+esi*2] ; push ebx ; lea eax,[edi+eax*4] ; push eax ; call Erase ; jmp R ; G: mov ebx,[ecx+4] ; push [value] ; mov eax,ebx ; sub eax,edi ; push 0xc ; pop edi ; cdq ; idiv edi ; sub esi,eax ; push esi ; push ebx ; call Insert ; R: pop edi ; pop esi ; pop ebx ; ret 8
+-// Retail vector resize for 12-byte elements: the size is a signed element count (`cdq / idiv`),
+-// `n` below it erases the tail through Erase(first + n, last) @ 0x005798A3, otherwise
+-// Insert(last, n - size, value) @ 0x00579B3C appends the missing elements (the size is
+-// re-derived from the re-read `last`). The manifest label (`CArray<...>::push_back`) is
+-// propagated. One of 9 bodies of this shape.
+-struct SElement12 {
+-    unsigned char _body[0xc];
+-};
+-
+-struct CRetailVector_elem12 {
+-    SElement12* first;
+-    SElement12* last;
+-    SElement12* end;
+-    SElement12* Erase_005798a3(SElement12* f, SElement12* l);   // 0x005798A3
+-    void Insert_00579b3c(SElement12* where, unsigned long count, const SElement12& value);   // 0x00579B3C
+-    long size() const { return last - first; }
+-    void resize(unsigned long n, const SElement12& value);
+-};
+-
+-void CRetailVector_elem12::resize(unsigned long n, const SElement12& value)
+-{
+-    if (n < (unsigned long)size())
+-        Erase_005798a3(first + n, last);
+-    else
+-        Insert_00579b3c(last, n - size(), value);
+-}
+\ No newline at end of file
++// std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int new_size, const ExperienceSpendInfo& x) -- erase the surplus or insert copies of x
++// Leaf: ?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXIABUExperienceSpendInfo@CTCInventoryExperience@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00579EF5, 73 bytes, thiscall, `ret 8`; size-optimised TU.
++// Callees: erase 0x005798A3, _M_fill_insert 0x00579B3C (both landed under this element type). Caller: the one-argument resize 0x00579F8A.
++// Shape: STLport 4.6 resize; the element count is a signed division by 12 (`cdq ; idiv`).
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE    // 0x005798A3
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY    // 0x00579B3C
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
++#include "engine/CTCInventoryExperience.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int, const CTCInventoryExperience::ExperienceSpendInfo&);
+diff --git a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
+index 8f9461108b..284c269061 100644
+--- a/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
++++ b/rebuild/src/compiled/00/57/CTCInventoryExperience_OnCreate_0057713f.cpp
+@@ -17,6 +17,8 @@
+ // ExperienceSpendMagnitude at +0x204 (PDB offsets minus 0x44: 16-byte debug containers).
+ // Shape: the zero stores (one zero register, ebx) are sunk below the first resize call's argument push and `lea ecx`; they are written
+ // in retail's store order (magnitude first, then the two events).
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
++#include "stlport/fable_containers.h"
+ #pragma optimize("y", off)
+ #pragma optimize("s", on)
+ class CDefPointeeBase { public:
+@@ -58,17 +60,6 @@ public:
+ class CPlayerGui { public:
+     NHeroInformationScreens::CManager* GetPHeroInfoScreensManager() const;   // 0x00437CD0
+ };
+-struct ExperienceSpendInfo {
+-    long currentSpend;      // +0x0
+-    long initialSpend;      // +0x4
+-    long levelUpSpend;      // +0x8
+-};
+-struct SSpendInfoVector {
+-    ExperienceSpendInfo* _M_start;
+-    ExperienceSpendInfo* _M_finish;
+-    ExperienceSpendInfo* _M_end_of_storage;
+-    void resize(unsigned long count);           // 0x00579F8A
+-};
+ struct ExperienceSpendEvent {                   // 8 bytes
+     bool enable;                                // +0
+     bool initiate;                              // +1
+@@ -88,13 +79,18 @@ struct CTCInventoryBase_Experience {            // retail 0x130 bytes
+ };
+ class CTCInventoryExperience : public CTCInventoryBase_Experience, public NHeroInformationScreens::CBase {
+ public:
++    struct ExperienceSpendInfo {                    // Ego_r.pdb, 12 bytes
++        long currentSpend;                          // +0x0
++        long initialSpend;                          // +0x4
++        long levelUpSpend;                          // +0x8
++    };
+     unsigned char _pad_0x134[0x1C8 - 0x134];
+     ExperienceSpendEvent ExperienceSpendAdd;        // +0x1C8
+     ExperienceSpendEvent ExperienceSpendRemove;     // +0x1D0
+     unsigned char _pad_0x1d8[0x1E0 - 0x1D8];
+-    SSpendInfoVector ExperienceSpendValuesPool;     // +0x1E0
+-    SSpendInfoVector ExperienceSpendValuesStats;    // +0x1EC
+-    SSpendInfoVector ExperienceSpendValuesAbility;  // +0x1F8
++    std::vector<ExperienceSpendInfo> ExperienceSpendValuesPool;     // +0x1E0
++    std::vector<ExperienceSpendInfo> ExperienceSpendValuesStats;    // +0x1EC
++    std::vector<ExperienceSpendInfo> ExperienceSpendValuesAbility;  // +0x1F8
+     long ExperienceSpendMagnitude;                  // +0x204
+     void ResetStatIndicatorValues();                // 0x0056E5AB
+     virtual void OnCreate();
+diff --git a/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a.cpp b/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a.cpp
+index aa1ed51b36..c743e80f40 100644
+--- a/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a.cpp
++++ b/rebuild/src/compiled/00/57/vectorEWeaponClass_UmoveEWeaponClass_00579f8a.cpp
+@@ -1,18 +1,12 @@
+-#pragma optimize("s",on)
+-// std::vector<EWeaponClass>::_Umove reconstruction @ 0x00579f8a
+-struct EWeaponClass { int v; };
+-struct Temp { EWeaponClass* a; EWeaponClass* b; EWeaponClass* c; };
+-struct Vec { EWeaponClass* _First; EWeaponClass* _Last; EWeaponClass* _End; };
+-
+-extern "C" void* __cdecl memset(void*, int, unsigned int);
+-#pragma intrinsic(memset)
+-
+-// helper at 0x579ef5: __stdcall taking (Vec* self, Temp* t) -> EWeaponClass*
+-EWeaponClass* __stdcall helper(Vec* self, Temp* t);
+-
+-EWeaponClass* __stdcall _Umove_EWeaponClass_(Vec* self)
+-{
+-    Temp t;
+-    memset(&t, 0, sizeof(Temp));
+-    return helper(self, &t);
+-}
+\ No newline at end of file
++// std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int new_size) -- resize with a zeroed element
++// Leaf: ?resize@?$vector@UExperienceSpendInfo@CTCInventoryExperience@@V?$allocator@UExperienceSpendInfo@CTCInventoryExperience@@@std@@@std@@QAEXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00579F8A, 32 bytes, thiscall, `ret 4`; size-optimised TU.
++// Name: Ego_r.pdb and FableWin.pdb. Callee: resize(unsigned int, const _Tp&) 0x00579EF5, out of line.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY   // 0x00579EF5
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE
++#define FABLE_RETAIL_CTCINVENTORYEXPERIENCE_SPENDINFO
++#include "engine/CTCInventoryExperience.h"
++#include "stlport/fable_containers.h"
++#pragma optimize("s", on)
++template void std::vector<CTCInventoryExperience::ExperienceSpendInfo>::resize(unsigned int);
+diff --git a/rebuild/src/compiled/00/76/STL_unguardedinsertionsortaux_00769c70.cpp b/rebuild/src/compiled/00/76/STL_unguardedinsertionsortaux_00769c70.cpp
+index 7a0f5d4f55..80a0a5fd06 100644
+--- a/rebuild/src/compiled/00/76/STL_unguardedinsertionsortaux_00769c70.cpp
++++ b/rebuild/src/compiled/00/76/STL_unguardedinsertionsortaux_00769c70.cpp
+@@ -1,45 +1,13 @@
+-// std::__unguarded_insertion_sort_aux(pair<unsigned long, C3DVector>* first, pair<unsigned long, C3DVector>* last, pair<unsigned long, C3DVector>*, CKeyPairCompareLess<unsigned long, C3DVector> comp) -- unguarded linear insertion of every element of [first, last)
+-// Leaf: ??$__unguarded_insertion_sort_aux@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00769C70, 64 bytes, `ret 8`.
+-// Callers: the landed SGI sort 0x0076C000 (its inlined __final_insertion_sort) and 0x0076B4AC / 0x0076C059.
+-// Callee: __unguarded_linear_insert 0x00769420 (same instantiation, out of line).
+-// Shape: STLport `__unguarded_insertion_sort_aux(first, last, _Tp*, comp)`, /Gr (__fastcall: first in ecx, last in
+-//   edx, the null value-type pointer and the comparator on the stack). The comparator is loaded once into ebx;
+-//   `_Tp(*i)` is built in the argument area by the pair's user copy constructor (`sub esp,10h ; mov eax,esp`).
+-#include "engine/C3DVector.h"
+-
+-namespace std {
+-
+-template <class _T1, class _T2>
+-class pair {
+-public:
+-    _T1 first;                                              // +0x00 sort key
+-    _T2 second;                                             // +0x04
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef std::pair<unsigned long, C3DVector> SKeyedVector;                 // 16 bytes
+-typedef CKeyPairCompareLess<unsigned long, C3DVector> SKeyedVectorLess;
+-
+-namespace std {
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp);   // 0x00769420
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_insertion_sort_aux(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Compare __comp)
+-{
+-    for (_RandomAccessIter __i = __first; __i != __last; ++__i)
+-        __unguarded_linear_insert(__i, _Tp(*__i), __comp);
+-}
+-
+-template void __fastcall __unguarded_insertion_sort_aux<SKeyedVector*, SKeyedVector, SKeyedVectorLess>(SKeyedVector*, SKeyedVector*, SKeyedVector*, SKeyedVectorLess);
+-
+-}
+\ No newline at end of file
++// std::__unguarded_insertion_sort_aux over std::pair<unsigned long, C3DVector> -- the unguarded tail of the final insertion sort
++// Leaf: ??$__unguarded_insertion_sort_aux@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@00V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00769C70, 64 bytes, __fastcall, `ret 8`. Callers: the final insertion sort expanded in 0x0076C000. Callee: __unguarded_linear_insert 0x00769420.
++// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_UNGUARDED_INSERTION_SORT_AUX_BODY
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::__unguarded_insertion_sort_aux(TElem*, TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/76/STL_unguardedlinearinsert_00769420.cpp b/rebuild/src/compiled/00/76/STL_unguardedlinearinsert_00769420.cpp
+index a1731b789c..e1248d6351 100644
+--- a/rebuild/src/compiled/00/76/STL_unguardedlinearinsert_00769420.cpp
++++ b/rebuild/src/compiled/00/76/STL_unguardedlinearinsert_00769420.cpp
+@@ -1,52 +1,14 @@
+-// std::__unguarded_linear_insert(pair<unsigned long, C3DVector>* last, pair<unsigned long, C3DVector> val, CKeyPairCompareLess<unsigned long, C3DVector> comp) -- shift larger-keyed elements up one slot until val's place is found, then store val
+-// Leaf: ??$__unguarded_linear_insert@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00769420, 80 bytes, `ret 14h`.
+-// Callers: 0x00769C9E (__unguarded_insertion_sort_aux 0x00769C70) and 0x0076AB3F (the __linear_insert of the same
+-//   instantiation). No callees.
+-// Element: the 16-byte (unsigned long key, C3DVector) pair of the landed heap helpers 0x00769470 / 0x00769D50
+-//   (`shl ..,4`, UNSIGNED key compare); C3DVector has a memberwise user copy constructor and no user operator=, so
+-//   element assignment is a four-dword copy.
+-// Shape: STLport `__unguarded_linear_insert(last, val, comp)` from an /Gr algorithm TU (__fastcall: last in ecx, the
+-//   16-byte value and the 4-byte comparator on the stack, `ret 14h`): next = last - 1; while comp(val, *next)
+-//   { *last = *next; last = next; --next; } *last = val. VC rotates the loop (`jae` exit test before it, `jb`
+-//   at the bottom) and keeps val.first in edx.
+-#include "engine/C3DVector.h"
+-
+-namespace std {
+-
+-template <class _T1, class _T2>
+-class pair {
+-public:
+-    _T1 first;                                              // +0x00 sort key
+-    _T2 second;                                             // +0x04
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef std::pair<unsigned long, C3DVector> SKeyedVector;                 // 16 bytes
+-typedef CKeyPairCompareLess<unsigned long, C3DVector> SKeyedVectorLess;
+-
+-namespace std {
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __unguarded_linear_insert(_RandomAccessIter __last, _Tp __val, _Compare __comp)
+-{
+-    _RandomAccessIter __next = __last;
+-    --__next;
+-    while (__comp(__val, *__next)) {
+-        *__last = *__next;
+-        __last = __next;
+-        --__next;
+-    }
+-    *__last = __val;
+-}
+-
+-template void __fastcall __unguarded_linear_insert<SKeyedVector*, SKeyedVector, SKeyedVectorLess>(SKeyedVector*, SKeyedVector, SKeyedVectorLess);
+-
+-}
+\ No newline at end of file
++// std::__unguarded_linear_insert over std::pair<unsigned long, C3DVector> -- move the value down to its place; the caller guarantees a smaller element before it
++// Leaf: ??$__unguarded_linear_insert@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@U10@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00769420, 80 bytes, __fastcall, `ret 14h`. Callers: __linear_insert 0x0076AAE0 and __unguarded_insertion_sort_aux 0x00769C70.
++// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#define FABLE_RETAIL_STLP_UNGUARDED_LINEAR_INSERT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::__unguarded_linear_insert(TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/76/STL_unguardedpartition_00769ac0.cpp b/rebuild/src/compiled/00/76/STL_unguardedpartition_00769ac0.cpp
+index aa8e56245a..70ca7cfaf9 100644
+--- a/rebuild/src/compiled/00/76/STL_unguardedpartition_00769ac0.cpp
++++ b/rebuild/src/compiled/00/76/STL_unguardedpartition_00769ac0.cpp
+@@ -1,67 +1,13 @@
+-// std::__unguarded_partition(pair<unsigned long, C3DVector>* first, pair<unsigned long, C3DVector>* last, pair<unsigned long, C3DVector> pivot, CKeyPairCompareLess<unsigned long, C3DVector> comp) -- Hoare partition around pivot's key, return the split point
+-// Leaf: ??$__unguarded_partition@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00769AC0, 140 bytes, `ret 14h`.
+-// Caller: 0x0076BEB8 (__introsort_loop 0x0076BE30 of the same instantiation). No callees.
+-// Shape: STLport `__unguarded_partition(first, last, pivot, comp)`, /Gr (__fastcall: first in ecx, last in edx, the
+-//   16-byte pivot and the comparator on the stack): both scans are rotated loops on the UNSIGNED key, and
+-//   `iter_swap(first, last)` is inlined (`_Tp tmp = *a; *a = *b; *b = tmp;`). Only pivot.first is ever read, so VC
+-//   parks tmp's three vector words in the pivot's dead argument slots (`[esp+18h..20h]`).
+-#include "engine/C3DVector.h"
+-
+-namespace std {
+-
+-template <class _T1, class _T2>
+-class pair {
+-public:
+-    _T1 first;                                              // +0x00 sort key
+-    _T2 second;                                             // +0x04
+-    pair(const pair& o) : first(o.first), second(o.second) { }
+-};
+-
+-}
+-
+-template <class K, class V> class CKeyPairCompareLess { public:
+-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
+-};
+-
+-typedef std::pair<unsigned long, C3DVector> SKeyedVector;                 // 16 bytes
+-typedef CKeyPairCompareLess<unsigned long, C3DVector> SKeyedVectorLess;
+-
+-namespace std {
+-
+-template <class _ForwardIter1, class _ForwardIter2, class _Tp>
+-inline void __iter_swap(_ForwardIter1 __a, _ForwardIter2 __b, _Tp*)
+-{
+-    _Tp __tmp = *__a;
+-    *__a = *__b;
+-    *__b = __tmp;
+-}
+-
+-template <class _Tp> inline _Tp* __value_type(const _Tp*) { return (_Tp*)0; }
+-
+-template <class _ForwardIter1, class _ForwardIter2>
+-inline void iter_swap(_ForwardIter1 __i1, _ForwardIter2 __i2)
+-{
+-    __iter_swap(__i1, __i2, __value_type(__i1));
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot, _Compare __comp)
+-{
+-    for (;;) {
+-        while (__comp(*__first, __pivot))
+-            ++__first;
+-        --__last;
+-        while (__comp(__pivot, *__last))
+-            --__last;
+-        if (!(__first < __last))
+-            return __first;
+-        iter_swap(__first, __last);
+-        ++__first;
+-    }
+-}
+-
+-template SKeyedVector* __fastcall __unguarded_partition<SKeyedVector*, SKeyedVector, SKeyedVectorLess>(SKeyedVector*, SKeyedVector*, SKeyedVector, SKeyedVectorLess);
+-
+-}
+\ No newline at end of file
++// std::__unguarded_partition over std::pair<unsigned long, C3DVector> -- Hoare partition around the pivot's key; returns the split point
++// Leaf: ??$__unguarded_partition@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIPAU?$pair@KVC3DVector@@@0@PAU10@0U10@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00769AC0, 140 bytes, __fastcall, `ret 14h`. Only caller: 0x0076BE30 (__introsort_loop of the same sort).
++// Name: STLport 4.6 _algo.c with the element and compare types of the sort's landed callers (0x0076C750).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template TElem* __fastcall std::__unguarded_partition(TElem*, TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/76/global_InsertionSort0076aec0_0076aec0.cpp b/rebuild/src/compiled/00/76/global_InsertionSort0076aec0_0076aec0.cpp
+index f96926dffe..912c3bd180 100644
+--- a/rebuild/src/compiled/00/76/global_InsertionSort0076aec0_0076aec0.cpp
++++ b/rebuild/src/compiled/00/76/global_InsertionSort0076aec0_0076aec0.cpp
+@@ -1,36 +1,13 @@
+-// _global::InsertionSort_0076aec0(SPair* first, SPair* last, SCompare comp) -- insertion-sort [first, last) of 16-byte {key, 3-long record} elements by linear insertion of each element
+-// Leaf: InsertionSort_0076aec0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076AEC0, length 79 bytes (`ret 4`).
+-// Identity: the catalog `_Move<...>` label is propagated; the landed callers (SGI `sort` / `__final_insertion_sort`) name this
+-//   body `__insertion_sort`. Callee: `__linear_insert(first, last, value, comp)` @ 0x0076AAE0 (`__fastcall`; its manifest
+-//   label is propagated too). The element type stays descriptive (key word first, as the CKeyPairCompareLess callers sort).
+-// Callers: the landed SGI sort 0x0076C000 (inlined __final_insertion_sort, two calls) and the assign helper 0x0076B320.
+-// Shape: SGI/STLport `__insertion_sort(first, last, comp)`, `__fastcall` (first in ecx, last in edx, the 4-byte functor on
+-//   the stack, `ret 4`): an empty range returns at once; for every i in [first + 1, last) the out-of-line
+-//   `__linear_insert(first, i, *i, comp)` is called with the element passed BY VALUE (STLport supplies `*__i` as `__val`):
+-//   the functor is pushed, `sub esp,N ; mov eax,esp` reserves the value slot and the copy constructor fills it in place.
+-//   The record's user copy constructor puts the induction register at +0x0c (= &second + 8); the functor is loaded before
+-//   the key word.
+-struct SRecord12 {                              // 3-long record with its own user copy constructor
+-    long m_a, m_b, m_c;
+-    SRecord12(const SRecord12& o) : m_a(o.m_a), m_b(o.m_b), m_c(o.m_c) { }
+-};
+-
+-struct SPair {                                  // 16-byte {key, record} element
+-    long        first;                          // +0x00
+-    SRecord12   second;                         // +0x04
+-};
+-
+-struct SCompare {                               // 4-byte comparison functor passed by value (plain dword push)
+-    void* m_context;
+-};
+-
+-void __fastcall LinearInsert_0076aae0(SPair* first, SPair* last, SPair value, SCompare comp);   // 0x0076AAE0
+-
+-void __fastcall InsertionSort_0076aec0(SPair* first, SPair* last, SCompare comp)
+-{
+-    if (first == last)
+-        return;
+-    for (SPair* i = first + 1; i != last; ++i)
+-        LinearInsert_0076aae0(first, i, *i, comp);
+-}
+\ No newline at end of file
++// std::__insertion_sort over std::pair<unsigned long, C3DVector> -- insertion sort of a short range
++// Leaf: ??$__insertion_sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076AEC0, 79 bytes, __fastcall, `ret 4`. Callers: the final insertion sort expanded in 0x0076C000. Callee: __linear_insert 0x0076AAE0.
++// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_INSERTION_SORT_BODY
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::__insertion_sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/76/global_SortSElement160076c000_0076c000.cpp b/rebuild/src/compiled/00/76/global_SortSElement160076c000_0076c000.cpp
+index 6c7577e472..302a24c5f0 100644
+--- a/rebuild/src/compiled/00/76/global_SortSElement160076c000_0076c000.cpp
++++ b/rebuild/src/compiled/00/76/global_SortSElement160076c000_0076c000.cpp
+@@ -1,48 +1,13 @@
+-// SGI sort<SElement16*, Compare>(16-byte elements) -- introsort loop @ 0x0076BE30 to depth 2*lg(n), then the final insertion sort (inlined: threshold 16)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076C000, oracle length 115 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push edi ; mov ebx,edx ; mov edi,ecx ; cmp edi,ebx ; je E ; (n = (last - first) / 16) ; xor ecx,ecx ; cmp eax,1 ; je K ; L: sar eax,1 ; inc ecx ; cmp eax,1 ; jne L ; K: push ebp ; mov ebp,[comp] ; push ebp ; lea eax,[ecx+ecx] ; push eax ; push 0 ; mov edx,ebx ; mov ecx,edi ; call __introsort_loop ; cmp esi,10h ; mov ecx,edi ; push ebp ; jle S ; lea esi,[edi+0x100] ; mov edx,esi ; call __insertion_sort ; push ebp ; push 0 ; mov edx,ebx ; mov ecx,esi ; call __unguarded_insertion_sort_aux ; ... ret 4 ; S: mov edx,ebx ; call __insertion_sort ; ... ret 4
+-// SGI-STL `sort(first, last, comp)`: for a non-empty range run `__introsort_loop(first, last,
+-// (T*)0, __lg(last - first) * 2, comp)` (`__lg` is the shift-count loop) and then
+-// `__final_insertion_sort`: inlined here -- ranges longer than __stl_threshold (16) get `__insertion_sort(first, first + 16, comp)` followed by `__unguarded_insertion_sort_aux(first + 16, last, (T*)0, comp)`, shorter ones a single `__insertion_sort`.
+-// The comparator is a 4-byte functor passed by value. /Gr TU (__fastcall: first in ecx, last
+-// in edx, comp on the stack). Labels (`make_heap`, `HeapSort`, `Introsort_TripletPartition`) are
+-// propagated; the body is SGI's `sort`. One of 22 bodies of this shape.
+-#include "fable_compiler.h"
+-struct SElement16 {
+-    unsigned char _body[0x10];
+-};
+-
+-struct SCompare {                        // 4-byte comparison functor passed by value
+-    void* m_context;
+-};
+-
+-template<class Size> inline Size Lg(Size n)
+-{
+-    Size k;
+-    for (k = 0; n != 1; n >>= 1)
+-        ++k;
+-    return k;
+-}
+-
+-void __fastcall IntrosortLoop_0076be30(SElement16* first, SElement16* last, SElement16* valueType, long depthLimit, SCompare comp);   // 0x0076BE30
+-void __fastcall InsertionSort_0076aec0(SElement16* first, SElement16* last, SCompare comp);   // 0x0076AEC0
+-void __fastcall UnguardedInsertionSortAux_00769c70(SElement16* first, SElement16* last, SElement16* valueType, SCompare comp);   // 0x00769C70
+-FABLE_FORCEINLINE void FinalInsertionSort(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (last - first > 16) {
+-        InsertionSort_0076aec0(first, first + 16, comp);
+-        UnguardedInsertionSortAux_00769c70(first + 16, last, (SElement16*)0, comp);
+-    }
+-    else
+-        InsertionSort_0076aec0(first, last, comp);
+-}
+-void __fastcall Sort_SElement16_0076c000(SElement16* first, SElement16* last, SCompare comp)
+-{
+-    if (first != last) {
+-        IntrosortLoop_0076be30(first, last, (SElement16*)0, Lg(last - first) * 2, comp);
+-        FinalInsertionSort(first, last, comp);
+-    }
+-}
+\ No newline at end of file
++// std::sort over std::pair<unsigned long, C3DVector> -- sort of the particle vector parameters (VectorParams)
++// Leaf: ??$sort@PAU?$pair@KVC3DVector@@@std@@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076C000, 115 bytes, __fastcall. Callers: CParticleUpdateParameters<unsigned long, unsigned long>::Update 0x0076C750 and others. Callees: __introsort_loop 0x0076BE30, __insertion_sort 0x0076AEC0, __unguarded_insertion_sort_aux 0x00769C70.
++// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_FASTCALL_BODY
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::sort(TElem*, TElem*, TLess);
+diff --git a/rebuild/src/compiled/00/76/global_linearinsert_0076aae0.cpp b/rebuild/src/compiled/00/76/global_linearinsert_0076aae0.cpp
+index 6dda92f51e..7f04af0050 100644
+--- a/rebuild/src/compiled/00/76/global_linearinsert_0076aae0.cpp
++++ b/rebuild/src/compiled/00/76/global_linearinsert_0076aae0.cpp
+@@ -1,50 +1,13 @@
+-// __linear_insert(SElement16* first, SElement16* last, SElement16 value, SKeyLess comp) -- STLport sort helper for 16-byte records keyed by an unsigned first word (the chunk label CCompressorZlib::SetupStream is propagated over byte-identical bodies): shift [first, last) up one slot and put value at first when it sorts before *first, else run the unguarded insert from last
+-// Retry 10b: the record is a key word plus a 12-byte payload struct with a user memberwise copy constructor (implicit outer copy);
+-// a flat four-member record with its own copy constructor sinks the key store below the other three (the parked shape).
+-// Leaf: __linear_insert
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x0076AAE0, 105 bytes.
+-// Callees: __copy_backward(first, last, result, const random_access_iterator_tag&, ptrdiff_t*) 0x00768B30,
+-//          __unguarded_linear_insert(last, value, comp) 0x00769420.
+-//
+-// Shape: the manifest's CCompressorZlib::SetupStream label is propagated over byte-identical bodies;
+-// the code is STLport `__linear_insert(first, last, val, comp)` from a /Gr TU (GOTCHAS: SGI/STLport
+-// algorithm templates are __fastcall: first in ecx, last in edx, the 16-byte value and the 4-byte
+-// empty comparator on the stack, `ret 14h`). The comparator's operator() is inlined (`cmp edi,[esi] ;
+-// jae` = unsigned key less-than); copy_backward reaches __copy_backward with the iterator tag bound to
+-// a const reference -- the empty temporary is homed in the comparator's dead argument slot (`lea
+-// eax,[esp+20h]`) -- and a null distance pointer; the record has a user memberwise copy constructor,
+-// so the by-value value for __unguarded_linear_insert is built in the argument area (`sub esp,10h ;
+-// mov eax,esp`) after the comparator push.
+-struct random_access_iterator_tag {
+-    random_access_iterator_tag() { }
+-};
+-
+-struct SPayload12 {                         // 12-byte payload with a user memberwise copy constructor
+-    long m_value0;                          // +0x00
+-    long m_value1;                          // +0x04
+-    long m_value2;                          // +0x08
+-    SPayload12(const SPayload12& o) : m_value0(o.m_value0), m_value1(o.m_value1), m_value2(o.m_value2) { }
+-};
+-
+-struct SElement16 {
+-    unsigned long m_key;                    // +0x00 sort key
+-    SPayload12 m_payload;                   // +0x04
+-};
+-
+-struct SKeyLess {                           // empty comparator, passed by value (4-byte slot)
+-    bool operator()(const SElement16& a, const SElement16& b) const { return a.m_key < b.m_key; }
+-};
+-
+-SElement16* __fastcall __copy_backward(SElement16* first, SElement16* last, SElement16* result,
+-                                       const random_access_iterator_tag& tag, int* distance);   // 0x00768B30
+-void __fastcall __unguarded_linear_insert(SElement16* last, SElement16 value, SKeyLess comp);   // 0x00769420
+-
+-void __fastcall __linear_insert(SElement16* first, SElement16* last, SElement16 value, SKeyLess comp)
+-{
+-    if (comp(value, *first)) {
+-        __copy_backward(first, last, last + 1, random_access_iterator_tag(), (int*)0);
+-        *first = value;
+-    } else {
+-        __unguarded_linear_insert(last, value, comp);
+-    }
+-}
+\ No newline at end of file
++// std::__linear_insert over std::pair<unsigned long, C3DVector> -- insert the value at the front (moving the range up) or by the unguarded insert
++// Leaf: ??$__linear_insert@PAU?$pair@KVC3DVector@@@std@@U12@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@0U10@V?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076AAE0, 105 bytes, __fastcall. Caller: 0x0076AEC0. Callees: __copy_backward 0x00768B30, __unguarded_linear_insert 0x00769420.
++// Name: STLport 4.6 _algo.c with the element and compare types that the landed callers of the sort bind (CParticleUpdateParameters::CParticleUpdateCCompareVector).
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_SORT_INTERNALS
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::__linear_insert(TElem*, TElem*, TElem, TLess);
+diff --git a/rebuild/src/compiled/00/76/std_introsortloop_0076be30.cpp b/rebuild/src/compiled/00/76/std_introsortloop_0076be30.cpp
+index 5c85cbf48d..664a7c03c6 100644
+--- a/rebuild/src/compiled/00/76/std_introsortloop_0076be30.cpp
++++ b/rebuild/src/compiled/00/76/std_introsortloop_0076be30.cpp
+@@ -1,96 +1,14 @@
+-// std::__introsort_loop(pair<unsigned long,C3DVector>* first, pair<unsigned long,C3DVector>* last, pair<unsigned long,C3DVector>*, int depth_limit, CParticleUpdateCCompareVector<unsigned long> comp) -- STLport introsort loop for the particle vector-parameter map: median-of-three partition and recurse on the right part while more than 16 pairs remain, falling back to partial_sort when the depth limit runs out
+-// Leaf: ??$__introsort_loop@
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0076BE30, 210 bytes, /Gr `__fastcall` `ret 0Ch` (first in ecx -> edi, last in
+-//   edx -> ebx; the value-type tag pointer, the depth limit and the empty comparator on the stack).
+-// Callees: __unguarded_partition @ 0x00769AC0 (first/last in ecx/edx, the 16-byte pivot by value, the comparator),
+-//   itself, __partial_sort @ 0x0076B530 (first, middle, last, (T*)0, comp).
+-// Caller: STLport sort 0x0076C000 (landed: `sort<pair<unsigned long,C3DVector>*>` reached from
+-//   NParticleEngine::CParticleUpdateParameters<unsigned long,unsigned long>::Update 0x0076C750, VectorParams.Sort()).
+-// Element: std::pair<unsigned long, C3DVector> (16 bytes; the key compared UNSIGNED: `jae`/`jb`), comparator
+-//   CParticleUpdateCCompareVector<unsigned long> (FableWin.pdb), empty: `a.first < b.first`.
+-// Label correction: catalogued as `Sort_IntrosortPhase_4UintElem`; the body is STLport `__introsort_loop`.
+-// Shape: STLport `while (last - first > __stl_threshold) { if (depth_limit == 0) { partial_sort(first, last, last, comp);
+-//   return; } --depth_limit; cut = __unguarded_partition(first, last, _Tp(__median(*first, *(first + (last - first) / 2),
+-//   *(last - 1), comp)), comp); __introsort_loop(cut, last, (_Tp*)0, depth_limit, comp); last = cut; }` -- `__median` is
+-//   inline here (the key compares are visible), the pivot is built in the argument area by STLport's explicit pair copy
+-//   constructor, and the decremented depth is stored back to its argument slot.
+-#include "engine/C3DVector.h"
+-
+-namespace std {
+-
+-template <class _T1, class _T2> struct pair {
+-    _T1 first;
+-    _T2 second;
+-    pair(const pair& __o) : first(__o.first), second(__o.second) { }
+-};
+-
+-const int __stl_threshold = 16;
+-
+-template <class _Tp, class _Compare>
+-inline const _Tp& __median(const _Tp& __a, const _Tp& __b, const _Tp& __c, _Compare __comp)
+-{
+-    if (__comp(__a, __b))
+-        if (__comp(__b, __c))
+-            return __b;
+-        else if (__comp(__a, __c))
+-            return __c;
+-        else
+-            return __a;
+-    else if (__comp(__a, __c))
+-        return __a;
+-    else if (__comp(__b, __c))
+-        return __c;
+-    else
+-        return __b;
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-_RandomAccessIter __fastcall __unguarded_partition(_RandomAccessIter __first, _RandomAccessIter __last, _Tp __pivot,
+-                                                   _Compare __comp);                                   // 0x00769AC0
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-void __fastcall __partial_sort(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last, _Tp*,
+-                               _Compare __comp);                                                     // 0x0076B530
+-
+-template <class _RandomAccessIter, class _Tp, class _Compare>
+-inline void __partial_sort_front(_RandomAccessIter __first, _RandomAccessIter __middle, _RandomAccessIter __last,
+-                                 _Tp*, _Compare __comp)
+-{
+-    __partial_sort(__first, __middle, __last, (_Tp*)0, __comp);
+-}
+-
+-template <class _RandomAccessIter, class _Tp, class _Size, class _Compare>
+-void __fastcall __introsort_loop(_RandomAccessIter __first, _RandomAccessIter __last, _Tp*, _Size __depth_limit,
+-                                 _Compare __comp)
+-{
+-    while (__last - __first > __stl_threshold) {
+-        if (__depth_limit == 0) {
+-            __partial_sort_front(__first, __last, __last, (_Tp*)0, __comp);
+-            return;
+-        }
+-        --__depth_limit;
+-        _RandomAccessIter __cut =
+-            __unguarded_partition(__first, __last,
+-                                  _Tp(__median(*__first, *(__first + (__last - __first) / 2), *(__last - 1), __comp)),
+-                                  __comp);
+-        __introsort_loop(__cut, __last, (_Tp*)0, __depth_limit, __comp);
+-        __last = __cut;
+-    }
+-}
+-
+-}
+-
+-namespace NParticleEngine {
+-template <class TOwner, class TValue> class CParticleUpdateParameters {
+-public:
+-    template <class TKey> struct CParticleUpdateCCompareVector {
+-        bool operator()(const std::pair<TKey, C3DVector>& a, const std::pair<TKey, C3DVector>& b) const { return a.first < b.first; }
+-    };
+-};
+-}
+-
+-typedef std::pair<unsigned long, C3DVector> CKeyedVector;
+-typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> CCompareVector;
+-
+-template void __fastcall std::__introsort_loop<CKeyedVector*, CKeyedVector, int, CCompareVector>(
+-    CKeyedVector*, CKeyedVector*, CKeyedVector*, int, CCompareVector);
+\ No newline at end of file
++// std::__introsort_loop over std::pair<unsigned long, C3DVector> -- STLport's introsort loop for the particle vector parameters
++// Leaf: ??$__introsort_loop@PAU?$pair@KVC3DVector@@@std@@U12@HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@std@@YIXPAU?$pair@KVC3DVector@@@0@00HV?$CParticleUpdateCCompareVector@K@?$CParticleUpdateParameters@KK@NParticleEngine@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0076BE30, 210 bytes, __fastcall, `ret 0Ch`. Callers: std::sort 0x0076C000 and itself.
++// Callees: __unguarded_partition 0x00769AC0, __partial_sort 0x0076B530.
++// Name: STLport 4.6 _algo.c; the compare type is the class CParticleUpdateCCompareVector of the shared header.
++// Form: explicit instantiation of the shared header's body.
++#define FABLE_RETAIL_CVECTORMAP_INSERT
++#define FABLE_RETAIL_STLP_SORT_FASTCALL
++#define FABLE_RETAIL_STLP_INTROSORT_LOOP
++#include "stlport/fable_containers.h"
++#include "engine/NParticleEngine_CParticleUpdateParameters.h"
++typedef std::pair<unsigned long, C3DVector> TElem;
++typedef NParticleEngine::CParticleUpdateParameters<unsigned long, unsigned long>::CParticleUpdateCCompareVector<unsigned long> TLess;
++template void __fastcall std::__introsort_loop(TElem*, TElem*, TElem*, int, TLess);
+diff --git a/rebuild/src/compiled/00/ab/CRetailVectorpod8_erase_00abea40.cpp b/rebuild/src/compiled/00/ab/CRetailVectorpod8_erase_00abea40.cpp
+index 2504017b5f..55b6858310 100644
+--- a/rebuild/src/compiled/00/ab/CRetailVectorpod8_erase_00abea40.cpp
++++ b/rebuild/src/compiled/00/ab/CRetailVectorpod8_erase_00abea40.cpp
+@@ -1,35 +1,7 @@
+-// CRetailVector_pod8::erase(_pod8*, _pod8*) -- move the tail down with the inlined SGI counted copy, set `last`, return the first iterator
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ABEA40, oracle length 59 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  mov eax,[f] ; push esi ; mov esi,[ecx+4] ; push edi ; mov edi,[l] ; sub esi,edi ; sar esi,3 ; test esi,esi ; mov edx,eax ; jle E ; sub edi,eax ; push ebx ; L: (copy 8 bytes from [edi+edx] to [edx]) ; add edx,0x8 ; dec esi ; jne L ; pop ebx ; E: pop edi ; mov [ecx+4],edx ; pop esi ; ret 8
+-// Retail vector erase for 8-byte trivially-copyable elements: `last = copy(l, last, f)` with the
+-// SGI counted `__copy` inlined (the compiler folds the source pointer into an offset from the
+-// destination), then the first iterator is returned. One of 12 bodies of this shape.
+-struct SElement8 {
+-    unsigned char _body[0x8];
+-};
+-
+-struct CRetailVector_pod8 {
+-    SElement8* first;
+-    SElement8* last;
+-    SElement8* end;
+-    static SElement8* Copy(SElement8* f, SElement8* l, SElement8* result)
+-    {
+-        for (long n = l - f; n > 0; --n) {
+-            *result = *f;
+-            ++f;
+-            ++result;
+-        }
+-        return result;
+-    }
+-    SElement8* erase(SElement8* f, SElement8* l);
+-};
+-
+-SElement8* CRetailVector_pod8::erase(SElement8* f, SElement8* l)
+-{
+-    SElement8* s = Copy(l, last, f);
+-    last = s;
+-    return f;
+-}
+\ No newline at end of file
++// std::vector<C3DVertexBlend2>::erase(C3DVertexBlend2* first, C3DVertexBlend2* last) -- STLport 4.6 range erase: move the tail down, set the finish, return first
++// Leaf: ?erase@?$vector@VC3DVertexBlend2@@V?$allocator@VC3DVertexBlend2@@@std@@@std@@QAEPAVC3DVertexBlend2@@PAV3@0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00ABEA40, 59 bytes, thiscall, `ret 8`. Caller: C3DGroup2::Resize 0x00AC41D0.
++// Shape: the SGI counted __copy inlined (the source pointer folded into an offset from the destination); the element's destructor is trivial.
++#include "engine/C3DVertexBlend2.h"
++#include "stlport/fable_containers.h"
++template C3DVertexBlend2* std::vector<C3DVertexBlend2>::erase(C3DVertexBlend2*, C3DVertexBlend2*);
+diff --git a/rebuild/src/compiled/00/ac/C3DGroup2_Resize_00ac41d0.cpp b/rebuild/src/compiled/00/ac/C3DGroup2_Resize_00ac41d0.cpp
+index 2f4e1d4577..b83485086d 100644
+--- a/rebuild/src/compiled/00/ac/C3DGroup2_Resize_00ac41d0.cpp
++++ b/rebuild/src/compiled/00/ac/C3DGroup2_Resize_00ac41d0.cpp
+@@ -1,34 +1,16 @@
+-// CSimulationTable_00ac41d0::Resize(unsigned long count) -- resize the 8-byte-entry vector at +4: erase the tail when shrinking, else insert default entries at the end
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AC41D0, length 80 bytes.
+-// Callees: the vector's erase @ 0x00ABEA40 (landed CRetailVector_pod8::erase: first+count, last) and insert @ 0x00AC42F0 (at last, count - size, a default entry
+-// in the two-word frame; the manifest labels are propagated). Shape: `add ecx,4` forms the vector, the size (`sub ; sar 3`) is recomputed for the insert arm,
+-// the default entry's constructor is empty (the frame words are never written). The chunk label "CEnginePrimitiveSimulationInfo::FindSimulation" is propagated;
+-// the class is named by address.
+-struct SSimulationEntry { void* m_pSimulation; long m_tag; SSimulationEntry() { } };   // 8 bytes; the default constructor writes nothing
++// C3DGroup2::Resize(unsigned long size) -- resize the group's vertex blends (+0x04)
++// Leaf: ?Resize@C3DGroup2@@QAEXK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AC41D0, 80 bytes, thiscall, `ret 4`.
++// Name: Ego_r.pdb and FableWin.pdb; landed caller CParticleProgram::ReadGroups 0x00AE3A60.
++// Callees: vector<C3DVertexBlend2>::erase 0x00ABEA40 and _M_fill_insert 0x00AC42F0; resize(n) and resize(n, x) are expanded. The two frame words of the
++//   default element are never written: the element class has no initialising constructor.
++#define FABLE_RETAIL_C3DGROUP2
++#define FABLE_RETAIL_C3DGROUP2_RESIZE
++#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
++#define FABLE_RETAIL_STLP_VECTOR_FILL_INSERT_DECL_ONLY
++#include "engine/C3DGroup2.h"
+ 
+-struct CRetailVector_simulation {
+-    SSimulationEntry* m_pFirst;
+-    SSimulationEntry* m_pLast;
+-    SSimulationEntry* m_pEnd;
+-    unsigned long size() const { return m_pLast - m_pFirst; }
+-    SSimulationEntry* erase(SSimulationEntry* first, SSimulationEntry* last);                       // 0x00ABEA40
+-    void insert(SSimulationEntry* where, unsigned long count, const SSimulationEntry& value);     // 0x00AC42F0
+-    void resize(unsigned long count)
+-    {
+-        if (count < size())
+-            erase(m_pFirst + count, m_pLast);
+-        else
+-            insert(m_pLast, count - size(), SSimulationEntry());
+-    }
+-};
+-
+-struct CSimulationTable_00ac41d0 {
+-    long                     m_a;
+-    CRetailVector_simulation m_entries;            // +0x04
+-    void Resize(unsigned long count);
+-};
+-
+-void CSimulationTable_00ac41d0::Resize(unsigned long count)
++void C3DGroup2::Resize(unsigned long size)
+ {
+-    m_entries.resize(count);
+-}
+\ No newline at end of file
++    VertexBlends.resize(size);
++}

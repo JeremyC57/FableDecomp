@@ -1,0 +1,13 @@
+e/engine/CString.h
+e/engine/LHA_CBank.h
+e/libpk/CAudioFormat.h
+e/libpk/CBankProcessor.h
+e/libpk/CCustomDriver.h
+e/libpk/CDriverGroup.h
+e/libpk/CItem.h
+e/libpk/CSoundAtmos.h
+e/libpk/CSoundEventManager.h
+e/libpk/CSoundSystemOwner.h
+e/libpk/CSoundSystemVisitors.h
+e/libpk/CStreamSoundBank.h
+e/libpk/PKCCustomDrivers.h

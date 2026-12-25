@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceSprite_Alloc_004d4488.cpp
++++ b/rebuild/src/compiled/00/4d/NGraphicAppearanceCTCGraphicAppearanceSprite_Alloc_004d4488.cpp
+@@ -1,3 +1,4 @@
++// Leaf: ?Alloc@CTCGraphicAppearanceSprite@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+ #pragma optimize("s",on)
+ // NGraphicAppearance::CTCGraphicAppearanceSprite::Alloc(CThing&) -- factory: new CTCGraphicAppearanceSprite(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4488, oracle length 29 bytes.
+@@ -10,13 +11,18 @@
+ // argument, returning the new object (or null). One of 338 bodies of this shape; the class
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ class CThing;
++class CTCBase;
+ 
+-struct CTCGraphicAppearanceSprite {
++namespace NGraphicAppearance {
++class CTCGraphicAppearanceSprite { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0x30];       // sizeof(CTCGraphicAppearanceSprite) = 0x30
+-    CTCGraphicAppearanceSprite(CThing* owner);                   // 0x0077C3E0
++    CTCGraphicAppearanceSprite(CThing& owner);                   // 0x0077C3E0
+ };
++}
+ 
+-CTCGraphicAppearanceSprite* __fastcall CTCGraphicAppearanceSprite_Alloc(CThing* owner)
++// Naming: ?Alloc@CTCGraphicAppearanceSprite@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
++CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceSprite::Alloc(CThing& thing)
+ {
+-    return new CTCGraphicAppearanceSprite(owner);
++    return (CTCBase*)new NGraphicAppearance::CTCGraphicAppearanceSprite(thing);
+ }
+\ No newline at end of file

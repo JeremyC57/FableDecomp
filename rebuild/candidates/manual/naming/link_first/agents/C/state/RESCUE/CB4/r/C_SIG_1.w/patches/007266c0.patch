@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/72/CTCPhysicsNavigator_CTCPhysicsNavigator_007266c0.cpp
++++ b/rebuild/src/compiled/00/72/CTCPhysicsNavigator_CTCPhysicsNavigator_007266c0.cpp
+@@ -29,12 +29,12 @@
+     bool      ForcedMoveToPosSet : 1;       // +0xad bit 0
+     bool      ForcedMoveToPosUsePhysics : 1;// +0xad bit 1
+     virtual void v000();
+-    CTCPhysicsNavigator(CThing* thing);
++    CTCPhysicsNavigator(CThing& thing);
+ };
+ #pragma pack(pop)
+ 
+-CTCPhysicsNavigator::CTCPhysicsNavigator(CThing* thing)
+-    : CTCPhysicsStandard(*thing), Navigating(false), AdditionalImpulse(0.0f, 0.0f, 0.0f)
++CTCPhysicsNavigator::CTCPhysicsNavigator(CThing& thing)
++    : CTCPhysicsStandard(thing), Navigating(false), AdditionalImpulse(0.0f, 0.0f, 0.0f)
+ {
+     ForcedMoveToPosSet = false;
+     ForcedMoveToPosUsePhysics = false;
