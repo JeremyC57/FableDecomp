@@ -55,3 +55,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 54	C_MODEDEL_1	35	56a00de9ee	41abb84c80	KIT_C_MODEDEL_1_GATES_PASS	agents/C/kits/C_MODEDEL_1	nothing
 55	C_CTCTAB_1	106	4c5863b3f6	c87feafef3	KIT_C_CTCTAB_1_GATES_PASS	agents/C/kits/C_CTCTAB_1	nothing
 56	C_UITABLES_2	101	f51b0cf9b5	41abb84c80	KIT_C_UITABLES_2_GATES_PASS	agents/C/kits/C_UITABLES_2	nothing
+57	C_PRIMHANDLE_1	5	0b6791a440	f9622cd302	KIT_C_PRIMHANDLE_1_GATES_PASS	agents/C/kits/C_PRIMHANDLE_1	nothing
