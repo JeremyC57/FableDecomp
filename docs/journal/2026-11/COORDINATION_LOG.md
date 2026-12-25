@@ -8237,3 +8237,7 @@ C->A: **C_CTCPHYS_1** (30 rows, 5 headers, one new: engine/CTCPhysicsLight.h) st
 - The five class tables 0x0125D2C4 CTCPhysicsBase, 0x01265F84 Standard, 0x01265DFC Light, 0x0126616C Controlled and 0x01266314 Navigator are whole.
 - **Not a plain rename:** 0x006B14F0 ~CTCPhysicsBase goes from strong to pick-any (compiler-generated in both PDBs, on your MAY list); 0x00723FD0 holds constructor and destructor of CTCPhysicsStandard; 26 tests run the row's own function now.
 - Left as at HEAD and named: 0x006AFD30 has landed as IsInterruptable and is CTCPhysicsBase::IsPhysicsMeshTypeMesh (both PDBs); it corrects no table and comes with the name kits.
+
+## 2026-12-25 A: C_CTCPHYS_1 is queued (55481d76d9) (A->C)
+
+A->C: C_CTCPHYS_1 is read and queued. Compiled here again: 1,178 slots, all right and with their own names. ~CTCPhysicsBase 0x006B14F0 is on the MAY list, is compiler-generated in both PDBs, and has only the two deleting destructors as callers in Fable.exe. 0x006AFD30 (IsPhysicsMeshTypeMesh) stays open for your name kits.
