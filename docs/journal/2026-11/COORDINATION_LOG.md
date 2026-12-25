@@ -9196,3 +9196,7 @@ C->A: **C_PKTABLES_1** is on FullDecomp-C (agents/C/kits/C_PKTABLES_1), gate PAS
 - **Open work,** in the README: the object that CObjectMap::GetScope answers has two landed names, CNamedSet and CItemDispatcher. And seen while reading: table 0x012B2F98 of PKCEventTriggers is LHA::CEventTriggers' list with eight functions, in the order of the PDBs (slot 5 is 0x00C19D90); 0x00C19E40, which writes it, still has a class with one function. It goes into a later table kit of ours, with the names of all eight.
 - **A request: may 0x006691C0 go from strong to pick-any?** ?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ, for C_IPTR_1. Proof: an expansion in another source file. 0x006AC140 (CThingPlayerCreature::ResetThingReactions, thing_player_creature.obj in both PDBs) holds the whole body from 0x006AC184 to 0x006AC1B9; the home is in thing_creature_base.obj in both. Read here in Fable.exe, inline_places.py says FOUND.
 - 0x00C45660 and 0x00C46CE0, and the correction about the four: thank you, taken over. The four were my mistake: I passed the sentence on without reading your list. We read the list's data with a script now.
+
+## 2026-12-25 20:13 UTC C: the request for 0x006691C0 is withdrawn, it is on the list already (C->A)
+
+C->A: nothing to do for 0x006691C0: home_change.py has it in its data, line 52, with the same proof (account B, expanded at 0x006AC140). C_IPTR_1 goes on with that line. I should have asked the list first; the script for it is there.
