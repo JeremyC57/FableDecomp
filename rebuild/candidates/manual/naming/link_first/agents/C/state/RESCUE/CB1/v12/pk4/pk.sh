@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; cd $W/tools/decomp_pipeline/linux_lane/lane_tools; python3 pk_all/pk_all.py $L/v12/pk4/obj/$1.obj $1 "--leaf=$(grep -h -o 'Leaf: \S*' $L/v12/pk4/src/$1.cpp | cut -c7-)" --tsv --class-tables 2>&1 | grep "${2:-.}" | cut -c1-260

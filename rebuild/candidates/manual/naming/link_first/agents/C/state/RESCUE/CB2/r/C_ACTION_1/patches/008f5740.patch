@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
-index 0313da0..0e5eb9c 100644
+index 0313da0..00a5856 100644
 --- a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
 +++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_Clone_008f5740.cpp
-@@ -14,21 +14,80 @@
+@@ -14,21 +14,81 @@
  //   polymorphic base chain with its out-of-line copy constructor is modelled locally over the same offsets (the landed
  //   CCreatureAction_TentacleStrikeLoop::Clone model, 0x008CFB70).
  // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation.
@@ -19,6 +19,7 @@ index 0313da0..0e5eb9c 100644
 -    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
 -};
 -class CCombatActionBase : public CCreatureActionBase {       // retail sizeof 0x114 (Ego_r.pdb 0x12C)
++    virtual ~CCombatActionBase();                       // 0x0062E900
 +    virtual void FrameUpdate();
 +    virtual void UpdateActionRunningTime();
 +    virtual float GetFrameUpdateTime() const;

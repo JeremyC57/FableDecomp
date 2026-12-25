@@ -1,0 +1,120 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_OnReplace_0093afc0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_OnReplace_0093afc0.cpp
+index 8c66807..93daea9 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_OnReplace_0093afc0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupBanditSitRoundCampfire_OnReplace_0093afc0.cpp
+@@ -14,38 +14,41 @@
+ //     (unsigned long).
+ //   0x013BB710 RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS (anonymous namespace, const long ConstantFPS * 50; initializer 0x01221C00), was
+ //     g_SitDelayRange (unsigned long).
+-#include "fable_compiler.h"
+-class CTCBase;
+-#define FABLE_RETAIL_CTHING
++// Class (account C, 2026-12-25): the shared headers in place of the local action classes. The table 0x01276C2C belongs to CCreatureAction_GetUpFromSitting (its RTTI name; the row called it StandUp); it has retail's 81 slots.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
++#define FABLE_RETAIL_CTHINGCREATUREBASE_UNSHEATHEDEFAULTWEAPON_DECL
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREACTION_GETUPFROMSITTING_CTOR_INLINE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
+ #include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/CCountedPointer.h"
++#include "engine/C3DVector.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_GetUpFromSitting.h"
+ long __fastcall GFROR13(unsigned long value);    // 0x00497890
+ 
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool IsFreeToPerformAction(const CCreatureActionBase& action) const;   // 0x00662210 (Ego_r.pdb / FableWin.pdb QBE)
+-    void UnsheatheDefaultWeapon();              // 0x00664A50
+-};
+-class CBaseObject;
+-class CBaseIntelligentPointer {
+-public:
+-    virtual ~CBaseIntelligentPointer();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x00A01C10
+-    CThing* m_pItem;
+-    CBaseObject* GetPItem() const;              // 0x00A01B50 ?GetPItem@CBaseIntelligentPointer@@QBEPAVCBaseObject@@XZ
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    FABLE_FORCEINLINE T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-};
+-#include "engine/CCountedPointer.h"                // CCountedPointer<CCreatureActionBase>: Reset(T*) 0x00668D90 out of line
+-#include "engine/C3DVector.h"
+-class CCreatureActionBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v0a();
+-    virtual CCreatureActionBase* Clone() const; // slot 11 (+0x2c)
+-};
+ class CNavigationInput { public:
+     C3DVector Destination;
+     float Proximity;
+@@ -69,24 +72,6 @@ class CBrainOutput { public:
+     }
+ };
+ 
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-class CCombatActionBase : public CCreatureActionBase { public:
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-};
+-struct CCreatureAction_StandUp : CCombatActionBase {   // vtable 0x01276C2C
+-    virtual void v00();
+-    long m_114;
+-    bool m_118;
+-    CCreatureAction_StandUp(CThingCreatureBase* owner) : CCombatActionBase(*owner, 50, CSoundPair()), m_114(0), m_118(false) { }
+-};
+ namespace { extern CCharString GET_UP_FROM_FLOOR_ANIM_NAME; }            // 0x013BB708
+ namespace { extern const long MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS; }     // 0x013BB70C
+ namespace { extern const long RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS; }   // 0x013BB710
+@@ -140,9 +125,9 @@ struct CAIStateGroup_BanditSitRoundCampfire : CAIStateGroupBase {
+ 
+ void CAIStateGroup_BanditSitRoundCampfire::OnReplace()
+ {
+-    if (GotSeatPos && PCampfire.GetPItem() && !PCampfire.GetPItem()->IsDead()) {
++    if (GotSeatPos && PCampfire.Get() && !PCampfire.Get()->IsDead()) {
+         CTCUserActionPointBase* point;
+-        CThing* campfire = PCampfire.GetPItem();
++        CThing* campfire = PCampfire.Get();
+         if (campfire->HasTC(TCI_SINGLE_USER_ACTION_POINTS))
+             point = (CTCUserActionPointBase*)((CTCUserActionPointBase*)&campfire->GetTC(TCI_SINGLE_USER_ACTION_POINTS));
+         ((CTCUserActionPointBase*)point)->SetActionPointAsFree(SeatPosIndex);
+@@ -156,8 +141,7 @@ void CAIStateGroup_BanditSitRoundCampfire::OnReplace()
+         unsigned long delay = Random(RANGE_TIME_TO_LEAVE_BETWEEN_SITTINGS);
+         FrameToNextSitOnSeat = CWorld::GetFrame() + MIN_TIME_TO_LEAVE_BETWEEN_SITTINGS + delay;
+         CBrainOutput output;
+-        CCreatureAction_StandUp action(GetCreature());
+-        action.SetCombatAnimation(GET_UP_FROM_FLOOR_ANIM_NAME);
++        CCreatureAction_GetUpFromSitting action(*GetCreature(), GET_UP_FROM_FLOOR_ANIM_NAME, 0, false);
+         if (GetCreature()->IsFreeToPerformAction(action)) {
+             output.SetAction(action);
+             PBrain->SetOutput(output);

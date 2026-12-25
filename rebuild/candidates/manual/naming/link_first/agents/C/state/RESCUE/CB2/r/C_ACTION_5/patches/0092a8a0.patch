@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
+index d0013b4..0761e12 100644
+--- a/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
++++ b/rebuild/src/compiled/00/92/CAIStateGroupApprenticeHero_PracticeSkills_0092a8a0.cpp
+@@ -10,24 +10,16 @@
+ // Name fix (PLAN3 S2_E2W, RTTI vtable slot + Ego_r.pdb / FableWin.pdb): the member is virtual in retail (its vftable slot, RTTI class CAIStateGroup_ApprenticeHero);
+ //   the local model declares it protected virtual (the base model already has its vptr, so nothing moves).
+ #include "fable_compiler.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#include "fable_string.h"
+ #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
+ class CThing;
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                      // 0x0099EAE0
+-    const CCharString& operator=(const char* text);            // 0x0099EFE0
+-    bool operator!=(const char* text) const;             // 0x0099E960
+-};
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CThing* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
++#include "engine/CIntelligentPointer.h"
+ struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+     virtual void v00();
+     FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
+@@ -39,23 +31,20 @@ class CCombatManager { public:
+ class CThingCreatureBase { public:
+     CCombatManager& GetCombatManager();         // 0x00661ED0
+ };
+-class CCreatureActionBase { public:                    // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    virtual ~CCreatureActionBase();                     // 0x00693EF0
+-};
+-class CCreatureAction_AimMissileWeapon : public CCreatureActionBase { public:    // retail sizeof 0xb0
+-    CBaseIntelligentPointer PTarget;            // +0xa8
+-    CCreatureAction_AimMissileWeapon(CThingCreatureBase* creature);   // 0x00718710
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
+ class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
+     unsigned char _fire[0xc8 - 0xa8];
+     CCreatureAction_FireMissileWeapon(CThingCreatureBase& creature, const CThing* target);   // 0x008D5110
+     ~CCreatureAction_FireMissileWeapon();       // 0x0078ADF0
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCombatActionBase : public CCreatureActionBase { public:    // retail sizeof 0x114
+     unsigned char _combat[0x114 - 0xa8];
+     virtual ~CCombatActionBase();                       // 0x0062E900
++    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;
+ };
+ class CCreatureAction_PlayCombatAnimation : public CCombatActionBase { public:   // retail sizeof 0x118
+     long Loop;                                  // +0x114
+@@ -140,7 +129,7 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
+         bool stepFailed;
+         if (DummyType == 1) {
+             stepFailed = firstAnim != ""
+-                && AIAction_PerformActionAndWait(CCreatureAction_AimMissileWeapon(GetCreature()), false) != 2;
++                && AIAction_PerformActionAndWait(CCreatureAction_ReloadMissileWeapon(*GetCreature()), false) != 2;
+             if (stepFailed)
+                 goto failed;
+             stepFailed = secondAnim != ""

@@ -76,10 +76,18 @@ index 5e089e7a04..8f8b0a576c 100644
      long __stdcall SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual);                     // 0x00CAA290
  };
 diff --git a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
-index 300374d87c..9100f6ab92 100644
+index 300374d87c..f099e94620 100644
 --- a/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
 +++ b/rebuild/src/compiled/00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp
-@@ -10,102 +10,6 @@
+@@ -1,6 +1,7 @@
+ // CBaseAllocator::CBaseAllocator(TCHAR* pName, IUnknown* pUnk, HRESULT* phr, BOOL bEvent, BOOL fEnableReleaseCallback) -- DirectShow BaseClasses (amfilter.cpp) allocator constructor, #ifdef UNICODE CHAR overload: CUnknown base, the CCritSec lock initialised, empty free list, every counter and flag 0, the release-callback flag stored; with bEvent a semaphore (0, 0x7FFFFFFF) is created and a failure reports E_OUTOFMEMORY
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z -- 130 bytes verified against Fable.exe 0x00CAC570
+ // Leaf: ??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z
++// Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAC570, 130 bytes, thiscall `ret 0x14`, returns this; no vtable store (AM_NOVTABLE).
+ // Identity (proven): the body is amfilter.cpp's CBaseAllocator constructor member for member (the CSampleList pair at
+ //   +0x28, m_hSem +0x30 ... m_pNotify +0x58, m_fEnableReleaseCallback +0x5C, CreateSemaphore(NULL, 0, 0x7FFFFFFF, NULL),
+@@ -10,102 +11,6 @@
  // Label: the manifest's "sub_00cac570" is a gap-scan placeholder.
  // Callees: CUnknown::CUnknown(const WCHAR*, IUnknown*) 0x00CACC80; InitializeCriticalSection (IAT 0x0143FEE4);
  //   CreateSemaphoreW (IAT 0x0143FE54).

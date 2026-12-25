@@ -1,8 +1,14 @@
 diff --git a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
-index 3713d9f..ce3f26f 100644
+index 3713d9f..ba512f4 100644
 --- a/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
 +++ b/rebuild/src/compiled/00/8f/CCreatureActionDragonFlight_CCreatureActionDragonFlight_008f4d00.cpp
-@@ -5,7 +5,12 @@
+@@ -1,11 +1,17 @@
+-// CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase*, CThing*, const CCharString&) -- base CCombatActionBase(owner, target, 150, zeroed CSoundPair), FaceTarget set, TurnRate cleared, own vtable, then the animation name handed to the base setter
++// CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase&, CThing&, const CCharString&) -- base CCombatActionBase(owner, target, 150, zeroed CSoundPair), FaceTarget set, TurnRate cleared, own vtable, then the animation name handed to the base setter
++// Name: Ego_r.pdb and FableWin.pdb, ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z (references; the base call keeps its landed declaration).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4D00, length 96 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase @ 0x00857F30, CCombatActionBase::SetCombatAnimation @ 0x008574D0 (propagated
+ // manifest label "CTCInGameMenu::SetPDef"; every call site of the landed family passes an animation name).
  // Vtable 0x01288544 (rtti-vtables.tsv; the manifest's class label was propagated from another body). Retail CCombatActionBase is 0x114 bytes (PDB 0x12c), so this class's
  // members sit at +0x114.. (PDB +0x12c..) and `this` is modelled locally; member names are the Ego_r.pdb names.
  // All zero stores are immediates here (no zero register: the compiler's cost model with one zero after the call). `ret 0Ch`: three arguments.
@@ -15,7 +21,7 @@ index 3713d9f..ce3f26f 100644
  
  class CThingCreatureBase;
  class CThing;
-@@ -16,19 +21,79 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
+@@ -16,24 +22,84 @@ class CSoundPair { public:                         // two sound ids, zeroed by t
      CSoundPair() : FirstSound(0), LastSound(0) { }
  };
  
@@ -97,6 +103,14 @@ index 3713d9f..ce3f26f 100644
      unsigned char FaceTarget;               // +0x114 (PDB +0x12c, bool)
      float         TurnRate;                 // +0x118 (PDB +0x130)
 -    virtual void v00();
-     CCreatureAction_DragonFlight(CThingCreatureBase* owner, CThing* target, const CCharString& animName);
+-    CCreatureAction_DragonFlight(CThingCreatureBase* owner, CThing* target, const CCharString& animName);
++    CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& animName);
  };
  
+-CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase* owner, CThing* target, const CCharString& animName)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase& owner, CThing& target, const CCharString& animName)
++    : CCombatActionBase(&owner, &target, 150, CSoundPair())
+     , FaceTarget(1)
+     , TurnRate(0)
+ {

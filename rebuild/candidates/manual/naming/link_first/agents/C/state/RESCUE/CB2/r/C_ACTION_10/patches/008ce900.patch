@@ -1,0 +1,138 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp b/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
+index 541b75e..8bfff54 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
+@@ -11,6 +11,7 @@
+ //   have same-TU stand-ins (their out slots do not escape, so every temporary lands in the dead argument slots); GetInterface
+ //   stores the component as ONE ternary `*ppOut = (T*)((it == map->last || type < it->type) ? map->last : it)->component;`
+ //   (the if/assign spelling leaves effectType its own frame word and the found bool in memory).
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table 0x01284BDC has retail's 81 slots.
+ #include "fable_compiler.h"
+ // NF49 (round 7): the def classes come from the shared headers (were local CCharString / CDefVirtual / CDefBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Lookup_CSpecialEffectsDef_GetEffectFromString / Find_CDefClassBase_GetSubDef callees): the call at
+ // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
+@@ -26,12 +27,33 @@
+ #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+ #define FABLE_RETAIL_CSPECIALEFFECTSDEF_GETEFFECT_BODY
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_CASTSKILLMULTIARROW_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_CASTSKILLMULTIARROW_CONSTRUCTORS
+ #include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CSoundPair.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_CastSkillMultiArrow.h"
+ #include "engine/CDefClassBase.h"
+ #include "engine/CDefPointer.h"
+ #include "engine/CSpecialEffectsDef.h"
+ #include "engine/CDefClassBase_GetSubDef.h"
+-class CTCBase;
+ #include "engine/C3DVector.h"
+ class CDefString { public: long Index; };
+ class CDefStringTable { public:
+@@ -55,72 +77,11 @@ class CTCSoundPlayer { public:
+ #pragma auto_inline(on)
+ struct CTCSound {                                     // the interface-0x10 component
+ };
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CThing {
+-public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];                   // +0x20
+-    CInterfaceMap m_interfaces;                       // +0x44
+-    const C3DVector& GetPos() const;             // 0x004C73D0
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            long type = interfaceType;
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CThingCreatureBase : public CThing {};
+ // NF49 (round 7): CreateParticleEffect 0x0072AB70 is the public static __fastcall
+ // ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z (Ego_r.pdb / FableWin.pdb), declared by
+ // engine/CTCSpecialAbilities.h; was a free stand-in taking `const C3DVector*` (same register passing: ecx = effect, edx = &pos).
+ #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
+ #include "engine/CTCSpecialAbilities.h"
+-class CSoundPair { public:
+-    long First, Second;
+-    CSoundPair() : First(0), Second(0) { }
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CCombatActionBase {
+-public:
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& creature, long type, const CSoundPair& sounds);   // 0x00858030
+-    virtual void v00();
+-    unsigned char           _pad04[4];
+-    CIntelligentPointer<CThing> PCreature;                // +0x08
+-    unsigned char           _pad10[0x114 - 0x10];
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-    CThing* GetCreature() const { return PCreature.GetPItem(); }
+-};
+-class CCreatureAction_CastSkillMultiArrow : public CCombatActionBase {
+-public:
+-    long Level;                                       // +0x114 (PDB +0x12c)
+-    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level);
+-    virtual void v00();
+-};
+-
+ CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level)
+     : CCombatActionBase(creature, 0x91, CSoundPair()), Level(level)
+ {
+@@ -133,7 +94,7 @@ CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingC
+     }
+     CGameDefinitionManager::Get().GetDef(index, &def);
+     CTCSound* sound;
+-    if (GetCreature()->GetInterface(&sound, 0x10)) {
++    if (PCreature.Get()->GetTC(TCI_SOUND_PLAYER, &sound)) {
+         CCharString soundName = GDefStringTable.GetString(def->CastSound.Index);
+         ((CTCSoundPlayer*)sound)->PlayAttachedCriteria(soundName, 1, 0, 0, -1);
+     }
+@@ -141,6 +102,6 @@ CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingC
+     long effectType = 0;
+     if (def->GetSubDef(&effects)) {
+         if (effects->GetEffectFromString("CAST_EFFECT", effectType))
+-            CTCSpecialAbilities::CreateParticleEffect(effectType, GetCreature()->GetPos());
++            CTCSpecialAbilities::CreateParticleEffect(effectType, PCreature.Get()->GetPos());
+     }
+ }
+\ No newline at end of file

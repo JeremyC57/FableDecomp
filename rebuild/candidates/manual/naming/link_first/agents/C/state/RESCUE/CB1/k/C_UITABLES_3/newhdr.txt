@@ -1,1 +1,0 @@
-/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/u3/inc engine/NPlayerGui_CDrawScreenFade.h engine/NPlayerGui_CDrawWorldTime.h engine/NPlayerGui_CDrawMouseCursor.h

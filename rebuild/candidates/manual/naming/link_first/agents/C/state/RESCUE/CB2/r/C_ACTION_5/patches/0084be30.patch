@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
-index 58d7c51..725cfdf 100644
+index 58d7c51..b1385d5 100644
 --- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
 +++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpressionExtended_CCreatureActionPerformExpressionExtended_0084be30.cpp
-@@ -1,59 +1,35 @@
+@@ -1,59 +1,36 @@
  // CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExtended(const CCreatureAction_PerformExpressionExtended&) -- copy constructor: base copy, add-ref'd expression def, the target pointer, then the expression settings
 +// Leaf: ??0CCreatureAction_PerformExpressionExtended@@QAE@ABV0@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x0084BE30, length 146 bytes (+ int3 padding). Vtable 0x012744FC.
@@ -78,6 +78,7 @@ index 58d7c51..725cfdf 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
 +#include "fable_compiler.h"
@@ -87,7 +88,7 @@ index 58d7c51..725cfdf 100644
  CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExtended(const CCreatureAction_PerformExpressionExtended& other)
      : CCreatureActionBase(other)
      , PExpressionDef(other.PExpressionDef)
-@@ -64,4 +40,8 @@ CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExte
+@@ -64,4 +41,8 @@ CCreatureAction_PerformExpressionExtended::CCreatureAction_PerformExpressionExte
      , ReplacedAction(other.ReplacedAction)
      , SoundEffectID(other.SoundEffectID)
  {

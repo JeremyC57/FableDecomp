@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp b/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
-index f4e2a97..244cc9b 100644
+index f4e2a97..166baa6 100644
 --- a/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
 +++ b/rebuild/src/compiled/00/7e/CCreatureActionAddRealObjectToInventory_CCreatureActionAddRealObjectToInventory_007eb2d0.cpp
-@@ -9,51 +9,29 @@
+@@ -9,51 +9,31 @@
  // the base arguments go right to left (0, 0, the zeroed sound pair, the lookup, 0.0f, 0.0f as `push 0`, the owner); the
  // temporary dies after the base constructor, then the vtable and the CIntelligentPointer<CThing> member at +0xa8
  // (base ctor, its vtable 0x0125A858, SetPItem(thing) from the argument slot). `ret 8`: two arguments.
@@ -67,6 +67,8 @@ index f4e2a97..244cc9b 100644
 +#define FABLE_RETAIL_C3DVECTOR
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
++#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

@@ -1,0 +1,1 @@
+D=$L/v12/pk4; H=$(ls -d $L/v12/kt/head_*); rm -rf "${D:?}/src/compiled"; for f in $D/src/*.cpp; do a=$(basename $f .cpp); g=$(ls $H/rebuild/src/compiled/${a:0:2}/${a:2:2}/*_$a.cpp); r=${g#*rebuild/}; mkdir -p $D/$(dirname $r); ln -s $f $D/$r; done

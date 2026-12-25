@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp
-index adf48bb..ff36034 100644
+index adf48bb..c4218d9 100644
 --- a/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp
 +++ b/rebuild/src/compiled/00/93/CCreatureActionKickCreature_CCreatureActionKickCreature_00933f10.cpp
 @@ -1,5 +1,4 @@
@@ -8,7 +8,7 @@ index adf48bb..ff36034 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00933F10, 130 bytes (+ int3 padding), thiscall, `ret 8`. Vtable 0x0129215C (RTTI
  //   .?AVCCreatureAction_KickCreature@@).
-@@ -16,44 +15,28 @@
+@@ -16,44 +15,29 @@
  //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
  // Layout: retail CCreatureActionBase is 0xa8 bytes (Ego_r 0xb4), so PTarget sits at +0xa8. Local model (the generated
  //   engine headers carry the flattened Ego_r layout).
@@ -60,6 +60,7 @@ index adf48bb..ff36034 100644
 +#define FABLE_RETAIL_C3DVECTOR
 +#define FABLE_RETAIL_DEF_CLASS_BASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

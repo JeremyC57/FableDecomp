@@ -12,6 +12,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0059a238	C_UITABLES_4	self	self	hand_port	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238	
 0059b5c2	C_UITABLES_4	self	self	hand_port	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2	
 0059b641	C_UITABLES_4	self	self	hand_port	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641	
+00689df0	C_UITABLES_4	self	self	hand_port	?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z	00689df0	
 0055b9d0	C_UITABLES_4	self	self	hand_port	?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z	0055b9d0	
 0040f0a0	C_UITABLES_4	binder	binder	hand_port	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	0059a238	
 00486055	C_UITABLES_4	binder	binder	hand_port	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ	005953e2	
@@ -19,3 +20,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 005955ab	C_UITABLES_4	binder	binder	hand_port	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00599d5c	
 0059b039	C_UITABLES_4	binder	binder	hand_port	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	0059a238	
 0059b32a	C_UITABLES_4	binder	binder	hand_port	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	005953e2	
+013b8ab0	C_UITABLES_4	binder	binder	hand_port	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA	00689df0	

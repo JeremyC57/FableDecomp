@@ -7,35 +7,6 @@
 // Callees: CCreatureAction_DragonFireBlastBase::CCreatureAction_DragonFireBlastBase(CThingCreatureBase&, CThing&) 0x00953630.
 // Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
 //   with the vptr as a data word); the class adds no members.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_KRAKEN_ROAR
-#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTBASE
-#define FABLE_RETAIL_JACKDRAGON_HOVER_PASS27
-#define FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTFORWARD_CONSTRUCTORS
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CCreatureAction_DragonFireBlastForward.h"
-CCreatureAction_DragonFireBlastForward::CCreatureAction_DragonFireBlastForward(CThingCreatureBase& creature, CThing& target)
-    : CCreatureAction_DragonFireBlastBase(creature, target)
-{
-}
+// Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj and the ordinary functions of the class in combat_action_dragon.obj; in Fable.exe it stands in one run with the class-body functions of the dragon actions (0x00953200 to 0x00953880) and in front of their deleting destructors; 0x00951FB0 calls it once and has it expanded in place once.
+// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackDragon::UpdateHover 0x00951FB0, its user (no code of its own).
+#include "../src/compiled/00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp"

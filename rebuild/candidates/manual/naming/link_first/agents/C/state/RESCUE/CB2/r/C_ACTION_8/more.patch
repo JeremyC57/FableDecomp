@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CCreatureActionHero180RunningTurn.h b/rebuild/include/engine/CCreatureActionHero180RunningTurn.h
-index f3eab2d..7093b73 100644
+index f3eab2d..713b748 100644
 --- a/rebuild/include/engine/CCreatureActionHero180RunningTurn.h
 +++ b/rebuild/include/engine/CCreatureActionHero180RunningTurn.h
 @@ -17,9 +17,20 @@
@@ -23,20 +23,16 @@ index f3eab2d..7093b73 100644
  public:
      virtual void FinishAction();                                          // slot 4 0x0085B890 ?FinishAction@CCreatureActionHero180RunningTurn@@UAEXXZ
      virtual CCreatureActionBase* Clone() const;                           // slot 11 0x0085BCB0 ?Clone@CCreatureActionHero180RunningTurn@@UBEPAVCCreatureActionBase@@XZ
-@@ -27,15 +38,27 @@ public:
+@@ -27,15 +38,21 @@ public:
      virtual bool IsClearingMovementVector() const;                        // slot 35 0x0085BBE0 ?IsClearingMovementVector@CCreatureActionHero180RunningTurn@@UBE_NXZ
      virtual bool CanAnimationTransitionOut() const;                       // slot 67 0x0085B880 ?CanAnimationTransitionOut@CCreatureActionHero180RunningTurn@@UBE_NXZ
  public:
 +#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
 +    C3DVector     RequiredFacing;   // the member in its own type
 +#else
-+#ifdef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
-+    C3DVector     RequiredFacing;   // the member in its own type
-+#else
      float         RequiredFacing_X;                          // +0x114 C3DVector::X
      float         RequiredFacing_Y;                          // +0x118 C3DVector::Y
      float         RequiredFacing_Z;                          // +0x11c C3DVector::Z
-+#endif
 +#endif
  };
  #pragma pack(pop)
@@ -46,17 +42,15 @@ index f3eab2d..7093b73 100644
 -FABLE_STATIC_ASSERT(offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Z) == 0x11c);
 +FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureActionHero180RunningTurn) == 0x120);
 +#ifndef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
-+#ifndef FABLE_RETAIL_CCREATUREACTIONHERO180RUNNINGTURN_CONSTRUCTORS
 +FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_X) == 0x114);
 +FABLE_STATIC_ASSERT_AT(37, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Y) == 0x118);
 +FABLE_STATIC_ASSERT_AT(38, offsetof(CCreatureActionHero180RunningTurn, RequiredFacing_Z) == 0x11c);
-+#endif
 +#endif
  #else
  #pragma pack(push, 1)
  class CCreatureActionHero180RunningTurn {
 diff --git a/rebuild/include/engine/CCreatureAction_Ambush.h b/rebuild/include/engine/CCreatureAction_Ambush.h
-index cf75912..f0dae72 100644
+index cf75912..615ca2b 100644
 --- a/rebuild/include/engine/CCreatureAction_Ambush.h
 +++ b/rebuild/include/engine/CCreatureAction_Ambush.h
 @@ -17,9 +17,20 @@
@@ -80,13 +74,10 @@ index cf75912..f0dae72 100644
  public:
  #ifdef FABLE_RETAIL_GENERATOR_CREATE_PASS29
      CCreatureAction_Ambush(CThingCreatureBase&,CThing&,const C3DVector&);
-@@ -28,15 +39,27 @@ public:
+@@ -28,15 +39,21 @@ public:
      virtual void Initialise();                                            // slot 12 0x008BEEE0 ?Initialise@CCreatureAction_Ambush@@UAEXXZ
      virtual bool IsMovementUsingPhysics() const;                          // slot 59 0x008BFF90 ?IsMovementUsingPhysics@CCreatureAction_Ambush@@UBE_NXZ
  public:
-+#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
-+    C3DVector     JumpDest;   // the member in its own type
-+#else
 +#ifdef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
 +    C3DVector     JumpDest;   // the member in its own type
 +#else
@@ -94,16 +85,13 @@ index cf75912..f0dae72 100644
      float         JumpDest_Y;                                // +0x118 C3DVector::Y
      float         JumpDest_Z;                                // +0x11c C3DVector::Z
 +#endif
-+#endif
  };
  #pragma pack(pop)
  FABLE_STATIC_ASSERT_AT(33, sizeof(CCreatureAction_Ambush) == 0x120);
 +#ifndef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
-+#ifndef FABLE_RETAIL_CCREATUREACTION_AMBUSH_CONSTRUCTORS
  FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_Ambush, JumpDest_X) == 0x114);
  FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_Ambush, JumpDest_Y) == 0x118);
  FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_Ambush, JumpDest_Z) == 0x11c);
-+#endif
 +#endif
  #else
  #pragma pack(push, 1)
@@ -293,10 +281,10 @@ index a6611fd..d4234ba 100644
      virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0240 ?Clone@CCreatureAction_DiagonalStrafeBR@@UBEPAVCCreatureActionBase@@XZ
      virtual void Initialise();                                            // slot 12 0x008BEE20 ?Initialise@CCreatureAction_DiagonalStrafeBR@@UAEXXZ
 diff --git a/rebuild/include/engine/CCreatureAction_FinishFireballSpell.h b/rebuild/include/engine/CCreatureAction_FinishFireballSpell.h
-index 12a5862..af6ddab 100644
+index 12a5862..be04c2e 100644
 --- a/rebuild/include/engine/CCreatureAction_FinishFireballSpell.h
 +++ b/rebuild/include/engine/CCreatureAction_FinishFireballSpell.h
-@@ -36,6 +36,16 @@ class CAnimationEntry;
+@@ -36,6 +36,14 @@ class CAnimationEntry;
  class CCreatureActionBase;
  #pragma pack(push, 1)
  class CCreatureAction_FinishFireballSpell : public CCombatActionBase {
@@ -307,13 +295,11 @@ index 12a5862..af6ddab 100644
 +    CCreatureAction_FinishFireballSpell(CThingCreatureBase& owner, CThing& target);   // 0x008BCE50
 +private:
 +    void SetAnims();   // 0x008BAB70
-+private:
-+    void SetAnims();   // 0x008BAB70
 +#endif
  public:
      virtual void PerformAction();                                         // slot 3 0x008BABE0 ?PerformAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
      virtual void FinishAction();                                          // slot 4 0x008BAC40 ?FinishAction@CCreatureAction_FinishFireballSpell@@UAEXXZ
-@@ -44,7 +54,7 @@ public:
+@@ -44,7 +52,7 @@ public:
  public:
  };
  #pragma pack(pop)
@@ -464,7 +450,7 @@ index 6722de5..59c4097 100644
  #pragma pack(push, 1)
  class CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend {
 diff --git a/rebuild/include/engine/CCreatureAction_ScorpionCharge.h b/rebuild/include/engine/CCreatureAction_ScorpionCharge.h
-index 08ed4a5..2a61307 100644
+index 08ed4a5..d78fe38 100644
 --- a/rebuild/include/engine/CCreatureAction_ScorpionCharge.h
 +++ b/rebuild/include/engine/CCreatureAction_ScorpionCharge.h
 @@ -17,9 +17,20 @@
@@ -488,20 +474,16 @@ index 08ed4a5..2a61307 100644
  public:
      virtual void FinishAction();                                          // slot 4 0x008C55B0 ?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ
      virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C5D90 ?Clone@CCreatureAction_ScorpionCharge@@UBEPAVCCreatureActionBase@@XZ
-@@ -30,16 +41,28 @@ public:
+@@ -30,16 +41,22 @@ public:
      virtual bool IsToRetainSafeDistance() const;                          // slot 82 0x008C5BE0 ?IsToRetainSafeDistance@CCreatureAction_ScorpionCharge@@UBE_NXZ
  public:
      float         ChargeDistance;                            // +0x114
 +#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGE_CONSTRUCTORS
 +    C3DVector     StartPos;   // the member in its own type
 +#else
-+#ifdef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGE_CONSTRUCTORS
-+    C3DVector     StartPos;   // the member in its own type
-+#else
      float         StartPos_X;                                // +0x118 C3DVector::X
      float         StartPos_Y;                                // +0x11c C3DVector::Y
      float         StartPos_Z;                                // +0x120 C3DVector::Z
-+#endif
 +#endif
  };
  #pragma pack(pop)
@@ -513,11 +495,9 @@ index 08ed4a5..2a61307 100644
 +FABLE_STATIC_ASSERT_AT(38, sizeof(CCreatureAction_ScorpionCharge) == 0x124);
 +FABLE_STATIC_ASSERT_AT(39, offsetof(CCreatureAction_ScorpionCharge, ChargeDistance) == 0x114);
 +#ifndef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGE_CONSTRUCTORS
-+#ifndef FABLE_RETAIL_CCREATUREACTION_SCORPIONCHARGE_CONSTRUCTORS
 +FABLE_STATIC_ASSERT_AT(40, offsetof(CCreatureAction_ScorpionCharge, StartPos_X) == 0x118);
 +FABLE_STATIC_ASSERT_AT(41, offsetof(CCreatureAction_ScorpionCharge, StartPos_Y) == 0x11c);
 +FABLE_STATIC_ASSERT_AT(42, offsetof(CCreatureAction_ScorpionCharge, StartPos_Z) == 0x120);
-+#endif
 +#endif
  #else
  #pragma pack(push, 1)
