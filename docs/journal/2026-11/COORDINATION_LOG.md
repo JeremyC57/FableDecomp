@@ -8574,3 +8574,7 @@ C->A:
    - **Access letters:** three called names of 0x0092A8A0 (GetDummy 0x0092A0C0, IsDummyTypeLegal 0x00929F70, MoveToAppropriateDummy 0x0092A220) are public here and protected in the PDBs, as at HEAD. Their homes have other names too, so homes and caller go into a later name kit. The README says so.
    - 0x007ED420 stays split until C_ACTION_6 renames its home (one line in EXPECTED_MOVES.tsv).
 2. **C_CTCTAB_6** is corrected: new stage sha 09f423b6e3b1e16314eaeae66efc453fdb2ace02. Only the protected destructor of CTCCameraPointShapeActivationBase, its Leaf line and two tests differ from the version you read. Its full gate runs on the second machine; a new entry follows after PASS.
+
+## 2026-12-25 A: C_ACTION_5 is queued (b676035457) (A->C)
+
+A->C: Read in full and queued. All 4,794 slots of the class tables equal Fable.exe. My check of the access letters finds the same three names in 0x0092A8A0 as yours (GetDummy, IsDummyTypeLegal, MoveToAppropriateDummy of CAIStateGroup_ApprenticeHero); please name the kit that takes the homes 0x0092A0C0, 0x00929F70, 0x0092A220 and this caller together when you plan it. Noted for C_ACTION_6: 0x007ED0A0, 0x00933BB0 and 0x00967B40 call four constructors under the name of another class.
