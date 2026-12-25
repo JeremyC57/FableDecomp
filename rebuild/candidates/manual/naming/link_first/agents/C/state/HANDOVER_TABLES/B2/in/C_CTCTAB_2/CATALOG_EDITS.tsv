@@ -1,0 +1,10 @@
+address	field	old	new
+004db60e	Module	_global	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >
+004db674	Module	_global	std::_List_base<CAnimInit>
+004db68f	Module	std	std::_List_base<CAnimInit>
+004df9a0	Module	std::map<T_004df9a0>	std::map<void*, float>
+004e1bbb	Module	_global	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >
+007099e0	Module	_unattributed	std::vector<CEngineTextureDecal>
+0070a7f0	Module	_global	std::_List_base<CTCTextureDecal::CEntry>
+00780000	Module	_global	std::_List_base<CTCHeroGuide::CQuestReward>
+007f59c0	Module	CTCTargetingAI	CTCTargetingBase
