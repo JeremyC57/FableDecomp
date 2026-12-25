@@ -1,0 +1,2116 @@
+# C_DEFTAB_1: every changed line against 62c3b91dd7: 50 source files, 2702 lines. X is the class the row declares.
+# lines	files	pattern
+87	29	- };
+50	22	- (empty line)
+37	29	+ (empty line)
+37	15	- public:
+32	28	- }
+26	26	+ #define FABLE_RETAIL_CCHARSTRING
+26	26	+ #define FABLE_RETAIL_CDEFSTRING
+26	26	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+26	26	+ #define FABLE_RETAIL_STLP_VECTOR
+26	26	+ #include "fable_string.h"
+23	23	+ #define FABLE_RETAIL_STLP_MAP
+23	23	+ #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+23	23	- #include "engine/CParentDefClassBase.h"
+22	22	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+22	22	+ #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+21	21	- {
+20	20	- #define FABLE_RETAIL_DEF_CLASS_BASE
+18	18	+ #include "stlport/fable_containers.h"
+7	7	+ #define FABLE_RETAIL_CENGINEGRAPHIC_CTOR
+7	6	- virtual void v00();
+6	6	+ #define FABLE_RETAIL_CTHINGBASEDEF
+6	6	+ #define FABLE_RETAIL_CTHINGBASEDEF_CTOR_DECL
+6	6	+ #define FABLE_RETAIL_CTHINGBASEDEF_DEF_OVERRIDES
+6	6	+ #define FABLE_RETAIL_CTHINGBASEDEF_DTOR_DECL
+6	6	+ #define FABLE_RETAIL_CTHINGBASEDEF_HP29_DECLS
+5	5	- #include "engine/CVectorMap.h"
+5	5	- class CDefinitionManager;
+5	4	- namespace std {
+4	4	- #define FABLE_PDCB_TYPED_MEMBERS
+4	4	- class CResourceList;
+4	4	- virtual void v000();
+3	3	+ #define FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DEF_OVERRIDES
+3	3	+ #define FABLE_RETAIL_PHYSICAL_SHIELD_EFFECT_PASS26
+3	3	+ #include "engine/CSpecialAbilitiesPhysicalShieldDef.h"
+3	3	- #include "rebuild_abi.h"
+3	3	- class CPersistContext;
+3	2	- virtual void Transfer(CPersistContext& context);
+2	2	+ #define FABLE_RETAIL_CDEFSTRING_VECTOR_CTOR_ITERATOR_SPEED
+2	2	+ #define FABLE_RETAIL_CDRAINLIFEDEF_PASS22
+2	2	+ #define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DEF_OVERRIDES
+2	2	+ #include "../src/compiled/00/46/CThingGroupDef_Alloc_00462864.cpp"
+2	2	+ #include "../src/compiled/00/f2/CCutsceneDef_CCutsceneDef_00f29d00.cpp"
+2	2	+ #include "engine/CSpecialAbilitiesDrainLifeDef.h"
+2	2	+ #include "stlport/fable_map.h"
+2	2	+ {
+2	2	+ }
+2	2	- class CCharString;
+2	2	- class CSpecialAbilitiesDrainLifeDef;
+2	2	- virtual void Transfer(CPersistContext& context); // ...
+1	1	+ #define FABLE_PDCB_TYPED_MEMBERS
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
+1	1	+ #define FABLE_RETAIL_CARMOURDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CARMOURDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CARMOURDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CBRAINDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CBRAINDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CCOMBATTYPEDEF
+1	1	+ #define FABLE_RETAIL_CCOMBATTYPEDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CCOMBATTYPEDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CCOMBATTYPEDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CCOMBATTYPEDEF_TRANSFER
+1	1	+ #define FABLE_RETAIL_CDEFINDEX_INLINE_DEFAULT_CTOR
+1	1	+ #define FABLE_RETAIL_CEXPRESSIONDEF_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CEXPRESSIONDEF_DEFINDEX
+1	1	+ #define FABLE_RETAIL_CHEROSTATSDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CHEROSTATSDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CHEROSTATSDEF_VECTORS
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_FULL
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CINVENTORYDEF_TRANSFER
+1	1	+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_ENTRY_VECTORS
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_MUSICSETENTRIES
+1	1	+ #define FABLE_RETAIL_CSOUNDDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESDIVINEWRATHDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_ASSIGN_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESDRAINLIFEDEF_TRANSFER
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESHEALLIFEDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESMULTISTRIKEDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_ASSIGN_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESPHYSICALSHIELDDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_CTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CTCHEALLIFE_START_ORIGINAL
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_DTOR_DECL
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_TRANSFER_PASS24
+1	1	+ #define FABLE_RETAIL_CTHINGCREATUREDEF_VALIDATE
+1	1	+ #define FABLE_RETAIL_CTHINGHOLYSITEDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CTHINGHOLYSITEDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CTHINGMARKERDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CTHINGOBJECTDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CTHINGOBJECTDEF_VALIDATE
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_COPY_DECLS
+1	1	+ #define FABLE_RETAIL_CTHINGPHYSICALSWITCHDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CTHINGVILLAGEDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+1	1	+ #define FABLE_RETAIL_CVILLAGERINTERACTIONSDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+1	1	+ #define FABLE_RETAIL_FLIGHT_PASS29
+1	1	+ #include "../src/compiled/00/45/CArmourDef_CArmourDef_00458573.cpp"
+1	1	+ #include "../src/compiled/00/45/CBrainDef_CBrainDef_00459a6f.cpp"
+1	1	+ #include "../src/compiled/00/45/CCombatTypeDef_CCombatTypeDef_00455da3.cpp"
+1	1	+ #include "../src/compiled/00/45/CHeroStatsDef_CHeroStatsDef_004560e1.cpp"
+1	1	+ #include "../src/compiled/00/45/CInventoryDef_CInventoryDef_004550ac.cpp"
+1	1	+ #include "../src/compiled/00/45/CSoundDef_CSoundDef_00458413.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesBattleChargeDef_CSpecialAbilitiesBattleChargeDef_004570d3.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesDivineWrathDef_CSpecialAbilitiesDivineWrathDef_00458033.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesDrainLifeDef_CSpecialAbilitiesDrainLifeDef_004578de.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesHealLifeDef_CSpecialAbilitiesHealLifeDef_00457973.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesMultiStrikeDef_CSpecialAbilitiesMultiStrikeDef_00457178.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesPhysicalShieldDef_CSpecialAbilitiesPhysicalShieldDef_00457776.cpp"
+1	1	+ #include "../src/compiled/00/45/CSpecialAbilitiesUnholyPowerDef_CSpecialAbilitiesUnholyPowerDef_004581f8.cpp"
+1	1	+ #include "../src/compiled/00/45/CThingHolySiteDef_CThingHolySiteDef_00454d9e.cpp"
+1	1	+ #include "../src/compiled/00/45/CThingMarkerDef_CThingMarkerDef_00454df4.cpp"
+1	1	+ #include "../src/compiled/00/45/CThingObjectDef_CThingObjectDef_00459102.cpp"
+1	1	+ #include "../src/compiled/00/45/CThingPhysicalSwitchDef_CThingPhysicalSwitchDef_00454f7c.cpp"
+1	1	+ #include "../src/compiled/00/45/CThingVillageDef_CThingVillageDef_00454f32.cpp"
+1	1	+ #include "../src/compiled/00/67/CThingCreatureDef_CThingCreatureDef_00670f70.cpp"
+1	1	+ #include "engine/CAppearanceModifierScalingDef.h"
+1	1	+ #include "engine/CArmourDef.h"
+1	1	+ #include "engine/CBrainDef.h"
+1	1	+ #include "engine/CBrainUpdateZone.h"
+1	1	+ #include "engine/CCombatTypeDef.h"
+1	1	+ #include "engine/CCutsceneDef.h"
+1	1	+ #include "engine/CExpressionDef.h"
+1	1	+ #include "engine/CHeroStatsDef.h"
+1	1	+ #include "engine/CInventoryDef.h"
+1	1	+ #include "engine/CSoundDef.h"
+1	1	+ #include "engine/CSpecialAbilitiesBattleChargeDef.h"
+1	1	+ #include "engine/CSpecialAbilitiesDivineWrathDef.h"
+1	1	+ #include "engine/CSpecialAbilitiesHealLifeDef.h"
+1	1	+ #include "engine/CSpecialAbilitiesMultiStrikeDef.h"
+1	1	+ #include "engine/CSpecialAbilitiesUnholyPowerDef.h"
+1	1	+ #include "engine/CThingCreatureDef.h"
+1	1	+ #include "engine/CThingGroupDef.h"
+1	1	+ #include "engine/CThingHolySiteDef.h"
+1	1	+ #include "engine/CThingMarkerDef.h"
+1	1	+ #include "engine/CThingObjectDef.h"
+1	1	+ #include "engine/CThingPhysicalSwitchDef.h"
+1	1	+ #include "engine/CThingVillageDef.h"
+1	1	+ #include "engine/CVillagerInteractionsDef.h"
+1	1	- #define FABLE_RETAIL_CBRAINDEF_DTOR_DECL_ONLY
+1	1	- #define FABLE_RETAIL_CCHARSTRING
+1	1	- #define FABLE_RETAIL_CDEFSTRINGTABLE
+1	1	- #define FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL
+1	1	- #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_COPY_DECLS
+1	1	- #define FABLE_RETAIL_CSPECIALABILITIESTURNCOATSPELLDEF_CTOR_DECL
+1	1	- #define FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DTOR_DECL_ONLY
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CBrainDef.h"
+1	1	- #include "engine/CDefClassBase.h"
+1	1	- #include "engine/CInventoryDef.h"
+1	1	- #include "engine/CSpecialAbilitiesPhysicalShieldDef.h" // ...
+1	1	- #include "engine/CSpecialAbilitiesUnholyPowerDef.h"
+1	1	- class CAbilityTrackDef;
+1	1	- class CAppearanceModifierScalingDef;
+1	1	- class CAtmosBankEntry;
+1	1	- class CBrainBehaviour;
+1	1	- class CBrainUpdateZone;
+1	1	- class CDefClassBase;
+1	1	- class CDefString;
+1	1	- class CLandscapeBackgroundPatch;
+1	1	- class CMusicEntry;
+1	1	- class CMusicSetEntry;
+1	1	- class CReverbEnvironmentEntry;
+1	1	- class CSoundBankEntry;
+1	1	- class CSpecialAbilitiesPhysicalShieldDef;
+1	1	- private:
+1	1	- virtual unsigned long GetSizeofClass();
+1	1	- virtual unsigned long GetSizeofClass(); // ...
+1	1	- virtual void Copy(const CDefClassBase* other); // ...
+1	1	- virtual void Copy(const CDefClassBase*);
+1	1	- virtual void Transfer(CPersistContext&);
+1	1	- virtual void v00(); // ...
+1	1	- virtual ~X(); // ...
+
+# lines that fit no pattern, in full: 1918
+00454d9e	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00454d9e	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454D9E, 39 bytes, thiscall, plain `ret`, returns this (a size-optimised /Os def module: unaligned entry).
+00454d9e	- // Identity (proven): CThingHolySiteDef::CThingHolySiteDef() (FableWin.pdb name set: ??0CThingHolySiteDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x012331FC is .?AVCThingHolySiteDef@@ (base CThingBaseDef); it zeroes Graphic at +0x70 (Ego_r.pdb CThingHolySiteDef::Graphic +116)
+00454d9e	- // Label: the manifest's "CSimVoice" is propagated (family J056: five byte-similar def constructors; the stored vtable names each class).
+00454d9e	- // Callees: CThingBaseDef::CThingBaseDef() 0x006772D0 (??0CThingBaseDef@@QAE@XZ, FableWin.pdb; it stores the CThingBaseDef vtable 0x0125B664).
+00454d9e	- // Layout: Ego_r.pdb CThingHolySiteDef (Graphic +0x70, retail = Ego_r - 4 after the smaller retail CVectorMap); CEngineGraphic is a packed 14-byte class (BankIndex, AnimStep, RenderSizeX, AdditiveAlpha, Type).
+00454d9e	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only); there is no header for this def or CThingBaseDef.
+00454d9e	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454D9E, 39 bytes.
+00454d9e	+ // Name: Ego_r.pdb 0x0045A1F5, FableWin.pdb 0x0191D06B. It stores the class table 0x012331FC (RTTI name CThingHolySiteDef).
+00454d9e	+ // Class: engine/CThingHolySiteDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00454d9e	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00454d9e	- #pragma pack(push, 1)
+00454d9e	- class CEngineGraphic {                                   // Ego_r.pdb 14 bytes, packed
+00454d9e	-     CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
+00454d9e	-     unsigned long BankIndex;                             // +0x00
+00454d9e	-     float         AnimStep;                              // +0x04
+00454d9e	-     float         RenderSizeX;                           // +0x08
+00454d9e	-     bool          AdditiveAlpha;                         // +0x0C
+00454d9e	-     unsigned char Type;                                  // +0x0D (EEngineGraphicType)
+00454d9e	- #pragma pack(pop)
+00454d9e	- class CDefString {
+00454d9e	-     long TablePos;
+00454d9e	- #pragma pack(push, 1)
+00454d9e	- // Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00454d9e	- //   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
+00454d9e	- //   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
+00454d9e	- //   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+00454d9e	- class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
+00454d9e	-     CThingBaseDef();                                     // 0x006772D0
+00454d9e	-     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+00454d9e	-     bool           AvailableInEditor : 1;               // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           AlwaysFrameUpdate : 1;               // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           StartKillLocked : 1;                 // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           LevelLess : 1;                       // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           IsDrawable : 1;                      // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           IsDrawableInEditor : 1;              // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           ForceNoSerialise : 1;                // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           InMapSearches : 1;                   // +0x41 (Ego_r +0x45)
+00454d9e	-     bool           IsLoadableGlobal : 1;                // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           GameStatePersisted : 1;              // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           CanComeBetweenCameraAndObservedThing : 1; // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           DrawWeaponTrails : 1;                // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           DrawProjectileWeaponTrails : 1;      // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           IsVulnerableToMelee : 1;             // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           Damageable : 1;                      // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           AlwaysIncludeInObjectStrikeScans : 1; // +0x42 (Ego_r +0x46)
+00454d9e	-     bool           DisableOcclusionTesting : 1;         // +0x43 (Ego_r +0x47)
+00454d9e	-     bool           DrawAfterWater : 1;                  // +0x43 (Ego_r +0x47)
+00454d9e	-     bool           ForceRenderedLastFrameOverride : 1;  // +0x43 (Ego_r +0x47)
+00454d9e	-     bool           AddToComboMultiplierOnHit : 1;       // +0x43 (Ego_r +0x47)
+00454d9e	-     bool           GiveHeroStatChangesOnBeingHit : 1;   // +0x43 (Ego_r +0x47)
+00454d9e	-     long           GroupDef;                            // +0x44 (Ego_r +0x48)
+00454d9e	-     float          RenderFadeDistance;                  // +0x48 (Ego_r +0x4C)
+00454d9e	-     long           PersistenceFlags;                    // +0x4C (Ego_r +0x50)
+00454d9e	-     float          Health;                              // +0x50 (Ego_r +0x54)
+00454d9e	-     float          MinHealth;                           // +0x54 (Ego_r +0x58)
+00454d9e	-     float          MeshHeightOffset;                    // +0x58 (Ego_r +0x5C)
+00454d9e	-     float          MeshHeight;                          // +0x5C (Ego_r +0x60)
+00454d9e	-     float          MeshRadius;                          // +0x60 (Ego_r +0x64)
+00454d9e	-     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+00454d9e	-     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+00454d9e	-     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
+00454d9e	- #pragma pack(pop)
+00454d9e	- class CThingHolySiteDef : public CThingBaseDef {                     // vtable 0x012331FC
+00454d9e	-     CThingHolySiteDef();
+00454d9e	-     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+00454d9e	-     bool           PlayerStart;                         // +0x7E (Ego_r +0x82)
+00454df4	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00454df4	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454DF4, 39 bytes, thiscall, plain `ret`, returns this (a size-optimised /Os def module: unaligned entry).
+00454df4	- // Identity (proven): CThingMarkerDef::CThingMarkerDef() (FableWin.pdb name set: ??0CThingMarkerDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x01233264 is .?AVCThingMarkerDef@@ (base CThingBaseDef); it zeroes Graphic at +0x70 (Ego_r.pdb CThingMarkerDef::Graphic +116)
+00454df4	- // Label: the manifest's "CSimVoice" is propagated (family J056: five byte-similar def constructors; the stored vtable names each class).
+00454df4	- // Callees: CThingBaseDef::CThingBaseDef() 0x006772D0 (??0CThingBaseDef@@QAE@XZ, FableWin.pdb; it stores the CThingBaseDef vtable 0x0125B664).
+00454df4	- // Layout: Ego_r.pdb CThingMarkerDef (Graphic +0x70, retail = Ego_r - 4 after the smaller retail CVectorMap); CEngineGraphic is a packed 14-byte class (BankIndex, AnimStep, RenderSizeX, AdditiveAlpha, Type).
+00454df4	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only); there is no header for this def or CThingBaseDef.
+00454df4	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454DF4, 39 bytes.
+00454df4	+ // Name: Ego_r.pdb 0x0045A26D, FableWin.pdb 0x0191D252. It stores the class table 0x01233264 (RTTI name CThingMarkerDef).
+00454df4	+ // Class: engine/CThingMarkerDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00454df4	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00454df4	- #pragma pack(push, 1)
+00454df4	- class CEngineGraphic {                                   // Ego_r.pdb 14 bytes, packed
+00454df4	-     CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
+00454df4	-     unsigned long BankIndex;                             // +0x00
+00454df4	-     float         AnimStep;                              // +0x04
+00454df4	-     float         RenderSizeX;                           // +0x08
+00454df4	-     bool          AdditiveAlpha;                         // +0x0C
+00454df4	-     unsigned char Type;                                  // +0x0D (EEngineGraphicType)
+00454df4	- #pragma pack(pop)
+00454df4	- class CDefString {
+00454df4	-     long TablePos;
+00454df4	- #pragma pack(push, 1)
+00454df4	- // Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00454df4	- //   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
+00454df4	- //   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
+00454df4	- //   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+00454df4	- class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
+00454df4	-     CThingBaseDef();                                     // 0x006772D0
+00454df4	-     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+00454df4	-     bool           AvailableInEditor : 1;               // +0x41 (Ego_r +0x45)
+00454df4	-     bool           AlwaysFrameUpdate : 1;               // +0x41 (Ego_r +0x45)
+00454df4	-     bool           StartKillLocked : 1;                 // +0x41 (Ego_r +0x45)
+00454df4	-     bool           LevelLess : 1;                       // +0x41 (Ego_r +0x45)
+00454df4	-     bool           IsDrawable : 1;                      // +0x41 (Ego_r +0x45)
+00454df4	-     bool           IsDrawableInEditor : 1;              // +0x41 (Ego_r +0x45)
+00454df4	-     bool           ForceNoSerialise : 1;                // +0x41 (Ego_r +0x45)
+00454df4	-     bool           InMapSearches : 1;                   // +0x41 (Ego_r +0x45)
+00454df4	-     bool           IsLoadableGlobal : 1;                // +0x42 (Ego_r +0x46)
+00454df4	-     bool           GameStatePersisted : 1;              // +0x42 (Ego_r +0x46)
+00454df4	-     bool           CanComeBetweenCameraAndObservedThing : 1; // +0x42 (Ego_r +0x46)
+00454df4	-     bool           DrawWeaponTrails : 1;                // +0x42 (Ego_r +0x46)
+00454df4	-     bool           DrawProjectileWeaponTrails : 1;      // +0x42 (Ego_r +0x46)
+00454df4	-     bool           IsVulnerableToMelee : 1;             // +0x42 (Ego_r +0x46)
+00454df4	-     bool           Damageable : 1;                      // +0x42 (Ego_r +0x46)
+00454df4	-     bool           AlwaysIncludeInObjectStrikeScans : 1; // +0x42 (Ego_r +0x46)
+00454df4	-     bool           DisableOcclusionTesting : 1;         // +0x43 (Ego_r +0x47)
+00454df4	-     bool           DrawAfterWater : 1;                  // +0x43 (Ego_r +0x47)
+00454df4	-     bool           ForceRenderedLastFrameOverride : 1;  // +0x43 (Ego_r +0x47)
+00454df4	-     bool           AddToComboMultiplierOnHit : 1;       // +0x43 (Ego_r +0x47)
+00454df4	-     bool           GiveHeroStatChangesOnBeingHit : 1;   // +0x43 (Ego_r +0x47)
+00454df4	-     long           GroupDef;                            // +0x44 (Ego_r +0x48)
+00454df4	-     float          RenderFadeDistance;                  // +0x48 (Ego_r +0x4C)
+00454df4	-     long           PersistenceFlags;                    // +0x4C (Ego_r +0x50)
+00454df4	-     float          Health;                              // +0x50 (Ego_r +0x54)
+00454df4	-     float          MinHealth;                           // +0x54 (Ego_r +0x58)
+00454df4	-     float          MeshHeightOffset;                    // +0x58 (Ego_r +0x5C)
+00454df4	-     float          MeshHeight;                          // +0x5C (Ego_r +0x60)
+00454df4	-     float          MeshRadius;                          // +0x60 (Ego_r +0x64)
+00454df4	-     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+00454df4	-     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+00454df4	-     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
+00454df4	- #pragma pack(pop)
+00454df4	- enum ESwitchTriggerType { };                      // Ego_r.pdb (enumerators not needed)
+00454df4	- class CThingMarkerDef : public CThingBaseDef {                     // vtable 0x01233264
+00454df4	-     CThingMarkerDef();
+00454df4	-     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+00454df4	-     ESwitchTriggerType TriggerType;                         // +0x80 (Ego_r +0x84)
+00454df4	-     unsigned long  Properties;                          // +0x84 (Ego_r +0x88)
+00454f32	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00454f32	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454F32, 39 bytes, thiscall, plain `ret`, returns this (a size-optimised /Os def module: unaligned entry).
+00454f32	- // Identity (proven): CThingVillageDef::CThingVillageDef() (FableWin.pdb name set: ??0CThingVillageDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x01233334 is .?AVCThingVillageDef@@ (base CThingBaseDef); it zeroes Graphic at +0x70 (Ego_r.pdb CThingVillageDef::Graphic +116)
+00454f32	- // Label: the manifest's "CSimVoice" is propagated (family J056: five byte-similar def constructors; the stored vtable names each class).
+00454f32	- // Callees: CThingBaseDef::CThingBaseDef() 0x006772D0 (??0CThingBaseDef@@QAE@XZ, FableWin.pdb; it stores the CThingBaseDef vtable 0x0125B664).
+00454f32	- // Layout: Ego_r.pdb CThingVillageDef (Graphic +0x70, retail = Ego_r - 4 after the smaller retail CVectorMap); CEngineGraphic is a packed 14-byte class (BankIndex, AnimStep, RenderSizeX, AdditiveAlpha, Type).
+00454f32	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only); there is no header for this def or CThingBaseDef.
+00454f32	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454F32, 39 bytes.
+00454f32	+ // Name: Ego_r.pdb 0x0045A3C4, FableWin.pdb 0x0191D5CF. It stores the class table 0x01233334 (RTTI name CThingVillageDef).
+00454f32	+ // Class: engine/CThingVillageDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00454f32	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00454f32	- #pragma pack(push, 1)
+00454f32	- class CEngineGraphic {                                   // Ego_r.pdb 14 bytes, packed
+00454f32	-     CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
+00454f32	-     unsigned long BankIndex;                             // +0x00
+00454f32	-     float         AnimStep;                              // +0x04
+00454f32	-     float         RenderSizeX;                           // +0x08
+00454f32	-     bool          AdditiveAlpha;                         // +0x0C
+00454f32	-     unsigned char Type;                                  // +0x0D (EEngineGraphicType)
+00454f32	- #pragma pack(pop)
+00454f32	- class CDefString {
+00454f32	-     long TablePos;
+00454f32	- #pragma pack(push, 1)
+00454f32	- // Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00454f32	- //   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
+00454f32	- //   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
+00454f32	- //   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+00454f32	- class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
+00454f32	-     CThingBaseDef();                                     // 0x006772D0
+00454f32	-     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+00454f32	-     bool           AvailableInEditor : 1;               // +0x41 (Ego_r +0x45)
+00454f32	-     bool           AlwaysFrameUpdate : 1;               // +0x41 (Ego_r +0x45)
+00454f32	-     bool           StartKillLocked : 1;                 // +0x41 (Ego_r +0x45)
+00454f32	-     bool           LevelLess : 1;                       // +0x41 (Ego_r +0x45)
+00454f32	-     bool           IsDrawable : 1;                      // +0x41 (Ego_r +0x45)
+00454f32	-     bool           IsDrawableInEditor : 1;              // +0x41 (Ego_r +0x45)
+00454f32	-     bool           ForceNoSerialise : 1;                // +0x41 (Ego_r +0x45)
+00454f32	-     bool           InMapSearches : 1;                   // +0x41 (Ego_r +0x45)
+00454f32	-     bool           IsLoadableGlobal : 1;                // +0x42 (Ego_r +0x46)
+00454f32	-     bool           GameStatePersisted : 1;              // +0x42 (Ego_r +0x46)
+00454f32	-     bool           CanComeBetweenCameraAndObservedThing : 1; // +0x42 (Ego_r +0x46)
+00454f32	-     bool           DrawWeaponTrails : 1;                // +0x42 (Ego_r +0x46)
+00454f32	-     bool           DrawProjectileWeaponTrails : 1;      // +0x42 (Ego_r +0x46)
+00454f32	-     bool           IsVulnerableToMelee : 1;             // +0x42 (Ego_r +0x46)
+00454f32	-     bool           Damageable : 1;                      // +0x42 (Ego_r +0x46)
+00454f32	-     bool           AlwaysIncludeInObjectStrikeScans : 1; // +0x42 (Ego_r +0x46)
+00454f32	-     bool           DisableOcclusionTesting : 1;         // +0x43 (Ego_r +0x47)
+00454f32	-     bool           DrawAfterWater : 1;                  // +0x43 (Ego_r +0x47)
+00454f32	-     bool           ForceRenderedLastFrameOverride : 1;  // +0x43 (Ego_r +0x47)
+00454f32	-     bool           AddToComboMultiplierOnHit : 1;       // +0x43 (Ego_r +0x47)
+00454f32	-     bool           GiveHeroStatChangesOnBeingHit : 1;   // +0x43 (Ego_r +0x47)
+00454f32	-     long           GroupDef;                            // +0x44 (Ego_r +0x48)
+00454f32	-     float          RenderFadeDistance;                  // +0x48 (Ego_r +0x4C)
+00454f32	-     long           PersistenceFlags;                    // +0x4C (Ego_r +0x50)
+00454f32	-     float          Health;                              // +0x50 (Ego_r +0x54)
+00454f32	-     float          MinHealth;                           // +0x54 (Ego_r +0x58)
+00454f32	-     float          MeshHeightOffset;                    // +0x58 (Ego_r +0x5C)
+00454f32	-     float          MeshHeight;                          // +0x5C (Ego_r +0x60)
+00454f32	-     float          MeshRadius;                          // +0x60 (Ego_r +0x64)
+00454f32	-     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+00454f32	-     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+00454f32	-     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
+00454f32	- #pragma pack(pop)
+00454f32	- class CThingVillageDef : public CThingBaseDef {                     // vtable 0x01233334
+00454f32	-     CThingVillageDef();
+00454f32	-     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+00454f7c	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00454F7C, length 65 bytes.
+00454f7c	- // Leaf: ??0CThingPhysicalSwitchDef
+00454f7c	- // Callees: CThingBaseDef::CThingBaseDef @ 0x006772D0. Vtable 0x0123339C = CThingPhysicalSwitchDef (rtti-vtables.tsv;
+00454f7c	- // slots 18/20 are the landed Transfer 0x00454FC3 and GetSizeofClass 0x00454FBD).
+00454f7c	- // Label correction: the manifest's "CParticleUpdateParameters<unsigned long,unsigned long>" constructor is
+00454f7c	- // propagated. Layout: Ego_r.pdb CThingPhysicalSwitchDef (0x98) minus 4 (the retail def base is 4 bytes smaller --
+00454f7c	- // the rule of the landed CThingCreatureDef constructor 0x00670F70, whose model this reuses): TriggerType +0x70,
+00454f7c	- // UntriggeredGraphic +0x74, TriggeredGraphic +0x82 (14-byte CEngineGraphic, pack(2)), TriggerSound +0x90.
+00454f7c	- // Shape: size-optimised def module (`#pragma optimize("s", on)`; under /O2 the float zeros fold into integer
+00454f7c	- // stores through esi, as in the /O2 CThingCreatureDef). Only the two graphics have constructors, so TriggerType and TriggerSound are left alone; each inline
+00454f7c	- // CEngineGraphic constructor runs on a `lea eax` member pointer with the zero in ecx and the float zeros as
+00454f7c	- // `fldz ; fstp`, the first fldz hoisted above the vtable store.
+00454f7c	+ // Leaf: ??0CThingPhysicalSwitchDef@@QAE@XZ
+00454f7c	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00454F7C, 65 bytes.
+00454f7c	+ // Name: Ego_r.pdb 0x0045A41A, FableWin.pdb 0x0191D783. It stores the class table 0x0123339C (RTTI name CThingPhysicalSwitchDef).
+00454f7c	+ // Class: engine/CThingPhysicalSwitchDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00454f7c	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00454f7c	- class CThingBaseDef { public:
+00454f7c	-     CThingBaseDef();                                    // 0x006772D0
+00454f7c	-     unsigned char _body[0x70 - 4];
+00454f7c	- #pragma pack(push, 2)
+00454f7c	- class CEngineGraphic { public:
+00454f7c	-     unsigned long BankIndex;                            // +0x00
+00454f7c	-     float         AnimStep;                             // +0x04
+00454f7c	-     float         RenderSizeX;                          // +0x08
+00454f7c	-     bool          AdditiveAlpha;                        // +0x0c
+00454f7c	-     unsigned char Type;                                 // +0x0d
+00454f7c	-     CEngineGraphic() : BankIndex(0), AnimStep(0), RenderSizeX(0), AdditiveAlpha(false), Type(0) {}
+00454f7c	- #pragma pack(pop)
+00454f7c	- #pragma pack(push, 2)
+00454f7c	- class CThingPhysicalSwitchDef : public CThingBaseDef { public:        // vtable 0x0123339C
+00454f7c	-     long           TriggerType;                         // +0x70 EPSwitchTriggerType
+00454f7c	-     CEngineGraphic UntriggeredGraphic;                  // +0x74
+00454f7c	-     CEngineGraphic TriggeredGraphic;                    // +0x82
+00454f7c	-     long           TriggerSound;                        // +0x90
+00454f7c	-     CThingPhysicalSwitchDef();
+00454f7c	- #pragma pack(pop)
+004550ac	- // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+004550ac	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004550AC, 1016 bytes (`ret`; unaligned entry, size-optimised def module).
+004550ac	- // Identity: stores vtable 0x01233404 (CInventoryDef); the catalog's CPSCOrbit label is wrong.
+004550ac	- // Callees: the def base ctor 0x00430370 (CParentDefClassBase, 0x3c bytes: the landed CParentDefClassBase::CParentDefClassBase
+004550ac	- //   row; Ego_r.pdb ??0CParentDefClassBase@@QAE@XZ; the base was named CDefClassBase here until sweep1 2026-10-25, which bound
+004550ac	- //   ??0CDefClassBase@@QAE@XZ to 0x00430370 against the real CDefClassBase ctor 0x0042D9E0).
+004550ac	- // Layout: Ego_r.pdb CInventoryDef member list in order; the retail STLport vectors are 12 bytes (PDB 16), CDefString a
+004550ac	- //   long, and C2DVector / CEngineGraphic (long, two floats, two bools: 14 bytes) are 2-byte aligned (the PDB offsets
+004550ac	- //   0x264, 0x272, 0xa4a, the retail inline stride 0xe). No engine header.
+004550ac	- #pragma optimize("y", off)
+004550ac	- // CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+004550ac	- //   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+004550ac	- class CDefString { public:
+004550ac	-     long TablePos;
+004550ac	-     CDefString() : TablePos(-1) {}
+004550ac	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004550AC, 1016 bytes.
+004550ac	+ // Name: Ego_r.pdb 0x0046BD3C, FableWin.pdb 0x0192A345. It stores the class table 0x01233404 (RTTI name CInventoryDef).
+004550ac	+ // Class: engine/CInventoryDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004550ac	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004550ac	- #pragma pack(push, 2)
+004550ac	- class C2DVector { public: float X, Y; };
+004550ac	- class CEngineGraphic { public:
+004550ac	-     long  Graphic;
+004550ac	-     float A;
+004550ac	-     float B;
+004550ac	-     bool  C;
+004550ac	-     bool  D;
+004550ac	-     CEngineGraphic() : Graphic(0), A(0.0f), B(0.0f), C(false), D(false) {}
+004550ac	- #pragma pack(pop)
+004550ac	- class CRGBColour { public: unsigned char B, G, R, A; };
+004550ac	- enum EInventoryIdentifier { INVENTORY_IDENTIFIER_0 };
+004550ac	- struct CRetailVector {                                 // STLport vector (12 bytes)
+004550ac	-     void* _M_start;
+004550ac	-     void* _M_finish;
+004550ac	-     void* _M_end_of_storage;
+004550ac	-     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+004550ac	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+004550ac	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+004550ac	- //   operator= 0x00431ED0).
+004550ac	- class CInventoryDef : public CParentDefClassBase { public:
+004550ac	-     float                  InitialCategoryMovementRepeatDelay;   // PDB +0x40
+004550ac	-     float                  ContinuedCategoryMovementRepeatDelay;   // PDB +0x44
+004550ac	-     float                  InitialItemMovementRepeatDelay;   // PDB +0x48
+004550ac	-     float                  ContinuedItemMovementRepeatDelay;   // PDB +0x4c
+004550ac	-     long                   MovementSound;   // PDB +0x50
+004550ac	-     long                   NoMovementSound;   // PDB +0x54
+004550ac	-     long                   InventoryOpenSound;   // PDB +0x58
+004550ac	-     bool                   TrackSelectedItems;   // PDB +0x5c
+004550ac	-     CRetailVector          InitialInventoryClothingItems;   // PDB +0x60
+004550ac	-     CRetailVector          InitialInventoryWeaponsItems;   // PDB +0x70
+004550ac	-     CRetailVector          InitialInventoryStatsItems;   // PDB +0x80
+004550ac	-     CRetailVector          InitialInventoryStandardItems;   // PDB +0x90
+004550ac	-     C2DVector              ClothingShadedCircleTLPos;   // PDB +0xa0
+004550ac	-     C2DVector              ClothingShadedCircleExtents;   // PDB +0xa8
+004550ac	-     C2DVector              CategoriesTLPos;   // PDB +0xb0
+004550ac	-     C2DVector              MeshAreaTLPos;   // PDB +0xb8
+004550ac	-     C2DVector              MeshAreaBRPos;   // PDB +0xc0
+004550ac	-     C2DVector              NextCategoryOffset;   // PDB +0xc8
+004550ac	-     C2DVector              FirstItemOffsetFromCategory;   // PDB +0xd0
+004550ac	-     C2DVector              NextItemOffset;   // PDB +0xd8
+004550ac	-     CDefString             GenericFont;   // PDB +0xe0
+004550ac	-     CRGBColour             BackGroundColour;   // PDB +0xe4
+004550ac	-     long                   ClothingDoll;   // PDB +0xe8
+004550ac	-     C3DVector              DollCentreOffset;   // PDB +0xec
+004550ac	-     float                  DollBoundingSphereRadius;   // PDB +0xf8
+004550ac	-     C2DVector              TotalExperienceTextPos;   // PDB +0xfc
+004550ac	-     unsigned long          TotalExperienceText;   // PDB +0x104
+004550ac	-     C2DVector              SpendingExperienceTextPos;   // PDB +0x108
+004550ac	-     unsigned long          SpendingExperienceText;   // PDB +0x110
+004550ac	-     C2DVector              StrengthLevelTextPos;   // PDB +0x114
+004550ac	-     CRGBColour             StrengthLevelColour;   // PDB +0x11c
+004550ac	-     C2DVector              SkillLevelTextPos;   // PDB +0x120
+004550ac	-     CRGBColour             SkillLevelColour;   // PDB +0x128
+004550ac	-     C2DVector              WillLevelTextPos;   // PDB +0x12c
+004550ac	-     CRGBColour             WillLevelColour;   // PDB +0x134
+004550ac	-     C2DVector              RenownLevelTextPos;   // PDB +0x138
+004550ac	-     C2DVector              HeroLevelTextPos;   // PDB +0x140
+004550ac	-     C2DVector              StatLevelsFirstLineTextPos;   // PDB +0x148
+004550ac	-     C2DVector              StatLevelsNextLineTextOffset;   // PDB +0x150
+004550ac	-     C2DVector              ButtonAssignmentTextPos;   // PDB +0x158
+004550ac	-     C2DVector              ButtonAssignmentTextOffset;   // PDB +0x160
+004550ac	-     CRetailVector          StatLevelsTexts;   // PDB +0x168
+004550ac	-     CRetailVector          StatLevelsColours;   // PDB +0x178
+004550ac	-     long                   WeaponsTextSeparator;   // PDB +0x188
+004550ac	-     long                   WeaponsTextNumberOfSlots;   // PDB +0x18c
+004550ac	-     long                   WeaponsTextSlot;   // PDB +0x190
+004550ac	-     long                   WeaponsTextSuccessfulAugmentation;   // PDB +0x194
+004550ac	-     long                   WeaponsTextNoFreeSlots;   // PDB +0x198
+004550ac	-     long                   WeaponsTextReadyToAugment;   // PDB +0x19c
+004550ac	-     long                   WeaponsTextNotReadyToAugment;   // PDB +0x1a0
+004550ac	-     C2DVector              WeaponsDescriptionBoxTLPos;   // PDB +0x1a4
+004550ac	-     C2DVector              WeaponsDescriptionBoxExtents;   // PDB +0x1ac
+004550ac	-     C2DVector              WeaponsActiveMeleeIconPos;   // PDB +0x1b4
+004550ac	-     C2DVector              WeaponsActiveRangeIconPos;   // PDB +0x1bc
+004550ac	-     C2DVector              WeaponAugmentationTextStartPos;   // PDB +0x1c4
+004550ac	-     C2DVector              WeaponAugmentationTextNewLineOffset;   // PDB +0x1cc
+004550ac	-     C2DVector              AugmentationStatusTextAreaTLPos;   // PDB +0x1d4
+004550ac	-     C2DVector              AugmentationStatusTextAreaBRPos;   // PDB +0x1dc
+004550ac	-     float                  TimeToDisplayWarningMessageInSeconds;   // PDB +0x1e4
+004550ac	-     C2DVector              WeaponsShadedCircleTLPos;   // PDB +0x1e8
+004550ac	-     C2DVector              WeaponsShadedCircleExtents;   // PDB +0x1f0
+004550ac	-     float                  NumberOfSecondsForObjectRotation;   // PDB +0x1f8
+004550ac	-     long                   MaxNumberOfItemsToDisplayPerCategory;   // PDB +0x1fc
+004550ac	-     long                   MaxNumberOfCategoriesToDisplay;   // PDB +0x200
+004550ac	-     long                   MaxNumberOfScreenNamesToDisplay;   // PDB +0x204
+004550ac	-     unsigned long          InventoryName;   // PDB +0x208
+004550ac	-     EInventoryIdentifier   InventoryIdentifier;   // PDB +0x20c
+004550ac	-     C2DVector              MapScreenMapDisplayBoxTLPos;   // PDB +0x210
+004550ac	-     C2DVector              MapScreenMapDisplayBoxBRPos;   // PDB +0x218
+004550ac	-     C2DVector              MapScreenRegionNamePos;   // PDB +0x220
+004550ac	-     long                   MapScreenWorldMapGraphic;   // PDB +0x228
+004550ac	-     C2DVector              MapScreenWorldMapPos;   // PDB +0x22c
+004550ac	-     long                   MapScreenRegionUnknownGraphic;   // PDB +0x234
+004550ac	-     long                   MapScreenRegionUnknownHighlightGraphic;   // PDB +0x238
+004550ac	-     long                   MapScreenRegionHeroGraphic;   // PDB +0x23c
+004550ac	-     long                   MapScreenRegionQuestGraphic;   // PDB +0x240
+004550ac	-     long                   MapScreenRegionTeleportGraphic;   // PDB +0x244
+004550ac	-     long                   MapScreenRegionHouseGraphic;   // PDB +0x248
+004550ac	-     C2DVector              StatsTitleTLPos;   // PDB +0x24c
+004550ac	-     C2DVector              StatsShadedCircleTLPos;   // PDB +0x254
+004550ac	-     C2DVector              StatsShadedCircleExtents;   // PDB +0x25c
+004550ac	-     CEngineGraphic         StatsProgBarL;   // PDB +0x264
+004550ac	-     CEngineGraphic         StatsProgBarC;   // PDB +0x272
+004550ac	-     CEngineGraphic         StatsProgBarR;   // PDB +0x280
+004550ac	-     CEngineGraphic         StatsProgBarValue;   // PDB +0x28e
+004550ac	-     C2DVector              StatsProgBarValueOffset;   // PDB +0x29c
+004550ac	-     C2DVector              StatsPersonalityHeadingTLPos;   // PDB +0x2a4
+004550ac	-     C2DVector              StatsPersonalityHeadingBRPos;   // PDB +0x2ac
+004550ac	-     unsigned long          StatsPersonalityRenownLowerLabel;   // PDB +0x2b4
+004550ac	-     unsigned long          StatsPersonalityRenownUpperLabel;   // PDB +0x2b8
+004550ac	-     unsigned long          StatsPersonalityGoodnessLowerLabel;   // PDB +0x2bc
+004550ac	-     unsigned long          StatsPersonalityGoodnessUpperLabel;   // PDB +0x2c0
+004550ac	-     unsigned long          StatsPersonalityAttractivenessLowerLabel;   // PDB +0x2c4
+004550ac	-     unsigned long          StatsPersonalityAttractivenessUpperLabel;   // PDB +0x2c8
+004550ac	-     unsigned long          StatsPersonalityScarinessLowerLabel;   // PDB +0x2cc
+004550ac	-     unsigned long          StatsPersonalityScarinessUpperLabel;   // PDB +0x2d0
+004550ac	-     unsigned long          StatsPersonalityNicenessLowerLabel;   // PDB +0x2d4
+004550ac	-     unsigned long          StatsPersonalityNicenessUpperLabel;   // PDB +0x2d8
+004550ac	-     C2DVector              StatsPersonalityLabelTextOffset;   // PDB +0x2dc
+004550ac	-     C2DVector              StatsPersonalityLowerLabelTLPos;   // PDB +0x2e4
+004550ac	-     float                  StatsPersonalityLowerLabelWidth;   // PDB +0x2ec
+004550ac	-     float                  StatsPersonalityLowerLabelHeight;   // PDB +0x2f0
+004550ac	-     float                  StatsPersonalitySliderWidth;   // PDB +0x2f4
+004550ac	-     float                  StatsPersonalityUpperLabelWidth;   // PDB +0x2f8
+004550ac	-     long                   StatsPersonalityDoll;   // PDB +0x2fc
+004550ac	-     C3DVector              StatsPersonalityDollCentreOffset;   // PDB +0x300
+004550ac	-     float                  StatsPersonalityDollBoundingSphereRadius;   // PDB +0x30c
+004550ac	-     C2DVector              StatsStatisticsLabelTLPos;   // PDB +0x310
+004550ac	-     float                  StatsStatisticsLabelWidth;   // PDB +0x318
+004550ac	-     float                  StatsStatisticsLabelHeight;   // PDB +0x31c
+004550ac	-     C2DVector              StatsStatisticsLabelTextOffset;   // PDB +0x320
+004550ac	-     C2DVector              StatsStatisticsDataTextOffset;   // PDB +0x328
+004550ac	-     C2DVector              StatsStatisticsHeadingTLPos;   // PDB +0x330
+004550ac	-     C2DVector              StatsStatisticsHeadingBRPos;   // PDB +0x338
+004550ac	-     unsigned long          StatsStatisticsPeopleKilledLabel;   // PDB +0x340
+004550ac	-     unsigned long          StatsStatisticsMonstersKilledLabel;   // PDB +0x344
+004550ac	-     unsigned long          StatsStatisticsMaxMultiplierLabel;   // PDB +0x348
+004550ac	-     unsigned long          StatsStatisticsPreferredFoodLabel;   // PDB +0x34c
+004550ac	-     unsigned long          StatsStatisticsDietaryTypeLabel;   // PDB +0x350
+004550ac	-     unsigned long          StatsStatisticsGameTimeElapsedLabel;   // PDB +0x354
+004550ac	-     unsigned long          StatsStatisticsNumberOfWivesLabel;   // PDB +0x358
+004550ac	-     unsigned long          StatsStatisticsQuestsActiveLabel;   // PDB +0x35c
+004550ac	-     unsigned long          StatsStatisticsQuestsFinishedLabel;   // PDB +0x360
+004550ac	-     unsigned long          StatsStatisticsBoastsAchievedLabel;   // PDB +0x364
+004550ac	-     C2DVector              StatsExperienceStrengthTextOffset;   // PDB +0x368
+004550ac	-     C2DVector              StatsExperienceWillTextOffset;   // PDB +0x370
+004550ac	-     C2DVector              StatsExperienceSkillTextOffset;   // PDB +0x378
+004550ac	-     unsigned long          StatsExperienceStrengthText;   // PDB +0x380
+004550ac	-     unsigned long          StatsExperienceWillText;   // PDB +0x384
+004550ac	-     unsigned long          StatsExperienceSkillText;   // PDB +0x388
+004550ac	-     C2DVector              StatsExperiencePoolGeneralTLPos;   // PDB +0x38c
+004550ac	-     C2DVector              StatsExperiencePoolGeneralTextOffset;   // PDB +0x394
+004550ac	-     C2DVector              StatsExperiencePoolStrengthGroupTLPos;   // PDB +0x39c
+004550ac	-     C2DVector              StatsExperiencePoolSkillGroupTLPos;   // PDB +0x3a4
+004550ac	-     C2DVector              StatsExperiencePoolWillGroupTLPos;   // PDB +0x3ac
+004550ac	-     C2DVector              StatsExperiencePoolLabelTLPos;   // PDB +0x3b4
+004550ac	-     C2DVector              StatsExperiencePoolLabelTextOffset;   // PDB +0x3bc
+004550ac	-     float                  StatsExperiencePoolLabelWidth;   // PDB +0x3c4
+004550ac	-     float                  StatsExperiencePoolLabelHeight;   // PDB +0x3c8
+004550ac	-     float                  StatsExperiencePoolSliderWidth;   // PDB +0x3cc
+004550ac	-     unsigned long          StatsExperiencePoolStrengthLabel;   // PDB +0x3d0
+004550ac	-     unsigned long          StatsExperiencePoolSkillLabel;   // PDB +0x3d4
+004550ac	-     unsigned long          StatsExperiencePoolWillLabel;   // PDB +0x3d8
+004550ac	-     unsigned long          StatsExperiencePoolPhysiqueLabel;   // PDB +0x3dc
+004550ac	-     unsigned long          StatsExperiencePoolHealthLabel;   // PDB +0x3e0
+004550ac	-     unsigned long          StatsExperiencePoolToughnessLabel;   // PDB +0x3e4
+004550ac	-     unsigned long          StatsExperiencePoolSpeedLabel;   // PDB +0x3e8
+004550ac	-     unsigned long          StatsExperiencePoolAccuracyLabel;   // PDB +0x3ec
+004550ac	-     unsigned long          StatsExperiencePoolStealthLabel;   // PDB +0x3f0
+004550ac	-     unsigned long          StatsExperiencePoolWeaponMagicLabel;   // PDB +0x3f4
+004550ac	-     unsigned long          StatsExperiencePoolAbilityMagicLabel;   // PDB +0x3f8
+004550ac	-     unsigned long          StatsExperiencePoolPureMagicLabel;   // PDB +0x3fc
+004550ac	-     float                  StatsExperienceStrengthBarValue;   // PDB +0x400
+004550ac	-     float                  StatsExperienceSkillBarValue;   // PDB +0x404
+004550ac	-     float                  StatsExperienceWillBarValue;   // PDB +0x408
+004550ac	-     C2DVector              ExperienceGeneralPoolLabelTLPos;   // PDB +0x40c
+004550ac	-     C2DVector              ExperienceGeneralPoolLabelTextOffset;   // PDB +0x414
+004550ac	-     float                  ExperienceGeneralPoolWidth;   // PDB +0x41c
+004550ac	-     float                  ExperienceGeneralPoolSliderWidth;   // PDB +0x420
+004550ac	-     unsigned long          ExperienceGeneralPoolBarValue;   // PDB +0x424
+004550ac	-     unsigned long          ExperienceGeneralPoolLabel;   // PDB +0x428
+004550ac	-     C2DVector              ExperienceGeneralPoolSpendTextOffset;   // PDB +0x42c
+004550ac	-     C2DVector              ExperienceStrengthPoolTLPos;   // PDB +0x434
+004550ac	-     C2DVector              ExperienceSkillPoolTLPos;   // PDB +0x43c
+004550ac	-     C2DVector              ExperienceWillPoolTLPos;   // PDB +0x444
+004550ac	-     float                  ExperiencePoolWidth;   // PDB +0x44c
+004550ac	-     float                  ExperiencePoolHeight;   // PDB +0x450
+004550ac	-     unsigned long          ExperienceTypeStrengthLabel;   // PDB +0x454
+004550ac	-     unsigned long          ExperienceTypeSkillLabel;   // PDB +0x458
+004550ac	-     unsigned long          ExperienceTypeWillLabel;   // PDB +0x45c
+004550ac	-     unsigned long          ExperienceTypePureMagicLabel;   // PDB +0x460
+004550ac	-     unsigned long          ExperienceTypeAbilityMagicLabel;   // PDB +0x464
+004550ac	-     unsigned long          ExperienceTypeWeaponMagicLabel;   // PDB +0x468
+004550ac	-     C2DVector              ExperienceTypeTLPos;   // PDB +0x46c
+004550ac	-     C2DVector              ExperienceTypeTLPosOffset;   // PDB +0x474
+004550ac	-     C2DVector              ExperienceTypeTextOffset;   // PDB +0x47c
+004550ac	-     C2DVector              ExperienceTypeSpendTextOffset;   // PDB +0x484
+004550ac	-     float                  ExperienceTypeLabelWidth;   // PDB +0x48c
+004550ac	-     float                  ExperienceTypeLabelHeight;   // PDB +0x490
+004550ac	-     float                  ExperienceTypeSliderWidth;   // PDB +0x494
+004550ac	-     unsigned long          ExperienceStrengthPhysiqueLabel;   // PDB +0x498
+004550ac	-     unsigned long          ExperienceStrengthHealthLabel;   // PDB +0x49c
+004550ac	-     unsigned long          ExperienceStrengthToughnessLabel;   // PDB +0x4a0
+004550ac	-     unsigned long          ExperienceSkillSpeedLabel;   // PDB +0x4a4
+004550ac	-     unsigned long          ExperienceSkillAccuracyLabel;   // PDB +0x4a8
+004550ac	-     unsigned long          ExperienceSkillStealthLabel;   // PDB +0x4ac
+004550ac	-     unsigned long          ExperienceWeaponMagicBerserkLabel;   // PDB +0x4b0
+004550ac	-     unsigned long          ExperienceWeaponMagicFlamingBladeLabel;   // PDB +0x4b4
+004550ac	-     unsigned long          ExperienceWeaponMagicDoubleStrikeLabel;   // PDB +0x4b8
+004550ac	-     unsigned long          ExperienceWeaponMagicLightningBladeLabel;   // PDB +0x4bc
+004550ac	-     unsigned long          ExperienceAbilityMagicBattleChargeLabel;   // PDB +0x4c0
+004550ac	-     unsigned long          ExperienceAbilityMagicAssassinRushLabel;   // PDB +0x4c4
+004550ac	-     unsigned long          ExperienceAbilityMagicTimeSpellLabel;   // PDB +0x4c8
+004550ac	-     unsigned long          ExperiencePureMagicBurningHandsLabel;   // PDB +0x4cc
+004550ac	-     unsigned long          ExperiencePureMagicPhysicalShieldLabel;   // PDB +0x4d0
+004550ac	-     unsigned long          ExperiencePureMagicForcePushLabel;   // PDB +0x4d4
+004550ac	-     unsigned long          ExperiencePureMagicEnflameSpellLabel;   // PDB +0x4d8
+004550ac	-     unsigned long          ExperiencePureMagicDrainLifeLabel;   // PDB +0x4dc
+004550ac	-     unsigned long          ExperiencePureMagicHealLifeLabel;   // PDB +0x4e0
+004550ac	-     unsigned long          ExperiencePureMagicGhostSwordLabel;   // PDB +0x4e4
+004550ac	-     float                  ExperienceStrengthBarValue;   // PDB +0x4e8
+004550ac	-     float                  ExperienceSkillBarValue;   // PDB +0x4ec
+004550ac	-     float                  ExperienceWillBarValue;   // PDB +0x4f0
+004550ac	-     float                  ExperienceStrengthPhysiqueBarValue;   // PDB +0x4f4
+004550ac	-     float                  ExperienceStrengthHealthBarValue;   // PDB +0x4f8
+004550ac	-     float                  ExperienceStrengthToughnessBarValue;   // PDB +0x4fc
+004550ac	-     float                  ExperienceSkillSpeedBarValue;   // PDB +0x500
+004550ac	-     float                  ExperienceSkillAccuracyBarValue;   // PDB +0x504
+004550ac	-     float                  ExperienceSkillHealthBarValue;   // PDB +0x508
+004550ac	-     float                  ExperienceWeaponMagicBerserkBarValue;   // PDB +0x50c
+004550ac	-     float                  ExperienceWeaponMagicFlamingBladeBarValue;   // PDB +0x510
+004550ac	-     float                  ExperienceWeaponMagicDoubleStrikeBarValue;   // PDB +0x514
+004550ac	-     float                  ExperienceAbilityMagicBattleChargeBarValue;   // PDB +0x518
+004550ac	-     float                  ExperienceAbilityMagicAssassinRushBarValue;   // PDB +0x51c
+004550ac	-     float                  ExperienceAbilityMagicTimeSpellBarValue;   // PDB +0x520
+004550ac	-     float                  ExperiencePureMagicBurningHandsBarValue;   // PDB +0x524
+004550ac	-     float                  ExperiencePureMagicPhysicalShieldBarValue;   // PDB +0x528
+004550ac	-     float                  ExperiencePureMagicForcePushBarValue;   // PDB +0x52c
+004550ac	-     CEngineGraphic         ExperienceProgBarL;   // PDB +0x530
+004550ac	-     CEngineGraphic         ExperienceProgBarC;   // PDB +0x53e
+004550ac	-     CEngineGraphic         ExperienceProgBarR;   // PDB +0x54c
+004550ac	-     CEngineGraphic         ExperienceProgBarValue;   // PDB +0x55a
+004550ac	-     C2DVector              ExperienceProgBarValueOffset;   // PDB +0x568
+004550ac	-     long                   ExperienceSpendTimeOffset;   // PDB +0x570
+004550ac	-     long                   ExperienceSpendRate;   // PDB +0x574
+004550ac	-     CRetailVector          ExperienceItemLabelStat;   // PDB +0x578
+004550ac	-     CRetailVector          ExperienceItemLabelAbility;   // PDB +0x588
+004550ac	-     CEngineGraphic         ExperienceSpendGreen;   // PDB +0x598
+004550ac	-     CEngineGraphic         ExperienceSpendGreenOutline;   // PDB +0x5a6
+004550ac	-     CEngineGraphic         ExperienceSpendGreenEnd;   // PDB +0x5b4
+004550ac	-     CEngineGraphic         ExperienceSpendRed;   // PDB +0x5c2
+004550ac	-     CEngineGraphic         ExperienceSpendRedOutline;   // PDB +0x5d0
+004550ac	-     CEngineGraphic         ExperienceSpendRedEnd;   // PDB +0x5de
+004550ac	-     C2DVector              ExperienceDescriptionTextTLPos;   // PDB +0x5ec
+004550ac	-     C2DVector              ExperienceDescriptionTextOffset;   // PDB +0x5f4
+004550ac	-     unsigned long          QuestCardInfoQuestNameLabel;   // PDB +0x5fc
+004550ac	-     unsigned long          QuestCardInfoMoralityLabel;   // PDB +0x600
+004550ac	-     unsigned long          QuestCardInfoCoreLabel;   // PDB +0x604
+004550ac	-     unsigned long          QuestCardInfoDetailsLabel;   // PDB +0x608
+004550ac	-     unsigned long          QuestCardInfoRegionLabel;   // PDB +0x60c
+004550ac	-     unsigned long          QuestCardInfoOriginatorLabel;   // PDB +0x610
+004550ac	-     unsigned long          QuestCardInfoDescriptionLabel;   // PDB +0x614
+004550ac	-     unsigned long          QuestCardInfoSuccessLabel;   // PDB +0x618
+004550ac	-     unsigned long          QuestCardInfoFailureLabel;   // PDB +0x61c
+004550ac	-     unsigned long          QuestCardInfoRewardsLabel;   // PDB +0x620
+004550ac	-     unsigned long          QuestCardInfoRenownLabel;   // PDB +0x624
+004550ac	-     unsigned long          QuestCardInfoTrophyLabel;   // PDB +0x628
+004550ac	-     unsigned long          QuestCardInfoBoastsLabel;   // PDB +0x62c
+004550ac	-     unsigned long          QuestCardInfoStatusLabel;   // PDB +0x630
+004550ac	-     unsigned long          QuestCardInfoQuestNameText;   // PDB +0x634
+004550ac	-     unsigned long          QuestCardInfoMoralityText;   // PDB +0x638
+004550ac	-     unsigned long          QuestCardInfoCoreText;   // PDB +0x63c
+004550ac	-     unsigned long          QuestCardInfoDetailsText;   // PDB +0x640
+004550ac	-     unsigned long          QuestCardInfoRegionText;   // PDB +0x644
+004550ac	-     unsigned long          QuestCardInfoOriginatorText;   // PDB +0x648
+004550ac	-     unsigned long          QuestCardInfoDescriptionText;   // PDB +0x64c
+004550ac	-     unsigned long          QuestCardInfoSuccessText;   // PDB +0x650
+004550ac	-     unsigned long          QuestCardInfoFailureText;   // PDB +0x654
+004550ac	-     unsigned long          QuestCardInfoRewardsText;   // PDB +0x658
+004550ac	-     unsigned long          QuestCardInfoRenownText;   // PDB +0x65c
+004550ac	-     unsigned long          QuestCardInfoTrophyText;   // PDB +0x660
+004550ac	-     unsigned long          QuestCardInfoBoastsText;   // PDB +0x664
+004550ac	-     unsigned long          QuestCardInfoStatusText;   // PDB +0x668
+004550ac	-     C2DVector              TradeEdgedButtonCostTLPos;   // PDB +0x66c
+004550ac	-     C2DVector              TradeEdgedButtonOwnedTLPos;   // PDB +0x674
+004550ac	-     C2DVector              TradeEdgedButtonProfitTLPos;   // PDB +0x67c
+004550ac	-     C2DVector              TradeEdgedButtonTitleTLPos;   // PDB +0x684
+004550ac	-     C2DVector              TradeEdgedButtonCashTLPos;   // PDB +0x68c
+004550ac	-     C2DVector              TradeEdgedButtonExtents;   // PDB +0x694
+004550ac	-     C2DVector              TradeAnimImageBoxTLPos;   // PDB +0x69c
+004550ac	-     C2DVector              TradeAnimImageBoxExtents;   // PDB +0x6a4
+004550ac	-     float                  TradeAnimImageXRotationTime;   // PDB +0x6ac
+004550ac	-     float                  TradeAnimImageYRotationTime;   // PDB +0x6b0
+004550ac	-     float                  TradeAnimImageZRotationTime;   // PDB +0x6b4
+004550ac	-     C2DVector              TradeEquippedItemTLPos;   // PDB +0x6b8
+004550ac	-     C2DVector              TradeEquippedItemExtents;   // PDB +0x6c0
+004550ac	-     CEngineGraphic         TradeEquippedItemGraphic;   // PDB +0x6c8
+004550ac	-     C2DVector              TradeDescriptionBoxTLPos;   // PDB +0x6d6
+004550ac	-     C2DVector              TradeDescriptionBoxExtents;   // PDB +0x6de
+004550ac	-     unsigned long          TradeTextOwned;   // PDB +0x6e8
+004550ac	-     unsigned long          TradeTextDivider;   // PDB +0x6ec
+004550ac	-     unsigned long          TradeTextCost;   // PDB +0x6f0
+004550ac	-     unsigned long          TradeTextGold;   // PDB +0x6f4
+004550ac	-     unsigned long          TradeTextProfit;   // PDB +0x6f8
+004550ac	-     C2DVector              TradeShadedCircleTLPos;   // PDB +0x6fc
+004550ac	-     C2DVector              TradeShadedCircleExtents;   // PDB +0x704
+004550ac	-     C2DVector              AugmentationMeshAreaTLPos;   // PDB +0x70c
+004550ac	-     C2DVector              AugmentationMeshAreaBRPos;   // PDB +0x714
+004550ac	-     C2DVector              AugmentDescriptionBoxTLPos;   // PDB +0x71c
+004550ac	-     C2DVector              AugmentDescriptionBoxExtents;   // PDB +0x724
+004550ac	-     C2DVector              AugmentAugmentationInfoTLPos;   // PDB +0x72c
+004550ac	-     C2DVector              AugmentAugmentationLabelTLPos;   // PDB +0x734
+004550ac	-     C2DVector              AugmentAugmentationInfoTextOffset;   // PDB +0x73c
+004550ac	-     C2DVector              AugmentAugmentationSlotTLPos;   // PDB +0x744
+004550ac	-     C2DVector              AugmentAugmentationSlotTextOffset;   // PDB +0x74c
+004550ac	-     C2DVector              AugmentAugmentationWeaponTLPos;   // PDB +0x754
+004550ac	-     C2DVector              AugmentAugmentationWeaponTextOffset;   // PDB +0x75c
+004550ac	-     C2DVector              AugmentTitleTLPos;   // PDB +0x764
+004550ac	-     C2DVector              AugmentTitleTextOffset;   // PDB +0x76c
+004550ac	-     unsigned long          AugmentTextMaxSlots;   // PDB +0x774
+004550ac	-     unsigned long          AugmentTextNumSlots;   // PDB +0x778
+004550ac	-     unsigned long          AugmentTextUpgradeCost;   // PDB +0x77c
+004550ac	-     unsigned long          AugmentTextGold;   // PDB +0x780
+004550ac	-     unsigned long          AugmentTextDamageMultiplier;   // PDB +0x784
+004550ac	-     unsigned long          AugmentTextFireStrength;   // PDB +0x788
+004550ac	-     unsigned long          AugmentTextSlot;   // PDB +0x78c
+004550ac	-     unsigned long          AugmentTextAugmentations;   // PDB +0x790
+004550ac	-     unsigned long          AugmentTextWeapons;   // PDB +0x794
+004550ac	-     unsigned long          AugmentTextDivider;   // PDB +0x798
+004550ac	-     C2DVector              AugmentShadedCircleTLPos;   // PDB +0x79c
+004550ac	-     C2DVector              AugmentShadedCircleExtents;   // PDB +0x7a4
+004550ac	-     float                  InventoryAnimImageXRotationTime;   // PDB +0x7ac
+004550ac	-     float                  InventoryAnimImageYRotationTime;   // PDB +0x7b0
+004550ac	-     float                  InventoryAnimImageZRotationTime;   // PDB +0x7b4
+004550ac	-     CRGBColour             QuestCardFeatColour;   // PDB +0x7b8
+004550ac	-     CRGBColour             QuestCardCoreColour;   // PDB +0x7bc
+004550ac	-     CRGBColour             QuestCardExclusiveColour;   // PDB +0x7c0
+004550ac	-     C2DVector              QuestCardInfoTLPos;   // PDB +0x7c4
+004550ac	-     C2DVector              QuestCardInfo2TLPos;   // PDB +0x7cc
+004550ac	-     C2DVector              QuestCardNoQuestsTLPos;   // PDB +0x7d4
+004550ac	-     unsigned long          QuestCardNoQuestsText;   // PDB +0x7dc
+004550ac	-     C2DVector              QuestCardInfoTextOffset;   // PDB +0x7e0
+004550ac	-     C2DVector              QuestCardEdgedButtonTitleTLPos;   // PDB +0x7e8
+004550ac	-     C2DVector              QuestCardEdgedButtonExtents;   // PDB +0x7f0
+004550ac	-     CRetailVector          ExpSpendItemLabelStat;   // PDB +0x7f8
+004550ac	-     CRetailVector          ExpSpendItemLabelAbility;   // PDB +0x808
+004550ac	-     long                   ExpSpendMaxItemsToDisplay;   // PDB +0x818
+004550ac	-     C2DVector              ExpSpendButtonTLPos;   // PDB +0x81c
+004550ac	-     C2DVector              ExpSpendButtonTLPosOffset;   // PDB +0x824
+004550ac	-     C2DVector              ExpSpendButtonTextOffset;   // PDB +0x82c
+004550ac	-     CEngineGraphic         ExpSpendButtonSelL;   // PDB +0x834
+004550ac	-     CEngineGraphic         ExpSpendButtonSelC;   // PDB +0x842
+004550ac	-     CEngineGraphic         ExpSpendButtonSelR;   // PDB +0x850
+004550ac	-     CEngineGraphic         ExpSpendButtonL;   // PDB +0x85e
+004550ac	-     CEngineGraphic         ExpSpendButtonC;   // PDB +0x86c
+004550ac	-     CEngineGraphic         ExpSpendButtonR;   // PDB +0x87a
+004550ac	-     C2DVector              ExpSpendDescriptionBoxTLPos;   // PDB +0x888
+004550ac	-     C2DVector              ExpSpendDescriptionBoxExtents;   // PDB +0x890
+004550ac	-     C2DVector              ExpSpendArrowUpTLPos;   // PDB +0x898
+004550ac	-     C2DVector              ExpSpendArrowDnTLPos;   // PDB +0x8a0
+004550ac	-     C2DVector              ExpSpendGeneralPoolLabelTLPos;   // PDB +0x8a8
+004550ac	-     C2DVector              ExpSpendGeneralPoolLabelTextOffset;   // PDB +0x8b0
+004550ac	-     C2DVector              ExpSpendGeneralPoolSpendTextOffset;   // PDB +0x8b8
+004550ac	-     float                  ExpSpendGeneralPoolWidth;   // PDB +0x8c0
+004550ac	-     float                  ExpSpendGeneralPoolSliderWidth;   // PDB +0x8c4
+004550ac	-     C2DVector              ExpSpendStrengthPoolTLPos;   // PDB +0x8c8
+004550ac	-     C2DVector              ExpSpendSkillPoolTLPos;   // PDB +0x8d0
+004550ac	-     C2DVector              ExpSpendWillPoolTLPos;   // PDB +0x8d8
+004550ac	-     float                  ExpSpendPoolWidth;   // PDB +0x8e0
+004550ac	-     float                  ExpSpendPoolHeight;   // PDB +0x8e4
+004550ac	-     CEngineGraphic         ExpSpendProgBarL;   // PDB +0x8e8
+004550ac	-     CEngineGraphic         ExpSpendProgBarC;   // PDB +0x8f6
+004550ac	-     CEngineGraphic         ExpSpendProgBarR;   // PDB +0x904
+004550ac	-     CEngineGraphic         ExpSpendProgBarValue;   // PDB +0x912
+004550ac	-     C2DVector              ExpSpendProgBarValueOffset;   // PDB +0x920
+004550ac	-     C2DVector              ExpSpendTypeTextOffset;   // PDB +0x928
+004550ac	-     long                   ExpSpendGeneralPoolBarValue;   // PDB +0x930
+004550ac	-     long                   ExpSpendGeneralPoolLabel;   // PDB +0x934
+004550ac	-     long                   ExpSpendTypeStrengthLabel;   // PDB +0x938
+004550ac	-     long                   ExpSpendTypeSkillLabel;   // PDB +0x93c
+004550ac	-     long                   ExpSpendTypeWillLabel;   // PDB +0x940
+004550ac	-     float                  ExpSpendStrengthBarValue;   // PDB +0x944
+004550ac	-     float                  ExpSpendSkillBarValue;   // PDB +0x948
+004550ac	-     float                  ExpSpendWillBarValue;   // PDB +0x94c
+004550ac	-     long                   ExpSpendRate;   // PDB +0x950
+004550ac	-     long                   ExpSpendTimeOffset;   // PDB +0x954
+004550ac	-     CEngineGraphic         ExpSpendGreen;   // PDB +0x958
+004550ac	-     CEngineGraphic         ExpSpendGreenOutline;   // PDB +0x966
+004550ac	-     CEngineGraphic         ExpSpendGreenEnd;   // PDB +0x974
+004550ac	-     CEngineGraphic         ExpSpendRed;   // PDB +0x982
+004550ac	-     CEngineGraphic         ExpSpendRedOutline;   // PDB +0x990
+004550ac	-     CEngineGraphic         ExpSpendRedEnd;   // PDB +0x99e
+004550ac	-     C2DVector              ExpSpendDescriptionTextTLPos;   // PDB +0x9ac
+004550ac	-     C2DVector              ExpSpendDescriptionTextOffset;   // PDB +0x9b4
+004550ac	-     C2DVector              MainEdgedButtonTitleTLPos;   // PDB +0x9bc
+004550ac	-     C2DVector              MainEdgedButtonOwnedTLPos;   // PDB +0x9c4
+004550ac	-     C2DVector              MainEdgedButtonPriceTLPos;   // PDB +0x9cc
+004550ac	-     C2DVector              MainEdgedButtonCostTLPos;   // PDB +0x9d4
+004550ac	-     C2DVector              MainEdgedButtonExtents;   // PDB +0x9dc
+004550ac	-     CEngineGraphic         MainDescriptionBoxC;   // PDB +0x9e4
+004550ac	-     CEngineGraphic         MainDescriptionBoxTL;   // PDB +0x9f2
+004550ac	-     CEngineGraphic         MainDescriptionBoxTR;   // PDB +0xa00
+004550ac	-     CEngineGraphic         MainDescriptionBoxBL;   // PDB +0xa0e
+004550ac	-     CEngineGraphic         MainDescriptionBoxBR;   // PDB +0xa1c
+004550ac	-     C2DVector              MainDescriptionBoxTLPos;   // PDB +0xa2a
+004550ac	-     C2DVector              MainDescriptionBoxExtents;   // PDB +0xa32
+004550ac	-     C2DVector              MainShadedCircleTLPos;   // PDB +0xa3a
+004550ac	-     C2DVector              MainShadedCircleExtents;   // PDB +0xa42
+004550ac	-     C2DVector              MainAnimBoxTLPos;   // PDB +0xa4a
+004550ac	-     C2DVector              MainAnimBoxExtents;   // PDB +0xa52
+004550ac	-     float                  MainQuickAccessItemFlashTime;   // PDB +0xa5c
+004550ac	-     CInventoryDef();
+004554aa	- // Leaf: ?CInventoryDef_scalar_deleting_destructor@@YIPAXPAVCInventoryDef@@HI@Z
+004554aa	- // WH2B F571-5 (from NF571's overlay probe): the destructor call binds Ego_r.pdb / FableWin.pdb ??1CInventoryDef@@UAE@XZ (0x004554C6, the
+004554aa	- //   target's landed self) through a qualified (non-virtual) call on engine/CInventoryDef.h's class with the declaration-only virtual
+004554aa	- //   destructor opt-in FABLE_RETAIL_CINVENTORYDEF_DTOR_DECL; it was the free stand-in ?CInventoryDef_dtor@@YIXPAVCInventoryDef@@@Z.
+004554aa	- #pragma optimize("s",on)
+004554aa	+ // CInventoryDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233404: run the destructor 0x004554C6, then free the object when flag bit 0 is set
+004554aa	+ // Leaf: ??_GCInventoryDef@@UAEPAXI@Z
+004554aa	+ // Name: written by the compiler; FableWin.pdb 0x019305AF has it, Ego_r.pdb 0x0046EE68 has the ??_E form.
+004554aa	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004550AC, included below with no code of its own (Option S).
+004554aa	- void* __fastcall CInventoryDef_scalar_deleting_destructor(CInventoryDef* def, int, unsigned int flags)
+004554aa	-     def->CInventoryDef::~CInventoryDef();
+004554aa	-     if (flags & 1)
+004554aa	-         operator delete((void*)def);
+004554aa	-     return def;
+00455da3	- // Retail: Fable.exe @ 0x00455DA3, 58 bytes (/Os def module: unaligned entry), thiscall `ret`, returns this.
+00455da3	- // Identity: the stored vtable 0x01233744 is RTTI .?AVCCombatTypeDef@@; PDB name set `??0CCombatTypeDef@@QAE@XZ`; only
+00455da3	- // caller the def factory thunk at 0x0045C505. The catalog label C3DMeshMaterial is propagated.
+00455da3	- // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370; map<ECombatCreatureType,long>::map() 0x0045338B
+00455da3	- // (STLport map default ctor, out of line: it calls the _Rb_tree(compare, allocator) ctor 0x00451876).
+00455da3	- // Layout: Ego_r.pdb CCombatTypeDef, each offset retail = Ego_r - 4 (the base's container) - 4 per vector before it:
+00455da3	- // DefenderCombatRingOccupationNumbers +0x3C, CombatSequence +0x50, CombatSequenceDef +0x5C, AttackPatterns +0x84.
+00455da3	- // engine/CCombatTypeDef.h is data-only (flattened vptr, Dinkumware sizes), so the class is modelled locally.
+00455da3	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00455DA3, 58 bytes.
+00455da3	+ // Name: Ego_r.pdb 0x004712E9, FableWin.pdb 0x01932F79. It stores the class table 0x01233744 (RTTI name CCombatTypeDef).
+00455da3	+ // Class: engine/CCombatTypeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00455da3	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00455da3	- template <class _Tp> class allocator { public:
+00455da3	-     allocator() {}
+00455da3	- template <class _Value, class _Tp, class _MaybeReboundAlloc>
+00455da3	- class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+00455da3	-     _Value _M_data;
+00455da3	-     _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+00455da3	- template <class _Tp, class _Alloc> class _Vector_base { public:
+00455da3	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
+00455da3	-     _Tp* _M_start;
+00455da3	-     _Tp* _M_finish;
+00455da3	-     _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+00455da3	- template <class _Tp, class _Alloc = allocator<_Tp> >
+00455da3	- class vector : protected _Vector_base<_Tp, _Alloc> { public:
+00455da3	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) {}
+00455da3	- template <class _Tp> struct less { };
+00455da3	- template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+00455da3	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00455da3	- class map { public:                                      // STLport 4.6 map: one _Rb_tree (header, node count, compare), 12 bytes
+00455da3	-     map();                                               // out of line
+00455da3	-     void*        _M_header;
+00455da3	-     unsigned int _M_node_count;
+00455da3	-     _Compare     _M_key_compare;
+00455da3	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00455da3	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00455da3	- //   operator= 0x00431ED0).
+00455da3	- class CCharString { public:
+00455da3	-     CCharString();                                       // 0x0099E4B0
+00455da3	-     ~CCharString();
+00455da3	-     void* PStringData;
+00455da3	- enum ECombatCreatureType { };
+00455da3	- class CCombatTypeDef : public CParentDefClassBase { public:
+00455da3	-     CCombatTypeDef();
+00455da3	-     std::vector<long>                       DefenderCombatRingOccupationNumbers;   // +0x3C
+00455da3	-     long                                    DefenderWheelOuterRingStartIndex;      // +0x48
+00455da3	-     bool                                    DefenderWheelAllowAttackerStrafing;    // +0x4C
+00455da3	-     std::vector<CCharString>                CombatSequence;                        // +0x50
+00455da3	-     std::vector<long>                       CombatSequenceDef;                     // +0x5C
+00455da3	-     bool                                    PreferOuterRing;                       // +0x68
+00455da3	-     float                                   FrontFarLimit;                         // +0x6C
+00455da3	-     float                                   FrontMiddleLimit;                      // +0x70
+00455da3	-     float                                   FrontNearLimit;                        // +0x74
+00455da3	-     float                                   SideLimit;                             // +0x78
+00455da3	-     float                                   RearLimit;                             // +0x7C
+00455da3	-     float                                   PreferredCombatDistance;               // +0x80
+00455da3	-     std::map<ECombatCreatureType, long>     AttackPatterns;                        // +0x84
+00455de3	- #pragma optimize("s",on)
+00455de3	- extern void __fastcall CCombatTypeDef_dtor(void* def);
+00455de3	+ // CCombatTypeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233744: run the destructor 0x00455DFF, then free the object when flag bit 0 is set
+00455de3	+ // Leaf: ??_GCCombatTypeDef@@UAEPAXI@Z
+00455de3	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x00471540, FableWin.pdb 0x019334B0 have the ??_E form.
+00455de3	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00455DA3, included below with no code of its own (Option S).
+00455de3	- class CCombatTypeDef { public:
+00455de3	-     int f0;
+00455de3	-     int Parent;
+00455de3	-     void* f8;
+00455de3	-     void* scalar_deleting_destructor(unsigned int flags);
+00455de3	- void* CCombatTypeDef::scalar_deleting_destructor(unsigned int flags)
+00455de3	-     CCombatTypeDef_dtor(this);
+00455de3	-     if (flags & 1)
+00455de3	-         ::operator delete(this);
+00455de3	-     return this;
+004560e1	- // Leaf: ??0CHeroStatsDef
+004560e1	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004560E1, length 155 bytes.
+004560e1	- // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370. Vtable 0x012339DC.
+004560e1	- // Layout: Ego_r.pdb CHeroStatsDef with retail sizes -- the base is 0x3c bytes (PDB 0x40) and each retail vector
+004560e1	- // is 12 bytes (PDB 16), so AppearanceModifierScaling sits at +0x70, RenownLevelCosts +0xac, RenownLevelMaxFollowers
+004560e1	- // +0xb8, RenownLevelMaxBoastingCrowd +0xc4, TradeSkillForGuileLevel +0xf0, StatLevels +0xfc,
+004560e1	- // MaxHitPointsPerHealthLevel +0x108, MaxStaminaPointsPerMagicPowerLevel +0x114,
+004560e1	- // SoundDistanceMultiplierPerStealthLevel +0x120, VisibilityMultiplierPerStealthLevel +0x12c.
+004560e1	- // Shape: the vtable store precedes the zero stores, so every zeroed triple is a member object with an inline
+004560e1	- // constructor; a size TU (`#pragma optimize("s", on)`: each vector past +0x80 is addressed once with
+004560e1	- // `lea ecx` instead of three disp32 stores). The STLport _Vector_base + _STLP_alloc_proxy model (as the landed CTCMultiArrow 0x007CC7D0)
+004560e1	- // is the retail vector shape; one zero register; the first vector (+0x70, disp8) addressed off esi.
+004560e1	+ // Leaf: ??0CHeroStatsDef@@QAE@XZ
+004560e1	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004560E1, 155 bytes.
+004560e1	+ // Name: Ego_r.pdb 0x00471F6B, FableWin.pdb 0x01935B30. It stores the class table 0x012339DC (RTTI name CHeroStatsDef).
+004560e1	+ // Class: engine/CHeroStatsDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004560e1	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004560e1	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+004560e1	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+004560e1	- //   operator= 0x00431ED0).
+004560e1	- struct SAllocator { SAllocator() {} };              // empty allocator (user constructor: no zero fill of the temporary)
+004560e1	- template <class T> struct SAllocProxy : SAllocator { // STLport _STLP_alloc_proxy: the end-of-storage pointer over the allocator
+004560e1	-     T* m_data;
+004560e1	-     SAllocProxy(const SAllocator& a, T* data) : SAllocator(a), m_data(data) {}
+004560e1	- template <class T> struct CVectorBase {             // STLport _Vector_base
+004560e1	-     T*             m_pFirst;
+004560e1	-     T*             m_pLast;
+004560e1	-     SAllocProxy<T> m_end;
+004560e1	-     CVectorBase(const SAllocator& a) : m_pFirst(0), m_pLast(0), m_end(a, 0) {}
+004560e1	- template <class T> struct CRetailVector : CVectorBase<T> {   // retail (STLport) std::vector, 12 bytes
+004560e1	-     CRetailVector() : CVectorBase<T>(SAllocator()) {}
+004560e1	- class CHeroStatsDef : public CParentDefClassBase { public:
+004560e1	-     long   MaximumStamina;                                         // +0x3c
+004560e1	-     float  NumberOfSecondsAfterUseStaminaStartsRefilling;          // +0x40
+004560e1	-     float  NumberOfSecondsAfterChangeHealthStartsRefilling;        // +0x44
+004560e1	-     float  NumberOfSecondsBetweenHealthRefills;                    // +0x48
+004560e1	-     long   StaminaToRegainPerSecond;                               // +0x4c
+004560e1	-     long   HealthToRegainPerRefill;                                // +0x50
+004560e1	-     long   RenownLossOnDeath;                                      // +0x54
+004560e1	-     long   MoneyLossOnDeath;                                       // +0x58
+004560e1	-     long   MaximumMoney;                                           // +0x5c
+004560e1	-     long   MaximumExpToSpend;                                      // +0x60
+004560e1	-     long   ExpToSpendAtWhichToDisplayTutorial;                     // +0x64
+004560e1	-     float  MinAge;                                                 // +0x68
+004560e1	-     float  MaxAge;                                                 // +0x6c
+004560e1	-     CRetailVector<CAppearanceModifierScalingDef> AppearanceModifierScaling;   // +0x70
+004560e1	-     float  AmountFatnessIncreasesPerPointOfOverEating;             // +0x7c
+004560e1	-     float  NumberOfMinutesBetweenFatnessReductions;                // +0x80
+004560e1	-     float  AmountFatnessDecreasesPerReduction;                     // +0x84
+004560e1	-     float  DrinkAffectMultiplierMultiplier;                        // +0x88
+004560e1	-     long   MinVomitTime;                                           // +0x8c
+004560e1	-     long   MaxVomitTime;                                           // +0x90
+004560e1	-     long   MinTimeBeforeVomiting;                                  // +0x94
+004560e1	-     long   MaxTimeBeforeVomiting;                                  // +0x98
+004560e1	-     float  PintsOfSobrietyPerSecondOfPuke;                         // +0x9c
+004560e1	-     float  PintsToDrunk;                                           // +0xa0
+004560e1	-     float  PintsToVomit;                                           // +0xa4
+004560e1	-     float  AlcoholAbsorbtionPerSecond;                             // +0xa8
+004560e1	-     CRetailVector<long>  RenownLevelCosts;                         // +0xac
+004560e1	-     CRetailVector<long>  RenownLevelMaxFollowers;                  // +0xb8
+004560e1	-     CRetailVector<long>  RenownLevelMaxBoastingCrowd;              // +0xc4
+004560e1	-     long   MaxMorality;                                            // +0xd0
+004560e1	-     long   MaxMoralityAsChild;                                     // +0xd4
+004560e1	-     float  MaxExtraMaxHitPoints;                                   // +0xd8
+004560e1	-     long   MaxExtraMaxStaminaPoints;                               // +0xdc
+004560e1	-     long   MoralityChangeOnTheftFromHome;                          // +0xe0
+004560e1	-     long   MoralityChangeOnTheftFromShop;                          // +0xe4
+004560e1	-     long   MoralityChangeOnPicklock;                               // +0xe8
+004560e1	-     long   MoralityChangeOnVandalism;                              // +0xec
+004560e1	-     CRetailVector<float> TradeSkillForGuileLevel;                  // +0xf0
+004560e1	-     CRetailVector<CAbilityTrackDef> StatLevels;                    // +0xfc
+004560e1	-     CRetailVector<float> MaxHitPointsPerHealthLevel;               // +0x108
+004560e1	-     CRetailVector<long>  MaxStaminaPointsPerMagicPowerLevel;       // +0x114
+004560e1	-     CRetailVector<float> SoundDistanceMultiplierPerStealthLevel;   // +0x120
+004560e1	-     CRetailVector<float> VisibilityMultiplierPerStealthLevel;      // +0x12c
+004560e1	-     CHeroStatsDef();
+00456182	- #pragma optimize("s",on)
+00456182	- #include <new>
+00456182	- class CHeroStatsDef { public: int f0; };
+00456182	- extern void __fastcall CHeroStatsDef_dtor(CHeroStatsDef* def);
+00456182	+ // CHeroStatsDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012339DC: run the destructor 0x0045619E, then free the object when flag bit 0 is set
+00456182	+ // Leaf: ??_GCHeroStatsDef@@UAEPAXI@Z
+00456182	+ // Name: written by the compiler; Ego_r.pdb 0x00472348, FableWin.pdb 0x019364CF have it, Ego_d.pdb has the ??_E form.
+00456182	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004560E1, included below with no code of its own (Option S).
+00456182	- void* __fastcall CHeroStatsDef_scalar_deleting_destructor(CHeroStatsDef* def, int edx_ignored, unsigned int flags)
+00456182	-     (void)edx_ignored;
+00456182	-     CHeroStatsDef_dtor(def);
+00456182	-     if (flags & 1)
+00456182	-         ::operator delete((void*)def);
+00456182	-     return def;
+00456964	+ // CExpressionDef::CExpressionDef() -- default constructor
+00456964	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00456964, 61 bytes.
+00456964	+ // Name: Ego_r.pdb 0x0045D333, FableWin.pdb 0x0193A077. It stores the class table 0x01233D1C (RTTI name CExpressionDef).
+00456964	+ // Class: engine/CExpressionDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00456964	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00456964	- // CExpressionDef::CExpressionDef() -- the CParentDefClassBase base, this class's vtable, then the twelve -1 words at +0x3c..+0x58, +0x64..+0x6c and +0x78, and the cleared word at +0x70
+00456964	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00456964, length 61 bytes.
+00456964	- // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370. Vtable 0x01233D1C = CExpressionDef (rtti-vtables.tsv). Shape: the size-optimised module (`or eax,-1`
+00456964	- // for the shared -1, `and dword ptr,0` for the clear); `this` is returned. Every store sits AFTER the vtable store, so the words are member objects with inline
+00456964	- // constructors (an index defaulting to -1, a cleared link): plain scalar initialisers would be scheduled before the vtable store (wave 24i).
+00456964	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00456964	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00456964	- //   operator= 0x00431ED0).
+00456964	- struct CIndex_00456964 { long m_value; CIndex_00456964() : m_value(-1) { } };   // an index defaulting to "none"
+00456964	- struct CLink_00456964  { void* m_p;     CLink_00456964()  : m_p(0) { } };       // a cleared link
+00456964	- class CExpressionDef : public CParentDefClassBase { public:      // vtable 0x01233D1C
+00456964	-     CIndex_00456964 m_3c, m_40, m_44, m_48, m_4c, m_50, m_54, m_58;   // +0x3c .. +0x5c
+00456964	-     long _pad5c, _pad60;                           // +0x5c, +0x60 (not initialised)
+00456964	-     CIndex_00456964 m_64, m_68, m_6c;              // +0x64 .. +0x70
+00456964	-     CLink_00456964  m_70;                          // +0x70
+00456964	-     long _pad74;                                   // +0x74 (not initialised)
+00456964	-     CIndex_00456964 m_78;                          // +0x78
+00456964	-     CExpressionDef();
+00456f09	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00456F09, 26 bytes, thiscall, plain `ret`, returns this.
+00456f09	- // Identity (proven): stores vtable 0x01233F24 (RTTI .?AVCVillagerInteractionsDef@@ : CParentDefClassBase : CDefClassBase : ...); FableWin.pdb / Ego_r.pdb
+00456f09	- //   ??0CVillagerInteractionsDef@@QAE@XZ; the -1 stores sit on the class's CDefString members (Ego_r.pdb layout, retail = Ego_r.pdb - 4 (CParentDefClassBase holds an STLport vector)).
+00456f09	- // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
+00456f09	- // Shape (family K089, representative 0x0044C1DC): the implicit-style default constructor in a size TU: the base call, the
+00456f09	- //   vtable store, each CDefString's inline `TablePos(-1)` as `or dword ptr [m],-1`; the POD members stay uninitialised.
+00456f09	- // CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+00456f09	- //   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+00456f09	- class CDefString {                                       // 4 bytes, an index into the def string table
+00456f09	-     long TablePos;
+00456f09	-     CDefString() : TablePos(-1) { }
+00456f09	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00456F09, 26 bytes.
+00456f09	+ // Name: Ego_r.pdb 0x0045E8FB, FableWin.pdb 0x0193DE2E. It stores the class table 0x01233F24 (RTTI name CVillagerInteractionsDef).
+00456f09	+ // Class: engine/CVillagerInteractionsDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00456f09	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00456f09	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00456f09	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00456f09	- //   operator= 0x00431ED0).
+00456f09	- class CVillagerInteractionsDef : public CParentDefClassBase {
+00456f09	-     CVillagerInteractionsDef();
+00456f09	-     CDefString Animation1;                              // +0x3C
+00456f09	-     CDefString Animation2;                              // +0x40
+00456f09	-     float      Distance;                                // +0x44
+004570d3	- // Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base (plain _M_start/_M_finish, _M_end_of_storage an _STLP_alloc_proxy with its own ctor); three plain pointers schedule the member-ctor `lea` two stores too early.
+004570d3	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004570D3, length 61 bytes.
+004570d3	- // Callees: 0x00430370 (the shared def root constructor). Vtable 0x012340C4 = CSpecialAbilitiesBattleChargeDef
+004570d3	- // (rtti-vtables.tsv; slot 20 GetSizeofClass is 0x00457110, right behind this body).
+004570d3	- // Layout from the PDB (Ego_r: RunSpeed +0x40, three vector<float> +0x44/+0x54/+0x64, eleven floats, the
+004570d3	- // vector<long> NumPeopleHit +0xa0, two floats; 184 bytes) shifted to the retail build: the def root ends at
+004570d3	- // +0x3c and retail vectors are 12 bytes (first/last/end), so RunSpeed +0x3c, the vectors +0x40/+0x4c/+0x58,
+004570d3	- // the floats +0x64..+0x8c, NumPeopleHit +0x90, the two dragon floats +0x9c/+0xa0 (0xa4 bytes).
+004570d3	- // Shape: the vtable store precedes the zero stores (the vectors are member objects with inline
+004570d3	- // constructors); the size-optimised def module (`#pragma optimize("s", on)`) forms the address of the
+004570d3	- // far vector once (`lea eax,[esi+90h]`, three short-displacement stores) while the near ones keep their
+004570d3	- // disp8 stores; eax is busy with that address, so the zero register is ecx.
+004570d3	+ // Leaf: ??0CSpecialAbilitiesBattleChargeDef@@QAE@XZ
+004570d3	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004570D3, 61 bytes.
+004570d3	+ // Name: Ego_r.pdb 0x0045FA3E, FableWin.pdb 0x01940270. It stores the class table 0x012340C4 (RTTI name CSpecialAbilitiesBattleChargeDef).
+004570d3	+ // Class: engine/CSpecialAbilitiesBattleChargeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004570d3	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004570d3	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+004570d3	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+004570d3	- //   operator= 0x00431ED0).
+004570d3	- template <class T>
+004570d3	- struct CAllocProxy {                            // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
+004570d3	-     T* p;
+004570d3	-     CAllocProxy(T* v) : p(v) { }
+004570d3	- template <class T>
+004570d3	- struct CRetailVector {                          // STLport _Vector_base: _M_start / _M_finish / _M_end_of_storage
+004570d3	-     T* first;
+004570d3	-     T* last;
+004570d3	-     CAllocProxy<T> end;
+004570d3	-     CRetailVector() : first(0), last(0), end(0) { }
+004570d3	- class CSpecialAbilitiesBattleChargeDef : public CParentDefClassBase { public:
+004570d3	-     float                RunSpeed;                              // +0x3c
+004570d3	-     CRetailVector<float> DashDistance;                          // +0x40
+004570d3	-     CRetailVector<float> RadiusOfEffect;                        // +0x4c
+004570d3	-     CRetailVector<float> BattleChargeDamage;                    // +0x58
+004570d3	-     float                BattleChargeCombatMultiplierFactor;    // +0x64
+004570d3	-     float                BattleChargeRadialStartSeconds;        // +0x68
+004570d3	-     float                BattleChargeRadialEndSeconds;          // +0x6c
+004570d3	-     float                BattleChargeRadialThreshold;           // +0x70
+004570d3	-     float                BattleChargeRadialLength;              // +0x74
+004570d3	-     float                BattleChargeRadialIntensity;           // +0x78
+004570d3	-     float                BattleChargeRadialFade;                // +0x7c
+004570d3	-     float                BattleChargeRadialRange;               // +0x80
+004570d3	-     float                BattleChargeRadialTwist;               // +0x84
+004570d3	-     float                PoseDelaySecs;                         // +0x88
+004570d3	-     float                ChargeDelay;                           // +0x8c
+004570d3	-     CRetailVector<long>  NumPeopleHit;                          // +0x90
+004570d3	-     float                DragonExtraGumphRadiusMultiplier;      // +0x9c
+004570d3	-     float                DragonExtraGumphRadius;                // +0xa0
+004570d3	-     CSpecialAbilitiesBattleChargeDef();
+004570d3	-     : CParentDefClassBase()
+00457116	- #pragma optimize("s",on)
+00457116	- void operator delete(void*);
+00457116	- void __fastcall CSpecialAbilitiesBattleChargeDef_dtor(void* def);
+00457116	+ // CSpecialAbilitiesBattleChargeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012340C4: run the destructor 0x00457132, then free the object when flag bit 0 is set
+00457116	+ // Leaf: ??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z
+00457116	+ // Name: written by the compiler; Ego_r.pdb 0x0045FC83 has it, FableWin.pdb 0x019406DF has the ??_E form.
+00457116	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004570D3, included below with no code of its own (Option S).
+00457116	- void* __fastcall CSpecialAbilitiesBattleChargeDef_scalar_deleting_destructor(void* def, int edx, unsigned int flags)
+00457116	-     CSpecialAbilitiesBattleChargeDef_dtor(def);
+00457116	-     if (flags & 1)
+00457116	-         operator delete(def);
+00457116	-     return def;
+00457178	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00457178, length 112 bytes (reached by a `jmp` from 0x0045F7BA).
+00457178	- // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, `vector constructor iterator' @ 0x004038C0 (x2, 4 x 4 bytes)
+00457178	- // with CDefString::CDefString @ 0x0042D9D0 (catalog "Field_SetToMinusOne"). Vtable 0x0123412C = CSpecialAbilitiesMultiStrikeDef.
+00457178	- // Layout: Ego_r.pdb CSpecialAbilitiesMultiStrikeDef (0xb4) minus 4 with 12-byte retail vectors: Sounds +0x3c, Animations +0x4c,
+00457178	- // HighlightWidth +0x5c (not initialised), HighlightColor +0x60, DelayTimeSecs +0x6c, NumHits +0x78, PerHitDamagerMultiplier +0x84,
+00457178	- // AttachmentPoint +0x90. TU `optimize("s", on)` (the def module), base as the landed COpinionPersonalityDef ctor 0x00456F71.
+00457178	- // Shape: an empty ctor body; the vector members' inline zeroing ctors share one zero register (VC addresses the later
+00457178	- // three through `lea eax`), the out-of-line CDefString ctor pushed once into edi for both iterator calls.
+00457178	- // Leaf: ??0CSpecialAbilitiesMultiStrikeDef
+00457178	+ // Leaf: ??0CSpecialAbilitiesMultiStrikeDef@@QAE@XZ
+00457178	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457178, 112 bytes.
+00457178	+ // Name: Ego_r.pdb 0x0045FC9F, FableWin.pdb 0x01940816. It stores the class table 0x0123412C (RTTI name CSpecialAbilitiesMultiStrikeDef).
+00457178	+ // Class: engine/CSpecialAbilitiesMultiStrikeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00457178	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00457178	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00457178	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00457178	- //   operator= 0x00431ED0).
+00457178	- class CDefString { public:
+00457178	-     long TablePos;
+00457178	-     CDefString();                                  // 0x0042D9D0 (TablePos = -1)
+00457178	- template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
+00457178	-     T* m_first; T* m_last; T* m_end;
+00457178	-     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+00457178	- class CCharString { public: void* PStringData; };
+00457178	- class CSpecialAbilitiesMultiStrikeDef : public CParentDefClassBase {   // vtable 0x0123412C
+00457178	-     CDefString                 Sounds[4];               // +0x3c
+00457178	-     CDefString                 Animations[4];           // +0x4c
+00457178	-     float                      HighlightWidth;          // +0x5c
+00457178	-     CRetailVector<long>        HighlightColor;          // +0x60
+00457178	-     CRetailVector<float>       DelayTimeSecs;           // +0x6c
+00457178	-     CRetailVector<long>        NumHits;                 // +0x78
+00457178	-     CRetailVector<float>       PerHitDamagerMultiplier; // +0x84
+00457178	-     CRetailVector<CCharString> AttachmentPoint;         // +0x90
+00457178	-     CSpecialAbilitiesMultiStrikeDef();
+004571ee	- #pragma optimize("s",on)
+004571ee	- class CSpecialAbilitiesMultiStrikeDef { public: int f0; };
+004571ee	- extern void __fastcall CSpecialAbilitiesMultiStrikeDef_dtor(CSpecialAbilitiesMultiStrikeDef* def);
+004571ee	+ // CSpecialAbilitiesMultiStrikeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123412C: run the destructor 0x0045720A, then free the object when flag bit 0 is set
+004571ee	+ // Leaf: ??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z
+004571ee	+ // Name: written by the compiler; FableWin.pdb 0x01940BBC has it, Ego_r.pdb 0x0045FD5A has the ??_E form.
+004571ee	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00457178, included below with no code of its own (Option S).
+004571ee	- void* __fastcall CSpecialAbilitiesMultiStrikeDef_scalar_deleting_destructor(CSpecialAbilitiesMultiStrikeDef* def, int edx_ignored, unsigned int flags)
+004571ee	-     (void)edx_ignored;
+004571ee	-     CSpecialAbilitiesMultiStrikeDef_dtor(def);
+004571ee	-     if (flags & 1)
+004571ee	-         operator delete(def);
+004571ee	-     return def;
+00457776	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00457776, 179 bytes (reached by a `jmp` from 0x004600BE). Vtable 0x0123439C.
+00457776	- // Callees: CParentDefClassBase::CParentDefClassBase @ 0x00430370, `vector constructor iterator' @ 0x004038C0 (PowerUpSound
+00457776	- //   3 x 4 bytes, LoopingSound 4 x 4 bytes) with CDefString::CDefString @ 0x0042D9D0.
+00457776	- // Layout: Ego_r.pdb CSpecialAbilitiesPhysicalShieldDef (0x16c) minus 4 (0x3C-byte retail def base) with 12-byte retail
+00457776	- //   vectors, so engine/CSpecialAbilitiesPhysicalShieldDef.h (PDB offsets, 16-byte vectors) does not fit and the class is
+00457776	- //   modelled locally: InitSound +0x3c, PowerUpSound +0x40, CastSound +0x4c, LoopingSound +0x50, EndSound +0x60, the
+00457776	- //   float tables +0x64..+0xd3 (left unset), MaxWidth +0xd4, ColorStartLevel1..4 +0xec/+0xf8/+0x104/+0x110, ColorEnd
+00457776	- //   +0x11c, ColorHit +0x128, ManaDamage +0x138, ShieldCoversCarriedItems +0x144.
+00457776	- // Shape: size-optimised def module (`or [m],-1`, `lea ecx` vector zeroing through one shared zero register): the lone
+00457776	- //   CDefStrings use the inline `TablePos(-1)` ctor, the arrays go through the iterator with the out-of-line copy (held
+00457776	- //   in edi for both calls); an empty ctor body, as the landed CSpecialAbilitiesMultiStrikeDef ctor 0x00457178.
+00457776	- // CDefString is defined above the size pragma: VC7.1 compiles an inline function's out-of-line COMDAT under the optimize setting in force
+00457776	- //   where it is defined, so the default constructor's copy is retail's 9-byte ??0CDefString (0x0042D9D0), not a size-form variant.
+00457776	- class CDefString { public:
+00457776	-     long TablePos;
+00457776	-     CDefString() : TablePos(-1) {}                 // out-of-line copy 0x0042D9D0 for the arrays
+00457776	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457776, 179 bytes.
+00457776	+ // Name: Ego_r.pdb 0x004613AA, FableWin.pdb 0x01943D64. It stores the class table 0x0123439C (RTTI name CSpecialAbilitiesPhysicalShieldDef).
+00457776	+ // Class: engine/CSpecialAbilitiesPhysicalShieldDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00457776	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00457776	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00457776	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00457776	- //   operator= 0x00431ED0).
+00457776	- template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
+00457776	-     T* m_first; T* m_last; T* m_end;
+00457776	-     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+00457776	- class CSpecialAbilitiesPhysicalShieldDef : public CParentDefClassBase {   // vtable 0x0123439C
+00457776	-     CDefString           InitSound;                     // +0x3c
+00457776	-     CDefString           PowerUpSound[3];               // +0x40
+00457776	-     CDefString           CastSound;                     // +0x4c
+00457776	-     CDefString           LoopingSound[4];               // +0x50
+00457776	-     CDefString           EndSound;                      // +0x60
+00457776	-     float                Health[4];                     // +0x64
+00457776	-     float                LevelUpTimings[3];             // +0x74
+00457776	-     float                CamDist[4];                    // +0x80
+00457776	-     float                CamHeight[4];                  // +0x90
+00457776	-     float                CamFOV[4];                     // +0xa0
+00457776	-     float                CamSwitchTime[4];              // +0xb0
+00457776	-     float                CastCamDist;                   // +0xc0
+00457776	-     float                CastCamHeight;                 // +0xc4
+00457776	-     float                CastCamFOV;                    // +0xc8
+00457776	-     float                CastCamSwitchTime;             // +0xcc
+00457776	-     float                MinWidth;                      // +0xd0
+00457776	-     CRetailVector<float> MaxWidth;                      // +0xd4
+00457776	-     float                BeenHitExtraWidth;             // +0xe0
+00457776	-     float                BeenHitFadeOffTimeSecs;        // +0xe4
+00457776	-     float                WobbleRate;                    // +0xe8
+00457776	-     CRetailVector<float> ColorStartLevel1;              // +0xec
+00457776	-     CRetailVector<float> ColorStartLevel2;              // +0xf8
+00457776	-     CRetailVector<float> ColorStartLevel3;              // +0x104
+00457776	-     CRetailVector<float> ColorStartLevel4;              // +0x110
+00457776	-     CRetailVector<float> ColorEnd;                      // +0x11c
+00457776	-     CRetailVector<float> ColorHit;                      // +0x128
+00457776	-     float                FadeOutPhysicalShieldTimeSecs; // +0x134
+00457776	-     CRetailVector<float> ManaDamage;                    // +0x138
+00457776	-     bool                 ShieldCoversCarriedItems;      // +0x144
+00457776	-     CSpecialAbilitiesPhysicalShieldDef();
+00457829	+ // CSpecialAbilitiesPhysicalShieldDef::GetSizeofClass() -- 0x148 bytes
+00457829	+ // Leaf: ?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ
+00457829	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457829, 6 bytes: `mov eax,148h ; ret`.
+00457829	+ // Name: slot 20 of the class table 0x0123439C and FableWin.pdb 0x01943EE0 (one PDB).
+00457829	- unsigned long __fastcall CSpecialAbilitiesPhysicalShieldDef_GetSizeofClass(const CSpecialAbilitiesPhysicalShieldDef* self)
+00457829	+ unsigned long CSpecialAbilitiesPhysicalShieldDef::GetSizeofClass()
+00457829	-     (void)self;
+00457829	-     return 0x148u;
+00457829	+     return sizeof(CSpecialAbilitiesPhysicalShieldDef);
+0045782f	- #pragma optimize("s",on)
+0045782f	- class CSpecialAbilitiesPhysicalShieldDef { public:
+0045782f	-     void* vftable;
+0045782f	+ // CSpecialAbilitiesPhysicalShieldDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123439C: run the destructor 0x0045784B, then free the object when flag bit 0 is set
+0045782f	+ // Leaf: ??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z
+0045782f	+ // Name: written by the compiler; Ego_r.pdb 0x004619FD has it, FableWin.pdb 0x019449BB has the ??_E form.
+0045782f	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00457776, included below with no code of its own (Option S).
+0045782f	- extern "C" void __fastcall CSpecialAbilitiesPhysicalShieldDef_scalar_dtor(CSpecialAbilitiesPhysicalShieldDef* def);
+0045782f	- void* __fastcall CSpecialAbilitiesPhysicalShieldDef_scalar_deleting_destructor(CSpecialAbilitiesPhysicalShieldDef* def, int edx_dummy, unsigned int flags)
+0045782f	-     (void)edx_dummy;
+0045782f	-     CSpecialAbilitiesPhysicalShieldDef_scalar_dtor(def);
+0045782f	-     if (flags & 1)
+0045782f	-         operator delete(def);
+0045782f	-     return def;
+004578de	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004578DE, length 56 bytes.
+004578de	- // Leaf: ??0CSpecialAbilitiesDrainLifeDef
+004578de	- // The chunk label (CSpecialAbilitiesBattleChargeDef) is propagated: the vtable stored here, 0x01234404, is
+004578de	- // CSpecialAbilitiesDrainLifeDef (rtti-vtables.tsv; its slot 20, GetSizeofClass, is 0x00457916, right
+004578de	- // behind this body). Callees: 0x00430370 (the shared def root constructor). Layout from the PDB (Ego_r:
+004578de	- // four vectors from +0x40 and SpellDelaySecs; 132 bytes) shifted to the retail build (def root ends at
+004578de	- // +0x3c, 12-byte retail vectors): vectors +0x3c/+0x48/+0x54/+0x60, SpellDelaySecs +0x6c.
+004578de	- // Shape: `xor eax,eax` before the vtable store, the vtable store before twelve `mov [esi+N],eax`: each
+004578de	- // vector is a member object with an inline constructor; the float is left uninitialised.
+004578de	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+004578de	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+004578de	- //   operator= 0x00431ED0).
+004578de	+ // Leaf: ??0CSpecialAbilitiesDrainLifeDef@@QAE@XZ
+004578de	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004578DE, 56 bytes.
+004578de	+ // Name: Ego_r.pdb 0x00461A19, FableWin.pdb 0x01944B57. It stores the class table 0x01234404 (RTTI name CSpecialAbilitiesDrainLifeDef).
+004578de	+ // Class: engine/CSpecialAbilitiesDrainLifeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004578de	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004578de	- template <class T>
+004578de	- struct CRetailVector {                          // VC6-era Dinkumware vector: first / last / end
+004578de	-     T* first;
+004578de	-     T* last;
+004578de	-     T* end;
+004578de	-     CRetailVector() : first(0), last(0), end(0) { }
+004578de	- class CSpecialAbilitiesDrainLifeDef : public CParentDefClassBase { public:
+004578de	-     CRetailVector<float>       AmountOfHealthSucked;    // +0x3c
+004578de	-     CRetailVector<long>        NumEffects;              // +0x48
+004578de	-     CRetailVector<float>       SpellRange;              // +0x54
+004578de	-     CRetailVector<CCharString> ShotName;                // +0x60
+004578de	-     float                      SpellDelaySecs;          // +0x6c
+004578de	-     CSpecialAbilitiesDrainLifeDef();
+004578de	+ #pragma optimize("s", on)
+004578de	-     : CParentDefClassBase()
+0045791a	- #pragma optimize("s",on)
+0045791a	+ // CSpecialAbilitiesDrainLifeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01234404: run the destructor 0x00457936, then free the object when flag bit 0 is set
+0045791a	+ // Leaf: ??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z
+0045791a	+ // Name: written by the compiler; Ego_r.pdb 0x00461A7C has it, FableWin.pdb 0x01944D46 has the ??_E form.
+0045791a	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004578DE, included below with no code of its own (Option S).
+0045791a	- extern void __fastcall CSpecialAbilitiesDrainLifeDef_dtor(CSpecialAbilitiesDrainLifeDef* def);
+0045791a	- void* __fastcall CSpecialAbilitiesDrainLifeDef_scalar_deleting_destructor(CSpecialAbilitiesDrainLifeDef* def, int edx, unsigned int flags)
+0045791a	-     (void)edx;
+0045791a	-     CSpecialAbilitiesDrainLifeDef_dtor(def);
+0045791a	-     if (flags & 1)
+0045791a	-         operator delete(def);
+0045791a	-     return def;
+00457973	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00457973, 47 bytes, thiscall, plain `ret` (size-optimised module).
+00457973	- // Identity (proven): stores vtable 0x0123446C (RTTI .?AVCSpecialAbilitiesHealLifeDef@@); the zeroed vectors at +0x3c, +0x48, +0x54 are Ego_r.pdb
+00457973	- //   CSpecialAbilitiesHealLifeDef's vector members HealthIncreasePerFrame, TotalHealthIncrease, RadiusOfEffect (12-byte retail vectors after the 0x39-byte CParentDefClassBase part).
+00457973	- // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
+00457973	- // Shape (family M041, representative 0x00457973): `optimize("s", on)` -- the base constructor out of line, the vtable
+00457973	- //   store, then each STLport vector's inline default constructor (three zero stores).
+00457973	- // Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
+00457973	- //   (Ego_r.pdb: none).
+00457973	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457973, 47 bytes.
+00457973	+ // Name: Ego_r.pdb 0x00461A98, FableWin.pdb 0x01944E7D. It stores the class table 0x0123446C (RTTI name CSpecialAbilitiesHealLifeDef).
+00457973	+ // Class: engine/CSpecialAbilitiesHealLifeDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00457973	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00457973	- template <class _Tp> class allocator { public: allocator() { } };
+00457973	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+00457973	-     _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
+00457973	-     _Tp _M_data;
+00457973	- template <class _Tp, class _Alloc> class _Vector_base {
+00457973	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00457973	-     _Tp* _M_start;
+00457973	-     _Tp* _M_finish;
+00457973	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+00457973	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00457973	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00457973	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00457973	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00457973	- //   operator= 0x00431ED0).
+00457973	- class CSpecialAbilitiesHealLifeDef : public CParentDefClassBase {
+00457973	-     CSpecialAbilitiesHealLifeDef();
+00457973	-     std::vector<float> HealthIncreasePerFrame;   // +0x3c
+00457973	-     std::vector<float> TotalHealthIncrease;      // +0x48
+00457973	-     std::vector<float> RadiusOfEffect;           // +0x54
+004579a6	- #pragma optimize("s",on)
+004579a6	- class CSpecialAbilitiesHealLifeDef { public: void* vftable; };
+004579a6	- extern "C" void __fastcall CSpecialAbilitiesHealLifeDef_dtor(CSpecialAbilitiesHealLifeDef* def);
+004579a6	+ // CSpecialAbilitiesHealLifeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123446C: run the destructor 0x004579C2, then free the object when flag bit 0 is set
+004579a6	+ // Leaf: ??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z
+004579a6	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x0046A83D, FableWin.pdb 0x01944FEB have the ??_E form.
+004579a6	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00457973, included below with no code of its own (Option S).
+004579a6	- void* __fastcall CSpecialAbilitiesHealLifeDef_scalar_deleting_destructor(CSpecialAbilitiesHealLifeDef* def, int edx_unused, unsigned int flags)
+004579a6	-     CSpecialAbilitiesHealLifeDef_dtor(def);
+004579a6	-     if (flags & 1)
+004579a6	-         operator delete(def);
+004579a6	-     return def;
+00457a83	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00457A83, length 65 bytes.
+00457a83	- // The chunk label (CSoundDef::CSoundDef) is propagated from the byte-identical CSoundDef constructor
+00457a83	- // 0x00458413: the vtable stored here, 0x0123453C, is CSpecialAbilitiesTurncoatSpellDef (rtti-vtables.tsv;
+00457a83	- // its slot 20, GetSizeofClass, is 0x00457AC4, right behind this body).
+00457a83	- // Callees: 0x00430370 (the shared def root constructor). Layout from the PDB (Ego_r: five vector<float>
+00457a83	- // from +0x40, 144 bytes) shifted to the retail build (def root ends at +0x3c, 12-byte retail vectors).
+00457a83	- // Shape: `xor eax,eax` before the vtable store, the vtable store before fifteen `mov [esi+N],eax`: each
+00457a83	- // vector is a member object with an inline constructor.
+00457a83	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00457a83	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00457a83	- //   operator= 0x00431ED0).
+00457a83	- #pragma optimize("s", on)   // this module is compiled for size: the deleting destructor ends in `pop ecx`
+00457a83	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00457A83, 65 bytes.
+00457a83	+ // Name: Ego_r.pdb 0x00461BC8, FableWin.pdb 0x0194534E. It stores the class table 0x0123453C (RTTI name CSpecialAbilitiesTurncoatSpellDef).
+00457a83	+ // Class: engine/CSpecialAbilitiesTurncoatSpellDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00457a83	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00457a83	- class CDefClassBase; class CPersistContext;
+00457a83	+ #pragma optimize("s", on)
+00457a83	-     : CParentDefClassBase()
+00458033	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00458033, 188 bytes. Vtable 0x0123487C. Callee: CParentDefClassBase::CParentDefClassBase @ 0x00430370.
+00458033	- // Layout: Ego_r.pdb CSpecialAbilitiesDivineWrathDef minus 4 (0x3C-byte retail def base) with 12-byte retail vectors (the dtor 0x00458111 frees the same offsets).
+00458033	+ // Leaf: ??0CSpecialAbilitiesDivineWrathDef@@QAE@XZ
+00458033	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00458033, 188 bytes.
+00458033	+ // Name: Ego_r.pdb 0x004626C9, FableWin.pdb 0x01947351. It stores the class table 0x0123487C (RTTI name CSpecialAbilitiesDivineWrathDef).
+00458033	+ // Class: engine/CSpecialAbilitiesDivineWrathDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00458033	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00458033	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00458033	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00458033	- //   operator= 0x00431ED0).
+00458033	- class CDefString { public:
+00458033	-     long TablePos;
+00458033	- template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
+00458033	-     T* m_first; T* m_last; T* m_end;
+00458033	-     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+00458033	- class CSpecialAbilitiesDivineWrathDef : public CParentDefClassBase {   // vtable 0x0123487C
+00458033	-     CRetailVector<CDefString> StartPowerupSound;             // +0x3c
+00458033	-     CRetailVector<CDefString> LoopingPowerupSound;           // +0x48
+00458033	-     CRetailVector<CDefString> ReleaseSound;                  // +0x54
+00458033	-     CRetailVector<CDefString> ReleaseLoopSound;              // +0x60
+00458033	-     CRetailVector<CDefString> FinishSound;                   // +0x6c
+00458033	-     CRetailVector<CDefString> CancelSound;                   // +0x78
+00458033	-     float                     RandomFactorForNumSecsBetweenDamageHit;   // +0x84
+00458033	-     CRetailVector<float>      NumSecsBetweenDamageHit;       // +0x88
+00458033	-     CRetailVector<float>      DamagePerHit;                  // +0x94
+00458033	-     CRetailVector<float>      DurationOfSpellSecs;           // +0xa0
+00458033	-     CRetailVector<float>      RadiusOfEffect;                // +0xac
+00458033	-     CRetailVector<float>      EnvChangeSecs;                 // +0xb8
+00458033	-     CRetailVector<float>      EnvReturnSecs;                 // +0xc4
+00458033	-     bool                      DoLifting;                     // +0xd0
+00458033	-     float                     VelocityOfLift;                // +0xd4
+00458033	-     float                     DistanceToLift;                // +0xd8
+00458033	-     CRetailVector<float>      StaminaCostPerSec;             // +0xdc
+00458033	-     CRetailVector<float>      DamageTakenMultiplier;         // +0xe8
+00458033	-     float                     SmallRingRadius;               // +0xf4
+00458033	-     float                     LargeRingRadius;               // +0xf8
+00458033	-     CSpecialAbilitiesDivineWrathDef();
+004580f5	- #pragma optimize("s",on)
+004580f5	- class CSpecialAbilitiesDivineWrathDef { public: void* vftable; };
+004580f5	- extern void __fastcall CSpecialAbilitiesDivineWrathDef_dtor(CSpecialAbilitiesDivineWrathDef* def);
+004580f5	+ // CSpecialAbilitiesDivineWrathDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123487C: run the destructor 0x00458111, then free the object when flag bit 0 is set
+004580f5	+ // Leaf: ??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z
+004580f5	+ // Name: written by the compiler; Ego_r.pdb 0x004631B3 has it, FableWin.pdb 0x019479D1 has the ??_E form.
+004580f5	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00458033, included below with no code of its own (Option S).
+004580f5	- void* __fastcall CSpecialAbilitiesDivineWrathDef_scalar_deleting_destructor(CSpecialAbilitiesDivineWrathDef* def, int edx_unused, unsigned int flags)
+004580f5	-     CSpecialAbilitiesDivineWrathDef_dtor(def);
+004580f5	-     if (flags & 1)
+004580f5	-         operator delete(def);
+004580f5	-     return def;
+004581f8	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004581F8, 188 bytes. Vtable 0x012348E4. Callee: CParentDefClassBase::CParentDefClassBase @ 0x00430370.
+004581f8	- // Layout: Ego_r.pdb CSpecialAbilitiesUnholyPowerDef minus 4 (0x3C-byte retail def base) with 12-byte retail vectors (the dtor 0x004582D6 frees the same offsets).
+004581f8	+ // Leaf: ??0CSpecialAbilitiesUnholyPowerDef@@QAE@XZ
+004581f8	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004581F8, 188 bytes.
+004581f8	+ // Name: Ego_r.pdb 0x00462E6F, FableWin.pdb 0x01947CFA. It stores the class table 0x012348E4 (RTTI name CSpecialAbilitiesUnholyPowerDef).
+004581f8	+ // Class: engine/CSpecialAbilitiesUnholyPowerDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004581f8	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004581f8	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+004581f8	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+004581f8	- //   operator= 0x00431ED0).
+004581f8	- class CDefString { public:
+004581f8	-     long TablePos;
+004581f8	- template <class T> struct CRetailVector {          // retail std::vector<T> (12 bytes)
+004581f8	-     T* m_first; T* m_last; T* m_end;
+004581f8	-     CRetailVector() : m_first(0), m_last(0), m_end(0) {}
+004581f8	- class CSpecialAbilitiesUnholyPowerDef : public CParentDefClassBase {   // vtable 0x012348E4
+004581f8	-     CRetailVector<CDefString> StartPowerupSound;             // +0x3c
+004581f8	-     CRetailVector<CDefString> LoopingPowerupSound;           // +0x48
+004581f8	-     CRetailVector<CDefString> ReleaseSound;                  // +0x54
+004581f8	-     CRetailVector<CDefString> ReleaseLoopSound;              // +0x60
+004581f8	-     CRetailVector<CDefString> FinishSound;                   // +0x6c
+004581f8	-     CRetailVector<CDefString> CancelSound;                   // +0x78
+004581f8	-     float                     RandomFactorForNumSecsBetweenDamageHit;   // +0x84
+004581f8	-     CRetailVector<float>      NumSecsBetweenDamageHit;       // +0x88
+004581f8	-     CRetailVector<float>      DamagePerHit;                  // +0x94
+004581f8	-     CRetailVector<float>      DurationOfSpellSecs;           // +0xa0
+004581f8	-     CRetailVector<float>      RadiusOfEffect;                // +0xac
+004581f8	-     CRetailVector<float>      EnvChangeSecs;                 // +0xb8
+004581f8	-     CRetailVector<float>      EnvReturnSecs;                 // +0xc4
+004581f8	-     bool                      DoLifting;                     // +0xd0
+004581f8	-     float                     VelocityOfLift;                // +0xd4
+004581f8	-     float                     DistanceToLift;                // +0xd8
+004581f8	-     CRetailVector<float>      StaminaCostPerSec;             // +0xdc
+004581f8	-     CRetailVector<float>      DamageTakenMultiplier;         // +0xe8
+004581f8	-     float                     SmallRingRadius;               // +0xf4
+004581f8	-     float                     LargeRingRadius;               // +0xf8
+004581f8	-     CSpecialAbilitiesUnholyPowerDef();
+004582ba	- // CSpecialAbilitiesUnholyPowerDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the
+004582ba	- //   destructor, then operator delete when bit 0 of the flags is set; returns this
+004582ba	+ // CSpecialAbilitiesUnholyPowerDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012348E4: run the destructor 0x004582D6, then free the object when flag bit 0 is set
+004582ba	- // Retail: Fable.exe (TLC, VC7.1) @ 0x004582BA, 28 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x012348E4, whose RTTI type
+004582ba	- //   descriptor is .?AVCSpecialAbilitiesUnholyPowerDef@@ (rtti-vtables-full.tsv).
+004582ba	- // Name (NF529, 2026-11-30, NF525 PORT_SCREEN port_onto_header candidate): FableWin.pdb ??_GCSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z; Ego_d carved names ??_ECSpecialAbilitiesUnholyPowerDef@@UAEPAXI@Z, the vftable slot spelling.
+004582ba	- //   Was ?CSpecialAbilitiesUnholyPowerDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesUnholyPowerDef@@HI@Z on the shared header; now the member VC7.1 emits for the shared
+004582ba	- //   header class (engine/CSpecialAbilitiesUnholyPowerDef.h under the existing opt-in(s) FABLE_RETAIL_CSPECIALABILITIESUNHOLYPOWERDEF_DTOR_DECL_ONLY, defined row-side (R522-1); no header edit).
+004582ba	- #pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+004582ba	- namespace {
+004582ba	- // Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+004582ba	- // Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+004582ba	- void EmitCSpecialAbilitiesUnholyPowerDefDeletingDestructor(const CSpecialAbilitiesUnholyPowerDef* p)
+004582ba	-     delete new CSpecialAbilitiesUnholyPowerDef(*p);   // implicit copy constructor (rulings NF526-1, NF528-2)
+004582ba	+ // Name: written by the compiler; FableWin.pdb 0x0194832A has it, Ego_d.pdb has the ??_E form.
+004582ba	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x004581F8, included below with no code of its own (Option S).
+00458413	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00458413, length 65 bytes.
+00458413	- // Callees: 0x00430370 (the shared def root constructor, CParentDefClassBase). Vtable 0x012349B4 = CSoundDef
+00458413	- // (rtti-vtables.tsv). Layout from the PDB (Ego_r: five std::vectors from +0x40, three floats; 156 bytes)
+00458413	- // shifted to the retail build: the def root ends at +0x3c and a retail vector is 12 bytes (first / last /
+00458413	- // end), so the vectors sit at +0x3c/+0x48/+0x54/+0x60/+0x6c and the floats at +0x78..+0x80.
+00458413	- // Shape: `xor eax,eax` scheduled before the vtable store, the vtable store before the fifteen
+00458413	- // `mov [esi+N],eax`: each vector is a member object whose inline constructor zeroes its three pointers
+00458413	- // (plain init-list scalars would sink the vtable store below them). The floats are left uninitialised.
+00458413	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00458413	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00458413	- //   operator= 0x00431ED0).
+00458413	+ // Leaf: ??0CSoundDef@@QAE@XZ
+00458413	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00458413, 65 bytes.
+00458413	+ // Name: Ego_r.pdb 0x00463263, FableWin.pdb 0x0194958E. It stores the class table 0x012349B4 (RTTI name CSoundDef).
+00458413	+ // Class: engine/CSoundDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00458413	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00458413	- template <class T>
+00458413	- struct CRetailVector {                          // VC6-era Dinkumware vector: first / last / end
+00458413	-     T* first;
+00458413	-     T* last;
+00458413	-     T* end;
+00458413	-     CRetailVector() : first(0), last(0), end(0) { }
+00458413	- class CSoundDef : public CParentDefClassBase { public:
+00458413	-     CRetailVector<CSoundBankEntry>         SoundBankEntries;            // +0x3c
+00458413	-     CRetailVector<CAtmosBankEntry>         AtmosBankEntries;            // +0x48
+00458413	-     CRetailVector<CMusicEntry>             MusicEntries;                // +0x54
+00458413	-     CRetailVector<CMusicSetEntry>          MusicSetEntries;             // +0x60
+00458413	-     CRetailVector<CReverbEnvironmentEntry> ReverbEnvironmentEntries;    // +0x6c
+00458413	-     float AtmosListenerDampingMin;              // +0x78
+00458413	-     float AtmosListenerDampingRange;            // +0x7c
+00458413	-     float DistanceModelCurve;                   // +0x80
+00458413	-     CSoundDef();
+00458413	+ #pragma optimize("s", on)
+00458413	-     : CParentDefClassBase()
+0045845a	- #pragma optimize("s",on)
+0045845a	+ // CSoundDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012349B4: run the destructor 0x00458476, then free the object when flag bit 0 is set
+0045845a	+ // Leaf: ??_GCSoundDef@@UAEPAXI@Z
+0045845a	+ // Name: written by the compiler; FableWin.pdb 0x01949830 has it, Ego_d.pdb has the ??_E form.
+0045845a	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00458413, included below with no code of its own (Option S).
+0045845a	- // 0x0045845a  CSoundDef::`scalar deleting destructor'
+0045845a	- // Standard MSVC scalar/vector-deleting-destructor thunk:
+0045845a	- //   push esi; mov esi,ecx; call <dtor>; test [esp+8],1; je +7;
+0045845a	- //   push esi; call operator delete; pop ecx; mov eax,esi; pop esi; ret 4
+0045845a	- // scalar destructor (this in ecx) -- relocation-masked target
+0045845a	- extern "C" void __fastcall CSoundDef_dtor(CLandscapeBackgroundPatch* thisptr);
+0045845a	- // operator delete(void*) -- relocation-masked target
+0045845a	- // __fastcall(this, unsigned flag) modeled as __fastcall with an edx filler
+0045845a	- // so the flag argument lands on the stack (ret 4).
+0045845a	- void* __fastcall LandscapeBackgroundPatch_vector_deleting_dtor(
+0045845a	-     CLandscapeBackgroundPatch* thisptr, int /*edx*/, unsigned int flag)
+0045845a	-     CSoundDef_dtor(thisptr);
+0045845a	-     if (flag & 1)
+0045845a	-         operator delete(thisptr);
+0045845a	-     return thisptr;
+00458573	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00458573, 42 bytes, thiscall, plain `ret`, returns this.
+00458573	- // Identity (proven): stores vtable 0x01234AEC (RTTI .?AVCArmourDef@@ : CParentDefClassBase : CDefClassBase : ...); FableWin.pdb / Ego_r.pdb
+00458573	- //   ??0CArmourDef@@QAE@XZ; the constructed members are the Ego_r.pdb CArmourDef members at their retail offsets (retail = Ego_r.pdb - 4 .. - 0xC).
+00458573	- // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370, map<EObjectAugmentationType, float>() 0x00453536 (AugmentationResponse +0x3C), map<EDamageAttribute, float>() 0x00453554 (DamageTypeResponse +0x48, ArmourThresholds +0x54).
+00458573	- // Shape (family K090, representative 0x0044C3AA): the implicit-style default constructor: base call, vtable store, the
+00458573	- //   members' out-of-line default constructors in declaration order; the POD members stay uninitialised.
+00458573	- template <class _Tp> struct less { };
+00458573	- template <class _Tp> class allocator { };
+00458573	- template <class _T1, class _T2> struct pair { _T1 first; _T2 second; };
+00458573	- template <class _Key, class _Tp, class _Compare = less<_Key>, class _Alloc = allocator<pair<const _Key, _Tp> > >
+00458573	- class map {                                              // STLport 4.6, 12 bytes (header, count, comparator)
+00458573	-     map();                                               // out of line (this map's own COMDAT)
+00458573	-     void* _M_header;
+00458573	-     unsigned int _M_node_count;
+00458573	-     _Compare _M_key_compare;
+00458573	- enum EObjectAugmentationType { };
+00458573	- enum EDamageAttribute { };
+00458573	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00458573	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00458573	- //   operator= 0x00431ED0).
+00458573	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00458573, 42 bytes.
+00458573	+ // Name: Ego_r.pdb 0x00465A46, FableWin.pdb 0x0194A2E5. It stores the class table 0x01234AEC (RTTI name CArmourDef).
+00458573	+ // Class: engine/CArmourDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00458573	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00458573	- class CArmourDef : public CParentDefClassBase {
+00458573	-     CArmourDef();
+00458573	-     std::map<EObjectAugmentationType, float>  AugmentationResponse;                // +0x3C
+00458573	-     std::map<EDamageAttribute, float>         DamageTypeResponse;                  // +0x48
+00458573	-     std::map<EDamageAttribute, float>         ArmourThresholds;                    // +0x54
+00458573	-     bool                                      AllHitsKnockdown;                    // +0x60
+00458573	-     bool                                      AllHitsNegated;                      // +0x61
+00458573	-     bool                                      AllHitsCauseRecoil;                  // +0x62
+00458573	-     long                                      DamageMaterial;                      // +0x64
+00458573	-     long                                      BlockMaterial;                       // +0x68
+00458573	+ #pragma optimize("s", on)
+004585a1	- #pragma optimize("s", on)
+004585a1	- // Naming (NF423 gen, 2026-11-25): the callee 0x004585BD now binds its PDB spelling ??1CArmourDef@@UAE@XZ (the T1 tracker target; the self row's
+004585a1	- //   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CArmourDef_Destruct@@YIXPAX@Z.
+004585a1	- class CArmourDef { public: virtual ~CArmourDef(); };
+004585a1	- void* __fastcall CArmourDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+004585a1	-     reinterpret_cast<CArmourDef*>(def)->CArmourDef::~CArmourDef();
+004585a1	-     if (flags & 1)
+004585a1	-         operator delete(def);
+004585a1	-     return def;
+004585a1	+ // CArmourDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01234AEC: run the destructor 0x004585BD, then free the object when flag bit 0 is set
+004585a1	+ // Leaf: ??_GCArmourDef@@UAEPAXI@Z
+004585a1	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x00465AB1, FableWin.pdb 0x0194A54E have the ??_E form.
+004585a1	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00458573, included below with no code of its own (Option S).
+00459102	- // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00459102	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00459102, 39 bytes, thiscall, plain `ret`, returns this (a size-optimised /Os def module: unaligned entry).
+00459102	- // Identity (proven): CThingObjectDef::CThingObjectDef() (FableWin.pdb name set: ??0CThingObjectDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x01234E94 is .?AVCThingObjectDef@@ (base CThingBaseDef); it zeroes Graphic at +0x70 (Ego_r.pdb CThingObjectDef::Graphic +116)
+00459102	- // Label: the manifest's "CSimVoice" is propagated (family J056: five byte-similar def constructors; the stored vtable names each class).
+00459102	- // Callees: CThingBaseDef::CThingBaseDef() 0x006772D0 (??0CThingBaseDef@@QAE@XZ, FableWin.pdb; it stores the CThingBaseDef vtable 0x0125B664).
+00459102	- // Layout: Ego_r.pdb CThingObjectDef (Graphic +0x70, retail = Ego_r - 4 after the smaller retail CVectorMap); CEngineGraphic is a packed 14-byte class (BankIndex, AnimStep, RenderSizeX, AdditiveAlpha, Type).
+00459102	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only); there is no header for this def or CThingBaseDef.
+00459102	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00459102, 39 bytes.
+00459102	+ // Name: Ego_r.pdb 0x00468ABB, FableWin.pdb 0x0191C351. It stores the class table 0x01234E94 (RTTI name CThingObjectDef).
+00459102	+ // Class: engine/CThingObjectDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00459102	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00459102	- #pragma pack(push, 1)
+00459102	- class CEngineGraphic {                                   // Ego_r.pdb 14 bytes, packed
+00459102	-     CEngineGraphic() : BankIndex(0), AnimStep(0.0f), RenderSizeX(0.0f), AdditiveAlpha(false), Type(0) { }
+00459102	-     unsigned long BankIndex;                             // +0x00
+00459102	-     float         AnimStep;                              // +0x04
+00459102	-     float         RenderSizeX;                           // +0x08
+00459102	-     bool          AdditiveAlpha;                         // +0x0C
+00459102	-     unsigned char Type;                                  // +0x0D (EEngineGraphicType)
+00459102	- #pragma pack(pop)
+00459102	- class CDefString {
+00459102	-     long TablePos;
+00459102	- #pragma pack(push, 1)
+00459102	- // Layout: the def chain is the retail one from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00459102	- //   CParentDefClassBase : CDefClassBase : CDefPointeeBase : CResource : CIVCountedPointeeBase, vtable 0x01230CBC,
+00459102	- //   0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98, operator= 0x00431ED0);
+00459102	- //   FABLE_PDCB_TYPED_MEMBERS: InstantiationName / SubDefInfoMap are typed with this row's CDefString / CVectorMap.
+00459102	- class CThingBaseDef : public CParentDefClassBase {       // vtable 0x0125B664, Ego_r.pdb 0x74 (retail 0x70), packed
+00459102	-     CThingBaseDef();                                     // 0x006772D0
+00459102	-     unsigned char  Components[8];                    // +0x39 CThingComponentSet (CSmallVector<CThingComponentSet::CEntry, 8>)
+00459102	-     bool           AvailableInEditor : 1;               // +0x41 (Ego_r +0x45)
+00459102	-     bool           AlwaysFrameUpdate : 1;               // +0x41 (Ego_r +0x45)
+00459102	-     bool           StartKillLocked : 1;                 // +0x41 (Ego_r +0x45)
+00459102	-     bool           LevelLess : 1;                       // +0x41 (Ego_r +0x45)
+00459102	-     bool           IsDrawable : 1;                      // +0x41 (Ego_r +0x45)
+00459102	-     bool           IsDrawableInEditor : 1;              // +0x41 (Ego_r +0x45)
+00459102	-     bool           ForceNoSerialise : 1;                // +0x41 (Ego_r +0x45)
+00459102	-     bool           InMapSearches : 1;                   // +0x41 (Ego_r +0x45)
+00459102	-     bool           IsLoadableGlobal : 1;                // +0x42 (Ego_r +0x46)
+00459102	-     bool           GameStatePersisted : 1;              // +0x42 (Ego_r +0x46)
+00459102	-     bool           CanComeBetweenCameraAndObservedThing : 1; // +0x42 (Ego_r +0x46)
+00459102	-     bool           DrawWeaponTrails : 1;                // +0x42 (Ego_r +0x46)
+00459102	-     bool           DrawProjectileWeaponTrails : 1;      // +0x42 (Ego_r +0x46)
+00459102	-     bool           IsVulnerableToMelee : 1;             // +0x42 (Ego_r +0x46)
+00459102	-     bool           Damageable : 1;                      // +0x42 (Ego_r +0x46)
+00459102	-     bool           AlwaysIncludeInObjectStrikeScans : 1; // +0x42 (Ego_r +0x46)
+00459102	-     bool           DisableOcclusionTesting : 1;         // +0x43 (Ego_r +0x47)
+00459102	-     bool           DrawAfterWater : 1;                  // +0x43 (Ego_r +0x47)
+00459102	-     bool           ForceRenderedLastFrameOverride : 1;  // +0x43 (Ego_r +0x47)
+00459102	-     bool           AddToComboMultiplierOnHit : 1;       // +0x43 (Ego_r +0x47)
+00459102	-     bool           GiveHeroStatChangesOnBeingHit : 1;   // +0x43 (Ego_r +0x47)
+00459102	-     long           GroupDef;                            // +0x44 (Ego_r +0x48)
+00459102	-     float          RenderFadeDistance;                  // +0x48 (Ego_r +0x4C)
+00459102	-     long           PersistenceFlags;                    // +0x4C (Ego_r +0x50)
+00459102	-     float          Health;                              // +0x50 (Ego_r +0x54)
+00459102	-     float          MinHealth;                           // +0x54 (Ego_r +0x58)
+00459102	-     float          MeshHeightOffset;                    // +0x58 (Ego_r +0x5C)
+00459102	-     float          MeshHeight;                          // +0x5C (Ego_r +0x60)
+00459102	-     float          MeshRadius;                          // +0x60 (Ego_r +0x64)
+00459102	-     float          ApproxMaxMeshHeight;                 // +0x64 (Ego_r +0x68)
+00459102	-     CDefString     DefaultScriptName;                   // +0x68 (Ego_r +0x6C)
+00459102	-     CDefString     DefaultScriptData;                   // +0x6C (Ego_r +0x70)
+00459102	- #pragma pack(pop)
+00459102	- class CThingObjectDef : public CThingBaseDef {                     // vtable 0x01234E94
+00459102	-     CThingObjectDef();
+00459102	-     CEngineGraphic Graphic;                             // +0x70 (Ego_r +0x74)
+00459102	-     float          RotationTime;                        // +0x80 (Ego_r +0x84)
+00459102	-     long           Material;                            // +0x84 (Ego_r +0x88)
+00459102	-     long           FloorMaterial;                       // +0x88 (Ego_r +0x8C)
+00459102	-     long           OnDeathObject;                       // +0x8C (Ego_r +0x90)
+00459102	-     unsigned long  Property;                            // +0x90 (Ego_r +0x94)
+00459102	-     long           DieOffTimer;                         // +0x94 (Ego_r +0x98)
+00459102	-     bool           IsFragile : 1;                       // +0x98 (Ego_r +0x9C)
+00459102	-     bool           IsClothing : 1;                      // +0x98 (Ego_r +0x9C)
+00459102	-     bool           IsSelfIlluminating : 1;              // +0x98 (Ego_r +0x9C)
+00459102	-     bool           UseHighDetailQuadTree : 1;           // +0x98 (Ego_r +0x9C)
+00459102	-     bool           Electrocutable : 1;                  // +0x98 (Ego_r +0x9C)
+004592ec	- #pragma optimize("s",on)
+004592ec	- // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+004592ec	- // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+004592ec	- class CThingObjectDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+004592ec	- void operator delete(void*);
+004592ec	- void* CThingObjectDef::ScalarDeletingDestructor(unsigned flags) {
+004592ec	-     this->Dtor();
+004592ec	-     if (flags & 1) operator delete(this);
+004592ec	-     return this;
+004592ec	+ // CThingObjectDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01234E94: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+004592ec	+ // Leaf: ??_GCThingObjectDef@@UAEPAXI@Z
+004592ec	+ // Name: written by the compiler; FableWin.pdb 0x0191C87B has it, Ego_d.pdb has the ??_E form.
+004592ec	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00459102, included below with no code of its own (Option S).
+0045943c	- #pragma optimize("s",on)
+0045943c	- // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+0045943c	- // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+0045943c	- class CThingHolySiteDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+0045943c	- void operator delete(void*);
+0045943c	- void* CThingHolySiteDef::ScalarDeletingDestructor(unsigned flags) {
+0045943c	-     this->Dtor();
+0045943c	-     if (flags & 1) operator delete(this);
+0045943c	-     return this;
+0045943c	+ // CThingHolySiteDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012331FC: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+0045943c	+ // Leaf: ??_GCThingHolySiteDef@@UAEPAXI@Z
+0045943c	+ // Name: written by the compiler; FableWin.pdb 0x0191D199 has it, Ego_d.pdb has the ??_E form.
+0045943c	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00454D9E, included below with no code of its own (Option S).
+00459471	- #pragma optimize("s", on)
+00459471	- extern void __fastcall CThingMarkerDef_Destruct(void* def);
+00459471	- void* __fastcall CThingMarkerDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+00459471	-     CThingMarkerDef_Destruct(def);
+00459471	-     if (flags & 1)
+00459471	-         operator delete(def);
+00459471	-     return def;
+00459471	+ // CThingMarkerDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233264: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+00459471	+ // Leaf: ??_GCThingMarkerDef@@UAEPAXI@Z
+00459471	+ // Name: written by the compiler; FableWin.pdb 0x0191D3B1 has it, Ego_d.pdb has the ??_E form.
+00459471	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00454DF4, included below with no code of its own (Option S).
+004594e6	- #pragma optimize("s",on)
+004594e6	- // vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+004594e6	- // cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+004594e6	- class CThingVillageDef { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+004594e6	- void operator delete(void*);
+004594e6	- void* CThingVillageDef::ScalarDeletingDestructor(unsigned flags) {
+004594e6	-     this->Dtor();
+004594e6	-     if (flags & 1) operator delete(this);
+004594e6	-     return this;
+004594e6	+ // CThingVillageDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233334: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+004594e6	+ // Leaf: ??_GCThingVillageDef@@UAEPAXI@Z
+004594e6	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x00468D12, FableWin.pdb 0x0191D6CA have the ??_E form.
+004594e6	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00454F32, included below with no code of its own (Option S).
+0045951b	- #pragma optimize("s", on)
+0045951b	- extern void __fastcall CThingPhysicalSwitchDef_Destruct(void* def);
+0045951b	- void* __fastcall CThingPhysicalSwitchDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+0045951b	-     CThingPhysicalSwitchDef_Destruct(def);
+0045951b	-     if (flags & 1)
+0045951b	-         operator delete(def);
+0045951b	-     return def;
+0045951b	+ // CThingPhysicalSwitchDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123339C: run the destructor 0x00454B4C, then free the object when flag bit 0 is set
+0045951b	+ // Leaf: ??_GCThingPhysicalSwitchDef@@UAEPAXI@Z
+0045951b	+ // Name: written by the compiler; FableWin.pdb 0x0191D922 has it, Ego_d.pdb has the ??_E form.
+0045951b	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00454F7C, included below with no code of its own (Option S).
+00459537	- // CThingGroupDef::CThingGroupDef() -- base CParentDefClassBase() then this class's vtable
+00459537	+ // CThingGroupDef::CThingGroupDef() -- the implicit constructor: CParentDefClassBase::CParentDefClassBase() 0x00430370, then the class table 0x01234F8C
+00459537	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00459537, oracle length 18 bytes.
+00459537	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00459537	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00459537	- //
+00459537	- // Retail bytes:  push esi ; mov esi,ecx ; call CParentDefClassBase::CParentDefClassBase ; mov dword ptr [esi],offset CThingGroupDef::`vftable' ; mov eax,esi ; pop esi ; ret
+00459537	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+00459537	- // constructor @ 0x00430370 runs, then the compiler stores this class's vtable (0x01234F8C
+00459537	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+00459537	- // bodies of this shape.
+00459537	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00459537	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00459537	- //   operator= 0x00431ED0).
+00459537	+ // Name: FableWin.pdb 0x0191D9D7 (one PDB); compiler-generated in both PDBs.
+00459537	+ // TU: VC7.1 writes it in the unit of 0x00462864, where Alloc expands it; included below with no code of its own (Option S).
+00459537	- class CThingGroupDef : public CParentDefClassBase { public:
+00459537	-     CThingGroupDef();
+00459537	- inline CThingGroupDef::CThingGroupDef()
+00459537	-     : CParentDefClassBase()
+00459537	- namespace {
+00459537	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+00459537	- #pragma inline_depth(0)
+00459537	- void ReferenceConstructor(CThingGroupDef* object) { object->CThingGroupDef::CThingGroupDef(); }
+00459537	- #pragma inline_depth()
+00459550	- #pragma optimize("s", on)
+00459550	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00459550	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00459550	- //   operator= 0x00431ED0).
+00459550	- void* __fastcall CThingGroupDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+00459550	-     ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
+00459550	-     if (flags & 1)
+00459550	-         operator delete(def);
+00459550	-     return def;
+00459550	+ // CThingGroupDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01234F8C: run the destructor 0x00430300, then free the object when flag bit 0 is set
+00459550	+ // Leaf: ??_GCThingGroupDef@@UAEPAXI@Z
+00459550	+ // Name: written by the compiler; Ego_d.pdb has it, FableWin.pdb 0x0191DA60 has the ??_E form.
+00459550	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00462864, included below with no code of its own (Option S).
+00459a6f	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00459A6F, 47 bytes, thiscall, plain `ret` (size-optimised module).
+00459a6f	- // Identity (proven): stores vtable 0x0123520C (RTTI .?AVCBrainDef@@); the zeroed vectors at +0x3c, +0x48, +0x54 are Ego_r.pdb
+00459a6f	- //   CBrainDef's vector members Behaviours, DisabledBehaviours, UpdateZones (12-byte retail vectors after the 0x39-byte CParentDefClassBase part).
+00459a6f	- // Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
+00459a6f	- // Shape (family M041, representative 0x00457973): `optimize("s", on)` -- the base constructor out of line, the vtable
+00459a6f	- //   store, then each STLport vector's inline default constructor (three zero stores).
+00459a6f	- // Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
+00459a6f	- //   (Ego_r.pdb: none).
+00459a6f	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00459A6F, 47 bytes.
+00459a6f	+ // Name: Ego_r.pdb 0x004695A7, FableWin.pdb 0x0191E9A0. It stores the class table 0x0123520C (RTTI name CBrainDef).
+00459a6f	+ // Class: engine/CBrainDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00459a6f	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+00459a6f	- template <class _Tp> class allocator { public: allocator() { } };
+00459a6f	- template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
+00459a6f	-     _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
+00459a6f	-     _Tp _M_data;
+00459a6f	- template <class _Tp, class _Alloc> class _Vector_base {
+00459a6f	-     _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
+00459a6f	-     _Tp* _M_start;
+00459a6f	-     _Tp* _M_finish;
+00459a6f	-     _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
+00459a6f	- template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
+00459a6f	-     explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
+00459a6f	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+00459a6f	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+00459a6f	- //   operator= 0x00431ED0).
+00459a6f	- class CBrainDef : public CParentDefClassBase {
+00459a6f	-     CBrainDef();
+00459a6f	-     std::vector<CBrainBehaviour> Behaviours;     // +0x3c
+00459a6f	-     std::vector<CDefString> DisabledBehaviours;  // +0x48
+00459a6f	-     std::vector<CBrainUpdateZone> UpdateZones;   // +0x54
+00459aa2	- // CBrainDef::`scalar deleting destructor'(unsigned int) -- the compiler-generated deleting destructor of the header class: the
+00459aa2	- //   destructor, then operator delete when bit 0 of the flags is set; returns this
+00459aa2	+ // CBrainDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123520C: run the destructor 0x00459ABE, then free the object when flag bit 0 is set
+00459aa2	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00459AA2, 28 bytes, thiscall, `ret 4`. Identity: slot 0 of vtable 0x0123520C, whose RTTI type
+00459aa2	- //   descriptor is .?AVCBrainDef@@ (rtti-vtables-full.tsv).
+00459aa2	- // Name (NF529, 2026-11-30, NF525 PORT_SCREEN port_onto_header candidate): Ego_d carved names ??_GCBrainDef@@UAEPAXI@Z; FableWin.pdb ??_ECBrainDef@@UAEPAXI@Z, the vftable slot spelling.
+00459aa2	- //   Was ?CBrainDef_vector_deleting_dtor@@YIPAXPAVCBrainDef@@HI@Z on the shared header; now the member VC7.1 emits for the shared
+00459aa2	- //   header class (engine/CBrainDef.h under the existing opt-in(s) FABLE_RETAIL_CBRAINDEF_DTOR_DECL_ONLY, defined row-side (R522-1); no header edit).
+00459aa2	- #pragma optimize("s", on)   // size-optimised TU, as the landed row had it
+00459aa2	- namespace {
+00459aa2	- // Fidelity: scaffolding, not retail: makes VC7.1 emit this class's vftable and its scalar deleting destructor (the row's leaf).
+00459aa2	- // Internal to this TU (anonymous namespace, so no two rows define the same harness symbol); never called.
+00459aa2	- void EmitCBrainDefDeletingDestructor(const CBrainDef* p)
+00459aa2	-     delete new CBrainDef(*p);   // implicit copy constructor (rulings NF526-1, NF528-2)
+00459aa2	+ // Name: written by the compiler; Ego_d.pdb has it, FableWin.pdb 0x0191F068 has the ??_E form.
+00459aa2	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00459A6F, included below with no code of its own (Option S).
+0045fede	+ // CSpecialAbilitiesPhysicalShieldDef::Copy(const CDefClassBase* other) -- copy every member of another CSpecialAbilitiesPhysicalShieldDef
+0045fede	+ // Leaf: ?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z
+0045fede	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045FEDE, 5 bytes: a tail call, `jmp` to CSpecialAbilitiesPhysicalShieldDef::operator= 0x0045FEE3 right behind it.
+0045fede	+ // Name: slot 19 of the class table 0x0123439C and both PDBs.
+0045fede	- // CSpecialAbilitiesPhysicalShieldDef::Copy(CDefClassBase const*)
+0045fede	- // Retail body is a single 5-byte `jmp rel32` tail-call to a shared Copy
+0045fede	- // implementation (the rel32 target is relocation-masked in parity).
+0045fede	+ void CSpecialAbilitiesPhysicalShieldDef::Copy(const CDefClassBase* other)
+0045fede	+     *this = *(const CSpecialAbilitiesPhysicalShieldDef*)other;
+0045fede	- // Shared target of the tail-call. Same signature/convention so the call
+0045fede	- // site degenerates to a single jmp under VC7.1 tail-call optimization.
+0045fede	- extern CSpecialAbilitiesPhysicalShieldDef* __fastcall
+0045fede	-     CSpecialAbilitiesPhysicalShieldDef_Copy_impl(
+0045fede	-         CSpecialAbilitiesPhysicalShieldDef* thisptr, void* /*edx*/,
+0045fede	-         const CDefClassBase* src);
+0045fede	- CSpecialAbilitiesPhysicalShieldDef* __fastcall
+0045fede	- CSpecialAbilitiesPhysicalShieldDef_Copy(
+0045fede	-     CSpecialAbilitiesPhysicalShieldDef* thisptr, void* edx,
+0045fede	-     const CDefClassBase* src)
+0045fede	-     return CSpecialAbilitiesPhysicalShieldDef_Copy_impl(thisptr, edx, src);
+004600c6	+ // CSpecialAbilitiesDrainLifeDef::Copy(const CDefClassBase* other) -- copy every member of another CSpecialAbilitiesDrainLifeDef
+004600c6	+ // Leaf: ?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z
+004600c6	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004600C6, 5 bytes: a tail call, `jmp` to CSpecialAbilitiesDrainLifeDef::operator= 0x004600CB right behind it.
+004600c6	+ // Name: slot 19 of the class table 0x01234404 and both PDBs.
+004600c6	- // 0x004600c6 CSpecialAbilitiesDrainLifeDef::Copy
+004600c6	- // Retail is a 5-byte thunk: a single `jmp rel32` tail-call into the base-class
+004600c6	- // Copy implementation. The jmp target is relocation-masked, so any plausible
+004600c6	- // extern tail-callee reproduces the bytes.
+004600c6	+ void CSpecialAbilitiesDrainLifeDef::Copy(const CDefClassBase* other)
+004600c6	+     *this = *(const CSpecialAbilitiesDrainLifeDef*)other;
+004600c6	- // Base-class Copy that this def forwards to (address relocation-masked).
+004600c6	- extern "C" void __fastcall CSpecialAbilitiesDrainLifeDef_Copy_base(
+004600c6	-     CSpecialAbilitiesDrainLifeDef* thisptr, void* src);
+004600c6	- // Model the __fastcall accessor as a free __fastcall(objptr, ...) â byte-identical.
+004600c6	- void __fastcall CSpecialAbilitiesDrainLifeDef_Copy(
+004600c6	-     CSpecialAbilitiesDrainLifeDef* thisptr, void* src)
+004600c6	-     // Tail call -> compiler emits `jmp rel32`.
+004600c6	-     CSpecialAbilitiesDrainLifeDef_Copy_base(thisptr, src);
+00462864	- class CThingGroupDef : public CParentDefClassBase {
+00462864	-     static CDefClassBase* FABLE_FASTCALL Alloc();
+00462864	-     bool Dummy;    // Ego_r +0x3D
+00462864	- FABLE_STATIC_ASSERT(sizeof(CThingGroupDef) == 0x3A);
+00670f70	- // Leaf: ??0CThingCreatureDef
+00670f70	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00670F70, length 331 bytes.
+00670f70	- // Callees: CThingBaseDef::CThingBaseDef @ 0x006772D0. Vtable 0x0125B2DC (CThingCreatureDef, RTTI).
+00670f70	- // Layout: Ego_r.pdb CThingCreatureDef (0x154) minus 4 up to the STLport vector (retail def base 4 bytes smaller, the
+00670f70	- //   CThingBuildingDef rule) and minus 8 after it (PDB vector 16 bytes, retail 12): StunTimeMin +0x70 .. CreatureType
+00670f70	- //   +0xc4, NavigatorTypes +0xc8, InitialWeaponDef +0xd4 .. StunnedParticle +0xfc, Graphic +0x100 and EyeGraphic +0x10e
+00670f70	- //   (14-byte CEngineGraphic, pack(2)), DefaultOwner +0x11c .. DeadBodyDecayEffect +0x144, flag bytes +0x148/+0x149.
+00670f70	- //   No generated engine header exists for the class.
+00670f70	- // Shape: every member is zeroed in the mem-initialiser list; the vptr store sinks across the plain zero stores and
+00670f70	- //   stops in front of the vector's inline ctor (VC7.1 never sinks an immediate across a member ctor). Members the
+00670f70	- //   retail ctor leaves alone (InitialSheathedWeapon, ResetCombatType..., HeroCombat(PC)Def, DeferHits..., LeaderType's
+00670f70	- //   neighbours) are simply not initialised. UnsheatheWeaponsAutomatically (bit 5) keeps its value: `and 20h`.
+00670f70	- class CThingBaseDef { public:
+00670f70	-     CThingBaseDef();                                    // 0x006772D0
+00670f70	-     unsigned char _body[0x70 - 4];
+00670f70	- #pragma pack(push, 2)
+00670f70	- class CEngineGraphic { public:
+00670f70	-     unsigned long BankIndex;
+00670f70	-     float         AnimStep;
+00670f70	-     float         RenderSizeX;
+00670f70	-     bool          AdditiveAlpha;
+00670f70	-     unsigned char Type;
+00670f70	-     CEngineGraphic() : BankIndex(0), AnimStep(0), RenderSizeX(0), AdditiveAlpha(false), Type(0) {}
+00670f70	- #pragma pack(pop)
+00670f70	- struct CNavigatorTypeVector {                           // STLport vector<ENavigatorType> (12 bytes in retail)
+00670f70	-     long* _M_start;
+00670f70	-     long* _M_finish;
+00670f70	-     long* _M_end_of_storage;
+00670f70	-     CNavigatorTypeVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+00670f70	- class CThingCreatureDef : public CThingBaseDef { public:              // vtable 0x0125B2DC
+00670f70	-     float  StunTimeMin;                                 // +0x70
+00670f70	-     float  StunTimeMax;                                 // +0x74
+00670f70	-     float  StunHealthThreshold;                         // +0x78
+00670f70	-     float  DazedTimeMin;                                // +0x7c
+00670f70	-     float  DazedTimeMax;                                // +0x80
+00670f70	-     long   DazedHealthThreshold;                        // +0x84
+00670f70	-     float  NumSecondsToPersistOnDeath;                  // +0x88
+00670f70	-     float  MaxSlowWalkingSpeed;                         // +0x8c
+00670f70	-     float  MaxWalkingSpeed;                             // +0x90
+00670f70	-     float  MaxJoggingSpeed;                             // +0x94
+00670f70	-     float  MaxRunningSpeed;                             // +0x98
+00670f70	-     float  MaxPushingSpeed;                             // +0x9c
+00670f70	-     float  MaxFlyingSpeed;                              // +0xa0
+00670f70	-     float  MaxHoverSpeedSlow;                           // +0xa4
+00670f70	-     float  MaxHoverSpeedMedium;                         // +0xa8
+00670f70	-     float  MaxHoverSpeedFast;                           // +0xac
+00670f70	-     float  SpeedRandomisationFactor;                    // +0xb0
+00670f70	-     float  MaxAcceleration;                             // +0xb4
+00670f70	-     float  HearingRadius;                               // +0xb8
+00670f70	-     float  FOV;                                         // +0xbc
+00670f70	-     long   Sex;                                         // +0xc0 ESex
+00670f70	-     long   CreatureType;                                // +0xc4 ECreatureType
+00670f70	-     CNavigatorTypeVector NavigatorTypes;                // +0xc8
+00670f70	-     long   InitialWeaponDef;                            // +0xd4
+00670f70	-     long   PrimaryMeleeWeaponDef;                       // +0xd8
+00670f70	-     long   SecondaryMeleeWeaponDef;                     // +0xdc
+00670f70	-     long   RangedWeaponDef;                             // +0xe0
+00670f70	-     long   InitialSheathedWeapon;                       // +0xe4
+00670f70	-     long   BrainDef;                                    // +0xe8
+00670f70	-     long   CreatureInteractionType;                     // +0xec ECreatureInteractionType
+00670f70	-     long   Property;                                    // +0xf0 EThingCreatureProperty
+00670f70	-     float  Damage;                                      // +0xf4
+00670f70	-     long   DamageEffectDef;                             // +0xf8
+00670f70	-     long   StunnedParticle;                             // +0xfc
+00670f70	-     CEngineGraphic Graphic;                             // +0x100
+00670f70	-     CEngineGraphic EyeGraphic;                          // +0x10e
+00670f70	-     long   DefaultOwner;                                // +0x11c
+00670f70	-     long   ControlledMovementType;                      // +0x120 EControlledMovementType
+00670f70	-     long   CombatTypeDef;                               // +0x124
+00670f70	-     bool   ResetCombatTypeOnUnsheatheDefaultWeapons;    // +0x128
+00670f70	-     long   HeroCombatDef;                               // +0x12c
+00670f70	-     long   HeroCombatPCDef;                             // +0x130
+00670f70	-     float  CombatDiameter;                              // +0x134
+00670f70	-     bool   DeferHitsIfBehindHitter : 1;                 // +0x138
+00670f70	-     long   LeaderTypeDef;                               // +0x13c
+00670f70	-     float  RecoverEvadeHitsPercent;                     // +0x140
+00670f70	-     long   DeadBodyDecayEffect;                         // +0x144
+00670f70	-     bool   LeaveDeadCreature : 1;                       // +0x148 bit 0
+00670f70	-     bool   AbleToStrafe : 1;                            // bit 1
+00670f70	-     bool   CreateDummyOnDeath : 1;                      // bit 2
+00670f70	-     bool   ImmuneToAttack : 1;                          // bit 3
+00670f70	-     bool   UseMeleeWeaponAsDefault : 1;                 // bit 4
+00670f70	-     bool   UnsheatheWeaponsAutomatically : 1;           // bit 5
+00670f70	-     bool   IsWillable : 1;                              // bit 6
+00670f70	-     bool   IsIndestructible : 1;                        // bit 7
+00670f70	-     bool   IsInvulnerableDuringGenericResponse : 1;     // +0x149 bit 0
+00670f70	-     bool   IsPushedByExplosions : 1;                    // +0x149 bit 1
+00670f70	-     CThingCreatureDef();
+00670f70	+ // Leaf: ??0CThingCreatureDef@@QAE@XZ
+00670f70	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00670F70, 331 bytes.
+00670f70	+ // Name: Ego_r.pdb 0x006A2E40, FableWin.pdb 0x01FB3AF0. It stores the class table 0x0125B2DC (RTTI name CThingCreatureDef).
+00670f70	+ // Class: engine/CThingCreatureDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00670f70	+ // Shape: every member is zeroed in the initialiser list. InitialSheathedWeapon, ResetCombatTypeOnUnsheatheDefaultWeapons, HeroCombatDef, HeroCombatPCDef, DeferHitsIfBehindHitter,
+00670f70	+ //   RecoverEvadeHitsPercent and DeadBodyDecayEffect stay unset, and UnsheatheWeaponsAutomatically keeps its value (`and 20h`), as in Fable.exe.
+00670f70	-       HearingRadius(0), FOV(0), Sex(0), CreatureType(0),
+00670f70	+       HearingRadius(0), FOV(0), Sex((ESex)0), CreatureType((ECreatureType)0),
+00670f70	-       BrainDef(0), CreatureInteractionType(0), Property(0), Damage(0), DamageEffectDef(0), StunnedParticle(0),
+00670f70	-       DefaultOwner(0), ControlledMovementType(0), CombatTypeDef(0), CombatDiameter(0), LeaderTypeDef(0)
+00670f70	+       BrainDef(0), CreatureInteractionType((ECreatureInteractionType)0), Property((EThingCreatureProperty)0), Damage(0), DamageEffectDef(0), StunnedParticle(0),
+00670f70	+       DefaultOwner(0), ControlledMovementType((EControlledMovementType)0), CombatTypeDef(0), CombatDiameter(0), LeaderTypeDef(0)
+006710e0	- class CThingCreatureDef { public:
+006710e0	-     void* vftable;
+006710e0	+ // CThingCreatureDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0125B2DC: run the destructor 0x00671100, then free the object when flag bit 0 is set
+006710e0	+ // Leaf: ??_GCThingCreatureDef@@UAEPAXI@Z
+006710e0	+ // Name: written by the compiler; Ego_r.pdb 0x006A4310 has it, FableWin.pdb 0x01FB51B0 has the ??_E form.
+006710e0	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00670F70, included below with no code of its own (Option S).
+006710e0	- void __fastcall CThingCreatureDef_dtor(CThingCreatureDef* def);
+006710e0	- void operator delete(void*);
+006710e0	- void* __fastcall CThingCreatureDef_scalar_deleting_destructor(CThingCreatureDef* def, int edx_unused, unsigned int flags)
+006710e0	-     CThingCreatureDef_dtor(def);
+006710e0	-     if (flags & 1)
+006710e0	-         operator delete(def);
+006710e0	-     return def;
+00f29d00	- // Grade: RELOCATION_MATCH (retry 10, RTM 3077) -- the -1 member is a CDefIndex-style record with an inline constructor and the scalar band
+00f29d00	- // +0x25..+0x36 sits in an intermediate novtable base: both keep the bit clear / -1 store above the vtable store (a plain `long` and
+00f29d00	- // plain derived members let the scheduler sink them below it).
+00f29d00	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00F29D00, length 144 bytes.
+00f29d00	- // Callees: CResource::CResource @ 0x009FBEC0. This class's vtable is 0x012FB6E0.
+00f29d00	- // Layout: CResource +0x00..+0x1c (vtable, ref count, list links, size, frame); CDefClassBase (Ego_r.pdb, 37 bytes, packed):
+00f29d00	- // PDefManager +0x1c, GlobalIndex +0x20 (left for the loader), Setup/Template/DefaultValsApplied bits 0..2 of +0x24. The
+00f29d00	- // cutscene's own scalars follow unaligned at +0x25 (the class is pack(1) in retail as in the PDB); its eight
+00f29d00	- // vector<CCharString> members (Macro, SkipCond, Lights, LightScene, SetupCond, Sound, Answer0, Answer1) are retail's 12-byte
+00f29d00	- // STLport vectors at +0x3c..+0x9c (the PDB's are 16 bytes).
+00f29d00	- // Shape: the intermediate CDefClassBase is an abstract `__declspec(novtable)` base with an inline constructor, so its stores
+00f29d00	- // and the cutscene's plain initialisers precede the vtable store; the vectors' inline constructors (three zero words each)
+00f29d00	- // follow it. One zero register serves every store.
+00f29d00	- #pragma pack(push, 1)
+00f29d00	- class CResource { public:
+00f29d00	-     unsigned char _body[0x18];              // +0x04..+0x1c
+00f29d00	-     CResource();                            // 0x009FBEC0
+00f29d00	- struct __declspec(novtable) CDefClassBase : CResource {   // abstract: no vtable store of its own
+00f29d00	-     CDefinitionManager* PDefManager;        // +0x1c
+00f29d00	-     unsigned long GlobalIndex;              // +0x20 (not initialised here)
+00f29d00	-     unsigned char Setup : 1;                // +0x24 bit 0
+00f29d00	-     unsigned char Template : 1;             // +0x24 bit 1
+00f29d00	-     unsigned char DefaultValsApplied : 1;   // +0x24 bit 2
+00f29d00	-     CDefClassBase() : CResource(), PDefManager(0), Setup(0), Template(0), DefaultValsApplied(0) { }
+00f29d00	- template <class T> struct CAllocProxy {     // STLport _STLP_alloc_proxy<T*, T, allocator<T> >: the end-of-storage pointer with its own constructor
+00f29d00	-     T* p;
+00f29d00	-     CAllocProxy(T* v) : p(v) { }
+00f29d00	- struct CCharStringVector {                  // std::vector<CCharString> (STLport _Vector_base, 12 bytes)
+00f29d00	-     CCharString* _M_start;
+00f29d00	-     CCharString* _M_finish;
+00f29d00	-     CAllocProxy<CCharString> _M_end_of_storage;
+00f29d00	-     CCharStringVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+00f29d00	- class CDefIndex { public:                          // a def index member with its own inline constructor (-1)
+00f29d00	-     long Index;
+00f29d00	-     CDefIndex() : Index(-1) { }
+00f29d00	- struct __declspec(novtable) CCutsceneDefBase : CDefClassBase {   // the scalar band before the vtable store
+00f29d00	-     CDefIndex     m_index;                  // +0x25 (-1)
+00f29d00	-     long          m_value29;                // +0x29
+00f29d00	-     long          m_value2d;                // +0x2d
+00f29d00	-     long          m_value31;                // +0x31
+00f29d00	-     unsigned char m_byte35;                 // +0x35 (not initialised here)
+00f29d00	-     unsigned char m_flag36;                 // +0x36
+00f29d00	-     unsigned char _pad37[5];                // +0x37..+0x3c
+00f29d00	-     CCutsceneDefBase() : m_value29(0), m_value2d(0), m_value31(0), m_flag36(0) { }
+00f29d00	- class CCutsceneDef : public CCutsceneDefBase { public:       // vtable 0x012FB6E0
+00f29d00	-     CCharStringVector Macro;                // +0x3c
+00f29d00	-     CCharStringVector SkipCond;             // +0x48
+00f29d00	-     CCharStringVector Lights;               // +0x54
+00f29d00	-     CCharStringVector LightScene;           // +0x60
+00f29d00	-     CCharStringVector SetupCond;            // +0x6c
+00f29d00	-     CCharStringVector Sound;                // +0x78
+00f29d00	-     CCharStringVector Answer0;              // +0x84
+00f29d00	-     CCharStringVector Answer1;              // +0x90
+00f29d00	-     CCutsceneDef();
+00f29d00	- #pragma pack(pop)
+00f29d00	+ // Leaf: ??0CCutsceneDef@@QAE@XZ
+00f29d00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F29D00, 144 bytes.
+00f29d00	+ // Name: Ego_r.pdb 0x00F9D070, FableWin.pdb 0x03B734C0. It stores the class table 0x012FB6E0.
+00f29d00	+ // Class: engine/CCutsceneDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00f29d00	+ // Shape: compiled for speed; the constructors of CParentDefClassBase and CDefClassBase are expanded here, the call goes to CResource::CResource 0x009FBEC0.
+00f29da0	- // CCutsceneDef::`scalar deleting destructor'(unsigned int) -- run the destructor, then free the object when flag bit 0 is set
+00f29da0	+ // CCutsceneDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012FB6E0: run the destructor 0x00F29DC0, then free the object when flag bit 0 is set
+00f29da0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00F29DA0, 30 bytes, thiscall, `ret 4`.
+00f29da0	- // Identity (proven, chunk c674): slot 0 of CCutsceneDef vtable 0x012FB6E0 (landed CCutsceneDef_Alloc_00f2a0d0.cpp comment says so too); calls 0x00F29DC0.
+00f29da0	- // Callees: CCutsceneDef::~CCutsceneDef 0x00F29DC0 (??1CCutsceneDef@@UAE@XZ), operator delete 0x00BFE9BC.
+00f29da0	- // Naming wave 16: landed as the free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor
+00f29da0	- //   calling CLandscapeBackgroundPatch_dtor_00f29dc0; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+00f29da0	- void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+00f29da0	+ // Name: written by the compiler; Ego_d.pdb has it, Ego_r.pdb 0x00F9D390, FableWin.pdb 0x03B73800 have the ??_E form.
+00f29da0	+ // TU: VC7.1 writes it beside the class table, in the unit of 0x00F29D00, included below with no code of its own (Option S).
+00f29da0	- class CCutsceneDef {
+00f29da0	-     CCutsceneDef();   // 0x00F29D00
+00f29da0	- // TU emitter: the PDB constructor (??0CCutsceneDef@@QAE@XZ 0x00F29D00) defined with an empty body emits the vtable and with it this
+00f29da0	- //   ??_G (the constructor body itself is its own row; not part of this graded body).
+00f29da0	- CCutsceneDef::CCutsceneDef() { }
+00f29dc0	- // CCutsceneDef::~CCutsceneDef() -- implicit definition destructor: destroy the eight vector<CCharString> members in reverse order (Answer1 .. Macro: each element's ~CCharString, then free the storage), free the SubDefInfoMap vector storage (+0x29), then the inline CDefClassBase / CDefPointeeBase levels (CDefPointeeBase vtable) and ~CResource
+00f29dc0	+ // CCutsceneDef::~CCutsceneDef() -- the implicit destructor: the eight vectors of CCharString from Answer1 back to Macro, then the expanded destructors of the bases and CResource::~CResource 0x009FC550
+00f29dc0	- // Plan phase 4 (2026-11-05), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end().
+00f29dc0	- // Retail: Fable.exe (TLC, VC7.1) @ 0x00F29DC0, 382 bytes, thiscall, tail `jmp 0x009FC550` (~CResource).
+00f29dc0	- // Identity (proven): its only caller is 0x00F29DA3 inside the scalar deleting destructor 0x00F29DA0, slot 0 of vtable
+00f29dc0	- //   0x012FB6E0 -- the vtable the landed CCutsceneDef::CCutsceneDef 0x00F29D00 stores (Ego_r.pdb ??0CCutsceneDef@@QAE@XZ). The
+00f29dc0	- //   vtable's slots 10-16 / 21 / 22 / 24 are CParentDefClassBase's (0x004303B0 .. 0x004303E0) and slots 18-20 are the
+00f29dc0	- //   CCutsceneDef overrides Transfer 0x00F2A1D0, Copy 0x00F29FF0, GetSizeofClass 0x00F29D90, so the retail TU order is
+00f29dc0	- //   GetSizeofClass, ctor, ??_G, ??1, Copy, Transfer -- the Ego_r.pdb CCutsceneDef set (??0, ??1CCutsceneDef@@UAE@XZ, ??_E,
+00f29dc0	- //   Alloc, Transfer, ??4, Copy) and FableWin.pdb's (??0, Copy, GetSizeofClass, Transfer, ??4, ??_E, ??1). The member offsets
+00f29dc0	- //   are Ego_r.pdb's eight `vector<CCharString>` members Macro, SkipCond, Lights, LightScene, SetupCond, Sound, Answer0, Answer1
+00f29dc0	- //   at retail +0x3C..+0x90 (12-byte STLport vectors after the 0x39-byte packed CParentDefClassBase), destroyed last-first.
+00f29dc0	- //   The catalog label "CTCInventoryMap::ResetPrimitiveHandles" is propagated and wrong (the 0x00F29DA0 ??_G is landed as a
+00f29dc0	- //   CLandscapeBackgroundPatch `vector deleting destructor` stand-in calling this row as @CLandscapeBackgroundPatch_dtor_00f29dc0@4).
+00f29dc0	- // Callees: CCharString::~CCharString 0x0099EAE0 (per element), free 0x00BFEA14 (STLport allocator<T>::deallocate),
+00f29dc0	- //   CResource::~CResource 0x009FC550.
+00f29dc0	- // Shape: CCutsceneDef and CParentDefClassBase declare no destructor (VC7.1 drops their dead vtable stores; only the
+00f29dc0	- //   CDefPointeeBase store of the inline ~CDefClassBase remains); each STLport ~vector<CCharString> keeps start/finish in
+00f29dc0	- //   edi/ebx for the _Destroy loop and ~_Vector_base re-reads _M_start for the null-tested free; the SubDefInfoMap's
+00f29dc0	- //   pair elements are trivially destructible (__true_type: no loop). Model copied from the landed ~CCardDef 0x007D7950.
+00f29dc0	- // Layout: CDefClassBase from engine/CDefClassBase.h (retail model, packed, 0x25); CParentDefClassBase (InstantiationName
+00f29dc0	- //   CDefString +0x25, SubDefInfoMap CVectorMap +0x29, 0x39 bytes) is modelled locally as in ~CCardDef: engine/
+00f29dc0	- //   CParentDefClassBase.h declares ~CParentDefClassBase out of line (0x00430300), and this body inlines it.
+00f29dc0	- //   The TU emitter is the PDB default constructor (Ego_r ??0CCutsceneDef@@QAE@XZ, retail 0x00F29D00) with an empty body:
+00f29dc0	- //   it emits the vtable, the ??_G and this implicit ??1 (the constructor body itself is the separate landed row).
+00f29dc0	- extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
+00f29dc0	+ // Name: Ego_r.pdb 0x00F9D120, FableWin.pdb 0x03B73840.
+00f29dc0	+ // TU: VC7.1 writes it in the unit of 0x00F29D00, beside the class table 0x012FB6E0 whose slot 0 calls it; included below with no code of its own (Option S).
+00f29dc0	- class CCharString {
+00f29dc0	-     ~CCharString();                                        // 0x0099EAE0
+00f29dc0	-     void* PStringData;
+00f29dc0	- class CDefString { public:
+00f29dc0	-     long TablePos;                                         // +0x00
+00f29dc0	-     CDefString() : TablePos(-1) { }
+00f29dc0	- #pragma pack(push, 1)                                      // retail: the def chain is packed (CDefString at +0x25)
+00f29dc0	- class CParentDefClassBase : public CDefClassBase {         // vtable 0x01230CBC
+00f29dc0	-     CParentDefClassBase();                                 // 0x00430370
+00f29dc0	-     CDefString InstantiationName;                          // +0x25
+00f29dc0	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> >
+00f29dc0	-         SubDefInfoMap;                                     // +0x29
+00f29dc0	- #pragma pack(pop)
+00f29dc0	- class CCutsceneDef : public CParentDefClassBase {          // vtable 0x012FB6E0
+00f29dc0	-     CCutsceneDef();                                        // 0x00F29D00 (Ego_r ??0CCutsceneDef@@QAE@XZ)
+00f29dc0	-     std::vector<CCharString> Macro;                        // +0x3c
+00f29dc0	-     std::vector<CCharString> SkipCond;                     // +0x48
+00f29dc0	-     std::vector<CCharString> Lights;                       // +0x54
+00f29dc0	-     std::vector<CCharString> LightScene;                   // +0x60
+00f29dc0	-     std::vector<CCharString> SetupCond;                    // +0x6c
+00f29dc0	-     std::vector<CCharString> Sound;                        // +0x78
+00f29dc0	-     std::vector<CCharString> Answer0;                      // +0x84
+00f29dc0	-     std::vector<CCharString> Answer1;                      // +0x90
+00f29dc0	- CCutsceneDef::CCutsceneDef()
+CArmourDef.h	(header) see README
+CBrainDef.h	(header) see README
+CCombatTypeDef.h	(header) see README
+CDefString.h	(header) see README
+CExpressionDef.h	(header) see README
+CHeroStatsDef.h	(header) see README
+CSoundDef.h	(header) see README
+CSpecialAbilitiesBattleChargeDef.h	(header) see README
+CSpecialAbilitiesDivineWrathDef.h	(header) see README
+CSpecialAbilitiesDrainLifeDef.h	(header) see README
+CSpecialAbilitiesHealLifeDef.h	(header) see README
+CSpecialAbilitiesMultiStrikeDef.h	(header) see README
+CSpecialAbilitiesPhysicalShieldDef.h	(header) see README
+CSpecialAbilitiesTurncoatSpellDef.h	(header) see README
+CSpecialAbilitiesUnholyPowerDef.h	(header) see README
+CThingBaseDef.h	(header) see README
+CThingCreatureDef.h	(header) see README
+CThingGroupDef.h	(header) see README
+CThingObjectDef.h	(header) see README
