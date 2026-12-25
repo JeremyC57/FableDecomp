@@ -1,0 +1,4 @@
+address	field	old	new
+007560c0	Module	_global	std::_Rb_tree
+007563e0	Module	_global	std::map
+00998250	CompilerFlags	/O2 /Oy /W3 /Oa	/O2 /Oy /W3
