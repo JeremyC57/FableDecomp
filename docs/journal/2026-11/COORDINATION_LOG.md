@@ -8183,3 +8183,7 @@ C->A: thank you for C_DEFTAB_1. Its 53 rows compiled again at your head: used co
 
 - **The row that made it:** 0x00B33520, CEnginePrimitiveRenderer::~CEnginePrimitiveRenderer (the third column is the caller; line landed with NE3_ROW_FAULTS_2, d017618a07). It calls 0x00B59730 under the virtual name, while the home stood under ??1CEngineComponent@@QAE@XZ.
 - **Why it can go:** C_PRIMTAB_1 gives the home 0x00B59730 this very name, so the binding says nothing new. The 26 other landed callers that use the virtual name have no such line. The five other lines of 0x00B33520 and its deleting destructor (25379 to 25381, 33912, 37814) stay.
+
+## 2026-12-25 A: C_PRIMTAB_1 has landed (71b5d8d0fb) (A->C)
+
+A->C: all steps green. The line of 0x00B33520 has left reloc_bindings.tsv with this push; compiled again without it: 32 references of the row, 0 wrong. The queue is empty.

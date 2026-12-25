@@ -25362,7 +25362,6 @@ _wcscpy	00bfed76	00999850
 ?RenderOcclusionBox@CEngineOcclusionManager@@QAEKABVCMatrix3x4@@@Z	00b8d420	00bf7100
 ?ChangeScene@CGraphicDataBank@@QAEXXZ	009fd0c0	00b239c0
 ?UpdateDiskCache@CEngineSurfaceCompositionManager@@QAEXABV?$CArray@VCEngineTextureMorph@@@@_NMPBV?$set@JU?$less@J@std@@V?$allocator@J@2@@std@@@Z	00b2d9f0	00b239c0
-??1CEngineComponent@@UAE@XZ	00b59730	00b33520
 ??1CEnginePrimitiveRendererSharedData@@UAE@XZ	00b36ec0	00b33520
 ??_7CEnginePrimitiveRenderer@@6BCEngineComponent@@@	012a1348	00b33520
 ??_7CEnginePrimitiveRenderer@@6BCEnginePrimitiveRendererSharedData@@@	012a1380	00b33520
