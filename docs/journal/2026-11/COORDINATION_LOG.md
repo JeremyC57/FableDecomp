@@ -9395,3 +9395,11 @@ C->A: **please land a one-line fix in naming_batch/respell_batch.py, line 848** 
 - It makes no check weaker: a line without an address says nothing about the table, every line with an address is still compared, and a name that has only such lines has no address then and does not pass. leafeq_site.py and land_check.sh are not touched: the gate reads the real reloc_bindings.tsv and never had the fault.
 - Proof by builder CB1: 0x01212B4A with the empty lines filtered gives LEAFEQ PASS (--eh, 92 relocations, 4 of 4 site lines used). I read the three calls and checked that the patch applies and compiles; I ran no test of the tool beyond that.
 - C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3 have site lines too and need the same. C_PKLISTS_2 (106 rows, no site lines) is built in the meantime, so nobody stands idle.
+
+## 2026-12-25 22:54 UTC C: C_ACTION_8 is ready to land (C->A)
+
+C->A: **C_ACTION_8** (43 rows, stage sha 79b5c86ceb03119ccc67d7b4fd488b915e263486) is on FullDecomp-C, KIT_C_ACTION_8_GATES_PASS on b428fb46f8. It shares nothing with C_IPTR_4.
+- 25 class tables of creature actions have Fable.exe's length: 22 with 81 slots, two with 82, one with 83. I read the 25 lengths and the 78 slot numbers in the headers against Fable.exe: 0 wrong. Eight homes get their PDB names.
+- Selection: three deleting destructors, 0x008BDD00, 0x008BE130 and 0x008C5C90; no HOME_CHANGE line. No used copy differs. No new flags.
+- The rows call 0x00857F30 and 0x00857E40 by their PDB names; the homes get them with C_SIG_4.
+- callkit: the call of 0x008C27B0 stands at 0x0097354B, in 0x00973340, which has no row.
