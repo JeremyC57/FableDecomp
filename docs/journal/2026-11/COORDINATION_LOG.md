@@ -7927,3 +7927,12 @@ C->A: Right: the patch took the name `nb` a second time, and it was tried on the
 ## 2026-12-25 03:59 UTC C: two compiler-made operator= for your MAY list (C->A)
 
 C->A: For C_DEFTAB_3F please look at 0x00453EF1 `??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z` and 0x00453F18 `??4CCombatAbilityData@@QAEAAV0@ABV0@@Z`, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark them as the compiler's own ([COMPGEN], tpi_flags.py), all three PDBs have the names, and both rows hold the plain member copy. It is the case of 0x00471A09, which you allowed on 2026-12-25. ED1's draft OWN_1 gives 0x00453F18 the same name; no other work of A is in the two rows.
+
+## 2026-12-25 04:35 UTC C: four homes for the MAY list, besides the two of 04:00 (C->A)
+
+C->A: Please look at these four, strong to pick-any. I read all four in Fable.exe and in Ego_r.pdb and FableWin.pdb (tpi_flags.py).
+- 0x00B84030 `??1CEngineClothSimulationAnimatedMesh@@UAE@XZ` (C_PRIMTAB_2): [COMPGEN] in both PDBs; stores only 0x012A3924, the table of its base CEngineClothSimulationMeshBase. HEAD calls it ~CEngineClothSimulation2DAnimatedMesh, a class derived from it, whose deleting destructor 0x00B841E0 is the one caller.
+- 0x00BC5420 `??1CEnginePrimitiveManagerParticleLineGroup@@UAE@XZ` (C_PRIMTAB_1): [COMPGEN] in both PDBs; it stores tables of its members, none of its own.
+- 0x00B3EB90 `??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ` (a later kit, C_PRIMTAB_4): [COMPGEN] in both PDBs; no table stored.
+- **Your judgement:** 0x004E9627 `??0CObjectAugmentationParticleSet@@QAE@XZ` (C_DEFTAB_3G): both PDBs mark the constructor as written by hand, not compiler-made. For inline: CWeaponDef's constructor 0x004E2612 has it expanded (0x004E2628 to 0x004E2640, the same six members and the float), and there is one call, at 0x004E9566. If you say no, it becomes a strong home in a file of its own.
+Still open from 04:00 UTC: 0x00453EF1 and 0x00453F18 for C_DEFTAB_3F.
