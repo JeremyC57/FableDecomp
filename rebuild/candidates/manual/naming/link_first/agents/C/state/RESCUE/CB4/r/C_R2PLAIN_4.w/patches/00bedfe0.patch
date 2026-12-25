@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/be/STL_unguardedpartition_00bedfe0.cpp
++++ b/rebuild/src/compiled/00/be/STL_unguardedpartition_00bedfe0.cpp
+@@ -1,5 +1,5 @@
+ // std::__unguarded_partition(CSurfaceEntry* first, CSurfaceEntry* last, CSurfaceEntry pivot, CSurfaceEntryLess comp) -- Hoare partition of the (key, CCompositeSurfaceInfo) entries around pivot's key, returns the split point
+-// Leaf: ??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@
++// Leaf: ??$__unguarded_partition@PAU?$pair@JVCCompositeSurfaceInfo@@@std@@U12@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@std@@YIPAU?$pair@JVCCompositeSurfaceInfo@@@0@PAU10@0U10@V?$CKeyPairCompareLess@JVCCompositeSurfaceInfo@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members DeleteFunction->DeleteFunc are the header CCPPointerInfo's (same offsets).
+ // Flags: /Gr
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BEDFE0, 127 bytes, `ret 14h` (the 16-byte pivot + the empty comparator).
+@@ -17,6 +17,7 @@
+ #include "engine/CCountedPointer.h"
+ 
+ 
++
+ class CCompositeSurfaceCache;
+ // Ego_r.pdb CCompositeSurfaceInfo (vtable 0x012A8154, 12 bytes): implicit copy, assignment and (virtual) destructor.
+ class CCompositeSurfaceInfo : public CBaseClass {
+@@ -44,8 +45,7 @@
+ typedef CKeyPairCompareLess<long, CCompositeSurfaceInfo> CSurfaceEntryLess;
+ 
+ namespace std {
+-template <class ForwardIter1, class ForwardIter2>
+-void iter_swap(ForwardIter1 a, ForwardIter2 b);   // 0x00BED690
++template <class T> void __fastcall swap(T& a, T& b);   // 0x00BED690
+ 
+ template <class RandomAccessIter, class T, class Compare>
+ RandomAccessIter __unguarded_partition(RandomAccessIter first, RandomAccessIter last, T pivot, Compare comp)
+@@ -58,10 +58,10 @@
+             --last;
+         if (!(first < last))
+             return first;
+-        iter_swap(first, last);
++        swap(*first, *last);
+         ++first;
+     }
+ }
+ }   // namespace std
+ 
+-template CSurfaceEntry* std::__unguarded_partition(CSurfaceEntry*, CSurfaceEntry*, CSurfaceEntry, CSurfaceEntryLess);
+\ No newline at end of file
++template CSurfaceEntry* std::__unguarded_partition(CSurfaceEntry*, CSurfaceEntry*, CSurfaceEntry, CSurfaceEntryLess);

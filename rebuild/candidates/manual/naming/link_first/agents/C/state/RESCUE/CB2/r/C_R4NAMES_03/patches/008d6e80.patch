@@ -1,0 +1,34 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeForcePushed_AnimUpdate_008d6e80.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeForcePushed_AnimUpdate_008d6e80.cpp
+index 408dbfc..d5f0680 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeForcePushed_AnimUpdate_008d6e80.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeForcePushed_AnimUpdate_008d6e80.cpp
+@@ -68,8 +68,8 @@ class CAnimateThing { public:                     // starts with CCompleteAnimat
+ };
+ 
+ class CThingCreatureBase { public:
+-    CAnimationEntry* GetAnimFromName(const CCharString& name, long flags);                    // 0x00662A00
+-    CAnimationEntry* GetAnimFromName(const CCharString& name, const CAnimFilterBase* filter); // 0x00662B10
++    const CAnimationEntry& GetAnimFromName(const CCharString& name, long flags) const;        // 0x00662A00
++    const CAnimationEntry& GetAnimFromName(const CCharString& name, const CAnimFilterBase& filter, long flags) const; // 0x00662B10
+ };
+ 
+ struct CModeBase {
+@@ -87,14 +87,14 @@ void CModeForcePushed::AnimUpdate(CAnimateThing& anim)
+ {
+     if (anim.m_animsFirst == anim.m_animsLast || anim.Finished || anim.Type != 0x1d) {
+         CThingCreatureBase* parent = ParentThing;
+-        CAnimationEntry* entry;
++        const CAnimationEntry* entry;
+         {
+             CCharString name("ST_IDLE");
+-            entry = parent->GetAnimFromName(name, 0L);
++            entry = &parent->GetAnimFromName(name, 0L);
+         }
+         CThing* thing = (CThing*)ParentThing;
+         anim.SetMainAnim(CAnimInit(0x1d, 0, entry->BankIndex, 1, true, entry->GetAnimateThingFlags(), 100), entry->GetTimeToBlendIn(*thing), 0);
+     }
+ }
+ 
+-}
+\ No newline at end of file
++}

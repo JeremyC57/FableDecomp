@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
++++ b/rebuild/src/compiled/01/22/global_GlobalMethodTailThunk0122a680_0122a680.cpp
+@@ -1,10 +1,4 @@
+-struct AutoTinyThunkTarget
+-// Leaf: ?GlobalMethodTailThunk_0122a680@@YIXXZ
+-{
+-    void Invoke_009a5800();
+-};
+-extern AutoTinyThunkTarget g_AutoTinyThunkObject_013ca618;
+-void __fastcall GlobalMethodTailThunk_0122a680()
+-{
+-    g_AutoTinyThunkObject_013ca618.Invoke_009a5800();
+-}
+\ No newline at end of file
++
++// Leaf: _$E2
++// Thin row: the initializer row 0x01223ff0 defines the static object, its atexit destructor is this function.
++#include "../src/compiled/01/22/staticinit_GSystemManager_01223ff0.cpp"

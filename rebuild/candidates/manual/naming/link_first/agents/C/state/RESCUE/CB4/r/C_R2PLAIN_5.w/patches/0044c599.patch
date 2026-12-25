@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/44/CCombatAbilityStrafeDef_GetSizeofClass_0044c599.cpp
++++ b/rebuild/src/compiled/00/44/CCombatAbilityStrafeDef_GetSizeofClass_0044c599.cpp
+@@ -1,8 +1,20 @@
++// Leaf: ?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCOMBATABILITYDATA
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFINGDATA
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_ALLOC
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_COPY_DECLS
++#define FABLE_RETAIL_CCOMBATABILITYSTRAFEDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CCombatAbilityStrafeDef.h"
+ #pragma optimize("s",on)
+ 
+ #include "engine/CCombatAbilityStrafeDef.h"  // retyped onto the PDB layout; byte parity re-verified
+-unsigned long __fastcall CCombatAbilityStrafeDef_GetSizeofClass(const CCombatAbilityStrafeDef* self)
++unsigned long CCombatAbilityStrafeDef::GetSizeofClass()
+ {
+-    (void)self;
++    (void)this;
+     return 0x44;
+-}
+\ No newline at end of file
++}

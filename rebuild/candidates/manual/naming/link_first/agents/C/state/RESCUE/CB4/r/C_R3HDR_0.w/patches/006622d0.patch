@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateBodyReorientation_006622d0.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_UpdateBodyReorientation_006622d0.cpp
+@@ -32,11 +32,10 @@
+     virtual void SetFacingAngleYZ(float angle);         // slot 67 (+0x10C)
+ };
+ 
+-class CThingBodyReorienter { public:
+-    bool IsUpdateNeeded() const;                              // 0x00863250
+-    void UpdateBodyReorienation();                      // 0x00863E10
+-    void SetFlag_00863260(bool value);                  // 0x00863260 (`[this+8] = value`)
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGBODYREORIENTER_STILLCHECKING
++#define FABLE_RETAIL_CHECK_BODY_REORIENTATION_PASS30
++#include "engine/CThingBodyReorienter.h"
+ 
+ template<class T> struct scoped_ptr {
+     T* px;
+@@ -100,7 +99,7 @@
+         HadFacingAngleYZSetByBodyOrientation = false;
+         BodyReorienter->UpdateBodyReorienation();
+         if (!IsPerformingAnyAction())
+-            BodyReorienter->SetFlag_00863260(false);
++            BodyReorienter->SetStillCheckingForReorientationAngle(false);
+     }
+     if (IsAlive() && HadFacingAngleYZSetByBodyOrientation) {
+         if (fabs(PhysicsTC->GetFacingAngleYZ()) > DELTA_NOTIONAL_ZERO) {
+@@ -110,4 +109,4 @@
+             }
+         }
+     }
+-}
+\ No newline at end of file
++}

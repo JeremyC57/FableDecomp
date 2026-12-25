@@ -1,3 +1,2 @@
-GO C_ACTION_11 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_ACTION_8 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
-GO C_ACTION_9 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_ACTION_3 /tmp/claude-0/s/912842151751/scratchpad/r2/R3
+GO C_ACTION_2 /tmp/claude-0/s/912842151751/scratchpad/r2/R3

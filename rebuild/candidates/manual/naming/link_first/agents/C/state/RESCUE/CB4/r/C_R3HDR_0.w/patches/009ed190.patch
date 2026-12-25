@@ -1,0 +1,72 @@
+--- a/rebuild/src/compiled/00/9e/CConsole_Initialise_009ed190.cpp
++++ b/rebuild/src/compiled/00/9e/CConsole_Initialise_009ed190.cpp
+@@ -13,6 +13,8 @@
+ //   header exists and engine/CConsoleCommandBase.h is data-only (no vptr, no ctors). Layout from the landed CConsole::CConsole.
+ //   EGenericVarType enumerator names are descriptive (1 long, 2 unsigned long, 5 string: the CGenericVarRef union order).
+ // Name fix (agentNF23): STLport 4.6 declares _Rb_tree::_M_erase private (mangled AAE, the landed _M_erase row's own spelling, queue land1011da); was public (QAE).
++// Class tables: the console's input classes declare every virtual function that the tables 0x0122E5B0, 0x0122E638, 0x0122E5C8 and 0x0129C4E0 hold, with
++//   the inline destructors of engine/CConsoleCommandBase.h, so the deleting destructors of this file equal 0x00413480, 0x00413780, 0x00414FC0 and 0x009EFFF0.
+ #include <new>
+ #define FABLE_RETAIL_CCHARSTRING
+ #include "fable_string.h"
+@@ -25,6 +27,7 @@
+ enum EInputKey { };
+ class CGenericVar;
+ class CFontBank;
++class CConsole;
+ class CConsoleInputBase;
+ class CConsoleCommandLine;
+ 
+@@ -191,7 +194,13 @@
+ {
+ public:
+     CConsoleInputBase(const CCharString& name) : Name(name) { }
+-    virtual ~CConsoleInputBase();
++    virtual ~CConsoleInputBase() { }                     // expanded in the deleting destructors 0x00413480, 0x00413780
++protected:
++    virtual bool ProcessCommandLine(const CCharString&, CConsole&) = 0;
++    virtual CCharString GetFormattedName() const = 0;
++    virtual CCharString GetTypeAsString() const = 0;
++    virtual CCharString GetHelp() = 0;
++private:
+     CCharString Name;                                    // +0x04
+ };
+ class CConsoleCommandBase : public CConsoleInputBase     // vtable 0x0122E638
+@@ -200,7 +209,13 @@
+     CConsoleCommandBase(const CCharString& name) : CConsoleInputBase(name) { }
+     CConsoleCommandBase(const CCharString& name, const CConsoleCommandParameters& params) : CConsoleInputBase(name), ParamTypes(params) { }
+     CConsoleCommandBase(const CCharString& name, const EGenericVarType& type);   // 0x00414F30
+-    virtual ~CConsoleCommandBase();
++    virtual ~CConsoleCommandBase() { }                   // 0x00414F90; expanded in 0x00414FC0
++protected:
++    virtual bool ProcessCommandLine(const CCharString&, CConsole&);
++    virtual CCharString GetFormattedName() const;        // 0x009EA3A0
++    virtual CCharString GetTypeAsString() const;         // 0x00414F70
++    virtual CCharString GetHelp();                       // 0x009EA7D0
++    virtual void CallCommandFunction(const std::vector<CGenericVar>&) const = 0;
+     CConsoleCommandParameters ParamTypes;                // +0x08
+ };
+ template <class T> class CConsoleCommand : public CConsoleCommandBase   // CConsoleCommand<CConsole> vtable 0x0129C4E0
+@@ -214,6 +229,8 @@
+     CConsoleCommand(const CCharString& name, T& object, TFunction function, const CConsoleCommandParameters& params)
+         : CConsoleCommandBase(name, params), Object(&object), Function(function) { }
+     // no declared destructor: retail's ??_G 0x009EFFF0 calls ~CConsoleCommandBase 0x00414F90 directly (the implicit destructor, inlined)
++    virtual void CallCommandFunction(const std::vector<CGenericVar>& args) const;   // slot 5
++private:
+     T*        Object;                                    // +0x14
+     TFunction Function;                                  // +0x18
+ };
+@@ -234,7 +251,12 @@
+ {
+ public:
+     CConsoleVariable(const CCharString& name, long& value) : CConsoleInputBase(name), Var(value) { }   // ??0CConsoleVariable@@QAE@ABVCCharString@@AAJ@Z
+-    virtual ~CConsoleVariable();
++    // no declared destructor: 0x00413780 has the base class's inline destructor alone
++private:
++    virtual bool ProcessCommandLine(const CCharString&, CConsole&);      // 0x009EC430
++    virtual CCharString GetFormattedName() const;                        // 0x009EA490
++    virtual CCharString GetTypeAsString() const;                         // 0x00413700
++    virtual CCharString GetHelp();                                       // 0x009EA3C0
+     CGenericVarRef Var;                                  // +0x08
+ };
+ 

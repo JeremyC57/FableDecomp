@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/72/CTCInventoryMagic_OnCreate_0072dc70.cpp b/rebuild/src/compiled/00/72/CTCInventoryMagic_OnCreate_0072dc70.cpp
+index 4a9b47f..10dcb9f 100644
+--- a/rebuild/src/compiled/00/72/CTCInventoryMagic_OnCreate_0072dc70.cpp
++++ b/rebuild/src/compiled/00/72/CTCInventoryMagic_OnCreate_0072dc70.cpp
+@@ -52,9 +52,8 @@ class CThing { public:
+     CCopiedDefPointer<CDefClassBase> GetDef() const { return PDef; }
+ };
+ 
+-// Naming (NF481 gen): 0x005C0121 ?OnCreate@CTCInventoryBase@NInventory@@UAEXXZ (was ?OnCreate@CTCInventoryBase_Magic@@UAEXXZ, MEMBER)
+-namespace NInventory { class CTCInventoryBase { public: virtual void OnCreate(void); }; }  // NF481: PDB declaration (bodiless, r3)
+-struct CTCInventoryBase_Magic {                 // retail 0x130 bytes
++namespace NInventory {
++class CTCInventoryBase { public:                 // retail 0x130 bytes
+     virtual void v00();
+     virtual void v01();
+     virtual void v02();
+@@ -62,8 +61,10 @@ struct CTCInventoryBase_Magic {                 // retail 0x130 bytes
+     virtual void OnCreate();                    // slot 4
+     CThing* ParentThing;                        // +0x04
+     unsigned char _pad08[0x130 - 0x08];
++protected:
+     void SetPDef(long globalDefIndex);          // 0x005BDB4D
+ };
++}
+ namespace NHeroInformationScreens {
+ class CBase { public:                                  // vtable 0x0123A3E0
+     virtual void v00();
+@@ -71,7 +72,7 @@ class CBase { public:                                  // vtable 0x0123A3E0
+     virtual void v02();
+ };
+ }
+-class CTCInventoryMagic : public CTCInventoryBase_Magic, public NHeroInformationScreens::CBase {
++class CTCInventoryMagic : public NInventory::CTCInventoryBase, public NHeroInformationScreens::CBase {
+ public:
+     virtual void OnCreate();
+     std::vector<CEnginePrimitiveHandle> InventoryMagicPrimitiveHandles;   // +0x134 (Ego_r.pdb; the CBase subobject is only its vptr +0x130)
+@@ -89,8 +90,8 @@ void CTCInventoryMagic::OnCreate()
+         thingDef->Destroy();
+     CCreatureDef* magicDef = const_cast<CCreatureDef*>(def.Object);
+     SetPDef(magicDef->InventoryDefIndex);
+-    reinterpret_cast<NInventory::CTCInventoryBase*>(this)->NInventory::CTCInventoryBase::OnCreate();
++    CTCInventoryBase::OnCreate();
+     InventoryMagicPrimitiveHandles.resize(0);
+     if (--magicDef->m_refCount == 0)
+         magicDef->Destroy();
+-}
+\ No newline at end of file
++}

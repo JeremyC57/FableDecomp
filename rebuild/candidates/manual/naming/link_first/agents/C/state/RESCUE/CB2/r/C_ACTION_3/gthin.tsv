@@ -1,0 +1,36 @@
+0062db90	0062dad0	??_GCCreatureAction_PlayerInteractionGreet@@UAEPAXI@Z	0062dad0 0062ef60	
+0062dc70	0062dbc0	??_GCCreatureAction_PlayerInteractionInsult@@UAEPAXI@Z	0062dbc0 0062efe0	
+0062dd50	0062dca0	??_GCCreatureAction_PlayerInteractionThreaten@@UAEPAXI@Z	0062dca0 0062f060	
+0062de30	0062dd80	??_GCCreatureAction_PlayerInteractionBribe@@UAEPAXI@Z	0062dd80 0062f0e0	
+0062df10	0062de60	??_GCCreatureAction_PlayerInteractionFlirt@@UAEPAXI@Z	0062de60 0062f160	
+0062dff0	0062df40	??_GCCreatureAction_TavernGameMasterInteraction@@UAEPAXI@Z	0062df40 0062f1e0	
+007eb360	007eb2d0	??_GCCreatureAction_AddRealObjectToInventory@@UAEPAXI@Z	007eb2d0 007eb420	
+007eb540	007eb490	??_GCCreatureAction_PlayerInteractionViewQuests@@UAEPAXI@Z	007eb490 007eb600	
+007ee0a0	007ee010	??_GCCreatureAction_UseSwitch@@UAEPAXI@Z	007ee010 007ee160	
+007ee870	007ee7e0	??_GCCreatureAction_OpenChest@@UAEPAXI@Z	007ee7e0 007eea80	
+0084b240	00842ec0	??_GCCreatureAction_BlowHorn@@UAEPAXI@Z	00842ec0 0084c2c0	
+0084b360	00843670	??_GCCreatureAction_ShopkeeperPutAway@@UAEPAXI@Z	00843670 0084c240	
+0084b3b0	00843700	??_GCCreatureAction_PickUpGenericBox@@UAEPAXI@Z	00843700 0084c670	
+0084b430	00843840	??_GCCreatureAction_FillBucket@@UAEPAXI@Z	00843840 0084c5f0	
+0084b460	008438c0	??_GCCreatureAction_ShowLove@@UAEPAXI@Z	008438c0 0084c750	
+0084b4d0	0084c880	??_GCCreatureAction_Hammer@@UAEPAXI@Z	0084c880	
+0084b570	00844140	??_GCCreatureAction_PickUpJugToFill@@UAEPAXI@Z	00844140 0084cac0	
+0084b5a0	008441d0	??_GCCreatureAction_PutDownJugFromFilling@@UAEPAXI@Z	008441d0 0084cb40	
+00855d90	00855b50	??_GCCreatureAction_BlockRespond@@UAEPAXI@Z	00855b50 00855b90 00855e80	
+00860100	00860060	??_GCCreatureAction_GetOutOfBed@@UAEPAXI@Z	00860060 00860240	
+008b8720	008b80e0	??_GCCreatureAction_PlayCombatAnimationWithLooking@@UAEPAXI@Z	008b80e0 008b88a0	
+008b91e0	008b9110	??_GCCreatureAction_ScreamerDie@@UAEPAXI@Z	008b9110 008b9240	
+008bdfe0	008bc5e0	??_GCCreatureAction_CastWillReclaimUndeadFollower@@UAEPAXI@Z	008bc5e0 008be820	
+008c3b90	008c39a0	??_GCCreatureAction_BriarRoseShotFarOutof@@UAEPAXI@Z	008c39a0 008c3d10	
+008c5cb0	008c4f50	??_GCCreatureAction_ScorpionChargeStrike@@UAEPAXI@Z	008c4f50 008c5e40	
+008c7d00	008c7390	??_GCCreatureAction_TrollThrowProjectile@@UAEPAXI@Z	008c7390 008c7400 008c7d80	
+008c93e0	008c7fd0	??_GCCreatureAction_BanditKingThrowWeapons@@UAEPAXI@Z	008c7fd0 008c9790	
+008cecc0	008cdef0	??_GCCreatureAction_CastTimeSpell@@UAEPAXI@Z	008cdef0 008cdf40 008cee70	
+008e8cd0	008e8bb0	??_GCCreatureAction_BriarRoseConcentrateInto@@UAEPAXI@Z	008e8bb0 008e8d60	
+00933fa0	00933f10	??_GCCreatureAction_KickCreature@@UAEPAXI@Z	00933f10 00934000	
+00940680	009405f0	??_GCCreatureAction_PickCrop@@UAEPAXI@Z	009405f0 009406e0	
+009539e0	00953630	??_GCCreatureAction_DragonFireBlastBase@@UAEPAXI@Z	00953630 00953d60	
+00953a20	00953780	??_GCCreatureAction_DragonFireBlastLeft@@UAEPAXI@Z	00953780 00953d30	
+00971820	009717a0	??_GCCreatureAction_DuckAndCover@@UAEPAXI@Z	009717a0 00971870	
+0097ca00	0097c920	??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z	0097c920 0097cab0	
+009821e0	00982150	??_GCCreatureAction_MagicBlast@@UAEPAXI@Z	00982150 009826d0	

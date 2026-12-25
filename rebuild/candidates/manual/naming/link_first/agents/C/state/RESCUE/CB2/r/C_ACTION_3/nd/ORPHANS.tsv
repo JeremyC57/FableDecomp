@@ -1,0 +1,6 @@
+symbol	row	use	verdict
+??0CCreatureAction_BriarRoseConcentrateInto@@QAE@AAVCThingCreatureBase@@0_N@Z	008e8060	references	ORPHAN
+??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z	008c2c50	references	ORPHAN
+??0CCreatureAction_FillBucket@@QAE@AAVCThingAICreature@@@Z	00935c40	references	ORPHAN
+??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z	0097bda0	references	ORPHAN
+??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z	0097c740	references	ORPHAN

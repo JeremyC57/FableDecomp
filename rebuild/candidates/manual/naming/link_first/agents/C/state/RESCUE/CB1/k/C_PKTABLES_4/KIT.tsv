@@ -1,4 +1,5 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
+00c094a0	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	00c094a0	
 00c11520	C_PKTABLES_4	self	self	hand_port	?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z	00c11520	
 00c11ac0	C_PKTABLES_4	self	self	hand_port	?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z	00c11ac0	
 00c11d00	C_PKTABLES_4	self	self	hand_port	??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	00c11d00	
@@ -10,7 +11,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c131c0	C_PKTABLES_4	self	self	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	00c131c0	
 00c133d0	C_PKTABLES_4	self	self	hand_port	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	00c133d0	
 00c13470	C_PKTABLES_4	self	self	hand_port	??1CSoundEventManager@@QAE@XZ	00c13470	
-00c13620	C_PKTABLES_4	self	self	hand_port	?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z	00c13620	
 00c14560	C_PKTABLES_4	self	self	hand_port	??1CStreamRequestWorker@@QAE@XZ	00c14560	
 00c14630	C_PKTABLES_4	self	self	hand_port	??1CRequestWorker@@QAE@XZ	00c14630	
 00c14700	C_PKTABLES_4	self	self	hand_port	??1CStreamLoadQueue@@QAE@XZ	00c14700	
@@ -51,8 +51,9 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c26ec0	C_PKTABLES_4	self	self	hand_port	?PostRequest@CStreamCompletionQueue@@UAEXEPAUPKCStreamRequest@@@Z	00c26ec0	
 00c27130	C_PKTABLES_4	self	self	hand_port	?Push@CStreamRequestWorker@@QAEXPAUPKCStreamRequest@@@Z	00c27130	
 00c34320	C_PKTABLES_4	self	self	hand_port	??0CQuadHolder@@QAE@XZ	00c34320	
+00c11d00	C_PKTABLES_4	binder	binder	hand_port	??0CSoundEventManager@@QAE@PAUCSoundSystem@@JJJMMPAUCSteeringWorldEntry@@@Z	00c094a0	
 00c123b0	C_PKTABLES_4	binder	binder	hand_port	?StopAllEvents@CSoundEventManager@@UAEXXZ	00c13470	
-00c13620	C_PKTABLES_4	binder	binder	hand_port	?Get@?$PKCFrallocStatic@VCSoundEvent@@@@QAEPAVCSoundEvent@@K@Z	00c123b0,00c125e0,00c12680	
+00c13620	C_PKTABLES_4	binder	binder	hand_port	?Get@?$PKCFrallocStatic@UCSoundEvent@@@@QAEPAUCSoundEvent@@K@Z	00c123b0,00c12460,00c12520,00c125e0,00c12680	
 00c14560	C_PKTABLES_4	binder	binder	hand_port	??1CStreamRequestWorker@@QAE@XZ	00c13470,00c14710	
 00c14630	C_PKTABLES_4	binder	binder	hand_port	??1CRequestWorker@@QAE@XZ	00c13470,00c14700	
 00c14700	C_PKTABLES_4	binder	binder	hand_port	??1CStreamLoadQueue@@QAE@XZ	00c14720	
@@ -62,6 +63,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c19760	C_PKTABLES_4	binder	binder	hand_port	?GetEntryDriver@PKCEventTriggers@@QAEPAUCDriver@@PAVCNamedEntry@@II@Z	00c19ad0	
 00c19850	C_PKTABLES_4	binder	binder	hand_port	?GetEntrySubEventCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@@Z	00c19b70	
 00c198c0	C_PKTABLES_4	binder	binder	hand_port	?GetEntryVariationCount@PKCEventTriggers@@QAEHPAVCNamedEntry@@I@Z	00c19c10	
+00c19e40	C_PKTABLES_4	binder	binder	hand_port	??0PKCEventTriggers@@QAE@PAUCSoundSystem@@@Z	00c094a0	
 00c1bd20	C_PKTABLES_4	binder	binder	hand_port	??0CFloatPair@@QAE@MM@Z	00c34320	
 00c1c820	C_PKTABLES_4	binder	binder	hand_port	??1PKCCriticalSection@@QAE@XZ	00c14560,00c14630	
 00c20390	C_PKTABLES_4	binder	binder	hand_port	??0CSoundPosition@@QAE@XZ	00c34320	
@@ -83,6 +85,17 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 012b401c	C_PKTABLES_4	binder	binder	hand_port	??_7CStreamLoadQueue@@6B@	00c26a30	
 012b402c	C_PKTABLES_4	binder	binder	hand_port	??_7CStreamCompletionHandler@@6B@	00c26e90	
 012b4030	C_PKTABLES_4	binder	binder	hand_port	??_7CStreamCompletionQueue@@6B@	00c26e90	
+01210bae	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bae	
+01210bb6	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bb6	
+01210bbe	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bbe	
+01210bc9	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bc9	
+01210bd4	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bd4	
+01210bdc	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bdc	
+01210be7	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210be7	
+01210bf2	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bf2	
+01210bfd	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210bfd	
+01210c08	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210c08	
+01210c13	C_PKTABLES_4	self	self	hand_port	??0CSoundSystem@@QAE@PAUCSoundSystemSetup@@PAUCSteeringWorldEntry@@@Z	01210c13	
 0121160a	C_PKTABLES_4	self	self	hand_port	?FindEvent@CSoundEventManager@@UAEHIABVCET@LHA@@@Z	0121160a	
 012117d4	C_PKTABLES_4	self	self	hand_port	?PlaySoundList@CSoundEventManager@@QAEJPAVCNamedEntry@@PBUCPKVoiceParams@@@Z	012117d4	
 012117f8	C_PKTABLES_4	self	self	hand_port	?PlayEvent@CSoundEventManager@@UAEHABVCET@LHA@@ABVCEventPlayOptions@3@@Z	012117f8	

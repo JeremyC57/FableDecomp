@@ -1,0 +1,71 @@
+diff --git a/rebuild/include/engine/CAIBrain.h b/rebuild/include/engine/CAIBrain.h
+index 6ba08e9..74cba27 100644
+--- a/rebuild/include/engine/CAIBrain.h
++++ b/rebuild/include/engine/CAIBrain.h
+@@ -76,6 +76,11 @@ public:
+     // Opt-in (agentNF5, 2026-11-10, row 0x006D5AB0 CThingAICreature::ForceAIReset): Ego_r.pdb / FableWin.pdb ?ForceReset@CAIBrain@@QAEXXZ,
+     // out of line at 0x0088BB60 (ForceAIReset tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.
+     void ForceReset();                                                   // 0x0088BB60
++#ifdef FABLE_RETAIL_CAIBRAIN_FORCERESET_OUTPUT
++    // Retail opt-in (row 0x0088BB60): Ego_r.pdb 0x0082F6B0 / FableWin.pdb 0x02803CA0 ?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z.
++    // Declaration only; needs `class CBrainOutput;` before the header.
++    bool ForceReset(CBrainOutput& output);                               // 0x0088BA40
++#endif
+ #endif
+ #ifdef FABLE_RETAIL_CAIBRAIN_INITCREATUREPOSITION
+ // agentFAM04 (2026-11-11): Ego_r.pdb / FableWin.pdb ?InitCreaturePosition@CAIBrain@@QAEXXZ, out of line at 0x0088BBB0
+diff --git a/rebuild/include/engine/CTCPhysicsBase.h b/rebuild/include/engine/CTCPhysicsBase.h
+index 59b14f2..70b887c 100644
+--- a/rebuild/include/engine/CTCPhysicsBase.h
++++ b/rebuild/include/engine/CTCPhysicsBase.h
+@@ -292,6 +292,13 @@ protected:
+     bool ImpulseRespondToCollisonWithCylinder(const CPhysicsCollideResponse& response, C3DVector& velocity) const;   // 0x006AFA40
+     void ModifyResponseForNearVerticalSlopes(CPhysicsCollideResponse& response) const;                             // 0x006B0610
+ public:
++#endif
++#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SPHERESPHERE
++    // Retail opt-in (row 0x00880800): Ego_r.pdb / FableWin.pdb ?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
++    // (protected, 0x008803E0). Declaration only.
++protected:
++    bool HasSphereSphereCollidedAt(const CTCPhysicsBase& other, const C3DVector& pos, CPhysicsCollideResponse& response) const;   // 0x008803E0
++public:
+ #endif
+     const C3DVector& GetPosition() const { return Position; }
+ #ifdef FABLE_RETAIL_CTCPHYSICSBASE_INTERPOLATED_POSITION
+diff --git a/rebuild/include/engine/CThingMapManager.h b/rebuild/include/engine/CThingMapManager.h
+index db14a9e..3578a21 100644
+--- a/rebuild/include/engine/CThingMapManager.h
++++ b/rebuild/include/engine/CThingMapManager.h
+@@ -77,8 +77,14 @@ public:
+ #ifdef FABLE_RETAIL_CTHINGMAPMANAGER_INIT
+     // Retail opt-in (chunk H40g, row 0x00507C30; re-based by agent wfE10): the landed NThingMap::CThingMapManager::Init 0x00638540
+     // (the world pushed last, then the map count: 0x00509596). Declaration only; needs `class CWorld;` before the header.
++#ifdef FABLE_RETAIL_CTHINGMAPMANAGER_INIT_REF
++    // Retail opt-in (row 0x00638540): both PDBs have the reference: Ego_r.pdb 0x00679180, FableWin.pdb 0x0221F420
++    // ?Init@CThingMapManager@NThingMap@@QAEXAAVCWorld@@J@Z. Declaration only.
++    void Init(CWorld& world, long maps);
++#else
+     void Init(CWorld* world, long maps);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CTHINGMAPMANAGER_GETALLACTIVETHINGMAPSINAREA
+     // NF94 opt-in (round 8, q11280 row 0x0049C6F0 CThingSearchTools::GetAllThingMapsInArea): Ego_r.pdb
+     // ?GetAllActiveThingMapsInArea@CThingMapManager@NThingMap@@QBEXABVC2DBoxI@@AAV?$vector@PAVCThingMap@NThingMap@@V?$allocator@PAVCThingMap@NThingMap@@@std@@@std@@@Z
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index dbea192..8915968 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -227,7 +227,13 @@ public:
+     // Retail opt-in (bwf1 / agentC2, row 0x00651B04): Ego_r.pdb ?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NPAVCActionInputControl@@@Z
+     // (0x00408C90) and FableWin.pdb ?IsHUDTooltipEnabled@CUserProfileManager@@QBE_NXZ (inline: `cmp byte [eax+0Ch] ; [eax+0D9h] / [eax+19h]`);
+     // HUDTooltipEnabled +0x19 (Ego_r, before the first vector) and HUDTooltipEnabledNewProfile +0xD9 (Ego_r 0xDD - 4). Own pads.
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETASSIGNEDINPUT_REF
++    // Retail opt-in (row 0x00408C90): both PDBs have the reference: Ego_r.pdb 0x00408FB0, FableWin.pdb 0x01886460
++    // ?GetAssignedInputForAction@CUserProfileManager@@QAE_NW4EGameAction@@_NAAVCActionInputControl@@@Z. Declaration only.
++    bool GetAssignedInputForAction(EGameAction action, bool passive, CActionInputControl& control);   // 0x00408C90
++#else
+     bool GetAssignedInputForAction(EGameAction action, bool passive, CActionInputControl* control);   // 0x00408C90
++#endif
+     bool IsHUDTooltipEnabled() const { return UseNewProfileValues ? HUDTooltipEnabledNewProfile : HUDTooltipEnabled; }
+     unsigned char _pad_ht_0x00[0xc];                                     // vptr, CBaseClass, ProfileName
+     bool UseNewProfileValues;                                            // +0x0c

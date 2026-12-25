@@ -1,0 +1,15 @@
+--- a/rebuild/src/compiled/00/81/CMap_GetMemoryFootprint_0081e7b0.cpp
++++ b/rebuild/src/compiled/00/81/CMap_GetMemoryFootprint_0081e7b0.cpp
+@@ -12,10 +12,10 @@
+     unsigned char _pad[0x1a78];
+     CGameMap*   m_pQuarterGrid;                    // +0x1a78
+     CHeightMap* m_pGameMapGrid;                    // +0x1a7c
+-    long GetMemoryFootprint();
++    long GetMemoryFootprint() const;
+ };
+ 
+-long CMap::GetMemoryFootprint()
++long CMap::GetMemoryFootprint() const
+ {
+     long footprint = m_pGameMapGrid->GetMemoryFootprint();
+     return m_pQuarterGrid->GetMemoryFootprint() + footprint;

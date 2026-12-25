@@ -3,7 +3,7 @@
 source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; W=$S/wt_cb4_t; export W FABLE_ROOT=$W; N=${1:?}; B=$2; shift 2; K=PT_$N; R=$L/ktroot; Q=$R/codex_review/kits/$K; mkdir -p $R/kit_tests; cd $W || exit 1
 rm -rf "${L:?}/ktroot/codex_review/kits/${K:?}"; mkdir -p $Q/stage/rebuild/include; for x in $S/*; do b=$(basename $x); [ $b = codex_review -o $b = kit_tests ] || ln -sfn $x $R/$b; done
 git ls-files rebuild/src/compiled rebuild/tests > $Q/all
-for d in $B $N; do D=$L/v12/$d; cp -r $D/inc/. $Q/stage/rebuild/include/
+for d in $B $N; do D=$L/v12/$d; cp -rL $D/inc/. $Q/stage/rebuild/include/
  for p in $D/src/*.cpp; do a=$(basename $p .cpp); grep -qx $a $D/all.lst || continue; f=$(grep "src/compiled/.*_$a\.cpp$" $Q/all); [ -n "$f" ] || continue; mkdir -p $Q/stage/$(dirname $f); cp $p $Q/stage/$f
   if [ -f $D/test/$a.cpp ]; then t=$(grep "tests/.*${a}.*_test\.cpp$" $Q/all | head -1); mkdir -p $Q/stage/$(dirname $t); cp $D/test/$a.cpp $Q/stage/$t; fi; done; done
 python3 - $L/v12/$N/flags $Q/CATALOG_EDITS.tsv <<'P'

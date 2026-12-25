@@ -1,0 +1,31 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineSceneMap_scalardeletingdestructor_00b98560.cpp b/rebuild/src/compiled/00/b9/CEngineSceneMap_scalardeletingdestructor_00b98560.cpp
+index 9dedb31..786e389 100644
+--- a/rebuild/src/compiled/00/b9/CEngineSceneMap_scalardeletingdestructor_00b98560.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineSceneMap_scalardeletingdestructor_00b98560.cpp
+@@ -1,19 +1,7 @@
+-#pragma optimize("t", on)
+-// Leaf: ?CEngineSceneMap_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+-// wfr3 C01 (u23): the +0x18 member is the STLport std::vector<CCountedPointer<CEngineSceneGrid> > (FableWin.pdb
+-//   ??1?$vector@V?$CCountedPointer@VCEngineSceneGrid@@@@V?$allocator@V?$CCountedPointer@VCEngineSceneGrid@@@@@std@@@std@@QAE@XZ, the
+-//   landed 0x00B97AF0 self); its destructor is called out of line (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE, declaration only), where a
+-//   free __fastcall stand-in DestructMember_00b97af0 named it before.
+-#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+-#include "stlport/fable_containers.h"
+-#include "engine/CCountedPointer.h"
+-class CEngineSceneGrid;
+-extern void __fastcall CEngineSceneMap_Destruct(void* map);
+-void* __fastcall CEngineSceneMap_CompositeScalarDeletingDestructor(void* map, int, unsigned int flags)
+-{
+-    reinterpret_cast<std::vector<CCountedPointer<CEngineSceneGrid> >*>(static_cast<unsigned char*>(map) + 24)->std::vector<CCountedPointer<CEngineSceneGrid> >::~vector();
+-    CEngineSceneMap_Destruct(map);
+-    if (flags & 1)
+-        operator delete(map);
+-    return map;
+-}
++// CEngineSceneMap::`scalar deleting destructor'(unsigned int flags)
++// Leaf: ??_GCEngineSceneMap@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B98560, 40 bytes, slot 0 of the class table 0x012A3E60.
++// Name: the PDB name sets. The destructor is the implicit one of both PDBs: ~vector 0x00B97AF0 for GridLevels at +0x18, then
++// ~CBaseClassNonCopyable 0x0099A300; bit 0 of the argument frees the object, which is returned. The compiler emits this function with the
++// class table, so the row includes the unit of CEngineScene::GetMapAt 0x00B94BF0, which constructs the class.
++#include "../src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp"

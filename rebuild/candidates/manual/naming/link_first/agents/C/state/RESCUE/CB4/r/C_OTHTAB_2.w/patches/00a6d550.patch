@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp
++++ b/rebuild/src/compiled/00/a6/CPhysicsMesh_CPhysicsMesh_00a6d550.cpp
+@@ -19,7 +19,9 @@
+ // Shape: an empty user-written virtual destructor (VC resets the vptr first); the CCharString-keyed maps' element loops
+ //   are inlined (__forceinline __destroy_aux), the C3DMeshVolume ones and the nested CArray destructor are out of line
+ //   (explicit specialisation declarations of the real retail symbols).
++#define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "fable_compiler.h"
++#include "rebuild_abi.h"
+ extern "C" void __cdecl free(void*);                       // 0x00BFEA14
+ void __cdecl operator delete(void* p);                     // 0x00BFE9BC
+ 
+@@ -111,11 +113,7 @@
+     bool                     Dirty;                        // +0x0D
+ };
+ 
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase() { }
+-    unsigned long IVRefCount;                              // +0x04
+-};
++#include "engine/CIVCountedPointeeBase.h"
+ 
+ class CPhysicsMesh : public CIVCountedPointeeBase {
+ public:

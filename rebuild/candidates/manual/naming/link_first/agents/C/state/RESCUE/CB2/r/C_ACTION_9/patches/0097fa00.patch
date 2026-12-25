@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionMinionIdle_0097fa00.cpp b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionMinionIdle_0097fa00.cpp
-index 6b385bc..00aeac5 100644
+index 6b385bc..0c45b8e 100644
 --- a/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionMinionIdle_0097fa00.cpp
 +++ b/rebuild/src/compiled/00/97/CAIStateGroupBase_AIActionMinionIdle_0097fa00.cpp
 @@ -15,6 +15,47 @@
@@ -71,6 +71,15 @@ index 6b385bc..00aeac5 100644
          const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x00842570
  };
  // NF55 (2026-11-17): the world clock (+0x1c) is the shared engine/CGameTimeManager.h (FABLE_RETAIL_CGAMETIMEMANAGER_ISTIMEBETWEEN:
+@@ -62,7 +100,7 @@ class CAIBrain { public:
+     CThingAICreature* PCreature;                // +0x18
+ };
+ long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
++inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)   // Fidelity: scaffolding, not retail; the world's seeded random step, which Fable.exe has expanded twice in this function
+ {
+     seed = seed * 0x24A1 + 0x24DF;
+     seed = GFROR13(seed);
 @@ -109,13 +147,13 @@ EAIActionReturn CAIStateGroupBase::AIAction_MinionIdle()
          long afterSleep = sleepTime + 100;
          if (afterSleep > 2400)

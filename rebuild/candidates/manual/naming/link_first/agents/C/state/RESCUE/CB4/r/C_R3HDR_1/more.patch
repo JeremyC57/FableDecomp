@@ -1,0 +1,275 @@
+diff --git a/rebuild/include/engine/CDataOutputStream.h b/rebuild/include/engine/CDataOutputStream.h
+index 4f3972f..c3b6391 100644
+--- a/rebuild/include/engine/CDataOutputStream.h
++++ b/rebuild/include/engine/CDataOutputStream.h
+@@ -52,6 +52,16 @@ public:
+     // Nested opt-in (chunk 1020, row 0x005C0A98): Ego_r.pdb ?WriteString@CDataOutputStream@@QAEXABVCCharString@@@Z, out of line at
+     // 0x009959F0 (landed; the characters only, no length or terminator). Declaration only.
+     void WriteString(const CCharString& text);               // 0x009959F0
++#endif
++#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_WRITEMATRIX3X4
++    // Opt-in (rows 0x00994070, 0x00AB9CB0, 0x00AB9EA0): Ego_r.pdb 0x00AFC190 / FableWin.pdb 0x030832D0
++    // ?WriteMatrix3x4@CDataOutputStream@@QAEXABVCMatrix3x4@@@Z. Declaration only.
++    void WriteMatrix3x4(const class CMatrix3x4& matrix);     // 0x00994070
++#endif
++#ifdef FABLE_RETAIL_CDATAOUTPUTSTREAM_COPYFROM
++    // Opt-in (rows 0x00996970, 0x009D4AB0): Ego_r.pdb 0x00AFEAC0 / FableWin.pdb 0x03083640
++    // ?CopyFrom@CDataOutputStream@@QAEXAAVCDataInputStream@@K@Z. Declaration only.
++    void CopyFrom(class CDataInputStream& in, unsigned long size); // 0x00996970
+ #endif
+     void WriteStringNewLine(const CCharString& text);        // 0x00995A20 ?WriteStringNewLine@CDataOutputStream@@QAEXABVCCharString@@@Z
+     void WritePresizedString(const CCharString& text);       // 0x00995A80 ?WritePresizedString@CDataOutputStream@@QAEXABVCCharString@@@Z
+diff --git a/rebuild/include/engine/CDateAndTime.h b/rebuild/include/engine/CDateAndTime.h
+index 66aa366..5a786e3 100644
+--- a/rebuild/include/engine/CDateAndTime.h
++++ b/rebuild/include/engine/CDateAndTime.h
+@@ -48,6 +48,10 @@ class CDateAndTime {protected:long Year;unsigned long Month,Day,Hour,Minute,Seco
+ public: bool IsValid() const; // original PDB declaration; native 0x009E9C60
+ #endif
+ public: CDateAndTime();
++#ifdef FABLE_RETAIL_CDATEANDTIME_FIELDS_CTOR
++// Opt-in (row 0x00995770 CDataInputStream::ReadDateAndTime): Ego_r.pdb 0x00B3BAA0, FableWin.pdb 0x0308B7F0 ??0CDateAndTime@@QAE@JKKKKKK@Z, landed at 0x009E9A70. Declaration only.
++CDateAndTime(long year, unsigned long month, unsigned long day, unsigned long hour, unsigned long minute, unsigned long second, unsigned long millisecond);
++#endif
+ #ifdef FABLE_RETAIL_CDATEANDTIME_EQUALS
+ bool operator==(const CDateAndTime& other) const;   // 0x009E9AD0 (row 0x0071D3B0; declaration only)
+ #endif
+diff --git a/rebuild/include/engine/CDefinitionManager.h b/rebuild/include/engine/CDefinitionManager.h
+index d5e1bdf..af9d2d7 100644
+--- a/rebuild/include/engine/CDefinitionManager.h
++++ b/rebuild/include/engine/CDefinitionManager.h
+@@ -165,12 +165,18 @@ protected:
+     // ??0CInstantiatedDefInfo@CDefinitionManager@@QAE@XZ (FableWin 0x0305D840; declared only, its body is not reconstructed). Public
+     // symbols carry no parameter names: class_name / instantiation_name / class_index / pdef are descriptive.
+     // Needs FABLE_RETAIL_CCHARSTRING, FABLE_RETAIL_CDEFSTRINGTABLE, FABLE_RETAIL_CSYMBOLMAP, FABLE_RETAIL_CDEFPOINTER_POINTER_CTOR_ADOPT.
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_PUBLIC
++public:   // Opt-in (rows 0x009B77B0, 0x009B91F0, 0x009B9490): the element type of the STLport algorithms over DefClassInfo. No layout change.
++#endif
+     class CDefClassInfo {
+     public:
+         CCharString Name;                                                // +0x00
+         CDefClassInit::TAllocFunc AllocFunc;                             // +0x04 (__fastcall: FableWin ??0CDefClassInit@@QAE@ABVCCharString@@P6IPAVCDefClassBase@@XZ@Z)
+         CArray<unsigned long> GlobalIndices;                             // +0x08
+     };
++#ifdef FABLE_RETAIL_CDEFINITIONMANAGER_CLASSINFO_PUBLIC
++protected:
++#endif
+     class CInstantiatedDefInfo {
+     public:
+ #ifdef FABLE_RETAIL_CDEFINITIONMANAGER_LOADBINARY_PASS29
+diff --git a/rebuild/include/engine/CDisplayViewManager.h b/rebuild/include/engine/CDisplayViewManager.h
+index d766cd9..c88e6c0 100644
+--- a/rebuild/include/engine/CDisplayViewManager.h
++++ b/rebuild/include/engine/CDisplayViewManager.h
+@@ -10,6 +10,9 @@
+ 
+ class CCPPointerInfo;
+ struct CViewBase;
++#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
++namespace NDisplayView { class CViewBase; }
++#endif
+ #ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_GETCURRENTVIEW
+ namespace NDisplayView { class CViewBase; }
+ #endif
+@@ -17,6 +20,11 @@ namespace NDisplayView { class CViewBase; }
+ #pragma pack(push, 1)
+ class CDisplayViewManager {
+ public:
++#ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_SETVIEW
++    // Opt-in (row 0x00640050 and its four callers): Ego_r.pdb 0x006793F0 / FableWin.pdb 0x0220EF40
++    // ?SetView@CDisplayViewManager@@QAEXPAVCViewBase@NDisplayView@@@Z. Declaration only.
++    void SetView(NDisplayView::CViewBase* view);             // 0x00640050
++#endif
+ #ifdef FABLE_RETAIL_CDISPLAYVIEWMANAGER_GETCURRENTVIEW
+     // Opt-in (wfA2, row 0x00435530 CDisplayEngine::DoRender): the Data word typed as its Ego_r.pdb pointee NDisplayView::CViewBase (same
+     // 4 bytes) and Ego_r.pdb / FableWin.pdb ?GetCurrentView@CDisplayViewManager@@QBEPAVCViewBase@NDisplayView@@XZ, inline in retail
+diff --git a/rebuild/include/engine/CPlayer.h b/rebuild/include/engine/CPlayer.h
+index cdbea9d..8c232f1 100644
+--- a/rebuild/include/engine/CPlayer.h
++++ b/rebuild/include/engine/CPlayer.h
+@@ -140,6 +140,16 @@ public:
+     // (called by the donor at 0x01B52809), inline in retail (`add ecx,40h` on GetMainPlayer's result, 0x0049EDA9). Body only: no layout change.
+     CCamera& GetCurrentFreeCamera() { return CurrentFreeCamera; }
+ #endif
++#ifdef FABLE_RETAIL_CPLAYER_SETCONTROLLEDCREATURE
++    // Opt-in (rows 0x00487CF0, 0x0048A070): Ego_r.pdb 0x00493570 / FableWin.pdb 0x01ACDAE0
++    // ?SetControlledCreature@CPlayer@@QAEXPAVCThingPlayerCreature@@@Z (public, out of line). Declaration only.
++    void SetControlledCreature(class CThingPlayerCreature* creature);   // 0x00487CF0
++#endif
++#ifdef FABLE_RETAIL_CPLAYER_INITCHARACTERAS
++    // Opt-in (row 0x0048A070): Ego_r.pdb 0x00495BC0 / FableWin.pdb 0x01ACBA50
++    // ?InitCharacterAs@CPlayer@@QAEXABVCCharString@@@Z (public, out of line). Declaration only.
++    void InitCharacterAs(const class CCharString& defName);             // 0x0048A070
++#endif
+ #ifdef FABLE_RETAIL_CPLAYER_ISTARGETLOCKED
+     // NF378 add-only opt-in (row 0x004874A0): Ego_r.pdb / FableWin.pdb ?IsTargetLocked@CPlayer@@QBE_NXZ (public, out of line).
+     bool IsTargetLocked() const;                                  // 0x004874A0
+diff --git a/rebuild/include/engine/CTCCameraPointGeneralCase.h b/rebuild/include/engine/CTCCameraPointGeneralCase.h
+index 0ca881f..160357c 100644
+--- a/rebuild/include/engine/CTCCameraPointGeneralCase.h
++++ b/rebuild/include/engine/CTCCameraPointGeneralCase.h
+@@ -104,6 +104,14 @@ public:
+  virtual void OnSerialseLeaf(CPersistContext&);                       // 33 0x004D3A2F
+ protected:
+  virtual void UpdateActiveCameraPosition();                           // 34 0x004D3A32
++#ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_CTOR
++// Opt-in (row 0x0075CC60, the constructor of the leaf CTCCameraPointScripted): the constructor and the two virtuals that the block above does
++// not declare, so that a leaf's table names the function each slot of retail's table holds. Names: Ego_r.pdb / FableWin.pdb. Declarations only.
++ virtual class C3DVector GetActiveCameraPosition()const;              // 35 0x0075C1E0
++public:
++ virtual void OnSerialise(CPersistContext&,bool);                     //  1 0x0075C670
++ CTCCameraPointDefinitionBase(CThing&);                               // 0x0075C180
++#endif
+ private:
+  bool IsAngleValid()const;                                            // 0x0075C530
+ #ifdef FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_POINTTYPES
+diff --git b/rebuild/include/engine/CTCCameraPointScripted.h b/rebuild/include/engine/CTCCameraPointScripted.h
+new file mode 100644
+index 0000000..3c202d0
+--- /dev/null
++++ b/rebuild/include/engine/CTCCameraPointScripted.h
+@@ -0,0 +1,34 @@
++#ifndef FABLE_ENGINE_CTCCAMERAPOINTSCRIPTED_H
++#define FABLE_ENGINE_CTCCAMERAPOINTSCRIPTED_H
++// CTCCameraPointScripted : CTCCameraPointDefinitionBase (Ego_r.pdb struct_layouts_egor.tsv, 136 bytes, RTTI base CTCCameraPointDefinitionBase).
++// Members: Ego_r.pdb. Virtual functions: Ego_r.pdb / FableWin.pdb, in the slots of Fable.exe's class table 0x01269C84. The PDBs also list
++// SetHeightDeltaZ, SetLeafDataInWindow and GetLeafDataFromWindow; Fable.exe's table keeps the base functions in slots 31 and 32, so the
++// class does not declare them here. The deleting destructor 0x0075F290 (slot 0) is implicit.
++// Needs FABLE_RETAIL_CTCBASE, FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_VTABLE and FABLE_RETAIL_CTCCAMERAPOINTDEFINITIONBASE_CTOR.
++#include "fable_string.h"
++#include "engine/C3DVector.h"
++#include "engine/CTCCameraPointGeneralCase.h"
++class CTCCameraPointScripted : public CTCCameraPointDefinitionBase {
++public:
++    enum EEditorPointAcquisionType { };                                  // the enumerators are in no name set
++    CTCCameraPointScripted(CThing&);                                     // 0x0075CC60
++    virtual bool HasFrameUpdate() const;                                 //  8 0x0075EE10
++    virtual bool Validate(CCharString&) const;                           // 17 0x0075CDF0
++    virtual CCharString GetClassTypeName() const;                        // 22 0x0075EDD0
++    virtual ECameraPointType GetCameraPointType() const;                 // 28 0x0075EDF0
++    virtual bool IsLeafCriteriaMet();                                    // 29 0x0075EE00
++    virtual void OnSerialseLeaf(CPersistContext&);                       // 33 0x0075D320
++private:
++    C3DVector StartPos;                                                  // +0x40
++    C3DVector EndPos;                                                    // +0x4c
++    C3DVector LookPos;                                                   // +0x58
++    C3DVector LookPosEnd;                                                // +0x64
++    unsigned __int64 ThingUID;                                           // +0x70
++    EEditorPointAcquisionType PAT;                                       // +0x78
++    float TransitionTime;                                                // +0x7c
++    bool LookDirSet;                                                     // +0x80
++    bool StartPosSet;                                                    // +0x81
++    bool EndPosSet;                                                      // +0x82
++};
++FABLE_STATIC_ASSERT(sizeof(CTCCameraPointScripted) == 0x88);
++#endif
+diff --git a/rebuild/include/engine/CTCTavernGameCardBase.h b/rebuild/include/engine/CTCTavernGameCardBase.h
+index 63801eb..5832de2 100644
+--- a/rebuild/include/engine/CTCTavernGameCardBase.h
++++ b/rebuild/include/engine/CTCTavernGameCardBase.h
+@@ -45,6 +45,22 @@ enum ECardGameType { ECGT_TIME_LIMIT=0, ECGT_ROUND_LIMIT=1 };
+ #endif
+ class CTCTavernGameCardBase : public CTCTavernGame {
+ public:
++#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDBASE_CTOR
++    // Opt-in (constructor and deleting-destructor rows of the card games: 0x007D7520, 0x007D5AD0, 0x007D79A0, 0x007D5F10): the overrides the
++    // switches below do not declare, so that a derived class's table names the function each slot of retail's table holds. Names:
++    // Ego_r.pdb / FableWin.pdb. The destructor is implicit in both PDBs; its out-of-line copy is 0x007D5E80. Declarations only.
++    virtual ~CTCTavernGameCardBase();                                    //  0 0x007D5E80
++    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x008F0920
++    virtual void OnInitialActivate();                                    //  6 0x008F1250
++    virtual void FrameUpdate();                                          //  9 0x008F1D40
++    virtual void LeaveGame();                                            // 30 0x008F20F0
++    virtual void NewGame();                                              // 31 0x008F0930
++    virtual void ReactionAndPayout();                                    // 39 0x008F09D0
++    virtual CWideString GetCurrentScore();                               // 44 0x008F0A70
++#ifndef FABLE_RETAIL_BLACKJACK_DEAL_PASS23
++    CTCTavernGameCardBase(CThing&);                                      // 0x008F1CD0
++#endif
++#endif
+ #ifdef FABLE_RETAIL_BLACKJACK_DEAL_PASS23
+     // Both original PDBs; original0275ab6a, native008f0b80.
+     C3DVector GetPackPosition();
+diff --git a/rebuild/include/engine/CTCTavernGameCardPairs.h b/rebuild/include/engine/CTCTavernGameCardPairs.h
+index cfd9bb1..76b2f31 100644
+--- a/rebuild/include/engine/CTCTavernGameCardPairs.h
++++ b/rebuild/include/engine/CTCTavernGameCardPairs.h
+@@ -31,6 +31,20 @@ public:
+     virtual void EnterGame();                                            // 29 0x007D60C0
+     virtual void NewRound();                                             // 32 0x007D70E0
+     virtual void EndRound();                                             // 33 0x007D6150
++#endif
++#ifdef FABLE_RETAIL_CTCTAVERNGAMECARDPAIRS_CTOR
++    // Opt-in (rows 0x007D7520 / 0x007D79A0): the overrides of vtable 0x0126F6FC that no switch above declares (Ego_r.pdb / FableWin.pdb names).
++    // Needs TEST_CONSTRUCTION, RANDOM_PASS29, CARDSMAINGAME and ROUND_OVERRIDES for the rest. Declarations only.
++    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007D6830
++    virtual CCharString GetClassTypeName() const;                        // 22 0x007D7980
++    virtual void LeaveGame();                                            // 30 0x007D5F60
++    virtual bool UpdateValues();                                         // 40 0x007D6F70
++    virtual CWideString GetBestScore();                                  // 43 0x007D6560
++    virtual CWideString GetCurrentScore();                               // 44 0x007D6670
++    virtual CWideString GetRequiredScore();                              // 45 0x007D6720
++    virtual void CardsFinishedMoving();                                  // 53 0x007D6260
++    virtual long GetCardOrder();                                         // 57 0x007D5F90
++    virtual void ShuffleCards();                                         // 60 0x007D71E0
+ #endif
+     CCard*              AlternateSelectedCard;                           // +0x318
+     long                LastFramePointerMoved;                           // +0x31c
+diff --git b/rebuild/include/engine/CTCTavernGameCardSorting.h b/rebuild/include/engine/CTCTavernGameCardSorting.h
+new file mode 100644
+index 0000000..18cee89
+--- /dev/null
++++ b/rebuild/include/engine/CTCTavernGameCardSorting.h
+@@ -0,0 +1,32 @@
++#ifndef FABLE_ENGINE_CTCTAVERNGAMECARDSORTING_H
++#define FABLE_ENGINE_CTCTAVERNGAMECARDSORTING_H
++// CTCTavernGameCardSorting (rows 0x007D5AD0 / 0x007D5F10): the card-sorting game (RTTI vtable 0x0126F5B4). Layout: members, order and
++// spelling from Ego_r.pdb (struct_layouts_egor.tsv), at retail = PDB - 0x20 (the card base is 0x318 in retail): TimeLimitNumRoundsToWin
++// +0x318, TimeLimitBestNumRounds +0x31C. Names of the constructor and the overrides: Ego_r.pdb and FableWin.pdb; slots read from the table. The base's own overrides need FABLE_RETAIL_CTCTAVERNGAMECARDBASE_CTOR,
++// _ENTERGAME, _NEWROUND, _ENDROUND and _QUITMIDGAME. Declarations only.
++#include <stddef.h>
++#include "rebuild_abi.h"
++#include "engine/CTCTavernGameCardBase.h"
++class CTCTavernGameCardSorting : public CTCTavernGameCardBase {
++public:
++    CTCTavernGameCardSorting(CThing&);                                   // 0x007D5AD0
++    virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x007D56D0
++    virtual CCharString GetClassTypeName() const;                        // 22 0x007D5EF0
++    virtual void EnterGame();                                            // 29 0x007D4E30
++    virtual void LeaveGame();                                            // 30 0x007D4DE0
++    virtual void NewGame();                                              // 31 0x007D4ED0
++    virtual void NewRound();                                             // 32 0x007D5A00
++    virtual void EndRound();                                             // 33 0x007D4F40
++    virtual bool UpdateValues();                                         // 40 0x007D5730
++    virtual CWideString GetBestScore();                                  // 43 0x007D5290
++    virtual CWideString GetCurrentScore();                               // 44 0x007D53A0
++    virtual CWideString GetRequiredScore();                              // 45 0x007D5450
++    virtual CWideString GetAdditionalInfo();                             // 46 0x007D5560
++    virtual void CardsMainGame();                                        // 56 0x007D5070
++    virtual long GetCardOrder();                                         // 57 0x007D4E10
++    virtual bool SelectCard();                                           // 59 0x007D5890
++    long                TimeLimitNumRoundsToWin;                         // +0x318
++    long                TimeLimitBestNumRounds;                          // +0x31c
++};
++FABLE_STATIC_ASSERT_AT(1, offsetof(CTCTavernGameCardSorting, TimeLimitNumRoundsToWin) == 0x318);
++#endif
+diff --git a/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h b/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
+index 292e201..deca8f3 100644
+--- a/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
++++ b/rebuild/include/engine/NTCScriptedControl_CActionTalkBase.h
+@@ -19,6 +19,15 @@ protected:
+     float GetSpeechDurationSeconds() const;
+     bool IsSoundPlaying() const { return SoundStartedPlaying; }
+     virtual void DisplayText() = 0;
++#ifdef FABLE_RETAIL_CACTIONTALKBASE_GLOBALUSECAMERATAGS
++    // Opt-in (row 0x0088E500): FableWin.pdb 0x02A8AA80 ?SetGlobalUseCameraTags@CActionTalkBase@NTCScriptedControl@@SIX_N@Z, public
++    // static, inline in retail; the private static flag (Ego_d.pdb) is at 0x01380C30. No layout change.
++public:
++    static void FABLE_FASTCALL SetGlobalUseCameraTags(bool use) { GlobalUseCameraTags = use; }
++private:
++    static bool GlobalUseCameraTags;                                    // 0x01380C30
++protected:
++#endif
+ #ifdef FABLE_RETAIL_CACTIONTALKBASE_DEFAULTCAMERATAGS
+     // Opt-in (row 0x0121EC80): the private static of Ego_d.pdb (0x013BAD18). No layout change.
+ private:

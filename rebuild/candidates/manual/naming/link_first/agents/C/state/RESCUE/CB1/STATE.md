@@ -1,3 +1,10 @@
+## 25 Dec 22:18 UTC (newest)
+- C_PKLISTS_1: GATES_PASS on 1de6ee7892 (sha 6d6fdbf8bd), stored by main, queued by A (195506c5e9). When it has landed: C_PKTABLES_2 may be built.
+- C_SOUNDMGR_1: built, READY, sha ad844d12099f97f561867b5f79eab5f397266aa7 sent 22:14, waits for main's yes, then gatew.sh/gatet.sh. README source v12/sm/readme.tpl + readme_sm.py + pm/fillsm.py.
+- C_PKTABLES_4 (52+53 rows, v12/pk4) and C_PKTABLES_7 (78+51, v12/pk7): trials and tests pass; pm/rs47b.sh rebuilds both inputs (VT_GONE from pm/pk4.vg, pm/pk7.vg) and runs both pretrials. Then ONE message to main: rows, headers, /EHsc (4+4), selection (0x00C09AD0 needs the MAY list), claims in claims_libpk/C_PKTABLES_{4,7}.NEED.tsv.
+- C_PKTABLES_3: after any mkkit run `python3 v12/pk3/after_mkkit.py` (two lines of 0x00C2BC10).
+- New tools in t/: srcrebase.py, mkopen.py, dbgtest.py (one test beside a row object, prints), hostmodel.py KIT (which tests are host models).
+
 # STATE of CB1, 25 Dec 21:05 UTC (newest first)
 - C_PKTABLES_1 landed (f5997b84da). C_PKLISTS_1: 5th build + chain in W since 21:01 (4th was clean, but the pre-check said RESIDUAL: a HAND line with target '-' for an unwind row that binds the old name).
 - New rules of my tools: mkkit.sh ends with xhandall.sh (names only in unwind code), bindfix.py KIT write (targets of '-' lines from the census), residual.py KIT ("kit rows that keep an old name" must be 0),
@@ -533,3 +540,4 @@ When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, ha
 selreadme.py (main 25 Dec 18:20): python3 $S/research/selreadme.py KIT_DIR after each gate; every home of step 7d, deleting destructors too, in the Selection paragraph BEFORE the sha
 SAL: 5 HEADPAIR homes 00c4d910 00c57500 00c4d870 00c57690 00c576e0 -> inline pick-any later (MAY list first)
 LISTBASE_1: WAIT for main's answer on /Oa before build; then bookcommit + flagcommit (HC=)
+after pretrial: python3 t/vtgoneunw.py KIT write (VT_GONE lines of the unwind rows from the parent rows)

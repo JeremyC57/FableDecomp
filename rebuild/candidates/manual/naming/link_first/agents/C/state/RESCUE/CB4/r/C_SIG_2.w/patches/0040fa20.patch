@@ -1,0 +1,21 @@
+--- a/rebuild/src/compiled/00/40/CPersistTraitsCActionInputControl_TransferOut_0040fa20.cpp
++++ b/rebuild/src/compiled/00/40/CPersistTraitsCActionInputControl_TransferOut_0040fa20.cpp
+@@ -59,7 +59,7 @@
+ };
+ template <> struct CPersistTraits<C2DVector> {
+     C2DVector DefaultVal;
+-    void TransferOut(CPersistContext* context, CCharString* out, C2DVector* value);   // 0x009E7F00
++    void TransferOut(CPersistContext& context, CCharString& out, C2DVector& value);   // 0x009E7F00
+ };
+ template <> struct CPersistTraits<CActionInputControl> {
+     CActionInputControl DefaultVal;
+@@ -89,7 +89,7 @@
+     if (value.ControlDirection.GetLengthSquared() > DELTA_NOTIONAL_ZERO * DELTA_NOTIONAL_ZERO &&
+         (value.GameAction == 0x3C || value.GameAction == 0x72)) {
+         out += ",";
+-        CPersistTraits<C2DVector>().TransferOut((&context), (&out), &value.ControlDirection);
++        CPersistTraits<C2DVector>().TransferOut(context, out, value.ControlDirection);
+     }
+     out += ")";
+ }
+\ No newline at end of file

@@ -1,0 +1,26 @@
+--- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_CCreatureActionCastWillForceSpell_008bb0b0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionCastWillForceSpell_CCreatureActionCastWillForceSpell_008bb0b0.cpp
+@@ -27,7 +27,7 @@
+ class CCombatActionBase { public:                  // retail sizeof 0x114
+     virtual void v00();
+     unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+@@ -37,11 +37,11 @@
+     bool OneAnimCast;                       // +0x115
+     long LevelToCast;                       // +0x118
+     virtual void v00();
+-    CCreatureAction_CastWillForceSpell(CThingCreatureBase* owner, CThing* target);
++    CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, CThingCreatureBase& target);
+ };
+ 
+-CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCreatureBase& owner, CThingCreatureBase& target)
++    : CCombatActionBase(owner, reinterpret_cast<CThing&>(target), 150, CSoundPair())
+     , ImmediateCast(false)
+     , OneAnimCast(false)
+     , LevelToCast(-1)

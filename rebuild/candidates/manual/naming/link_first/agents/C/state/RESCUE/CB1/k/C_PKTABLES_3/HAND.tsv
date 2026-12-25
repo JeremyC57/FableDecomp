@@ -610,14 +610,12 @@ owner	old	new	target
 00c45750	__ehhandler$??1CVtable_012b7ce8@@QAE@XZ	__ehhandler$??1CAmbientSoundList@@UAE@XZ	-
 00c47db0	__ehhandler$??0CVtable_012b7fd0@@QAE@PAX@Z	__ehhandler$??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z	-
 00c47e00	__ehhandler$??1CVtable_012b7fd0@@QAE@XZ	__ehhandler$??1CAmbientChannelList@@UAE@XZ	-
-00c2a8c0	??1CRoot_00c2a8c0@@QAE@XZ	??1?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAE@XZ	-
 00c2a8c0	??1CContainerA_00c2a8c0@@QAE@XZ	??1CGridCursorList@@UAE@XZ	-
 00c2a8c0	??1CContainerB_00c2a8c0@@QAE@XZ	??1CResourceSoundList@@UAE@XZ	-
 00c2a8c0	??1CContainerC_00c2a8c0@@QAE@XZ	??1CResourceKeyIndex@@UAE@XZ	-
 00c2a9b0	??1CContainerA_00c2a9b0@@QAE@XZ	??1CGridCursorList@@UAE@XZ	-
 00c2a9b0	??1CContainerB_00c2a9b0@@QAE@XZ	??1CResourceSoundList@@UAE@XZ	-
 00c2a9b0	??1CContainerC_00c2a9b0@@QAE@XZ	??1CResourceKeyIndex@@UAE@XZ	-
-00c2a9b0	??1CRoot_00c2a9b0@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ	-
 00c2b220	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	-
 00c2b380	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ	-
 00c2b4e0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ	-
@@ -626,10 +624,8 @@ owner	old	new	target
 00c2b990	??1CVtable_012b4268_Base@@QAE@XZ	??1?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	-
 00c2b9e0	??1CVtable_012b42b0_Base@@QAE@XZ	??1?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UAE@XZ	-
 00c2ba30	??1CVtable_012b42f8_Base@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UAE@XZ	-
-00c2bd90	??1CRoot_00c2bd90@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ	-
 00c2bd90	??1CContainerA_00c2bd90@@QAE@XZ	??1CEmitterSourceIndex@@UAE@XZ	-
 00c2be10	??1CContainerA_00c2be10@@QAE@XZ	??1CEmitterSourceIndex@@UAE@XZ	-
-00c2be10	??1CContainerBase_00c2be10@@QAE@XZ	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ	-
 00c2c170	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UAE@XZ	-
 00c2c480	??1CVtable_012b45e8_Base@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ	-
 00c2c4d0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UAE@XZ	-
@@ -642,7 +638,6 @@ owner	old	new	target
 00c30550	??1CRoot_00c30550@@QAE@XZ	??1?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UAE@XZ	-
 00c308f0	??1CRoot_00c308f0@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ	-
 00c30940	??1CContainer_00c30940@@QAE@XZ	??1CLoadMessageList@@UAE@XZ	-
-00c30940	??1CContainerBase_00c30940@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ	-
 00c30dd0	??1CVtable_012b4cc0_Base@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ	-
 00c30e20	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UAE@XZ	-
 00c364a0	??1CContainerRoot_00c364a0@@QAE@XZ	??1?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UAE@XZ	-
@@ -667,7 +662,6 @@ owner	old	new	target
 00c382b0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAE@XZ	-
 00c3abf0	??1CRoot_00c3abf0@@QAE@XZ	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3ac40	??1CContainer_00c3ac40@@QAE@XZ	??1CDriverIndexList@@UAE@XZ	-
-00c3ac40	??1CContainerBase_00c3ac40@@QAE@XZ	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3aff0	??1CVtable_012b5578_Base@@QAE@XZ	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c3b040	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UAE@XZ	-
 00c45700	??1CVtable_012b7ce8_Base@@QAE@XZ	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ	-
@@ -820,3 +814,5 @@ owner	old	new	target
 012154c0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ	00c452c0
 01215790	??1CVtable_012b7fd0_Base@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	00c478d0
 012157b0	??1CBase_012b1ab0@@QAE@XZ	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	00c478d0
+00c2bc10	?DestroyOwnerInstances@CInstanceRegistry@@QAEXPAX@Z	?DestroyOwnerInstances@CInstanceRegistry@@QAEXPAX@Z	00c2bc10
+00c2bc10	?DestroyInstance@CInstanceRegistry@@QAEXPAUCInstance@@@Z	?DestroyInstance@CInstanceRegistry@@QAEXPAVCSoundEmitter@@@Z	00c2baf0

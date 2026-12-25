@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp b/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
+index 32a47e1..5290dec 100644
+--- a/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
++++ b/rebuild/src/compiled/00/b9/CEngineScene_GetMapAt_00b94bf0.cpp
+@@ -24,6 +24,8 @@
+ #define FABLE_RETAIL_C2DBOXF_EXTENTS
+ #define FABLE_RETAIL_CENGINESCENE_GETMAPAT
+ #define FABLE_RETAIL_CENGINESCENEMAP_CTOR
++#define FABLE_RETAIL_CENGINESCENEMAP_IMPLICIT_DTOR   // the deleting destructor in the class table is the one of 0x00B98560
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE      // 0x00B97AF0 is called out of line
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ #include "engine/GFFloatToLongFloor.h"

@@ -1,0 +1,1125 @@
+diff --git a/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp b/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
+index bbc7577..0a77fe3 100644
+--- a/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
++++ b/rebuild/src/compiled/00/5b/CItem_SetQuestPersistentFlag_005bc6f9.cpp
+@@ -1,15 +1,21 @@
+-
+-struct QuestObj { char pad[0x18]; unsigned char flag; }; // flag at +0x18
+-
+-struct CItem {
+-    char pad0[0x8];
+-    QuestObj* pQuest;   // +0x8
+-    void SetQuestPersistentFlag(bool flag);
+-};
+-
++// NInventory::CItem::SetQuestPersistentFlag(bool flag) -- sets the quest flag of the item's own data, if it has any
++// Leaf: ?SetQuestPersistentFlag@CItem@NInventory@@QAEX_N@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BC6F9. Only caller: CCategory::SetQuestPersistentFlagForItems 0x005BC7A6.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
+ void CItem::SetQuestPersistentFlag(bool flag)
+ {
+-    QuestObj* p = this->pQuest;
+-    if (p)
+-        p->flag = (unsigned char)flag;
+-}
+\ No newline at end of file
++    if (PPerItemData.Get())
++        PPerItemData.Get()->QuestPersistent = flag;
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateNonQuestPersistentRefCount_005bc70a.cpp b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateNonQuestPersistentRefCount_005bc70a.cpp
+index 29bcf44..797ee01 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateNonQuestPersistentRefCount_005bc70a.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCItem_UpdateNonQuestPersistentRefCount_005bc70a.cpp
+@@ -1,31 +1,29 @@
+ // NInventory::CItem::UpdateNonQuestPersistentRefCount(bool increment) -- bumps (or clears) the per-item quest reference count unless the item is flagged quest-persistent
+-// Leaf: UpdateNonQuestPersistentRefCount@CItem_Methods
++// Leaf: ?UpdateNonQuestPersistentRefCount@CItem@NInventory@@QAEX_N@Z
+ // Retail: Fable.exe @ 0x005BC70A, 31 bytes, `ret 4`. Body: with PPerItemData non-null and QuestPersistent (+0x18) clear,
+ // `++QuestPersistentRefCount` (+0x1c) when the argument is true, else set it to 0. Only caller 0x005BC817.
+-// Layout: engine/CItem.h (PPerItemData Data +0x08); CPerItemData retail offsets as in 0x005BC729 / ctor 0x005C14A6.
+ // Opt: size TU (one `xor ecx,ecx` zero shared by the byte compares and the store). Shape: the pointer read into a
+ // local frees ecx for the zero (reading the member twice allocates edx).
++// Name: Ego_r.pdb and FableWin.pdb.
+ #pragma optimize("s", on)
+-#include "engine/CItem.h"
+-struct CPerItemData {
+-    unsigned char Augmentations[0xc];                    // +0x00 STLport vector<long>
+-    long          NumberOfKills;                         // +0x0c
+-    long          TimeWielded;                           // +0x10
+-    long          BestTrophyWitnessesAheadToDate;        // +0x14
+-    bool          QuestPersistent;                       // +0x18
+-    long          QuestPersistentRefCount;               // +0x1c
+-    float         BestFishWeight;                        // +0x20
+-};
+-struct CItem_Methods : CItem {
+-    void UpdateNonQuestPersistentRefCount(bool increment);
+-};
+-void CItem_Methods::UpdateNonQuestPersistentRefCount(bool increment)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CItem::UpdateNonQuestPersistentRefCount(bool increment)
+ {
+-    CPerItemData* data = PPerItemData_Data;
++    CPerItemData* data = PPerItemData.Get();
+     if (data && !data->QuestPersistent) {
+         if (increment)
+             ++data->QuestPersistentRefCount;
+         else
+             data->QuestPersistentRefCount = 0;
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/NInventoryCItem_IsQuestPersistent_005bc729.cpp b/rebuild/src/compiled/00/5b/NInventoryCItem_IsQuestPersistent_005bc729.cpp
+index fd6d89d..ee36606 100644
+--- a/rebuild/src/compiled/00/5b/NInventoryCItem_IsQuestPersistent_005bc729.cpp
++++ b/rebuild/src/compiled/00/5b/NInventoryCItem_IsQuestPersistent_005bc729.cpp
+@@ -1,30 +1,27 @@
+ // NInventory::CItem::IsQuestPersistent() const -- true when the item has no per-item data, is flagged quest-persistent, or holds quest references
+-// Leaf: IsQuestPersistent@CItem_Methods
+-// Retail: Fable.exe @ 0x005BC729, 29 bytes; Ego_r.pdb ?IsQuestPersistent@CItem@NInventory@@QBE_NXZ. Null PPerItemData -> `mov al,1`;
++// Leaf: ?IsQuestPersistent@CItem@NInventory@@QBE_NXZ
++// Retail: Fable.exe @ 0x005BC729, 29 bytes. Null PPerItemData -> `mov al,1`;
+ // otherwise QuestPersistent (+0x18) || QuestPersistentRefCount (+0x1c) > 0 (`xor eax,eax ; inc eax` true arm). Only caller
+ // CCategory::GetAllNonEmptyInventoryItemsInCategory 0x005BF995.
+-// Layout: engine/CItem.h (PPerItemData Data +0x08). CPerItemData has no header; retail QuestPersistent/RefCount are at
+-// +0x18/+0x1c (Ego_r.pdb +0x1c/+0x20; the leading STLport vector<long> is 12 bytes, not 16).
+ // Caveat: the CPerItemData ctor 0x005C14A6 sets +0x18 = true and +0x1c = -1, so the Ego_r.pdb names on these two fields
+ // may not be the retail ones.
+ // Opt: size TU (`xor eax,eax ; inc eax` for the `||` true arm). Shape: the non-null test first puts the null arm last.
++// Name: Ego_r.pdb and FableWin.pdb.
+ #pragma optimize("s", on)
+-#include "engine/CItem.h"
+-struct CPerItemData {
+-    unsigned char Augmentations[0xc];                    // +0x00 STLport vector<long>
+-    long          NumberOfKills;                         // +0x0c
+-    long          TimeWielded;                           // +0x10
+-    long          BestTrophyWitnessesAheadToDate;        // +0x14
+-    bool          QuestPersistent;                       // +0x18
+-    long          QuestPersistentRefCount;               // +0x1c
+-    float         BestFishWeight;                        // +0x20
+-};
+-struct CItem_Methods : CItem {
+-    bool IsQuestPersistent() const;
+-};
+-bool CItem_Methods::IsQuestPersistent() const
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_PERITEMDATA
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++bool CItem::IsQuestPersistent() const
+ {
+-    if (PPerItemData_Data)
+-        return PPerItemData_Data->QuestPersistent || PPerItemData_Data->QuestPersistentRefCount > 0;
++    if (PPerItemData.Get())
++        return PPerItemData.Get()->QuestPersistent || PPerItemData.Get()->QuestPersistentRefCount > 0;
+     return true;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp b/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
+index db8bda1..6578025 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_OnKill_005bc754.cpp
+@@ -1,41 +1,5 @@
+-// CCategory::OnKill() -- per-item kill notification over the category's item stacks; the per-item hook is inline and empty in the shipped build, so only the counting loop remains
+-// Leaf: ?OnKill@CCategory@@QAEXXZ
+-#pragma optimize("s", on)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC754, length 39 bytes.
+-// Callers: CTCInventoryBase::OnKill @ 0x005BC9C8 (once per category).
+-// Label: the manifest's "CTCInventoryBase::SetQuestPersistentFlagForItems" is propagated; the body works on a
+-//        CCategory (item vector at +0x08, 0x14-byte elements) and takes no argument (`ret`).
+-// Pragma: optimize("s", on) -- size TU (`push 14h ; pop edi` divisor).
+-// Shape: VC7.1 keeps an empty loop: the entry test computes size(), the loop-invariant size() is hoisted into
+-//        the preheader (computed a second time, with `ecx` reused for the divisor) and the body is `inc ; cmp ; jb`.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the
+-// shipped vector is {first, last, end} (12 bytes) -- the landed CCategory sources (0x005BC7A6, 0x005BC8AC, ...)
+-// use the same local view. CItem is 0x14 bytes in the shipped build.
+-
+-struct CItem {
+-    unsigned char _body[0x14];
+-    void OnKill() { }                             // inline, empty in the shipped build
+-};
+-
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem* first;                                 // +0x00
+-    CItem* last;                                  // +0x04
+-    CItem* end_of_storage;                        // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory {
+-    unsigned char PAssociatedThing[0x8];          // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;                // +0x08
+-    unsigned char _rest_0x14[0x2C - 0x14];        // PDef, PInventory, indices, flags
+-    void OnKill();
+-};
+-
+-void CCategory::OnKill()
+-{
+-    for (unsigned long i = 0; i < ItemsInCategory.size(); ++i)
+-        ItemsInCategory[i].OnKill();
+-}
+\ No newline at end of file
++// CCategory::OnKill() -- the kill notification over the category's items; the per-item hook is empty in the shipped build
++// Leaf: ?OnKill@CCategory@NInventory@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC754, length 39 bytes. Caller: CTCInventoryBase::OnKill 0x005BC9C8, whose unit defines it.
++// Name: Ego_r.pdb and FableWin.pdb.
++#include "../src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CCategory_SetQuestPersistentFlagForItems_005bc7a6.cpp b/rebuild/src/compiled/00/5b/CCategory_SetQuestPersistentFlagForItems_005bc7a6.cpp
+index 0eb8162..54ffe72 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_SetQuestPersistentFlagForItems_005bc7a6.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_SetQuestPersistentFlagForItems_005bc7a6.cpp
+@@ -1,39 +1,24 @@
+-#pragma optimize("s", on)
+ // CCategory::SetQuestPersistentFlagForItems(bool) -- sets the quest-persistent flag on every non-empty item stack of the category
++// Leaf: ?SetQuestPersistentFlagForItems@CCategory@NInventory@@QAEX_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC7A6, length 72 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: CItem::SetQuestPersistentFlag(bool) @ 0x005BC6F9 (landed).
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
+-// vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
+-// ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
+-// +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
+-// model `this` here; the local CCategory_Retail view below carries the PDB names at the retail offsets.
+-#include "engine/CItem.h"
+-
+-struct CItem_Methods : CItem {
+-    void SetQuestPersistentFlag(bool flag);   // 0x005BC6F9
+-};
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem_Methods* first;                        // +0x00
+-    CItem_Methods* last;                         // +0x04
+-    CItem_Methods* end_of_storage;               // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    bool empty() const { return first == last; }
+-    CItem_Methods& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char PAssociatedThing[0x8];         // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;               // +0x08
+-    void SetQuestPersistentFlagForItems(bool flag);
+-};
+-
+-void CCategory_Retail::SetQuestPersistentFlagForItems(bool flag)
++// Callees: CItem::SetQuestPersistentFlag(bool) @ 0x005BC6F9.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_SETQUESTPERSISTENT
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CCategory::SetQuestPersistentFlagForItems(bool flag)
+ {
+     for (unsigned long i = 0; i < ItemsInCategory.size(); ++i) {
+-        if (ItemsInCategory[i].NumberOfItems != 0)
++        if (!ItemsInCategory[i].IsSlotEmpty())
+             ItemsInCategory[i].SetQuestPersistentFlag(flag);
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_UpdateNonQuestPersistentRefCountForItems_005bc7ee.cpp b/rebuild/src/compiled/00/5b/CCategory_UpdateNonQuestPersistentRefCountForItems_005bc7ee.cpp
+index fa57dcc..f597e9e 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_UpdateNonQuestPersistentRefCountForItems_005bc7ee.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_UpdateNonQuestPersistentRefCountForItems_005bc7ee.cpp
+@@ -1,39 +1,25 @@
+-#pragma optimize("s", on)
+ // CCategory::UpdateNonQuestPersistentRefCountForItems(bool) -- updates the non-quest-persistent reference count of every non-empty item stack
++// Leaf: ?UpdateNonQuestPersistentRefCountForItems@CCategory@NInventory@@QAEX_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC7EE, length 72 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: CItem::UpdateNonQuestPersistentRefCount(bool) @ 0x005BC70A (landed). The manifest label "SetQuestPersistentFlagForItems" is the sibling body at 0x005BC7A6; only the callee differs.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
+-// vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
+-// ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
+-// +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
+-// model `this` here; the local CCategory_Retail view below carries the PDB names at the retail offsets.
+-#include "engine/CItem.h"
+-
+-struct CItem_Methods : CItem {
+-    void UpdateNonQuestPersistentRefCount(bool increment);   // 0x005BC70A
+-};
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem_Methods* first;                        // +0x00
+-    CItem_Methods* last;                         // +0x04
+-    CItem_Methods* end_of_storage;               // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    bool empty() const { return first == last; }
+-    CItem_Methods& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char PAssociatedThing[0x8];         // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;               // +0x08
+-    void UpdateNonQuestPersistentRefCountForItems(bool increment);
+-};
+-
+-void CCategory_Retail::UpdateNonQuestPersistentRefCountForItems(bool increment)
++// Callees: CItem::UpdateNonQuestPersistentRefCount(bool) @ 0x005BC70A. SetQuestPersistentFlagForItems is the sibling body at 0x005BC7A6; only
++//   the callee differs.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_NONQUESTPERSISTENT
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CCategory::UpdateNonQuestPersistentRefCountForItems(bool increment)
+ {
+     for (unsigned long i = 0; i < ItemsInCategory.size(); ++i) {
+-        if (ItemsInCategory[i].NumberOfItems != 0)
++        if (!ItemsInCategory[i].IsSlotEmpty())
+             ItemsInCategory[i].UpdateNonQuestPersistentRefCount(increment);
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_GetNumberOfSlotsBetweenIndexesInDirection_005bc8eb.cpp b/rebuild/src/compiled/00/5b/CCategory_GetNumberOfSlotsBetweenIndexesInDirection_005bc8eb.cpp
+index ba82df5..133ea8e 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_GetNumberOfSlotsBetweenIndexesInDirection_005bc8eb.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_GetNumberOfSlotsBetweenIndexesInDirection_005bc8eb.cpp
+@@ -1,36 +1,19 @@
+-#pragma optimize("s", on)
+-// CCategory::GetNumberOfSlotsBetweenIndexesInDirection(long, long, long) -- steps from one slot index to another in the given direction, wrapping at both ends, and counts the steps
++// CCategory::GetNumberOfSlotsBetweenIndexesInDirection(long, long, long) const -- steps from one slot index to another in the given direction, wrapping at both ends, and counts the steps
++// Leaf: ?GetNumberOfSlotsBetweenIndexesInDirection@CCategory@NInventory@@ABEJJJJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC8EB, length 73 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: none.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
+-// vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
+-// ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
+-// +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
+-// model `this` here; the local CCategory_Retail view below carries the PDB names at the retail offsets.
+-// The wrap tests are signed (`jl` / `jge`) against the slot count, so size() is converted to long.
+-#include "engine/CItem.h"
+-
+-struct CItem_Methods : CItem {
+-};
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem_Methods* first;                        // +0x00
+-    CItem_Methods* last;                         // +0x04
+-    CItem_Methods* end_of_storage;               // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    bool empty() const { return first == last; }
+-    CItem_Methods& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char PAssociatedThing[0x8];         // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;               // +0x08
+-    long GetNumberOfSlotsBetweenIndexesInDirection(long fromIndex, long toIndex, long direction);
+-};
+-
+-long CCategory_Retail::GetNumberOfSlotsBetweenIndexesInDirection(long fromIndex, long toIndex, long direction)
++// Callees: none. The wrap tests are signed (`jl` / `jge`) against the slot count, so size() is converted to long.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_SLOTSBETWEENINDEXES
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++long CCategory::GetNumberOfSlotsBetweenIndexesInDirection(long fromIndex, long toIndex, long direction) const
+ {
+     long count = 0;
+     long index = fromIndex;
+@@ -43,4 +26,5 @@ long CCategory_Retail::GetNumberOfSlotsBetweenIndexesInDirection(long fromIndex,
+         ++count;
+     }
+     return count;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+index aa3b401..743896a 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_OnKill_005bc9c8.cpp
+@@ -1,70 +1,36 @@
+-// CTCInventoryBase::OnKill() -- marks the inventory as dying and passes the kill on to every category (virtual, NInventory::CTCInventoryBase vtable 0x01253DBC slot 14)
+-// Leaf: ?OnKill@CTCInventoryBase_Retail@@QAEXXZ
++// CCategory::OnKill() and CTCInventoryBase::OnKill() -- the inventory is marked as dying and the kill goes on to every category; the per-item hook is inline and empty in the
++// Leaf: ?OnKill@CTCInventoryBase@NInventory@@UAEXXZ
++//   shipped build, so only the counting loop over the category's items remains (virtual, NInventory::CTCInventoryBase vtable 0x01253DBC slot 14)
++// Retail: Fable.exe (TLC, VC7.1): CCategory::OnKill @ 0x005BC754, 39 bytes; CTCInventoryBase::OnKill @ 0x005BC9C8, 61 bytes.
++// One unit: the category count is computed ONCE and `this` is dropped (ecx reused for the element). VC7.1 knows that the callee, defined EARLIER IN
++//   THE SAME TU, writes no memory, so Categories cannot change across the calls. With CCategory::OnKill only declared the loop re-reads Categories
++//   each iteration and keeps `this`. The row 0x005BC754 includes this unit.
++// Slot 14 is OnKill across the CTCBase family (rtti-vtables.tsv), and the byte store is Dying (Ego_r.pdb +0x90, retail +0x88).
++// Pragma: optimize("s", on) -- size TU (`push 14h ; pop edi` and `push 2Ch ; pop esi` divisors).
++// Shape of CCategory::OnKill: VC7.1 keeps an empty loop: the entry test computes size(), the loop-invariant size() is hoisted into the preheader
++//   (computed a second time, with `ecx` reused for the divisor) and the body is `inc ; cmp ; jb`.
++// Name: Ego_r.pdb and FableWin.pdb.
+ #pragma optimize("s", on)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BC9C8, length 61 bytes.
+-// Callees: CCategory::OnKill() @ 0x005BC754 (same TU; its real body is reproduced below and grades MATCH from this
+-//          file as well).
+-// Label: the manifest's "CTCInventoryBase::SetQuestPersistentFlagForItems" is propagated; vtable slot 14 is OnKill
+-//        across the CTCBase family (CTCGraphicAppearance, CTCVillage, CTCCarrying, ... rtti-vtables.tsv), and the
+-//        byte store is Dying (Ego_r.pdb +0x90, retail +0x88 after two 12-byte vectors).
+-// Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop esi` divisor).
+-// Shape: the category count is computed ONCE and `this` is dropped (ecx reused for the element): VC7.1 knows the
+-//        callee, defined EARLIER IN THE SAME TU, writes no memory, so Categories cannot change across the calls.
+-//        With CCategory::OnKill only declared the loop re-reads Categories each iteration and keeps `this`.
+-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Components
+-//         +0x0C, Categories +0x20 (vector<CCategory>, 0x2C-byte elements), Dying +0x88.
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the
+-// shipped vector is {first, last, end} (12 bytes) -- the landed CCategory sources (0x005BC7A6, 0x005BC8AC, ...)
+-// use the same local view. CItem is 0x14 bytes in the shipped build.
+-
+-struct CItem {
+-    unsigned char _body[0x14];
+-    void OnKill() { }                             // inline, empty in the shipped build
+-};
+-
+-// Retail std::vector<CItem> (12 bytes). size() is the signed element difference (`sub ; cdq ; idiv 14h`)
+-// converted to the unsigned size_type; elements are reached through `first`.
+-struct CItemVector {
+-    CItem* first;                                 // +0x00
+-    CItem* last;                                  // +0x04
+-    CItem* end_of_storage;                        // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory {
+-    unsigned char PAssociatedThing[0x8];          // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;                // +0x08
+-    unsigned char _rest_0x14[0x2C - 0x14];        // PDef, PInventory, indices, flags
+-    void OnKill();
+-};
+-
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CCATEGORY_ONKILL
++#define FABLE_RETAIL_NINVENTORY_CITEM_ONKILL
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
+ void CCategory::OnKill()
+ {
+     for (unsigned long i = 0; i < ItemsInCategory.size(); ++i)
+         ItemsInCategory[i].OnKill();
+ }
+-
+-// Retail std::vector<CCategory> (12 bytes).
+-struct CCategoryVector {
+-    CCategory* first;                             // +0x00
+-    CCategory* last;                              // +0x04
+-    CCategory* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+-    unsigned char   _pad_0x2c[0x88 - 0x2C];
+-    bool            Dying;                        // +0x88 (PDB +0x90)
+-    void OnKill();
+-};
+-
+-void CTCInventoryBase_Retail::OnKill()
++void CTCInventoryBase::OnKill()
+ {
+     Dying = true;
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].OnKill();
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
+index 53cfc42..04295c7 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_UpdateNonQuestPersistentRefCountForItems_005bca46.cpp
+@@ -1,37 +1,25 @@
+ // CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems(bool) -- updates the non-quest-persistent reference counts of the items of every category
+-// Leaf: ?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase_Retail
+-#pragma optimize("s", on)
++// Leaf: ?UpdateNonQuestPersistentRefCountForItems@CTCInventoryBase@NInventory@@IAEX_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCA46, length 65 bytes.
+-// Callees: CCategory::UpdateNonQuestPersistentRefCountForItems(bool) @ 0x005BC7EE (landed), once per category.
+-// Callers: 0x005BCF53 and 0x005BCF5B.
++// Callees: CCategory::UpdateNonQuestPersistentRefCountForItems(bool) @ 0x005BC7EE, once per category. Callers: 0x005BCF53 and 0x005BCF5B.
+ // Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop ecx` divisor, pass-through `push [esp+10h]`).
+-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Categories
+-//         (vector<CCategory>, 0x2C-byte elements) at +0x20 (PDB +0x24).
+-// Shape: the callee lives in another TU, so the category count is re-evaluated after every call and `this`
+-//        stays in esi (compare CTCInventoryBase::OnKill 0x005BC9C8, whose same-TU callee lets VC hoist it).
+-
+-struct CCategory {
+-    unsigned char _body[0x2C];
+-    void UpdateNonQuestPersistentRefCountForItems(bool increment);   // 0x005BC7EE
+-};
+-
+-// Retail std::vector<CCategory> (12 bytes).
+-struct CCategoryVector {
+-    CCategory* first;                             // +0x00
+-    CCategory* last;                              // +0x04
+-    CCategory* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+-    void UpdateNonQuestPersistentRefCountForItems(bool increment);
+-};
+-
+-void CTCInventoryBase_Retail::UpdateNonQuestPersistentRefCountForItems(bool increment)
++// Shape: the callee writes memory, so the category count is re-evaluated after every call and `this`
++//        stays in esi (compare CTCInventoryBase::OnKill 0x005BC9C8).
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CCATEGORY_NONQUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CTCInventoryBase::UpdateNonQuestPersistentRefCountForItems(bool increment)
+ {
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+         Categories[i].UpdateNonQuestPersistentRefCountForItems(increment);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_DeselectAll_005bccf1.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_DeselectAll_005bccf1.cpp
+index 4261bbc..b53b8ad 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_DeselectAll_005bccf1.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_DeselectAll_005bccf1.cpp
+@@ -1,49 +1,24 @@
+ // CTCInventoryBase::DeselectAll() -- clears the selection of every category (selected slot -1, highlighted slot 0)
+-#pragma optimize("s", on)
++// Leaf: ?DeselectAll@CTCInventoryBase@NInventory@@IAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCCF1, length 60 bytes.
+-// Callees: none (the per-category reset is inline).
+-// Callers: 0x005B49B9.
++// Callees: none (CCategory::DeselectSelectedItem is expanded). Callers: 0x005B49B9.
+ // Pragma: optimize("s", on) -- size TU (`push 2Ch ; pop edi` divisor, `or [eax+20h],-1` / `and [eax+24h],0` stores).
+-// Layout: CTCInventoryBase has no engine header; Ego_r.pdb with the shipped 12-byte vectors gives Categories
+-//         (vector<CCategory>, 0x2C-byte elements) at +0x20 (PDB +0x24). Retail CCategory: SelectedItemIndex +0x20,
+-//         HighlightedItemIndex +0x24 (the landed CCategory sources' view).
+-// Shape: an inline CCategory::Deselect() on `Categories[i]`; the stores may alias the vector, so `first` and
+-//        size() are re-read every iteration and `this` stays in ecx.
+-
+-struct CCategory {
+-    unsigned char PAssociatedThing[0x8];          // +0x00
+-    unsigned char ItemsInCategory[0x0C];          // +0x08 vector<CItem>
+-    void*         PDef;                           // +0x14
+-    void*         PInventory;                     // +0x18
+-    long          GlobalDefIndex;                 // +0x1C
+-    long          SelectedItemIndex;              // +0x20
+-    long          HighlightedItemIndex;           // +0x24
+-    bool          Selected;                       // +0x28
+-    bool          DisplayItems;                   // +0x29
+-    void Deselect()
+-    {
+-        SelectedItemIndex = -1;
+-        HighlightedItemIndex = 0;
+-    }
+-};
+-
+-// Retail std::vector<CCategory> (12 bytes).
+-struct CCategoryVector {
+-    CCategory* first;                             // +0x00
+-    CCategory* last;                              // +0x04
+-    CCategory* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CCategory& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CTCInventoryBase_Retail {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                   // +0x20 (PDB +0x24)
+-    void DeselectAll();
+-};
+-
+-void CTCInventoryBase_Retail::DeselectAll()
++// Shape: the stores may alias the vector, so the first element and size() are re-read every iteration and `this` stays in ecx.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_SELECTION
++#define FABLE_RETAIL_CCATEGORY_DESELECTSELECTEDITEM
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CTCInventoryBase::DeselectAll()
+ {
+     for (unsigned long i = 0; i < Categories.size(); ++i)
+-        Categories[i].Deselect();
+-}
+\ No newline at end of file
++        Categories[i].DeselectSelectedItem();
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+index 6a7f559..907cadc 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_IncrementQuestPersistentRefCountForNonPersistent_005bcf51.cpp
+@@ -1,2 +1,18 @@
+-struct T { void DtorHelper(int flag); };
+-void __fastcall Dest_val(T* inventory){ inventory->DtorHelper(1); }
+\ No newline at end of file
++// CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems() -- counts up the quest references of the items that are not quest-persistent
++// Leaf: ?IncrementQuestPersistentRefCountForNonPersistentItems@CTCInventoryBase@NInventory@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BCF51. Callee 0x005BCA46; caller CWorld::AutoSaveCheckPoint 0x004A0BB0.
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CTCInventoryBase::IncrementQuestPersistentRefCountForNonPersistentItems()
++{
++    UpdateNonQuestPersistentRefCountForItems(true);
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_GetNextOccupiedSlot_005bcf61.cpp b/rebuild/src/compiled/00/5b/CCategory_GetNextOccupiedSlot_005bcf61.cpp
+index bd54e3f..2dd96c3 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_GetNextOccupiedSlot_005bcf61.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_GetNextOccupiedSlot_005bcf61.cpp
+@@ -1,4 +1,5 @@
+-// CCategory::GetNextOccupiedSlot(long index) -- the first occupied inventory slot after `index`; when the category wraps its highlight cursor, continue from slot 0 up to `index`; `index` itself when nothing is found
++// CCategory::GetNextOccupiedSlot(long index) const -- the first occupied inventory slot after `index`; when the category wraps its highlight cursor, continue from slot 0 up to `index`; `index` itself when nothing is found
++// Leaf: ?GetNextOccupiedSlot@CCategory@NInventory@@ABEJJ@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BCF61, length 129 bytes (ret 4); size-optimised TU (`push 14h ; pop
+ // edi` divisors).
+ // Callees: CInventoryCategoryDef virtual slot 1 (+0x04, destroy) when the def's count drops to zero.
+@@ -6,64 +7,34 @@
+ // slot pointer is strength-reduced; WrapHighlightCursor (+0x46) is read through the scoped CDefPointer reference
+ // (`inc [ecx+4]` under a null test, the byte kept in bl across the release); the wrapped scan is a SIGNED
+ // `i <= index` loop.
++// Name: Ego_r.pdb and FableWin.pdb.
+ #pragma optimize("s", on)
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the shipped
+-// vector is {first, last, end} (12 bytes), so every member after ItemsInCategory sits 4 bytes lower than the header
+-// says (the landed CCategory sources 0x005BD1CF / 0x005BC8EB document the same): +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex, +0x24 HighlightedItemIndex,
+-// +0x28 Selected, +0x29 DisplayItems. The local CCategory_Retail view carries the PDB names at the retail offsets.
+-#include "engine/CItem.h"
+-
+-struct CInventoryCategoryDef_Retail {         // the def behind the retail CDefPointer (count at +4, slot 1 destroys)
+-    virtual void v00();
+-    virtual void Destroy();                   // slot 1 (+0x04)
+-    long          m_refCount;                 // +0x04
+-    unsigned char _pad_0x08[0x38];            // +0x08
+-    long          NumberOfSlots;              // +0x40
+-    bool          DrawItemSlots;              // +0x44
+-    bool          SelectEmptySlots;           // +0x45
+-    bool          WrapHighlightCursor;        // +0x46
+-    unsigned char _pad_0x47[0x1];             // +0x47
+-    unsigned long CategoryName;               // +0x48
+-    void AddRef() { ++m_refCount; }
+-    void Release() { if (--m_refCount == 0) Destroy(); }
+-};
+-struct CDefRef {                              // scoped reference returned by CDefPointer::operator->
+-    CInventoryCategoryDef_Retail* m_p;
+-    CDefRef(CInventoryCategoryDef_Retail* p) : m_p(p) { if (m_p) m_p->AddRef(); }
+-    ~CDefRef() { m_p->Release(); }
+-    CInventoryCategoryDef_Retail* operator->() const { return m_p; }
+-};
+-struct CDefPointer {
+-    CInventoryCategoryDef_Retail* m_pObject;  // Object
+-    CDefRef operator->() const { return CDefRef(m_pObject); }
+-};
+-struct CItemVector {                          // retail std::vector<NInventory::CItem>, 12 bytes
+-    CItem* first;                             // +0x00
+-    CItem* last;                              // +0x04
+-    CItem* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char PAssociatedThing[0x8];      // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;            // +0x08
+-    CDefPointer   PDef;                       // +0x14
+-    long GetNextOccupiedSlot(long index);
+-};
+-
+-long CCategory_Retail::GetNextOccupiedSlot(long index)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CCATEGORY_GETNEXTOCCUPIEDSLOT
++#define FABLE_RETAIL_CCATEGORY_GETPDEF
++#define FABLE_RETAIL_CINVENTORYCATEGORYDEF_PARENTDEF
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/_quarantine/CInventoryCategoryDef.h"
++namespace NInventory {
++long CCategory::GetNextOccupiedSlot(long index) const
+ {
+     for (unsigned long i = index + 1; i < ItemsInCategory.size(); ++i) {
+         if (ItemsInCategory[i].NumberOfItems != 0)
+             return i;
+     }
+-    if (PDef->WrapHighlightCursor) {
++    if (GetPDef()->WrapHighlightCursor) {
+         for (long j = 0; j <= index; ++j) {
+             if (ItemsInCategory[j].NumberOfItems != 0)
+                 return j;
+         }
+     }
+     return index;
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_RemoveSelectedItem_005bf24a.cpp b/rebuild/src/compiled/00/5b/CCategory_RemoveSelectedItem_005bf24a.cpp
+index 04be304..e03560d 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_RemoveSelectedItem_005bf24a.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_RemoveSelectedItem_005bf24a.cpp
+@@ -1,82 +1,36 @@
+ // CCategory::RemoveSelectedItem() -- take one item out of the selected slot; an emptied slot clears the selection (selection -1, highlight 0); unless the category selects empty slots, a highlight left on an empty slot moves to the next occupied one
++// Leaf: ?RemoveSelectedItem@CCategory@NInventory@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF24A, length 124 bytes; a frame-pointer size TU (`leave`).
+ // Callees: NInventory::CItem::RemoveItem(long) @ 0x005BF00B, CCategory::GetNextOccupiedSlot @ 0x005BCF61,
+ // CInventoryCategoryDef virtual slot 1 (+0x04, destroy).
+ // Shape: `optimize("s", on)`; the `!SelectEmptySlots && slot empty` condition is evaluated while the
+ // scoped CDefPointer reference is alive, so its result is parked in the frame byte [ebp-1] across the release (the
+ // zeroed dword at [ebp-8] is the same frame artefact and reproduces from this source).
+-// NF419 (2026-11-25): no `#pragma optimize("y", off)`: the leaf is byte- and relocation-identical without it (size mode keeps
+-//   its frame); it only framed end-of-TU template and compiler-generated copies (each copy checked in the T3 nf416 audit).
++// Name: Ego_r.pdb and FableWin.pdb.
+ #pragma optimize("s", on)
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte vector<CItem>; the shipped
+-// vector is {first, last, end} (12 bytes), so every member after ItemsInCategory sits 4 bytes lower than the header
+-// says (the landed CCategory sources 0x005BD1CF / 0x005BC8EB document the same): +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex, +0x24 HighlightedItemIndex,
+-// +0x28 Selected, +0x29 DisplayItems. The local CCategory_Retail view carries the PDB names at the retail offsets.
+-#include "engine/CItem.h"
+-
+-struct CInventoryCategoryDef_Retail {         // the def behind the retail CDefPointer (count at +4, slot 1 destroys)
+-    virtual void v00();
+-    virtual void Destroy();                   // slot 1 (+0x04)
+-    long          m_refCount;                 // +0x04
+-    unsigned char _pad_0x08[0x38];            // +0x08
+-    long          NumberOfSlots;              // +0x40
+-    bool          DrawItemSlots;              // +0x44
+-    bool          SelectEmptySlots;           // +0x45
+-    bool          WrapHighlightCursor;        // +0x46
+-    unsigned char _pad_0x47[0x1];             // +0x47
+-    unsigned long CategoryName;               // +0x48
+-    void AddRef() { ++m_refCount; }
+-    void Release() { if (--m_refCount == 0) Destroy(); }
+-};
+-struct CDefRef {                              // scoped reference returned by CDefPointer::operator->
+-    CInventoryCategoryDef_Retail* m_p;
+-    CDefRef(CInventoryCategoryDef_Retail* p) : m_p(p) { if (m_p) m_p->AddRef(); }
+-    ~CDefRef() { m_p->Release(); }
+-    CInventoryCategoryDef_Retail* operator->() const { return m_p; }
+-};
+-struct CDefPointer {
+-    CInventoryCategoryDef_Retail* m_pObject;  // Object
+-    CDefRef operator->() const { return CDefRef(m_pObject); }
+-};
+-struct CItemVector {                          // retail std::vector<NInventory::CItem>, 12 bytes
+-    CItem* first;                             // +0x00
+-    CItem* last;                              // +0x04
+-    CItem* end_of_storage;                    // +0x08
+-    unsigned long size() const { return (unsigned long)(last - first); }
+-    CItem& operator[](unsigned long n) { return first[n]; }
+-};
+-
+-struct CItem_Methods : CItem {
+-    void RemoveItem(long count);              // 0x005BF00B
+-};
+-struct CItemMethodsVector {                   // retail std::vector<NInventory::CItem>, 12 bytes
+-    CItem_Methods* first;                     // +0x00
+-    CItem_Methods* last;                      // +0x04
+-    CItem_Methods* end_of_storage;            // +0x08
+-    CItem_Methods* begin() const { return first; }
+-    CItem_Methods& operator[](unsigned long n) { return *(begin() + n); }   // STLport form
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char      PAssociatedThing[0x8]; // +0x00 CIntelligentPointer<CThing>
+-    CItemMethodsVector ItemsInCategory;       // +0x08
+-    CDefPointer        PDef;                  // +0x14
+-    void*              PInventory;            // +0x18
+-    long               GlobalDefIndex;        // +0x1c
+-    long               SelectedItemIndex;     // +0x20
+-    long               HighlightedItemIndex;  // +0x24
+-    long GetNextOccupiedSlot(long index);     // 0x005BCF61
+-    void RemoveSelectedItem();
+-};
+-
+-void CCategory_Retail::RemoveSelectedItem()
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CDEFPOINTER_RELEASE_POINTEE
++#define FABLE_RETAIL_CTCINVENTORYBASE_VTABLE
++#define FABLE_RETAIL_CCATEGORY_GETNEXTOCCUPIEDSLOT
++#define FABLE_RETAIL_CCATEGORY_GETPDEF
++#define FABLE_RETAIL_CINVENTORYCATEGORYDEF_PARENTDEF
++#define FABLE_RETAIL_CCATEGORY_DESELECTSELECTEDITEM
++#define FABLE_RETAIL_CCATEGORY_REMOVESELECTEDITEM
++#define FABLE_RETAIL_NINVENTORY_CITEM_REMOVEITEM
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/_quarantine/CInventoryCategoryDef.h"
++namespace NInventory {
++void CCategory::RemoveSelectedItem()
+ {
+     ItemsInCategory[SelectedItemIndex].RemoveItem(1);
+-    if (ItemsInCategory[SelectedItemIndex].NumberOfItems == 0) {
+-        SelectedItemIndex = -1;
+-        HighlightedItemIndex = 0;
+-    }
+-    if (!PDef->SelectEmptySlots && ItemsInCategory[HighlightedItemIndex].NumberOfItems == 0)
++    if (ItemsInCategory[SelectedItemIndex].IsSlotEmpty())
++        DeselectSelectedItem();
++    if (!GetPDef()->SelectEmptySlots && ItemsInCategory[HighlightedItemIndex].IsSlotEmpty())
+         HighlightedItemIndex = GetNextOccupiedSlot(HighlightedItemIndex);
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CCategory_GetAllNonEmptyInventoryItemsInCategory_005bf97d.cpp b/rebuild/src/compiled/00/5b/CCategory_GetAllNonEmptyInventoryItemsInCategory_005bf97d.cpp
+index bb137ef..cea975f 100644
+--- a/rebuild/src/compiled/00/5b/CCategory_GetAllNonEmptyInventoryItemsInCategory_005bf97d.cpp
++++ b/rebuild/src/compiled/00/5b/CCategory_GetAllNonEmptyInventoryItemsInCategory_005bf97d.cpp
+@@ -1,41 +1,26 @@
+-#pragma optimize("s", on)
+-// CCategory::GetAllNonEmptyInventoryItemsInCategory(std::vector<CItem>&, bool) -- copies every non-empty stack into the caller's vector; unless the flag says to take all of them only quest-persistent stacks are copied
++// CCategory::GetAllNonEmptyInventoryItemsInCategory(std::vector<CItem>&, bool) const -- copies every non-empty stack into the caller's vector; unless the flag says to take all of them only quest-persistent stacks are copied
++// Leaf: ?GetAllNonEmptyInventoryItemsInCategory@CCategory@NInventory@@QBEXAAV?$vector@VCItem@NInventory@@V?$allocator@VCItem@NInventory@@@std@@@std@@_N@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x005BF97D, length 56 bytes; size-optimised TU (`push 14h ; pop ecx` divisor, pass-through pushes).
+-// Callees: CItem::IsQuestPersistent @ 0x005BC729 (landed), vector<CItem>::push_back @ 0x005C2996 (__fastcall on the output vector, const reference to the item).
+-// Retail CCategory (sizeof 0x2C): engine/CCategory.h is the Ego_r.pdb layout with a 16-byte
+-// vector<CItem>; the shipped vector is {first, last, end} (12 bytes), so every member after
+-// ItemsInCategory sits 4 bytes lower than the header says: +0x14 PDef (CDefPointer<const
+-// CInventoryCategoryDef>), +0x18 PInventory, +0x1C GlobalDefIndex, +0x20 SelectedItemIndex,
+-// +0x24 HighlightedItemIndex, +0x28 Selected, +0x29 DisplayItems. The header therefore cannot
+-// model `this` here; the local CCategory_Retail view below carries the PDB names at the retail offsets.
+-#include "engine/CItem.h"
+-
+-struct CItem_Methods : CItem {
+-    bool IsQuestPersistent();                 // 0x005BC729
+-};
+-
+-struct CItemVectorCalls {
+-    void PushBack(const CItem& item);            // 0x005C2996
+-};
+-
+-struct CItemVector {                             // retail std::vector<CItem>
+-    CItem_Methods* first;                        // +0x00
+-    CItem_Methods* last;                         // +0x04
+-    CItem_Methods* end_of_storage;               // +0x08
+-};
+-
+-struct CCategory_Retail {
+-    unsigned char PAssociatedThing[0x8];         // +0x00 CIntelligentPointer<CThing>
+-    CItemVector   ItemsInCategory;               // +0x08
+-    void GetAllNonEmptyInventoryItemsInCategory(CItemVectorCalls* outItems, bool includeNonQuestPersistent);
+-};
+-
+-void CCategory_Retail::GetAllNonEmptyInventoryItemsInCategory(CItemVectorCalls* outItems, bool includeNonQuestPersistent)
++// Callees: CItem::IsQuestPersistent @ 0x005BC729, vector<CItem>::push_back @ 0x005C2996.
++// Name: Ego_r.pdb and FableWin.pdb.
++#pragma optimize("s", on)
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_NONEMPTYITEMS
++#define FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++#include "engine/NInventory_CTCInventoryBase.h"
++namespace NInventory {
++void CCategory::GetAllNonEmptyInventoryItemsInCategory(std::vector<CItem>& items, bool includeNonQuestPersistent) const
+ {
+-    for (CItem_Methods* item = ItemsInCategory.first; item < ItemsInCategory.last; ++item) {
+-        if (item->NumberOfItems != 0) {
++    for (std::vector<CItem>::const_iterator item = ItemsInCategory.begin(); item < ItemsInCategory.end(); ++item) {
++        if (!item->IsSlotEmpty()) {
+             if (includeNonQuestPersistent || item->IsQuestPersistent())
+-                outItems->PushBack(*item);
++                items.push_back(*item);
+         }
+     }
+-}
+\ No newline at end of file
++}
++}
+diff --git a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44.cpp b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44.cpp
+index 4692e70..9772f63 100644
+--- a/rebuild/src/compiled/00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44.cpp
++++ b/rebuild/src/compiled/00/5b/CTCInventoryBase_GetAllNonEmptyInventoryItems_005bfa44.cpp
+@@ -7,34 +7,19 @@
+ // Callees: CCategory::GetAllNonEmptyInventoryItemsInCategory @ 0x005BF97D (skips empty stacks; with includeAll false it also asks
+ // CItem @ 0x005BC729 whether the stack qualifies).
+ // Shape: the two pass-through pushes (`push dword ptr [esp+10h]` twice) keep the source argument order.
+-// Narrow respell (agent DEF39, 2026-12-07, landing def38's skipped add; R37-2 form): the self becomes the Ego_r.pdb + FableWin.pdb private const
+-//   ?GetAllNonEmptyInventoryItems@CTCInventoryBase@NInventory@@ABEXAAV?$vector@...@_N@Z (the spelling the landed OnSerialise 0x005BFD5E
+-//   already emits) with the PDB `std::vector<NInventory::CItem>&` parameter (stlport/fable_containers.h); was
+-//   ?GetAllNonEmptyInventoryItems@CTCInventoryBase_Retail@@QAEXAAUCItemVector@@_N@Z. Class, namespace, access, const and parameter type
+-//   only. The callee binder keeps the row-local CCategory_Retail spelling (0x005BF97D's own self is a stand-in, so typing that call would
+-//   give it another spelling): the vector is passed through the row-local CItemVector, as 0x005BFB01 does. Categories at +0x20.
++// Name: Ego_r.pdb and FableWin.pdb, private const; the landed OnSerialise 0x005BFD5E binds it.
+ #pragma optimize("s", on)
+-#include "stlport/fable_containers.h"
+-namespace NInventory { class CItem; }                         // the PDB element class (named only)
+-struct CItemVector;                                            // std::vector<NInventory::CItem> (the callee's row-local spelling)
+-struct CCategory_Retail {
+-    unsigned char _body[0x2C];
+-    void GetAllNonEmptyInventoryItemsInCategory(CItemVector& items, bool includeAll);   // 0x005BF97D
+-};
+-struct CCategoryVector {
+-    CCategory_Retail* first;
+-    CCategory_Retail* last;
+-    CCategory_Retail* end_of_storage;
+-};
+-namespace NInventory {
+-class CTCInventoryBase {
+-    unsigned char   _pad_0x00[0x20];
+-    CCategoryVector Categories;                                  // +0x20
+-    void GetAllNonEmptyInventoryItems(std::vector<CItem>& items, bool includeAll) const;
+-};
+-}
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CCATEGORY_NONEMPTYITEMS
++#include "engine/NInventory_CTCInventoryBase.h"
+ void NInventory::CTCInventoryBase::GetAllNonEmptyInventoryItems(std::vector<CItem>& items, bool includeAll) const
+ {
+-    for (CCategory_Retail* it = Categories.first; it != Categories.last; ++it)
+-        it->GetAllNonEmptyInventoryItemsInCategory(reinterpret_cast<CItemVector&>(items), includeAll);
++    for (std::vector<CCategory>::const_iterator category = Categories.begin(); category != Categories.end(); ++category)
++        category->GetAllNonEmptyInventoryItemsInCategory(items, includeAll);
+ }
+diff --git a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+index d0965cf..68ef798 100644
+--- a/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
++++ b/rebuild/src/compiled/00/5d/CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
+@@ -1,28 +1,23 @@
+-// CTCInventoryItem::RemoveFromInventory  retail 0x005d8e20
+-// __fastcall void(CTCInventoryItem* this)
+-
+-struct COwner
+-{
+-    // non-virtual member called at 0x5bc499, __fastcall, one int arg
+-    void Release(int slot);
+-};
+-
+-class CTCInventoryItem
+-{ public:
+-    int    field0;      // +0x00
+-    int    slot;        // +0x04  (arg pushed to the call)
+-    int    field8;      // +0x08
+-    int    fieldC;      // +0x0C
+-    COwner* owner;      // +0x10  (this for the call; zeroed after)
+-
+-    void RemoveFromInventory();
+-};
+-
++// CTCInventoryItem::RemoveFromInventory() -- takes the item's thing out of its inventory and forgets the inventory
++// Leaf: ?RemoveFromInventory@CTCInventoryItem@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005D8E20. Callee: CTCInventoryBase::RemoveItemFromInventory(CThing&) 0x005BC499 (protected).
++// Name: Ego_r.pdb and FableWin.pdb.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCINVENTORYITEM
++#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
++#define FABLE_RETAIL_CTCINVENTORYBASE
++#define FABLE_RETAIL_CTCINVENTORYBASE_CONFISCATED
++#define FABLE_RETAIL_INVENTORY_ORIGINAL_ALL_ITEMS_CHAIN_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
++#define FABLE_RETAIL_CTCINVENTORYBASE_ITEM_FRIEND
++#include "engine/NInventory_CTCInventoryBase.h"
++#include "engine/CTCInventoryItem.h"
+ void CTCInventoryItem::RemoveFromInventory()
+ {
+-    if (this->owner != 0)
+-    {
+-        this->owner->Release(this->slot);
+-        this->owner = 0;
++    if (PInventory) {
++        PInventory->RemoveItemFromInventory(*ParentThing);
++        PInventory = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/include/engine/CCategory.h b/rebuild/include/engine/CCategory.h
+index 7617baf..75d1af4 100644
+--- a/rebuild/include/engine/CCategory.h
++++ b/rebuild/include/engine/CCategory.h
+@@ -130,6 +130,38 @@ public:
+  // 0x005BC7A6. Declaration only.
+  void SetQuestPersistentFlagForItems(bool flag);                                              // 0x005BC7A6
+ #endif
++#ifdef FABLE_RETAIL_CCATEGORY_NONQUESTPERSISTENT
++ // Opt-in (rows 0x005BC7EE, 0x005BC836, 0x005BCA46): Ego_r.pdb (0x0061F63C, 0x0061F684) + FableWin.pdb (0x02362153, 0x023621D1), public,
++ // out of line in retail. Declarations only: no layout change.
++ void UpdateNonQuestPersistentRefCountForItems(bool increment);                               // 0x005BC7EE
++ void RemoveAllNonQuestPersistentItems();                                                      // 0x005BC836
++#endif
++#ifdef FABLE_RETAIL_CCATEGORY_ONKILL
++ // Opt-in (rows 0x005BC754, 0x005BC9C8): Ego_r.pdb (0x0061F5C8) + FableWin.pdb ?OnKill@CCategory@NInventory@@QAEXXZ (public), out of line in
++ // retail. Declaration only: no layout change.
++ void OnKill();                                                                                // 0x005BC754
++#endif
++#ifdef FABLE_RETAIL_CCATEGORY_DESELECTSELECTEDITEM
++ // Opt-in (rows 0x005BCCF1, 0x005BF24A): Ego_r.pdb (0x0061F79B, nine bytes up to the next function) + FableWin.pdb
++ // ?DeselectSelectedItem@CCategory@NInventory@@QAEXXZ (public), expanded in retail (0x005BCCF1: +20h = -1, +24h = 0 in each category).
++ void DeselectSelectedItem() { SelectedItemIndex = -1; HighlightedItemIndex = 0; }
++#endif
++#ifdef FABLE_RETAIL_CCATEGORY_REMOVESELECTEDITEM
++ // Opt-in (row 0x005BF24A): Ego_r.pdb (0x00622026) + FableWin.pdb ?RemoveSelectedItem@CCategory@NInventory@@QAEXXZ (public), out of line in
++ // retail. Declaration only: no layout change.
++ void RemoveSelectedItem();                                                                    // 0x005BF24A
++#endif
++#ifdef FABLE_RETAIL_CCATEGORY_SLOTSBETWEENINDEXES
++ // Opt-in (row 0x005BC8EB): Ego_r.pdb (0x0061F725) + FableWin.pdb ?GetNumberOfSlotsBetweenIndexesInDirection@CCategory@NInventory@@ABEJJJJ@Z
++ // (private const), out of line in retail. Declaration only: no layout change.
++private:
++ long GetNumberOfSlotsBetweenIndexesInDirection(long fromIndex, long toIndex, long direction) const;   // 0x005BC8EB
++public:
++#endif
++#ifdef FABLE_RETAIL_CCATEGORY_NONEMPTYITEMS
++ // Opt-in (row 0x005BF97D): Ego_r.pdb (0x00622817) + FableWin.pdb (0x02363E64) ?GetAllNonEmptyInventoryItemsInCategory@CCategory@NInventory@@QBEX.._N@Z (public const), out of line in retail. Declaration only: no layout change.
++ void GetAllNonEmptyInventoryItemsInCategory(std::vector<CItem>& items, bool includeNonQuestPersistent) const;   // 0x005BF97D
++#endif
+ #ifdef FABLE_RETAIL_CCATEGORY_CATEGORYIDENTIFIER
+  // NF89 opt-in (row 0x0059B740): Ego_r.pdb ?GetCategoryIdentifier@CCategory@NInventory@@QBE?AW4EInventoryCategoryIdentifier@2@XZ (const), out of line
+  // at 0x005BD1B3 (the def's CategoryIdentifier); the enum comes from NInventory_CTCInventoryBase.h (same macro, or ORIGINAL_COMPLETE_METHODS_PASS22).
+diff --git a/rebuild/include/engine/NInventory_CTCInventoryBase.h b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+index 1f1e7e2..bcd9b26 100644
+--- a/rebuild/include/engine/NInventory_CTCInventoryBase.h
++++ b/rebuild/include/engine/NInventory_CTCInventoryBase.h
+@@ -101,6 +101,19 @@ public:
+     // binds this spelling). Declaration only: no layout change.
+     bool IsSameItemTypeAsDefIndex(long defIndex) const; // 0x005BC450
+ #endif
++#ifdef FABLE_RETAIL_NINVENTORY_CITEM_QUESTPERSISTENT
++    // Opt-in (rows 0x005BC6F9, 0x005BC70A, 0x005BC7A6, 0x005BC7EE, 0x005BC836, 0x005BF97D): Ego_r.pdb (0x0061F56D, 0x0061F57E, 0x0061F59D,
++    // 0x0061F5BA) + FableWin.pdb, public, out of line in retail. Declarations only: no layout change.
++    void SetQuestPersistentFlag(bool flag);                  // 0x005BC6F9
++    void UpdateNonQuestPersistentRefCount(bool increment);   // 0x005BC70A
++    bool IsQuestPersistent() const;                          // 0x005BC729
++    bool IsQuestPersistentFlagSet() const;                   // 0x005BC746
++#endif
++#ifdef FABLE_RETAIL_NINVENTORY_CITEM_ONKILL
++    // Opt-in (row 0x005BC754 CCategory::OnKill): Ego_r.pdb (0x0061F2B6, one byte up to the next function) + FableWin.pdb
++    // ?OnKill@CItem@NInventory@@QAEXXZ (public), empty; expanded in retail (0x005BC754 only counts through the items).
++    void OnKill() { }
++#endif
+ #ifdef FABLE_RETAIL_NINVENTORY_CITEM_GETTERS
+     // Opt-in (p25K, row 0x005C0A98 CPersistTraits<NInventory::CItem>::TransferBinaryOut): Ego_d.pdb / FableWin.pdb
+     // ?GetItemType@CItem@NInventory@@QBEJXZ, ?GetNumberOfItems@CItem@NInventory@@QBEJXZ, ?GetPerItemData@CItem@NInventory@@QBEPBVCPerItemData@2@XZ
+@@ -202,6 +215,9 @@ public:
+ };
+ }
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_ITEM_FRIEND
++class CTCInventoryItem;
++#endif
+ namespace NInventory {
+ #ifdef FABLE_RETAIL_CTCINVENTORYBASE_SELECTEDOWNED
+ class CCategory;
+@@ -214,6 +230,11 @@ class CCategory;
+ enum ETextLayout { TEXT_LAYOUT_LEFT = 0, TEXT_LAYOUT_CENTRE = 1, TEXT_LAYOUT_RIGHT = 2 };
+ #endif
+ class CTCInventoryBase : public CTCBase {
++#ifdef FABLE_RETAIL_CTCINVENTORYBASE_ITEM_FRIEND
++ // Opt-in (row 0x005D8E20 CTCInventoryItem::RemoveFromInventory): retail calls the protected RemoveItemFromInventory(CThing&) 0x005BC499 of the
++ // item's inventory from the global class CTCInventoryItem. The original access grant is unknown. No layout change.
++ friend class ::CTCInventoryItem;
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYBASE_ORIGINAL_COMPLETE_METHODS_PASS22
+ // Full actual real method signatures/access/kinds from both original TPI211-member records.
+ // Generated copy/assignment and pseudo closures stay implicit. Recorded overload order is a hypothesis; F37-1 (DEF38): AddItemToInventory is declared index-first, so VC7.1 (which reverses an adjacent virtual overload pair) emits the CThing& overload in slot 80, as retail (0x005BF654 ret 14h; 81 = 0x005BF32D ret 18h).

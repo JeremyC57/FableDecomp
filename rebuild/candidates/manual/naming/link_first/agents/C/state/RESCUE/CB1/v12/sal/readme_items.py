@@ -25,14 +25,13 @@ FLAGTEXT='''Each row takes the whole flag set of the file it is a thin row of: 0
 - The three deleting destructors stand in slot 0 of the table that the file stores: 0x00C3F090 in 0x012B5BE0, 0x00C3F690 in 0x012B5D40, 0x00C3F7D0 in 0x012B5DE0. The two destructors 0x00C3F680 and 0x00C3F7F0 are called only by them.
 - The two constructors 0x00C3F660 and 0x00C3F7B0 are expanded in 0x00C3F9D0 (see above).'''
 CALLERS='''@@OPENC@@'''
-# selection of the four implicit members: see SELTEXT; answer of A pending
-SELTEXT='''Six homes, 0x00C3F660, 0x00C3F680, 0x00C3F7B0, 0x00C3F7F0, 0x00C3EFA0 and 0x00C3F030, go from strong to pick-any (HOME_CHANGE.tsv). They are the constructors and destructors of CSalMixerLimiter, CSalMixerLimiterMMX and CSalMixerLimiterSSE2, and the kit leaves them to the compiler. The owner's answer for these six, and for no other function: "If the retail game left those sound functions to the compiler, we can do it that way" (2026-12-25, account C's chat). The proof for each:
+SELTEXT='''Six homes, 0x00C3F660, 0x00C3F680, 0x00C3F7B0, 0x00C3F7F0, 0x00C3EFA0 and 0x00C3F030, go from strong to pick-any (HOME_CHANGE.tsv). They are the constructors and destructors of CSalMixerLimiter, CSalMixerLimiterMMX and CSalMixerLimiterSSE2, and the kit leaves them to the compiler. The owner's answer for these six, and for no other function: "If the retail game left those sound functions to the compiler, we can do it that way" (2026-12-25, account C's chat); asked for the six addresses by name in account A's session, the owner answered: "Confirm all six" (EXTRA_RULES.md, "Six sound mixer functions by name"). The proof for each:
 
 | function | what it is | proof |
 |---|---|---|
 | 0x00C3F680 | destructor of CSalMixerLimiterMMX | Fable.exe has a bare jump of five bytes to 0x00C3F030. A destructor that is written out, even an empty one, stores its own class table first (11 bytes; A compiled a class of the same shape both ways); only an undeclared one gives the jump. Type record in CODAApiDbg.lib: 0x107. |
 | 0x00C3F7F0 | destructor of CSalMixerLimiterSSE2 | the same: a bare jump of five bytes to 0x00C3F030; type record 0x107. |
-| 0x00C3F030 | destructor of CSalMixerLimiter | it destroys the six limiters and the mixer base and stores no class table of its own, as an undeclared destructor does; type record 0x107. |
+| 0x00C3F030 | destructor of CSalMixerLimiter | it destroys the six limiters and the mixer base and stores no class table of its own (92 bytes; written out it has 98, compiled by A); type record 0x107. |
 | 0x00C3EFA0 | constructor of CSalMixerLimiter | the bytes are the same in both forms; type record 0x103. CSalPlatform::CreateSw 0x00C3F9D0, whose file creates the mixers, writes the same 95 bytes from the undeclared constructor. |
 | 0x00C3F660 | constructor of CSalMixerLimiterMMX | the bytes are the same in both forms; type record 0x103. |
 | 0x00C3F7B0 | constructor of CSalMixerLimiterSSE2 | the bytes are the same in both forms; type record 0x103. |

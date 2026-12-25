@@ -1,6 +1,6 @@
-// CStreamLoadQueue::CStreamLoadQueue(CSoundEventManager* owner) -- a script-module object holding an inner
+// CStreamLoadQueue::CStreamLoadQueue(CSoundEventManager* owner) -- its handler at +4, the worker that serves the handler at +0xC, and the owner
 // Leaf: ??0CStreamLoadQueue@@QAE@PAUCSoundEventManager@@@Z
-// polymorphic link {vptr, owner} at +4, a worker constructed from that link at +0x0c, and the owner
+// The handler is a polymorphic link {vptr, owner} at +4; the worker at +0x0c is constructed from its address; the owner stands
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C26A30, length 45 bytes (+ int3 padding).
 // Callee: the EH-framed worker constructor @ 0x00C26C10 (takes the link's address; it builds a
 // critical section @ 0x00C1C810 and more). Vtables (script module, no RTTI, named by address):

@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerAggressive_FrameUpdate_008da610.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScreamerAggressive_FrameUpdate_008da610.cpp
+@@ -29,13 +29,10 @@
+ #include "engine/CIntelligentPointer.h"
+ 
+ 
+-struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
+-    virtual void v00();
+-    CThing*       ParentThing;             // +0x04
+-    unsigned char _body[0x14];
+-    void FrameUpdate();                    // 0x0073AC50
+-};
+-struct CModeStandBase : CModeBase {        // retail sizeof 0x68
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
++#define FABLE_RETAIL_CMODEBASE_VIRTUALS
++#include "engine/CTCCreatureModeManager.h"
++struct CModeStandBase : CTCCreatureModeManager::CModeBase {        // retail sizeof 0x68
+     unsigned char _stand[0x4c];
+ };
+ 
+@@ -51,7 +48,7 @@
+ void NCreatureMode::CModeScreamerAggressive::FrameUpdate()
+ {
+     CTCLook* look;
+-    if (PTarget.Get() != 0 && !PTarget.Get()->IsDead() && ParentThing->GetTC(TCI_LOOK, &look))
++    if (PTarget.Get() != 0 && !PTarget.Get()->IsDead() && ParentThing.GetTC(TCI_LOOK, &look))
+         look->LookAtPos(PTarget.Get()->GetPos(), 0x67);
+-    CModeBase::FrameUpdate();
+-}
+\ No newline at end of file
++    CTCCreatureModeManager::CModeBase::FrameUpdate();
++}

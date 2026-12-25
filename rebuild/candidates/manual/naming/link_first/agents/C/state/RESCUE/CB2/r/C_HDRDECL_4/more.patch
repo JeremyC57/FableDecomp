@@ -1,0 +1,110 @@
+diff --git a/rebuild/include/engine/CCreatureAction_PlayerInteractionViewQuests.h b/rebuild/include/engine/CCreatureAction_PlayerInteractionViewQuests.h
+index 9a4e072..f2372fc 100644
+--- a/rebuild/include/engine/CCreatureAction_PlayerInteractionViewQuests.h
++++ b/rebuild/include/engine/CCreatureAction_PlayerInteractionViewQuests.h
+@@ -15,6 +15,10 @@
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF330 NOTES).
+ // Needs (defined by the including row, above its first #include): FABLE_RETAIL_BASE_OBJECT, FABLE_RETAIL_CCREATUREACTIONBASE.
+ #include "engine/CCreatureActionBase.h"
++#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONVIEWQUESTS_CTOR
++#include "engine/CIntelligentPointer.h"
++class CThing;
++#endif
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_PlayerInteractionViewQuests : public CCreatureActionBase {
+@@ -23,12 +27,21 @@ public:
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x007EB5D0 ?Clone@CCreatureAction_PlayerInteractionViewQuests@@UBEPAVCCreatureActionBase@@XZ
+     virtual bool IsToHaveEmptyHands() const;                              // slot 36 0x007EB520 ?IsToHaveEmptyHands@CCreatureAction_PlayerInteractionViewQuests@@UBE_NXZ
+     virtual bool IsToReplaceItemIfRemoved() const;                        // slot 37 0x007EB530 ?IsToReplaceItemIfRemoved@CCreatureAction_PlayerInteractionViewQuests@@UBE_NXZ
++#ifdef FABLE_RETAIL_CCREATUREACTION_PLAYERINTERACTIONVIEWQUESTS_CTOR
++    // Opt-in (row 0x007EB490; needs FABLE_RETAIL_CINTELLIGENTPOINTER): Ego_r.pdb + FableWin.pdb
++    // ??0CCreatureAction_PlayerInteractionViewQuests@@QAE@AAVCThingCreatureBase@@PAVCThing@@@Z, and PTarget with its real type. Declaration
++    // only, no layout change. The destructor is compiler generated (both PDBs) and stays undeclared.
++    CCreatureAction_PlayerInteractionViewQuests(CThingCreatureBase& owner, CThing* target);              // 0x007EB490
++    CIntelligentPointer<CThing> PTarget;                     // +0xa8
++};
++#else
+ public:
+     unsigned char PTarget[0x8];                              // +0xa8 CIntelligentPointer<CThing>
+ };
++#endif
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PlayerInteractionViewQuests) == 0xb0);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PlayerInteractionViewQuests, PTarget) == 0xa8);
++FABLE_STATIC_ASSERT_AT(30, sizeof(CCreatureAction_PlayerInteractionViewQuests) == 0xb0);
++FABLE_STATIC_ASSERT_AT(31, offsetof(CCreatureAction_PlayerInteractionViewQuests, PTarget) == 0xa8);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_PlayerInteractionViewQuests {
+diff --git a/rebuild/include/engine/CTCInventoryAbilities.h b/rebuild/include/engine/CTCInventoryAbilities.h
+index 32415a6..bdd020a 100644
+--- a/rebuild/include/engine/CTCInventoryAbilities.h
++++ b/rebuild/include/engine/CTCInventoryAbilities.h
+@@ -156,6 +156,14 @@ public:
+     long GetNumAssignedAbilityRows() const;                                                                      // 0x005EE183
+     long GetNumAssignedReceivedExpressions() const;                                                              // 0x005EE24B
+ #endif
++#ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_ADDABILITYTOCORRECTLIST
++    // Opt-in (row 0x005EEFB7 and its caller 0x005F05E5; needs FABLE_RETAIL_CCHARSTRING): Ego_r.pdb / FableWin.pdb private const members.
++    // Declarations only: no layout change.
++private:
++    CCharString GetAbilityInventoryThingName(EHeroAbility ability) const;                                        // 0x005EDD04
++    void AddAbilityToCorrectList(EHeroAbility ability, std::vector<CCharString>& owned, std::vector<CCharString>& notOwned) const;   // 0x005EEFB7
++public:
++#endif
+ #ifdef FABLE_RETAIL_CTCINVENTORYABILITIES_PRIORITISED
+     // Opt-in (agentSND, 2026-11-10, rows 0x005F64DD / 0x005F6793 CycleAssignedAbilities / CycleAssignedExpressions): Ego_r.pdb +
+     // FableWin.pdb spellings, out of line in retail: ?GetPrioritisedAbilityDefs@CTCInventoryAbilities@@QBEXAAV?$vector@V?$CDefPointer@
+diff --git a/rebuild/include/engine/CThingBuilding.h b/rebuild/include/engine/CThingBuilding.h
+index 981d382..da2a8c2 100644
+--- a/rebuild/include/engine/CThingBuilding.h
++++ b/rebuild/include/engine/CThingBuilding.h
+@@ -15,6 +15,9 @@ class CSimBuildingDef;
+ #include "engine/CGameDefinitionManager.h"
+ class CCameraManagerSetDef; class CMaterialDef; class CEngineGraphic;
+ #endif
++#if defined(FABLE_RETAIL_CTHINGBUILDING_OVERRIDES) && !defined(FABLE_RETAIL_CTHINGBUILDING_DEFINITION)
++#include "engine/CDefPointer.h"
++#endif
+ class CThingBuilding : public CThingGameObject {
+ protected:
+     long ForceOpenCount;
+@@ -106,6 +109,37 @@ public:
+     virtual unsigned long GetProperties() const;  // slot 48, 0x0082D0B0
+ public:
+ #endif
++#ifdef FABLE_RETAIL_CTHINGBUILDING_CTOR
++    // Opt-in (row 0x0052AC10 CThingBuilding::Alloc, which expands it; needs FABLE_RETAIL_CTHINGBUILDING and FABLE_RETAIL_CTHINGGAMEOBJECT_CTOR):
++    // FableWin.pdb ??0CThingBuilding@@QAE@XZ. Body only: no layout change.
++public:
++    CThingBuilding() : CThingGameObject(3), ForceOpenCount(0) { OverrideAutomaticLocking = false; }
++#endif
++#ifdef FABLE_RETAIL_CTHINGBUILDING_OVERRIDES
++    // Opt-in (row 0x0052AC10, whose object holds the class table): the overrides of the retail vftable 0x0124509C that the opt-ins above
++    // leave undeclared. Spellings: Ego_r.pdb and FableWin.pdb. The destructor is compiler generated and stays undeclared (slot 0 0x005299A0
++    // calls ~CThingGameObject 0x00838A00). Declarations only: an override adds no slot and no layout.
++public:
++    virtual bool WorldUpdate();                                          // slot 19
++    virtual bool IsEntitySerialisable() const;                           // slot 22
++    virtual bool DrawGetEditDrawInfo(float, CEditEngineDrawInfo*) const; // slot 25
++    virtual bool DrawGetThingDisplayInformation(CThingDrawInformation*) const;                   // slot 34
++    virtual bool DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&);          // slot 36
++#ifndef FABLE_RETAIL_CTHINGBUILDING_VSLOTS
++    virtual bool DrawIsDisplayingInformation() const;                    // slot 33, 0x0082D070
++    virtual bool IsAffectedByDamage() const;                             // slot 47, 0x00529990
++    virtual unsigned long GetProperties() const;                         // slot 48, 0x0082D0B0
++#endif
++#ifndef FABLE_RETAIL_CTHINGBUILDING_DEFINITION
++    virtual long GetMaterialOnHitByMelee() const;                        // slot 70, 0x0082D6B0
++    virtual long GetFloorMaterial() const;                               // slot 40, 0x0082D7D0
++    virtual bool UseHighDetailQuadTree() const;                          // 0x0082D870
++protected:
++    virtual bool OnCreate();                                             // slot 8, 0x0082D6F0
++    virtual CDefPointer<const class CMaterialDef> PeekPMaterial() const; // 0x0082D5C0
++public:
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CTHINGBUILDING_SETISAVAILABLEFORRESIDENCY_DECL
+ public:
+     void SetIsAvailableForResidency(bool);

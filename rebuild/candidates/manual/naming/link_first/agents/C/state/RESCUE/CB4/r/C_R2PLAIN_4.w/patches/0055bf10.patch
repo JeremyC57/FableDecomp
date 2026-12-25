@@ -1,0 +1,50 @@
+--- a/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp
++++ b/rebuild/src/compiled/00/55/NUISystemCHoverable_UpdateHovering_0055bf10.cpp
+@@ -6,9 +6,10 @@
+ #include "stlport/fable_containers.h"
+ 
+ 
++
++class C2DBoxI { public: long TLX, TLY, BRX, BRY; };
+ namespace NUISystem {
+ struct C2DVector { float X, Y; };
+-struct C2DBoxI { long TLX, TLY, BRX, BRY; };
+ struct CMouse {
+     virtual void m000(); virtual void m001(); virtual void m002(); virtual void m003(); virtual void m004();
+     virtual void m005(); virtual void m006(); virtual void m007(); virtual void m008(); virtual void m009();
+@@ -29,7 +30,6 @@
+ };
+ class CComponent;
+ class CHoverable;
+-bool __fastcall GIsAnyAlreadyHovered(C2DBoxI* mouse, CComponent* component);   // 0x0055BB40
+ class CObserver { public:
+     virtual void o00(); virtual void o01();
+     virtual bool IsListeningTo(long event);          // slot 2 (+0x08)
+@@ -71,7 +71,10 @@
+     virtual void OnHovered();                        // slot 143 (+0x23C)
+     virtual void OnUnhovered();                      // slot 144 (+0x240)
+ };
+-class CHoverable : public CComponentBase, public CObserver { public:
++class CHoverable : public CComponentBase, public CObserver {
++protected:
++    static bool __fastcall GIsAnyAlreadyHovered(C2DBoxI& mouse, CComponent* component);   // 0x0055BB40
++public:
+     unsigned char _pad_0x08[0x158];
+     bool          Hovered;                           // +0x160
+     protected:
+@@ -96,7 +99,7 @@
+         mouse.BRY = (long)(pointer->GetPosition().Y + CManager::GetInstance()->GetMouse()->GetSize().Y);
+     }
+     if (!Hovered) {
+-        if (IsHovered(mouse) && !GIsAnyAlreadyHovered(&mouse, (CComponent*)this)) {
++        if (IsHovered(mouse) && !GIsAnyAlreadyHovered(mouse, (CComponent*)this)) {
+             std::list<CHoverable*> hovered(GAlreadyHovered);
+             for (std::list<CHoverable*>::iterator it = hovered.begin(); it != hovered.end(); ++it) {
+                 CHoverable* other = *it;
+@@ -120,4 +123,4 @@
+         HoverStateChanged();
+     }
+ }
+-}
+\ No newline at end of file
++}

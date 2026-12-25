@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBattleChargeMiss_CCreatureActionBattleChargeMiss_008ce570.cpp
+@@ -56,11 +56,11 @@
+     CIntelligentPointer<CThing> Left;    // +0x114 (PDB +0x12c)
+     CIntelligentPointer<CThing> Right;   // +0x11c (PDB +0x134)
+     virtual void v00();
+-    CCreatureAction_BattleChargeMiss(CThingCreatureBase* owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);
++    CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);
+ };
+ 
+-CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase* owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right)
+-    : CCombatActionBase(*owner, 145, CSoundPair())
++CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right)
++    : CCombatActionBase(owner, 145, CSoundPair())
+     , Left(left)
+     , Right(right)
+ {

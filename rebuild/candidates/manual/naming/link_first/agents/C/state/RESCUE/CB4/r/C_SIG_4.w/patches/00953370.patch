@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonLand_CCreatureActionDragonLand_00953370.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonLand_CCreatureActionDragonLand_00953370.cpp
+@@ -35,7 +35,7 @@
+     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ public:
+     virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
++    CCombatActionBase(CThingCreatureBase& owner, CThing& thing, long actionCode, const CSoundPair& sound);   // 0x00857F30
+ };
+ 
+ class CCreatureAction_DragonLand : public CCombatActionBase { public:
+@@ -44,6 +44,6 @@
+ };
+ 
+ CCreatureAction_DragonLand::CCreatureAction_DragonLand(CThingCreatureBase& owner, CThing& thing)
+-    : CCombatActionBase(&owner, &thing, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(owner, thing, 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+ }
+\ No newline at end of file

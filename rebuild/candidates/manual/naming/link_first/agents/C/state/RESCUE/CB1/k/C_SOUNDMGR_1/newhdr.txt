@@ -1,1 +1,0 @@
-/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/sm/inc engine/CBBBSoundAllocator.h engine/CLHFile.h engine/CLHFileManager.h engine/CSoundManagerLHClass.h engine/CSoundReceiverLH.h engine/LHA_CFile.h

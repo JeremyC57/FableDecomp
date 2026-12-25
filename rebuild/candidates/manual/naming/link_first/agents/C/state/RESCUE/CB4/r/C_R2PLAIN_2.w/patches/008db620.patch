@@ -1,0 +1,36 @@
+--- a/rebuild/src/compiled/00/8d/CModeDragonFireBeam_StartBeamEffect_008db620.cpp
++++ b/rebuild/src/compiled/00/8d/CModeDragonFireBeam_StartBeamEffect_008db620.cpp
+@@ -36,10 +36,12 @@
+ #include "engine/CDefClassBase_GetSubDef.h"
+ #include "engine/C3DVector.h"
+ class CRightHandedSet { public: C3DVector Up, Forward; };
+-struct CTCGraphicAppearance {
+-    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector* position,
+-        CRightHandedSet* axes, float scale);          // 0x004C08C0
++namespace NGraphicAppearance {
++class CTCGraphicAppearance { public:
++    bool GetDummyObject(const CCharString& name, long index, unsigned long flags, C3DVector& position,
++        CRightHandedSet& axes, float scale) const;          // 0x004C08C0
+ };
++}
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+@@ -59,7 +61,7 @@
+     unsigned long  m_presentBits[9];                  // +0x20
+     CInterfaceMap  m_interfaces;                      // +0x44
+     unsigned char  _pad54[0x10];
+-    CTCGraphicAppearance* PGraphicAppearance;         // +0x64
++    NGraphicAppearance::CTCGraphicAppearance* PGraphicAppearance;         // +0x64
+     unsigned char  _pad68[0x70 - 0x68];
+     CDefPointer<const CDefClassBase> m_pDef;   // +0x70
+     CDefPointer<const CDefClassBase> GetDef() const { return m_pDef; }
+@@ -119,7 +121,7 @@
+     CRightHandedSet axes;
+     {
+         CCharString name("DRAGON_MOUTH_DUMMY");
+-        Owner->PGraphicAppearance->GetDummyObject(name, 0, 0, &position, &axes, 1.0f);
++        Owner->PGraphicAppearance->GetDummyObject(name, 0, 0, position, axes, 1.0f);
+     }
+     if (Owner->GetDef()->GetSubDef(&effects) && effects->GetEffectFromString("BEAM_ATTACK", effectType)) {
+         PBeamWeaponEffect = CIntelligentPointer<CThing>(CTCDParticleEmitter::Create(effectType, *(&position), false));

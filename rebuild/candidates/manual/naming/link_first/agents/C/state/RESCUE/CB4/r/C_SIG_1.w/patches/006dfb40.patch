@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp
++++ b/rebuild/src/compiled/00/6d/CTCTrophy_scalardeletingdestructor_006dfb40.cpp
+@@ -7,14 +7,16 @@
+ //   calling CTCTrophy_dtor; re-authored on the proven compiler-generated ??_G (name-only: bytes unchanged).
+ void __cdecl operator delete(void* p);                   // 0x00BFE9BC
+ 
+-class CThing;
+-
+ class CTCTrophy {
+ public:
+-    CTCTrophy(CThing&);   // ??0CTCTrophy@@QAE@AAVCThing@@@Z
+     virtual ~CTCTrophy();                               // 0x006DDB80 (??1CTCTrophy@@UAE@XZ)
+ };
+ 
+-// TU emitter: the PDB constructor (??0CTCTrophy@@QAE@AAVCThing@@@Z) defined with an empty body emits the vtable and with it this
+-//   ??_G (the constructor body itself is its own row; not part of this graded body).
+-CTCTrophy::CTCTrophy(CThing&) { }
++// TU emitter: a new object needs the class table, and with it the compiler writes this ??_G. The implicit copy constructor serves for it, so
++//   this file writes no copy of the constructor 0x006DDAE0.
++namespace {
++CTCTrophy* EmitTrophyDeletingDestructor(const CTCTrophy& other)
++{
++    return new CTCTrophy(other);
++}
++}

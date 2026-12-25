@@ -1,0 +1,45 @@
+--- a/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp
+@@ -48,9 +48,6 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CSoundPair.h"
+ #include "engine/CCreatureAction_OpenChest.h"
+-struct CIntelligentThingPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    FABLE_FORCEINLINE CIntelligentThingPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -68,18 +65,11 @@
+     VF10(0) VF10(1) VF10(2) VF(30) VF(31) VF(32) VF(33)
+     virtual void Stop(long mode);               // slot 34 (+0x88)
+ };
+-namespace NEntityEvents {
+-class __declspec(novtable) CEventBase { public:
+-    virtual void v00();
+-    long m_data;                                // +0x04
+-    CEventBase() : m_data(0) {}
+-};
+-}
+-namespace NEntityEvents {
+-struct CEventOpenedChest : NEntityEvents::CEventBase {         // 0x10 bytes, vtable 0x01274258
+-    CIntelligentThingPointer Chest;             // +0x08
+-    CEventOpenedChest(CThing* chest) : Chest(chest) {}
+-};
++#include "engine/NEntityEvents_CEventOpenedChest.h"
++// The constructor 0x0084B080 is a function of this unit: PerformAction has it expanded, and the linker keeps the one definition.
++NEntityEvents::CEventOpenedChest::CEventOpenedChest(CThing& chest)
++    : PChest(&chest)
++{
+ }
+ class CTCEntityEvents { public:
+     void AddEvent(NEntityEvents::CEventBase* event);           // 0x008113C0
+@@ -107,6 +97,6 @@
+             if (creature->HasTC(TCI_ENTITY_EVENTS))
+                 events = ((CTCEntityEvents*)&creature->GetTC(TCI_ENTITY_EVENTS));
+         }
+-        events->AddEvent(new NEntityEvents::CEventOpenedChest(((CThing*)PChest.GetPItem())));
++        events->AddEvent(new NEntityEvents::CEventOpenedChest(*((CThing*)PChest.GetPItem())));
+     }
+ }
+\ No newline at end of file

@@ -1,0 +1,1 @@
+while ! grep -q done /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/ktchain.log; do sleep 15; done; bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/nd.sh C_ACTION_3 C_ACTION_5 C_ACTION_7 C_ACTION_6 > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/ndchain.log 2>&1

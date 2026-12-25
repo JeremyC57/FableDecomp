@@ -1,5 +1,0 @@
-0087e690	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@	01237f1c
-008c3ee0	?BaseInit@CCreatureAction_ScorpionRecover_Methods@@QAEXXZ	?Initialise@CCombatActionBase@@UAEXXZ	00857520
-00951b20	?push_back@CVector3DList@@QAEXABVC3DVector@@@Z	?push_back@?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAEXABVC3DVector@@@Z	0066e630
-00951b20	??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@PAVCThingCreatureBase@@ABUCVector3DList@@@Z	??0CCreatureAction_DragonTakeOffIntoFlying@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z	009533e0
-009533e0	??0?$CRetailVector@VC3DVector@@@@QAE@ABU0@@Z	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z	006f0810

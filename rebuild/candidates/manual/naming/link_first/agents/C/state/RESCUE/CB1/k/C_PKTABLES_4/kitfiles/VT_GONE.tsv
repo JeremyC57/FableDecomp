@@ -5,3 +5,4 @@ address	head_table	emitter	emitter_table
 00c26a30	??_7CLink_012b4018@@6B@	00c26a30	??_7CStreamLoadHandler@@6B@
 00c26e90	??_7CVtable_012b4030@@6B@	00c26e90	??_7CStreamCompletionQueue@@6B@
 00c26e90	??_7CLink_012b402c@@6B@	00c26e90	??_7CStreamCompletionHandler@@6B@
+01212a58	??_7CListener_00c21ba0@@6B@	01212a58	??_7CVirtualPlayer@@6B@

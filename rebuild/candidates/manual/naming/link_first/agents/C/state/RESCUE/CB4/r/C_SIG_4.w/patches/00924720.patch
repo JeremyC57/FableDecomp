@@ -1,0 +1,44 @@
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FinishAction_00924720.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FinishAction_00924720.cpp
+@@ -6,8 +6,8 @@
+ //   ?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ). Catalog "vfunc_4".
+ // Callees: CCombatActionBase::FinishAction @ 0x00859A20 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature
+ //   +8, PTarget +0xa8), CVectorMap::LowerBound @ 0x0040F020 (the inline unchecked GetKraken(), interface 0xe2 = CTCKraken),
+-//   CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase*, CThing*, long) @ 0x009254C0, CCreatureAction_KrakenLowAttackInto
+-//   (CThingCreatureBase*, CThing*) @ 0x00925560, CCreatureAction_KrakenLowAttackOutOf(CThingCreatureBase&) @ 0x00925680 (all
++//   CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase&, CThing&, long) @ 0x009254C0, CCreatureAction_KrakenLowAttackInto
++//   (CThingCreatureBase&, CThing&) @ 0x00925560, CCreatureAction_KrakenLowAttackOutOf(CThingCreatureBase&) @ 0x00925680 (all
+ //   landed), CThingCreatureBase::SetCurrentAction @ 0x006644F0, ~CCombatActionBase @ 0x0062E900.
+ // Layout: the landed FrameUpdate 0x00924180 (LoopNum +0x114, StartHealth +0x118, CTCKraken Phase +0x60); the kraken's def
+ //   pointer at +0xC holds the low charge loop count at +0x3C.
+@@ -102,7 +102,7 @@
+     }
+ };
+ struct CCreatureAction_KrakenLowAttackInto : CCombatActionBase {    // vtable 0x01290B0C
+-    CCreatureAction_KrakenLowAttackInto(CThingCreatureBase* owner, CThing* thing);   // 0x00925560
++    CCreatureAction_KrakenLowAttackInto(CThingCreatureBase& owner, CThing& thing);   // 0x00925560
+ };
+ struct CCreatureAction_KrakenLowAttackOutOf : CCombatActionBase {   // vtable 0x01290DBC
+     CCreatureAction_KrakenLowAttackOutOf(CThingCreatureBase& creature);   // 0x00925680
+@@ -110,7 +110,7 @@
+ struct CCreatureAction_KrakenLowChargeLoop : CCombatActionBase {   // vtable 0x012909C4
+     long  LoopNum;                              // +0x114 (PDB +0x12c)
+     float StartHealth;                          // +0x118 (PDB +0x130)
+-    CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase* owner, CThing* thing, long loopNum);   // 0x009254C0
++    CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase& owner, CThing& thing, long loopNum);   // 0x009254C0
+     virtual void FinishAction();
+ };
+ 
+@@ -122,9 +122,9 @@
+         ++LoopNum;
+         if (LoopNum < kraken->Def->LowChargeLoops) {
+             CThing* target = PTarget.GetPItem();
+-            Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenLowChargeLoop(&Creature(), target, LoopNum))));
++            Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenLowChargeLoop(Creature(), *target, LoopNum))));
+         } else
+-            Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenLowAttackInto(&Creature(), PTarget.GetPItem()))));
++            Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenLowAttackInto(Creature(), *PTarget.GetPItem()))));
+     } else
+         Creature().SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_KrakenLowAttackOutOf(Creature()))));
+ }
+\ No newline at end of file

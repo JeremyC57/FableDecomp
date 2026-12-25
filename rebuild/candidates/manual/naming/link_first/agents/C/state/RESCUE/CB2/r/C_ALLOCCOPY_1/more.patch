@@ -1,0 +1,43 @@
+diff --git a/rebuild/include/engine/CAppearanceModifierGraphics.h b/rebuild/include/engine/CAppearanceModifierGraphics.h
+index 3f36163..8379c88 100644
+--- a/rebuild/include/engine/CAppearanceModifierGraphics.h
++++ b/rebuild/include/engine/CAppearanceModifierGraphics.h
+@@ -12,7 +12,8 @@ public:
+     CAppearanceModifierGraphics();                                       // 0x0046FECE
+     ~CAppearanceModifierGraphics();                                      // 0x0046FEDB
+ #endif
+-#ifdef FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN
++#if defined(FABLE_RETAIL_APPEARANCE_MODIFIER_ASSIGN) && !defined(FABLE_RETAIL_APPEARANCE_MODIFIER_GRAPHICS_IMPLICIT_ASSIGN)
++    // Opt-out (row 0x0045CC04): the assignment is the compiler's, and the call it makes is vector<CEntry>::operator= 0x0045CC79.
+     CAppearanceModifierGraphics& operator=(const CAppearanceModifierGraphics&);
+ #endif
+     struct CEntry {
+diff --git a/rebuild/include/engine/NSpeechGainManager.h b/rebuild/include/engine/NSpeechGainManager.h
+index bd6dd4e..ee7fcaa 100644
+--- a/rebuild/include/engine/NSpeechGainManager.h
++++ b/rebuild/include/engine/NSpeechGainManager.h
+@@ -47,6 +47,15 @@ public:
+     virtual void Copy(const CDefClassBase*);                             // slot 19 0x0046656A
+     CDialogueLayerDef& operator=(const CDialogueLayerDef&);              // 0x004663AE
+ #endif // FABLE_RETAIL_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_COPY
++#ifdef FABLE_RETAIL_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_COPY_CTOR
++    // Opt-in (rows 0x0046656F and 0x00466281, vector<CDialogueLayerDef>): the copy constructor and the assignment, out of line in retail
++    // (compiler generated in the PDBs), and the overrides that make the class complete; Ego_r.pdb has all five. Excludes the switch above. Declarations only, no layout change.
++    CDialogueLayerDef(const CDialogueLayerDef&);                         // 0x004663E7
++    CDialogueLayerDef& operator=(const CDialogueLayerDef&);              // 0x004663AE
++    virtual void Transfer(CPersistContext&);                             // slot 18
++    virtual void Copy(const CDefClassBase*);                             // slot 19 0x0046656A
++    virtual unsigned long GetSizeofClass();                              // slot 20
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(48, sizeof(CDialogueLayerDef) == 0x40);
+ FABLE_STATIC_ASSERT_AT(49, offsetof(CDialogueLayerDef, ResponseTimeSecsAttack) == 0x28);
+@@ -97,7 +106,7 @@ public:
+     bool IsLayerHead;                                                    // +0x10
+     float OutputGain;                                                    // +0x14
+ };
+-FABLE_STATIC_ASSERT(sizeof(CActiveDialogueInfo) == 0x18);
++FABLE_STATIC_ASSERT_AT(100, sizeof(CActiveDialogueInfo) == 0x18);
+ // Ego_r.pdb ?GetTargetGain@NSpeechGainManager@@YIMABVCActiveDialogueInfo@1@ABV?$vector@VCDialogueLayerDef@NSpeechGainManager@@..@std@@@Z
+ // (retail 0x006E2B70, landed). Declaration only.
+ float __fastcall GetTargetGain(const CActiveDialogueInfo& info, const std::vector<CDialogueLayerDef>& layer_defs);   // 0x006E2B70

@@ -1,6 +1,6 @@
 diff --git a/b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h
 new file mode 100644
-index 0000000..c5261b9
+index 0000000..36c606f
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h
 @@ -0,0 +1,19 @@
@@ -15,8 +15,8 @@ index 0000000..c5261b9
 +class CCreatureAction_AlertAllNearbyToThing : public CCreatureActionBase {
 +public:
 +    CCreatureAction_AlertAllNearbyToThing(CThingAICreature& owner, long radius, const CThing& thing);   // 0x00842370
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x0084C800
++    virtual void PerformAction();   // slot 3 0x0084A7E0
 +protected:
 +    long Radius;                      // +0xa8
 +    const CThing* Thing;              // +0xac
@@ -25,7 +25,7 @@ index 0000000..c5261b9
 +#endif
 diff --git a/b/rebuild/include/engine/CCreatureAction_BeStunned.h b/rebuild/include/engine/CCreatureAction_BeStunned.h
 new file mode 100644
-index 0000000..44529e2
+index 0000000..4166e64
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_BeStunned.h
 @@ -0,0 +1,21 @@
@@ -39,12 +39,12 @@ index 0000000..44529e2
 +class CCreatureAction_BeStunned : public CCreatureActionBase {
 +public:
 +    CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero);   // 0x00865940
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual long GetAnimDelayTime() const;
-+    virtual long GetAnimationTransitionInTime() const;
-+    virtual void Initialise();
-+    virtual void OnAnimationLoaded();
-+    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x00868390
++    virtual long GetAnimDelayTime() const;   // slot 6 0x008659E0
++    virtual long GetAnimationTransitionInTime() const;   // slot 8 0x008659D0
++    virtual void Initialise();   // slot 12 0x008EDA10
++    virtual void OnAnimationLoaded();   // slot 68 0x008ED6E0
++    virtual void PerformAction();   // slot 3 0x008659C0
 +protected:
 +    bool Flip;    // +0xa8
 +};
@@ -123,7 +123,7 @@ index f567787..0e71637 100644
  #endif // FABLE_ENGINE_CCREATUREACTION_DRINK_H
 diff --git a/b/rebuild/include/engine/CCreatureAction_FireMissileTest.h b/rebuild/include/engine/CCreatureAction_FireMissileTest.h
 new file mode 100644
-index 0000000..5da4f9b
+index 0000000..abb1ffd
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_FireMissileTest.h
 @@ -0,0 +1,20 @@
@@ -139,8 +139,8 @@ index 0000000..5da4f9b
 +public:
 +    CCreatureAction_FireMissileTest(CThingCreatureBase& owner, const CThing& target, long globalIndex, const CAnimationEntry& animation, float speed, long c, long d);   // 0x008D5200
 +    CCreatureAction_FireMissileTest(CThingCreatureBase& owner, long globalIndex, const CAnimationEntry& animation, float speed, long c, long d);   // 0x008D5280
-+    virtual CCreatureActionBase* Clone() const;
-+    virtual void PerformAction();
++    virtual CCreatureActionBase* Clone() const;   // slot 11 0x008D63C0
++    virtual void PerformAction();   // slot 3 0x008D5970
 +protected:
 +    CIntelligentPointer<const CThing> PTarget;    // +0xa8
 +    long GlobalIndex;                             // +0xb0

@@ -1,0 +1,46 @@
+diff --git a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+index b502c5e..31225d3 100644
+--- a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
++++ b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a670.cpp
+@@ -1,21 +1,22 @@
+-class CBaseObject;
+-class CBaseObjectPointer;
++// public: virtual __thiscall CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion(void)
++// Leaf: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A670.
++// Name: FableWin.pdb (one PDB name set). The destructor is the implicit one: retail stores no class table in it.
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-struct Sub { char b; };
+-// Leaf: ?DestVal_Music_C@@YIXPAUOwner@@@Z
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
++#define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION_IMPLICIT_DTOR
++#define FABLE_RETAIL_EXPL_RESPONSE_PASS29
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCombatAction_GenericResponseToExplosion.h"
+ 
+-// call target at 0xa01c10: __fastcall method (ecx = this+0x114)
+-// tail-call target at 0x62e900: __fastcall method (ecx = this)
+-struct Owner;
+-
+-void __fastcall DestVal_Music_C(Owner* self)
++namespace {
++void EmitCCombatAction_GenericResponseToExplosionDestructor(CCombatAction_GenericResponseToExplosion* action)   // emits the implicit destructor; not a retail function
+ {
+-    ((CBaseIntelligentPointer*)((Sub*)((char*)self + 0x114)))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+-}
+\ No newline at end of file
++    action->CCombatAction_GenericResponseToExplosion::~CCombatAction_GenericResponseToExplosion();
++}
++}

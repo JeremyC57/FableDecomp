@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBalverineCorneredJumpIntoSky_FinishAction_008ccd70.cpp
+@@ -188,11 +188,9 @@
+     protected: virtual void FinishAction(); public:                        // 0x00859A20
+ };
+ class CCreatureAction_BalverineDropInFromSky : public CCombatActionBase { public:    // vtable 0x0128390C
+-    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase* owner); // 0x008CCBD0
++    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner); // 0x008CCBD0
++    CCreatureAction_BalverineDropInFromSky(CThingCreatureBase& owner, CThing& target);    // 0x008CCC10
+ };
+-namespace N_008ccc10 { struct CCreatureAction_BalverineLungeAttack : CCreatureAction_BalverineDropInFromSky {   // vtable 0x01283A54
+-    CCreatureAction_BalverineLungeAttack(CThingCreatureBase* owner, CThing* target);    // 0x008CCC10
+-}; } using N_008ccc10::CCreatureAction_BalverineLungeAttack;
+ class CCreatureAction_BalverineCorneredJumpIntoSky : public CCombatActionBase { public:
+     C3DVector* EndPos;                                  // +0x114
+     virtual void FinishAction();
+@@ -227,9 +225,9 @@
+                 time = def->IntangibleTime;
+             CCreatureActionBase* next;
+             if (IS_THING_ALIVE(PTarget))
+-                next = new CCreatureAction_BalverineLungeAttack(PCreature, ((CThing*)PTarget.GetPItem()));
++                next = new CCreatureAction_BalverineDropInFromSky(*(CThingCreatureBase*)PCreature, *((CThing*)PTarget.GetPItem()));
+             else
+-                next = new CCreatureAction_BalverineDropInFromSky(PCreature.GetPItem());
++                next = new CCreatureAction_BalverineDropInFromSky(*PCreature.GetPItem());
+             modeManager->AddMode(CCountedPointer<CTCCreatureModeManager::CModeBase>(new CModeIntangible(*(PCreature.GetPItem()), time, next)));
+         }
+         CTCParticleAttacher* particles;

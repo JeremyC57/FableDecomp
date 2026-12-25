@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_LoadFromFile_00507c30.cpp
+@@ -49,6 +49,7 @@
+ #define FABLE_RETAIL_CLEVELLOADER
+ #define FABLE_RETAIL_CTHINGMAPMANAGER
+ #define FABLE_RETAIL_CTHINGMAPMANAGER_INIT
++#define FABLE_RETAIL_CTHINGMAPMANAGER_INIT_REF
+ #define FABLE_RETAIL_CLEVELLOADER_CTOR
+ #define FABLE_RETAIL_CENGINEMANAGER_CLEANUP
+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+@@ -323,7 +324,7 @@
+     }
+ 
+     NProfileTimer::StartProfile("Init thing maps", 0);
+-    PThingMapManager->Init(&World, Maps.size());
++    PThingMapManager->Init(World, Maps.size());
+     NProfileTimer::StartProfile("Load GTNG", 0);
+     CWideString worldName;
+     CAFile::SplitPath(file.GetPathname(), 0, 0, &worldName, 0);

@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/7e/CTCSmashableBarrier_Smash_007eeb20.cpp
++++ b/rebuild/src/compiled/00/7e/CTCSmashableBarrier_Smash_007eeb20.cpp
+@@ -12,6 +12,7 @@
+ //   an inline accessor so it loads BEFORE the second def copy, freeing `this`'s esi for that copy (a direct member read loads late).
+ #include "engine/C3DVector.h"
+ 
++
+ class CThing {
+ public:
+     const C3DVector& GetPos() const;                // 0x004C73D0
+@@ -61,6 +62,9 @@
+     CDefPointer Definition;                              // +0x14
+     CDefPointer GetDef() const { return Definition; }
+     CThing* GetThing() const { return ParentThing; }
++protected:
++    virtual void Smash();                              // 0x007EED20
++public:
+ };
+ 
+ class CTCSmashableBarrier : public CTCSmashableBase {
+@@ -75,4 +79,4 @@
+     CTCSmashableBase::Smash();
+     if (GetDef()->SmashParticleEmitter)
+         CTCDParticleEmitter::Create(GetDef()->SmashParticleEmitter, *(&GetThing()->GetPos()), false);
+-}
+\ No newline at end of file
++}

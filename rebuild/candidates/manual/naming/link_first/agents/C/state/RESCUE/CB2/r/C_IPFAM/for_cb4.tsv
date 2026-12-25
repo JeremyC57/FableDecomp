@@ -1,0 +1,30 @@
+REST	0056e2f0	CCameraPointModeBase	made-up	CB4:OTHER
+REST	005ed070	NCameraModesCScriptModuleBase		CB2:IPTR CB4:OTHER
+REST	0065ee66	CVillageTaskPatrol	made-up	CB4:OTHER
+REST	00666090	CThingCreatureBase	made-up	CB4:OTHER
+REST	007187c0	NCameraModesCScriptModuleGoToLookAt	made-up	CB4:OTHER
+REST	00740450	CModeJackOfBladesScream	made-up	CB2:MODE CB4:OTHER
+REST	008110a0	CEventHitThing	made-up	CB4:OTHER
+REST	00835c20	CThingDeadCreature	made-up	CB4:OTHER
+REST	0084ae00	CEventReceivedMoney	made-up	CB4:OTHER
+REST	0084b010	NEntityEventsCEventExpressionPerformedTo	made-up	CB4:OTHER
+REST	00852d10	CScriptModuleGoToLookAt		CB2:IPTR CB4:OTHER
+REST	00852d90	CScriptModuleTransitionBetweenPoints		CB2:IPTR CB4:OTHER
+REST	008530b0	NCameraModesCScriptModuleOpenChest		CB2:IPTR CB4:OTHER
+REST	00853120	CScriptModuleUseLamp		CB2:IPTR CB4:OTHER
+REST	00853190	NCameraModesCScriptModuleOpenGate		CB2:IPTR CB4:OTHER
+REST	00868220	CModeDrained	made-up	CB2:MODE CB4:OTHER
+REST	008d8120	CModeScorpionKingVulnerable	made-up	CB2:MODE CB4:OTHER
+REST	008d81f0	CModeScorpionKingTailPlunge	made-up	CB2:MODE CB4:OTHER
+REST	008d8580	NCreatureModeCModeDragonHover	made-up	CB2:MODE CB4:OTHER
+REST	008e78c0	CModeBriarRoseConcentrate	made-up	CB2:MODE CB4:OTHER
+REST	0096dd10	CModeScreamerAggressive	made-up	CB2:MODE CB4:OTHER
+REST	00982320	NEntityEventsCEventVillagerInteraction	made-up	CB4:OTHER
+ACTION	00693c70	CCreatureActionBase	made-up	CB4:OTHER
+ACTION	00857e40	CCombatActionBase	made-up	CB2:IPTR CB4:OTHER
+ACTION	00857f30	CCombatActionBase	made-up	CB2:IPTR CB4:OTHER
+ACTION	00858030	CCombatActionBase	made-up	CB2:IPTR CB4:OTHER
+ACTION	008678b0	CCombatAction_GenericStrikeResponseBase		CB2:IPTR CB4:OTHER
+AISTATE	0090151a	CAIStateGroupStealStealableItem	made-up	CB4:AISTATE
+AISTATE	00915290	CAIStateGroup_KidHurtSelfRunToMother	made-up	CB4:OTHER
+AISTATE	0095e260	CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets		CB2:IPTR CB4:OTHER

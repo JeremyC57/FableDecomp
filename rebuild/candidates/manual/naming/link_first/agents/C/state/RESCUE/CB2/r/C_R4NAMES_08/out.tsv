@@ -1,0 +1,11 @@
+0090e590	R4_NAMES_08: CThingCreatureBase::UnsheatheDefaultWeapon not declared in engine/CThingCreatureBase.h (the shared CAIStateGroup_MinionGossip then needs the shared creature class)
+00494380	R4_NAMES_08: ChangeSelection not declared in engine/CFrontendGameComponent.h
+0066f060	R4_NAMES_08: GetEventTypeFromGeneralButtonType not declared in engine/CInputTypeMouseButtonEvent.h
+007eb540	R4_NAMES_08: PTarget is a byte array in engine/CCreatureAction_PlayerInteractionViewQuests.h, needs an opt-in with CIntelligentPointer<CThing>
+00916610	R4_NAMES_08: PThingToPickUp is a byte array in engine/CCreatureAction_PickUpGoods.h, needs an opt-in with CIntelligentPointer<CThing>
+008b0640	R4_NAMES_08: Stop and its virtual not declared in engine/CCombatSequenceBase.h
+0090292b	R4_NAMES_08: IsCombatStateGroup not declared in engine/CAIStateGroup_HoverWanderAroundThing.h
+00a9d730	R4_NAMES_08: Initialise(CMeshDataBank*) not declared in engine/C3DAnimationManager.h
+00a27030	R4_NAMES_08: calls 0x00A9D730, goes with it
+01228dd0	R4_NAMES_08: ~CCRCSymbolMap not declared virtual in engine/CCRCSymbolMap.h
+00b23f00	R4_NAMES_08: engine/CEngineWaterRenderer.h declares SetSeaBodyToRender out of line, retail has it expanded; needs an opt-in with the inline body
