@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CQuadTreeElement_00bddf30.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_CQuadTreeElement_00bddf30.cpp
+@@ -1,10 +1,24 @@
+ // CLocalDetailCacheMap::CQuadTreeElement::CQuadTreeElement(CLocalDetailCacheMap*,long,long,long,long) -- initialize a local-detail tree node
+ // Retail: 0x00BDDF30,119 bytes,thiscall
+ // Leaf: ??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+-#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE
+ #define FABLE_RETAIL_CMOVABLERESOURCE
+ #define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_SUBOBJECTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_CLEARCACHE
++#define FABLE_RETAIL_CLOCALDETAILCACHEMAP_OBJECTTYPECOLLECTION
++#define FABLE_RETAIL_CENGINESTATICMAPFILEBLOCKMANAGER_RELEASEREQUEST
++#include "stlport/fable_containers.h"
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CEngineLandscapeRenderer.h"
++#include "engine/CEngineStaticMapFileBlockManager.h"
+ #include "engine/CLocalDetailCacheMap.h"
++
++inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p, CMovableResource* owner) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p); }
++inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // both PDBs / FableWin.pdb; expanded in the deleting destructor
++
+ CLocalDetailCacheMap::CQuadTreeElement::CQuadTreeElement(CLocalDetailCacheMap* map,long mapx,long mapy,long width,long height)
+     : Map(map)
+ {

@@ -1,0 +1,112 @@
+## 0041c760 obj_old
+GATE2 OK
+## 0041c760 obj
+0041c760.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041c760.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041c760.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 8 OK notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+0041c760.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 149 OK notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00540dd0 obj_old
+GATE2 OK
+## 00540dd0 obj
+00540dd0.obj ??_7CEditBox@NUISystem@@6BCActionParam@1@@ retail 01246b5c slots 1 OK notes 0
+  BOUND 01246b5c from the landed bindings; stored by the instruction at 005407ce, 00540903
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d60 ??_ECEditBox@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00540dd0.obj ??_7CEditBox@NUISystem@@6BCObserver@1@@ retail 01246b64 slots 8 OK notes 0
+  BOUND 01246b64 from the landed bindings; stored by the instruction at 005407c8, 005408fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d50 ??_ECEditBox@NUISystem@@W3AEPAXI@Z ??_G by name
+00540dd0.obj ??_7CEditBox@NUISystem@@6BCUIInterface@1@@ retail 01246b8c slots 156 OK notes 0
+  BOUND 01246b8c from the landed bindings; stored by the instruction at 005407c2, 005408f7
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540dd0 ??_ECEditBox@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00548550 obj_old
+GATE2 OK
+## 00548550 obj
+00548550.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00548550.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00548550.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 8 OK notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+00548550.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 144 OK notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00550c30 obj_old
+GATE2 OK
+## 00550c30 obj
+00550c30.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00550c30.obj ??_7CMesh@NUISystem@@6BCActionParam@1@@ retail 01249f6c slots 1 OK notes 0
+  BOUND 01249f6c from the landed bindings; stored by the instruction at 005501b3, 00550203, 00550248
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c20 ??_ECMesh@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00550c30.obj ??_7CMesh@NUISystem@@6BCObserver@1@@ retail 01249f74 slots 8 OK notes 0
+  BOUND 01249f74 from the landed bindings; stored by the instruction at 005501ac, 005501fc, 00550241
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c10 ??_ECMesh@NUISystem@@W3AEPAXI@Z ??_G by name
+00550c30.obj ??_7CMesh@NUISystem@@6BCUIInterface@1@@ retail 01249f9c slots 149 OK notes 0
+  BOUND 01249f9c from the landed bindings; stored by the instruction at 005501a6, 005501f6, 0055023b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055c4a0 obj_old
+GATE2 OK
+## 0055c4a0 obj
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 8 OK notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 146 OK notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 006463ff obj_old
+GATE2 OK
+## 006463ff obj
+GATE2 OK
+## 0064a450 obj_old
+0064a450.obj ??_7CQuestInfoElementBar@@6B@ retail 0125a444 slots 1 BAD notes 0
+  BOUND 0125a444 from the landed bindings; stored by the instruction at 0064a474, 00656b40
+  BAD the type descriptor in front of 0125a444 names CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@
+  0 BAD 0064fdb4 ?v00@CQuestInfoElement@@UAEXXZ want ?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 006463ff is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 0064a450 obj
+0064a450.obj ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a444 slots 4 OK notes 0
+GATE2 OK
+## 00656b1b obj_old
+00656b1b.obj ??_7CQuestInfoElementBar@@6B@ retail 0125a444 slots 1 BAD notes 0
+  BOUND 0125a444 from the landed bindings; stored by the instruction at 0064a474, 00656b40
+  BAD the type descriptor in front of 0125a444 names CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@
+  0 BAD 0064fdb4 ?v00@CQuestInfoElement@@UAEXXZ want ?DrawAt@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 006463ff is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 00656b1b obj
+00656b1b.obj ??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a444 slots 4 OK notes 0
+GATE2 OK

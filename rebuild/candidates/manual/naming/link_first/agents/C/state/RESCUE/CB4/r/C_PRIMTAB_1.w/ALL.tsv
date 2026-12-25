@@ -24,6 +24,7 @@ row	new_names
 0045fede	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z
 004600c6	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z
 0047200d	??_GCOpinionDeedReactionDef@@UAEPAXI@Z
+00472033	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ
 006710e0	??_GCThingCreatureDef@@UAEPAXI@Z
 00466426	?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ
 0046642a	??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
@@ -239,3 +240,7 @@ row	new_names
 00b28cf0	??_GCEngineStateBlocks@@UAEPAXI@Z
 00bddfb0	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
 00bde020	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddb90	?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddf30	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+00bde390	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z

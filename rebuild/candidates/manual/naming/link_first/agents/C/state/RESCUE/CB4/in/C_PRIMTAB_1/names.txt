@@ -8,3 +8,7 @@
 00b28cf0=??_GCEngineStateBlocks@@UAEPAXI@Z
 00bddfb0=??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
 00bde020=?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddb90=?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00=?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddf30=??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+00bde390=?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/96/CCreatureActionPickUpJug_Clone_009680d0.cpp b/rebuild/src/compiled/00/96/CCreatureActionPickUpJug_Clone_009680d0.cpp
-index 7d25dfe..88d1326 100644
+index 7d25dfe..dee39e1 100644
 --- a/rebuild/src/compiled/00/96/CCreatureActionPickUpJug_Clone_009680d0.cpp
 +++ b/rebuild/src/compiled/00/96/CCreatureActionPickUpJug_Clone_009680d0.cpp
 @@ -1,22 +1,35 @@
@@ -23,7 +23,7 @@ index 7d25dfe..88d1326 100644
 -};
 -
 -CCreatureActionBase* CCreatureAction_PickUpJug::Clone()
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_DEF_CLASS_BASE

@@ -1,0 +1,1806 @@
+## 00c088d0 obj_old
+GATE2 OK
+## 00c088d0 obj
+GATE2 OK
+## 00c08940 obj_old
+GATE2 OK
+## 00c08940 obj
+GATE2 OK
+## 00c08b80 obj_old
+GATE2 OK
+## 00c08b80 obj
+GATE2 OK
+## 00c09380 obj_old
+00c09380.obj ??_7CActionBase_00c09380@@6B@ retail 012b1a64 slots 1 BAD notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  0 BAD 00bfea08 ??_ECActionBase_00c09380@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.obj ??_7CContainer_00c09380@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CRoot_00c09380@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+00c09380.obj ??_7CRoot_00c09380@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c09380@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+GATE2 BAD
+## 00c09380 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c147b0 obj_old
+00c147b0.obj ??_7CVtable_012b2828@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ??_ECVtable_012b2828@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c147b0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c147d0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c147d0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c147d0.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c147d0.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c147d0.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c147d0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c147d0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c147f0 obj_old
+GATE2 OK
+## 00c147f0 obj
+GATE2 OK
+## 00c14800 obj_old
+GATE2 OK
+## 00c14800 obj
+GATE2 OK
+## 00c14810 obj_old
+GATE2 OK
+## 00c14810 obj
+GATE2 OK
+## 00c14820 obj_old
+GATE2 OK
+## 00c14820 obj
+GATE2 OK
+## 00c14860 obj_old
+GATE2 OK
+## 00c14860 obj
+GATE2 OK
+## 00c14890 obj_old
+GATE2 OK
+## 00c14890 obj
+GATE2 OK
+## 00c148c0 obj_old
+GATE2 OK
+## 00c148c0 obj
+GATE2 OK
+## 00c14930 obj_old
+GATE2 OK
+## 00c14930 obj
+GATE2 OK
+## 00c14970 obj_old
+GATE2 OK
+## 00c14970 obj
+GATE2 OK
+## 00c149e0 obj_old
+GATE2 OK
+## 00c149e0 obj
+GATE2 OK
+## 00c14a50 obj_old
+GATE2 OK
+## 00c14a50 obj
+GATE2 OK
+## 00c14ad0 obj_old
+GATE2 OK
+## 00c14ad0 obj
+GATE2 OK
+## 00c14b20 obj_old
+GATE2 OK
+## 00c14b20 obj
+GATE2 OK
+## 00c14b50 obj_old
+GATE2 OK
+## 00c14b50 obj
+GATE2 OK
+## 00c14bc0 obj_old
+GATE2 OK
+## 00c14bc0 obj
+GATE2 OK
+## 00c14c30 obj_old
+GATE2 OK
+## 00c14c30 obj
+GATE2 OK
+## 00c14c40 obj_old
+GATE2 OK
+## 00c14c40 obj
+GATE2 OK
+## 00c14ca0 obj_old
+GATE2 OK
+## 00c14ca0 obj
+GATE2 OK
+## 00c14d00 obj_old
+GATE2 OK
+## 00c14d00 obj
+GATE2 OK
+## 00c15160 obj_old
+00c15160.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15160 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c151e0 obj_old
+GATE2 OK
+## 00c151e0 obj
+GATE2 OK
+## 00c15220 obj_old
+GATE2 OK
+## 00c15220 obj
+GATE2 OK
+## 00c15230 obj_old
+GATE2 OK
+## 00c15230 obj
+GATE2 OK
+## 00c15240 obj_old
+GATE2 OK
+## 00c15240 obj
+GATE2 OK
+## 00c15250 obj_old
+GATE2 OK
+## 00c15250 obj
+GATE2 OK
+## 00c15260 obj_old
+GATE2 OK
+## 00c15260 obj
+GATE2 OK
+## 00c15290 obj_old
+00c15290.obj ??_7?$PKCTRList@VCEventScript@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15290.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15290 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c152b0 obj_old
+GATE2 OK
+## 00c152b0 obj
+GATE2 OK
+## 00c152c0 obj_old
+GATE2 OK
+## 00c152c0 obj
+GATE2 OK
+## 00c152d0 obj_old
+GATE2 OK
+## 00c152d0 obj
+GATE2 OK
+## 00c152f0 obj_old
+GATE2 OK
+## 00c152f0 obj
+GATE2 OK
+## 00c15310 obj_old
+GATE2 OK
+## 00c15310 obj
+GATE2 OK
+## 00c15330 obj_old
+GATE2 OK
+## 00c15330 obj
+GATE2 OK
+## 00c15340 obj_old
+GATE2 OK
+## 00c15340 obj
+GATE2 OK
+## 00c15350 obj_old
+GATE2 OK
+## 00c15350 obj
+GATE2 OK
+## 00c15360 obj_old
+GATE2 OK
+## 00c15360 obj
+GATE2 OK
+## 00c15370 obj_old
+GATE2 OK
+## 00c15370 obj
+GATE2 OK
+## 00c15380 obj_old
+00c15380.obj ??_7?$PKCTRList@VCEventScript@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15380.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c15380 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c153a0 obj_old
+00c153a0.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153a0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c153a0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c153f0 obj_old
+00c153f0.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153f0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c153f0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c15400 obj_old
+GATE2 OK
+## 00c15400 obj
+GATE2 OK
+## 00c15420 obj_old
+00c15420.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c15420.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15420 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c15450 obj_old
+00c15450.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c15450.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c15450 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c154a0 obj_old
+00c154a0.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154a0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154a0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c154b0 obj_old
+GATE2 OK
+## 00c154b0 obj
+GATE2 OK
+## 00c154d0 obj_old
+00c154d0.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154d0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c154d0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c15540 obj_old
+GATE2 OK
+## 00c15540 obj
+GATE2 OK
+## 00c2a300 obj_old
+GATE2 OK
+## 00c2a300 obj
+GATE2 OK
+## 00c2c590 obj_old
+GATE2 OK
+## 00c2c590 obj
+GATE2 OK
+## 00c2c600 obj_old
+GATE2 OK
+## 00c2c600 obj
+GATE2 OK
+## 00c2c6b0 obj_old
+00c2c6b0.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 1 BAD notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  0 BAD 00c2c590 ?v00@CFlagOverride@@UAEXXZ want ?GetLeafDataFromWindow@CTCCameraPointFixedPoint_00c2c590@@QAEXPAX_N@Z
+  RETAIL_LONGER next dword 00c2c600 is a manifest function start
+00c2c6b0.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c2c6b0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2c6e0 obj_old
+GATE2 OK
+## 00c2c6e0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2c700 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c700.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c700.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2c700.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c700.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c700.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2c700 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2c710 obj_old
+00c2c710.obj ??_7CVtable_012b463c@@6B@ retail 012b463c slots 1 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  0 BAD 00bfea08 ??_ECVtable_012b463c@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c2c710 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2c730 obj_old
+GATE2 OK
+## 00c2c730 obj
+GATE2 OK
+## 00c2c750 obj_old
+GATE2 OK
+## 00c2c750 obj
+GATE2 OK
+## 00c2c7e0 obj_old
+GATE2 OK
+## 00c2c7e0 obj
+GATE2 OK
+## 00c2c8f0 obj_old
+GATE2 OK
+## 00c2c8f0 obj
+GATE2 OK
+## 00c2c970 obj_old
+GATE2 OK
+## 00c2c970 obj
+GATE2 OK
+## 00c2c9d0 obj_old
+GATE2 OK
+## 00c2c9d0 obj
+GATE2 OK
+## 00c2ca40 obj_old
+GATE2 OK
+## 00c2ca40 obj
+GATE2 OK
+## 00c2cad0 obj_old
+GATE2 OK
+## 00c2cad0 obj
+GATE2 OK
+## 00c2cbd0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cbd0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cbd0.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cbd0.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cbd0.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cbd0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cbd0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2cc60 obj_old
+00c2cc60.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+00c2cc60.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+00c2cc60.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cc60.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c2cc60.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 00c2cc60 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2cd90 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cd90.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cd90.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2cd90.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cd90.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cd90.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2cd90 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2cdc0 obj_old
+GATE2 OK
+## 00c2cdc0 obj
+GATE2 OK
+## 00c2cfe0 obj_old
+00c2cfe0.obj ??_7CVtable_012b46b8@@6B@ retail 012b46b8 slots 1 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CVtable_012b46b8@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c2ce50 is a manifest function start
+??_7CVtable_012b46b8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c2cfe0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2d030 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d030.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d030.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d030.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d030.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d030.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d030 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2d080 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d080.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d080.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d080.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d080.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d080.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d080 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c2d0a0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d0a0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d0a0.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+00c2d0a0.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d0a0.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d0a0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c2d0a0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c38400 obj_old
+GATE2 OK
+## 00c38400 obj
+GATE2 OK
+## 00c38410 obj_old
+GATE2 OK
+## 00c38410 obj
+GATE2 OK
+## 00c38470 obj_old
+00c38470.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  0 BAD 00bfea08 ?v00@CConstraintBase_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c38470.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 1 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?v00@CConstraintBase_00c38470@@UAEXXZ want ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  RETAIL_LONGER next dword 00c38600 is a manifest function start
+00c38470.obj ??_7CConstraintSlot_00c38470@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CConstraintSlot_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c38470 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c38570 obj_old
+00c38570.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38570.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD
+## 00c38570 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 00c38600 obj_old
+GATE2 OK
+## 00c38600 obj
+GATE2 OK
+## 00c38680 obj_old
+GATE2 OK
+## 00c38680 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01210a00 obj_old
+GATE2 OK
+## 01210a00 obj
+GATE2 OK
+## 01211940 obj_old
+GATE2 OK
+## 01211940 obj
+GATE2 OK
+## 01211952 obj_old
+GATE2 OK
+## 01211952 obj
+GATE2 OK
+## 01211964 obj_old
+GATE2 OK
+## 01211964 obj
+GATE2 OK
+## 01211976 obj_old
+GATE2 OK
+## 01211976 obj
+GATE2 OK
+## 01211988 obj_old
+GATE2 OK
+## 01211988 obj
+GATE2 OK
+## 0121199a obj_old
+GATE2 OK
+## 0121199a obj
+GATE2 OK
+## 012119af obj_old
+GATE2 OK
+## 012119af obj
+GATE2 OK
+## 012119c1 obj_old
+GATE2 OK
+## 012119c1 obj
+GATE2 OK
+## 01211ad0 obj_old
+01211ad0.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@UCEvent@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+01211ad0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211ad0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01211af0 obj_old
+01211af0.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCEventScript@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+01211af0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 01211af0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213910 obj_old
+GATE2 OK
+## 01213910 obj
+GATE2 OK
+## 01213922 obj_old
+GATE2 OK
+## 01213922 obj
+GATE2 OK
+## 01213940 obj_old
+GATE2 OK
+## 01213940 obj
+GATE2 OK
+## 01213952 obj_old
+GATE2 OK
+## 01213952 obj
+GATE2 OK
+## 0121395a obj_old
+GATE2 OK
+## 0121395a obj
+GATE2 OK
+## 0121396f obj_old
+GATE2 OK
+## 0121396f obj
+GATE2 OK
+## 01213981 obj_old
+GATE2 OK
+## 01213981 obj
+GATE2 OK
+## 01213993 obj_old
+GATE2 OK
+## 01213993 obj
+GATE2 OK
+## 012139a5 obj_old
+GATE2 OK
+## 012139a5 obj
+GATE2 OK
+## 012139b7 obj_old
+GATE2 OK
+## 012139b7 obj
+GATE2 OK
+## 012139db obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139db.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139db.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+012139db.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139db.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139db.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 012139db obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 012139e3 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139e3.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139e3.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+012139e3.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139e3.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139e3.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 012139e3 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 012139eb obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139eb.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139eb.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+012139eb.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139eb.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139eb.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 012139eb obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 012139f6 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139f6.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139f6.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+012139f6.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139f6.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139f6.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 012139f6 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213a0b obj_old
+01213a0b.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+01213a0b.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+01213a0b.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+01213a0b.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01213a0b.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 01213a0b obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213a13 obj_old
+01213a13.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+01213a13.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+01213a13.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+01213a13.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01213a13.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 01213a13 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213a1e obj_old
+01213a1e.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+01213a1e.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+01213a1e.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+01213a1e.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01213a1e.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 01213a1e obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213a29 obj_old
+01213a29.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CContainerRoot@@UAEXXZ want ;__purecall
+  1 BAD 00bfea08 ?v01@CContainerRoot@@UAEXXZ want ;__purecall
+  2 BAD 00bfea08 ?v02@CContainerRoot@@UAEXXZ want ;__purecall
+  3 BAD 00bfea08 ?v03@CContainerRoot@@UAEXXZ want ;__purecall
+  4 BAD 00c09890 ?v04@CContainerRoot@@UAEXXZ want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+01213a29.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 12 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CEventContainer@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?v01@CContainerRoot@@UAEXXZ want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?v02@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?v03@CContainerRoot@@UAEXXZ want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 BAD 00c2d080 ?v04@CContainerRoot@@UAEXXZ want ??_GCEventContainer@@UAEPAXI@Z
+  5 BAD 00c151a0 ?v05@CContainerRoot@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?v06@CContainerRoot@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?v07@CContainerRoot@@UAEXXZ want ?Find_00c151c0@T@@QAE_NPAX@Z
+  8 BAD 00c151e0 ?v08@CContainerRoot@@UAEXXZ want ?Remove@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z
+  9 BAD 00c15200 ?v09@CContainerRoot@@UAEXXZ want ?Add_00c15200@T@@QAEXH@Z
+  10 BAD 00c153a0 ?v10@CContainerRoot@@UAEXXZ want ?ForEach@?$PKCTRList@UCEvent@@@@UAEXPAX@Z
+  11 BAD 00c15220 ?Next@CContainerRoot@@UAEPAUCEvent@@XZ want ?GetFirst@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@XZ
+  RETAIL_LONGER next dword 00c15230 is a manifest function start
+01213a29.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+01213a29.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CFlagOverrideBase@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01213a29.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+GATE2 BAD
+## 01213a29 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213a80 obj_old
+01213a80.obj ??_7CVtable_012b46b8@@6B@ retail 012b46b8 slots 1 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?v00@CVtable_012b46b8@@UAEXXZ want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c2ce50 is a manifest function start
+??_7CVtable_012b46b8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 01213a80 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01213aa0 obj_old
+??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01213aa0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@CEventContainer@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECEventContainer@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@UCEvent@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@UCEvent@@@@UAEPAUCEvent@@PBU2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@UCEvent@@@@UAEXPAUCEvent@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213aa0.obj ??_7CEventScript@@6B@ retail 012b46fc slots 8 BAD notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  0 BAD 00c2c750 ?Register@CEventScript@@UAEXXZ want ?Register@CParticleProgram_00c2c750@@QAEXXZ
+  1 BAD 00c2c7e0 ?CreateEvent@CEventScript@@UAEPAUCEvent@@PAUCEventTarget@@PAX1@Z want ?CreateParryBlockEvent@CCombatEventSource_00c2c7e0@@QAEPAUCEvent_00c2c7e0@@PAUCTarget_00c2c7e0@@PAX1@Z
+  2 BAD 00c2cad0 ?CreateInstance@CEventScript@@UAEPAXPAX0PBUCEventPosition@@00@Z want ?CreateInstance@CCombat_00c2cad0@@QAEPAXPAX0PBUC3DVector_00c2cad0@@00@Z
+  3 BAD 00c2c970 ?GetEventCount@CEventScript@@UAEJXZ want ?Query@CHTE_Executioner_00c2c970@@QAEJXZ
+  4 BAD 00c2c9d0 ?GetEventByIndex@CEventScript@@UAEPAUCEvent@@J@Z want ?Query@CHTE_Executioner_00c2c9d0@@QAEJPAX@Z
+  5 BAD 00c2c730 ?GetFlagOverride@CEventScript@@UAEPAVCFlagOverrideBase@@XZ want ?GetMemberAddress_00c2c730@T@@QAEPAUSub@@XZ
+  6 BAD 00c2ca40 ?CreateEventFromParameters@CEventScript@@UAEPAUCEvent@@PAX00000@Z want ?CreateParryBlockEvent@CCombat_00c2ca40@@QAEPAXPAX00000@Z
+  7 OK 00c2d0a0 ??_ECEventScript@@UAEPAXI@Z ??_G by name
+01213aa0.obj ??_7CFlagOverrideBase@@6B@ retail 012b2828 slots 3 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 BAD 00c147b0 ??_ECFlagOverrideBase@@UAEPAXI@Z want ??_GCVtable_012b2828@@UAEPAXI@Z
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213aa0.obj ??_7CScriptRoot@@6B@ retail 012b463c slots 8 BAD notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 BAD 00c2c710 ??_ECScriptRoot@@UAEPAXI@Z want ??_GCVtable_012b463c@@UAEPAXI@Z
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213aa0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 01213aa0 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01214750 obj_old
+GATE2 OK
+## 01214750 obj
+GATE2 OK
+## 01214762 obj_old
+01214762.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  0 BAD 00bfea08 ?v00@CConstraintBase_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+01214762.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 1 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?v00@CConstraintBase_00c38470@@UAEXXZ want ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  RETAIL_LONGER next dword 00c38600 is a manifest function start
+01214762.obj ??_7CConstraintSlot_00c38470@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CConstraintSlot_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 01214762 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 0121476a obj_old
+0121476a.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  0 BAD 00bfea08 ?v00@CConstraintBase_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+0121476a.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 1 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  0 BAD 00c38410 ?v00@CConstraintBase_00c38470@@UAEXXZ want ?DeleteMe@CConstraintRepeat_00c38470@@UAEXXZ
+  RETAIL_LONGER next dword 00c38600 is a manifest function start
+0121476a.obj ??_7CConstraintSlot_00c38470@@6B@ retail 012b2828 slots 1 BAD notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  0 BAD 00bfea08 ?v00@CConstraintSlot_00c38470@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 0121476a obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 0121477f obj_old
+0121477f.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+0121477f.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD
+## 0121477f obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 01214787 obj_old
+01214787.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+01214787.obj ??_7CConstraintRepeat_00c38470@@6B@ retail 012b53b0 slots 4 BAD notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 BAD 00c38680 ??_ECConstraintRepeat_00c38470@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 BAD
+## 01214787 obj
+Traceback (most recent call last):
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
+    r1,lines,flt=bound_table(vs,mang)
+                 ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
+    now,head=b7(); L=[]; t=now.get(AN(vs),set())
+             ~~^^
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
+    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
+  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
+    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
+                                                                              ~~~^^^^^^^^^
+ValueError: invalid literal for int() with base 16: '-'
+## 0121479c obj_old
+GATE2 OK
+## 0121479c obj
+GATE2 OK

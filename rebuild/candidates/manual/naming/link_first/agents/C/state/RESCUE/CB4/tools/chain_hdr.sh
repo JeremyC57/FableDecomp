@@ -17,6 +17,6 @@ for f in sys.argv[1:]:
     if f not in t: open(p,'a').write(('' if t.endswith('\n') else '\n')+'\t'.join([f,hashlib.sha1(b).hexdigest(),str(b.count(b'\n')),'stage/'+f,kind,hs])+'\n')
 P
 git checkout -q -- .; git checkout -q --detach $B; for f in $NEW; do [ -e $f ] && echo "header still there"; done
-for d in $L/b/$K $KITS/$K; do for f in CATALOG_EDITS ORACLE_EDITS DESCRIPTIVE LABELS MANIFEST_RELABEL NOHOME_BOOK HOME_CHANGE OPEN_CALLERS; do [ -s $I/$f.tsv ] && cp $I/$f.tsv $d/; done; [ -s $I/RESIDUAL_ADD.txt ] && { sed -i "/^$/d" $d/RESIDUAL_OK.tsv; cat $I/RESIDUAL_ADD.txt >> $d/RESIDUAL_OK.tsv; }; done; mkdir -p $KITS/$K/logs; cp $I/HAND.tsv $KITS/$K/logs/
+for d in $L/b/$K $KITS/$K; do for f in CATALOG_EDITS ORACLE_EDITS DESCRIPTIVE LABELS MANIFEST_RELABEL NOHOME_BOOK HOME_CHANGE OPEN_CALLERS; do [ -s $I/$f.tsv ] && cp $I/$f.tsv $d/; done; [ -s $I/DIFFCOPY_OK.txt ] && cp $I/DIFFCOPY_OK.txt $d/; [ -s $I/RESIDUAL_ADD.txt ] && { sed -i "/^$/d" $d/RESIDUAL_OK.tsv; cat $I/RESIDUAL_ADD.txt >> $d/RESIDUAL_OK.tsv; }; done; mkdir -p $KITS/$K/logs; cp $I/HAND.tsv $KITS/$K/logs/
 python3 $L/tools/anontab.py $L/b/$K $KITS/$K
 bash $L/tools/post_cb.sh $K ${B:0:10} "$2" $3 > $L/$K.post.log 2>&1; tail -4 $L/$K.post.log; tail -2 $L/$K.pk5.txt; bash $L/tools/sd_cb.sh $K | tail -2; echo "CHAINDONE $K $B"

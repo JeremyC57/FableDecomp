@@ -8,7 +8,7 @@
 // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
 // inlined as the base copy constructor @ 0x006DFB90 plus this class's vtable store
 // (0x0125F9F4, named through rtti-vtables.tsv). sizeof = 0xc0. One of 196 bodies of this shape.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE

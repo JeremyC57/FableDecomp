@@ -1,3 +1,0 @@
-address	from	to	rule
-004da939	NODUPLICATES	ANY	constructor written in the class header: Ego_r.pdb and FableWin.pdb both take it from tc_register.obj, the object of the component factories and not of the class; all 19 calls in Fable.exe stand in that object, and 0x0072A630 and 0x0072E690, which stand in others, expand it; both rows expand it now, so the compiler writes a pick-any copy (32 bytes, equal)
-004e1437	NODUPLICATES	ANY	compiler-generated destructor (the class records of all three PDBs mark it so); its only caller is the deleting destructor 0x004E141B

@@ -6,15 +6,15 @@ CB3 is paused by the owner's decision (three builders) after C_CTCTAB_5. Nothing
 | Kit | State |
 |---|---|
 | C_CTCTAB_1, C_CTCTAB_3 | landed |
-| C_CTCBASE_1 | gate passed b5c0a80374, stored 63336abad5, queued at A |
-| C_CTCTAB_5 | see the last section of this file |
+| C_CTCBASE_1 | landed 817d65951a |
+| C_CTCTAB_5 | gate PASS at a5a606fdc8, waits for landing (section 6) |
 | C_CTCTAB_4 | 49 rows, 25 headers, inputs complete in in/C_CTCTAB_4, NOT built. Before the build: `tools/rebase_in.sh C_CTCTAB_4 e7c607e0da <head>` (headers changed by _3, _5, CTCBASE_1), pretest_ht.sh, vtpre.sh, uckpre.sh, research/overlap.py. README draft readme_ctab4.md. HOME_CHANGE 0x004C6FB0 (COMPGEN in both PDBs, on the MAY list). Row 0x0079D110 keeps its own class (reason in the draft). 0x0071E130, 0x004C6FB0, 0x0071EE50 are in it and close table 0x01265BB0. |
 | C_CTCTAB_2 | 28 rows nv/ct2.rows, tables tt/T2.tsv, sources from run tt/t2 (out/src) and tt/t2/handsrc, headers tt/t2/hand. Homes to rename: 007306c0 ?OnInitialActivate@CTCDoor@@UAEXXZ, 007311f0 ?FrameUpdate@CTCDoor@@UAEXXZ, 007f59c0 ?OnInitialActivate@CTCTargetingBase@@UAEXXZ. Hand drafts nv/del1/d. in/ not filled yet (tools/tokit.py). |
 | C_CTCLIST_1 | 0x004B8920 (_List_base<CIntelligentPointer<CThing>> constructor, pick-any, no HOME_CHANGE line) and its callers 004dda37 004ddaed 004ded6f 004defa7 004df2d4 004e748a 0065b400. Drafts tt/h5/ (0065b400 missing), header tt/t2/hand/stlport/fable_thing_pointer_list.h. NOT compiled: 004dda37 004ddaed 004ded6f 004df2d4. The first three have short class tables of their own (CTCTargetingAI 012411fc, CTCThingOwner 012412a4, CTCParticleAttachmentTracker 01241ab4): give them the whole virtual list in the same kit. Take 004defa7 004df2d4 004e748a 0065b400 from the head. |
 
 ## 2. What is left of the CTC and SCRIPT tables
 LEFT_TABLES.tsv has every table of the two groups: state, group, order, address, name, fault, the list in tt/ that holds it, and each row that has not landed with the kit it belongs to (made from GROUPS2.tsv and the kits' row lists; not measured again on the head).
-- CTC: 315 tables. 113 done, 26 closed by C_CTCTAB_5, 22 by C_CTCTAB_4, 26 by C_CTCTAB_2 (these need _4 or _2 to land), 128 open. The open ones: 76 in tt/M2.tsv (run m2), 22 in tt/M3.tsv, 30 in no list yet.
+- CTC: 315 tables. 106 done, 28 closed by C_CTCTAB_5, 22 by C_CTCTAB_4, 26 by C_CTCTAB_2 (these need _4 or _2 to land), 133 open (05:58: five that only a signature kit had touched, 01266314 0126cb60 0126cb7c 0126ffb4 0126ffcc, stood under done by mistake; measured, still short; HANDOVER_TABLES/ROWS.tsv has them right). The others: 76 in tt/M2.tsv (run m2), 22 in tt/M3.tsv, 30 in no list yet.
 - SCRIPT: 130 tables, all open: tt/S1.tsv (31 tables, 84 rows; order 1), tt/S3.tsv (96 tables, 120 rows; order 3), 3 in no list.
 - Next runs in this order: m2 (the folder has no vt/ any more, the tool makes it again), s1, then M3 and S3. Command: `r2s/tabtool.sh tt/m2 tt/M2.tsv` (takes trial.lock itself; about 30-60 minutes, hand sources in tt/m2/handsrc and tt/m2/hand/engine are used).
 - Table 0x0126AE78/94 (CTCGraphicAppearanceSprite: 0077c3e0 0077c440 0077c7e0) and 0x0125FC54 (006ddae0 006ddb80 006dfb40) are free now.
@@ -50,12 +50,29 @@ C_NONAME_3 (33 rows, readme_nn3.md) before C_NONAME_2 (readme_nn2.md; 00eed280 0
 - dircheck.py and names_chk.sh find spellings that a kit makes worse (0x00731DB0: class key of CSpotLightInfo). dircheck reads the build's objects in b/, so it still shows the old state after stagesub.py.
 - cl under Wine hangs on `#error` and on a missing source file until its time limit.
 
-## 6. C_CTCTAB_5 (last kit)
-- C_CTCBASE_1 LANDED 817d65951a; build on e638f4e6d3 or later. CB2: step 6b counts copies in thin rows INSIDE the kit against strong homes too: look before the build.
-- main: 0x0071A730 claimed; build on 16b4b83b53 or newer (vtgate2.py changed). Second machine owns the CTC/SCRIPT groups and has STATE.md + drafts of 03:32 UTC: send main only what changes in them after that.
-- 0x004E74F8 (~CTCCarrying) and 0x004E74DC OUT; two tries on its unused copies (measured on tt/t5/handsrc/004e74f8.cpp). (1) size setting to the end of the file: ~vector<pair<long,CIntelligentPointer<CThing>>> has 30 bytes and ~CVectorMap<...> is a 5-byte jump, Fable.exe 0x004E34EC has 35. (2) `#pragma optimize("", on)` as last line: ~vector right, ~CVectorMap still 5, and ??_G of the pair (0x004DA6A9) gets 33 instead of 31. Not tried: the two switches of the home's own file 0x004E34EC (FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE, FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL).
-- C_CTCTAB_5 has 61 rows and 23 headers. 0x007C8560, 0x007E0B90 and 0x0071A730 came in as thin rows (step 6b clashes that CB2's newdef.py found before the build). 0x0066126B left out: as a thin row of 0x0065B400 it brings a new unused differing copy of ~set<long> (source nv/keep_t5/0066126b.cpp).
-- kit_tests.py / pretest_ht.sh with single rows: name the PARENT of a thin row too, else the thin row is compiled with HEAD's text of the parent (looks like LINK_FAIL).
-- Build line now in nv/line4.sh; build held by nv/slot.sh while two other full builds run.
-- 04:01 container restarted during the build; build started again (line4.sh, gqt.sh started new; trialctl not)
-- 04:46 first build: 6b 0 clashes but 1 outside copy (0x0072A730, claimed C): thin row of 0x0072A630 now, 62 rows + 007e2d70 joined; EXPECTED_ADD.tsv 007c7720; rebuild started
+- kit_tests.py / pretest_ht.sh with single rows: name the PARENT of a thin row too, else the thin row is compiled with HEAD's text of the parent and the test ends in LINK_FAIL.
+- A test links the row's whole object: when the object holds a class table, the test has to define every virtual function of the class (examples: tests of 0x0071A730, 0x007E2760).
+- vtbetter.py with a removed table name that stands for several addresses at HEAD needs VTB_HEAD_OBJ (the gate sets it; tools/st6fix.sh does now).
+- A row outside the kit with a differing copy of a home that goes pick-any stops step 6b ("outside copies listed"): make it a thin row, or cure it (0x0072A730).
+- Tables whose rows landed only with a signature or name kit are NOT done: measure them (five such tables were wrongly "done" in LEFT_TABLES.tsv, corrected 06:00).
+
+## 6. C_CTCTAB_5 (last kit of CB3)
+63 rows, 23 headers, closes 28 tables. ACCEPTED by main at stage sha 2cadc8f649a55e30e9fae898237f4a7339068652. FULL GATE PASS 06:34 UTC at a5a606fdc8 (gates_t.log); handed to main for the landing queue. If it has to be redone: the build folder b/C_CTCTAB_5 is kept until the kit has landed, then it can go. Inputs in/C_CTCTAB_5, build b/C_CTCTAB_5, README draft readme_ctab5.md (same text as the kit's README).
+Left out, for later:
+- 0x0066126B (??_G of CTCVillage, made-up landed name; the only slot 0 of the kit's tables that slot0.py names). As a thin row of 0x0065B400 it brings a new unused differing copy of ~set<long> (source nv/keep_t5/0066126b.cpp). Not tried: thin row of the DESTRUCTOR's file 0x0065B598, which stores the table too; that way helped in three other rows.
+- 0x004E74F8 (~CTCCarrying) and 0x004E74DC. Two tries on the unused copies (tt/t5/handsrc/004e74f8.cpp): (1) size setting to the end of the file: ~vector<pair<long,CIntelligentPointer<CThing>>> has 30 bytes and ~CVectorMap<...> is a 5-byte jump, Fable.exe 0x004E34EC has 35; (2) `#pragma optimize("", on)` as last line: ~vector right, ~CVectorMap still 5, and ??_G of the pair (0x004DA6A9) gets 33 instead of 31. Not tried: the two switches of the home's own file 0x004E34EC (FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE, FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL).
+- 0x007C7720: real name ??$GetDef@VCSpecialAbilitiesTurncoatSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesTurncoatSpellDef@@@@@Z (its caller 0x007C6760 uses it now); the landed row keeps ?GetDef_007c7720@... : name kit.
+- Unused copies wrong at HEAD: ~set<long> in 0x0065B400 (home 0x004AC8A0), CCountedPointer<C3DSkeletalMorph>::ReleaseData in 0x007865E0 (0x005BA0F8), PeekTC<CTCCarrying> in 0x007CD390 (0x0059422B).
+
+## 7. What the next builder reads first
+1. This file, then $S/lanes/TABLES_BRIEF.md (all of it; its last entries are checks to run before a sha: newdef.py, slot0.py, newhdr.py) and research/BUILDER_BRIEF_2.md.
+2. The CTC and SCRIPT groups belong to the second machine (branch FullDecomp-B; agents/C/state/HANDOVER_TABLES, ROWS.tsv is the list that counts). Nobody here takes C_CTCTAB_4, C_CTCTAB_2, C_CTCLIST_1 or SCRIPT rows without main's word.
+3. For the resting name kits (section 3): rebase the inputs on the head, then newdef.py, build, checks as in section 4.
+4. No loop of CB3 runs any more (stop files line2.stop and gqt.stop are set: delete them first): start nv/line4.sh (build line) and tools/gqt.sh (gate loop, argument = any dead pid) again when a kit is built.
+
+## 8. Disk clean-up (25.12. 06:3x UTC, main's order)
+- Removed: b/ and runb_ folders of landed kits, nv/vtp trees (vtpre.sh makes them again; their .txt results stay), nv/nn/union, tt/*/research (caches of the table tool), tt/t5/vt.
+- The rows and headers that the table tool wrote in those runs are saved in keep_tt/RUN/cl and keep_tt/RUN/ov; the row lists of uckpre.sh in keep_tt/uk. Hand sources, headers and results stay in tt/RUN/handsrc, hand, out.
+- env.sh is gone from the tt/ folders on purpose: r2s/tabtool.sh then sets the folder up again at the next run (hand/ and handsrc/ are kept).
+- ht/ and r2s/ must STAY: folders of CB1 (v12/tt3) and CB2 (tt/act1-3) link to them. `du` shows ht and copies of it as large, but they are hard links: tools/freed.py DIR.. shows what a removal really frees; tools/uniqtext.py DIR.. shows source texts that exist nowhere else.
+- After the PASS also removed: cs/census/cache (pcache.sh links it again from the shared cache; line4.sh calls it), runb_C_CTCTAB_5, nv/vtp/C_CTCTAB_5.

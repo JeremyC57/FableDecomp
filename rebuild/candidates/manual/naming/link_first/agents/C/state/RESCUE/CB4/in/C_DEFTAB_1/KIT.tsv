@@ -19,6 +19,4 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00459550	NAMES	self	self	hand_port	??_GCThingGroupDef@@UAEPAXI@Z	00459550	
 0045fede	NAMES	self	self	hand_port	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z	0045fede	
 004600c6	NAMES	self	self	hand_port	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z	004600c6	
-0047200d	NAMES	self	self	hand_port	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d	
-00472033	NAMES	self	self	hand_port	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033	
 006710e0	NAMES	self	self	hand_port	??_GCThingCreatureDef@@UAEPAXI@Z	006710e0	

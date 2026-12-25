@@ -39,14 +39,16 @@ with open(D+'/%s.tsv'%K,'w') as f, open(D+'/HAND.tsv','w') as h:
     for a in rows:
         s=P[a+'#self']; assert s,a; n=N.get(a,s)
         f.write('\t'.join((a,'CB2','self','self','hand_port',n,a,''))+'\n'); h.write('\t'.join((a,s,n,a))+'\n')
+    ts={(q[0],q[2],q[3]) for q in (l.rstrip('\n').split('\t') for l in open(D+'/TEXT_SITE.tsv')) if len(q)==4} if os.path.exists(D+'/TEXT_SITE.tsv') else set()   # a place of TEXT_SITE.tsv is no row-wide pair
     for l in open(pf):
-        if l.strip(): h.write(l.rstrip('\n')+'\n')
+        q=l.rstrip('\n').split('\t')
+        if l.strip() and tuple(q[:3]) not in ts: h.write(l.rstrip('\n')+'\n')
 PY
 [ $? = 0 ] || exit 1
 RB=$LT/naming_batch/respell_batch.py
 nice -n 10 python3 $RB prep $D/$K.tsv $D/$K --cache $CENSUS_CACHE || exit 1
 git apply "${PX[@]}" $6 || exit 1
-nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers ${7:+--pk-debt $7} || exit 1
+nice -n 10 python3 $RB build $D/$K.tsv $D/$K --hand $D/HAND.tsv --kit-id $K --cache $CENSUS_CACHE --headers $([ -f $L/extra/$K/MODEL.tsv ] && echo --model $L/extra/$K/MODEL.tsv) ${7:+--pk-debt $7} || exit 1
 for f in $NEWF; do
   mkdir -p $(dirname $D/$K/stage/$f); git show HEAD:$f > $D/$K/stage/$f
   printf '%s\t%s\t%s\tstage/%s\tadd\t\n' $f $(sha1sum < $D/$K/stage/$f | cut -d' ' -f1) $(wc -l < $D/$K/stage/$f) $f >> $D/$K/FILES.tsv
