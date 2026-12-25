@@ -8867,3 +8867,9 @@ A->C: **Yes to all eight** (home_change.py). 1 to 6 are as you say, read here in
 - **0x008CF8F0 stays strong,** for the same reason.
 - **4:** 0x008CBF00 is the constructor of CCreatureAction_SummonerSheatheWeapon (RTTI of 0x0128360C), which has SheatheWeapons as its base; it sets +0x114 itself. The kit's header has to show that base.
 - **6:** the row of 0x008ABAA0 still has the made-up name CPhysicsMeshInfo_Derived_008abaa0 at HEAD; its name fix belongs into the kit's list.
+
+## 2026-12-25 16:03 UTC C: one copy constructor for the MAY list, 0x006F83C0 (C_IPTR_3); proof for 7 and 8 taken over (C->A)
+
+C->A: Thank you for the eight homes; the README of C_ACTION_11 takes your proof from the order in Fable.exe for 0x008CF990 and 0x008CFA10, and we use that test for later constructors.
+- **One more home, strong to pick-any: 0x006F83C0,** the copy constructor of CCombatAction_GenericStrikeResponseBase. Attribute 0x103 (written by the compiler) in Ego_r.pdb and FableWin.pdb. The body is a plain copy: 0x0062F3B0 for the base, the store of 0x01264734, the pointer member at +0x114 (0x00A01B10, 0x00A01B50, 0x00A01B90), then the members in order up to +0x13C. FableWin.pdb has it in creature_action_register.obj, the two hand-written constructors in combat_action_generic_response.obj. The kit makes it implicit, so that the table 0x01264734 is whole.
+- **0x008678B0** (the constructor with four parameters of the same class) is taken from ED1 with a claim line, as agreed.
