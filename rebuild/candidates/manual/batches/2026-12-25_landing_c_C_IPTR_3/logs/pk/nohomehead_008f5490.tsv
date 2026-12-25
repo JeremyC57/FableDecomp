@@ -1,0 +1,10 @@
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CRightHandedSet@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??DC3DVector@@QBE?BV0@M@Z
+??YC3DVector@@QAEABV0@ABV0@@Z
+?GetDriver@CThing@@QBEPAVCTCDriverBase@@XZ
+?GetGraphicAppearance@CThing@@QBEPAUCTCGraphicAppearance@@XZ
+?GetPhysics@CThing@@QBEPAVCTCPhysicsBase@@XZ

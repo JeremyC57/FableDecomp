@@ -14,7 +14,13 @@
 //         UID +0x38, DayToBeRecreated +0x40, Respawnable +0x48; CThing type byte +0x10 (1 creature, 3 building);
 //         CThingAICreature HomeBuilding +0x168, WorkBuilding +0x170.
 // Name fix (agentNF6 2026-11-10): CTCVillageMember::GetPVillage 0x007EE540 is ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ (Ego_r.pdb / FableWin.pdb), was GetVillage.
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
+#include "engine/CBaseObject.h"
 #include "engine/C3DVector.h"
 class CTCBase;
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
@@ -22,34 +28,9 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CThing;
-class CBaseObject;
-class CBaseIntelligentPointer {
+class CThing : public CBaseObject {
 public:
-    virtual void v00();
-    void* PData;
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                    // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer() {}
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-    T* Get() const { return (T*)GetPItem(); }
-    T* operator->() const { return (T*)GetPItem(); }
-};
-
-class CThing {
-public:
-    virtual void v00();
-    unsigned char _pad04[0x10 - 4];
+    unsigned char _pad08[0x10 - 8];
     unsigned char ThingType;                        // +0x10 (1 creature, 3 building)
     unsigned char _pad11[0x20 - 0x11];
     unsigned long PresentBits[9];                   // +0x20
@@ -74,6 +55,8 @@ public:
     }
     const C3DVector& GetPos() const;           // 0x004C73D0
 };
+#include "engine/CIntelligentPointer.h"
+
 class CThingBuilding : public CThing { };
 class CThingAICreature : public CThing {
 public:

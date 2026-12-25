@@ -1,0 +1,4 @@
+SELECTION_CHANGE 006f83c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+SELECTION_CHANGE 006f84a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z
+SELECTION_CHANGE 00868330 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z
+SELECTION_CHANGE summary: 23 rows measured, 20 unchanged, 3 changed, 0 not measured

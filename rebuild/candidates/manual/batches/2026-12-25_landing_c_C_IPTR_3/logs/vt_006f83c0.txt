@@ -1,0 +1,5 @@
+006f83c0.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006f83c0.obj ??_7CCombatAction_GenericStrikeResponseBase@@6B@ retail 01264734 slots 81 OK notes 0
+  0 OK 006f84a0 ??_ECCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

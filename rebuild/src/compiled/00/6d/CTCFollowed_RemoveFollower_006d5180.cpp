@@ -1,3 +1,4 @@
+// Leaf: ?RemoveFollower@CTCFollowed@@QAEXAAVCThing@@@Z
 // CTCFollowed::RemoveFollower(CThing& follower) -- drop a follower (and, for an AI creature, its AI-follower entry; a homeless, jobless AI follower also stops being persisted), then remove its emote icon and refresh the GUI
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Naming wave 18: the global stand-in g_pPlayerGui (0x013B8790) is the private static CCountedPointer<CPlayerGui>
@@ -15,23 +16,14 @@
 // Layout: retail CTCFollowed Followers +0x0C, AIFollowers +0x10 (STLport lists); retail CThing ThingClass +0x10 (1 = AI
 //         creature), Dead +0x91 bit 0, LevelPersistent +0x92 bit 4; retail CThingAICreature HomeBuilding +0x168,
 //         WorkBuilding +0x170 (PDB +0x190/+0x198).
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 #include "fable_compiler.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#include "engine/CBaseObject.h"
 class CThing;
-class CBaseObject;
 class CThingAICreature;
-
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-};
 
 namespace std {
 template <class _Tp> class allocator;
@@ -41,9 +33,9 @@ template <class T, class _Alloc = allocator<T> > class list { public:           
 };
 }
 
-class CThing {
+class CThing : public CBaseObject {
 public:
-    unsigned char _pad00[0x10];
+    unsigned char _pad08[0x10 - 0x08];
     unsigned char ThingClass;                       // +0x10 (1: AI creature)
     unsigned char _pad11[0x91 - 0x11];
     unsigned char Dead : 1;                         // +0x91 bit 0
@@ -59,9 +51,11 @@ public:
     void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
 };
 
+#include "engine/CIntelligentPointer.h"
+
 class CThingAICreature : public CThing {
 public:
-    unsigned char _pad93[0x168 - 0x93];
+    unsigned char _pad94[0x168 - 0x94];
     CBaseIntelligentPointer HomeBuilding;           // +0x168 CIntelligentPointer<CThingBuilding>
     CBaseIntelligentPointer WorkBuilding;           // +0x170
 };

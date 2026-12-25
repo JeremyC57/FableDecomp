@@ -1,0 +1,3 @@
+00868500.obj ??_7CCombatAction_GenericStrikeResponse@@6B@ retail 012771fc slots 81 OK notes 0
+  0 OK 00868330 ??_ECCombatAction_GenericStrikeResponse@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

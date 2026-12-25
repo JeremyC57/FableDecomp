@@ -1,0 +1,11 @@
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??8CCharString@@QBE_NPBD@Z
+??C?$CDefPointer@$$CBVCParticleAttacherDef@@@@QBEPBVCParticleAttacherDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?Get@?$CDefPointer@$$CBVCParticleAttacherDef@@@@QBEPBVCParticleAttacherDef@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?HasTC@CThing@@QBE_NJ@Z
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ

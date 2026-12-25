@@ -1,0 +1,7 @@
+stand-in 0076cc00 -> 0076d7b0 ?remove@?$CRetailList@V?$CIntelligentPointer@$$CBVCThing@@@@@@QAEXABV? | home self ?remove@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CInte
+stand-in 0080ca20 -> 00789238 ??0CHitParameters@@QAE@PAVCHitLocation@NHitLocations@@PAVCThing@@1ABVC | home self ??0CHitParameters@@QAE@PAUCHitLocation@@PAVCThing@@1ABVC3DVector@@2_N3
+stand-in 00867950 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008f5490 -> 004c08c0 ?GetDummyObject@CTCGraphicAppearance@@QAE_NABVCCharString@@JKPAVC3DVec | home self ?GetDummyObject@CTCGraphicAppearance@NGraphicAppearance@@QBE_NABVCChar
+stand-in 008f5490 -> 007fd4b0 ?CreatePhysicalBarrierThing@@YIPAVCThing@@ABVC3DVector@@0M@Z | home self ?Create@CTCDPhysicalObstruction@@SIPAVCThing@@ABVC3DVector@@0M@Z
+stand-in 008f5490 -> 004ad520 ?push_back@?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAEXABV | home self ?push_back@?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$
+CALLTARGETS C_IPTR_3: 326 references, 0 BAD, 0 BAD VALUE, 6 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

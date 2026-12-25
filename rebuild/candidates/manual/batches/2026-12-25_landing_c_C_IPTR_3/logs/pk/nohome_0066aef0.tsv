@@ -1,0 +1,5 @@
+??1?$CIntelligentPointer@VCThingSoundEmitter@@@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThingSoundEmitter@@@@QBEPAVCThingSoundEmitter@@XZ
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?IsDead@CThing@@QBE_NXZ
+?SetPointer@?$CIntelligentPointer@VCThingSoundEmitter@@@@AAEXPBVCThingSoundEmitter@@@Z

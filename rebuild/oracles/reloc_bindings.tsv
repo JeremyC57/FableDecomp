@@ -1638,7 +1638,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ??0?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@QAE@ABV01@@Z	007dc350	007dcad0
 ?_M_insert_overflow@?$vector@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@V?$allocator@V?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@std@@@2@@std@@IAEXPAV?$vector@PAVCCard@@V?$allocator@PAVCCard@@@std@@@2@ABV32@ABU__false_type@2@I_N@Z	007dc9a0	007dcad0
 ??_7CTCCreatureFlyOnSpline@@6B@	0126f9f4	007dcf90
-??_7CIntelligentPointerConstCreature@@6B@	0125aaec	0097fbe0
 ??_7CTCCreatureFlyInCircles@@6B@	0126fb04	007ddf90
 ??_7CTCWallMount@@6B@	0126fb7c	007de4a0
 ?IsGameStatePersisted@CThing@@QBE_NXZ	004c8280	007df3e0
@@ -5290,7 +5289,6 @@ __imp__GetSysColor@4	01440374	009a5490
 ?GetMaxDrunkenness@CTCHeroStats@@QBEMXZ	0057a89d	0057cb7e
 ?Vomit@CTCHeroStats@@QAEXXZ	0057b783	0057cb7e
 ?g_DrunkennessSoberRate@@3MA	0137cbd8	0057cb7e
-?GetNoHelperPoints@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004bde90	007f8890
 ?CancelMove@CTCBerserk@@QAEXXZ	0078c610	0072ba40
 ?CancelMove@CTCBulletTime@@QAEXXZ	0079c640	0072ba40
 ?CancelMove@CTCGhostSword@@QAEXXZ	007c5710	0072ba40
@@ -10024,7 +10022,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?OnSerialise@CTCActivationReceptorBase@@MAEXAAVCPersistContext@@_N@Z	007f77c0	007f7600
 ?g_LevitationOffset@@3VC3DVector@@A	01384494	007f8220
 ??$GetSubDef@VCParticleAttacherDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCParticleAttacherDef@@@@@Z	007f87a0	007f8890
-?push_back@CParticleList@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z	004ad520	007f8890
 ?for_each@@YI?AVCKillParticle@@PAUCParticlePointer@@0V1@@Z	007f8760	007f8b60
 ?SetMainAnim@CAnimateThing@@QAEXABVCAnimInit@@JJ@Z	0070d580	007f8dc0
 ?PlayAnimation@CTCAnimatingObject@@AAEXABVCAnimInit@@J@Z	007f8dc0	007f8e20
@@ -37909,7 +37906,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ??_7CInfectedBalverine@CQ_TraderEscortScript@NScript@@6B@	012df55c	00e02870
 ??_7CIngredientOwner@CV_SickChildScript@NScript@@6B@	012f2000	00ecafa0
 ??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@	012e10cc	00e1bb80
-??_7CIntelligentPointer_01238c6c@@6B@	01238c6c	00883a30
 ??_7CInventoryChest@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@	012dc44c	00dd8790
 ??_7CInvisibleBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	012c34c0	00ce0280
 ??_7CInvisibleCage@CQ_HobbeCaveScript@NScript@@6B@	012d5b54	00d91470
@@ -38691,7 +38687,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?GetMesh@C3DMeshInfo@@QBE_NAAUCCountedMeshPointer@@KK@Z	00a25e70	00b9bcc0
 ?GetMessagesFromTextName@@YIXPAUCSubtitledMessageArray@@PBD1J@Z	004cebb0	00717bc0
 ?GetNextOccupiedSlot@CCategory_Retail@@QAEJJ@Z	005bcf61	005bf24a
-?GetNoDummyObjects@CTCGraphicAppearance@@QAEJABVCCharString@@M@Z	004be000	007f8890
 ?GetPItem@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ	00a01b50	004884d0
 ?GetPlayer@CPlayerManager@@QBEPAVCPlayer@@H@Z	00449910	00449d20
 ?GetProfilePathname@CUserProfileManager@@QAE?AVCWideString@@ABV2@_N@Z	004082d0	0040d350
@@ -47318,7 +47313,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?WaitForMeshToLoad@CCreatureAction_UndeadRiseUp@@MBE_NXZ	0074dcf0	0074dcf0
 ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ	0074df80	0074df80
 ??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z	008440c0	008440c0
-?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z	00868330	00868330
 ?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ	008b6520	008b6520
 ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z	008b87c0	008b87c0
 ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@AAVCThingCreatureBase@@PAV1@JJ@Z	008bbba0	008bbba0
@@ -47749,3 +47743,12 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z	008aaed0	008aaed0
 ??0CScriptModuleDollyThing@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@AAM@Z	008aaef0	008aaef0
 ??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z	008aaf30	008aaf30
+?OnInitialActivate@CTCHero@@UAEXXZ	006ca4e0	006ca4e0
+??_GCCombatAction_GenericStrikeResponseBase@@UAEPAXI@Z	006f84a0	006f84a0
+?OnInitialActivate@CTCDummyVillager@@UAEXXZ	00730070	00730070
+??_GCCombatAction_GenericStrikeResponse@@UAEPAXI@Z	00868330	00868330
+?Clone@CCombatAction_GenericStrikeResponse@@EBEPAVCCreatureActionBase@@XZ	00868500	00868500
+??0CIntelligentPointer_01238c6c@@QAE@J@Z	00883a30	00883a30
+??0CIntelligentPointer_01238c6c@@QAE@XZ	008840b0	008840b0
+?PerformAction@CCreatureAction_DragonRoar@@UAEXXZ	008f5490	008f5490
+?AIAction_RunAwayFrom@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@$$CBVCThing@@@@ABVCCreatureActionBase@@@Z	0097fbe0	0097fbe0
