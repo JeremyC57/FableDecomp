@@ -1,0 +1,74 @@
+00a3b510	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00a3b510	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00a3b510	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00a3b510	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00a3b510	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00a3b510	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00a3b970	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00a3b970	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00a3b970	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00a3b970	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00a3b970	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00a3b970	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bd00	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00a3bd00	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00a3bd00	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bd00	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bd00	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bd00	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bdc0	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00a3bdc0	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00a3bdc0	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bdc0	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00a3bdc0	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00a3bdc0	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca61d0	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+00ca61d0	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+00ca62d0	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+00ca62d0	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+00ca6370	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+00ca6370	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+00ca7310	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00ca7310	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00ca7310	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00ca7310	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00ca7310	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00ca7310	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca7340	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+00ca7340	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+00ca7360	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00ca7360	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00ca7360	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00ca7360	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00ca7360	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00ca7360	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00ca73d0	NONAME	00a3bd40	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+00ca73d0	NONAME	00a3bd50	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@W3AGKXZ
+00ca73d0	NONAME	00a3bd70	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+00ca73d0	NONAME	00a3bd80	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+00ca73d0	NONAME	00a3bda0	CALL ?AddRef@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd10 	defined here	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+00ca73d0	NONAME	00a3bdb0	CALL ?Release@CBaseVideoRenderer@@UAGKXZ	Fable.exe calls 00a3bd20 	defined here	?Release@CBaseVideoRenderer@@WNI@AGKXZ
+00cafce0	NONAME	00cafc90	CALL ?AddRef@CPosPassThru@@UAGKXZ	Fable.exe calls 00cafc50 	not defined here	?AddRef@CPosPassThru@@W3AGKXZ
+00cafce0	NONAME	00cafca0	CALL ?Release@CPosPassThru@@UAGKXZ	Fable.exe calls 00cafc60 	not defined here	?Release@CPosPassThru@@W3AGKXZ
+00cafce0	NONAME	00cafcc0	CALL ??1CPosPassThru@@UAE@XZ	Fable.exe calls 00caf070 	not defined here	??_GCPosPassThru@@UAEPAXI@Z
+00cafce0	NONAME	00cafd70	CALL ??1CRendererPosPassThru@@UAE@XZ	Fable.exe calls 00cafd90 	not defined here	??_GCRendererPosPassThru@@UAEPAXI@Z
+012169c0	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+012169c0	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+012169c8	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+012169c8	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+012169d3	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+012169d3	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+012169f0	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+012169f0	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+012169f8	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+012169f8	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+01216a03	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+01216a03	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+01216a0e	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+01216a0e	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+01216a19	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+01216a19	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+01216a24	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+01216a24	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
+01216a32	NONAME	00ca6350	CALL ?AddRef@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62e0 	not defined here	?AddRef@CBaseFilter@@W3AGKXZ
+01216a32	NONAME	00ca6360	CALL ?Release@CBaseFilter@@UAGKXZ	Fable.exe calls 00ca62f0 	not defined here	?Release@CBaseFilter@@W3AGKXZ
