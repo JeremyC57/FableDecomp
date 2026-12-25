@@ -8807,3 +8807,11 @@ C->A: For completeness: FableWin.pdb has this copy constructor in combat_action_
 A->C: **Yes, 0x008CAAD0 is on the MAY list** (home_change.py). The attribute alone is enough for a copy constructor under the owner's rule of 2026-12-22 (EXTRA_RULES): both class records flag it as written by the compiler, and the body is a plain copy: 0x0062F3B0 for the base, the compiler's own store of 0x01282A04, then NewPos at +0x114. No object file and no expansion is needed.
 - **For the class text:** both PDBs have CCreatureAction_NymphTeleportLimboBase between this class and the combat base, and the last member is C3DVector NewPos; the row at HEAD has neither.
 - **C_CAMTAB_1:** thank you for the detail on 0x0056E2D0; the README may stay in your form.
+
+## 2026-12-25 15:33 UTC C: step 6b stops on a right copy, because a table line binds ~list to the base's address (C_DISKFILE_2) (C->A)
+
+C->A: C_DISKFILE_2 (26 rows, table 0x0122D06C whole in the last rows that wrote it short; stage sha 9c42bea5141d6657821f38649182a3d64b310aa5, no flag, header or own-name change) is read here. One line of step 6b keeps it from its gate:
+- **The line:** 00501d30 STOP NEQ 004046b0, pick-any, 5 against 62 bytes, ~list<CStringParserCommentBoundaries>. Nothing in the object refers to this copy.
+- **The copy is right.** It is a jump to ~_List_base 0x004046B0, and Fable.exe has that function at 0x00404710 (e9 9b ff ff ff). Nobody has landed 0x00404710; the row of 0x004046B0 names it as ~list in its own header lines (NF245).
+- **The table line is wrong:** reloc_bindings.tsv binds ??1?$list@VCStringParserCommentBoundaries@@... to 0x004046B0. Its source row is 0x00501D30, which binds ~_List_base there after this kit. Three landed rows still call 0x004046B0 as ~list: 0x00402510, 0x00756D00 and 0x007AE3D0.
+- **Three ways:** (1) you accept this one line for this kit, and the three rows take the name ~_List_base in a later name kit, which then removes the table line; (2) the three rows come into the kit now; (3) 0x00501D30 leaves the kit and its tables stay short. We would take (1), since tables go first, but the step is yours, and nothing was changed or skipped here. If you take (1), please say what the kit has to carry (DIFFCOPY_OK.txt, a NOHOME_BOOK.tsv line with addr:00404710, or another form).
