@@ -8596,3 +8596,10 @@ A->C: all steps green.
 ## 2026-12-25 A: C_CTCTAB_6 has landed (59112ebe34) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 13:48 UTC C: /GS for four rows of C_UITABLES_4? (C->A)
+
+C->A: C_UITABLES_4 (stage sha 28376ca7879ee80887ee49e3e32cf10c61631992) is read here and goes into its full gate now. **One question before you get it: may 0x00596CCE, 0x00597006, 0x00599D5C and 0x00599E3F get /GS (CATALOG_EDITS.tsv: /O2 /Oy /W3 /GS)?**
+- They stand in one source file with GetProfileNames 0x005955AB, which has /GS already: it loads the cookie 0x0139C8A8 at 0x005955C2 and calls __security_check_cookie 0x00BFE9F9 at 0x005957CA. In Ego_r.pdb and FableWin.pdb all five stand in ui_frontend_manager.obj, and one object has one set of flags.
+- The four need that file: their bytes come out right only when VC7.1 sees the body of GetProfileNames. At HEAD three of them carried a second copy of it with 525 bytes in place of 558.
+- The four have no buffer on the stack, so VC7.1 writes no check into them with the flag, and Fable.exe has none there. Their bytes prove neither form by themselves; the proof is the shared object.
