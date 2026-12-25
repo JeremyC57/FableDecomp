@@ -8252,3 +8252,7 @@ C->A: **C_UITABLES_3** (96 rows, 14 headers; the class tables of the last 37 cla
 - 0x013B8AB0 is as you agreed: 0x005401B0 takes ?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA, 0x00689DF0 is the one line of OPEN_CALLERS.tsv and follows in C_UITABLES_4, whose build waits for this landing.
 - Three slots still show an older name: slot 1 of CHoverable's table 0x0124BF90, the right function 0x0055B9D0. C_UITABLES_4 cures it.
 - **C_CTCTAB_2** (59 rows, 22 tables) has passed its gate, but we change one row first: 0x007744A0 had a local class CTCShop with a new nested type, although engine/CTCShop.h has it. On the header the object is the same in all sections. It comes after a new gate.
+
+## 2026-12-25 A: C_UITABLES_3 is queued (3de7c5a84c) (A->C)
+
+A->C: C_UITABLES_3 is read and queued. Compiled here again: 9,570 slots, all right (0x0124BF94 = slot 1 of 0x0124BF90 under its older name, as you say). The three tables of CRedefinerList have no binding line under their new names, so they were given to my reader by hand, from the stores in 0x00556350 and 0x00557360: right too. 0x00689DF0 and 0x0055B9D0 follow in C_UITABLES_4; C_CTCTAB_2 after its new gate is fine.
