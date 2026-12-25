@@ -1,4 +1,4 @@
-# C_DEFTAB_6: small definition classes and their vectors write whole class tables, 52 landed rows
+# C_DEFTAB_6: small definition classes and their vectors write whole class tables, 59 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list of faulty class tables, group DEF, and three tables of the group UI. Built at BASESHA. Gated at GATEDSHA. Four shared headers get opt-in switches, off by default (engine/CSubDefClassBase.h, engine/CPrizeScoreDef.h, engine/CShopItemDef.h, engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h); three are new (engine/CShoveHaPennyRegionDef.h, engine/NSpeechGainManager_CDialogueLayerDef.h, engine/NUISystem_CUIIconsDef.h).
 
@@ -8,34 +8,9 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 
 1. **Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
-| Table | Slots in Fable.exe | At HEAD | Now | Rows |
-|---|---|---|---|---|
-| 0x01230BA0 `CDefPointeeBase` | 10 | 2 slots, 1 wrong, 1 unnamed | right | 0x00431BE0 0x00431DD0 0x00432E00 0x004663E7 0x0046642A 0x004D405A 0x004D8427 0x004E9C39 0x004EAC30 0x004EAC59 0x004EAF7E 0x004EAFA7 0x004EB864 0x004EB8A1 0x004ED161 0x004EDB3E 0x004EDC9B 0x006301A0 0x00630350 0x007D10C0 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 0x007D7A00 0x00F25CB0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 0x00F2D270 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
-| 0x01230BCC `CDefClassBase` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 0x00630350 0x007D10C0 0x007D10F0 0x007D24F0 0x007D26E0 0x007D7A00 |
-| 0x01230CBC `CParentDefClassBase` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 0x00630350 0x007D7A00 |
-| 0x01230F54 `NUISystem::CUIIconsDef` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 |
-| 0x01231D54 `CSubDefClassBase` | 25 | not written | right | 0x004663E7 0x0046642A 0x004D8427 0x004E9C39 0x004EAC30 0x004EAC59 0x004EAF7E 0x004EAFA7 0x004EB864 0x004EB8A1 0x004ED161 0x004EDB3E 0x004EDC9B 0x007D10C0 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 0x00F2D270 |
-| 0x0123543C `NSpeechGainManager::CDialogueLayerDef` | 25 | 1 slot, 1 unnamed | right | 0x004663E7 0x0046642A |
-| 0x012354A4 `CResource` | 10 | 1 slot | right | 0x007D24F0 |
-| 0x012354D0 `CIVCountedPointeeBase` | 2 | not written | right | 0x007D24F0 |
-| 0x0123B644 `CShopItemDef` | 25 | 1 slot, 1 unnamed | right | 0x004D405A 0x004D8427 0x004E9C39 0x004ED161 |
-| 0x012437D4 `CPrizeScoreDef` | 25 | 1 slot, 1 unnamed | right | 0x004EAC30 0x004EAC59 0x004EDB3E 0x004EDC9B 0x007D10C0 |
-| 0x0124383C `CShoveHaPennyRegionDef` | 25 | 1 slot, 1 unnamed | right | 0x004EAF7E 0x004EAFA7 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 |
-| 0x012438A4 `CMultiStaticMeshEntryDef` | 25 | 1 slot, 1 unnamed | right | 0x004EB864 0x004EB8A1 |
-| 0x01243A44 `CCardDef` | 25 | 1 slot, 1 unnamed | right | 0x007D7A00 |
-| 0x0125871C `NUISystem::CUIStateDef` | 31 | 1 slot, 1 unnamed | 25 slots | 0x00630350 |
-| 0x01259F8C `NUISystem::CUIDef` | 25 | 2 slots, 1 wrong, 1 unnamed | right | 0x006301A0 |
-| 0x012FB288 `CArenaRoundDef` | 25 | 1 slot | right | 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 |
-| 0x012FB2F0 `CArenaWaveDef` | 25 | 1 slot, 1 unnamed | right | 0x00F25CB0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 |
-| 0x012FB430 `CHeroSoulsRoundDef` | 25 | 1 slot | right | 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
-| 0x012FB498 `CHeroSoulsWaveDef` | 25 | 1 slot | right | 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 |
-| 0x012FB598 `CPersistContext_TransferableVectorOfSubComponents<class CArenaWaveDef>` | 5 | not written | right | 0x00F25CB0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 |
-| 0x012FB5AC `CPersistContext_TransferableVectorOfSubComponents<class CHeroSoulsWaveDef>` | 5 | not written | right | 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 |
-| 0x012FB778 `CFeatDef` | 25 | 1 slot, 1 unnamed | right | 0x00F2D270 |
-| 0x01301C68 `CPersistContext_TransferableVectorOfSubComponents<class CArenaRoundDef>` | 5 | not written | right | 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 |
-| 0x01301C7C `CPersistContext_TransferableVectorOfSubComponents<class CHeroSoulsRoundDef>` | 5 | not written | right | 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
+SHORTTABLES
 
-2. **0x006250B0 and 0x00625160 were on the list by mistake and are not in the kit.** The table 0x0125871C (`NUISystem::CUIStateDef`) has 25 slots, not 26. The word behind slot 24 is the start of the text L"Prerequisites" at 0x01258780, which code refers to by that address. Both rows write the whole table at HEAD already. 0x00630350 does not: it wrote the table under the global name `CUIStateDef` with one slot, and is cured here.
+2. **0x006250B0 and 0x00625160 were on the list by mistake.** The table 0x0125871C (`NUISystem::CUIStateDef`) has 25 slots, not 26. The word behind slot 24 is the start of the text L"Prerequisites" at 0x01258780, which code refers to by that address. Both rows write the whole table at HEAD already, and 0x006250B0 is not in the kit. 0x00630350 did not: it wrote the table under the global name `CUIStateDef` with one slot, and is cured here. With its real name it met a second constructor of the class in the object of 0x00625160, the deleting destructor; that row is a thin row on 0x00630350 now, and its test takes the constructor from the row and checks the same as before.
 
 3. **Six deleting destructors take their PDB names** (`??_G` with the class of the table) and are thin rows: the file includes the unit that writes the table and has no code of its own. 0x0046642A was named after the class `CLandscapeBackgroundPatch`; it is slot 0 of the table 0x0123543C of `NSpeechGainManager::CDialogueLayerDef`. 0x00F25CB0 had a name made from its address; it is slot 0 of the table 0x012FB2F0 of `CArenaWaveDef`.
 
@@ -49,7 +24,11 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 
 8. **New tests**: 0x004EAC7B checked two calls and their addresses on a stand-in class; the new test also checks the types and their order. 0x00466426 only printed a line; the new one checks the size. 0x004E069F checks the same as before, and all members.
 
-9. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+9. **0x0044C0C0 `CSubDefClassBase::CSubDefClassBase()` becomes pick-any** (`HOME_CHANGE.tsv`). Fable.exe calls it in 219 places and has it expanded in 0x007D10C0, 0x007D10F0 and 0x007D26E0, so it is an inline function; VC7.1 leaves a copy in every unit that expands it. The search for copies compiled all 194 landed rows that have a class `CSubDefClassBase` of their own, switch the inline constructor on, or read the header without an entry in the symbol cache. 0x00749810, 0x007ABB30 and 0x0044F620 hold an equal copy. Two held a wrong one, from local base classes that set no members: 0x004E2DE7 `~CTavernGameCardBaseDef` and 0x004E32C2 `~CRumbleDef`. They stand on engine/CSubDefClassBase.h now and hold no copy and no class table of the bases below CDefPointeeBase any more. Seven objects keep an unused copy of 18 bytes that does the same: 0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30 and 0x00F35430. In these constructors Fable.exe itself calls 0x0042D9E0 and has the rest of the constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place; a cure would break the rows. `DIFFCOPY_OK.txt` has the proof (a) to (e) for each; the order is that of rebuild/oracles/link_order.txt, checked with order_link.py.
+
+10. **Three callers write the right deleting destructor now**: 0x004ED953 `TransferVectorOfSubComponents<CPrizeScoreDef>`, 0x004EDA32 `vector<CPrizeScoreDef>::resize` and 0x004EDF0A `vector<CMultiStaticMeshEntryDef>::resize`. Their class tables held a deleting destructor with a frame pointer (37 bytes instead of 34). A helper before the function fixes the setting; the functions themselves are unchanged. The first two keep an unused copy of the constructor 0x007D10C0, as at HEAD: 18 bytes that call `CSubDefClassBase()`, while 0x007D10C0 has it expanded.
+
+11. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
@@ -58,6 +37,7 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 | 0x004EAC59 | 0x004EAC30 |
 | 0x004EAFA7 | 0x004EAF7E |
 | 0x004EB8A1 | 0x004EB864 |
+| 0x00625160 | 0x00630350 |
 | 0x00F25CB0 | 0x00F28550 |
 | 0x00F28010 | 0x00F28550 |
 | 0x00F28030 | 0x00F28550 |
@@ -76,12 +56,14 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 | 0x00F353A0 | 0x00F35970 |
 | 0x00F353D0 | 0x00F35970 |
 
-10. **30 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+12. **35 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
 | engine/CShoveHaPennyRegionDef.h, fable_compiler.h | 6: 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 |
+| engine/CSubDefClassBase.h, fable_compiler.h | 3: 0x004ED953 0x004EDA32 0x004EDF0A |
 | engine/NUISystem_CUIIconsDef.h | 2: 0x00431DD0 0x00432E00 |
+| engine/CSubDefClassBase.h | 2: 0x004E2DE7 0x004E32C2 |
 | engine/CShopItemDef.h, engine/CSubDefClassBase.h | 2: 0x004E9C39 0x004ED161 |
 | engine/CPrizeScoreDef.h, engine/CSubDefClassBase.h | 2: 0x004EAC30 0x004EDB3E |
 | engine/CPrizeScoreDef.h, fable_compiler.h | 2: 0x004EDC9B 0x007D10C0 |
@@ -106,19 +88,22 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. None.
 
-**Rows (52)**
+**Rows (59)**
 
 | Row | Name at HEAD | Name now | Source |
 |---|---|---|---|
 | 0x00431BE0 | (caller) | own name unchanged; new callee names: none | |
 | 0x00431DD0 | (caller) | own name unchanged; new callee names: none | |
 | 0x00432E00 | (caller) | own name unchanged; new callee names: none | |
+| 0x0044C0C0 | (caller) | own name unchanged; new callee names: none | |
 | 0x004663E7 | (caller) | own name unchanged; new callee names: none | |
 | 0x00466426 | `CDialogueLayerDef::GetSizeofClass(void)` | `NSpeechGainManager::CDialogueLayerDef::GetSizeofClass(void)` | Ego_r.pdb and FableWin.pdb |
 | 0x0046642A | `CDialogueLayerDef_vector_dtor(CLandscapeBackgroundPatch *, int, unsigned int)` | `NSpeechGainManager::CDialogueLayerDef::deleting destructor(unsigned int)` | FableWin.pdb |
 | 0x004D405A | (caller) | own name unchanged; new callee names: none | |
 | 0x004D8427 | `CShopItemDef_scalar_deleting_destructor(CShopItemDef *, int, unsigned int)` | `CShopItemDef::deleting destructor(unsigned int)` | Ego_d.pdb |
 | 0x004E069F | `CShopItemDef_Methods::Copy(CDefClassBase const *)` | `CShopItemDef::Copy(CDefClassBase const *)` | Ego_r.pdb and FableWin.pdb |
+| 0x004E2DE7 | (caller) | own name unchanged; new callee names: none | |
+| 0x004E32C2 | (caller) | own name unchanged; new callee names: none | |
 | 0x004E9C39 | `Construct_ShopItemDef_004e9c39(CShopItemDef *, CShopItemDef const &)` | `std::_Construct<CShopItemDef, CShopItemDef>(CShopItemDef *, CShopItemDef const &)` | no PDB; see `DESCRIPTIVE.tsv` |
 | 0x004EAC30 | (caller) | own name unchanged; new callee names: none | |
 | 0x004EAC59 | `CPrizeScoreDef_scalar_deleting_destructor(CPrizeScoreDef *, int, unsigned int)` | `CPrizeScoreDef::deleting destructor(unsigned int)` | FableWin.pdb |
@@ -128,8 +113,12 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 | 0x004EB864 | (caller) | own name unchanged; new callee names: none | |
 | 0x004EB8A1 | `CMultiStaticMeshEntryDef_scalar_deleting_destructor(CMultiStaticMeshEntryDef *, int, unsigned int)` | `CMultiStaticMeshEntryDef::deleting destructor(unsigned int)` | Ego_d.pdb |
 | 0x004ED161 | (caller) | own name unchanged; new callee names: none | |
+| 0x004ED953 | (caller) | own name unchanged; new callee names: none | |
+| 0x004EDA32 | (caller) | own name unchanged; new callee names: none | |
 | 0x004EDB3E | (caller) | own name unchanged; new callee names: none | |
 | 0x004EDC9B | (caller) | own name unchanged; new callee names: none | |
+| 0x004EDF0A | (caller) | own name unchanged; new callee names: none | |
+| 0x00625160 | (caller) | own name unchanged; new callee names: none | |
 | 0x006301A0 | (caller) | own name unchanged; new callee names: 0x00630A10 | |
 | 0x00630350 | `CUIStateDef::CUIStateDef(void)` | `NUISystem::CUIStateDef::CUIStateDef(void)` | Ego_r.pdb and FableWin.pdb |
 | 0x007D10C0 | (caller) | own name unchanged; new callee names: none | |
@@ -165,16 +154,14 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 
 A name with "no PDB" is a function of STLport 4.6; the PDB builds use another STL. `DESCRIPTIVE.tsv` gives for each the element type and the caller that proves it.
 
-**Own functions.** All 52 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 59 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-| Rows | Predicted | Now | Cause |
-|---|---|---|---|
-| 0x007D26E0 | no line | split_unknown->split_fixable | the own name is a PDB name; a caller outside the kit still has an old name: 0x007D2740 |
+MOVESTABLE
 
 **Open, as at HEAD.** Nine landed callers outside the kit still use a stand-in name, as at HEAD (every call in Fable.exe was looked up in the landed objects): 0x004E9AD3, 0x004E9C63, 0x004ED353 and 0x004ED437 for 0x004E9C39 (`_Construct` with one template parameter), 0x004EAAD0, 0x004EACBB and 0x004EDDF9 for 0x004EAC30, 0x004EAE1E for 0x004EAF7E, and 0x007D2740 for 0x007D26E0 (`resize`). They are vector functions with local container classes and stand in later kits for the vector functions (`OPEN_CALLERS.tsv` lists each with its home, both names and the kit). `CCardPositionsDef` (0x004EBDF1, 0x004EBE96, 0x004F9DF8, table 0x012439DC) stays as it is: in 0x004F9DF8, which calls the destructor out of line, VC7.1 also calls it in the copy of the deleting destructor (28 bytes for 38). The wrapper table 0x012CCC50 of `CFireHeartPatternDef` stays short in 0x00F342B0: with the shared class that row keeps its bytes only in a form that adds three unused copies which differ. Its four wrapper functions 0x00F33D00, 0x00F33D20, 0x00F33D40 and 0x00F33D70 keep their landed names until then. 0x00F344C0, the default constructor of `CFeatDef`, still writes the table 0x012FB778 with a class of its own: Fable.exe expands the constructor of `CSubDefClassBase` in it and calls that of `CDefClassBase`. With the shared classes the object then holds a new unused copy of 0x0044C0C0 that differs (18 bytes for 29); the two forms that give the right copy expand both constructors, and the function has 56 bytes for 39.
 
@@ -182,5 +169,5 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 ## Landing
 
-- Queue subject: `land: definition classes and their vectors write whole class tables, 52 rows (C_DEFTAB_6)`
+- Queue subject: `land: definition classes and their vectors write whole class tables, 59 rows (C_DEFTAB_6)`
 - Body: `Constructors, copy constructors and STLport vector functions of small definition classes stand on the shared headers now, and each class table they write has all 25 slots of Fable.exe. Six deleting destructors and three virtual functions take their PDB names.`

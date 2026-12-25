@@ -9,6 +9,6 @@
 // makes the compiler emit ??_G and both thunks.
 // Callees: ??_GCMorphingSprite@NUISystem@@UAEPAXI@Z 0x00555140.
 // TU: VC7.1 writes the class's tables, the deleting destructor, its thunks and the inline virtual functions into the file whose code stores the tables.
-//   This function comes from the file of the destructor 0x005541E0 ??1CMorphingSprite@NUISystem@@UAE@XZ, which stores them; it is included below with no
+//   This function comes from the file of the constructor 0x005545D0 ??0CMorphingSprite@NUISystem@@QAE@ABV01@@Z, which stores them; it is included below with no
 //   code of its own here (an Option S thin row).
-#include "../src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005541e0.cpp"
+#include "../src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp"

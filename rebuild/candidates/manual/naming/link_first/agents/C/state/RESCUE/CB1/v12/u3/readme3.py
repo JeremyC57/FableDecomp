@@ -15,9 +15,7 @@ out=subprocess.run(['python3',L+'/v12/ui/tabsum.py',D+'tabs2.txt',L+'/k/C_UITABL
 T='| Class | Table | Rows | Slots before | Wrong before | Slots now | Wrong now |\n|---|---|---|---|---|---|---|\n'+'\n'.join(l for l in out.split('\n') if l.startswith('|'))+'\n'
 n=len({l.split('|')[1].strip() for l in out.split('\n') if l.startswith('|')}-{'CEnginePrimitiveHandle'})
 why={'fable_ime.h':('FABLE_RETAIL_CIME_EDITBOX','three methods of CIME (Enable, SetEditBoxRegion, SetEditBox)'),
-'CFrontEndManager.h':('FABLE_RETAIL_CFRONTENDMANAGER_ACTION','two declared methods'),
 'CMovie.h':('FABLE_RETAIL_CMOVIE_FREETEXTURES','FreeTextures, which Fable.exe expands in the destructor, and two static members'),
-'CUserProfileManager.h':('FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEACTIONS','two declared methods'),
 'NPlayerGui_CDrawBettingHUD.h':('FABLE_RETAIL_CDRAWBETTINGHUD_CTOR','the constructor, declared'),
 'NPlayerGui_CDrawLetterBoxBlackBars.h':('FABLE_RETAIL_DRAW_LETTERBOX_CTOR','the constructor, declared'),
 'NPlayerGui_CDrawProjectileTargetingCentre.h':('FABLE_RETAIL_DRAWPROJECTILECENTRE_CTOR','the constructor, declared'),

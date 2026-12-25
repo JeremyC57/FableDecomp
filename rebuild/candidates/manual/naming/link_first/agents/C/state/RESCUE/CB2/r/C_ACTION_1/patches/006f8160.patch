@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_scalardeletingdestructor_006f8160.cpp b/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_scalardeletingdestructor_006f8160.cpp
+index 10880d6..066c19a 100644
+--- a/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_scalardeletingdestructor_006f8160.cpp
++++ b/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_scalardeletingdestructor_006f8160.cpp
+@@ -1,14 +1,5 @@
+-class CCreatureAction_NymphGetHit { public:
+-    void* vftable;
+-};
+-
+-void __fastcall CCreatureAction_NymphGetHit_dtor(CCreatureAction_NymphGetHit* action);
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_NymphGetHit_scalar_deleting_destructor(CCreatureAction_NymphGetHit* action, int edx_unused, unsigned int flags)
+-{
+-    CCreatureAction_NymphGetHit_dtor(action);
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_NymphGetHit::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x006F8160, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01263F84 (RTTI .?AVCCreatureAction_NymphGetHit@@). Name: FableWin.pdb.
++// Unit (account C, 2026-12-25): the file of the constructor 0x006F5B00, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/6f/CCreatureActionNymphGetHit_CCreatureActionNymphGetHit_006f5b00.cpp"

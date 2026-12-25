@@ -1,0 +1,11 @@
+007eb2d0	??0CCreatureAction_AddRealObjectToInventory@@QAE@AAVCThingCreatureBase@@AAVCThingObject@@@Z
+00843840	??0CCreatureAction_FillBucket@@QAE@AAVCThingAICreature@@@Z
+008438c0	??0CCreatureAction_ShowLove@@QAE@AAVCThingAICreature@@@Z
+00855d50	?IsToFaceTargetAtStart@CCreatureAction_BlockRespond@@UBE_NXZ
+008b88a0	?Clone@CCreatureAction_PlayCombatAnimationWithLooking@@UBEPAVCCreatureActionBase@@XZ
+008c39a0	??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z
+008c7390	??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+008cee70	?Clone@CCreatureAction_CastTimeSpell@@UBEPAVCCreatureActionBase@@XZ
+008e8bb0	??0CCreatureAction_BriarRoseConcentrateInto@@QAE@AAVCThingCreatureBase@@0_N@Z
+00953d30	?Clone@CCreatureAction_DragonFireBlastLeft@@UBEPAVCCreatureActionBase@@XZ
+0097c920	??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z

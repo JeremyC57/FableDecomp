@@ -35,10 +35,5 @@ owner	old	new	target
 0045fede	?CSpecialAbilitiesPhysicalShieldDef_Copy_impl@@YIPAVCSpecialAbilitiesPhysicalShieldDef@@PAV1@PAXPBVCDefClassBase@@@Z	??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z	0045fee3
 004600c6	?CSpecialAbilitiesDrainLifeDef_Copy@@YIXPAVCSpecialAbilitiesDrainLifeDef@@PAX@Z	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z	004600c6
 004600c6	@CSpecialAbilitiesDrainLifeDef_Copy_base@8	??4CSpecialAbilitiesDrainLifeDef@@QAEAAV0@ABV0@@Z	004600cb
-00471f60	??0CAttitudeVector@@QAE@ABV0@@Z	??0?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@ABV01@@Z	00471f97
-0047200d	?COpinionDeedReactionDef_scalar_deleting_dtor@@YIPAXPAUCEngineSubPrimitiveText@@HI@Z	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d
-0047200d	?COpinionDeedReactionDef_Member_dtor@@YIXPAUCOpinionDeedReactionDef_Member@@@Z	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033
-00472033	_ForwardCall_00472033	??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472033
-00472033	_ForwardTarget_00472038	??1?$_Vector_base@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ	00472038
 006710e0	?CThingCreatureDef_scalar_deleting_destructor@@YIPAXPAVCThingCreatureDef@@HI@Z	??_GCThingCreatureDef@@UAEPAXI@Z	006710e0
 006710e0	?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z	??1CThingCreatureDef@@UAE@XZ	00671100

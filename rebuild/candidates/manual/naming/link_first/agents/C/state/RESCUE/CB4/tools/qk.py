@@ -16,8 +16,10 @@ cat=H.catalog()
 def secs(o):
     s,y=DC.read(o); return {(k[1],k[2] if isinstance(k[2],str) else str(k[2])):(s[i]['raw'],[(r[0],r[2],y[r[1]]['name']) for r in s[i]['rel']],s[i].get('sel')) for k,i in DC._key(s).items()}
 import census_pairs as CP; ent=CP.catalog('.')
+FE={}
+if os.path.exists(f'{L}/in/{K}/CATALOG_EDITS.tsv'): FE={x[0]:('' if x[3]=='-' else x[3]) for x in (l.rstrip('\n').split('\t') for l in open(f'{L}/in/{K}/CATALOG_EDITS.tsv')) if len(x)>3 and x[1]=='CompilerFlags'}
 def cc(s,o):
-    a=os.path.basename(o)[:8]; fl=[f for f in ent[a].get('CompilerFlags','').split() if f not in('/O2','/Oy','/W3')]
+    a=os.path.basename(o)[:8]; fl=[f for f in (FE.get(a) if a in FE and o.endswith('.n.obj') else ent[a].get('CompilerFlags','')).split() if f not in('/O2','/Oy','/W3')]
     if os.path.exists(o): os.remove(o)
     r=subprocess.run(['timeout','60','python3','-I',LT+'/c32x/fx/cc.py',s,o]+fl,capture_output=True,text=True); return r.stdout+r.stderr
 for r in rows:

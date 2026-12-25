@@ -21,5 +21,7 @@
 #include "engine/CCreatureActionHeroJump.h"
 bool CCreatureActionHeroJump::IsPreventingNormalMovement() const
 {
-    return FramesRunning + 1 < TotalTime;
+    if (FramesRunning + 1 < TotalTime)
+        return true;
+    return false;
 }

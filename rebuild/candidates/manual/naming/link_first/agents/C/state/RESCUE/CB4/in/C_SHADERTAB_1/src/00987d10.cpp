@@ -15,7 +15,7 @@
 // Scaffolding, not retail: CShaderBase is abstract, so the unit destroys it through a derived class of its own. The implicit ??_G of that
 // class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
 namespace {
-class CAnyShader : public CShaderBase {
+class __declspec(novtable) CAnyShader : public CShaderBase {
     virtual unsigned long CountReferences() { return 0; }
 };
 void* MakeOne()

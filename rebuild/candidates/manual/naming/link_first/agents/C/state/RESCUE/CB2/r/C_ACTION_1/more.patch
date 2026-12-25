@@ -2379,10 +2379,10 @@ index 1e75193..5f3c00a 100644
      unsigned char _pad_0x04[0x4];                            // +0x04
 diff --git a/b/rebuild/include/engine/CCreatureAction_PickUpJug.h b/rebuild/include/engine/CCreatureAction_PickUpJug.h
 new file mode 100644
-index 0000000..090a209
+index 0000000..6115db3
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_PickUpJug.h
-@@ -0,0 +1,14 @@
+@@ -0,0 +1,19 @@
 +#ifndef FABLE_ENGINE_CCREATUREACTION_PICKUPJUG_H
 +#define FABLE_ENGINE_CCREATUREACTION_PICKUPJUG_H
 +// CCreatureAction_PickUpJug (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
@@ -2392,6 +2392,11 @@ index 0000000..090a209
 +class CThing;
 +class CCreatureAction_PickUpJug : public CCreatureAction_PickUpThingAtTable {
 +public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPJUG_INLINE_CTOR
++    // Off by default. FableWin.pdb ??0CCreatureAction_PickUpJug@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z; expanded in place in 0x00967930.
++    CCreatureAction_PickUpJug(CThingCreatureBase& creature, CThing& jug)
++        : CCreatureAction_PickUpThingAtTable(creature, jug, "COLLECT_JUG_FROM_BAR", NCreatureMode::MODE_HOLD_JUG) { }
++#endif
 +    virtual void PerformAction();    // slot 3, 0x0084A180
 +    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x009680D0
 +};
@@ -2466,6 +2471,27 @@ index 7d25f66..04f3b74 100644
 -FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReloadMissileWeapon) == 0xb0);
 +FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_ReloadMissileWeapon) == 0xb0);
  #endif
+diff --git a/b/rebuild/include/engine/CCreatureAction_RemoveFoodFromTable.h b/rebuild/include/engine/CCreatureAction_RemoveFoodFromTable.h
+new file mode 100644
+index 0000000..4ca4e16
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_RemoveFoodFromTable.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_REMOVEFOODFROMTABLE_H
++#define FABLE_ENGINE_CCREATUREACTION_REMOVEFOODFROMTABLE_H
++// CCreatureAction_RemoveFoodFromTable (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x0129007C, 70 slots: slot 0 the deleting destructor and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_RemoveFoodFromTable : CCreatureAction_PickUpThingAtTable. Layout: no member of its own (Ego_r.pdb).
++#include "engine/CCreatureAction_Tankard.h"    // the base class
++class CThing;
++class CThingCreatureBase;
++class CCreatureAction_RemoveFoodFromTable : public CCreatureAction_PickUpThingAtTable {
++public:
++    CCreatureAction_RemoveFoodFromTable(CThingCreatureBase& creature, CThing& food);    // 0x00922EE0
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x00923BB0
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_RemoveFoodFromTable) == 0xb4);
++#endif
 diff --git a/rebuild/include/engine/CCreatureAction_RiseUp.h b/rebuild/include/engine/CCreatureAction_RiseUp.h
 index 102f16b..fa2cf1b 100644
 --- a/rebuild/include/engine/CCreatureAction_RiseUp.h
@@ -3021,10 +3047,10 @@ index 6b17db5..0f4b949 100644
      unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
 diff --git a/b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h
 new file mode 100644
-index 0000000..6db0309
+index 0000000..03e9dcd
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h
-@@ -0,0 +1,17 @@
+@@ -0,0 +1,22 @@
 +#ifndef FABLE_ENGINE_CCREATUREACTION_SHOWTOSHEATHETROPHY_H
 +#define FABLE_ENGINE_CCREATUREACTION_SHOWTOSHEATHETROPHY_H
 +// CCreatureAction_ShowToSheatheTrophy (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
@@ -3037,6 +3063,11 @@ index 0000000..6db0309
 +class CThing;
 +class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy {
 +public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWTOSHEATHETROPHY_INLINE_CTOR
++    // Off by default. FableWin.pdb ??0CCreatureAction_ShowToSheatheTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z; expanded in place in 0x006DD8F0.
++    CCreatureAction_ShowToSheatheTrophy(CThingCreatureBase& creature, CThing& trophy, const CCharString& animation)
++        : CCreatureAction_ShowTrophy(creature, trophy, animation, 1001) { }
++#endif
 +    virtual void FinishAction();    // slot 4, 0x006DD980
 +    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006DFCB0
 +};
@@ -3085,6 +3116,37 @@ index cf0a65d..6e83ac4 100644
  private:
      CIntelligentPointer<CThing> PTrophyBeingShown;
      unsigned long ShowingTrophyDeedHandle;
+diff --git a/b/rebuild/include/engine/CCreatureAction_StartEatingAtTable.h b/rebuild/include/engine/CCreatureAction_StartEatingAtTable.h
+new file mode 100644
+index 0000000..f8810a7
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_StartEatingAtTable.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_STARTEATINGATTABLE_H
++#define FABLE_ENGINE_CCREATUREACTION_STARTEATINGATTABLE_H
++// CCreatureAction_StartEatingAtTable and CCreatureAction_StopEatingAtTable (account C, 2026-12-25): the two table actions of CAIStateGroup_EatAtTable::Eat.
++// Table 0x01296C9C, 70 slots: slot 0 the deleting destructor and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; Clone also in Ego_r.pdb. RTTI: CCreatureAction_StartEatingAtTable : CCreatureAction_PickUpThingAtTable. Layout: no member of its own (Ego_r.pdb).
++#include "engine/CCreatureAction_Tankard.h"    // the base class
++class CThing;
++class CThingCreatureBase;
++class CCreatureAction_StartEatingAtTable : public CCreatureAction_PickUpThingAtTable {
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_STARTEATINGATTABLE_INLINE_CTOR
++    // Off by default. FableWin.pdb ??0CCreatureAction_StartEatingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z; expanded in place in 0x0096C9A0.
++    CCreatureAction_StartEatingAtTable(CThingCreatureBase& creature, CThing& food)
++        : CCreatureAction_PickUpThingAtTable(creature, food, "ST_SAT_EATING_INTO", NCreatureMode::MODE_EATING_AT_TABLE) { }
++#endif
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x0096D4D0
++};
++class CCreatureAction_StopEatingAtTable : public CCreatureAction_PutDownThingAtTable {
++public:
++    CCreatureAction_StopEatingAtTable(CThingCreatureBase& creature);    // 0x0096C820
++    virtual CCreatureActionBase* Clone() const;
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StartEatingAtTable) == 0xb4);
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_StopEatingAtTable) == 0xac);
++#endif
 diff --git a/rebuild/include/engine/CCreatureAction_SummonerDie.h b/rebuild/include/engine/CCreatureAction_SummonerDie.h
 index 453740c..6eb55ff 100644
 --- a/rebuild/include/engine/CCreatureAction_SummonerDie.h
@@ -3169,13 +3231,18 @@ index 453740c..6eb55ff 100644
      void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
      unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
 diff --git a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
-index 67069d8..9dac530 100644
+index 67069d8..39d91bc 100644
 --- a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
 +++ b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
-@@ -10,6 +10,14 @@ class CThing;
+@@ -9,7 +9,19 @@
+ class CThing;
  class CCreatureAction_SummonerFlameSlice : public CCombatActionBase {
  public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_CTOR_DECLARED
++    CCreatureAction_SummonerFlameSlice();    // 0x006F5B50 defines it (account C, 2026-12-25; off by default)
++#else
      CCreatureAction_SummonerFlameSlice() : CCombatActionBase(150) { }
++#endif
 +#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
 +    // Off by default (account C, 2026-12-25): the other virtual functions of the class (Ego_r.pdb and FableWin.pdb class record); FinishAction has its own switch below.
 +    virtual CCreatureActionBase* Clone() const;

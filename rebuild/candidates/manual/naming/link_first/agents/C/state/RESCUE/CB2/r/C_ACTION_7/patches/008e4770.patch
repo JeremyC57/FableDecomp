@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_CCreatureActionScorpionRecover_008e4770.cpp b/rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_CCreatureActionScorpionRecover_008e4770.cpp
+index 03205a3..5a4d1e0 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_CCreatureActionScorpionRecover_008e4770.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionScorpionRecover_CCreatureActionScorpionRecover_008e4770.cpp
+@@ -10,44 +10,33 @@
+ //   constructor pushes are scheduled above the vtable store, GOTCHAS family wave) and the setter call.
+ // Identity: the stored vtable 0x01286724 is CCreatureAction_ScorpionRecover (rtti-vtables.tsv); the catalog label
+ //   "CCreatureAction_GoUnderground" is propagated over the identical body shape. No member of its own is touched.
+-class CThingCreatureBase;
+-
+-class CCharString { public:                        // one pointer; the defaulted length makes a literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // user constructor: the 8-byte result comes back through the hidden pointer
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    // NF123 (2026-11-20, q6403): Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+-    //   (protected static __fastcall, 0x008561A0; engine/CCombatActionBase.h SOUNDCTOR); was a free GetSoundPair(CThingCreatureBase*, ...).
+-protected:
+-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+-public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    void SetCombatAnimation(const CCharString& name);                                           // 0x008574D0
+-};
+-
+-class CCreatureAction_ScorpionRecover : public CCombatActionBase { public:   // vtable 0x01286724
+-    virtual void v00();
+-    CCreatureAction_ScorpionRecover(CThingCreatureBase& owner);
+-};
+-
+-CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase& owner)
+-    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_SCORPIONRECOVER_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_SCORPIONRECOVER_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_ScorpionRecover.h"
++CCreatureAction_ScorpionRecover::CCreatureAction_ScorpionRecover(CThingCreatureBase& creature)
++    : CCombatActionBase(creature, 150, GetSoundPair(creature, "SWORD_SWING"))
+ {
+     {
+         CCharString name("RECOVER", -1);
+         SetCombatAnimation(name);
+     }
+-}
+\ No newline at end of file
++}

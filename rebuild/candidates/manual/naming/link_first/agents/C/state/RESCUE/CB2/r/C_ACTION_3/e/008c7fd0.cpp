@@ -8,7 +8,7 @@
 // Shape: the literal's CCharString temporary is built before every other base argument (GOTCHAS); the member is default-constructed
 // in the init list and assigned in the body from a converted temporary (`Target = CIntelligentPointer(target)`: temporary ctor,
 // SetPItem, GetPItem, the member's SetPItem, temporary dtor) -- the temporary reuses the dead string slot.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 71 slots.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING

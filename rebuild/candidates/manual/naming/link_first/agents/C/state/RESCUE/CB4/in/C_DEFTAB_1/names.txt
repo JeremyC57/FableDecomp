@@ -43,12 +43,8 @@
 0045fede=?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z
 004600c6=?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z
 00462864=?Alloc@CThingGroupDef@@SIPAVCDefClassBase@@XZ
-00471f60=??0COpinionDeedReactionDef@@QAE@ABV0@@Z
-0047200d=??_GCOpinionDeedReactionDef@@UAEPAXI@Z
-00479574=??0COpinionDeedReactionDef@@QAE@XZ
 00670f70=??0CThingCreatureDef@@QAE@XZ
 006710e0=??_GCThingCreatureDef@@UAEPAXI@Z
 00f29d00=??0CCutsceneDef@@QAE@XZ
 00f29da0=??_GCCutsceneDef@@UAEPAXI@Z
 00f29dc0=??1CCutsceneDef@@UAE@XZ
-00472033=??1?$vector@W4EOpinionAttitudeType@@V?$allocator@W4EOpinionAttitudeType@@@std@@@std@@QAE@XZ

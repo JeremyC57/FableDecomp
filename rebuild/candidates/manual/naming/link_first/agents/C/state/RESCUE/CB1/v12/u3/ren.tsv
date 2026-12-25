@@ -42,3 +42,11 @@
 006579b0	x	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 00658240	x	??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
 00658020	x	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@JV?$allocator@J@std@@@std@@JJJM@Z
+0041c760	?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z	??_GCSprite@NUISystem@@UAEPAXI@Z
+00540dd0	?CEditBox_scalar_deleting_destructor@@YIPAXPAUCEditBox@@HI@Z	??_GCEditBox@NUISystem@@UAEPAXI@Z
+00548550	?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z	??_GCMovie@NUISystem@@UAEPAXI@Z
+00550c30	?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z	??_GCMesh@NUISystem@@UAEPAXI@Z
+0055c4a0	?CHoverable_scalar_deleting_destructor@@YIPAXPAUCHoverable@@HI@Z	??_GCHoverable@NUISystem@@UAEPAXI@Z
+006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ	?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z
+00656b1b	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z
