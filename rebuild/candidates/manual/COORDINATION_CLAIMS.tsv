@@ -5651,3 +5651,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00c478d0,00c47cf0	naming	claimed	kit C_PKTABLES_3 (builder CB1): list destructor of CAmbientChannel and its deleting destructor; rows of A taken from ED1
 2026-12-25	C	00c3d990,00c412d0,00c73eb0,00c73ec0,00c73ed0,00c73ee0,00c73f10,engine/CCoda3DSource.h,libpk/IAudioStream.h	naming	claimed	kit C_PKTABLES_4 (builder CB1): slots of the tables 0x012B5AB0 and 0x012BF014; one switch per header, off by default
 2026-12-25	C	rebuild/include/fable_threaded_file.h	naming	claimed	kit C_SOUNDMGR_1 (builder CB1): one switch, off by default (IsOpen, GetLength of CThreadedFile), used by 0x00ADD160 and 0x00ADD190
+2026-12-25	C	00852750,009183a0,00929b10,00931010,0093ae80,00944470	naming	claimed	taken from ED1 (plans PTR_1, PTR_2, SETPTR_1; A 2026-12-24 16:48 UTC: a claim line is enough); kit C_IPTR_1
