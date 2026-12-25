@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	78	-	n	n	?CreateWaspQueenDie@?A0x5e1184a8@@YAPAVCCreatureActionBase@@AAVCThingCreatureBase@@J@Z
+EQ	EQ	008c5cd0	b,c	pickany	30	30	n	y	??_GCCreatureAction_WaspQueenDie@@UAEPAXI@Z

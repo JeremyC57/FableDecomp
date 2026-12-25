@@ -1,0 +1,4 @@
+??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z

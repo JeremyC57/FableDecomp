@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	78	-	n	n	?CreateForcePushInto@?A0xcac34452@@YAPAVCCreatureActionBase@@AAVCThingCreatureBase@@_N@Z
+EQ	EQ	008ae260	c	pickany	30	30	n	y	??_GCCreatureAction_ForcePushInto@@UAEPAXI@Z

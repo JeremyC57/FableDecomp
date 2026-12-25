@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	68	-	n	n	?CreateScreamerDrainOutOf@?A0xefbc8f01@@YAPAVCCreatureActionBase@@AAVCThingCreatureBase@@@Z
+EQ	EQ	006f7e40	b,c	pickany	30	30	n	y	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z

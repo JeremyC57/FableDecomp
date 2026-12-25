@@ -1,0 +1,4 @@
+??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z	0090a760
+??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z	008b9150
+??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z	008c5b30
+?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z	006f7e40

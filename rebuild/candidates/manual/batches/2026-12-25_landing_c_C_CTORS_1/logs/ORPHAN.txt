@@ -1,0 +1,9 @@
+orphan check: 4 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13769 live self addresses added)
+orphan check: 4 symbols lose their last address
+orphan check: 39 landed candidate objects
+orphan check: preprocessor cache 17 hits, 40 preprocessed, 17 hits repeated in full, 0 differ
+orphan check: symbol cache 39 hits (18 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared

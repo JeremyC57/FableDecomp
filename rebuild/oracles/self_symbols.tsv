@@ -8766,7 +8766,7 @@ address	symbol	status	leaf_given
 006f5bd0	?IsToFaceTargetAtStart@CCreatureAction_SummonerStrike@@UBE_NXZ	MATCH	IsToFaceTargetAtStart
 006f5c00	?IsToEvadeAllHits@CCreatureAction_SummonerDie@@UBE_NXZ	MATCH	IsToEvadeAllHits
 006f7e20	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
-006f7e40	?CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScreamerDrainOutOf@@HI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+006f7e40	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
 006f7e60	??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006f7e80	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 006f7ea0	??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
@@ -14046,7 +14046,7 @@ address	symbol	status	leaf_given
 008b8b40	?Initialise@CCreatureAction_ScreamerIdle@@UAEXXZ	RELOCATION_MATCH	Initialise
 008b8bc0	?Initialise@CCreatureAction_ScreamerDrainAttack@@UAEXXZ	RELOCATION_MATCH	Initialise
 008b9110	??0CCreatureAction_ScreamerDie@@QAE@XZ	RELOCATION_MATCH	??0CCreatureAction_ScreamerDie@
-008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@PAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ScreamerDrainOutOf@
+008b9150	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	RELOCATION_MATCH	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
 008b91e0	?CCreatureAction_ScreamerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 008b9210	?Clone@CCreatureAction_ScreamerDie@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
 008b9240	??0CCreatureAction_ScreamerDie@@QAE@ABV0@@Z	RELOCATION_MATCH	??0CCreatureAction_ScreamerDie@
@@ -14416,7 +14416,7 @@ address	symbol	status	leaf_given
 008c55b0	?FinishAction@CCreatureAction_ScorpionCharge@@UAEXXZ	RELOCATION_MATCH	?FinishAction@CCreatureAction_ScorpionCharge
 008c58f0	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeScorpionKingTailPlunge@NCreatureMode@@@@QAE@PAVCModeScorpionKingTailPlunge@NCreatureMode@@@Z
 008c5980	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z	RELOCATION_MATCH	??0?$CCountedPointer@VCModeScorpionKingVulnerable@NCreatureMode@@@@QAE@PAVCModeScorpionKingVulnerable@NCreatureMode@@@Z
-008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@PAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_WaspQueenDie@
+008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	RELOCATION_MATCH	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
 008c5b90	?IsBlockable@CCreatureAction_ScorpionChargeInto@@UBE_NXZ	MATCH	?IsBlockable@CCreatureAction_ScorpionChargeInto@@UBE_NXZ
 008c5ba0	?IsToFaceMovementDirection@CCreatureAction_ScorpionChargeInto@@UBE_NXZ	MATCH	IsToFaceMovementDirection
 008c5bb0	?IsToRetainSafeDistance@CCreatureAction_ScorpionChargeInto@@UBE_NXZ	MATCH	IsToRetainSafeDistance
@@ -15849,7 +15849,7 @@ address	symbol	status	leaf_given
 0090a690	??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_MidAttackFacing@@QAE@AAVCThingCreatureBase@@0@Z
 0090a6f0	?IsToFaceTargetAtStart@CCreatureAction_MidAttackFacing@@UBE_NXZ	MATCH	?IsToFaceTargetAtStart@CCreatureAction_MidAttackFacing@@UBE_NXZ
 0090a700	??0CCreatureAction_MidAttack360@@QAE@AAVCThingCreatureBase@@0@Z	RELOCATION_MATCH	??0CCreatureAction_MidAttack360@@QAE@AAVCThingCreatureBase@@0@Z
-0090a760	??0CCreatureAction_ForcePushInto@@QAE@PAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_ForcePushInto@
+0090a760	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	RELOCATION_MATCH	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
 0090a7a0	??_GCCreatureAction_MidAttackFacing@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_MidAttackFacing@@UAEPAXI@Z
 0090a7c0	??_GCCreatureAction_MidAttack360@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_MidAttack360@@UAEPAXI@Z
 0090a7e0	?Clone@CCreatureAction_MidAttackFacing@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone

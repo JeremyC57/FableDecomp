@@ -57,9 +57,18 @@ public:
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F55B0 ?IsToFaceTarget@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F55A0 ?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_INLINE_CTORS
+    // Opt-in (row 0x008B9150): the inline constructor ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z (FableWin.pdb 0x029F4D00); retail
+    // expands it at 0x008B90C8. Needs engine/CSoundPair.h, FABLE_RETAIL_CCOMBATACTIONBASE_MELEE and FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR.
+    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase& creature) : CCombatActionBase(creature, 150, CSoundPair()) { }
+#endif
+#ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_TARGET_CTOR
+    // Opt-in (row 0x008B9190): ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (FableWin.pdb 0x029F4D50). Declaration only.
+    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase& creature, CThing& target);   // 0x008B9190
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
+FABLE_STATIC_ASSERT_AT(62, sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_ScreamerDrainOutOf {

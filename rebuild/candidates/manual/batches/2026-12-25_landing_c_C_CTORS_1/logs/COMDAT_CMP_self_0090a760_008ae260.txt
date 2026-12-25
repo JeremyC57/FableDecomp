@@ -1,0 +1,8 @@
+selection	2	2	same
+size	63	63	same
+value	0	0	same
+bytes	77ef349bdefbf9af54a9f7183e761cca8ec40d13	77ef349bdefbf9af54a9f7183e761cca8ec40d13	same
+relocs	2	2	same
+  reloc	+22	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+2c	type 6	??_7CCreatureAction_ForcePushInto@@6B@
+IDENTICAL

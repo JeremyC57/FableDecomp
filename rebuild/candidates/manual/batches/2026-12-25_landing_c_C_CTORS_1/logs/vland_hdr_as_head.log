@@ -1,0 +1,19 @@
+addr       parity           behav  name
+006f7e40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c5b30   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDie
+
+WINS: 2
+  006f7e40 RELOCATION_MATCH CCreatureAction_ScreamerDrainOutOf::??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+  008c5b30 RELOCATION_MATCH CCreatureAction_WaspQueenDie::??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+addr       parity           behav  name
+008b9150   RELOCATION_MATCH PASS   CCreatureAction_ScreamerDrainOutOf
+0090a760   RELOCATION_MATCH PASS   CCreatureAction_ForcePushInto
+
+WINS: 2
+  008b9150 RELOCATION_MATCH CCreatureAction_ScreamerDrainOutOf::??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  0090a760 RELOCATION_MATCH CCreatureAction_ForcePushInto::??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+addr       parity           behav  name
+008b9190   RELOCATION_MATCH PASS   CCreatureAction_ScreamerDrainOutOf
+
+WINS: 1
+  008b9190 RELOCATION_MATCH CCreatureAction_ScreamerDrainOutOf::??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

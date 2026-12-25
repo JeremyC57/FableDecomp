@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	006f7e40	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+MOVE	008b9150	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	008c5b30	agree_unverified	->	agree_pdb	1	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	0090a760	agree_unverified	->	agree_pdb	1	??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

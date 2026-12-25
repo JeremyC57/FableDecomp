@@ -1,0 +1,8 @@
+selection	2	2	same
+size	53	53	same
+value	0	0	same
+bytes	0206347b19877bac782286584a46d512e811df30	0206347b19877bac782286584a46d512e811df30	same
+relocs	2	2	same
+  reloc	+22	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+28	type 6	??_7CCreatureAction_ScreamerDrainOutOf@@6B@
+IDENTICAL

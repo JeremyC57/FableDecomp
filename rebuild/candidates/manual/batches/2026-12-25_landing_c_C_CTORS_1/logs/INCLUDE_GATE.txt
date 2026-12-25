@@ -1,0 +1,2 @@
+includer	006f7e40	rebuild/src/compiled/00/6f/CCreatureActionScreamerDrainOutOf_scalardeletingdestructor_006f7e40.cpp	../src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9150.cpp	rebuild/src/compiled/00/8b/CCreatureActionScreamerDrainOutOf_CCreatureActionScreamerDrainOutOf_008b9150.cpp	carried
+include_gate: 5 changed path(s), 1 includer line(s) (0 not carried, 0 flags_differ); 1 src/compiled include(s) checked in 11 file(s)

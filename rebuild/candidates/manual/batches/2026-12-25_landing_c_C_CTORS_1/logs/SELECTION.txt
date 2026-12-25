@@ -1,0 +1,5 @@
+SELECTION_CHANGE 006f7e40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ScreamerDrainOutOf@@UAEPAXI@Z
+SELECTION_CHANGE 008b9150 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008c5b30 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
+SELECTION_CHANGE 0090a760 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z
+SELECTION_CHANGE summary: 5 rows measured, 1 unchanged, 4 changed, 0 not measured
