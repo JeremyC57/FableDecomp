@@ -1,0 +1,15 @@
+# leaf ??1CMovie@NUISystem@@UAE@XZ  source_a=yes  
+EQ	EQ	00547b90	b,c	pickany	35	35	n	n	?FreeTextures@CMovie@NUISystem@@IAEXXZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCVideoSys@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?GetReferenceCount@CEnginePrimitiveHandle@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+EQ	EQ	0041c4a0	b,c	pickany	93	93	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	b,c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+EQ	EQ	00548530	b,c	pickany	8	8	n	y	??_ECMovie@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00548540	b,c	pickany	8	8	n	y	??_ECMovie@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00548550	b,c	pickany	30	30	n	y	??_GCMovie@NUISystem@@UAEPAXI@Z

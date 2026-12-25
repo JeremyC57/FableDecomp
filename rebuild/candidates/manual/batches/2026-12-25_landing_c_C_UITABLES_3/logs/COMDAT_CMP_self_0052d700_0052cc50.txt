@@ -1,0 +1,7 @@
+selection	2	2	same
+size	8	8	same
+value	0	0	same
+bytes	1fe06feb6b6d6eed144959c73b4a8e006fc78533	1fe06feb6b6d6eed144959c73b4a8e006fc78533	same
+relocs	1	1	same
+  reloc	+4	type 20	??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z
+IDENTICAL

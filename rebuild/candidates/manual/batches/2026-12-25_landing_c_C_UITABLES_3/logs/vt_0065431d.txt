@@ -1,0 +1,3 @@
+0065431d.obj ??_7CStatBar@NPlayerGui@@6B@ retail 0125a738 slots 3 OK notes 0
+0065431d.obj ??_7CStatBase@NPlayerGui@@6B@ retail 0125a4e4 slots 2 OK notes 0
+GATE2 OK

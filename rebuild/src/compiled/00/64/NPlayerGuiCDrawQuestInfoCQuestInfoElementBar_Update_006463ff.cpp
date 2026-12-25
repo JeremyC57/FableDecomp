@@ -1,5 +1,5 @@
 // NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::Update() -- track the bar's thing: refresh value/max and a red-to-green colour from its health, or re-acquire it by UID once its map's region is the current one
-// Leaf: ?Update@CQuestInfoElementBar@@QAE_NXZ
+// Leaf: ?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
 // Link-first (strong-copy rows, 2026-12-22): IS_THING_ALIVE is the shared engine/ThingAlive.h template under its PDB name (FableWin.pdb), kept out
 //   of line (_NOINLINE), where the row had a strong same-file stand-in for 0x0040DCE0.
 //   CThing, CThingPhysical and CIntelligentPointer come from the shared headers.
@@ -17,7 +17,6 @@
 // right side first); the re-acquired pointer is a named local assigned with operator= (lea/push); the visible
 // IS_THING_ALIVE body tells VC the address-taken `thing` does not escape, so it shares
 // its frame word with the region compare's spill (0xC frame instead of 0x10).
-#pragma optimize("s", on)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
@@ -26,9 +25,20 @@
 #define FABLE_RETAIL_CTHING_STATEACCESS
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGPHYSICAL_MAXHEALTH
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS
+#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "stlport/fable_containers.h"
 #include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingPhysical.h"
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/NPlayerGui_CDrawQuestInfo.h"
+#pragma optimize("s", on)
 #define FABLE_RETAIL_IS_THING_ALIVE
 #define FABLE_RETAIL_IS_THING_ALIVE_NOINLINE
 #include "rebuild_abi.h"
@@ -54,28 +64,8 @@ protected:
 public:
     static CMainGameComponent* __fastcall Get() { return PMainGameComponent; }   // Ego_r / FableWin ?Get@CMainGameComponent@@SIPAV1@XZ (inline)
 private: public: unsigned char _pad[0x24]; CWorld* World; };   // +0x24
-class CRGBColour { public: unsigned char B, G, R, A; };
-#pragma pack(push, 1)
-struct CQuestInfoElementBar {
-    void*         __vftable;                       // +0x00
-    unsigned char _pad04[0x1c - 0x04];
-    float         Value;                           // +0x1c
-    float         MaxValue;                        // +0x20
-    float         MinValue;                        // +0x24
-    CRGBColour    Colour;                          // +0x28
-    CRGBColour    FadeColour;                      // +0x2c
-    long          Graphic1;                        // +0x30
-    long          Graphic2;                        // +0x34
-    bool          ThingValid;                      // +0x38
-    CIntelligentPointer<const CThingPhysical> PThing;   // +0x39 (Ego_r CIntelligentPointer<CThingPhysical const>)
-    unsigned char _pad41[7];
-    unsigned __int64 ThingUID;                     // +0x48
-    long          ThingMapNumber;                  // +0x50
-    bool Update();
-};
-#pragma pack(pop)
-
-bool CQuestInfoElementBar::Update()
+namespace NPlayerGui {
+bool CDrawQuestInfo::CQuestInfoElementBar::Update()
 {
     if (IS_THING_ALIVE(PThing)) {
         if (PThing.Get()->IsInLimbo())
@@ -104,4 +94,5 @@ bool CQuestInfoElementBar::Update()
         }
     }
     return true;
+}
 }

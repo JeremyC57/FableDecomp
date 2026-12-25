@@ -1,0 +1,13 @@
+# leaf ??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CDrawBase@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@1@PAU?$_List_node@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z
+EQ	EQ	00655ad8	a,b	pickany	27	27	y	y	??0?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??0?$list@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z

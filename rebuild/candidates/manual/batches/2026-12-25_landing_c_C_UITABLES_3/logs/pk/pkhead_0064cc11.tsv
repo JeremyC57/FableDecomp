@@ -1,0 +1,4 @@
+# leaf ??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@UCParticleEmitterPointer@@@@QAE@XZ
+NEQ	NEQ	00bfea08	t	pickany	28	6	n	y	??_GCStatBase@NPlayerGui@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+# leaf ??0CIconText@NUISystem@@QAE@J@Z  source_a=yes  
+EQ	EQ	0041be50	b,c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+NEQ	NEQ	0041c500	b,c	pickany	30	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CFontPointer@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CNativeVector@VCEnginePrimitiveHandle@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CNativeVector@UCEmbeddedIcon@CIconText@NUISystem@@@@QAE@XZ
+EQ	EQ	00543c70	b,c	pickany	30	30	n	y	??_GCIconText@NUISystem@@UAEPAXI@Z
+EQ	EQ	00543b30	b,c	pickany	8	8	n	y	??_ECIconText@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00543b40	b,c	pickany	8	8	n	y	??_ECIconText@NUISystem@@WBI@AEPAXI@Z

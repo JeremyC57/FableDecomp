@@ -1,0 +1,10 @@
+??0?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@1@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@1@@Z
+??0?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+??0?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@QAE@XZ
+??0?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@U12@V?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+??1?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@QAE@XZ
+??1?$list@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@XZ
+?allocate@?$allocator@U?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAEPAU?$_List_node@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@2@IPBX@Z

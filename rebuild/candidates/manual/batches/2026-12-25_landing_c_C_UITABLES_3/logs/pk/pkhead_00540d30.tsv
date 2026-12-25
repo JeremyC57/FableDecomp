@@ -1,0 +1,18 @@
+# leaf ?SetAllowedCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@2@I@Z
+NEQ	NEQ	00429b72	b	pickany	53	5	n	n	??1?$CCountedPointer@VCAction@NUISystem@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	73	-	n	n	??_G?$CCountedPointer@VCAction@NUISystem@@@@QAEPAXI@Z
+EQ	EQ	005356a0	a2,b	pickany	89	89	n	n	?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAEXXZ
+EQ	EQ	005357e0	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@QAE@XZ
+EQ	EQ	005408f0	a2,b,c	strong	137	137	n	n	??1CEditBox@NUISystem@@UAE@XZ
+EQ	EQ	00540cf0	c	pickany	25	25	n	n	?GetText@CEditBox@NUISystem@@UAE?AVCWideString@@XZ
+EQ	EQ	00540d10	c	pickany	7	7	n	n	?IsActive@CEditBox@NUISystem@@UAE_NXZ
+EQ	EQ	0053fe30	c	pickany	13	13	n	n	?SetPasswordBox@CEditBox@NUISystem@@UAEX_N@Z
+EQ	EQ	00540d20	c	pickany	13	13	n	n	?SetMaxLength@CEditBox@NUISystem@@UAEXJ@Z
+EQ	EQ	00540d40	b,c	pickany	11	11	n	n	?SetForbiddenCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z
+EQ	EQ	00540d50	b,c	pickany	8	8	n	n	??_ECEditBox@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00540d60	b,c	pickany	8	8	n	n	??_ECEditBox@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	00540dd0	b,c	pickany	30	30	n	n	??_GCEditBox@NUISystem@@UAEPAXI@Z

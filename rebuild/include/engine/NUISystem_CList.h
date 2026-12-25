@@ -4,7 +4,7 @@
 #include "engine/NUISystem_CUIState.h"
 #include "stlport/fable_map.h"
 namespace NUISystem {
-#ifdef FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27
+#if defined(FABLE_RETAIL_QUICKACCESS_MAGIC_TEST_PASS27) || defined(FABLE_RETAIL_CLISTSTATE_STRUCT)   // _STRUCT (kit C_UITABLES_3): a struct in Ego_r.pdb / FableWin.pdb, ?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ
 struct CListState;
 #else
 class CListState;

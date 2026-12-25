@@ -1,0 +1,11 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	b9786eb051cdb29ed6ed678d37dedffc4054b8b9	b9786eb051cdb29ed6ed678d37dedffc4054b8b9	same
+relocs	5	5	same
+  reloc	+5	type 6	??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@
+  reloc	+c	type 6	??_7CFrontEndList@NUISystem@@6BCObserver@1@@
+  reloc	+13	type 6	??_7CFrontEndList@NUISystem@@6BCActionParam@1@@
+  reloc	+18	type 20	??1CList@NUISystem@@UAE@XZ
+  reloc	+25	type 20	??3@YAXPAX@Z
+IDENTICAL

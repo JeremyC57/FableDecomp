@@ -39,6 +39,9 @@ public:
     virtual void SetAllowedCharacters(const CWideString& characters) { AllowedCharacters = characters; }       // slot 154
     virtual void SetForbiddenCharacters(const CWideString& characters) { ForbiddenCharacters = characters; }   // slot 155
     void SetAsDeleteAllOnKeyPress(bool);
+#ifdef FABLE_RETAIL_CEDITBOX_ISANEDITBOXACTIVE   // opt-in (kit C_UITABLES_3): ?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA, Ego_r.pdb / FableWin.pdb
+    static bool IsAnEditBoxActive;                                                         // 0x013B8AB0
+#endif
 protected:
     std::list<CCountedPointer<CAction>,std::allocator<CCountedPointer<CAction> > > ActionsOnEnter;    // +0x15c
     std::list<CCountedPointer<CAction>,std::allocator<CCountedPointer<CAction> > > ActionsOnEscape;   // +0x160
@@ -57,5 +60,5 @@ protected:
     CWideString ForbiddenCharacters;                                                       // +0x188
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NUISystem::CEditBox) == 0x18c);
+FABLE_STATIC_ASSERT_AT(60, sizeof(NUISystem::CEditBox) == 0x18c);
 #endif

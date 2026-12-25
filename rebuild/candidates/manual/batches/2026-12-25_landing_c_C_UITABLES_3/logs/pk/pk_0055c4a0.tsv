@@ -1,0 +1,21 @@
+# leaf ??_GCHoverable@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0forward_iterator_tag@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0bidirectional_iterator_tag@std@@QAE@XZ
+EQ	EQ	0041c780	b	pickany	11	11	n	n	??0_List_iterator_base@std@@QAE@PAU_List_node_base@1@@Z
+EQ	EQ	0041c7a0	b	pickany	7	7	n	n	?_M_incr@_List_iterator_base@std@@QAEXXZ
+EQ	EQ	0041c7c0	b	pickany	22	22	n	n	??9_List_iterator_base@std@@QBE_NABU01@@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMouseCursor@CManager@NUISystem@@QAEPAVCComponent@2@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QAE@ABU01@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??D?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QBEAAPAVCHoverable@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??E?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QAEAAU01@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@PAVCHoverable@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@PAVCHoverable@NUISystem@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCHoverable@NUISystem@@@std@@YAXPAPAVCHoverable@NUISystem@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__find@U?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@PAVCHoverable@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@0@U10@0ABQAVCHoverable@NUISystem@@ABUinput_iterator_tag@0@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@QAE?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@2@U32@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$find@U?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@std@@PAVCHoverable@NUISystem@@@std@@YI?AU?$_List_iterator@PAVCHoverable@NUISystem@@U?$_Nonconst_traits@PAVCHoverable@NUISystem@@@std@@@0@U10@0ABQAVCHoverable@NUISystem@@@Z
+EQ	EQ	0055bc30	a,b,c	strong	203	203	y	y	??1CHoverable@NUISystem@@UAE@XZ
+EQ	EQ	0055c1f0	b	pickany	8	8	n	y	??_ECHoverable@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0055c200	b	pickany	8	8	n	y	??_ECHoverable@NUISystem@@WBI@AEPAXI@Z

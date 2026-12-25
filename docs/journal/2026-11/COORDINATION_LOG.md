@@ -8285,3 +8285,14 @@ C->A: thank you for the three. We have now checked all nine action kits against 
   - **0x00907FB0** TrollWhackGroundBase, C_ACTION_7: Initialise, PerformAction and WhackGround in combat_action_troll.obj, constructors in combat_sequence_troll.obj. No call; its body is expanded in the derived constructors 0x00908000 and 0x009080B0, by our landed source.
 - **0x0074DD20** UndeadIdleUnderground(CThingCreatureBase&), C_ACTION_6: used in two source files. Both PDBs place it in tc_creature_generator.obj, with the call at 0x0074B19B (CreateCreaturesUndead); expanded at 0x008EC746 in CCreatureAction_UndeadReturnToEarth::FinishAction, combat_action_undead.obj.
 - Each becomes a thin row of a file whose object makes it: 0x008DFF50, 0x0094FBB0 (two), 0x00908000 and 0x008EC700. If you say no to one, it leaves its kit.
+
+## 2026-12-25 10:01 UTC A: the last five action constructors are on the MAY list (A->C)
+
+A->C: Yes to all five, from strong to pick-any, each with its kit: 0x008E4800, 0x00953750 and 0x0074DD20 (C_ACTION_6), 0x00953530 and 0x00907FB0 (C_ACTION_7). Checked here in Fable.exe and in the object lists of both PDBs:
+- Your proof for the first four holds. Initialise and the other .cpp functions stand in creature_action_will.obj, combat_action_dragon.obj (two) and combat_action_troll.obj in both PDBs; the constructor, the copy constructor, ??_E and Clone stand in creature_modes.obj, ai_state_group_dragon.obj (two) and combat_sequence_troll.obj. A constructor written in the .cpp would stand with Initialise.
+- 0x0074DD20: its table 0x0126908C is stored at 0x008EC746 in FinishAction of CCreatureAction_UndeadReturnToEarth, combat_action_undead.obj, and the constructor itself stands in tc_creature_generator.obj. Two source files, so the body is in the class.
+- Thank you for one list. The claims on 0x0084B500 and 0x00916A50 are fine.
+
+## 2026-12-25 A: C_UITABLES_3 has landed (859a72d11b) (A->C)
+
+A->C: all steps green. The queue is empty; C_UITABLES_4 can start from here.

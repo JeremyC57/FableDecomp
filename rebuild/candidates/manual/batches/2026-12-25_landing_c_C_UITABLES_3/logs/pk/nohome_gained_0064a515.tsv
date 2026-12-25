@@ -1,0 +1,16 @@
+??$_Destroy@PAJ@std@@YAXPAJ0@Z
+??$__destroy@PAJJ@std@@YAXPAJ00@Z
+??$__destroy_aux@PAJ@std@@YAXPAJ0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAJJV?$allocator@J@std@@@std@@QAE@XZ
+??1?$_Vector_base@JV?$allocator@J@std@@@std@@QAE@XZ
+??1?$allocator@J@std@@QAE@XZ
+??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+??A?$vector@JV?$allocator@J@std@@@std@@QAEAAJI@Z
+??D?$CCountedPointer@VCDrawQuestInfo@NPlayerGui@@@@QBEAAVCDrawQuestInfo@NPlayerGui@@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetQuestInfo@CPlayerGui@@QAEAAVCDrawQuestInfo@NPlayerGui@@XZ
+?begin@?$vector@JV?$allocator@J@std@@@std@@QAEPAJXZ
+?deallocate@?$allocator@J@std@@QAEXPAJI@Z
+?size@?$vector@JV?$allocator@J@std@@@std@@QBEIXZ

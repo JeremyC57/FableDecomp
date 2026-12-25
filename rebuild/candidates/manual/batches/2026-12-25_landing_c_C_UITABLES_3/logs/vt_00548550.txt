@@ -1,0 +1,15 @@
+00548550.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00548550.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00548550.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 8 OK notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+00548550.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 144 OK notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -194328,7 +194328,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0055aef0'
-        Module = 'CClickable'
+        Module = 'NUISystem::CClickable'
         Source = '00/55/CClickable_OnUnhovered_0055aef0.cpp'
         TestSource = '00/55/CClickable_OnUnhovered_0055aef0_test.cpp'
         PassPattern = '0055aef0_TEST PASS'
@@ -237671,7 +237671,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00542330'
-        Module = 'CIconText'
+        Module = 'NUISystem::CIconText'
         Source = '00/54/CIconText_CIconText_00542330.cpp'
         TestSource = '00/54/CIconText_CIconText_00542330_test.cpp'
         PassPattern = '00542330_TEST PASS'
@@ -268442,7 +268442,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0053fe50'
-        Module = 'CEditBox'
+        Module = 'NUISystem::CEditBox'
         Source = '00/53/CEditBox_AddCharacter_0053fe50.cpp'
         TestSource = '00/53/CEditBox_AddCharacter_0053fe50_test.cpp'
         PassPattern = '0053fe50_TEST PASS'

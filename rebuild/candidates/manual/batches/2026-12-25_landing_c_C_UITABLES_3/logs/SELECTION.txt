@@ -1,0 +1,6 @@
+SELECTION_CHANGE 0041c760 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSprite@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 00540dd0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCEditBox@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 00548550 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMovie@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 00550c30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMesh@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE 0055c4a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCHoverable@NUISystem@@UAEPAXI@Z
+SELECTION_CHANGE summary: 96 rows measured, 91 unchanged, 5 changed, 0 not measured

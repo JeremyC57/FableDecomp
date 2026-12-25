@@ -1,0 +1,2 @@
+0064e8dc.obj ??_7CDrawScreenFade@NPlayerGui@@6B@ retail 0125a640 slots 2 OK notes 0
+GATE2 OK

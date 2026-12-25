@@ -1,0 +1,13 @@
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@ retail 012468a4 slots 1 OK notes 0
+  BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc20 ??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCObserver@1@@ retail 012468ac slots 8 OK notes 0
+  BOUND 012468ac from the landed bindings; stored by the instruction at 0053e95d, 0053f137, 0053f187
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc10 ??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ retail 012468d4 slots 145 OK notes 0
+  BOUND 012468d4 from the landed bindings; stored by the instruction at 0053e957, 0053f131, 0053f181
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc30 ??_ECScrollingViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

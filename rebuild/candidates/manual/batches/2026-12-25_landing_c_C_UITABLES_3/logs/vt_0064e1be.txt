@@ -1,0 +1,2 @@
+0064e1be.obj ??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@ retail 0125a600 slots 2 OK notes 0
+GATE2 OK

@@ -59,6 +59,13 @@ namespace NUISystem
         // out of line at 0x00404C50 (called at 0x005403BF on CIME::Get()). Declaration only.
         bool IsIMEActive() const;                                           // 0x00404C50
 #endif
+#ifdef FABLE_RETAIL_CIME_EDITBOX
+        // Opt-in (kit C_UITABLES_3, row 0x005401B0 NUISystem::CEditBox::SetActive): Ego_r.pdb / FableWin.pdb ?Enable@CIME@NUISystem@@QAEX_N@Z,
+        // ?SetEditBoxRegion@CIME@NUISystem@@QAEXJJJJ@Z; FableWin.pdb ?SetEditBox@CIME@NUISystem@@QAEXPAVCEditBox@2@@Z, in place in retail (+0x4C).
+        void Enable(bool enable);                                           // 0x00404F40
+        void SetEditBoxRegion(long x, long y, long width, long height);     // 0x00404BB0
+        void SetEditBox(CEditBox* editBox) { PEditBox = editBox; }
+#endif
 #ifdef FABLE_RETAIL_CIME_FINALISESTRING
         // NF156 opt-in (2026-11-20, q6170, row 0x00851920 CVirtualKeyboard::Confirm): Ego_r.pdb S_PUB32 + FableWin.pdb
         // ?FinaliseString@CIME@NUISystem@@QAEX_N@Z, out of line at 0x00404B50 (landed row). Declaration only.

@@ -53,6 +53,11 @@ public:
     virtual void TurnToClosedHand();
     virtual void TurnToPointer();
 #endif
+#ifdef FABLE_RETAIL_CMOUSECURSOR_GPOSITION
+    // Opt-in (kit C_UITABLES_3, row 0x0055C560 Initialise): Ego_r.pdb ?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A, 0x013B8AD8. Declaration only.
+protected:
+    static C2DVector GPosition;
+#endif
 };
 }
 #endif

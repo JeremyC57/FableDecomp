@@ -1,0 +1,2 @@
+006542f7.obj ??_7CDrawWorldTime@NPlayerGui@@6B@ retail 0125a72c slots 2 OK notes 0
+GATE2 OK

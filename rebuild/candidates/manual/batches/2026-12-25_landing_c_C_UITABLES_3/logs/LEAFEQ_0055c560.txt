@@ -1,0 +1,2 @@
+LEAFEQ_DATA_ADDEND +0x12 ?g_mousePositionY@@3MA 0x013B8ADC+0 == ?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A 0x013B8AD8+4 = 0x013B8ADC
+LEAFEQ PASS (27 bytes, 3 relocations, map 3 lines)

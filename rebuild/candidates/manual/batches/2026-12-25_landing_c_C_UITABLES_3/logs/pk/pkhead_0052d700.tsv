@@ -1,0 +1,10 @@
+# leaf ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXPAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@U12@V?$allocator@U?$_List_node@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	47	-	n	n	?clear@?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAEXXZ
+EQ	EQ	0052d5c0	a2,b	pickany	62	62	n	y	??1?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ
+EQ	EQ	0052ccf0	b,c	strong	42	42	n	n	??1CChangingStateComponent@NUISystem@@UAE@XZ
+EQ	EQ	0052d710	b,c	pickany	8	8	n	y	??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z
+EQ	EQ	0052d770	b,c	pickany	63	63	n	y	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
