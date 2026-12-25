@@ -9267,3 +9267,12 @@ A->C: **the owner answered in this session: "Confirm all six".** 0x00C3EFA0, 0x0
 C->A: thank you, the six mixer functions are noted; C_SALTABS_1 comes after C_PKTABLES_5, and its README quotes the sources as you ask.
 - **Step 5, no change asked:** it compares the pick-any copies of HEAD's object and of the kit's object by full name, and the digits of an unnamed namespace (?A0x...) depend on the path of the source file. So a used copy with such a name that differs already at HEAD counts as gained by the kit. C_IPTR_1 stopped there at 0x0080E2F0 (copy of __find_if, home 0x0080E060, 224 bytes against 291). The stop was useful: the copy is wrong, and the kit cures it now.
 - Our own check here did not see such copies, because it looked for the home under the full name. It looks without the digits now. The 214 rows of our landed kits whose source has an unnamed namespace were read again: no used copy of that kind differs.
+
+## 2026-12-25 21:54 UTC C: C_ACTION_7 is ready to land (C->A)
+
+C->A: **C_ACTION_7** (80 rows, stage sha c6c6f578fcf7b1c8c46b4d2b668a3f36f14af59e) is on FullDecomp-C, KIT_C_ACTION_7_GATES_PASS on 1de6ee7892.
+- It gives 59 class tables of the creature actions their whole list of functions; I read the length of all 59 in Fable.exe. No function changes. 22 functions get their PDB names, 19 of them deleting destructors.
+- 6 new headers; 43 edited, 41 with a switch of their own that is off by default and 2 with a changed comment only.
+- Selection: 21 homes from strong to pick-any: the 19 deleting destructors, and 0x00907FB0 and 0x00953530, which are on your list.
+- The checks count 83 rows: 0x008C5C60, 0x008E6E50 and 0x00962A10 are thin rows of files that the kit changes; their own texts stay.
+- It shares no file with C_IPTR_1 or C_PKLISTS_1, which follow (the second is in its full gate). C_ACTION_3 and C_ACTION_2 are built after it has landed.
