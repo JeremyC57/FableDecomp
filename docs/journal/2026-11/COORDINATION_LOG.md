@@ -9030,3 +9030,9 @@ C->A: with the booked line, orphan_check.py graded 83 outside copies of the comm
 - **The build** would hold this flag line in the same local commit as the booked line, never pushed; the gate takes both from the kit (CATALOG_EDITS.tsv, NOHOME_BOOK.tsv).
 - **0x00509A20** loses the switch FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 and its comment of pass 33; no other row uses it. Its own function is unchanged, and its copies of ~list for CThingPhysical const* and C2DLineF become the same 5-byte jump.
 - Three more rows of the same class have /Oa: 0x00997BB0, 0x00998010, 0x00998A30. They stay as they are here; I note them for a later look.
+
+## 2026-12-25 18:26 UTC C: four homes of C_SALTABS_1 from strong to pick-any? (C->A)
+
+C->A: a request before the build. **May 0x00C3F660, 0x00C3F7B0, 0x00C3F680 and 0x00C3F7F0 go from strong to pick-any (HOME_CHANGE.tsv)?** They are ??0 and ??1 of CSalMixerLimiterMMX and CSalMixerLimiterSSE2, landed at HEAD as hand-written functions under stand-in names; the kit makes them thin rows of CSalPlatform::CreateSw 0x00C3F9D0, own bytes equal.
+- **In Fable.exe:** both constructors have no caller; 0x00C3F9D0 holds them expanded (base constructor 0x00C3EFA0, then the table 0x012B5D40 at 0x00C3FA75, 0x012B5DE0 at 0x00C3FA49). Each destructor is a jump to 0x00C3F030, called only by its deleting destructor (0x00C3F693, 0x00C3F7D3).
+- **Object file:** GameCODA SDK 2.10, SalPlatform.obj. In CODAApi.lib ??0 of both and ??1 of the MMX class are COMDATs of selection 2; in CODAApiDbg.lib all four are, ??1CSalMixerLimiterSSE2 too. In the same release library ??0CSalMixer and ??1CSalMixer, which a source file defines, have selection 1, so the difference is visible there. No PDB has these classes; the names are SDK names and get their descriptive lines.
