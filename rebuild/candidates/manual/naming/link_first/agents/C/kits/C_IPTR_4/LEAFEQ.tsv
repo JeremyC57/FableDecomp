@@ -1,0 +1,83 @@
+address	head_leaf	new_leaf	map_old	map_new
+00487c20	?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z	?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z
+00487cf0	?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z	?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z
+0048a210	?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z	?PlayerInit@CPlayer@@QAE_NPBVCPlayerInit@@@Z
+005edc00	?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z	?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z
+006691c0	?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ	?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ
+00691fe0	?Init@CInputProcessDebugControls@@UAEXXZ	?Init@CInputProcessDebugControls@@UAEXXZ
+006a32b0	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z
+006ac140	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	?ResetThingReactions@CThingPlayerCreature@@IAEXXZ
+006c0f70	?CreateDressingSignPost@CTCBuyableHouse@@AAEXXZ	?CreateDressingSignPost@CTCBuyableHouse@@AAEXXZ
+006c5460	??0CWitnessesSearchingDeed@@QAE@ABV0@@Z	??0CWitnessesSearchingDeed@@QAE@ABV0@@Z
+006c7c30	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@UAEXAAVCPersistContext@@AAVCCharString@@@Z	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+006c9a10	??$Transfer@V?$CIntelligentPointer@VCThing@@@@@CPersistContext@@QAEXPBDAAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z	??$Transfer@V?$CIntelligentPointer@VCThing@@@@@CPersistContext@@QAEXPBDAAV?$CIntelligentPointer@VCThing@@@@ABV1@@Z
+006d50c0	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+006d50c0	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThing@@@@@Z
+006d50c0	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	??_7CIntelligentPointerAICreature@@6B@	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+006d50c0	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?AddFollower@CTCFollowed@@QAEXAAVCThing@@_N@Z	?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+006df7c0	??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z	??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z
+006e4900	??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z	??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z
+006f15e0	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z
+007229d0	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z	??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z
+00748570	??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z	??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z
+00799000	?DetachFromShop@CTCShopKeeper@@QAEXXZ	?DetachFromShop@CTCShopKeeper@@QAEXXZ
+00799790	?OnInitialActivate@CTCShopKeeper@@UAEXXZ	?OnInitialActivate@CTCShopKeeper@@UAEXXZ
+007a00e0	?StartHandEffects@CTCWillLightning@@AAEXXZ	?StartHandEffects@CTCWillLightning@@AAEXXZ
+007a6f00	?Reset@CTCBattleCharge@@AAEXXZ	?Reset@CTCBattleCharge@@AAEXXZ
+007a7bf0	?FinishMove@CTCBattleCharge@@AAEXAAVCThingCreatureBase@@_N@Z	?FinishMove@CTCBattleCharge@@AAEXAAVCThingCreatureBase@@_N@Z	?CleanUpEffects@CTCBattleCharge@@QAEXXZ	?CleanUpEffects@CTCBattleCharge@@AAEXXZ
+007a9b70	?Reset@CTCAssassinRush@@AAEXXZ	?Reset@CTCAssassinRush@@AAEXXZ
+007b01c0	?RemoveParticles@CTCFishingSpot@@IAEXXZ	?RemoveParticles@CTCFishingSpot@@IAEXXZ
+007b66c0	?AddCrate@CTCCrateStack@@QAEXPAVCThing@@@Z	?AddCrate@CTCCrateStack@@QAEXPAVCThing@@@Z
+007b6790	?RemoveNextCrate@CTCCrateStack@@QAEPAVCThing@@XZ	?RemoveNextCrate@CTCCrateStack@@QAEPAVCThing@@XZ
+007ba1d0	?GetEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3@Z	?GetEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@AAVC3DVector@@AAVCRightHandedSet@@AAJ3@Z
+007ba8c0	?HasEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@@Z	?HasEmptyJugSlot@CTCTavernBar@@QAE_NAAVCThing@@@Z
+007c6940	?SetPTarget@CTCTurncoatSpell@@QAEXPAVCThingCreatureBase@@@Z	?SetPTarget@CTCTurncoatSpell@@QAEXPAVCThingCreatureBase@@@Z
+007c6aa0	?StartTurncoatingEffects@CTCTurncoatSpell@@AAEXXZ	?StartTurncoatingEffects@CTCTurncoatSpell@@AAEXXZ
+007ca670	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
+007ca9e0	?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z	?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
+007cab30	?GiveItem@CTCHeroReceiveItems@@QAEXAAVCThingObject@@_N@Z	?GiveItem@CTCHeroReceiveItems@@QAEXAAVCThingObject@@_N@Z	?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
+007ccb00	?StartMultiHit@CTCMultiStrike@@QAEXABVCHitParameters@@PAVCThing@@@Z	?StartMultiHit@CTCMultiStrike@@QAEXABVCHitParameters@@PAVCThing@@@Z
+007df4b0	?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z	?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z
+007ee270	?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z	?SetPVillage@CTCVillageMember@@QAEXPAVCTCVillage@@@Z
+007f11d0	?PerformStrikeDamage@CTCKrakenTentacle@@AAEXXZ	?PerformStrikeDamage@CTCKrakenTentacle@@AAEXXZ
+008073d0	??$swap@VCTargetPoint@NPlayerTargeting@@@std@@YIXAAVCTargetPoint@NPlayerTargeting@@0@Z	??$swap@VCTargetPoint@NPlayerTargeting@@@std@@YIXAAVCTargetPoint@NPlayerTargeting@@0@Z
+0080de90	??$?0V?$CIntelligentPointer@VCThing@@@@H@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@H@1@@Z	??$?0V?$CIntelligentPointer@VCThing@@@@H@?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@QAE@ABU?$pair@V?$CIntelligentPointer@VCThing@@@@H@1@@Z
+0080e2f0	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xda349aeb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xda349aeb@@@Z	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0xda349aeb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0xda349aeb@@@Z	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x5e0655bb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x5e0655bb@@@Z	??$remove_if@PAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@std@@VCIsFirstElementEqualTo@?A0x5e0655bb@@@std@@YIPAU?$pair@V?$CIntelligentPointer@VCThing@@@@J@0@PAU10@0VCIsFirstElementEqualTo@?A0x5e0655bb@@@Z
+0080fad0	?FrameUpdate@CTCNymph@@UAEXXZ	?FrameUpdate@CTCNymph@@UAEXXZ
+008126b0	??0CGroupMemberData@@QAE@ABV0@@Z	??0CGroupMemberData@@QAE@ABV0@@Z
+0082c370	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z	??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z
+00852750	?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z	?SetPThingOrigin@CScriptModuleBase@NCameraModes@@QAEXABVCThing@@@Z	??_7CIntelligentPointer_CThingConst@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+00860950	?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z	?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z
+008af780	?Update@CombatDialogueManager@@QAEXXZ	?Update@CombatDialogueManager@@QAEXXZ
+008afc40	?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z	?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z
+008eff40	??0Coin@@QAE@ABV0@@Z	??0Coin@@QAE@ABV0@@Z
+0090ca60	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	??_7CIntelligentPointerGossip@@6B@	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+009183a0	?OnReplace@CAIStateGroup_Gaze@@MAEXXZ	?OnReplace@CAIStateGroup_Gaze@@MAEXXZ	??_7CIntelligentPointerGameObject@@6B@	??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@
+0091e750	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ	?Update@CAIStateGroup_MinionMotherConsoleChild@@UAEXXZ
+0091eb60	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ	?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ
+00922fc0	?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@00@Z	?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
+009236c0	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z	?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
+009236c0	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?Update@CAIStateGroup_ServeFood@@MAEXXZ	??_7CIntelligentPointerThingObject@@6B@	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+00929b10	?Update@CAIStateGroup_MinionGuardBribed@@UAEXXZ	?Update@CAIStateGroup_MinionGuardBribed@@UAEXXZ	??_7CIntelligentPointerPlayerCreature@@6B@	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+00931010	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionReactToCriminal@@UAE_NXZ	??_7CIntelligentPointerPlayer@@6B@	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+00933310	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	??_7CIntelligentPointerHero@@6B@	??_7?$CIntelligentPointer@VCThingPlayerCreature@@@@6B@
+009357f0	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ	?Update@CAIStateGroup_MinionFaceHero@@UAEXXZ
+00937da0	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ	?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
+0093ae80	?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	??_7CIntelligentPointerThingObject@@6B@	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+00940240	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	??_7CIntelligentPointerTask@@6B@	??_7?$CIntelligentPointer@VCVillageTaskBase@@@@6B@
+00940240	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z	?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@@Z
+00940240	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCVillageTaskPickCrops@@@@6B@
+00944470	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z	??_7CIntelligentPointerCrate@@6B@	??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@
+00944470	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@
+00948060	?InitCreaturePosition@CAIStateGroup_GoToPub@@MAE_NXZ	?InitCreaturePosition@CAIStateGroup_GoToPub@@MAE_NXZ
+009490d0	?GetBar@CAIStateGroup_GoToPub@@IAE_NXZ	?GetBar@CAIStateGroup_GoToPub@@IAE_NXZ
+009498b0	?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ
+0094a840	?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ	?PayMoney@CAIStateGroup_GoToPub@@IAE_NXZ
+0094cb40	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ	?GetSeat@CAIStateGroup_GameMaster@@MAE_NXZ
+00959a60	?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ	?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ
+0095a2c0	?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ	?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ
+0095e260	?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ
+0095e900	?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
+00966930	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	??_7CIntelligentPointerObject@@6B@	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+00970ab0	?IsRunnable@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ	?IsRunnable@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ
+00979d80	?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ	?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ
