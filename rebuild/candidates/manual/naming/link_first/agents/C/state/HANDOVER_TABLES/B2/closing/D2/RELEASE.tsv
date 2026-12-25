@@ -1,0 +1,13 @@
+item	kit it was meant for	release or move
+engine/CTCCreatureGroup.h	C_CTCTAB_6	release (the kit includes it, does not change it)
+engine/CTCCreatureGroupBoastingCrowd.h	C_CTCTAB_6	release (the kit includes it, does not change it)
+engine/CTCInventoryClothing.h	C_CTCTAB_6	release (the kit includes it, does not change it)
+engine/CTCDParticleEmitter.h	C_CTCTAB_6	release (the kit includes it, does not change it; taken from ED1, so back to A)
+004df14b	C_CTCTAB_6	release (on my claims list only; landed with C_CTCBASE_1)
+004e160c	C_CTCTAB_6	release (on my claims list only; landed with C_CTCBASE_1)
+00731d40	C_CTCTAB_6	release (on my claims list only; landed with C_CTCBASE_1)
+00731db0	C_CTCTAB_6	release (on my claims list only; landed with C_CTCBASE_1)
+004e0122	C_CTCLIST_1	release (kit not built; draft in drafts/C_CTCLIST_1)
+engine/CTCThingOwner.h	C_CTCLIST_1	release (kit not built; draft in drafts/C_CTCLIST_1)
+engine/CTCParticleAttachmentTracker.h	C_CTCLIST_1	release (kit not built; draft in drafts/C_CTCLIST_1)
+007783d0	C_CTCTAB_2	move (left out of C_CTCTAB_2; on C's list for a later kit)

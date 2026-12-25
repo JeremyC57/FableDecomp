@@ -5576,3 +5576,10 @@ date	account	item	kind	status	note
 2026-12-25	C	006df800,00843310,00982210	naming	claimed	kit C_ACTION_5 (builder CB2): constructors; their unused copies of the renamed deleting destructors become equal
 2026-12-25	C	00a3f960,00a3f970,00a3f990,00a3f9a0,00a3f9c0,00a3f9e0,engine/CBBBSoundAllocator.h	naming	claimed	kit C_SOUNDMGR_1 (builder CB1), moved from C_PKTABLES_1
 2026-12-25	C	00982750,00982550,00982210,009810b0,engine/CCreatureAction_SendMessage.h	naming	claimed	kit C_ACTION_6 (builder CB2): CCreatureAction_SendMessage and its one user; moved from C_ACTION_5
+2026-12-25	C	007e8590,engine/CTCCreatureGroup.h,engine/CTCCreatureGroupBoastingCrowd.h,engine/CTCInventoryClothing.h	naming	released	claimed for C_CTCTAB_4/_6 on the second machine, not changed there
+2026-12-25	C	engine/CTCDParticleEmitter.h	naming	released	back to A (taken from ED1 for C_CTCTAB_6, not changed there)
+2026-12-25	C	004df14b,004e160c,00731d40,00731db0	naming	done	landed with C_CTCBASE_1
+2026-12-25	C	004e0122,engine/CTCThingOwner.h,engine/CTCParticleAttachmentTracker.h	naming	claimed	stays with C: C_CTCLIST_1 is built on the first machine (draft in HANDOVER_TABLES/B2/closing/D2)
+2026-12-25	C	004340b0,00434340	naming	claimed	kit C_DEFTAB_5 (builder CB1): thin rows that come along unedited
+2026-12-25	C	00c31eb0,00c31f00,00c31f60,00c32040,01214190,012141a2	naming	claimed	kit C_PKTABLES_2 (builder CB1): IDataStream and CMemoryStream, tables 012b4e00 and 012b4e08
+2026-12-25	C	00c5d750,00c5d790	naming	claimed	kit C_PKTABLES_2 (builder CB1): table 012b8fcc, one class of the audio library (A 2026-12-25)

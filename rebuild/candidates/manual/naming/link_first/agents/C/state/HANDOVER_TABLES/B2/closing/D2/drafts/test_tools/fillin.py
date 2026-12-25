@@ -1,0 +1,89 @@
+"""fillin.py: writes in/C_CTCTAB_6 (src, hdr, tests, NEW, rows.txt, MODEL, KIT, HAND, DESCRIPTIVE, LABELS, MANIFEST_RELABEL, VT_GONE, OPEN_CALLERS, CATALOG_EDITS, ORACLE_EDITS) from d6/src, d6/hdr, d6/tests, d6/obj"""
+import os,re,shutil,glob,sys,struct
+L='$S/lanes/CD2/'; D=L+'d6/'; K='C_CTCTAB_6'; I=L+f'in/{K}/'; shutil.rmtree(I,ignore_errors=True); os.makedirs(I+'src'); os.makedirs(I+'hdr'); os.makedirs(I+'tests')
+W=L+'ht/rebuild/'; os.chdir(L+'ht'); LT=L+'ht/tools/decomp_pipeline/linux_lane/lane_tools/'; sys.path[:0]=[LT+'naming_batch',LT+'coordinator']; import decl_check as DC, census_pairs as CP; ent=CP.catalog('.')
+R=open(D+'rows6.txt').read().split()
+for r in R: shutil.copy(D+f'src/{r}.cpp',I+'src/')
+for t in glob.glob(D+'tests/*.cpp'): assert os.path.basename(t)[:-4] in R,t; shutil.copy(t,I+'tests/')
+shutil.copy(D+'EXPECTED_ADD.tsv',I)
+open(I+'EDITS.tsv','w').write('row\tedit\tfile\n')
+H=sorted(os.path.basename(h) for h in glob.glob(D+'hdr/engine/*.h'))
+for h in H: shutil.copy(D+'hdr/engine/'+h,I+'hdr/')
+open(I+'NEW','w').write(''.join(f'rebuild/include/engine/{h}\n' for h in H if not os.path.exists(W+'include/engine/'+h)))
+open(I+'rows.txt','w').write('\n'.join(R)+'\n'); open(I+'MODEL.tsv','w').write('row\n'+'\n'.join(R)+'\n'); open(I+'KIT.tsv','w').write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n')
+slf={}
+for l in open(W+'oracles/self_symbols.tsv',errors='replace'): q=l.split('\t'); slf[q[0]]=q[1]
+X=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',X,60)[0]; oh=pe+24+struct.unpack_from('<H',X,pe+20)[0]; SE=[struct.unpack_from('<8s4I',X,oh+40*i) for i in range(struct.unpack_from('<H',X,pe+6)[0])]
+def rd(va):
+    for _,vs,v,rs,rp in SE:
+        if v<=va-0x400000<v+rs: return struct.unpack_from('<i',X,rp+va-0x400000-v)[0]
+def sn(a):
+    if a in slf: return slf[a]
+    s=ent.get(a); n=leaf(open(W+'src/compiled/'+s['Source'],errors='replace').read()) if s else None; return n
+def leaf(t):
+    m=re.findall(r'^// Leaf:\s*(\S+)',t,re.M); return m[0] if m else None
+def own(o,me):
+    sc,sy=DC.read(o); Q=DC._key(sc); i=[Q[k] for k in Q if k[2]==me]
+    if not i: i=[Q[k] for k in Q if isinstance(k[2],str) and me and not me.startswith('?') and re.match(r'[?_]*'+re.escape(me)+r'@',k[2])]
+    if len(i)!=1: return None,None,None
+    s=sc[i[0]]; d=next(s[k] for k in('data','raw','bytes') if k in s); nm=[k[2] for k in Q if Q[k]==i[0]][0]
+    return nm,bytes(d),sorted((of,sy[j]['name'],ty) for of,j,ty in s['rel'])
+P=[]; new={}; NM={}
+for r in R:
+    n0=leaf(open(I+f'src/{r}.cpp').read()); h=open(W+'src/compiled/'+ent[r]['Source'],errors='replace').read(); o0=slf.get(r) or leaf(h)
+    n0=n0 or o0
+    if n0 and '@' not in n0: n0=o0 if o0 and o0.startswith(n0) else n0
+    a,da,ra=own(D+f'obj/h/{r}.obj',o0); b,db,rb=own(D+f'obj/n/{r}.obj',n0)
+    assert a and b and da==db or a and b and len(da)==len(db),(r,o0,n0,a,b)
+    NM[r]=b
+    if a!=b: P.append((r,a,b,r)); new[r]=(a,b)
+    assert [(x[0],x[2]) for x in ra]==[(x[0],x[2]) for x in rb],r
+    for (o1,m1,t1),(o2,m2,t2) in zip(ra,rb):
+        if m1!=m2 and not (m1[0]=='$' and m2[0]=='$'):
+            ad=int.from_bytes(da[o1:o1+4],'little',signed=True); v=rd(int(r,16)+o1); v=(v+int(r,16)+o1+4-ad if t1==20 else v-ad)&0xffffffff; P.append((r,m1,m2,'%08x'%v))
+open(I+'names.txt','w').write(''.join(f'{r}={x}\n' for r,x in NM.items()))
+P=sorted(set(p for p in P if not re.search(r'@\?A0x[0-9a-f]{8}@',p[1]))); open(I+'HAND.tsv','w').write('owner\told\tnew\ttarget\n'+''.join('\t'.join(p)+'\n' for p in P))
+print(len(R),'rows',len(H),'headers',len(P),'pairs',len(new),'own names')
+exec(open(D+'names6.py').read())     # B: descriptive lines to keep/add, N: names for the manifest
+de=[]
+for l in open(W+'oracles/descriptive_names.tsv'):
+    q=l.rstrip('\n').split('\t')
+    if q[0] in new and q[1]!=new[q[0]][1]: de.append(('delete',q[0],q[1],'the row has its real name now','was:'+q[1]))
+open(I+'DESCRIPTIVE.tsv','w').write('action\taddress\tsymbol\tbasis\tnote\n'+''.join('\t'.join(x)+'\n' for x in sorted(de,key=lambda x:x[1])))
+M={}
+for l in open(W+'manifest/functions.tsv'):
+    q=l.split('\t'); M[q[0]]=(q[1],q[2])
+def nm(r,n):
+    if r in N: return N[r][0],N[r][0]+'::'+N[r][1]
+    m=re.match(r'\?\?_G(\w+)@(?:(\w+)@)?@',n)
+    if m: c=(m[2]+'::' if m[2] else '')+m[1]; return c,c+"::`scalar deleting destructor'"
+    m=re.match(r'\?\?([01])(\w+)@(?:(\w+)@)?@',n)
+    if m: c=(m[3]+'::' if m[3] else '')+m[2]; return c,c+'::'+('~' if m[1]=='1' else '')+m[2]
+    m=re.match(r'\?(\w+)@(\w+)@@',n); return m[2],m[2]+'::'+m[1]
+open(I+'LABELS.tsv','w').write('address\tname\tevidence\n'+''.join(f'{a}\t{N[a][0]}::{N[a][1]}\t{N[a][2]}\n' for a in sorted(N)))
+open(I+'MANIFEST_RELABEL.tsv','w').write('address\tmodule\tname\tmanifest_name_now\tmanifest_module_now\n'+''.join(f'{a}\t{N[a][0]}\t{N[a][1]}\t{M[a][0]}\t{M[a][1]}\n' for a in sorted(N)))
+op=[(r,t,n,sn(t)) for r,o,n,t in P if r!=t and not n.startswith('??_7') and (new.get(t,(0,sn(t)))[1])!=n and not (sn(t) and '@' not in sn(t) and n.lstrip('?').startswith(sn(t).split('::')[-1]))]
+open(I+'OPEN_CALLERS.tsv','w').write('caller\thome\tname used\tname of the home\tlater kit\n'+''.join(f'{r}\t{t}\t{n}\t{s}\t{"C_DEFTAB_3G" if t=="004df7ff" else "none yet"}\n' for r,t,n,s in op)+'0057846f\t0057988c\t'+'??1?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@K@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@K@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@K@std@@@3@@std@@QAE@XZ'+'\t'+str(slf.get('0057988c'))+'\tnone yet\n'); print('open:'); print(*op,sep='\n')
+ls=open('rebuild/oracles/auto-re-candidates.tsv').read().splitlines(); hd=ls[0].split('\t'); C={re.sub('^0x','',l.split('\t')[0]).lower().zfill(8):dict(zip(hd,l.split('\t'))) for l in ls[1:]}
+ce=[];oe=[]
+for r,(o,n) in sorted(new.items()):
+    c,q=nm(r,n); mo=ent[r].get('Module',''); x=C.get(r,{}).get('name','')
+    if mo!=c: ce.append((r,'Module',mo,c))
+    if x and x!=q and x.replace('scalar_deleting_','scalar deleting ')!=q: oe.append((r,'name',x,q))
+for f,x in(('CATALOG_EDITS',ce),('ORACLE_EDITS',oe)):
+    if x: open(I+f+'.tsv','w').write('address\tfield\told\tnew\n'+''.join('\t'.join(y)+'\n' for y in x))
+    print(f,len(x)); print(*x,sep='\n')
+# class tables of HEAD that a row stops writing, and the row that writes the table now
+bnd={}
+for l in open(W+'oracles/reloc_bindings.tsv',errors='replace'):
+    q=l.split('\t')
+    if q[0].startswith('??_7'): bnd.setdefault(q[0],set()).add(q[1])
+def tabs(o): sc,sy=DC.read(o); return {s['name'] for s in (sy if isinstance(sy,list) else sy.values()) if s and str(s.get('name','')).startswith('??_7') and s.get('sec',0)>0}
+import collections; hv={r:tabs(D+f'obj/h/{r}.obj') for r in R}; nv={r:tabs(D+f'obj/n/{r}.obj') for r in R}; G=[]
+for r in R:
+    for t in sorted(hv[r]-nv[r]): G.append((r,t,' '.join(sorted(bnd.get(t,['?']))),' '.join(sorted(nv[r]-hv[r]))))
+open(D+'gone.tsv','w').write(''.join('\t'.join(x)+'\n' for x in G)); print('GONE',len(G)); print(*G,sep='\n')
+V=[]
+for r,t,a,n in G:
+    c=n.split(); k=[x for x in c if ('CParticleEmitter' in x)==('Emitter' in t)] if len(c)>1 else c; assert len(k)==1,(r,t,c); V.append((r,t,r,k[0]))
+open(I+'VT_GONE.tsv','w').write('address\thead_table\temitter\temitter_table\n'+''.join('\t'.join(x)+'\n' for x in V))

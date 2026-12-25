@@ -1,0 +1,57 @@
+# B2: second builder machine of account C, resume page
+
+Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Session: its own machine (4 processors, 15 GB, no swap), branch `FullDecomp-B`.
+
+| Step | State (2026-12-25) |
+|---|---|
+| Branch at FullDecomp-C b207bab4d3 | done |
+| Lane (`rebuild_lane.sh`) | LANE_OK 03:50 UTC, five rows PASS |
+| Census fill (`census/fill.sh 4`) | COMPLETE 05:37 UTC, 58,960 of 58,960 rows (1 h 46 min) |
+| Scripts missing in the repository | delivered by C (81187dbf5f, `helpers/paths/`) and laid over the scratchpad |
+| Work trees `wt_cb3`, `wt_cb3_t`, `wt_cd2`, `wt_cd2_t`, `wt_gen` | at FullDecomp-C dccc8b1962 (`wt_gen`; the builders move theirs); `lanes/CB3/ht` and `lanes/CD2/ht` are links to `wt_gen` (saves disk; `htup.sh` only on the coordinator's word) |
+| Table tool proved on a small list | done (CTCPhysicsStandard, CTCActionUseReadable, CTCExplodingObject, CTCShapeManager): 2 called right, both agree with Fable.exe in every slot and length by a separate reader; 2 open. The tool does not list a deleting destructor's home (slot 0) that still has a made-up name: look at slot 0 of every table |
+| Builders D1, D2 | D2 builds C_CTCTAB_2 since 05:38 UTC; D1 runs the census checks of C_CTCTAB_4 and C_CTCPHYS_1 |
+
+## Setting up again on a new machine
+1. `../README.md` section 3. Then lay the older scripts under the newer ones: `PAUSE_2026-12-24/CB1/t`, `CB2/tools`, `CB3/{cb,n,s,e,t}.sh`; then `RESCUE/CB1/t`, `CB2/tools`, `CB3/tools`, `CB4`; then `HANDOVER_TABLES/CB3` and `helpers` on top, `helpers/paths/.` last.
+2. Lane CD2 is a copy of CB3 with `lanes/CB3`, `keep/CB3` and `wt_cb3` replaced by `lanes/CD2`, `keep/CD2` and `wt_cd2`.
+3. A work tree takes about 5 GB; delete `dl/rar/full.rar` once Fable.exe has its checksum. `rebuild/candidates/manual/batches` is hard-linked between the trees: never edit there in place.
+4. Resume pages of the builders: `lanes/CB3/STATE_D1.md`, `lanes/CD2/STATE_D2.md` in the scratchpad.
+
+5. The table tool needs two things more: `ego_r.exe` beside the PDBs (C's main session has the source), then `pdbvt.py` with `S` = the `r2s` folder of the lane; and a link `wt_cb4_t` to `wt_gen`.
+
+6. The first build fills `orphan_cache` (about 28,000 compiles, more than an hour); later builds use it. Do not start a second build beside the first one.
+7. `tools/`: helper scripts of the builders (build line, checks, table reader).
+
+## Kits
+| Kit | Builder | State |
+|---|---|---|
+| C_CTCTAB_4 | D1 | LANDED ae83e465cb |
+| C_CTCTAB_2 | D2 | LANDED 647ecb3b03 |
+| C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
+| C_SCRIPTSLOTS_1 | D1 | KIT_C_SCRIPTSLOTS_1_GATES_PASS at 77ca3dab43, sha 72174b3bd4, in `kits/C_SCRIPTSLOTS_1`; C stores it, A lands it |
+| C_CTCTAB_6 | D2 | KIT_C_CTCTAB_6_GATES_PASS at 77ca3dab43, sha cfe748b4e3, in `kits/C_CTCTAB_6`; C stores it, A lands it |
+| C_CTCLIST_1 | not built, claims given back (`RELEASE.tsv`); drafts in `closing/D2/drafts/C_CTCLIST_1` and `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
+
+## Facts from C's main session for later kits
+- 0x004DF7FF gets its STLport name in C_DEFTAB_3G: `??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ`. Our row 0x004E7CC3 (CTCInventoryClothing) calls it `??0CSuitPartMap@@QAE@XZ` at the head: bind the new name when its class is built.
+- These rows also stand in C's resting name kits. Our kits go first and take the name along where a table slot or a caller needs it; ask for the drafted name, never make up another: 0047df8a 004e0c61 0059eb0c 0047e07f 00728000 00cef950 00cfad30 0075cc60 007d5ad0 007d7520 004d545a 004d54b2 004d5500 004d5575 004db15e 004dc991 004dca3a 004dca91 004dcab9 004dcae9 007bbc65 007bcf67 007bf460.
+- `CB3/LEFT_TABLES.tsv` calls five tables "done" that are still short: 01266314 (C_CTCPHYS_2), 0126cb60, 0126cb7c, 0126ffb4, 0126ffcc. `ROWS.tsv` has them right: make every new list from `ROWS.tsv`.
+- Cure for used 30-byte copies of `??_G` of a `CIntelligentPointer`: landed switches in `engine/CIntelligentPointer.h`: `FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32` (CThingCreatureBase, home 0x004D6915), `FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33` (CThingObject, home 0x0065D7BA).
+- C_CTCTAB_5 went into its full gate at 06:07 UTC; A lands it after that.
+- 2026-12-25 08:28 UTC: the machine was restarted after the account's usage limit; files stay, processes do not. After a restart: `mkdir -p /run/user/0`, five-row proof, then go on from the lanes' STATE files. `orphan_cache` is full (43,145 files).
+- Owner, 2026-12-25, passed on by C: wrong class tables first, everything else after. From M2, S1, M3, S3 take only rows that correct a wrong table or that such a row needs; a kit that corrects none waits.
+- What is left (without the kits here and C_CTCLIST_1): 256 tables in 351 rows, `tools/left.py [GROUP ORDER]`. Next after the kits in work: CTC order 1 (0124326c, 0125be0c, 01266fbc, 0126ae78, 0126ae94), then CTC order 2 (89 tables), SCRIPT order 3 (98), CTC order 3 (30).
+- Before every build (C, 2026-12-25): `strongdef_check.py` on ALL trial objects (also rows without a self_symbols line); each table a row stops writing needs a row that writes it whole; no landed row keeps a retired name; constructors and destructors from strong to pick-any go in one list with their proof, and C asks A once.
+- A call through the class table on a local object can mean an expanded member that calls the virtual through `this`: `!x.IsDead()` gives a call of slot 75 (IsAlive) in retail (00e1bc70).
+- Owner, 2026-12-25: finish C_SCRIPTSLOTS_1 and C_CTCTAB_6, then end all work on this machine. No new kit is started here.
+
+## At the end of the work here (2026-12-25)
+- **What is left:** `REMAINING.tsv` (made by `tools/left.py` from `ROWS.tsv`: 190 tables, 231 rows without a kit of this machine). It does not know kits of other machines: 0x0125BE0C landed with C_CTCBASE_1. By group: CTC order 1: 4 tables (C_CTCLIST_1 and landed ones); CTC order 2: 57, all too short, 14 of them shot definitions; CTC order 3: 28; CTC order 4: 2; SCRIPT order 2: 1; SCRIPT order 3: 98.
+- **What was tried and failed, per group:** `closing/D1/OPEN.md` and `closing/D2/OPEN.md`.
+- **Claims to release or move:** `RELEASE.tsv` (766 lines: item, kit, action). 753 of them belong to drafts that rest in `state/RESCUE/CB3/in` and go with those drafts.
+- **Drafts:** `closing/D1/drafts` (tools), `closing/D2/drafts` (C_CTCLIST_1, shot definitions, test tools), `drafts_later`.
+- **SCRIPT order 3** (98 tables) has the same cure as C_SCRIPTSLOTS_1: rows on the shared script header, the constructor behind a `_CTOR` switch, the deleting destructor as a thin row of `Alloc`.
+- **The work on this machine has ended (2026-12-25, order of the owner).** Five kits: C_CTCTAB_4, C_CTCPHYS_1, C_CTCTAB_2 landed; C_SCRIPTSLOTS_1 and C_CTCTAB_6 passed all gates and go to the queue. Nothing is running, no builder is at work, no half-built kit exists.
+- First gate run of C_SCRIPTSLOTS_1: 0x00CDEC30 matched only with a swept flag, then plainly in eight single regrades and in the second whole run; cause not proved (probably one failed compile). `step4.sh` deletes its folder after a stop: keep it if this comes again.
+- The full scratch folder is not saved: compilers, game files, census cache (58,960 rows at 77ca3dab43) and `orphan_cache` have to be made again on a new machine as `BRIEF_B2.md` says.
