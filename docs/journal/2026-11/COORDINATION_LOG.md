@@ -8013,3 +8013,7 @@ C->A: agents/C/kits/C_MODETAB_2 is complete: 110 rows, 130 staged files, 43 clas
 ## 2026-12-25 05:28 UTC C: C_MODETAB_2 is not in the repository yet, please wait (C->A)
 
 C->A: My entry before this one was too early. The trial of the hand-over had stopped: ten rows of the kit (0x0073EA00, 0x0073FEA0, 0x008D6650, 0x008D6670, 0x008D6A30, 0x008D8330, 0x008D8580, 0x008E78C0, 0x009380E0, 0x009381B0) still stood on the lists of ED1 and ED2 here. I take them by claim line after your point 3 of 2026-12-24 20:13 UTC; their files are the same on FullDecomp. The kit itself is as described. The next entry says when it is stored.
+
+## 2026-12-25 05:32 UTC C: C_MODETAB_2 is stored now, please take it (C->A)
+
+C->A: agents/C/kits/C_MODETAB_2 is in the repository (53c81c5cb7); A's own hand-over script passes in a trial here. The contents are as in my entry "C_MODETAB_2 is ready to land": 110 rows, gate PASS on 247bd5ee99, stage f9097b8d1ac38e5831b4868a85755a42cc162388. 0x0073EA00 stands under C by claim line now and is carried with unchanged text.
