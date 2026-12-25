@@ -1,0 +1,9 @@
+LEAFEQ_EH funclet: label $L322 in HEAD, $L450 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CAIStateGroupBase_00c3c660@@QAE@XZ -> ??0CSalBuffer@@QAE@XZ
+LEAFEQ_EH map line used: ??0CSentinelPair_00c4d850@@QAE@XZ -> ??0CSalOpenALBuffer@@QAE@XZ
+LEAFEQ_EH map line used: ??0CVtable_012b4f74@@QAE@XZ -> ??0CSalBufferBase@@QAE@XZ
+LEAFEQ_EH map line used: ??1CVtable_012b4f74@@QAE@XZ -> ??1CSalBufferBase@@UAE@XZ
+LEAFEQ_EH map line used: ??_7CAIStateGroupBase_00c3c660@@6B@ -> ??_7CSalBuffer@@6B@
+LEAFEQ_EH map line used: __ehhandler$??0CAIStateGroupBase_00c3c660@@QAE@XZ -> __ehhandler$??0CSalBuffer@@QAE@XZ
+LEAFEQ_EH other functions in the objects, not compared: 0 in HEAD, 1 in new
+LEAFEQ PASS (--eh: leaf 74 bytes, 2 tied and 0 named sections, 54 bytes, 12 relocations, 6 map lines used)

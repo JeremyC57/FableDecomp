@@ -1,0 +1,3 @@
+# leaf ??_GCAudioFile@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAudioFile@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?EmitFileDestructor@?A0x81f799b5@@YAXPAVCAudioFile@@@Z

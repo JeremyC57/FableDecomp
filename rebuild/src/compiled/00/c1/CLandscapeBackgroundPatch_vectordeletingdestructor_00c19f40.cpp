@@ -1,13 +1,7 @@
-// Leaf: ?ScalarDeletingDestructor_00c19f40@T@@QAEPAXI@Z
-// Name: ScalarDeletingDestructor_00c19f40 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   Deleting destructor held only by the RTTI-less vftable at 0x012B2F90 (slot 1); no landed row names that table's class; class not determinable.
-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
-struct T { void Dtor_00c19f10(); void* ScalarDeletingDestructor_00c19f40(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* T::ScalarDeletingDestructor_00c19f40(unsigned flags) {
-    this->Dtor_00c19f10();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// CNumericEventTriggerVisitor::`scalar deleting destructor'(unsigned int) -- compiler-generated, slot 1 of the class table 0x012B2F90: calls ~CNumericEventTriggerVisitor 0x00C19F10
+// Leaf: ??_GCNumericEventTriggerVisitor@@UAEPAXI@Z
+// Flags: /EHsc
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ?ScalarDeletingDestructor_00c19f40@T@@QAEPAXI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19F40, 30 bytes.
+// Thin row: the file of 0x00C19D90, included below, builds the visitor and emits this function; no code of its own.
+#include "../src/compiled/00/c1/unattributed_VisitPart00c19d90_00c19d90.cpp"

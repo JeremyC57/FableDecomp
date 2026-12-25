@@ -1,0 +1,5 @@
+# leaf ?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b44b8@@QAE@XZ
+EQ	EQ	00c2bc60	a	strong	18	18	y	y	??0CVtable_012b44b8@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L346
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z

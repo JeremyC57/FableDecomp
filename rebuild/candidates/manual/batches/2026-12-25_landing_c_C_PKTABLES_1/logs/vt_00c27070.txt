@@ -1,0 +1,6 @@
+00c27070.obj ??_7PKCStreamWorkerThread@@6B@ retail 012b4024 slots 2 OK notes 0
+  BINDING_BY_KIT 012b4024: HEAD binds no such name; HEAD's names of this address: ??_7CChainNode_00c27070@@6B@
+  BOUND 012b4024 from the landed bindings; stored by the instruction at 00c26d83, 00c270ef
+  0 OK 00c26ee0 ??_EPKCStreamWorkerThread@@UAEPAXI@Z ??_G by name
+  END next table 012b402c starts here, stored by the instruction at 00c26dc6
+GATE2 OK

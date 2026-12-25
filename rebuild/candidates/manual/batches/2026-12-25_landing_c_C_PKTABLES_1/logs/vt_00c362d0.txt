@@ -1,0 +1,10 @@
+00c362d0.obj ??_7CAmbientEmitterVisitor@@6B@ retail 012b50c4 slots 2 OK notes 0
+  BINDING_BY_KIT 012b50c4: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b50c4@@6B@, ??_7T@@6B@
+  BOUND 012b50c4 from the landed bindings; stored by the instruction at 00c36672, 00c36680, 00c366d0
+  1 OK 00c36700 ??_ECAmbientEmitterVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b50cc starts here, stored by the instruction at 00c36276
+00c362d0.obj ??_7CEmitterAddCellVisitor@@6B@ retail 012b50e4 slots 2 OK notes 0
+  BINDING_BY_KIT 012b50e4: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b50e4@@6B@
+  BOUND 012b50e4 from the landed bindings; stored by the instruction at 00c362d6
+  1 OK 00c36770 ??_ECEmitterAddCellVisitor@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,5 @@
+# leaf ?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CVtable_012b44c0@@QAE@XZ
+EQ	EQ	00c2bc80	a	strong	18	18	y	y	??0CVtable_012b44c0@@QAE@PAX@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L346
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z

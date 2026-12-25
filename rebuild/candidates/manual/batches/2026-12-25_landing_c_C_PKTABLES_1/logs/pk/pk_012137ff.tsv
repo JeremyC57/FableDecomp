@@ -1,0 +1,9 @@
+# leaf ?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CEmitterVisitor@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CEmitterVisitor@@UAE@XZ
+EQ	EQ	00c2bf10	b,c	pickany	31	31	n	y	??_GCEmitterVisitor@@UAEPAXI@Z
+EQ	EQ	00c2bc60	b,c	strong	18	18	y	y	??0CEmitterCreateEntryVisitor@@QAE@PAX@Z
+EQ	EQ	00c2bf30	a,a2,b,c	strong	7	7	y	y	??1CEmitterCreateEntryVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L490
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z
+EQ	EQ	00c2bf40	b,c	pickany	30	30	n	y	??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z

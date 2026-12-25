@@ -1,9 +1,10 @@
-// Destructor of a polymorphic class with no members to release: MSVC still
-// Leaf: ??1T@@QAE@XZ
-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
-// address is a data relocation. __fastcall this=ecx.
-struct T {
-    virtual void Method() {}
-    ~T();
-};
-T::~T() {}
+// CDefaultAllocator::~CDefaultAllocator() -- nothing to release: puts the base's class table 0x0129D264 back
+// Leaf: ??1CDefaultAllocator@@UAE@XZ
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ??1T@@QAE@XZ.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C16620, 7 bytes.
+// Called by the deleting destructor 0x00C16730 and by the exit function 0x0122ADF0 of the library's allocator object.
+#include "libpk/CDefaultAllocator.h"
+
+CDefaultAllocator::~CDefaultAllocator()
+{
+}

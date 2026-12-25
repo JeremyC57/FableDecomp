@@ -12,6 +12,9 @@ public:
     unsigned long GetCapacity() const;
     unsigned long GetCount() const;
     unsigned long GetRandom();
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
+    void Add(unsigned long key);                      // 00C61BE0
+#endif
 };
 
 #include "libpk/CFloatPair.h"
@@ -30,6 +33,9 @@ struct CAmbientScene {
 };
 #ifdef FABLE_RETAIL_AMBIENT_ZONE_PASS32
 class CAmbientEmitter;
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_VISITORS   // opt-in (row 0x00C36340): the visitor classes with their destructors declared as Fable.exe calls them
+#include "libpk/CAmbientEmitterVisitors.h"
+#else
 struct CAmbientEmitterVisitor {
     virtual void Visit(CAmbientEmitter* emitter) = 0;
     virtual ~CAmbientEmitterVisitor() {}
@@ -37,6 +43,7 @@ struct CAmbientEmitterVisitor {
 struct CAmbientEmitterUpdateVisitor : CAmbientEmitterVisitor {
     virtual void Visit(CAmbientEmitter* emitter);
 };
+#endif
 struct CAmbientEmitterCollection {
     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
     virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
@@ -144,6 +151,9 @@ public:
 #endif
 #ifdef FABLE_RETAIL_AMBIENT_ZONE_PASS32
     void Update();                                    // 00C44E80
+#endif
+#ifdef FABLE_RETAIL_AMBIENT_EMITTER_ADDCELL
+    void AddCell(unsigned long index);                // 00C44B50
 #endif
 };
 class CPKVoiceHandle {

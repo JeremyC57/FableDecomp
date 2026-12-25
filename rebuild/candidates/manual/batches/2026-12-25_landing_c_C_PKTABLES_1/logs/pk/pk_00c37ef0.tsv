@@ -1,0 +1,3 @@
+# leaf ??_GCAmbientSourceVisitor@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAmbientSourceVisitor@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	11	-	n	n	?EmitVisitorDestructor@?A0xaf018f15@@YAXPAUCAmbientSourceVisitor@@@Z

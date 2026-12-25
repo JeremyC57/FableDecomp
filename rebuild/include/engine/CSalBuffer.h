@@ -18,6 +18,9 @@ class CCodaRefCounter : public CCodaObject {
 public:
     CCodaRefCounter();
     ~CCodaRefCounter();
+#ifdef FABLE_RETAIL_CSALBUFFER_METHODS
+    virtual void Release();                        // slot 1 of the class table 0x012B5860: 0x00C3C5B0, empty; CSalBufferBase and CSalBuffer override it
+#endif
     bool IncRefCount();
     void DecRefCount();
 #ifdef FABLE_RETAIL_CSALBUFFERBASE_ISUSED
@@ -34,6 +37,20 @@ class CCodaRefCounter {
 class CSalBufferBase : public CCodaObject, public CCodaRefCounter {
 #endif
 public:
+#ifdef FABLE_RETAIL_CSALBUFFER_METHODS
+    // Retail opt-in (R1; with FABLE_RETAIL_CCODAREFCOUNTER_OBJECT and FABLE_RETAIL_PASS22_CCODA3D_CREATE; add-only, default off): the
+    // members of SDK 2.10 SalBufferBase.obj / SalBuffer.obj in the slot order of Fable's tables 0x012B4F74 and 0x012B4F84
+    // (0 destructor, 1 Release, 2 SetLocalDesc, 3 SetRemoteDesc). Create and SetLocalDesc of the base are byte-identical to the SDK.
+    CSalBufferBase();
+    virtual ~CSalBufferBase();
+    virtual void Release();
+    int Create(const _CBUFFERDESC& desc);
+    int SetData(const _CBUFFERDESC* pDesc);
+protected:
+    virtual int SetLocalDesc(const _CBUFFERDESC& desc);
+    virtual int SetRemoteDesc(const _CBUFFERDESC& desc);
+public:
+#endif
     const _CBUFFERDESC& GetDesc() const;
 #ifdef FABLE_RETAIL_CSALBUFFERBASE_ISREMOTE
     // Retail opt-in (CX1_CODASNP_1; default off, add-only): SDK 2.10 inline ?IsRemote@CSalBufferBase@@QBE_NXZ (CODAApiDbg.lib
@@ -51,6 +68,15 @@ protected:
     unsigned int m_ffStatus;
 };
 class CSalBuffer : public CSalBufferBase {
+#ifdef FABLE_RETAIL_CSALBUFFER_METHODS
+public:
+    CSalBuffer();
+    virtual ~CSalBuffer();
+    virtual void Release();
+    int Create(const _CBUFFERDESC& desc);
+    virtual int SetLocalDesc(const _CBUFFERDESC& desc);
+private:
+#endif
 #ifdef FABLE_RETAIL_CSALBUFFER_LIFETIME
 // Retail opt-in (row 0x00C3CDE0; default off): the vtable slots 0 and 1 of the buffer, SDK 2.10 ??_G and ?Release@CSalBuffer@@UAEXXZ.
 public:

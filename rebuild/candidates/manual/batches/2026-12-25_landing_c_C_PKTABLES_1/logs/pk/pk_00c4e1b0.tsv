@@ -1,0 +1,4 @@
+# leaf ?SetLocalDesc@CSalOpenALBuffer@@QAEHABU_CBUFFERDESC@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetALProcAddress@CSalOpenAL@@AAEPAXPBD@Z
+NOADDR	NOADDR	-	-	static	41	-	n	n	?ToALFormat@@YAHII@Z
+EQ	EQ	00c4d960	a,b,c	pickany	67	67	y	y	?GetError@CSalOpenAL@@QAEHXZ

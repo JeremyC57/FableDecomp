@@ -1,0 +1,11 @@
+# leaf ??1PKCDefaultFileManager@@UAE@XZ  source_a=yes  
+EQ	EQ	00c08880	b	pickany	11	11	n	n	??0CString@@QAE@XZ
+EQ	EQ	00c19f60	b,c	pickany	7	7	n	n	??1PKCFileManager@@UAE@XZ
+EQ	EQ	00c19f70	b,c	pickany	31	31	n	y	??_GPKCFileManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L617
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L618
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L619
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L620
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L621
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1PKCDefaultFileManager@@UAE@XZ
+EQ	EQ	00c1b6b0	b,c	pickany	30	30	n	y	??_GPKCDefaultFileManager@@UAEPAXI@Z

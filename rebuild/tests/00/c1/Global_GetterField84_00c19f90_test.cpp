@@ -1,29 +1,21 @@
+// Behaviour test for PKCDefaultFileManager::GetUnitSize (0x00C19F90): gives back the word at +0x84; the words around it hold other values.
 #include <stdio.h>
 #include <string.h>
-
-struct CObj
-{
-    unsigned char pad00[0x84];
-    unsigned int  field84;   // +0x84
-};
-
-unsigned int __fastcall Getter_Field84(struct CObj* self);
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#include "libpk/PKCDefaultFileManager.h"
 
 int main()
 {
-    CObj obj;
-    memset(&obj, 0, sizeof(obj));
-    obj.field84 = 0xDEADBEEFu;
-
-    // Poison neighbours to ensure we read exactly +0x84.
-    unsigned int got = Getter_Field84(&obj);
-
-    if (got == 0xDEADBEEFu &&
-        ((size_t)&obj.field84 - (size_t)&obj) == 0x84)
+    unsigned long object[0x24];
+    memset(object, 0x5A, sizeof(object));
+    object[0x84 / 4] = 0xDEADBEEFu;
+    unsigned long got = reinterpret_cast<PKCDefaultFileManager*>(object)->GetUnitSize();
+    if (got == 0xDEADBEEFu)
     {
         printf("GETTER_FIELD84_TEST PASS\n");
         return 0;
     }
-    printf("GETTER_FIELD84_TEST FAIL got=%08X\n", got);
+    printf("GETTER_FIELD84_TEST FAIL got=%08lX\n", got);
     return 1;
 }

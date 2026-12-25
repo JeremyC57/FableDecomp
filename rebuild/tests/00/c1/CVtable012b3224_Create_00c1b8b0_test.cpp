@@ -1,6 +1,6 @@
 #include <cstdio>
 
-// Behaviour model of CVtable_012b3224::Create (0x00C1B8B0): wrap the factory's object in a new handle over
+// Behaviour model of CForwardingFileManager::Create (0x00C1B8B0): wrap the factory's object in a new handle over
 // (this, object); NULL when the factory has none.
 struct Handle {
     void* m_pSecond; void* m_pFirst;

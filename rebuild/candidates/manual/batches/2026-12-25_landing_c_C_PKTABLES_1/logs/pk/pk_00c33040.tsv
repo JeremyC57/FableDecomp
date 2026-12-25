@@ -1,0 +1,3 @@
+# leaf ??1CDefaultAudioFile@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAudioFile@@UAE@XZ
+EQ	EQ	00c33000	b,c	pickany	31	31	n	y	??_GCAudioFile@@UAEPAXI@Z

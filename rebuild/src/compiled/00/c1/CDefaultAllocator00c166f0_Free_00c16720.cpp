@@ -1,31 +1,15 @@
-// CDefaultAllocator_00c166f0::Free(void* block) -- heap allocator slot 2: a CRT free of block
-// Leaf: ?Free@CDefaultAllocator_00c166f0@@UAEXPAX@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C16720, 15 bytes, thiscall, `ret 4`: `push block ; call [free] ; pop ecx` (no live result, so VC cleans the slot with `pop ecx`).
-// Identity (descriptive): slots 1 and 2 of vtable 0x012B2AB8 (slot 0 is the deleting destructor 0x00C16730 that ends in
-//   LHA::CAllocator::~CAllocator 0x00C16620; the landed CDefaultAllocator_00c166f0 constructor 0x00C166F0 installs it). libpk has no
-//   RTTI or PDB, so the class keeps its vtable name; the base is the RTTI class LHA::CAllocator (vtable 0x0129D264, slots
-//   1 and 2 are _purecall), whose CBBBSoundAllocator sibling (0x00A3F960 / 0x00A3F970) has the same two slots.
+// CDefaultAllocator::Free(void* block) -- slot 2: the C library's free
+// Leaf: ?Free@CDefaultAllocator@@UAEXPAX@Z
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ?Free@CDefaultAllocator_00c166f0@@UAEXPAX@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C16720, 15 bytes.
+// Name: the virtual functions of the base LHA::CAllocator are Malloc and Free in Ego_r.pdb and FableWin.pdb; the class name is descriptive.
 // Callees: MSVCR71 malloc / free through the import table (0x01440158 / 0x01440154).
 #include <stddef.h>
 extern "C" __declspec(dllimport) void* __cdecl malloc(size_t size);
 extern "C" __declspec(dllimport) void __cdecl free(void* block);
+#include "libpk/CDefaultAllocator.h"
 
-namespace LHA {
-class CAllocator {                              // RTTI .?AVCAllocator@LHA@@, vtable 0x0129D264
-public:
-    virtual ~CAllocator() { }
-    virtual void* Allocate(unsigned int size) = 0;
-    virtual void Free(void* block) = 0;
-};
-}
-
-class CDefaultAllocator_00c166f0 : public LHA::CAllocator {   // vtable 0x012B2AB8: malloc / free heap allocator
-public:
-    virtual void* Allocate(unsigned int size);
-    virtual void Free(void* block);
-};
-
-void CDefaultAllocator_00c166f0::Free(void* block)
+void CDefaultAllocator::Free(void* block)
 {
     free(block);
 }

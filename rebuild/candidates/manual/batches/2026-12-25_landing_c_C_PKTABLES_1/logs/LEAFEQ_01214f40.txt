@@ -1,0 +1,11 @@
+LEAFEQ_EH funclet: label $L544 in HEAD, $L603 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ??0CVtable_012b4f84@@QAE@XZ -> ??0CSalBuffer@@QAE@XZ
+LEAFEQ_EH map line used: ?Add@CObjectPool_0143bc00@@QAEXPAVCVtable_012b4f84@@@Z -> ?Add@CCodaObjectList@@QAEXPAVCCodaObject@@@Z
+LEAFEQ_EH map line used: ?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z -> ?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z
+LEAFEQ_EH map line used: ?GetHead@CObjectPool_0143bc00@@QAEPAVCVtable_012b4f84@@XZ -> ?GetFree@CCodaObjectList@@QBEPAVCCodaObject@@XZ
+LEAFEQ_EH map line used: ?Initialise@CVtable_012b4f84@@QAEJPAX@Z -> ?Create@CSalBuffer@@QAEHABU_CBUFFERDESC@@@Z
+LEAFEQ_EH map line used: ?RemoveHead@CObjectPool_0143bc00@@QAEXXZ -> ?RemoveFree@CCodaObjectList@@QAEXXZ
+LEAFEQ_EH map line used: ?g_objectPool_0143bc00@@3UCObjectPool_0143bc00@@A -> ?CODA_Buffers@@3VCCodaObjectList@@A
+LEAFEQ_EH map line used: __ehhandler$?CreateCombatAction@CVtable_012b4f84@@SAPAV1@PAX@Z -> __ehhandler$?CodaCreateBuffer@@YAPAVCSalBuffer@@PBU_CBUFFERDESC@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 222 bytes, 2 tied and 0 named sections, 57 bytes, 23 relocations, 8 map lines used)

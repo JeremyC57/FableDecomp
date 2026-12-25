@@ -1,20 +1,12 @@
-#include <stddef.h>
+// PKCDefaultFileManager::GetUnitSize() -- the sector size at +0x84.
+// Leaf: ?GetUnitSize@PKCDefaultFileManager@@QAEKXZ
+// Naming (R1, 2026-12-24): the self was ?Getter_Field84@@YIIPAUCObj@@@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C19F90, 7 bytes.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS
+#include "libpk/PKCDefaultFileManager.h"
 
-// Retail 0x00c19f90 Getter_Field84 (7 bytes): 8b 81 84 00 00 00 c3
-//   mov eax, DWORD PTR [ecx+0x84]
-//   ret
-// __fastcall member: 'this' arrives in ECX, callee does 'ret' (no stack cleanup
-// of args -> the only arg is the implicit this in ecx).
-
-struct CObj
+unsigned long PKCDefaultFileManager::GetUnitSize()
 {
-    unsigned char pad00[0x84];
-    unsigned int  field84;   // +0x84
-};
-
-typedef char assert_field84_off[(offsetof(struct CObj, field84) == 0x84) ? 1 : -1];
-
-unsigned int __fastcall Getter_Field84(struct CObj* self)
-{
-    return self->field84;
+    return m_unitSize;
 }

@@ -1,0 +1,4 @@
+# leaf ??_GCSalBuffer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c3c660	b,c	strong	74	74	n	n	??0CSalBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L450
+EQ	EQ	01214ec8	a2	static	10	-	n	n	__ehhandler$??0CSalBuffer@@QAE@XZ

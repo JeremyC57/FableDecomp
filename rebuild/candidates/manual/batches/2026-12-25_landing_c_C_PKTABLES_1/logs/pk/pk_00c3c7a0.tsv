@@ -1,0 +1,3 @@
+# leaf ?SetLocalDesc@CSalBuffer@@UAEHABU_CBUFFERDESC@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?IsCreated@CSalOpenALBuffer@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?IsHwCreated@CSalPlatform@@ABE_NXZ

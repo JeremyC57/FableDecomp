@@ -1,0 +1,91 @@
+addr       parity           behav  name
+00c19ee0   MATCH            PASS   Visit
+00c1ac40   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c1ac40   WARN SHARED_HEADER_AVAILABLE PKCStaticQueue (libpk/PKCStaticQueue.h)
+00c1ac40   WARN SHARED_HEADER_AVAILABLE PKCMailbox (libpk/PKCMailbox.h)
+00c1ac40   WARN SHARED_HEADER_AVAILABLE PKCDefaultFileManager (libpk/PKCDefaultFileManager.h)
+00c1ac40   RELOCATION_MATCH PASS   PKCDefaultFileManager
+00c1b930   MATCH            PASS   ReleaseFileObject
+00c26ee0   WARN RELOC_NAME: ??1PKCStreamWorkerThread@@UAE@XZ -> 00c26f00 labelled '_global::TailJmp__CChunkedFileChunk_00c26f00'
+00c26ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2bf70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c33020   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c331a0   RELOCATION_MATCH PASS   ~CSalBuffer
+00c3c810   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012122c9   RELOCATION_MATCH PASS   Unwind@012122c9
+01212379   RELOCATION_MATCH PASS   Unwind@01212379
+012123a1   RELOCATION_MATCH PASS   Unwind@012123a1
+012123bf   RELOCATION_MATCH PASS   Unwind@012123bf
+
+WINS: 12
+  00c19ee0 MATCH CNumericEventTriggerVisitor::?Visit@CNumericEventTriggerVisitor@@UAEXPAUCItem@@@Z
+  00c1ac40 RELOCATION_MATCH PKCDefaultFileManager::??0PKCDefaultFileManager@@QAE@PAX@Z
+  00c1b930 MATCH CForwardingFileManager::?ReleaseFileObject@CForwardingFileManager@@QAEXPAVCAudioFile@@@Z
+  00c26ee0 RELOCATION_MATCH PKCStreamWorkerThread::??_GPKCStreamWorkerThread@@UAEPAXI@Z
+  00c2bf70 RELOCATION_MATCH CEmitterDestroyEntryVisitor::??_GCEmitterDestroyEntryVisitor@@UAEPAXI@Z
+  00c33020 RELOCATION_MATCH CDefaultAudioFile::??_GCDefaultAudioFile@@UAEPAXI@Z
+  00c331a0 RELOCATION_MATCH CSalBuffer::??1CSalBuffer@@UAE@XZ
+  00c3c810 RELOCATION_MATCH CSalBuffer::??_GCSalBuffer@@UAEPAXI@Z
+  012122c9 RELOCATION_MATCH _global::Unwind@012122c9
+  01212379 RELOCATION_MATCH _global::Unwind@01212379
+  012123a1 RELOCATION_MATCH _global::Unwind@012123a1
+  012123bf RELOCATION_MATCH _global::Unwind@012123bf
+addr       parity           behav  name
+00c1a230   WARN SHARED_HEADER_AVAILABLE CString (engine/CString.h)
+00c1a230   WARN SHARED_HEADER_AVAILABLE PKCStaticQueue (libpk/PKCStaticQueue.h)
+00c1a230   WARN SHARED_HEADER_AVAILABLE PKCMailbox (libpk/PKCMailbox.h)
+00c1a230   WARN SHARED_HEADER_AVAILABLE PKCDefaultFileManager (libpk/PKCDefaultFileManager.h)
+00c1a230   RELOCATION_MATCH PASS   ~PKCDefaultFileManager
+00c1b6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c1b970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2a230   RELOCATION_MATCH PASS   PKCThread
+00c32f40   RELOCATION_MATCH PASS   GetSize
+00c330a0   RELOCATION_MATCH PASS   CForwardingAudioFile
+00c34790   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012122b6   RELOCATION_MATCH PASS   Unwind@012122b6
+012122d4   RELOCATION_MATCH PASS   Unwind@012122d4
+0121238e   RELOCATION_MATCH PASS   Unwind@0121238e
+012123a9   RELOCATION_MATCH PASS   Unwind@012123a9
+01212440   RELOCATION_MATCH PASS   Unwind@01212440
+
+WINS: 12
+  00c1a230 RELOCATION_MATCH PKCDefaultFileManager::??1PKCDefaultFileManager@@UAE@XZ
+  00c1b6b0 RELOCATION_MATCH PKCDefaultFileManager::??_GPKCDefaultFileManager@@UAEPAXI@Z
+  00c1b970 RELOCATION_MATCH CForwardingFileManager::??_GCForwardingFileManager@@UAEPAXI@Z
+  00c2a230 RELOCATION_MATCH PKCThread::??0PKCThread@@QAE@K@Z
+  00c32f40 RELOCATION_MATCH CDefaultAudioFile::?GetSize@CDefaultAudioFile@@UAE_NPAK@Z
+  00c330a0 RELOCATION_MATCH CForwardingAudioFile::??0CForwardingAudioFile@@QAE@PAVCForwardingFileManager@@PAVCAudioFile@@@Z
+  00c34790 RELOCATION_MATCH CPKRiffReader::??_GCPKRiffReader@@UAEPAXI@Z
+  012122b6 RELOCATION_MATCH _global::Unwind@012122b6
+  012122d4 RELOCATION_MATCH _global::Unwind@012122d4
+  0121238e RELOCATION_MATCH _global::Unwind@0121238e
+  012123a9 RELOCATION_MATCH _global::Unwind@012123a9
+  01212440 RELOCATION_MATCH _global::Unwind@01212440
+addr       parity           behav  name
+00c1abb0   RELOCATION_MATCH PASS   Open
+00c1b8b0   RELOCATION_MATCH PASS   Open
+00c26a80   WARN RELOC_NAME: ??1PKCWorkerThread@@UAE@XZ -> 00c26aa0 labelled '_global::TailJmp__CChunkedFileChunk_00c26aa0'
+00c26a80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c2bf40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c32f60   RELOCATION_MATCH PASS   Read
+00c330c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00c36770   RELOCATION_MATCH PASS   `scalar deleting destructor'
+012122be   RELOCATION_MATCH PASS   Unwind@012122be
+012122df   RELOCATION_MATCH PASS   Unwind@012122df
+01212396   RELOCATION_MATCH PASS   Unwind@01212396
+012123b4   RELOCATION_MATCH PASS   Unwind@012123b4
+012142f0   RELOCATION_MATCH PASS   Unwind@012142f0
+
+WINS: 12
+  00c1abb0 RELOCATION_MATCH PKCDefaultFileManager::?Open@PKCDefaultFileManager@@UAEPAVCAudioFile@@PBG@Z
+  00c1b8b0 RELOCATION_MATCH CForwardingFileManager::?Open@CForwardingFileManager@@UAEPAVCAudioFile@@PBG@Z
+  00c26a80 RELOCATION_MATCH PKCWorkerThread::??_GPKCWorkerThread@@UAEPAXI@Z
+  00c2bf40 RELOCATION_MATCH CEmitterCreateEntryVisitor::??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z
+  00c32f60 RELOCATION_MATCH CDefaultAudioFile::?Read@CDefaultAudioFile@@UAE_NKJPAX000@Z
+  00c330c0 RELOCATION_MATCH CForwardingAudioFile::??_GCForwardingAudioFile@@UAEPAXI@Z
+  00c36770 RELOCATION_MATCH CEmitterAddCellVisitor::??_GCEmitterAddCellVisitor@@UAEPAXI@Z
+  012122be RELOCATION_MATCH _global::Unwind@012122be
+  012122df RELOCATION_MATCH _global::Unwind@012122df
+  01212396 RELOCATION_MATCH _global::Unwind@01212396
+  012123b4 RELOCATION_MATCH _global::Unwind@012123b4
+  012142f0 RELOCATION_MATCH _global::Unwind@012142f0

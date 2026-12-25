@@ -1,0 +1,6 @@
+00c331a0.obj ??_7CSalBuffer@@6B@ retail 012b4f84 slots 4 OK notes 0
+  BINDING_BY_KIT 012b4f84: HEAD binds no such name; HEAD's names of this address: ??_7CAIStateGroupBase_00c3c660@@6B@
+  BOUND 012b4f84 from the landed bindings; stored by the instruction at 00c331bd, 00c3c68d
+  0 OK 00c33330 ??_ECSalBuffer@@UAEPAXI@Z ??_G by name
+  END next table 012b4f94 starts here, stored by the instruction at 00c334a9
+GATE2 OK

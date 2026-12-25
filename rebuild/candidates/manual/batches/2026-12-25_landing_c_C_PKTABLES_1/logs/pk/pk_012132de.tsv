@@ -1,0 +1,9 @@
+# leaf ??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??0PKCWorkerThread@@QAE@PAUPKCRequestHandler@@PAVPKCSemaphore@@PAVPKCCriticalSection@@PAV?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@@Z
+EQ	EQ	00c26a80	b,c	pickany	30	30	n	y	??_GPKCWorkerThread@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0?$vector@PAUPKCRequest@@V?$allocator@PAUPKCRequest@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L516
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L517
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L518
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L519
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z

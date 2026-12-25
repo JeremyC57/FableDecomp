@@ -1,0 +1,5 @@
+# leaf ??_GCForwardingFileManager@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c19f60	b,c	pickany	7	7	n	n	??1PKCFileManager@@UAE@XZ
+EQ	EQ	00c19f70	b,c	pickany	31	31	n	n	??_GPKCFileManager@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0PKCFileManager@@QAE@XZ
+EQ	EQ	00c1b950	b,c	strong	18	18	n	n	??0CForwardingFileManager@@QAE@PAVPKCFileManager@@@Z

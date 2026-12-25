@@ -1,3 +1,10 @@
-struct C00c426e0 { char pad0[0x4]; unsigned long f4; char pad1[0x4]; unsigned long fc; void M(); };
-// Leaf: ?M@C00c426e0@@QAEXXZ
-void C00c426e0::M(){ this->f4 = 0u; this->fc = 0u; }
+// StreamReader::Close() -- slot 2 of 0x012B4F9C and 0x012B4FAC.
+// Leaf: ?Close@StreamReader@@UAEXXZ
+// Naming (R1, 2026-12-24): the self was ?M@C00c426e0@@QAEXXZ.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C426E0.
+#include "libpk/CPKRiffReader.h"
+void StreamReader::Close()
+{
+    m_pBuffer = 0;
+    m_size = 0;
+}

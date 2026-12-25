@@ -1,0 +1,5 @@
+# leaf ?OnDeactivate@CTextSlider@@QAEXXZ  source_a=yes  EH funclet slice
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CSliderVisitor_00c37bf0@@QAE@XZ
+EQ	EQ	00c37ec0	a	pickany	7	7	y	y	??1CSliderVisitor_00c37bf0@@QAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L351
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?OnDeactivate@CTextSlider@@QAEXXZ

@@ -1,5 +1,7 @@
-// CVtable_012b5860::~CVtable_012b5860() -- empty virtual destructor of the GameCODA class with vtable 0x012B5860: own vtable, then the base CCodaObject destructor (tail jump)
-// Leaf: ??1CVtable_012b5860@@UAE@XZ
+// CCodaRefCounter::~CCodaRefCounter() -- empty virtual destructor of the GameCODA class with vtable 0x012B5860: own vtable, then the base CCodaObject destructor (tail jump)
+// Leaf: ??1CCodaRefCounter@@UAE@XZ
+// Flags: /EHsc
+// Naming (R1, 2026-12-24): the self was ??1CVtable_012b5860@@UAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C5C0, 11 bytes: `mov dword ptr [ecx],offset vtable 0x012B5860 ; jmp 0x00C4CF40`.
 // Identity: a destructor is named by the vtable it stores first. 0x012B5860 has no complete-object locator (no-RTTI
 //   GameCODA module, no PDB), so the class is named by its vtable as its landed constructor 0x00C3C590 is (CVtable_<va>, the
@@ -15,13 +17,13 @@
 // Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the out-of-line
 //   base destructor.
 #define FABLE_RETAIL_PASS22_CCODA3D_CREATE
-#include "engine/CCodaObject.h"   // CCodaObject (vtable 0x012B8778) : CCodaObjectBase (vtable 0x012B5868), CodaMalloc / CodaFree
+#define FABLE_RETAIL_CODA_OPENAL_BUFFER_PASS26
+#define FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR
+#define FABLE_RETAIL_CSALSW_UPDATE_PASS30
+#define FABLE_RETAIL_CCODAREFCOUNTER_OBJECT
+#define FABLE_RETAIL_CSALBUFFER_METHODS
+#include "engine/CSalBuffer.h"
 
-class CVtable_012b5860 : public CCodaObject {
-public:
-    virtual ~CVtable_012b5860();
-};
-
-CVtable_012b5860::~CVtable_012b5860()
+CCodaRefCounter::~CCodaRefCounter()
 {
 }

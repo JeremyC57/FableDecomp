@@ -1,0 +1,8 @@
+LEAFEQ_EH funclet: label $L445 in HEAD, $L517 in new, at section 1 (.text$x) +0x8
+LEAFEQ_EH map line used: ??0CNodeBase_00c27070@@QAE@J@Z -> ??0PKCThread@@QAE@K@Z
+LEAFEQ_EH map line used: ??0CPredicateChain_00c27070@@QAE@PAX@Z -> ??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+LEAFEQ_EH map line used: ??_7CChainNode_00c27070@@6B@ -> ??_7PKCStreamWorkerThread@@6B@
+LEAFEQ_EH map line used: ?Register@CChainNode_00c27070@@QAEXXZ -> ?StartThread@PKCThread@@QAEXXZ
+LEAFEQ_EH map line used: __ehhandler$??0CPredicateChain_00c27070@@QAE@PAX@Z -> __ehhandler$??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 2 in HEAD, 3 in new
+LEAFEQ PASS (--eh: leaf 187 bytes, 2 tied and 0 named sections, 111 bytes, 21 relocations, 5 map lines used)

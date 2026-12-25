@@ -1,0 +1,7 @@
+# leaf ??_ECSalBuffer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00c33100	b,c	pickany	5	5	n	n	??3CCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??_UCCodaObjectBase@@SAPAXI@Z
+EQ	EQ	00c33110	b,c	pickany	5	5	n	n	??_VCCodaObjectBase@@SAXPAX@Z
+NOADDR	NOADDR	-	-	strong	135	-	n	n	?NewBufferArray@?A0x44c26bbd@@YAPAVCSalBuffer@@I@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L482
+NOADDR	NOADDR	-	-	static	10	-	n	n	__ehhandler$?NewBufferArray@?A0x44c26bbd@@YAPAVCSalBuffer@@I@Z

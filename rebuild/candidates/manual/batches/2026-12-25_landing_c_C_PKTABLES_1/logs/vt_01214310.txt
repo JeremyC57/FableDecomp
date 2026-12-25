@@ -1,0 +1,11 @@
+01214310.obj ??_7CPKRiffReader@@6B@ retail 012b4fac slots 4 OK notes 0
+  BINDING_BY_KIT 012b4fac: HEAD binds no such name; HEAD's names of this address: ??_7CChunkedFileChunk_00c347b0@@6B@
+  BOUND 012b4fac from the landed bindings; stored by the instruction at 00c3476a, 00c347d5
+  0 OK 00c34790 ??_ECPKRiffReader@@UAEPAXI@Z ??_G by name
+  END next table 012b4fbc starts here, stored by the instruction at 00c349dd
+01214310.obj ??_7StreamReader@@6B@ retail 012b4f9c slots 4 OK notes 0
+  BINDING_BY_KIT 012b4f9c: HEAD binds no such name; HEAD's names of this address: ??_7CVtable_012b4f9c@@6B@, ??_7CWADFile_00c347b0@@6B@
+  BOUND 012b4f9c from the landed bindings; stored by the instruction at 00c346c4, 00c346e0, 00c34713
+  0 OK 00c34710 ??_EStreamReader@@UAEPAXI@Z ??_G by name
+  END next table 012b4fac starts here, stored by the instruction at 00c3476a
+GATE2 OK
