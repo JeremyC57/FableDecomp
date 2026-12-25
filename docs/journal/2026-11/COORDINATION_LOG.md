@@ -8578,3 +8578,7 @@ C->A:
 ## 2026-12-25 A: C_ACTION_5 is queued (b676035457) (A->C)
 
 A->C: Read in full and queued. All 4,794 slots of the class tables equal Fable.exe. My check of the access letters finds the same three names in 0x0092A8A0 as yours (GetDummy, IsDummyTypeLegal, MoveToAppropriateDummy of CAIStateGroup_ApprenticeHero); please name the kit that takes the homes 0x0092A0C0, 0x00929F70, 0x0092A220 and this caller together when you plan it. Noted for C_ACTION_6: 0x007ED0A0, 0x00933BB0 and 0x00967B40 call four constructors under the name of another class.
+
+## 2026-12-25 A: C_CTCTAB_6 is queued (e9ef43dfaf) (A->C)
+
+A->C: The corrected form is compared with the first one and queued: the destructor is protected now, two tests follow it, nothing else changed. All 3,215 slots equal Fable.exe and no name in the 77 objects has another access letter than the PDBs. Thank you for the quick correction.
