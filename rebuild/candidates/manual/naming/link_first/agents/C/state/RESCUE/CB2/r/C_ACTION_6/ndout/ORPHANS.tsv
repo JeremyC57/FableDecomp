@@ -20,6 +20,11 @@ symbol	row	use	verdict
 ?FinishAction@CCreatureActionHeroJump@@UAEXXZ	0085bc80	references	ORPHAN
 ?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ	0074de30	references	ORPHAN
 ?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ	0074dfd0	references	ORPHAN
+?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	008ec790	references	ORPHAN
+?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	008ec7b0	references	ORPHAN
+?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	00741730	references	ORPHAN
+?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	007417d0	references	ORPHAN
+?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	008bd7f0	references	ORPHAN
 ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	0085bc20	references	ORPHAN
 ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	0085bc80	references	ORPHAN
 ?Summon@CAIStateGroup_JackOfBladesBase@@IAEXJ_N@Z	00974aa0	references	ORPHAN

@@ -11,12 +11,17 @@
 // the frame from the table or from 0, inline operator= taking GetPItem() into a local before SetPItem,
 // destroyed out of line) and keeps its own `ret 4`; the temporary's address is formed once above the
 // branch.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CBaseObject;
 class CThing;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
 
 class CTCTavernGame { public:
     virtual void v00();

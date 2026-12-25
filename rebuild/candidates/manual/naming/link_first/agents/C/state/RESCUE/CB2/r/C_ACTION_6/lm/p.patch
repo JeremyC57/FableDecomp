@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/74/CCreatureActionUndeadIdleUnderground_CCreatureActionUndeadIdleUnderground_0074dd20.cpp b/rebuild/src/compiled/00/74/CCreatureActionUndeadIdleUnderground_CCreatureActionUndeadIdleUnderground_0074dd20.cpp
-index 4c8d52f..d0931c0 100644
+index 4c8d52f..be02a06 100644
 --- a/rebuild/src/compiled/00/74/CCreatureActionUndeadIdleUnderground_CCreatureActionUndeadIdleUnderground_0074dd20.cpp
 +++ b/rebuild/src/compiled/00/74/CCreatureActionUndeadIdleUnderground_CCreatureActionUndeadIdleUnderground_0074dd20.cpp
-@@ -11,27 +11,30 @@
+@@ -11,27 +11,6 @@
  // stores: an embedded object's inline ctor), then this class's vtable (0x0126908C,
  // rtti-vtables.tsv).
  // One of 6 bodies of this shape.
@@ -28,35 +28,12 @@ index 4c8d52f..d0931c0 100644
 -
 -CCreatureAction_UndeadIdleUnderground::CCreatureAction_UndeadIdleUnderground(CThingCreatureBase& owner)
 -    : CCombatActionBase(owner, 50, CSoundPair())
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS
-+#define FABLE_RETAIL_CCREATUREACTION_UNDEADIDLEUNDERGROUND_RTTI_DECLS2
-+#define FABLE_RETAIL_VT_CCREATUREACTION_UNDEADIDLEUNDERGROUND
-+#include "fable_string.h"
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
-+#include "engine/CCreatureAction_UndeadIdleUnderground.h"
-+CCreatureAction_UndeadIdleUnderground::CCreatureAction_UndeadIdleUnderground(CThingCreatureBase& creature)
-+    : CCombatActionBase(creature, 50, CSoundPair())
- {
+-{
 -}
 \ No newline at end of file
-+}
++// Body: written in the class: FableWin.pdb has it in tc_creature_generator.obj, whose CTCCreatureGenerator::CreateCreaturesUndead calls it, and 0x008EC700 of combat_action_undead.obj has it expanded in place.
++// Unit (account C, 2026-12-25): CCreatureAction_UndeadReturnToEarth::FinishAction, whose file has the body expanded in place (no code of its own).
++#include "../src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_FinishAction_008ec700.cpp"
 diff --git a/rebuild/src/compiled/00/74/CCreatureActionOnGenerate_scalardeletingdestructor_0074ddf0.cpp b/rebuild/src/compiled/00/74/CCreatureActionOnGenerate_scalardeletingdestructor_0074ddf0.cpp
 index 872ebe2..7b33684 100644
 --- a/rebuild/src/compiled/00/74/CCreatureActionOnGenerate_scalardeletingdestructor_0074ddf0.cpp
@@ -1302,10 +1279,10 @@ index 0a0d910..908ba82 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170.cpp b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170.cpp
-index bd677ac..2fda822 100644
+index bd677ac..0ed0534 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170.cpp
-@@ -6,35 +6,29 @@
+@@ -6,35 +6,37 @@
  // Shape: the second argument is a CCharString passed BY VALUE (one dword in the argument area: retail passes its
  // address, `lea edx,[esp+14h]`, to the setter and destroys it in place before returning -- __fastcall callee-destroyed
  // by-value parameter, hence `ret 8` with a destructor call on the argument slot). No local string is built.
@@ -1335,10 +1312,9 @@ index bd677ac..2fda822 100644
 -    virtual void v00();
 -    CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& owner, CCharString animName);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 -};
--
--CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& owner, CCharString animName)
--    : CCombatActionBase(owner, 150, CSoundPair())
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++// 0x008BD220, the constructor of the derived class, stands in this file too (its row is a thin row of it): Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj,
++// and Fable.exe has this constructor expanded in place there.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -1359,40 +1335,31 @@ index bd677ac..2fda822 100644
 +#include "engine/CCreatureActionBase.h"
 +#include "engine/CCombatActionBase.h"
 +#include "engine/CCreatureAction_BuildUpDivineWrathSpell.h"
++#include "engine/CCreatureAction_ReleaseAndLoopDivineWrathSpell.h"
 +CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& creature, CCharString animation)
 +    : CCombatActionBase(creature, 150, CSoundPair())
++{
++    SetCombatAnimation(animation);
++}
+ 
+-CCreatureAction_BuildUpDivineWrathSpell::CCreatureAction_BuildUpDivineWrathSpell(CThingCreatureBase& owner, CCharString animName)
+-    : CCombatActionBase(owner, 150, CSoundPair())
++CCreatureAction_ReleaseAndLoopDivineWrathSpell::CCreatureAction_ReleaseAndLoopDivineWrathSpell(CThingCreatureBase& creature)
++    : CCreatureAction_BuildUpDivineWrathSpell(creature, CCharString("ST_RELEASE_LOOP_DIVINE_WRATH", -1))
  {
 -    SetCombatAnimation(animName);             // 0x008574D0
 -}
 \ No newline at end of file
-+    SetCombatAnimation(animation);
 +}
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopDivineWrathSpell_CCreatureActionReleaseAndLoopDivineWrathSpell_008bd220.cpp b/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopDivineWrathSpell_CCreatureActionReleaseAndLoopDivineWrathSpell_008bd220.cpp
-index 7111821..6fab874 100644
+index 7111821..169710c 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopDivineWrathSpell_CCreatureActionReleaseAndLoopDivineWrathSpell_008bd220.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopDivineWrathSpell_CCreatureActionReleaseAndLoopDivineWrathSpell_008bd220.cpp
-@@ -3,40 +3,31 @@
+@@ -3,40 +3,5 @@
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD220, length 94 bytes.
  // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030, CCombatActionBase::SetCombatAnimation @ 0x008574D0, CCharString::~CCharString @ 0x0099EAE0.
  // Shape: the name comes from an inline helper returning it by value (built into the frame before the base call, address re-derived for SetAnimationName, destroyed after it); the two vtable stores bracket the inlined intermediate body. Class names from rtti-vtables.tsv.
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CSOUNDPAIR_ORIGINAL_CTORS
-+#define FABLE_RETAIL_CCREATUREACTION_DIVINEWRATH
-+#define FABLE_RETAIL_BUILDUP_DIVINEWRATH_CTOR_BODY_PASS31
- #include "fable_string.h"
+-#include "fable_string.h"
 -class CThingCreatureBase; class CThing;
 -class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
 -    long FirstSound;
@@ -1427,23 +1394,16 @@ index 7111821..6fab874 100644
 -
 -CCreatureAction_ReleaseAndLoopDivineWrathSpell::CCreatureAction_ReleaseAndLoopDivineWrathSpell(CThingCreatureBase& owner)
 -    : CCreatureAction_BuildUpDivineWrathSpell(&owner, AnimationName())
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
-+#include "engine/CCreatureAction_BuildUpDivineWrathSpell.h"
-+#include "engine/CCreatureAction_ReleaseAndLoopDivineWrathSpell.h"
-+CCreatureAction_ReleaseAndLoopDivineWrathSpell::CCreatureAction_ReleaseAndLoopDivineWrathSpell(CThingCreatureBase& creature)
-+    : CCreatureAction_BuildUpDivineWrathSpell(creature, CCharString("ST_RELEASE_LOOP_DIVINE_WRATH", -1))
- {
+-{
 -}
 \ No newline at end of file
-+}
++// Unit (account C, 2026-12-25): the file of the base constructor 0x008BD170; Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj.
++#include "../src/compiled/00/8b/CCreatureActionBuildUpDivineWrathSpell_CCreatureActionBuildUpDivineWrathSpell_008bd170.cpp"
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
-index d2d8c29..655f7cc 100644
+index d2d8c29..857a313 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
-@@ -6,35 +6,29 @@
+@@ -6,35 +6,37 @@
  // Shape: the second argument is a CCharString passed BY VALUE (one dword in the argument area: retail passes its
  // address, `lea edx,[esp+14h]`, to the setter and destroys it in place before returning -- __fastcall callee-destroyed
  // by-value parameter, hence `ret 8` with a destructor call on the argument slot). No local string is built.
@@ -1473,10 +1433,9 @@ index d2d8c29..655f7cc 100644
 -    virtual void v00();
 -    CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 -};
--
--CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName)
--    : CCombatActionBase(owner, 150, CSoundPair())
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++// 0x008BD390, the constructor of the derived class, stands in this file too (its row is a thin row of it): Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj,
++// and Fable.exe has this constructor expanded in place there.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -1497,40 +1456,31 @@ index d2d8c29..655f7cc 100644
 +#include "engine/CCreatureActionBase.h"
 +#include "engine/CCombatActionBase.h"
 +#include "engine/CCreatureAction_BuildUpUnholyPowerSpell.h"
++#include "engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h"
 +CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& creature, CCharString animation)
 +    : CCombatActionBase(creature, 150, CSoundPair())
++{
++    SetCombatAnimation(animation);
++}
+ 
+-CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName)
+-    : CCombatActionBase(owner, 150, CSoundPair())
++CCreatureAction_ReleaseAndLoopUnholyPowerSpell::CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& creature)
++    : CCreatureAction_BuildUpUnholyPowerSpell(creature, CCharString("ST_RELEASE_LOOP_UNHOLY_POWER", -1))
  {
 -    SetCombatAnimation(animName);             // 0x008574D0
 -}
 \ No newline at end of file
-+    SetCombatAnimation(animation);
 +}
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_CCreatureActionReleaseAndLoopUnholyPowerSpell_008bd390.cpp b/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_CCreatureActionReleaseAndLoopUnholyPowerSpell_008bd390.cpp
-index a1eae01..6e6e8cf 100644
+index a1eae01..14f9c5b 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_CCreatureActionReleaseAndLoopUnholyPowerSpell_008bd390.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionReleaseAndLoopUnholyPowerSpell_CCreatureActionReleaseAndLoopUnholyPowerSpell_008bd390.cpp
-@@ -3,40 +3,31 @@
+@@ -3,40 +3,5 @@
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BD390, length 94 bytes.
  // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030, CCombatActionBase::SetCombatAnimation @ 0x008574D0, CCharString::~CCharString @ 0x0099EAE0.
  // Shape: the name comes from an inline helper returning it by value (built into the frame before the base call, address re-derived for SetAnimationName, destroyed after it); the two vtable stores bracket the inlined intermediate body. Class names from rtti-vtables.tsv.
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CSOUNDPAIR_ORIGINAL_CTORS
-+#define FABLE_RETAIL_CCREATUREACTION_UNHOLYPOWER
-+#define FABLE_RETAIL_BUILDUP_UNHOLYPOWER_CTOR_BODY_PASS31
- #include "fable_string.h"
+-#include "fable_string.h"
 -class CThingCreatureBase; class CThing;
 -class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
 -    long FirstSound;
@@ -1565,18 +1515,11 @@ index a1eae01..6e6e8cf 100644
 -
 -CCreatureAction_ReleaseAndLoopUnholyPowerSpell::CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& owner)
 -    : CCreatureAction_BuildUpUnholyPowerSpell(&owner, AnimationName())
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
-+#include "engine/CCreatureAction_BuildUpUnholyPowerSpell.h"
-+#include "engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h"
-+CCreatureAction_ReleaseAndLoopUnholyPowerSpell::CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& creature)
-+    : CCreatureAction_BuildUpUnholyPowerSpell(creature, CCharString("ST_RELEASE_LOOP_UNHOLY_POWER", -1))
- {
+-{
 -}
 \ No newline at end of file
-+}
++// Unit (account C, 2026-12-25): the file of the base constructor 0x008BD2E0; Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj.
++#include "../src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp"
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionCastWillFireballSpell_scalardeletingdestructor_008be0d0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionCastWillFireballSpell_scalardeletingdestructor_008be0d0.cpp
 index ab93d19..9de3213 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionCastWillFireballSpell_scalardeletingdestructor_008be0d0.cpp
@@ -1605,6 +1548,46 @@ index ab93d19..9de3213 100644
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008BE0D0, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x0127DF4C (RTTI .?AVCCreatureAction_CastWillFireballSpell@@). Name: FableWin.pdb.
 +// Unit (account C, 2026-12-25): the file of the constructor 0x008BCD10, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/8b/CCreatureActionCastWillFireballSpell_CCreatureActionCastWillFireballSpell_008bcd10.cpp"
+diff --git a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp
+index 2162ea3..f4bdaf9 100644
+--- a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_CCombatActionWillForcePushInto_008c38b0.cpp
+@@ -7,31 +7,6 @@
+ //   CCharString&) 0x008561A0 (protected static `__fastcall`, Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@...),
+ //   CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, ~CCharString 0x0099EAE0.
+ //   Literal 0x0127AC80 "SWORD_SWING".
+-// Shape (family K041, representative 0x008C38B0): the landed H030 combat-action constructors (e.g. 0x008CA5A0) with the
+-//   owner-only base constructor: the literal converts to a CCharString temporary first, the CSoundPair comes back through
+-//   the hidden pointer, the string dies after the base call, then the vtable store.
+-#define FABLE_RETAIL_CCHARSTRING
+-#include "engine/CThing.h"
+-class CThingCreatureBase : public CThing { };
+-
+-class CSoundPair { public:                               // a user constructor makes the 8-byte result return through the hidden pointer
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCombatActionBase {
+-public:
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();
+-protected:
+-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& owner, const CCharString& name);   // 0x008561A0
+-};
+-class CCombatAction_WillForcePushInto : public CCombatActionBase {
+-public:
+-    CCombatAction_WillForcePushInto(CThingCreatureBase& owner);
+-    virtual ~CCombatAction_WillForcePushInto();
+-};
+-CCombatAction_WillForcePushInto::CCombatAction_WillForcePushInto(CThingCreatureBase& owner)
+-    : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING"))
+-{
+-}
+\ No newline at end of file
++// Body: written in the class: FableWin.pdb and Ego_r.pdb have it in combat_action_rival_heroes.obj, and 0x00974110 of ai_state_group_jack_of_blades_stage1.obj has it expanded in place.
++// Unit (account C, 2026-12-25): CAIStateGroup_JackOfBladesBase::Summon 0x00974110, which has the body expanded in place and whose object makes this function (no code of its own).
++#include "../src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp"
 diff --git a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp b/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp
 index 15f78e7..1e1b741 100644
 --- a/rebuild/src/compiled/00/8c/CCombatActionWillForcePushInto_scalardeletingdestructor_008c3b50.cpp
@@ -2039,36 +2022,15 @@ index 12e2266..8e97b74 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
-index d820253..eb9c4fb 100644
+index d820253..d650fbe 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
-@@ -1,12 +1,30 @@
+@@ -1,12 +1,6 @@
  // CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& thing) -- Initialise the combat action and its flag.
  // Leaf: ??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
  // Identity: own full RTTI 01286874 and original PDB constructor; base00858030 takes CThingCreatureBase&,long,const CSoundPair&.
 -#define CCreatureAction_ForcePushOutOf CCreatureAction_ForcePushOutOf_HeaderLayout
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHOUTOF_VIRTUAL_MODEL
-+#define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHOUTOF_CONSTRUCTORS
-+#include "fable_string.h"
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
- #include "engine/CCreatureAction_ForcePushOutOf.h"
+-#include "engine/CCreatureAction_ForcePushOutOf.h"
 -#undef CCreatureAction_ForcePushOutOf
 -// Layout: CCombatActionBase header is quarantined. Retail base is0x114 bytes; derived bool+0x114, consistent with donor0x12c after container correction. Opaque base data is not accessed here. The genuine polymorphic model is required for constructor vtable stores; the available derived header is flattened.
 -class CThingCreatureBase;
@@ -2077,13 +2039,11 @@ index d820253..eb9c4fb 100644
 -class CCreatureAction_ForcePushOutOf:public CCombatActionBase {public:bool OnlyHitEnemies;virtual ~CCreatureAction_ForcePushOutOf();CCreatureAction_ForcePushOutOf(CThingCreatureBase&);};
 -CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& thing):CCombatActionBase(thing,150,CSoundPair()),OnlyHitEnemies(false){}
 \ No newline at end of file
-+CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& creature)
-+    : CCombatActionBase(creature, 150, CSoundPair())
-+    , OnlyHitEnemies(false)
-+{
-+}
++// Body: written in the class: FableWin.pdb has it in creature_modes.obj, straight behind its first user CModeChargeForcePush::FrameUpdate, and the ordinary functions of the class in creature_action_will.obj; no call reaches this copy.
++// Unit (account C, 2026-12-25): CModeChargeForcePush::FrameUpdate, its user, which has the body expanded in place (no code of its own).
++#include "../src/compiled/00/8d/NCreatureModeCModeChargeForcePush_FrameUpdate_008dff50.cpp"
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
-index 5596623..8f80576 100644
+index 5596623..a6882fa 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
 @@ -1,17 +1,5 @@
@@ -2108,8 +2068,8 @@ index 5596623..8f80576 100644
 +// CCreatureAction_ForcePushOutOf::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
 +// Leaf: ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x008E4D00, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01286874 (RTTI .?AVCCreatureAction_ForcePushOutOf@@). Name: the class name of the RTTI.
-+// Unit (account C, 2026-12-25): the file of the constructor 0x008E4800, whose object emits the class table and with it this function (no code of its own).
-+#include "../src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp"
++// Unit (account C, 2026-12-25): the file of CModeChargeForcePush::FrameUpdate 0x008DFF50, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/8d/NCreatureModeCModeChargeForcePush_FrameUpdate_008dff50.cpp"
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_scalardeletingdestructor_008e8d00.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_scalardeletingdestructor_008e8d00.cpp
 index 2304682..784859d 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_scalardeletingdestructor_008e8d00.cpp
@@ -2140,7 +2100,7 @@ index 2304682..784859d 100644
 +// Unit (account C, 2026-12-25): the file of the copy constructor 0x008E8DE0, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp"
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
-index ad317b4..9edaeba 100644
+index ad317b4..b18a81b 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
 @@ -1,4 +1,5 @@
@@ -2149,7 +2109,7 @@ index ad317b4..9edaeba 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8DE0, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,32 @@
+@@ -9,34 +10,33 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7D8),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 9 bodies of this shape.
@@ -2197,6 +2157,7 @@ index ad317b4..9edaeba 100644
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSEINVULNERABLETELEPORT_CONSTRUCTORS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -2361,10 +2322,10 @@ index 05b1165..b49f10a 100644
 +        PCreature->SetCurrentAction(CCreatureAction_UndeadIdleUnderground(*PCreature.Get()));
 +}
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_CCreatureActionDragonFireBlastForward_00953750.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_CCreatureActionDragonFireBlastForward_00953750.cpp
-index 40443d1..7cff1da 100644
+index 40443d1..4d07752 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_CCreatureActionDragonFireBlastForward_00953750.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_CCreatureActionDragonFireBlastForward_00953750.cpp
-@@ -7,28 +7,35 @@
+@@ -7,28 +7,6 @@
  // Callees: CCreatureAction_DragonFireBlastBase::CCreatureAction_DragonFireBlastBase(CThingCreatureBase&, CThing&) 0x00953630.
  // Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
  //   with the vptr as a data word); the class adds no members.
@@ -2389,40 +2350,14 @@ index 40443d1..7cff1da 100644
 -    virtual ~CCreatureAction_DragonFireBlastForward();
 -};
 -
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTBASE
-+#define FABLE_RETAIL_JACKDRAGON_HOVER_PASS27
-+#define FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
-+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-+#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTFORWARD_CONSTRUCTORS
-+#include "fable_string.h"
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
-+#include "engine/CCreatureAction_DragonFireBlastForward.h"
- CCreatureAction_DragonFireBlastForward::CCreatureAction_DragonFireBlastForward(CThingCreatureBase& creature, CThing& target)
-     : CCreatureAction_DragonFireBlastBase(creature, target)
- {
+-CCreatureAction_DragonFireBlastForward::CCreatureAction_DragonFireBlastForward(CThingCreatureBase& creature, CThing& target)
+-    : CCreatureAction_DragonFireBlastBase(creature, target)
+-{
 -}
 \ No newline at end of file
-+}
++// Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj and the ordinary functions of the class in combat_action_dragon.obj; in Fable.exe it stands in one run with the class-body functions of the dragon actions (0x00953200 to 0x00953880) and in front of their deleting destructors; 0x00951FB0 calls it once and has it expanded in place once.
++// Unit (account C, 2026-12-25): the deleting destructor of the class, whose object makes this function too (no code of its own).
++#include "../src/compiled/00/95/CCreatureActionDragonFireBlastForward_scalardeletingdestructor_00953a00.cpp"
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_Clone_00953eb0.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_Clone_00953eb0.cpp
 index 33fbf35..0305aee 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastForward_Clone_00953eb0.cpp
@@ -2598,7 +2533,7 @@ index cb7db60..df7d44e 100644
 +// Unit (account C, 2026-12-25): the file of the copy constructor 0x00957480, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp"
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp
-index a9a96ff..3115797 100644
+index a9a96ff..c159eca 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp
 @@ -1,4 +1,5 @@
@@ -2607,7 +2542,7 @@ index a9a96ff..3115797 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00957400, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,31 @@
+@@ -9,34 +10,32 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7D8),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 30 bodies of this shape.
@@ -2654,6 +2589,7 @@ index a9a96ff..3115797 100644
 +#define FABLE_RETAIL_BRIAR_ROSE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -2670,7 +2606,7 @@ index a9a96ff..3115797 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp
-index 391c5b4..b3ce6b9 100644
+index 391c5b4..60a9ced 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionBriarRoseForcePush_CCreatureActionBriarRoseForcePush_00957480.cpp
 @@ -1,4 +1,5 @@
@@ -2679,7 +2615,7 @@ index 391c5b4..b3ce6b9 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00957480, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,30 @@
+@@ -9,34 +10,31 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7D8),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 30 bodies of this shape.
@@ -2725,6 +2661,7 @@ index 391c5b4..b3ce6b9 100644
 +#define FABLE_RETAIL_KRAKEN_ROAR
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
@@ -2797,7 +2734,7 @@ index eba996b..64e3e25 100644
      : CCombatActionBase(creature, target, 150, CSoundPair())
  {
 diff --git a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp
-index 5d5a12b..333d639 100644
+index 5d5a12b..b1e8bcc 100644
 --- a/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp
 +++ b/rebuild/src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp
 @@ -23,6 +23,13 @@
@@ -2814,6 +2751,14 @@ index 5d5a12b..333d639 100644
  #define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
  #define FABLE_RETAIL_CCHARSTRING
  #define FABLE_RETAIL_CCLASS
+@@ -65,6 +72,7 @@
+ #define FABLE_RETAIL_STLP_NOT1
+ #define FABLE_RETAIL_STLP_REMOVE_IF_INLINE
+ #define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "engine/CAIStateGroupBase.h"
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
 diff --git a/rebuild/src/compiled/00/98/CCreatureActionBeetleTakeOff_CCreatureActionBeetleTakeOff_00982c10.cpp b/rebuild/src/compiled/00/98/CCreatureActionBeetleTakeOff_CCreatureActionBeetleTakeOff_00982c10.cpp
 index 4ee2b28..ad4e401 100644
 --- a/rebuild/src/compiled/00/98/CCreatureActionBeetleTakeOff_CCreatureActionBeetleTakeOff_00982c10.cpp

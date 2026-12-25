@@ -68,10 +68,10 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 | Address | Constructor of | Its object in FableWin.pdb | Object of the class's Initialise | File that includes it now |
 |---|---|---|---|---|
-| 0x00953530 | CCreatureAction_DragonHoverOutOf | ai_state_group_dragon | combat_action_dragon | 0x0094FBB0, the file of CAIStateGroup_JackDragon::UpdateHover |
+| 0x00953530 | CCreatureAction_DragonHoverOutOf | ai_state_group_dragon | combat_action_dragon | 0x009539A0, the deleting destructor of the class |
 | 0x00907FB0 | CCreatureAction_TrollWhackGroundBase | combat_sequence_troll | combat_action_troll | 0x00908000, the constructor of CCreatureAction_TrollAngryGroundPound |
 
-The constructor, the copy constructor, the deleting destructor and Clone of these classes stand in the object of the code that uses them, and Initialise in the object of the class. So the constructor was written in the class, not in the class's own source file. CCreatureAction_TrollWhackGroundBase has two constructors in FableWin.pdb, with and without a target. 0x00907FB0 takes two arguments (`ret 8`) and calls the base constructor with a target, 0x00857F30, so it is the one with a target; 0x00907F50 calls 0x00858030 and is the other. At HEAD each name was defined twice: strongly by its own row, and as a pick-any copy by the rows that expand it. Now each is a thin row of a file whose object makes the function with Fable.exe's bytes.
+The constructor, the copy constructor, the deleting destructor and Clone of these classes stand in the object of the code that uses them, and Initialise in the object of the class. So the constructor was written in the class, not in the class's own source file. CCreatureAction_TrollWhackGroundBase has two constructors in FableWin.pdb, with and without a target. 0x00907FB0 takes two arguments (`ret 8`) and calls the base constructor with a target, 0x00857F30, so it is the one with a target; 0x00907F50 calls 0x00858030 and is the other. The bodies expanded in 0x00908000 and 0x009080B0 call 0x00857F30 with the creature and the target, so they are the same form. At HEAD each name was defined twice: strongly by its own row, and as a pick-any copy by the rows that expand it. Now each is a thin row of a file whose object makes the function with Fable.exe's bytes.
 
 **New headers** (one class each, used by more than one row):
 

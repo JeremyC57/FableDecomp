@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
-index ad317b4..9edaeba 100644
+index ad317b4..b18a81b 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index ad317b4..9edaeba 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8DE0, oracle length 67 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -9,34 +10,32 @@
+@@ -9,34 +10,33 @@
  // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7D8),
  // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
  // One of 9 bodies of this shape.
@@ -56,6 +56,7 @@ index ad317b4..9edaeba 100644
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSEINVULNERABLETELEPORT_CONSTRUCTORS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

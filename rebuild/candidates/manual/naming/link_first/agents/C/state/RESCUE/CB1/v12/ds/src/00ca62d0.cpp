@@ -1,5 +1,6 @@
 // CBaseFilter::QueryInterface(const IID& riid, void** ppv) -- DirectShow amfilter.h DECLARE_IUNKNOWN: forward the request to the owning (outer) IUnknown, GetOwner()->QueryInterface(riid, ppv)
 // Leaf: ?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+// Flags: /EHsc
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00CA62D0, 15 bytes, __stdcall (STDMETHODIMP, `this` on the stack): `mov eax,[esp+4] ;
 //   mov eax,[eax-8] ; mov ecx,[eax] ; mov [esp+4],eax ; jmp [ecx]` -- `this` is the IBaseFilter subobject (+0x0C of the
 //   filter), [this-8] is CUnknown::m_pUnknown (+0x04), and the outer unknown's slot 0 (QueryInterface) is tail-called with the
@@ -15,13 +16,6 @@
 //   declares no DECLARE_IUNKNOWN, so CBaseFilter's inline member is the final overrider in CBaseRenderer's vtables. The COMDAT
 //   sits in renbase.obj (0x00CA4780..0x00CA7340), the first TU that emits CBaseRenderer's vtable; the compiled TU emits retail's
 //   thunk ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z (-4) next to it. The catalog row was a gap-scan placeholder.
-// Shape: the member is written out here once, with the shared class; no class table is needed for it, so this object holds none.
 // Layout: engine/CBaseVideoRenderer.h (vendor: DirectShow BaseClasses, DX9 SDK, UNICODE build).
-#define FABLE_RETAIL_CBASEVIDEORENDERER
-#define FABLE_RETAIL_STRMBASE_TABLES
-#include "engine/CBaseVideoRenderer.h"
-
-long __stdcall CBaseFilter::QueryInterface(const GUID& riid, void** ppv)
-{
-    return GetOwner()->QueryInterface(riid, ppv);
-}
+// Thin row (kit C_DSHOWTAB_1, 2026-12-25): an inline member of CBaseFilter; the compiler writes it in the file of the CBaseRenderer constructor 0x00CA61D0, whose class tables refer to it.
+#include "../src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp"

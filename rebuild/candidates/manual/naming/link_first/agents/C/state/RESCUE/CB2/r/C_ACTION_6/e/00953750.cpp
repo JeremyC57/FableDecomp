@@ -8,5 +8,5 @@
 // Layout: the base 0x00953630 builds the CCombatActionBase part, stores its own vtable 0x01293F9C and constructs its CIntelligentPointer PShot (+0x114). Local polymorphic partial views (the engine headers of this chain, where they exist, are Ego_r layouts
 //   with the vptr as a data word); the class adds no members.
 // Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj and the ordinary functions of the class in combat_action_dragon.obj; in Fable.exe it stands in one run with the class-body functions of the dragon actions (0x00953200 to 0x00953880) and in front of their deleting destructors; 0x00951FB0 calls it once and has it expanded in place once.
-// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackDragon::UpdateHover 0x00951FB0, its user (no code of its own).
-#include "../src/compiled/00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp"
+// Unit (account C, 2026-12-25): the deleting destructor of the class, whose object makes this function too (no code of its own).
+#include "../src/compiled/00/95/CCreatureActionDragonFireBlastForward_scalardeletingdestructor_00953a00.cpp"

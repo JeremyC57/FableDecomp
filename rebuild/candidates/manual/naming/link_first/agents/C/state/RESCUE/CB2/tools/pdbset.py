@@ -6,7 +6,16 @@ for n,f in (('Ego_r.pdb','egor_pdb_names.tsv'),('FableWin.pdb','fablewin_pdb_nam
         for x in l.rstrip('\n').split('\t')[1:]:
             if x[:1]=='?': D.setdefault(x,set()).add(n)
 u=lambda a:'0x'+a.upper(); j=lambda r:' '.join(map(u,sorted(r)))
+def raw(name):   # the decorated name as a whole string in the PDB files themselves (the lists above leave some out, e.g. ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ of Ego_r.pdb)
+    import mmap; s=set()
+    for n in ('Ego_r.pdb','FableWin.pdb','Ego_d.pdb'):
+        with open('/tmp/claude-0/s/912842151751/scratchpad/pdb/debug tlc/'+n,'rb') as f:
+            m=mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ)
+            if m.find(name.encode()+b'\0')>=0: s.add(n)
+    return s
 def sentence(HN):
+    for q in HN:
+        if len(D.get(q[2],()))<2: D[q[2]]=D.get(q[2],set())|raw(q[2]); D[q[2]] or D.pop(q[2])
     no=[q[0] for q in HN if q[2] not in D]; one={}
     for q in HN:
         if len(D.get(q[2],()))==1: one.setdefault(next(iter(D[q[2]])),[]).append(q[0])
@@ -20,6 +29,7 @@ def sentence(HN):
 def slot0(K):
     r=[l.split('\t') for l in open('/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/gthin.tsv'%K) if l.strip()]; I=set(open('/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/in.txt'%K).read().split())
     r=[q for q in r if q[0] in I]
+    if not r: return ''
     return '''**Deleting destructors.** %d homes of slot 0 had a made-up name and a hand-written body. The compiler writes this function beside the class table, and the file of another row of the class, mostly the constructor's, emits it now byte for byte as in Fable.exe. So each of these rows is a thin row of that file, without code of its own: %s. The gate does not ask a HOME_CHANGE line for a deleting destructor.
 
-'''%(len(r),j(q[0] for q in r))
+'''.replace('** %d homes','** %d home' if len(r)==1 else '** %d homes')%(len(r),j(q[0] for q in r))

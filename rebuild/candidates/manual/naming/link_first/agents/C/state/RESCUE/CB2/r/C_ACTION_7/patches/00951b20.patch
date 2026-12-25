@@ -1,0 +1,102 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
+index 5aaa5e3..8235f4d 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupJackDragon_FlyOutOfGround_00951b20.cpp
+@@ -12,15 +12,22 @@
+ // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
+ // NF134 (2026-11-20, q5021): AIAction_PerformActionAndWait 0x0097DB70 declared protected in place (access only), binding the PDB
+ //   ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z (Ego_r.pdb 0x00848940 + FableWin.pdb 0x02892570).
+-#include <stdlib.h>
+-#pragma pack(push, 1)
+-class C3DVector { public:
+-    float X, Y, Z;
+-    C3DVector() { }
+-    C3DVector(float x, float y, float z) : X(x), Y(y), Z(z) { }
+-    void RotateXY(float angle);                 // 0x00A14040 (NF35: Ego_r + FableWin ?RotateXY@C3DVector@@QAEXM@Z, was RotateAboutZ)
+-};
+-#pragma pack(pop)
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_TYPED_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONTAKEOFFINTOFLYING_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/C3DVector.h"
+ struct CPhysicsBody {
+     virtual void v00();
+     // slot 63 (+0xfc)
+@@ -43,7 +50,6 @@ struct CTCPhysicsBase {
+ class CThingCreatureBase : public CThing { public: };
+ class CBaseObject;
+ class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+@@ -64,23 +70,9 @@ inline long WorldRandomRange(unsigned long* seed, unsigned long range)
+     *seed = GFROR13(*seed);
+     return *seed % range;
+ }
+-struct CVector3DList {                          // STLport vector<C3DVector>, retail 12 bytes
+-    C3DVector* _M_start;
+-    C3DVector* _M_finish;
+-    C3DVector* _M_end_of_storage;
+-    CVector3DList() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
+-    ~CVector3DList() { if (_M_start) free(_M_start); }
+-    void push_back(const C3DVector& v);         // 0x0066E630
+-};
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x13c];
+-};
+-class CCreatureAction_DragonTakeOffIntoFlying : public CCreatureActionBase { public:
+-    unsigned char _takeoff[0x10];
+-    CCreatureAction_DragonTakeOffIntoFlying(CThingCreatureBase* creature, const CVector3DList& route);   // 0x009533E0
+-    virtual ~CCreatureAction_DragonTakeOffIntoFlying();  // 0x00953470 (virtual: Ego_r.pdb / FableWin.pdb ??1CCreatureAction_DragonTakeOffIntoFlying@@UAE@XZ)
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_DragonTakeOffIntoFlying.h"   // ctor 0x009533E0, sizeof 0x150
+ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureBase* PCreature;              // +0x18
+@@ -133,18 +125,15 @@ void CAIStateGroup_JackDragon::FlyOutOfGround()
+         PInvisibleBodgeCreature.Get()->Kill(true);
+     SetHeadTurning(false);
+     WaitForAnimLoop(0.0f);
+-    if (!IS_THING_ALIVE(PEnemy)) {
+-        Terminate();
+-        return;
+-    }
+-    if (IsStopping()) {
++    bool finished = !IS_THING_ALIVE(PEnemy) || IsStopping();
++    if (finished) {
+         Terminate();
+         return;
+     }
+     C3DVector up(0.0f, 50.0f, 0.0f);
+     up.RotateXY(GetCreature()->GetPhysicsTC()->GetHeading());
+     GetCreature()->GetPos();
+-    CVector3DList route;
++    std::vector<C3DVector> route;
+     if (WorldRandomRange(GetWorld().GetWorldSeed(), 100) > 50)
+         GoLeft = 1;
+     else
+@@ -162,7 +151,7 @@ void CAIStateGroup_JackDragon::FlyOutOfGround()
+         route.push_back(DragonPosOutOfGround4Right);
+         PreviousFlightPos = DragonPosOutOfGround3Right;
+     }
+-    AIAction_PerformActionAndWait(CCreatureAction_DragonTakeOffIntoFlying(GetCreature(), route), false);
++    AIAction_PerformActionAndWait(CCreatureAction_DragonTakeOffIntoFlying(*GetCreature(), route), false);
+     bool stop = !IS_THING_ALIVE(PEnemy) || IsStopping();
+     if (stop)
+         Terminate();

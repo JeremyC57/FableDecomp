@@ -25,6 +25,7 @@
 008bd2e0	CCharString CCombatActionBase CCreatureAction_BuildUpUnholyPowerSpell CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BuildUpUnholyPowerSpell.h engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008bd390	CCombatActionBase CCreatureAction_BuildUpUnholyPowerSpell CCreatureAction_ReleaseAndLoopUnholyPowerSpell CSoundPair	-	-	../src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
 008be0d0	CCombatActionBase CCreatureAction_CastWillFireballSpell	-	-	../src/compiled/00/8b/CCreatureActionCastWillFireballSpell_CCreatureActionCastWillFireballSpell_008bcd10.cpp
+008c38b0	CCombatActionBase CCombatAction_WillForcePushInto CSoundPair CThingCreatureBase	-	-	../src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp
 008c3b50	CCombatActionBase CCombatAction_WillForcePushInto	-	-	../src/compiled/00/97/CAIStateGroupJackOfBladesBase_Summon_00974110.cpp
 008cdf90	CCombatActionBase CCreatureAction_BuildUpTimeSpell CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BuildUpTimeSpell.h engine/CThingCreatureBase.h stlport/fable_containers.h
 008ce3f0	CCombatActionBase CCreatureAction_BuildUpBattleCharge CSoundPair CThingCreatureBase	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BuildUpBattleCharge.h engine/CThingCreatureBase.h stlport/fable_containers.h
@@ -33,12 +34,12 @@
 008ced70	CCombatActionBase CCreatureAction_BuildUpBattleCharge	-	-	../src/compiled/00/8c/CCreatureActionBuildUpBattleCharge_CCreatureActionBuildUpBattleCharge_008ce3f0.cpp
 008dff50	CCombatActionBase CCreatureActionBase CCreatureAction_ForcePushOutOf CModeBase CModeChargeForcePush CModeStandBase CSoundPair CThingCreatureBase	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_ForcePushOutOf.h engine/CThingCreatureBase.h engine/NCreatureMode_CModeChargeForcePush.h fable_string.h stlport/fable_containers.h
 008e4800	CCombatActionBase CCreatureAction_ForcePushOutOf CSoundPair	-	-	../src/compiled/00/8d/NCreatureModeCModeChargeForcePush_FrameUpdate_008dff50.cpp
-008e4d00	CCombatActionBase CCreatureAction_ForcePushOutOf	-	-	../src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
+008e4d00	CCombatActionBase CCreatureAction_ForcePushOutOf	-	-	../src/compiled/00/8d/NCreatureModeCModeChargeForcePush_FrameUpdate_008dff50.cpp
 008e8d00	CCombatActionBase	-	-	../src/compiled/00/8e/CCreatureActionBriarRoseInvulnerableTeleport_CCreatureActionBriarRoseInvulnerableTeleport_008e8de0.cpp
 008e8de0	CBaseIntelligentPointer CBase_0062f3b0 CCreatureAction_BriarRoseInvulnerableTeleport CIntelligentPointer	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BriarRoseInvulnerableTeleport.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ec210	-	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_UndeadIdleUnderground.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ec700	CBaseIntelligentPointer CCombatActionBase CCreatureAction_UndeadIdleUnderground CCreatureAction_UndeadReturnToEarth CIntelligentPointer CSoundPair CThingCreatureBase	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_UndeadIdleUnderground.h engine/CCreatureAction_UndeadReturnToEarth.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
-00953750	CCombatActionBase CCreatureActionBase CCreatureAction_DragonFireBlastBase CCreatureAction_DragonFireBlastForward	-	-	../src/compiled/00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp
+00953750	CCombatActionBase CCreatureActionBase CCreatureAction_DragonFireBlastBase CCreatureAction_DragonFireBlastForward	-	-	../src/compiled/00/95/CCreatureActionDragonFireBlastForward_scalardeletingdestructor_00953a00.cpp
 00953eb0	CCreatureAction_DragonFireBlastBase CCreatureAction_DragonFireBlastForward	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_DragonFireBlastForward.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 00957170	-	-	-	-
 00957340	CCombatActionBase	-	-	../src/compiled/00/95/CCreatureActionBriarRoseIntoInvulnerable_CCreatureActionBriarRoseIntoInvulnerable_00957400.cpp

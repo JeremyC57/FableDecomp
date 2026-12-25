@@ -1,0 +1,154 @@
+diff --git a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+index 50dc687..4d6f439 100644
+--- a/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
++++ b/rebuild/include/engine/CAIStateGroup_SummonerCharge.h
+@@ -15,6 +15,12 @@ class CDefPointeeBase;
+ // 0x0128D2DC (RTTI .?AVCAIStateGroup_SummonerCharge@@ : CAIStateGroupBase), 14 slots; the declared slots are this class's overrides (RTTI-port labels name CAIStateGroup_SummonerCharge); every other slot stays the base's.
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
+ #include "engine/CAIStateGroupBase.h"
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
++#include "engine/CIntelligentPointer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CSummonerDef.h"
++class CThing;
++#endif
+ class CThingAICreature;
+ class CWorld;
+ enum EAIStateGroupType;
+@@ -34,8 +40,14 @@ public:
+     virtual void Update();                                                // slot 12 0x0096FF10 ?Update@CAIStateGroup_SummonerCharge@@UAEXXZ
+     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x0096F730 ?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
++    // Opt-in (account C, 2026-12-25), off by default: the two members with their type of Ego_r.pdb.
++    CIntelligentPointer<CThing>     PTarget;                 // +0x14
++    CDefPointer<const CSummonerDef> PDef;                    // +0x1c
++#else
+     unsigned char    PTarget[0x8];                           // +0x14 CIntelligentPointer<CThing>
+     CDefPointeeBase* PDef_Object;                            // +0x1c CDefPointer<CSummonerDef_const_>::Object
++#endif
+     long             NextFrameToCharge;                      // +0x20
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x00902F17 CAIStateGroup_SummonerCharge::Alloc, which tail-jumps to it): the out-of-line default
+@@ -48,7 +60,9 @@ public:
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerCharge) == 0x24);
+ FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_SummonerCharge, PTarget) == 0x14);
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
+ FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_SummonerCharge, PDef_Object) == 0x1c);
++#endif
+ FABLE_STATIC_ASSERT_AT(45, offsetof(CAIStateGroup_SummonerCharge, NextFrameToCharge) == 0x20);
+ #else
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h b/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
+index 5d6e75e..9994f59 100644
+--- a/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
++++ b/rebuild/include/engine/CAIStateGroup_SummonerLightningAttack.h
+@@ -15,6 +15,12 @@ class CDefPointeeBase;
+ // 0x0128D2A0 (RTTI .?AVCAIStateGroup_SummonerLightningAttack@@ : CAIStateGroupBase), 14 slots; the declared slots are this class's overrides (RTTI-port labels name CAIStateGroup_SummonerLightningAttack); every other slot stays the base's.
+ // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
+ #include "engine/CAIStateGroupBase.h"
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_TYPED_MEMBERS
++#include "engine/CIntelligentPointer.h"
++#include "engine/CDefPointer.h"
++#include "engine/CSummonerDef.h"
++class CThing;
++#endif
+ class CThingAICreature;
+ class CWorld;
+ enum EAIStateGroupType;
+@@ -34,8 +40,14 @@ public:
+     virtual void Update();                                                // slot 12 0x0096FCD0 ?Update@CAIStateGroup_SummonerLightningAttack@@UAEXXZ
+     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x0096F6F0 ?InitStateGroup@CAIStateGroup_SummonerLightningAttack@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
+ public:
++#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_TYPED_MEMBERS
++    // Opt-in (account C, 2026-12-25), off by default: the two members with their type of Ego_r.pdb.
++    CIntelligentPointer<CThing>     PTarget;                 // +0x14
++    CDefPointer<const CSummonerDef> PDef;                    // +0x1c
++#else
+     unsigned char    PTarget[0x8];                           // +0x14 CIntelligentPointer<CThing>
+     CDefPointeeBase* PDef_Object;                            // +0x1c CDefPointer<CSummonerDef_const_>::Object
++#endif
+     long             NextFrameForPreemptiveUse;              // +0x20
+ #ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_ALLOC_DECLS
+     // Opt-in (agent BEH, 2026-12-06, row 0x00902EBD CAIStateGroup_SummonerLightningAttack::Alloc, which tail-jumps to it): the out-of-line
+@@ -48,7 +60,9 @@ public:
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerLightningAttack) == 0x24);
+ FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_SummonerLightningAttack, PTarget) == 0x14);
++#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_TYPED_MEMBERS
+ FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_SummonerLightningAttack, PDef_Object) == 0x1c);
++#endif
+ FABLE_STATIC_ASSERT_AT(45, offsetof(CAIStateGroup_SummonerLightningAttack, NextFrameForPreemptiveUse) == 0x20);
+ #else
+ #pragma pack(push, 1)
+@@ -77,4 +91,17 @@ FABLE_STATIC_ASSERT_AT(29, offsetof(CAIStateGroup_SummonerLightningAttack, PDef_
+ FABLE_STATIC_ASSERT_AT(30, offsetof(CAIStateGroup_SummonerLightningAttack, NextFrameForPreemptiveUse) == 0x20);
+ #endif // FABLE_RETAIL_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_VIRTUAL_MODEL
+ 
++#ifdef FABLE_RETAIL_SUMMONERLIGHTNING_ACTIONS
++// Opt-in (account C, 2026-12-25): the lightning action of the retail file's anonymous namespace. Member functions: the FableWin.pdb / Ego_r.pdb name sets (?A0x0ef6cb01). The compiler-made members are not declared.
++class CThingCreatureBase;
++#include "engine/CCombatActionBase.h"
++namespace {
++class CCreatureAction_SummonerLightningIdle : public CCombatActionBase {   // retail sizeof 0x114, table 0x0129708C
++public:
++    CCreatureAction_SummonerLightningIdle(CThingCreatureBase& creature);
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++};
++}
++#endif // FABLE_RETAIL_SUMMONERLIGHTNING_ACTIONS
+ #endif // FABLE_ENGINE_CAISTATEGROUP_SUMMONERLIGHTNINGATTACK_H
+diff --git a/rebuild/include/engine/CCreatureAction_SummonerLightningOrbInto.h b/rebuild/include/engine/CCreatureAction_SummonerLightningOrbInto.h
+index 4fad46c..1535567 100644
+--- a/rebuild/include/engine/CCreatureAction_SummonerLightningOrbInto.h
++++ b/rebuild/include/engine/CCreatureAction_SummonerLightningOrbInto.h
+@@ -19,6 +19,11 @@ class CThingCreatureBase; class CThing;
+ class CCreatureAction_SummonerLightningOrbInto : public CCombatActionBase {
+ public:
+     CCreatureAction_SummonerLightningOrbInto(CThingCreatureBase& creature, CThing& target);   // 0x008CBD90
++#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_DTOR_CALLED
++    // Opt-in (account C, 2026-12-25, row 0x0096FCD0 CAIStateGroup_SummonerLightningAttack::Update): that row calls the separate copy 0x00719C30 of the
++    // destructor the compiler makes (??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ); a declaration gives the call.
++    virtual ~CCreatureAction_SummonerLightningOrbInto();                 // 0x00719C30
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_FINISHACTION
+     // Add-only opt-in (agent BEH41, uFA: row 0x008CABE0): Ego_r + FableWin ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
+     // (public virtual, vftable slot 4). Declaration only; the includer defines FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.
+diff --git a/b/rebuild/include/engine/CCreatureAction_SummonerSheatheWeapon.h b/rebuild/include/engine/CCreatureAction_SummonerSheatheWeapon.h
+new file mode 100644
+index 0000000..ebeda64
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_SummonerSheatheWeapon.h
+@@ -0,0 +1,14 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_SUMMONERSHEATHEWEAPON_H
++#define FABLE_ENGINE_CCREATUREACTION_SUMMONERSHEATHEWEAPON_H
++// CCreatureAction_SummonerSheatheWeapon. Fable.exe RTTI (table 0x0128360C): CCreatureAction_SummonerSheatheWeapon : CCreatureAction_SheatheWeapons :
++// CCombatActionBase. Member functions: Ego_r.pdb and FableWin.pdb name sets; no data member of its own (Ego_r.pdb sizeof 0x130 = the base class).
++// The compiler-made members are not declared. Needs FABLE_RETAIL_CCREATUREACTIONBASE and the switches of engine/CCombatActionBase.h.
++#include "engine/CCreatureAction_SheatheWeapons.h"
++class CCreatureAction_SummonerSheatheWeapon : public CCreatureAction_SheatheWeapons {
++public:
++    CCreatureAction_SummonerSheatheWeapon(CThingCreatureBase& creature);   // 0x008CBF00
++    virtual void PerformAction();                                          // 0x008CB780
++    virtual CCreatureActionBase* Clone() const;
++};
++FABLE_STATIC_ASSERT_AT(15, sizeof(CCreatureAction_SummonerSheatheWeapon) == 0x118);
++#endif // FABLE_ENGINE_CCREATUREACTION_SUMMONERSHEATHEWEAPON_H
+diff --git a/rebuild/include/engine/CThingAICreature.h b/rebuild/include/engine/CThingAICreature.h
+index e35295f..31a8fe2 100644
+--- a/rebuild/include/engine/CThingAICreature.h
++++ b/rebuild/include/engine/CThingAICreature.h
+@@ -178,6 +178,11 @@ public:
+     // [esi+10h],1`). Body only, no layout change.
+     bool IsImmuneToAttack() const { return ImmuneToAttack; }
+ #endif
++#ifdef FABLE_RETAIL_CTHINGAICREATURE_ISAISUSPENDED
++    // Opt-in (account C, 2026-12-25, row 0x0096FCD0 CAIStateGroup_SummonerLightningAttack::Update): FableWin.pdb / Ego_d.pdb ?IsAISuspended@CThingAICreature@@QBE_NXZ,
++    // inline in retail (bit 1 of +0x1C8 = AISuspended below). Body only, no layout change.
++    bool IsAISuspended() const { return AISuspended; }
++#endif
+ #ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
+     // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
+ protected:

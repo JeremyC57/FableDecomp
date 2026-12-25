@@ -1,0 +1,940 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingLunge_FinishAction_008c8c30.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingLunge_FinishAction_008c8c30.cpp
+index bfbffa4..232b6bc 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingLunge_FinishAction_008c8c30.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingLunge_FinishAction_008c8c30.cpp
+@@ -27,112 +27,70 @@
+ //   call after target, owner and self are fetched into named locals (GetPItem order PTarget, PCreature, PCreature), and the
+ //   refusal is stored as `bool refused = !...` before the obstruction test (neg/sbb/inc; no conditional-temporary flag word).
+ //   The unstuck branch is the landed WaspQueenDie temporary: inline ctor (base, vtable, NoTarget = true) in the call.
+-class CTCBase;
+-#include "engine/C3DVector.h"
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_POINTER_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_CREATURE_CTOR_INLINE
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE_VIRTUAL_MODEL
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CTCPhysicsBase { public:                                 // CThing::PhysicsTC (+0x60)
+-#define VF(n) virtual void v##n();
+-#define VF10(p) VF(p##0) VF(p##1) VF(p##2) VF(p##3) VF(p##4) VF(p##5) VF(p##6) VF(p##7) VF(p##8) VF(p##9)
+-    VF10(0) VF10(1) VF10(2) VF10(3) VF10(4) VF10(5) VF10(6)
+-    virtual C3DVector GetFacing() const;                // slot 70 (+0x118)
+-};
+-
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool SetCurrentAction(const CCreatureActionBase& action);   // 0x006644F0
+-};
+-class CTCCreatureModeManager { public:                         // interface 0x31
+-    bool AddMode(unsigned long mode);                   // 0x0073AE10
+-};
+-#define FABLE_RETAIL_CHITLOCATION_SETENABLED   // NF37: the shared NHitLocations::CHitLocation (SetEnabled 0x00816390)
+-#include "rebuild_abi.h"
++#define FABLE_RETAIL_CHITLOCATION_SETENABLED
++#define FABLE_RETAIL_CTCDPHYSICALOBSTRUCTION_CREATE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTCPHYSICSBASE
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_CTCHITLOCATIONS_WITHDEFNAME
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/C3DVector.h"
++#include "engine/CTCPhysicsBase.h"
++#include "engine/CTCCreatureModeManager.h"
+ #include "engine/NHitLocations_CHitLocation.h"
+-class CTCHitLocations { public:                                // interface 0x7F
+-    NHitLocations::CHitLocation* GetPHitLocationWithDefName(const CCharString& name);   // 0x00815820  // NF37: Ego_r 0x0080E4C0 + FableWin 0x024E6630 ?GetPHitLocationWithDefName@CTCHitLocations@@QAEPAVCHitLocation@NHitLocations@@ABVCCharString@@@Z
+-};
+-class CBossDef { public:
+-    unsigned char _pad[0x4c];
+-    long          TwinBladeStuckLoops;                  // +0x4c (Ego_r.pdb +0x58)
+-};
+-class CTCBoss { public:                                        // interface 0xAD
+-    unsigned char _pad[0xc];
+-    CBossDef*     PBossDef;                             // +0x0c (CDefPointer<const CBossDef>)
+-};
+-class CTCDPhysicalObstruction { public:                        // interface 0xED
+-    static CThing* __fastcall Create(const C3DVector& start, const C3DVector& end, float radius);   // 0x007FD4B0
+-    void SetThingToIgnoreObstruction(CThing* thing);    // 0x007898A3
+-};
+-
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CCreaturePointer : CBaseIntelligentPointer {                               // CIntelligentPointer<CThingCreatureBase>
+-    CThingCreatureBase* GetPItem() const { return (CThingCreatureBase*)CBaseIntelligentPointer::GetPItem(); }   // inline over 0x00A01B50
+-};
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
++#include "engine/CTCHitLocations.h"
++#include "engine/CTCBoss.h"
++#include "engine/CTCDPhysicalObstruction.h"
++#include "engine/CCreatureAction_BanditKingLunge.h"
++#include "engine/CCreatureAction_BanditKingStuck.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+ {
+     if (p.GetPItem() != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
++        if (!p->IsDead())
+             return true;
+     }
+     return false;
+ }
+ 
+-class CSoundPair { public:
+-    long First;
+-    long Second;
+-    CSoundPair() : First(0), Second(0) { }
+-};
+-class CCreatureActionBase { public:
+-    virtual ~CCreatureActionBase();
+-};
+-class CCombatActionBase : public CCreatureActionBase { public:        // retail sizeof 0x114
+-    unsigned char           _pad04[4];
+-    CCreaturePointer        PCreature;                  // +0x08
+-    long                    TotalTime;                  // +0x10
+-    unsigned char           _pad14[0x1c - 0x14];
+-    long                    FramesRunning;              // +0x1c
+-    unsigned char           _pad20[0xa8 - 0x20];
+-    CBaseIntelligentPointer PTarget;                    // +0xa8
+-    unsigned char           _padb0[0x114 - 0xb0];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long animation, const CSoundPair& sounds = CSoundPair());   // 0x00858030
+-    ~CCombatActionBase();                               protected: // 0x0062E900
+-    virtual void FinishAction(); public:                        // 0x00859A20
+-};
+-class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:     // retail sizeof 0x128
+-    long                    TimesToLoop;                // +0x114
+-    CBaseIntelligentPointer PStuckEffect;               // +0x118
+-    CBaseIntelligentPointer PObstruction;               // +0x120
+-    CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction, CThing* stuckEffect);   // 0x008C94D0
+-};
+-class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // vtable 0x01281D9C
+-    bool Knockdown;                                     // +0x114
+-    bool NoTarget;                                      // +0x115
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner, bool noTarget)
+-        : CCombatActionBase(*owner, 0x96), NoTarget(noTarget)
+-    {
+-    }
+-    virtual void FinishAction();
+-};
+-class CCreatureAction_BanditKingLunge : public CCombatActionBase { public:
+-    virtual void FinishAction();
+-};
+-
+ void CCreatureAction_BanditKingLunge::FinishAction()
+ {
+     CCombatActionBase::FinishAction();
+     if (IS_THING_ALIVE(PTarget) && FramesRunning >= TotalTime) {
+         CTCCreatureModeManager* modeManager;
+-        PCreature.GetPItem()->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager);
++        PCreature->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager);
+         modeManager->AddMode(0x53);
+         CTCHitLocations* hitLocations;
+-        PCreature.GetPItem()->GetTC(TCI_HIT_LOCATIONS, &hitLocations);
++        PCreature->GetTC(TCI_HIT_LOCATIONS, &hitLocations);
+         NHitLocations::CHitLocation* stuck = hitLocations->GetPHitLocationWithDefName("HIT_LOCATION_TWINBLADE_STUCK");
+         NHitLocations::CHitLocation* normal = hitLocations->GetPHitLocationWithDefName("HIT_LOCATION_TWINBLADE");
+         if (stuck)
+@@ -141,24 +99,24 @@ void CCreatureAction_BanditKingLunge::FinishAction()
+             normal->SetEnabled(false);
+         long stuckLoops = 0;
+         CTCBoss* boss;
+-        if (PCreature.GetPItem()->GetTC(TCI_BOSS, &boss))
+-            stuckLoops = boss->PBossDef->TwinBladeStuckLoops;
+-        C3DVector position = PCreature.GetPItem()->GetPos();
+-        position += PCreature.GetPItem()->GetPhysicsTC()->GetFacing() * 0.5f;
++        if (PCreature->GetTC(TCI_BOSS, &boss))
++            stuckLoops = boss->GetBossDef().TwinBladeStuckLoops;
++        C3DVector position = PCreature->GetPos();
++        position += PCreature->GetPhysicsTC()->GetFacingVector() * 0.5f;
+         CThing* obstruction = CTCDPhysicalObstruction::Create(position, position, 1.5f);
+         if (obstruction && !obstruction->IsDead()) {
+             CTCDPhysicalObstruction* physicalObstruction;
+             obstruction->GetTC(TCI_PHYSICAL_OBSTRUCTION, &physicalObstruction);
+-            physicalObstruction->SetThingToIgnoreObstruction(PCreature.GetPItem());
++            physicalObstruction->SetThingToIgnoreObstruction(PCreature.Get());
+         }
+-        CThing* target = ((CThing*)PTarget.GetPItem());
+-        CThingCreatureBase* owner = PCreature.GetPItem();
+-        CThingCreatureBase* self = PCreature.GetPItem();
+-        bool refused = !self->SetCurrentAction(CCreatureAction_BanditKingStuck(owner, target, stuckLoops, obstruction, 0));
++        CThing* target = PTarget.Get();
++        CThingCreatureBase* owner = PCreature.Get();
++        CThingCreatureBase* self = PCreature.Get();
++        bool refused = !self->SetCurrentAction(CCreatureAction_BanditKingStuck(*owner, *target, stuckLoops, obstruction, 0));
+         if (refused && obstruction && !obstruction->IsDead())
+             obstruction->Kill(true);
+     }
+     else {
+-        PCreature.GetPItem()->SetCurrentAction(CCreatureAction_BanditKingUnstuck(PCreature.GetPItem(), true));
++        PCreature->SetCurrentAction(CCreatureAction_BanditKingUnstuck(*PCreature.Get()));
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
+index fc091e6..508472e 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_FinishAction_008c8f70.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_BanditKingStuck::FinishAction() -- base FinishAction; with a live target either loop the stuck action again (TimesToLoop - 1, once the run has lasted its full time) or start the unstuck action against the target, else the target-less unstuck action; then kill the live stuck effect and obstruction and clear both pointers
+-// Leaf: FinishAction
++// Leaf: ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C8F70, 569 bytes (576 with padding), virtual FinishAction (slot 4).
+ // Callees: CCombatActionBase::FinishAction 0x00859A20, CBaseIntelligentPointer::GetPItem 0x00A01B50 / ctor 0x00A01B10 /
+ //   SetPItem 0x00A01B90 / dtor 0x00A01C10 (CIntelligentPointer<CThing> vtable 0x01238C6C),
+@@ -17,122 +17,67 @@
+ //   named locals read in that order, and the SetCurrentAction object comes from an inline GetCreature() accessor, which
+ //   VC7.1 evaluates before the remaining argument (PStuckEffect); the target-less unstuck action is the inlined
+ //   one-argument constructor; each pointer clear is the landed "assign through a stack CIntelligentPointer" shape.
+-#include "engine/CThing.h"
+-
+-class CCombatActionBase;
+-
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
+-};
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +4
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-struct CCreaturePointer : CBaseIntelligentPointer {                       // CIntelligentPointer<CThingCreatureBase>
+-    CThingCreatureBase* GetPItem() const { return (CThingCreatureBase*)CBaseIntelligentPointer::GetPItem(); }   // inline over 0x00A01B50
+-};
+-
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_POINTER_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_CREATURE_CTOR_INLINE
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingStuck.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+ {
+     if (p.GetPItem() != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
++        if (!p->IsDead())
+             return true;
+     }
+     return false;
+ }
+ 
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _pad04[4];                    // +0x04
+-    CCreaturePointer PCreature;                 // +0x08
+-    long TotalTime;                             // +0x10
+-    long ActionTime;                            // +0x14
+-    long AnimDelayTime;                         // +0x18
+-    long FramesRunning;                         // +0x1c
+-    unsigned char _pad20[0xa8 - 0x20];          // +0x20
+-    CBaseIntelligentPointer PTarget;            // +0xa8
+-    unsigned char _padb0[0x114 - 0xb0];         // +0xb0
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-protected:
+-    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+-public:
+-    CThingCreatureBase* GetCreature() const { return PCreature.GetPItem(); }
+-};
+-
+-class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // retail sizeof 0x118, vtable 0x01281D9C
+-    bool Knockdown;                             // +0x114
+-    bool NoTarget;                              // +0x115
+-    virtual void v00();
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner)
+-        : CCombatActionBase(*owner, 150, CSoundPair())
+-        , NoTarget(true)
+-    {
+-    }
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner, CThing* target);   // 0x008C95B0
+-};
+-
+-class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // retail sizeof 0x128, vtable 0x01281C54
+-    long                TimesToLoop;            // +0x114
+-    CIntelligentPointer PStuckEffect;           // +0x118
+-    CIntelligentPointer PObstruction;           // +0x120
+-    CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction,
+-                                    CThing* stuckEffect);   // 0x008C94D0
+-    virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
+-};
+-
+ void CCreatureAction_BanditKingStuck::FinishAction()
+ {
+     CCombatActionBase::FinishAction();
+     if (IS_THING_ALIVE(PTarget)) {
+         if (TimesToLoop <= 0 || FramesRunning < TotalTime) {
+-            CThingCreatureBase* creature = PCreature.GetPItem();
+-            GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(creature, ((CThing*)PTarget.GetPItem())))));
++            CThingCreatureBase* creature = PCreature.Get();
++            PCreature->SetCurrentAction(CCreatureAction_BanditKingUnstuck(*creature, *PTarget.Get()));
+         } else {
+-            CThing* obstruction = ((CThing*)PObstruction.GetPItem());
+-            CThing* target = ((CThing*)PTarget.GetPItem());
+-            CThingCreatureBase* creature = PCreature.GetPItem();
+-            if (GetCreature()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingStuck(creature, target, TimesToLoop - 1, obstruction, ((CThing*)PStuckEffect.GetPItem()))))))
++            CThing* obstruction = PObstruction.Get();
++            CThing* target = PTarget.Get();
++            CThingCreatureBase* creature = PCreature.Get();
++            if (PCreature->SetCurrentAction(CCreatureAction_BanditKingStuck(*creature, *target, TimesToLoop - 1, obstruction, PStuckEffect.Get())))
+                 return;
+         }
+     } else {
+-        PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(PCreature.GetPItem()))));
++        PCreature->SetCurrentAction(CCreatureAction_BanditKingUnstuck(*PCreature.Get()));
+     }
+     if (IS_THING_ALIVE(PStuckEffect))
+-        ((CThing*)PStuckEffect.GetPItem())->Kill(true);
++        PStuckEffect->Kill(true);
+     if (IS_THING_ALIVE(PObstruction))
+-        ((CThing*)PObstruction.GetPItem())->Kill(true);
+-    {
+-        CIntelligentPointer none;
+-        none.SetPItem(0);
+-        PStuckEffect.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+-    }
+-    {
+-        CIntelligentPointer none;
+-        none.SetPItem(0);
+-        PObstruction.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
+-    }
+-}
+\ No newline at end of file
++        PObstruction->Kill(true);
++    PStuckEffect = 0;
++    PObstruction = 0;
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_CCreatureActionBanditKingStuckGetHit_008c91b0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_CCreatureActionBanditKingStuckGetHit_008c91b0.cpp
+index a912b52..848e2b9 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_CCreatureActionBanditKingStuckGetHit_008c91b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_CCreatureActionBanditKingStuckGetHit_008c91b0.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_BanditKingStuckGetHit::CCreatureAction_BanditKingStuckGetHit() -- base CCombatActionBase(250), own vtable (0x01281EE4), default-constructed CIntelligentPointer member at +0x114
++// Leaf: ??0CCreatureAction_BanditKingStuckGetHit@@QAE@XZ
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C91B0, length 48 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase(long) @ 0x00857E40, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10
+@@ -6,28 +7,29 @@
+ // Shape: base, this class's vtable, then the init-list member: the member's inline constructor is a call so the
+ // derived vtable store stays ahead of it (only plain stores sink it). The member's address is kept in edi for its
+ // vtable store. The PDB build has this pointer at +0x12c (its CCombatActionBase is 0x18 bytes wider).
+-class CBaseObject;
+-
+-class CBaseObjectPointer;
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-class CThing;
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114 (the PDB build is 0x12c: three containers are 4 bytes wider there)
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    protected: CCombatActionBase(long actionCode); public:     // 0x00857E40
+-};
+-
+-class CCreatureAction_BanditKingStuckGetHit : public CCombatActionBase { public:             // vtable 0x01281EE4
+-    CIntelligentPointer<CThing> PTarget;            // +0x114 CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CCreatureAction_BanditKingStuckGetHit();
+-};
+-
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_PRIORITYCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingStuckGetHit.h"
+ CCreatureAction_BanditKingStuckGetHit::CCreatureAction_BanditKingStuckGetHit()
+     : CCombatActionBase(250)
+-    , PTarget()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp
+index daa4432..098e372 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuckGetHit_FinishAction_008c91e0.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_BanditKingStuckGetHit::FinishAction() -- base FinishAction; restart the creature on a CCreatureAction_BanditKingUnstuck (code 150); kill the still-alive stuck weapon thing and clear its pointer
+-// Leaf: FinishAction
++// Leaf: ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C91E0, 217 bytes (224 with padding), virtual FinishAction.
+ // Callees: CCombatActionBase::FinishAction 0x00859A20, CBaseIntelligentPointer::GetPItem 0x00A01B50,
+ //   CCombatActionBase::CCombatActionBase(owner, code, sound) 0x00858030 under the inlined CCreatureAction_BanditKingUnstuck
+@@ -9,89 +9,50 @@
+ // Layout: retail CCombatActionBase is 0x114 bytes (landed 0x008C5370); the stuck thing pointer is this class's +0x114.
+ // Shape: the 0x118-byte action temporary sits above the zeroed CSoundPair, whose 8 bytes the later clear-pointer temporary
+ //   reuses; the clear is the landed "assign through a stack CIntelligentPointer" shape (0x008C99C0).
+-#include "engine/CThing.h"
+-
+-class CCombatActionBase;
+-
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
+-};
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +4
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+-
+-struct CCreaturePointer : CBaseIntelligentPointer {                       // CIntelligentPointer<CThingCreatureBase>
+-    CThingCreatureBase* GetPItem() const { return (CThingCreatureBase*)CBaseIntelligentPointer::GetPItem(); }   // inline over 0x00A01B50
+-};
+-
+-inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_CREATURE_CTOR_INLINE
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingStuckGetHit.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
+ {
+     if (p.GetPItem() != 0) {
+-        if (!((CThing*)p.GetPItem())->IsDead())
++        if (!p->IsDead())
+             return true;
+     }
+     return false;
+ }
+ 
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _pad04[4];                    // +0x04
+-    CCreaturePointer PCreature;                 // +0x08
+-    unsigned char _pad10[0x114 - 0x10];         // +0x10
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-protected:
+-    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+-public:
+-};
+-
+-class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // retail sizeof 0x118, vtable 0x01281D9C
+-    bool m_114;                                 // +0x114
+-    bool m_bStarted;                            // +0x115
+-    virtual void v00();
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner)
+-        : CCombatActionBase(*owner, 150, CSoundPair())
+-        , m_bStarted(true)
+-    {
+-    }
+-};
+-
+-class CCreatureAction_BanditKingStuckGetHit : public CCombatActionBase { public:
+-    CBaseIntelligentPointer PStuckThing;        // +0x114
+-    virtual void FinishAction();                // ?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
+-};
+-
+ void CCreatureAction_BanditKingStuckGetHit::FinishAction()
+ {
+     CCombatActionBase::FinishAction();
+-    PCreature.GetPItem()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_BanditKingUnstuck(PCreature.GetPItem()))));
+-    if (IS_THING_ALIVE(PStuckThing)) {
+-        ((CThing*)PStuckThing.GetPItem())->Kill(true);
+-        CIntelligentPointer none;
+-        none.SetPItem(0);
+-        PStuckThing.SetPItem((CBaseObject*)(((CThing*)none.GetPItem())));
++    PCreature->SetCurrentAction(CCreatureAction_BanditKingUnstuck(*PCreature.Get()));
++    if (IS_THING_ALIVE(PStuckEffect)) {
++        PStuckEffect->Kill(true);
++        PStuckEffect = 0;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp
+index facc217..55a7a44 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingStuck_CCreatureActionBanditKingStuck_008c94d0.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck(CThingCreatureBase*, CThing*, long, CThing*, CThing*) -- base CCombatActionBase(owner, target, 150, zeroed CSoundPair), own vtable (0x01281C54), TimesToLoop from the count, PStuckEffect / PObstruction set to the two things
++// Leaf: ??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C94D0, length 132 bytes (+ int3 padding).
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30,
+ // CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (twice), CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (twice).
+@@ -9,46 +10,35 @@
+ // `ret 14h`: five arguments.
+ // Layout: engine/CCreatureAction_BanditKingStuck.h has TimesToLoop +0x12c, PStuckEffect +0x130, PObstruction +0x138 (the PDB
+ // CCombatActionBase is 0x12c bytes; retail 0x114), so `this` is modelled locally at +0x114 / +0x118 / +0x120.
+-class CThingCreatureBase;
+-class CThing;
+-class CBaseObject;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed frame stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vptr + the pointed-to item
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-};
+-
+-class CCreatureAction_BanditKingStuck : public CCombatActionBase { public:   // vtable 0x01281C54
+-    long                TimesToLoop;        // +0x114 (PDB +0x12c)
+-    CIntelligentPointer PStuckEffect;       // +0x118 (PDB +0x130)
+-    CIntelligentPointer PObstruction;       // +0x120 (PDB +0x138)
+-    virtual void v00();
+-    CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction, CThing* stuckEffect);
+-};
+-
+-CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck(CThingCreatureBase* owner, CThing* target, long timesToLoop, CThing* obstruction, CThing* stuckEffect)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGSTUCK_POINTER_MEMBERS
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingStuck.h"
++CCreatureAction_BanditKingStuck::CCreatureAction_BanditKingStuck(CThingCreatureBase& creature, CThing& target, long timesToLoop, CThing* pObstruction, CThing* pStuckEffect)
++    : CCombatActionBase(creature, target, 150, CSoundPair())
+     , TimesToLoop(timesToLoop)
+-    , PStuckEffect(stuckEffect)
+-    , PObstruction(obstruction)
++    , PStuckEffect(pStuckEffect)
++    , PObstruction(pObstruction)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp
+index 9c4cf1c..6f73738 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp
+@@ -1,31 +1,37 @@
+ // CCreatureAction_BanditKingUnstuck::CCreatureAction_BanditKingUnstuck(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, target, 150, zeroed CSoundPair), own vtable (0x01281D9C, rtti-vtables.tsv: the chunk label "CCreatureAction_LeapLong" is propagated), the flag at +0x115 cleared
++// Leaf: ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C95B0, length 80 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30.
+ // Shape: `ret 8` (owner, target); the byte at +0x114 is untouched by this constructor, the one at +0x115 is zeroed after the vtable store.
+-class CThingCreatureBase; class CThing; class CCharString;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(long actionCode);                                                                         // 0x00857E40
+-    CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);                     // 0x00858030
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);     // 0x00857F30
+-    void SetCombatAnimation(const CCharString& name);   // 0x008574D0
+-};
+-
+-class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // vtable 0x01281D9C
+-    unsigned char m_114;                    // untouched here
+-    unsigned char m_done;                   // +0x115
+-    virtual void v00();
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner, CThing* target);
+-};
+-
+-CCreatureAction_BanditKingUnstuck::CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner, CThing* target)
+-    : CCombatActionBase(owner, target, 150, CSoundPair())
+-    , m_done(0)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_CREATURE_CTOR_INLINE
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++CCreatureAction_BanditKingUnstuck::CCreatureAction_BanditKingUnstuck(CThingCreatureBase& creature, CThing& target)
++    : CCombatActionBase(creature, target, 150, CSoundPair())
++    , NoTarget(false)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_IsKnockdownStrike_008c9610.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_IsKnockdownStrike_008c9610.cpp
+index 80045a3..a846338 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_IsKnockdownStrike_008c9610.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_IsKnockdownStrike_008c9610.cpp
+@@ -1,8 +1,32 @@
+-// Layout: retail STLport 4.6 container sizes put the PDB member on these bytes; renamed `f` -> `Knockdown`.
+-// Leaf: ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck_Methods@@QAEEXZ
+-#include "engine/CCreatureAction_BanditKingUnstuck.h"  // retyped onto the PDB layout; byte parity re-verified
+-struct CCreatureAction_BanditKingUnstuck_Methods : CCreatureAction_BanditKingUnstuck {
+-    unsigned char IsKnockdownStrike();
+-};
+-unsigned char CCreatureAction_BanditKingUnstuck_Methods::IsKnockdownStrike(){ return this->Knockdown; }
+-// Stand-in (owner rule 2026-11-05): the real method on a stand-in class named after the real class (retail ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ); evidence: RTTI vtable slot + PDB name set.
++// CCreatureAction_BanditKingUnstuck::IsKnockdownStrike() const -- the flag Knockdown
++// Leaf: ?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C9610, 7 bytes, thiscall; a slot of the class table 0x01281D9C (RTTI .?AVCCreatureAction_BanditKingUnstuck@@).
++// Layout: Knockdown +0x114 (the PDB class is 0x18 bytes longer in front: its containers are 4 bytes wider there).
++// Class (account C, 2026-12-25): the shared headers in place of the local class.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++bool CCreatureAction_BanditKingUnstuck::IsKnockdownStrike() const
++{
++    return Knockdown;
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c9620.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c9620.cpp
+index 1fde408..868f6fc 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c9620.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c9620.cpp
+@@ -1,32 +1,40 @@
+ // CCreatureAction_BanditKingUnstuck::CCreatureAction_BanditKingUnstuck(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), own vtable (0x01281D9C), the flag at +0x115 set
++// Leaf: ??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C9620, length 60 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030.
+ // Shape: the sound pair is built zeroed on the stack by its inline constructor (register-zeroed stores before the base call);
+ // the byte at +0x115 is stored after the vtable (a body assignment, or an init-list member after the base: same bytes).
+ // The chunk label "CCreatureAction_SheatheWeapons" is propagated: the vtable 0x01281D9C is CCreatureAction_BanditKingUnstuck
+ // (rtti-vtables.tsv), whose (owner, target) constructor @ 0x008C95B0 clears the same byte. `ret 4`: one argument.
+-class CThingCreatureBase;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
+-
+-class CCreatureAction_BanditKingUnstuck : public CCombatActionBase { public:   // vtable 0x01281D9C
+-    unsigned char m_114;                    // +0x114 untouched here
+-    unsigned char m_done;                   // +0x115
+-    virtual void v00();
+-    CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner);
+-};
+-
+-CCreatureAction_BanditKingUnstuck::CCreatureAction_BanditKingUnstuck(CThingCreatureBase* owner)
+-    : CCombatActionBase(*owner, 150, CSoundPair())
+-    , m_done(1)
+-{
+-}
+\ No newline at end of file
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_CREATURE_CTOR_INLINE
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
++#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++namespace {
++#pragma inline_depth(0)
++void* ReferenceConstructor(CThingCreatureBase& creature) { return new CCreatureAction_BanditKingUnstuck(creature); }   // the constructor is inline in the class: this makes the compiler write its copy
++#pragma inline_depth()
++}
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_scalardeletingdestructor_008c96d0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_scalardeletingdestructor_008c96d0.cpp
+index 285e61c..67265fc 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_scalardeletingdestructor_008c96d0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_scalardeletingdestructor_008c96d0.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_BanditKingUnstuck { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_BanditKingUnstuck_scalar_deleting_destructor(CCreatureAction_BanditKingUnstuck* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_BanditKingUnstuck::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008C96D0, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01281D9C (RTTI .?AVCCreatureAction_BanditKingUnstuck@@).
++// Unit (account C, 2026-12-25): the file of the constructor 0x008C95B0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/8c/CCreatureActionBanditKingUnstuck_CCreatureActionBanditKingUnstuck_008c95b0.cpp"
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_Clone_008c98e0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_Clone_008c98e0.cpp
+index 3ac7e9a..c620a61 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_Clone_008c98e0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionBanditKingUnstuck_Clone_008c98e0.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_BanditKingUnstuck::Clone() -- new CCreatureAction_BanditKingUnstuck(*this) with the implicit copy constructor inlined (base copy @ 0x0062F3B0 + 2 dword members)
++// Leaf: ?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C98E0, oracle length 71 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,20 +9,31 @@
+ // is inlined as the base copy constructor @ 0x0062F3B0, this class's vtable store (0x01281D9C,
+ // rtti-vtables.tsv) and the member copies. sizeof = 0x118. Member types are not recoverable
+ // beyond their size (`long` / `unsigned char`). One of 12 bodies of this shape.
+-struct CBase_0062f3b0 {
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];     // sizeof(CBase_0062f3b0) = 0x114
+-    CBase_0062f3b0(const CBase_0062f3b0& other);     // 0x0062F3B0
+-};
+-
+-class CCreatureAction_BanditKingUnstuck : public CBase_0062f3b0 { public:
+-    unsigned char m_114;                // +0x114
+-    unsigned char m_115;                // +0x115
+-    virtual void v00();                    // own vtable; copy constructor implicit
+-    CBase_0062f3b0* Clone();
+-};
+-
+-CBase_0062f3b0* CCreatureAction_BanditKingUnstuck::Clone()
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BANDITKINGUNSTUCK_NATURAL
++#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGUNSTUCK
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BanditKingUnstuck.h"
++CCreatureActionBase* CCreatureAction_BanditKingUnstuck::Clone() const
+ {
+     return new CCreatureAction_BanditKingUnstuck(*this);
+-}
+\ No newline at end of file
++}

@@ -3,3 +3,9 @@ address	head_table	emitter	emitter_table
 00f25cb0	??_7CUnprovenDef_00f25cb0@@6B@	00f25cb0	??_7CArenaWaveDef@@6B@
 004e2de7	??_7CDefClassBase@@6B@	0042d9e0	??_7CDefClassBase@@6B@
 004e32c2	??_7CDefClassBase@@6B@	0042d9e0	??_7CDefClassBase@@6B@
+004e2de7	??_7CSubDefClassBase@@6B@	0044c0c0	??_7CSubDefClassBase@@6B@
+004e2de7	??_7CResource@@6B@	007d24f0	??_7CResource@@6B@
+004e2de7	??_7CTavernGameCardBaseDef@@6B@	004e1195	??_7CTavernGameCardBaseDef@@6B@
+004e32c2	??_7CSubDefClassBase@@6B@	0044c0c0	??_7CSubDefClassBase@@6B@
+004e32c2	??_7CResource@@6B@	007d24f0	??_7CResource@@6B@
+004e32c2	??_7CRumbleDef@@6B@	004e1722	??_7CRumbleDef@@6B@

@@ -1,0 +1,219 @@
+00487b80	EQUAL			
+00487c20	EQUAL	ASSIGN,HEADERS		
+00487cf0	EQUAL	ASSIGN,HEADERS		
+0056e2f0	EQUAL			CIntelligentPointer guessed CThing
+005ed070	EQUAL			
+0065ee66	EQUAL			
+006624f0	EQUAL			
+00666090	EQUAL			
+00669230	EQUAL			
+006873d0	EQUAL			
+00687420	EQUAL			
+00688eb0	EQUAL			
+00691fe0	EQUAL	ASSIGN		
+006a32b0	EQUAL	COPY,ASSIGN		
+006a3da0	EQUAL	COPY		
+006c5460	EQUAL	ASSIGN		
+006e4900	EQUAL	COPY		
+006e8b60	EQUAL	ASSIGN,HEADERS		
+006e9140	EQUAL			
+006f15e0	EQUAL	COPY,ASSIGN		
+006f17a0	EQUAL			
+007187c0	EQUAL			
+0072a4a0	EQUAL			
+00740450	EQUAL			CIntelligentPointerCreature guessed CThingCreatureBase
+00748570	EQUAL	COPY		
+0078e700	EQUAL			
+00792430	EQUAL			
+00793c00	EQUAL			
+00797890	EQUAL			
+0079f910	EQUAL			
+007b85f0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007b85f0.cpp(42) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+007c21a0	EQUAL			
+007f3b10	EQUAL			
+007f3b60	EQUAL			
+007fcd00	EQUAL			
+008073d0	EQUAL	COPY,ASSIGN		
+008081b0	EQUAL	COPY,ASSIGN		
+0048a210	EQUAL	ASSIGN,HEADERS		
+006ac140	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006ac140.cpp(35) : error C2011: 'CThing' : 'class' type redefinition	
+006c9a10	EQUAL	ASSIGN_OUTOFLINE		
+0080de90	EQUAL	COPY		
+0080e2f0	EQUAL	COPY		
+008110a0	EQUAL	HEADERS		
+008126b0	EQUAL	COPY		
+00812890	COMPILE	HEADERS	_IPTR\e\00812890.cpp(39) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CBaseObject *' to 'const CThingAICreature *'	
+0082c370	EQUAL	COPY		
+00835c20	EQUAL			
+0084ae00	EQUAL	HEADERS		
+0084b010	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0084b010.cpp(26) : error C2011: 'CIVCountedPointeeBase' : 'class' type redefinition	
+0084b1c0	EQUAL			
+00852750	COMPILE	ASSIGN	s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(88) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'const CThing *'	CIntelligentPointer_CThing guessed CThing
+00852d10	EQUAL			
+00852d90	EQUAL			
+00853120	EQUAL	HEADERS		
+00860560	EQUAL			
+00860750	EQUAL			
+00860950	EQUAL	ASSIGN		
+00860a00	EQUAL	ASSIGN,HEADERS		
+00860c00	EQUAL			
+00860e20	EQUAL			
+00860e70	EQUAL	ASSIGN,HEADERS		
+00868220	EQUAL			
+00883180	EQUAL	HEADERS		
+00883a30	COMPILE	CTOR_OUTOFLINE	anes\CB2\r\C_IPTR\e\00883a30.cpp(21) : error C2511: 'CIntelligentPointer<T>::CIntelligentPointer(long)' : overloaded member function not found in 'CIntelligentPointer<T>'	
+008840b0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008840b0.cpp(19) : error C2065: 'm_locked' : undeclared identifier	
+008abc90	EQUAL			
+008af780	COMPILE	ASSIGN	42151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(88) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThingCreatureBase *'	
+008afc40	COMPILE	ASSIGN	tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+008d7370	EQUAL	ASSIGN		
+008d7430	EQUAL	ASSIGN		
+008d7510	COMPILE	ASSIGN	pad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const NCreatureMode::CThing *' to 'const CBaseObject *'	CIntelligentPointer guessed CThing
+008d8120	EQUAL			CIntelligentPointerThing guessed CThing / CIntelligentPointerCreature guessed CThingCreatureBase
+008d81f0	EQUAL			CIntelligentPointerThing guessed CThing / CIntelligentPointerCreature guessed CThingCreatureBase
+008d8330	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	CIntelligentPointerThing guessed CThing
+008d8580	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(445) : error C2011: 'CCharStringData' : 'class' type redefinition	CIntelligentPointer guessed CThing
+008e78c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(445) : error C2011: 'CCharStringData' : 'class' type redefinition	CIntelligentPointerCreature guessed CThingCreatureBase / CIntelligentPointerThing guessed CThing
+008eff40	EQUAL	COPY,ASSIGN		
+00933280	EQUAL			
+00944470	EQUAL	COPY		
+00960f80	COMPILE	HEADERS	B2\r\C_IPTR\e\00960f80.cpp(38) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CBaseObject *' to 'CThingAICreature *'	
+0096dd10	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(445) : error C2011: 'CCharStringData' : 'class' type redefinition	CIntelligentPointer guessed CThing
+00982320	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00982320.cpp(27) : error C2011: 'CIVCountedPointeeBase' : 'class' type redefinition	
+004ab270	EQUAL			
+004cbfb0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
+005ea9b0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+005ed440	EQUAL			
+005edc00	EQUAL	ASSIGN,HEADERS		
+0066aef0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0066aef0.cpp(65) : error C2440: 'return' : cannot convert from 'CBaseObject *' to 'CThingSoundEmitter *'	
+006c0f70	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+006ca4e0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+006d50c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006d50c0.cpp(82) : error C2039: 'SetAsGameStatePersisted' : is not a member of 'CThing'	
+006d5180	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+00712c20	EQUAL			
+00712c80	EQUAL			
+00713850	DIFF	ASSIGN	own 125, text sizes [125, 32, 30, 26]	
+007229d0	EQUAL	COPY		
+00730070	COMPILE	ASSIGN	912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(88) : error C2440: 'static_cast' : cannot convert from 'CBaseObject *' to 'CThingBuilding *'	
+007446b0	DIFF	ASSIGN	own 124, text sizes [124, 49, 32, 30]	
+0074d0d0	EQUAL			
+007509d0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
+0076cc00	DIFF		own 210, text sizes [210, 63, 60, 58]	
+00773dc0	EQUAL	COPY,ASSIGN		
+0078c4c0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+0078e820	DIFF	ASSIGN	own 220, text sizes [192, 60, 52, 32]	
+0078f4d0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	LEFT CIntelligentPointerVector
+00793d20	DIFF	ASSIGN	own 220, text sizes [200, 52, 33, 30]	
+00798e10	EQUAL	COPY,ASSIGN		
+00799000	EQUAL			
+00799790	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+0079fe90	EQUAL	COPY		
+007a00e0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007a0310	EQUAL	COPY		
+007a09b0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007a09b0.cpp(223) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+007a4350	EQUAL			
+007a6f00	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007a7150	EQUAL			
+007a7bf0	EQUAL	COPY		
+007a9ab0	EQUAL			
+007a9b70	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007b01c0	EQUAL	ASSIGN		
+007b66c0	EQUAL	ASSIGN,HEADERS		
+007b6790	EQUAL	ASSIGN,HEADERS		
+007ba1d0	COMPILE	COPY	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007ba1d0.cpp(69) : error C2440: 'initializing' : cannot convert from 'CBaseObject *' to 'CThingObject *'	
+007ba8c0	COMPILE	COPY	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007ba8c0.cpp(73) : error C2440: 'initializing' : cannot convert from 'CBaseObject *' to 'CThingObject *'	
+007c25a0	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007c6940	EQUAL	ASSIGN,HEADERS		
+007c6aa0	EQUAL	ASSIGN		
+007c76d0	EQUAL			
+007ca670	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
+007ca9e0	EQUAL	COPY,ASSIGN		
+007cab30	EQUAL	COPY		
+007cc2b0	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007ccb00	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007df130	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007df4b0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+007e3490	EQUAL	ASSIGN,HEADERS		
+007ee270	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+007f0810	EQUAL			
+007f11d0	EQUAL	ASSIGN		
+007f5890	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
+007f83f0	EQUAL	ASSIGN		
+007f8890	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+00802650	EQUAL			
+0080ca20	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+0080fad0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0080fad0.cpp(233) : error C2039: 'IsAlive' : is not a member of 'CIntelligentPointer<T>'	
+0085ab00	EQUAL			
+008abba0	EQUAL			
+0091c080	EQUAL	ASSIGN,HEADERS		
+0090151a	EQUAL			
+00902233	DIFF	ASSIGN	own 97, text sizes [75, 34, 31, 29]	
+0090ca60	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+00911630	COMPILE	ASSIGN,HEADERS	\r\C_IPTR\e\00911630.cpp(159) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'const CThingGameObject *'	CIntelligentPointerThing guessed CThing
+00915290	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+00916910	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	CIntelligentPointerThing guessed CThing
+009183a0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0091c3d0	EQUAL	ASSIGN		
+0091e750	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+009236c0	EQUAL_TABLE		??_7CIntelligentPointerThingObject@@6B@ should be ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	LEFT CIntelligentPointerThingObject
+00929820	COMPILE		tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+00929b10	COMPILE		B2\r\C_IPTR\e\00929b10.cpp(164) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'CThingPlayerCreature *'	
+0092a8a0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+0092b3e0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+0092e950	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+00931010	COMPILE	ASSIGN	hpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingPlayerCreature *' to 'const CBaseObject *'	
+00933310	DIFF	ASSIGN	own 340, text sizes [320, 112, 63, 60]	
+009352c0	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+00935530	EQUAL	ASSIGN,HEADERS		
+009357f0	COMPILE		-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009357f0.cpp(118) : error C2440: 'type cast' : cannot convert from 'CBaseIntelligentPointer' to 'CIntelligentPointer<T>'	
+00937da0	COMPILE	COPY	pad\lanes\CB2\r\C_IPTR\e\00937da0.cpp(71) : error C2664: 'NCreatureAI::IsToAttackTarget' : cannot convert parameter 2 from 'CBaseObject *' to 'const CThingCreatureBase *'	
+0093ae80	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0093ae80.cpp(129) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+0093fbc0	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\0093fbc0.cpp(65) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
+00940180	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940180.cpp(98) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
+00940240	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940240.cpp(101) : error C2664: 'CTCVillage::RemoveThingFromTask' : cannot convert parameter 1 from 'CIntelligentPointer<T>' to 'CIntelligentPointer<T>'	
+00940820	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940820.cpp(57) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
+00941210	DIFF	ASSIGN	own 417, text sizes [417, 112, 63, 60]	
+009432c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+00948060	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CThingCreatureBase.h(46) : error C2011: 'CThingCreatureBase' : 'class' type redefinition	
+009490d0	EQUAL	COPY,ASSIGN,HEADERS		
+009498b0	EQUAL	ASSIGN,HEADERS		
+0094a840	EQUAL	COPY,ASSIGN		
+0094bad0	EQUAL	ASSIGN,HEADERS		
+0094c7e0	EQUAL	ASSIGN,HEADERS		
+0094c850	COMPILE	ASSIGN,HEADERS	lanes\CB2\r\C_IPTR\e\0094c850.cpp(52) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'CThingBuilding *'	
+0094cb40	EQUAL	ASSIGN		
+0094ce60	EQUAL	HEADERS		
+0094d480	EQUAL	ASSIGN,HEADERS		
+0094dac0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+0094ef90	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0094ef90.cpp(64) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+00952e80	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CThing.h(79) : error C2011: 'CThing' : 'class' type redefinition	
+00954690	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+00956ce0	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+00959a60	COMPILE		-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00959a60.cpp(109) : error C2440: 'type cast' : cannot convert from 'CBaseIntelligentPointer' to 'CIntelligentPointer<T>'	
+0095a2c0	EQUAL	ASSIGN,HEADERS		
+0095aa60	COMPILE	ASSIGN,HEADERS	e-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0095aa60.cpp(165) : error C2440: 'type cast' : cannot convert from 'CThingPlayerCreature *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+0095b5a0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0095b5a0.cpp(190) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+0095d3a0	COMPILE	ASSIGN	2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+0095e260	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+0095e900	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+009612f0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009612f0.cpp(67) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+009614a0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009614a0.cpp(69) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+00962c10	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+00963640	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00963640.cpp(209) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+00965320	EQUAL	ASSIGN		
+00966930	EQUAL	ASSIGN,HEADERS		
+00967650	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00967650.cpp(90) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+009683a0	COMPILE	ASSIGN	\CB2\r\C_IPTR\e\009683a0.cpp(124) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
+00968bc0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00968bc0.cpp(150) : error C2011: 'CThingCreatureBase' : 'class' type redefinition	
+00968e00	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00968e00.cpp(88) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+0096c2e0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0096c2e0.cpp(177) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+0096f770	COMPILE		) : error C2535: 'CIntelligentPointer<CThing> &CIntelligentPointer<CThing>::operator =(const CIntelligentPointer<CThing> &)' : member function already defined or declared	
+00970ab0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00970ab0.cpp(33) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	
+00972280	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00972280.cpp(171) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+009723d0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009723d0.cpp(171) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+009725b0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009725b0.cpp(171) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+0097b900	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0097b900.cpp(140) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
+0097fbe0	COMPILE		\C_IPTR\e\0097fbe0.cpp(113) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'const CThingCreatureBase *'	CIntelligentPointerConstThing guessed const CThing
+009812c0	EQUAL	COPY		
+009857d0	COMPILE	HEADERS	B2\r\C_IPTR\e\009857d0.cpp(98) : error C2664: 'CAIStateGroupBase::AIAction_SpeakAISpeechToTarget' : cannot convert parameter 2 from 'CThing *' to 'CIntelligentPointer<T>'	
+009859a0	COMPILE	HEADERS	B2\r\C_IPTR\e\009859a0.cpp(98) : error C2664: 'CAIStateGroupBase::AIAction_SpeakAISpeechToTarget' : cannot convert parameter 2 from 'CThing *' to 'CIntelligentPointer<T>'	

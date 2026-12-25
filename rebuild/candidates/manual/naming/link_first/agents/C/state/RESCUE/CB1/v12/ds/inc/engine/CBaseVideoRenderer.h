@@ -245,7 +245,11 @@ public:
     CBaseFilter(const unsigned short*,IUnknown*,CCritSec*,const GUID&);
     ~CBaseFilter();
     // DECLARE_IUNKNOWN
+#ifdef FABLE_RETAIL_CBASEFILTER_QUERYINTERFACE_INLINE      // opt-in (row 0x00CA62D0): amfilter.h has the three members in the class; Fable.exe keeps one copy of this one
+    long __stdcall QueryInterface(const GUID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); }   // 0x00CA62D0
+#else
     long __stdcall QueryInterface(const GUID& riid, void** ppv);
+#endif
     unsigned long __stdcall AddRef();
     unsigned long __stdcall Release();
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CA7500

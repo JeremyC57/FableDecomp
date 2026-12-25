@@ -1,0 +1,51 @@
+# copychk.sh KIT [OBJDIR] : (main, 2026-12-25) before every build: every copy with a home in the kit's new objects against Fable.exe (the reader of stagecheck.sh, uc_count.py --all, call targets included);
+# differing ones that the row's HEAD object does not have must be 0. A thin row of a kit row is read through its parent's trial object. OBJDIR (ROW.new.obj, ROW.head.obj of a build) is used for rows whose text is not newer.
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e_g.sh; cd $S/wt_cb2_g; export W=$S/wt_cb2_g FABLE_ROOT=$S/wt_cb2_g FABLE_EXE; K=$1; R=$L/r/$K; D=$R/cc; rm -rf "${R:?}/cc"; mkdir -p $D/new $D/head
+python3 - $K "$2" > $D/pick.txt <<'P'
+import sys,re,os,shutil,collections,glob
+S='/tmp/claude-0/s/912842151751/scratchpad/'; R=S+'lanes/CB2/r/%s/'%sys.argv[1]; B=sys.argv[2]; rows=open(R+'in.txt').read().split(); T={a:open(R+'e/%s.cpp'%a,encoding='latin-1').read() for a in rows}
+def par(a):
+    c=[l for l in T[a].splitlines() if l.strip() and not l.strip().startswith('//')]; m=re.match(r'\s*#\s*include\s*"\.\./src/compiled/\S*?([0-9a-f]{8})\.cpp"',c[0]) if len(c)==1 else None
+    return m[1] if m else None
+newinc=max([os.path.getmtime(f) for f in glob.glob(R+'inc/*/*.h')] or [0]); n=0; hn=0
+for a in rows:
+    q=a; s=set()
+    while par(q) in T and q not in s: s.add(q); q=par(q)
+    c=R+'e/%s.cpp'%q; o=R+'e/%s.obj'%q; b=B+'/%s.new.obj'%q if B else ''
+    pick=max([p for p in (o,b,R+'cmp/%s.new.obj'%q) if p and os.path.exists(p)] or [''],key=lambda p:os.path.getmtime(p) if p else 0)
+    if not pick or os.path.getmtime(pick)<os.path.getmtime(c): print('STALE' if pick else 'NO OBJECT',a,'object of',q); n+=1; continue
+    if os.path.getmtime(pick)<newinc: hn+=1
+    shutil.copy(pick,R+'cc/new/%s.obj'%a)
+    if q!=a: print('THROUGH',a,q)
+    for h in (B+'/%s.head.obj'%a if B else '',R+'cmp/%s.head.obj'%a):
+        if h and os.path.exists(h): shutil.copy(h,R+'cc/head/%s.obj'%a); break
+    else: print('NO HEAD',a)
+D=collections.OrderedDict()
+N={}
+for a in rows:
+    m=re.search(r'^// Leaf:\s*(\?\S+)',T[a],re.M)
+    if m: N[a]=m[1]
+if os.path.exists(R+'HAND0.tsv'):
+    for l in open(R+'HAND0.tsv'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>2: N[q[0]]=q[2]
+open(R+'cc/kit.tsv','w').write(''.join('%s\t%s\n'%x for x in N.items()))
+with open(R+'cc/homes.tsv','w') as f:
+    for a,z in N.items(): f.write('%s\t%s\n'%(a,z))
+    for l in open(S+'research/gs/leafhomes.tsv'):
+        q=l.rstrip('\n').split('\t')
+        if q[0] not in N: f.write(l)
+print('rows',len(rows),'stale',n,'objects older than the newest header',hn)
+P
+export L=$S/research/gs LEAFHOMES=$D/homes.tsv PYTHONPATH=$S/research/gs:$S/lanes/CB1/t
+KITHOMES=$D/kit.tsv nice -n 12 python3 $S/lanes/CB2/r/ucc.py --all $D/new $R/in.txt > $D/new.out 2>$D/new.err; nice -n 12 python3 $S/lanes/CB2/r/ucc.py --all $D/head $R/in.txt > $D/head.out 2>$D/head.err
+python3 - $D $K <<'P'
+import sys
+D,K=sys.argv[1:]; key=lambda l:(l.split('\t')[0],l.split('\t')[-1]); rd=lambda f:[l for l in open(D+'/'+f).read().split('\n') if l.count('\t')>=5 and 'DIFF' in l]
+old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old]; t=open(D+'/new.out').read()
+for l in open(D+'/pick.txt'):
+    if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
+if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read(): print(K,'READER FAILED')
+for l in new: print('NEWDIFF',l[:260])
+print(K,'copies equal',t.count('\nEQUAL ')+t.startswith('EQUAL '),'differing as at HEAD',len(rd('new.out'))-len(new),'COPIES DIFFERENT, NEW',len(new))
+P

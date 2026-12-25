@@ -1,4 +1,5 @@
 symbol	row	use	verdict
+??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z	008c2810	references	ORPHAN
 ??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00961880	references	ORPHAN
 ??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00961a50	defines	ORPHAN
 ??0CCreatureAction_BeetleLand@@QAE@AAVCThingCreatureBase@@@Z	009211d0	references	ORPHAN
@@ -46,7 +47,6 @@ symbol	row	use	verdict
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e810	references	ORPHAN
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0093f3c0	references	ORPHAN
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0093fcd0	references	ORPHAN
-??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z	008c38b0	defines	ORPHAN
 ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z	008c3c80	defines	ORPHAN
 ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z	00855df0	defines	ORPHAN
 ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	009572a0	defines	ORPHAN

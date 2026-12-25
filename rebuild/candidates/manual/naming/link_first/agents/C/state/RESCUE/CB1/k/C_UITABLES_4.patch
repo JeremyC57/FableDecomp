@@ -1,5 +1,5 @@
 diff --git a/rebuild/include/engine/CFrontEndManager.h b/rebuild/include/engine/CFrontEndManager.h
-index 618f539edc..e699e3b249 100644
+index 618f539edc..93bec96a56 100644
 --- a/rebuild/include/engine/CFrontEndManager.h
 +++ b/rebuild/include/engine/CFrontEndManager.h
 @@ -76,6 +76,14 @@ protected:
@@ -7,7 +7,7 @@ index 618f539edc..e699e3b249 100644
   void LoadProfile(const CWideString&);                                                                   // 0x0059899A
  #endif
 +#ifdef FABLE_RETAIL_CFRONTENDMANAGER_ACTION
-+ // Opt-in (kit C_UITABLES_3, row 0x0059A238 Action): Ego_r.pdb / FableWin.pdb ?GotoSpecificPreviousScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z
++ // Opt-in (kit C_UITABLES_4, row 0x0059A238 Action): Ego_r.pdb / FableWin.pdb ?GotoSpecificPreviousScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z
 + // and ?SetScoreboardOptionsFromProfile@CFrontEndManager@NUISystem@@IAEXXZ (protected), out of line in retail. Declarations only.
 +public:
 + void GotoSpecificPreviousScreen(CComponent*);                                                           // 0x0059686D
@@ -18,7 +18,7 @@ index 618f539edc..e699e3b249 100644
   // Opt-in (row 0x00599D5C): Ego_r.pdb / FableWin.pdb ?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
   // ?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ and ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ (protected). Declarations only.
 diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
-index dbea192a7e..26a4b9b454 100644
+index dbea192a7e..ca108fa176 100644
 --- a/rebuild/include/engine/CUserProfileManager.h
 +++ b/rebuild/include/engine/CUserProfileManager.h
 @@ -189,6 +189,11 @@ public:
@@ -27,12 +27,31 @@ index dbea192a7e..26a4b9b454 100644
      void SetSaveSlotFileName(long slot, const CWideString& name);
 +#endif
 +#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEACTIONS
-+    // Opt-in (kit C_UITABLES_3, row 0x0059A238): Ego_r.pdb / FableWin.pdb, out of line in retail. Declarations only.
++    // Opt-in (kit C_UITABLES_4, row 0x0059A238): Ego_r.pdb / FableWin.pdb, out of line in retail. Declarations only.
 +    void DeleteProfile(const CWideString& profileName);                  // 0x00407040
 +    void SetDefaultValuesForNewProfile();                                // 0x00409B70
  #endif
      void ProcessPendingTutorials();                                      // 0x0040BB30
  #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
+diff --git a/rebuild/include/engine/NUISystem_CEditBox.h b/rebuild/include/engine/NUISystem_CEditBox.h
+index 94c7d81cbf..c30f2c8f0f 100644
+--- a/rebuild/include/engine/NUISystem_CEditBox.h
++++ b/rebuild/include/engine/NUISystem_CEditBox.h
+@@ -16,6 +16,9 @@
+ // CursorPos +0x168, LeftMostCharacter +0x16C, RightMostCharacter +0x170, Adjustment +0x174, Active +0x178, IsPasswordBox
+ // +0x179, UsesIME +0x17A, DisallowSpaceAsFirstChar +0x17B, DeleteAllOnKeyPress +0x17C, MaxLength +0x180,
+ // AllowedCharacters +0x184, ForbiddenCharacters +0x188; sizeof 0x18C.
++#ifdef FABLE_RETAIL_CEDITBOX_ISANEDITBOXACTIVE_ONLY   // opt-in (kit C_UITABLES_4, row 0x00689DF0): only the static flag, for a file with its own model of CManager and C2DVector
++namespace NUISystem { class CEditBox { public: static bool IsAnEditBoxActive; }; }         // 0x013B8AB0
++#else
+ #include "engine/NUISystem_CChangingStateComponent.h"
+ namespace NUISystem {
+ class CEditBox : public CChangingStateComponent {
+@@ -62,3 +65,4 @@ protected:
+ }
+ FABLE_STATIC_ASSERT_AT(60, sizeof(NUISystem::CEditBox) == 0x18c);
+ #endif
++#endif
 diff --git a/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp b/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp
 index 70f1a51298..a3f12af077 100644
 --- a/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp
@@ -1683,3 +1702,35 @@ index 10046f7dae..d791ab30ae 100644
 +// TU: VC7.1 writes the deleting destructor beside the class's table into the file whose code stores the table. This function comes from the file of the
 +//   constructor 0x005953E2 ??0CFrontEndManager@NUISystem@@QAE@XZ, which is included below with no code of its own here (an Option S thin row).
 +#include "../src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp"
+diff --git a/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp b/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+index b3904a8d44..37fa63d19a 100644
+--- a/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
++++ b/rebuild/src/compiled/00/68/CInputProcessInventory_ProcessInput_00689df0.cpp
+@@ -43,7 +43,8 @@ public:
+ };
+ float __cdecl floor(float value);                  // 0x00689370 (float overload of MSVCR71 floor)
+ extern const float DELTA_NOTIONAL_ZERO;            // 0x0129BA3C ?DELTA_NOTIONAL_ZERO@@3MB
+-extern bool EditActive_013b8ab0;                   // 0x013B8AB0 (set by NUISystem::CEditBox::SetActive 0x005401B0)
++#define FABLE_RETAIL_CEDITBOX_ISANEDITBOXACTIVE_ONLY   // CEditBox::IsAnEditBoxActive 0x013B8AB0 (set by CEditBox::SetActive 0x005401B0)
++#include "engine/NUISystem_CEditBox.h"
+ namespace NUISystem {
+ enum EEvent { };
+ class CObserver;
+@@ -192,7 +193,7 @@ void CInputProcessInventory::ProcessInput(const CInputEvent& event, CProcessedIn
+     CTCInventoryMap* map = 0;
+     MyPlayer->GetPControlledCreature()->GetTC(TCI_INVENTORY_MAP, &map);
+     NInventory::CTCInventoryBase* inventory = GetPInventory();
+-    bool typing = EditActive_013b8ab0 || NUISystem::CKeyRedefiner::s_pSelected;
++    bool typing = NUISystem::CEditBox::IsAnEditBoxActive || NUISystem::CKeyRedefiner::s_pSelected;
+     if (event.GetType() == 1 && typing) {
+         NUISystem::CManager::GetInstance()->SetKeyPressed(event.GetChar());
+         NUISystem::CManager::GetInstance()->SetEvent((NUISystem::EEvent)0x21);
+@@ -345,7 +346,7 @@ notRedefined:
+             }
+             processed.SetAsPerformedEvent();
+         } else if (IsEventGameAction((EGameAction)0x48, event)) {
+-            if (!EditActive_013b8ab0 && !NUISystem::CManager::GetInstance()->IsExclusivelyObserved())
++            if (!NUISystem::CEditBox::IsAnEditBoxActive && !NUISystem::CManager::GetInstance()->IsExclusivelyObserved())
+                 CTBaseSingletonNoDefaultAlloc<CPlayerGui>::Get().ToggleLiveGui();
+             processed.SetAsPerformedEvent();
+         } else if (IsEventGameAction((EGameAction)0x58, event)) {

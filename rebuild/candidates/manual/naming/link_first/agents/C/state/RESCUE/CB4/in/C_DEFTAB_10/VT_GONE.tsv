@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+004317d0	??_7CDefClassBase@@6B@	004304e0	??_7CDefClassBase@@6B@
+004317d0	??_7CParentDefClassBase@@6B@	004304e0	??_7CParentDefClassBase@@6B@
+004317d0	??_7CUIMiscThingsDef@NUISystem@@6B@	004304e0	??_7CUIMiscThingsDef@NUISystem@@6B@
