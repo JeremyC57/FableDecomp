@@ -1,6 +1,6 @@
 # C_CTCTAB_6: class tables of camera points, thing drivers, inventory screens and other components (33 tables)
 
-Account C kit (second builder machine), from the list of wrong class tables (group CTC, rest of order 1 and first part of order 2). 77 rows, 23 headers of `engine/` (19 changed, 4 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 95db229fb7, gated at GATEDSHA.
+Account C kit (second builder machine), from the list of wrong class tables (group CTC, rest of order 1 and first part of order 2). 77 rows, 23 headers of `engine/` (19 changed, 4 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 95db229fb7, gated at 77ca3dab43.
 
 **On top: what needs reading**
 
