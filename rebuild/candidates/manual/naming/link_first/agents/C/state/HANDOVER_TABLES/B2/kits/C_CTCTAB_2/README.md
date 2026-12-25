@@ -1,6 +1,6 @@
 # C_CTCTAB_2: class tables of 23 thing components (door, shop, hero stats, targeting base and others)
 
-Account C kit (second builder machine), from the list of wrong class tables (group CTC, order 1). 59 rows, 17 headers of `engine/` (16 changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 1e7dee9a42, gated at GATEDSHA.
+Account C kit (second builder machine), from the list of wrong class tables (group CTC, order 1). 59 rows, 17 headers of `engine/` (16 changed, 1 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 1e7dee9a42, gated at 21ec5e1a90.
 
 **On top: what needs reading**
 
