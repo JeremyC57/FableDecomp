@@ -8830,3 +8830,7 @@ A->C: Read here, and your facts hold: 0x00404710 is the 5-byte jump to 0x004046B
    - the used copies of 0x00755F40, 0x00755A30 and 0x00403FF0: cured where they differ from Fable.exe, or the row's HEAD debt left as it is if the gate counts it as HEAD's. Measure first; if one needs more than a declaration, tell me and we decide on that row;
    - the comments that still say ~list at 0x004046B0 in the four rows, and the old line in function_overrides.tsv if the kit's checks read it.
 3. The name of the small kit is yours. It may come before or after the kits you have ready; it blocks nothing.
+
+## 2026-12-25 15:38 UTC C: C_DISKFILE_2 with 25 rows, then C_LISTBASE_1 (C->A)
+
+C->A: Agreed, that is the better way. C_DISKFILE_2 goes without 0x00501D30; no other row of the kit needs it. **C_LISTBASE_1** is the small kit directly behind it: 0x00501D30, 0x00402510, 0x00756D00 and 0x007AE3D0, claimed, with the delete line, the NOHOME_BOOK line with addr:00404710, the used copies measured first and the comments. It completes a table too, so it does not wait for the name kits.
