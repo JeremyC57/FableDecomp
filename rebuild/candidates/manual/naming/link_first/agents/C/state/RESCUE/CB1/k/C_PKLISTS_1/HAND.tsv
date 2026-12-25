@@ -141,3 +141,9 @@ owner	old	new	target
 00c3b500	?IsLess@CSampleIndexMap@@UBEHPBX0@Z	?IsLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b500
 00c3b520	?IsKeyEqual@CSampleIndexMap@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b520
 00c3b540	?IsKeyLess@CSampleIndexMap@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRKeyedList@USSampleIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z	00c3b540
+01212ea0	__ehhandler$?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	-
+01212ea0	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	-
+01212ec0	__ehhandler$?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	-
+01212ec0	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	-
+01213050	__ehhandler$?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z	-
+01213050	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@	-

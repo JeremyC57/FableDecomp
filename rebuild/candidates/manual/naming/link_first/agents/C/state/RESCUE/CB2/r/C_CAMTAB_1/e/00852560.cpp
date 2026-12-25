@@ -30,5 +30,5 @@ NCameraModes::CScriptModuleFOVZoom::CScriptModuleFOVZoom(const C3DVector& look_a
 namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits ~CScriptModuleFOVZoom and expands it in the deleting destructor, as Fable.exe has both.
 // Internal to this file; never called.
-void ReferenceDestructor(NCameraModes::CScriptModuleFOVZoom& a) { a.NCameraModes::CScriptModuleFOVZoom::~CScriptModuleFOVZoom(); }
+void ReferenceDestructor(NCameraModes::CScriptModuleFOVZoom& a) { a.NCameraModes::CScriptModuleFOVZoom::~CScriptModuleFOVZoom(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

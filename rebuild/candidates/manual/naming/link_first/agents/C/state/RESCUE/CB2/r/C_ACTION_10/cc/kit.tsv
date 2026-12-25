@@ -2,7 +2,6 @@
 008bfb20	??0CCreatureAction_GenericAimProjectileWeapon@@QAE@AAVCThingCreatureBase@@0@Z
 008c5370	?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ
 008c5b30	??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z
-008cc370	??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z
 008ccd70	?FinishAction@CCreatureAction_BalverineCorneredJumpIntoSky@@UAEXXZ
 008ce040	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@AAVCThing@@_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
 008ce100	??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@JV?$CCountedPointer@VCCreatureActionBase@@@@@Z

@@ -1,0 +1,267 @@
+00c57780 // The chunk label is propagated; named by its vtable. Shape: no frame, one zero register, `ret`.
+00c577b0 // only restores the base vtable). The manifest label (`~CActionParamCCountedPointer<...>`) names
+00c577b0 // the shape; the class is named by address. One of 2 bodies of this shape.
+00c577b0 - // A virtual call on `this` inside a destructor is devirtualised by VC7.1 to a direct call; through
+00c577b0 - // an inline non-virtual helper the call stays virtual and, the dynamic type being known, becomes a
+00c577b0 - // call through the class's own vtable slot at a constant address (`call dword ptr [vtable+14h]`). EH state 0 covers the body (the base is alive; its inline empty destructor
+00c57d60 // Leaf: ?ScalarDeletingDestructor_00c57d60@T@@QAEPAXI@Z
+00c57d60 // Name: ScalarDeletingDestructor_00c57d60 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c57d60 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c57d60 //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+00c57d60 //   Deleting destructor held only by the RTTI-less vftable at 0x012B8ED4 (slot 0); the table's landed class name CVtable_012b8ed4 is itself descriptive, so it is not name evidence; slot 4 is the inherited CSalOutput member, which names the base class only; class not determinable.
+00c57d60 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c57d60 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c57460 // Leaf: ?Initialize@CVtable_012b8ed4@@UAE_NPBXPAX_N@Z
+00c57460 - //   are unused); slot 1 of 0x012B8ED4 and of the derived 0x012B8E20.
+00c57460 - // Callee: CAudioContext::Initialize 0x00C565F0 on the global context 0x0143BDB0 (/GS, loads OpenAL32.dll; catalog
+00c57460 - //   "CEngineWaterRenderer_InitializeOpenAL" is propagated, descriptive name), argument false.
+00c57460 - // Name: descriptive (no PDB/RTTI); the parameters follow the DirectSound slot 1 0x00C56F70 (device GUID to
+00c57460 - //   IDirectSound::Initialize, window to SetCooperativeLevel, the bool selecting the CoInitializeEx model).
+00c57460 - // Shape: `xor eax,eax ; test ; setne` is a bool result of a pointer test; the module is re-read after the call.
+00c57490 // Leaf: ?Close@CVtable_012b8ed4@@UAEXXZ
+00c57490 - //   0x012B8ED4 (cell 0x012B8EDC) and of the derived 0x012B8E20 (cell 0x012B8E28).
+00c57490 - // Identity (descriptive; libpk has no PDB or RTTI): the class is named by its vtable as the landed Initialize 0x00C57460 /
+00c57490 - //   ReleaseBuffer 0x00C579C0 rows do; the DirectSound counterpart's slot 2 is 0x00C57010. Slot 5 (+0x14) is the landed
+00c57490 - //   ReleaseBuffer 0x00C579C0. `Close` is a descriptive name (NOTES).
+00c57490 - // Extent: the catalog row ran through the int3 padding into slot 7 (0x00C574A0, `lea eax,[ecx+4]; ret`); see SPLITS.tsv.
+00c57800 // Leaf: ?CreateAndPlay@CVtable_012b8ed4@@UAE_NKK@Z
+00c57800 // CreateAndPlay; ReleaseBuffer 0x00C579C0 frees exactly what this allocates: the source +0x608, the buffer names +0x604,
+00c57800 // count +0x618) and the DirectSound twin CDSoundStreamBuffer::CreateAndPlay 0x00C57380 (same slot, same `ret 8`). The
+00c57800 - // function); thiscall `ret 8`; slot 3 of the OpenAL streaming-buffer vtable 0x012B8ED4 (data ref 0x012B8EE0) and of the
+00c57800 - // derived 0x012B8E20 (0x012B8E2C).
+00c57800 - // Identity: the landed slot members of 0x012B8ED4 (Initialize 0x00C57460 already lists slot 3 = 0x00C57800 as
+00c57800 - // class name is the landed descriptive one (libpk, no PDB/RTTI). Formats: AL_FORMAT_MONO16 0x1101 / STEREO16 0x1103 and the
+00c57800 - // "AL_FORMAT_QUAD16" / "AL_FORMAT_51CHN16" / "AL_FORMAT_71CHN16" enum names (0x012B8F24 / 0x012B8F10 / 0x012B8EFC);
+00c57800 - // block sizes 0x100 per channel; AL_LOOPING 0x1007 set to 0.
+00c57800 - // Callees (all on the platform object ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h, B's header, reached through
+00c57800 - // engine/CSalOpenALVoice.h, RN-NFB30-1; all out of line): ?GetEnumValue@CSalOpenAL@@QAEHPAE@Z 0x00C57730 (descriptive, retail-only
+00c57800 - // member), ?GetError@CSalOpenAL@@QAEHXZ 0x00C4D960, ?GenSources@CSalOpenAL@@QAEXIPAI@Z 0x00C574B0, ?SourceI@CSalOpenAL@@QAEXIHH@Z
+00c57800 - // 0x00C57550, ?GenBuffers@CSalOpenAL@@QAEXIPAI@Z 0x00C4D870 (header inlines this function does not expand; GenSources and
+00c57800 - // GetEnumValue are declarations); CodaMalloc / CodaFree 0x00C3C360 / 0x00C3C370. The row-local stand-in platform binder
+00c57800 - // CAudioContext / g_AudioContext is gone (NFB33 run buf); the buffer-name fields went from unsigned long to unsigned int to match
+00c57800 - // the header members (same bytes).
+00c57800 - // Shape: the three enum arms share the `mov [esi+60Ch],eax` tail; the zero register (ebp) is the AL_FALSE argument and the
+00c57800 - // three cleared counters.
+00c579c0 // Leaf: ?ReleaseBuffer@CVtable_012b8ed4@@UAEXXZ
+00c579c0 //   CVtable_012b8ed4 (IsChunkReady 0x00C57AF0 = slot 6: source +0x608, buffer count +0x618); slot 5 of its DirectSound
+00c579c0 //   0x00C3C370, the libpk root's, which is also what frees the buffer-name array here. The manifest label
+00c579c0 - //   derived 0x012B8E20 (its only references: 0x012B8EE8 / 0x012B8E34).
+00c579c0 - // Identity (descriptive: libpk / GameCODA have no PDB or RTTI): the class is the landed OpenAL streaming buffer
+00c579c0 - //   counterpart 0x012B8D98 is the landed ReleaseBuffer 0x00C57040 (stop and release the DirectSound buffer), so this slot
+00c579c0 - //   gets the same method name. The deleting destructor (slot 0, 0x00C57D60) frees through CCodaObjectBase::operator delete
+00c579c0 - //   "CAudioSource_Cleanup" is a guess.
+00c579c0 - // Callees: the out-of-line ?SourceStop@CSalOpenAL@@QAEXI@Z 0x00C57640 and the header inlines CSalOpenAL::SourceI / DeleteSources /
+00c579c0 - //   DeleteBuffers (SourceI and DeleteSources have landed out-of-line copies 0x00C57550 / 0x00C57500; each inline resolves
+00c579c0 - //   "alSourcei" 0x012B8E58 / "alDeleteSources" 0x012B8E48 / "alDeleteBuffers" 0x012B87C8 on first use through
+00c579c0 - //   ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 or the GetProcAddress import 0x0143FE44, then calls the cdecl entry point),
+00c579c0 - //   all on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 through engine/CSalOpenAL.h (B's header, reached through engine/CSalOpenALVoice.h,
+00c579c0 - //   RN-NFB30-1; the row-local stand-in platform model CAudioContext / g_AudioContext is gone: NFB32 run stop);
+00c579c0 - //   CCodaObjectBase::operator delete -> CodaFree 0x00C3C370. AL_BUFFER = 0x1009.
+00c579c0 - // Shape: the three wrappers are inline members of the platform (the entry point stays in eax for the call); SourceStop is
+00c579c0 - //   a call; the source name is read after it, the delete-buffers arguments before the resolve.
+00c57af0 // Leaf: ?IsChunkReady@CVtable_012b8ed4@@UAE_NXZ
+00c57af0 // Name: the DirectSound counterpart's slot 6 is the landed CDSoundStreamBuffer::IsChunkReady (0x00C57070); descriptive.
+00c57af0 - //   0x012B8ED4 and of the derived 0x012B8E20.
+00c57af0 - // Callees: the SDK header inline CSalOpenAL::GetSourceI (out of line at 0x00C575A0) on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0, expanded in
+00c57af0 - //   line (engine/CSalOpenAL.h, B's header, reached through engine/CSalOpenALVoice.h): resolves "alGetSourcei" 0x012B8E64 through
+00c57af0 - //   ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z 0x00C4D740 or the GetProcAddress import; param 0x1016 = AL_BUFFERS_PROCESSED. The
+00c57af0 - //   row-local stand-in platform binder CAudioContext / g_AudioContext is gone (NFB34 run q2; it bound 0x00C4D740 as
+00c57af0 - //   ?GetProcAddress@CAudioContext). Existing opt-ins only; no header change.
+00c57af0 - // Shape: the processed count is a frame local (`push ecx`); `> 0` is `xor eax,eax ; test ; setg al`.
+00c574a0 // Leaf: ?LockChunk@CVtable_012b8ed4@@UAEPAXXZ
+00c574a0 //   inline frame is the same first member). Spelt in this class's landed style, between IsChunkReady 0x00C57AF0 (slot 6) and UnlockChunk
+00c574a0 - //   and of the derived 0x012B8E20 (cell 0x012B8E3C); int3 padding to 0x00C574B0.
+00c574a0 - // Name (descriptive): the CSalOutput FrameLock slot (CSalOutputDs::FrameLock 0x00C570D0 is slot 7 of 0x012B8D98, CSalOutputNull's
+00c574a0 - //   0x00C57D80 (slot 8), whose argument is the pointer this returns.
+00c574a0 - // Layout: the 0x600-byte inline frame at +0x04, as the landed UnlockChunk model has it (+0x604 count, +0x608 OpenAL source).
+00c57d80 // Leaf: ?UnlockChunk@CVtable_012b8ed4@@UAEXPAX@Z
+00c57d80 // Identity (descriptive; GameCODA has no PDB or RTTI): the slot after LockChunk of the OpenAL streaming buffer vtable
+00c57d80 //   0x012B8ED4 (reference 0x012B8EF4; derived table 0x012B8E20 at 0x012B8E40), the class of the landed IsChunkReady
+00c57d80 //   0x00C57AF0; it is the counterpart of the DirectSound CDSoundStreamBuffer::UnlockChunk 0x00C57110 (the same slot of
+00c57d80 //   0x012B8D90). The landed UnqueueBuffer 0x00C57C90 names this row as its caller. Catalog gapscan name is a placeholder.
+00c57d80 //   engine/CSalOpenALVoice.h because it includes by same-directory lookup), UnqueueBuffer 0x00C57C90 (landed on the descriptive
+00c57d80 //   COpenALVoice over this same object: reached through a cast so it keeps its one spelling), the chunk queue step
+00c57d80 - // Callees: the header inline CSalOpenAL::GetSourceI on ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0 (entry +0x68, "alGetSourcei" 0x012B8E64,
+00c57d80 - //   resolved through ?ALGetProcAddress@CSalOpenAL 0x00C4D740 or the GetProcAddress import, hoisted into ebx; the row-local stand-in
+00c57d80 - //   platform model CAudioContext / g_AudioContext is gone), the
+00c57d80 - //   out-of-line ?SourcePlay@CSalOpenAL@@QAEXI@Z 0x00C575F0 on ?g_OpenAL@@3VCSalOpenAL@@A (the same object under B's spelling, through
+00c57d80 - //   engine/CSalOpenAL.h; respelt from the stand-in ?SourcePlay@CAudioContext@@QAEXK@Z in NFB30 run play; the header is reached through
+00c57d80 - //   0x00C57B60 (descriptive).
+00c57d80 - // Shape: `while (processed-- > 0)` gives the memory-counter loop and the trailing decrement; AL_PLAYING is 0x1012.
+00c57400 // Name: ReturnConstant_00c57400 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c57400 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c57400 //   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c57400 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c57400 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c57400 - // Constant-return member: returns 0x1180. __fastcall this=ecx.
+00c57b60 // Leaf: ?QueueChunk@CVtable_012b8ed4@@QAEXXZ
+00c57b60 // Caller: CVtable_012b8ed4::UnlockChunk 0x00C57D80 (landed; it unqueues the processed buffers, calls this row, then
+00c57b60 //   restarts the source), which binds this address as the placeholder `QueueChunk_00c57b60`.
+00c57b60 //   name of the landed ctor 0x00C57780, IsChunkReady 0x00C57AF0, UnlockChunk 0x00C57D80). It is the queue half of the
+00c57b60 //   landed UnqueueBuffer 0x00C57C90 (read index +0x624 there, write index +0x620 here). The layout: chunk bytes +4..+0x604
+00c57b60 //   (0x600 = the largest chunk size CreateAndPlay 0x00C57800 stores), buffer names +0x604, source +0x608, AL format
+00c57b60 //   +0x60C (0x1101 / 0x1103 from CreateAndPlay), chunk size +0x610, buffer count +0x618, queued count +0x61C.
+00c57b60 // Shape: the twin of UnqueueBuffer -- the call arguments of each inline resolver are loaded before its lazy test.
+00c57b60 - // Callees (all header inlines of the platform object ?g_OpenAL@@3VCSalOpenAL@@A 0x0143BDB0, expanded in line; engine/CSalOpenAL.h,
+00c57b60 - //   B's header, reached through engine/CSalOpenALVoice.h, RN-NFB30-1): CSalOpenAL::GetError (+0xE0 = 0x0143BE90, "alGetError"
+00c57b60 - //   0x012B87E8), CSalOpenAL::BufferData (+0x38 = 0x0143BDE8, "alBufferData" 0x012B87D8), CSalOpenAL::SourceQueueBuffers (+0x8C =
+00c57b60 - //   0x0143BE3C, "alSourceQueueBuffers" 0x012B8E94); each resolved on first use through ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z
+00c57b60 - //   0x00C4D740 when m_bRouter (+0x104) is set, else GetProcAddress (IAT 0x0143FE44) on m_hModule (+4). The row-local stand-in
+00c57b60 - //   platform binder CAudioContext / g_AudioContext is gone (NFB34 run q2; it bound 0x00C4D740 as ?GetProcAddress@CAudioContext).
+00c57b60 - //   Macro path: B's existing opt-ins only (QUEUE_CORE_PASS31 + QUEUE_API_PASS31 give the inline SourceQueueBuffers and its slot);
+00c57b60 - //   no header change. The buffer-name fields went from unsigned long to unsigned int to match the header members (same bytes).
+00c57b60 - // Identity (descriptive; GameCODA / libpk have no PDB or RTTI): the OpenAL streaming buffer of vtable 0x012B8ED4 (class
+00c57c90 // Leaf: ?UnqueueBuffer@COpenALVoice@@QAEXXZ
+00c57c90 // point +0xE0 = 0x0143BE90, "alGetError" @ 0x012B87E8) and alSourceUnqueueBuffers (+0x90 = 0x0143BE40,
+00c57c90 // "alSourceUnqueueBuffers" @ 0x012B8EAC), each resolved on first use through CAudioContext::GetProcAddress 0x00C4D740
+00c57c90 // "/OpenAL32.dll", "/wrap_oal.dll"; no PDB/RTTI): class and member names are descriptive. The manifest label
+00c57c90 // Inferred: named resolved address (NF217, 2026-11-21, q12380) -- the SourceUnqueueBuffers resolver keeps the resolved entry point in a
+00c57c90 //   spelling of CAudioContext::SourceUnqueueBuffers. The bytes do not tell it from the HEAD ternary here (same grade); 0x00C73050's do.
+00c57c90 //   engine/CSalOpenALVoice.h, RN-NFB30-1); GetError and SourceUnqueueBuffers are its SDK header inlines, expanded in line. The
+00c57c90 - // Callees (all through the global OpenAL wrapper g_AudioContext @ 0x0143BDB0, inlined accessors): alGetError (entry
+00c57c90 - // when +0x104 (0x0143BEB4) is set, else through GetProcAddress (IAT 0x0143FE44) on the module at +4 (0x0143BDB4).
+00c57c90 - // Caller: 0x00C57D80 (alGetSourcei(source, AL_BUFFERS_PROCESSED) then this once per processed buffer, then a replay
+00c57c90 - // when the source stopped).
+00c57c90 - // Library: the GameCODA (Sensaura "CODA") OpenAL back end statically linked next to libpk (strings "C_ERR_CODACREATED",
+00c57c90 - // "CAudioSource_UnqueueProcessedBuffer" is close; the class follows its own +0x604.. buffer-ring fields.
+00c57c90 - // Layout of the voice (only what this row reads): the buffer-name array +0x604, the AL source name +0x608, the ring's
+00c57c90 - // buffer count +0x618, the queued count +0x61C and the read index +0x624.
+00c57c90 - // Shape: both accessors are the wrapper's inline lazy resolvers applied to the global instance (absolute member
+00c57c90 - // addresses); the call arguments (source, 1, &buffers[readIndex]) are evaluated before the inline body, so they sit in
+00c57c90 - // ebx/edi across the resolve, and GetProcAddress is hoisted into ebp once for both resolvers.
+00c57c90 - //   named `void* proc` before the member store and calls through the member, the one spelling of landed 0x00C73050 CAudioSource::UpdateStream
+00c57c90 - //   (batches/2026-11-21_landing_auth3; AUTH3 measured this text on 0x00C57C90: pending/2026-11-21_auth3/00c73050/cons/), so the TU has one
+00c57c90 - //   The other resolvers stay on the ternary.
+00c57c90 - // Model (NFB34 run q2): the platform object is ?g_OpenAL@@3VCSalOpenAL@@A through engine/CSalOpenAL.h (B's header, reached through
+00c57c90 - //   row-local stand-in binder CAudioContext / g_AudioContext named above is gone (it bound 0x00C4D740 as ?GetProcAddress@CAudioContext;
+00c57c90 - //   the header binds ?ALGetProcAddress@CSalOpenAL@@QAEPAXPAE@Z). Existing opt-ins only; no header change. The buffer-name fields went
+00c57c90 - //   from unsigned long to unsigned int to match the header members (same bytes).
+00c573e0 // Leaf: ??0C3DAnimationUtil@
+00c573e0 // Retail bytes:  push esi ; mov esi,ecx ; call CNavigationLayer::CNavigationLayer ; mov dword ptr [esi],offset C3DAnimationUtil::`vftable' ; mov eax,esi ; pop esi ; ret
+00c573e0 - // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+00c573e0 - //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+00c573e0 - //
+00c573e0 - // Default constructor of a polymorphic class with no members of its own to initialise: the base
+00c573e0 - // constructor @ 0x00C57780 runs, then the compiler stores this class's vtable (0x012B8E20
+00c573e0 - // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
+00c573e0 - // bodies of this shape.
+00c57410 // Leaf: ??1CVtable_012b8e20@@UAE@XZ
+00c57410 //   0x00C577B0 (CVtable_012b8ed4, named by its own stored vtable) is the jump target here.
+00c57410 - // Identity: a destructor is named by the vtable it stores first. 0x012B8E20 has no complete-object locator (no-RTTI
+00c57410 - //   GameCODA module, no PDB), so the class is named by its vtable as its landed constructor 0x00C573E0 is (CVtable_<va>, the
+00c57410 - //   catalog's ??_7 convention). That constructor calls the base constructor 0x00C57780 first, and the base destructor
+00c57410 - //   The base destructor ends by restoring the GameCODA root vtable 0x012B5868 (CCodaObjectBase, owner decision D3), and the
+00c57410 - //   class's deleting destructor 0x00C57440 frees through CodaFree 0x00C3C370, so the hierarchy roots at CCodaObjectBase.
+00c57410 - //   The catalog label "CChunkedFileChunk::~CChunkedFileChunk" is propagated across this byte-twin shape and is wrong.
+00c57410 - // Shape: an empty user destructor of a derived polymorphic class stores its own vtable and tail-jumps to the out-of-line
+00c57410 - //   base destructor.
+00c57440 // Name: ScalarDeletingDestructor_00c57440 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c57440 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c57440 //   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+00c57440 //   Deleting destructor held only by the RTTI-less vftable at 0x012B8E20 (slot 0); the landed class name on it, C3DAnimationUtil, is a propagated label (a real PDB class whose label sits on four different vftables), so it is not name evidence; class not determinable.
+00c57440 //   The class token T is a stand-in.
+00c57420 // Leaf: ?Create@CVtable_012b8e20@@UAE_NK@Z
+00c57420 //   "C3DAnimationUtil", named by its vtable here).
+00c57420 // Callee: virtual slot 3 (+0x0C) CreateAndPlay, 0x00C57800 in this table.
+00c57420 - //   vtable 0x012B8E20 (ctor 0x00C573E0: the base ctor 0x00C57780 then this vtable; landed under the propagated label
+00c57420 - // Name: descriptive (no PDB/RTTI); the DirectSound counterpart's slot 4 (0x00C56D70) also creates with a leading 1.
+00c57420 - // Shape: `test al,al ; setne al` converts the slot-3 byte result (unsigned char) to bool; the if/return-false form, a
+00c57420 - //   ternary, a named bool and an unsigned char result all give it, only `return f() != 0;` in a bool function gives
+00c57420 - //   `neg al ; sbb eax,eax ; neg eax`.
+00c5eec0 - // Callees: none.
+00c5eec0 - //
+00c5eec0 - // The vtable 0x012B9174 has no RTTI locator row (a no-RTTI module: 8 slots, 0x00C5ED80..) so the
+00c5eec0 - // class is named by its vtable; the manifest's "CBaseIntelligentPointer" label is propagated.  The
+00c5eec0 - // 0x600 bytes between the vptr and the nulled member are left to other constructors / untouched.
+00c5eef0 // only restores the base vtable). The manifest label (`~CActionParamCCountedPointer<...>`) names
+00c5eef0 // the shape; the class is named by address. One of 2 bodies of this shape.
+00c5eef0 - // A virtual call on `this` inside a destructor is devirtualised by VC7.1 to a direct call; through
+00c5eef0 - // an inline non-virtual helper the call stays virtual and, the dynamic type being known, becomes a
+00c5eef0 - // call through the class's own vtable slot at a constant address (`call dword ptr [vtable+14h]`). EH state 0 covers the body (the base is alive; its inline empty destructor
+00c5ef40 // Leaf: ?VecDel@T@@QAEPAXI@Z
+00c5eea0 // Name: GetMemberAddress_00c5eea0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c5eea0 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c5eea0 //   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c5eea0 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c5eea0 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c5eea0 - // Address-of-member accessor (`lea`) at this+0x4. __fastcall this=ecx.
+00c5eee0 // Name: ReturnConstant_00c5eee0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c5eee0 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c5eee0 //   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c5eee0 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c5eee0 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c5eee0 - // Constant-return member: returns 0x80. __fastcall this=ecx.
+00c5d750 // The chunk label is propagated; named by address. Shape: `this` in esi, the member constructed before the zero stores (so they are body assignments), `ret`.
+00c5d790 // CCreatureAction_SummonerFlameSlice::~CCreatureAction_SummonerFlameSlice() -- EH-framed destructor: own vtable (0x012B8FCC), its own virtual slot 5 through the constant vtable slot, the polymorphic member at +0x1c destroyed inline (its vtable 0x012B8FC8 stored, its field at +0x20 passed to an import), then the inline base destructor (0x012B5868)
+00c5d790 // manifest label; the rest is descriptive.
+00c5d790 - // Name: the member at +0x1C is the GameCODA CSalMutex (class table 0x012B8FC8), destructor 0x00C5D570.
+00c5d790 - // EH state 1 covers the body (two tracked objects remain: the member and the base). The virtual
+00c5d790 - // call stays virtual through an inline helper (written directly it would be devirtualised to a
+00c5d790 - // direct call) and resolves to the constant vtable slot. The member's inline destructor stores
+00c5d790 - // its vtable and passes its critical section to the `__stdcall` import. The class comes from the
+00c5da40 // Leaf: ?ScalarDeletingDestructor@CCreatureAction_SummonerFlameSlice@@QAEPAXI@Z
+00c5d5f0 // Leaf: ?Initialize@CAudioWaveOut@@UAE_NPBXPAX_N@Z
+00c5d5f0 // Name: descriptive (no PDB/RTTI); the class is the landed CAudioWaveOut; the slot and its parameters parallel the
+00c5d5f0 //   DirectSound slot 1 0x00C56F70 and the OpenAL slot 1 0x00C57460 (this chunk). The manifest label is a placeholder.
+00c5d5f0 - //   vtable 0x012B8FCC.
+00c5d5f0 - // Callee: waveOutGetNumDevs (WINMM IAT 0x01440498).
+00c5d5f0 - // Shape: retail's `test eax,eax ; setne al` comes from the if/return-false form; `return n != 0;` gives
+00c5d5f0 - //   `neg ; sbb ; neg` (as in 0x00C57420).
+00c5d600 // Name: ForwardToVirtual_00c5d600 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c5d600 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c5d600 //   <stem>_<address>; the stem (ForwardToVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c5d600 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c5d600 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c5d600 - // Non-virtual member whose entire body calls one of its own virtuals; VC7.1
+00c5d600 - // tail-jumps through the vtable (slot 5). __fastcall this=ecx.
+00c5d690 // Tiny-body shape `IsBelow` synthesised from the instruction pattern (the class comes from the
+00c5d690 // manifest label when it is a plain class name, else the method is landed under a descriptive
+00c5d690 - // Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+00c5d690 - //        13.10.4035 cl.exe); the batch README records the lane verdict.
+00c5d690 - //
+00c5d690 - // placeholder); member names are descriptive. 
+00c5d6a0 // Leaf: ?LockChunk@CAudioWaveOut@@UAEPAXXZ
+00c5d6a0 // Name: descriptive (no PDB/RTTI); the slot parallels the landed CDSoundStreamBuffer::LockChunk (0x00C570D0, the region to
+00c5d6a0 //   fill) and is followed by WriteWaveBuffer (slot 8, the landed submit). The manifest label is a placeholder.
+00c5d6a0 // The waveOut output of the libpk audio driver (vtable 0x012B8FCC, no RTTI; ctor 0x00C5D750): the landed CAudioWaveOut
+00c5d6a0 - //   vtable 0x012B8FCC (slot 2 of the inner table 0x012B8FE0).
+00c5d6a0 - // Shape: `shl eax,5` is the 0x20-byte WAVEHDR stride.
+00c5d6a0 - // model of WriteWaveBuffer 0x00C5D6B0 / Initialize 0x00C5D7F0 (Headers +4, WaveOut +8, BufferCount +0x10, QueuedCount
+00c5d6a0 - // +0x14, WriteIndex +0x18, the CRITICAL_SECTION at +0x20). Its slots parallel the DirectSound (0x012B8D98) and OpenAL
+00c5d6a0 - // (0x012B8ED4) stream buffers: 1 Initialize (device, window, multithreaded), 3 Initialize (channels, bytes), 5 Close,
+00c5d6a0 - // 6 the chunk-ready test, 7 the chunk pointer, 8 WriteWaveBuffer.
+00c5d780 // Name: ReturnConstant_00c5d780 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+00c5d780 //   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+00c5d780 //   <stem>_<address>; the stem (ReturnConstant) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+00c5d780 //   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+00c5d780 - //   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+00c5d780 - // Constant-return member: returns 0x1180. __fastcall this=ecx.
+00c5d6b0 - // the critical section and advances the ring index (wrapping at the buffer count). The argument is unused.
+00c5d6b0 - // Callees: waveOutWrite (IAT 0x01440488, cbwh = sizeof(WAVEHDR) = 0x20), EnterCriticalSection (IAT 0x0143FE0C),
+00c5d6b0 - //          LeaveCriticalSection (IAT 0x0143FE10).
+00c5d6b0 - // Layout from the reads: Headers +4 (WAVEHDR*), WaveOut +8, BufferCount +0x10, QueuedCount +0x14, WriteIndex +0x18,
+00c5d6b0 - // the CRITICAL_SECTION at +0x20 (its address stays in edi for both calls).
+00c5d720 // Leaf: ?WaveOutProc@@YGXPAXIKKK@Z
+00c5d720 //   0x0143FE10) on the CRITICAL_SECTION at +0x20; the queued count is +0x14 (the layout of the landed CAudioWaveOut rows 0x00C5D6B0 / 0x00C5D7F0).
+00c5d720 // New manifest row (missing-code inventory, kit MC3_CALLBACK_1): no manifest line held it; CAudioWaveOut::Initialize 0x00C5D7F0 passes it to
+00c5d720 - //   on WOM_DONE (0x3BD) one queued buffer has played, so the queued count drops by one under the object's lock; every other message is ignored
+00c5d720 - //   waveOutOpen with CALLBACK_FUNCTION (0x30000) and `this` as the instance. Name: the spelling the landed caller binds (descriptive: no PDB names it).
+00c5d610 // Leaf: ?Close@CWaveOutDevice@@UAEXXZ
+00c5d610 - // CEngineScreenEffectOutlineGlow::FinishWithDynamicTextures (a propagated label): it is slot 7 of the RTTI-less vtable
+00c5d610 - // 0x012B8FC4 (an audio output device class of the no-RTTI module), so the class is named by what it does.
+00c5d610 - // Callees: WINMM waveOutReset @ [0x0144048C], waveOutUnprepareHeader @ [0x01440490] (hoisted into ebp for the loop),
+00c5d610 - // waveOutClose @ [0x01440494]; the module's free wrapper @ 0x00C3C370 (__cdecl, twice).
+00c5d610 - // Layout: vptr +0x00, WAVEHDR array +0x04, HWAVEOUT +0x08, sample buffer +0x0c, header count +0x10.
+00c5d610 - // Shape: the zero lives in edi (re-zeroed after the loop, which borrows it as the index); the loop byte offset runs in
+00c5d610 - // ebx and both members are re-read around each import call; each free is followed by its own clear.
+00c5d7f0 // CAudioWaveOut::Initialize(unsigned long channels, unsigned long bufferBytes) -- open a 44.1 kHz 16-bit PCM waveOut device (after a format query), allocate bufferBytes/128 zeroed 256*channels-byte buffers and their WAVEHDRs, then prepare and queue every header; any failure frees what was allocated and returns false
+00c5d7f0 // Layout: as the landed CAudioWaveOut::WriteWaveBuffer 0x00C5D6B0: Headers +4, WaveOut +8, Buffer +0xc, BufferCount +0x10,
+00c5d7f0 - //   channels in ebp); a top-tested do-while over i with the buffer offset as `i * blockSize` (VC7.1 strength-reduces it into the
+00c5d7f0 - //   dead channels argument slot, initialised in the preheader), i homed in the dead bufferBytes slot.
+00c5d7f0 - // Callees: waveOutOpen (IAT 0x014404B8), waveOutPrepareHeader (IAT 0x01440484), waveOutWrite (IAT 0x01440488), the audio
+00c5d7f0 - //          allocator / free @ 0x00C3C360 / 0x00C3C370 (manifest "CTCHeroStats::InformOfEvent" labels are propagated; the
+00c5d7f0 - //          landed audio Create 0x00C56860 calls 0x00C3C360 its class operator new); the device callback 0x00C5D720.
+00c5d7f0 - //         QueuedCount +0x14, WriteIndex +0x18.
+00c3ee10 // Vendor naming wave V1 (one address, one name): 0x00C57780 ??0CVtable_012b8ed4@@QAE@XZ (was ??0CGroupA_00c3ee10@@QAE@XZ)
+00c3ee10 // Retail bytes:  ... push ecx ; push ebx ; push esi ; push 628h ; mov esi,ecx ; call Allocate ; add esp,4 ; mov [esp+8],eax ; xor ebx,ebx ; cmp eax,ebx ; mov [esp+14h],ebx ; je null ; mov ecx,eax ; call CGroupA::CGroupA ; jmp got ; null: xor eax,eax ; got: cmp eax,ebx ; mov dword ptr [esp+14h],-1 ; mov [esi+180h],eax ; jne open ; ... xor al,al ; ... ret 4 ; open: mov edx,[eax] ; push edi ; mov edi,[esp+20h] ; mov ecx,[edi+14h] ; push ebx ; push ecx ; mov ecx,[edi+10h] ; push ecx ; mov ecx,eax ; call [edx+4] ; test al,al ; jne second ; mov ecx,[esi+180h] ; cmp ecx,ebx ; je a ; mov edx,[ecx] ; push 1 ; call [edx] ; a: pop edi ; mov [esi+180h],ebx ; ... xor al,al ; ... ret 4 ; second: cmp [esi+1D4h],ebx ; je ok ; push 628h ; call Allocate ; add esp,4 ; mov [esp+20h],eax ; cmp eax,ebx ; mov dword ptr [esp+18h],1 ; je null2 ; mov ecx,eax ; call CGroupB::CGroupB ; jmp got2 ; null2: xor eax,eax ; got2: cmp eax,ebx ; mov dword ptr [esp+18h],-1 ; mov [esi+184h],eax ; jne open2 ; (delete +180h) ; ... xor al,al ; ... ret 4 ; open2: ... call [edx+4] ; test al,al ; jne ok ; (delete +180h ; delete +184h) ; ... xor al,al ; ... ret 4 ; ok: ... mov al,1 ; ... ret 4
+00c3ee10 // The classes are named by address.

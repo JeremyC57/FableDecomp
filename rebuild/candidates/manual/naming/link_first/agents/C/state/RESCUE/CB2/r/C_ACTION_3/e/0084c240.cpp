@@ -40,5 +40,5 @@ CCreatureAction_ShopkeeperPutAway::CCreatureAction_ShopkeeperPutAway(const CCrea
 }
 
 namespace {
-void ReferenceDestructor(CCreatureAction_ShopkeeperPutAway& action) { action.CCreatureAction_ShopkeeperPutAway::~CCreatureAction_ShopkeeperPutAway(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+void ReferenceDestructor(CCreatureAction_ShopkeeperPutAway& action) { action.CCreatureAction_ShopkeeperPutAway::~CCreatureAction_ShopkeeperPutAway(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

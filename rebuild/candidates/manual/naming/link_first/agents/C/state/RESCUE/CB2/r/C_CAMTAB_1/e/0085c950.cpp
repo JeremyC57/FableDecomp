@@ -37,5 +37,5 @@ namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits the destructor and expands it in the deleting destructor.
 // Internal to this file; never called.
 typedef NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelRigid, NCameraModes::CPhysicsCoordRigid> CLeaf;
-void ReferenceDestructor(CLeaf& a) { a.CLeaf::~CLeaf(); }
+void ReferenceDestructor(CLeaf& a) { a.CLeaf::~CLeaf(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

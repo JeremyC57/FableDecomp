@@ -34,6 +34,7 @@
 00850580	??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
 00850670	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEPAXI@Z
 00851e50	?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ
+00851ed0	?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@AAEXABVC3DVector@@000JM@Z
 00852490	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z
 008524c0	??0CScriptModuleTransitionBetweenPoints
 00852510	??0CScriptModuleTransitionBetweenPoints

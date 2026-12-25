@@ -223,6 +223,18 @@ index 14c5a42db1..c24492df04 100644
      CParsedItem item;
      CStringParser parser(&buffer[0]);
      CCharString levelName;
+diff --git a/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp b/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp
+index f48ecc419e..01fec5f7c5 100644
+--- a/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp
++++ b/rebuild/src/compiled/00/6c/CPersistTraitsCOpinionDeed_TransferIn_006c9490.cpp
+@@ -22,6 +22,7 @@
+ //   SLONG reader (the same bytes as the expansion) -- the original spelling at that site is unproven.
+ #define FABLE_RETAIL_CPARSEDITEM
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI  // as in 0x00403FF0: with it the copy of CPersistTraits<bool>::TransferIn here equals that home
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+ #define FABLE_RETAIL_CSTRINGPARSER
+ #define FABLE_RETAIL_CPERSISTCONTEXT
 diff --git a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
 index b3b03f03fe..7d52ee9c36 100644
 --- a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
@@ -418,7 +430,7 @@ index 4c8e47fa2a..88a367a94f 100644
 -template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
 +template void std::map<CCharString, std::pair<long, long> >::clear();
 diff --git a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
-index 774d9c522a..99370bcd6f 100644
+index 774d9c522a..c1af769671 100644
 --- a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
 +++ b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
 @@ -13,7 +13,7 @@
@@ -461,7 +473,7 @@ index 774d9c522a..99370bcd6f 100644
          }
          return PStringData->Data == text;
      }
-+private:
++protected:
 +    static const char NullChar;                        // 0x0129AAF4
  };
 +CCharString __fastcall operator+(const char* a, const CCharString& b);   // 0x0099F690
@@ -511,7 +523,7 @@ index 774d9c522a..99370bcd6f 100644
 +// noinline): the parsed token is compared case-insensitively with TRUE / BTRUE and FALSE / BFALSE, anything else is an error (the text of the landed 0x00403FF0). With the body visible VC7.1
 +// aliases the empty traits `this` onto the live `start` slot as retail does.
 +#pragma auto_inline(off)
-+__declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
++inline __declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
 +{
 +    CCharString token = parser.ReadAsString();
 +    if (token.EqualsCaseInsensitive("TRUE") || token.EqualsCaseInsensitive("BTRUE"))
@@ -526,6 +538,31 @@ index 774d9c522a..99370bcd6f 100644
  template <class _Tp, class _Key>
  void CPersistContext::TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue)
  {
+diff --git a/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromLevelScript_008315c0.cpp b/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromLevelScript_008315c0.cpp
+index e467151785..e8a252a035 100644
+--- a/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromLevelScript_008315c0.cpp
++++ b/rebuild/src/compiled/00/83/CThingAICreature_ConstructFromLevelScript_008315c0.cpp
+@@ -26,6 +26,7 @@
+ #define FABLE_RETAIL_CCLASS
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI  // as in 0x00403FF0: with it the copy of CPersistTraits<bool>::TransferIn here equals that home
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+diff --git a/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp b/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp
+index 09270bde53..77f93c46b4 100644
+--- a/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp
++++ b/rebuild/src/compiled/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0.cpp
+@@ -10,7 +10,7 @@
+ #define FABLE_RETAIL_CARRAY_PUSHBACK
+ #define FABLE_RETAIL_STLP_FILL_CHAR
+ #define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+ #include "engine/CStringParser.h"
+ #include "engine/CAFile.h"
+ #include "engine/C3DSkeletalMorph.h"
 diff --git a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp b/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
 index 99b687a970..f64ceb5f18 100644
 --- a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
@@ -603,3 +640,24 @@ index 99b687a970..f64ceb5f18 100644
      if (!ok) { std::printf("007ae3d0_TEST FAIL count=%ld entries=%ld errors=%ld cleaned=%ld..%ld out=[%s]\n", map.count, ctx.Entries, ctx.Errors, ctx.CleanedFrom, ctx.CleanedTo, out.GetString()); return 1; }
      std::printf("007ae3d0_TEST PASS\n");
      return 0;
+diff --git a/rebuild/tests/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0_test.cpp b/rebuild/tests/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0_test.cpp
+index dd96675a81..2b9717e405 100644
+--- a/rebuild/tests/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0_test.cpp
++++ b/rebuild/tests/00/88/global_GFLoadSkeletalMorphTargetFromFile_0088b0c0_test.cpp
+@@ -20,7 +20,7 @@
+ #define FABLE_RETAIL_CARRAY_PUSHBACK
+ #define FABLE_RETAIL_STLP_FILL_CHAR
+ #define FABLE_RETAIL_STLP_VECTOR
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+ #include "engine/CStringParser.h"
+ #include "engine/CAFile.h"
+ #include "engine/C3DSkeletalMorph.h"
+@@ -164,7 +164,6 @@ public:
+     virtual CAFile* Clone() const { require(false); return 0; }
+ };
+ namespace std {
+-template<class T, class A> list<T,A>::~list() { }
+ template<> _List_base<CStringParserCommentBoundaries, allocator<CStringParserCommentBoundaries> >::~_List_base() {
+     clear();
+     _M_node.deallocate(_M_node._M_data,1);

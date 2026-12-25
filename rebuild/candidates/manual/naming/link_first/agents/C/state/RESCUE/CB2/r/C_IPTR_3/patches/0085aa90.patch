@@ -1,0 +1,67 @@
+diff --git a/rebuild/src/compiled/00/85/CCombatActionBase_SetTarget_0085aa90.cpp b/rebuild/src/compiled/00/85/CCombatActionBase_SetTarget_0085aa90.cpp
+index 959c0a0..2732c28 100644
+--- a/rebuild/src/compiled/00/85/CCombatActionBase_SetTarget_0085aa90.cpp
++++ b/rebuild/src/compiled/00/85/CCombatActionBase_SetTarget_0085aa90.cpp
+@@ -13,42 +13,27 @@
+ // A stack CIntelligentPointer<CThing> (8 bytes: vtable 0x01238C6C + item; constructed by the inlined default ctor over
+ // CBaseIntelligentPointer() @ 0x00A01B10) is pointed at the target with SetPItem @ 0x00A01B90, read back with
+ // GetPItem @ 0x00A01B50 into PTarget, and destroyed @ 0x00A01C10 (the intelligent-pointer assignment).
+-#define FABLE_RETAIL_CCLASS
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the table of CIntelligentPointer<CThing> has the one function of Fable.exe's (the deleting destructor).
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+-
+-class CBaseIntelligentPointer {
+-public:
+-    virtual void v00();
+-    CBaseObject* m_pItem;                  // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();             // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();            // 0x00A01C10
+-    CBaseObject* GetPItem() const;         // 0x00A01B50
+-    void SetPItem(CBaseObject* item);      // 0x00A01B90
+-};
+-
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer& operator=(T* item)
+-    {
+-        CIntelligentPointer temp;
+-        temp.SetPItem(item);
+-        SetPItem(temp.GetPItem());
+-        return *this;
+-    }
+-};
+-
+-class CCombatActionBase {
+-public:
+-    void SetTarget(CThing& target);
+-    unsigned char             _pad[0xa8];  // CCreatureActionBase base and members
+-    CIntelligentPointer<CThing> PTarget;   // +0xa8
+-};
+-
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
+ void CCombatActionBase::SetTarget(CThing& target)
+ {
+-    PTarget = &target;
++    PTarget = CIntelligentPointer<CThing>(&target);
+ }

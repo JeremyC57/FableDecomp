@@ -23,5 +23,5 @@ NCameraModes::CScriptModuleGoToLookInDirection::CScriptModuleGoToLookInDirection
 namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits ~CScriptModuleGoToLookInDirection and expands it in the deleting destructor, as Fable.exe has both.
 // Internal to this file; never called.
-void ReferenceDestructor(NCameraModes::CScriptModuleGoToLookInDirection& a) { a.NCameraModes::CScriptModuleGoToLookInDirection::~CScriptModuleGoToLookInDirection(); }
+void ReferenceDestructor(NCameraModes::CScriptModuleGoToLookInDirection& a) { a.NCameraModes::CScriptModuleGoToLookInDirection::~CScriptModuleGoToLookInDirection(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

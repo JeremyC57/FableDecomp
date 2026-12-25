@@ -81,6 +81,20 @@ out=collections.defaultdict(set); hm=[]
 for l in open(R+'rk2.txt'):
     if l[:4]=='OUT ' : out[l.split()[1]].update(re.findall(r'\b00[0-9a-f]{6}\b',l.split('|')[-1]))
     if l[:4]=='HOME': hm.append(l.split()[1])
+# 2026-12-25: a caller whose only spelling for the target is already the kit's new name of it is no open work (0x007ED560 of C_ACTION_6)
+_nn={}
+for l in open(R+'rk2.txt'):
+    m=re.match(r'OUT ([0-9a-f]{8}) \S.* -> (\S+) \|',l)
+    if m: _nn[m[1]]=m[2]
+if _nn:
+    _bb=collections.defaultdict(set)
+    for l in open(S+'/wt_cb2_g/rebuild/oracles/reloc_bindings.tsv',errors='replace'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>2 and q[1] in _nn and q[1] in out:
+            for a in re.findall(r'[0-9a-f]{8}',q[2]): _bb[q[1],a].add(q[0])
+    for t in list(out):
+        out[t]={a for a in out[t] if not (t in _nn and _bb[t,a]=={_nn[t]})}
+        if not out[t]: del out[t]
 w('\n## 3. Open work\n')
 if hm: w('- Called by the right name here, while the row of the home still has another name: '+', '.join(ax(t) for t in sorted(set(hm)))+'.')
 if out: w('- Rows outside the kit that still call one of these functions by another name (target: rows): '+'; '.join(f"{ax(t)}: "+(', '.join(ax(a) for a in sorted(v)) if len(v)<9 else str(len(v))+' rows') for t,v in sorted(out.items()))+'.')

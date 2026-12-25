@@ -1,0 +1,10 @@
+# fin.sh KIT : everything between PRE6 OK and the sha to main (after.sh, lcl, mkchecks, mktabs, mkreadme, rkreadme, fillchk, edits.patch out, hashes) -> r/KIT/fin.out
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; X=$S/codex_review/kits/$K
+tail -3 $L/bk_$K.out | grep -q "PRE6 OK" || grep -q "PRE6 OK $K" $L/bk_$K.out || { echo "FIN STOP no PRE6 OK"; exit 1; }
+bash $L/tools/after.sh $K
+. $L/e_g.sh; export L FABLE_EXE
+python3 $L/tools/lcl.py $K > $L/r/$K/lcl.tsv; python3 $L/tools/mkchecks.py $K || echo "FIN: mkchecks MISSING"
+python3 $L/r/mktabs.py $K 2>&1 | tail -3 | cut -c1-300; cd $L/r/$K; python3 $L/r/$K/mkreadme.py 2>&1 | tail -4 | cut -c1-400
+python3 $L/tools/rkreadme.py $K | tail -3 | cut -c1-300; python3 $L/tools/fillchk.py $K
+if [ -f $X/logs/edits.patch ]; then mkdir -p $L/keep/$K; cp $X/logs/edits.patch $L/keep/$K/edits.patch && cmp $X/logs/edits.patch $L/keep/$K/edits.patch && rm "$X/logs/edits.patch"; fi
+find $X -type f -size +390k | sed 's/^/FIN BIG /'; bash $L/tools/hashes.sh $K | tail -2; echo "FIN DONE $K $(date +%T)"

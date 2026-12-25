@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; P=$L/v12/sal; rm -f $P/obj/*.obj; bash $P/links.sh; bash $P/comp.sh $(cat $P/all.lst); cd $W; echo OWN; python3 $P/own.py $(cat $P/all.lst); echo REEND

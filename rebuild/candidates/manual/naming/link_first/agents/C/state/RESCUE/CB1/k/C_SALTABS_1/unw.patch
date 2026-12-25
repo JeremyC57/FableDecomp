@@ -1,0 +1,127 @@
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215160_01215160.cpp b/rebuild/src/compiled/01/21/global_Unwind01215160_01215160.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215160_01215160.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215160_01215160.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215160 of _unattributed::unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10 (parent @ 0x00C3EE10): VC7.1 emits the
++// EH unwind funclet @ 0x01215160 of CSalPlatform::CreateSwOpenAL (parent @ 0x00C3EE10): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121516b_0121516b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121516b_0121516b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121516b_0121516b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121516b_0121516b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121516B of _unattributed::unattributed_CAnimationOwnerCreateNavigationLayer00c3ee10_00c3ee10 (parent @ 0x00C3EE10): VC7.1 emits the
++// EH unwind funclet @ 0x0121516B of CSalPlatform::CreateSwOpenAL (parent @ 0x00C3EE10): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215180_01215180.cpp b/rebuild/src/compiled/01/21/global_Unwind01215180_01215180.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215180_01215180.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215180_01215180.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215180 of _unattributed::unattributed_CParticleSet00c3efa0_00c3efa0 (parent @ 0x00C3EFA0): VC7.1 emits the
++// EH unwind funclet @ 0x01215180 of CSalMixerLimiter::CSalMixerLimiter (parent @ 0x00C3EFA0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012151a0_012151a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012151a0_012151a0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012151a0_012151a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012151a0_012151a0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012151A0 of _unattributed::unattributed_CParticleSet00c3f030_00c3f030 (parent @ 0x00C3F030): VC7.1 emits the
++// EH unwind funclet @ 0x012151A0 of CSalMixerLimiter::~CSalMixerLimiter (parent @ 0x00C3F030): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215280_01215280.cpp b/rebuild/src/compiled/01/21/global_Unwind01215280_01215280.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215280_01215280.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215280_01215280.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x01215280 of CSalPlatform::CreateSw (parent @ 0x00C3F9D0): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It frees the CSalMixerLimiterSSE2 whose constructor failed.
+ // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 80-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121528e_0121528e.cpp b/rebuild/src/compiled/01/21/global_Unwind0121528e_0121528e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121528e_0121528e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121528e_0121528e.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x0121528E of CSalPlatform::CreateSw (parent @ 0x00C3F9D0): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It frees the CSalMixerLimiterMMX whose constructor failed.
+ // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0xe of the parent's 80-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121529c_0121529c.cpp b/rebuild/src/compiled/01/21/global_Unwind0121529c_0121529c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121529c_0121529c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121529c_0121529c.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x0121529C of CSalPlatform::CreateSw (parent @ 0x00C3F9D0): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It frees the CSalOutputNull whose constructor failed.
+ // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x1c of the parent's 80-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012152aa_012152aa.cpp b/rebuild/src/compiled/01/21/global_Unwind012152aa_012152aa.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012152aa_012152aa.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012152aa_012152aa.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x012152AA of CSalPlatform::CreateSw (parent @ 0x00C3F9D0): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It frees the CSalOutputKS whose constructor failed.
+ // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x2a of the parent's 80-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012152b8_012152b8.cpp b/rebuild/src/compiled/01/21/global_Unwind012152b8_012152b8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012152b8_012152b8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012152b8_012152b8.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x012152B8 of CSalPlatform::CreateSw (parent @ 0x00C3F9D0): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It frees the CSalOutputMM whose constructor failed.
+ // Leaf: ?CreateSw@CSalPlatform@@AAE_NPBU_CRESOURCEDESC@@PBUCPLATFORMDESC@@@Z
+ // Flags: /EHsc /GS
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x38 of the parent's 80-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012162d0_012162d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012162d0_012162d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012162d0_012162d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012162d0_012162d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012162D0 of _unattributed::unattributed_CActionParamCountedPointer00c577b0_00c577b0 (parent @ 0x00C577B0): VC7.1 emits the
++// EH unwind funclet @ 0x012162D0 of CSalOutputOpenAL::~CSalOutputOpenAL (parent @ 0x00C577B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216310_01216310.cpp b/rebuild/src/compiled/01/21/global_Unwind01216310_01216310.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01216310_01216310.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216310_01216310.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216310 of CCreatureAction_SummonerFlameSlice::CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790 (parent @ 0x00C5D790): VC7.1 emits the
++// EH unwind funclet @ 0x01216310 of CSalOutputMM::~CSalOutputMM (parent @ 0x00C5D790): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01216318_01216318.cpp b/rebuild/src/compiled/01/21/global_Unwind01216318_01216318.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01216318_01216318.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01216318_01216318.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01216318 of CCreatureAction_SummonerFlameSlice::CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_00c5d790 (parent @ 0x00C5D790): VC7.1 emits the
++// EH unwind funclet @ 0x01216318 of CSalOutputMM::~CSalOutputMM (parent @ 0x00C5D790): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012163b0_012163b0.cpp b/rebuild/src/compiled/01/21/global_Unwind012163b0_012163b0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012163b0_012163b0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012163b0_012163b0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012163B0 of _unattributed::unattributed_CActionParamCountedPointer00c5eef0_00c5eef0 (parent @ 0x00C5EEF0): VC7.1 emits the
++// EH unwind funclet @ 0x012163B0 of CSalOutputNull::~CSalOutputNull (parent @ 0x00C5EEF0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

@@ -37,5 +37,5 @@ CCreatureAction_JackScream::CCreatureAction_JackScream(CThingCreatureBase& owner
 }
 
 namespace {
-void ReferenceDestructor(CCreatureAction_JackScream& action) { action.CCreatureAction_JackScream::~CCreatureAction_JackScream(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+void ReferenceDestructor(CCreatureAction_JackScream& action) { action.CCreatureAction_JackScream::~CCreatureAction_JackScream(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

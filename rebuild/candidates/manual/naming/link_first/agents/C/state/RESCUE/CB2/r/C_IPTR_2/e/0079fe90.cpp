@@ -58,7 +58,10 @@ class CSpecialAbilitiesLightningSpellDef { public:
     unsigned char _pad[0x11c];
     CDefString    HitSound;                      // +0x11c (descriptive name)
 };
-struct CLightningBeam {
+class CTCWillLightning { public:
+    class CLightningBeam;
+};
+class CTCWillLightning::CLightningBeam { public:
     long                    m_lsState;           // +0x00 ELightningState
     CBaseIntelligentPointer m_tpParticleHandle;  // +0x04
     CBaseIntelligentPointer m_tcpHome;           // +0x0c
@@ -85,7 +88,7 @@ struct CLightningBeam {
     void Deactivate(CIntelligentPointer<CThingCreatureBase> player);
 };
 
-void CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase> player)
+void CTCWillLightning::CLightningBeam::Deactivate(CIntelligentPointer<CThingCreatureBase> player)
 {
     if (m_lsState == 3 || m_lsState == 2 || m_lsState == 1) {
         m_vDestination = m_vEndPos;

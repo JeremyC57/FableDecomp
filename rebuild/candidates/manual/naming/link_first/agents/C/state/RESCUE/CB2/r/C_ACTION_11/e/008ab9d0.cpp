@@ -37,5 +37,5 @@ CCreatureAction_SitDown::CCreatureAction_SitDown(CThingCreatureBase& creature, c
 }
 
 namespace {
-void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

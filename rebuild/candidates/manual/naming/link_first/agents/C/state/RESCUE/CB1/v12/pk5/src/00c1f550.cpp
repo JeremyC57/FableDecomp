@@ -1,0 +1,6 @@
+// Thin row of 0x00C1FCC0: the unit that stores the class table.
+// Leaf: ??1CHashedRowItem@@UAE@XZ
+// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F550, oracle length 67 bytes.
+// TU: VC7.1 emits this function in the unit of the row 0x00C1FCC0, included below with no code of its own (Option S).
+#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"

@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; . $L/e_g.sh; export L FABLE_EXE; K=C_JACKRUSH_1; export X2="-IZ:$L/r/$K/inc"
+bash $L/tools/hk.sh $K 2>&1 | tail -2; bash $L/r/trn19.sh $K try.out $(cat $L/r/$K/in.txt); grep "^0" $L/r/$K/try.out | cut -c1-80; bash $L/r/mini.sh $K > $L/r/$K/mini.log 2>&1; unset X2; for K in C_ACTION_7 C_ACTION_8 C_ACTION_9 C_ACTION_10; do [ -d $L/r/$K/ov ] && bash $L/r/sk2.sh $K; echo "$K $(grep -c ' EQUAL' $L/r/$K/try.out) of $(wc -l < $L/r/$K/in.txt)"; tail -1 $L/r/$K/copychk.txt; done; echo REJ_DONE

@@ -10,18 +10,18 @@
 //        the base-def read (its zero store follows that load), then read once into a local released by hand.
 // Layout: Ego_r.pdb CTCHero matches retail: HeroTitleObjectDef +0x14, LastWeaponEquipped +0x1D (odd offset: the pointer
 //         classes are pack(1)), LastWeaponEquippedID +0x28; retail CThing PBaseDef.Object +0x70; CHeroDef::DefaultTitle +0x28.
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-class CThing;
-class CBaseObject;
-
-#pragma pack(push, 1)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
-#pragma pack(pop)
+#include "engine/CBaseObject.h"
+class CThing;
 
+template<class T> class CDefPointer {
+public:
+    T* Object;
+    CDefPointer() : Object(0) {}
+};
 
 class CDefClassBase {
 public:
@@ -41,10 +41,13 @@ public:
     CThing* GetPThingWithUID(unsigned __int64 uid);           // 0x0051ED80
 };
 
-#define FABLE_RETAIL_CDEFPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CDefPointer.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad08[0x70 - 0x08];
+    CDefClassBase* PBaseDef;                        // +0x70 CDefPointer<const CThingBaseDef>::Object
+};
+
+#include "engine/CIntelligentPointer.h"
 
 // NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
 // block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCHero stays the row's local

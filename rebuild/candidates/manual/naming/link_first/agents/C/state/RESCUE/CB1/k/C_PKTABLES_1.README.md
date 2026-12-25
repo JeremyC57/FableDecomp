@@ -1,6 +1,6 @@
 # C_PKTABLES_1: classes of the audio library write whole class tables (part 1)
 
-Account C link-first kit, 131 rows. 114 are edited. The other 17 have no text of their own: they are unwind rows and thin rows that include an edited file, and they come along because their objects change. Most edited texts start from reader R1's drafts and were measured again on the present head.
+Account C link-first kit, 146 rows. 129 are edited, 15 of them unwind rows with one or two comment lines (see "Step 7b"). The other 17 have no text of their own: they are unwind rows and thin rows that include an edited file, and they come along because their objects change. Most edited texts start from reader R1's drafts and were measured again on the present head.
 
 The tables belong to the game's audio library (libpk) and to the GameCODA library under it. At HEAD each row wrote such a table with one slot, or with stand-in functions in it, from a class of its own. Now seven new and six changed shared headers hold the classes with all their virtual functions, and no table of these classes in any row of the kit differs from Fable.exe in a slot or in length.
 
@@ -192,28 +192,29 @@ These rows include the file that emits their function together with the class ta
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** vtgate2.py and vtown.py read the tables of each object against Fable.exe, slot by slot. slot0.py read the name of slot 0's home for every table: @@SLOT0@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@, go from strong to pick-any by the language rule: they are deleting destructors (`??_G`). No other home changes. The eight destructors 0x00C19F00, 0x00C19F10, 0x00C2BF30, 0x00C2BF60, 0x00C34780, 0x00C366D0, 0x00C36760 and 0x00C37EC0 stay strong: each is defined once, in the file of the function that uses it (see Thin rows), and VC7.1 expands it there as Fable.exe does.
+- **Tables.** vtgate2.py and vtown.py read the tables of each object against Fable.exe, slot by slot. slot0.py read the name of slot 0's home for every table: it is the deleting destructor or, in the 13 tables whose first function is another one, the function of that class (`Visit`, `Allocate`, `Open` and so on) under its new name.
+- **Copies that the rows use.** usedcopies.py: 0 used copies differ from their home. One unused copy differs from the row with its name, as at HEAD: `??0CRequestQueue@@QAE@J@Z` in 0x00C1AC40 against the object of the unwind row 0x01212420. The copy equals Fable.exe's 0x00C1B6D0.
+- **Copies outside the kit (step 6b).** 51 landed objects outside the kit define one of the kit's new names, and all 51 copies are pick-any and identical. 0 clashes, 0 copies that differ. Three pairs are as at HEAD: `??0CRequestQueue@@QAE@J@Z` in 0x00C1AC40 against 0x00C1B6D0 and 0x01212420, and `?GenBuffers@CSalOpenAL@@QAEXIPAI@Z` in 0x00C4DC40 against 0x00C4D870.
+- **Selection change (step 7d).** 18 homes, 0x00C16730, 0x00C19F20, 0x00C19F40, 0x00C1B6B0, 0x00C1B970, 0x00C26A80, 0x00C26EE0, 0x00C2BF40, 0x00C2BF70, 0x00C33020, 0x00C330C0, 0x00C33170, 0x00C34790, 0x00C366E0, 0x00C36770, 0x00C37ED0, 0x00C3C600, 0x00C3C810, go from strong to pick-any by the language rule: they are deleting destructors (`??_G`). No other home changes. The eight destructors 0x00C19F00, 0x00C19F10, 0x00C2BF30, 0x00C2BF60, 0x00C34780, 0x00C366D0, 0x00C36760 and 0x00C37EC0 stay strong: each is defined once, in the file of the function that uses it (see Thin rows), and VC7.1 expands it there as Fable.exe does.
 
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Step 7b (owner link).** 15 unwind rows of edited files stood outside the kit at first (0x012122B6, 0x012122BE, 0x012122C9, 0x012122D4, 0x012122DF, 0x0121238E, 0x01212396, 0x012123A1, 0x012123A9, 0x012123B4, 0x012123BF, 0x012137FF, 0x01213811, 0x01214310, 0x01214675). Nothing in them is renamed, but their whole source is the #include of a kit row. The gate then linked each of them beside its parent, the same file twice, and read six new names as gained: the constructors and destructors of CEmitterCreateEntryVisitor and CEmitterDestroyEntryVisitor, ~CAmbientSourceUpdateVisitor and ~CPKRiffReader. The kit takes them in with a changed comment: the first line names the parent function by its present name, and where the unwind code destroys a local object the comment names that object and its destructor in Fable.exe. So they are rows of the kit now, and step 7b counts one object per file. Before: 6 names gained. Now: @@STEP7B@@
+- **Tests.** All 146 rows have their test and pass it with the kit's text (kit_tests.log).
+- **Rows that include the headers or a changed source (--headers).** 266 landed rows include a changed header or a changed source. For 208 the text after the preprocessor is the same as at HEAD; the other 58 are all rows of this kit.
+- **Local models.** local_models.py: 125 sources, no stop, 6 lines to review. All six are local classes that the row had at HEAD under an address name and that only this one row uses, so they got their name and stay local: CEventTriggerLists, CTextEventTriggerList and PKCEventTriggers in 0x00C19D90, CRequestWorker in 0x00C26C10, CStreamRequestWorker in 0x00C27070 and CRemoteBufferOwner in 0x00C3C450.
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 131 addresses. 109 of them end as agree_descriptive, 12 as agree_unverified and 9 as agree_std. One, 0x0129D264 (the table of LHA::CAllocator), goes from split_unknown to split_fixable: 0x00A3F9C0 and 0x00A3F9E0 still use its old name and get the new one in C_SOUNDMGR_1.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): 0 names with another PDB signature.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** Three lines. 0x00C37970 calls 0x00C47300 by its old name; its shared class (libpk/CAmbientSource.h) has no `Update()` yet, so the row stays as at HEAD (OPEN_CALLERS.tsv). 0x00C31E80 and 0x00C31E90 use old names of the table 0x012B4E00 (IDataStream) and come with C_PKTABLES_2.
 
-**Open work.** 0x0143BB2C and 0x0143BC2C have several names in the landed rows; the kit uses the present ones and does not settle them. engine/CSalOpenAL.h still has a friend line for the stand-in class CAudioBuffer. The other tables of the library with faults come with C_PKTABLES_2, _3 and _4.
+**Open work.** 0x0143BB2C and 0x0143BC2C have several names in the landed rows; the kit uses the present ones and does not settle them. engine/CSalOpenAL.h still has a friend line for the stand-in class CAudioBuffer. The home 0x00C426C0, slot 1 of the table of StreamReader, is landed as `CCompressorZlib::SetStreamInput`; the slot and the callers name it `StreamReader::Open`, as at HEAD. The row gets that name in C_PKTABLES_2. Two more callees keep the name that the landed callers use, which is not the name of the landed home: 0x00C3D090 (`CCodaContext::SetError`, called by 0x00C3CD00, as at HEAD) and 0x00C61BE0 (`CPKArray::Add`, called by 0x00C44B50; at HEAD the row called it `CPKArray::GetFramesRemaining`, and the home is landed as `CFixedArray::Add`). The other tables of the library with faults come with C_PKTABLES_2 to _6.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: classes of the audio library write whole class tables, 131 rows
-- Body: 131 rows, 114 of them edited. The visitor, file, allocator, thread, stream and sound buffer classes of the audio library have all slots of their class tables, from seven new and six changed shared headers. The buffer classes get their GameCODA names; the others get descriptive names, since the library has no PDB. 23 rows get the /EHsc flag that their deleting destructors show in Fable.exe.
+- Queue subject: land: classes of the audio library write whole class tables, 146 rows
+- Body: 146 rows, 129 of them edited. The visitor, file, allocator, thread, stream and sound buffer classes of the audio library have all slots of their class tables, from seven new and six changed shared headers. The buffer classes get their GameCODA names; the others get descriptive names, since the library has no PDB. 23 rows get the /EHsc flag that their deleting destructors show in Fable.exe.

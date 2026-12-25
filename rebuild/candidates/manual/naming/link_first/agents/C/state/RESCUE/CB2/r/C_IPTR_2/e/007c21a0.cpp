@@ -28,25 +28,11 @@ class CBaseObject;
 #include "engine/CIntelligentPointer.h"
 class CThing;
 typedef CIntelligentPointer<const CThing> CPtr;
-struct random_access_iterator_tag { random_access_iterator_tag() { } };
-CPtr* __fastcall find(CPtr* first, CPtr* last, const CPtr& value, const random_access_iterator_tag& tag);   // 0x007379D0
-CPtr* __fastcall remove_copy(CPtr* first, CPtr* last, CPtr* result, const CPtr& value);                  // 0x00737AD0
-inline CPtr* remove(CPtr* first, CPtr* last, const CPtr& value)
-{
-    first = find(first, last, value, random_access_iterator_tag());
-    if (first == last)
-        return first;
-    CPtr* next = first;
-    return remove_copy(++next, last, first, value);
-}
-struct CPtrVector {                             // STLport vector<CIntelligentPointer<const CThing> > (12 bytes)
-    CPtr* _M_start;
-    CPtr* _M_finish;
-    CPtr* _M_end_of_storage;
-    CPtr* begin() { return _M_start; }
-    CPtr* end() { return _M_finish; }
-    CPtr* erase(CPtr* first, CPtr* last);       // 0x00738D70
-};
+#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
+#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#include "stlport/fable_containers.h"
+#include "stlport/targeting_algorithms.h"
 class CThingShotDef { public:                          // descriptive
     unsigned char _pad00[0x98];
     long NumSubShots;                           // +0x98
@@ -85,7 +71,7 @@ protected:
 struct CTCShotDefinitionBase : public CTCBase {
     CThing* ParentThing;                        // +0x04 (CTCBase)
     unsigned char _pad08[0x14 - 0x08];
-    CPtrVector HitThingsList;                   // +0x14
+    std::vector<CPtr> HitThingsList;            // +0x14
     unsigned char _pad20[0x38 - 0x20];
     CThingShotDef* PShotDef;                    // +0x38 (CDefPointer<CThingShotDef const>)
     unsigned char _pad3c[0x4c - 0x3c];
@@ -107,7 +93,7 @@ void CTCShotDefinitionBase::Update()
     UpdateMovement();
     UpdateFacingDirection();
     {
-        HitThingsList.erase(remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
+        HitThingsList.erase(std::remove(HitThingsList.begin(), HitThingsList.end(), CPtr(0)), HitThingsList.end());
     }
     {
         bool collided;

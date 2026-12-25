@@ -32,7 +32,7 @@ struct CSimplePoint : NCameraModes::CSimplePointBase {
 };
 #pragma inline_depth(0)
 // Scaffolding, not retail: the class is abstract, so a derived class's constructor calls its constructor. Internal to this file; never called.
-void* ReferenceConstructor(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& p, const C3DVector& l, bool a)
+void* ReferenceConstructor(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& p, const C3DVector& l, bool a)   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
 {
     return new CSimplePoint(cam_man, cam_mode_def, p, l, a);
 }

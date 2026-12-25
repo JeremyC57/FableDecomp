@@ -1,0 +1,11 @@
+??_7CCodaObjectBase@@6B@	012b5868
+??_7CSalLimiter@@6B@	012b8f64
+??_7CSalMixer@@6B@	012b8f38
+??_7CSalMixerLimiter@@6B@	012b5be0
+??_7CSalMixerLimiterMMX@@6B@	012b5d40
+??_7CSalMixerLimiterSSE2@@6B@	012b5de0
+??_7CSalMutex@@6B@	012b8fc8
+??_7CSalOutputMM@@6B@	012b8fcc
+??_7CSalOutputNull@@6B@	012b9174
+??_7CSalOutputOpenAL@@6B@	012b8ed4
+??_7CSalOutputOpenALReverb@@6B@	012b8e20

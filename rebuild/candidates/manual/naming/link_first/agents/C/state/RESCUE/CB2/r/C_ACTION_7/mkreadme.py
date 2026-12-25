@@ -80,6 +80,8 @@ The constructor, the copy constructor, the deleting destructor and Clone of thes
 **Edited headers and new switches** (off by default, no change for a row that does not set them):
 
 {ht}
+**Two comment ends corrected.** engine/CCreatureAction_BanditKingLunge.h (IsToCauseRecoil) and engine/CCreatureAction_BriarRoseShotFarInto.h (IsToFaceTarget) said "FableWin.pdb only", which C_ACTION_6 brought in; Ego_r.pdb has both functions too, so the comment ends go, without a change of the line count.
+
 **Right name against the old home name.** The rows with a target call the constructor of CCombatActionBase 0x00857F30 by its PDB name `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z`. The home still has an old name; C_SIG_4 gives it this one.
 
 **Tests.** No test changes. Every row's test was run with the new text and passes.

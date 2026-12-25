@@ -30,5 +30,5 @@ namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits ~CCameraPointModeBase and expands it in the deleting destructor.
 // The destructor is protected, so the call stands in a derived class. Internal to this file; never called.
 struct CReference : NCameraModes::CCameraPointModeBase { static void ReferenceDestructor(CReference& a); };
-void CReference::ReferenceDestructor(CReference& a) { a.CCameraPointModeBase::~CCameraPointModeBase(); }
+void CReference::ReferenceDestructor(CReference& a) { a.CCameraPointModeBase::~CCameraPointModeBase(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

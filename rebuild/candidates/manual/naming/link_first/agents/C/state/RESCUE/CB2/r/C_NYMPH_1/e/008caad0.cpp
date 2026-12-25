@@ -33,8 +33,8 @@
 namespace {
 // Scaffolding, not retail: makes this object emit the compiler-written copy constructor as a pick-any copy; Clone 0x008CAAA0 calls it
 // Internal to this file; never called.
-inline void DefineConstructor(const CCreatureAction_NymphTeleportOutOfLimbo& a0) { CCreatureAction_NymphTeleportOutOfLimbo a1(a0); }   // first use: normal inlining
+inline void DefineConstructor(const CCreatureAction_NymphTeleportOutOfLimbo& a0) { CCreatureAction_NymphTeleportOutOfLimbo a1(a0); }   // Fidelity: scaffolding, not retail; unused: first use: normal inlining
 #pragma inline_depth(0)
-void* ReferenceConstructor(const CCreatureAction_NymphTeleportOutOfLimbo& a0) { return new CCreatureAction_NymphTeleportOutOfLimbo(a0); }
+void* ReferenceConstructor(const CCreatureAction_NymphTeleportOutOfLimbo& a0) { return new CCreatureAction_NymphTeleportOutOfLimbo(a0); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
 #pragma inline_depth()
 }

@@ -82,7 +82,7 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- 0x012781FC (CCreatureAction_SitDown, rows 0x008AB9D0 and 0x008AE2A0) stays short: its rows are not in this kit.
+- 0x012781FC (CCreatureAction_SitDown, rows 0x008AB9D0 and 0x008AE2A0) is in C_ACTION_11.
 - The other tables of the group ACTION are in C_ACTION_1 to C_ACTION_10, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

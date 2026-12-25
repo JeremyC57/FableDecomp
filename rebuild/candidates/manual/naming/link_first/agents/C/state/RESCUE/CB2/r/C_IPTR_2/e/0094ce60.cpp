@@ -82,8 +82,7 @@ class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingCreatureBase* PCreature;              // +0x18
 };
-enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_1, AI_ACTION_REPEAT_2 };
-enum EAIActionReturn { AI_RET_0, AI_RET_1, AI_RET_2, AI_RET_3, AI_RET_4 };
+#include "engine/fable_ai_action_enums.h"
 class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
 class CMainGameComponent {
@@ -143,9 +142,9 @@ bool CAIStateGroup_GameMaster::OfferPlayerAGame()
     }
     EAIActionReturn result;
     do {
-        result = AIAction_SpeakAISpeechToTarget(AI_ACTION_REPEAT_2, GetCreature(), hero, banter, false, 0x22);
-    } while (result == AI_RET_4);
-    if (result == AI_RET_1) {
+        result = AIAction_SpeakAISpeechToTarget(ACTION_REPEAT_CALLBACK, GetCreature(), hero, banter, false, 0x22);
+    } while (result == AI_ACTION_IN_PROGRESS);
+    if (result == AI_ACTION_TERMINATE_PROCESS) {
         Terminate();
         return false;
     }

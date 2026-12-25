@@ -15,35 +15,54 @@
 // Layout: retail CTCFollowed Followers +0x0C, AIFollowers +0x10 (STLport lists); retail CThing ThingClass +0x10 (1 = AI
 //         creature), Dead +0x91 bit 0, LevelPersistent +0x92 bit 4; retail CThingAICreature HomeBuilding +0x168,
 //         WorkBuilding +0x170 (PDB +0x190/+0x198).
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-class CThing;
-class CBaseObject;
-class CThingAICreature;
-
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#include "engine/CBaseObject.h"
+class CThing;
+class CThingAICreature;
 
 namespace std {
 template <class _Tp> class allocator;
+template <class T, class _Alloc = allocator<T> > class list { public:              // STLport 4.6 std::list: one sentinel pointer
+    void* m_head;
+    void remove(const T& value);                    // 0x0065DE8A (CThing) / 0x0065DE48 (CThingAICreature)
+};
 }
 
-#include "engine/CThing.h"
-#include "engine/CThingAICreature.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad08[0x10 - 0x08];
+    unsigned char ThingClass;                       // +0x10 (1: AI creature)
+    unsigned char _pad11[0x91 - 0x11];
+    unsigned char Dead : 1;                         // +0x91 bit 0
+    unsigned char _flags91 : 7;
+    unsigned char DeletedOnOwnerLevelOutOfScope : 1;   // +0x92 bit 0
+    unsigned char Drawable : 1;
+    unsigned char Dying : 1;
+    unsigned char ForceFrameUpdate : 1;
+    unsigned char LevelPersistent : 1;              // +0x92 bit 4
+    unsigned char GameStatePersisted : 1;
+    unsigned char PersistOnUnloadWhenInLimbo : 1;
+    unsigned char PausedDuringCutscenes : 1;
+    void SetAsGameStatePersisted(bool persisted);   // 0x004C7880
+};
 
+#include "engine/CIntelligentPointer.h"
+
+class CThingAICreature : public CThing {
+public:
+    unsigned char _pad94[0x168 - 0x94];
+    CBaseIntelligentPointer HomeBuilding;           // +0x168 CIntelligentPointer<CThingBuilding>
+    CBaseIntelligentPointer WorkBuilding;           // +0x170
+};
 
 FABLE_FORCEINLINE bool IsThingAlive(const CBaseIntelligentPointer& p)   // one GetPItem per pointer here
 {
     CThing* thing = ((CThing*)p.GetPItem());
-    if (thing && !thing->IsDead())
+    if (thing && !thing->Dead)
         return true;
     return false;
 }

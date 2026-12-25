@@ -62,8 +62,7 @@ class CAIBrain { public:
     CThing* PCreature;                          // +0x18
 };
 
-enum EAIActionRepeat { AI_ACTION_REPEAT_NONE, AI_ACTION_REPEAT_ONCE };
-enum EAIActionReturn { AI_ACTION_RETURN_NONE, AI_ACTION_RETURN_IN_PROGRESS, AI_ACTION_RETURN_COMPLETED };
+#include "engine/fable_ai_action_enums.h"
 
 class CAIStateGroupBase {
 public:
@@ -75,6 +74,7 @@ public:
     unsigned char Priority;                     // +0x11
     unsigned char Enabled;                      // +0x12
     unsigned char _pad_0x13;
+protected:
     EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
         CIntelligentPointer<const CThing> target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
 };
@@ -97,6 +97,6 @@ bool CAIStateGroup_OpinionReactionRoot::HeroTitleAtHeroUpdate()
     ((CThing*)ThingReactingTo.GetPItem())->PeekTC(TCI_HERO, &hero);
     const CHeroTitleDef* title = hero->PHeroTitleSubDef;
     CThing* target = ((CThing*)ThingReactingTo.GetPItem());
-    return AIAction_SpeakAISpeechToTarget(AI_ACTION_REPEAT_ONCE, (CThingCreatureBase*)PBrain->PCreature, target,
-        title->HeroTitleCommentAtHeroTag, true, 0x93) == AI_ACTION_RETURN_COMPLETED;
+    return AIAction_SpeakAISpeechToTarget(ACTION_REPEAT_UNTIL_FINISHED, (CThingCreatureBase*)PBrain->PCreature, target,
+        title->HeroTitleCommentAtHeroTag, true, 0x93) == AI_ACTION_FINISHED;
 }

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_CPhysicsLeaf_00850580.cpp b/rebuild/src/compiled/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_CPhysicsLeaf_00850580.cpp
-index de31f71..75f367b 100644
+index de31f71..be45a15 100644
 --- a/rebuild/src/compiled/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_CPhysicsLeaf_00850580.cpp
 +++ b/rebuild/src/compiled/00/85/NCameraModesCPhysicsLeafNCameraModesCPhysicsTargetModelGoToNCameraModesCPhysicsF_CPhysicsLeaf_00850580.cpp
 @@ -1,5 +1,5 @@
@@ -122,7 +122,7 @@ index de31f71..75f367b 100644
 +// Scaffolding, not retail: with this explicit call the compiler emits the destructor and expands it in the deleting destructor.
 +// Internal to this file; never called.
 +typedef NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian> CLeaf;
-+void ReferenceDestructor(CLeaf& a) { a.CLeaf::~CLeaf(); }
++void ReferenceDestructor(CLeaf& a) { a.CLeaf::~CLeaf(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
  }
 -
 -template class NCameraModes::CPhysicsLeaf<NCameraModes::CPhysicsTargetModelGoTo, NCameraModes::CPhysicsForceModelGotoOutsideSimple, NCameraModes::CPhysicsCoordCartesian>;

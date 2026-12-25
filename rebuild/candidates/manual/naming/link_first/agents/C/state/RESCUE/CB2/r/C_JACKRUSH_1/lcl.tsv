@@ -1,0 +1,5 @@
+008c2530	CCombatAction_GenericStrikeResponseBase CCombatAction_StrikeResponseJackOfBladesIntoRush	-	-	engine/CCombatActionBase.h engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008c3a70	-	-	-	engine/CCombatActionBase.h engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008c3a80	-	-	-	engine/CCombatActionBase.h engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008c3a90	-	-	-	engine/CCombatActionBase.h engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008c3c10	CBase_006f83c0 CCombatAction_StrikeResponseJackOfBladesIntoRush	-	-	engine/CCombatActionBase.h engine/CCombatAction_StrikeResponseJackOfBladesIntoRush.h engine/CCreatureActionBase.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h

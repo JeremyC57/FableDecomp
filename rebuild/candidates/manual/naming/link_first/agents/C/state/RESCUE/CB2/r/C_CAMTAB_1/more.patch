@@ -749,7 +749,7 @@ index 0000000..b324d75
 +#endif
 diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h
 new file mode 100644
-index 0000000..725b41f
+index 0000000..781a4e8
 --- /dev/null
 +++ b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h
 @@ -0,0 +1,37 @@
@@ -761,11 +761,11 @@ index 0000000..725b41f
 +namespace NCameraModes {
 +class CScriptModuleTransitionBetweenPoints : public CScriptModuleBase {
 +public:
-+    CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& start_look_at, const C3DVector& end_look_at, long frames,
++    CScriptModuleTransitionBetweenPoints(const CThing& look_at_thing, const C3DVector& start_pos, const C3DVector& end_pos, long world_frames,
 +                                         float fov);              // 0x00852D90
-+    CScriptModuleTransitionBetweenPoints(const C3DVector& start_pos, const C3DVector& end_pos, const C3DVector& start_look_at,
-+                                         const C3DVector& end_look_at, long frames, float fov);   // 0x00852510
-+    CScriptModuleTransitionBetweenPoints(const C3DVector& pos, const C3DVector& start_look_at, const C3DVector& end_look_at, long frames,
++    CScriptModuleTransitionBetweenPoints(const C3DVector& start_look_at, const C3DVector& end_look_at, const C3DVector& start_pos,
++                                         const C3DVector& end_pos, long world_frames, float fov);   // 0x00852510
++    CScriptModuleTransitionBetweenPoints(const C3DVector& look_at_pos, const C3DVector& start_pos, const C3DVector& end_pos, long world_frames,
 +                                         float fov);              // 0x008524C0
 +    virtual void Update();                                        // slot 1, 0x00853580
 +    virtual bool IsFinished() const;                              // slot 2, 0x00852090
@@ -773,8 +773,8 @@ index 0000000..725b41f
 +protected:
 +    virtual void OnInitLeaf();                                    // slot 8, 0x00852040
 +private:
-+    void SetUpTransitionCamera(const C3DVector& start_pos, const C3DVector& end_pos, const C3DVector& start_look_at,
-+                               const C3DVector& end_look_at, long frames, float fov);   // 0x00851ED0
++    void SetUpTransitionCamera(const C3DVector& start_look_at, const C3DVector& end_look_at, const C3DVector& start_pos,
++                               const C3DVector& end_pos, long world_frames, float fov);   // 0x00851ED0
 +    CIntelligentPointer<const CThing> PThing;                     // +0x4C
 +    C3DVector                         Increment;                  // +0x54
 +    C3DVector                         LookAtIncrement;            // +0x60

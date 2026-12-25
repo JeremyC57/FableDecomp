@@ -66,6 +66,10 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 **Taken over from another list.** 0x00925D90 and 0x00925E40 also stood in ED1's draft TABDTOR_2, and six constructors in its list SIG_4. This kit has them now.
 
+**One accessor written out.** In 0x00923CF0 and 0x00923E10 the body of `CThing::GetTC<CTCCreatureModeManager>` stands in the function in place of a call. With the call the compiler also writes the accessor out of line, a copy that nothing uses, and that copy would differ from the home 0x005CC447, which Fable.exe has compiled for size. The own bytes of both functions are equal to Fable.exe's.
+
+**RESIDUAL_OK.tsv.** Step 3b looks for the old names in the landed text by `Class::function`, without the namespace. It has 26 lines, and the only hits are tests of the kit's own rows, which have classes of their own with these names and do not include the row; no landed row outside the kit binds one of the old names. Two of the lines are written by hand in the same form: the constructors 0x009255E0 and 0x00925680 with the PDBs' hash, whose lines for 0x00924520 go (hit: the test of 0x00924670).
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 [open]
 - The home 0x00857F30 keeps its old name until C_SIG_4.

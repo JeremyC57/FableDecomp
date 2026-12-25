@@ -1,0 +1,5 @@
+C_PKTABLES_3: README: 00c457c0 taken from ED1's list; /EHsc list of 42 with A, no build before the answer (log). Next lists: cd wt_coord; python3 $S/research/ehflags.py LIST
+A (log 16:11 UTC, 25 Dec) agrees to /O2 /Oy /W3 /EHsc for all 42 rows. README must say:
+1. CCreateEntryVisitor: table 0x012B528C holds 0x00C379F0 and 0x00C37F20 and is stored at one place only, 0x00C37BD8 in the constructor 0x00C37BD0, which 0x00C37C40 calls; all four rows of the class hang on 0x00C37C40; the file writes the table only through the constructor.
+2. Twelve deleting destructors of base templates have the weak tie (0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0): the same sentence as in C_PKTABLES_2.
+3. 0x00C37BD0 (CVtable_012b528c) and 0x00C379F0 (ForwardToMember_00c379f0) have made-up names at HEAD: descriptive line where no PDB or SDK has the new ones.

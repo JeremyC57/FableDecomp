@@ -55,6 +55,8 @@ Descriptive names, all of this kit:
 
 New: libpk/CSoundEventLists.h, libpk/CIndexNodeLists.h, libpk/CBankRecordLists.h (the list classes with their items).
 
+New: libpk/CSoundControl.h, the interface with twelve functions that an event, a group of events and an emitter share. No name in it comes from a PDB or from the GameCODA SDK. The number and the order of the functions are read from three class tables of Fable.exe: 0x012B3674 (CSoundEvent), 0x012B40A4 (CSoundEventGroup) and 0x012B5370 (CSoundEmitter), twelve slots each. The function names are the ones that the landed rows of CSoundEvent and CSoundEventGroup already have, and those are descriptive. The class name CSoundControl is descriptive too. It is the item type of the list CSoundControlList (table 0x012B3F10), so it also stands in the template names of that list's functions. Fable.exe has no table of the class, so it is marked novtable.
+
 Changed, each by a switch that is off by default: @@HDRS@@
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
@@ -96,7 +98,7 @@ The two operators of CSampleRef and `GetSample` are one unit now. Both operators
 - Body: @@NALL@@ rows, %(NROWS)s of them edited. The functions in the slots of %(NT)s list tables of the audio library get descriptive names from one family of list templates, from three new shared headers. C_PKTABLES_2 then writes the tables.
 '''
 thin=[(a,re.search(r'_([0-9a-f]{8})\.cpp"',src[a])[1]) for a in A if re.search(r'#include "\.\./src/compiled/',src[a])]
-F=dict(NROWS=len(A),JOIN=(' The other %d have no text of their own: they are unwind rows that include an edited file (%s).'%(len(J),', '.join(X(a) for a in J)) if J else ''),NT=len(T),TAB='\n'.join(rows),
+F=dict(NROWS=len(A),JOIN=(' The other %d are unwind rows that include an edited file (%s); only their first comment line changes, it names the parent function by its new name.'%(len(J),', '.join(X(a) for a in J)) if J else ''),NT=len(T),TAB='\n'.join(rows),
  REST='Rows of the kit that stand in none of these tables:\n\n- 0x00C25C60, 0x00C25CE0 and 0x00C25D50: `GetSample` and the two comparison operators of CSampleRef. The operators are called from the comparison functions 0x00C24760, 0x00C247A0 (`==`) and 0x00C24780, 0x00C247C0 (`<`) of a list table.\n- 0x00C3B0B0: `GetKey` of SSampleIndexNode. Its file also holds the four comparison functions 0x00C3B4D0, 0x00C3B500, 0x00C3B520 and 0x00C3B540, which are thin rows of it.\n- 0x00C24990, 0x00C249A0 and 0x00C249C0: destructor and slots 0 and 1 of the adapter table 0x012B3BA0, which `ForEach` 0x00C24940 stores. The item type of the adapter is that of the list, CCodaPlayback; at HEAD all four had the stand-in type CSoundEventEntry. This is the one class table that a row of the kit writes; it has two slots before and after, and both agree with Fable.exe.',
  NAMES='\n'.join('- %s `%s`'%(X(a),re.sub(r'^// (.*?) -- .*',r'\1',src[a].split('\n')[0])) for a in A if a in own and own[a][0]!=own[a][1]),
  THIN='\n'.join('- %s of %s'%(', '.join(X(a) for a,q in thin if q==p),X(p)) for p in sorted(set(q for a,q in thin))) or 'None.')

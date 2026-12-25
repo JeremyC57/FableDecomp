@@ -7,6 +7,6 @@
 #define FABLE_RETAIL_CSALMIXER_CHANNEL_FRAME
 #include "rebuild_abi.h"
 #include "engine/CSalMixer.h"
-namespace {   // no retail function: the class declares no destructor; the qualified call makes VC7.1 write the implicit one
+namespace {   // Fidelity: scaffolding, not retail: the class declares no destructor; the qualified call makes VC7.1 write the implicit one
 void Destroy(CSalMixerLimiterMMX* mixer) { mixer->CSalMixerLimiterMMX::~CSalMixerLimiterMMX(); }
 }

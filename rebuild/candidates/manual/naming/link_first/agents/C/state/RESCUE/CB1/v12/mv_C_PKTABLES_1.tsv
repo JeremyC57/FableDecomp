@@ -1,5 +1,4 @@
 address	from	to
-00a3e290	agree_std	agree_descriptive
 00c16620	split_unknown	agree_descriptive
 00c166f0	standin	agree_descriptive
 00c16700	standin	agree_descriptive
@@ -29,6 +28,7 @@ address	from	to
 00c2a270	split_unknown	agree_descriptive
 00c2bc60	standin	agree_descriptive
 00c2bc80	standin	agree_descriptive
+00c2bf10	standin	agree_descriptive
 00c2bf30	split_unknown	agree_descriptive
 00c2bf40	standin	agree_descriptive
 00c2bf60	split_unknown	agree_descriptive
@@ -61,6 +61,7 @@ address	from	to
 00c36770	standin	agree_descriptive
 00c37ec0	split_unknown	agree_descriptive
 00c37ed0	generated_linkonly	agree_descriptive
+00c37ef0	standin	agree_descriptive
 00c3c3b0	standin	agree_descriptive
 00c3c3e0	standin	agree_descriptive
 00c3c450	standin	agree_descriptive
@@ -124,7 +125,7 @@ address	from	to
 012b4fac	standin	agree_descriptive
 012b50d4	standin	agree_descriptive
 012b50e4	standin	agree_descriptive
-012b527c	split_unknown	standin
+012b527c	split_unknown	agree_descriptive
 012b5284	standin	agree_descriptive
 012b5860	standin	agree_descriptive
 0143bb34	split_unknown	agree_unverified

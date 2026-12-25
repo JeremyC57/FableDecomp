@@ -30,5 +30,5 @@
 namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits ~CFixedDolly and expands it in the deleting destructor.
 // Internal to this file; never called.
-void ReferenceDestructor(NCameraModes::CFixedDolly* a) { a->NCameraModes::CFixedDolly::~CFixedDolly(); }
+void ReferenceDestructor(NCameraModes::CFixedDolly* a) { a->NCameraModes::CFixedDolly::~CFixedDolly(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

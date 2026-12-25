@@ -5,6 +5,9 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 007560c0	C_LISTBASE_1	self	self	hand_port	?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007560c0	
 007563e0	C_LISTBASE_1	self	self	hand_port	?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007563e0	
 007ae3d0	C_LISTBASE_1	self	self	hand_port	??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@AB_N@Z	007ae3d0	
-004046b0	C_LISTBASE_1	binder	binder	hand_port	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	00402510,00501d30,00756d00,007ae3d0	
+0088b0c0	C_LISTBASE_1	self	self	hand_port	?GFLoadSkeletalMorphTargetFromFile@@YIXAAVCAFile@@AAVC3DSkeletalMorphTarget@@@Z	0088b0c0	
+004046b0	C_LISTBASE_1	binder	binder	hand_port	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	00402510,00501d30,00756d00,007ae3d0,0088b0c0	
 007563e0	C_LISTBASE_1	binder	binder	hand_port	?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	00756d00	
 0129aaf4	C_LISTBASE_1	binder	binder	hand_port	?NullChar@CCharString@@1DB	00501d30	
+006c9490	C_LISTBASE_1	self	self	hand_port	?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z	006c9490	
+008315c0	C_LISTBASE_1	self	self	hand_port	?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	008315c0	

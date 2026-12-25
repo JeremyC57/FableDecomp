@@ -1,0 +1,25 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_IPTR_2/x')
+from conv import *
+for a in ('009612f0','009614a0'):
+    t=T(a); t.R('class CBaseObject;\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#include "engine/CIntelligentPointer.h"\n',IP(A)); t.dropstruct('struct CIntelligentPointerThing')
+    t.R('    CBaseIntelligentPointer PTargetThing;  ','    CIntelligentPointer<CThingPlayerCreature> PTargetThing;  ')
+    t.R('    CThing* hero = ','    CThingPlayerCreature* hero = ')
+    q='PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointerThing(hero).GetPItem())));'
+    s=t.t; t.R(q,'{\n            CIntelligentPointer<CThingPlayerCreature> pointer;\n            pointer.Set(hero);\n            PTargetThing = pointer;\n        }').w('a')
+    t.t=s; t.R(q,'PTargetThing = CIntelligentPointer<CThingPlayerCreature>(hero);').w('b')
+t=T('00968e00'); t.dropstruct('struct CIntelligentPointerCreature')
+t.R('CIntelligentPointerCreature PKeeper; ','CIntelligentPointer<CThingAICreature> PKeeper; ')
+t.R('class CThingAICreature { public:\n    unsigned char _pad[0x170];','class CThingAICreature : public CThing { public:\n    unsigned char _pad[0x170 - sizeof(CThing)];')
+q='bar->PKeeper = CIntelligentPointerCreature(PBrain->PCreature);'
+s=t.t; t.R(q,'{\n                CIntelligentPointer<CThingAICreature> pointer;\n                pointer.Set((CThingAICreature*)PBrain->PCreature);\n                bar->PKeeper = pointer;\n            }').w('a')
+t.t=s; t.R(q,'bar->PKeeper = CIntelligentPointer<CThingAICreature>((CThingAICreature*)PBrain->PCreature);').w('b')
+t=T('00713850'); t.cut('class CBaseObject;\nstruct CBaseIntelligentPointer','#include "engine/CCountedPointer.h"',IP(A)+'class CScriptGameResourceObjectScriptedThing;\n')
+t.R('    CIntelligentPointer PScriptHandleImp; ','    CIntelligentPointer<CScriptGameResourceObjectScriptedThing> PScriptHandleImp; ')
+t.R('    PScriptHandleImp = CIntelligentPointer(0);','    {\n        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> none;\n        none.SetPItem(0);\n        PScriptHandleImp = none;\n    }').w('a')
+t=T('007446b0'); t.cut('class CThing;\nclass CBaseObject;\nstruct CBaseIntelligentPointer','#include "engine/CCountedPointer.h"',BO+'class CThing : public CBaseObject { };\n'+IP(A))
+t.R('    CIntelligentPointer PerceivedThing; ','    CIntelligentPointer<const CThing> PerceivedThing; ')
+t.R('        CIntelligentPointer newThing(thing);','        CIntelligentPointer<const CThing> newThing;\n        newThing.Set(thing);').w('a')
+t.R('        CIntelligentPointer<const CThing> newThing;\n        newThing.Set(thing);','        CIntelligentPointer<const CThing> newThing(thing);').w('b')
+t=T('00941210'); t.cut('class CBaseObject;\nstruct CBaseIntelligentPointer','class CThingPhysicsMeshInfo',IP(A)+'\n')
+t.R('    CIntelligentPointer PHopscotchBoard; ','    CIntelligentPointer<CThing> PHopscotchBoard; ')
+t.R('PHopscotchBoard = board;','{\n                CIntelligentPointer<CThing> pointer;\n                pointer.Set(board);\n                PHopscotchBoard = pointer;\n            }').w('a')

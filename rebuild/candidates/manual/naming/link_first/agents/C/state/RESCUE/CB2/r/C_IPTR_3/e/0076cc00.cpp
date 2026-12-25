@@ -11,20 +11,18 @@
 // Shape: the two presence tests (the enemy's interface 0x51 = word 2 bit 17, the owner's 0x4F = word 2 bit 15) are
 //        `shr ; and al,1` reads into two named bool locals of nested blocks, each stored to the same frame byte (one
 //        reused variable or an `&&` chain keeps only one store); the find's iterators are built in their argument slots
-//        (user copy ctor) and the value is the `enemy` parameter slot itself; the removal temporary's inline ctor takes
-//        the pointer by reference (read from the slot after the base ctor).
+//        (user copy ctor) and the value is the `enemy` parameter slot itself; the pointer for the removal is a
+//        local of its own block, set after its default constructor (Set reads the slot after the base ctor).
 // Layout: Ego_r.pdb CTCEnemy matches retail up to EnemyThings +0x10 (STLport list: the sentinel pointer).
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
+#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
+#include "engine/CIntelligentPointer.h"
 #include "engine/CVectorMap.h"
 class CBaseObject;
 class CTCBase;
-
-#include "engine/CIntelligentPointer.h"
-class CThing;
 
 namespace std {
 template <class _InputIter, class _Tp> _InputIter __fastcall find(_InputIter first, _InputIter last, const _Tp& value);   // 0x0076D6F0
@@ -74,5 +72,9 @@ void CTCEnemy::RemoveEnemyThing(const CThing* enemy)
             }
         }
     }
-    EnemyThings.remove(enemy);
+    {
+        CIntelligentPointer<const CThing> thing;
+        thing.Set(enemy);
+        EnemyThings.remove(thing);
+    }
 }

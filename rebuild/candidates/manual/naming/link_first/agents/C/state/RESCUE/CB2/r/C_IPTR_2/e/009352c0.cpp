@@ -103,7 +103,7 @@ class CAIBrain { public:
     unsigned char _pad[0x18];
     CThingCreatureBase* PCreature;              // +0x18
 };
-enum EAIActionReturn;                           // NF35: MS forward enum (as engine/CAIStateGroupBase.h)
+#include "engine/fable_ai_action_enums.h"
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
     CAIBrain* PBrain;                           // +0x04
@@ -111,11 +111,10 @@ class CAIStateGroupBase { public:
     CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
     protected: const CPlayerManager& PeekPlayerManager() const; public:   // 0x008FCF80 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ (Ego_r / FableWin, engine/CAIStateGroupBase.h; NF153: was the stand-in GetPPlayerManager_008fcf80)
     void Terminate();                           // 0x008FCF40
-    long AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
 protected:
+    EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
     EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
-public:
-    long AIAction_SpeakToTarget(long repeat, CIntelligentPointer<CThingCreatureBase> speaker, CIntelligentPointer<const CThing> target,
+    EAIActionReturn AIAction_SpeakToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker, CIntelligentPointer<const CThing> target,
         unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
 };
 // Respell (agent BEH63, the PerformAction unit): the base is the template CAIStateGroup_ScriptingBase<CAIStateGroupBase> (retail vftable 0x0128B044,
@@ -145,13 +144,13 @@ void CAIStateGroup_PerformAction::Update()
                 Terminate();
                 return;
             }
-        } while (AIAction_LookAtThing(2, CIntelligentPointer<const CThing>(perceive->GetPerceivedThing()), 11, 0.013888889f) == 4
+        } while (AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, CIntelligentPointer<const CThing>(perceive->GetPerceivedThing()), 11, 0.013888889f) == AI_ACTION_IN_PROGRESS
                 && IsAlive(perceive->GetPerceivedThing()));
         Fired();
     }
     if (IsAlive(perceive->GetPerceivedThing()) && scratchpad->ScriptingStateGroup != 0) {
         for (;;) {
-            long result;
+            EAIActionReturn result;
             if (scratchpad->ScriptingStateGroup == 0) {
                 Terminate();
                 return;
@@ -164,13 +163,13 @@ void CAIStateGroup_PerformAction::Update()
                 break;
             }
             case 2:
-                result = AIAction_SpeakToTarget(2, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
+                result = AIAction_SpeakToTarget(ACTION_REPEAT_CALLBACK, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
                     CIntelligentPointer<const CThing>(hero), 0, true, 0x93, false);
                 break;
             default:
                 continue;
             }
-            if (result == 4)
+            if (result == AI_ACTION_IN_PROGRESS)
                 continue;
             break;
         }

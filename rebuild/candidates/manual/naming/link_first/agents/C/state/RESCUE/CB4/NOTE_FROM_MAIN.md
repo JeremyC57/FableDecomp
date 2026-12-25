@@ -17,3 +17,7 @@ main, 10:16 UTC 25 Dec: C_DEFTAB_6 (CB1 builds it, 73 rows) has taken 004e1195 o
 - main 25.12.: the 53 rows of the NCameraModes tables (GROUPS2.tsv, group OTHER) go to CB2 as C_CAMTAB_1.
 
 Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-25): rebuild/candidates/manual/naming/link_first/agents/C/state/TABLES_NO_DRAFT.tsv, builder CB4 or CB3. Put each in a table kit before any name kit; check at HEAD first.
+
+00867990 008c2530 006f83c0 00867950 008678b0: CB2 has them in C_IPTR_3 (main, 2026-12-25).
+
+Scripted controls are one group (main, 2026-12-25): tables 012659c8 0128d760 0128d788 0128d7bc 0128d7f0 0128d86c, see the end of TABLES_NO_DRAFT.tsv.

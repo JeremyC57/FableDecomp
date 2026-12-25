@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
-index 523518a..2fafc15 100644
+index 523518a..f2d22f7 100644
 --- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
 +++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDollyThing_CScriptModuleDollyThing_008aaef0.cpp
 @@ -1,37 +1,17 @@
@@ -38,7 +38,7 @@ index 523518a..2fafc15 100644
 +// Scaffolding, not retail: Fable.exe has the constructor of the class body out of line here; this call, with inlining off, makes the compiler emit it.
 +// Internal to this file; never called.
 +#pragma inline_depth(0)
-+void* ReferenceConstructor(CThing* a0, const C3DVector& a1, float& a2) { return new NCameraModes::CScriptModuleDollyThing(a0, a1, a2); }
++void* ReferenceConstructor(CThing* a0, const C3DVector& a1, float& a2) { return new NCameraModes::CScriptModuleDollyThing(a0, a1, a2); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
 +#pragma inline_depth()
  }
 -

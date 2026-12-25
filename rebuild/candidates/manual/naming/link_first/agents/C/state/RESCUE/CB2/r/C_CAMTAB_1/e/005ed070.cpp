@@ -28,5 +28,5 @@ NCameraModes::CScriptModuleBase::CScriptModuleBase()
 namespace {
 // Scaffolding, not retail: with this explicit call the compiler emits ~CScriptModuleBase and expands it in the deleting destructor, as Fable.exe has both.
 // Internal to this file; never called.
-void ReferenceDestructor(NCameraModes::CScriptModuleBase& a) { a.NCameraModes::CScriptModuleBase::~CScriptModuleBase(); }
+void ReferenceDestructor(NCameraModes::CScriptModuleBase& a) { a.NCameraModes::CScriptModuleBase::~CScriptModuleBase(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00852560.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00852560.cpp
-index 73e9bc7..1d5a289 100644
+index 73e9bc7..f7ea091 100644
 --- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00852560.cpp
 +++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleFOVZoom_CScriptModuleFOVZoom_00852560.cpp
 @@ -1,8 +1,5 @@
@@ -74,5 +74,5 @@ index 73e9bc7..1d5a289 100644
 +namespace {
 +// Scaffolding, not retail: with this explicit call the compiler emits ~CScriptModuleFOVZoom and expands it in the deleting destructor, as Fable.exe has both.
 +// Internal to this file; never called.
-+void ReferenceDestructor(NCameraModes::CScriptModuleFOVZoom& a) { a.NCameraModes::CScriptModuleFOVZoom::~CScriptModuleFOVZoom(); }
++void ReferenceDestructor(NCameraModes::CScriptModuleFOVZoom& a) { a.NCameraModes::CScriptModuleFOVZoom::~CScriptModuleFOVZoom(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 +}

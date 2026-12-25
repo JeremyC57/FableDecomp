@@ -1,3 +1,15 @@
+## 25 Dec 16:32 UTC (newest; read this first)
+Order: C_PKTABLES_1, C_DEFTAB_4F, C_DISKFILE_2 (25), C_LISTBASE_1 (6), C_PKLISTS_1, C_PKTABLES_2, C_SOUNDMGR_1, then PKLISTS_2 / PKTABLES_3, PKTABLES_5+6, PKTABLES_4.
+- C_PKTABLES_1: accepted by main; new sha 06d732cf (three comments); gate running in wt_cb4_t (log gate_C_PKTABLES_1.out, gatet.sh). After GATES_PASS: passed.sh C_PKTABLES_1 $S/wt_cb4_t, message to main.
+- C_DISKFILE_2 (25 rows, without 0x00501D30): built, chain running in W (pm/chain_DF2.out). Then README numbers, ready.sh, new sha.
+- C_DEFTAB_4F (CB4 lane, 90 rows): building (pm/d4re3.out ends D4REEND; CB4/r/C_DEFTAB_4F.after.out). Then hdreq, trial6b, access, kitname, thinflags, README by hand, sha.
+- C_LISTBASE_1 (v12/lsd, list v12/C_LISTBASE_1.lst): ready to build in W behind DF2, `unset BASE DROP`; README placeholders open.
+- C_PKLISTS_1 (v12/pkl): pretrial running (run4.out ends R4END), then VT_GONE/desc checks, build with new-header commit (newhdr.txt).
+- C_PKTABLES_2 (v12/pk2): + 0x00C426C0 (claimed; ?Open@StreamReader@@UAE_NPBXK@Z, slot 1 of 0x012B4F9C).
+- C_PKTABLES_5 = v12/pk5 (25 item rows, all EQUAL), C_PKTABLES_6 = v12/pk6 (32 visitors, compile), C_PKTABLES_4 = v12/pk4 (NOTES.txt).
+- Mark "// Fidelity: scaffolding, not retail" on every file-local helper: `bash v12/fid/mark.sh FOLDER...` must print nothing before each sha.
+- vtown.py cured by main (reads every row in one call when the parents are in the call).
+
 # CB1 state (2026-12-23 14:55 UTC)
 - Byte check of a row's own function: `t/bytes.py ROW:LEAF`. `t/eqkit.sh KIT` (apply k/KIT.patch in headtree, compile, bytes, revert), `t/mkkit.sh KIT` (KIT.tsv / HAND.tsv), `t/restage.sh KIT` + kit_tests with S=$L/sroot (tests before the build), `t/desc.py KIT OUT` (DESCRIPTIVE.tsv).
 - C_ENGNAMES_1: build 3 done but for its orphan check (pid 32283, build3.log). Then kit folder, kit_tests, pre-check, full gate AT ONCE (B waits). README draft k/C_ENGNAMES_1.README.md.

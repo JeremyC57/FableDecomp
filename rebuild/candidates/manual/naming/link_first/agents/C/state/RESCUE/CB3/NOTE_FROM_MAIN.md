@@ -24,3 +24,7 @@ main, 09:34 UTC 25 Dec: the second machine builds C_SCRIPTSLOTS_1 (31 script tab
 main, 10:17 UTC 25 Dec: C_SCRIPTSLOTS_1 (second machine) has 87 rows now; three of them stand in C_TABFILL_1 too, if that kit has not landed.
 
 Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-25): rebuild/candidates/manual/naming/link_first/agents/C/state/TABLES_NO_DRAFT.tsv, builder CB4 or CB3. Put each in a table kit before any name kit; check at HEAD first.
+
+007cc2b0 007f8890 0080ca20 have left C_LEFTOVER_2: CB2 cures them in C_IPTR_3 (main, 2026-12-25). Take them out of your draft; names you had for them: CB2 reads your draft.
+
+- 2026-12-25 17:26: main removed the second tree wt_cb3_t (clean, at a5a606fdc8) for disk space. Before a gate from the second root path: git -C /tmp/claude-0/s/912842151751/scratchpad/wt_coord worktree add --detach /tmp/claude-0/s/912842151751/scratchpad/wt_cb3_t origin/FullDecomp-C

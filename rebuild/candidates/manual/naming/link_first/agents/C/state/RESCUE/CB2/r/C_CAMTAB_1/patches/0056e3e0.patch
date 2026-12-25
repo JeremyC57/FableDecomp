@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0.cpp b/rebuild/src/compiled/00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0.cpp
-index 63aaa3f..ea01181 100644
+index 63aaa3f..d2178f3 100644
 --- a/rebuild/src/compiled/00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0.cpp
 +++ b/rebuild/src/compiled/00/56/CSnapToPoint_ScalarDeletingDestructor_0056e3e0.cpp
 @@ -19,25 +19,16 @@
@@ -36,5 +36,5 @@ index 63aaa3f..ea01181 100644
 -}
 +// Scaffolding, not retail: with this explicit call the compiler emits ~CSnapToPoint and expands it in the deleting destructor.
 +// Internal to this file; never called.
-+void ReferenceDestructor(NCameraModes::CSnapToPoint* a) { a->NCameraModes::CSnapToPoint::~CSnapToPoint(); }
++void ReferenceDestructor(NCameraModes::CSnapToPoint* a) { a->NCameraModes::CSnapToPoint::~CSnapToPoint(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
  }

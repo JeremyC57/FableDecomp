@@ -5,9 +5,6 @@ owner	old	new	target
 00446be0	??1CGamePlayerInterface@@UAE@XZ	??1CGamePlayerInterface@@UAE@XZ	00446be0
 004fe030	??1CThingList@@QAE@XZ	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	004ab490
 004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe030
-00501d30	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0
-00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30
-00501d30	?NullChar@CCharString@@2DB	?NullChar@CCharString@@1DB	0129aaf4
 006f9be0	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	006f9be0
 0071b840	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	0071b840
 0071c360	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	0071c360
@@ -36,7 +33,6 @@ owner	old	new	target
 0040d350	?Load@CUserProfileManager@@QAEXXZ	?Load@CUserProfileManager@@QAEXXZ	0040d350
 00446be0	??1CGamePlayerInterface@@UAE@XZ	??1CGamePlayerInterface@@UAE@XZ	00446be0
 004fe030	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe030
-00501d30	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30
 006f9be0	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	006f9be0
 0071b840	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	0071b840
 0071c360	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	0071c360

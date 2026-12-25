@@ -12,6 +12,6 @@ namespace {
 // Scaffolding, not retail: Fable.exe has the constructor of the class body out of line here; this call, with inlining off, makes the compiler emit it.
 // Internal to this file; never called.
 #pragma inline_depth(0)
-void* ReferenceConstructor(CThing* a0, const C3DVector& a1, float& a2) { return new NCameraModes::CScriptModuleDollyThing(a0, a1, a2); }
+void* ReferenceConstructor(CThing* a0, const C3DVector& a1, float& a2) { return new NCameraModes::CScriptModuleDollyThing(a0, a1, a2); }   // Fidelity: scaffolding, not retail; unused: a call of the constructor, so that the compiler writes its copy
 #pragma inline_depth()
 }

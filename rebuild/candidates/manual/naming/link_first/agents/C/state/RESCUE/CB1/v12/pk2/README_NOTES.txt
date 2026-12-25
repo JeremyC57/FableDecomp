@@ -2,3 +2,4 @@ main, 25 Dec ~14:42 UTC (A says yes to /EHsc for 42 rows). README of C_PKTABLES_
 README of C_PKLISTS_1: which table and slot each home stands in (one table row per list class), C_PKTABLES_2 writes the tables; where the template names come from (PKCTRKeyedList, PKCTRMultiKeyedList, PKCTRUnkeyedList and their arguments), list of descriptive ones, no name twice.
 If the gate of C_PKTABLES_2 gets longer than ~40 min: cut at the bank and stream classes.
 CHECKED 25 Dec: all 13 are defined (selection COMDAT) in the object of their own parent file (parents 00c25230 00c252d0 00c25370 00c25410 00c25460 00c254b0 00c25500 00c25550 00c255a0 00c255f0 00c30450 00c304a0 00c3b580); these objects also hold the base templates' tables, which no instruction of Fable.exe's 14 functions stores.
+00c426c0 (rename to ?Open@StreamReader@@UAE_NPBXK@Z, class from libpk/CPKRiffReader.h, claim needed) into C_PKTABLES_2

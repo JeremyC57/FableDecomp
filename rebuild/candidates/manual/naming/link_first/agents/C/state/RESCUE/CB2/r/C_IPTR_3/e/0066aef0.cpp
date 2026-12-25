@@ -10,22 +10,25 @@
 // +0x0c, the inline body of CThing::GetPosition 0x004C73D0), dead flag bit 0 of +0x91.
 // Shape: the position reference is taken first; the alive test falls through to the creation, whose IsPosInMap argument is
 // pushed before the GetWorldMap virtual call; the new emitter is stored through a CIntelligentPointer temporary only when
-// non-null and returned either way; both other exits return PAttachedEmitter.GetPItem().
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGSOUNDEMITTER
+// non-null and returned either way; both other exits return PAttachedEmitter.Get().
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h and engine/CThingSoundEmitter.h in place of the local copies; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 class CThing;
-class CBaseObject;
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_CREATE
 #include "engine/C3DVector.h"
 class CTCPhysicsBase { public:
     unsigned char _pad00[0x0c];
     C3DVector Position;                                 // +0x0c
 };
 #include "engine/CThing.h"
+#include "engine/CThingSoundEmitter.h"
+#include "engine/CIntelligentPointer.h"
 class CWorldMap { public:
     bool IsPosInMap(const C3DVector& pos) const;        // 0x004FC600
 };
@@ -35,13 +38,15 @@ class CWorld { public:
     virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual CWorldMap* GetWorldMap();                   // slot 12 (+0x30)
 };
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
-class CThingSoundEmitter;
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThingSoundEmitter.h"
+class CTCBase { public:
+    virtual void v00();
+    CThing* ParentThing;                                // +0x04
+    bool ToBeRemoved;                                   // +0x08
+    bool IsInGlobalUpdateTCs;                           // +0x09
+    unsigned char _pad0a[2];
+protected:
+    CWorld& GetWorld() const;   // 0x00686A70
+};
 class CTCSoundPlayer : public CTCBase { public:
     CIntelligentPointer<CThingSoundEmitter> PAttachedEmitter;   // +0x0c
     private:
@@ -52,7 +57,7 @@ class CTCSoundPlayer : public CTCBase { public:
 CThingSoundEmitter* CTCSoundPlayer::CreatePAttachedEmitter(bool unattached)
 {
     const C3DVector& position = ParentThing->GetPhysicsTC()->Position;
-    CThing* current = ((CThing*)PAttachedEmitter.CBaseIntelligentPointer::GetPItem());
+    CThing* current = PAttachedEmitter.Get();
     if (!current || current->IsDead()) {
         if (GetWorld().GetWorldMap()->IsPosInMap(position)) {
             CThingSoundEmitter* emitter = CThingSoundEmitter::Create(position, ParentThing, unattached);
@@ -61,5 +66,5 @@ CThingSoundEmitter* CTCSoundPlayer::CreatePAttachedEmitter(bool unattached)
             return emitter;
         }
     }
-    return PAttachedEmitter.GetPItem();
+    return PAttachedEmitter.Get();
 }

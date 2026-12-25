@@ -1,0 +1,5 @@
+01215280	It frees the CSalMixerLimiterSSE2 whose constructor failed.
+0121528e	It frees the CSalMixerLimiterMMX whose constructor failed.
+0121529c	It frees the CSalOutputNull whose constructor failed.
+012152aa	It frees the CSalOutputKS whose constructor failed.
+012152b8	It frees the CSalOutputMM whose constructor failed.

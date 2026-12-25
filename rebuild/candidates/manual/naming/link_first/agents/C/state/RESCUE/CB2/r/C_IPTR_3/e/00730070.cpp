@@ -14,43 +14,75 @@
 //         UID +0x38, DayToBeRecreated +0x40, Respawnable +0x48; CThing type byte +0x10 (1 creature, 3 building);
 //         CThingAICreature HomeBuilding +0x168, WorkBuilding +0x170.
 // Name fix (agentNF6 2026-11-10): CTCVillageMember::GetPVillage 0x007EE540 is ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ (Ego_r.pdb / FableWin.pdb), was GetVillage.
-#include "fable_compiler.h"
-#include "engine/ETCInterfaceType.h"
-#define FABLE_RETAIL_CTCBASE
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGBUILDING
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "fable_compiler.h"
+#include "engine/CBaseObject.h"
 #include "engine/C3DVector.h"
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CThing;
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad08[0x10 - 8];
+    unsigned char ThingType;                        // +0x10 (1 creature, 3 building)
+    unsigned char _pad11[0x20 - 0x11];
+    unsigned long PresentBits[9];                   // +0x20
+    CInterfaceMap Interfaces;                       // +0x44
+    unsigned char _pad54[0xc];
+    void* PPositionData;                            // +0x60
+    unsigned char _pad64[0x91 - 0x64];
+    unsigned char Flags91;                          // +0x91 (bit 0: being destroyed)
+    FABLE_FORCEINLINE bool HasTC(long type) const
+    {
+        if (PresentBits[type >> 5] & (1UL << (type & 31)))
+            return true;
+        return false;
+    }
+    FABLE_FORCEINLINE CTCBase* GetTC(long type)
+    {
+        ETCInterfaceType key = (ETCInterfaceType)(type);
+        CInterfaceMap* map = &Interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(key);
+        CInterfaceMap::value_type* end = map->end();
+        return (it == end || type < it->first ? end : it)->second;
+    }
+    const C3DVector& GetPos() const;           // 0x004C73D0
+};
 #include "engine/CIntelligentPointer.h"
-class CThingAICreature;
-class CThingBuilding;
 
-inline bool IsAlive(const CThing* thing) { return thing && !(thing->IsDead()); }
+class CThingBuilding : public CThing { };
+class CThingAICreature : public CThing {
+public:
+    unsigned char _pad94[0x168 - 0x94];
+    CIntelligentPointer<CThingBuilding> HomeBuilding;   // +0x168
+    CIntelligentPointer<CThingBuilding> WorkBuilding;   // +0x170
+    void SetWorkBuilding(CThingBuilding* building); // 0x00512260
+    void SetHomeBuilding(CThingBuilding* building); // 0x00512210
+};
+inline bool IsAlive(const CThing* thing) { return thing && !(thing->Flags91 & 1); }
 // FableWin.pdb ??$IS_THING_ALIVE@V?$CIntelligentPointer@VCThingBuilding@@@@@@YI_NABV?$CIntelligentPointer@VCThingBuilding@@@@@Z: the
 // function template (engine/ThingAlive.h's IS_THING_ALIVE<T>), called out of line; NF55 2026-11-17, was a non-template overload.
 template <class T> bool __fastcall IS_THING_ALIVE(const T& thing);                  // 0x0065F8CA (T = CIntelligentPointer<CThingBuilding>)
 
 class CThingManager;
 class CWorld;
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
-#include "engine/CThingBuilding.h"
-#include "engine/CThingAICreature.h"
+class CTCBase {
+public:
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void OnVillageChanged();                // slot 6 (+0x18)
+    CThing* Thing;                                  // +0x04
+    unsigned char _pad08[4];
+protected:
+    CThingManager& GetThingManager();   // 0x00686AE0
+    CWorld& GetWorld() const;   // 0x00686A70
+};
 class CTCVillage : public CTCBase {
 public:
     void AddThingToVillage(CThing& thing);          // 0x0065B854 ?AddThingToVillage@CTCVillage@@QAEXAAVCThing@@@Z (Ego_r.pdb; NF168)
@@ -114,22 +146,22 @@ void CTCDummyVillager::OnInitialActivate()
             if (!IsAlive(c->WorkBuilding.Get()) && IS_THING_ALIVE(WorkBuilding)) {
                 Creature->SetWorkBuilding(WorkBuilding.Get());
                 CThingAICreature* creature = Creature.Get();
-                if (creature->HasTC(TCI_SHOP_KEEPER))
-                    creature->GetTC(TCI_SHOP_KEEPER)->OnVillageChanged();
+                if (creature->HasTC(0x90))
+                    creature->GetTC(0x90)->OnVillageChanged();
             }
             CThingAICreature* c2 = Creature.Get();
             if (!IsAlive(c2->HomeBuilding.Get()) && IS_THING_ALIVE(HomeBuilding))
                 Creature->SetHomeBuilding(HomeBuilding.Get());
-            if (Thing->HasTC(TCI_VILLAGE_MEMBER)) {
-                CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(TCI_VILLAGE_MEMBER))->GetPVillage();
+            if (Thing->HasTC(0x23)) {
+                CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(0x23))->GetPVillage();
                 if (village)
                     village->AddThingToVillage(*Creature.Get());
             }
         }
     }
-    if ((!Creature.Get() || (Creature->IsDead())) && CanBeRecreated() && GetWorld().PClock->Day >= DayToBeRecreated &&
-        Thing->HasTC(TCI_VILLAGE_MEMBER)) {
-        CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(TCI_VILLAGE_MEMBER))->GetPVillage();
+    if ((!Creature.Get() || (Creature->Flags91 & 1)) && CanBeRecreated() && GetWorld().PClock->Day >= DayToBeRecreated &&
+        Thing->HasTC(0x23)) {
+        CTCVillage* village = ((CTCVillageMember*)Thing->GetTC(0x23))->GetPVillage();
         if (village)
             CreateVillager(*village, village->Thing->GetPos(), false);
     }

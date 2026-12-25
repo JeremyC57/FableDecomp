@@ -1,0 +1,93 @@
+diff --git a/rebuild/src/compiled/00/6f/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_006f83c0.cpp b/rebuild/src/compiled/00/6f/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_006f83c0.cpp
+index aad7970..2259313 100644
+--- a/rebuild/src/compiled/00/6f/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_006f83c0.cpp
++++ b/rebuild/src/compiled/00/6f/CCombatActionGenericStrikeResponseBase_CCombatActionGenericStrikeResponseBase_006f83c0.cpp
+@@ -7,54 +7,37 @@
+ // Layout (retail = Ego_r.pdb - 0x18; CCombatActionBase is 0x114 bytes in retail): PThingThatHit +0x114, PointOfHit
+ //          +0x11c, DirectionOfHit +0x128, MoveOnHitOverride +0x134, CreateDustEffect +0x135, FrameForDust +0x138,
+ //          DustTravelDirection +0x13c.
+-// Shape: memberwise copy in declaration order (same form as the landed TrollThrowProjectile copy 0x008C7D80).
+-class CThingCreatureBase;
+-class CThing;
+-#include "engine/C3DVector.h"
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {         // CIntelligentPointer<const CThing>, vtable 0x01237F1C
+-public:
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
++// Shape: memberwise copy in declaration order: the compiler writes this constructor (compiler-generated in the type records of Ego_r.pdb and FableWin.pdb).
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has Fable.exe's whole list of functions.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_IMPLICIT_DTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_GENERIC_STRIKE_RESPONSE_PASS29
++#include "fable_string.h"
++#include "engine/ECombatAnimationHandedness.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCombatAction_GenericStrikeResponseBase.h"
+ 
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(const CCombatActionBase& other);                                                    // 0x0062F3B0
+-};
+-class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase { public:   // vtable 0x01264734; retail sizeof 0x148
+-    CIntelligentPointer<const CThing> PThingThatHit;      // +0x114
+-    C3DVector PointOfHit;                   // +0x11c
+-    C3DVector DirectionOfHit;               // +0x128
+-    bool MoveOnHitOverride;                 // +0x134
+-    bool CreateDustEffect;                  // +0x135
+-    long FrameForDust;                      // +0x138
+-    C3DVector DustTravelDirection;          // +0x13c
+-    virtual void v00();
+-    CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other);
+-};
+-
+-CCombatAction_GenericStrikeResponseBase::CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other)
+-    : CCombatActionBase(other)
+-    , PThingThatHit(other.PThingThatHit)
+-    , PointOfHit(other.PointOfHit)
+-    , DirectionOfHit(other.DirectionOfHit)
+-    , MoveOnHitOverride(other.MoveOnHitOverride)
+-    , CreateDustEffect(other.CreateDustEffect)
+-    , FrameForDust(other.FrameForDust)
+-    , DustTravelDirection(other.DustTravelDirection)
+-{
+-}
+\ No newline at end of file
++namespace {
++void* DefineConstructor(const CCombatAction_GenericStrikeResponseBase& action) { return new CCombatAction_GenericStrikeResponseBase(action); }      // Fidelity: scaffolding, not retail; unused: the implicit copy constructor gets its body here
++#pragma inline_depth(0)
++void* ReferenceConstructor(const CCombatAction_GenericStrikeResponseBase& action) { return new CCombatAction_GenericStrikeResponseBase(action); }   // Fidelity: scaffolding, not retail; unused: a call of it, so that the compiler writes it out of line
++#pragma inline_depth()
++}

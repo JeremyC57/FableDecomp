@@ -19,6 +19,7 @@ class CThing;
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGSOUNDEMITTER_SOUNDEMITTER
+#define FABLE_RETAIL_CTHINGSOUNDEMITTER_CREATE
 #include "engine/C3DVector.h"
 class CTCPhysicsBase { public:
     unsigned char _pad00[0x0c];

@@ -74,7 +74,6 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- The three Nymph teleport actions (tables 0x01282754, 0x012828A4 and 0x01282A04; rows 0x008CA780, 0x008CA7C0, 0x008CA800, 0x008CA860, 0x008CAAD0 and 0x008CAB70) stay short. The compiler expanded the constructor of the base class in the two derived ones, and the order of the functions in the PDBs shows one source file for all four. They follow in C_NYMPH_1, as one file with thin rows.
 - The other tables of the group ACTION follow in C_ACTION_2, C_ACTION_5, C_ACTION_6, C_ACTION_7 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

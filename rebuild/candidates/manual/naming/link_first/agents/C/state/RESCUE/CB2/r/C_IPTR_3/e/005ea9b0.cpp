@@ -14,16 +14,17 @@
 // byte at +0x59.
 // Shape: each lookup is the `T* p; GetInterface(type, &p);` out-parameter form whose miss path reads the never-written
 // local (it shares the dead defIndex argument slot with the key and the string temporaries).
-#include "fable_compiler.h"
-#include "engine/ETCInterfaceType.h"
-#define FABLE_RETAIL_CTCBASE
+// Class (account C, 2026-12-25): the shared engine/CIntelligentPointer.h in place of the local copy; the class table it writes has the one function of Fable.exe's (the deleting destructor).
 #define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGOBJECT
-#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "fable_compiler.h"
+#include "engine/CBaseObject.h"
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                                     // 0x0099EAE0
+};
 
 #include "engine/C3DVector.h"
 class CRightHandedSet { public:
@@ -36,14 +37,9 @@ class CRightHandedSet { public:
 };
 
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-
-class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
-class CThing;
 
 class CTCParamsBase;
 class CThing;
@@ -55,6 +51,39 @@ struct CGraphic {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void SetVisible(bool visible);              // +0x90
+};
+class CThing : public CBaseObject { public:
+    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
+    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
+    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+    virtual void SetActive(bool active);                // +0x70
+    unsigned char _pad08[0x20 - 0x08];
+    unsigned long m_presentBits[9];                     // +0x20
+    CInterfaceMap m_interfaces;                         // +0x44
+    unsigned char _pad54[0xc];
+    CGraphic*     Graphic;                              // +0x60
+    unsigned char _pad64[0x91 - 0x64];
+    unsigned char _flags91;                             // +0x91
+    const C3DVector& GetPos() const;               // 0x004C73D0
+    CTCBase* AddTC(const CCharString& name, bool flag, const CTCParamsBase* params);   // 0x004C9D60
+    template <class T>
+    FABLE_FORCEINLINE void GetInterface(long type, T** out)
+    {
+        if (m_presentBits[type >> 5] & (1UL << (type & 31))) {
+            ETCInterfaceType key = (ETCInterfaceType)(type);
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(key);
+            *out = (T*)((it == map->end() || type < it->first) ? map->end() : it)->second;
+        }
+    }
+};
+#include "engine/CIntelligentPointer.h"
+
+class CThingObject : public CThing { public:
+    static CThingObject* __fastcall Create(long defIndex, const C3DVector& pos, long playerNumber, const CRightHandedSet* rh,
+                                           unsigned long flags, const CCharString& name);   // 0x00703210 (Ego_r.pdb)
 };
 
 struct CTCOwnedEntityA {                                // interface 0x32
@@ -74,11 +103,9 @@ struct CTCInterface5B {                                 // interface 0x5b
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
    // 0x00449700 (Ego_r.pdb)
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
-#include "engine/CThingObject.h"
+class CTCBase { protected:
+    const CPlayerManager& PeekPlayerManager() const;   // 0x00686D50 (Ego_r.pdb CTCBase, protected)
+};
 
 class CTCTavernGame : public CTCBase { public:
     void*   __vftable;                                  // +0x00
@@ -96,14 +123,14 @@ CThingObject* CTCTavernGame::CreateGamePiece(long defIndex)
     piece->_flags91 |= 2;
     piece->AddTC("CTCCreatedEntity", false, 0);
     CTCOwnedEntityA* owned;
-    piece->GetInterface(TCI_CREATED_ENTITY, &owned);
+    piece->GetInterface(0x32, &owned);
     owned->POwner = CIntelligentPointer<const CThing>(ParentThing);
     piece->AddTC("CTCOwnedEntity", false, 0);
     CTCOwnedEntity* entity;
-    piece->GetInterface(TCI_OWNED_ENTITY, &entity);
+    piece->GetInterface(0x33, &entity);
     entity->SetPOwner(ParentThing);
     CTCInterface5B* tc5b;
-    piece->GetInterface(TCI_GRAPHIC_APPEARANCE_NEW, &tc5b);
+    piece->GetInterface(0x5b, &tc5b);
     tc5b->Flags |= 2;
     piece->SetActive(false);
     return piece;
