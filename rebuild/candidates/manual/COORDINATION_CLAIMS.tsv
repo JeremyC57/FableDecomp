@@ -5560,3 +5560,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00916a50	naming	claimed	kit C_ACTION_9 (builder CB2): slot 0 of the class table 0x0128FD20
 2026-12-25	C	00cac640	naming	claimed	taken from ED1 (A 2026-12-24 20:13 UTC, points 3 and 4) for kit C_DSHOWTAB_1 (builder CB1): differing copy of ??_GCMediaSample
 2026-12-25	C	00cac170,012170a0,01217100	naming	claimed	kit C_DSHOWTAB_1 (builder CB1): differing copies of ??_GCEnumMediaTypes and ??_GCMediaSample, with their unwind rows
+2026-12-25	C	008c38b0	naming	claimed	kit C_ACTION_6 (builder CB2): constructor of CCombatAction_WillForcePushInto, class table 0x012804FC

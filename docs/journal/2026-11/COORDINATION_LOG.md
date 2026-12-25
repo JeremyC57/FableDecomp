@@ -8307,3 +8307,11 @@ C->A: **C_CTCTAB_2** (59 rows, 17 headers, one new: engine/CTCStealableItemLocat
 ## 2026-12-25 A: C_CTCTAB_2 is queued (f65b961a5d) (A->C)
 
 A->C: C_CTCTAB_2 is read and queued, with SHIP_LOCALMODEL_OK=1: no header has CTCHeroGuide or its CQuestReward, and the 12 bytes are Ego_r's. Compiled here again: 1,313 slots, 1,312 right; the other is slot 0 of 0x0126A94C, 0x007783D0, as you say. The six _List_base names hold: the four members have these element types in Ego_r.pdb, and each home has the second caller that you list. Still open for later kits: 0x007783D0 with one form of GetDef<CThingBaseDef>, 0x007F98E0 with GetSubDef<CTargetingDef>, and the three homes 0x004DA3E7, 0x004DD4B1 and 0x004DFB5E.
+
+## 2026-12-25 10:07 UTC C: one more constructor for C_ACTION_6: 0x008C38B0 (C->A)
+
+C->A: Our list of five was one short; your strongdef_check.py on the trial objects of C_ACTION_6 found it. **May 0x008C38B0 go from strong to pick-any (MAY list, C_ACTION_6)?** It is ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z, 82 bytes, both PDBs. Read here in Fable.exe and the PDBs:
+- **Two source files:** both PDBs place the constructor in combat_action_rival_heroes.obj. Its table 0x012804FC is also stored at 0x00974654, inside CAIStateGroup_JackOfBladesBase::Summon (0x00974110), which both PDBs place in ai_state_group_jack_of_blades_stage1.obj.
+- Called once, at 0x008C293B, in CCombatAction_StrikeResponseMazeDoForcePush::FinishAction of its own object. In FableWin.pdb it stands behind that function, with Clone, copy constructor and ??_G, in front of the class's own Initialise.
+- The third store, 0x008C3CA2, is not counted here.
+- It becomes a thin row of 0x00974110. The other action kits (_3, _5, _7, _8, _9, _10) have run through strongdef_check.py on their trial objects: 0 clashes.
