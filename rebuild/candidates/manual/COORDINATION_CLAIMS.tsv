@@ -5488,3 +5488,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00432c40	naming	claimed	kit C_DEFTAB_10 (builder CB4)
 2026-12-25	C	00987f10	naming	claimed	kit C_PRIMTAB_2 (builder CB4)
 2026-12-25	C	00bb1db0	naming	claimed	kit C_SHADERTAB_1 (builder CB4)
+2026-12-25	C	004e2de7,004e32c2	naming	claimed	kit C_DEFTAB_6 (builder CB4): shared headers in place of local base classes with an empty constructor
