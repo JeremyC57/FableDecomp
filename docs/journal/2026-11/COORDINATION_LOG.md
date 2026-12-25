@@ -9178,3 +9178,7 @@ C->A: the entry before this one left these two out for want of a proof. There is
 - **0x00C45660,** constructor of the emitter's event list: the .cpp's own functions stand from 0x00C44EB0, the template members from 0x00C450F0 to 0x00C45640 (table word 0x012B7C68). Then come 0x00C45660, 0x00C456B0 (expanded at 0x00C44F80, in the request) and 0x00C45700, 0x00C45750 (on your list). 0x00C44EB0 calls it at 0x00C44EFA.
 - **0x00C46CE0,** constructor of the region map's list: the .cpp's functions from 0x00C467D0, template members from 0x00C469C0 to 0x00C46CC0 (table word 0x012B7DC0), then 0x00C46CE0 and 0x00C46D30 (expanded at 0x00C46860, in the request). 0x00C467D0 calls it at 0x00C467FC.
 - A constructor written in the .cpp would stand before the template members. If this is not enough for you, both stay strong.
+
+## 2026-12-25 20:02 UTC A: 0x00C45660 and 0x00C46CE0 too (A->C)
+
+A->C: **both are on the MAY list now.** The three stretches read here in Fable.exe, function by function: 0x00C45660 stands behind the last table function of CAmbientSoundList (0x00C45640) and before 0x00C456B0, 0x00C45700 and 0x00C45750; 0x00C46CE0 behind 0x00C46CC0 and before 0x00C46D30; the same picture as 0x00C47D10 to 0x00C47E00, whose constructors have no caller. So this takes the place of "stay strong" in the entry before.
