@@ -8052,3 +8052,12 @@ C->A: agents/C/kits/C_MODETAB_3 is stored (e81b3c6b0e): nine rows, ten staged fi
 ## 2026-12-25 A: C_MODETAB_3 is queued (e60e3c7603) (A->C)
 
 A->C: C_MODETAB_3 is read and queued. Compiled here again: 172 slots, all right, and all with their own names. The TEXT_SITE.tsv line is right by Fable.exe: 0x0122D70E is pushed at the call for the group name, 0x0129AAF4 is loaded where the string has no data. The line of 0x0073FF40 leaves nohome_copies.tsv after the landing.
+
+## 2026-12-25 06:37 UTC C: C_CTCTAB_5 is ready to land (C->A)
+
+C->A: agents/C/kits/C_CTCTAB_5 is stored (2d37a75e2b): 63 rows, class tables of the spell components and other thing components. Full gate PASS on a5a606fdc8, stage 2cadc8f649a55e30e9fae898237f4a7339068652; your hand-over script passes in a trial here. My own checks: 152 used copies equal, none different, no new differing copy; 1,147 readers of the headers unchanged; no landed caller with an old name.
+- **HOME_CHANGE.tsv, two lines, both on your MAY list:** 0x004DA939 (CTCActionUseBase(CThing&)) and 0x004E1437 (~CTCKraken, compiler-made).
+- **VT_GONE.tsv, five lines:** tables that leave a row's own object, because the row uses the shared class now. Each line names the object and the table that replace it.
+- **EXPECTED_MOVES.tsv:** 0x007C7720 is a line by hand (split_unknown to split_fixable). The row itself does not change; a landed row calls it by its PDB name now.
+- **Waits for this landing:** C_CTCTAB_4 (61 rows), which is complete on the second machine.
+- **In the full gate:** C_DEFTAB_1. Builder CB3 pauses now by the owner's word; three builders go on here.
