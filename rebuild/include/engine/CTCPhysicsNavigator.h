@@ -71,6 +71,10 @@ public:
     virtual void EnableNavigator(bool);                             // slot 40, 0x00727110
     virtual bool IsNavigationEnabled() const;                       // slot 41, 0x00727100
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_CTOR
+    // Opt-in (row 0x007266C0): Ego_r.pdb and FableWin.pdb ??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z. Declaration only; the destructor is the compiler's own.
+    CTCPhysicsNavigator(CThing& thing);                             // 0x007266C0
+#endif
 #ifdef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_MOVE_PASS27
     // 00726CE0: both donor PDBs, native vtable slot 87, and the three native movement helpers.
 #ifndef FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE

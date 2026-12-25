@@ -1,33 +1,30 @@
 // CTCPhysicsControlled::CTCPhysicsControlled(CThing& thing) -- CTCPhysicsStandard base, both forced-move bits cleared, RenderZOffset and LastRenderZOffset zeroed
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00724F50, 45 bytes. Stores vtable 0x0126616C = CTCPhysicsControlled (rtti-vtables.tsv).
-// Callees: CTCPhysicsStandard::CTCPhysicsStandard @ 0x00723FD0 (manifest "CTCActivationTrigger::CTCActivationTrigger", propagated).
-// Layout (PDB CTCPhysicsControlled, 0xac; no engine header): ImpulseVelocity +0x88, ForcedMoveToPos +0x94,
-//   {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xa0, RenderZOffset +0xa4, LastRenderZOffset +0xa8.
-// Shape: everything is stored before the vtable as body assignments in source order: the bit pair cleared in one `and 0FCh`,
+// Leaf: ??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00724F50, 45 bytes; stores the class table 0x0126616C. Callee: CTCPhysicsStandard::CTCPhysicsStandard(CThing&) 0x00723FD0.
+// Shape: everything is stored before the class table as body assignments in source order: the bit pair cleared in one `and 0FCh`,
 //   then the two floats from the xor zero register (as initialisers the floats are stored first).
-// Leaf: ??0CTCPhysicsControlled
-// Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCPhysicsControlled@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-class CThing;
-
-#include "engine/C3DVector.h"
-
-struct CTCPhysicsStandard {
-    virtual void v000();
-    unsigned char _base[0x84];              // +0x04 CTCPhysicsBase + CTCPhysicsStandard members
-    CTCPhysicsStandard(CThing& thing);      // 0x00723FD0
-};
-
-struct CTCPhysicsControlled : CTCPhysicsStandard {
-    C3DVector ImpulseVelocity;              // +0x88
-    C3DVector ForcedMoveToPos;              // +0x94
-    bool      ForcedMoveToPosSet : 1;       // +0xa0 bit 0
-    bool      ForcedMoveToPosUsePhysics : 1;// +0xa0 bit 1
-    float     RenderZOffset;                // +0xa4
-    float     LastRenderZOffset;            // +0xa8
-    virtual void v000();
-    CTCPhysicsControlled(CThing& thing);
-};
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+#define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_SETPHYSICSMESHBANKINDEX
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_VSLOTS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHONGROUND
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_UPDATEINTERPOLATION
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE_OVERRIDE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED
+#define FABLE_RETAIL_CTCPHYSICSCONTROLLED_VTABLE
+#include "engine/CTCPhysicsControlled.h"
 
 CTCPhysicsControlled::CTCPhysicsControlled(CThing& thing)
     : CTCPhysicsStandard(thing)

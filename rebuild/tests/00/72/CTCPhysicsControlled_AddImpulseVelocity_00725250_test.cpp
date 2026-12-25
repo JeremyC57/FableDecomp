@@ -1,21 +1,19 @@
+// Behaviour test for 0x00725250 CTCPhysicsControlled::ApplyControlledImpulse: runs the row's own function: the impulse is added to ImpulseVelocity.
 #include <cstdio>
-class C3DVector { public:
-    float X, Y, Z;
-    C3DVector& operator+=(const C3DVector& v) { X += v.X; Y += v.Y; Z += v.Z; return *this; }
-};
-struct CTCPhysicsControlled {
-    C3DVector ImpulseVelocity;
-    C3DVector ForcedMoveToPos;
-    void AddImpulseVelocity(const C3DVector& v) { ImpulseVelocity += v; }
-};
+#include <cstring>
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+#include "engine/C3DVector.h"
+class CTCPhysicsControlled { public: virtual void ApplyControlledImpulse(const C3DVector& impulse); };
+static unsigned char g_body[0xb0];
 int main()
 {
-    CTCPhysicsControlled c;
-    c.ImpulseVelocity.X = 1.0f; c.ImpulseVelocity.Y = 2.0f; c.ImpulseVelocity.Z = 3.0f;
-    c.ForcedMoveToPos.X = c.ForcedMoveToPos.Y = c.ForcedMoveToPos.Z = 9.0f;
-    C3DVector d; d.X = 0.5f; d.Y = -2.0f; d.Z = 10.0f;
-    c.AddImpulseVelocity(d);
-    if (c.ImpulseVelocity.X != 1.5f || c.ImpulseVelocity.Y != 0.0f || c.ImpulseVelocity.Z != 13.0f || c.ForcedMoveToPos.X != 9.0f) { std::printf("00725250_TEST FAIL\n"); return 1; }
-    std::printf("00725250_TEST PASS\n");
-    return 0;
+    std::memset(g_body, 0xff, sizeof(g_body)); float value[3] = { 1.0f, 2.0f, 3.0f }; std::memcpy(g_body + 0x88, value, 12);
+    C3DVector impulse; impulse.X = 0.5f; impulse.Y = -4.0f; impulse.Z = 8.0f;
+    ((CTCPhysicsControlled*)g_body)->CTCPhysicsControlled::ApplyControlledImpulse(impulse);
+    std::memcpy(value, g_body + 0x88, 12); CHECK(value[0] == 1.5f && value[1] == -2.0f && value[2] == 11.0f);
+    CHECK(impulse.X == 0.5f && impulse.Y == -4.0f && impulse.Z == 8.0f);
+    int i; for (i = 0; i < 0xb0; ++i) if (i < 0x88 || i >= 0x88 + 12) CHECK(g_body[i] == 0xff);
+    std::printf(g_failed ? "00725250_TEST FAIL\n" : "00725250_TEST PASS\n");
+    return g_failed;
 }

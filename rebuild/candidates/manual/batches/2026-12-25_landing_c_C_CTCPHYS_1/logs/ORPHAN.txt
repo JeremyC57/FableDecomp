@@ -1,0 +1,34 @@
+orphan check: 29 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13839 live self addresses added)
+orphan check: 29 symbols lose their last address
+orphan check: 7907 landed candidate objects
+orphan check: preprocessor cache 6767 hits, 1400 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 7900 hits (260 of them thin rows read from their unit), 7 compiled ($S/orphan_cache)
+  ??1CBase_00686830@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CSharedOwner_006b14f0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?AddImpulse@CTCPhysicsNavigator_Methods@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AddImpulseVelocity@CTCPhysicsControlled@@QAEXABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsBase_dtor@@YIXPAVCTCPhysicsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsBase_scalar_deleting_destructor@@YIPAXPAVCTCPhysicsBase@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsControlled_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsControlled@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsNavigator_Notify@@YIHPAXHPBUVec3@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsNavigator_SetPosition@@YIXPAXHPBUVec3@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsNavigator_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsNavigator@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsStandard_IsOnAnyStationarySurface@@YI_NPAUCTCPhysicsStandard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ClearMovement@CTCPhysicsControlled@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCPhysicsLight@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetRHSet@CTCPhysicsBase_Methods@@QBE?AVCRightHandedSet@@M@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasCollidedWithThingAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NPBV1@ABVC3DVector@@PAVCPhysicsCollideResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?HasSphereSphereCollidedAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ResetInterpolation@CTCPhysicsBase_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCPhysicsLight@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetThingStandingOn@CTCPhysicsBase_Methods@@QAEXPAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOnSurface@CTCPhysicsStandard@@QAEXABUCThingVector@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared

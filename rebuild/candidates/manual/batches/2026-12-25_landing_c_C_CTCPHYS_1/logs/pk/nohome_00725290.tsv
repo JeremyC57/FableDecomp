@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??0CPhysicsCollideResponse@@QAE@XZ
+??HC3DVector@@QBE?BV0@ABV0@@Z
+?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ
+?GetRadius@CTCPhysicsBase@@QBEMXZ
+?begin@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+?end@?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEPAPAVCThing@@XZ
+_fabsf

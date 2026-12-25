@@ -1,24 +1,24 @@
+// Behaviour test for 0x00723630 CTCPhysicsStandard::EnablePhysics: runs the row's own function.
 #include <cstdio>
-// Behaviour model of CTCPhysicsStandard::SetPhysicsEnabled (0x00723630, slot 36)
-class C3DVector { public: float X, Y, Z; };
-struct CTCPhysicsStandard {
-    C3DVector Velocity; bool Moving, OldMoving, OnGround, OnMesh, PhysicsEnabled; int movingCalls; void* standingOn;
-    void SetAsMoving(bool m) { Moving = m; ++movingCalls; }
-    void SetThingStandingOn(void* p) { standingOn = p; }
-    void SetPhysicsEnabled(bool enabled) {
-        PhysicsEnabled = enabled;
-        if (enabled) { Velocity.X = Velocity.Y = Velocity.Z = 0.0f; SetAsMoving(true); OnGround = false; OnMesh = false; SetThingStandingOn(0); return; }
-        Moving = false; OldMoving = true;
-    } };
+#include <cstring>
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static int g_stands = 0; static const void* g_on = (void*)1; static const void* g_self = 0;
+static int g_moves = 0; static bool g_moving = false; static unsigned char g_body[0x88];
+class CTCPhysicsBase { public: void SetAsMoving(bool moving); void SetThingStandingOn(const CTCPhysicsBase* other) const; };
+void CTCPhysicsBase::SetAsMoving(bool moving) { ++g_moves; g_moving = moving; CHECK(g_stands == 0); }
+void CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase* other) const { ++g_stands; g_self = this; g_on = other; CHECK((g_body[0x84] & 0x30) == 0); }
+class CTCPhysicsStandard { public: virtual void EnablePhysics(bool enabled); };
 int main()
 {
-    int dummy;
-    CTCPhysicsStandard s = { { 1, 2, 3 }, false, false, true, true, false, 0, &dummy };
-    s.SetPhysicsEnabled(true);
-    if (!s.PhysicsEnabled || s.Velocity.X || s.Velocity.Y || s.Velocity.Z || !s.Moving || s.OnGround || s.OnMesh || s.standingOn || s.movingCalls != 1)
-    { std::printf("00723630_TEST FAIL\n"); return 1; }
-    s.SetPhysicsEnabled(false);
-    if (s.PhysicsEnabled || s.Moving || !s.OldMoving || s.movingCalls != 1) { std::printf("00723630_TEST FAIL\n"); return 1; }
-    std::printf("00723630_TEST PASS\n");
-    return 0;
+    CTCPhysicsStandard* self = (CTCPhysicsStandard*)g_body; std::memset(g_body, 0xff, sizeof(g_body)); g_body[0x85] = 0xfb;
+    self->CTCPhysicsStandard::EnablePhysics(true);
+    CHECK(g_body[0x85] == 0xff && g_body[0x84] == 0xcf && g_moves == 1 && g_moving && g_stands == 1 && g_self == g_body && g_on == 0);
+    int i; for (i = 0x28; i < 0x34; ++i) CHECK(g_body[i] == 0);
+    CHECK(g_body[0x27] == 0xff && g_body[0x34] == 0xff && g_body[0x3c] == 0xff);            // SetAsMoving is called for the moving bits
+    std::memset(g_body, 0, sizeof(g_body)); g_body[0x84] = 0x30; g_body[0x85] = 0x04; g_body[0x28] = 9; g_body[0x3c] = 0x01;
+    self->CTCPhysicsStandard::EnablePhysics(false);
+    CHECK(g_body[0x85] == 0 && g_body[0x84] == 0x30 && g_body[0x28] == 9 && g_body[0x3c] == 0x02 && g_moves == 1 && g_stands == 1);
+    std::printf(g_failed ? "00723630_TEST FAIL\n" : "00723630_TEST PASS\n");
+    return g_failed;
 }

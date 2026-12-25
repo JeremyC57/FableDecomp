@@ -1,0 +1,5 @@
+# leaf ??0CTCPhysicsLight@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	006b0ef0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ
+EQ	EQ	006b0f50	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCPhysicsDef@@@@QAE@XZ
+EQ	EQ	006b14f0	a2,b,c	pickany	35	35	n	y	??1CTCPhysicsBase@@UAE@XZ
+EQ	EQ	00723450	b,c	pickany	30	30	n	y	??_GCTCPhysicsLight@@UAEPAXI@Z

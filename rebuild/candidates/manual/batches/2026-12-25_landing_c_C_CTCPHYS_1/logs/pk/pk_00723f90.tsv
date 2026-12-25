@@ -1,0 +1,8 @@
+# leaf ??1CTCPhysicsStandard@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRightHandedSet@@QAE@XZ
+EQ	EQ	006b0ef0	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCPhysicsDef@@@@QAEXXZ
+EQ	EQ	006b0f50	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCPhysicsDef@@@@QAE@XZ
+EQ	EQ	006b14f0	b,c	pickany	35	35	n	n	??1CTCPhysicsBase@@UAE@XZ
+EQ	EQ	00723fd0	b,c	strong	50	50	n	n	??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z
+EQ	EQ	00724de0	c	pickany	78	78	n	y	??_GCTCPhysicsStandard@@UAEPAXI@Z

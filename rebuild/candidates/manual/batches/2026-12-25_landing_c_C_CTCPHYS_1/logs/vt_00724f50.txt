@@ -1,0 +1,3 @@
+00724f50.obj ??_7CTCPhysicsControlled@@6B@ retail 0126616c slots 99 OK notes 0
+  0 OK 00725ef0 ??_ECTCPhysicsControlled@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

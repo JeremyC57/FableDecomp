@@ -955,7 +955,6 @@ _GetCellBoundingBox_callee_005ba9f9	005ba9f9	005baeac
 ?insert@?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE?AU?$_List_iterator@U?$pair@VCWideString@@J@std@@@2@U32@ABU?$pair@VCWideString@@J@2@@Z	005d8626	005d86b2
 ?Release@COwner@@QAEXH@Z	005bc499	005d8e20
 ??_7CTCWeapon@@6B@	012554fc	005da6a0
-??1CBase_00686830@@QAE@XZ	00686830	006b14f0
 ?Cons_val@InnerAlloc@@QAEXPAUPair@@PBU2@@Z	0044fc00	005dbe30
 ?ReadString@CDataInputStream@@QAE?AVCCharString@@K@Z	00996be0	005dbf50
 ?inner_cons@@YIXPAXPAUPairV@@PAUPair@@1@Z	005db6b0	005dc000
@@ -1458,7 +1457,6 @@ __CIfmod	00bfeb28	006f99b0
 ??_7CTCPhysicsStandard@@6B@	01265f84	00723fd0
 ??_7CTCPhysicsControlled@@6B@	0126616c	00724f50
 ??_7CTCPhysicsNavigator@@6B@	01266314	007266c0
-?CTCPhysicsNavigator_Notify@@YIHPAXHPBUVec3@@@Z	006b0c10	00726750
 ?UpdateMorphSet@CTCRandomAppearanceMorph@@AAEXXZ	007280c0	00728400
 ??_7CTCCreatureExpression@@6B@	012665cc	00729360
 ?push_front@?$list@VCExpressionState@CTCCreatureExpression@@V?$allocator@VCExpressionState@CTCCreatureExpression@@@std@@@std@@QAEXABVCExpressionState@CTCCreatureExpression@@@Z	00729960	007293a0
@@ -9993,7 +9991,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?__make_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@0PAH@Z	0071fe70	00721400
 ?sort_heap@@YIXPAUSMorphWeight@@0VCIsSkeletalMorphLowerPriorityThan@@@Z	00720d30	00721400
 ?ConstructFromParams@CTCPhysicsBase@@UAEXABVCTCParamsBase@@@Z	006af700	00723570
-?SetThingStandingOn@CTCPhysicsBase@@QAEXPAV1@@Z	006af6d0	00723630
 ??0CTCPhysicsBase@@QAE@AAVCThing@@@Z	006b0730	00723fd0
 ??$__find_if@PAPAVCThing@@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@0VCIsCreatureIsIntersecting@@ABUrandom_access_iterator_tag@0@@Z	00724a90	00724240
 ??$remove_copy_if@PAPAVCThing@@PAPAV1@VCIsCreatureIsIntersecting@@@std@@YIPAPAVCThing@@PAPAV1@00VCIsCreatureIsIntersecting@@@Z	00724a50	00724240
@@ -10259,8 +10256,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?GetSphereIntersectionFromTo@CPhysicsMeshObject@@QBE_NMABVC3DVector@@0AAVCMeshIntersectionData@@@Z	00a120d0	00880640
 ?HasSphereCylinderCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	008802b0	00880730
 ?HasSphereMeshCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	00880640	00880730
-?HasSphereSphereCollidedAt@CTCPhysicsBase@@QBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	008803e0	00880730
-?HasSphereSphereCollidedAt@CTCPhysicsBase_Methods@@QAE_NPAU1@ABVC3DVector@@1@Z	008803e0	00880800
 ??F?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@std@@QAEAAU01@XZ	00882e50	00883fd0
 ?_M_insert@?$_Rb_tree@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@PAU123@U?$_Identity@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@U?$less@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@V?$allocator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@5@@std@@AAE?AU?$_Rb_tree_iterator@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@U?$_Nonconst_traits@PAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@@std@@@2@PAU_Rb_tree_node_base@2@0ABQAUCStackEntry@CScreenEffectPriorityStack@NScreenEffect@@0@Z	00883920	00883fd0
 ?resize@?$vector@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@V?$allocator@UCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@std@@@std@@QAEXIABUCThemeWeight@CEnvironmentThemePriorityStackEntry@NEnvironmentInternal@@@Z	00889440	00887330
@@ -10326,7 +10321,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0CCreatureAction_DragonStrafeOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4ad0	008e07f0
 ?GetPos@CThing@@QBEABVC3DVector@@XZ	004c73d0	008e07f0
 ?GetGroundSizeZAt@CTCPhysicsBase@@IBEMABVC3DVector@@@Z	00880200	008e5480
-?GetOnSurfaceParameters@CTCPhysicsStandard@@QAEXABUCThingVector@@AA_N1ABVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e55e0
 ??0CCreatureAction_BriarRoseConcentrateInto@@QAE@PAVCThingCreatureBase@@PAVCBaseObject@@_N@Z	008e8bb0	008e8940
 ?ChangeMesh@CTCDegradableBase@@AAEXABVCEngineGraphic@@@Z	008ec9c0	008ecac0
 ?GetDegradableInfoForHealthPercentage@CTCDegradableBase@@AAEPBVCDegradableInfo@@M@Z	008ec940	008ecac0
@@ -38688,9 +38682,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CTCOracleMinigame_dtor@@YIXPAVCTCOracleMinigame@@@Z	007e7030	007e7010
 ?CTCOverheadDisplay_dtor@@YIXPAVCTCOverheadDisplay@@@Z	007b80b0	007b8090
 ?CTCPerceiveThing_dtor@@YIXPAVCTCPerceiveThing@@@Z	007462f0	007462d0
-?CTCPhysicsBase_dtor@@YIXPAVCTCPhysicsBase@@@Z	006b14f0	006b14d0
-?CTCPhysicsControlled_dtor@@YIXPAUCTCPhysicsControlled@@@Z	00723f90	00725ef0
-?CTCPhysicsNavigator_dtor@@YIXPAUCTCPhysicsNavigator@@@Z	00723f90	00727200
 ?CTCPhysicsRigidBody_dtor@@YIXPAUCTCPhysicsRigidBody@@@Z	0075a480	0075c020
 ?CTCQuestCompletionUI_dtor@@YIXPAVCTCQuestCompletionUI@@@Z	005e41e0	005e9800
 ?CTCScriptedControl_dtor@@YIXPAVCTCScriptedControl@@@Z	00719c70	00719c50
@@ -38834,7 +38825,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCNoiseDef@@QAEXXZ	009fc550	0044f71b
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
 ?Dtor@CTCPhysicalShieldSpell@@QAEXXZ	0079e990	0079f510
-?Dtor@CTCPhysicsLight@@QAEXXZ	006b14f0	00723450
 ?Dtor@CTCQuickAccessMenu@@QAEXXZ	00625a20	00628610
 ?Dtor@CTCRandomAppearanceMorph@@QAEXXZ	00727b40	00728590
 ?Dtor@CTCShapeManager@@QAEXXZ	00762110	00765810
@@ -47476,3 +47466,24 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??1CTCHeroMorph@@UAE@XZ	007223d0	007223b0
 ??_GCTCBulletTime@@UAEPAXI@Z	0079dc90	0079dc90
 ?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z	007edcd0	007edcd0
+?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z	006af6d0	006af6d0
+?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	006afbf0	006afbf0
+?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ	006b0150	006b0150
+?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z	006b1450	006b1450
+??_GCTCPhysicsBase@@UAEPAXI@Z	006b14d0	006b14d0
+??1CTCPhysicsBase@@UAE@XZ	006b14f0	006b14d0
+??_GCTCPhysicsLight@@UAEPAXI@Z	00723450	00723450
+?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ	00723a60	00723a60
+?ResetMovementState@CTCPhysicsControlled@@UAEXXZ	00724fc0	00724fc0
+?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z	00725250	00725250
+?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	00725290	00725290
+??_GCTCPhysicsControlled@@UAEPAXI@Z	00725ef0	00725ef0
+??1CTCPhysicsStandard@@UAE@XZ	00723f90	00725ef0
+?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	00726750	00726750
+?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z	00726780	00726780
+??_GCTCPhysicsNavigator@@UAEPAXI@Z	00727200	00727200
+?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	008803e0	008803e0
+?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z	00880510	00880510
+?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z	00880800	00880800
+?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z	008e5480	008e5480
+?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z	008e55e0	008e55e0

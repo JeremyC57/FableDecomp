@@ -1,0 +1,80 @@
+addr       parity           behav  name
+006af790   RELOCATION_MATCH PASS   ResetInterpolation
+006b1450   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+006b1450   RELOCATION_MATCH PASS   GetRHSet
+00723450   WARN STANDIN_LEAF ??_GCTCPhysicsLight@@UAEPAXI@Z (catalog CTCPhysicsLight::`scalar_deleting_destructor'; names another function)
+00723450   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00723fd0   RELOCATION_MATCH PASS   CTCPhysicsStandard
+00724fc0   MATCH            PASS   ResetMovementState
+00725ef0   WARN STANDIN_LEAF ??_GCTCPhysicsControlled@@UAEPAXI@Z (catalog CTCPhysicsControlled::`scalar_deleting_destructor'; names another function)
+00725ef0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008803e0   WARN SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+008803e0   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+008803e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008803e0   RELOCATION_MATCH PASS   HasSphereSphereCollidedAt
+008e5480   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e5480   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e5480   RELOCATION_MATCH PASS   GetOnSurfaceParameters
+
+WINS: 8
+  006af790 RELOCATION_MATCH CTCPhysicsBase::?ResetInterpolation@CTCPhysicsBase@@UAEXXZ
+  006b1450 RELOCATION_MATCH CTCPhysicsBase::?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z
+  00723450 RELOCATION_MATCH CTCPhysicsLight::??_GCTCPhysicsLight@@UAEPAXI@Z
+  00723fd0 RELOCATION_MATCH CTCPhysicsStandard::??0CTCPhysicsStandard@@QAE@AAVCThing@@@Z
+  00724fc0 MATCH CTCPhysicsControlled::?ResetMovementState@CTCPhysicsControlled@@UAEXXZ
+  00725ef0 RELOCATION_MATCH CTCPhysicsControlled::??_GCTCPhysicsControlled@@UAEPAXI@Z
+  008803e0 RELOCATION_MATCH CTCPhysicsBase::?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+  008e5480 RELOCATION_MATCH CTCPhysicsStandard::?GetOnSurfaceParameters@CTCPhysicsStandard@@IBEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AA_N1AAVC3DVector@@AAPAVCTCPhysicsBase@@@Z
+addr       parity           behav  name
+006afbf0   RELOCATION_MATCH PASS   DrawGetPhysicsDebugInfo
+006b14d0   WARN STANDIN_LEAF ??_GCTCPhysicsBase@@UAEPAXI@Z (catalog CTCPhysicsBase::`scalar_deleting_destructor'; names another function)
+006b14d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00723630   RELOCATION_MATCH PASS   EnablePhysics
+00724de0   WARN STANDIN_LEAF ??_GCTCPhysicsStandard@@UAEPAXI@Z (catalog CTCPhysicsStandard::`scalar_deleting_destructor'; names another function)
+00724de0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00725250   MATCH            PASS   ApplyControlledImpulse
+007266c0   RELOCATION_MATCH PASS   CTCPhysicsNavigator
+00880510   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+00880510   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00880510   RELOCATION_MATCH PASS   HasSphereSphereCollidedFromTo
+008e55e0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+008e55e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008e55e0   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+008e55e0   RELOCATION_MATCH PASS   UpdateOnSurface
+
+WINS: 8
+  006afbf0 RELOCATION_MATCH CTCPhysicsBase::?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z
+  006b14d0 RELOCATION_MATCH CTCPhysicsBase::??_GCTCPhysicsBase@@UAEPAXI@Z
+  00723630 RELOCATION_MATCH CTCPhysicsStandard::?EnablePhysics@CTCPhysicsStandard@@UAEX_N@Z
+  00724de0 RELOCATION_MATCH CTCPhysicsStandard::??_GCTCPhysicsStandard@@UAEPAXI@Z
+  00725250 MATCH CTCPhysicsControlled::?ApplyControlledImpulse@CTCPhysicsControlled@@UAEXABVC3DVector@@@Z
+  007266c0 RELOCATION_MATCH CTCPhysicsNavigator::??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
+  00880510 RELOCATION_MATCH CTCPhysicsBase::?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+  008e55e0 RELOCATION_MATCH CTCPhysicsStandard::?UpdateOnSurface@CTCPhysicsStandard@@MAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+addr       parity           behav  name
+006b0730   RELOCATION_MATCH PASS   CTCPhysicsBase
+00723400   RELOCATION_MATCH PASS   CTCPhysicsLight
+00723f90   RELOCATION_MATCH PASS   ~CTCPhysicsStandard
+00724f50   RELOCATION_MATCH PASS   CTCPhysicsControlled
+00725290   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+00725290   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00725290   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00725290   WARN SHARED_HEADER_AVAILABLE CTCPhysicsStandard (engine/CTCPhysicsStandard.h)
+00725290   WARN SHARED_HEADER_AVAILABLE CTCPhysicsControlled (engine/CTCPhysicsControlled.h)
+00725290   RELOCATION_MATCH PASS   UpdateOnSurface
+00727200   WARN STANDIN_LEAF ??_GCTCPhysicsNavigator@@UAEPAXI@Z (catalog CTCPhysicsNavigator::`scalar_deleting_destructor'; names another function)
+00727200   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00880730   WARN SHARED_HEADER_AVAILABLE CPhysicsCollideResponse (engine/CPhysicsCollideResponse.h)
+00880730   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+00880730   RELOCATION_MATCH PASS   HasCollidedWithThingFromTo
+006b14f0   RELOCATION_MATCH PASS   ~CTCPhysicsBase
+
+WINS: 8
+  006b0730 RELOCATION_MATCH CTCPhysicsBase::??0CTCPhysicsBase@@QAE@AAVCThing@@@Z
+  00723400 RELOCATION_MATCH CTCPhysicsLight::??0CTCPhysicsLight@@QAE@AAVCThing@@@Z
+  00723f90 RELOCATION_MATCH CTCPhysicsStandard::??1CTCPhysicsStandard@@UAE@XZ
+  00724f50 RELOCATION_MATCH CTCPhysicsControlled::??0CTCPhysicsControlled@@QAE@AAVCThing@@@Z
+  00725290 RELOCATION_MATCH CTCPhysicsControlled::?UpdateOnSurface@CTCPhysicsControlled@@EAEXAAV?$vector@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@AAVC3DVector@@@Z
+  00727200 RELOCATION_MATCH CTCPhysicsNavigator::??_GCTCPhysicsNavigator@@UAEPAXI@Z
+  00880730 RELOCATION_MATCH CTCPhysicsBase::?HasCollidedWithThingFromTo@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
+  006b14f0 RELOCATION_MATCH CTCPhysicsBase::??1CTCPhysicsBase@@UAE@XZ

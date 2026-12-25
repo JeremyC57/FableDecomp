@@ -1,0 +1,3 @@
+# leaf ?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAUCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThing@CTCPhysicsBase_Methods@@QAEPAVCThing@@XZ

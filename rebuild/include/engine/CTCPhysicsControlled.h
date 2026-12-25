@@ -17,6 +17,27 @@ class CThing;
 class CTCPhysicsControlled : public CTCPhysicsStandard {
 public:
     void PerformImpulseBasedMovement(std::vector<CThing*>& things, C3DVector& pos);   // 0x00725500
+#ifdef FABLE_RETAIL_CTCPHYSICSCONTROLLED_VTABLE
+    // Opt-in (row 0x00724F50): the constructor and every virtual function that the class overrides, for its class table 0x0126616C, with the
+    // access of Ego_r.pdb and FableWin.pdb. Declarations only, no layout change; the destructor is the compiler's own.
+    CTCPhysicsControlled(CThing& thing);                                // 0x00724F50
+    virtual void OnCreate();                                            // slot 4, 0x00724F80
+    virtual CCharString GetClassTypeName() const;                       // slot 22, 0x00725E40
+    virtual void SetForcedToMovePos(const C3DVector&, bool);            // slot 34, 0x00725000
+    virtual void ResetMovementState();                                  // slot 35, 0x00724FC0
+    virtual C3DVector GetImpulse() const;                               // slot 76, 0x00725EC0
+    virtual float GetRenderZOffset(float) const;                        // slot 79, 0x00725E60
+    virtual void ApplyControlledImpulse(const C3DVector&);              // slot 81, 0x00725250
+    virtual void ApplyControlledAcceleration(const C3DVector&, float);  // slot 82, 0x00725060
+    virtual void FillPhysicsDebugInfoForSelf(CPhysicsDebugInfo&) const; // slot 89, 0x00725040
+    virtual C2DBoxI GetPossibleCollidedWithArea() const;                // slot 98, 0x00725A30
+#ifndef FABLE_RETAIL_CTCPHYSICSCONTROLLED_MOVE
+    virtual void Move();                                                // slot 87, 0x00725C40
+#endif
+private:
+    virtual void UpdateOnSurface(std::vector<CThing*>&, C3DVector&);    // slot 97, 0x00725290
+public:
+#endif
 #ifdef FABLE_RETAIL_CTCPHYSICSCONTROLLED_MOVE
     // Retail opt-in (agentNF55, row 0x00725C40): Ego_r.pdb ?Move@CTCPhysicsControlled@@UAEXXZ (the CTCPhysicsBase::Move
     // override) and the two private steps it calls, ?AdjustThingListForDebugHelpers@CTCPhysicsControlled@@AAEXAAV?$vector@

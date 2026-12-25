@@ -1,0 +1,23 @@
+addr       parity           behav  name
+006af6d0   MATCH            PASS   SetThingStandingOn
+00723a60   MATCH            PASS   IsOnAnyStationarySurface
+00880800   RELOCATION_MATCH PASS   HasCollidedWithThingAt
+
+WINS: 3
+  006af6d0 MATCH CTCPhysicsBase::?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z
+  00723a60 MATCH CTCPhysicsStandard::?IsOnAnyStationarySurface@CTCPhysicsStandard@@UBE_NXZ
+  00880800 RELOCATION_MATCH CTCPhysicsBase::?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
+addr       parity           behav  name
+006b0150   RELOCATION_MATCH PASS   OnDroppedFromUpdateList
+00726750   RELOCATION_MATCH PASS   SetPosition
+
+WINS: 2
+  006b0150 RELOCATION_MATCH CTCPhysicsBase::?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ
+  00726750 RELOCATION_MATCH CTCPhysicsNavigator::?SetPosition@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z
+addr       parity           behav  name
+006b14f0   RELOCATION_MATCH PASS   ~CTCPhysicsBase
+00726780   MATCH            PASS   ApplyControlledImpulse
+
+WINS: 2
+  006b14f0 RELOCATION_MATCH CTCPhysicsBase::??1CTCPhysicsBase@@UAE@XZ
+  00726780 MATCH CTCPhysicsNavigator::?ApplyControlledImpulse@CTCPhysicsNavigator@@UAEXABVC3DVector@@@Z

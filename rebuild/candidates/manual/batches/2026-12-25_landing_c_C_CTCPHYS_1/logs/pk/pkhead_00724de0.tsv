@@ -1,0 +1,8 @@
+# leaf ??_GCTCPhysicsStandard@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCPhysicsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@VCPhysicsDef@@@@QAE@XZ
+EQ	EQ	006b14f0	b,c	pickany	35	35	n	n	??1CTCPhysicsBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??0CTCPhysicsBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CTCPhysicsStandard@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	45	-	n	n	?NewCTCPhysicsStandard@@YAPAUCTCPhysicsStandard@@XZ

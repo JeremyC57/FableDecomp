@@ -1,41 +1,6 @@
-// CSharedOwner_006b14f0::~CSharedOwner_006b14f0() -- releases the shared block at +0x38 (--refs, virtual destroy at zero, member nulled), then CBase_00686830::~CBase_00686830 by tail call
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B14F0, oracle length 35 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; mov ecx,[esi+0x38] ; test ecx,ecx ; je T ; dec dword ptr [ecx+4] ; jne N ; mov eax,[ecx] ; call [eax+4] ; N: mov dword ptr [esi+0x38],0 ; T: mov ecx,esi ; pop esi ; jmp CBase_00686830::~CBase_00686830
-// Implicit/empty destructor: the shared-pointer member at +0x38 is released inline (its control
-// block carries a vtable whose slot 1 destroys it when the reference count at +4 drops to zero,
-// and the member is nulled only when it was set), then the base class destructor @ 0x00686830
-// runs by tail call. The manifest label (`~C3DAnimationBlendState`) is propagated. One of 12 bodies.
-struct SSharedBlock {
-    virtual void v00();
-    virtual void Destroy();                // slot 1: called when the count reaches zero
-    long m_references;                     // +4
-};
-
-struct CSharedPointer {
-    SSharedBlock* m_pBlock;
-    ~CSharedPointer()
-    {
-        if (m_pBlock) {
-            if (--m_pBlock->m_references == 0)
-                m_pBlock->Destroy();
-            m_pBlock = 0;
-        }
-    }
-};
-
-struct CBase_00686830 {
-    unsigned char _body[0x38];
-    ~CBase_00686830();                             // 0x00686830
-};
-
-struct CSharedOwner_006b14f0 : CBase_00686830 {
-    CSharedPointer m_pointer;              // +0x38
-    ~CSharedOwner_006b14f0();
-};
-
-CSharedOwner_006b14f0::~CSharedOwner_006b14f0()
-{
-}
+// CTCPhysicsBase::~CTCPhysicsBase() -- the compiler's own destructor (both PDBs): releases the physics definition, then the base class
+// Leaf: ??1CTCPhysicsBase@@UAE@XZ
+// Flags: /O2 /Oy /W3 /Oa
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006B14F0, 35 bytes. Name: FableWin.pdb. Called by the deleting destructors 0x006B14D0 (CTCPhysicsBase) and 0x00723450 (CTCPhysicsLight).
+// TU: the file of the constructor 0x006B0730 stores the class table 0x0125D2C4, so the compiler makes the destructor there; that file is included with no code of its own.
+#include "../src/compiled/00/6b/CTCPhysicsBase_CTCPhysicsBase_006b0730.cpp"

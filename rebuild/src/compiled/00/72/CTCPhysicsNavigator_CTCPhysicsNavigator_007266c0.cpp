@@ -1,37 +1,31 @@
-// CTCPhysicsNavigator::CTCPhysicsNavigator(CThing* thing) -- CTCPhysicsStandard base, not navigating, AdditionalImpulse zeroed, both forced-move bits cleared
-// Retail: Fable.exe (TLC, VC7.1) @ 0x007266C0, 58 bytes. Stores vtable 0x01266314 = CTCPhysicsNavigator (rtti-vtables.tsv), so the
-//   catalogue's "CTCPhysicsBase::CTCPhysicsBase" label is wrong.
-// Callees: CTCPhysicsStandard::CTCPhysicsStandard @ 0x00723FD0 (manifest "CTCActivationTrigger::CTCActivationTrigger", propagated;
-//   CTCPhysicsControlled's constructor calls it too).
-// Layout (PDB CTCPhysicsNavigator, 0xb0, packed 1 -- engine/CTCPhysicsNavigator.h carries the same offsets as a flat struct, so the
-//   polymorphic class is modelled locally for its constructor): Navigating +0x88, PositionToNavigateTo +0x89, AdditionalImpulse +0x95,
-//   ForcedMoveToPos +0xa1, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xad.
-// Shape: Navigating (a plain initialiser) is stored before the vtable; AdditionalImpulse is a C3DVector member built by its inline
-//   value constructor (after the vtable, from the shared zero register); the two bits are body assignments (one `and 0FCh`).
+// CTCPhysicsNavigator::CTCPhysicsNavigator(CThing& thing) -- CTCPhysicsStandard base, not navigating, AdditionalImpulse zeroed, both forced-move bits cleared
 // Leaf: ??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-class CThing;
-
-#include "engine/C3DVector.h"
-
-#pragma pack(push, 1)
-struct CTCPhysicsStandard {
-    virtual void v000();
-    unsigned char _base[0x84];              // +0x04 CTCPhysicsBase + CTCPhysicsStandard members
-    CTCPhysicsStandard(CThing& thing);      // 0x00723FD0
-};
-
-struct CTCPhysicsNavigator : CTCPhysicsStandard {
-    bool      Navigating;                   // +0x88
-    C3DVector PositionToNavigateTo;         // +0x89
-    C3DVector AdditionalImpulse;            // +0x95
-    C3DVector ForcedMoveToPos;              // +0xa1
-    bool      ForcedMoveToPosSet : 1;       // +0xad bit 0
-    bool      ForcedMoveToPosUsePhysics : 1;// +0xad bit 1
-    virtual void v000();
-    CTCPhysicsNavigator(CThing& thing);
-};
-#pragma pack(pop)
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007266C0, 58 bytes; stores the class table 0x01266314. Callee: CTCPhysicsStandard::CTCPhysicsStandard(CThing&) 0x00723FD0.
+// Shape: Navigating (a plain initialiser) is stored before the class table; AdditionalImpulse is a C3DVector member built by its inline
+//   value constructor (after the class table, from the shared zero register); the two bits are body assignments (one `and 0FCh`).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCPHYSICSBASE_ORIGINAL_CTOR_PASS23
+#define FABLE_RETAIL_CTCPHYSICSBASE_IMPLICIT_DTOR
+#define FABLE_RETAIL_CTCPHYSICSBASE_COLLISION_RESPONSE
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLAGS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_OVERRIDES
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_SETPHYSICSMESHBANKINDEX
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_VSLOTS
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHNORMAL_PASS26
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_FLUSHONGROUND
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_UPDATEINTERPOLATION
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_MOVE_OVERRIDE
+#define FABLE_RETAIL_CTCPHYSICSSTANDARD_WHOLE_TABLE
+#define FABLE_RETAIL_CTCPHYSICSNAVIGATOR
+#define FABLE_RETAIL_CTCPHYSICSNAVIGATOR_VTABLE
+#define FABLE_RETAIL_CTCPHYSICSNAVIGATOR_CTOR
+#include "engine/CTCPhysicsNavigator.h"
 
 CTCPhysicsNavigator::CTCPhysicsNavigator(CThing& thing)
     : CTCPhysicsStandard(thing), Navigating(false), AdditionalImpulse(0.0f, 0.0f, 0.0f)
