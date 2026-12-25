@@ -6,11 +6,11 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 |---|---|
 | Branch at FullDecomp-C b207bab4d3 | done |
 | Lane (`rebuild_lane.sh`) | LANE_OK 03:50 UTC, five rows PASS |
-| Census fill (`census/fill.sh 4`) | started 03:51 UTC |
+| Census fill (`census/fill.sh 4`) | COMPLETE 05:37 UTC, 58,960 of 58,960 rows (1 h 46 min) |
 | Scripts missing in the repository | delivered by C (81187dbf5f, `helpers/paths/`) and laid over the scratchpad |
 | Work trees `wt_cb3`, `wt_cb3_t`, `wt_cd2`, `wt_cd2_t`, `wt_gen` | at FullDecomp-C dccc8b1962 (`wt_gen`; the builders move theirs); `lanes/CB3/ht` and `lanes/CD2/ht` are links to `wt_gen` (saves disk; `htup.sh` only on the coordinator's word) |
 | Table tool proved on a small list | done (CTCPhysicsStandard, CTCActionUseReadable, CTCExplodingObject, CTCShapeManager): 2 called right, both agree with Fable.exe in every slot and length by a separate reader; 2 open. The tool does not list a deleting destructor's home (slot 0) that still has a made-up name: look at slot 0 of every table |
-| Builders D1 (C_CTCTAB_4), D2 (C_CTCTAB_2) | started; only drafts and single tests until the census is complete |
+| Builders D1, D2 | D2 builds C_CTCTAB_2 since 05:38 UTC; D1 runs the census checks of C_CTCTAB_4 and C_CTCPHYS_1 |
 
 ## Setting up again on a new machine
 1. `../README.md` section 3. Then lay the older scripts under the newer ones: `PAUSE_2026-12-24/CB1/t`, `CB2/tools`, `CB3/{cb,n,s,e,t}.sh`; then `RESCUE/CB1/t`, `CB2/tools`, `CB3/tools`, `CB4`; then `HANDOVER_TABLES/CB3` and `helpers` on top, `helpers/paths/.` last.
