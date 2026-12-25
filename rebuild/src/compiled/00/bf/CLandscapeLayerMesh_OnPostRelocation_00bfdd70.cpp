@@ -10,12 +10,9 @@
 #include "engine/CMovableResource.h"
 class CIndexBuffer;
 class CVertexBufferWin32;
-class CEngineLandscapeMemoryManager { public:
-    void RebindBlockOwner(void* block, CMovableResource* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail; the landed 0x00BDD8E0 model calls it too)
-    void DeleteIndexBuffer(CIndexBuffer* buffer);          // 0x00BDA090
-    void DeleteVertexBuffer(CVertexBufferWin32* buffer);   // 0x00BDA0D0
-    void FreeVirtual(void* block);                 // 0x00BD9B90
-};
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+#include "engine/CEngineLandscapeMemoryManager.h"
 // Name-fix pass (2026-11-12, NF29): the engine global 0x01436EA8 is g_pLandscapeRenderer (descriptive, CEngineLandscapeRenderer*, MemoryManager
 //   +0x6B0: engine/CEngineLandscapeRenderer.h), the spelling of the landed landscape rows; was SEngine_01436ea8 / g_pEngine_01436ea8.
 #define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
@@ -60,7 +57,7 @@ public:
 void CLandscapeLayerMesh::OnPostRelocation()
 {
     if (IndexBuffer && !UsesSharedIndexBuffer)
-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(IndexBuffer, this);
+        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(IndexBuffer, this);
     if (ForegroundVertexBuffer)
-        NEngineInternal::GPLandscapeRenderer->MemoryManager->RebindBlockOwner(ForegroundVertexBuffer, this);
+        NEngineInternal::GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(ForegroundVertexBuffer, this);
 }

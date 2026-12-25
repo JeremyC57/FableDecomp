@@ -1,0 +1,10 @@
+?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ
+?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ
+?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ
+?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ
+?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+?OnPostRelocation@CWaterPatchMesh@@QAEXXZ
+?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z

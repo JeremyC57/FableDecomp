@@ -1,15 +1,13 @@
+// Leaf: ?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ
 // CLandscapeBackgroundPatch::OnPostRelocation() -- after the patch moved in landscape memory, re-register it as the handler of every resource block it owns and refresh its z-sorter registration
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BE5D80, length 206 bytes (`ret`, virtual slot 7).
-// Callees: CEngineLandscapeMemoryManager::SetMovableResourceHandler(block, handler) @ 0x00BD9AB0 (renderer 0x01436EA8 -> +0x6B0),
+// Callees: CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(block, resource) @ 0x00BD9AB0 (renderer 0x01436EA8 -> +0x6B0),
 // CPatchTesselationEdgeStrip::SetMovableResourceHandler(CMovableResource*) @ 0x00BFC510,
 // CEngineLandscapeRenderer::OnRegistedZSortingPatchRelocation(long, CLandscapeBackgroundPatch*) @ 0x00B67780.
 // Layout: engine/CLandscapeBackgroundPatch.h offsets (they agree with retail), modelled locally with the same member names because the
 // generated header's `void* __vftable` cannot carry the CMovableResource virtuals (same choice as the landed dtor 0x00BE6090).
 // Shape: the memory manager is read once into a local (ebp); the four-iteration loop over the bridge buffers and edge strips runs on a
 // down-counter in the `push ecx` frame word with the buffer/strip pointers stepped in edi/ebx; the renderer is re-read for the last call.
-class CMovableResource { public:
-    virtual ~CMovableResource();
-};
 class CTexture;
 class CIndexBuffer;
 class CVertexBufferWin32;
@@ -17,9 +15,10 @@ class CSubPatchTreeLODLockElement;
 class CEngineWaterBackgroundSubPatch;
 class CLandscapeBackgroundTreeNode;
 class CLandscapeBackgroundPatch;
-class CEngineLandscapeMemoryManager { public:
-    void SetMovableResourceHandler(void* block, CMovableResource* handler);   // 0x00BD9AB0
-};
+#define FABLE_RETAIL_CMOVABLERESOURCE
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+#include "engine/CEngineLandscapeMemoryManager.h"
 class CEngineLandscapeRenderer { public:
     unsigned char                  _pad[0x6b0];
     CEngineLandscapeMemoryManager* MemoryManager;            // +0x6b0
@@ -66,20 +65,20 @@ void CLandscapeBackgroundPatch::OnPostRelocation()
 {
     CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
     if (WaterSubPatch)
-        memory->SetMovableResourceHandler(WaterSubPatch, this);
+        memory->SetVirtualBlockMovableResource(WaterSubPatch, this);
     for (long i = 0; i < 4; ++i) {
         if (BridgeIndexBuffers[i])
-            memory->SetMovableResourceHandler(BridgeIndexBuffers[i], this);
+            memory->SetVirtualBlockMovableResource(BridgeIndexBuffers[i], this);
         if (BridgeVertexBuffers[i])
-            memory->SetMovableResourceHandler(BridgeVertexBuffers[i], this);
+            memory->SetVirtualBlockMovableResource(BridgeVertexBuffers[i], this);
         EdgeStrips[i].SetMovableResourceHandler(this);
     }
     if (Texture)
-        memory->SetMovableResourceHandler(Texture, this);
+        memory->SetVirtualBlockMovableResource(Texture, this);
     if (IndexBuffer && !SharedIndexBuffer)
-        memory->SetMovableResourceHandler(IndexBuffer, this);
+        memory->SetVirtualBlockMovableResource(IndexBuffer, this);
     if (VertexBuffer)
-        memory->SetMovableResourceHandler(VertexBuffer, this);
+        memory->SetVirtualBlockMovableResource(VertexBuffer, this);
     if (ZSorterHandle >= 0)
         NEngineInternal::GPLandscapeRenderer->OnRegistedZSortingPatchRelocation(ZSorterHandle, this);
 }

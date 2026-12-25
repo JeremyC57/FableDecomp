@@ -3399,9 +3399,7 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ??_7CEngineInternalAttachedPrimitive@@6B@	012a1a04	00b3a910
 ??_7CEngineInternalAttachedPrimitiveInfo@@6B@	012a1ab8	00b3aae0
 ?Sub_Update@@YIXPAUSub@@@Z	009fc430	00b3b180
-?Defragment@CBufferOwner_00bd9b50@@QAEXXZ	00bd9b50	00b3b1a0
 ?Defragment@CHandleBasedMemoryPool@@QAEXXZ	00a02730	00b3b1a0
-?g_pEngine_01436ea8@@3PAUCEngineGlobal_01436ea8@@A	01436ea8	00b3b1a0
 ?DeleteData@?$CCountedPointer@VCLoadingMemoryFailureHandler@@@@SIXPAX@Z	00b3e080	00b3e510
 ?DeleteData@?$CCountedPointer@VCMeshBankStateBlock@@@@SIXPAX@Z	00b3e1a0	00b3e580
 ??1CLayoutBase@@QAE@XZ	0098d710	00b3eb90
@@ -3411,7 +3409,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?CloseStaticMap@CEngineWaterRenderer@@QAEXXZ	00b6db80	00b40000
 ?erase@CRetailBoxVector_00b424d0@@QAEXPAUC2DBoxI_00b424d0@@0@Z	00515bc0	00b424d0
 ?EnablePoolAllocation@CEngineLandscapeMemoryManager@@QAEX_N@Z	00bda070	00b428e0
-?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	01436ea8	00b428e0
 ?DeleteMap@CEngineWorldMap@@QAEXJ@Z	00b42b10	00b42c70
 ?InsertN@CRetailVector_00b44170@@QAEXPAJKABJ@Z	00b43f80	00b44170
 ?_Erase@CResourceTree@@QAEXPAUSResourceNode@@@Z	00b441f0	00b443b0
@@ -3545,7 +3542,6 @@ _g_GFPreMainMemoryUsed	013d2e0c	00aeaab0
 ?TesselateEdgeGeneric@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCPatchTesselationEdgeStrip@@PAVCMovableResource@@@Z	00be37e0	00be3910
 ?Method_00be4380@CDiscarder_Retail@@QAE?AUCResult24@@XZ	00be4380	00be4400
 ??_7CTesselationData@@6B@	012a800c	00be59c0
-?g_asyncRoot@@3PAUAsyncRoot@@A	01436ea8	00beaa30
 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z	00bd9b90	00beb4d0
 ??_7CEnginePrimitiveManagerMeshBase@@6B@	012a815c	00bebc30
 ??_7CCompositeSurfaceInfo@@6B@	012a8154	00bed440
@@ -5316,7 +5312,7 @@ __imp__waveOutPrepareHeader@12	01440484	00c5d7f0
 ?GetAttackerPlacementVector@CCombatWheel@CDefendingCombatantInfo@@QBE?AVC3DVector@@ABVCThingCreatureBase@@0J@Z	006e89b0	006ea770
 ?Initialise@CCreatureAction_BlockBase@@UAEXXZ	00855430	00855500
 ?g_bLandscapeTesselation@@3_NA	0139c40c	00be61b0
-?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00be61b0
+?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00bf84c0
 ??0CTimer@@QAE@XZ	00cd4450	00d8fa30
 ?ReadPresizedString@CDataInputStream@@QAE?AVCCharString@@XZ	00996390	004fb4f0
 ?DestroyOutOfLine@CScriptGameResourceObjectMovieBase@@QAEXXZ	006e7b80	00deb000
@@ -5704,7 +5700,6 @@ _s_BlockCornerOffsets	01385818	0063aee0
 ?UnloadFrame@CGraphicInfo@@QAEXK@Z	009fe8e0	009fea00
 ??_7CCRCSymbolMap@@6B@	0129cf84	00a38500
 ?InitialiseFromVolumeTextureMipmap@CVolume@@QAEXPAUIDirect3DVolume9@@@Z	00a67770	00a67da0
-?OnPostRelocation@CObjectTypeCollection@@QAEXXZ	00bdd8e0	00bddee0
 ?Transfer@CPKSubRecordA@@QAE_NAAUPKSerialiseCParser@@@Z	00c2f7d0	00c2ee80
 ?Transfer@CPKSubRecordB@@QAE_NAAUPKSerialiseCParser@@@Z	00c2fa20	00c2ee80
 ?Transfer@CPKSubRecordC@@QAE_NAAUPKSerialiseCParser@@@Z	00c2fc70	00c2ee80
@@ -10883,7 +10878,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z	00bfc510	00be5d80
 ?TesselatePatch@CEngineWaterBackgroundSubPatch@@QAE_NAAVCTesselationData@@@Z	00bfd290	00be61b0
 ?TesselatePatch@CLandscapeTesselatorBase@@QAE_NPAVCTesselationData@@PAVCMovableResource@@@Z	00be3910	00be61b0
-?Reprioritise@AsyncMgr@@QAEXPAXPAVCBankFileAsyncData@@@Z	00bd9ab0	00beaa30
 ??4?$CRetailVector@VCCompositeBlendDesc@@@@QAEAAU0@ABU0@@Z	006cade0	00bee4e0
 ??0CLandscapeBackgroundPatch@@QAE@PAVCLandscapeBackgroundTreeNode@@MMJJJJJJJPBVCSubPatchTreeLODLockElement@@1JJJ@Z	00be5e70	00bf6f80
 ?GetPatch@CLandscapeBackgroundTreeNode@@QAEPAVCLandscapeBackgroundPatch@@XZ	00bf6130	00bf7f70
@@ -21548,10 +21542,7 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ?WaitForRead@CThreadedFile@@QAEXK@Z	0098f370	009d5b60
 ??_7C3DMeshStats@@6B@	0129cf04	00a2f190
 ?DestroyRange@@YIXPAUSMeshVolumePair@@0ABUSNonscalarPtrIteratorTag@@@Z	00a33720	00a2f190
-?DisposeVertexBuffer@CEngineLandscapeMemoryManager@@QAEXPAUSVertexBufferNode_00bdd8e0@@PAUCVertexBufferChainOwner_00bdd8e0@@@Z	00bd9ab0	00bdd8e0
 ??1CObjectTypeCollection@CLocalDetailCacheMap@@UAE@XZ	00bddda0	00bdf9b0
-?RebindBufferOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	00bf9b40
-?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAX0@Z	00bd9ab0	00bfd3b0
 ??1CEngineWaterBackgroundSubPatch@@UAE@XZ	00bfd480	00bfdc90
 ?ReleaseData@?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAEXXZ	007e70e0	00cd2770
 ?IsRolling@NCreatureMode@@YI_NABVCThing@@@Z	0085eeb0	008565e0
@@ -21587,7 +21578,6 @@ __imp__ConvertThreadToFiber@4	0143fd68	009a6610
 ??$fill@PAPAVCInstantiatedDefInfo@CDefinitionManager@@PAV12@@std@@YIXPAPAVCInstantiatedDefInfo@CDefinitionManager@@0ABQAV12@@Z	009b15f0	009b4ff0
 ?_M_insert_overflow@?$vector@PAVCInstantiatedDefInfo@CDefinitionManager@@V?$allocator@PAVCInstantiatedDefInfo@CDefinitionManager@@@std@@@std@@IAEXPAPAVCInstantiatedDefInfo@CDefinitionManager@@ABQAV34@ABU__true_type@2@I_N@Z	009b4bd0	009b4ff0
 _D3DXCreateVolumeTexture@36	00bfeff2	00a68250
-?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAUCQuadTreeElement@@@Z	00bd9ab0	00bddcb0
 ??1CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAE@XZ	00bdde80	00bdf9e0
 ?Discard@CCountedResourcePointer@@QAEXXZ	009d68a0	00bf38f0
 ??_7CEngineLandscapePatch@@6B@	012a8200	00bf5d30
@@ -21595,13 +21585,10 @@ _D3DXCreateVolumeTexture@36	00bfeff2	00a68250
 ?AddRequest@CEngineStaticMapFileBlockManager@@QAEXJJ_N@Z	00be06b0	00bf6530
 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z	00bd9af0	00bf6530
 ?MarkTreeAsInvisibleLastFrame@CLandscapeBackgroundTreeNode@@AAEXXZ	00bf6a30	00bf71d0
-?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bf6b70
 ?TreeHasLoadTasks@CLandscapeBackgroundTreeNode@@QAE_NXZ	00bf6bf0	00bf6bf0
 ??_7CLandscapeBackgroundTreeNode@@6B@	012a8240	00bf73a0
 ??1CLandscapeBackgroundTreeNode@@UAE@XZ	00bf73a0	00bf8ce0
-?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAUCMovableResource@@@Z	00bd9ab0	00bf9b90
 ??1CLocalDetailPrimitiveRepeatedMesh@@UAE@XZ	00bfaae0	00bfbc50
-?SetMovableResourceHandler@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bfc510
 ??_7CLandscapeLayerMesh@@6B@	012a835c	00bfde20
 ?IsInRange@CThingPhysical@@QBE_NABVC3DVector@@M@Z	006a4df0	0091b3a0
 ?CreateEffect@NCombatActionHelpers@@YIXABVCThingCreatureBase@@JABVC3DVector@@1@Z	008f7f50	008c61c0
@@ -21717,7 +21704,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?g_uOption@@3IA	013ce760	00a0fdb0
 __imp__GetCPInfoExA@12	0143fe6c	00a0fdb0
 __imp__GetVersionExA@4	0143fe70	00a0fdb0
-?OnPostRelocation@CQuadTreeElement@@QAEXXZ	00bddcb0	00bde0c0
 ?InvalidateEdge@CEngineLandscapeMap@@QAEXJJJW4LANDSCAPE_EDGE_STRIP_SIDE@@@Z	00bdcbb0	00bf6750
 ??_7CEngineWaterBackgroundSubPatch@@6B@	012a8334	00bfd480
 ??0CActiveSound@CSoundEmitterLH@@QAE@JAAVCASoundBank@@ABVCCharString@@M_N2@Z	00aab8b0	00aabd50
@@ -28954,7 +28940,6 @@ _D3DXLoadSurfaceFromFileW@32	00bfefbc	009f2dd0
 ?ProcessDisposalList@CEngineLandscapeMemoryManager@@AAEXXZ	00bda150	00bda360
 ?AllocateIndexBuffer@CEngineLandscapeMemoryManager@@QAEPAVCIndexBuffer@@PAVCMovableResource@@JKW4EIndexBufferFormat@@W4EPrimitiveType@@@Z	00bda360	00be3660
 ?AllocateVertexBuffer@CEngineLandscapeMemoryManager@@QAEPAVCVertexBufferWin32@@PAVCMovableResource@@W4EVertexType@@JJK@Z	00bda3d0	00be3660
-?g_pEngine_01436ea8@@3PAVCEngine@@A	01436ea8	00be3660
 ?SetPersistentPrimitive@CEnginePrimitiveRenderer@@QAEXAAVCEnginePrimitiveHandle@@ABVCEnginePrimitive@@K_N@Z	00b324a0	00b32e90
 ?FreeAll@CSimpleMemoryPool@@QAEXXZ	00a5c720	0098b420
 ?ResetWorldTransform@CShaderRenderManager@@QAEXXZ	00988290	009e1280
@@ -47396,3 +47381,15 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z	008b9150	008b9150
 ??0CCreatureAction_WaspQueenDie@@QAE@AAVCThingCreatureBase@@J@Z	008c5b30	008c5b30
 ??0CCreatureAction_ForcePushInto@@QAE@AAVCThingCreatureBase@@_N@Z	0090a760	0090a760
+?DefragmentBuffers@CEngineResourceManager@@QAEXXZ	00b3b1a0	00b3b1a0
+?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9b50	00b3b1a0
+?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bd9ab0
+?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	00bd9ae0
+?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ	00bdd8e0	00bdd8e0
+?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	00bddcb0	00bddcb0
+?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddee0	00bddee0
+?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bde0c0	00bde0c0
+?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ	00be5d80	00be5d80
+?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ	00be61b0	00be61b0
+?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	00bf9b40	00bf9b40
+?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	00bf9b90	00bf9b90

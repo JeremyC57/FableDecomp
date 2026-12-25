@@ -1,0 +1,5 @@
+# leaf ?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z

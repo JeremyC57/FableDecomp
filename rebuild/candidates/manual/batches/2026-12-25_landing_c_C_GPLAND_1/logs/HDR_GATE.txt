@@ -1,0 +1,7 @@
+NOTE	rebuild/tests/00/b3/CEngineResourceManager_DefragmentBuffers_00b3b1a0_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+NOTE	rebuild/tests/00/b3/CEngineResourceManager_ChangeScene_00b3b4a0_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+NOTE	rebuild/tests/00/bd/CLocalDetailCacheMapCQuadTreeElement_RelocateData_00bde0c0_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+NOTE	rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+NOTE	rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp: gains SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+NOTE	rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp: gains SHARED_HEADER_AVAILABLE CMovableResource (engine/CMovableResource.h)
+NOTE	rebuild/tests/00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp: gains SHARED_HEADER_AVAILABLE CWaterPatchMesh (engine/CWaterPatchMesh.h)

@@ -1,0 +1,4 @@
+# leaf ?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?OnPostRelocation@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCQuadTreeElement@CLocalDetailCacheMap@@@@YAXAAPAVCQuadTreeElement@CLocalDetailCacheMap@@PAX1@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$RelocatePointer@VCObjectCacheGroupCollection@CLocalDetailCacheMap@@@@YAXAAPAVCObjectCacheGroupCollection@CLocalDetailCacheMap@@PAX1@Z

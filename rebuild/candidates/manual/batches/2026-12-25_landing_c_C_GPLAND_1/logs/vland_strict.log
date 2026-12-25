@@ -1,0 +1,17 @@
+addr       parity           behav  name
+00bd9ab0   MATCH            PASS   SetVirtualBlockMovableResource
+00bddee0   RELOCATION_MATCH PASS   RelocateData
+
+WINS: 2
+  00bd9ab0 MATCH CEngineLandscapeMemoryManager::?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+  00bddee0 RELOCATION_MATCH CLocalDetailCacheMap::CObjectCacheGroupCollection::?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+addr       parity           behav  name
+00bd9ae0   MATCH            PASS   SetAlignedVirtualBlockMovableResource
+
+WINS: 1
+  00bd9ae0 MATCH CEngineLandscapeMemoryManager::?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+addr       parity           behav  name
+00bd9b50   MATCH            PASS   Defragment
+
+WINS: 1
+  00bd9b50 MATCH CEngineLandscapeMemoryManager::?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ

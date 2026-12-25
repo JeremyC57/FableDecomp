@@ -69,6 +69,11 @@ public:
     // Opt-in (row 0x00BFB210): Ego_r.pdb / FableWin.pdb ?Load@CLocalDetailPrimitiveMeshZSpriteBatch@@UAE_NAAVCDataInputStream@@@Z, the override of slot 8.
     virtual bool Load(CDataInputStream&);
 #endif
+#ifdef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_ONPOSTRELOCATION
+    // Opt-in (account C, 2026-12-24, row 0x00BF9B90): Ego_r.pdb / FableWin.pdb ?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ, slot 7 of
+    // the class table 0x012A82D8. Declaration only: an override of the base's function, no new slot.
+    virtual void OnPostRelocation();                                    // 0x00BF9B90
+#endif
 #ifndef FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_COBJECT_DTOR_DECL
 private:
 #endif

@@ -32,19 +32,14 @@ enum LANDSCAPE_EDGE_STRIP_SIDE;                     // MS forward enum (int-size
 #include "engine/EPrimitiveType.h"
 #include "engine/CVertexBufferWin32.h"
 #include "engine/CIndexBuffer.h"
-class CEngineLandscapeMemoryManager { public:
-    CIndexBuffer* AllocateIndexBuffer(CMovableResource* owner, long size, unsigned long usage, EIndexBufferFormat format, EPrimitiveType type);   // 0x00BDA360
-    CVertexBufferWin32* AllocateVertexBuffer(CMovableResource* owner, EVertexType type, long count, long size, unsigned long usage);   // 0x00BDA3D0
-};
 class CEngineResourceManager { public:
     unsigned long GetIndexBufferUsage();           // 0x00B3B060
     unsigned long GetVertexBufferUsage();          // 0x00B3B030
 };
-class CEngine { public:
-    unsigned char                  _pad[0x6b0];
-    CEngineLandscapeMemoryManager* LandscapeMemoryManager;   // +0x6b0
-};
-extern CEngine*                g_pEngine_01436ea8;          // 0x01436EA8
+#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER   // NEngineInternal::GPLandscapeRenderer, 0x01436EA8
+#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
+#include "engine/CEngineLandscapeMemoryManager.h"
+#include "engine/CEngineLandscapeRenderer.h"        // MemoryManager +0x6b0 (Ego_r.pdb CEngineLandscapeRenderer)
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; } // 0x01436E98
 class CTesselationData { public:
     unsigned char       _pad[0x2c];
@@ -75,7 +70,7 @@ bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_S
 {
     if (BridgeIndexBuffer.size() != 0) {
         long size = BridgeIndexBuffer.size() * sizeof(unsigned short);
-        CEngineLandscapeMemoryManager* memory = g_pEngine_01436ea8->LandscapeMemoryManager;
+        CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
         CIndexBuffer* indexBuffer = memory->AllocateIndexBuffer(owner, size, NEngineInternal::GPResourceManager->GetIndexBufferUsage(),
                                                                 IB_FORMAT_16, PT_TRIANGLE_LIST);
         if (!indexBuffer)
@@ -87,7 +82,7 @@ bool CLandscapeTesselatorBase::BuildBridgeVertexAndIndexBuffers(LANDSCAPE_EDGE_S
         Data->BridgePolyCounts[bridge] = (long)BridgeIndexBuffer.size() / 3;
     }
     if (GetVertexCount()) {
-        CEngineLandscapeMemoryManager* memory = g_pEngine_01436ea8->LandscapeMemoryManager;
+        CEngineLandscapeMemoryManager* memory = NEngineInternal::GPLandscapeRenderer->MemoryManager;
         CVertexBufferWin32* vertexBuffer = memory->AllocateVertexBuffer(owner, VERTEX_NULL, GetVertexCount(), GetVertexSize(),
                                                                          NEngineInternal::GPResourceManager->GetVertexBufferUsage());
         if (!vertexBuffer)

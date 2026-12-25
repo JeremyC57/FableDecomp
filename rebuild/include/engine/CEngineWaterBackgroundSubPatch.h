@@ -76,6 +76,11 @@ public:
 #ifdef FABLE_RETAIL_WATER_SUBPATCH_LOAD_PASS29
     bool Load(class CDataInputStream& stream, unsigned short width, unsigned short height, long world_x, long world_y, float min_z, float max_z);
 #endif
+#ifdef FABLE_RETAIL_CENGINEWATERBACKGROUNDSUBPATCH_ONPOSTRELOCATION
+    // Opt-in (account C, 2026-12-24, row 0x00BFD3B0): Ego_r.pdb 00a4bad0 / FableWin.pdb 02e063b0
+    // ?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ. Declaration only, no layout change. Use with the CMovableResource base above.
+    void OnPostRelocation();                                 // 0x00BFD3B0
+#endif
     CEngineLandscapeMap* Map;                                // +0x04
     CIndexBuffer*        IndexBuffer;                        // +0x08
     CVertexBufferWin32*  VertexBuffer;                       // +0x0c

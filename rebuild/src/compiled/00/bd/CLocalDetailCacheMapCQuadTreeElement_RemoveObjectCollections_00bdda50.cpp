@@ -1,3 +1,4 @@
+// Leaf: ?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ
 // CLocalDetailCacheMap::CQuadTreeElement::RemoveObjectCollections() -- delete every object-cache group collection chained from ObjectCacheGroupCollections, leaving the chain empty
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDDA50, length 44 bytes.
 // Callees: CObjectCacheGroupCollection's deleting destructor (virtual slot 0, with 1).
@@ -17,10 +18,6 @@ struct CObjectCacheGroupCollection {               // polymorphic; the chain is 
 
 class CEngineStaticMapFileBlockManager { public:
     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
-};
-
-class CEngineLandscapeMemoryManager { public:
-    void RebindBlockOwner(void* block, CQuadTreeElement* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail)
 };
 
 // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)

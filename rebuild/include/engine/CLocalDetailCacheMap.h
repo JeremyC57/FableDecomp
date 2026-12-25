@@ -120,6 +120,11 @@ public:
         bool LoadStaticContents(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette);
         void UnloadStaticContents(CEngineStaticMapFileBlockManager* block_manager);
         void ClearLoadRequest(CEngineStaticMapFileBlockManager* block_manager);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
+        // Opt-in (account C, 2026-12-24, rows 0x00BDD8E0 / 0x00BDDCB0 and their callers): Ego_r.pdb / FableWin.pdb ?OnPostRelocation@CQuadTreeElement@
+        // CLocalDetailCacheMap@@QAEXXZ and the same function of the two collections below. Declarations only, no layout change.
+        void OnPostRelocation();                                           // 0x00BDDCB0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_QUADTREE_FILEHEADER
         // Retail opt-in (FIX1 r5, row 0x00BDE290; add-only): Ego_r.pdb CLocalDetailCacheMap::CQuadTreeElement::CFileHeader, the 44-byte
@@ -276,6 +281,9 @@ public:
     virtual bool CanRelocateData(long) const;                              // 0x00BDDA10
     // Ego_r.pdb ?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z (0x00BDE190).
     void LoadHeader(CMemoryDataInputStream& stream);
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
+    void OnPostRelocation();
+#endif
     CObjectCacheGroupCollection* Next;
     C3DBoundingSphere BoundingSphere;
     float MaxFadeDistance;
@@ -303,6 +311,9 @@ public:
     virtual ~CObjectTypeCollection();                                      // 0x00BDDDA0
     virtual void RelocateData(long, void*, void*, long);                   // 0x00BDDDE0
     virtual bool CanRelocateData(long) const;                              // 0x00BDD910
+#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
+    void OnPostRelocation();                                               // 0x00BDD8E0
+#endif
     CLocalDetailObjectCollectionType* Type;
     CLocalDetailPrimitiveBase* Primitives;
     CObjectTypeCollection* Next;

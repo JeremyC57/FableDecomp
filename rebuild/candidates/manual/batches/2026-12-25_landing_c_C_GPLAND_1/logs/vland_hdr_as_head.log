@@ -1,0 +1,72 @@
+addr       parity           behav  name
+00b3b1a0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00b3b1a0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b1a0   RELOCATION_MATCH PASS   DefragmentBuffers
+00bdd8e0   RELOCATION_MATCH PASS   OnPostRelocation
+00bde020   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bde020   RELOCATION_MATCH PASS   UnloadStaticContents
+00be5d80   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeRenderer (engine/CEngineLandscapeRenderer.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be5d80   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be5d80   RELOCATION_MATCH PASS   OnPostRelocation
+00bf6b70   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00bf6b70   RELOCATION_MATCH PASS   OnPostRelocation
+00bfc510   WARN SHARED_HEADER_AVAILABLE CEdgeStipVertexArray (engine/CEdgeStipVertexArray.h)
+00bfc510   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00bfc510   RELOCATION_MATCH PASS   SetMovableResourceHandler
+
+WINS: 6
+  00b3b1a0 RELOCATION_MATCH CEngineResourceManager::?DefragmentBuffers@CEngineResourceManager@@QAEXXZ
+  00bdd8e0 RELOCATION_MATCH CObjectTypeCollection::?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ
+  00bde020 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+  00be5d80 RELOCATION_MATCH CLandscapeBackgroundPatch::?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ
+  00bf6b70 RELOCATION_MATCH CLandscapeBackgroundTreeNode::?OnPostRelocation@CLandscapeBackgroundTreeNode@@QAEXXZ
+  00bfc510 RELOCATION_MATCH CPatchTesselationEdgeStrip::?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z
+addr       parity           behav  name
+00b3b4a0   WARN SHARED_HEADER_AVAILABLE CHandleBasedMemoryPool (engine/CHandleBasedMemoryPool.h)
+00b3b4a0   WARN SHARED_HEADER_AVAILABLE CGraphicDataBank (engine/CGraphicDataBank.h)
+00b3b4a0   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00b3b4a0   RELOCATION_MATCH PASS   ChangeScene
+00bdda50   WARN SHARED_HEADER_AVAILABLE CEngineStaticMapFileBlockManager (engine/CEngineStaticMapFileBlockManager.h)
+00bdda50   MATCH            PASS   RemoveObjectCollections
+00bde0c0   RELOCATION_MATCH PASS   RelocateData
+00be61b0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CPatchTesselationEdgeStrip (engine/CPatchTesselationEdgeStrip.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CTesselationData (engine/CTesselationData.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CEngineWaterBackgroundSubPatch (engine/CEngineWaterBackgroundSubPatch.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundTreeNode (engine/CLandscapeBackgroundTreeNode.h)
+00be61b0   WARN SHARED_HEADER_AVAILABLE CLandscapeBackgroundPatch (engine/CLandscapeBackgroundPatch.h)
+00be61b0   RELOCATION_MATCH PASS   UpdateTesselation
+00bf9b40   RELOCATION_MATCH PASS   OnPostRelocation
+00bfd3b0   RELOCATION_MATCH PASS   OnPostRelocation
+
+WINS: 6
+  00b3b4a0 RELOCATION_MATCH CEngineResourceManager::?ChangeScene@CEngineResourceManager@@QAEXXZ
+  00bdda50 MATCH CLocalDetailCacheMap::CQuadTreeElement::?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ
+  00bde0c0 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+  00be61b0 RELOCATION_MATCH CLandscapeBackgroundPatch::?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ
+  00bf9b40 RELOCATION_MATCH CLocalDetailPrimitiveRepeatedMesh::?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ
+  00bfd3b0 RELOCATION_MATCH CEngineWaterBackgroundSubPatch::?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ
+addr       parity           behav  name
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineLandscapeMemoryManager (engine/CEngineLandscapeMemoryManager.h)
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineMap (engine/CEngineMap.h)
+00b428e0   WARN SHARED_HEADER_AVAILABLE CEngineWorldMap (engine/CEngineWorldMap.h)
+00b428e0   RELOCATION_MATCH PASS   SetStaticMapFileForUse
+00bddcb0   RELOCATION_MATCH PASS   OnPostRelocation
+00be3660   WARN SHARED_HEADER_AVAILABLE CEngineResourceManager (engine/CEngineResourceManager.h)
+00be3660   WARN SHARED_HEADER_AVAILABLE CTesselationData (engine/CTesselationData.h)
+00be3660   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+00be3660   WARN SHARED_HEADER_AVAILABLE CLandscapeTesselatorBase (engine/CLandscapeTesselatorBase.h)
+00be3660   RELOCATION_MATCH PASS   BuildBridgeVertexAndIndexBuffers
+00beaa30   RELOCATION_MATCH PASS   OnPostRelocation
+00bf9b90   RELOCATION_MATCH PASS   OnPostRelocation
+00bfdd70   WARN SHARED_HEADER_AVAILABLE CLandscapeLayerMesh (engine/CLandscapeLayerMesh.h)
+00bfdd70   RELOCATION_MATCH PASS   OnPostRelocation
+
+WINS: 6
+  00b428e0 RELOCATION_MATCH CEngineWorldMap::?SetStaticMapFileForUse@CEngineWorldMap@@QAEXABVCWideString@@@Z
+  00bddcb0 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+  00be3660 RELOCATION_MATCH CLandscapeTesselatorBase::?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z
+  00beaa30 RELOCATION_MATCH CWaterPatchMesh::?OnPostRelocation@CWaterPatchMesh@@QAEXXZ
+  00bf9b90 RELOCATION_MATCH CLocalDetailPrimitiveMeshZSpriteBatch::?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ
+  00bfdd70 RELOCATION_MATCH CLandscapeLayerMesh::?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ

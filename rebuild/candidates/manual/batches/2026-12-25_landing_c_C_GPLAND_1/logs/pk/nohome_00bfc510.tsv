@@ -1,0 +1,4 @@
+?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCWaterFanBaseVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z
+?SetMovableResourceHandler@?$CEdgeStipVertexArray@UCWaterVertex@CPatchTesselationEdgeStrip@@@@QAEXPAVCMovableResource@@@Z

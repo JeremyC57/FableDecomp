@@ -1,0 +1,2 @@
+stand-in 00be61b0 -> 00bfd290 ?TesselatePatch@CEngineWaterBackgroundSubPatch@@QAE_NAAVCTesselationDa | home self ?TesselatePatch@CWaterSubPatchMethods@@QAE_NAAVCTesselationData@@@Z
+CALLTARGETS C_GPLAND_1: 107 references, 0 BAD, 0 BAD VALUE, 1 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -6735,7 +6735,7 @@ address	name	length	bytes
 00b6ccf0	CLandscapePatchTesselator::SetBridgeVertexBufferSize	26	8b54240483ec188d0424505283c114e80c00000083c418c20400
 00bc64d0	CEngineInternalPrimitiveGroup::Update	26	8b4424088b54240489415c8b420c5083c150e8a9f9ffffc20800
 00bda070	CEngineLandscapeMemoryManager::EnablePoolAllocation	26	538a5c2408568bf13a5e397408e85efcffff885e395e5bc20400
-00beaa30	CBankFileAsyncData::ChangeLoadingPriority	26	8b411085c074125150a1a86e43018b88b0060000e867f0feffc3
+00beaa30	CWaterPatchMesh::OnPostRelocation	26	8b411085c074125150a1a86e43018b88b0060000e867f0feffc3
 00c0dd40	CString::Append	26	8b4424045650508bf1e872dfffff508bcee81ae5ffff5ec20400
 00c167c0	CFileInstaller::CActiveFile::OnReadFinished	26	568bf18b0685c0740f50e8ed81feff83c404c706000000005ec3
 00c16950	CIntelligentPointer<CThingCreatureBase>::operator=	26	568bf18b4c2408e8a4feffff508bcee8bcfeffff8bc65ec20400
@@ -9817,9 +9817,9 @@ address	name	length	bytes
 00b8d090	CEngineOcclusionManager::StartOcclusionTest	1	c3
 00b8d0a0	CEngineOcclusionManager::EndOcclusionTest	3	c20400
 00bacd80	CEnginePrimitiveManager::AddEnableConsoleVariable	3	c20400
-00bd9ab0	CEngineLandscapeMemoryManager::SetMovableResourceHandler	3	c20800
-00bd9ae0	_global::Nop_ret8_00bd9ae0	3	c20800
-00bd9b50	_global::Nop_ret0_00bd9b50	1	c3
+00bd9ab0	CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource	3	c20800
+00bd9ae0	CEngineLandscapeMemoryManager::SetAlignedVirtualBlockMovableResource	3	c20800
+00bd9b50	CEngineLandscapeMemoryManager::Defragment	1	c3
 00bdbfe0	CEngineLandscapeMap::OnGameMapLoaded	1	c3
 00bdbff0	CEngineLandscapeMap::OnGameMapUnloaded	1	c3
 00be9150	_global::Nop_ret0_00be9150	1	c3

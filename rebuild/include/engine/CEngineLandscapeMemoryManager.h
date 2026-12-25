@@ -91,6 +91,22 @@ public:
     // QAEPAV..@@JPAVCMovableResource@@@Z; it constructs the elements. Retail has one instance out of line, 0x00BFBC80. The body stands after the class.
     template<class T> T* AllocArrayOfObjects(long count, CMovableResource* parent);
 #endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETVIRTUALBLOCKMOVABLERESOURCE
+    // Opt-in (account C, 2026-12-24, row 0x00BD9AB0 and its callers, the OnPostRelocation functions): Ego_r.pdb 009c2220 / FableWin.pdb
+    // ?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z; retail 0x00BD9AB0 is an empty `ret 8`, the
+    // first function of the object as in Ego_r (then FrameStart, SetAlignedVirtualBlockMovableResource, AllocVirtual). Declaration only.
+    void SetVirtualBlockMovableResource(void* block, CMovableResource* resource);   // 0x00BD9AB0
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_SETALIGNEDVIRTUALBLOCKMOVABLERESOURCE
+    // Opt-in (account C, 2026-12-24, rows 0x00BD9AE0 / 0x00BF9B40): Ego_r.pdb 009c2250 / FableWin.pdb
+    // ?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z; retail 0x00BD9AE0 is an empty `ret 8`. Declaration only.
+    void SetAlignedVirtualBlockMovableResource(void* block, CMovableResource* resource);   // 0x00BD9AE0
+#endif
+#ifdef FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER_DEFRAGMENT
+    // Opt-in (account C, 2026-12-24, row 0x00B3B1A0): Ego_r.pdb 009c22c0 / FableWin.pdb ?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ;
+    // retail 0x00BD9B50 is an empty `ret`. Declaration only.
+    void Defragment();                                                   // 0x00BD9B50
+#endif
     void* AllocVirtual(long size, CMovableResource* owner);              // 0x00BD9AF0 ?AllocVirtual@CEngineLandscapeMemoryManager@@QAEPAXJPAVCMovableResource@@@Z
     void FreeVirtual(void* block);                                       // 0x00BD9B90 ?FreeVirtual@CEngineLandscapeMemoryManager@@QAEXPAX@Z
     CIndexBuffer* AllocateIndexBuffer(CMovableResource* owner, long count, unsigned long usage, EIndexBufferFormat format, EPrimitiveType type);   // 0x00BDA360

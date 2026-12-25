@@ -1,3 +1,4 @@
+// Leaf: ?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
 // CLocalDetailCacheMap::CQuadTreeElement::UnloadStaticContents(CEngineStaticMapFileBlockManager*) -- cancel a pending file-block load (ReleaseRequest on FileBlockPos, clear Loading); if the static contents are loaded, delete the object collections and the four children and clear StaticContentsLoaded
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00BDE020, length 87 bytes.
 // Callees: CEngineStaticMapFileBlockManager::ReleaseRequest(long) @ 0x00BE0400, RemoveObjectCollections @ 0x00BDDA50,
@@ -18,10 +19,6 @@ struct CObjectCacheGroupCollection {               // polymorphic; the chain is 
 
 class CEngineStaticMapFileBlockManager { public:
     void ReleaseRequest(long fileBlockPos);        // 0x00BE0400
-};
-
-class CEngineLandscapeMemoryManager { public:
-    void RebindBlockOwner(void* block, CQuadTreeElement* owner);   // 0x00BD9AB0 (an empty `ret 8` in retail)
 };
 
 // Name-fix pass (2026-11-12, NF29): the unused stand-in engine global (SEngine_01436ea8 / g_pEngine_01436ea8, 0x01436EA8 = g_pLandscapeRenderer)

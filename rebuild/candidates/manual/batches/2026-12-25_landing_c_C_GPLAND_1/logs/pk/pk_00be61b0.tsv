@@ -1,0 +1,6 @@
+# leaf ?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ  source_a=yes  
+EQ	EQ	00be59c0	c	pickany	57	57	n	n	??0CTesselationData@@QAE@PAVCEngineMap@@JJGG@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTesselationData@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?GetWorldX@CLandscapeBackgroundPatch@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?GetWorldY@CLandscapeBackgroundPatch@@QBEJXZ
+EQ	EQ	00be8d20	c	pickany	30	30	n	y	??_GCTesselationData@@UAEPAXI@Z

@@ -1,0 +1,14 @@
+orphan check: 10 symbols to census (--symbols)
+orphan check: 847 landed candidate objects
+orphan check: preprocessor cache 843 hits, 65 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 847 hits (61 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPostRelocation@CWaterPatchMesh@@QAEXXZ: 1 landed objects define or reference it, 1 not cleared
+  ?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z: 1 landed objects define or reference it, 1 not cleared
+  ?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z: 0 landed objects define or reference it, 0 not cleared

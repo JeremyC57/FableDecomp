@@ -1,0 +1,4 @@
+00bddee0	??$RelocatePointer@VCObjectTypeCollection@CLocalDetailCacheMap@@@@YAXAAPAVCObjectTypeCollection@CLocalDetailCacheMap@@PAX1@Z	listed: unbooked, unreached
+00bde0c0	??$RelocatePointer@VCObjectCacheGroupCollection@CLocalDetailCacheMap@@@@YAXAAPAVCObjectCacheGroupCollection@CLocalDetailCacheMap@@PAX1@Z	listed: unbooked, unreached
+00bde0c0	??$RelocatePointer@VCQuadTreeElement@CLocalDetailCacheMap@@@@YAXAAPAVCQuadTreeElement@CLocalDetailCacheMap@@PAX1@Z	listed: unbooked, unreached
+00bde0c0	?OnPostRelocation@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXXZ	listed: unbooked, unreached

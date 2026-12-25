@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00bd9ab0	split_unknown	->	agree_pdb	1	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+MOVE	00bd9ae0	split_unknown	->	agree_pdb	1	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
+MOVE	00bd9b50	split_unknown	->	agree_pdb	1	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ
+MOVE	00bdd8e0	split_unknown	->	agree_pdb	1	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ
+MOVE	00bddcb0	agree_unverified	->	agree_pdb	1	?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+MOVE	00bddee0	agree_unverified	->	agree_pdb	1	?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+MOVE	00bde0c0	agree_unverified	->	agree_pdb	1	?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z
+MOVE	00beaa30	split_fixable	->	agree_pdb	1	?OnPostRelocation@CWaterPatchMesh@@QAEXXZ
+MOVE	00bfd3b0	split_fixable	->	agree_pdb	1	?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

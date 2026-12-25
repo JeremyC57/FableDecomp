@@ -1,68 +1,64 @@
 #include <cstdio>
 
-typedef int EThreadedFilePriority;
+// CWaterPatchMesh::OnPostRelocation() 0x00BEAA30: a mesh with a vertex buffer registers itself as that block's resource; without one it does nothing.
 
-class CBankFileAsyncData;
+struct CMovableResource { void* vfptr; };
 
-struct AsyncMgr {
-    void Reprioritise(void* item, CBankFileAsyncData* owner);
+struct CEngineLandscapeMemoryManager {
+    void SetVirtualBlockMovableResource(void* block, CMovableResource* resource);
 };
 
-struct AsyncRoot {
-    char pad[0x6b0];
-    AsyncMgr* mgr;
+struct CEngineLandscapeRenderer {
+    char _pad[0x6b0];
+    CEngineLandscapeMemoryManager* MemoryManager;
 };
 
-AsyncRoot* g_asyncRoot;
+CEngineLandscapeRenderer* GPLandscapeRenderer;
 
-class CBankFileAsyncData { public:
-    char pad[0x10];
-    void* item;
-    void ChangeLoadingPriority();
+struct CWaterPatchMesh : CMovableResource {
+    char _pad04[0xc];
+    void* VertexBuffer;
+    void OnPostRelocation();
 };
 
 // captured call
-static void* g_seenItem;
-static CBankFileAsyncData* g_seenOwner;
+static void* g_seenBlock;
+static CMovableResource* g_seenResource;
 static int g_calls;
 
-void AsyncMgr::Reprioritise(void* item, CBankFileAsyncData* owner)
+void CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource(void* block, CMovableResource* resource)
 {
-    g_seenItem = item;
-    g_seenOwner = owner;
+    g_seenBlock = block;
+    g_seenResource = resource;
     ++g_calls;
 }
 
-void CBankFileAsyncData::ChangeLoadingPriority()
+void CWaterPatchMesh::OnPostRelocation()
 {
-    void* it = this->item;
-    if (it)
-    {
-        g_asyncRoot->mgr->Reprioritise(it, this);
-    }
+    if (VertexBuffer)
+        GPLandscapeRenderer->MemoryManager->SetVirtualBlockMovableResource(VertexBuffer, this);
 }
 
 int main()
 {
-    AsyncMgr mgr;
-    static char rootBuf[sizeof(AsyncRoot)];
-    AsyncRoot* root = (AsyncRoot*)rootBuf;
-    root->mgr = &mgr;
-    g_asyncRoot = root;
+    CEngineLandscapeMemoryManager manager;
+    static CEngineLandscapeRenderer renderer;
+    renderer.MemoryManager = &manager;
+    GPLandscapeRenderer = &renderer;
 
-    // Case 1: item != null -> forwards (item, this)
-    CBankFileAsyncData a;
+    // Case 1: a vertex buffer -> one call with (block, this)
+    CWaterPatchMesh a;
     int dummy = 0x1234;
-    a.item = &dummy;
-    g_calls = 0; g_seenItem = 0; g_seenOwner = 0;
-    a.ChangeLoadingPriority();
-    bool ok1 = (g_calls == 1) && (g_seenItem == &dummy) && (g_seenOwner == &a);
+    a.VertexBuffer = &dummy;
+    g_calls = 0; g_seenBlock = 0; g_seenResource = 0;
+    a.OnPostRelocation();
+    bool ok1 = (g_calls == 1) && (g_seenBlock == &dummy) && (g_seenResource == &a);
 
-    // Case 2: item == null -> no call
-    CBankFileAsyncData b;
-    b.item = 0;
+    // Case 2: no vertex buffer -> no call
+    CWaterPatchMesh b;
+    b.VertexBuffer = 0;
     g_calls = 0;
-    b.ChangeLoadingPriority();
+    b.OnPostRelocation();
     bool ok2 = (g_calls == 0);
 
     if (ok1 && ok2)

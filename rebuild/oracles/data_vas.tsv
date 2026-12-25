@@ -5937,7 +5937,7 @@ va	section	kind	evidence
 0x01436E9C	.data	bound	?GPLightingManager@NEngineInternal@@3PAVCEngineLightingManager@@A (witness 00b23ea0)
 0x01436EA0	.data	bound	?GPCamera@NEngineInternal@@3PAVCEngineCamera@@A (witness 00bca6b0)
 0x01436EA4	.data	bound	?GPEngine@NEngineInternal@@3PAVCEngine@@A (witness 00b2d9f0)
-0x01436EA8	.data	bound	?g_pEngine_01436ea8@@3PAUCEngineGlobal_01436ea8@@A (witness 00b3b1a0)
+0x01436EA8	.data	bound	?g_pEngine@@3PAUCEngineGlobal@@A (witness 00bf84c0)
 0x01436EAC	.data	bound	?g_pEngineSurfaceCompositionManager@@3PAVCEngineSurfaceCompositionManager@@A (witness 00b23ce0)
 0x01436EB0	.data	bound	?GPVideoOptions@NEngineInternal@@3PBVCEngineVideoOptions@@B (witness 00b24690)
 0x01436EB4	.data	bound	_WATER_MESH_VERT_SPAN_SINE (witness 01224640)

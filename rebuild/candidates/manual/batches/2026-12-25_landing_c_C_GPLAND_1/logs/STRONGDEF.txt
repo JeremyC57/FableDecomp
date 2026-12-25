@@ -1,0 +1,1 @@
+HEAD	00be61b0 (pickany) v 0x00BE59C0 (strong): ??0CTesselationData@@QAE@PAVCEngineMap@@JJGG@Z

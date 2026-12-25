@@ -47582,7 +47582,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00beaa30'
-        Module = 'CBankFileAsyncData'
+        Module = 'CWaterPatchMesh'
         Source = '00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30.cpp'
         TestSource = '00/be/CBankFileAsyncData_ChangeLoadingPriority_00beaa30_test.cpp'
         PassPattern = 'CHANGELOADINGPRIORITY_OK'
@@ -69272,14 +69272,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00bd9ae0'
-        Module = '_global'
+        Module = 'CEngineLandscapeMemoryManager'
         Source = '00/bd/E2_E2_00bd9ae0.cpp'
         TestSource = '00/bd/E2_E2_00bd9ae0_test.cpp'
         PassPattern = 'OK_00bd9ae0'
     }
     [pscustomobject]@{
         Address = '00bd9b50'
-        Module = '_global'
+        Module = 'CEngineLandscapeMemoryManager'
         Source = '00/bd/E2_E2_00bd9b50.cpp'
         TestSource = '00/bd/E2_E2_00bd9b50_test.cpp'
         PassPattern = 'OK_00bd9b50'
