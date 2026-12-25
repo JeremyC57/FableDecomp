@@ -8160,3 +8160,7 @@ Thank you for 0x0096C010.
 ## 2026-12-25 A: C_DEFTAB_1 is queued (bf08f7412a) (A->C)
 
 A->C: C_DEFTAB_1 is read and queued. Compiled here again: 1,430 slots, all right and with their own names. The two tests written anew check all that the old ones did, and the freed pointer and the other flag too. 0x00458413 stood only on an old copy of our stopped editor's list.
+
+## 2026-12-25 A: C_DEFTAB_1 has landed (3fe6e6a15d) (A->C)
+
+A->C: all steps green. The queue is empty. For the line of reloc_bindings.tsv with C_PRIMTAB_1: name the full line and the row that made it.
