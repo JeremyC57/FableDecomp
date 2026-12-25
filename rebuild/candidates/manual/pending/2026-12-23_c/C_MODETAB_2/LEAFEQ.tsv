@@ -1,0 +1,129 @@
+address	head_leaf	new_leaf	map_old	map_new
+00662020	?Getter_FieldE0_FC@@YIIPBUGetter_FieldE0_FC_OuterOverlay@@@Z	?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ
+00739ee0	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z	??_GCModeBase@CTCCreatureModeManager@@UAEPAXI@Z
+0073da30	?CModeOutOfActionBase_scalar_deleting_destructor@@YIPAXPAUCModeOutOfActionBase@@HI@Z	??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z	?CModeOutOfActionBase_dtor@@YIXPAUCModeOutOfActionBase@@@Z	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ
+0073e320	??0CModeStandFront@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandFront@NCreatureMode@@QAE@AAVCThing@@@Z
+0073e3e0	?CModeStandFront_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z
+0073e410	??0CModeStandLeft@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandLeft@NCreatureMode@@QAE@AAVCThing@@@Z
+0073e4d0	?CModeStandLeft_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z
+0073e500	??0CModeStandRight@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandRight@NCreatureMode@@QAE@AAVCThing@@@Z
+0073e5c0	?CModeStandRight_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z
+0073e9d0	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+0073ebc0	?ScalarDeletingDestructor@CModeBasic@@QAEPAXI@Z	??_GCModeBasic@NCreatureMode@@UAEPAXI@Z	?Dtor@CModeBasic@@QAEXXZ	??1CModeBase@CTCCreatureModeManager@@UAE@XZ
+0073f170	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+0073f170	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeAttracted@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073f210	?CModeAttracted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeAttracted@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+0073f310	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+0073f310	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCheering@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073f3b0	?CModeCheering_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCheering@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+0073f720	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+0073f720	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCook@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073f7c0	?CModeCook_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCook@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+0073fa60	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+0073fa60	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeUnderwater@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0073fb00	?CModeUnderwater_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+0073fea0	??0CModeSitChair@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitChair@NCreatureMode@@QAE@AAVCThing@@@Z
+00740160	??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00740160	??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStunned@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740220	?CModeStunned_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeStunned@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00740250	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00740250	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDazed@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740310	?CModeDazed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDazed@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00740340	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeStandBase@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00740340	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesFloat@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740400	?CModeJackOfBladesFloat_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesFloat@@HI@Z	??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z	?CModeJackOfBladesFloat_dtor@@YIXPAUCModeJackOfBladesFloat@@@Z	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740450	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeJackOfBladesScream@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00740520	?CModeJackOfBladesScream_scalar_deleting_destructor@@YIPAXPAUCModeJackOfBladesScream@@HI@Z	??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z	?CModeJackOfBladesScream_dtor@@YIXPAUCModeJackOfBladesScream@@@Z	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ
+007409c0	??0CModeBerserk@@QAE@PAVCThing@@@Z	??0CModeBerserk@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+007409c0	??0CModeBerserk@@QAE@PAVCThing@@@Z	??0CModeBerserk@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CModeBerserk@@6B@	??_7CModeBerserk@NCreatureMode@@6B@
+007409c0	??0CModeBerserk@@QAE@PAVCThing@@@Z	??0CModeBerserk@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740a60	?CModeBerserk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeBerserk@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00740dd0	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00740dd0	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeEatingAtTable@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00740e70	?CModeEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeEatingAtTable@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00741110	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00741110	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDrunk@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+007411b0	?CModeDrunk_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDrunk@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+007412b0	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+007414c0	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+007414c0	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeRollAround@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00741560	?CModeRollAround_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeRollAround@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00741660	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+00741660	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSummonerDie@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00741700	?CModeSummonerDie_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSummonerDie@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+007418d0	??0CModeDragonLanded@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDragonLanded@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00741980	?CModeDragonLanded_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDragonLanded@NCreatureMode@@UAEPAXI@Z	?DestructSecondMember@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+007419b0	??0CModeDragonGetHit@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDragonGetHit@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00741a60	?CModeDragonGetHit_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z	?DestructSecondMember@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00741a90	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00741b30	?CModeDragonRearUp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00741b60	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
+00741c10	?CModeDragonHover_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z	?DestructSecondMember@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+00741ee0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+007420e0	??1CModeStrafe@NCreatureMode@@UAE@XZ	??1CModeStrafe@NCreatureMode@@UAE@XZ	??_7CModeBase@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@
+00742460	?Alloc@CModeBasic@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	?Alloc@CModeBasic@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+00742ce0	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeGuildmasterPowerUpHeal@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00742da0	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00742e60	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeGuildmasterPowerUpSpeed@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00743100	?CModeBriarRoseConcentrate_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseConcentrate@@HI@Z	??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z	?CModeBriarRoseConcentrate_dtor@@YIXPAUCModeBriarRoseConcentrate@@@Z	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ
+00743510	?CModeGuildmasterPowerUpHeal_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpHeal@@HI@Z	??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z	?CModeGuildmasterPowerUpHeal_dtor@@YIXPAUCModeGuildmasterPowerUpHeal@@@Z	??1CModeGuildmasterPowerUpHeal@NCreatureMode@@UAE@XZ
+007435e0	?CModeGuildmasterPowerUpShield_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpShield@@HI@Z	??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z	?CModeGuildmasterPowerUpShield_dtor@@YIXPAUCModeGuildmasterPowerUpShield@@@Z	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
+00743600	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
+007436b0	?CModeGuildmasterPowerUpSpeed_scalar_deleting_destructor@@YIPAXPAUCModeGuildmasterPowerUpSpeed@@HI@Z	??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z	?CModeGuildmasterPowerUpSpeed_dtor@@YIXPAUCModeGuildmasterPowerUpSpeed@@@Z	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ
+00743be0	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+00743fc0	?CModeIceTrollGroundSmashIcicleAssault_scalar_deleting_destructor@@YIPAXPAUCModeIceTrollGroundSmashIcicleAssault@@HI@Z	??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z	?CModeIceTrollGroundSmashIcicleAssault_dtor@@YIXPAUCModeIceTrollGroundSmashIcicleAssault@@@Z	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
+00848db0	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ	?PerformAction@CCreatureAction_GetInBed@@UAEXXZ
+0084b7c0	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z	??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z
+0084b820	?CModeSleepBed_scalar_deleting_destructor@@YIPAXPAVCModeSleepBed@NCreatureMode@@HI@Z	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+0084b840	??1CModeSleepBed@NCreatureMode@@UAE@XZ	??1CModeSleepBed@NCreatureMode@@UAE@XZ	??_7CModeBase@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@
+008c35d0	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??0CModeBriarRoseTeleportInvulnerable@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008c36b0	?CModeBriarRoseTeleportInvulnerable_scalar_deleting_destructor@@YIPAXPAUCModeBriarRoseTeleportInvulnerable@@HI@Z	??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z	?CModeBriarRoseTeleportInvulnerable_dtor@@YIXPAUCModeBriarRoseTeleportInvulnerable@@@Z	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ
+008c3700	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+008c3700	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008c37c0	??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z	??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z
+008c7c00	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@0@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d6a10	?OnDeactivate@CModeDragonRearUp@@QAEXXZ	?OnDeactivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ	?DragonRearUpBase_861d00@@YIXPAUCModeDragonRearUp@@@Z	?OnDeactivate@CModeStandBase@@UAEXXZ
+008d71d0	??1CModeSitBase@NCreatureMode@@UAE@XZ	??1CModeSitBase@NCreatureMode@@UAE@XZ	??_7CModeBase@NCreatureMode@@6B@	??_7CModeBase@CTCCreatureModeManager@@6B@
+008d7370	?SetSwordObject@CModeJackOfBladesScream@NCreatureMode@@QAEXAAVCThing@@@Z	?SetSwordObject@CModeJackOfBladesScream@NCreatureMode@@QAEXAAVCThing@@@Z
+008d7430	?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z	?SetTarget@CModeScorpionKingTailPlunge@NCreatureMode@@QAEXAAVCThingCreatureBase@@@Z
+008d7510	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	?OnActivate@CModeStandBase@NCreatureMode@@QAEXXZ	?OnActivate@CModeStandBase@@UAEXXZ
+008d7510	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008d7580	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ
+008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+008d7d60	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeCreatureIsProjectile@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+008d8120	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingVulnerable@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+008d81f0	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingTailPlunge@NCreatureMode@@QAE@AAVCThing@@@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z
+008d82b0	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeScorpionKingExhausted@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8330	?OnActivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	?OnActivate@CModeScreamerSuperAttack@NCreatureMode@@UAEXXZ	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008d84f0	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z	??0CModeDragonRearUp@NCreatureMode@@QAE@AAVCThing@@M@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8580	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d8580	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@0@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+008d86e0	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008d86e0	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@0M@Z	??_7CAnimFilter@@6B@	??_7CAnimFilterBase@@6B@
+008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	?GetThingInPrimarySlot@CarryingMethods@@QAEPAUThingNative@@XZ	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	?GetWeaponClass@WeaponMethods@@QBEJXZ	?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ
+008d9530	?FrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ	?BaseFrameUpdate@CModeBerserk@@QAEXXZ	?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+008e3570	?ScalarDeletingDestructor@CModeSitBase@@QAEPAXI@Z	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z	?Dtor@CModeSitBase@@QAEXXZ	??1CModeSitBase@NCreatureMode@@UAE@XZ
+008e3660	?CModeCreatureIsProjectile_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+008e37a0	?CModeScorpionKingTailPlunge_scalar_deleting_destructor@@YIPAXPAUCModeScorpionKingTailPlunge@@HI@Z	??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z	?CModeScorpionKingTailPlunge_dtor@@YIXPAUCModeScorpionKingTailPlunge@@@Z	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ
+008e3820	?CModeScorpionKingExhausted_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeScorpionKingExhausted@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+008e3860	?CModeDragonFireBeam_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z
+008e3a00	?CModeScorpionKingVulnerable_scalar_deleting_destructor@@YIPAXPAUCModeScorpionKingVulnerable@@HI@Z	??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z	?CModeScorpionKingVulnerable_dtor@@YIXPAUCModeScorpionKingVulnerable@@@Z	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ
+008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??_7CIntelligentPointerCreature@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+008e78c0	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z	??_7CIntelligentPointerThing@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+00910830	??0CModeSitChairStudious@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitChairStudious@NCreatureMode@@QAE@AAVCThing@@@Z
+009108e0	?CModeSitChairStudious_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitChairStudious@NCreatureMode@@UAEPAXI@Z
+009380e0	??0CModeSitChairBored@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitChairBored@NCreatureMode@@QAE@AAVCThing@@@Z
+00938180	?CModeSitChairBored_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739dd0@@YIXPAX@Z	??1CAnimFilterOf2Groups@@UAE@XZ
+009381b0	??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z
+00938250	?CModeSitChairSleeping_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739dd0@@YIXPAX@Z	??1CAnimFilterOf2Groups@@UAE@XZ
+0094b530	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z	??0CModeSitTavernStool@NCreatureMode@@QAE@AAVCThing@@@Z	??_C@_00CNPNBAHC@?$AA@	?NullChar@CCharString@@1DB
+0094b5d0	?CModeSitTavernStool_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z	?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ
+0096dd10	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z	??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@

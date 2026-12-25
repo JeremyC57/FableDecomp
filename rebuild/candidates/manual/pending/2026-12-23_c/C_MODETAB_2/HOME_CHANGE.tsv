@@ -1,0 +1,4 @@
+address	from	to	rule
+0073e9d0	NODUPLICATES	ANY	inline constructor, expanded in place in 0x0073FEA0, 0x009380E0 and 0x009381B0; the last two stand in ai_state_group_uses_seat.obj, the home in tc_creature_mode_manager.obj (home_change.py MAY list)
+007420e0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19)
+0084b840	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of its own class table (owner rule 2026-12-19)

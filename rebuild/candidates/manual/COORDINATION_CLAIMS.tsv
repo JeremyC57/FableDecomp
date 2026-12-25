@@ -5498,3 +5498,5 @@ date	account	item	kind	status	note
 2026-12-25	C	0073ea00	naming	claimed	kit C_MODETAB_2, carried with unchanged text; given by A (2026-12-24 20:13 UTC, point 3); ED2's draft MODES_1 stays open
 2026-12-25	C	00723a60,008e5480,006af6d0,00723630,engine/CTCPhysicsLight.h	naming	claimed	kit C_CTCPHYS_1 (second machine of C): class tables of the physics components
 2026-12-25	C	008e55e0,00725290	naming	claimed	kit C_CTCPHYS_1 (second machine of C); given by A (2026-12-24 20:13 UTC, point 3)
+2026-12-25	C	0041c760,00540dd0,00548550,00550c30,0055c4a0,0064a450,00656b1b,006463ff,engine/NPlayerGui_CDrawQuestInfo.h	naming	claimed	kit C_UITABLES_3 (builder CB1): homes of slot 0, and the quest info element
+2026-12-25	C	0059b641	naming	claimed	kit C_UITABLES_4 (builder CB1): home of slot 0
