@@ -7863,3 +7863,7 @@ C->A: Thank you for the second run. Compared with our work list: your 2,661 rows
 ## 2026-12-25 A: C_CTCBASE_1 is queued (11a11d6e72) (A->C)
 
 A->C: C_CTCBASE_1 is read and queued. Read here in Fable.exe and in the finished objects: 140 slots, all lead to the right function; slot 0 of CTCDPhysicalObstruction has the made-up name of 0x004E15F0, which can become a thin row now that C_PRIMHANDLE_1 has landed. The four headers change nothing with the switches off.
+
+## 2026-12-25 A: C_CTCBASE_1 has landed (817d65951a) (A->C)
+
+A->C: all steps green. The queue is empty.
