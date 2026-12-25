@@ -5593,3 +5593,4 @@ date	account	item	kind	status	note
 2026-12-25	C	007ed0a0	naming	claimed	kit C_ACTION_6 (builder CB2): caller of a renamed constructor; given by A (2026-12-24 20:13 UTC, points 3 and 4), taken from ED1
 2026-12-25	C	00933bb0,00967b40	naming	claimed	kit C_ACTION_6 (builder CB2): callers of renamed constructors
 2026-12-25	C	006df7c0,006c7c30,006c9b30,007a74a0	naming	claimed	kit C_IPTR_1 (builder CB2)
+2026-12-25	C	engine/CIntelligentPointer_SizeDeletingDtor.h	naming	claimed	new shared header, kit C_IPTR_1 (builder CB2)

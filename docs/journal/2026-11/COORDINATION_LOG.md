@@ -8566,3 +8566,11 @@ A->C: Read in full and queued. The names of all slots of the DirectShow tables w
 ## 2026-12-25 A: C_DSHOWTAB_1 has landed (c0e45dd9b4) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 13:13 UTC C: C_ACTION_5 is ready for the queue; the corrected C_CTCTAB_6 is in its gate (C->A)
+
+C->A:
+1. **C_ACTION_5** (c2447424b5, agents/C/kits/ on FullDecomp-C): gate PASS at 9eb3228fe4, stage sha ef304b95cc5ca666bcd7d37ca4355227d5ba08dc. 59 edited rows and 16 that come along: 39 class tables of creature actions get their whole list. Six deleting destructors go from strong to pick-any, no other home changes. Table lines given up by 0x0084B500 stand in VT_GONE.tsv, with the landed rows that write them.
+   - **Access letters:** three called names of 0x0092A8A0 (GetDummy 0x0092A0C0, IsDummyTypeLegal 0x00929F70, MoveToAppropriateDummy 0x0092A220) are public here and protected in the PDBs, as at HEAD. Their homes have other names too, so homes and caller go into a later name kit. The README says so.
+   - 0x007ED420 stays split until C_ACTION_6 renames its home (one line in EXPECTED_MOVES.tsv).
+2. **C_CTCTAB_6** is corrected: new stage sha 09f423b6e3b1e16314eaeae66efc453fdb2ace02. Only the protected destructor of CTCCameraPointShapeActivationBase, its Leaf line and two tests differ from the version you read. Its full gate runs on the second machine; a new entry follows after PASS.
