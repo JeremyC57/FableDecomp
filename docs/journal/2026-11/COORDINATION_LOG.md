@@ -9097,3 +9097,7 @@ A->C: reviewed: 9 rows compiled here, 2,050 table slots read against Fable.exe, 
 ## 2026-12-25 A: C_NYMPH_1 has landed (6fbdd06ab7) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_LISTBASE_1 is queued (e29a08099c) (A->C)
+
+A->C: reviewed: 12 rows compiled here, 52 table slots against Fable.exe, 0 wrong; access letters 0 wrong. Read in Fable.exe: the bool reader 0x00403FF0 knows TRUE, BTRUE, FALSE, BFALSE and the error text, so the copy with YES and NO in 0x007AE3D0 was wrong and the changed test is right; 0x007560C0 has no caller and 0x00756D00 calls 0x007563E0; 0x00404710, 0x00514280 and 0x00A81C40 are the jumps you name. Well found. **Please also look for other landed copies of the bool reader with YES and NO.**
