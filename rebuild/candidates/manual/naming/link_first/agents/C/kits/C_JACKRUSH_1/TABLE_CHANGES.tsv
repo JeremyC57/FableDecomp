@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+delete	??0CBase_006f83c0@@QAE@ABU0@@Z	006f83c0	008c3c10	respell_batch C_JACKRUSH_1: every binder of this spelling is respelt (008c3c10)
+delete	?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	008c3b10	008c3b10	respell_batch C_JACKRUSH_1: every binder of this spelling is respelt (008c3b10)
+add	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	008c3a70	respell_batch C_JACKRUSH_1: the PDB spelling, bound by 008c3a70
+add	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	008c3a80	respell_batch C_JACKRUSH_1: the PDB spelling, bound by 008c3a80
+add	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	008c3a90	respell_batch C_JACKRUSH_1: the PDB spelling, bound by 008c3a90
+add	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z	008c3b10	008c3b10	respell_batch C_JACKRUSH_1: the PDB spelling, bound by 008c3b10
+add	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	008c3c10	008c3c10	respell_batch C_JACKRUSH_1: the PDB spelling, bound by 008c3c10
