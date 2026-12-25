@@ -1,0 +1,49 @@
+# selchange.py KIT : homes whose COMDAT selection changes, HEAD's object (r/KIT/cmp/A.head.obj) against the trial object (e/A.obj, or its thin parent's) -> lines and the README sentence
+import sys,struct,os,subprocess,re,glob
+S='/tmp/claude-0/s/912842151751/scratchpad/'; L=S+'lanes/CB2/'; K=sys.argv[1]; R=L+'r/%s/'%K
+def sels(p):
+    b=open(p,'rb').read(); n=struct.unpack_from('<H',b,2)[0]; so,ns,oh=struct.unpack_from('<IIH',b,8); st=so+18*ns; D={}; sec={}; i=0; syms=[]
+    while i<ns:
+        o=so+18*i; q=b[o:o+8]; nm=q.rstrip(b'\0') if q[:4]!=b'\0\0\0\0' else b[st+struct.unpack_from('<I',q,4)[0]:].split(b'\0',1)[0]
+        v,s,t,c,a=struct.unpack_from('<IhHBB',b,o+8); syms.append((nm.decode('latin-1'),v,s,c))
+        if c==3 and a and v==0 and s>0 and s not in sec: sec[s]=b[o+18+14]
+        i+=1+a
+    for nm,v,s,c in syms:
+        if s>0 and c==2: D[nm]=sec.get(s,0)
+    return D
+head={}
+for l in open(S+'wt_cb2_g/rebuild/oracles/self_symbols.tsv'):
+    q=l.rstrip('\n').split('\t')
+    if q[1]: head[q[0]]=q[1]
+new=dict(l.rstrip('\n').split('\t')[:2] for l in open(R+'new_names.tsv') if '\t' in l) if os.path.exists(R+'new_names.tsv') else {}
+def leaf(f):
+    try: m=re.search(r'Leaf:\s*(\S+)',open(f,encoding='latin-1').read()); return m[1] if m else None
+    except OSError: return None
+W={0:'plain',1:'strong',2:'pick-any'}; ch=[]; nm=0; miss=[]
+for a in open(R+'in.txt').read().split():
+    p=subprocess.run(['python3',L+'r/thinp.py',K,a],capture_output=True,text=True).stdout.strip()
+    n=R+'e/%s.obj'%(p or a); h=R+'cmp/%s.head.obj'%a
+    if not(os.path.exists(n) and os.path.exists(h)): miss.append(a+':noobj'); continue
+    if a not in head: head[a]=leaf((glob.glob(S+'wt_cb2_g/rebuild/src/compiled/%s/%s/*_%s.cpp'%(a[:2],a[2:4],a))+['-'])[0]) or leaf(R+'e/%s.cpp'%a) or '-'
+    H,N=sels(h),sels(n); s0,s1=head[a],new.get(a,head[a])
+    if s1 not in N and s0 in N: s1=s0
+    if s1 not in N: s1=leaf(R+'e/%s.cpp'%a) or s1
+    if s0 not in H and s1 in H: s0=s1
+    if s0 not in H or s1 not in N: miss.append(a+(':head' if s0 not in H else ':new')); continue
+    nm+=1
+    if H[s0]!=N[s1]: ch.append((a,W.get(H[s0],H[s0]),W.get(N[s1],N[s1]),'deleting destructor' if s1.startswith(('??_G','??_E')) else ('template member' if '@?$' in s1.split('@@')[0] or s1.startswith(('??1?$','??0?$')) else 'OTHER'),s1))
+for c in ch: print(*c)
+print('measured',nm,'changed',len(ch),'not measured',miss)
+g={}
+for c in ch: g.setdefault((c[1],c[2]),[]).append(c)
+def part(v):
+    o=[]
+    for k,w in (('deleting destructor','deleting destructors'),('template member','members of class templates')):
+        c=sum(x[3]==k for x in v)
+        if c: o.append('%d %s'%(c,w if c>1 else {'deleting destructor':k,'template member':'member of a class template'}[k]))
+        if c and k=='template member': o[-1]+=' ('+', '.join('0x'+x[0].upper() for x in v if x[3]==k)+')'
+    x=['0x'+c[0].upper() for c in v if c[3]=='OTHER']
+    if x: o.append('%s with the reason in HOME_CHANGE.tsv (%s)'%(len(x),', '.join(x)))
+    return ', '.join(o)
+s='- **Selection change (step 7d).** '+(' '.join('%d homes, %s, go from %s to %s: %s.'%(len(v),', '.join('0x'+c[0].upper() for c in v),k[0],k[1],part(v)) for k,v in g.items()) if ch else 'No home changes.')
+open(R+'selchange.txt','w').write(s+'\n'); print(s)

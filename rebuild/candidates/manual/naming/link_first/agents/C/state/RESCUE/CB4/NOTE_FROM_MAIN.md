@@ -21,3 +21,5 @@ Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-
 00867990 008c2530 006f83c0 00867950 008678b0: CB2 has them in C_IPTR_3 (main, 2026-12-25).
 
 Scripted controls are one group (main, 2026-12-25): tables 012659c8 0128d760 0128d788 0128d7bc 0128d7f0 0128d86c, see the end of TABLES_NO_DRAFT.tsv.
+
+- main 2026-12-25 17:45: C_SIG_4 counts as a table kit: its rows 00857e40 00857f30 00858030 still write a wrong table (CB2, checked at head b98ac63f9f), and 00857f30 is the home that the ACTION kits already call by its PDB name. Build it with the table kits, not with the name kits.

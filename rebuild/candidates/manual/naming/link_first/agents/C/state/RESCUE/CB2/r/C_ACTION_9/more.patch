@@ -25,7 +25,7 @@ index 0000000..c5261b9
 +#endif
 diff --git a/b/rebuild/include/engine/CCreatureAction_BeStunned.h b/rebuild/include/engine/CCreatureAction_BeStunned.h
 new file mode 100644
-index 0000000..9c418b0
+index 0000000..44529e2
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_BeStunned.h
 @@ -0,0 +1,21 @@
@@ -40,11 +40,11 @@ index 0000000..9c418b0
 +public:
 +    CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero);   // 0x00865940
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual long GetAnimDelayTime() const;   // FableWin.pdb only
-+    virtual long GetAnimationTransitionInTime() const;   // FableWin.pdb only
++    virtual long GetAnimDelayTime() const;
++    virtual long GetAnimationTransitionInTime() const;
 +    virtual void Initialise();
 +    virtual void OnAnimationLoaded();
-+    virtual void PerformAction();   // FableWin.pdb only
++    virtual void PerformAction();
 +protected:
 +    bool Flip;    // +0xa8
 +};

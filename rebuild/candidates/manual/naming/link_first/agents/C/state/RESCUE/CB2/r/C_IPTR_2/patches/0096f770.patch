@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_IsRunnable_0096f770.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_IsRunnable_0096f770.cpp
+index 0c19623..9e690b0 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_IsRunnable_0096f770.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_IsRunnable_0096f770.cpp
+@@ -18,8 +18,10 @@ class C2DVector { public:
+     C2DVector(float ax, float ay) : x(ax), y(ay) {}
+     float GetLengthSquared() const { return x * x + y * y; }
+ };
+-class CThing { public:
+-    unsigned char _pad0[0x20];
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject { public:
++    unsigned char _pad08[0x18];
+     unsigned long m_presentBits[9];             // +0x20
+     CInterfaceMap m_interfaces;                 // +0x44
+     unsigned char _pad54[0x3d];
+@@ -86,25 +88,10 @@ protected:
+ public:
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vptr 0x01238C6C
+-    virtual void v00();
+-    explicit FABLE_FORCEINLINE CIntelligentPointerCreature(CThing* thing) { SetPItem((CBaseObject*)thing); }
+-};
+-template <class T> class CIntelligentPointer;
+-template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:
+-    CIntelligentPointer(CThing* thing);    // 0x004A96F0
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other);   // 0x004A9760
+-    CIntelligentPointer& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
++#include "engine/CIntelligentPointer.h"
+ class CSummonerDef { public:
+     unsigned char _pad[0x28];
+     float LightningRange;                       // +0x28
+@@ -167,7 +154,11 @@ bool CAIStateGroup_SummonerLightningAttack::IsRunnable()
+                 const C3DVector& to = enemy->GetPos();
+                 float distanceSquared = C2DVector(to.X - from.X, to.Y - from.Y).GetLengthSquared();
+                 if (distanceSquared > range * range) {
+-                    PTarget = CIntelligentPointerCreature(enemy);
++                    {
++                        CIntelligentPointer<CThing> pointer;
++                        pointer.Set(enemy);
++                        PTarget.Set(pointer.Get());
++                    }
+                     return true;
+                 }
+                 if (CWorld::GetFrame() > NextFrameForPreemptiveUse) {

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/91/CAIStateGroupBaseCAIFilterBase_operator_00916a50.cpp b/rebuild/src/compiled/00/91/CAIStateGroupBaseCAIFilterBase_operator_00916a50.cpp
-index a7aa23f..78a7074 100644
+index a7aa23f..3bed197 100644
 --- a/rebuild/src/compiled/00/91/CAIStateGroupBaseCAIFilterBase_operator_00916a50.cpp
 +++ b/rebuild/src/compiled/00/91/CAIStateGroupBaseCAIFilterBase_operator_00916a50.cpp
 @@ -1,3 +1,16 @@
@@ -9,7 +9,7 @@ index a7aa23f..78a7074 100644
 \ No newline at end of file
 +// bool CAIStateGroupBase::CAIFilterBase::operator()() const -- the filter that accepts everything: returns true.
 +// Leaf: ??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ
-+// Retail: Fable.exe (TLC, VC7.1) @ 0x00916A50, 3 bytes, thiscall; slot 0 of the class table 0x0128FD20. Name and signature: FableWin.pdb 0x028941B0 (one PDB).
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00916A50, 3 bytes, thiscall; slot 0 of the class table 0x0128FD20. Name and signature: Ego_r.pdb 0x00532860 (its copy in thing_manager.obj) and FableWin.pdb 0x028941B0.
 +#define FABLE_RETAIL_CTHING
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

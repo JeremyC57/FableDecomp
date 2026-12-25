@@ -42,6 +42,7 @@
 008525f0	??0CScriptModuleFullTransition
 00852d10	??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z
 00852d90	??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVCThing@@ABVC3DVector@@1JM@Z
+00852e10	??0CScriptModuleFOVZoomStayRelative@NCameraModes@@QAE@V?$CIntelligentPointer@VCThing@@@@ABVC3DVector@@11MJ_N@Z
 008530b0	??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z
 00853120	??0CScriptModuleUseLamp@NCameraModes@@QAE@ABVCThing@@0J@Z
 00853190	??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z

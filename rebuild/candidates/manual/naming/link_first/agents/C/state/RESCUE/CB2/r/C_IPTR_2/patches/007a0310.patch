@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+index 8b68c73..ca2f48a 100644
+--- a/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
++++ b/rebuild/src/compiled/00/7a/CTCWillLightning_Deactivate_007a0310.cpp
+@@ -11,6 +11,7 @@
+ //        pointer is copy-built in the argument area (base ctor, vptr, SetPItem(other.GetPItem())).
+ // Layout: retail CTCWillLightning (vtable 0x0126C724): m_fTime +0x60, m_fTimeBase +0x64, m_lbBeams +0x68 (STLport list,
+ //         4 bytes), m_lsState +0x6C, m_cbpPlayer +0x70 (PDB +0x64/+0x68/+0x6C/+0x78/+0x7C).
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "engine/CCountedPointer.h"
+ void operator delete(void* p);                   // 0x00BFE9BC
+ template <class T> struct CRetailList {          // STLport list: the sentinel node pointer only (4 bytes; PDB 12)
+@@ -21,28 +22,22 @@ template <class T> struct CRetailList {          // STLport list: the sentinel n
+ };
+ class CThing;
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* m_pItem;                               // +4
+-    CBaseIntelligentPointer();                   // 0x00A01B10
+-    CBaseObject* GetPItem() const;                    // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                 // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
+-};
+-struct CLightningBeam {
+-    long m_lsState;                              // +0x00 ELightningState
+-    void Deactivate(CIntelligentPointer player); // 0x0079FE90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ class CTCWillLightning { public:
++    class CLightningBeam { public:
++        long m_lsState;                          // +0x00 ELightningState
++        void Deactivate(CIntelligentPointer<CThingCreatureBase> player); // 0x0079FE90
++    };
+     void* __vftable;                             // +0x00
+     unsigned char _pad_0x04[0x60 - 0x04];
+     float m_fTime;                               // +0x60
+     float m_fTimeBase;                           // +0x64
+     CRetailList<CCountedPointer<CLightningBeam> > m_lbBeams;     // +0x68
+     long m_lsState;                              // +0x6c ELightningState
+-    CIntelligentPointer m_cbpPlayer;             // +0x70
++    CIntelligentPointer<CThingCreatureBase> m_cbpPlayer;             // +0x70
+     private:
+     void Deactivate();
+     public:

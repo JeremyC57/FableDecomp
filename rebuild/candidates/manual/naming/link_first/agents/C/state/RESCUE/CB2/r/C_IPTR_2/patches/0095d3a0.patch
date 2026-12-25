@@ -1,0 +1,169 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp
+index 19926b6..9ee3aa0 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupRangedCombatUsePreferredFirePoint_OnReplace_0095d3a0.cpp
+@@ -22,102 +22,43 @@
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+ // Name fix (agentNF26, 2026-11-12): CThingCreatureBase::IsInMeleeAsAttacker 0x00662410 is ?IsInMeleeAsAttacker@CThingCreatureBase@@QBE_NXZ
+ //   (Ego_r.pdb + FableWin.pdb; body GetCombatManager().IsAttacker(*this)); was IsRegisteredCombatant (in neither PDB).
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "fable_compiler.h"
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CDEFPOINTER
+ class CTCBase;
+ class CWorld;
+ 
+ // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+ // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
+ // GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad9[0xc];
+-    void* m_pSub60;                             // +0x60 (typed per use below)
+-    unsigned char _pad2[0x91 - 0x64];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    unsigned char m_flags92;                    // +0x92
+-    unsigned long HasTC(long interfaceType) const
+-    {
+-        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+-    }
+-    bool TestTC(long interfaceType) const       // std::bitset::test: `shr ; and cl,1` (kept as a byte when reused)
+-    {
+-        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
+-    }
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-    // entry-returning lookup (the caller tests HasTC first and uses the entry's component directly)
+-    FABLE_FORCEINLINE CInterfaceMap::value_type* FindEntry(long interfaceType)
+-    {
+-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-        CInterfaceMap* map = &m_interfaces;
+-        CInterfaceMap::value_type* it = map->LowerBound(type);
+-        CInterfaceMap::value_type* sel;
+-        if (it == map->end()) sel = map->end();
+-        else if (it->first <= interfaceType) sel = it;
+-        else sel = map->end();
+-        return sel;
+-    }
+-    // the bitset::test form: the test's bool is materialised (`shr ; and dl,1 ; mov [esp+x],dl`) and returned
+-    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+-    {
+-        bool has = TestTC(interfaceType);
+-        if (has) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-        return has;
+-    }
+-    // the out-parameter form whose result is ignored (no bool to keep: the component lands in its use register)
+-    template<class T> FABLE_FORCEINLINE void GetInterfaceV(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-        }
+-    }
+-};
++#include "stlport/fable_containers.h"
++#include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThing;
++class CThingCreatureBase;
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
++        if (!(((CThing*)p.GetPItem())->IsDead()))
+             return true;
+     }
+     return false;
+@@ -173,17 +114,13 @@ class CCombatManager { public:
+     // NF122 (2026-11-20, q4266): Ego_r.pdb 0x007173E0 / FableWin.pdb 0x02412E40 ?DeregisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@@Z (by reference; engine/CCombatManager.h); was DeregisterCombatant(CThingCreatureBase*).
+     void DeregisterCombatant(CThingCreatureBase& creature);   // 0x006ED9C0
+ };
+-class CThingCreatureBase : public CThing { public:
+-    bool IsInMeleeAsAttacker() const;         // 0x00662410
+-    CCombatManager& GetCombatManager();         // 0x00661ED0
+-};
+ class CTCCreatureModeManager { public:                 // interface 0x31
+     void RemoveMode(unsigned long mode);        // 0x0073ABA0
+ };
+ 
+ struct CAIStateGroup_RangedCombatUsePreferredFirePoint : CAIStateGroupBase {
+     CBaseIntelligentPointer PEnemy;             // +0x14 CIntelligentPointer<CThingCreatureBase>
+-    CIntelligentPointerThing PFirePoint;        // +0x1c CIntelligentPointer<CThing>
++    CIntelligentPointer<CThing> PFirePoint;        // +0x1c CIntelligentPointer<CThing>
+     long TimeOutCounter;                        // +0x24
+     CThingCreatureBase* GetCreature() const { return (CThingCreatureBase*)PBrain->PCreature; }
+     virtual void OnReplace();
+@@ -194,18 +131,18 @@ void CAIStateGroup_RangedCombatUsePreferredFirePoint::OnReplace()
+     if (IS_THING_ALIVE(PFirePoint)) {
+         CTCSinglePersonOccupiable* point;
+         CThing* thing = ((CThing*)PFirePoint.GetPItem());
+-        if (thing->HasTC(0xac))
+-            ((CTCSinglePersonOccupiable*)thing->FindEntry(0xac)->second)->SetOccupier(0);
++        if (thing->HasTC(TCI_SINGLE_PERSON_OCCUPIABLE))
++            ((CTCSinglePersonOccupiable*)&thing->GetTC(TCI_SINGLE_PERSON_OCCUPIABLE))->SetOccupier(0);
+         else
+             point->SetOccupier(0);
+-        PFirePoint = CIntelligentPointerThing(0);
++        PFirePoint = CIntelligentPointer<CThing>(0);
+     }
+     CThingCreatureBase* creature = GetCreature();
+-    if (creature && !(creature->m_flags91 & 1)) {
++    if (creature && !(creature->IsDead())) {
+         if (creature->IsInMeleeAsAttacker())
+             GetCreature()->GetCombatManager().DeregisterCombatant(*GetCreature());
+         CTCCreatureModeManager* modes;
+-        if (GetCreature()->GetInterface(&modes, 0x31))
++        if (GetCreature()->GetTC(TCI_ENTITY_MODE_MANAGER, &modes))
+             modes->RemoveMode(0x19);
+     }
+ }
+\ No newline at end of file

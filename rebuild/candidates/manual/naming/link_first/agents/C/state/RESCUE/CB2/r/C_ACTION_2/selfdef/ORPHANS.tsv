@@ -1,3 +1,5 @@
 symbol	row	use	verdict
 ??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z	008c9580	references	ORPHAN
+?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	009619c0	references	ORPHAN
+?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	00961a50	references	ORPHAN
 ?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	00961a70	references	ORPHAN

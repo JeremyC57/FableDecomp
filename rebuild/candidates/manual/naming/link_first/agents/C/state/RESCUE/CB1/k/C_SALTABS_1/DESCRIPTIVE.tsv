@@ -45,7 +45,7 @@ replace	00c592d0	?Reset@CSalLimiter@@QAEXXZ	one-source:gamecoda-sdk	GameCODA SDK
 replace	00c592f0	?ProcessAGCSample@CSalLimiter@@AAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalLimiter.obj: the same name, 208 bytes there; no PDB name; was:?UpdateEnvelope@CLimiter@@QAEXXZ
 replace	00c593c0	?ProcessFrame@CSalLimiter@@QAEXPAFIPBHI@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalLimiter.obj: the same name, 432 bytes there; no PDB name; was:?Process@CLimiter@@QAEXPAFKPBJJ@Z
 add	00c59570	??0CSalLimiter@@QAE@XZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalLimiter.obj: the same name, 37 bytes there; no PDB name
-add	00c595a0	??_GCSalLimiter@@UAEPAXI@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalLimiter.obj: the same name, 31 bytes there; slot 11 of table 0x012B8F38, slot 0 of table 0x012B8F64; no PDB name
+add	00c595a0	??_GCSalLimiter@@UAEPAXI@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalLimiter.obj: the same name, 31 bytes there; slot 0 of table 0x012B8F64; no PDB name
 add	00c5c050	?MixFrameClear@CSalMixerLimiterMMX@@UAEXXZ	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMixerMMX.obj: the same name, 30 bytes there; slot 2 of table 0x012B5D40, slot 2 of table 0x012B5DE0; no PDB name
 add	00c5c070	?MixFrame@CSalMixerLimiterMMX@@UAEXPBFPAHG@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMixerMMX.obj: the same name, 27 bytes there; slot 3 of table 0x012B5D40; no PDB name
 add	00c5c090	?MixFrameFade@CSalMixerLimiterMMX@@UAEXPBFPAHGF@Z	one-source:gamecoda-sdk	GameCODA SDK 2.10 CODAApi.lib, SalMixerMMX.obj: the same name, 31 bytes there; slot 9 of table 0x012B5D40; no PDB name

@@ -59,7 +59,7 @@ Account C link-first kit, from A's list of wrong and short class tables (group C
 **Tables, slots before and after.** The length was read in Fable.exe, up to the next word that is no code address. All {nt} tables now have Fable.exe's length and Fable.exe's function in every slot:
 
 {out}
-The one-slot tables 0x01237F1C and 0x01238C6C of CIntelligentPointer&lt;const CThing&gt; and CIntelligentPointer&lt;CThing&gt; are right too. No wrong table line of HEAD stays in any row.
+The one-slot tables 0x01237F1C and 0x01238C6C of CIntelligentPointer&lt;const CThing&gt; and CIntelligentPointer&lt;CThing&gt; are right too. No wrong table line of HEAD stays in any row. 0x007187C0 wrote 0x01237F1C at HEAD under the name `??_7CIntelligentPointer@@6B@`, which HEAD binds to eleven addresses; it writes the same table now under its own name, with the one slot that Fable.exe has.
 
 **Tables that a row no longer writes** (VT_GONE.tsv). Each is written whole by a row of this kit, or by the landed row 0x00A01C50:
 
@@ -86,9 +86,11 @@ The one-slot tables 0x01237F1C and 0x01238C6C of CIntelligentPointer&lt;const CT
 **Headers.** {len(new)} new ones: {', '.join(new)}. {len(old)} edited ones. Every edit stands behind a new switch that is off by default, so no other row changes:
 
 {swt}
-**Tests.** One test changes: 0x0056E2D0 now gives empty bodies to the functions that the whole table names, or it could not be linked. It checks the same as before. Every row's test was run with the new text and passes.
+**Tests.** Two tests change. 0x0056E2D0 now gives empty bodies to the functions that the whole table names, or it could not be linked. The test of 0x00852E10 names three more functions of the table of CScriptModuleBase that must never be called, for the same reason. Both check the same as before. Every row's test was run with the new text and passes.
 
-**Scaffold classes** (`local_models.py`, two REVIEW lines). CReference in 0x0056E2F0 is there because the destructor it has to call is protected, and CSimplePoint in 0x00873A10 because CSimplePointBase is abstract. Both derive from the shared class, stand in the file's unnamed namespace and are never called.
+**Scaffold classes** (`local_models.py`, two REVIEW lines). CReference in 0x0056E2F0 is there because the destructor it has to call is protected, and CSimplePoint in 0x00873A10 because CSimplePointBase is abstract. Both derive from the shared class, stand in the file's unnamed namespace, stand for no class of Fable.exe, carry the mark `// Fidelity: scaffolding, not retail` and are never called. CSimplePoint is `__declspec(novtable)`: without that, its constructor would write a class table that Fable.exe does not have.
+
+**0x00852E10** (the constructor of CScriptModuleFOVZoomStayRelative) has one more switch of the shared header. Its object holds a copy of ~CScriptModuleFOVZoom that nothing uses; at HEAD the copy calls ~CScriptModuleBase, while the home 0x00854380 has it expanded. The home gets that name here, so the copy has to be the same, and with the switch it is.
 [open]
 - 0x00636E90 and 0x00715A70 keep the local classes named above, as at HEAD.
 [subject]

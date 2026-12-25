@@ -20,59 +20,25 @@
 // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
 // ??0CIntelligentPointerConstThing@@QAE@PBVCThing@@@Z.
 #define FABLE_RETAIL_BASE_OBJECT
-#include "fable_compiler.h"
-#include "engine/CBaseObject.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CPlayer { public:
-    unsigned char _pad00[0x20a];
-    bool ZTargeting;                                    // +0x20a
-};
-class CThing : public CBaseObject { public:
-    unsigned char _pad08[0x18];
-    unsigned long m_presentBits[9];                     // +0x20 interface-present bitset
-    CInterfaceMap m_interfaces;                         // +0x44
-    unsigned char _pad54[0x18];
-    unsigned long ThingTypeFlags;                       // +0x6c
-    unsigned char _pad70[0x91 - 0x70];
-    unsigned char Flags91;                              // +0x91 bit 0 Dead
-    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
-    FABLE_FORCEINLINE CTCBase* GetTCSelect(long interfaceType) const
-    {
-        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-        const CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::value_type* it = map->LowerBound(type);
-        return (it == map->end() || interfaceType < it->first ? map->end() : it)->second;
-    }
-public:
-    const CPlayer& PeekPlayer() const;   // 0x004C7A10
-};
-struct CTCTargetSource {                                // the interface-8 component
-#define V(n) virtual void v##n();
-    V(00) V(01) V(02) V(03) V(04) V(05) V(06) V(07) V(08) V(09) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
-    V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32)
-#undef V
-    virtual CThing* GetPTargetedThing() const;                   // slot 33 (+0x84) ?GetPTargetedThing@CTCTargetingBase@@UBEPAVCThing@@XZ (Ego_r.pdb; NF28: was GetTargetThing)
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CTHING_PEEKPLAYER
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
-#include "engine/CIntelligentPointer.h"
-class CThingCreatureBase : public CThing { };
-class CTCDivineWrath { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04 (CTCBase)
-    unsigned char _pad08[0x6d - 0x08];
-    CIntelligentPointer<CThingCreatureBase> PTarget;                // +0x6d (PDB +0x71)
-    bool IsZTargetting;                                 // +0x75 (PDB +0x79)
-    private:
-    void SetPTarget();
-    public:
-};
+#include "engine/CThingCreatureBase.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CPlayer.h"
+#include "engine/CTCDivineWrath.h"
 
 void CTCDivineWrath::SetPTarget()
 {
@@ -82,11 +48,12 @@ void CTCDivineWrath::SetPTarget()
         PTarget = none;
     }
     IsZTargetting = false;
-    if (ParentThing->HasTC(8)) {
-        const CThing* target = ((CTCTargetSource*)ParentThing->GetTCSelect(8))->GetPTargetedThing();
-        if (target && !(target->Flags91 & 1) && (target->ThingTypeFlags & 8) && (ParentThing->ThingTypeFlags & 0x20)) {
-            PTarget = (CThingCreatureBase*)target;
-            IsZTargetting = ParentThing->PeekPlayer().ZTargeting;
+    const CTCTargetingBase* targeting;
+    if (GetParentThing().PeekTC(TCI_TARGETING, &targeting)) {
+        CThing* target = targeting->GetPTargetedThing();
+        if (target && !target->IsDead() && (target->GetTypeFlags() & 8) && (GetParentThing().GetTypeFlags() & 0x20)) {
+            PTarget = static_cast<CThingCreatureBase*>(target);
+            IsZTargetting = GetParentThing().PeekPlayer().IsZTargeting();
         }
     }
 }

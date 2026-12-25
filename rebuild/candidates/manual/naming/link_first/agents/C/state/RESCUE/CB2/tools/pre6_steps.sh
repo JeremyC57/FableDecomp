@@ -27,8 +27,8 @@ if [ $dw = 1 ] || grep -q PRECHECK_PASS $L/$K.precheck.log; then
  grep -q "^strong-definition pre-check:.*, 0 clashes," $OUT/STRONGDEF.out || { echo "6b: the clash count is not 0"; bad=1; }   # BUILDER_BRIEF_2 point 10
  grep -q "^new-self check.*, 0 pre-existing outside copies" $OUT/STRONGDEF.out || { echo "6b: outside copies that differ are listed"; bad=1; }   # BUILDER_BRIEF_2 point 11
  # BUILDER_BRIEF_2 point 12: gate step 6 (class tables) on the built objects; tables that leave a row need their VT_GONE.tsv line
- rm -f $2/$K/VT_GONE.tsv; [ -f $X/VT_GONE.tsv ] && cp $X/VT_GONE.tsv $2/$K/; VTG_HEAD_BINDINGS=$OUT/reloc_bindings_head.tsv nice -n 10 bash $L/tools/step6.sh $2/$K check > $L/$K.step6.txt 2>&1 || bad=1
- grep -vE " (OK|BETTER)$" $L/$K.step6.txt | cut -c1-300 | head; echo "6: $(grep -cE " (OK|BETTER)$" $L/$K.step6.txt) rows pass, $(grep -c " STOP" $L/$K.step6.txt) stop"
+ rm -f $2/$K/VT_GONE.tsv; [ -f $X/VT_GONE.tsv ] && cp $X/VT_GONE.tsv $2/$K/; rm -f $2/$K/VT_ACCEPT.tsv; [ -f $X/VT_ACCEPT.tsv ] && { mkdir -p $2/$K/logs; cp $X/VT_ACCEPT.tsv $2/$K/; cp $X/logs/vt_*.expected $2/$K/logs/; }; VTG_HEAD_BINDINGS=$OUT/reloc_bindings_head.tsv nice -n 10 bash $L/tools/step6.sh $2/$K check > $L/$K.step6.txt 2>&1 || bad=1
+ grep -vE " (OK|BETTER)$" $L/$K.step6.txt | cut -c1-300 | head; echo "6: $(grep -cE " (OK|BETTER)$" $L/$K.step6.txt) rows pass, $(grep -c " STOP" $L/$K.step6.txt) stop$(grep -q " ACCEPTED by A" $L/$K.step6.txt && echo ", $(grep -c " ACCEPTED by A" $L/$K.step6.txt) accepted by A")"
  [ $dw = 0 ] || nice -n 10 python3 $L/tools/dw_trk.py run $D $OUT || bad=1
  nice -n 10 bash $L/tools/own7b.sh $D $OUT > $OUT/OWN7B.txt 2>&1 || bad=1; grep -v '^$' $OUT/OWN7B.txt | cut -c1-400 | tail -4
 else bad=1; tail -5 $L/$K.precheck.log | cut -c1-300; fi

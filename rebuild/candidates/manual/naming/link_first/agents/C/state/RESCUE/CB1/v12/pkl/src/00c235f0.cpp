@@ -10,7 +10,7 @@
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
 #include "libpk/PKCTRList.h"
 
-class CPooledResource;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+class CPooledResource;           // the item type of this list instance (descriptive; the list is told by its abstract vtable)
 
 template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 {

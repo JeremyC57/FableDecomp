@@ -1,16 +1,13 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+// CResourceRegistry deleting destructor: the destructor 0x00C2A9B0, then operator delete
 // Leaf: ??_GCResourceRegistry@@QAEPAXI@Z
-// Naming (R1, 2026-12-24): the self was ?ScalarDeletingDestructor_00c150b0@T@@QAEPAXI@Z.
-// Name: ScalarDeletingDestructor_00c150b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   Deleting destructor; no reference found by gtable.py; class not determinable.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-class CResourceRegistry { public:
-    ~CResourceRegistry();                       // out of line in Fable.exe: 0x00C2A9B0
-};
+// Name: compiler-generated; the class is that of libpk/CResourceRegistry.h, told by the destructor that this function calls.
+// Naming (kit C_PKTABLES_3): the self was ?ScalarDeletingDestructor_00c150b0@T@@QAEPAXI@Z.
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C150B0, 30 bytes. No instruction and no table of Fable.exe refers to it.
+#include "libpk/CResourceRegistry.h"
+
+namespace {   // Fidelity: scaffolding, not retail
 void DeleteCResourceRegistry(CResourceRegistry* object)
 {
     delete object;
+}
 }

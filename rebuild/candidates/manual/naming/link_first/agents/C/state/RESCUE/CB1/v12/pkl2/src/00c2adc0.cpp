@@ -8,9 +8,10 @@
 //   container slot 9 (+0x24) of the +4 implementation, the landed PKCContainer GetItemByIndex; the class family, slot map and
 //   name evidence are in libpk/PKCTRList.h. Every list instance has its own copy of the five forwarders 0x2C / 0x30 / 0x24 /
 //   0x10 / 0x28 (slots 11..15, 29 instances), byte-identical copies: one template instance per item type.
+// Naming (kit C_PKLISTS_2): the self was ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z.
 #include "libpk/PKCTRList.h"
 
-struct CSoundResource;           // the item type of this list instance (unproven: named by the instance's abstract vtable)
+struct CSoundResource;           // the item type of this list instance (descriptive; the list is told by its abstract vtable)
 
 template <class T> T* PKCTRList<T>::GetItemByIndex(long index)
 {

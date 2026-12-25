@@ -1,0 +1,71 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
+index 3a360cf..75721a2 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernKeeper_OnReplace_00968bc0.cpp
+@@ -25,22 +25,23 @@ class CTCBase;
+ class CRightHandedSet { public: float m[6]; };
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
++#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
++#define FABLE_RETAIL_CTHINGAICREATURE
+ #include "engine/CThing.h"
+ #include "engine/CVectorMap.h"
+ #define FABLE_RETAIL_CTCCARRYABLE_GETCARRYSLOTPASSIVE
+ #include "engine/CTCCarryable.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    CBaseObject* GetPItem() const;                   // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
+-    CBaseIntelligentPointer& operator=(const CBaseIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
+-};
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThingAICreature.h"
+ 
+ float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
+ class CThingCreatureBase;
+@@ -131,21 +132,13 @@ class CTCTavernJug { public:                           // interface 0xbb on the
+ #pragma pack(pop)
+ struct CTCBarPoint {                            // interface 0xb9 on the bar
+     unsigned char _pad[0x18];
+-    CBaseIntelligentPointer PUser;              // +0x18
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
++    CIntelligentPointer<CThingAICreature> PUser;              // +0x18
+ };
+ class CTCCreatureModeManager { public:                 // interface 0x31
+     void RemoveMode(unsigned long mode);        // 0x0073ABA0
+ };
+ // Name fix (naming agent NF21, 2026-11-11): both callees are CThingCreatureBase members (Ego_r.pdb / FableWin.pdb):
+ //   ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ 0x006622A0 and ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ.
+-class CThingCreatureBase : public CThing { public:
+-    bool IsPerformingAnyAction() const;         // 0x006622A0
+-    void FinishCurrentAction();                 // 0x00662650
+-};
+ struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
+     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
+     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>
+@@ -189,7 +182,7 @@ void CAIStateGroup_TavernKeeper::OnReplace()
+         CTCBarPoint* bar;
+         ((CThing*)PBar.GetPItem())->GetTC(TCI_TAVERN_BAR, &bar);
+         FreeBarPoint();
+-        bar->PUser = CIntelligentPointerCreature(0);
++        bar->PUser = CIntelligentPointer<CThingAICreature>(0);
+     }
+     SetPushableByHero(true);
+ }
+\ No newline at end of file

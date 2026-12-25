@@ -1,6 +1,6 @@
 # C_LISTBASE_1: the list destructor at 0x004046B0 has its STLport name in its last five callers
 
-Account C link-first kit, 9 edited rows: 0x00402510, 0x00501D30, 0x006C9490, 0x00756D00, 0x007560C0, 0x007563E0, 0x007AE3D0, 0x008315C0 and 0x0088B0C0, and 0x00401620, a thin row of 0x00402510 without text of its own. It carries A's decision on C_DISKFILE_2 (coordination log, 2026-12-25 15:35 UTC) and A's finished edit PAIR_756. No header is edited, no compiler flag changes.
+Account C link-first kit, 11 edited rows: 0x00402510, 0x00501D30, 0x00509A20, 0x006C9490, 0x00756D00, 0x007560C0, 0x007563E0, 0x007AE3D0, 0x008315C0, 0x0088B0C0 and 0x00998250, and 0x00401620, a thin row of 0x00402510 without text of its own. It carries A's decision on C_DISKFILE_2 (coordination log, 2026-12-25 15:35 UTC) and A's finished edit PAIR_756. No header is edited. One row, 0x00998250, loses a compiler flag (CATALOG_EDITS.tsv).
 
 ## What was wrong
 
@@ -22,7 +22,11 @@ Account C link-first kit, 9 edited rows: 0x00402510, 0x00501D30, 0x006C9490, 0x0
 | 0x0088B0C0 | GFLoadSkeletalMorphTargetFromFile | one switch: the base destructor is declared only, in place of `~list` |
 | 0x006C9490 | CPersistTraits<COpinionDeed*>::TransferIn | one switch, FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI of fable_string.h: its copy of the bool reader (0x00403FF0) equals the home |
 | 0x008315C0 | CThingAICreature::ConstructFromLevelScript | the same switch for the same copy |
+| 0x00509A20 | CWorldMap::GetMapNavigationAreaUpdateInfo | the switch FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 and its comment go. It only gave the unused copy of `~list` the 62 bytes of 0x004046B0; now the copy is the jump of 0x00404710. Its two other unused `~list` copies, for `const CThingPhysical*` and for `C2DLineF`, go from 62 to 5 bytes in the same way: each is the jump to its own `~_List_base`. Neither has a landed home. For `C2DLineF`, whose `~_List_base` is 0x005127A0, Fable.exe has this form at 0x00514280 and at 0x00A81C40: five bytes, a jump to 0x005127A0, without any reference and without a row. For `const CThingPhysical*` neither destructor has a landed address |
+| 0x00998250 | CAFile::GetAbsoluteFilePath | the row's own small `std::list` goes, the list comes from stlport/fable_containers.h as in 0x00998A30. The flag /Oa goes with it (see Flags) |
 | 0x00401620 | CAFile::~CAFile | not edited; its file is the #include of 0x00402510, so it is compiled and proven again |
+
+**Flags.** 0x00998250 is compiled with `/O2 /Oy /W3`, before with `/O2 /Oy /W3 /Oa`. The old list model needed /Oa. With the shared list the function equals Fable.exe with and without /Oa, but only without it are the copies of `~_List_base` (62 bytes) and `~list` (5 bytes) the functions of Fable.exe; with it they have 54 bytes each. The build ran on a local commit with this flag line; the gate takes it from CATALOG_EDITS.tsv.
 
 ## The class tables
 
@@ -47,7 +51,7 @@ The slots of 0x0122D06C are listed with their names in the README of C_DISKFILE_
 
 The two `clear()` names are descriptive (basis one-source:callee-tree): no PDB name set lists this STLport instance, both functions call the landed `_M_erase` 0x00755E80 of this tree, and the order in the object decides between them. DESCRIPTIVE.tsv replaces the two lines of HEAD.
 
-TABLE_CHANGES.tsv takes `~list<CStringParserCommentBoundaries>` at 0x004046B0 out. NOHOME_BOOK.tsv books the same name with the shape of 0x00404710, as B_SH_LISTBASE_2 and B_TREE_DTOR_1 did for other lists.
+TABLE_CHANGES.tsv takes `~list<CStringParserCommentBoundaries>` at 0x004046B0 out. NOHOME_BOOK.tsv books the same name with the shape of 0x00404710, as B_SH_LISTBASE_2 and B_TREE_DTOR_1 did for other lists. The build had this line of rebuild/oracles/nohome_copies.tsv by a local commit; the gate takes it from the kit in step 3n. orphan_check.py graded every landed copy outside the kit against 0x00404710. The first count was 83 copies, 81 equal and 2 different, those of 0x00509A20 and 0x00998250; so the two rows came into the kit. Now it is @@ORPH@@ copies, all equal (logs/orphans.tsv).
 
 OPEN_CALLERS.tsv names one caller outside the kit: 0x00502170 calls 0x00501D30 with a vector class of its own, so its name for the function differs. That is so at HEAD too, and it belongs to a later kit with that class.
 
@@ -55,7 +59,7 @@ rebuild/corrections/function_overrides.tsv still calls 0x004046B0 `std::list<...
 
 ## Copies
 
-**Used copies (usedcopies.py).** 0 of the used copies in the 10 objects differ from their home. At HEAD five did:
+**Used copies (usedcopies.py).** 0 of the used copies in the 12 objects differ from their home. At HEAD five did:
 
 - `TransferIn` of the pair (0x00755F40) in 0x00756D00: the two longs were read into one local; now each comes through the long-returning `CPersistTraitsSLONG::TransferIn` of engine/CPersistTraits.h, as in the home.
 - `TransferOut` of the pair (0x00755A30) in 0x00756D00: each long goes through its own traits object, as in the home.
@@ -70,7 +74,7 @@ rebuild/corrections/function_overrides.tsv still calls 0x004046B0 `std::list<...
 
 ## Proof
 
-- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All 9 edited rows are equal (0x00402510: 3952 bytes, 0x00501D30: 1087, 0x00756D00: 1116, 0x007560C0 and 0x007563E0: 51, 0x007AE3D0: 1104, 0x0088B0C0: 971, 0x006C9490: 1128, 0x008315C0: 2488), 0x00401620 too (5 bytes), and every call and data reference with a known name goes to the address it has in Fable.exe.
+- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All 11 edited rows are equal (0x00402510: 3952 bytes, 0x00501D30: 1087, 0x00756D00: 1116, 0x007560C0 and 0x007563E0: 51, 0x007AE3D0: 1104, 0x0088B0C0: 971, 0x006C9490: 1128, 0x008315C0: 2488, 0x00509A20: 3120, 0x00998250: 786), 0x00401620 too (5 bytes), and every call and data reference with a known name goes to the address it has in Fable.exe.
 - **Tests.** @@TESTS@@ The test of 0x007AE3D0 is a model of the function on plain types; its bool reader had the same wrong words as the row's. It has those of Fable.exe now: `BTRUE` in place of `YES`, a new entry with `BFALSE`, and the error for an unknown word is counted. All earlier checks stay. The test of 0x0088B0C0 takes the same switch as its row and loses its stand-in body of `~list`. The tests of the other rows are unchanged; those of 0x00756D00, 0x007560C0 and 0x007563E0 are models too.
 - **Rows that include a changed source.** @@INCL@@
 - **Local models.** @@LOCALS@@
@@ -88,4 +92,4 @@ rebuild/corrections/function_overrides.tsv still calls 0x004046B0 `std::list<...
 ## Landing
 
 - Queue subject: land: five callers name the list destructor at 0x004046B0 right, and two clear() functions change names
-- Body: 0x004046B0 is the destructor of the list's base class, and its last five callers say so now. The two clear() functions of one map had each other's name. The copies of three value readers and writers in four rows are those of Fable.exe now, and 0x00501D30 writes the whole class table of CDiskFileWin32. No header and no flag changes.
+- Body: 0x004046B0 is the destructor of the list's base class, and its last five callers say so now. The two clear() functions of one map had each other's name. The copies of three value readers and writers in four rows are those of Fable.exe now, and 0x00501D30 writes the whole class table of CDiskFileWin32. Two more rows lose a list form that gave a false copy of the list destructor, one of them with its flag /Oa. No header changes.

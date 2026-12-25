@@ -41,6 +41,11 @@ struct CEmitterSource {                                     // the object that t
     CEmitterSourceItems m_items;                            // +0x08 (only slot 10, ForEach, is proven here)
 };
 
+struct SEmitterSourceItem {                                 // an item of a source, as the visitor of 0x00C2BAB0 reads it
+    void* Unrecovered00;
+    CEmitterSource* m_pSource;                              // +0x04
+};
+
 class CEmitterKey {                                         // +0x08 of an emitter as one value: the source, then the handle
 public:
 #ifdef FABLE_RETAIL_CSOUNDEMITTER_LIFETIME

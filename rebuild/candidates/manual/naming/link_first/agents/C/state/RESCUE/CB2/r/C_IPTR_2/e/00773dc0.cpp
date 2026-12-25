@@ -17,13 +17,14 @@ class CThingCreatureBase;
 
 class CThingCreatureBase;
 
-struct CShopperList {
-    void PushBack(const CIntelligentPointer<CThingCreatureBase>& shopper);   // 0x0074DA40
-};
+#include "stlport/fable_containers.h"
+namespace std {
+template <> void vector<CIntelligentPointer<CThingCreatureBase> >::push_back(const CIntelligentPointer<CThingCreatureBase>& shopper);   // 0x0074DA40, called here, not expanded
+}
 
 class CTCShop { public:
     unsigned char _pad[0x18];
-    CShopperList  m_shoppers;                // +0x18
+    std::vector<CIntelligentPointer<CThingCreatureBase> > m_shoppers;   // +0x18
     void RemoveShopper(CThingCreatureBase* shopper);     // 0x00772120
     void AddShopper(CThingCreatureBase* shopper);
 };
@@ -33,5 +34,5 @@ void CTCShop::AddShopper(CThingCreatureBase* shopper)
     RemoveShopper(shopper);
     CIntelligentPointer<CThingCreatureBase> pointer;
     pointer.SetPItem((CBaseObject*)shopper);
-    m_shoppers.PushBack(pointer);
+    m_shoppers.push_back(pointer);
 }

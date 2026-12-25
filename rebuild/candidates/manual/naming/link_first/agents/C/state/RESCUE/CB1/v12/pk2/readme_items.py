@@ -1,0 +1,27 @@
+TITLE='the lists, the event pool and the memory stream of the audio library write whole class tables'
+TN={'??_7?$PKCFrallocStatic@UCSoundEvent@@@@6B@':'PKCFrallocStatic<CSoundEvent>'}
+WHY='''The audio library (libpk) has a family of typed lists. Each list class derives from `PKCTRKeyedList`, `PKCTRMultiKeyedList` or `PKCTRUnkeyedList`, these from `PKCTRList`, and that from `CTypedListBase`. At HEAD the constructors and destructors of the list classes were landed on small local classes: the class table had one slot, or twelve, in place of 17 or 18, and the class and the table had made-up names such as `CVtable_012b3860`. C_PKLISTS_1 has landed the names of the functions in the slots and the shared headers of the list classes. This kit puts the constructors, destructors and deleting destructors on those classes, so VC7.1 writes the tables itself.
+
+The root table 0x012B1AB0 (`CTypedListBase`) is stored by every list destructor: the store is what is left of the base destructors, which are inline and empty.'''
+OUTTEXT='''Rows of the audio library outside this kit still write 0x012B1AB0 with one slot. They are rows of C_PKTABLES_3, C_PKTABLES_4, C_BANK_CLASS_1 and C_ATMOS_1: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2A9B0 0x00C2BE10 0x00C2CC60 0x00C2DBE0 0x00C30550 0x00C30940 0x00C36590 0x00C37130 0x00C37DA0 0x00C3AC40 0x00C44F80 0x00C46860 0x00C473F0.'''
+ITEMS=['''## What changes in the code
+
+- **The list classes** (0x00C25230 to 0x00C255F0, 0x00C30450, 0x00C304A0, 0x00C3B580 and their destructors) are the classes of libpk/CSoundEventLists.h, libpk/CBankRecordLists.h and libpk/CIndexNodeLists.h.
+- **The destructors of the base templates** (0x00C227D0 and twelve more) store the root table and return. At HEAD they were free functions or methods of a one-slot class. The compiler writes them in the file of the constructor of the list, where the unwind code needs them.
+- **`CSoundEventSet`** (0x00C222D0, 0x00C22520) has the list classes as members, in the order of libpk/CSoundEventSet.h.
+- **The pool of the events** is `PKCFrallocStatic<CSoundEvent>` with `CSoundEvent` as a struct, as the landed list functions `PKCTRList<CSoundEvent>` have it.
+- **The memory stream**: `CMemoryStream` stands on libpk/IDataStream.h (new). 0x00C31E80 and 0x00C31E90 are the destructor and the deleting destructor of the interface `IDataStream` (0x012B4E00); at HEAD they had names of other classes.
+- **`StreamReader::Open`** (0x00C426C0) is slot 1 of 0x012B4F9C. At HEAD it was `CCompressorZlib::SetStreamInput`; the class is that of libpk/CPKRiffReader.h.
+- **`CBankProcessor`** (0x00C2E0C0, 0x00C2E140) has the maps `CDriverIndexMap` and `CSampleIndexMap` of libpk/CIndexNodeLists.h as members. `CBankData` is a struct in the name of the constructor, as in the shared header and in its caller 0x00C16CE0.''']
+NAMETEXT='''libpk has no PDB record and no RTTI, so the names of its classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The template names come from C_PKLISTS_1, whose README says what they rest on. No address has two names, and no name stands on two addresses.'''
+HDRTEXT='''New: libpk/IDataStream.h (the interface and `CMemoryStream`). No landed header changes. The kit uses the new headers of C_PKLISTS_1 (libpk/CSoundEventLists.h, libpk/CBankRecordLists.h, libpk/CIndexNodeLists.h) and libpk/CPKRiffReader.h of C_PKTABLES_1; both kits land before it.'''
+FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
+
+- 14 rows are targets of their file's own unwind code: the 13 destructors of the base templates (0x00C227D0 0x00C227E0 0x00C227F0 0x00C22EB0 0x00C22EC0 0x00C22ED0 0x00C22EE0 0x00C24310 0x00C243C0 0x00C24470 0x00C2FBC0 0x00C2FE10 0x00C3B370) and `~IDataStream` 0x00C31E80.
+- 14 deleting destructors stand in the class table that the file stores: slot 4 of the list tables for 0x00C234D0 0x00C234F0 0x00C23510 0x00C24BE0 0x00C24C00 0x00C24C20 0x00C24C40 0x00C25640 0x00C25660 0x00C25680 0x00C303C0 0x00C303E0 0x00C3B620, and slot 1 of 0x012B4E08 for 0x00C32040.
+- 0x00C31E90 is slot 1 of 0x012B4E00, which `~IDataStream` stores.
+- 13 deleting destructors belong to the base templates: 0x00C24DA0 0x00C24F00 0x00C25050 0x00C25090 0x00C250D0 0x00C25110 0x00C25150 0x00C25190 0x00C251D0 0x00C25210 0x00C30140 0x00C30290 0x00C3B560. No function of the 14 files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the 13 by itself, and each is equal to Fable.exe.'''
+CALLERS='''OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; R1_HEADERS_1 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.'''
+OPEN='''The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD.'''
+SUBJECT='the lists and the memory stream of the audio library write whole class tables'
+BODY='The typed lists of the sound events, buffers and bank records, the pool of the sound events and the memory stream of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.'

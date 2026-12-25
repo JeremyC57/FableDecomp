@@ -25,12 +25,12 @@ class CTCPhysicsBase { public:
 #include "engine/CThing.h"
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CThing;
-typedef CIntelligentPointer<const CThing> CPtr;
 #define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 #define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 #define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
+#include "engine/CIntelligentPointer.h"
+class CThing;
+typedef CIntelligentPointer<const CThing> CPtr;
 #include "stlport/fable_containers.h"
 #include "stlport/targeting_algorithms.h"
 class CThingShotDef { public:                          // descriptive

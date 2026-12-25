@@ -12,14 +12,11 @@ symbol	row	use	verdict
 ??1CBase@NCameraModes@@UAE@XZ	0084e420	references	ORPHAN
 ??1CBase@NCameraModes@@UAE@XZ	00873930	references	ORPHAN
 ??1CPhysicsState@NCameraModes@@QAE@XZ	0084e420	defines	ORPHAN
-??1CScriptModuleBase@NCameraModes@@UAE@XZ	00852e10	references	ORPHAN
-??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ	00852e10	defines	ORPHAN
 ??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ	008544c0	references	ORPHAN
 ??_GCBase@NCameraModes@@UAEPAXI@Z	0084e420	defines	ORPHAN
 ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z	00873930	defines	ORPHAN
 ?Alloc@CFirstPersonInit@CFirstPerson@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0069ae80	references	ORPHAN
 ?Alloc@CZTargetNewInit@CZTargetNew@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0069ae80	references	ORPHAN
-?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ	00852e10	references	ORPHAN
 ?PreloadScriptedCamera@CGameCameraManager@@AAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	00699e60	references	ORPHAN
 ?SetUpCamera@CActionTalkBase@NTCScriptedControl@@AAEXABVCCameraTag@CSubtitledMessage@@@Z	00716b30	references	ORPHAN
 ?SetUpCamera@CActionTalkBase@NTCScriptedControl@@AAEXABVCCameraTag@CSubtitledMessage@@@Z	00716de0	references	ORPHAN

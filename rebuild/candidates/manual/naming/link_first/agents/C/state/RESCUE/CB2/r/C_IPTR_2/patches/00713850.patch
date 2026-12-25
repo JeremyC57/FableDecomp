@@ -1,0 +1,50 @@
+diff --git a/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp b/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
+index 8ce05c4..bbd58f2 100644
+--- a/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
++++ b/rebuild/src/compiled/00/71/CTCScriptedControl_InterruptControl_00713850.cpp
+@@ -16,18 +16,10 @@
+ // the 4-byte sentinel pointer) +0x14, Locked +0x18 (PDB +0x20 with the 12-byte debug list). CActionBase: Activated +0x08.
+ // Shape: GetCurrentAction() = `empty() ? 0 : front().Data` inline; the handle reset is `p = CIntelligentPointer(0)`.
+ class CThing;
+-class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-    CBaseObject* m_pItem;                           // +4
+-    CBaseIntelligentPointer();                      // 0x00A01B10
+-    CBaseObject* GetPItem() const;                  // 0x00A01B50
+-    void SetPItem(CBaseObject* item);               // 0x00A01B90
+-};
+-struct CIntelligentPointer : CBaseIntelligentPointer {    // CIntelligentPointer<CScriptGameResourceObjectScriptedThing>, vtable 0x0126552C
+-    CIntelligentPointer(CBaseObject* item) : CBaseIntelligentPointer() { SetPItem(item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++class CScriptGameResourceObjectScriptedThing;
+ #include "engine/CCountedPointer.h"
+ template <class T> class CTBaseSingletonNoDefaultAlloc {              // the CRTP singleton base of CQuestManager
+     static CCountedPointer<T> PClass;                                // 0x013B89FC ?PClass@?$CTBaseSingletonNoDefaultAlloc@VCQuestManager@@@@0V?$CCountedPointer@VCQuestManager@@@@A (private static)
+@@ -71,7 +63,8 @@ class CTCScriptedControl { public:
+     CThing*             ParentThing;                // +0x04 (CTCBase)
+     bool                ToBeRemoved;                // +0x08
+     bool                IsInGlobalUpdateTCs;        // +0x09
+-    CIntelligentPointer PScriptHandleImp;           // +0x0c
++    unsigned char       _pad0a[2];
++    CIntelligentPointer<CScriptGameResourceObjectScriptedThing> PScriptHandleImp;           // +0x0c
+     std::list<CCountedPointer<CActionBase> > PActionList;   // +0x14
+     bool                Locked;                     // +0x18
+     CActionBase* GetCurrentAction() { if (PActionList.empty()) return 0; return PActionList.front().Data; }
+@@ -85,6 +78,10 @@ void CTCScriptedControl::InterruptControl()
+         action->Exit();
+     PActionList.clear();
+     CTBaseSingletonNoDefaultAlloc<CQuestManager>::Get().OnEntityInterrupted(*ParentThing);
+-    PScriptHandleImp = CIntelligentPointer(0);
++    {
++        CIntelligentPointer<CScriptGameResourceObjectScriptedThing> none;
++        none.SetPItem(0);
++        PScriptHandleImp = none;
++    }
+     Locked = false;
+ }
+\ No newline at end of file

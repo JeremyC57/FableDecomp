@@ -5,6 +5,6 @@ bash $L/tools/after.sh $K
 . $L/e_g.sh; export L FABLE_EXE
 python3 $L/tools/lcl.py $K > $L/r/$K/lcl.tsv; python3 $L/tools/mkchecks.py $K || echo "FIN: mkchecks MISSING"
 python3 $L/r/mktabs.py $K 2>&1 | tail -3 | cut -c1-300; cd $L/r/$K; python3 $L/r/$K/mkreadme.py 2>&1 | tail -4 | cut -c1-400
-python3 $L/tools/rkreadme.py $K | tail -3 | cut -c1-300; python3 $L/tools/fillchk.py $K
+python3 $L/tools/rkreadme.py $K | tail -3 | cut -c1-300; python3 $L/tools/selchange.py $K | tail -2 | cut -c1-300; python3 $L/tools/selins.py $K; python3 $L/tools/fillchk.py $K
 if [ -f $X/logs/edits.patch ]; then mkdir -p $L/keep/$K; cp $X/logs/edits.patch $L/keep/$K/edits.patch && cmp $X/logs/edits.patch $L/keep/$K/edits.patch && rm "$X/logs/edits.patch"; fi
 find $X -type f -size +390k | sed 's/^/FIN BIG /'; bash $L/tools/hashes.sh $K | tail -2; echo "FIN DONE $K $(date +%T)"

@@ -6,6 +6,7 @@
 #define FABLE_RETAIL_CSALPLATFORM_CREATE_MIXER_PASS23
 #include "engine/CSalOutputOpenAL.h"
 
-CSalOutputOpenALReverb::~CSalOutputOpenALReverb()
+// noinline: slot 0 calls this destructor and does not expand it, as in Fable.exe (0x00C57443)
+__declspec(noinline) CSalOutputOpenALReverb::~CSalOutputOpenALReverb()
 {
 }

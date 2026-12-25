@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+index f3cc8e6..e9df5bb 100644
+--- a/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
++++ b/rebuild/src/compiled/00/6e/CProng_SetBlocked_006e9140.cpp
+@@ -7,22 +7,14 @@
+ // Layout: Ego_r.pdb CProng (0x1c): Blocked +0, Prong +1, ProngBlockageTimer +0x10, POccupier +0x14.
+ // Shape: the occupier release is the landed SetPTarget temporary-pointer shape (0x007A7150) with a null item; the
+ // occupier's dead bit is tested through a second GetPItem.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+ #include "fable_compiler.h"
+ class CBaseObject;
+ 
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CBaseObject* m_pItem;                                   // +4 (an 8-byte temporary: `sub esp,8`)
+-    CBaseIntelligentPointer();                              // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
+-    CBaseObject* GetPItem() const;                                // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/CIntelligentPointer.h"
++class CThingCreatureBase;
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelligentPointer<CThingCreatureBase>)
+-    virtual void v00();
+-    CIntelligentPointer() : CBaseIntelligentPointer() { }
+-};
+ 
+ class CThingCreatureBase { public:                                 // only the dead bit is read here
+     unsigned char _pad00[0x91];
+@@ -45,7 +37,7 @@ struct CProng {
+     CBaseIntelligentPointer POccupier;                      // +0x14 CIntelligentPointer<CThingCreatureBase>
+     FABLE_FORCEINLINE void SetPOccupierItem(CBaseObject* item)  // the landed SetPTarget shape: a temporary pointer set to the
+     {                                                       // item, read back into the member, destroyed
+-        CIntelligentPointer pointer;
++        CIntelligentPointer<CThingCreatureBase> pointer;
+         pointer.SetPItem(item);
+         POccupier.SetPItem(pointer.GetPItem());
+     }

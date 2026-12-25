@@ -1,3 +1,11 @@
+# STATE CB1, 25 Dec 18:32 UTC
+- C_DEFTAB_4F passed and handed over. C_PKTABLES_1: accepted 3155fcf985, full gate in wt_cb4_t ($L/gate_C_PKTABLES_1.out; then selreadme.py, passed.sh, one line to main).
+- C_PKLISTS_1 building in W (bc_/mk_C_PKLISTS_1.log, chain $L/pm/chain_PKL.out). README $L/k/C_PKLISTS_1.README.md.
+- C_LISTBASE_1: 11 edited rows + thin 00401620; build again after PKLISTS_1: BASE = bookcommit.sh KIT, then HC=$BASE flagcommit.sh KIT (main allowed one commit with both lines); keep out/.../definer_check/ORPHANS.tsv as logs/orphans.tsv, README @@ORPH@@ = number, all must be EQ.
+- C_SALTABS_1: clash cured (00c57410 noinline), 5 HEADPAIR homes in OPEN; HOME_CHANGE for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 only after A's yes (SELTEXT in readme_items.py).
+- seq3.sh: pretrials PKTABLES_3, _5 (pm/pt_*.out, SEQ3END). PKL2 and PK5 patches are rebased on PK1/PKL2 (hdrrebase.py): base.lst changed.
+- PKTABLES_4 (v12/pk4): new EQUAL: CSoundPlayer group 00c161a0 00c15a70 00c15b90 00c15e30 00c2d1e0 00c2d1a0 00c2d2f0 00c2d3b0 00c16130 00c16280 (new libpk/CInstanceManager.h, PKCWideString.h; opt-ins PKCAutoDeleteArray.h, LHA_CMusicSystem.h), mixer group 00c0b380 00c0af90 00c0b060 00c0aa10 00c0aa40 00c0ab60 00c0aad0 00c0ac00 00c0ac30 00c0af20 00c0a9a0 00c0b200 (CAudioParamBlock.h opt-in _TABLE = LHA::CMixer, 9 slots; CString.h opt-in on pkl's text). To do: 00c15c00 UpdatePitch, 00c13470, 00c21ba0, 00c26550 00c266e0, 00c3db80, 00c45660 00c46860 00c46ce0 00c47340 00c473f0 00c47d10, 00c44eb0 00c44f80.
+
 ## 25 Dec 16:32 UTC (newest; read this first)
 Order: C_PKTABLES_1, C_DEFTAB_4F, C_DISKFILE_2 (25), C_LISTBASE_1 (6), C_PKLISTS_1, C_PKTABLES_2, C_SOUNDMGR_1, then PKLISTS_2 / PKTABLES_3, PKTABLES_5+6, PKTABLES_4.
 - C_PKTABLES_1: accepted by main; new sha 06d732cf (three comments); gate running in wt_cb4_t (log gate_C_PKTABLES_1.out, gatet.sh). After GATES_PASS: passed.sh C_PKTABLES_1 $S/wt_cb4_t, message to main.
@@ -502,3 +510,6 @@ When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, ha
 - C_PKLISTS_1: 132 rows now (00c24990 00c249a0 00c249c0 claimed; unit 00c25c60 + two operators thin); run3.out = checks; README generator fixed.
 - C_PKTABLES_2: 96 rows compile, run2.out; bad slots only because C_PKLISTS_1's names are not landed; 17 GONE lines to write (abstract base tables).
 - C_DEFTAB_4F: 004e4648 rewritten (siblings' spelling); pm/d4re2.sh = prep, qk of all rows, tests, queue8.
+selreadme.py (main 25 Dec 18:20): python3 $S/research/selreadme.py KIT_DIR after each gate; every home of step 7d, deleting destructors too, in the Selection paragraph BEFORE the sha
+SAL: 5 HEADPAIR homes 00c4d910 00c57500 00c4d870 00c57690 00c576e0 -> inline pick-any later (MAY list first)
+LISTBASE_1: WAIT for main's answer on /Oa before build; then bookcommit + flagcommit (HC=)

@@ -8,29 +8,7 @@
 // the array (state -1: nothing else remains). The class stores no vtable. The manifest label is
 // propagated garbage; the class is named by address.
 // Funclet fix (2026-11-09, chunk 896): retail's unwind funclet 0x01213B0A is `mov ecx,[ebp-10h] ; add ecx,320h ; jmp 0x00C162A0`, and 0x00C162A0 is `add ecx,4 ; jmp 0x00C167C0`: the state-1 object is a holder at +0x320 whose implicit destructor destroys the member at +0x324. The member alone at +0x324 gave `add ecx,324h` (the parent body is unchanged).
-struct CInstance {                 // 0x180 bytes
-    unsigned char _body[0x180];
-    ~CInstance();                  // 0x00C38B20
-};
-
-struct PKCWideString {                  // +0x324
-    unsigned char _body[4];
-    ~PKCWideString();                   // 0x00C167C0
-};
-
-struct CUnprovenHolder_00c162a0 {            // +0x320: its implicit destructor destroys the member at +4; the unwind funclet
-    unsigned char _pad[4];                 // calls the out-of-line copy (retail 0x00C162A0: add ecx,4 ; jmp 0x00C167C0)
-    PKCWideString m_member;             // +0x324
-};
-
-struct CInstanceManager {
-    unsigned char _pad[0x18];
-    CInstance m_items[2];          // +0x18
-    unsigned char _pad2[0x8];
-    CUnprovenHolder_00c162a0 m_holder;       // +0x320 (the member at +0x324 is its +4)
-    void FadeOutAll(float);                 // 0x00C2D210
-    ~CInstanceManager();
-};
+#include "libpk/CInstanceManager.h"
 
 CInstanceManager::~CInstanceManager()
 {

@@ -1,8 +1,0 @@
-address	field	old	new
-00456779	name	CCameraModeDef::`scalar_deleting_destructor'	CCameraModeDef::`scalar deleting destructor'
-00459732	name	CSimBuildingDef::`scalar_deleting_destructor'	CSimBuildingDef::`scalar deleting destructor'
-004d8874	name	CSummonableCreatureDef::`scalar_deleting_destructor'	CSummonableCreatureDef::`scalar deleting destructor'
-004e391d	name	CThunderBattleDef::`scalar_deleting_destructor'	CThunderBattleDef::`scalar deleting destructor'
-004e3970	name	CWhisperBattleDef::`scalar_deleting_destructor'	CWhisperBattleDef::`scalar deleting destructor'
-004e3c52	name	CBalverineBattleDef::`scalar_deleting_destructor'	CBalverineBattleDef::`scalar deleting destructor'
-004e3fb4	name	CAreaOfEffectAttackDef::`scalar_deleting_destructor'	CAreaOfEffectAttackDef::`scalar deleting destructor'

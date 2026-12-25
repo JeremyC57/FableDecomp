@@ -17,3 +17,4 @@ python3 $S/research/pairchk.py $K/stage/rebuild/src
 [ ! -s $K/rows.txt ] && echo "outside copies: header kit without rows" || echo "$r" | python3 -c "import re,sys; t=sys.stdin.read(); a=re.search(r'(\d+) define the self: (\d+) identical',t); print('STOP OUTSIDE: no step 6b result in any log of the kit' if not a else 'STOP OUTSIDE DIFFER: '+t.strip()[:160] if a[1]!=a[2] and __import__('subprocess').call(['python3','$S/research/outside_ok.py','$K',a[2],a[1]]) else 'outside copies ok')"
 (cd $S/wt_coord; python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/local_models.py $S/codex_review/kits/$N 2>&1 | grep -E "^STOP|^LOCAL_MODELS" | sed "s/^STOP /STOP LOCAL MODEL /")
 S=${S:-/tmp/claude-0/s/912842151751/scratchpad}; (cd $S/wt_coord && python3 $S/research/catmod.py $1 | sed "s/^lines/CATMOD lines/") || echo "STOP catmod did not run"
+python3 $S/research/selreadme.py $K

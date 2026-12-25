@@ -14,15 +14,6 @@ symbol	row	use	verdict
 ??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c740	references	ORPHAN
 ??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097bda0	references	ORPHAN
 ??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c740	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0090e5d0	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	00929340	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092c520	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092da20	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e300	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e3e0	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e7e0	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e810	references	ORPHAN
-??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0093b1d0	references	ORPHAN
 ??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z	00907e00	references	ORPHAN
 ??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	00968100	defines	ORPHAN
 ?FinishAction@CCreatureAction_WaspQueenDie@@UAEXXZ	008c52c0	references	ORPHAN

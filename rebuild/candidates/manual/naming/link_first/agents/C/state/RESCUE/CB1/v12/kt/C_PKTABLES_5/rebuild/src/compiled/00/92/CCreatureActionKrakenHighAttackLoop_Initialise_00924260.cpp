@@ -1,0 +1,58 @@
+// CCreatureAction_KrakenHighAttackLoop::Initialise() -- on the first loop (LoopNum 0) start the kraken's high attack beam and switch on its head tracking; then the base Initialise
+// Leaf: ?Initialise@
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00924260, length 100 bytes (+ int3 padding), vtable slot 12 of 0x0129107C
+// (RTTI `?A0x29922355::CCreatureAction_KrakenHighAttackLoop`; FableWin.pdb ?Initialise@CCreatureAction_KrakenHighAttackLoop@?A0xe2035276@@UAEXXZ).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (inlined
+// GetInterface 0xe2 = CTCKraken, bit 2 of the bitset byte at +0x3c), CTCKraken::StartHighAttackBeam @ 0x007FC7D0,
+// CCombatActionBase::Initialise @ 0x00857520 (direct base call, last).
+// Shape: the UNCHECKED out-parameter lookup in an inline accessor (absent arm reads the key word); the component stays in esi
+// for the call and the HeadTrackTarget store.
+// Layout: Ego_r.pdb Interrupt / LoopNum +0x12c / +0x130, retail +0x114 / +0x118 (CCombatActionBase is 0x114 in retail; the
+// landed ctor 0x00925780 stores its bool and long arguments there); CTCKraken HeadTrackTarget +0x51 (PDB +0x61).
+#include "fable_compiler.h"
+class CTCBase;
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CBaseObject;
+class CBaseObjectPointer;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
+class CTCKraken { public:                              // interface type 0xe2 component
+    unsigned char _pad00[0x51];
+    bool          HeadTrackTarget;              // +0x51 (PDB +0x61)
+    void StartHighAttackBeam();                 // 0x007FC7D0
+};
+
+class CCombatActionBase { public:                      // retail sizeof 0x114
+    virtual void v00();
+    virtual void Initialise();                  // 0x00857520 (slot 12)
+    unsigned char           _pad04[4];          // +0x04
+    CIntelligentPointer<CThing> PCreature;          // +0x08 CIntelligentPointer<CThingCreatureBase>
+    unsigned char           _pad10[0x114 - 0x10];
+    FABLE_FORCEINLINE CTCKraken* GetKraken() const
+    {
+        CTCKraken* kraken;
+        PCreature.Get()->GetTC(TCI_KRAKEN, &kraken);
+        return kraken;
+    }
+};
+struct CCreatureAction_KrakenHighAttackLoop : CCombatActionBase {   // vtable 0x0129107C
+    bool Interrupt;                             // +0x114 (PDB +0x12c)
+    long LoopNum;                               // +0x118 (PDB +0x130)
+    virtual void Initialise();
+};
+
+void CCreatureAction_KrakenHighAttackLoop::Initialise()
+{
+    if (LoopNum == 0) {
+        CTCKraken* kraken = GetKraken();
+        kraken->StartHighAttackBeam();
+        kraken->HeadTrackTarget = true;
+    }
+    CCombatActionBase::Initialise();
+}

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_CCreatureActionGenericAimProjectileWeapon_008bfb00.cpp b/rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_CCreatureActionGenericAimProjectileWeapon_008bfb00.cpp
-index 7d7755b..7310157 100644
+index 7d7755b..802d18c 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_CCreatureActionGenericAimProjectileWeapon_008bfb00.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionGenericAimProjectileWeapon_CCreatureActionGenericAimProjectileWeapon_008bfb00.cpp
 @@ -7,17 +7,30 @@
@@ -32,7 +32,7 @@ index 7d7755b..7310157 100644
 +#define FABLE_RETAIL_KRAKEN_ROAR
 +#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON_VIRTUAL_MODEL
-+#define FABLE_RETAIL_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON_CONSTRUCTORS
++#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

@@ -3,7 +3,6 @@ symbol	row	use	verdict
 ??0CProjectileWeapon@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MM@Z	00698d10	references	ORPHAN
 ??0CSACCombat@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z	008731b0	references	ORPHAN
 ??0CScriptModuleCameraOnAStick@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@1@Z	007a9b10	references	ORPHAN
-??0CScriptModuleFOVZoom@NCameraModes@@QAE@ABVC3DVector@@00MJ_N@Z	00852e10	references	ORPHAN
 ??0CScriptModuleFullTransition@NCameraModes@@QAE@ABVC3DVector@@000J@Z	00892610	references	ORPHAN
 ??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@ABVCThing@@@Z	008924b0	references	ORPHAN
 ??0CScriptModuleSpline@NCameraModes@@QAE@JJ@Z	0072a090	references	ORPHAN
@@ -31,5 +30,4 @@ symbol	row	use	verdict
 ?Alloc@CFirstPersonInit@CFirstPerson@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0069ae80	references	ORPHAN
 ?Alloc@CZTargetNewInit@CZTargetNew@NCameraModes@@UBEPAVCBase@3@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z	0069ae80	references	ORPHAN
 ?InitModeViewHero@CPlayer@@AAEXW4EPlayerMode@@PAVCProcessedInput@@@Z	0121af20	references	ORPHAN
-?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ	00852e10	references	ORPHAN
 ?PreloadScriptedCamera@CGameCameraManager@@AAEXV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z	00699e60	references	ORPHAN

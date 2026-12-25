@@ -146,7 +146,7 @@ index 3ff1641..48e5575 100644
  #pragma pack(push, 1)
  class CCreatureAction_BuildHealLifeSpell {
 diff --git a/rebuild/include/engine/CCreatureAction_CastWillForceSpell.h b/rebuild/include/engine/CCreatureAction_CastWillForceSpell.h
-index 0407d31..18fa012 100644
+index 0407d31..6420090 100644
 --- a/rebuild/include/engine/CCreatureAction_CastWillForceSpell.h
 +++ b/rebuild/include/engine/CCreatureAction_CastWillForceSpell.h
 @@ -16,7 +16,20 @@
@@ -165,7 +165,7 @@ index 0407d31..18fa012 100644
 +public:
 +    virtual CCreatureActionBase* Clone() const;
 +    virtual void Initialise();
-+    virtual void PerformAction();   // FableWin.pdb only
++    virtual void PerformAction();
 +#endif
      CCreatureAction_CastWillForceSpell(CThingCreatureBase& creature, long level_to_cast, bool one_anim_cast, const CCharString& anim_name);   // 0x008BB200
  protected:

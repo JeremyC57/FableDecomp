@@ -1,0 +1,68 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp
+index d3538c2..3d6e882 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupHoverHornetQueenTakeDamage_IsRunnable_0095aa60.cpp
+@@ -12,6 +12,18 @@
+ // the boss lookup used unconditionally (miss path reads the never-written slot); phase 3 / 6 tests then two
+ // early-out tests with `mov al,1` / shared `xor al,al`.
+ // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/ETCInterfaceType.h"
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
+ class CTCBase;
+ class CThing;
+ class CWorld;
+@@ -25,17 +37,13 @@ class CThingAICreature;
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ 
+-class CThingPlayerCreature : public CThing { };
++#include "stlport/fable_containers.h"
++#include "engine/CThingPlayerCreature.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingCreatureBase;
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -147,21 +155,16 @@ struct CThingQueen {
+     unsigned char m_flags1c8;                   // +0x1c8 bit 6
+ };
+ 
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
+-    virtual void v00();
+-    CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerCreature& operator=(const CIntelligentPointerCreature& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroup_HoverHornetQueenTakeDamage : CAIStateGroupBase {
+-    CIntelligentPointerCreature PTarget;        // +0x14
++    CIntelligentPointer<CThingCreatureBase> PTarget;        // +0x14
+     bool FindHitEvent();                        // 0x0095A7D0
+     virtual bool IsRunnable();
+ };
+ 
+ bool CAIStateGroup_HoverHornetQueenTakeDamage::IsRunnable()
+ {
+-    PTarget = CIntelligentPointerCreature(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
++    PTarget = CIntelligentPointer<CThingCreatureBase>(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
+     CTCBoss* boss;
+     PBrain->PCreature->GetTC(TCI_BOSS, &boss);
+     long phase = boss->GetBossPhase();

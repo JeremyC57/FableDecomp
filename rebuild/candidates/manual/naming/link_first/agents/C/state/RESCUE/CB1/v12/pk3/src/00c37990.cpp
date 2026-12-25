@@ -13,6 +13,7 @@
 // Callees: scalar operator new 0x00BFEA1A, the entry constructor 0x00C47340 (host, key).
 // Shape: a discarded `new T(this, key);` in a void function -- `return new T(...)` adds a separate xor-eax
 //   epilogue for the null arm (102 v 82); retail's null `je` falls straight into the shared epilogue.
+// Naming (kit C_PKTABLES_3): the self was ?CreateEntry@CEntryHost_00c37990@@QAEXPAX@Z.
 void* __cdecl operator new(unsigned int size);                 // 0x00BFEA1A
 void __cdecl operator delete(void* block) throw();             // 0x00BFE9BC
 

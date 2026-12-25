@@ -103,6 +103,8 @@ symbol	row	use	verdict
 ?Init@CInputProcessDebugControls@@UAEXXZ	0048cea0	references	ORPHAN
 ?Init@CInputProcessDebugControls@@UAEXXZ	0048cec0	references	ORPHAN
 ?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ	009029ea	references	ORPHAN
+?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ	009033e4	references	ORPHAN
+?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ	00903408	references	ORPHAN
 ?OnReplace@CAIStateGroup_Gaze@@MAEXXZ	00918510	references	ORPHAN
 ?OnReplace@CAIStateGroup_Gaze@@MAEXXZ	009185f0	references	ORPHAN
 ?OnWallMountUseAction@CTCWallMountEffects@@QAE_NAAVCThingCreatureBase@@@Z	007efe70	references	ORPHAN

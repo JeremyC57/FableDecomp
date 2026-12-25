@@ -1,0 +1,12 @@
+diff --git a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_Update_0090e5d0.cpp b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_Update_0090e5d0.cpp
+index 455e26c..8d4ead7 100644
+--- a/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_Update_0090e5d0.cpp
++++ b/rebuild/src/compiled/00/90/CAIStateGroupBanditGossip_Update_0090e5d0.cpp
+@@ -13,6 +13,7 @@
+ #define FABLE_RETAIL_CTHINGAICREATURE
+ #define FABLE_RETAIL_CTHINGAICREATURE_STATTYPEFLAGS
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY

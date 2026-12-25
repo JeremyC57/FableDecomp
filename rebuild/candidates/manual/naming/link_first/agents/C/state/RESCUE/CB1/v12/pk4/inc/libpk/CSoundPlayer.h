@@ -25,6 +25,7 @@ public:
     void Update();                                                                         // 0x00C15C70
     float GetGain();                                                                       // 0x00C15A70
     void UpdateGain();                                                                     // 0x00C15B90
+    void UpdatePitch();                                                                    // 0x00C15C00
     CSoundSystem*     System;                                                              // +0x04
     CInstanceManager* Instances;                                                           // +0x08
     unsigned short    GainSendFaders;                                                      // +0x0C

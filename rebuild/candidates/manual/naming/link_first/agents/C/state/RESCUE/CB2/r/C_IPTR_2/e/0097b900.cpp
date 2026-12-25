@@ -14,116 +14,56 @@
 //          @ 0x006EDC50.
 // Layout: Ego_r.pdb CAIStateGroup_ScorpionKing with the retail 12-byte STLport vector (TrapThings +0x1c, so
 //          bIsRangeAttack +0x28, ChargeCount +0x2c, PEnemy +0x30, EnemyKnockDownFrame +0x38, HealthAtLastTailStrike +0x3c
-//          against the PDB's +0x2c..+0x40); PArenaCentre +0x14; CWorld PCombatManager +0x4c; CThing health dword +0xb4
-//          (copied as raw bits). The generated header has no members past the base, so the class is modelled locally.
 // Shape: the arena search's out-pointer is initialised to 0 and the name is a named CCharString in a block (the filter
 //          is a temporary copied from it); GetPFirstThing gets a same-TU noinline stand-in that does not let the out
 //          pointer's address escape -- with an external declaration VC loads the arena pointer into edi before the name
 //          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
 // Name fix (agentNF6 2026-11-10): NCreatureAI::IsAwareOfThing 0x008645E0 is ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (Ego_r.pdb / FableWin.pdb), was a free CanCreatureSeeCreature(const CThing*, const CThing*, bool).
-#include "fable_compiler.h"
-class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-#include "engine/CVectorMap.h"
-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CCharString { public:
-    void* m_pData;
-    CCharString(const char* text, long length); // 0x0099EBF0
-    CCharString(const CCharString& other);      // 0x0099EC30
-    ~CCharString();                             // 0x0099EAE0
-};
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"
-class CThing : public CBaseObject { public:
-    unsigned char _pad08[0x18];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad9[0x60];
-    long Health;                                // +0xb4 (float bits copied)
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase : public CThing { };
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
-class CThingFilter_HasScriptName { public:
-    CCharString ScriptName;
-    CThingFilter_HasScriptName(const CCharString& name) : ScriptName(name) { }
-};
-class CThingSearchTools { public:
-    bool GetPFirstThing(const CThingFilter_HasScriptName& filter, CThing** out) const;   // 0x0056D050
-};
-long FirstSink_56D050(const void* self, const void* name);
-#pragma auto_inline(off)
-__declspec(noinline) bool CThingSearchTools::GetPFirstThing(const CThingFilter_HasScriptName& filter, CThing** out) const
-{
-    long first = FirstSink_56D050(this, filter.ScriptName.m_pData);
-    *out = (CThing*)first;
-    return first != 0;
-}
-#pragma auto_inline(on)
-struct CTCEnemySource {                         // interface 8
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
-    virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
-    virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
-    virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28();
-    virtual CThing* GetEnemy();                 // slot 29 (+0x74)
-};
-class CThingAICreature;
-namespace NCreatureAI { bool __fastcall IsAwareOfThing(const CThingAICreature* viewer, const CThing* target, bool ignoreLight); }   // 0x008645E0
-class CCombatManager { public:
-    // Naming (NF439 gen, 2026-11-25): callee 0x006EDC50 binds its PDB spelling ?RegisterCombatant@CCombatManager@@QAEXAAVCThingCreatureBase@@0_N@Z (T1 target; was ?RegisterCombatant@CCombatManager@@QAEXPAVCThing@@0_N@Z).
-    void RegisterCombatant(CThingCreatureBase& creature, CThingCreatureBase& enemy, bool b);
-};
-class CWorld { public:
-    unsigned char _pad[0x4c];
-    CCombatManager* PCombatManager;             // +0x4c
-};
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;
-    unsigned char Enabled;
-    unsigned char _pad_0x13;
-protected:
-    CWorld& GetWorld() const;                        // 0x008FCFC0 ?GetWorld@CAIStateGroupBase@@IBEAAVCWorld@@XZ (Ego_r/FableWin, protected; agentNF16: was GetPWorld)
-public:
-protected:
-    const CThingSearchTools& PeekThingSearchTools() const;   // 0x008FD000 (Ego_r.pdb ?PeekThingSearchTools@CAIStateGroupBase@@IBEABVCThingSearchTools@@XZ, protected)  // 0x008FD000
-public:
-};
-struct CThingVector12 { void* _M_start; void* _M_finish; void* _M_end_of_storage; };
-struct CAIStateGroup_ScorpionKing : CAIStateGroupBase {
-    CIntelligentPointer<CThing> PArenaCentre;      // +0x14
-    CThingVector12 TrapThings;                  // +0x1c (retail STLport vector: 12 bytes)
-    bool bIsRangeAttack;                        // +0x28
-    long ChargeCount;                           // +0x2c
-    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x30
-    long EnemyKnockDownFrame;                   // +0x38
-    long HealthAtLastTailStrike;                // +0x3c
-    protected:
-    virtual bool IsRunnable();
-    public:
-};
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
+#define FABLE_RETAIL_CTHING_STATEACCESS
+#define FABLE_RETAIL_CTHING_STATTYPEFLAGS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_ALLTHINGSBODY
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING
+#define FABLE_RETAIL_CTHINGSEARCHTOOLS_FIRSTTHING_BODY
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_CWORLD_COMBATMANAGER
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+#define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK_PROTECTED
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
+#define FABLE_RETAIL_CAISTATEGROUP_SCORPIONKING
+#include "fable_string.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/C3DVector.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CTCTargetingBase.h"
+#include "engine/CThingSearchTools.h"
+#include "engine/CThingFilter_HasScriptName.h"
+#include "engine/NCreatureAI.h"
+#include "engine/CWorld.h"
+#include "engine/CCombatManager.h"
+#include "engine/CAIStateGroup_ScorpionKing.h"
 
 bool CAIStateGroup_ScorpionKing::IsRunnable()
 {
@@ -133,16 +73,15 @@ bool CAIStateGroup_ScorpionKing::IsRunnable()
         PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arena);
     }
     PArenaCentre = CIntelligentPointer<CThing>(arena);
-    CTCEnemySource* source;
-    PBrain->PCreature->GetInterface(&source, 8);
-    CThing* enemy = source->GetEnemy();
+    CTCTargetingBase* targeting;
+    GetCreature().GetTC(&targeting);
+    CThingCreatureBase* enemy = targeting->GetPBestEnemyCreatureForAttack();
     if (enemy != 0) {
-        if (NCreatureAI::IsAwareOfThing((const CThingAICreature*)(PBrain->PCreature), enemy, false)) {
-            PEnemy = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)enemy);
-            HealthAtLastTailStrike = PBrain->PCreature->Health;
-            CThing* creature = PBrain->PCreature;
-            CCombatManager* combat = GetWorld().PCombatManager;
-            combat->RegisterCombatant(*(CThingCreatureBase*)creature, *(CThingCreatureBase*)(((CThing*)PEnemy.GetPItem())), true);
+        if (NCreatureAI::IsAwareOfThing(&GetCreature(), enemy, false)) {
+            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+            HealthAtLastTailStrike = GetCreature().GetHealth();
+            CThingAICreature& creature = GetCreature();
+            GetWorld().GetCombatManager().RegisterCombatant(creature, *PEnemy.Get(), true);
             return true;
         }
         PEnemy = CIntelligentPointer<CThingCreatureBase>(0);

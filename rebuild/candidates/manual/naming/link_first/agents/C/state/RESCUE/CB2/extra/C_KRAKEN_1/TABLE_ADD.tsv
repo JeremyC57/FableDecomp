@@ -1,4 +1,0 @@
-delete	??0CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	009255e0	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI goes before the PDBs' (EXTRA_RULES)
-add	??0CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z	009255e0	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI, bound by 00924520
-delete	??0CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI goes before the PDBs' (EXTRA_RULES)
-add	??0CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z	00925680	00924520	C_KRAKEN_1: the hash of Fable.exe's RTTI, bound by 00924520

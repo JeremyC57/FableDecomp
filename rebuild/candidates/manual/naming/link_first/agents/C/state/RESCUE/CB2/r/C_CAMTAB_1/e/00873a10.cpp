@@ -25,7 +25,7 @@
 #include "engine/NCameraModes_CSimplePointBase.h"
 
 namespace {
-struct CSimplePoint : NCameraModes::CSimplePointBase {
+struct __declspec(novtable) CSimplePoint : NCameraModes::CSimplePointBase {   // Fidelity: scaffolding, not retail; unused: no class of Fable.exe; the base is abstract; novtable: it writes no class table of its own
     CSimplePoint(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& p, const C3DVector& l, bool a)
         : CSimplePointBase(cam_man, cam_mode_def, p, l, a) {}
     virtual NCameraModes::EMode GetModeType() const;

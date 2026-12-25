@@ -7,9 +7,7 @@
 // delete; the null store follows unconditionally. EH state 0 covers the body. The manifest label is
 // propagated (the class differs from the one at 0x00C885C0); the class is named by address.
 #include "libpk/CSoundPlayer.h"
-struct CInstanceManager {
-    ~CInstanceManager();                             // out of line in Fable.exe: 0x00C2D3B0
-};
+#include "libpk/CInstanceManager.h"
 
 CSoundPlayer::~CSoundPlayer()
 {

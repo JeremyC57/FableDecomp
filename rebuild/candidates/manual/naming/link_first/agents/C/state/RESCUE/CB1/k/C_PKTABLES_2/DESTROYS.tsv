@@ -1,0 +1,32 @@
+0121154e	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+0121168f	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01212a70	It destroys the local CString (0x00C0BA40).
+01212b4a	It destroys the PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot> at +0x00 (0x00C24310).
+01212b52	It destroys the CPooledResourceList at +0x00 (0x00C25280).
+01212b5a	It destroys the PKCFrallocStatic<CSoundEvent> at +0x30 (0x00C23BA0).
+01212b65	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x48 (0x00C22A00).
+01212b70	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x60 (0x00C22A00).
+01212b7b	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x78 (0x00C22A00).
+01212b86	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x90 (0x00C22A00).
+01212b94	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0xA8 (0x00C22A00).
+01212ba2	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0xC0 (0x00C22A00).
+01212bb0	It destroys the CSoundControlList at +0xD8 (0x00C25320).
+01212bbe	It destroys the CEventSampleList at +0x108 (0x00C253C0).
+01212bcc	It destroys the CEventPriorityList at +0x138 (0x00C24520).
+01212bda	It destroys the CEventPriorityList at +0x168 (0x00C24520).
+01212be8	It destroys the CEventPriorityList at +0x198 (0x00C24520).
+01212bf6	It destroys the CListeningEventList at +0x1C8 (0x00C24680).
+01212c04	It destroys the PKCFrallocStatic<CCodaPlayback> at +0x1F8 (0x00C23FE0).
+01212c12	It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x210 (0x00C22A00).
+01212c20	It destroys the CPlaybackPriorityList at +0x228 (0x00C247E0).
+01212c2e	It destroys the PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample> part of the member under construction (0x00C22EE0).
+01212c36	It destroys the CCachedBufferList at +0x258 (0x00C249E0).
+01212c44	It destroys the PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse> part of the member under construction (0x00C227D0).
+01212c4c	It destroys the CIdleBufferList at +0x288 (0x00C22EF0).
+01212c5a	It destroys the PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers> part of the member under construction (0x00C227E0).
+01212c62	It destroys the CBusyBufferList at +0x2B8 (0x00C23120).
+01212c70	It destroys the PKCTRUnkeyedList<CStreamBuffer> part of the member under construction (0x00C227F0).
+01212c78	It destroys the CLoadingBufferList at +0x2E8 (0x00C23280).
+01212c86	It destroys the PKCFrallocStatic<CSoundEventGroup> at +0x318 (0x00C24240).
+01212c94	It destroys the PKCHandleBasedMemoryPool at +0x334 (0x00C287E0).
+012141a2	It destroys the IDataStream at +0x00 (0x00C31E80).

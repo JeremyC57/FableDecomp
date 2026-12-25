@@ -245,7 +245,7 @@ index 01a9a3d..1629609 100644
  #pragma pack(push, 1)
  class CCreatureAction_BlockBase {
 diff --git a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h b/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
-index 44abcf1..b470b2d 100644
+index 44abcf1..d0828b2 100644
 --- a/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
 +++ b/rebuild/include/engine/CCreatureAction_CastAssassinRush.h
 @@ -18,6 +18,13 @@
@@ -257,13 +257,13 @@ index 44abcf1..b470b2d 100644
 +public:
 +    virtual CCreatureActionBase* Clone() const;
 +    virtual void Initialise();
-+    virtual void PerformAction();   // FableWin.pdb only
++    virtual void PerformAction();
 +#endif
   // Both PDBs: ??0CCreatureAction_CastAssassinRush@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@M_NJV?$CCountedPointer@VCCreatureActionBase@@@@@Z
   // (Ego_r 0x00905670, FableWin 0x017C5939 / 0x029F92D0); retail 0x008CE1B0.
   CCreatureAction_CastAssassinRush(CThingCreatureBase&,const C3DVector&,float,bool,long,CCountedPointer<CCreatureActionBase>);
 diff --git a/rebuild/include/engine/CCreatureAction_CastBattleCharge.h b/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
-index 2ad9f3e..175f669 100644
+index 2ad9f3e..091a653 100644
 --- a/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
 +++ b/rebuild/include/engine/CCreatureAction_CastBattleCharge.h
 @@ -6,8 +6,24 @@
@@ -286,7 +286,7 @@ index 2ad9f3e..175f669 100644
 +public:
 +    virtual CCreatureActionBase* Clone() const;
 +    virtual void Initialise();
-+    virtual void PerformAction();   // FableWin.pdb only
++    virtual void PerformAction();
 +#endif
      CCreatureAction_CastBattleCharge();                                   // 0x008CE3C0
  #ifdef FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CTOR
@@ -398,7 +398,7 @@ index 89a53f1..b5f59e1 100644
  #pragma pack(push, 1)
  class CCreatureAction_DragonLand {
 diff --git a/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h b/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
-index b68145d..6fe9a5f 100644
+index b68145d..af452be 100644
 --- a/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
 +++ b/rebuild/include/engine/CCreatureAction_DragonRearUpFull.h
 @@ -11,6 +11,14 @@
@@ -409,7 +409,7 @@ index b68145d..6fe9a5f 100644
 +    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
 +public:
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool IsMovementUsingPhysics() const;   // FableWin.pdb only
++    virtual bool IsMovementUsingPhysics() const;
 +    virtual void Initialise();
 +    virtual void PerformAction();
 +#endif
@@ -475,49 +475,6 @@ index 8887229..cd8b806 100644
  public:
      virtual long GetAnimDelayTime() const;                                // slot 6 0x008F5650 ?GetAnimDelayTime@CCreatureAction_DragonSwoop@@UBEJXZ
      virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008F57C0 ?Clone@CCreatureAction_DragonSwoop@@UBEPAVCCreatureActionBase@@XZ
-diff --git a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
-index 1b16087..247b745 100644
---- a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
-+++ b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
-@@ -31,6 +31,12 @@ class CAnimationEntry;
- class CCreatureActionBase;
- #pragma pack(push, 1)
- class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase {
-+#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON_CONSTRUCTORS
-+public:
-+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
-+    CCreatureAction_GenericAimProjectileWeapon();   // 0x008BFB00
-+    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFB20
-+#endif
- public:
-     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0120 ?Clone@CCreatureAction_GenericAimProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
-     virtual void Initialise();                                            // slot 12 0x008BF740 ?Initialise@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
-@@ -40,7 +46,7 @@ public:
- public:
- };
- #pragma pack(pop)
--FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
-+FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
- #else
- #pragma pack(push, 1)
- class CCreatureAction_GenericAimProjectileWeapon {
-diff --git a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
-index 8eaf96d..55202cc 100644
---- a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
-+++ b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
-@@ -54,6 +54,12 @@ class CAnimationEntry;
- class CCreatureActionBase;
- #pragma pack(push, 1)
- class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
-+#ifdef FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_CONSTRUCTORS
-+public:
-+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
-+    CCreatureAction_GenericFireProjectileWeapon();   // 0x008BFA40
-+    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008BFA60
-+#endif
- public:
-     virtual void PerformAction();                                         // slot 3 0x008BF280 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
-     virtual void FinishAction();                                          // slot 4 0x008BF500 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
 diff --git a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h b/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
 index 8114f03..5c24346 100644
 --- a/rebuild/include/engine/CCreatureAction_HobbeLungeAttack.h
@@ -872,7 +829,7 @@ index 9583f0d..04ce423 100644
  class CCreatureAction_TrollGetProjectile {
 diff --git a/b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
 new file mode 100644
-index 0000000..52611ed
+index 0000000..7798903
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_WaspQueenDie.h
 @@ -0,0 +1,25 @@
@@ -892,7 +849,7 @@ index 0000000..52611ed
 +    {
 +    }
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool HasFrameUpdate() const;   // FableWin.pdb only
++    virtual bool HasFrameUpdate() const;
 +    virtual void FinishAction();
 +    virtual void FrameUpdate();
 +    virtual void Initialise();

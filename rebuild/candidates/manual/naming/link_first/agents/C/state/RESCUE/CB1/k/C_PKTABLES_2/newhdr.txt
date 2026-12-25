@@ -1,1 +1,1 @@
-/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pk2/inc libpk/CBankRecordLists.h libpk/CIndexNodeLists.h libpk/CSoundEventLists.h libpk/IDataStream.h
+/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pk2/inc libpk/IDataStream.h

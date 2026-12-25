@@ -9,6 +9,7 @@
 //   expanded, and not sit under auto_inline(off) (note in 0x00C362F0, the same pair for CAllocateVisitor).
 // Identity (descriptive; libpk has no PDB or RTTI): the emitter is the class constructed at 0x00C37C90 (vtable 0x012B5370),
 //   which calls this as its last step (0x00C37D7E). See libpk/CSoundEmitter.h.
+// Naming (kit C_PKTABLES_3): the self was ?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ.
 #include "libpk/CSoundEmitter.h"
 
 // CCreateEntryVisitor::Visit(void* item), 0x00C379F0

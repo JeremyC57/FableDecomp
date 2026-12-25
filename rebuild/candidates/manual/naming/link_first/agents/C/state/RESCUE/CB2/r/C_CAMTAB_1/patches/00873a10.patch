@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp b/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
-index 87d3f4a..c21ba32 100644
+index 87d3f4a..85a1525 100644
 --- a/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
 +++ b/rebuild/src/compiled/00/87/NCameraModesCSimplePointBase_CSimplePointBase_00873a10.cpp
 @@ -15,41 +15,26 @@
@@ -44,7 +44,7 @@ index 87d3f4a..c21ba32 100644
  namespace {
 -// Fidelity: scaffolding, not retail (NF542; the NF535-1 / NF537-3 / NF540 W3 form, as 0x00550A70): this internal, never-called use makes
 -//   VC7.1 emit the constructor as a pick-any COMDAT, so the copies are one symbol at link. That retail compiled it inline is not proven (DEBT).
-+struct CSimplePoint : NCameraModes::CSimplePointBase {
++struct __declspec(novtable) CSimplePoint : NCameraModes::CSimplePointBase {   // Fidelity: scaffolding, not retail; unused: no class of Fable.exe; the base is abstract; novtable: it writes no class table of its own
 +    CSimplePoint(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& p, const C3DVector& l, bool a)
 +        : CSimplePointBase(cam_man, cam_mode_def, p, l, a) {}
 +    virtual NCameraModes::EMode GetModeType() const;

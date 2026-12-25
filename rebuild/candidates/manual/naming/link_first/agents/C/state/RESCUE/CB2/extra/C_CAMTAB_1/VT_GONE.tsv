@@ -7,7 +7,6 @@ address	head_table	emitter	emitter_table
 0069de00	??_7CBase@NCameraModes@@6B@	0056e0e0	??_7CBase@NCameraModes@@6B@
 0069e6b0	??_7CBase_0056e0e0@@6B@	0056e0e0	??_7CBase@NCameraModes@@6B@
 0069e6b0	??_7CStringAndCageBase@@6B@	0069de30	??_7CStringAndCageBase@NCameraModes@@6B@
-007187c0	??_7CIntelligentPointer@@6B@	005ed070	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
 00850670	??_7CPhysicsLeaf@@6B@	00850580	??_7?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@6B@
 00852d10	??_7CIntelligentPointer_CThingConst@@6B@	005ed070	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
 00852d90	??_7CIntelligentPointer_CThingConst@@6B@	005ed070	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@

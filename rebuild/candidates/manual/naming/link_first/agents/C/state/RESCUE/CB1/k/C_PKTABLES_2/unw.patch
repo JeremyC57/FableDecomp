@@ -1,0 +1,1121 @@
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp b/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121154e_0121154e.cpp
+@@ -1,6 +1,6 @@
+ // EH funclet @ 0x0121154E of CSoundEventManager::SetEventPosition generated cleanup (parent @ 0x00C11520): VC7.1 emits the unwind funclets and the __ehhandler thunk of an
+ // EH-framed function as one block after it; the linker placed Fable's blocks at 0x0121xxxx. This row has no code of its own:
+-// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block).
++// it is produced by the parent's translation unit, included below (Codex pass 23 proved the parent, its EH data and this block). It destroys the local PKCProtectionInstance (0x00C0FFE0).
+ // Leaf: ?SetEventPosition@CSoundEventManager@@UAEXJABVC3DVector@@@Z
+ // Flags: /EHsc
+ // Grade: EH funclet slice (census fix 2026-12-14) -- funclet block offset 0x0 of the parent's 18-byte `$L` block. Proof
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012115de_012115de.cpp b/rebuild/src/compiled/01/21/global_Unwind012115de_012115de.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012115de_012115de.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012115de_012115de.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012115DE of _unattributed::unattributed_UpdateAllThemeElements00c11950_00c11950 (parent @ 0x00C11950): VC7.1 emits the
++// EH unwind funclet @ 0x012115DE of CSoundEventManager::ResumeWaitingEvents (parent @ 0x00C11950): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121168f_0121168f.cpp b/rebuild/src/compiled/01/21/global_Unwind0121168f_0121168f.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121168f_0121168f.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121168f_0121168f.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x0121168F of CSoundEventManager::StopEventsWithField18 (parent @ 0x00C120A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local PKCProtectionInstance (0x00C0FFE0).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121168F, oracle length 8 bytes.
+ // Grade: landed -- byte-exact (the parent's object, funclet block offset 0x0) and the parent's
+ //        behaviour test PASS under the Linux lane (Wine + DDK 13.10.4035 cl.exe).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ee0_01211ee0.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ee0_01211ee0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ee0_01211ee0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ee0_01211ee0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211EE0 of _global::PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
++// EH unwind funclet @ 0x01211EE0 of PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ee8_01211ee8.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ee8_01211ee8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ee8_01211ee8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ee8_01211ee8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211EE8 of _global::PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
++// EH unwind funclet @ 0x01211EE8 of PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211ef3_01211ef3.cpp b/rebuild/src/compiled/01/21/global_Unwind01211ef3_01211ef3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211ef3_01211ef3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211ef3_01211ef3.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211EF3 of _global::PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
++// EH unwind funclet @ 0x01211EF3 of PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01211efb_01211efb.cpp b/rebuild/src/compiled/01/21/global_Unwind01211efb_01211efb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01211efb_01211efb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01211efb_01211efb.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01211EFB of _global::PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
++// EH unwind funclet @ 0x01211EFB of PKSerialiseLoad<CBankData> (parent @ 0x00C17940): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x1b of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212a70_01212a70.cpp b/rebuild/src/compiled/01/21/global_Unwind01212a70_01212a70.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212a70_01212a70.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212a70_01212a70.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212A70 of PKCFrallocStatic<CSoundEvent>::Return (parent @ 0x00C22840): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the local CString (0x00C0BA40).
+ // Parent evidence: retail FuncInfo 0x0136C30C lists 0x01212A70 in its unwind map; its __ehhandler thunk
+ // 0x01212A78 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C22840.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212A70, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b4a_01212b4a.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b4a_01212b4a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b4a_01212b4a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b4a_01212b4a.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B4A of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot> at +0x00 (0x00C24310).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B4A in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B4A, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b52_01212b52.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b52_01212b52.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b52_01212b52.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b52_01212b52.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B52 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CPooledResourceList at +0x00 (0x00C25280).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B52 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B52, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b5a_01212b5a.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b5a_01212b5a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b5a_01212b5a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b5a_01212b5a.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B5A of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x10 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<CSoundEvent> at +0x30 (0x00C23BA0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B5A in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B5A, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b65_01212b65.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b65_01212b65.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b65_01212b65.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b65_01212b65.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B65 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1b of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x48 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B65 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B65, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b70_01212b70.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b70_01212b70.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b70_01212b70.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b70_01212b70.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B70 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x26 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x60 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B70 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B70, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b7b_01212b7b.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b7b_01212b7b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b7b_01212b7b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b7b_01212b7b.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B7B of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x31 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x78 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B7B in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B7B, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b86_01212b86.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b86_01212b86.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b86_01212b86.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b86_01212b86.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B86 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x3c of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x90 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B86 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B86, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212b94_01212b94.cpp b/rebuild/src/compiled/01/21/global_Unwind01212b94_01212b94.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212b94_01212b94.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212b94_01212b94.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212B94 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x4a of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0xA8 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212B94 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212B94, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ba2_01212ba2.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ba2_01212ba2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ba2_01212ba2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ba2_01212ba2.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BA2 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x58 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0xC0 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BA2 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BA2, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212bb0_01212bb0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212bb0_01212bb0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212bb0_01212bb0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212bb0_01212bb0.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BB0 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x66 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CSoundControlList at +0xD8 (0x00C25320).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BB0 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BB0, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212bbe_01212bbe.cpp b/rebuild/src/compiled/01/21/global_Unwind01212bbe_01212bbe.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212bbe_01212bbe.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212bbe_01212bbe.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BBE of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x74 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CEventSampleList at +0x108 (0x00C253C0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BBE in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BBE, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212bcc_01212bcc.cpp b/rebuild/src/compiled/01/21/global_Unwind01212bcc_01212bcc.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212bcc_01212bcc.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212bcc_01212bcc.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BCC of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x82 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CEventPriorityList at +0x138 (0x00C24520).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BCC in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BCC, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212bda_01212bda.cpp b/rebuild/src/compiled/01/21/global_Unwind01212bda_01212bda.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212bda_01212bda.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212bda_01212bda.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BDA of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x90 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CEventPriorityList at +0x168 (0x00C24520).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BDA in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BDA, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212be8_01212be8.cpp b/rebuild/src/compiled/01/21/global_Unwind01212be8_01212be8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212be8_01212be8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212be8_01212be8.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BE8 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x9e of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CEventPriorityList at +0x198 (0x00C24520).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BE8 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BE8, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212bf6_01212bf6.cpp b/rebuild/src/compiled/01/21/global_Unwind01212bf6_01212bf6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212bf6_01212bf6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212bf6_01212bf6.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212BF6 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xac of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CListeningEventList at +0x1C8 (0x00C24680).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212BF6 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212BF6, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c04_01212c04.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c04_01212c04.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c04_01212c04.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c04_01212c04.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C04 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xba of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<CCodaPlayback> at +0x1F8 (0x00C23FE0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C04 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C04, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c12_01212c12.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c12_01212c12.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c12_01212c12.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c12_01212c12.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C12 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xc8 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<PKCTRRedblackNode> at +0x210 (0x00C22A00).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C12 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C12, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c20_01212c20.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c20_01212c20.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c20_01212c20.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c20_01212c20.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C20 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xd6 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CPlaybackPriorityList at +0x228 (0x00C247E0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C20 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C20, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c2e_01212c2e.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c2e_01212c2e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c2e_01212c2e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c2e_01212c2e.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C2E of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0xe4 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample> part of the member under construction (0x00C22EE0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C2E in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C2E, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c36_01212c36.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c36_01212c36.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c36_01212c36.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c36_01212c36.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C36 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xec of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CCachedBufferList at +0x258 (0x00C249E0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C36 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C36, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c44_01212c44.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c44_01212c44.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c44_01212c44.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c44_01212c44.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C44 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0xfa of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse> part of the member under construction (0x00C227D0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C44 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C44, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c4c_01212c4c.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c4c_01212c4c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c4c_01212c4c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c4c_01212c4c.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C4C of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x102 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CIdleBufferList at +0x288 (0x00C22EF0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C4C in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C4C, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c5a_01212c5a.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c5a_01212c5a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c5a_01212c5a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c5a_01212c5a.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C5A of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x110 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers> part of the member under construction (0x00C227E0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C5A in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C5A, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c62_01212c62.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c62_01212c62.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c62_01212c62.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c62_01212c62.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C62 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x118 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CBusyBufferList at +0x2B8 (0x00C23120).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C62 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C62, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c70_01212c70.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c70_01212c70.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c70_01212c70.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c70_01212c70.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C70 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x126 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRUnkeyedList<CStreamBuffer> part of the member under construction (0x00C227F0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C70 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C70, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c78_01212c78.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c78_01212c78.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c78_01212c78.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c78_01212c78.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C78 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x12e of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CLoadingBufferList at +0x2E8 (0x00C23280).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C78 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C78, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c86_01212c86.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c86_01212c86.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c86_01212c86.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c86_01212c86.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C86 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x13c of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCFrallocStatic<CSoundEventGroup> at +0x318 (0x00C24240).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C86 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C86, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212c94_01212c94.cpp b/rebuild/src/compiled/01/21/global_Unwind01212c94_01212c94.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212c94_01212c94.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212c94_01212c94.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01212C94 of CSoundEventSet::CSoundEventSet (parent @ 0x00C222D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x14a of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCHandleBasedMemoryPool at +0x334 (0x00C287E0).
+ // Parent evidence: retail FuncInfo 0x0136C528 lists 0x01212C94 in its unwind map; its __ehhandler thunk
+ // 0x01212CA2 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C222D0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01212C94, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cac_01212cac.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cac_01212cac.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cac_01212cac.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cac_01212cac.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CAC of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CAC of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cb4_01212cb4.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cb4_01212cb4.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cb4_01212cb4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cb4_01212cb4.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CB4 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CB4 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cbf_01212cbf.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cbf_01212cbf.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cbf_01212cbf.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cbf_01212cbf.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CBF of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CBF of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cca_01212cca.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cca_01212cca.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cca_01212cca.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cca_01212cca.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CCA of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CCA of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cd5_01212cd5.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cd5_01212cd5.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cd5_01212cd5.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cd5_01212cd5.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CD5 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CD5 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x29 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ce0_01212ce0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ce0_01212ce0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ce0_01212ce0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ce0_01212ce0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CE0 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CE0 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x34 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cee_01212cee.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cee_01212cee.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cee_01212cee.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cee_01212cee.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CEE of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CEE of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x42 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212cfc_01212cfc.cpp b/rebuild/src/compiled/01/21/global_Unwind01212cfc_01212cfc.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212cfc_01212cfc.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212cfc_01212cfc.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212CFC of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212CFC of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x50 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d0a_01212d0a.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d0a_01212d0a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d0a_01212d0a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d0a_01212d0a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D0A of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D0A of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x5e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d18_01212d18.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d18_01212d18.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d18_01212d18.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d18_01212d18.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D18 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D18 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x6c of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d26_01212d26.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d26_01212d26.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d26_01212d26.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d26_01212d26.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D26 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D26 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x7a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d34_01212d34.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d34_01212d34.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d34_01212d34.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d34_01212d34.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D34 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D34 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x88 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d42_01212d42.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d42_01212d42.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d42_01212d42.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d42_01212d42.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D42 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D42 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x96 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d50_01212d50.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d50_01212d50.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d50_01212d50.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d50_01212d50.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D50 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D50 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xa4 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d5e_01212d5e.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d5e_01212d5e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d5e_01212d5e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d5e_01212d5e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D5E of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D5E of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xb2 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d6c_01212d6c.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d6c_01212d6c.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d6c_01212d6c.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d6c_01212d6c.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D6C of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D6C of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xc0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d7a_01212d7a.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d7a_01212d7a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d7a_01212d7a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d7a_01212d7a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D7A of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D7A of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xce of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d88_01212d88.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d88_01212d88.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d88_01212d88.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d88_01212d88.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D88 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D88 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xdc of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212d96_01212d96.cpp b/rebuild/src/compiled/01/21/global_Unwind01212d96_01212d96.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212d96_01212d96.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212d96_01212d96.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212D96 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212D96 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xea of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212da4_01212da4.cpp b/rebuild/src/compiled/01/21/global_Unwind01212da4_01212da4.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212da4_01212da4.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212da4_01212da4.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DA4 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DA4 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0xf8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212db2_01212db2.cpp b/rebuild/src/compiled/01/21/global_Unwind01212db2_01212db2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212db2_01212db2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212db2_01212db2.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DB2 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DB2 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x106 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dc0_01212dc0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dc0_01212dc0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dc0_01212dc0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dc0_01212dc0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DC0 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DC0 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x114 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dce_01212dce.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dce_01212dce.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dce_01212dce.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dce_01212dce.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DCE of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DCE of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x122 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dd6_01212dd6.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dd6_01212dd6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dd6_01212dd6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dd6_01212dd6.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DD6 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DD6 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x12a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dde_01212dde.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dde_01212dde.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dde_01212dde.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dde_01212dde.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DDE of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DDE of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x132 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212de6_01212de6.cpp b/rebuild/src/compiled/01/21/global_Unwind01212de6_01212de6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212de6_01212de6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212de6_01212de6.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DE6 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DE6 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x13a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dee_01212dee.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dee_01212dee.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dee_01212dee.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dee_01212dee.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DEE of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DEE of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x142 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212df6_01212df6.cpp b/rebuild/src/compiled/01/21/global_Unwind01212df6_01212df6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212df6_01212df6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212df6_01212df6.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DF6 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DF6 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x14a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212dfe_01212dfe.cpp b/rebuild/src/compiled/01/21/global_Unwind01212dfe_01212dfe.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212dfe_01212dfe.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212dfe_01212dfe.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212DFE of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212DFE of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x152 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e06_01212e06.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e06_01212e06.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e06_01212e06.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e06_01212e06.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E06 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212E06 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x15a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e0e_01212e0e.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e0e_01212e0e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e0e_01212e0e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e0e_01212e0e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E0E of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212E0E of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x162 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e16_01212e16.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e16_01212e16.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e16_01212e16.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e16_01212e16.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E16 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212E16 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x16a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e1e_01212e1e.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e1e_01212e1e.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e1e_01212e1e.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e1e_01212e1e.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E1E of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212E1E of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x172 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e26_01212e26.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e26_01212e26.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e26_01212e26.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e26_01212e26.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E26 of CEngineVSConstantBlockSet::~CEngineVSConstantBlockSet (parent @ 0x00C22520): VC7.1 emits the
++// EH unwind funclet @ 0x01212E26 of CSoundEventSet::~CSoundEventSet (parent @ 0x00C22520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x17a of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e40_01212e40.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e40_01212e40.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e40_01212e40.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e40_01212e40.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E40 of CVtable_012b3860::CVtable012b3860_CVtable012b3860_00c22ef0 (parent @ 0x00C22EF0): VC7.1 emits the
++// EH unwind funclet @ 0x01212E40 of CIdleBufferList::~CIdleBufferList (parent @ 0x00C22EF0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e60_01212e60.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e60_01212e60.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e60_01212e60.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e60_01212e60.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E60 of CVtable_012b38a8::CVtable012b38a8_CVtable012b38a8_00c23120 (parent @ 0x00C23120): VC7.1 emits the
++// EH unwind funclet @ 0x01212E60 of CBusyBufferList::~CBusyBufferList (parent @ 0x00C23120): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212e80_01212e80.cpp b/rebuild/src/compiled/01/21/global_Unwind01212e80_01212e80.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212e80_01212e80.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212e80_01212e80.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212E80 of CVtable_012b38f0::CVtable012b38f0_CVtable012b38f0_00c23280 (parent @ 0x00C23280): VC7.1 emits the
++// EH unwind funclet @ 0x01212E80 of CLoadingBufferList::~CLoadingBufferList (parent @ 0x00C23280): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ee0_01212ee0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212EE0 of _unattributed::unattributed_CEventSubscription00c239b0ctor_00c239b0 (parent @ 0x00C239B0): VC7.1 emits the
++// EH unwind funclet @ 0x01212EE0 of PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic<CSoundEvent> (parent @ 0x00C239B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp b/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212eeb_01212eeb.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212EEB of _unattributed::unattributed_CEventSubscription00c239b0ctor_00c239b0 (parent @ 0x00C239B0): VC7.1 emits the
++// EH unwind funclet @ 0x01212EEB of PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic<CSoundEvent> (parent @ 0x00C239B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ef3_01212ef3.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212EF3 of _unattributed::unattributed_CEventSubscription00c239b0ctor_00c239b0 (parent @ 0x00C239B0): VC7.1 emits the
++// EH unwind funclet @ 0x01212EF3 of PKCFrallocStatic<CSoundEvent>::PKCFrallocStatic<CSoundEvent> (parent @ 0x00C239B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212ff0_01212ff0.cpp b/rebuild/src/compiled/01/21/global_Unwind01212ff0_01212ff0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212ff0_01212ff0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212ff0_01212ff0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212FF0 of CVtable_012b3ac8::CVtable012b3ac8_CVtable012b3ac8_00c24520 (parent @ 0x00C24520): VC7.1 emits the
++// EH unwind funclet @ 0x01212FF0 of CEventPriorityList::~CEventPriorityList (parent @ 0x00C24520): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213010_01213010.cpp b/rebuild/src/compiled/01/21/global_Unwind01213010_01213010.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213010_01213010.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213010_01213010.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213010 of CVtable_012b3b10::CVtable012b3b10_CVtable012b3b10_00c24680 (parent @ 0x00C24680): VC7.1 emits the
++// EH unwind funclet @ 0x01213010 of CListeningEventList::~CListeningEventList (parent @ 0x00C24680): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213030_01213030.cpp b/rebuild/src/compiled/01/21/global_Unwind01213030_01213030.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213030_01213030.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213030_01213030.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213030 of CVtable_012b3b58::CVtable012b3b58_CVtable012b3b58_00c247e0 (parent @ 0x00C247E0): VC7.1 emits the
++// EH unwind funclet @ 0x01213030 of CPlaybackPriorityList::~CPlaybackPriorityList (parent @ 0x00C247E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213070_01213070.cpp b/rebuild/src/compiled/01/21/global_Unwind01213070_01213070.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213070_01213070.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213070_01213070.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213070 of CVtable_012b3ba8::CVtable012b3ba8_CVtable012b3ba8_00c249e0 (parent @ 0x00C249E0): VC7.1 emits the
++// EH unwind funclet @ 0x01213070 of CCachedBufferList::~CCachedBufferList (parent @ 0x00C249E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012130b0_012130b0.cpp b/rebuild/src/compiled/01/21/global_Unwind012130b0_012130b0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012130b0_012130b0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012130b0_012130b0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012130B0 of CVtable_012b3ec8::CVtable012b3ec8_CVtable012b3ec8_00c25230 (parent @ 0x00C25230): VC7.1 emits the
++// EH unwind funclet @ 0x012130B0 of CPooledResourceList::CPooledResourceList (parent @ 0x00C25230): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012130d0_012130d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012130d0_012130d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012130d0_012130d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012130d0_012130d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012130D0 of CVtable_012b3ec8::CVtable012b3ec8_CVtable012b3ec8_00c25280 (parent @ 0x00C25280): VC7.1 emits the
++// EH unwind funclet @ 0x012130D0 of CPooledResourceList::~CPooledResourceList (parent @ 0x00C25280): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012130f0_012130f0.cpp b/rebuild/src/compiled/01/21/global_Unwind012130f0_012130f0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012130f0_012130f0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012130f0_012130f0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012130F0 of CVtable_012b3f10::CVtable012b3f10_CVtable012b3f10_00c252d0 (parent @ 0x00C252D0): VC7.1 emits the
++// EH unwind funclet @ 0x012130F0 of CSoundControlList::CSoundControlList (parent @ 0x00C252D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213110_01213110.cpp b/rebuild/src/compiled/01/21/global_Unwind01213110_01213110.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213110_01213110.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213110_01213110.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213110 of CVtable_012b3f10::CVtable012b3f10_CVtable012b3f10_00c25320 (parent @ 0x00C25320): VC7.1 emits the
++// EH unwind funclet @ 0x01213110 of CSoundControlList::~CSoundControlList (parent @ 0x00C25320): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213130_01213130.cpp b/rebuild/src/compiled/01/21/global_Unwind01213130_01213130.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213130_01213130.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213130_01213130.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213130 of CVtable_012b3f58::CVtable012b3f58_CVtable012b3f58_00c25370 (parent @ 0x00C25370): VC7.1 emits the
++// EH unwind funclet @ 0x01213130 of CEventSampleList::CEventSampleList (parent @ 0x00C25370): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213150_01213150.cpp b/rebuild/src/compiled/01/21/global_Unwind01213150_01213150.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213150_01213150.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213150_01213150.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213150 of CVtable_012b3f58::CVtable012b3f58_CVtable012b3f58_00c253c0 (parent @ 0x00C253C0): VC7.1 emits the
++// EH unwind funclet @ 0x01213150 of CEventSampleList::~CEventSampleList (parent @ 0x00C253C0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213170_01213170.cpp b/rebuild/src/compiled/01/21/global_Unwind01213170_01213170.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213170_01213170.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213170_01213170.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213170 of CVtable_012b3ac8::CVtable012b3ac8_CVtable012b3ac8_00c25410 (parent @ 0x00C25410): VC7.1 emits the
++// EH unwind funclet @ 0x01213170 of CEventPriorityList::CEventPriorityList (parent @ 0x00C25410): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213190_01213190.cpp b/rebuild/src/compiled/01/21/global_Unwind01213190_01213190.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213190_01213190.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213190_01213190.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213190 of CVtable_012b3b10::CVtable012b3b10_CVtable012b3b10_00c25460 (parent @ 0x00C25460): VC7.1 emits the
++// EH unwind funclet @ 0x01213190 of CListeningEventList::CListeningEventList (parent @ 0x00C25460): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012131b0_012131b0.cpp b/rebuild/src/compiled/01/21/global_Unwind012131b0_012131b0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012131b0_012131b0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012131b0_012131b0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012131B0 of CVtable_012b3b58::CVtable012b3b58_CVtable012b3b58_00c254b0 (parent @ 0x00C254B0): VC7.1 emits the
++// EH unwind funclet @ 0x012131B0 of CPlaybackPriorityList::CPlaybackPriorityList (parent @ 0x00C254B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012131d0_012131d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012131d0_012131d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012131d0_012131d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012131d0_012131d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012131D0 of CVtable_012b3ba8::CVtable012b3ba8_CVtable012b3ba8_00c25500 (parent @ 0x00C25500): VC7.1 emits the
++// EH unwind funclet @ 0x012131D0 of CCachedBufferList::CCachedBufferList (parent @ 0x00C25500): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012131f0_012131f0.cpp b/rebuild/src/compiled/01/21/global_Unwind012131f0_012131f0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012131f0_012131f0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012131f0_012131f0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012131F0 of CVtable_012b3860::CVtable012b3860_CVtable012b3860_00c25550 (parent @ 0x00C25550): VC7.1 emits the
++// EH unwind funclet @ 0x012131F0 of CIdleBufferList::CIdleBufferList (parent @ 0x00C25550): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213210_01213210.cpp b/rebuild/src/compiled/01/21/global_Unwind01213210_01213210.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213210_01213210.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213210_01213210.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213210 of CVtable_012b38a8::CVtable012b38a8_CVtable012b38a8_00c255a0 (parent @ 0x00C255A0): VC7.1 emits the
++// EH unwind funclet @ 0x01213210 of CBusyBufferList::CBusyBufferList (parent @ 0x00C255A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213230_01213230.cpp b/rebuild/src/compiled/01/21/global_Unwind01213230_01213230.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213230_01213230.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213230_01213230.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213230 of CVtable_012b38f0::CVtable012b38f0_CVtable012b38f0_00c255f0 (parent @ 0x00C255F0): VC7.1 emits the
++// EH unwind funclet @ 0x01213230 of CLoadingBufferList::CLoadingBufferList (parent @ 0x00C255F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213bf0_01213bf0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213BF0 of CSubPrimitiveList::CSubPrimitiveList_CSubPrimitiveListctor_00c2e0c0 (parent @ 0x00C2E0C0): VC7.1 emits the
++// EH unwind funclet @ 0x01213BF0 of CBankProcessor::CBankProcessor (parent @ 0x00C2E0C0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp b/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213c05_01213c05.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213C05 of _unattributed::unattributed_SPair00c2e140_00c2e140 (parent @ 0x00C2E140): VC7.1 emits the
++// EH unwind funclet @ 0x01213C05 of CBankProcessor::~CBankProcessor (parent @ 0x00C2E140): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213df0_01213df0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213df0_01213df0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213df0_01213df0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213df0_01213df0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213DF0 of CVtable_012b4b90::CVtable012b4b90_CVtable012b4b90_00c30300 (parent @ 0x00C30300): VC7.1 emits the
++// EH unwind funclet @ 0x01213DF0 of CDriverRecordList::~CDriverRecordList (parent @ 0x00C30300): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213e10_01213e10.cpp b/rebuild/src/compiled/01/21/global_Unwind01213e10_01213e10.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213e10_01213e10.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213e10_01213e10.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213E10 of CVtable_012b4bd8::CVtable012b4bd8_CVtable012b4bd8_00c30350 (parent @ 0x00C30350): VC7.1 emits the
++// EH unwind funclet @ 0x01213E10 of CEventRecordList::~CEventRecordList (parent @ 0x00C30350): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213e50_01213e50.cpp b/rebuild/src/compiled/01/21/global_Unwind01213e50_01213e50.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213e50_01213e50.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213e50_01213e50.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213E50 of CVtable_012b4b90::CVtable012b4b90_CVtable012b4b90_00c30450 (parent @ 0x00C30450): VC7.1 emits the
++// EH unwind funclet @ 0x01213E50 of CDriverRecordList::CDriverRecordList (parent @ 0x00C30450): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213e70_01213e70.cpp b/rebuild/src/compiled/01/21/global_Unwind01213e70_01213e70.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213e70_01213e70.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213e70_01213e70.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213E70 of CVtable_012b4bd8::CVtable012b4bd8_CVtable012b4bd8_00c304a0 (parent @ 0x00C304A0): VC7.1 emits the
++// EH unwind funclet @ 0x01213E70 of CEventRecordList::CEventRecordList (parent @ 0x00C304A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ed0_01213ed0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ed0_01213ed0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ed0_01213ed0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ed0_01213ed0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213ED0 of _unattributed::unattributed_CTypedContainer00c305e0_00c305e0 (parent @ 0x00C305E0): VC7.1 emits the
++// EH unwind funclet @ 0x01213ED0 of CRecordList<SDriverRecord>::CRecordList<SDriverRecord> (parent @ 0x00C305E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ed8_01213ed8.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ed8_01213ed8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ed8_01213ed8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ed8_01213ed8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213ED8 of _unattributed::unattributed_CTypedContainer00c305e0_00c305e0 (parent @ 0x00C305E0): VC7.1 emits the
++// EH unwind funclet @ 0x01213ED8 of CRecordList<SDriverRecord>::CRecordList<SDriverRecord> (parent @ 0x00C305E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ef0_01213ef0.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ef0_01213ef0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ef0_01213ef0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ef0_01213ef0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213EF0 of _unattributed::unattributed_CTypedContainer00c30640_00c30640 (parent @ 0x00C30640): VC7.1 emits the
++// EH unwind funclet @ 0x01213EF0 of CRecordList<SDriverRecord>::~CRecordList<SDriverRecord> (parent @ 0x00C30640): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213ef8_01213ef8.cpp b/rebuild/src/compiled/01/21/global_Unwind01213ef8_01213ef8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213ef8_01213ef8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213ef8_01213ef8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213EF8 of _unattributed::unattributed_CTypedContainer00c30640_00c30640 (parent @ 0x00C30640): VC7.1 emits the
++// EH unwind funclet @ 0x01213EF8 of CRecordList<SDriverRecord>::~CRecordList<SDriverRecord> (parent @ 0x00C30640): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213f10_01213f10.cpp b/rebuild/src/compiled/01/21/global_Unwind01213f10_01213f10.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213f10_01213f10.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213f10_01213f10.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213F10 of _unattributed::unattributed_CTypedContainer00c306d0_00c306d0 (parent @ 0x00C306D0): VC7.1 emits the
++// EH unwind funclet @ 0x01213F10 of CRecordList<CEventRecord>::CRecordList<CEventRecord> (parent @ 0x00C306D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213f18_01213f18.cpp b/rebuild/src/compiled/01/21/global_Unwind01213f18_01213f18.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213f18_01213f18.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213f18_01213f18.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213F18 of _unattributed::unattributed_CTypedContainer00c306d0_00c306d0 (parent @ 0x00C306D0): VC7.1 emits the
++// EH unwind funclet @ 0x01213F18 of CRecordList<CEventRecord>::CRecordList<CEventRecord> (parent @ 0x00C306D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213f30_01213f30.cpp b/rebuild/src/compiled/01/21/global_Unwind01213f30_01213f30.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213f30_01213f30.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213f30_01213f30.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213F30 of _unattributed::unattributed_CTypedContainer00c30730_00c30730 (parent @ 0x00C30730): VC7.1 emits the
++// EH unwind funclet @ 0x01213F30 of CRecordList<CEventRecord>::~CRecordList<CEventRecord> (parent @ 0x00C30730): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01213f38_01213f38.cpp b/rebuild/src/compiled/01/21/global_Unwind01213f38_01213f38.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01213f38_01213f38.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01213f38_01213f38.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01213F38 of _unattributed::unattributed_CTypedContainer00c30730_00c30730 (parent @ 0x00C30730): VC7.1 emits the
++// EH unwind funclet @ 0x01213F38 of CRecordList<CEventRecord>::~CRecordList<CEventRecord> (parent @ 0x00C30730): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214190_01214190.cpp b/rebuild/src/compiled/01/21/global_Unwind01214190_01214190.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214190_01214190.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214190_01214190.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214190 of CLandscapeBackgroundPatch::CLandscapeBackgroundPatch_CLandscapeBackgroundPatch_00c31f00 (parent @ 0x00C31F00): VC7.1 emits the
++// EH unwind funclet @ 0x01214190 of CMemoryStream::~CMemoryStream (parent @ 0x00C31F00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012141a2_012141a2.cpp b/rebuild/src/compiled/01/21/global_Unwind012141a2_012141a2.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012141a2_012141a2.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012141a2_012141a2.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x012141A2 of CMemoryStream::CMemoryStream (parent @ 0x00C31F60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the IDataStream at +0x00 (0x00C31E80).
+ // Parent evidence: retail FuncInfo 0x0136DF58 lists 0x012141A2 in its unwind map; its __ehhandler thunk
+ // 0x012141AA (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C31F60.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012141A2, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214dc0_01214dc0.cpp b/rebuild/src/compiled/01/21/global_Unwind01214dc0_01214dc0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214dc0_01214dc0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214dc0_01214dc0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214DC0 of CVtable_012b5650::CVtable012b5650_CVtable012b5650_00c3b580 (parent @ 0x00C3B580): VC7.1 emits the
++// EH unwind funclet @ 0x01214DC0 of CSampleIndexList::CSampleIndexList (parent @ 0x00C3B580): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214de0_01214de0.cpp b/rebuild/src/compiled/01/21/global_Unwind01214de0_01214de0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214de0_01214de0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214de0_01214de0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214DE0 of CVtable_012b5650::CVtable012b5650_CVtable012b5650_00c3b5d0 (parent @ 0x00C3B5D0): VC7.1 emits the
++// EH unwind funclet @ 0x01214DE0 of CSampleIndexList::~CSampleIndexList (parent @ 0x00C3B5D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e00_01214e00.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e00_01214e00.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214e00_01214e00.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214e00_01214e00.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214E00 of _unattributed::unattributed_CSubPrimitiveList00c3b180_00c3b180 (parent @ 0x00C3B180): VC7.1 emits the
++// EH unwind funclet @ 0x01214E00 of CSampleIndexMap::CSampleIndexMap (parent @ 0x00C3B180): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e12_01214e12.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e12_01214e12.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214e12_01214e12.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214e12_01214e12.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214E12 of _unattributed::unattributed_CTypedContainer00c3b1d0dtor_00c3b1d0 (parent @ 0x00C3B1D0): VC7.1 emits the
++// EH unwind funclet @ 0x01214E12 of CSampleIndexMap::~CSampleIndexMap (parent @ 0x00C3B1D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214e1a_01214e1a.cpp b/rebuild/src/compiled/01/21/global_Unwind01214e1a_01214e1a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214e1a_01214e1a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214e1a_01214e1a.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214E1A of _unattributed::unattributed_CTypedContainer00c3b1d0dtor_00c3b1d0 (parent @ 0x00C3B1D0): VC7.1 emits the
++// EH unwind funclet @ 0x01214E1A of CSampleIndexMap::~CSampleIndexMap (parent @ 0x00C3B1D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

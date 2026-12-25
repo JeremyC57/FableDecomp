@@ -18,3 +18,5 @@ address	head_table	emitter	emitter_table
 00c5eec0	??_7CVtable_012b9174@@6B@	00c5eec0	??_7CSalOutputNull@@6B@
 00c5eef0	??_7CActionParamCountedPointer_00c5eef0@@6B@	00c5eef0	??_7CSalOutputNull@@6B@
 00c5eef0	??_7CActionParamBase_00c5eef0@@6B@	00c5eef0	??_7CCodaObjectBase@@6B@
+00c3f030	??_7CLimitedMixBuffer@@6B@	00c3f030	??_7CSalMixerLimiter@@6B@
+00c59250	??_7CMixBuffer@@6B@	00c59250	??_7CSalMixer@@6B@

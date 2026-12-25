@@ -25,6 +25,12 @@ class CTCBase;
 class CRightHandedSet { public: float m[6]; };
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_FINISHACTION
+#define FABLE_RETAIL_CTHINGAICREATURE
 #include "engine/CThing.h"
 #include "engine/CVectorMap.h"
 #define FABLE_RETAIL_CTCCARRYABLE_GETCARRYSLOTPASSIVE
@@ -35,6 +41,7 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingAICreature.h"
 
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
 class CThingCreatureBase;
@@ -123,7 +130,6 @@ class CTCTavernJug { public:                           // interface 0xbb on the 
     }
 };
 #pragma pack(pop)
-class CThingAICreature : public CThing { };
 struct CTCBarPoint {                            // interface 0xb9 on the bar
     unsigned char _pad[0x18];
     CIntelligentPointer<CThingAICreature> PUser;              // +0x18
@@ -133,10 +139,6 @@ class CTCCreatureModeManager { public:                 // interface 0x31
 };
 // Name fix (naming agent NF21, 2026-11-11): both callees are CThingCreatureBase members (Ego_r.pdb / FableWin.pdb):
 //   ?IsPerformingAnyAction@CThingCreatureBase@@QBE_NXZ 0x006622A0 and ?FinishCurrentAction@CThingCreatureBase@@QAEXXZ.
-class CThingCreatureBase : public CThing { public:
-    bool IsPerformingAnyAction() const;         // 0x006622A0
-    void FinishCurrentAction();                 // 0x00662650
-};
 struct CAIStateGroup_TavernKeeper : CAIStateGroupBase {
     CBaseIntelligentPointer PJug;               // +0x14 CIntelligentPointer<CThingObject>
     CBaseIntelligentPointer PBar;               // +0x1c CIntelligentPointer<CThingObject>

@@ -1,0 +1,24 @@
+// CSoundPlayer::Play(const unsigned short* fileName, const LHA::CMusicPlayOptions& options) -- under the audio lock: hand the file and the options to the
+//   instance manager, which fades the running stream out over FadeOut and starts the new one
+// Leaf: ?Play@CSoundPlayer@@UAEXPBGABVCMusicPlayOptions@LHA@@@Z
+// Flags: /EHsc
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C161A0, 212 bytes. Built under /EHsc. Slot 1 of the class table 0x012B2A74.
+// Name: slot 1 of LHA::CMusicSystem in the type record of FableWin.pdb and Ego_r.pdb; the class CSoundPlayer is descriptive.
+#include "libpk/PKCProtectionInstance.h"
+#define FABLE_RETAIL_LHA_CMUSICPLAYOPTIONS
+#include "libpk/CSoundPlayer.h"
+#include "libpk/CInstanceManager.h"
+extern PKCCriticalSection g_lock_0143bb14;                  // 0x0143BB14
+
+void CSoundPlayer::Play(const unsigned short* fileName, const LHA::CMusicPlayOptions& options)
+{
+    PKCProtectionInstance lock(&g_lock_0143bb14);
+    SThemeRequest request;
+    request.FadeIn = (float)options.FadeIn;
+    request.FileName = fileName;
+    request.SeekType = options.SeekType;
+    request.SeekOffset = options.SeekOffset;
+    request.LoopCount = options.LoopCount;
+    request.BalanceGain = options.BalanceGain;
+    Instances->Assign((float)options.FadeOut, &request);
+}

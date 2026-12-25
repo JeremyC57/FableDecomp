@@ -1,0 +1,103 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
+index 558ca9a..adfd49f 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupPerformAction_Update_009352c0.cpp
+@@ -17,14 +17,18 @@
+ // Shape: both lookups use the out-parameter GetInterface with the HasTC byte bound to a `const unsigned char&`; the
+ // perception lookup goes through a const creature (const LowerBound); the misses read the never-written slots.
+ // Name fix (agentNF23): SetPItem takes the PDB CBaseObject* (Ego_r.pdb / FableWin.pdb ?SetPItem@CBaseIntelligentPointer@@QAEXPAVCBaseObject@@@Z, 0x00A01B90); the argument is cast to CBaseObject* as CIntelligentPointer<T>::SetPointer does.
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "fable_compiler.h"
+ class CTCBase;
+ enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+ #include "engine/CVectorMap.h"
+ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+ long TmplSink(const void* self, long key);      // stand-in: the callee's own work (outside the graded bytes)
+-class CThing { public:
+-    unsigned char _pad0[0x20];
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject { public:
++    unsigned char _pad0[0x20 - 0x08];
+     unsigned long m_presentBits[9];             // +0x20
+     CInterfaceMap m_interfaces;                 // +0x44
+     unsigned char _pad54[0x3d];
+@@ -77,20 +81,7 @@ class CTCAIScratchpad { public:                        // interface 0xAA
+     bool FaceHeroForAction;                     // +0x4c
+ };
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                            // +0x04
+-    CBaseIntelligentPointer();                  // 0x00A01B10
+-    void SetPItem(CBaseObject* item);          // 0x00A01B90
+-};
+-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
+-};
+-struct CIntelligentPointerCreature : CBaseIntelligentPointer {      // vtable 0x0123E7D8
+-    virtual void v00();
+-    FABLE_FORCEINLINE CIntelligentPointerCreature(CThingCreatureBase* item) { SetPItem((CBaseObject*)item); }
+-};
++#include "engine/CIntelligentPointer.h"
+ class CCreatureActionBase { public:
+     virtual void v00();
+ };
+@@ -112,7 +103,7 @@ class CAIBrain { public:
+     unsigned char _pad[0x18];
+     CThingCreatureBase* PCreature;              // +0x18
+ };
+-enum EAIActionReturn;                           // NF35: MS forward enum (as engine/CAIStateGroupBase.h)
++#include "engine/fable_ai_action_enums.h"
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();
+     CAIBrain* PBrain;                           // +0x04
+@@ -120,11 +111,10 @@ class CAIStateGroupBase { public:
+     CThingCreatureBase* GetCreature() const { return PBrain->PCreature; }
+     protected: const CPlayerManager& PeekPlayerManager() const; public:   // 0x008FCF80 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ (Ego_r / FableWin, engine/CAIStateGroupBase.h; NF153: was the stand-in GetPPlayerManager_008fcf80)
+     void Terminate();                           // 0x008FCF40
+-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   // 0x0097D6F0
+ protected:
++    EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   // 0x0097D6F0
+     EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
+-public:
+-    long AIAction_SpeakToTarget(long repeat, CIntelligentPointerCreature speaker, CIntelligentPointerConstThing target,
++    EAIActionReturn AIAction_SpeakToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker, CIntelligentPointer<const CThing> target,
+         unsigned long speech, bool interrupt, long priority, bool wait);   // 0x00980BD0
+ };
+ // Respell (agent BEH63, the PerformAction unit): the base is the template CAIStateGroup_ScriptingBase<CAIStateGroupBase> (retail vftable 0x0128B044,
+@@ -154,13 +144,13 @@ void CAIStateGroup_PerformAction::Update()
+                 Terminate();
+                 return;
+             }
+-        } while (AIAction_LookAtThing(2, CIntelligentPointerConstThing(perceive->GetPerceivedThing()), 11, 0.013888889f) == 4
++        } while (AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, CIntelligentPointer<const CThing>(perceive->GetPerceivedThing()), 11, 0.013888889f) == AI_ACTION_IN_PROGRESS
+                 && IsAlive(perceive->GetPerceivedThing()));
+         Fired();
+     }
+     if (IsAlive(perceive->GetPerceivedThing()) && scratchpad->ScriptingStateGroup != 0) {
+         for (;;) {
+-            long result;
++            EAIActionReturn result;
+             if (scratchpad->ScriptingStateGroup == 0) {
+                 Terminate();
+                 return;
+@@ -173,13 +163,13 @@ void CAIStateGroup_PerformAction::Update()
+                 break;
+             }
+             case 2:
+-                result = AIAction_SpeakToTarget(2, CIntelligentPointerCreature(GetCreature()),
+-                    CIntelligentPointerConstThing(hero), 0, true, 0x93, false);
++                result = AIAction_SpeakToTarget(ACTION_REPEAT_CALLBACK, CIntelligentPointer<CThingCreatureBase>(GetCreature()),
++                    CIntelligentPointer<const CThing>(hero), 0, true, 0x93, false);
+                 break;
+             default:
+                 continue;
+             }
+-            if (result == 4)
++            if (result == AI_ACTION_IN_PROGRESS)
+                 continue;
+             break;
+         }

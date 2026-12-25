@@ -11,135 +11,56 @@
 // Shape: `PEnemy = CIntelligentPointer<CThingCreatureBase>(character)` through a frame temporary; the boss pointer is
 //          declared outside the loop and only written on a hit, so its never-written home (the temporary's slot) is
 //          loaded into esi once before the loop; the six-state switch is a jump table whose default loops again.
-// Layout: the generated engine/CAIStateGroup_JackDragon.h is packed (#pragma pack(1)) and misplaces every member after
-//          +0x64, so the class is modelled locally like the landed JackDragon rows (PEnemy +0x14, CurrentState +0x5c).
-#include "fable_compiler.h"
-class CTCBase;
-class CThing;
-
-struct CInterfaceMap {
-    struct SEntry { long type; CTCBase* component; };
-    SEntry* first;
-    SEntry* last;
-    SEntry* LowerBound(const long* type)        // STLport lower_bound over the 8-byte entries (inlined in this TU)
-    {
-        SEntry* it = first;
-        int len = int(last - first);
-        while (len > 0) {
-            int half = len / 2;
-            SEntry* middle = it + half;
-            if (middle->type < *type) {
-                it = middle + 1;
-                len = len - half - 1;
-            } else
-                len = half;
-        }
-        return it;
-    }
-};
-
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"
-class CThing : public CBaseObject { public:
-    unsigned char _pad08[0x18];
-    unsigned long m_presentBits[9];             // +0x20
-    CInterfaceMap m_interfaces;                 // +0x44
-    unsigned char _pad1[0x91 - 0x4c];
-    unsigned char m_flags91;                    // +0x91 bit 0: dead
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            *ppOut = (T*)((it == map->last || interfaceType < it->type) ? map->last : it)->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingCreatureBase : public CThing { };
-class CThingPlayerCreature : public CThingCreatureBase { };
-
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CVECTORMAP_INLINE_LOWERBOUND
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#include "engine/CIntelligentPointer.h"
-FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
-{
-    if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
-            return true;
-    }
-    return false;
-}
-
-class CPlayer { public:
-    CThingPlayerCreature* GetPControlledCreature() const;                    // 0x00487DC0
-};
-// CPlayerManager: the shared model engine/CPlayerManager.h (Ego_r.pdb CPlayerManager; the five accessors declared
-//   there with their retail addresses: GetPlayer 0x004498C0 / 0x00449910, GetMainPlayer 0x00449970 / 0x00449960,
-//   GetMainPlayerNumber 0x00449700).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_PLAYER
+#define FABLE_RETAIL_CPLAYERMANAGER
+#define FABLE_RETAIL_CTCBOSS_EFFECTS
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CAISTATEGROUPBASE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+#define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON
+#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_UPDATESTRAFE_PASS26
+#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_UPDATEGROUND
+#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_INTOGROUND
+#define FABLE_RETAIL_CAISTATEGROUP_JACKDRAGON_INTOGROUND_PASS27
+#include "fable_string.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingPlayerCreature.h"
+#include "engine/fable_ai_action_enums.h"
+#include "engine/CAIStateGroupBase.h"
+#include "engine/CAIBrain.h"
+#include "engine/CAIStateGroup_JackDragon.h"
+#include "engine/CPlayer.h"
 #include "engine/CPlayerManager.h"
-class CTCBoss { public:                                // interface 0xad
-    bool IsReadyForPhaseChange() const;               // 0x007AEE90
-    void IncrementBossPhase();                  // 0x007AED20
-};
-
-class CAIBrain { public:
-    unsigned char _pad[0x18];
-    CThing* PCreature;                          // +0x18
-};
-
-class CAIStateGroupBase { public:
-    virtual ~CAIStateGroupBase();
-    CAIBrain* PBrain;                           // +0x04
-    long ScriptAIPriority;                      // +0x08
-    void* Name_PStringData;                     // +0x0c
-    unsigned char Terminated;                   // +0x10
-    unsigned char Priority;                     // +0x11
-    unsigned char Enabled;                      // +0x12
-    unsigned char _pad_0x13;
-    CThing* GetCreature() const { return PBrain->PCreature; }
-    protected:
-    CPlayerManager& GetPlayerManager() const;        // 0x008FCF90
-    public:
-protected:
-    bool IsStopping() const;                          // 0x008FD010 (Ego_r.pdb protected const)
-public:
-    void Terminate();                           // 0x008FCF40
-};
-
-struct CAIStateGroup_JackDragon : CAIStateGroupBase {
-    CIntelligentPointer<CThingCreatureBase> PEnemy;         // +0x14
-    CBaseIntelligentPointer PLandedMarker;      // +0x1c
-    CBaseIntelligentPointer PHoverMarker1;      // +0x24
-    CBaseIntelligentPointer PHoverMarker2;      // +0x2c
-    CBaseIntelligentPointer PStrafeMarker1;     // +0x34
-    CBaseIntelligentPointer PStrafeMarker2;     // +0x3c
-    CBaseIntelligentPointer PInvisibleBodgeCreature;  // +0x44
-    long FrameOfLastSlam;                       // +0x4c
-    long FrameWhenLastInRange;                  // +0x50
-    long FrameWhenLanded;                       // +0x54
-    long FramesInSnapRange;                     // +0x58
-    long CurrentState;                          // +0x5c EDragonState
-    private: void IntoGround(); public:                          // 0x00951070   // naming step 3: ?IntoGround@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    private: void UpdateGround(); public:                        // 0x00952890   // naming step 3: ?UpdateGround@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    private: void IntoHover(); public:                           // 0x00951D60   // naming step 3: ?IntoHover@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    private: void UpdateHover(); public:                         // 0x00951FB0   // naming step 3: ?UpdateHover@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    private: void UpdateStrafe(); public:                        // 0x00950CF0   // naming step 3: ?UpdateStrafe@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    private: void IntoGroundSwoop(); public:                     // 0x00951430   // naming step 3: ?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ (PDB access/const)
-    protected:
-    virtual void Update();
-    public:
-};
+#include "engine/CTCBoss.h"
+#include "engine/ThingAlive.h"
 
 void CAIStateGroup_JackDragon::Update()
 {
     PEnemy = CIntelligentPointer<CThingCreatureBase>(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
     CTCBoss* boss;
     while (IS_THING_ALIVE(PEnemy) && !IsStopping()) {
-        GetCreature()->GetInterface(&boss, 0xad);
+        GetCreature().GetTC(&boss);
         if (boss->IsReadyForPhaseChange())
             boss->IncrementBossPhase();
         switch (CurrentState) {

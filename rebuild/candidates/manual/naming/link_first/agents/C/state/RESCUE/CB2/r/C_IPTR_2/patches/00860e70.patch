@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_RemoveThingFromTask_00860e70.cpp b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_RemoveThingFromTask_00860e70.cpp
+index 0b0d4c2..38360ec 100644
+--- a/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_RemoveThingFromTask_00860e70.cpp
++++ b/rebuild/src/compiled/00/86/CVillageTaskSecuritySweep_RemoveThingFromTask_00860e70.cpp
+@@ -3,36 +3,30 @@
+ // Leaf: RemoveThingFromTask
+ // Callees: CBaseIntelligentPointer GetPItem @ 0x00A01B50, ctor @ 0x00A01B10, SetPItem @ 0x00A01B90, dtor @ 0x00A01C10.
+ // Shape: the member's address formed once in esi (`lea esi,[ecx+8]`) and reused for the compare and the SetPItem; the
+-// assignment is `member = CIntelligentPointer(0)` through a frame temporary (push 0, vtable 0x01237F1C), then `*flag = 0`.
++// assignment is `member = CIntelligentPointer<const CThing>(0)` through a frame temporary (push 0, vtable 0x01237F1C), then `*flag = 0`.
+ // Member names from CVillageTaskSecuritySweep.h (CreatureAssignedToTask +0x08).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ class CThing;
+ 
+ class CBaseObject;
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    CThing* m_pItem;                        // +0x04
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    CBaseObject* GetPItem() const;               // 0x00A01B50
+-    void SetPItem(CBaseObject*a0);            // 0x00A01B90
+-    virtual ~CBaseIntelligentPointer();             // 0x00A01C10
+-};
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#include "engine/CIntelligentPointer.h"
++#include "engine/CThing.h"
+ 
+-struct CIntelligentPointer : CBaseIntelligentPointer {
+-    virtual void v00();
+-    CIntelligentPointer() {}
+-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ class CVillageTaskSecuritySweep { public:
+     virtual void v00();
+     void*               m_pVillage;                 // +0x04
+-    CIntelligentPointer CreatureAssignedToTask;     // +0x08
++    CIntelligentPointer<const CThing> CreatureAssignedToTask;     // +0x08
+     virtual void RemoveThingFromTask(const CThing& thing, bool& stillValid);
+ };
+ void CVillageTaskSecuritySweep::RemoveThingFromTask(const CThing& thing, bool& stillValid)
+ {
+     if (((CThing*)CreatureAssignedToTask.GetPItem()) == &thing) {
+-        CreatureAssignedToTask = CIntelligentPointer(0);
++        CreatureAssignedToTask = CIntelligentPointer<const CThing>(0);
+         stillValid = false;
+     }
+ }
+\ No newline at end of file

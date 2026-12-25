@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp b/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
+index bc3dd2c..065d2c8 100644
+--- a/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
++++ b/rebuild/src/compiled/00/7c/CTCShotDefinitionBase_InitAttachedEffects_007c25a0.cpp
+@@ -10,6 +10,7 @@
+ //   CBaseClass ctor 0x0099A2D0, push_back 0x0076B120, SetEmitterUpdateParameters 0x006E11A0, ~CParticleUpdateParameters 0x006E2500.
+ // Layout: as the landed UpdateEffects 0x007C2480 (same TU); PShotDef +0x38 (CThingShotDef AttachedContinuousEffect +0x48,
+ //   UseEndTimeLineOnContinousEffect +0x50, PDB minus 4); CThing appearance +0x64; SHOT_CREATION_DUMMY (was g_CCharString_013bacb4) = "SHOT_CREATION_DUMMY".
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #define FABLE_RETAIL_CARRAY_PUSHBACK_NOINLINE
+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+ #define FABLE_RETAIL_CPARTICLEUPDATEPARAMETERS_CTOR_FORCEINLINE
+@@ -130,10 +131,12 @@ class CThingShotDef { public:
+     long          AttachedContinuousSound;              // +0x4c
+     bool          UseEndTimeLineOnContinousEffect;      // +0x50
+ };
+-class CThing {
++#define FABLE_RETAIL_BASE_OBJECT
++#include "engine/CBaseObject.h"
++class CThing : public CBaseObject {
+ public:
+     const C3DVector& GetPos() const;               // 0x004C73D0
+-    unsigned char   _pad00[0x20];
++    unsigned char _pad00[0x20 - 0x08];
+     unsigned long   m_presentBits[9];                   // +0x20
+     unsigned char   _pad44[0x5c - 0x44];
+     void*           PTCDriver;                          // +0x5c
+@@ -144,11 +147,7 @@ public:
+     FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+ };
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01238C6C
+-    CIntelligentPointerThing(CThing* item) { SetPItem((CBaseObject*)item); }
+-};
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+ {
+     if (((CThing*)p.GetPItem()) != 0) {
+@@ -178,7 +177,7 @@ void CTCShotDefinitionBase::InitAttachedEffects()
+     if (!effect || (effect->m_flags91 & 1))
+         return;
+     {
+-        CIntelligentPointerThing effectPointer(effect);
++        CIntelligentPointer<CThing> effectPointer(effect);
+         PEffect.SetPItem((CBaseObject*)(((CThing*)effectPointer.GetPItem())));
+     }
+     CTCDParticleEmitter* emitter;

@@ -13,3 +13,5 @@ owner	old	new	target
 007ae3d0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0
 006c9490	?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z	?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z	006c9490
 008315c0	?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	008315c0
+00509a20	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	00509a20
+00998250	?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z	?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z	00998250

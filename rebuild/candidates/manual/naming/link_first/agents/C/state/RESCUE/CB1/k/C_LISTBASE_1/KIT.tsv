@@ -11,3 +11,5 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 0129aaf4	C_LISTBASE_1	binder	binder	hand_port	?NullChar@CCharString@@1DB	00501d30	
 006c9490	C_LISTBASE_1	self	self	hand_port	?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z	006c9490	
 008315c0	C_LISTBASE_1	self	self	hand_port	?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	008315c0	
+00509a20	C_LISTBASE_1	self	self	hand_port	?GetMapNavigationAreaUpdateInfo@CWorldMap@@QBEXJABVC2DBoxI@@ABVCCharString@@AAVCNavigationAreaUpdate@@@Z	00509a20	
+00998250	C_LISTBASE_1	self	self	hand_port	?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z	00998250	

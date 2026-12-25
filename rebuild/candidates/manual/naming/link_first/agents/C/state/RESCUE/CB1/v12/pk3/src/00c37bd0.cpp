@@ -5,4 +5,5 @@
 // Identity (descriptive, style): libpk has no PDB or RTTI and the GameCODA SDK does not name the class. Slot 0 (0x00C379F0)
 //   forwards each item to the emitter's CreateEntry 0x00C37990; named like CAllocateVisitor 0x00C36270, the same pattern.
 // TU: Option S thin row. The only caller, 0x00C37C40, keeps `this` in edx across the call, so both bodies are one unit.
+// Naming (kit C_PKTABLES_3): the self was ??0CVtable_012b528c@@QAE@PAX@Z.
 #include "../src/compiled/00/c3/CSoundEmitter00c37c40_CreateEntriesForSource_00c37c40.cpp"

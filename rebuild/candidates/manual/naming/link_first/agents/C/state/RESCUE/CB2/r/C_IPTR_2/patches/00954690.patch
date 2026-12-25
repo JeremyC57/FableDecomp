@@ -1,0 +1,44 @@
+diff --git a/rebuild/src/compiled/00/95/CAIStateGroupMazeShieldedChase_IsRunnable_00954690.cpp b/rebuild/src/compiled/00/95/CAIStateGroupMazeShieldedChase_IsRunnable_00954690.cpp
+index d2325e7..b78968d 100644
+--- a/rebuild/src/compiled/00/95/CAIStateGroupMazeShieldedChase_IsRunnable_00954690.cpp
++++ b/rebuild/src/compiled/00/95/CAIStateGroupMazeShieldedChase_IsRunnable_00954690.cpp
+@@ -25,13 +25,9 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
+ 
+ class CBaseObject;
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CIntelligentPointer.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -135,14 +131,9 @@ struct CTCCombatTarget {                        // interface type 8
+     virtual CThing* GetEnemy() const;                 // slot 29 (+0x74)
+ };
+ 
+-struct CIntelligentPointerTarget : CBaseIntelligentPointer {   // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointerTarget(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerTarget& operator=(const CIntelligentPointerTarget& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ struct CAIStateGroup_MazeShieldedChase : CAIStateGroupBase {
+-    CIntelligentPointerTarget PTarget;          // +0x14
++    CIntelligentPointer<CThing> PTarget;          // +0x14
+     virtual bool IsRunnable();
+ };
+ 
+@@ -153,7 +144,7 @@ bool CAIStateGroup_MazeShieldedChase::IsRunnable()
+         PBrain->PCreature->PeekTC(TCI_TARGETING, &combat);
+         CThing* enemy = combat->GetEnemy();
+         if (enemy && !enemy->IsDead()) {
+-            PTarget = CIntelligentPointerTarget(enemy);
++            PTarget = CIntelligentPointer<CThing>(enemy);
+             return true;
+         }
+     }

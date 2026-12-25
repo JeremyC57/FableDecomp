@@ -1,0 +1,56 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupFollowPlayer_IsRunnable_0094ef90.cpp b/rebuild/src/compiled/00/94/CAIStateGroupFollowPlayer_IsRunnable_0094ef90.cpp
+index 7af1998..2be28bf 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupFollowPlayer_IsRunnable_0094ef90.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupFollowPlayer_IsRunnable_0094ef90.cpp
+@@ -10,6 +10,17 @@
+ // `PThingToFollow = CIntelligentPointer<..>(hero)` -- a frame temporary through the inline converting constructor
+ // (vtable 0x01231C4C), the inline operator= and the base destructor; `mov al,1` / shared `xor al,al`.
+ // Model: local (engine/CAIStateGroup_FollowPlayer.h flattens the base).
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGPLAYERCREATURE
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #include "engine/CThing.h"
+ class CThingPlayerCreature;
+ 
+@@ -23,14 +34,9 @@ class CPlayer { public:
+ #include "engine/CPlayerManager.h"
+ 
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingPlayerCreature.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<..>, vtable 0x01231C4C
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+ 
+ class CAIStateGroupBase { public:
+     virtual ~CAIStateGroupBase();
+@@ -47,7 +53,7 @@ class CAIStateGroupBase { public:
+ };
+ 
+ struct CAIStateGroup_FollowPlayer : CAIStateGroupBase {
+-    CIntelligentPointerThing PThingToFollow;        // +0x14
++    CIntelligentPointer<CThingPlayerCreature> PThingToFollow;        // +0x14
+     virtual bool IsRunnable();
+ };
+ 
+@@ -55,7 +61,7 @@ bool CAIStateGroup_FollowPlayer::IsRunnable()
+ {
+     CThing* hero = (CThing*)GetPlayerManager().GetMainPlayer().GetPControlledCreature();
+     if (hero != 0 && !hero->IsDead()) {
+-        PThingToFollow = CIntelligentPointerThing(hero);
++        PThingToFollow = CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)hero);
+         return true;
+     }
+     return false;

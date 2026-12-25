@@ -1,0 +1,286 @@
+# C_PKTABLES_3: the lists of the atmosphere system and the sound emitter write whole class tables
+
+Account C link-first kit, 183 rows. 109 are edited. The other 74 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+
+## Why
+
+The atmosphere system of the audio library (libpk) keeps its sounds, map cells and emitters in typed lists. The list classes derive from `PKCTRKeyedList`, `PKCTRMultiKeyedList` or `PKCTRUnkeyedList`, these from `PKCTRList`, and that from `CTypedListBase`. At HEAD the constructors and destructors stood on small local classes: a table had one slot, or twelve, in place of 17 or 18, and most of the classes had made-up names. C_PKLISTS_2 has landed the names of the functions in the slots and the shared headers. This kit puts the constructors, destructors and deleting destructors on those classes, so VC7.1 writes the tables itself.
+
+The root table 0x012B1AB0 (`CTypedListBase`) is stored by every list destructor: the store is what is left of the base destructors, which are inline and empty.
+
+## The class tables
+
+Each table was read from Fable.exe, slot by slot; it ends before the first word that is no address of code, or before the next table that code stores. "At HEAD" is the number of slots that the landed rows write.
+
+| Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
+|---|---|---|---|---|---|
+| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C2A9B0 0x00C2ACD0 0x00C2ACE0 0x00C2ACF0 0x00C2B170 0x00C2B220 0x00C2B380 0x00C2B4E0 0x00C2B940 0x00C2BE10 0x00C2BFA0 0x00C2C0C0 0x00C2C170 0x00C2C4D0 0x00C2F970 0x00C302B0 0x00C30550 0x00C30940 0x00C30BD0 0x00C30E20 0x00C36590 0x00C368B0 0x00C36B00 0x00C37130 0x00C37460 0x00C37470 0x00C37DA0 0x00C38060 0x00C382B0 0x00C3AC40 0x00C3ADE0 0x00C3B040 0x00C45750 0x00C47E00 |
+| `CResourceSoundList` | 0x012B4268 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B220 0x00C2B990 |
+| `CResourceKeyIndex` | 0x012B42B0 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B380 0x00C2B9E0 |
+| `CResourceOwnerIndex` | 0x012B42F8 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B4E0 0x00C2BA30 |
+| `CGridCursorList` | 0x012B4460 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B8F0 0x00C2B940 |
+| `CEmitterKeyIndex` | 0x012B4510 | 18 | 12 | 18 | 0x00C2BD90 0x00C2BE10 0x00C2C170 0x00C2C520 |
+| `CEmitterSourceIndex` | 0x012B45E8 | 18 | 12 | 18 | 0x00C2BD90 0x00C2BE10 0x00C2C480 0x00C2C4D0 |
+| `the abstract visitor (CVtable_012b465c)` | 0x012B465C | 2 | 1,2 | 2 | 0x00C37F10 |
+| `CSampleHeaderList` | 0x012B4B48 | 18 | 12 | 18 | 0x00C302B0 0x00C30400 0x00C304F0 0x00C30550 |
+| `CLoadMessageList` | 0x012B4CC0 | 18 | 12 | 18 | 0x00C308F0 0x00C30940 0x00C30DD0 0x00C30E20 |
+| `CAllocationRegistry` | 0x012B5180 | 18 | 12 | 18 | 0x00C364A0 0x00C36590 0x00C36AB0 0x00C36B00 |
+| `CResourceWorldList` | 0x012B51F0 | 17 | 1 | 17 | 0x00C37130 0x00C372C0 0x00C37470 0x00C37720 |
+| `CCreateEntryVisitor` | 0x012B528C | 2 | 1 | 2 | 0x00C37BD0 |
+| `CAmbientSourceList` | 0x012B5328 | 18 | 12 | 18 | 0x00C37C90 0x00C37DA0 0x00C38260 0x00C382B0 |
+| `CSoundEmitter` | 0x012B5370 | 12 | 1 | 12 | 0x00C37C90 0x00C37DA0 |
+| `CDriverIndexList` | 0x012B5578 | 18 | 12 | 18 | 0x00C3ABF0 0x00C3AC40 0x00C3AFF0 0x00C3B040 |
+| `CAmbientSoundList` | 0x012B7CE8 | 17 | 1 | 17 | 0x00C45700 0x00C45750 |
+| `CAmbientChannelList` | 0x012B7FD0 | 17 | 1 | 17 | 0x00C47DB0 0x00C47E00 |
+
+The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it.
+
+Slots:
+
+- `CTypedListBase` 0x012B1AB0: 0 0x00BFEA08, 1 0x00BFEA08, 2 0x00BFEA08, 3 0x00BFEA08, 4 0x00C09890
+- `CResourceSoundList` 0x012B4268: 0 0x00C2B300, 1 0x00C2B320, 2 0x00C2B340, 3 0x00C2B360, 4 0x00C2B640, 5 0x00C2AD20, 6 0x00C2AD30, 7 0x00C2AD40, 8 0x00C2AD60, 9 0x00C2AD80, 10 0x00C2B030, 11 0x00C2ADA0, 12 0x00C2ADB0, 13 0x00C2ADC0, 14 0x00C2ADD0, 15 0x00C2ADE0, 16 0x00C2B270, 17 0x00C2B2E0
+- `CResourceKeyIndex` 0x012B42B0: 0 0x00C2B460, 1 0x00C2B480, 2 0x00C2B4A0, 3 0x00C2B4C0, 4 0x00C2B660, 5 0x00C2AE30, 6 0x00C2AE40, 7 0x00C2AE50, 8 0x00C2AE70, 9 0x00C2AE90, 10 0x00C2B0D0, 11 0x00C2AEB0, 12 0x00C2AEC0, 13 0x00C2AED0, 14 0x00C2AEE0, 15 0x00C2AEF0, 16 0x00C2B3D0, 17 0x00C2B440
+- `CResourceOwnerIndex` 0x012B42F8: 0 0x00C2B5C0, 1 0x00C2B5E0, 2 0x00C2B600, 3 0x00C2B620, 4 0x00C2B680, 5 0x00C2AE30, 6 0x00C2AE40, 7 0x00C2AE50, 8 0x00C2AE70, 9 0x00C2AE90, 10 0x00C2B0D0, 11 0x00C2AEB0, 12 0x00C2AEC0, 13 0x00C2AED0, 14 0x00C2AEE0, 15 0x00C2AEF0, 16 0x00C2B530, 17 0x00C2B5A0
+- `CGridCursorList` 0x012B4460: 0 0x00C2B750, 1 0x00C2B780, 2 0x00C2B7B0, 3 0x00C2B7E0, 4 0x00C2BA80, 5 0x00C2AF40, 6 0x00C2AF50, 7 0x00C2AF60, 8 0x00C2AF80, 9 0x00C2AFA0, 10 0x00C2B180, 11 0x00C2AFC0, 12 0x00C2AFD0, 13 0x00C2AFE0, 14 0x00C2AFF0, 15 0x00C2B000, 16 0x00C2B6C0, 17 0x00C2B730
+- `CEmitterKeyIndex` 0x012B4510: 0 0x00C2C250, 1 0x00C2C270, 2 0x00C2C290, 3 0x00C2C2B0, 4 0x00C2C2D0, 5 0x00C2BFD0, 6 0x00C2BFE0, 7 0x00C2BFF0, 8 0x00C2C010, 9 0x00C2C030, 10 0x00C2C0D0, 11 0x00C2C050, 12 0x00C2C060, 13 0x00C2C070, 14 0x00C2C080, 15 0x00C2C090, 16 0x00C2C1C0, 17 0x00C2C230
+- `CEmitterSourceIndex` 0x012B45E8: 0 0x00C2C3A0, 1 0x00C2C3C0, 2 0x00C2C3E0, 3 0x00C2C400, 4 0x00C2C570, 5 0x00C2BFD0, 6 0x00C2BFE0, 7 0x00C2BFF0, 8 0x00C2C010, 9 0x00C2C030, 10 0x00C2C0D0, 11 0x00C2C050, 12 0x00C2C060, 13 0x00C2C070, 14 0x00C2C080, 15 0x00C2C090, 16 0x00C2C310, 17 0x00C2C380
+- `the abstract visitor (CVtable_012b465c)` 0x012B465C: 0 0x00BFEA08, 1 0x00C2CD70
+- `CSampleHeaderList` 0x012B4B48: 0 0x00C2FF70, 1 0x00C2FF90, 2 0x00C2FFB0, 3 0x00C2FFD0, 4 0x00C303A0, 5 0x00C2F4C0, 6 0x00C2F4D0, 7 0x00C2F4E0, 8 0x00C2F500, 9 0x00C2F520, 10 0x00C2F980, 11 0x00C2F540, 12 0x00C2F550, 13 0x00C2F560, 14 0x00C2F570, 15 0x00C2F580, 16 0x00C2FEE0, 17 0x00C2FF50
+- `CLoadMessageList` 0x012B4CC0: 0 0x00C30D30, 1 0x00C30D50, 2 0x00C30D70, 3 0x00C30D90, 4 0x00C30E70, 5 0x00C30AE0, 6 0x00C30AF0, 7 0x00C30B00, 8 0x00C30B20, 9 0x00C30B40, 10 0x00C30BE0, 11 0x00C30B60, 12 0x00C30B70, 13 0x00C30B80, 14 0x00C30B90, 15 0x00C30BA0, 16 0x00C30CA0, 17 0x00C30D10
+- `CAllocationRegistry` 0x012B5180: 0 0x00C36A10, 1 0x00C36A30, 2 0x00C36A50, 3 0x00C36A70, 4 0x00C36B50, 5 0x00C367C0, 6 0x00C367D0, 7 0x00C367E0, 8 0x00C36800, 9 0x00C36820, 10 0x00C368C0, 11 0x00C36840, 12 0x00C36850, 13 0x00C36860, 14 0x00C36870, 15 0x00C36880, 16 0x00C36980, 17 0x00C369F0
+- `CResourceWorldList` 0x012B51F0: 0 0x00C37530, 1 0x00C37550, 2 0x00C37560, 3 0x00C37610, 4 0x00C376C0, 5 0x00C2AE30, 6 0x00C2AE40, 7 0x00C2AE50, 8 0x00C2AE70, 9 0x00C2AE90, 10 0x00C2B0D0, 11 0x00C2AEB0, 12 0x00C2AEC0, 13 0x00C2AED0, 14 0x00C2AEE0, 15 0x00C2AEF0, 16 0x00C374C0
+- `CCreateEntryVisitor` 0x012B528C: 0 0x00C379F0, 1 0x00C37F20
+- `CAmbientSourceList` 0x012B5328: 0 0x00C381C0, 1 0x00C381E0, 2 0x00C38200, 3 0x00C38220, 4 0x00C38300, 5 0x00C37F70, 6 0x00C37F80, 7 0x00C37F90, 8 0x00C37FB0, 9 0x00C37FD0, 10 0x00C38070, 11 0x00C37FF0, 12 0x00C38000, 13 0x00C38010, 14 0x00C38020, 15 0x00C38030, 16 0x00C38130, 17 0x00C381A0
+- `CSoundEmitter` 0x012B5370: 0 0x00C38320, 1 0x00C37A00, 2 0x00C37A10, 3 0x00C37A20, 4 0x00C37A30, 5 0x00C37A40, 6 0x00C37A70, 7 0x00C37A80, 8 0x00C37980, 9 0x00C37A90, 10 0x00C37AC0, 11 0x00C37AB0
+- `CDriverIndexList` 0x012B5578: 0 0x00C3AF40, 1 0x00C3AF70, 2 0x00C3AF90, 3 0x00C3AFB0, 4 0x00C3B090, 5 0x00C3ACF0, 6 0x00C3AD00, 7 0x00C3AD10, 8 0x00C3AD30, 9 0x00C3AD50, 10 0x00C3ADF0, 11 0x00C3AD70, 12 0x00C3AD80, 13 0x00C3AD90, 14 0x00C3ADA0, 15 0x00C3ADB0, 16 0x00C3AEB0, 17 0x00C3AF20
+- `CAmbientSoundList` 0x012B7CE8: 0 0x00C454B0, 1 0x00C454D0, 2 0x00C454E0, 3 0x00C45590, 4 0x00C457C0, 5 0x00C2AD20, 6 0x00C2AD30, 7 0x00C2AD40, 8 0x00C2AD60, 9 0x00C2AD80, 10 0x00C2B030, 11 0x00C2ADA0, 12 0x00C2ADB0, 13 0x00C2ADC0, 14 0x00C2ADD0, 15 0x00C2ADE0, 16 0x00C45440
+- `CAmbientChannelList` 0x012B7FD0: 0 0x00C47B60, 1 0x00C47B80, 2 0x00C47B90, 3 0x00C47C40, 4 0x00C47E70, 5 0x00C47730, 6 0x00C47740, 7 0x00C47750, 8 0x00C47770, 9 0x00C47790, 10 0x00C478E0, 11 0x00C477B0, 12 0x00C477C0, 13 0x00C477D0, 14 0x00C477E0, 15 0x00C477F0, 16 0x00C47AF0
+
+**Rows outside the kit that hold one of these tables and are still wrong:**
+
+- 0x012B1AB0: 0x00C473F0
+- 0x012B465C: 0x00C2CD70
+- 0x012B7CE8: 0x00C44F80
+- 0x012B7FD0: 0x00C473F0
+
+0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKTABLES_4, C_BANK_CLASS_1, C_SYSTEM_LIST_1 and C_ATMOS_1.
+
+0x012B465C is the table of an abstract visitor. 0x00C37F10 writes both slots of it; its class keeps the landed stand-in name until C_ATMOS_1 names the class with its other users.
+
+## What changes in the code
+
+- **The list classes** are those of the headers of C_PKLISTS_2: libpk/CResourceLists.h, CGridCursorList.h, CEmitterLists.h, CAmbientEmitterList.h, CAmbientSourceList.h, CAmbientTriggerLists.h, CLoadMessageList.h, and libpk/CIndexNodeLists.h and CBankRecordLists.h of C_PKLISTS_1.
+- **`CSoundEmitter`** (0x00C37C90, 0x00C37DA0) writes its table 0x012B5370 with twelve slots, all of them rows of this kit. The slots are those of the shared interface `CSoundControl`.
+- **`CResourceRegistry`** and **`CInstanceRegistry`** (0x00C2A8C0, 0x00C2A9B0, 0x00C2BD90, 0x00C2BE10) have their lists as members, from the new header libpk/CResourceRegistry.h.
+- **`CGridCursor`** and **`CResourceWorld`** (0x00C37130, 0x00C372C0, 0x00C364A0, 0x00C36590): at HEAD the constructor and the destructor of one class had two different class names. Now each pair has one.
+- **`CLoadLog`** (0x00C308F0, 0x00C30940) and `CRecordList<SSampleHeader>` (0x00C304F0, 0x00C30550) are the records of the bank loader.
+
+## CCreateEntryVisitor
+
+The table 0x012B528C holds 0x00C379F0 and 0x00C37F20. It is stored at one place only, 0x00C37BD8 in the constructor 0x00C37BD0, which `CSoundEmitter::CreateEntriesForSource` 0x00C37C40 calls. So all four rows of the class (0x00C37BD0, 0x00C379F0, 0x00C37F10, 0x00C37F20) hang on 0x00C37C40, whose file they are thin rows of. The file writes the table only through the constructor.
+
+At HEAD 0x00C37BD0 (`CVtable_012b528c`) and 0x00C379F0 (`ForwardToMember_00c379f0`) had made-up names. No PDB and no SDK file has a name for them; the new ones are descriptive and have their lines.
+
+## Names
+
+libpk has no PDB record and no RTTI, so the names of its classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The template names come from C_PKLISTS_1 and C_PKLISTS_2, whose READMEs say what they rest on. No address has two names, and no name stands on two addresses.
+
+Renamed functions of the kit:
+
+- 0x00C15090 `CInstanceRegistry::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C150B0 `CResourceRegistry::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c150b0@T@@QAEPAXI@Z`)
+- 0x00C2A8C0 `CResourceRegistry::CResourceRegistry` (at HEAD `??0CTCDPhysicalObstruction_00c2a8c0@@QAE@PAX0@Z`)
+- 0x00C2A9B0 `CResourceRegistry::~CResourceRegistry` (at HEAD `??1CTCDPhysicalObstruction_00c2a9b0@@QAE@XZ`)
+- 0x00C2ACD0 `PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2ACE0 `PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2ACF0 `PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::~PKCTRMultiKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2B170 `PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2B220 `CResourceSoundList::~CResourceSoundList` (at HEAD `??1CVtable_012b4268@@QAE@XZ`)
+- 0x00C2B380 `CResourceKeyIndex::~CResourceKeyIndex` (at HEAD `??1CVtable_012b42b0@@QAE@XZ`)
+- 0x00C2B4E0 `CResourceOwnerIndex::~CResourceOwnerIndex` (at HEAD `??1CVtable_012b42f8@@QAE@XZ`)
+- 0x00C2B640 `CResourceSoundList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2B660 `CResourceKeyIndex::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2B680 `CResourceOwnerIndex::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2b680@T@@QAEPAXI@Z`)
+- 0x00C2B810 `PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2b810@T@@QAEPAXI@Z`)
+- 0x00C2B850 `PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2b850@T@@QAEPAXI@Z`)
+- 0x00C2B890 `PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2b890@T@@QAEPAXI@Z`)
+- 0x00C2B8D0 `PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2B8F0 `CGridCursorList::CGridCursorList` (at HEAD `??0CVtable_012b4460@@QAE@PAX@Z`)
+- 0x00C2B940 `CGridCursorList::~CGridCursorList` (at HEAD `??1CVtable_012b4460@@QAE@XZ`)
+- 0x00C2B990 `CResourceSoundList::CResourceSoundList` (at HEAD `??0CVtable_012b4268@@QAE@PAX@Z`)
+- 0x00C2B9E0 `CResourceKeyIndex::CResourceKeyIndex` (at HEAD `??0CVtable_012b42b0@@QAE@PAX@Z`)
+- 0x00C2BA30 `CResourceOwnerIndex::CResourceOwnerIndex` (at HEAD `??0CVtable_012b42f8@@QAE@PAX@Z`)
+- 0x00C2BA80 `CGridCursorList::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2ba80@T@@QAEPAXI@Z`)
+- 0x00C2BAF0 `CInstanceRegistry::DestroyInstance` (at HEAD `?DestroyInstance@CInstanceRegistry@@QAEXPAUCInstance@@@Z`)
+- 0x00C2BD90 `CInstanceRegistry::CInstanceRegistry` (at HEAD `??0CTCDiceGame_00c2bd90@@QAE@PAX@Z`)
+- 0x00C2BE10 `CInstanceRegistry::~CInstanceRegistry` (at HEAD `??1CLineCountedMemoryDataOutputStream_00c2be10@@QAE@XZ`)
+- 0x00C2BFA0 `PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2C0C0 `PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::~PKCTRMultiKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2C170 `CEmitterKeyIndex::~CEmitterKeyIndex` (at HEAD `??1CVtable_012b4510@@QAE@XZ`)
+- 0x00C2C2D0 `CEmitterKeyIndex::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2c2d0@T@@QAEPAXI@Z`)
+- 0x00C2C420 `PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2c420@T@@QAEPAXI@Z`)
+- 0x00C2C460 `PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2C480 `CEmitterSourceIndex::CEmitterSourceIndex` (at HEAD `??0CVtable_012b45e8@@QAE@PAX@Z`)
+- 0x00C2C4D0 `CEmitterSourceIndex::~CEmitterSourceIndex` (at HEAD `??1CVtable_012b45e8@@QAE@XZ`)
+- 0x00C2C520 `CEmitterKeyIndex::CEmitterKeyIndex` (at HEAD `??0CVtable_012b4510@@QAE@PAX@Z`)
+- 0x00C2C570 `CEmitterSourceIndex::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C2F970 `PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C2FFF0 `PKCTRKeyedList<SSampleHeader, unsigned long, &SSampleHeader::GetNumber>::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c2fff0@T@@QAEPAXI@Z`)
+- 0x00C302B0 `CSampleHeaderList::~CSampleHeaderList` (at HEAD `??1CVtable_012b4b48@@QAE@XZ`)
+- 0x00C303A0 `CSampleHeaderList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C30400 `CSampleHeaderList::CSampleHeaderList` (at HEAD `??0CVtable_012b4b48@@QAE@PAX@Z`)
+- 0x00C304F0 `CRecordList<SSampleHeader>::CRecordList` (at HEAD `??0CTypedContainer_00c304f0@@QAE@XZ`)
+- 0x00C30550 `CRecordList<SSampleHeader>::~CRecordList` (at HEAD `??1CTypedContainer_00c30550@@QAE@XZ`)
+- 0x00C308F0 `CLoadLog::CLoadLog` (at HEAD `??0CThingGraphicByPassFlagState@@QAE@XZ`)
+- 0x00C30940 `CLoadLog::~CLoadLog` (at HEAD `??1CTypedContainer_00c30940@@QAE@XZ`)
+- 0x00C30BD0 `PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::~PKCTRMultiKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C30DB0 `PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C30DD0 `CLoadMessageList::CLoadMessageList` (at HEAD `??0CVtable_012b4cc0@@QAE@PAX@Z`)
+- 0x00C30E20 `CLoadMessageList::~CLoadMessageList` (at HEAD `??1CVtable_012b4cc0@@QAE@XZ`)
+- 0x00C30E70 `CLoadMessageList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C364A0 `CResourceWorld::CResourceWorld` (at HEAD `??0CResourceMapOwner_00c364a0@@QAE@PAUCOwner_00c364a0@@JJJMJJ@Z`)
+- 0x00C36590 `CResourceWorld::~CResourceWorld` (at HEAD `??1CResourceMapOwner_00c36590@@QAE@XZ`)
+- 0x00C368B0 `PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C36A90 `PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C36AB0 `CAllocationRegistry::CAllocationRegistry` (at HEAD `??0CVtable_012b5180@@QAE@PAX@Z`)
+- 0x00C36B00 `CAllocationRegistry::~CAllocationRegistry` (at HEAD `??1CVtable_012b5180@@QAE@XZ`)
+- 0x00C36B50 `CAllocationRegistry::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C37130 `CGridCursor::~CGridCursor` (at HEAD `??1CResourceMap_00c37130@@QAE@XZ`)
+- 0x00C372C0 `CGridCursor::CGridCursor` (at HEAD `??0CResourceMap_00c372c0@@QAE@PAUCOwner_00c372c0@@PAX@Z`)
+- 0x00C37460 `PKCTRUnkeyedList<CResourceWorld>::~PKCTRUnkeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C37470 `CResourceWorldList::~CResourceWorldList` (at HEAD `??1CVtable_012b51f0@@QAE@XZ`)
+- 0x00C376C0 `CResourceWorldList::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c376c0@T@@QAEPAXI@Z`)
+- 0x00C37700 `PKCTRUnkeyedList<CResourceWorld>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C37720 `CResourceWorldList::CResourceWorldList` (at HEAD `??0CVtable_012b51f0@@QAE@PAX@Z`)
+- 0x00C37980 `CSoundEmitter::GetPositionFlag` (at HEAD `?Get@T@@QAEDH@Z`)
+- 0x00C37990 `CSoundEmitter::CreateEntry` (at HEAD `?CreateEntry@CEntryHost_00c37990@@QAEXPAX@Z`)
+- 0x00C379F0 `CCreateEntryVisitor::Visit` (at HEAD `?ForwardToMember_00c379f0@T@@QAEXXZ`)
+- 0x00C37A00 `CSoundEmitter::EventStop` (at HEAD `?ReleaseA@CSoundEmitter@@UAEXJ@Z`)
+- 0x00C37A10 `CSoundEmitter::SetUserGain` (at HEAD `?SetScalar@CSoundEmitter@@UAEXJM@Z`)
+- 0x00C37A20 `CSoundEmitter::SetUserPitch` (at HEAD `?DoNothing_00c37a20@T@@QAEXHH@Z`)
+- 0x00C37A30 `CSoundEmitter::EventRelease` (at HEAD `?ReleaseB@CSoundEmitter@@UAEXJ@Z`)
+- 0x00C37A40 `CSoundEmitter::Set3DPosition` (at HEAD `?SetPosition@CSoundEmitter@@UAEXJABUSEmitterPosition@@@Z`)
+- 0x00C37A70 `CSoundEmitter::SetPositionParameters` (at HEAD `?Hook@T@@QAEXHHH@Z`)
+- 0x00C37A80 `CSoundEmitter::ApplyPan` (at HEAD `?DoNothing_00c37a80@T@@QAEXHH@Z`)
+- 0x00C37A90 `CSoundEmitter::GetPosition` (at HEAD `?GetDefaultResponse@CSoundEmitter@@UAEMPAXPAH@Z`)
+- 0x00C37AB0 `CSoundEmitter::QueryPlaying` (at HEAD `?ReturnTrue_00c37ab0@T@@QAE_NH@Z`)
+- 0x00C37AC0 `CSoundEmitter::GetPlaybackKind` (at HEAD `?ReturnConstant_00c37ac0@T@@QAEHH@Z`)
+- 0x00C37B90 `CSoundEmitter::DestroyEntry` (at HEAD `?DestroyEntry@CEntryHost_00c37b90@@QAEXPAX@Z`)
+- 0x00C37BD0 `CCreateEntryVisitor::CCreateEntryVisitor` (at HEAD `??0CVtable_012b528c@@QAE@PAX@Z`)
+- 0x00C37C40 `CSoundEmitter::CreateEntriesForSource` (at HEAD `?CreateEntriesForSource@CSoundEmitter_00c37c40@@QAEXXZ`)
+- 0x00C37C90 `CSoundEmitter::CSoundEmitter` (at HEAD `??0COpinionState_00c37c90@@QAE@PAUCOwner_00c37c90@@PAX111PBUSBounds_00c37c90@@_N3@Z`)
+- 0x00C37DA0 `CSoundEmitter::~CSoundEmitter` (at HEAD `??1CTCActivationTrigger_00c37da0@@QAE@XZ`)
+- 0x00C37F10 `CCreateEntryVisitor::~CCreateEntryVisitor` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C37F20 `CCreateEntryVisitor::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C38060 `PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C38240 `PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C38260 `CAmbientSourceList::CAmbientSourceList` (at HEAD `??0CVtable_012b5328@@QAE@PAX@Z`)
+- 0x00C382B0 `CAmbientSourceList::~CAmbientSourceList` (at HEAD `??1CVtable_012b5328@@QAE@XZ`)
+- 0x00C38300 `CAmbientSourceList::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c38300@T@@QAEPAXI@Z`)
+- 0x00C38320 `CSoundEmitter::GetIndexSlot` (at HEAD `?GetMemberAddress_00c38320@T@@QAEPAUSub@@XZ`)
+- 0x00C38330 `CEmitterKey::CEmitterKey` (at HEAD `?StoreMembersReturnThis_00c38330@T@@QAEPAU1@HH@Z`)
+- 0x00C38350 `CEmitterKey::~CEmitterKey` (at HEAD `?M@C00c38350@@QAEXXZ`)
+- 0x00C3ABF0 `CDriverIndexMap::CDriverIndexMap` (at HEAD `??0CSubPrimitiveList_00c3abf0@@QAE@XZ`)
+- 0x00C3AC40 `CDriverIndexMap::~CDriverIndexMap` (at HEAD `??1CTypedContainer_00c3ac40@@QAE@XZ`)
+- 0x00C3ADE0 `PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::~PKCTRKeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C3AFD0 `PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C3AFF0 `CDriverIndexList::CDriverIndexList` (at HEAD `??0CVtable_012b5578@@QAE@PAX@Z`)
+- 0x00C3B040 `CDriverIndexList::~CDriverIndexList` (at HEAD `??1CVtable_012b5578@@QAE@XZ`)
+- 0x00C3B090 `CDriverIndexList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C45700 `CAmbientSoundList::CAmbientSoundList` (at HEAD `??0CVtable_012b7ce8@@QAE@PAX@Z`)
+- 0x00C45750 `CAmbientSoundList::~CAmbientSoundList` (at HEAD `??1CVtable_012b7ce8@@QAE@XZ`)
+- 0x00C457C0 `CAmbientSoundList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C47DB0 `CAmbientChannelList::CAmbientChannelList` (at HEAD `??0CVtable_012b7fd0@@QAE@PAX@Z`)
+- 0x00C47E00 `CAmbientChannelList::~CAmbientChannelList` (at HEAD `??1CVtable_012b7fd0@@QAE@XZ`)
+- 0x00C47E70 `CAmbientChannelList::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z`)
+
+## Headers
+
+New: libpk/CLoadLog.h, libpk/CResourceRegistry.h and libpk/CSoundSystemList.h. No landed header changes. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both land before it.
+
+The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+
+## Compiler flags
+
+42 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before): 0x00C2ACD0, 0x00C2ACE0, 0x00C2ACF0, 0x00C2B170, 0x00C2B640, 0x00C2B660, 0x00C2B680, 0x00C2B810, 0x00C2B850, 0x00C2B890, 0x00C2B8D0, 0x00C2BA80, 0x00C2BFA0, 0x00C2C0C0, 0x00C2C2D0, 0x00C2C420, 0x00C2C460, 0x00C2C570, 0x00C2F970, 0x00C2FFF0, 0x00C303A0, 0x00C30BD0, 0x00C30DB0, 0x00C30E70, 0x00C368B0, 0x00C36A90, 0x00C36B50, 0x00C37460, 0x00C376C0, 0x00C37700, 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20, 0x00C38060, 0x00C38240, 0x00C38300, 0x00C3ADE0, 0x00C3AFD0, 0x00C3B090, 0x00C457C0, 0x00C47E70.
+
+All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
+
+- Twelve destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
+- The deleting destructors of the list classes stand in slot 4 of the table that the file stores, 0x00C37F20 in slot 1 of 0x012B528C.
+- Twelve deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the twelve by itself, and each is equal to Fable.exe.
+
+0x00C457C0 stood on the list of an editor of account A (ED1); A gave it to this kit.
+
+The own function of each of these rows is byte-equal to Fable.exe with the flag, and no other function of the files changes. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+
+## Callers
+
+OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_ATMOS_1, C_EVENT_LISTS_1, C_BANK_CLASS_1 and C_PKTABLES_4, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
+
+- 0x00C2A490 (C_ATMOS_1): 0x00C364A0, 0x00C372C0
+- 0x00C2A5C0 (C_ATMOS_1): 0x00C36590, 0x00C37130
+- 0x00C2AA70 (C_ATMOS_1): 0x00C36590
+- 0x00C2AA90 (C_ATMOS_1): 0x00C37130
+- 0x00C2BB10 (C_ATMOS_1): 0x00C2BAF0, 0x00C37C90, 0x00C38330, 0x00C38350
+- 0x00C2BEA0 (C_ATMOS_1): 0x00C37DA0
+- 0x012137D0 (C_ATMOS_1): 0x00C38350
+- 0x00C172F0 (C_BANK_CLASS_1): 0x00C30940
+- 0x00C17640 (C_BANK_CLASS_1): 0x00C30940
+- 0x01211E30 (C_BANK_CLASS_1): 0x00C30940
+- 0x01211E82 (C_BANK_CLASS_1): 0x00C30940
+- 0x00C14E40 (C_EVENT_LISTS_1): 0x00C2A8C0, 0x00C2BD90
+- 0x00C14F90 (C_EVENT_LISTS_1): 0x00C2A9B0, 0x00C2BE10
+- 0x01215387 (C_PKTABLES_4): 0x00C45750
+- 0x012153C0 (C_PKTABLES_4): 0x00C45750
+- 0x0121568B (C_PKTABLES_4): 0x00C47E00
+- 0x012156AB (C_PKTABLES_4): 0x00C47E00
+
+## Thin rows
+
+These rows include the file that emits their function, and have no code of their own:
+
+- 0x00C2B170, 0x00C2B810, 0x00C2B940, 0x00C2BA80 of 0x00C2B8F0
+- 0x00C2ACD0, 0x00C2B220, 0x00C2B640, 0x00C2B850 of 0x00C2B990
+- 0x00C2ACE0, 0x00C2B380, 0x00C2B660, 0x00C2B890 of 0x00C2B9E0
+- 0x00C2ACF0, 0x00C2B4E0, 0x00C2B680, 0x00C2B8D0 of 0x00C2BA30
+- 0x00C2C0C0, 0x00C2C420, 0x00C2C4D0, 0x00C2C570 of 0x00C2C480
+- 0x00C2BFA0, 0x00C2C170, 0x00C2C2D0, 0x00C2C460 of 0x00C2C520
+- 0x00C2F970, 0x00C2FFF0, 0x00C302B0, 0x00C303A0 of 0x00C30400
+- 0x00C30BD0, 0x00C30DB0, 0x00C30E20, 0x00C30E70 of 0x00C30DD0
+- 0x00C368B0, 0x00C36A90, 0x00C36B00, 0x00C36B50 of 0x00C36AB0
+- 0x00C37460, 0x00C37470, 0x00C376C0, 0x00C37700 of 0x00C37720
+- 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20 of 0x00C37C40
+- 0x00C38060, 0x00C38240, 0x00C382B0, 0x00C38300 of 0x00C38260
+- 0x00C3ADE0, 0x00C3AFD0, 0x00C3B040, 0x00C3B090 of 0x00C3AFF0
+- 0x00C45750, 0x00C457C0 of 0x00C45700
+- 0x00C47E00, 0x00C47E70 of 0x00C47DB0
+
+## Proof
+
+- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
+- **Tables.** @@TABLES@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELG@@
+- **Step 7b (owner link).** @@STEP7B@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers or a changed source (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Open work.** None beyond the rows named above.
+
+**Not checked.** The game was not run.
+
+## Landing
+
+- Queue subject: land: the lists of the atmosphere system and the sound emitter write whole class tables, 183 rows
+- Body: 183 rows, 109 of them edited. The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.

@@ -1,0 +1,18 @@
+diff --git a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_Update_0093f3c0.cpp b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_Update_0093f3c0.cpp
+index 0012d1e..4aae05a 100644
+--- a/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_Update_0093f3c0.cpp
++++ b/rebuild/src/compiled/00/93/CAIStateGroupVillageTaskPatrol_Update_0093f3c0.cpp
+@@ -68,6 +68,13 @@
+ #define FABLE_RETAIL_C3DVECTOR
+ #include "fable_string.h"
+ #include "engine/fable_ai_action_enums.h"
++#include "engine/CIntelligentPointer.h"
++class CThingTrackNode;
++#define FABLE_SIZE_DELETING_DTOR_ITEM CVillageTaskPatrol
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
++#define FABLE_SIZE_DELETING_DTOR_ITEM const CThingTrackNode
++#define FABLE_SIZE_DELETING_DTOR_ITEM_DECLARED
++#include "engine/CIntelligentPointer_SizeDeletingDtor.h"
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+ #include "engine/CTCBase.h"

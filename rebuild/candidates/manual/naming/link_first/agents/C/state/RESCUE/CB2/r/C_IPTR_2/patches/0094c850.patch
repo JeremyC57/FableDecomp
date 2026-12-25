@@ -1,0 +1,55 @@
+diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
+index 8dd710b..7fec691 100644
+--- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
++++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_InitCreaturePosition_0094c850.cpp
+@@ -6,6 +6,15 @@
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Grade: RELOCATION_MATCH -- explicit temporary lifetime and placement receiver reproduce retail ordering.
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+ #define FABLE_RETAIL_CAISTATEGROUPBASE           // BEH59 rS1: the polymorphic retail base (vptr from the base), so the protected virtual override adds no vptr
+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS   // BEH59 rS1: PBrain and the virtual InitCreaturePosition slot 3 the override binds
+ #include "engine/CAIStateGroupBase.h"
+@@ -14,14 +23,10 @@
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+ class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+ #include "engine/CIntelligentPointer.h"
++#include "engine/CThingBuilding.h"
+ 
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item=0) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++class CThingBuilding;
+ 
+ struct CCreatureWorkView {
+  unsigned char _beforeWork[0x170]; CBaseIntelligentPointer WorkBuilding;
+@@ -36,7 +41,7 @@ struct CSeatVirtualView {
+ };
+ extern float GameMasterPlacementRadius; // 0138CEC8
+ struct CAIStateGroup_GameMaster : CAIStateGroupBase {
+- CIntelligentPointerThing Building;
++ CIntelligentPointer<CThingBuilding> Building;
+  unsigned char _beforeSeat[0x40-0x1c]; C3DVector SeatPosition;
+  protected:
+  virtual bool InitCreaturePosition();
+@@ -44,7 +49,7 @@ struct CAIStateGroup_GameMaster : CAIStateGroupBase {
+ bool CAIStateGroup_GameMaster::InitCreaturePosition() {
+  CCreatureWorkView* creature=(CCreatureWorkView*)PBrain->Creature;
+  {
+- CIntelligentPointerThing work(((CThing*)creature->GetWorkBuilding().GetPItem()));
++ CIntelligentPointer<CThingBuilding> work((CThingBuilding*)(((CThing*)creature->GetWorkBuilding().GetPItem())));
+  CThing* item=((CThing*)work.GetPItem());
+  Building.SetPItem((CBaseObject*)item);
+  }

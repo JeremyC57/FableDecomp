@@ -19,7 +19,9 @@ for a,p in rows:
     f=glob.glob(H+'/rebuild/src/compiled/01/*/*_%s.cpp'%a)[0]; b=open(f,'rb').read(); t=b.decode('latin1')
     if p not in se: print(a,p,'parent has no self line in HAND.tsv'); bad=1; continue
     old,new=se[p]; h=human(new); n=re.sub(r'(EH unwind funclet @ 0x[0-9A-Fa-f]{8} of ).*?( \(parent @)',lambda m:m[1]+h+m[2],t,count=1)
-    if a in D: assert t.count('\n// Leaf:')==1,a; n=re.sub(r'(\r?\n// Leaf:)',lambda m:' '+D[a]+m[1],n,count=1)
+    if a in D:
+        if t.count('(no code of its own).')==1: n=n.replace('(no code of its own).','(no code of its own). '+D[a])
+        else: assert t.count('\n// Leaf:')==1,a; n=re.sub(r'(\r?\n// Leaf:)',lambda m:' '+D[a]+m[1],n,count=1)
     if n==t: print(a,p,'comment is right already: give a DESTROYS.tsv line'); bad=1; continue
     r='rebuild/'+f.split('/rebuild/',1)[1]; A=tmp+'/a'; B=tmp+'/b'; open(A,'wb').write(b); open(B,'wb').write(n.encode('latin1'))
     d=subprocess.run(['diff','-u',A,B],capture_output=True).stdout.decode('latin1').split('\n'); pt.append('diff --git a/%s b/%s\n--- a/%s\n+++ b/%s\n'%(r,r,r,r)+'\n'.join(d[2:]))

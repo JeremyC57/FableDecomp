@@ -1,0 +1,2573 @@
+diff --git a/rebuild/include/libpk/CGridCursor.h b/rebuild/include/libpk/CGridCursor.h
+--- a/rebuild/include/libpk/CGridCursor.h
++++ b/rebuild/include/libpk/CGridCursor.h
+@@ -30,10 +30,15 @@
+     const C2DVector* GetCellOffset(unsigned long index) const;
+     long GetCellFlag(unsigned long index) const;
+ };
++#ifdef FABLE_RETAIL_CGRIDCURSOR_VISITORS                       // opt-in (rows 0x00C36DB0, 0x00C36E00, 0x00C36E50): the visitor's own class (libpk/CGridCursorVisitors.h)
++#include "libpk/CResourceWorldVisitor.h"
++typedef CResourceWorldVisitor CGridCursorVisitor;
++#else
+ struct CGridCursorVisitor {
+     virtual void Visit(void* item) = 0;
+     virtual ~CGridCursorVisitor() {}
+ };
++#endif
+ struct CGridCursorItems {
+     virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3();
+     virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7();
+diff --git a/rebuild/include/libpk/CItem.h b/rebuild/include/libpk/CItem.h
+index dfc26dafd7..fa2a81e01d 100644
+--- a/rebuild/include/libpk/CItem.h
++++ b/rebuild/include/libpk/CItem.h
+@@ -384,6 +384,12 @@ struct CNamedItem : public CHashedItem {                      // vtable 0x012B36
+ #ifdef FABLE_RETAIL_CITEM_TABLES
+     virtual const CString& GetName();               // slot 2: 0x00C202B0
+     virtual unsigned long GetKeyType();             // slot 4: 0x00C202A0
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CNamedItem();                          // as the item classes below
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CNamedItem(CItemEmitVftable* p) : CHashedItem(p) { }    // scaffolding, not retail
++#endif
++#endif
+                                                     // slot 8: 0x00C202D0; no declared destructor, the compiler writes 0x00C202F0
+ #endif
+ #ifdef FABLE_RETAIL_CNAMEDITEM_CTOR
+@@ -413,6 +419,15 @@ struct CIntelligentPointer_00c1fe00 : public CPointerBase_00c1fe00 {  // vtable
+ // The nine item classes over the other three tables. Descriptive: the kind of key (long id, name hash, name) and the table class of the item. A named item
+ // derives from the hashed one with the same table, so it keeps slots 0, 1, 5, 6 and 7. Slot 8, the deleting destructor, is not named here yet.
+ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 bytes; key kind 1
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CKeyedRowItem(long key);                             // 0x00C1F7E0
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CKeyedRowItem();                       // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CKeyedRowItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F830
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F840
+     virtual void Validate();                                // slot 3: 0x00C1F870
+@@ -425,6 +440,15 @@ struct CKeyedRowItem : public CItem {               // vtable 0x012B34BC, 0x18 b
+ };
+ 
+ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 bytes; key kind 1
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CKeyedListItem(long key);                            // 0x00C1F8A0
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CKeyedListItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CKeyedListItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F8F0
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F900
+     virtual void Validate();                                // slot 3: 0x00C1F930
+@@ -437,6 +461,15 @@ struct CKeyedListItem : public CItem {              // vtable 0x012B34E0, 0x18 b
+ };
+ 
+ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 bytes; key kind 1
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CKeyedTableItem(long key);                           // 0x00C1F960
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CKeyedTableItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CKeyedTableItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1F9B0
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1F9C0
+     virtual void Validate();                                // slot 3: 0x00C1F9F0
+@@ -449,6 +482,15 @@ struct CKeyedTableItem : public CItem {             // vtable 0x012B3504, 0x18 b
+ };
+ 
+ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 bytes; key kind 2
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CHashedRowItem(unsigned long hash);                  // 0x00C1FA20
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CHashedRowItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CHashedRowItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FA70
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FA80
+     virtual void Validate();                                // slot 3: 0x00C1FAB0
+@@ -461,6 +503,15 @@ struct CHashedRowItem : public CItem {              // vtable 0x012B3528, 0x18 b
+ };
+ 
+ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 bytes; key kind 2
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CHashedListItem(unsigned long hash);                 // 0x00C1FB00
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CHashedListItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CHashedListItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FB50
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FB60
+     virtual void Validate();                                // slot 3: 0x00C1FB90
+@@ -473,6 +524,15 @@ struct CHashedListItem : public CItem {             // vtable 0x012B354C, 0x18 b
+ };
+ 
+ struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 bytes; key kind 2
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CHashedTableItem(unsigned long hash);                // 0x00C1FBE0
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CHashedTableItem();                    // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CHashedTableItem(CItemEmitVftable*) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const unsigned long& GetKey() const;    // slot 0: 0x00C1FC30
+     virtual const unsigned long& GetHash() const;   // slot 1: 0x00C1FC40
+     virtual void Validate();                                // slot 3: 0x00C1FC70
+@@ -485,6 +545,15 @@ struct CHashedTableItem : public CItem {            // vtable 0x012B3570, 0x18 b
+ };
+ 
+ struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c bytes; key kind 3
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CNamedRowItem(const CString& name, unsigned long hash); // 0x00C1FCC0
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CNamedRowItem();                       // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CNamedRowItem(CItemEmitVftable* p) : CHashedRowItem(p) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const CString& GetName();                       // slot 2: 0x00C1FD40
+     virtual void Validate();                                // slot 3: 0x00C1FD50
+     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FD30
+@@ -492,6 +561,15 @@ struct CNamedRowItem : public CHashedRowItem {      // vtable 0x012B3594, 0x1c b
+ };
+ 
+ struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c bytes; key kind 3
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CNamedListItem(const CString& name, unsigned long hash); // 0x00C1FD60
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CNamedListItem();                      // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CNamedListItem(CItemEmitVftable* p) : CHashedListItem(p) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const CString& GetName();                       // slot 2: 0x00C1FDE0
+     virtual void Validate();                                // slot 3: 0x00C1FDF0
+     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FDD0
+@@ -499,6 +577,15 @@ struct CNamedListItem : public CHashedListItem {    // vtable 0x012B35B8, 0x1c b
+ };
+ 
+ struct CNamedTableItem : public CHashedTableItem {  // vtable 0x012B35DC, 0x1c bytes; key kind 3
++#ifdef FABLE_RETAIL_CITEM_ITEM_CTORS
++    CNamedTableItem(const CString& name, unsigned long hash); // 0x00C1FE00
++#endif
++#ifdef FABLE_RETAIL_CITEM_ITEM_DTORS
++    virtual ~CNamedTableItem();                     // written by the compiler in Fable.exe, but its deleting destructor calls it out of line
++#ifdef FABLE_RETAIL_CITEM_EMIT_VFTABLE
++    CNamedTableItem(CItemEmitVftable* p) : CHashedTableItem(p) { }    // scaffolding, not retail
++#endif
++#endif
+     virtual const CString& GetName();                       // slot 2: 0x00C1FE80
+     virtual void Validate();                                // slot 3: 0x00C1FE90
+     virtual unsigned long GetKeyType();                     // slot 4: 0x00C1FE70
+diff --git a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+index 486dc09444..5b1c7e6d92 100644
+--- a/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
++++ b/rebuild/src/compiled/00/c1/CHashedItem_CHashedItem_00c1f640.cpp
+@@ -1,40 +1,10 @@
+-// CHashedItem::CHashedItem(unsigned long hash) -- EH-framed: vtable 0x012B3474, the hash kept at +0x4, the 8-byte member at +0x8 default-constructed out of line
++// CHashedItem::CHashedItem(unsigned long hash) -- stores the class table and the key, then builds the list member
+ // Leaf: ??0CHashedItem@@QAE@K@Z
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F640, oracle length 78 bytes (`ret 4`). Built under /EHsc.
+-// Naming (sweep1, 2026-10-25): was landed as CVtable_012b3474::CVtable_012b3474(void*); descriptive (no PDB covers this
+-//   library). Its callers are CItemAction::CItemAction 0x00C1EEE0 (landed: `new (0x10) CHashedItem(name.GetHash())`,
+-//   push GetHash 0x00C0DBB0's result, ecx = new block; the source declares CHashedItem(unsigned long hash) 0x00C1F640)
+-//   and 0x00C1F07C. The named item 0x00C20230 (CNamedItem, 0x14 bytes) builds this same base part inline (vtable
+-//   0x012B3474, hash +4, member +8 via 0x00C35170) before its own vtable 0x012B3600.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CHashedItem::`vftable' ; mov [esi+0x4],eax ; call CMember_00c35170::CMember_00c35170 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// The item root has an empty inline destructor (no code, but EH state 0 once it is constructed); this class installs
+-// its vtable (0x012B3474), stores the hash at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170
+-// (labelled CBaseIntelligentPointer; the landed relocation name CMember_00c35170 is kept, since a game-side
+-// constructor 0x00A01B10 also emits that name).
+-struct CItem {
+-    virtual void v00();
+-    CItem() { }
+-    ~CItem() { }
+-};
+-
+-struct CMember_00c35170 {
+-    void* m_data;
+-    CMember_00c35170();                    // 0x00C35170
+-    ~CMember_00c35170();
+-};
+-
+-struct CHashedItem : CItem {
+-    unsigned long m_hash;                  // +0x4
+-    CMember_00c35170 m_member;             // +0x8
+-    virtual void v00();
+-    CHashedItem(unsigned long hash);
+-};
+-
+-CHashedItem::CHashedItem(unsigned long hash)
+-    : CItem()
+-    , m_hash(hash)
+-    , m_member()
+-{
+-}
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F640, oracle length 78 bytes (`ret 4`).
++// Naming (sweep1, 2026-10-25): descriptive (no PDB covers this library). The callers are CItemAction::CItemAction 0x00C1EEE0,
++//   `new (0x10) CHashedItem(name.GetHash())`, and 0x00C1F07C.
++// Unit: the constructor of the named item 0x00C20230 expands this one, so its body stands in that file; Fable.exe has it there as the
++//   base part (table 0x012B3474, hash +4, member +8). This row is a thin row of 0x00C20230.
++// TU: included below with no code of its own (Option S).
++#include "../src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
+index 4ffa30cf5b..8103c7cd24 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff00.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c1ff00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B34BC (slot 8); the table's landed class name CVtable_012b34bc is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1ff20(); void* ScalarDeletingDestructor_00c1ff00(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c1ff00(unsigned flags) {
+-    this->Dtor_00c1ff20();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CKeyedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CKeyedRowItem deleting destructor (slot 8 of 0x012B34BC)
++// Leaf: ??_GCKeyedRowItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ff00@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FF00.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CKeyedRowItem* EmitCKeyedRowItem()
++{
++    return new CKeyedRowItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
+index 3241d616b7..7866777688 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ff70.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c1ff70 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B34E0 (slot 8); the table's landed class name CVtable_012b34e0 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1ff90(); void* ScalarDeletingDestructor_00c1ff70(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c1ff70(unsigned flags) {
+-    this->Dtor_00c1ff90();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CKeyedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CKeyedListItem deleting destructor (slot 8 of 0x012B34E0)
++// Leaf: ??_GCKeyedListItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ff70@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FF70.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CKeyedListItem* EmitCKeyedListItem()
++{
++    return new CKeyedListItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
+index 9d6c8dbc9b..221852bbcf 100644
+--- a/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
++++ b/rebuild/src/compiled/00/c1/CLandscapeBackgroundPatch_vectordeletingdestructor_00c1ffe0.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c1ffe0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3504 (slot 8); the table's landed class name CVtable_012b3504 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c20000(); void* ScalarDeletingDestructor_00c1ffe0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c1ffe0(unsigned flags) {
+-    this->Dtor_00c20000();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CKeyedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CKeyedTableItem deleting destructor (slot 8 of 0x012B3504)
++// Leaf: ??_GCKeyedTableItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c1ffe0@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C1FFE0.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CKeyedTableItem* EmitCKeyedTableItem()
++{
++    return new CKeyedTableItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+index 525421b84a..e8abf74876 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3498_CVtable012b3498_00c1f720.cpp
+@@ -1,35 +1,20 @@
+-// CVtable_012b3498::CVtable_012b3498(void*) -- EH-framed: vtable, argument kept at +0x4, CMember_00c35170 member at +0x8 default-constructed out of line
++// CKeyedItem::CKeyedItem(long) -- EH-framed: vtable, argument kept at +0x4, CSingleItemTable member at +0x8 default-constructed out of line
++// Leaf: ??0CKeyedItem@@QAE@J@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b3498@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F720, oracle length 78 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b3498::`vftable' ; mov [esi+0x4],eax ; call CMember_00c35170::CMember_00c35170 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
++// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CKeyedItem::`vftable' ; mov [esi+0x4],eax ; call CSingleItemTable::CSingleItemTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+ // Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+ // but EH state 0 once it is constructed); this class installs its vtable (0x012B3498), stores the
+ // argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C35170.
+ // One of 8 bodies of this shape.
+-struct CVtable_012b3498_Base {
+-    virtual void v00();
+-    CVtable_012b3498_Base() { }
+-    ~CVtable_012b3498_Base() { }
+-};
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-struct CMember_00c35170 {
+-    void* m_data;
+-    CMember_00c35170();                              // 0x00C35170
+-    ~CMember_00c35170();
+-};
+-
+-struct CVtable_012b3498 : CVtable_012b3498_Base {
+-    void* m_pValue;                        // +0x4
+-    CMember_00c35170 m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b3498(void* value);
+-};
+-
+-CVtable_012b3498::CVtable_012b3498(void* value)
+-    : CVtable_012b3498_Base()
+-    , m_pValue(value)
+-    , m_member()
++CKeyedItem::CKeyedItem(long key)
++    : m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp b/rebuild/src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp
+index 181bbd84ae..45444d8286 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp
+@@ -1,36 +1,21 @@
+-// CVtable_012b34bc::CVtable_012b34bc(void*) -- EH-framed: vtable, argument kept at +0x4, CSingleRowTable member at +0x8 default-constructed out of line
+-// Leaf: ??0CVtable_012b34bc@@QAE@PAX@Z
++// CKeyedRowItem::CKeyedRowItem(long) -- EH-framed: vtable, argument kept at +0x4, CSingleRowTable member at +0x8 default-constructed out of line
++// Leaf: ??0CKeyedRowItem@@QAE@J@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b34bc@@QAE@PAX@Z.
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F7E0, oracle length 78 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b34bc::`vftable' ; mov [esi+0x4],eax ; call CSingleRowTable::CSingleRowTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
++// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CKeyedRowItem::`vftable' ; mov [esi+0x4],eax ; call CSingleRowTable::CSingleRowTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+ // Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+ // but EH state 0 once it is constructed); this class installs its vtable (0x012B34BC), stores the
+ // argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34AA0.
+ // One of 8 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
+ #include "libpk/CItem.h"
+ 
+-struct CVtable_012b34bc_Base {
+-    virtual void v00();
+-    CVtable_012b34bc_Base() { }
+-    ~CVtable_012b34bc_Base() { }
+-};
+-
+-struct CVtable_012b34bc : CVtable_012b34bc_Base {
+-    void* m_pValue;                        // +0x4
+-    CSingleRowTable m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b34bc(void* value);
+-};
+-
+-CVtable_012b34bc::CVtable_012b34bc(void* value)
+-    : CVtable_012b34bc_Base()
+-    , m_pValue(value)
+-    , m_member()
++CKeyedRowItem::CKeyedRowItem(long key)
++    : m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp b/rebuild/src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp
+index cbda6d4fc2..48cb69f17e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp
+@@ -1,36 +1,21 @@
+-// CVtable_012b34e0::CVtable_012b34e0(void*) -- EH-framed: vtable, argument kept at +0x4, CEntryList member at +0x8 default-constructed out of line
+-// Leaf: ??0CVtable_012b34e0@@QAE@PAX@Z
++// CKeyedListItem::CKeyedListItem(long) -- EH-framed: vtable, argument kept at +0x4, CEntryList member at +0x8 default-constructed out of line
++// Leaf: ??0CKeyedListItem@@QAE@J@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b34e0@@QAE@PAX@Z.
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F8A0, oracle length 78 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b34e0::`vftable' ; mov [esi+0x4],eax ; call CEntryList::CEntryList ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
++// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CKeyedListItem::`vftable' ; mov [esi+0x4],eax ; call CEntryList::CEntryList ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+ // Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+ // but EH state 0 once it is constructed); this class installs its vtable (0x012B34E0), stores the
+ // argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34B30.
+ // One of 8 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
+ #include "libpk/CItem.h"
+ 
+-struct CVtable_012b34e0_Base {
+-    virtual void v00();
+-    CVtable_012b34e0_Base() { }
+-    ~CVtable_012b34e0_Base() { }
+-};
+-
+-struct CVtable_012b34e0 : CVtable_012b34e0_Base {
+-    void* m_pValue;                        // +0x4
+-    CEntryList m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b34e0(void* value);
+-};
+-
+-CVtable_012b34e0::CVtable_012b34e0(void* value)
+-    : CVtable_012b34e0_Base()
+-    , m_pValue(value)
+-    , m_member()
++CKeyedListItem::CKeyedListItem(long key)
++    : m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp b/rebuild/src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp
+index 55ff51ab41..ef64db4813 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp
+@@ -1,36 +1,21 @@
+-// CVtable_012b3504::CVtable_012b3504(void*) -- EH-framed: vtable, argument kept at +0x4, CRowTable member at +0x8 default-constructed out of line
+-// Leaf: ??0CVtable_012b3504@@QAE@PAX@Z
++// CKeyedTableItem::CKeyedTableItem(long) -- EH-framed: vtable, argument kept at +0x4, CRowTable member at +0x8 default-constructed out of line
++// Leaf: ??0CKeyedTableItem@@QAE@J@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b3504@@QAE@PAX@Z.
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F960, oracle length 78 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b3504::`vftable' ; mov [esi+0x4],eax ; call CRowTable::CRowTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
++// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CKeyedTableItem::`vftable' ; mov [esi+0x4],eax ; call CRowTable::CRowTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+ // Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+ // but EH state 0 once it is constructed); this class installs its vtable (0x012B3504), stores the
+ // argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34DD0.
+ // One of 8 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
+ #include "libpk/CItem.h"
+ 
+-struct CVtable_012b3504_Base {
+-    virtual void v00();
+-    CVtable_012b3504_Base() { }
+-    ~CVtable_012b3504_Base() { }
+-};
+-
+-struct CVtable_012b3504 : CVtable_012b3504_Base {
+-    void* m_pValue;                        // +0x4
+-    CRowTable m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b3504(void* value);
+-};
+-
+-CVtable_012b3504::CVtable_012b3504(void* value)
+-    : CVtable_012b3504_Base()
+-    , m_pValue(value)
+-    , m_member()
++CKeyedTableItem::CKeyedTableItem(long key)
++    : m_key(key)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3528_CVtable012b3528_00c1fa20.cpp b/rebuild/src/compiled/00/c1/CVtable012b3528_CVtable012b3528_00c1fa20.cpp
+index 03841d45c1..3d7b0d089e 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3528_CVtable012b3528_00c1fa20.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3528_CVtable012b3528_00c1fa20.cpp
+@@ -1,35 +1,7 @@
+-// CVtable_012b3528::CVtable_012b3528(void*) -- EH-framed: vtable, argument kept at +0x4, CMember_00c34aa0 member at +0x8 default-constructed out of line
++// CHashedRowItem::CHashedRowItem(unsigned long hash) -- stores the class table and the key, then builds the list member
++// Thin row of 0x00C1FCC0: the constructors of the hashed item and of the named item over it.
++// Leaf: ??0CHashedRowItem@@QAE@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b3528@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FA20, oracle length 78 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b3528::`vftable' ; mov [esi+0x4],eax ; call CMember_00c34aa0::CMember_00c34aa0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+-// but EH state 0 once it is constructed); this class installs its vtable (0x012B3528), stores the
+-// argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34AA0.
+-// One of 8 bodies of this shape.
+-struct CVtable_012b3528_Base {
+-    virtual void v00();
+-    CVtable_012b3528_Base() { }
+-    ~CVtable_012b3528_Base() { }
+-};
+-
+-struct CMember_00c34aa0 {
+-    void* m_data;
+-    CMember_00c34aa0();                              // 0x00C34AA0
+-    ~CMember_00c34aa0();
+-};
+-
+-struct CVtable_012b3528 : CVtable_012b3528_Base {
+-    void* m_pValue;                        // +0x4
+-    CMember_00c34aa0 m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b3528(void* value);
+-};
+-
+-CVtable_012b3528::CVtable_012b3528(void* value)
+-    : CVtable_012b3528_Base()
+-    , m_pValue(value)
+-    , m_member()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FCC0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b354c_CVtable012b354c_00c1fb00.cpp b/rebuild/src/compiled/00/c1/CVtable012b354c_CVtable012b354c_00c1fb00.cpp
+index 37d39d5c22..8e300f68d6 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b354c_CVtable012b354c_00c1fb00.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b354c_CVtable012b354c_00c1fb00.cpp
+@@ -1,36 +1,7 @@
+-// CVtable_012b354c::CVtable_012b354c(void*) -- EH-framed: vtable, argument kept at +0x4, CEntryList member at +0x8 default-constructed out of line
+-// Leaf: ??0CVtable_012b354c@@QAE@PAX@Z
+-// Flags: /EHsc
++// CHashedListItem::CHashedListItem(unsigned long hash) -- stores the class table and the key, then builds the list member
++// Thin row of 0x00C1FD60: the constructors of the hashed item and of the named item over it.
++// Leaf: ??0CHashedListItem@@QAE@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b354c@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FB00, oracle length 78 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b354c::`vftable' ; mov [esi+0x4],eax ; call CEntryList::CEntryList ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+-// but EH state 0 once it is constructed); this class installs its vtable (0x012B354C), stores the
+-// argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34B30.
+-// One of 8 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
+-#include "libpk/CItem.h"
+-
+-struct CVtable_012b354c_Base {
+-    virtual void v00();
+-    CVtable_012b354c_Base() { }
+-    ~CVtable_012b354c_Base() { }
+-};
+-
+-struct CVtable_012b354c : CVtable_012b354c_Base {
+-    void* m_pValue;                        // +0x4
+-    CEntryList m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b354c(void* value);
+-};
+-
+-CVtable_012b354c::CVtable_012b354c(void* value)
+-    : CVtable_012b354c_Base()
+-    , m_pValue(value)
+-    , m_member()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FD60, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp"
+diff --git a/rebuild/src/compiled/00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0.cpp b/rebuild/src/compiled/00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0.cpp
+index 01766be550..7df6c42d9b 100644
+--- a/rebuild/src/compiled/00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0.cpp
++++ b/rebuild/src/compiled/00/c1/CVtable012b3570_CVtable012b3570_00c1fbe0.cpp
+@@ -1,36 +1,7 @@
+-// CVtable_012b3570::CVtable_012b3570(void*) -- EH-framed: vtable, argument kept at +0x4, CRowTable member at +0x8 default-constructed out of line
+-// Leaf: ??0CVtable_012b3570@@QAE@PAX@Z
+-// Flags: /EHsc
++// CHashedTableItem::CHashedTableItem(unsigned long hash) -- stores the class table and the key, then builds the list member
++// Thin row of 0x00C1FE00: the constructors of the hashed item and of the named item over it.
++// Leaf: ??0CHashedTableItem@@QAE@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b3570@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FBE0, oracle length 78 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov eax,[esp+18h] ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset CVtable_012b3570::`vftable' ; mov [esi+0x4],eax ; call CRowTable::CRowTable ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc). The base has an empty inline destructor (no code,
+-// but EH state 0 once it is constructed); this class installs its vtable (0x012B3570), stores the
+-// argument at +0x4 and default-constructs the member at +0x8 out of line @ 0x00C34DD0.
+-// One of 8 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
+-#include "libpk/CItem.h"
+-
+-struct CVtable_012b3570_Base {
+-    virtual void v00();
+-    CVtable_012b3570_Base() { }
+-    ~CVtable_012b3570_Base() { }
+-};
+-
+-struct CVtable_012b3570 : CVtable_012b3570_Base {
+-    void* m_pValue;                        // +0x4
+-    CRowTable m_member;                       // +0x8
+-    virtual void v00();
+-    CVtable_012b3570(void* value);
+-};
+-
+-CVtable_012b3570::CVtable_012b3570(void* value)
+-    : CVtable_012b3570_Base()
+-    , m_pValue(value)
+-    , m_member()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FE00, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp
+index de65d1c5f4..960b6dec50 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp
+@@ -1,5 +1,7 @@
+-// CIntelligentPointer_00c1fcc0::CIntelligentPointer_00c1fcc0(void*, void*) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34AA0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
+-// Vendor naming V2 (plan phase 1, one address, one name): 0x00C34AA0 ??0CMember_00c34aa0@@QAE@XZ (was ??0CMember8@@QAE@XZ)
++// CNamedRowItem::CNamedRowItem(const CString& name, unsigned long hash) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34AA0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
++// Leaf: ??0CNamedRowItem@@QAE@ABVCString@@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CIntelligentPointer_00c1fcc0@@QAE@PAX0@Z.
++// Vendor naming V2 (plan phase 1, one address, one name): 0x00C34AA0 ??0CSingleRowTable@@QAE@XZ (was ??0CMember8@@QAE@XZ)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FCC0, oracle length 105 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -15,36 +17,17 @@
+ // 0x00C0DAB0). `this` is kept in the frame for the unwind funclets. Built under /EHsc (the
+ // `__ehhandler` is not compared; the funclets land through the funclet pass). The manifest
+ // label names the class; the member types are opaque. One of 4 bodies of this shape.
+-struct CMember_00c34aa0 {                          // member at +8, default-constructed out of line
+-    unsigned char _body[0x10];
+-    CMember_00c34aa0();                            // 0x00C34AA0
+-    ~CMember_00c34aa0();
+-};
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-struct CMemberN {                          // member at +0x18, constructed from the first argument
+-    unsigned char _body[4];
+-    CMemberN(void* source);                // 0x00C0DAB0
+-    ~CMemberN();
+-};
+-
+-struct __declspec(novtable) CDestructible { // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CDestructible();                      // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CPointerBase_00c1fcc0 : CDestructible {     // vtable 0x012B3528
+-    void* m_pItem;                         // +4
+-    CMember_00c34aa0 m_member8;                    // +8
+-    CPointerBase_00c1fcc0(void* item) : m_pItem(item), m_member8() { }
+-    ~CPointerBase_00c1fcc0();                   // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CIntelligentPointer_00c1fcc0 : CPointerBase_00c1fcc0 {             // vtable 0x012B3594
+-    CMemberN m_memberN;                    // +0x18
+-    CIntelligentPointer_00c1fcc0(void* source, void* item);
+-};
++// The hashed item's constructor (0x00C1FA20) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
++CHashedRowItem::CHashedRowItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+-CIntelligentPointer_00c1fcc0::CIntelligentPointer_00c1fcc0(void* source, void* item)
+-    : CPointerBase_00c1fcc0(item), m_memberN(source)
++CNamedRowItem::CNamedRowItem(const CString& name, unsigned long hash)
++    : CHashedRowItem(hash), m_name(name)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp
+index 19ae07d646..a41ee415b3 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp
+@@ -1,4 +1,6 @@
+-// CIntelligentPointer_00c1fd60::CIntelligentPointer_00c1fd60(void*, void*) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34B30), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
++// CNamedListItem::CNamedListItem(const CString& name, unsigned long hash) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34B30), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
++// Leaf: ??0CNamedListItem@@QAE@ABVCString@@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CIntelligentPointer_00c1fd60@@QAE@PAX0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FD60, oracle length 105 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -14,36 +16,17 @@
+ // 0x00C0DAB0). `this` is kept in the frame for the unwind funclets. Built under /EHsc (the
+ // `__ehhandler` is not compared; the funclets land through the funclet pass). The manifest
+ // label names the class; the member types are opaque. One of 4 bodies of this shape.
+-namespace N_00c34b30 { struct CMember8 {                          // member at +8, default-constructed out of line
+-    unsigned char _body[0x10];
+-    CMember8();                            // 0x00C34B30
+-    ~CMember8();
+-}; } using N_00c34b30::CMember8;
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-struct CMemberN {                          // member at +0x18, constructed from the first argument
+-    unsigned char _body[4];
+-    CMemberN(void* source);                // 0x00C0DAB0
+-    ~CMemberN();
+-};
+-
+-struct __declspec(novtable) CDestructible { // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CDestructible();                      // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CPointerBase_00c1fd60 : CDestructible {     // vtable 0x012B354C
+-    void* m_pItem;                         // +4
+-    CMember8 m_member8;                    // +8
+-    CPointerBase_00c1fd60(void* item) : m_pItem(item), m_member8() { }
+-    ~CPointerBase_00c1fd60();                   // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CIntelligentPointer_00c1fd60 : CPointerBase_00c1fd60 {             // vtable 0x012B35B8
+-    CMemberN m_memberN;                    // +0x18
+-    CIntelligentPointer_00c1fd60(void* source, void* item);
+-};
++// The hashed item's constructor (0x00C1FB00) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
++CHashedListItem::CHashedListItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+-CIntelligentPointer_00c1fd60::CIntelligentPointer_00c1fd60(void* source, void* item)
+-    : CPointerBase_00c1fd60(item), m_memberN(source)
++CNamedListItem::CNamedListItem(const CString& name, unsigned long hash)
++    : CHashedListItem(hash), m_name(name)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp
+index 91b0c476b7..409a7cfdf0 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp
+@@ -1,4 +1,6 @@
+-// CIntelligentPointer_00c1fe00::CIntelligentPointer_00c1fe00(void*, void*) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34DD0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
++// CNamedTableItem::CNamedTableItem(const CString& name, unsigned long hash) -- EH-framed constructor: empty destructible base (EH state 0), item pointer at +4, 16-byte member at +8 built out of line (@ 0x00C34DD0), own vtable, then the member at +0x18 built from the first argument (@ 0x00C0DAB0, state 1)
++// Leaf: ??0CNamedTableItem@@QAE@ABVCString@@K@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CIntelligentPointer_00c1fe00@@QAE@PAX0@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FE00, oracle length 105 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -14,36 +16,17 @@
+ // 0x00C0DAB0). `this` is kept in the frame for the unwind funclets. Built under /EHsc (the
+ // `__ehhandler` is not compared; the funclets land through the funclet pass). The manifest
+ // label names the class; the member types are opaque. One of 4 bodies of this shape.
+-namespace N_00c34dd0 { struct CMember8 {                          // member at +8, default-constructed out of line
+-    unsigned char _body[0x10];
+-    CMember8();                            // 0x00C34DD0
+-    ~CMember8();
+-}; } using N_00c34dd0::CMember8;
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-struct CMemberN {                          // member at +0x18, constructed from the first argument
+-    unsigned char _body[4];
+-    CMemberN(void* source);                // 0x00C0DAB0
+-    ~CMemberN();
+-};
+-
+-struct __declspec(novtable) CDestructible { // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CDestructible();                      // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CPointerBase_00c1fe00 : CDestructible {     // vtable 0x012B3570
+-    void* m_pItem;                         // +4
+-    CMember8 m_member8;                    // +8
+-    CPointerBase_00c1fe00(void* item) : m_pItem(item), m_member8() { }
+-    ~CPointerBase_00c1fe00();                   // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CIntelligentPointer_00c1fe00 : CPointerBase_00c1fe00 {             // vtable 0x012B35DC
+-    CMemberN m_memberN;                    // +0x18
+-    CIntelligentPointer_00c1fe00(void* source, void* item);
+-};
++// The hashed item's constructor (0x00C1FBE0) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
++CHashedTableItem::CHashedTableItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+-CIntelligentPointer_00c1fe00::CIntelligentPointer_00c1fe00(void* source, void* item)
+-    : CPointerBase_00c1fe00(item), m_memberN(source)
++CNamedTableItem::CNamedTableItem(const CString& name, unsigned long hash)
++    : CHashedTableItem(hash), m_name(name)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550.cpp
+index 088110329c..7ec0b967b5 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f550_00c1f550.cpp
+@@ -1,33 +1,7 @@
+-// CVtable_012b3420_Derived_00c1f550::~CVtable_012b3420_Derived_00c1f550() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
+-// Leaf: ??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ
+-// Flags: /EHsc
++// CHashedRowItem::~CHashedRowItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FCC0: the unit that stores the class table.
++// Leaf: ??1CHashedRowItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1f550@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F550, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C349C0 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
+-#include "libpk/CItem.h"
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c1f550 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CSingleRowTable m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c1f550();
+-};
+-
+-CVtable_012b3420_Derived_00c1f550::~CVtable_012b3420_Derived_00c1f550()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FCC0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0.cpp
+index 9df2ac841e..4ac605d7b5 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0.cpp
+@@ -1,31 +1,7 @@
+-// CVtable_012b3420_Derived_00c1f5a0::~CVtable_012b3420_Derived_00c1f5a0() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
++// CHashedListItem::~CHashedListItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FD60: the unit that stores the class table.
++// Leaf: ??1CHashedListItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1f5a0@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F5A0, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C34B80 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-struct CMember_00c34b80 {
+-    void* m_data;
+-    ~CMember_00c34b80();                // 0x00C34B80
+-};
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c1f5a0 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CMember_00c34b80 m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c1f5a0();
+-};
+-
+-CVtable_012b3420_Derived_00c1f5a0::~CVtable_012b3420_Derived_00c1f5a0()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FD60, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp"
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0.cpp
+index a01113874d..41bd587459 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0.cpp
+@@ -1,31 +1,7 @@
+-// CVtable_012b3420_Derived_00c1f5f0::~CVtable_012b3420_Derived_00c1f5f0() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
++// CHashedTableItem::~CHashedTableItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FE00: the unit that stores the class table.
++// Leaf: ??1CHashedTableItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1f5f0@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1F5F0, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C34E60 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-struct CMember_00c34e60 {
+-    void* m_data;
+-    ~CMember_00c34e60();                // 0x00C34E60
+-};
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c1f5f0 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CMember_00c34e60 m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c1f5f0();
+-};
+-
+-CVtable_012b3420_Derived_00c1f5f0::~CVtable_012b3420_Derived_00c1f5f0()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FE00, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
+index e3a5a7fef5..e2cf263554 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff20_00c1ff20.cpp
+@@ -1,33 +1,7 @@
+-// CVtable_012b3420_Derived_00c1ff20::~CVtable_012b3420_Derived_00c1ff20() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
+-// Leaf: ??1CVtable_012b3420_Derived_00c1ff20@@QAE@XZ
+-// Flags: /EHsc
++// CKeyedRowItem::~CKeyedRowItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1F7E0: the unit that stores the class table.
++// Leaf: ??1CKeyedRowItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1ff20@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FF20, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C349C0 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#define FABLE_RETAIL_CITEM_TABLES_ONLY
+-#include "libpk/CItem.h"
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c1ff20 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CSingleRowTable m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c1ff20();
+-};
+-
+-CVtable_012b3420_Derived_00c1ff20::~CVtable_012b3420_Derived_00c1ff20()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1F7E0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/CVtable012b34bc_CVtable012b34bc_00c1f7e0.cpp"
+diff --git a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90.cpp b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90.cpp
+index b56fce260d..b4d0cc7942 100644
+--- a/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90.cpp
++++ b/rebuild/src/compiled/00/c1/unattributed_CVtable012b3420Derived00c1ff90_00c1ff90.cpp
+@@ -1,31 +1,7 @@
+-// CVtable_012b3420_Derived_00c1ff90::~CVtable_012b3420_Derived_00c1ff90() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
++// CKeyedListItem::~CKeyedListItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1F8A0: the unit that stores the class table.
++// Leaf: ??1CKeyedListItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c1ff90@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C1FF90, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C34B80 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-struct CMember_00c34b80 {
+-    void* m_data;
+-    ~CMember_00c34b80();                // 0x00C34B80
+-};
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c1ff90 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CMember_00c34b80 m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c1ff90();
+-};
+-
+-CVtable_012b3420_Derived_00c1ff90::~CVtable_012b3420_Derived_00c1ff90()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1F8A0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/CVtable012b34e0_CVtable012b34e0_00c1f8a0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CBase_CBase_00c2bee0.cpp b/rebuild/src/compiled/00/c2/CBase_CBase_00c2bee0.cpp
+index 0193c2d991..7f871fe117 100644
+--- a/rebuild/src/compiled/00/c2/CBase_CBase_00c2bee0.cpp
++++ b/rebuild/src/compiled/00/c2/CBase_CBase_00c2bee0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CEmitterDeactivateVisitor::~CEmitterDeactivateVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B44A8) is left
++// Leaf: ??1CEmitterDeactivateVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2BEE0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C2BEF0, slot 1 of the table 0x012B44B0. Class: libpk/CEmitterVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C2BCA0 emits this function.
++#include "../src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
+index 5492404038..a5a0c70483 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20050.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c20050 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3528 (slot 8); the table's landed class name CVtable_012b3528 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1f550(); void* ScalarDeletingDestructor_00c20050(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20050(unsigned flags) {
+-    this->Dtor_00c1f550();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CHashedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CHashedRowItem deleting destructor (slot 8 of 0x012B3528)
++// Leaf: ??_GCHashedRowItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20050@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20050.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CHashedRowItem* EmitCHashedRowItem()
++{
++    return new CHashedRowItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
+index cc373383c2..3dc8d810a7 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20070.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c20070 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B354C (slot 8); the table's landed class name CVtable_012b354c is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1f5a0(); void* ScalarDeletingDestructor_00c20070(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20070(unsigned flags) {
+-    this->Dtor_00c1f5a0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CHashedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CHashedListItem deleting destructor (slot 8 of 0x012B354C)
++// Leaf: ??_GCHashedListItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20070@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20070.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CHashedListItem* EmitCHashedListItem()
++{
++    return new CHashedListItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
+index 6c02c70d11..288596d1d4 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20090.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c20090 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3570 (slot 8); the table's landed class name CVtable_012b3570 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c1f5f0(); void* ScalarDeletingDestructor_00c20090(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20090(unsigned flags) {
+-    this->Dtor_00c1f5f0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CHashedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CHashedTableItem deleting destructor (slot 8 of 0x012B3570)
++// Leaf: ??_GCHashedTableItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20090@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20090.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CHashedTableItem* EmitCHashedTableItem()
++{
++    return new CHashedTableItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
+index 6c99634905..4849a11d2d 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c200b0.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c200b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B3594 (slot 8); the table's landed class name CIntelligentPointer_00c1fcc0 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c200d0(); void* ScalarDeletingDestructor_00c200b0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c200b0(unsigned flags) {
+-    this->Dtor_00c200d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CNamedRowItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CNamedRowItem deleting destructor (slot 8 of 0x012B3594)
++// Leaf: ??_GCNamedRowItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c200b0@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C200B0.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CNamedRowItem* EmitCNamedRowItem()
++{
++    return new CNamedRowItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
+index d06b416622..9e4859c524 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c20130.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c20130 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B35B8 (slot 8); the table's landed class name CIntelligentPointer_00c1fd60 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c20150(); void* ScalarDeletingDestructor_00c20130(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c20130(unsigned flags) {
+-    this->Dtor_00c20150();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CNamedListItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CNamedListItem deleting destructor (slot 8 of 0x012B35B8)
++// Leaf: ??_GCNamedListItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c20130@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C20130.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CNamedListItem* EmitCNamedListItem()
++{
++    return new CNamedListItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
+index 2ebaf208d4..7749055e76 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c201b0.cpp
+@@ -1,13 +1,20 @@
+-// Leaf: ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c201b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B35DC (slot 8); the table's landed class name CIntelligentPointer_00c1fe00 is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c201d0(); void* ScalarDeletingDestructor_00c201b0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c201b0(unsigned flags) {
+-    this->Dtor_00c201d0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
++// CNamedTableItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CNamedTableItem deleting destructor (slot 8 of 0x012B35DC)
++// Leaf: ??_GCNamedTableItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?ScalarDeletingDestructor_00c201b0@T@@QAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C201B0.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
++
++namespace {   // Fidelity: scaffolding, not retail
++CNamedTableItem* EmitCNamedTableItem()
++{
++    return new CNamedTableItem(static_cast<CItemEmitVftable*>(0));
++}
+ }
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
+index cc4df6b6e6..496b36d18e 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c202d0.cpp
+@@ -1,15 +1,20 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// CNamedItem::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CNamedItem deleting destructor (slot 8 of 0x012B3600)
++// Leaf: ??_GCNamedItem@@UAEPAXI@Z
++// Name: compiler-generated; the class is that of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C202D0.
++#define FABLE_RETAIL_CSTRING_ALLOCCOPY
++#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_DTORS          // the destructors are called out of line
++#define FABLE_RETAIL_CITEM_EMIT_VFTABLE
++#include "libpk/CItem.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c202f0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
++namespace {   // Fidelity: scaffolding, not retail
++CNamedItem* EmitCNamedItem()
+ {
+-    CLandscapeBackgroundPatch_dtor_00c202f0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++    return new CNamedItem(static_cast<CItemEmitVftable*>(0));
++}
++}
+diff --git a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp
+index f513b0fa7e..63cba142d0 100644
+--- a/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp
++++ b/rebuild/src/compiled/00/c2/CLandscapeBackgroundPatch_vectordeletingdestructor_00c2bef0.cpp
+@@ -1,15 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c2bef0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c2bef0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B44B0 (slot 1); the table's landed class name CEmitterDeactivateVisitor is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c2bee0(); void* ScalarDeletingDestructor_00c2bef0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c2bef0(unsigned flags) {
+-    this->Dtor_00c2bee0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEmitterDeactivateVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CEmitterDeactivateVisitor's deleting destructor
++// Leaf: ??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2BEF0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B44B0; calls the destructor 0x00C2BEE0. Class: libpk/CEmitterVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?ScalarDeletingDestructor_00c2bef0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C2BCA0 emits this function.
++#include "../src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+index 3f9497692d..6fabdf89d3 100644
+--- a/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
++++ b/rebuild/src/compiled/00/c2/CNamedItem_CNamedItem_00c20230.cpp
+@@ -15,35 +15,16 @@
+ // funclet destroys it on `this` with no offset); the hashed-item base, whose own destructor is out of line too, so
+ // state 1's funclet destroys the whole base through it rather than the member; and the class itself (vtable,
+ // state 1, the name constructed from the first argument). `this` is kept in the frame for the unwind funclets.
+-class CString {
+-public:
+-    char* m_pchData;                       // +0
+-    CString(const CString& stringSrc);     // 0x00C0DAB0
+-    ~CString();                            // 0x00C0BA40
+-};
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_ITEM_CTORS          // the constructors of the nine item classes: declared, defined in their rows
++#include "libpk/CItem.h"
+ 
+-namespace N_00c35170 { struct CMember8 {  // 8 bytes, default-constructed out of line (the landed 0x00C35170 is labelled
+-    unsigned char _body[0x8];              // CBaseIntelligentPointer::CBaseIntelligentPointer, a name a game-side
+-    CMember8();                            // 0x00C35170 constructor (0x00A01B10) also emits, so the landed
+-    ~CMember8();                           // relocation name is kept)
+-}; } using N_00c35170::CMember8;
+-
+-struct __declspec(novtable) CItem {        // polymorphic root at +0 (no vtable store of its own) with an out-of-line
+-    virtual void v00();                    // destructor: EH state 0 while the first member is built; its funclet
+-    ~CItem();                              // destroys it on `this` (+0), which is why the root owns the vptr
+-};
+-
+-struct CHashedItem : CItem {               // 0x10 bytes, vtable 0x012B3474
+-    unsigned long m_hash;                  // +4
+-    CMember8 m_pointer;                    // +8
+-    CHashedItem(unsigned long hash) : m_hash(hash), m_pointer() { }
+-    ~CHashedItem();                        // out of line: the unwind funclet for state 1 destroys the whole base through it
+-};
+-
+-struct CNamedItem : CHashedItem {          // 0x14 bytes, vtable 0x012B3600
+-    CString m_name;                        // +0x10
+-    CNamedItem(const CString& name, unsigned long hash);
+-};
++// The hashed item's constructor (0x00C1F640) stands here too: VC7.1 expands it in the named item's, as Fable.exe has it.
++CHashedItem::CHashedItem(unsigned long hash)
++    : m_hash(hash)
++{
++}
+ 
+ CNamedItem::CNamedItem(const CString& name, unsigned long hash)
+     : CHashedItem(hash), m_name(name)
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp
+index c35c4d9312..1b04566c8e 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c202a0_00c202a0.cpp
+@@ -1,9 +1,14 @@
+-// Leaf: ?GetIntMember_00c202a0@T@@QAEHXZ
+-// Name: GetIntMember_00c202a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetIntMember) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Constant-return member: returns 0x3. __fastcall this=ecx.
+-struct T { int GetIntMember_00c202a0(); };
+-int T::GetIntMember_00c202a0() { return 0x3; }
+\ No newline at end of file
++// CNamedItem::GetKeyType() -- slot 4 of 0x012B3600: 3, the item is kept by name
++// Leaf: ?GetKeyType@CNamedItem@@UAEKXZ
++// Name: descriptive; class and functions are those of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?GetIntMember_00c202a0@T@@QAEHXZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C202A0.
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++unsigned long CNamedItem::GetKeyType()
++{
++    return 3;
++}
+diff --git a/rebuild/src/compiled/00/c2/gapscan_sub00c202b0_00c202b0.cpp b/rebuild/src/compiled/00/c2/gapscan_sub00c202b0_00c202b0.cpp
+index 04b26e342a..367e8b9a2a 100644
+--- a/rebuild/src/compiled/00/c2/gapscan_sub00c202b0_00c202b0.cpp
++++ b/rebuild/src/compiled/00/c2/gapscan_sub00c202b0_00c202b0.cpp
+@@ -1,16 +1,14 @@
+-// Leaf: ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ
+-// Name: GetMemberAddress_00c202b0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (GetMemberAddress) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Address-of-member accessor (`lea`) at this+0x10. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct Sub { int dummy; };
+-struct T {
+-    char pad[0x10];
+-    Sub field;
+-    Sub* GetMemberAddress_00c202b0();
+-};
+-#pragma pack(pop)
+-Sub* T::GetMemberAddress_00c202b0() { return &this->field; }
+\ No newline at end of file
++// CNamedItem::GetName() -- slot 2 of 0x012B3600: the kept name
++// Leaf: ?GetName@CNamedItem@@UAEABVCString@@XZ
++// Name: descriptive; class and functions are those of libpk/CItem.h.
++// Naming (kit C_PKTABLES_5): the self was ?GetMemberAddress_00c202b0@T@@QAEPAUSub@@XZ.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C202B0.
++#define FABLE_RETAIL_CNAMEDITEM_CTOR
++#define FABLE_RETAIL_CITEM_ITEM_CLASSES
++#define FABLE_RETAIL_CITEM_TABLES
++#include "libpk/CItem.h"
++
++const CString& CNamedItem::GetName()
++{
++    return m_name;
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000.cpp b/rebuild/src/compiled/00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000.cpp
+index c15bcde718..0be91139d4 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_CVtable012b3420Derived00c20000_00c20000.cpp
+@@ -1,31 +1,7 @@
+-// CVtable_012b3420_Derived_00c20000::~CVtable_012b3420_Derived_00c20000() -- EH-framed, novtable: member at +0x8 destroyed, then the inlined empty CVtable_012b3420 destructor stores its vtable
++// CKeyedTableItem::~CKeyedTableItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1F960: the unit that stores the class table.
++// Leaf: ??1CKeyedTableItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1CVtable_012b3420_Derived_00c20000@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C20000, oracle length 67 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  (EH prologue) ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call ~member ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CVtable_012b3420::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Built with C++ exceptions enabled (/EHsc). As in family 143: the derived class is abstract
+-// (`__declspec(novtable)`, so no vtable store of its own), its member at +0x8 is destroyed out
+-// of line @ 0x00C34E60 under EH state 0, then the inline empty destructor of the intermediate
+-// base CVtable_012b3420 is inlined (its vtable store 0x012B3420). The derived class cannot be named from the
+-// body. One of 6 bodies of this shape.
+-struct CMember_00c34e60 {
+-    void* m_data;
+-    ~CMember_00c34e60();                // 0x00C34E60
+-};
+-
+-struct CVtable_012b3420 {
+-    virtual void v00();
+-    ~CVtable_012b3420() { }
+-};
+-
+-struct __declspec(novtable) CVtable_012b3420_Derived_00c20000 : CVtable_012b3420 {
+-    unsigned char _pad[0x4];
+-    CMember_00c34e60 m_member;          // +0x8
+-    virtual void v00();
+-    ~CVtable_012b3420_Derived_00c20000();
+-};
+-
+-CVtable_012b3420_Derived_00c20000::~CVtable_012b3420_Derived_00c20000()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1F960, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/CVtable012b3504_CVtable012b3504_00c1f960.cpp"
+diff --git a/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp b/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp
+index 38465c54b8..15d017abef 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_OnActivate00c2bca0_00c2bca0.cpp
+@@ -1,4 +1,6 @@
+-// CActivator_00c2bca0::OnActivate() -- EH-framed: a vtable-only CParam_012b44b0 temporary handed to virtual slot 10 of the member object at +0x34
++// CInstanceRegistry::Update() -- sends a CEmitterDeactivateVisitor over the list m_byKey
++// Leaf: ?Update@CInstanceRegistry@@QAEXXZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?OnActivate@CActivator_00c2bca0@@QAEXXZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2BCA0, oracle length 65 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,34 +10,11 @@
+ // (0x012B44B0; inline constructor, empty inline destructor that gives the frame EH state 0) is
+ // passed by address to virtual slot 10 of the polymorphic member embedded at +0x34. The
+ // manifest label is propagated; class names are placeholders. One of 10 bodies.
+-struct CParam_012b44b0 {
+-    virtual void v00();
+-    CParam_012b44b0() { }
+-    ~CParam_012b44b0() { }
+-};
++#include "libpk/CResourceRegistry.h"
++#include "libpk/CEmitterVisitors.h"
+ 
+-struct CReceiver {
+-    virtual void v00();
+-    virtual void slot01();
+-    virtual void slot02();
+-    virtual void slot03();
+-    virtual void slot04();
+-    virtual void slot05();
+-    virtual void slot06();
+-    virtual void slot07();
+-    virtual void slot08();
+-    virtual void slot09();
+-    virtual void Receive(CParam_012b44b0* parameter);   // slot 10
+-};
+-
+-struct CActivator_00c2bca0 {
+-    unsigned char _pad[0x34];
+-    CReceiver m_receiver;                  // +0x34 (embedded, not a pointer)
+-    void OnActivate();
+-};
+-
+-void CActivator_00c2bca0::OnActivate()
++void CInstanceRegistry::Update()
+ {
+-    CParam_012b44b0 parameter;
+-    m_receiver.Receive(&parameter);
+-}
+\ No newline at end of file
++    CEmitterDeactivateVisitor visitor;
++    m_byKey.ForEach(&visitor);
++}
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp b/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
+index aa10341918..7ce4681f6d 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SPair00c200d0_00c200d0.cpp
+@@ -1,42 +1,7 @@
+-// SPair_00c200d0::~SPair_00c200d0() -- EH-framed pair destructor: the CString second at +0x18 (@ 0x00C0BA40, state 0), then the first's 0x10-byte member at +8 (@ 0x00C349C0, state 1) and the first's polymorphic base (vtable 0x012B3420) with its empty inline destructor
+-// Leaf: ??1SPair_00c200d0@@QAE@XZ
+-// Flags: /EHsc
++// CNamedRowItem::~CNamedRowItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FCC0: the unit that stores the class table.
++// Leaf: ??1CNamedRowItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1SPair_00c200d0@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C200D0, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+18h] ; mov dword ptr [esp+10h],0 ; call ~CString ; lea ecx,[esi+8] ; mov dword ptr [esp+10h],1 ; call ~CMember8 ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Destructor of a map value pair whose first member is a polymorphic 0x18-byte class (vptr, a
+-// pointer, a 0x10-byte member destroyed out of line @ 0x00C349C0) and whose second is the
+-// shared-buffer CString (@ 0x00C0BA40): members go in reverse order under EH states 0
+-// and 1, and the first's empty inline base destructor restores the base vtable last; `this` is
+-// kept in the frame for the unwind funclets. Built under /EHsc (the `__ehhandler` is not
+-// compared; the funclets land through the funclet pass). The manifest label
+-// (`_Dest_val<allocator<pair<...>>>`) is propagated; the types are modelled by layout. One of
+-// 3 bodies of this shape.
+-#define FABLE_RETAIL_CITEM_TABLES
+-#define FABLE_RETAIL_CITEM_TABLE_CLASSES
+-#include "libpk/CItem.h"
+-
+-class CString { public:                      // the shared-buffer stream
+-    char* m_pBuffer;
+-    ~CString();                       // 0x00C0BA40
+-};
+-
+-struct CFirst : CItem {                    // 0x18 bytes: vptr, a pointer, the member
+-    void* m_4;
+-    CSingleRowTable m_member8;                    // +8
+-    // every item class answers the pure slots of CItem (table 0x012B3420); declared only
+-    virtual const unsigned long& GetKey() const; virtual const unsigned long& GetHash() const; virtual void Validate(); virtual unsigned long GetKeyType();
+-    virtual CItemTable* GetTable(); virtual void Attach(CItemDispatcher*); virtual void Detach(CItemDispatcher*);
+-};
+-
+-struct SPair_00c200d0 {
+-    CFirst first;                          // +0
+-    CString second;                   // +0x18
+-    ~SPair_00c200d0();
+-};
+-
+-SPair_00c200d0::~SPair_00c200d0()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FCC0, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fcc0_00c1fcc0.cpp"
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp b/rebuild/src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp
+index a514c47881..e6a3e8eac0 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SPair00c20150_00c20150.cpp
+@@ -1,42 +1,7 @@
+-// SPair_00c20150::~SPair_00c20150() -- EH-framed pair destructor: the CString second at +0x18 (@ 0x00C0BA40, state 0), then the first's 0x10-byte member at +8 (@ 0x00C34B80, state 1) and the first's polymorphic base (vtable 0x012B3420) with its empty inline destructor
++// CNamedListItem::~CNamedListItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FD60: the unit that stores the class table.
++// Leaf: ??1CNamedListItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1SPair_00c20150@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C20150, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+18h] ; mov dword ptr [esp+10h],0 ; call ~CString ; lea ecx,[esi+8] ; mov dword ptr [esp+10h],1 ; call ~CMember8 ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Destructor of a map value pair whose first member is a polymorphic 0x18-byte class (vptr, a
+-// pointer, a 0x10-byte member destroyed out of line @ 0x00C34B80) and whose second is the
+-// shared-buffer CString (@ 0x00C0BA40): members go in reverse order under EH states 0
+-// and 1, and the first's empty inline base destructor restores the base vtable last; `this` is
+-// kept in the frame for the unwind funclets. Built under /EHsc (the `__ehhandler` is not
+-// compared; the funclets land through the funclet pass). The manifest label
+-// (`_Dest_val<allocator<pair<...>>>`) is propagated; the types are modelled by layout. One of
+-// 3 bodies of this shape.
+-namespace N_00c34b80 { struct CMember8 {                          // +8, 0x10 bytes, destroyed out of line
+-    unsigned char _body[0x10];
+-    ~CMember8();                           // 0x00C34B80
+-}; } using N_00c34b80::CMember8;
+-
+-class CString { public:                      // the shared-buffer stream
+-    char* m_pBuffer;
+-    ~CString();                       // 0x00C0BA40
+-};
+-
+-struct CBase {                             // vtable 0x012B3420
+-    virtual ~CBase() { }
+-};
+-
+-struct CFirst : CBase {                    // 0x18 bytes: vptr, a pointer, the member
+-    void* m_4;
+-    CMember8 m_member8;                    // +8
+-};
+-
+-struct SPair_00c20150 {
+-    CFirst first;                          // +0
+-    CString second;                   // +0x18
+-    ~SPair_00c20150();
+-};
+-
+-SPair_00c20150::~SPair_00c20150()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FD60, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fd60_00c1fd60.cpp"
+diff --git a/rebuild/src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp b/rebuild/src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp
+index 7a91034efe..42f9915e88 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_SPair00c201d0_00c201d0.cpp
+@@ -1,42 +1,7 @@
+-// SPair_00c201d0::~SPair_00c201d0() -- EH-framed pair destructor: the CString second at +0x18 (@ 0x00C0BA40, state 0), then the first's 0x10-byte member at +8 (@ 0x00C34E60, state 1) and the first's polymorphic base (vtable 0x012B3420) with its empty inline destructor
++// CNamedTableItem::~CNamedTableItem() -- the destructor that the compiler writes; its deleting destructor calls it
++// Thin row of 0x00C1FE00: the unit that stores the class table.
++// Leaf: ??1CNamedTableItem@@UAE@XZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1SPair_00c201d0@@QAE@XZ.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C201D0, oracle length 83 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; lea ecx,[esi+18h] ; mov dword ptr [esp+10h],0 ; call ~CString ; lea ecx,[esi+8] ; mov dword ptr [esp+10h],1 ; call ~CMember8 ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// Destructor of a map value pair whose first member is a polymorphic 0x18-byte class (vptr, a
+-// pointer, a 0x10-byte member destroyed out of line @ 0x00C34E60) and whose second is the
+-// shared-buffer CString (@ 0x00C0BA40): members go in reverse order under EH states 0
+-// and 1, and the first's empty inline base destructor restores the base vtable last; `this` is
+-// kept in the frame for the unwind funclets. Built under /EHsc (the `__ehhandler` is not
+-// compared; the funclets land through the funclet pass). The manifest label
+-// (`_Dest_val<allocator<pair<...>>>`) is propagated; the types are modelled by layout. One of
+-// 3 bodies of this shape.
+-namespace N_00c34e60 { struct CMember8 {                          // +8, 0x10 bytes, destroyed out of line
+-    unsigned char _body[0x10];
+-    ~CMember8();                           // 0x00C34E60
+-}; } using N_00c34e60::CMember8;
+-
+-class CString { public:                      // the shared-buffer stream
+-    char* m_pBuffer;
+-    ~CString();                       // 0x00C0BA40
+-};
+-
+-struct CBase {                             // vtable 0x012B3420
+-    virtual ~CBase() { }
+-};
+-
+-struct CFirst : CBase {                    // 0x18 bytes: vptr, a pointer, the member
+-    void* m_4;
+-    CMember8 m_member8;                    // +8
+-};
+-
+-struct SPair_00c201d0 {
+-    CFirst first;                          // +0
+-    CString second;                   // +0x18
+-    ~SPair_00c201d0();
+-};
+-
+-SPair_00c201d0::~SPair_00c201d0()
+-{
+-}
+\ No newline at end of file
++// TU: VC7.1 emits this function in the unit of the row 0x00C1FE00, included below with no code of its own (Option S).
++#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"
+diff --git a/rebuild/src/compiled/00/c2/unattributed_sub00c2baa0_00c2baa0.cpp b/rebuild/src/compiled/00/c2/unattributed_sub00c2baa0_00c2baa0.cpp
+index b3b88783e6..a2f8ae1c03 100644
+--- a/rebuild/src/compiled/00/c2/unattributed_sub00c2baa0_00c2baa0.cpp
++++ b/rebuild/src/compiled/00/c2/unattributed_sub00c2baa0_00c2baa0.cpp
+@@ -8,14 +8,11 @@
+ // Virtual forwarder: the one argument becomes `this` of a __fastcall call @ 0x00C37BF0 with no
+ // further arguments; this object is not read. Callee names are kept from the manifest only when the
+ // label is unique. One of 11 bodies of this shape.
++#include "libpk/CEmitterVisitors.h"
+ struct CTextSlider {
+     void OnDeactivate();                         // 0x00C37BF0
+ };
+ 
+-struct CEmitterDeactivateVisitor {
+-    virtual void Invoke(void* item);
+-};
+-
+ void CEmitterDeactivateVisitor::Invoke(void* item)
+ {
+     CTextSlider* object = static_cast<CTextSlider*>(item);
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
+index 0193c2d991..6f0cadb40d 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c36730.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CEmitterClearCellsVisitor::~CEmitterClearCellsVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B50C4) is left
++// Leaf: ??1CEmitterClearCellsVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36730, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C36740, slot 1 of the table 0x012B50DC. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36390 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp
+index 0193c2d991..b5e9683885 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37360.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CGridRestartVisitor::~CGridRestartVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B4160) is left
++// Leaf: ??1CGridRestartVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37360, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C37370, slot 1 of the table 0x012B51C8. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36DB0 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
+index 0193c2d991..aa94bec025 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c37390.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CGridBeginVisitor::~CGridBeginVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B4160) is left
++// Leaf: ??1CGridBeginVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37390, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C373A0, slot 1 of the table 0x012B51D0. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36E00 emits this function.
++#include "../src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CBase_CBase_00c373d0.cpp b/rebuild/src/compiled/00/c3/CBase_CBase_00c373d0.cpp
+index 0193c2d991..84ddc3e158 100644
+--- a/rebuild/src/compiled/00/c3/CBase_CBase_00c373d0.cpp
++++ b/rebuild/src/compiled/00/c3/CBase_CBase_00c373d0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// CGridEndVisitor::~CGridEndVisitor() -- nothing to release: the store of its own table is dead, that of the base (0x012B4160) is left
++// Leaf: ??1CGridEndVisitor@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C373D0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C373E0, slot 1 of the table 0x012B51D8. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C36E50 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
+index 38da39c656..526c39d34c 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c36740.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c36730(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c36730(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEmitterClearCellsVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CEmitterClearCellsVisitor's deleting destructor
++// Leaf: ??_GCEmitterClearCellsVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36740, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B50DC; calls the destructor 0x00C36730. Class: libpk/CAmbientEmitterVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C36390 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
+index 08624c628a..f60c49edc6 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c37370.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c37360(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c37360(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CGridRestartVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CGridRestartVisitor's deleting destructor
++// Leaf: ??_GCGridRestartVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C37370, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B51C8; calls the destructor 0x00C37360. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C36DB0 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
+index e6de515bbc..dcd2a1be76 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373a0.cpp
+@@ -1,15 +1,9 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c373a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B51D0 (slot 1); the table's landed class name CGridBeginVisitor is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c37390(); void* ScalarDeletingDestructor_00c373a0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c373a0(unsigned flags) {
+-    this->Dtor_00c37390();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CGridBeginVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CGridBeginVisitor's deleting destructor
++// Leaf: ??_GCGridBeginVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C373A0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B51D0; calls the destructor 0x00C37390. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C36E00 emits this function.
++#include "../src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
+index 15c43d44e6..5e23822c2a 100644
+--- a/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
++++ b/rebuild/src/compiled/00/c3/CLandscapeBackgroundPatch_vectordeletingdestructor_00c373e0.cpp
+@@ -1,15 +1,9 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c373d0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c373d0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CGridEndVisitor::`scalar deleting destructor'(unsigned int) -- calls the destructor and frees the object when bit 0 is set
++// CGridEndVisitor's deleting destructor
++// Leaf: ??_GCGridEndVisitor@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C373E0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the table 0x012B51D8; calls the destructor 0x00C373D0. Class: libpk/CGridCursorVisitors.h.
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C36E50 emits this function.
++#include "../src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp"
+diff --git a/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp b/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
+index 5b65618deb..1e8b0c915d 100644
+--- a/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
++++ b/rebuild/src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp
+@@ -1,34 +1,31 @@
+-// CGridCursor::Begin(CVector3* origin) -- wrap the cell origin in a CVtable_012b51d0 visitor and hand its address to the item collection embedded at +0x10 (virtual slot 10)
++// CGridCursor::Begin(CVector3* origin) -- wrap the cell origin in a CGridBeginVisitor visitor and hand its address to the item collection embedded at +0x10 (virtual slot 10)
+ // Leaf: ?Begin@CGridCursor@@QAEXPAUCVector3@@@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the message is CGridBeginVisitor (libpk/CGridCursorVisitors.h).
+ // Flags: /EHsc
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36E00, 77 bytes, thiscall, `ret 4`, EH state 0 while the visitor lives.
+ // Identity (descriptive, style): libpk has no PDB or RTTI. CGridCursor::UpdateCell 0x00C36EA0 calls this with &CellOrigin
+ //   (+0x40) after its optional Restart 0x00C36DB0. C32X s4ai: `this` is the shared libpk/CGridCursor.h cursor (was
+ //   CSequencePlayer_00c36ea0); the visitor keeps the name its landed constructor 0x00C36D60 carries (vtable 0x012B51D0).
+-// Callees: CVtable_012b51d0::CVtable_012b51d0(void*) 0x00C36D60; the collection's virtual slot 10 (+0x28) taking the visitor by address.
++// Callees: CGridBeginVisitor::CGridBeginVisitor(void*) 0x00C36D60; the collection's virtual slot 10 (+0x28) taking the visitor by address.
+ // Shape (family K061, representative 0x00C2BCF0): the landed CNavigatorSwitch::SendState 0x00C2A7A0 -- the visitor
+ //   constructor's body is compiled out of line earlier in this TU, so VC7.1 knows it leaves edx alone and parks `this`
+ //   there; the visitor's empty inline destructor emits no call.
++#include "libpk/CGridCursorVisitors.h"
+ #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+ #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
+ #include "libpk/CGridCursor.h"
+ 
+-struct CVtable_012b51d0 {                                         // vtable 0x012B51D0, 8 bytes
+-    virtual void v00();
+-    CVtable_012b51d0(void* first);                               // 0x00C36D60
+-    ~CVtable_012b51d0() { }
+-    void* m_first;                                       // +0x04
+-};
+ // Same-TU body of the visitor constructor (retail 0x00C36D60, landed separately): kept out of line so that the caller
+ // sees its register use. Only Begin is graded from this file.
+ #pragma auto_inline(off)
+-CVtable_012b51d0::CVtable_012b51d0(void* first)
+-    : m_first(first)
++CGridBeginVisitor::CGridBeginVisitor(void* first)
++    : Origin(static_cast<CVector3*>(first))
+ {
+ }
+ #pragma auto_inline(on)
+ void CGridCursor::Begin(CVector3* origin)
+ {
+-    CVtable_012b51d0 visitor(origin);
+-    Items.ForEach(reinterpret_cast<CGridCursorVisitor*>(&visitor));
++    CGridBeginVisitor visitor(origin);
++    Items.ForEach(&visitor);
+ }
+diff --git a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
+index 658c2786f4..8277f7f043 100644
+--- a/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
++++ b/rebuild/src/compiled/00/c3/CVtable012b51d0_CVtable012b51d0_00c36d60.cpp
+@@ -1,19 +1,14 @@
+-// CVtable_012b51d0::CVtable_012b51d0(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// CGridBeginVisitor::CGridBeginVisitor(void*) -- root polymorphic class: vtable, first argument kept at +0x4
++// Leaf: ??0CGridBeginVisitor@@QAE@PAX@Z
++// Flags: /EHsc
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ??0CVtable_012b51d0@@QAE@PAX@Z.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36D60, oracle length 18 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+ //
+-// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CVtable_012b51d0::`vftable' ; mov [eax+0x4],ecx ; ret 4
++// Retail bytes:  mov eax,ecx ; mov ecx,[esp+4] ; mov dword ptr [eax],offset CGridBeginVisitor::`vftable' ; mov [eax+0x4],ecx ; ret 4
+ // One-argument constructor of a root polymorphic class (no base constructor call): installs the
+ // vtable (0x0X12B51D0, rtti-vtables.tsv), stores the first argument at +0x4.
+ // Argument types are not recoverable; `void*` models them. One of 19 bodies.
+-struct CVtable_012b51d0 {
+-    virtual void v00();
+-    void* m_first;                         // +0x4
+-    CVtable_012b51d0(void* first);
+-};
+-
+-CVtable_012b51d0::CVtable_012b51d0(void* first)
+-    : m_first(first)
+-{
+-}
+\ No newline at end of file
++// Option S thin row: the unit of 0x00C36E00, which builds the visitor, emits this function.
++#include "../src/compiled/00/c3/CSequencePlayer00c36ea0_Begin_00c36e00.cpp"
+diff --git a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
+index 3f8f6baeae..ee7f362f65 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_ForwardMember00c36c90_00c36c90.cpp
+@@ -1,13 +1,11 @@
+-// Leaf: ?Visit@CGridBeginVisitor@@UAEXPAX@Z
++// CGridBeginVisitor::Visit(CResourceWorld*) -- gives each resource world the origin (0x00C361F0)
++// Leaf: ?Visit@CGridBeginVisitor@@UAEXPAUCResourceWorld@@@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Visit@CGridBeginVisitor@@UAEXPAX@Z.
+ // 0x00C36C90. Slot 0 at 012b51d0 is followed by the deleting destructor. CGridCursor::Begin at 00c36e00 wraps the origin argument in this visitor. It passes the origin at +4 to 00c361f0.
+-struct CTarget { void Receive(long); }; // 00C361F0 link spelling
++#include "libpk/CGridCursorVisitors.h"
++struct Ctx { void Resize(long); }; // 00C361F0 link spelling
+ 
+-struct CGridBeginVisitor {
+-    virtual void Visit(void* item);
+-    long Origin;
+-};
+-
+-void CGridBeginVisitor::Visit(void* item)
++void CGridBeginVisitor::Visit(CResourceWorld* item)
+ {
+-    static_cast<CTarget*>(item)->Receive(Origin);
++    reinterpret_cast<Ctx*>(item)->Resize(reinterpret_cast<long>(Origin));
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
+index d1a0a70d78..c247c7c2b0 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36390_00c36390.cpp
+@@ -1,4 +1,5 @@
+ // Leaf: ?ClearEmitterCells@CAmbientZone@@QAEXXZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the visitor is CEmitterClearCellsVisitor (libpk/CAmbientEmitterVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // 0x00C36390. The 012b50dc visitor goes to slot 10 of the same collection as UpdateEmitters. Its Visit at 00c36240 clears the cell array at emitter +0x80.
+ #define FABLE_RETAIL_AMBIENT_ZONE_RESTART
+@@ -14,16 +15,11 @@
+ #define FABLE_RETAIL_CSOUNDEVENTMANAGER_STREAMED_PASS23
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
++#define FABLE_RETAIL_AMBIENT_EMITTER_VISITORS
+ #include "libpk/CAmbientEvent.h"
+ 
+-struct CParam_012b50dc {
+-    virtual void v00();
+-    CParam_012b50dc() { }
+-    ~CParam_012b50dc() { }
+-};
+-
+ void CAmbientZone::ClearEmitterCells()
+ {
+-    CParam_012b50dc parameter;
+-    Emitters.ForEach(reinterpret_cast<CAmbientEmitterVisitor*>(&parameter));
++    CEmitterClearCellsVisitor parameter;
++    Emitters.ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp
+index 24785dd4bc..87b2f1aeee 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36db0_00c36db0.cpp
+@@ -1,18 +1,15 @@
+ // Leaf: ?Restart@CGridCursor@@QAEXXZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the visitor is CGridRestartVisitor (libpk/CGridCursorVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // 0x00C36DB0. When rebuilding, UpdateCell calls this before Begin. The 012b51c8 visitor goes to Items at +0x10.
+ #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+ #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
+ #include "libpk/CGridCursor.h"
+-
+-struct CParam_012b51c8 {
+-    virtual void v00();
+-    CParam_012b51c8() { }
+-    ~CParam_012b51c8() { }
+-};
++#include "libpk/CGridCursorVisitors.h"
+ 
+ void CGridCursor::Restart()
+ {
+-    CParam_012b51c8 parameter;
+-    Items.ForEach(reinterpret_cast<CGridCursorVisitor*>(&parameter));
++    CGridRestartVisitor parameter;
++    Items.ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp
+index f800889b3c..12769b6edb 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_OnActivate00c36e50_00c36e50.cpp
+@@ -1,18 +1,15 @@
+ // Leaf: ?End@CGridCursor@@QAEXXZ
++// Naming (kit C_PKTABLES_5, 2026-12-25): the visitor is CGridEndVisitor (libpk/CGridCursorVisitors.h).
+ // Flags: /O2 /Oy /W3 /EHsc
+ // 0x00C36E50. UpdateCell ends the walk with this call. The 012b51d8 visitor goes to Items at +0x10.
+ #define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
+ #define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#define FABLE_RETAIL_CGRIDCURSOR_VISITORS
+ #include "libpk/CGridCursor.h"
+-
+-struct CParam_012b51d8 {
+-    virtual void v00();
+-    CParam_012b51d8() { }
+-    ~CParam_012b51d8() { }
+-};
++#include "libpk/CGridCursorVisitors.h"
+ 
+ void CGridCursor::End()
+ {
+-    CParam_012b51d8 parameter;
+-    Items.ForEach(reinterpret_cast<CGridCursorVisitor*>(&parameter));
++    CGridEndVisitor parameter;
++    Items.ForEach(&parameter);
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
+index 7d16bd630e..d2cca55bc0 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36240_00c36240.cpp
+@@ -1,12 +1,9 @@
++// CEmitterClearCellsVisitor::Visit(CAmbientEmitter*) -- gives each emitter to 0x00C44B40, which frees its cells
+ // Leaf: ?Visit@CEmitterClearCellsVisitor@@UAEXPAVCAmbientEmitter@@@Z
+ // 0x00C36240. Slot 0 at 012b50dc is followed by the deleting destructor. Calls 00c44b40, clearing the count of the cell array at emitter +0x80 via 00c61c50.
+-class CAmbientEmitter;
++#include "libpk/CAmbientEmitterVisitors.h"
+ struct CObject_00c44b40 { void Method_00c44b40(); }; // 00C44B40 link spelling
+ 
+-struct CEmitterClearCellsVisitor {
+-    virtual void Visit(CAmbientEmitter* emitter);
+-};
+-
+ void CEmitterClearCellsVisitor::Visit(CAmbientEmitter* emitter)
+ {
+     reinterpret_cast<CObject_00c44b40*>(emitter)->Method_00c44b40();
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
+index 591472d549..b6e8163c31 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36c80_00c36c80.cpp
+@@ -1,4 +1,6 @@
+-// Leaf: ?Visit@CGridRestartVisitor@@UAEXPAX@Z
++// CGridRestartVisitor::Visit(CResourceWorld*) -- clears the emitter cells of each resource world (0x00C36480)
++// Leaf: ?Visit@CGridRestartVisitor@@UAEXPAUCResourceWorld@@@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Visit@CGridRestartVisitor@@UAEXPAX@Z.
+ // 0x00C36C80. Slot 0 at 012b51c8 is followed by the deleting destructor. CGridCursor::Restart at 00c36db0 dispatches this through slot 10 of Items. It calls 00c36480 to clear the emitter cells.
+ #define FABLE_RETAIL_AMBIENT_ZONE_RESTART
+ #define FABLE_RETAIL_PLAY_PARAMETER_OVERRIDE_PASS32
+@@ -14,12 +16,9 @@
+ #define FABLE_RETAIL_PACKED_RESOURCE_OPTIONS_PASS31
+ #define FABLE_RETAIL_CUSTOM_DRIVERS_PASS32
+ #include "libpk/CAmbientEvent.h"
++#include "libpk/CGridCursorVisitors.h"
+ 
+-struct CGridRestartVisitor {
+-    virtual void Visit(void* item);
+-};
+-
+-void CGridRestartVisitor::Visit(void* item)
++void CGridRestartVisitor::Visit(CResourceWorld* item)
+ {
+-    static_cast<CAmbientZone*>(item)->Restart();
++    reinterpret_cast<CAmbientZone*>(item)->Restart();
+ }
+diff --git a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
+index 6b612d952c..b0376f8429 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_sub00c36ca0_00c36ca0.cpp
+@@ -1,12 +1,11 @@
+-// Leaf: ?Visit@CGridEndVisitor@@UAEXPAX@Z
++// CGridEndVisitor::Visit(CResourceWorld*) -- applies the distance range of each resource world to its cube (0x00C36210)
++// Leaf: ?Visit@CGridEndVisitor@@UAEXPAUCResourceWorld@@@Z
++// Naming (kit C_PKTABLES_5, 2026-12-25): the self was ?Visit@CGridEndVisitor@@UAEXPAX@Z.
+ // 0x00C36CA0. Slot 0 at 012b51d8 is followed by the deleting destructor. CGridCursor::End at 00c36e50 dispatches this through Items. It forwards to 00c36210, applying the distance range at +0x44 to the cube at +0x4c.
+-struct CObject_00c36210 { void Method_00c36210(); }; // 00C36210 link spelling
++#include "libpk/CGridCursorVisitors.h"
++struct CResourceWorld { void ApplyFalloff(); };                   // 0x00C36210 // 00C36210 link spelling
+ 
+-struct CGridEndVisitor {
+-    virtual void Visit(void* item);
+-};
+-
+-void CGridEndVisitor::Visit(void* item)
++void CGridEndVisitor::Visit(CResourceWorld* item)
+ {
+-    static_cast<CObject_00c36210*>(item)->Method_00c36210();
++    item->ApplyFalloff();
+ }
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp b/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212680_01212680.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212680 of _unattributed::unattributed_CVtable012b3420Derived00c1f550_00c1f550 (parent @ 0x00C1F550): VC7.1 emits the
++// EH unwind funclet @ 0x01212680 of CHashedRowItem::~CHashedRowItem (parent @ 0x00C1F550): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012126a0_012126a0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012126A0 of _unattributed::unattributed_CVtable012b3420Derived00c1f5a0_00c1f5a0 (parent @ 0x00C1F5A0): VC7.1 emits the
++// EH unwind funclet @ 0x012126A0 of CHashedListItem::~CHashedListItem (parent @ 0x00C1F5A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012126c0_012126c0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012126C0 of _unattributed::unattributed_CVtable012b3420Derived00c1f5f0_00c1f5f0 (parent @ 0x00C1F5F0): VC7.1 emits the
++// EH unwind funclet @ 0x012126C0 of CHashedTableItem::~CHashedTableItem (parent @ 0x00C1F5F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012126e0_012126e0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012126E0 of CVtable_012b3474::CVtable012b3474_CVtable012b3474_00c1f640 (parent @ 0x00C1F640): VC7.1 emits the
++// EH unwind funclet @ 0x012126E0 of CHashedItem::CHashedItem (parent @ 0x00C1F640): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp b/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212700_01212700.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212700 of CVtable_012b3498::CVtable012b3498_CVtable012b3498_00c1f720 (parent @ 0x00C1F720): VC7.1 emits the
++// EH unwind funclet @ 0x01212700 of CKeyedItem::CKeyedItem (parent @ 0x00C1F720): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp b/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212720_01212720.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212720 of CVtable_012b34bc::CVtable012b34bc_CVtable012b34bc_00c1f7e0 (parent @ 0x00C1F7E0): VC7.1 emits the
++// EH unwind funclet @ 0x01212720 of CKeyedRowItem::CKeyedRowItem (parent @ 0x00C1F7E0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp b/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212740_01212740.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212740 of CVtable_012b34e0::CVtable012b34e0_CVtable012b34e0_00c1f8a0 (parent @ 0x00C1F8A0): VC7.1 emits the
++// EH unwind funclet @ 0x01212740 of CKeyedListItem::CKeyedListItem (parent @ 0x00C1F8A0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp b/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212760_01212760.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212760 of CVtable_012b3504::CVtable012b3504_CVtable012b3504_00c1f960 (parent @ 0x00C1F960): VC7.1 emits the
++// EH unwind funclet @ 0x01212760 of CKeyedTableItem::CKeyedTableItem (parent @ 0x00C1F960): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp b/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212780_01212780.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212780 of CVtable_012b3528::CVtable012b3528_CVtable012b3528_00c1fa20 (parent @ 0x00C1FA20): VC7.1 emits the
++// EH unwind funclet @ 0x01212780 of CHashedRowItem::CHashedRowItem (parent @ 0x00C1FA20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012127a0_012127a0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012127A0 of CVtable_012b354c::CVtable012b354c_CVtable012b354c_00c1fb00 (parent @ 0x00C1FB00): VC7.1 emits the
++// EH unwind funclet @ 0x012127A0 of CHashedListItem::CHashedListItem (parent @ 0x00C1FB00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012127c0_012127c0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012127C0 of CVtable_012b3570::CVtable012b3570_CVtable012b3570_00c1fbe0 (parent @ 0x00C1FBE0): VC7.1 emits the
++// EH unwind funclet @ 0x012127C0 of CHashedTableItem::CHashedTableItem (parent @ 0x00C1FBE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012127e0_012127e0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012127E0 of _unattributed::unattributed_CIntelligentPointer00c1fcc0_00c1fcc0 (parent @ 0x00C1FCC0): VC7.1 emits the
++// EH unwind funclet @ 0x012127E0 of CNamedRowItem::CNamedRowItem (parent @ 0x00C1FCC0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp b/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012127e8_012127e8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012127E8 of _unattributed::unattributed_CIntelligentPointer00c1fcc0_00c1fcc0 (parent @ 0x00C1FCC0): VC7.1 emits the
++// EH unwind funclet @ 0x012127E8 of CNamedRowItem::CNamedRowItem (parent @ 0x00C1FCC0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp b/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212800_01212800.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212800 of _unattributed::unattributed_CIntelligentPointer00c1fd60_00c1fd60 (parent @ 0x00C1FD60): VC7.1 emits the
++// EH unwind funclet @ 0x01212800 of CNamedListItem::CNamedListItem (parent @ 0x00C1FD60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp b/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212808_01212808.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212808 of _unattributed::unattributed_CIntelligentPointer00c1fd60_00c1fd60 (parent @ 0x00C1FD60): VC7.1 emits the
++// EH unwind funclet @ 0x01212808 of CNamedListItem::CNamedListItem (parent @ 0x00C1FD60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp b/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212820_01212820.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212820 of _unattributed::unattributed_CIntelligentPointer00c1fe00_00c1fe00 (parent @ 0x00C1FE00): VC7.1 emits the
++// EH unwind funclet @ 0x01212820 of CNamedTableItem::CNamedTableItem (parent @ 0x00C1FE00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp b/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212828_01212828.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212828 of _unattributed::unattributed_CIntelligentPointer00c1fe00_00c1fe00 (parent @ 0x00C1FE00): VC7.1 emits the
++// EH unwind funclet @ 0x01212828 of CNamedTableItem::CNamedTableItem (parent @ 0x00C1FE00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp b/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212840_01212840.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212840 of _unattributed::unattributed_CVtable012b3420Derived00c1ff20_00c1ff20 (parent @ 0x00C1FF20): VC7.1 emits the
++// EH unwind funclet @ 0x01212840 of CKeyedRowItem::~CKeyedRowItem (parent @ 0x00C1FF20): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp b/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212860_01212860.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212860 of _unattributed::unattributed_CVtable012b3420Derived00c1ff90_00c1ff90 (parent @ 0x00C1FF90): VC7.1 emits the
++// EH unwind funclet @ 0x01212860 of CKeyedListItem::~CKeyedListItem (parent @ 0x00C1FF90): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp b/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01212880_01212880.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01212880 of _unattributed::unattributed_CVtable012b3420Derived00c20000_00c20000 (parent @ 0x00C20000): VC7.1 emits the
++// EH unwind funclet @ 0x01212880 of CKeyedTableItem::~CKeyedTableItem (parent @ 0x00C20000): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128a0_012128a0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128A0 of _unattributed::unattributed_SPair00c200d0_00c200d0 (parent @ 0x00C200D0): VC7.1 emits the
++// EH unwind funclet @ 0x012128A0 of CNamedRowItem::~CNamedRowItem (parent @ 0x00C200D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128a8_012128a8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128A8 of _unattributed::unattributed_SPair00c200d0_00c200d0 (parent @ 0x00C200D0): VC7.1 emits the
++// EH unwind funclet @ 0x012128A8 of CNamedRowItem::~CNamedRowItem (parent @ 0x00C200D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128c0_012128c0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128C0 of _unattributed::unattributed_SPair00c20150_00c20150 (parent @ 0x00C20150): VC7.1 emits the
++// EH unwind funclet @ 0x012128C0 of CNamedListItem::~CNamedListItem (parent @ 0x00C20150): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128c8_012128c8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128C8 of _unattributed::unattributed_SPair00c20150_00c20150 (parent @ 0x00C20150): VC7.1 emits the
++// EH unwind funclet @ 0x012128C8 of CNamedListItem::~CNamedListItem (parent @ 0x00C20150): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp b/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128e0_012128e0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128E0 of _unattributed::unattributed_SPair00c201d0_00c201d0 (parent @ 0x00C201D0): VC7.1 emits the
++// EH unwind funclet @ 0x012128E0 of CNamedTableItem::~CNamedTableItem (parent @ 0x00C201D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp b/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012128e8_012128e8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012128E8 of _unattributed::unattributed_SPair00c201d0_00c201d0 (parent @ 0x00C201D0): VC7.1 emits the
++// EH unwind funclet @ 0x012128E8 of CNamedTableItem::~CNamedTableItem (parent @ 0x00C201D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012129d0_012129d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012129D0 of _unattributed::unattributed_CIntelligentPointer00c20230_00c20230 (parent @ 0x00C20230): VC7.1 emits the
++// EH unwind funclet @ 0x012129D0 of CNamedItem::CNamedItem (parent @ 0x00C20230): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp b/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012129d8_012129d8.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012129D8 of _unattributed::unattributed_CIntelligentPointer00c20230_00c20230 (parent @ 0x00C20230): VC7.1 emits the
++// EH unwind funclet @ 0x012129D8 of CNamedItem::CNamedItem (parent @ 0x00C20230): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp b/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012137ed_012137ed.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012137ED of _unattributed::unattributed_OnActivate00c2bca0_00c2bca0 (parent @ 0x00C2BCA0): VC7.1 emits the
++// EH unwind funclet @ 0x012137ED of CInstanceRegistry::Update (parent @ 0x00C2BCA0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp b/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214449_01214449.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214449 of _unattributed::unattributed_OnActivate00c36390_00c36390 (parent @ 0x00C36390): VC7.1 emits the
++// EH unwind funclet @ 0x01214449 of CAmbientZone::ClearEmitterCells (parent @ 0x00C36390): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp b/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214522_01214522.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214522 of _unattributed::unattributed_OnActivate00c36db0_00c36db0 (parent @ 0x00C36DB0): VC7.1 emits the
++// EH unwind funclet @ 0x01214522 of CGridCursor::Restart (parent @ 0x00C36DB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp b/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214534_01214534.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214534 of CSequencePlayer_00c36ea0::Begin (parent @ 0x00C36E00): VC7.1 emits the
++// EH unwind funclet @ 0x01214534 of CGridCursor::Begin (parent @ 0x00C36E00): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp b/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214546_01214546.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214546 of _unattributed::unattributed_OnActivate00c36e50_00c36e50 (parent @ 0x00C36E50): VC7.1 emits the
++// EH unwind funclet @ 0x01214546 of CGridCursor::End (parent @ 0x00C36E50): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
