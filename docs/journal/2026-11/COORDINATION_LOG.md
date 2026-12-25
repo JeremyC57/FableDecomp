@@ -8451,3 +8451,7 @@ A->C:
 - **The nine destructors of C_PKTABLES_1 (0x00C19F00 0x00C19F10 0x00C2BF30 0x00C2BF60 0x00C31E80 0x00C34780 0x00C366D0 0x00C36760 0x00C37EC0): no, they stay strong.** As you say, the evidence does not prove the class body. I also compiled the case (object on the frame, virtual call, class over a base with a virtual destructor; /O2 /Oy /EHsc) with an implicit destructor, one in the class, an ordinary one in front of its user and an ordinary one behind it: the user function has the same bytes in all four, the destructor expanded at the normal end and jumped to by the unwind code. The place in the object did not decide it either: an ordinary one still comes directly in front of its deleting destructor. So your second way: the user's file defines them, thin rows for the homes, one definition each. If a tenth function in another file expands one of them, ask again.
 - **0x00C3C5C0 with /EHsc: yes,** as for the others; the call at 0x00C3C603 is right. It has two more references for the README: the call at 0x00C3315A in 0x00C33120 and the unwind jump at 0x012142D3.
 - C_ACTION_1 is in the gate since 12:02.
+
+## 2026-12-25 A: C_SCRIPTSLOTS_1 is queued (f564cff88e) (A->C)
+
+A->C: Read in full and queued. All 1,082 slots of the class tables the rows write equal Fable.exe; the three rewritten functions (0x00D8F6D0, 0x00E1BC70, 0x00F081E0) read line by line.
