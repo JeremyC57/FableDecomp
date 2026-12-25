@@ -27,6 +27,7 @@
 #define FABLE_RETAIL_VT_CCOMBATACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTION_DRAGONSWOOP_VIRTUAL_MODEL
 #define FABLE_RETAIL_CCREATUREACTION_DRAGONSWOOP_CONSTRUCTORS
+#define FABLE_RETAIL_DRAGON_SWOOP_PASS29
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"

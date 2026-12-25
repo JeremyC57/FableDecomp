@@ -549,23 +549,6 @@ GATE2 BAD
   NOTE base part of the name not checked (compressed name)
   0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
 GATE2 OK
-## 0052d9e0 obj_old
-0052d9e0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 1 BAD notes 1
-  0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-  RETAIL_LONGER next dword 00bfea08 is a manifest function start
-GATE2 BAD
-## 0052d9e0 obj
-0052d9e0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 OK notes 0
-  0 OK 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z ??_G bytes EQ (39)
-GATE2 OK
-## 0052e2f0 obj_old
-0052e2f0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 OK notes 0
-  0 OK 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z ??_G bytes EQ (39)
-GATE2 OK
-## 0052e2f0 obj
-0052e2f0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 OK notes 0
-  0 OK 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z ??_G bytes EQ (39)
-GATE2 OK
 ## 0053e950 obj_old
 0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@ retail 012468a4 slots 1 OK notes 0
   BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e

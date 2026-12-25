@@ -1,0 +1,110 @@
+row	kit	table check on HEAD	table	source
+00842370	C_ACTION_9	wrong	012736a4 ??_7CCreatureAction_AlertAllNearbyToThing@@6B@	text of CB4
+008424f0	C_ACTION_9	wrong	01273a0c ??_7CCreatureAction_PlayAnimation@@6B@	text of CB4
+00842570	C_ACTION_9	wrong	01273a0c ??_7CCreatureAction_PlayAnimation@@6B@	text of CB4
+00842740	C_ACTION_9	wrong	01273b2c ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	text of CB4
+008427e0	C_ACTION_9	wrong	01273b2c ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	
+008428b0	C_ACTION_9	wrong	01273b2c ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	
+00842960	C_ACTION_9	wrong	01273b2c ??_7CCreatureAction_PlayIntoLoopOutOfAnimation@@6B@	text of CB4
+00842c70	C_ACTION_9	wrong	01273fcc ??_7CCreatureAction_ShopkeeperGetOut@@6B@	text of CB4
+00843510	C_ACTION_9	wrong	0127473c ??_7CCreatureAction_Drink@@6B@	text of CB4
+00843790	C_ACTION_9	wrong	01274d0c ??_7CCreatureAction_DowseFire@@6B@	text of CB4
+00855af0	C_ACTION_8	wrong	01275f3c ??_7CCreatureAction_BlockBase@@6B@	text of CB4
+0085bb10	C_ACTION_8	wrong	0127655c ??_7CCreatureActionHero180RunningTurn@@6B@	
+0085ff10	C_ACTION_8	wrong	01276c2c ??_7CCreatureAction_GetUpFromSitting@@6B@	
+00860150	C_ACTION_8	wrong	01276c2c ??_7CCreatureAction_GetUpFromSitting@@6B@	
+00865940	C_ACTION_9	wrong	01276e24 ??_7CCreatureAction_BeStunned@@6B@	text of CB4
+0087e7a0	C_ACTION_9	wrong	01277b74 ??_7CCreatureAction_StabbedToDeath@@6B@	text of CB4
+008adfe0	C_ACTION_8	wrong	012783d4 ??_7CCreatureAction_ForcePushInto@@6B@	
+008b7f80	C_ACTION_8	wrong	0127a604 ??_7CCreatureAction_PlayCombatAnimation@@6B@	
+008b7ff0	C_ACTION_8	wrong	0127a604 ??_7CCreatureAction_PlayCombatAnimation@@6B@	
+008b81e0	C_ACTION_8	wrong	0127ab3c ??_7CCreatureAction_MidAttackSide@@6B@	text of CB4
+008b84a0	C_ACTION_8	wrong	0127af24 ??_7CCreatureAction_Charge@@6B@	text of CB4
+008b84e0	C_ACTION_8	wrong	0127af24 ??_7CCreatureAction_Charge@@6B@	text of CB4
+008b8500	C_ACTION_8	wrong	0127b06c ??_7CCreatureAction_ChargeStrike@@6B@	text of CB4
+008b8540	C_ACTION_8	wrong	0127b06c ??_7CCreatureAction_ChargeStrike@@6B@	text of CB4
+008bb0b0	C_ACTION_8	wrong	0127b50c ??_7CCreatureAction_CastWillForceSpell@@6B@	text of CB4
+008bb130	C_ACTION_8	wrong	0127b50c ??_7CCreatureAction_CastWillForceSpell@@6B@	text of CB4
+008bb200	C_ACTION_8	wrong	0127b50c ??_7CCreatureAction_CastWillForceSpell@@6B@	
+008bb320	C_ACTION_8	wrong	0127b87c ??_7CCreatureAction_FinishWillForceSpell@@6B@	
+008bbe40	C_ACTION_8	wrong	0127cbc4 ??_7CCreatureAction_BuildHealLifeSpell@@6B@	
+008bbeb0	C_ACTION_8	wrong	0127cd34 ??_7CCreatureAction_FinishHealLifeSpell@@6B@	
+008bbf20	C_ACTION_8	wrong	0127ce7c ??_7CCreatureAction_CastWillGhostSwordSpell@@6B@	
+008bbf90	C_ACTION_8	wrong	0127ce7c ??_7CCreatureAction_CastWillGhostSwordSpell@@6B@	
+008bce10	C_ACTION_8	wrong	0127e1fc ??_7CCreatureAction_FinishFireballSpell@@6B@	
+008bce50	C_ACTION_8	wrong	0127e1fc ??_7CCreatureAction_FinishFireballSpell@@6B@	text of CB4
+008bcea0	C_ACTION_8	wrong	0127e344 ??_7CCreatureAction_TeleportOut@@6B@	
+008bcf20	C_ACTION_8	wrong	0127e344 ??_7CCreatureAction_TeleportOut@@6B@	
+008bcfb0	C_ACTION_8	wrong	0127e344 ??_7CCreatureAction_TeleportOut@@6B@	text of CB4
+008bfa40	C_ACTION_8	wrong	0127f384 ??_7CCreatureAction_GenericFireProjectileWeapon@@6B@	text of CB4
+008bfa60	C_ACTION_8	wrong	0127f384 ??_7CCreatureAction_GenericFireProjectileWeapon@@6B@	
+008bfaa0	C_ACTION_8	wrong	0127f4cc ??_7CCreatureAction_GenericLoadProjectileWeapon@@6B@	text of CB4
+008bfac0	C_ACTION_8	wrong	0127f4cc ??_7CCreatureAction_GenericLoadProjectileWeapon@@6B@	
+008bfb00	C_ACTION_8	wrong	0127f614 ??_7CCreatureAction_GenericAimProjectileWeapon@@6B@	text of CB4
+008bfb20	C_ACTION_8	wrong	0127f614 ??_7CCreatureAction_GenericAimProjectileWeapon@@6B@	
+008bfb60	C_ACTION_8	wrong	0127f75c ??_7CCreatureAction_GenericLeaderCommand@@6B@	text of CB4
+008bfbc0	C_ACTION_8	wrong	0127f8a4 ??_7CCreatureAction_UnblockableMidAttack@@6B@	text of CB4
+008bfc20	C_ACTION_8	wrong	0127f9f4 ??_7CCreatureAction_DiagonalStrafeBL@@6B@	text of CB4
+008bfc40	C_ACTION_8	wrong	0127f9f4 ??_7CCreatureAction_DiagonalStrafeBL@@6B@	text of CB4
+008bfc80	C_ACTION_8	wrong	0127fb3c ??_7CCreatureAction_DiagonalStrafeBR@@6B@	text of CB4
+008bfca0	C_ACTION_8	wrong	0127fb3c ??_7CCreatureAction_DiagonalStrafeBR@@6B@	text of CB4
+008bfce0	C_ACTION_8	wrong	0127fc84 ??_7CCreatureAction_StrafeForward@@6B@	text of CB4
+008bfd00	C_ACTION_8	wrong	0127fc84 ??_7CCreatureAction_StrafeForward@@6B@	text of CB4
+008bfd40	C_ACTION_8	wrong	0127fdcc ??_7CCreatureAction_StrafeBackward@@6B@	text of CB4
+008bfd60	C_ACTION_8	wrong	0127fdcc ??_7CCreatureAction_StrafeBackward@@6B@	text of CB4
+008bfda0	C_ACTION_8	wrong	0127ff14 ??_7CCreatureAction_Ambush@@6B@	text of CB4
+008bfe00	C_ACTION_8	wrong	0128005c ??_7CCreatureAction_BodgeSideStrike@@6B@	text of CB4
+008c27b0	C_ACTION_8	wrong	01280a44 ??_7CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@6B@	text of CB4
+008c4ea0	C_ACTION_8	wrong	01281024 ??_7CCreatureAction_ScorpionCharge@@6B@	text of CB4
+008c5370	C_ACTION_8	wrong	01280d84 ??_7CCreatureAction_WaspQueenDie@@6B@	
+008c5b30	C_ACTION_8	no table error	01280d84 ??_7CCreatureAction_WaspQueenDie@@6B@	
+008c9cc0	C_ACTION_8	wrong	0128206c ??_7CCreatureAction_HobbeLungeAttack@@6B@	text of CB4
+008c9d20	C_ACTION_8	wrong	0128206c ??_7CCreatureAction_HobbeLungeAttack@@6B@	text of CB4
+008cc370	C_ACTION_8	wrong	01282cec ??_7CCreatureAction_SheatheWeapons@@6B@	
+008ccbd0	C_ACTION_8	wrong	0128390c ??_7CCreatureAction_BalverineDropInFromSky@@6B@	text of CB4
+008ccc10	C_ACTION_8	wrong	0128390c ??_7CCreatureAction_BalverineDropInFromSky@@6B@	text of CB4
+008ccc50	C_ACTION_8	wrong	01283a54 ??_7CCreatureAction_BalverineLungeAttack@@6B@	text of CB4
+008cccb0	C_ACTION_8	wrong	01283ba4 ??_7CCreatureAction_BalverineBreakOffFromCombat@@6B@	text of CB4
+008cccd0	C_ACTION_8	wrong	01283ba4 ??_7CCreatureAction_BalverineBreakOffFromCombat@@6B@	text of CB4
+008ccd10	C_ACTION_8	wrong	01283cec ??_7CCreatureAction_BalverineBreakOffFromCombatLong@@6B@	text of CB4
+008ce040	C_ACTION_8	wrong	01284254 ??_7CCreatureAction_CastAssassinRush@@6B@	text of CB4
+008ce100	C_ACTION_8	wrong	01284254 ??_7CCreatureAction_CastAssassinRush@@6B@	
+008ce1b0	C_ACTION_8	wrong	01284254 ??_7CCreatureAction_CastAssassinRush@@6B@	
+008ce290	C_ACTION_8	wrong	0128439c ??_7CCreatureAction_CastBattleCharge@@6B@	text of CB4
+008ce2f0	C_ACTION_8	wrong	0128439c ??_7CCreatureAction_CastBattleCharge@@6B@	
+008ce340	C_ACTION_8	wrong	0128439c ??_7CCreatureAction_CastBattleCharge@@6B@	
+008ce3c0	C_ACTION_8	wrong	0128439c ??_7CCreatureAction_CastBattleCharge@@6B@	
+008ce4b0	C_ACTION_8	wrong	01284664 ??_7CCreatureAction_BattleChargeImpact@@6B@	
+008ce570	C_ACTION_8	wrong	012847c4 ??_7CCreatureAction_BattleChargeMiss@@6B@	
+008ce6f0	C_ACTION_10	wrong	01284bdc ??_7CCreatureAction_CastSkillMultiArrow@@6B@	
+008ce900	C_ACTION_10	wrong	01284bdc ??_7CCreatureAction_CastSkillMultiArrow@@6B@	
+008d5200	C_ACTION_9	wrong	01285544 ??_7CCreatureAction_FireMissileTest@@6B@	text of CB4
+008d5280	C_ACTION_9	wrong	01285544 ??_7CCreatureAction_FireMissileTest@@6B@	text of CB4
+008e45b0	C_ACTION_8	wrong	01286334 ??_7CCreatureAction_ScorpionTailWithdraw@@6B@	text of CB4
+008e4640	C_ACTION_8	wrong	01286494 ??_7CCreatureAction_ScorpionTailPlunge@@6B@	text of CB4
+008e46d0	C_ACTION_8	wrong	012865dc ??_7CCreatureAction_ScorpionSummon@@6B@	text of CB4
+008e49c0	C_ACTION_8	wrong	01286d94 ??_7CCreatureAction_SnapDragonOutOf@@6B@	text of CB4
+008e6a70	C_ACTION_8	wrong	0128764c ??_7CCreatureAction_CastStrengthMultiStrike@@6B@	text of CB4
+008ed650	C_ACTION_9	wrong	01287fc4 ??_7CCreatureAction_Die@@6B@	text of CB4
+008f4ef0	C_ACTION_8	wrong	0128868c ??_7CCreatureAction_DragonRetreat@@6B@	
+008f4f40	C_ACTION_8	wrong	012887d4 ??_7CCreatureAction_DragonSwoop@@6B@	
+009082d0	C_ACTION_8	wrong	0128e8e4 ??_7CCreatureAction_TrollGetProjectile@@6B@	text of CB4
+00910570	C_ACTION_10	wrong	01276c2c ??_7CCreatureAction_GetUpFromSitting@@6B@	
+00916590	C_ACTION_9	wrong	0128fbf4 ??_7CCreatureAction_PickUpGoods@@6B@	text of CB4
+00938a10	C_ACTION_10	wrong	01276c2c ??_7CCreatureAction_GetUpFromSitting@@6B@	
+0093afc0	C_ACTION_10	no table error	01276c2c ??_7CCreatureAction_StandUp@@6B@	
+00945410	C_ACTION_9	wrong	01292bc4 ??_7CCreatureAction_GetItemOutOfPocket@@6B@	text of CB4
+00953120	C_ACTION_8	wrong	01293404 ??_7CCreatureAction_DragonRearUpFull@@6B@	text of CB4
+009531c0	C_ACTION_8	wrong	0129354c ??_7CCreatureAction_SnapDragon@@6B@	text of CB4
+00953260	C_ACTION_8	wrong	0129369c ??_7CCreatureAction_SnapDragonFast@@6B@	text of CB4
+00953300	C_ACTION_8	wrong	012937ec ??_7CCreatureAction_DragonRoar@@6B@	text of CB4
+00953370	C_ACTION_8	wrong	01293934 ??_7CCreatureAction_DragonLand@@6B@	text of CB4
+0095cb80	C_ACTION_8	wrong	0129519c ??_7CCreatureAction_QueenHornetShootBabies@@6B@	text of CB4
+009621f0	C_ACTION_10	wrong	012960c4 ??_7CCreatureAction_IceTrollIcicleAttack@@6B@	text of CB4
+00962920	C_ACTION_8	wrong	012960c4 ??_7CCreatureAction_IceTrollIcicleAttack@@6B@	text of CB4
+00967a20	C_ACTION_10	no table error	012964dc ??_7CCreatureAction_PutDownJug@@6B@	
+0096af60	C_ACTION_10	wrong	012969e4 ??_7CCreatureAction_WhisperJumpIntoSky@@6B@	text of CB4
+0096c010	C_ACTION_8	wrong	012969e4 ??_7CCreatureAction_WhisperJumpIntoSky@@6B@	text of CB4
+00976f30	C_ACTION_8	wrong	012978a4 ??_7CCreatureAction_JackShotFloat@@6B@	text of CB4
+0097c760	C_ACTION_8	wrong	01298a04 ??_7CCreatureAction_ScorpionUnblockableLeftTurnAttack@@6B@	text of CB4
+0097c830	C_ACTION_8	wrong	01298b6c ??_7CCreatureAction_ScorpionUnblockableRightTurnAttack@@6B@	text of CB4

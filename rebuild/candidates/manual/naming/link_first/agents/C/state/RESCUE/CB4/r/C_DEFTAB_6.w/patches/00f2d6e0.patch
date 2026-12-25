@@ -1,0 +1,12 @@
+--- a/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp
++++ b/rebuild/src/compiled/00/f2/CScriptDef_Transfer_00f2d6e0.cpp
+@@ -53,6 +53,9 @@
+ #include "engine/CVectorMap.h"
+ #include "fable_persist_context.h"
+ #include "engine/CScriptDef.h"
++// Scaffolding, not retail. Slot 1 of the two wrapper tables are the homes 0x00F35170 and 0x00F35970: declared only, so this object holds no copy of them.
++template <> void CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Resize(long size);
++template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
+ 
+ // Compiled ahead of the row (retail 0x0049B8D0, landed): see the header comment.
+ template void CPersistContext::TransferVector<CCharString>(const char*, std::vector<CCharString,std::allocator<CCharString> >&);

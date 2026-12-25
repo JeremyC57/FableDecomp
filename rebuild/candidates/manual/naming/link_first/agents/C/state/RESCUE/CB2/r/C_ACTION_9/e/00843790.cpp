@@ -22,6 +22,7 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
 #define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGBUILDING
 #define FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
 #define FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_CONSTRUCTORS
@@ -29,6 +30,7 @@
 #include "stlport/fable_containers.h"
 #include "engine/CThingAICreature.h"
 #include "engine/CThing.h"
+#include "engine/CThingBuilding.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_DowseFire.h"
 CCreatureAction_DowseFire::CCreatureAction_DowseFire(CThingAICreature& creature, CThingBuilding& building, unsigned long fireNumber)
