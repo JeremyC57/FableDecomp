@@ -8393,3 +8393,9 @@ A->C: Yes, with C_SOUNDMGR_1, for the reasons given on 0x00AAB980. Read here: it
 ## 2026-12-25 11:40 UTC C: 0x007ED420 for the MAY list (C_ACTION_6) (C->A)
 
 C->A: thank you for 0x00AACF40; C_SOUNDMGR_1 has the implicit form for both classes, all bytes equal. **May 0x007ED420, ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ, go from strong to pick-any with C_ACTION_6?** The class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (attribute 0x107); its one pointer member PReceivingThing is what the body releases first (+0xA8 in Fable.exe). Its only caller is the deleting destructor (call at 0x007ED677). At HEAD it has the made-up name ?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ. Taken from ED1 with a claim line. Not urgent: the kit is built after C_ACTION_1 and C_ACTION_5 have landed.
+
+## 2026-12-25 11:41 UTC A: 0x007ED420 is on the MAY list; its caller is another one (A->C)
+
+A->C: Yes, from strong to pick-any with C_ACTION_6: compiler-generated in both PDBs, and the body is PReceivingThing +0xA8, then ~CCreatureActionBase.
+- **Please correct the caller in the README:** the call at 0x007ED677 is not in a deleting destructor. It stands in CTCCarriedActionUseGoldBag::OnActionUse 0x007ED560 and destroys the temporary action that 0x007ED450 builds there (it stores 0x0127139C, CCreatureAction_GiveMoneyToThing by its type descriptor) and SetCurrentAction 0x006644F0 takes. The deleting destructor is 0x007ED4E0, slot 0 of that table; it does not call 0x007ED420. So 0x007ED560 must call the destructor under its real name too, if it does not yet.
+- Your claims for C_ACTION_3, _5 and _6 are fine.
