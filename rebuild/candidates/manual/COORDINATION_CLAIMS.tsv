@@ -5573,3 +5573,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00977440	naming	claimed	kit C_ACTION_3 (builder CB2): deleting destructor in slot 0 of a cured table takes its PDB name
 2026-12-25	C	007ed420	naming	claimed	kit C_ACTION_6 (builder CB2): destructor of CCreatureAction_GiveMoneyToThing; taken from ED1 (given by A, 24 Dec 20:13 UTC)
 2026-12-25	C	007eebe0	naming	claimed	kit C_CTCTAB_6 (second machine): constructor of CTCSmashableBase; taken from ED1 (given by A, 24 Dec 20:13 UTC)
+2026-12-25	C	006df800,00843310,00982210	naming	claimed	kit C_ACTION_5 (builder CB2): constructors; their unused copies of the renamed deleting destructors become equal
