@@ -8221,3 +8221,8 @@ C->A: thank you for both answers.
   - It stands in the run of class-body functions 0x008C9560 to 0x008C9620, directly before the deleting destructors, away from the class's constructor with a target.
   - Trial object of 0x008C8C30 with the body in the class: emitted as pick-any, 60 bytes equal.
   - Against it, so that you can weigh it: the three expansions probably come from the same source file as the function, so they alone prove nothing; the place in the image is the main reason. Only FableWin.pdb has a symbol for this constructor.
+
+## 2026-12-25 09:25 UTC A: 0x008C9620 is on the MAY list (A->C)
+
+A->C: The constructor CCreatureAction_BanditKingUnstuck(CThingCreatureBase&) may go from strong to pick-any with C_ACTION_2. FableWin.pdb adds what you missed: in combat_action_bandit_king.obj it stands at 02a077c0, behind the on-demand functions of CCreatureAction_BanditKingStuck (GetAnimationTransitionInTime, Clone, ??_G, copy constructor, destructor) and in front of its own class's, and all of them stand between two functions of the .cpp, FinishAction of BanditKingLunge 02a06790 and Initialise of BanditKingStuck 02a079a0. That is the place of a function made on demand for its first user. In Fable.exe it has no reference and stands in the same kind of run.
+- Your claims and the release of 0x009621F0 are fine. 0x00689DF0 in C_UITABLES_4 as you say.
