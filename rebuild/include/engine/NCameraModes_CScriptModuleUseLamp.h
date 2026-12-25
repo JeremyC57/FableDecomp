@@ -7,6 +7,9 @@
 namespace NCameraModes {
 class CScriptModuleUseLamp : public CScriptModuleSelfTerminateBase {
 public:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+    CScriptModuleUseLamp(const CThing& creature, const CThing& lamp, long duration);   // 0x00853120
+#endif
     virtual void Update();
     virtual bool IsShortenOnOcclusion() const;
 protected:

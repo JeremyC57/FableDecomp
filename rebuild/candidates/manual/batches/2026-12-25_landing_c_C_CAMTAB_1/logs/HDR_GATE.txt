@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/56/NCameraModesCCameraPointModeBase_CCameraPointModeBase_0056e2d0_test.cpp: gains SHARED_HEADER_AVAILABLE C3DVector (engine/C3DVector.h)
+NOTE	rebuild/tests/00/56/NCameraModesCCameraPointModeBase_CCameraPointModeBase_0056e2d0_test.cpp: gains SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+NOTE	rebuild/src/compiled/00/56/NCameraModesCCameraPointModeBase_scalardeletingdestructor_0056e2f0.cpp: new local class CReference (no shared header)

@@ -1,0 +1,9 @@
+??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@XZ
+??0CCPPointerInfo@@QAE@KP6IXPAX@Z0@Z
+??C?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ
+??D?$CCountedPointer@VCBase@NCameraModes@@@@QBEAAVCBase@NCameraModes@@XZ
+?Get3DEngine@CDisplayEngine@@QAEAAVCIEngine@@XZ
+?Get@?$CCountedPointer@VCBase@NCameraModes@@@@QBEPAVCBase@NCameraModes@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetDisplayEngine@CMainGameComponent@@QAEAAVCDisplayEngine@@XZ
+?ReleaseData@?$CCountedPointer@VCBase@NCameraModes@@@@QAEXXZ

@@ -1,0 +1,8 @@
+selection	2	2	same
+size	20	20	same
+value	0	0	same
+bytes	3cdb57f9743a673d740082e3b90a28cac55c12c7	3cdb57f9743a673d740082e3b90a28cac55c12c7	same
+relocs	2	2	same
+  reloc	+7	type 20	??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+  reloc	+10	type 20	??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+IDENTICAL

@@ -1,0 +1,9 @@
+selection	2	2	same
+size	28	28	same
+value	0	0	same
+bytes	8c67b47e8bf5136a5153fc24b7edb8575e1ecc5f	8c67b47e8bf5136a5153fc24b7edb8575e1ecc5f	same
+relocs	3	3	same
+  reloc	+b	type 6	??_7CCameraPointModeBase@NCameraModes@@6B@
+  reloc	+10	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+18	type 20	??1CBase@NCameraModes@@UAE@XZ
+IDENTICAL

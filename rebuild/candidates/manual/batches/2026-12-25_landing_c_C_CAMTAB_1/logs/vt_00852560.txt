@@ -1,0 +1,5 @@
+00852560.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+00852560.obj ??_7CScriptModuleFOVZoom@NCameraModes@@6B@ retail 01275a1c slots 9 OK notes 0
+  0 OK 00854480 ??_ECScriptModuleFOVZoom@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+GATE2 OK

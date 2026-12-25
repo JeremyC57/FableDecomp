@@ -1,14 +1,4 @@
-struct CScriptModuleTavernGame {
-    void* vftable;
-};
-
-void __fastcall CScriptModuleTavernGame_dtor(CScriptModuleTavernGame* game);
-void operator delete(void*);
-
-void* __fastcall CScriptModuleTavernGame_scalar_deleting_destructor(CScriptModuleTavernGame* game, int edx_unused, unsigned int flags)
-{
-    CScriptModuleTavernGame_dtor(game);
-    if (flags & 1)
-        operator delete(game);
-    return game;
-}
+// (no comment at HEAD)
+// Leaf: ??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z
+// TU: thin row of 0x005ED240, whose object makes this function. No code of its own.
+#include "../src/compiled/00/5e/NCameraModesCScriptModuleTavernGame_CScriptModuleTavernGame_005ed240.cpp"

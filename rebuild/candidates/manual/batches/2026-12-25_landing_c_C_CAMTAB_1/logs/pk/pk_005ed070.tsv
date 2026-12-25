@@ -1,0 +1,14 @@
+# leaf ??0CScriptModuleBase@NCameraModes@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+EQ	EQ	00487050	b,c	pickany	46	46	n	n	??0CRightHandedSet@@QAE@ABVC3DVector@@0@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	005ed120	b,c	pickany	34	34	n	n	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?ReferenceDestructor@?A0xabdb1b2a@@YAXAAVCScriptModuleBase@NCameraModes@@@Z

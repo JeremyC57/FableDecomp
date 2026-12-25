@@ -6,26 +6,15 @@
 //          const CDefPointer<const CCameraModeDef>&) @ 0x0084E420 (as the landed CSACCombat ctor 0x008733D0 declares it).
 // Shape: `new` null-tests the block; CFirstPerson's constructor is inline and only stores its vtable 0x012776AC after the root ctor
 //        (no members of its own are initialised); a null block returns 0.
-class CGameCameraManager;
-class CCameraModeDef;
-template <class T> class CDefPointer;
-namespace NCameraModes {
-class CBase { public:
-    virtual void v00();
-    float         DefaultFOV;                      // +0x04
-    unsigned char _body[0x9c];                     // +0x08..+0xa3 (retail)
-    CBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
-};
-struct CFirstPerson : CBase {                      // vtable 0x012776AC, 0xd4 bytes
-    unsigned char _body[0xd4 - 0xa4];
-    virtual void v00();
-    CFirstPerson(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def) : CBase(manager, def) { }
-    struct CFirstPersonInit {
-        virtual CBase* Alloc(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def) const;
-    };
-};
-CBase* CFirstPerson::CFirstPersonInit::Alloc(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def) const
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_C3DVECTOR_PACKED
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#include "engine/NCameraModes_CFirstPerson.h"
+
+NCameraModes::CBase* NCameraModes::CFirstPerson::CFirstPersonInit::Alloc(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) const
 {
-    return new CFirstPerson(manager, def);
-}
+    return new CFirstPerson(cam_man, cam_mode_def);
 }

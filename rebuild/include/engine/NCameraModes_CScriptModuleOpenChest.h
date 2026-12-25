@@ -7,6 +7,9 @@
 namespace NCameraModes {
 class CScriptModuleOpenChest : public CScriptModuleSelfTerminateBase {
 public:
+#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+    CScriptModuleOpenChest(const CThing& creature, const CThing& chest, long duration);   // 0x008530B0
+#endif
     virtual void Update();
     virtual bool IsShortenOnOcclusion() const;
 protected:

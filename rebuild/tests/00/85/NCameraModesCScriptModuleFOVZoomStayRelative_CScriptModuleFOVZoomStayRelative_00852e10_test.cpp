@@ -31,6 +31,9 @@
 #pragma comment(linker, "/alternatename:?OnInitLeaf@CScriptModuleFOVZoom@NCameraModes@@MAEXXZ=_Never")
 #pragma comment(linker, "/alternatename:?ResetCameraOnEnd@CScriptModuleFOVZoom@NCameraModes@@UBE_NXZ=_Never")
 #pragma comment(linker, "/alternatename:?Update@CScriptModuleFOVZoomStayRelative@NCameraModes@@UAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?IsShortenOnOcclusion@CScriptModuleBase@NCameraModes@@UBE_NXZ=_Never")
+#pragma comment(linker, "/alternatename:?OnInitLeaf@CScriptModuleBase@NCameraModes@@MAEXXZ=_Never")
+#pragma comment(linker, "/alternatename:?ResetCameraOnEnd@CScriptModuleBase@NCameraModes@@UBE_NXZ=_Never")
 unsigned long GFastOneOverSqrtTable[128]={106,103,100,98,95,92,90,87,85,83,80,78,76,74,72,70,68,66,64,62,60,58,56,54,52,51,49,47,46,44,42,41,39,38,36,35,33,32,31,29,28,26,25,24,22,21,20,19,17,16,15,14,13,12,10,9,8,7,6,5,4,3,2,1,255,252,248,244,240,237,233,230,226,223,220,217,214,211,208,205,202,199,196,193,191,188,185,183,180,178,176,173,171,168,166,164,162,160,158,155,153,151,149,147,145,143,142,140,138,136,134,133,131,129,127,126,124,122,121,119,118,116,115,113,112,110,109,107};
 struct V3 { float X, Y, Z; };
 extern "C" void* __fastcall CallRow(void* self, int edx, void* thing_vptr, void* thing_pdata, const V3* look, const V3* start,

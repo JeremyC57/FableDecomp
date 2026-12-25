@@ -1,3 +1,42 @@
+#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
+#define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
+// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
+// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
+#include "engine/NCameraModes_CBase.h"
+namespace NCameraModes {
+class CStringAndCageBase : public CBase {
+public:
+    CStringAndCageBase(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float string_length, float cage_radius, float height_offset)
+        : CBase(cam_man, cam_mode_def), DesiredHeightOffset(height_offset), DesiredStringLength(string_length), DesiredCageRadius(cage_radius),
+          NextAutoGoBehindWF(-1), TimerForExpansion(-1) {}
+    virtual ~CStringAndCageBase() {}
+    virtual void Update();                                       // slot 1, 0x008728C0
+    virtual void OnInit();                                       // slot 21, 0x00872630
+    virtual void OnDie();                                        // slot 22, 0x0069DD00
+    virtual void OnReset();                                      // slot 23, 0x00871EC0
+    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x0069DD10
+    virtual bool IsStringAndCage() const;                        // slot 14, 0x0069DD20
+    virtual bool IsAvoidLandscape() const;                       // slot 9, 0x0069DD30
+protected:
+    virtual C3DVector GetStringBaseOffset() const;               // slot 24, 0x0069DD40
+    virtual C3DVector GetCageBaseOffset() const;                 // slot 25, 0x0069DD60
+    virtual void SetUpPhysics();                                 // slot 26, 0x0069DD80
+    virtual bool IsZTargeting() const;                           // slot 27, 0x0069DD90
+    virtual bool IsAutoGoBehind() const;                         // slot 28, 0x0069DDA0
+    virtual float GetAutoGoBehindTime() const;                   // slot 29, 0x0069DDB0
+    virtual void SetSACPosition(const C3DVector& pos);           // slot 30, 0x0069DDC0
+    virtual bool IsDriftToMaxStringLength() const;               // slot 31, 0x0069DDE0
+private:
+    float DesiredHeightOffset, DesiredStringLength, DesiredCageRadius;
+    float CurrentHeightOffset, CurrentStringLength, CurrentCageRadius;
+    long NextAutoGoBehindWF, TimerForExpansion;
+    bool DriftToMaxStringLength;
+};
+}
+FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCageBase) == 0xc8);
+#endif
+#else
 #ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
 #define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
 #include "engine/NCameraModes_CBase.h"
@@ -81,3 +120,4 @@ public:
 };
 }
 #endif
+#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL

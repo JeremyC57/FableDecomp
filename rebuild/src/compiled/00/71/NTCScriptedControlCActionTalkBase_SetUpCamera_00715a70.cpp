@@ -43,6 +43,7 @@
 #define FABLE_RETAIL_STLP_VECTOR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
 namespace NCameraModes { class CScriptModuleBase; }
 #include "fable_string.h"
 #include "engine/C3DVector.h"
@@ -65,6 +66,8 @@ namespace NCameraModes { class CScriptModuleBase; }
 #include "engine/CThingSearchTools.h"
 #include "engine/CThingFilter_None.h"
 #include "engine/GFFloatToLongNear.h"
+#include "engine/NCameraModes_CScriptModuleGoToLookAt.h"
+#include "engine/NCameraModes_CScriptModuleFullTransition.h"
 
 // Enumerators: installed-game misc_def_types.h; the CONVERSATION_* spellings are the landed ones (0x00712340, 0x00719A70).
 enum EConversationProtagonist { CONVERSATION_PROTAGONIST_NONE = 0, CONVERSATION_PROTAGONIST_SPEAKER = 1, CONVERSATION_PROTAGONIST_SPEAKEE = 2 };
@@ -94,36 +97,6 @@ class CSubtitledMessage { public:                                               
         EConversationCameraView CameraView;             // +0x14
     };
 };
-
-namespace NCameraModes {                                                        // no engine header; layout = Ego_r.pdb CScriptModuleBase (0x4C)
-class CScriptModuleBase { public:
-    CScriptModuleBase();                                                        // 0x005ED070
-    virtual ~CScriptModuleBase();
-    CIntelligentPointer<CThing> PCamPoint;                                      // +0x04
-    CIntelligentPointer<const CThing> PThingOrigin;                             // +0x0C
-    C3DVector CoordOrigin;                                                      // +0x14
-    float CoordAxis[6];                                                         // +0x20 CRightHandedSet
-    void* POwner;                                                               // +0x38 CBase*
-    CGameCameraManager* PCameraManager;                                         // +0x3C
-    bool SelfTerminate;                                                         // +0x40
-    bool ShortenOnCollision;                                                    // +0x41
-    long CutOutOverride;                                                        // +0x44
-    float FOVOverride;                                                          // +0x48
-};
-class CScriptModuleGoToLookAt : public CScriptModuleBase { public:              // vtable 0x012657D8; ctor text = landed 0x007187C0
-    CScriptModuleGoToLookAt(const C3DVector& goTo, const C3DVector& lookAt)
-        : CScriptModuleBase(), m_pLookAtThing(), m_goToPosition(goTo), m_lookAtPosition(lookAt) { }
-    virtual ~CScriptModuleGoToLookAt();
-    CIntelligentPointer<const CThing> m_pLookAtThing;                           // +0x4C (vtable 0x01237F1C)
-    C3DVector m_goToPosition;                                                   // +0x54
-    C3DVector m_lookAtPosition;                                                 // +0x60
-};
-class CScriptModuleFullTransition : public CScriptModuleBase { public:              // Ego_r 0x00827260 / FableWin 0x0283C7F0 ??0CScriptModuleFullTransition@NCameraModes@@QAE@ABVC3DVector@@000J@Z
-    CScriptModuleFullTransition(const C3DVector& lookTo1, const C3DVector& lookFrom1, const C3DVector& lookTo2,
-                                              const C3DVector& lookFrom2, long frames);   // 0x008525F0
-    unsigned char _pad4c[0x80 - 0x4c];
-};
-}
 
 namespace NTCScriptedControl {
 class CActionTalkBase : public CTCScriptedControl::CActionBase {               // member names as the landed 0x00716DE0 / 0x00716B30
@@ -365,7 +338,7 @@ void NTCScriptedControl::CActionTalkBase::SetUpCamera(const CSubtitledMessage::C
             frames = GFFloatToLongNear((float)CMainGameComponent::GetConstantFPS() * 0.8f);
         module.Reset(new NCameraModes::CScriptModuleFullTransition(at_pos, camera_pos, at_start, from_end, frames));
     }
-    module->CutOutOverride = 1;
-    module->FOVOverride = 0.2f;
+    module->SetCutOutOverride(true);
+    module->SetFOVOverride(0.2f);
     GetCameraManager().SetGameScriptedCameraMode(module, true);
 }

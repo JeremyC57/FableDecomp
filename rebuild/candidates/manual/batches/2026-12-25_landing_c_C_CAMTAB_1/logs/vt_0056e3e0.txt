@@ -1,0 +1,3 @@
+0056e3e0.obj ??_7CSnapToPoint@NCameraModes@@6B@ retail 0124de5c slots 30 OK notes 0
+  0 OK 0056e3e0 ??_ECSnapToPoint@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

@@ -1,0 +1,7 @@
+# leaf ??_GCCameraPointModeBase@NCameraModes@@MAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCIntelligentPointer@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCameraPointModeBase@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	62	-	n	n	?NewCameraPointModeBase@@YAPAUCCameraPointModeBase@NCameraModes@@XZ

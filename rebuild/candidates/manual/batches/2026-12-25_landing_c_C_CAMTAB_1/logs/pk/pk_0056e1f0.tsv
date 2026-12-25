@@ -1,0 +1,19 @@
+# leaf ??_GCBase@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCCameraModeDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@std@@QAEXPAU?$_List_node@U?$pair@VC3DVector@@M@std@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@QAEXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@I@Z
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$__destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@00@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCCameraModeDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@U12@V?$allocator@U?$_List_node@U?$pair@VC3DVector@@M@std@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V1@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+EQ	EQ	0056cad0	b,c	pickany	47	47	n	n	?clear@?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	21	-	n	n	??$_Destroy@PAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@YAXPAV?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@0@Z
+EQ	EQ	0056cf20	a2,b,c	pickany	62	62	n	y	??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1?$vector@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@V?$allocator@V?$CCountedPointer@VCSubComponentBase@NCameraModes@@@@@std@@@std@@QAE@XZ
+EQ	EQ	0056d6e0	b,c	pickany	20	20	n	n	??1CPhysicsState@NCameraModes@@QAE@XZ
+EQ	EQ	0056e0e0	a,b,c	strong	101	101	y	y	??1CBase@NCameraModes@@UAE@XZ

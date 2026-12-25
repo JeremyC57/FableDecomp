@@ -1,0 +1,10 @@
+# leaf ??0?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubComponentBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CPhysicsForceModelRigid@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CPhysicsCoordModelBase@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CPhysicsCoordRigid@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@AAVCPhysicsState@1@@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$scoped_ptr@VCPhysicsCoordModelBase@NCameraModes@@@NCameraModes@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?reset@?$scoped_ptr@VCPhysicsCoordModelBase@NCameraModes@@@NCameraModes@@QAEXPAVCPhysicsCoordModelBase@2@@Z
+EQ	EQ	008503f0	b,c	pickany	30	30	n	n	??_GCPhysicsForceModelBase@NCameraModes@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?reset@?$scoped_ptr@VCPhysicsForceModelBase@NCameraModes@@@NCameraModes@@QAEXPAVCPhysicsForceModelBase@2@@Z

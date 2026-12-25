@@ -1,0 +1,9 @@
+# leaf ??0CScriptModuleTransitionBetweenPoints@NCameraModes@@QAE@ABVC3DVector@@00JM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0048a400	c	pickany	18	18	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@XZ
+EQ	EQ	0048a4f0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	005ed120	a2,b,c	pickany	34	34	n	y	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	00854450	b,c	pickany	40	40	n	y	??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z

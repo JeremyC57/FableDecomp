@@ -1,0 +1,13 @@
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+??0C3DVector@@QAE@MMM@Z
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+??_0C3DVector@@QAEABV0@M@Z
+?CrossWithUp@C3DVector@@QBE?AV1@XZ
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?GetAccurateMagnitude@C3DVector@@QBEMXZ
+?GetDuration@CScriptModuleSelfTerminateBase@NCameraModes@@IBEJXZ
+?GetOwner@CScriptModuleBase@NCameraModes@@IAEAAVCBase@2@XZ
+?IsDead@CThing@@QBE_NXZ
+?sqrt@@YAMM@Z
+_sqrtf

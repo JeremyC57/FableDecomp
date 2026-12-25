@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleTransitionBetweenPoints::Update() -- until EndFrame step the camera position by Increment and track the thing's focal position (or drift the look-at by LookAtIncrement), then aim the camera and apply the FOV
-// Leaf: ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@QAEXXZ
+// Leaf: ?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Grade: MATCH (retry 9) -- the LookAtPos drift is written per component in the function body
 // (`LookAtPos.X = LookAtIncrement.X + LookAtPos.X;` ...): retail loads the increment first (`fld LookAtIncrement ; fadd
@@ -18,62 +18,30 @@
 // temporary copied by integer moves); the alive test is the GetPItem null test plus the raw dead bit; the focal position
 // lands in a named local (same frame slot) copied to LookAtPos (read back from the frame; the bare assignment copies through
 // the returned pointer and loads the component into eax); the drift is an inline `+=` straight into the member.
-class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
-
-#include "engine/C3DVector.h"
-
-namespace NGraphicAppearance {
-class CTCGraphicAppearance {
-public:
-    C3DVector GetCameraFocalPos(float height) const;       // 0x004C12D0
-};
-}
-using NGraphicAppearance::CTCGraphicAppearance;
-class CThing {
-public:
-    unsigned char         _pad00[0x64];
-    CTCGraphicAppearance* PTCGraphicAppearance;      // +0x64 (retail)
-    unsigned char         _pad68[0x29];
-    unsigned char         m_dead : 1;                // +0x91 bit 0
-    unsigned char         m_91_1 : 7;
-    CTCGraphicAppearance* GetPTCGraphicAppearance() const { return PTCGraphicAppearance; }
-};
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCGRAPHICAPPEARANCE_CAMERAFOCALPOS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_GETPOSITION_INLINE
+#define FABLE_RETAIL_NCAMERAMODES_CBASE_SETPOSITION_INLINE
+#define FABLE_RETAIL_PROJECTILE_SETFOV_PASS28
+#include "engine/C3DVector.h"
+#include "engine/CThing.h"
 #include "engine/CIntelligentPointer.h"
-struct CCameraState {
-    unsigned char _pad00[0x10];
-    C3DVector     LookAt;                            // +0x10
-    unsigned char _pad1c[0x38];
-    C3DVector     Position;                          // +0x54
-    unsigned char _pad60[0x24];
-    float         FOV;                               // +0x84
-};
+#include "engine/ThingAlive.h"
+#include "engine/CWorld.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearance.h"
+#include "engine/NCameraModes_CBase.h"
+#include "engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h"
 
-namespace NCameraModes {
-
-class CScriptModuleTransitionBetweenPoints {
-public:
-    void*                    __vftable;              // +0x00
-    unsigned char            _pad04[0x34];
-    CCameraState*            POwner;                 // +0x38
-    unsigned char            _pad3c[0x10];
-    CIntelligentPointer<const CThing> PThing;                 // +0x4c
-    C3DVector                Increment;              // +0x54
-    C3DVector                LookAtIncrement;        // +0x60
-    C3DVector                LookAtPos;              // +0x6c
-    C3DVector                StartPos;               // +0x78
-    long                     EndFrame;               // +0x84
-    float                    FOV;                    // +0x88
-    bool                     PreventSelfTermination; // +0x8c
-    void Update();
-};
-
-void CScriptModuleTransitionBetweenPoints::Update()
+void NCameraModes::CScriptModuleTransitionBetweenPoints::Update()
 {
     if (CWorld::GetFrame() < EndFrame) {
-        POwner->Position = POwner->Position + Increment;
-        if (PThing.GetPItem() && !((CThing*)PThing.GetPItem())->m_dead) {
-            C3DVector focal = ((CThing*)PThing.GetPItem())->GetPTCGraphicAppearance()->GetCameraFocalPos(1.0f);
+        GetOwner().SetPosition(GetOwner().GetPosition() + Increment);
+        if (IS_THING_ALIVE(PThing)) {
+            C3DVector focal = PThing.Get()->GetTCGraphicAppearance()->GetCameraFocalPos(1.0f);
             LookAtPos = focal;
         }
         else {
@@ -82,8 +50,6 @@ void CScriptModuleTransitionBetweenPoints::Update()
             LookAtPos.Z = LookAtIncrement.Z + LookAtPos.Z;
         }
     }
-    POwner->LookAt = LookAtPos;
-    POwner->FOV = FOV;
-}
-
+    GetOwner().SetObservedPos(LookAtPos);
+    GetOwner().SetFOV(FOV);
 }

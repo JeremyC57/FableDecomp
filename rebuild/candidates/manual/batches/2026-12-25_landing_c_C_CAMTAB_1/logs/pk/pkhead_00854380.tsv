@@ -1,0 +1,6 @@
+# leaf ??1CScriptModuleFOVZoom@NCameraModes@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	005ed120	b,c	pickany	34	34	n	n	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	36	-	n	n	?DestroyModule@@YAXPAVCScriptModuleFOVZoom@NCameraModes@@@Z

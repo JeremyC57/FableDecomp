@@ -1,0 +1,27 @@
+SELECTION_CHANGE 0056cf20 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+SELECTION_CHANGE 0056d6e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CPhysicsState@NCameraModes@@QAE@XZ
+SELECTION_CHANGE 0056e1f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCBase@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 0056e2d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCameraPointModeBase@NCameraModes@@MAE@XZ
+SELECTION_CHANGE 005ed420 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00637830 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 0069e700 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptedControl@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 007187c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScriptModuleGoToLookAt@NCameraModes@@QAE@ABVC3DVector@@0@Z
+SELECTION_CHANGE 00718810 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 007ab4b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 0084fcf0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CPhysicsTargetModelGoTo@NCameraModes@@QAE@AAVCBase@1@ABVCGameCameraManager@@@Z
+SELECTION_CHANGE 00854450 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 008544c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00854580 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 008545b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleFullTransition@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 008545d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleSpline@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00873490 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCZTargetNew@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00873b20 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00873b40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCFirstPerson@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 00874cc0 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00874e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 0087b640 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 008aae80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScriptModuleDolly@NCameraModes@@QAE@ABVC3DVector@@0AAM@Z
+SELECTION_CHANGE 008aaed0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE 008aaef0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CScriptModuleDollyThing@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@AAM@Z
+SELECTION_CHANGE 008aaf30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z
+SELECTION_CHANGE summary: 90 rows measured, 64 unchanged, 26 changed, 0 not measured

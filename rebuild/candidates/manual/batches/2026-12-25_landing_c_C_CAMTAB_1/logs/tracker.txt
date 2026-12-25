@@ -1,0 +1,44 @@
+moves 41 expected 41
+
+MOVE	0056cf20	split_unknown	->	agree_std	1	??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ
+MOVE	0056d6e0	generated_linkonly	->	agree_pdb	1	??1CPhysicsState@NCameraModes@@QAE@XZ
+MOVE	0056e1f0	agree_unverified	->	agree_pdb	1	??_GCBase@NCameraModes@@UAEPAXI@Z
+MOVE	005ed0e0	agree_unverified	->	agree_pdb	1	?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ
+MOVE	005ed120	split_fixable	->	agree_pdb	1	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+MOVE	005ed210	split_fixable	->	agree_pdb	1	??1CScriptModuleGoToLookInDirection@NCameraModes@@UAE@XZ
+MOVE	005ed420	agree_unverified	->	agree_pdb	1	??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z
+MOVE	00637830	agree_unverified	->	agree_pdb	1	??_GCMoveOnCylinder@NCameraModes@@UAEPAXI@Z
+MOVE	0069e060	agree_unverified	->	agree_pdb	1	?GetObservedThingCurrentMeshHeight@CScriptedControl@NCameraModes@@UBEMXZ
+MOVE	0069e6b0	agree_std	->	agree_pdb	1	??_GCStringAndCage@NCameraModes@@UAEPAXI@Z
+MOVE	0069e700	agree_unverified	->	agree_pdb	1	??_GCScriptedControl@NCameraModes@@UAEPAXI@Z
+MOVE	00718810	agree_unverified	->	agree_pdb	1	??_GCScriptModuleGoToLookAt@NCameraModes@@UAEPAXI@Z
+MOVE	007ab4b0	agree_unverified	->	agree_pdb	1	??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z
+MOVE	0084e420	split_fixable	->	agree_pdb	1	??0CBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@@Z
+MOVE	00850670	agree_std	->	agree_pdb	1	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelGotoOutsideSimple@2@VCPhysicsCoordCartesian@2@@NCameraModes@@UAEPAXI@Z
+MOVE	00851e50	agree_unverified	->	agree_pdb	1	?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ
+MOVE	00851ed0	split_unknown	->	agree_pdb	1	?SetUpTransitionCamera@CScriptModuleTransitionBetweenPoints@NCameraModes@@AAEXABVC3DVector@@000JM@Z
+MOVE	00853260	agree_unverified	->	agree_pdb	1	?IsFinished@CScriptModuleSpline@NCameraModes@@UBE_NXZ
+MOVE	00853580	agree_unverified	->	agree_pdb	1	?Update@CScriptModuleTransitionBetweenPoints@NCameraModes@@UAEXXZ
+MOVE	008543b0	standin	->	agree_pdb	1	?GetModuleFOV@CScriptModuleSpline@NCameraModes@@UBE_NAAM@Z
+MOVE	00854450	agree_unverified	->	agree_pdb	1	??_GCScriptModuleTransitionBetweenPoints@NCameraModes@@UAEPAXI@Z
+MOVE	008544c0	agree_unverified	->	agree_pdb	1	??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z
+MOVE	00854580	agree_unverified	->	agree_pdb	1	??_GCScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z
+MOVE	008545b0	agree_unverified	->	agree_pdb	1	??_GCScriptModuleFullTransition@NCameraModes@@UAEPAXI@Z
+MOVE	008545d0	agree_unverified	->	agree_pdb	1	??_GCScriptModuleSpline@NCameraModes@@UAEPAXI@Z
+MOVE	0085ca40	standin	->	agree_pdb	1	??_G?$CPhysicsLeaf@VCPhysicsTargetModelGoTo@NCameraModes@@VCPhysicsForceModelRigid@2@VCPhysicsCoordRigid@2@@NCameraModes@@UAEPAXI@Z
+MOVE	00873490	agree_unverified	->	agree_pdb	1	??_GCZTargetNew@NCameraModes@@UAEPAXI@Z
+MOVE	008734c0	agree_std	->	agree_pdb	1	??_GCSACCombat@NCameraModes@@UAEPAXI@Z
+MOVE	00873b20	agree_unverified	->	agree_pdb	1	??_GCSimplePointBase@NCameraModes@@UAEPAXI@Z
+MOVE	00873b40	agree_unverified	->	agree_pdb	1	??_GCFirstPerson@NCameraModes@@UAEPAXI@Z
+MOVE	00874cc0	split_unknown	->	agree_std	1	??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ
+MOVE	00874e70	agree_unverified	->	agree_pdb	1	??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z
+MOVE	0087b640	agree_unverified	->	agree_pdb	1	??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z
+MOVE	0087b660	split_fixable	->	agree_pdb	1	??1CProjectileWeapon@NCameraModes@@UAE@XZ
+MOVE	008aae80	agree_unverified	->	agree_pdb	1	??0CScriptModuleDolly@NCameraModes@@QAE@ABVC3DVector@@0AAM@Z
+MOVE	008aaed0	agree_unverified	->	agree_pdb	1	??_GCScriptModuleDolly@NCameraModes@@UAEPAXI@Z
+MOVE	008aaef0	standin	->	agree_pdb	1	??0CScriptModuleDollyThing@NCameraModes@@QAE@PAVCThing@@ABVC3DVector@@AAM@Z
+MOVE	008aaf30	agree_unverified	->	agree_pdb	1	??_GCScriptModuleDollyThing@NCameraModes@@UAEPAXI@Z
+MOVE	0125c37c	split_fixable	->	agree_pdb	1	
+MOVE	01275974	split_fixable	->	agree_pdb	1	
+MOVE	01276aec	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

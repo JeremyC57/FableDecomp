@@ -1,8 +1,4 @@
 // __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CBase { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CBase::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// Leaf: ??_GCBase@NCameraModes@@UAEPAXI@Z
+// TU: thin row of 0x0056E0E0, whose object makes this function. No code of its own.
+#include "../src/compiled/00/56/NCameraModesCBase_CBase_0056e0e0.cpp"

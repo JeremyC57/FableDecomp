@@ -1,14 +1,4 @@
-struct CProjectileWeapon {
-    void* vftable;
-};
-
-void __fastcall CProjectileWeapon_dtor(CProjectileWeapon* weapon);
-void operator delete(void*);
-
-void* __fastcall CProjectileWeapon_scalar_deleting_destructor(CProjectileWeapon* weapon, int edx_unused, unsigned int flags)
-{
-    CProjectileWeapon_dtor(weapon);
-    if (flags & 1)
-        operator delete(weapon);
-    return weapon;
-}
+// (no comment at HEAD)
+// Leaf: ??_GCProjectileWeapon@NCameraModes@@UAEPAXI@Z
+// TU: thin row of 0x00879620, whose object makes this function. No code of its own.
+#include "../src/compiled/00/87/NCameraModesCProjectileWeapon_CProjectileWeapon_00879620.cpp"

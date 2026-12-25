@@ -1,0 +1,4 @@
+# leaf ?IsFinished@CScriptModuleSpline@NCameraModes@@UBE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetPCameraPoint@CScriptModuleBase@NCameraModes@@IBEPAVCThing@@XZ

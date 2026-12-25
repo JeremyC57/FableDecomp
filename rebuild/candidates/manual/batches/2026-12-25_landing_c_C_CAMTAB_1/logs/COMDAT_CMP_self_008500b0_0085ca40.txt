@@ -1,0 +1,7 @@
+selection	2	2	same
+size	25	25	same
+value	0	0	same
+bytes	3ba4cb30162921c0e4a7aa3b18285d84c96bb155	3ba4cb30162921c0e4a7aa3b18285d84c96bb155	same
+relocs	1	1	same
+  reloc	+12	type 6	??_7CPhysicsTargetModelGoTo@NCameraModes@@6B@
+IDENTICAL

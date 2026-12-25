@@ -1,0 +1,7 @@
+# leaf ??_GCScriptModuleTavernGame@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	005ed120	b,c	pickany	34	34	n	n	??1CScriptModuleBase@NCameraModes@@UAE@XZ
+EQ	EQ	005ed150	b,c	pickany	55	55	n	y	??_GCScriptModuleBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	005ed210	a,b,c	pickany	34	34	y	y	??1CScriptModuleGoToLookInDirection@NCameraModes@@UAE@XZ
+EQ	EQ	005ed240	b,c	strong	32	32	n	n	??0CScriptModuleTavernGame@NCameraModes@@QAE@ABVC3DVector@@0@Z

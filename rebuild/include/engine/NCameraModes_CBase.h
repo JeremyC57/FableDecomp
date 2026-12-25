@@ -46,7 +46,11 @@ public:
  void TransferSubComponentsFrom(const NCameraModes::CBase & p0);
  const CThingGameObject * GetObservedThing() const;
  const NCameraModes::CPhysicsState & GetGoToPhase() const;
+#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR   // opt-in (kit C_CAMTAB_1): expanded in the constructors of CPhysicsLeaf
+ NCameraModes::CPhysicsState & GetGoToPhase() { return GoTo; }
+#else
  NCameraModes::CPhysicsState & GetGoToPhase();
+#endif
  void SetGoToPhase(const NCameraModes::CPhysicsState & p0);
 #ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_LOOKATPHASE_INLINE
  // wf16 opt-in (row 0x00803D60 CTCTargetingPlayer::UpdateProjectileTargeting): GetLookAtPhase inline in retail (the row reads

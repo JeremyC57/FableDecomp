@@ -1,12 +1,13 @@
-// Leaf: ?CScriptModuleSelfTerminateBase_IsFinished@@YI_NPAUCScriptModuleSelfTerminateBase@@@Z
-struct CScriptModuleSelfTerminateBase {
-    char pad[0x50];
-    int m_threshold; /* +0x50 */
-};
+// NCameraModes::CScriptModuleSelfTerminateBase::IsFinished: true once the world frame is past the module's end frame (EndFrame, +0x50).
+// Leaf: ?IsFinished@CScriptModuleSelfTerminateBase@NCameraModes@@UBE_NXZ
+// Name: Ego_r.pdb and FableWin.pdb; slot 2 of the class table 0x012759CC and of the tables of OpenChest, UseLamp and OpenGate.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/NCameraModes_CScriptModuleBase.h"
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
 
-class CWorld { public: static long __fastcall GetFrame(); };   // 0x0049D870 ?GetFrame@CWorld@@SIJXZ
-
-bool __fastcall CScriptModuleSelfTerminateBase_IsFinished(CScriptModuleSelfTerminateBase* self)
+bool NCameraModes::CScriptModuleSelfTerminateBase::IsFinished() const
 {
-    return CWorld::GetFrame() > self->m_threshold;
+    return CWorld::GetFrame() > EndFrame;
 }

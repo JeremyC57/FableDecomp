@@ -1,0 +1,7 @@
+008544c0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008544c0.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+008544c0.obj ??_7CScriptModuleFOVZoomStayRelative@NCameraModes@@6B@ retail 01275a94 slots 9 OK notes 0
+  0 OK 008544c0 ??_ECScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

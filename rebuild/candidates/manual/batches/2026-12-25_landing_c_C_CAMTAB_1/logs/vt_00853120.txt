@@ -1,0 +1,13 @@
+00853120.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00853120.obj ??_7CScriptModuleBase@NCameraModes@@6B@ retail 01255f74 slots 9 OK notes 0
+  0 OK 005ed150 ??_ECScriptModuleBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+00853120.obj ??_7CScriptModuleOpenChest@NCameraModes@@6B@ retail 01275abc slots 9 OK notes 0
+  0 OK 00854500 ??_ECScriptModuleOpenChest@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (48)
+00853120.obj ??_7CScriptModuleOpenGate@NCameraModes@@6B@ retail 01275b0c slots 9 OK notes 0
+  0 OK 00854580 ??_ECScriptModuleOpenGate@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (40)
+00853120.obj ??_7CScriptModuleSelfTerminateBase@NCameraModes@@6B@ retail 012759cc slots 9 OK notes 0
+  0 OK 00854410 ??_ECScriptModuleSelfTerminateBase@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (55)
+00853120.obj ??_7CScriptModuleUseLamp@NCameraModes@@6B@ retail 01275ae4 slots 9 OK notes 0
+  0 OK 00854540 ??_ECScriptModuleUseLamp@NCameraModes@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

@@ -1,0 +1,5 @@
+# leaf ??_GCStringAndCage@NCameraModes@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??0CStringAndCageBase@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CStringAndCageBase@NCameraModes@@UAE@XZ
+EQ	EQ	0069de00	b,c	pickany	36	36	n	y	??_GCStringAndCageBase@NCameraModes@@UAEPAXI@Z
+EQ	EQ	0069de30	b,c	strong	104	104	n	n	??0CStringAndCage@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@MMM_NMM@Z
