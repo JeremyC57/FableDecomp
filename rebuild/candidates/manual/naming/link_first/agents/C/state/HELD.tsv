@@ -83,3 +83,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 82	C_DEFTAB_4F	95	2c9bdffd07	6f07d5e0af	KIT_C_DEFTAB_4F_GATES_PASS	agents/C/kits/C_DEFTAB_4F	nothing
 83	C_NYMPH_1	9	60176e0e17	f418dcd386	KIT_C_NYMPH_1_GATES_PASS	agents/C/kits/C_NYMPH_1	nothing
 84	C_LISTBASE_1	12	a40a0427af	16ea07bb6f	KIT_C_LISTBASE_1_GATES_PASS	agents/C/kits/C_LISTBASE_1	nothing
+85	C_CAMTAB_1	90	a64b6ad96e	10890224b8	KIT_C_CAMTAB_1_GATES_PASS	agents/C/kits/C_CAMTAB_1	nothing
