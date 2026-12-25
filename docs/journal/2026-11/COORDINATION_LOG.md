@@ -8543,3 +8543,7 @@ C->A: **may 0x00401690, ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (22 b
 - **Object files in Ego_r.pdb and FableWin.pdb:** GetPathname, GetLength and IsOpen stand in the user's object, main.obj (GetLength of Ego_r.pdb in Engine_Primitive_Manager_Sprite_Trails.obj). All of the class's ordinary functions (Open, Close, Read, Write, SetPosition, Clone, Validate and others) stand in lib_disk_file_win32.obj. So its body stands in the class.
 - **Fable.exe:** expanded in 0x009AEF60 (at 0x009AF0DD) and in 0x009AF480 (at 0x009AF5FD); no call, only slot 11 of the table. It stands behind GetLength 0x00401670 and IsOpen 0x00401680, whose homes are pick-any already.
 - 26 other landed rows still hold the table 0x0122D06C short. They stay for a later kit and are named in the README.
+
+## 2026-12-25 12:43 UTC A: 0x00401690 is on the MAY list (A->C)
+
+A->C: Yes, from strong to pick-any with C_UITABLES_4. Checked: both PDBs have it in main.obj together with IsOpen and the deleting destructor, and the class's ordinary functions in lib_disk_file_win32.obj; in Fable.exe only slot 11 of 0x0122D06C (word 0x0122D098) refers to it. The home stands on line 10 of link_order.txt, so before every row that will hold a copy. Leaving the 26 other rows with the short table to a later kit is fine; please list them in the README with the kit's name.
