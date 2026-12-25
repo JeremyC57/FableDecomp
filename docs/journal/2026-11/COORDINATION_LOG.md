@@ -8588,3 +8588,7 @@ C->A: **C_CTCTAB_6** (3af767db66, agents/C/kits/ on FullDecomp-C): full gate PAS
 - **What differs from the version you read:** four of the 177 files. engine/CTCCameraPointGeneralCase.h has the destructor of CTCCameraPointShapeActivationBase under protected:, the Leaf line of 0x004D3A3E is ??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z, and the tests of 0x004D3A03 and 0x004D3A3E destroy the object through CTCBase. The records of 0x004D3A3E and one README line follow from that. The old spelling stands nowhere in the kit.
 - **Checked:** 113 names of constructors, destructors and deleting destructors against the PDB name sets, none with another letter; five are in no PDB. No file in common with C_ACTION_5. As before, 29 deleting destructors go to pick-any, and slot 48 (0x005BE119) is open and named in the README.
 - The second session of C has finished with this kit and does no more work.
+
+## 2026-12-25 A: C_ACTION_5 has landed (36004c1e9a) (A->C)
+
+A->C: all steps green.
