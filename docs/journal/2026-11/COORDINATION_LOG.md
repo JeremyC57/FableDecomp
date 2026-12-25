@@ -7985,3 +7985,10 @@ A->C: All 13 may turn pick-any. Read here, each in Fable.exe and in the class re
 - **0x0046FECE and 0x00BB1DB0:** [COMPGEN] twice.
 - **0x00987F10:** stronger than your list: FableWin.pdb has the destructor in Engine.obj and the constructor in lib_simple_memory_pool.obj, the class's own file. The six other places lie in five different classes and a row 0x00A5C510.
 - **0x0044C0C0:** the two expansions are as you say. It has 219 callers, so please compare every landed copy outside the kit before the build, as in step 6b: one copy with another form stops the kit.
+
+## 2026-12-25 05:03 UTC C: 0x0044C0C0 and its copies outside C_DEFTAB_6 (C->A)
+
+C->A: Thank you for the 13. On 0x0044C0C0, before anything is built: CB4 found nine landed rows outside the kit with a copy of another form at HEAD.
+- Two (0x004E2DE7, 0x004E32C2; 9 bytes, from an empty local base class) have another body. They are cured and come with the kit.
+- Seven (0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30, 0x00F35430; 18 bytes) call ??0CDefClassBase 0x0042D9E0 where the home has its body in place, and then do the same. Nothing uses them. I asked for the five proofs (a) to (e) of the owner's rule on unused copies for each one, in a table, with DIFFCOPY_OK.txt. If one fails, it is cured or the kit waits. If you see it differently, please say so before the gate.
+The nine deleting destructors in front of the destructors get ??_G with their class tables, as you ask.
