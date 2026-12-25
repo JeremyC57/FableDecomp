@@ -1,5 +1,5 @@
 // CombatDialogueManager::Update() -- while a live talker exists: retry its pending text group, or once it has stopped talking (or has no CTCTalk) drop it and stamp LastSpeechFrame
-// Leaf: Update
+// Leaf: ?Update@CombatDialogueManager@@QAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
 //   inline static accessor Get() as retail code outside the class does (name-only: the bytes are unchanged).
@@ -10,9 +10,23 @@
 // Layout (retail): SpeechGroupInfoMap +0x00 (12-byte STLport map), PDialogueDef +0x0C, PCurrentTalker +0x10
 // (CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8), CurrentTalkerTextGroupIndex +0x18, LastSpeechFrame +0x1C,
 // LastBattleCryFrame +0x20. CThing interface bits at +0x20, the interface CVectorMap at +0x44, Dead = +0x91 bit 0.
-// Shape: `if (GetInterface(&talk, 0xF) && talk->IsTalking()) return;` (esi pushed only inside the interface branch); the reset
-// assigns a temporary CIntelligentPointer<CThingCreatureBase>(0).
+// Shape: `if (GetTC(TCI_TALK, &talk) && talk->IsTalking()) return;` (esi pushed only inside the interface branch); the reset
+// assigns a temporary CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)0).
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 struct TSpeechGroupInfo {                   // CombatDialogueManager::TSpeechGroupInfo, Ego_r.pdb 4 bytes
     long NextAllowedFrame;                  // +0x00
 };
@@ -49,62 +63,16 @@ private: public:
 };
 class CBaseObject;
 class CTCBase;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThingCreatureBase {                  // local model (engine/CThingCreatureBase.h is all padding here)
-public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];        // +0x20 one bit per ETCInterfaceType
-    CInterfaceMap  m_interfaces;            // +0x44
-    unsigned char  _pad54[0x3d];
-    unsigned char  Dead : 1;                // +0x91 bit 0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::value_type* it = map->LowerBound(type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
-            if (it == map->end() || interfaceType < it->first)
-                it = map->end();
-            *ppOut = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingPlayerCreature : public CThingCreatureBase { };
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingPlayerCreature.h"
 
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    CBaseObject* m_pItem;                   // +0x04
-    CBaseIntelligentPointer();              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();     // 0x00A01C10
-    CBaseObject* GetPItem() const;          // 0x00A01B50
-    void SetPItem(CBaseObject* item);       // 0x00A01B90
-};
+#include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
 #pragma pack(pop)
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-    virtual void Touch() { }
-    T* operator->() const { return (T*)GetPItem(); }
-    T* Get() const { return (T*)GetPItem(); }
-};
 
 enum EDialogueLayer { DIALOGUE_LAYER_0, DIALOGUE_LAYER_1 };
 enum ESpeechPlaybackResult { SPEECH_PLAYBACK_STARTED, SPEECH_PLAYBACK_FAILED_FINAL, SPEECH_PLAYBACK_FAILED_RETRY };
@@ -167,7 +135,7 @@ public:
 
 void CombatDialogueManager::Update()
 {
-    if (PCurrentTalker.Get() == 0 || PCurrentTalker->Dead)
+    if (PCurrentTalker.Get() == 0 || PCurrentTalker->IsDead())
         return;
     if (CurrentTalkerTextGroupIndex != 0)
     {
@@ -175,8 +143,8 @@ void CombatDialogueManager::Update()
         return;
     }
     CTCTalk* talk;
-    if (PCurrentTalker->GetInterface(&talk, 0xf) && talk->IsTalking())
+    if (PCurrentTalker->GetTC(TCI_TALK, &talk) && talk->IsTalking())
         return;
-    PCurrentTalker = CIntelligentPointer<CThingCreatureBase>(0);
+    PCurrentTalker = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)0);
     LastSpeechFrame = CMainGameComponent::Get()->GetCurrentWorldFrame();
 }

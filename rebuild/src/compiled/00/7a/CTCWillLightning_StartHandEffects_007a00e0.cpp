@@ -14,6 +14,8 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAC34 SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME (global, const; initializer 0x0121E620), was g_LeftHandAttachmentName.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
 #include "engine/C3DVector.h"
 class CTCBase;
@@ -27,8 +29,10 @@ extern const CCharString SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME;    // 0x01
 enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-class CThing { public:
-    unsigned char _pad0[0x20];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20 interface-present bitset
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad_0x54[0x3d];
@@ -60,25 +64,7 @@ class CThing { public:
 #define FABLE_RETAIL_CTCSPECIALABILITIES_FULL
 #include "engine/CTCSpecialAbilities.h"
 
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#include "engine/CIntelligentPointer.h"
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {

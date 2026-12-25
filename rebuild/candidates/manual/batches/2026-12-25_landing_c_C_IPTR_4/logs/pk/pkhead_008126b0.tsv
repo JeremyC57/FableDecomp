@@ -1,0 +1,5 @@
+# leaf ??0CGroupMemberData@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAE@XZ
+EQ	EQ	008124a0	c	pickany	37	37	n	n	??0?$CIntelligentPointer@$$CBVCThingAICreature@@@@QAE@ABV0@@Z
+EQ	EQ	00701ad0	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@$$CBVCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	30	-	n	n	?ReferenceConstructor@?A0xac5ca71d@@YAPAXABVCGroupMemberData@@@Z

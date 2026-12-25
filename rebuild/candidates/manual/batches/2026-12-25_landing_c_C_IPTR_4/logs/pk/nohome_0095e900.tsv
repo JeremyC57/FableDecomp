@@ -1,0 +1,16 @@
+??$GetInterface@VCTCCreatureGroupBoastingCrowd@@@CThing@@QAEXPAPAVCTCCreatureGroupBoastingCrowd@@JPA_N@Z
+??$GetInterfaceC@VCTCCreatureNavigation@@@CThing@@QBEXPAPAVCTCCreatureNavigation@@JPA_N@Z
+??0C3DVector@@QAE@ABV0@@Z
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??GC3DVector@@QBE?AV0@ABV0@@Z
+?Get2DLength@C3DVector@@QBEMXZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?GetCreature@CAIStateGroup_BoastingCrowdMember@@QBEPAVCThingCreatureBase@@XZ
+?GetLength@C3DVector@@QBEMXZ
+?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+?TestTC@CThing@@QBE_NJ@Z
+?sqrt@@YAMM@Z
+_sqrtf

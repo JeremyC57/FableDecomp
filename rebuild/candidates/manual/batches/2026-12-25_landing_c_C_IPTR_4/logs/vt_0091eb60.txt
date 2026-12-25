@@ -1,0 +1,2 @@
+0091eb60.obj ??_7CIsRunnableModuleCarryingProjectileWeapon@NCreatureAI@@6B@ retail 0128ffd4 slots 2 OK notes 0
+GATE2 OK

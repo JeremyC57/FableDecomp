@@ -1,5 +1,5 @@
 // CTCGamePlayer::SetGame(CTCTavernGame*) -- remember the tavern game and point GameTable at the game's table thing (or at nothing when the game is cleared)
-// Leaf: SetGame
+// Leaf: ?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z
 //
 // Retail 0x005EDC00, 141 bytes (`ret 4`). Ego_r.pdb `?SetGame@CTCGamePlayer@@QAEXPAVCTCTavernGame@@@Z`.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (then the
@@ -11,27 +11,17 @@
 // the frame from the table or from 0, inline operator= taking GetPItem() into a local before SetPItem,
 // destroyed out of line) and keeps its own `ret 4`; the temporary's address is formed once above the
 // branch.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CBaseObject;
 class CThing;
 
-struct CBaseIntelligentPointer {                            // 8 bytes: vtable + item pointer
-    virtual void v00();
-    CBaseObject* m_pItem;                                   // +4
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-    CBaseObject* GetPItem() const;                          // 0x00A01B50
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CBaseObject* item = other.GetPItem();
-        SetPItem(item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
 
 class CTCTavernGame { public:
     virtual void v00();

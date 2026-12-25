@@ -1,5 +1,5 @@
 // CTCHeroReceiveItems::PrepareToShowItems(const C3DVector& position) -- with items queued and none on display, start the item-taking area at the item's screen position (or the centre of the visible TV area), reset the item orientation and clear the current item
-// Leaf: PrepareToShowItems
+// Leaf: ?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Naming wave 18: PDisplayManager is GPDisplayManager (?GPDisplayManager@@3PAVCDisplayManager@@A); ChatGPT pass 10 audit, raw Ego_r public.
 // Naming wave 18: the global stand-in g_pMainGameComponent (0x013B86A0) is the protected static CMainGameComponent::PMainGameComponent, read through the
@@ -18,6 +18,17 @@
 //   (operator= as GetPItem + SetPItem; no user dtor on the template, so the base dtor is called directly).
 // Layout: retail CTCHeroReceiveItems as the landed ctor 0x007CA830 (Items +0x0c, PCurrentItem +0x1c, flags +0x25/+0x26,
 //   AmountThroughForAreaResize +0x34, three C2DBoxF +0x3c/+0x4c/+0x5c, two CRightHandedSet +0x6c/+0x84).
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CTCBASE
 #include <stddef.h>
 class CThing;
 class CThingObject;
@@ -37,32 +48,12 @@ class CRightHandedSet { public:
     void Set(const C3DVector& up, const C3DVector& forward) { Up = up; Forward = forward; }
 };
 
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool ToBeRemoved;                                   // +0x08
-    bool IsInGlobalUpdateTCs;                           // +0x09
-};
+#include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CThingObject.h"
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                               // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                        // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0125A858 (CThingObject)
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#include "engine/CIntelligentPointer.h"
 #pragma pack(pop)
 struct SItemNode { SItemNode* _M_next; SItemNode* _M_prev; };
 struct CItemList {                                      // STLport list (retail: the node pointer only)
@@ -107,7 +98,9 @@ class CTCHeroReceiveItems : public CTCBase { public:
     C2DBoxF CurrentAreaItemTaking;                      // +0x5c
     CRightHandedSet OldItemRHSet;                       // +0x6c
     CRightHandedSet CurrentItemRHSet;                   // +0x84
+private:
     void PrepareToShowItems(const C3DVector& position);
+public:
 };
 
 void CTCHeroReceiveItems::PrepareToShowItems(const C3DVector& position)
@@ -131,5 +124,5 @@ void CTCHeroReceiveItems::PrepareToShowItems(const C3DVector& position)
     ReceivingItems = true;
     OldItemRHSet.Set(g_ItemUp, C3DVector(0.0f, 0.0f, -1.0f));
     CurrentItemRHSet = OldItemRHSet;
-    PCurrentItem = CIntelligentPointer<CThingObject>(0);
+    PCurrentItem = CIntelligentPointer<CThingObject>((CThingObject*)0);
 }

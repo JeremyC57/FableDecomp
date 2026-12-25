@@ -1,0 +1,5 @@
+009490d0.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+009490d0.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 0
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

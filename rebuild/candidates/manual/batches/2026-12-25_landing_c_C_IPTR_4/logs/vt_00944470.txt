@@ -1,0 +1,6 @@
+00944470.obj ??_7?$CIntelligentPointer@VCThingAICreature@@@@6B@ retail 0123e7e0 slots 1 OK notes 0
+  0 OK 004d6931 ??_E?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00944470.obj ??_7?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@6B@ retail 0128b0b0 slots 1 OK notes 0
+  0 OK 008feae9 ??_E?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@UAEPAXI@Z ??_G bytes EQ (28)
+00944470.obj ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@ retail 01292a8c slots 1 OK notes 0
+GATE2 OK

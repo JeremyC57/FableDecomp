@@ -1,5 +1,5 @@
 // CTCShopKeeper::OnInitialActivate() -- point the keeper at its creature's shop thing; when that gives no shop component, take the first shop in the world whose shopkeeper is missing or dead; then register as that shop's keeper and run the CTCBase activation
-// Leaf: ?OnInitialActivate@CTCShopKeeper
+// Leaf: ?OnInitialActivate@CTCShopKeeper@@UAEXXZ
 // Plan phase 2 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). By-value members re-padded to the header layout (re-padded by-value maps +8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00799790, 354 bytes (plain `ret`); CTCShopKeeper vtable 0x0126C154.
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CBaseIntelligentPointer() 0x00A01B10 (then the
@@ -15,6 +15,8 @@
 // Shape: `Shop = CIntelligentPointer<CThing>(x)` builds the temporary in the frame (ctor, vtable, SetPItem) and assigns it
 //        through an inline operator=; the HasTC filter, the lookup key and the loop's temporary share that frame word; the
 //        found shop leaves the loop by `break` and both "no shop" exits skip SetShopKeeper.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
 extern "C" void free(void* p);                  // 0x00BFEA14
 class CTCBase;
@@ -23,21 +25,12 @@ enum ETCInterfaceType { };                                   // CTCBase interfac
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing;
-struct CBaseIntelligentPointer {                // 8 bytes: vtable + item pointer
-    virtual void v00();
-    CBaseObject* m_pItem;                       // +4
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    void operator=(const CIntelligentPointer& other) { CBaseObject* item = (CBaseObject*)other.GetPItem(); SetPItem(item); }
-};
-class CThing { public:
-    unsigned char _pad00[0x20];
+#include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20 interface-present bitset
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad54[0x3d];

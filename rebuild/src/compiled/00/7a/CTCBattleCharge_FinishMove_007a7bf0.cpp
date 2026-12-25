@@ -18,18 +18,10 @@
 #define FABLE_RETAIL_CCHARSTRING
 #include "engine/CThing.h"
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject* item);           // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)other.GetPItem()); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
+class CThing;
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -78,7 +70,7 @@ public:
     long          PoseDelay;                    // +0x68
     bool          StartPoseDelay;               // +0x6c
     bool          HitSomething;                 // +0x6d
-    void CleanUpEffects();                      // 0x007A74A0
+    private: void CleanUpEffects(); public:                      // 0x007A74A0
 private:
     void FinishMove(CThingCreatureBase& creature, bool hitSomething);   // Ego_r.pdb 0x007AC9A0, FableWin.pdb 0x026C7420
 public:

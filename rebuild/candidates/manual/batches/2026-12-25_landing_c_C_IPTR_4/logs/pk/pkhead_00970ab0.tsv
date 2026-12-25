@@ -1,0 +1,6 @@
+# leaf ?IsRunnable@CAIStateGroup_CreatureUseCoverBase@@MAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?HasTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?FindEntry@CThing@@QAEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

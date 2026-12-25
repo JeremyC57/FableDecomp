@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	00659efc	split_fixable	->	agree_pdb	1	?RemoveThingFromTask@CTCVillage@@QAEXV?$CIntelligentPointer@VCVillageTaskBase@@@@ABVCThing@@@Z
+MOVE	006604eb	split_fixable	->	agree_pdb	1	?push_back@?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXABV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+MOVE	006c7c30	agree_unverified	->	agree_pdb	1	?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z
+MOVE	006c9b30	agree_unverified	->	agree_pdb	1	?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z
+MOVE	007a74a0	agree_unverified	->	agree_pdb	1	?CleanUpEffects@CTCBattleCharge@@AAEXXZ
+MOVE	007ca670	agree_unverified	->	agree_pdb	1	?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z
+MOVE	00922fc0	split_unknown	->	agree_pdb	1	?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
+MOVE	00944470	split_fixable	->	agree_pdb	1	??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@V?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@V?$CIntelligentPointer@VCThingAICreature@@@@PBVCTCVillage@@@Z
+MOVE	0125a8a4	split_fixable	->	agree_pdb	1	
+MOVE	0128b0b0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

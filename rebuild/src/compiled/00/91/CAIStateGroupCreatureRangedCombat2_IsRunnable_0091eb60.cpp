@@ -1,7 +1,7 @@
 // CAIStateGroup_CreatureRangedCombat2::IsRunnable() -- the creature carries a projectile weapon and its attack component names a best target: remember it and require IsAbleToFire
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0091EB60, length 198 bytes (+ int3 padding).
-// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsRunnable
+// Callees: CAIStateGroupBase::GetWorld @ 0x008FCFC0, NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon::IsSatisfied
 // (slot 0 of vtable 0x0128FFD4 = 0x00982890, called through the vtable of the local), CVectorMap<ETCInterfaceType,
 // CTCBase*>::LowerBound @ 0x004365B0 (type 8), component slot 29 (+0x74), IsBestTargetForAttack(CThing*, CThing*) @ 0x00864840
 // (__fastcall), CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase*) @ 0x00668B60 (emitted out of line in
@@ -15,7 +15,7 @@
 //   engine/CAIStateGroup_CreatureRangedCombat2.h (FABLE_RETAIL_CREATURE_RANGED_COMBAT2_PASS27 declares the protected virtual IsRunnable, the
 //   private IsAbleToFire const and PTargetThing a CIntelligentPointer<CThingCreatureBase> +0x14) over CAIStateGroupBase.h (GetWorld from
 //   FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD); Ego_r.pdb / FableWin.pdb ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ.
-//   The row-local CThing / module / attack-target / pointer models stay (shape-critical, NF557-3). Second check (NF542-2): the Ego_r twin 0x00942440 calls GetWorld, the module virtual, LowerBound, the attack-target virtual, IsBestTargetForAttack, the pointer ctor / SetPItem / GetPItem / SetPItem / dtor, IsAbleToFire (`ret`), FableWin 0x02C17B50 the same order with debug wrappers; slot 13 (ret 8) of vftable 0x0128C814 is agree_pdb. Was the row-local public non-virtual ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ.
+//   The row-local CThing / attack-target models stay (shape-critical, NF557-3). Second check (NF542-2): the Ego_r twin 0x00942440 calls GetWorld, the module virtual, LowerBound, the attack-target virtual, IsBestTargetForAttack, the pointer ctor / SetPItem / GetPItem / SetPItem / dtor, IsAbleToFire (`ret`), FableWin 0x02C17B50 the same order with debug wrappers; slot 13 (ret 8) of vftable 0x0128C814 is agree_pdb. Was the row-local public non-virtual ?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@QAE_NXZ.
 // beh71 bind668 (2026-12-09): the out-of-line pointer constructor 0x00668B60 is the shared
 // CIntelligentPointer<CThingCreatureBase>(CThingCreatureBase*) (FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE), Ego_r.pdb and
 // FableWin.pdb ??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z; was the row-local made-up
@@ -101,21 +101,7 @@ class CAIBrain
 class CWorld;
 #include "engine/CAIStateGroup_CreatureRangedCombat2.h"
 
-namespace NCreatureAI
-{
-    struct __declspec(novtable) CIsRunnableModule  // members set by the novtable base ctor, before the derived vtable store
-    {
-        CWorld* World;                              // +0x04
-        CThing* Creature;                           // +0x08
-        CIsRunnableModule(CWorld* world, CThing* creature) : World(world), Creature(creature) { }
-        virtual bool IsRunnable() const = 0;
-    };
-    struct CIsRunnableModuleCarryingProjectileWeapon : CIsRunnableModule   // vtable 0x0128FFD4
-    {
-        CIsRunnableModuleCarryingProjectileWeapon(CWorld* world, CThing* creature) : CIsRunnableModule(world, creature) { }
-        virtual bool IsRunnable() const;            // slot 0: 0x00982890 (called through the known vtable: `call [0x0128FFD4]`)
-    };
-}
+#include "engine/NCreatureAI_CIsRunnableModuleBase.h"
 
 struct CTCAttackTarget                              // interface type 8 component
 {
@@ -135,7 +121,7 @@ namespace NCreatureAI { bool __fastcall IsBestTargetForAttack(CThingAICreature c
 
 bool CAIStateGroup_CreatureRangedCombat2::IsRunnable()
 {
-    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), PBrain->Creature).IsRunnable()
+    if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(GetWorld(), *(CThingAICreature*)PBrain->Creature).IsSatisfied()
         && PBrain->Creature->HasTC(8))
     {
         CThing* target = ((CTCAttackTarget*)PBrain->Creature->FindEntry(8)->second)->GetTarget();

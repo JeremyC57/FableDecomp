@@ -1,3 +1,4 @@
+// Leaf: ?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ
 // CAIStateGroup_BoastingCrowdMember::Update() -- while the boasting hero is alive, stand in the crowd: when the hero moves more than 2.5 away (or on the first pass, unless the crowd is off the podium) pick a directed spot facing the hero and wander near it, otherwise look at the hero
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0095E900, 752 bytes.
 // Callees: CBaseIntelligentPointer GetPItem 0x00A01B50 / ctor 0x00A01B10 / SetPItem 0x00A01B90 (CIntelligentPointer<const
@@ -12,6 +13,8 @@
 //   through the non-const LowerBound, the navigation through the const one); the brain pointer is named so both creature
 //   loads read it; delta/away vectors use the constructor-argument operator- (Z first, dead Z dropped for the 2D test);
 //   the look-at speed literal is 0.0027777f (0x3B360A13, not 1/360).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_BASE_OBJECT
 #include "fable_compiler.h"
 #include <math.h>
 class CTCBase;
@@ -39,20 +42,10 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 float __fastcall GFFloatRandom(float range, unsigned long* seed);    // 0x004978A0
 class CThing;
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    CIntelligentPointer(CThing* item) { SetPItem((CBaseObject*)item); }
-    virtual void v01();
-};
-class CThing { public:
-    virtual void v00();
-    unsigned char _pad04[0x20 - 4];
+#include "engine/CBaseObject.h"
+#include "engine/CIntelligentPointer.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad08[0x20 - 8];
     unsigned long UsingComponents[9];           // +0x20
     CInterfaceMap Components;                   // +0x44
     unsigned char _pad4c[0x91 - 0x4c];
@@ -87,7 +80,7 @@ class CThing { public:
 class CThingCreatureBase : public CThing { public: };
 class CTCCreatureGroupBoastingCrowd { public:           // interface 0x74
     unsigned char _pad00[0x24];
-    CBaseIntelligentPointer PHero;              // +0x24
+    CIntelligentPointer<CThing> PHero;              // +0x24
     bool CurrentStateIsOffPodiumType() const;   // 0x007841C0
 };
 class CTCCreatureNavigation { public:                  // interface 7
@@ -115,7 +108,7 @@ class CAIBrain { public:
 #include "engine/CAIStateGroupBase.h"
 struct CAIStateGroup_BoastingCrowdMember : CAIStateGroupBase {
     CThingCreatureBase* GetCreature() const { return PBrain->Creature; }   // (the row's helper, moved here from its local base model)
-    CBaseIntelligentPointer PCrowdThing;        // +0x14
+    CIntelligentPointer<CThing> PCrowdThing;        // +0x14
 protected:
     void Update();                              // slot 12, protected (Ego_r.pdb ?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ)
 };
@@ -125,8 +118,8 @@ void CAIStateGroup_BoastingCrowdMember::Update()
     if (IsStillValid()) {
         CTCCreatureGroupBoastingCrowd* crowd = 0;
         bool hasCrowd;
-        ((CThing*)PCrowdThing.GetPItem())->GetInterface(&crowd, 0x74, &hasCrowd);
-        CThing* hero = ((CThing*)crowd->PHero.GetPItem());
+        PCrowdThing->GetInterface(&crowd, 0x74, &hasCrowd);
+        CThing* hero = crowd->PHero.Get();
         if (hero && !(hero->m_flags91 & 1)) {
             bool moving = false;
             bool first = true;

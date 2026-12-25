@@ -1,0 +1,10 @@
+??0CIntelligentPointerTask@@QAE@ABVCBaseIntelligentPointer@@@Z
+??0CIntelligentPointerThing@@QAE@PAVCThing@@@Z
+??1CIntelligentPointerTask@@UAE@XZ
+??1CIntelligentPointerThing@@UAE@XZ
+??4CIntelligentPointerThing@@QAEAAU0@ABU0@@Z
+??_GCIntelligentPointerTask@@UAEPAXI@Z
+?FindEntry@CThing@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@J@Z
+?HasTC@CThing@@QBE_NJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

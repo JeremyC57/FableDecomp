@@ -1,3 +1,4 @@
+// Leaf: ?AddCrate@CTCCrateStack@@QAEXPAVCThing@@@Z
 // CTCCrateStack::AddCrate(CThing* crate) -- put the crate into the first free slot (FirstCrate, else SecondCrate); a full stack ignores it
 //
 // Retail 0x007B66C0, 144 bytes (`ret 4`). Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50,
@@ -7,27 +8,18 @@
 // Shape: `slot = CIntelligentPointer<CThing>(crate);` in each arm of an if / else-if (the landed
 // CreateDressingSignPost 0x006C0F70 assignment); VC merges the two arms' tails (member SetPItem and
 // the temporary's base destructor) behind `mov ecx,slot ; jmp`.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CThing;
 class CBaseObject;
 
-struct CBaseIntelligentPointer
-{
-    virtual void v00();
-    CBaseObject* m_pItem;                           // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                  // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThing.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer   // vtable 0x01238C6C for <CThing>
-{ public:
-    virtual void v00();
-    CIntelligentPointer() {}
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
 
 class CTCCrateStack { public:
     void*                       __vftable;          // +0x00

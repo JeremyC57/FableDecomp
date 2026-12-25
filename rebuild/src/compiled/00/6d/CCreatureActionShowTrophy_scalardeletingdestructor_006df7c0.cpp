@@ -4,36 +4,5 @@
 //   agrees); it follows the class's constructor 0x006DF730 in its TU.
 // Callees: CBaseIntelligentPointer::~CBaseIntelligentPointer 0x00A01C10 (Ego_r.pdb / FableWin.pdb ??1CBaseIntelligentPointer@@UAE@XZ),
 //   CCreatureActionBase::~CCreatureActionBase 0x00693EF0, operator delete 0x00BFE9BC.
-// Layout: Ego_r.pdb CCreatureAction_ShowTrophy : CCreatureActionBase (retail 0xA8 bytes): PTrophyBeingShown +0xA8
-//   (CIntelligentPointer<CThing>), ShowingTrophyDeedHandle +0xB0, PostedDeed +0xB4, PEmitter +0xB5 (CIntelligentPointer<CThing>,
-//   byte-packed). No engine header models the class, so it is declared here over the shared engine/CCreatureActionBase.h and
-//   engine/CIntelligentPointer.h (retail branches); the constructors are the Ego_r.pdb spellings. The class declares no destructor.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#include "engine/CIntelligentPointer.h"
-#include "engine/CCreatureActionBase.h"
-class CCreatureActionBase;
-class CThing;
-class CThingCreatureBase;
-class CCreatureAction_ShowTrophy : public CCreatureActionBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual void Initialise();
-    virtual void PerformAction();
-    virtual void FinishAction();
-    virtual CCreatureActionBase *Clone() const;
-          // vtable 0x0125F7B4
-public:
-    CCreatureAction_ShowTrophy(CThingCreatureBase& creature, CThing& trophy, const CCharString& animation, long deed);   // 0x006DF730
-    CIntelligentPointer<CThing> PTrophyBeingShown;                      // +0xA8
-    unsigned long ShowingTrophyDeedHandle;                              // +0xB0
-    bool PostedDeed;                                                    // +0xB4
-    CIntelligentPointer<CThing> PEmitter;                               // +0xB5
-};
-
-// Emission harness (not a retail function): an inline copy construction emits the vftable and its deleting destructor.
-CCreatureActionBase* EmitShowTrophyDeletingDestructor(const CCreatureAction_ShowTrophy& action)
-{
-    return new CCreatureAction_ShowTrophy(action);
-}
+// Unit (account C, 2026-12-25): the constructor of the class 0x006DF730, whose object writes the class table and so makes this function (no code of its own).
+#include "../src/compiled/00/6d/CCreatureActionShowTrophy_CCreatureActionShowTrophy_006df730.cpp"

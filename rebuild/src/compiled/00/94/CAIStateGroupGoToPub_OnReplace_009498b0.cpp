@@ -17,6 +17,19 @@
 // resets are converting-ctor temporaries assigned through the inline operator= (the <CThingObject> vtable cached in edi).
 // Layout: GoToPub from Ego_r.pdb (base 0x14): PPub +0x14, PBar +0x1c, PTable +0x24, PBarman +0x2c, PTankard +0x34, SeatIndex
 // +0x3c, Sitting +0x70, BarActionPointIndex +0x74, HandsOffMode +0xa0.
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGOBJECT
 #include "fable_compiler.h"
 class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
@@ -29,19 +42,13 @@ class CThingBuilding;
 class CThingObject;
 class CThingAICreature;
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);          // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((const CThing*)item)); }
-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingObject.h"
+class CThing;
 
 class CTCCreatureModeManager { public:                 // interface 0x31
     void RemoveMode(unsigned long mode);        // 0x0073ABA0

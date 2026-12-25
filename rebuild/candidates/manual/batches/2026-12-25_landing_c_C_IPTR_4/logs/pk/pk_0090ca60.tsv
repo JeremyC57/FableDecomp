@@ -1,0 +1,24 @@
+# leaf ?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?__stl_throw_out_of_range@std@@YAXPBD@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingAICreature@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NEQ	NEQ	0090dee0	a,b	strong	19	72	y	y	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPMessageManager@CWorld@@QAEPAVCMessageEventManager@@XZ
+EQ	EQ	0050f440	b,c	pickany	26	26	n	n	??4?$CIntelligentPointer@VCThingAICreature@@@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingAICreature@@@@AAEXPBVCThingAICreature@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+EQ	EQ	0050f3f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingAICreature@@@@QAE@PAVCThingAICreature@@@Z
+EQ	EQ	004d6931	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingAICreature@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	00410de0	b,c	pickany	63	63	n	n	?test@?$bitset@$0BBC@@std@@QBE_NI@Z
+EQ	EQ	004118c0	b	pickany	58	58	n	n	?HasTC@CThing@@QBE_NW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCGossip@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCGossip@@@Z
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	??$GetTC@VCTCCreatureModeManager@@@CThing@@QAE_NW4ETCInterfaceType@@PAPAVCTCCreatureModeManager@@@Z

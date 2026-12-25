@@ -11,6 +11,15 @@
 //   0x00487AA0) is inlined here with the landed body; ControlledCreature = CIntelligentPointer(0) temporary.
 // Layout: local retail view of CPlayer -- engine/CPlayer.h is right below +0x210 but the retail PlayerModes list is
 //   4 bytes (PDB 12), so every member from SuppressFullModeRemoval (+0x214) on sits 8 bytes below the PDB/header offset.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -22,7 +31,6 @@
 #include "engine/CGameDefinitionManager.h"
 #include <stddef.h>
 extern "C" void* __cdecl malloc(size_t size);    // 0x00BFEA0E
-inline void* __cdecl operator new(size_t, void* place) { return place; }
 
 class CMainGameComponent;
 class CWorld;
@@ -54,21 +62,10 @@ class CPlayerInit { public:
     bool                    PlayerCharacter;    // +0x20
 };
 
-class CBaseIntelligentPointer {
-public:
-    virtual void v00();
-    CBaseObject* PItem;
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-    CBaseObject* GetPItem() const;                          // 0x00A01B50
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01231C4C
-public:
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingPlayerCreature.h"
 
 enum EPlayerMode { PLAYER_MODE_NULL = 0 };
 struct SPlayerModeNode {                         // STLport _List_node<EPlayerMode> (12 bytes)

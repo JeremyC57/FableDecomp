@@ -13,7 +13,24 @@
 // conditional copies (ebx mask 1 / 3); the pointer operator= names the item before SetPItem.
 // Layout: Ego_r.pdb CAIStateGroup_GoToPub PPub +0x14, PTable +0x24, NextFramePub +0x68, UnderScriptControl +0xa1;
 // CTCAIScratchpad (0xaa) TableName +0x70, SeatName +0x74; CTCOwnedEntity (0x33) POwner +0x0d (odd offset, pack(1)).
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
 class CTCBase;
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -24,24 +41,14 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 class CThingBuilding;
 class CThingObject;
 class CThingAICreature;
-class CThingCreatureBase : public CThing { public:
-    bool AutoPlaceNearBuilding(const CThingBuilding* building, float distance);   // 0x00666EF0 (NF155 q4723: Ego_r + FableWin take a const building, PBV)
-};
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);          // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((const CThing*)item)); }
-    FABLE_FORCEINLINE CIntelligentPointer& operator=(const CIntelligentPointer& other) { CThing* item = ((CThing*)other.GetPItem()); SetPItem((CBaseObject*)item); return *this; }
-    T* Get() const { return (T*)GetPItem(); }
-};
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingObject.h"
+class CThing;
 
 class CTCAIScratchpad { public:                        // interface 0xaa
     unsigned char _pad0[0x70];

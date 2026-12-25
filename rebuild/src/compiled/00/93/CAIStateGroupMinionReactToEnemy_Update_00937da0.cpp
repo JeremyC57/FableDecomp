@@ -1,3 +1,4 @@
+// Leaf: ?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ
 // CAIStateGroup_MinionReactToEnemy::Update() -- while the enemy is alive and still a target to attack: back off (to 2.4 units beyond the creature, away from the enemy) when the enemy is within 5 units in XY, then keep looking at the enemy; terminate when the enemy dies, stops being a target, or a move or look fails
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00937DA0, length 450 bytes (+ int3 padding), plain `ret` (virtual).
@@ -12,9 +13,13 @@
 // constructor, so `creature position + away` is built straight into the argument slot; the back-off is `away *= 2.4f`
 // in place after the out-of-line Normalise; the look target converts through a template copy constructor.
 // Layout: Ego_r.pdb CAIStateGroup_MinionReactToEnemy (PEnemy +0x14, CIntelligentPointer<CThingCreatureBase>).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
 #include "engine/C3DVector.h"
-class CThing { public:
-    unsigned char _pad0[0x91];
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x91 - 0x08];
     unsigned char m_flags91;                    // +0x91 bit 0: dead
     const C3DVector& GetPos() const;    // 0x004C73D0
 };
@@ -36,20 +41,8 @@ inline float GetDistanceSquaredXY(const CThing* a, const CThing* b)
 }
 
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);          // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    template<class U> CIntelligentPointer(const CIntelligentPointer<U>& other) { SetPItem((CBaseObject*)(other.GetPItem())); }
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
-inline bool IsThingAlive(const CBaseIntelligentPointer& thing) { return thing.GetPItem() != 0 && !(((CThing*)thing.GetPItem())->m_flags91 & 1); }
+#include "engine/CIntelligentPointer.h"
+template<class T> inline bool IsThingAlive(const CIntelligentPointer<T>& thing) { return thing.Get() != 0 && !(thing.Get()->m_flags91 & 1); }
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -78,11 +71,11 @@ void CAIStateGroup_MinionReactToEnemy::Update()
     for (;;) {
         if (!IsThingAlive(PEnemy))
             break;
-        if (!NCreatureAI::IsToAttackTarget(GetCreature(), PEnemy.GetPItem()))
+        if (!NCreatureAI::IsToAttackTarget(GetCreature(), PEnemy.Get()))
             break;
-        float distanceSquared = GetDistanceSquaredXY(GetCreature(), PEnemy.GetPItem());
+        float distanceSquared = GetDistanceSquaredXY(GetCreature(), PEnemy.Get());
         if (distanceSquared < 25.0f) {
-            C3DVector away = GetCreature()->PeekPos() - PEnemy.GetPItem()->PeekPos();
+            C3DVector away = GetCreature()->PeekPos() - PEnemy.Get()->PeekPos();
             away.AccurateNormalise();
             away *= 2.4f;
             bool arrived;

@@ -1,0 +1,12 @@
+??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??$GetInterfaceV@VCTCCreatureModeManager@@@CThing@@QAEXPAPAVCTCCreatureModeManager@@J@Z
+??$GetInterfaceV@VCTCGossip@@@CThing@@QAEXPAPAVCTCGossip@@J@Z
+??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+??0CIntelligentPointerGossip@@QAE@PAVCThing@@@Z
+??0CMessageEventFilter_IsOfType@@QAE@J@Z
+??1CIntelligentPointerGossip@@UAE@XZ
+??4CIntelligentPointerGossip@@QAEAAU0@ABU0@@Z
+??_GCIntelligentPointerGossip@@UAEPAXI@Z
+?GetPMessageManager@CWorld@@QAEPAVCMessageEventManager@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

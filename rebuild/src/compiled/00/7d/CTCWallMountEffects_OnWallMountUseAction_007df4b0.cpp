@@ -26,19 +26,24 @@
 //   built empty and assigned in a switch; the No/Yes/"" substitutions are block-scoped named locals (retail builds all three
 //   before pushing any argument, and destroys them before the pointer store); `CreaturePerformingAction = &creature` goes
 //   through the inline operator= with a converting temporary.
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CCHARSTRING
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
 class CTCBase;
 class CThing;
 class CThingCreatureBase;
 class CFontBank;
 
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-    const CCharString& operator=(const char* text);               // 0x0099EFE0
-    bool operator!=(const char* text) const;                // 0x0099E960
-};
 
 class CSubtitleRenderer { public:
     void SetText(const CFontBank& font, const CCharString& text, const CCharString& a, const CCharString& b, const CCharString& c,
@@ -67,24 +72,10 @@ public:
 private: public: unsigned char _prefix[0x1614c]; CFontBank* Font; };   // +0x1614C
 
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                                        // +0x04
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    CBaseObject* GetPItem() const;                               // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                            // 0x00A01B90
-};
-template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8 for T = CThingCreatureBase
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
 
 class CWorld { public:
     static long __fastcall GetFrame();                            // 0x0049D870
@@ -110,12 +101,14 @@ class CTCWallMountEffects : public CTCBaseModel { public:
     CIntelligentPointer<CThingCreatureBase> CreaturePerformingAction;   // +0x14
     long                                    FrameEffectLastUsed;        // +0x1c
     bool                                    ObjectWasGamePersistant;    // +0x20
+private:
     bool IsAllowedToUseEffect() const
     {
         const CWallMountEffectsDef* def = PDef;
         long framesPerSecond = CMainGameComponent::GetConstantFPS();
         return CWorld::GetFrame() - FrameEffectLastUsed > def->SecondsBetweenEffectUsesAllowed * framesPerSecond;
     }
+public:
     bool OnWallMountUseAction(CThingCreatureBase& creature);
 };
 

@@ -17,8 +17,12 @@
 //          expression (VC7.1 sums Z first).
 // Layout: no engine header for this class; modelled locally on the PDB CAIStateGroupBase (PBrain +0x04), the hero
 //          intelligent pointer at +0x14.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
 #include "fable_compiler.h"
 #include "engine/EAIAction.h"
+#include "engine/CBaseObject.h"
 class CTCBase;
 struct CInterfaceMap {
     struct SEntry { long type; CTCBase* component; };
@@ -41,8 +45,8 @@ struct CInterfaceMap {
     }
 };
 #include "engine/C3DVector.h"
-class CThing { public:
-    unsigned char _pad0[0x20];
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
     unsigned long m_presentBits[9];             // +0x20
     CInterfaceMap m_interfaces;                 // +0x44
     unsigned char _pad1[0x91 - 0x4c];
@@ -73,19 +77,7 @@ public:
 };
 
 class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CThing* m_pItem;                            // +0x04
-    CBaseIntelligentPointer();                  // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                 // 0x00A01C10
-    CBaseObject* GetPItem() const;                   // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                // 0x00A01B90
-};
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer { public:
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointer(const CBaseIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
-};
+#include "engine/CIntelligentPointer.h"
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -115,7 +107,7 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_MinionFaceHero : CAIStateGroupBase {
-    CBaseIntelligentPointer PHero;              // +0x14
+    CIntelligentPointer<CThing> PHero;              // +0x14
     virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
@@ -126,7 +118,7 @@ void CAIStateGroup_MinionFaceHero::Update()
         unsigned long fps = CMainGameComponent::GetConstantFPS();
         if (CWorld::GetFrame() - start > fps * 6)
             break;
-        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PHero), 0xf, 0.0027777f) != 2) {
+        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PHero, 0xf, 0.0027777f) != 2) {
             Terminate();
             return;
         }

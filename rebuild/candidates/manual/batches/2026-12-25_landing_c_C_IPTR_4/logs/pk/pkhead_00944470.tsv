@@ -1,0 +1,13 @@
+# leaf ??0CAIFilter_ShouldStillBeWorkingInWarehouse@@QAE@UCIntelligentPointerCrate@@UCIntelligentPointerThing@@PAVCTCVillage@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CIntelligentPointerCrate@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerCrate@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0CIntelligentPointerThing@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerCrate@@UAEPAXI@Z
+EQ_AMBIG	EQ	0044aa60	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008fea95	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feab1	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feacd	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z

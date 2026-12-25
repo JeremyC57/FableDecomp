@@ -1,0 +1,11 @@
+# leaf ?GiveItem@CTCHeroReceiveItems@@QAEXAAVCThingObject@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CItemListIterator@@QAE@PAUSItemNode@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CItemList@@QAE?AUCItemListIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?push_back@CItemList@@QAEXABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+EQ	EQ	0065d795	c	pickany	37	37	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@ABV0@@Z
+EQ	EQ	0065d7ba	c	pickany	28	28	n	y	??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+EQ	EQ	0065e133	b,c	pickany	31	31	n	n	??0?$CIntelligentPointer@VCThingObject@@@@QAE@PAVCThingObject@@@Z
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@QAE@ABV?$CIntelligentPointer@VCThingObject@@@@AB_N@Z

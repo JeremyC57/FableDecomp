@@ -1,0 +1,15 @@
+# leaf ?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CMessageEventFilter_IsOfType@@QAE@J@Z
+NEQ	NEQ	0090dee0	a,b	strong	19	72	y	y	?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPMessageManager@CWorld@@QAEPAVCMessageEventManager@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerGossip@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??4CIntelligentPointerGossip@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerGossip@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@QAE@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointerGossip@@UAEPAXI@Z
+EQ	EQ	0040f020	a,b	pickany	60	60	y	y	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??$?VVCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@YA?AV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@UCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@@ABVCMessageEventFilter_IsOfType@@ABUCMessageEventFilter_IsOriginatedByThing@N_006af2b0@@@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$GetInterfaceV@VCTCGossip@@@CThing@@QAEXPAPAVCTCGossip@@J@Z
+NOADDR	NOADDR	-	-	pickany	77	-	n	n	??$GetInterfaceV@VCTCCreatureModeManager@@@CThing@@QAEXPAPAVCTCCreatureModeManager@@J@Z

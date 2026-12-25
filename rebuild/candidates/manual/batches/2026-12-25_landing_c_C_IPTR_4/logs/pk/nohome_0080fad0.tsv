@@ -1,0 +1,12 @@
+??$GetInterface@UCTCTargeting@@@CThing@@QAE_NPAPAUCTCTargeting@@J@Z
+??$IsThingAlive@VCThing@@@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+??$IsThingAlive@VCThingCreatureBase@@@@YA_NABV?$CIntelligentPointer@VCThingCreatureBase@@@@@Z
+??0C3DVector@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?test@CInterfaceBits@@QBE_NK@Z

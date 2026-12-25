@@ -1,0 +1,10 @@
+addr       parity           behav  name
+006691c0   RELOCATION_MATCH PASS   ClearAttackedByCreature
+
+WINS: 1
+  006691c0 RELOCATION_MATCH CThingCreatureBase::?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ
+addr       parity           behav  name
+00979d80   RELOCATION_MATCH PASS   IsRunnableLeaf
+
+WINS: 1
+  00979d80 RELOCATION_MATCH CAIStateGroup_CreatureTakeCover::?IsRunnableLeaf@CAIStateGroup_CreatureTakeCover@@UAE_NXZ

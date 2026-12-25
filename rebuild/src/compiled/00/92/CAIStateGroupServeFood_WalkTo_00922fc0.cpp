@@ -1,8 +1,8 @@
-// CAIStateGroup_ServeFood::WalkTo(C3DVector, C3DVector, C3DVector) -- walk to the position (repeating while the action returns 4); on arrival turn to look at position + look offset; report whether the look completed.
-// Leaf: WalkTo
+// CAIStateGroup_ServeFood::WalkTo(C3DVector pos, CRightHandedSet rh_set) -- walk to the position (repeating while the action returns 4); on arrival turn to look at position + forward vector of the set; report whether the look completed.
+// Leaf: ?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00922FC0, length 175 bytes (+ int3 padding), `ret 24h` (three by-value
-// C3DVectors; the middle one is unused here).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00922FC0, length 175 bytes (+ int3 padding), `ret 24h` (a C3DVector and a
+// CRightHandedSet by value; Ego_r.pdb and FableWin.pdb have the function protected with these types).
 // Callees: CAIStateGroupBase::AIAction_MoveToPos @ 0x0097EC00 (repeat 2, pos, &reached, movement 3, true, true, 0,
 // true, 0.0), CAIStateGroupBase::AIAction_LookAtPos @ 0x0097D580 (repeat 2, by-value C3DVector, flags 0x11, speed
 // 0.0027777f).
@@ -17,6 +17,7 @@ enum EAIActionRepeat;                         // MS forward enum
 enum EAIActionReturn;                         // MS forward enum
 class CThing;
 #include "engine/C3DVector.h"
+#include "engine/CRightHandedSet.h"
 
 class CAIStateGroupBase { public:
     virtual ~CAIStateGroupBase();
@@ -30,10 +31,11 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_ServeFood : CAIStateGroupBase {
-    bool WalkTo(C3DVector pos, C3DVector facing, C3DVector lookOffset);
+protected:
+    bool WalkTo(C3DVector pos, CRightHandedSet rh_set);
 };
 
-bool CAIStateGroup_ServeFood::WalkTo(C3DVector pos, C3DVector facing, C3DVector lookOffset)
+bool CAIStateGroup_ServeFood::WalkTo(C3DVector pos, CRightHandedSet rh_set)
 {
     bool reached;
     long result;
@@ -42,9 +44,9 @@ bool CAIStateGroup_ServeFood::WalkTo(C3DVector pos, C3DVector facing, C3DVector 
     } while (result == 4);
     if (result != 2)
         return false;
-    float x = pos.X + lookOffset.X;
-    float y = pos.Y + lookOffset.Y;
-    float z = pos.Z + lookOffset.Z;
+    float x = pos.X + rh_set.GetForward().X;
+    float y = pos.Y + rh_set.GetForward().Y;
+    float z = pos.Z + rh_set.GetForward().Z;
     C3DVector lookAt(x, y, z);
     do {
         result = AIAction_LookAtPos((EAIActionRepeat)(2), lookAt, 0x11, 0.0027777f);

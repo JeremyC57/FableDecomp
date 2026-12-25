@@ -1,5 +1,5 @@
 // CombatDialogueManager::SaySpeech(CThingCreatureBase& creature, unsigned long textGroup) -- if the creature may say the group, make it the current talker with that pending group and try to speak at once
-// Leaf: SaySpeech
+// Leaf: ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z
 // Retail: Fable.exe @ 0x008AFC40, 113 bytes, `__fastcall`, `ret 8` (Ego_r.pdb ?SaySpeech@CombatDialogueManager@@QAE_NAAVCThingCreatureBase@@K@Z).
 // Callees: CanSaySpeech 0x008AF6E0, CBaseIntelligentPointer ctor 0x00A01B10 / SetPItem 0x00A01B90 / GetPItem 0x00A01B50 /
 // dtor 0x00A01C10, AttemptToSpeak 0x008AF500.
@@ -8,7 +8,21 @@
 // LastBattleCryFrame +0x20. CThing interface bits at +0x20, the interface CVectorMap at +0x44, Dead = +0x91 bit 0.
 // Shape: the success body inside a positive `if (CanSaySpeech(...))` (retail's `je fail` to the tail); the talker is set by
 // assigning a temporary CIntelligentPointer<CThingCreatureBase>(&creature) (inline ctor: base ctor, own vtable, SetPItem).
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 struct TSpeechGroupInfo {                   // CombatDialogueManager::TSpeechGroupInfo, Ego_r.pdb 4 bytes
     long NextAllowedFrame;                  // +0x00
 };
@@ -48,59 +62,14 @@ struct CInterfaceMap {                      // CVectorMap<ETCInterfaceType, CTCB
     SEntry* LowerBound(const long* type);   // 0x0040F020
     SEntry* LowerBound(const long& type) const;   // 0x004365B0
 };
-class CThingCreatureBase {                  // local model (engine/CThingCreatureBase.h is all padding here)
-public:
-    unsigned char  _pad00[0x20];
-    unsigned long  m_presentBits[9];        // +0x20 one bit per ETCInterfaceType
-    CInterfaceMap  m_interfaces;            // +0x44
-    unsigned char  _pad4c[0x91 - 0x4c];
-    unsigned char  Dead : 1;                // +0x91 bit 0
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            const CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
-    {
-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
-            long type = interfaceType;
-            CInterfaceMap* map = &m_interfaces;
-            CInterfaceMap::SEntry* it = map->LowerBound(&type);
-            if (it == map->last || interfaceType < it->type)
-                it = map->last;
-            *ppOut = (T*)it->component;
-            return true;
-        }
-        return false;
-    }
-};
-class CThingPlayerCreature : public CThingCreatureBase { };
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThingPlayerCreature.h"
 
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    CBaseObject* m_pItem;                   // +0x04
-    CBaseIntelligentPointer();              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();     // 0x00A01C10
-    CBaseObject* GetPItem() const;          // 0x00A01B50
-    void SetPItem(CBaseObject* item);       // 0x00A01B90
-};
+#include "engine/CIntelligentPointer.h"
+class CThingCreatureBase;
 #pragma pack(pop)
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThingCreatureBase> vtable 0x0123E7D8
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other) { SetPItem(other.GetPItem()); return *this; }
-    virtual void Touch() { }
-    T* operator->() const { return (T*)GetPItem(); }
-    T* Get() const { return (T*)GetPItem(); }
-};
 
 enum EDialogueLayer { DIALOGUE_LAYER_0, DIALOGUE_LAYER_1 };
 enum ESpeechPlaybackResult { SPEECH_PLAYBACK_STARTED, SPEECH_PLAYBACK_FAILED_FINAL, SPEECH_PLAYBACK_FAILED_RETRY };

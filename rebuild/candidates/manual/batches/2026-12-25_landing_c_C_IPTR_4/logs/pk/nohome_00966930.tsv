@@ -1,0 +1,10 @@
+??0C3DVector@@QAE@MMM@Z
+??1?$CIntelligentPointer@VCThingBuilding@@@@UAE@XZ
+??1?$CIntelligentPointer@VCThingObject@@@@UAE@XZ
+?Bar@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingObject@@@@XZ
+?Brain@CAIStateGroupTavernServerMethods@@QBEPAVCAIBrain@@XZ
+?Jug@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingObject@@@@XZ
+?Pub@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingBuilding@@@@XZ
+?SetPointer@?$CIntelligentPointer@VCThingObject@@@@AAEXPBVCThingObject@@@Z
+?Table@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingObject@@@@XZ
+?Tankard@CAIStateGroupTavernServerMethods@@QAEAAV?$CIntelligentPointer@VCThingObject@@@@XZ

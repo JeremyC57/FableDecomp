@@ -1,0 +1,5 @@
+006df7c0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006df7c0.obj ??_7CCreatureAction_ShowTrophy@@6B@ retail 0125f7b4 slots 70 OK notes 0
+  0 OK 006df7c0 ??_ECCreatureAction_ShowTrophy@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

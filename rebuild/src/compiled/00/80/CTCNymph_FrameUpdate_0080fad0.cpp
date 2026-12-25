@@ -15,6 +15,9 @@
 // Shape: both CIntelligentPointer temporaries are named block locals -- the targeting one so operator= gets the local's
 //   address (a temporary passes the ctor's eax), the POldEffect reset one so the two destructor calls tail-merge as retail.
 // Naming wave 17: CTCGraphicAppearance is NGraphicAppearance::CTCGraphicAppearance (Ego_r ?SetAlpha@CTCGraphicAppearance@NGraphicAppearance@@QAEXE@Z; a class) -- the local model moved into the namespace (name-only).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_BASE_OBJECT
 #include "fable_compiler.h"
 namespace NGraphicAppearance { class CTCGraphicAppearance; }
 using NGraphicAppearance::CTCGraphicAppearance;
@@ -30,6 +33,7 @@ class CCharString { public:
     ~CCharString();                                         // 0x0099EAE0
 };
 #include "engine/C3DVector.h"
+#include "engine/CBaseObject.h"
 
 template <class T> class CDefPointer;
 class CDefClassBase { public:
@@ -57,14 +61,14 @@ struct CInterfaceBits {                                     // bitset<> at CThin
     unsigned long _M_w[9];
     bool test(unsigned long pos) const { return (_M_w[pos / 32] & (1ul << (pos % 32))) != 0; }
 };
-class CThing { public:
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+class CThing : public CBaseObject { public:
+    virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
     virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void SetVisible(bool visible);                  // slot 28 (+0x70)
-    unsigned char _pad04[0x20 - 0x04];
+    unsigned char _pad08[0x20 - 0x08];
     CInterfaceBits present;                                 // +0x20
     CInterfaceMap m_interfaces;                             // +0x44
     unsigned char _pad54[0xc];
@@ -113,28 +117,8 @@ class CTCDParticleEmitter { public:
     void AttachToThing(CThing* thing, long mode, const CCharString& bone, long flags, float offset);   // 0x006E0BE0
 };
 
-#pragma pack(push, 1)
-class CBaseObject;
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    void* m_pItem;                                          // +0x04
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                             // 0x00A01C10
-    CBaseObject* GetPItem() const;                               // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                            // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
-    CIntelligentPointer& operator=(const CIntelligentPointer& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-    FABLE_FORCEINLINE bool IsAlive() const { return GetPItem() && !(((CThing*)GetPItem())->Flags91 & 1); }
-};
-#pragma pack(pop)
+#include "engine/CIntelligentPointer.h"
+template<class T> FABLE_FORCEINLINE bool IsThingAlive(const CIntelligentPointer<T>& pointer) { return pointer.GetPItem() && !(static_cast<CThing*>(pointer.GetPItem())->Flags91 & 1); }
 
 extern float g_FramesPerSecondF;                            // 0x013844F4
 class CWorld { public:
@@ -146,19 +130,9 @@ class CCardinalSpline { public:                                    // retail 0x1
     bool EndPointsConnected;
     void GetSplinePosition(C3DVector& out, float t) const;  // 0x00A567A0
 };
-#pragma pack(push, 1)
-// BEH70 port (PRIORITY beh70, BEH69 NAME_FIXES): PTarget is CIntelligentPointer<CThingCreatureBase> (Ego_r.pdb CTCNymph `PTarget`), whose
-//   (T*) ctor 0x00668B60 and operator= 0x00668B80 retail calls out of line (FableWin.pdb names them ??0 / ??4 ?$CIntelligentPointer@VCThingCreatureBase@@,
-//   the selves of the landed 0x00668B60 / 0x00668B80; BEH69 uBB's 0x0094BCA0 binds both): a declaration-only specialization of the row's local
-//   CIntelligentPointer (binder-only port, R-NFB11-3; was a made-up local pointer class with a const CThing* ctor).
 class CThingCreatureBase;
-template <> class CIntelligentPointer<CThingCreatureBase> : public CBaseIntelligentPointer { public:   // vtable 0x0123E7D8
-    virtual void v00();
-    CIntelligentPointer(CThingCreatureBase* item);                                    // 0x00668B60
-    CIntelligentPointer& operator=(const CIntelligentPointer& other);                // 0x00668B80
-    FABLE_FORCEINLINE bool IsAlive() const { return GetPItem() && !(((CThing*)GetPItem())->Flags91 & 1); }
-};
-#pragma pack(pop)
+template<> CIntelligentPointer<CThingCreatureBase>::CIntelligentPointer(CThingCreatureBase* pointer);                                          // 0x00668B60
+template<> CIntelligentPointer<CThingCreatureBase>& CIntelligentPointer<CThingCreatureBase>::operator=(const CIntelligentPointer<CThingCreatureBase>& other);   // 0x00668B80
 struct CTCTargeting {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -225,9 +199,9 @@ void CTCNymph::FrameUpdate()
                 ParentThing->PhysicsBody->SetPosition(position);
             } else
                 PickNewTargetPos();
-            if (PTarget.IsAlive()) {
+            if (IsThingAlive(PTarget)) {
                 if (CanAttack)
-                    ReadyToAttack = IsDecentAttackRange(((CThing*)PTarget.GetPItem())->GetPos());
+                    ReadyToAttack = IsDecentAttackRange(static_cast<CThing*>(PTarget.GetPItem())->GetPos());
             } else {
                 ReadyToAttack = false;
                 CTCTargeting* targeting;
@@ -245,8 +219,8 @@ void CTCNymph::FrameUpdate()
     } else if (FadeCounter != 0) {
         --FadeCounter;
         ParentThing->GraphicAppearance->SetAlpha((unsigned char)(long)((1.0f - (float)FadeCounter / TotalFadeTime) * 255.0f));
-        if (FadeCounter == 0 && POldEffect.IsAlive()) {
-            ((CThing*)POldEffect.GetPItem())->Kill(true);
+        if (FadeCounter == 0 && IsThingAlive(POldEffect)) {
+            POldEffect->Kill(true);
             CIntelligentPointer<CThing> none(0);
             POldEffect = none;
         }

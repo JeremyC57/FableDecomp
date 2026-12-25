@@ -13,6 +13,8 @@
 //   CTCHeroReceiveItems::PrepareToShowItems(const C3DVector&) @ 0x007CA670.
 // Layout / shape: the landed GiveItems model (1-aligned intelligent pointer and pair, so the locals sit at odd frame
 //   offsets; push_back = insert(end(), x) with the iterator built in its argument slot).
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
 class CThing;
 class CThingObject;
 class CBaseObject;
@@ -30,20 +32,9 @@ class CTCBase { public:
     bool IsInGlobalUpdateTCs;                           // +0x09
 };
 #pragma pack(push, 1)
-struct CBaseIntelligentPointer {
-    virtual void v00();
-    CBaseObject* m_pItem;                               // +0x04
-    CBaseIntelligentPointer();                          // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                         // 0x00A01C10
-    CBaseObject* GetPItem() const;                           // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                        // 0x00A01B90
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:   // vtable 0x0125A858 for CThingObject
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    CIntelligentPointer(const CIntelligentPointer& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); }
-};
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#include "engine/CIntelligentPointer.h"
 template <class T1, class T2> struct pair {
     T1 first;
     T2 second;
@@ -67,7 +58,7 @@ struct CItemList {                                      // STLport list (retail:
 
 class CTCHeroReceiveItems : public CTCBase { public:
     CItemList Items;                                    // +0x0c
-    void PrepareToShowItems(const C3DVector& position); // 0x007CA670
+    private: void PrepareToShowItems(const C3DVector& position); public: // 0x007CA670
     void GiveItem(CThingObject& item, bool persist);
 };
 

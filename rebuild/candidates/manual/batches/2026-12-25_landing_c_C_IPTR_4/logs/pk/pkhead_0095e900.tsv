@@ -1,0 +1,14 @@
+# leaf ?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	_sqrtf
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?sqrt@@YAMM@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??GC3DVector@@QBE?AV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?GetLength@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	?Get2DLength@C3DVector@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	?TestTC@CThing@@QBE_NJ@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_BoastingCrowdMember@@QBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??$GetInterface@VCTCCreatureGroupBoastingCrowd@@@CThing@@QAEXPAPAVCTCCreatureGroupBoastingCrowd@@JPA_N@Z
+NOADDR	NOADDR	-	-	pickany	80	-	n	n	??$GetInterfaceC@VCTCCreatureNavigation@@@CThing@@QBEXPAPAVCTCCreatureNavigation@@JPA_N@Z

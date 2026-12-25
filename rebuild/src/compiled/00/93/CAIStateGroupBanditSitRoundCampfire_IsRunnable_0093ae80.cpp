@@ -11,13 +11,23 @@
 // local before the frame call, held in edi).
 // Layout: Ego_r.pdb CAIStateGroup_BanditSitRoundCampfire (PCampfire +0x14, SeatPosIndex +0x1c, GotSeatPos +0x20,
 // Sitting +0x21, FrameToNextCheckIsRunnable +0x28).
-// Leaf: IsRunnable@CAIStateGroup_BanditSitRoundCampfire
+// Leaf: ?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Naming wave 18: the global stand-in g_framesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
 //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 // Name fix (agentNF23): 0x00658D5D is ?IsSociableTime@CTCVillage@@QBE_NXZ (Ego_r 0x0069A63D / FableWin name sets; donor order IsNightTime / IsSociableTime / IsCurfewTime = retail 0x00658D07 / 0x00658D5D / 0x00658DB3, and the body reads CVillageDef SociableStartTime +0xD4 / SociableFinishTime +0xD8, retail STLport offsets of Ego_r 244 / 248); was IsCurfewTime() (non-const; the curfew test is 0x00658DB3).
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CTCBase;
 class CThing;
 class CWorld;
@@ -32,14 +42,10 @@ class CThingAICreature;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingObject.h"
 
-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
-    virtual void v00();
-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
+class CThingObject;
 
 // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
 inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
@@ -85,16 +91,6 @@ class CTCVillageMember { public:
 };
 class CThingObject;
 
-struct CIntelligentPointerThingObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject>, vtable 0x0125A858
-    virtual void v00();
-    CIntelligentPointerThingObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerThingObject& operator=(const CIntelligentPointerThingObject& other)
-    {
-        CThing* item = ((CThing*)other.GetPItem());       // fetched before the member address is formed (GOTCHAS chunk 148)
-        SetPItem((CBaseObject*)item);
-        return *this;
-    }
-};
 
 class CMainGameComponent {
 protected:
@@ -105,7 +101,7 @@ public:
 class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
 
 struct CAIStateGroup_BanditSitRoundCampfire : CAIStateGroupBase {
-    CIntelligentPointerThingObject PCampfire;   // +0x14
+    CIntelligentPointer<CThingObject> PCampfire;   // +0x14
     long SeatPosIndex;                          // +0x1c
     bool GotSeatPos;                            // +0x20
     bool Sitting;                               // +0x21
@@ -131,8 +127,8 @@ bool CAIStateGroup_BanditSitRoundCampfire::IsRunnable()
     GotSeatPos = false;
     Sitting = false;
     SeatPosIndex = -1;
-    PCampfire = CIntelligentPointerThingObject(0);
-    PCampfire = CIntelligentPointerThingObject((CThing*)GetPNearCampfire());
+    PCampfire = CIntelligentPointer<CThingObject>(0);
+    PCampfire = CIntelligentPointer<CThingObject>((CThingObject*)((CThing*)GetPNearCampfire()));
     bool alive = IS_THING_ALIVE(PCampfire);
     if (!alive) {
         long framesPerSecond = CMainGameComponent::GetConstantFPS();

@@ -1,0 +1,6 @@
+??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?IsAllowedToUseEffect@CTCWallMountEffects@@QBE_NXZ

@@ -1677,7 +1677,6 @@ _MAX_APOLOGY_SECONDS	0126d7cc	007b29b0
 ?ReturnToDesiredPos@CTCKrakenTentacle@@AAEX_N@Z	007f0f40	007f15d0
 ??$GetSubDef@VCSoundAtmospheresDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSoundAtmospheresDef@@@@@Z	007f5560	007f53a0
 ??_7CTCTargetingBase@@6B@	01271e74	007f58e0
-?push_back@CThingPointerList@@QAEXABUCIntelligentPointer@@@Z	004ba4e0	006d50c0
 ??$Transfer@_N@CPersistContext@@QAEXPBDAA_NAB_N@Z	004045c0	007f7600
 ?Activate@CTCActivationReceptorBase@@UAEXXZ	007f76e0	007f7650
 ?SetAsActive@CTCCreatureGenerator@@QAEX_N@Z	00749dd0	007f7650
@@ -2498,14 +2497,12 @@ __imp__DeleteCriticalSection@4	0143fde4	00a3b380
 ??_7CCreatureAction_KickCreature@@6B@	0129215c	00934000
 ?GoToWell@CAIStateGroup_MinionPutOutFires@@AAE_NXZ	00935c40	00936020
 ?MoveToSeat@CAIStateGroup_UsesSeat@@IAE_NW4EMovementType@@@Z	009385f0	009387c0
-??_7CIntelligentPointerTask@@6B@	0125a8a4	00940240
 ??_7CCreatureAction_PickCrop@@6B@	012925f4	009406e0
 @Act_940bd0_A@0	008fcfa0	00940bd0
 ??_7CCreatureAction_PlayHopscotch@@6B@	0129274c	00941cc0
 ?g_storyGestureIndex@@3JA	013bb718	00942920
 ?g_storyGestures@@3PAPBDA	0138ccf0	00942920
 ??_7CAIFilter_ShouldStillBeWorkingInWarehouse@@6B@	01292a8c	00944470
-??_7CIntelligentPointerCrate@@6B@	0128b0b0	00944470
 ??_7CCreatureAction_GetItemOutOfPocket@@6B@	01292bc4	00945410
 ?g_wanderShopsBuyDelay@@3MA	0138ce2c	00946dd0
 ??_7CCreatureAction_PickUpTankard@@6B@	01292d6c	00947b70
@@ -4211,7 +4208,6 @@ __aullshr	00bfecf0	00779340
 ?SetTitle@CTCHero@@QAEXJ@Z	006ca400	006ca4e0
 ?AddEmoteIcon@CTCFollowed@@IAEXAAVCThing@@@Z	006d4fd0	006d50c0
 ?IsFollower@CTCFollowed@@QBE_NPBVCThing@@@Z	006d4d70	006d50c0
-?push_back@CAICreaturePointerList@@QAEXABUCIntelligentPointerAICreature@@@Z	006604eb	006d50c0
 ?SetHeroOpinionEnemy@CTCCreatureOpinionOfHero@@QAEX_N@Z	006815d0	0076cc00
 ??$GetDef@VCSpecialAbilitiesForcePushDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesForcePushDef@@@@@Z	00798c10	00798570
 ??_7CTCForcePushed@@6B@	0126c09c	00798570
@@ -4440,7 +4436,6 @@ _wcscmp	00bfe94c	004fdab0
 ??0CDisplayManagerInit@@QAE@XZ	004016f0	00403b10
 _strncpy	00bfe9c2	00403b10
 ?erase@CChangeTextList@CStatBar@NPlayerGui@@QAE?AUiterator@23@U423@@Z	00655a52	00646b12
-?CleanUpEffects@CTCBattleCharge@@QAEXXZ	007a74a0	007a7bf0
 ?GetPVillage@CTCVillageMember@@QBEPAVCTCVillage@@XZ	007ee540	007eacb0
 __imp__GetCommandLineW@0	0143fd74	009a5340
 _wcslen	00bfed94	009a5340
@@ -4531,7 +4526,6 @@ _wcsrchr	00bfedb2	009a5340
 ?GetPControlledCreature@CPlayer@@QBEPAVCThingPlayerCreature@@XZ	00487dc0	0083be90
 ?TransitionToTheme@CEnvironment@@QAEXJM@Z	006b37a0	0083be90
 ?RelocateData@C3DAnimationSequenceData@@QAEXPAX0@Z	00a4cd70	00a4e960
-??_7CIntelligentPointerHero@@6B@	01231c4c	00933310
 __CIacos	00bfeba2	0084cdf0
 ?IsRegionLoadShowingMiniMap@CWorld@@QAE_NXZ	0048db13	0064401c
 ?SetAsActive@CDrawMiniMap@@QAEX_N@Z	00643e2e	0064401c
@@ -4951,7 +4945,6 @@ __imp__ReadFile@20	0143fed0	0099a960
 ?UpdateAttachedParticles@CTCParticleAttachmentTracker@@QAEXM@Z	0071a9c0	00703590
 ?g_ShowWeaponTrails@@3_NA	0137548e	00703590
 ?GetHandAnimationUpdateAmount@CTCClock@@IBEMXZ	00732730	00732950
-??_7CIntelligentPointerGossip@@6B@	0123e7e0	0090ca60
 ?g_bAbortResourceLoads@@3_NA	01396c5c	009fc250
 ?OnTakenOffMount@CTCWallMountEffects@@QAEXXZ	007df440	007df130
 ?AddPersistedDeadEntity@CEntityRuntimePersistence@NThingManager@@QAEX_K_NK@Z	00520330	00520c80
@@ -9931,7 +9924,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?PostDeed@CTCHeroOpinionDeedLog@@QAEJW4EOpinionDeedType@@ABVC3DVector@@PBVCThing@@PAVCThingAICreature@@W4EOpinionPostDeedType@@_N5PBVCFaction@@5J@Z	006c6990	007bb070
 ?GetAVisibleTelevisionScreenArea@CDisplayManager@@QBE?AVC2DBoxF@@XZ	009becb0	007ca670
 ?g_ItemUp@@3VC3DVector@@A	01383a5c	007ca670
-?PrepareToShowItems@CTCHeroReceiveItems@@QAEXABVC3DVector@@@Z	007ca670	007ca9e0
 ?insert@CItemList@@QAE?AUCItemListIterator@@U2@ABU?$pair@V?$CIntelligentPointer@VCThingObject@@@@_N@@@Z	007cbbc0	007ca9e0
 ?SetAsHighlighted@CTCGraphicAppearance@NGraphicAppearance@@QAEXMMABVCRGBColour@@_N1W4EAppearanceMeshEffectPriority@2@PAX@Z	004c04c0	007cc060
 ?SetTintColour@CTCGraphicAppearance@NGraphicAppearance@@QAEXABVCRGBColour@@PAX@Z	004c00b0	007cc060
@@ -10227,7 +10219,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?IsCreatureWithValidMeleeCombatSequence@CCombatPositionMethods@@QAE_NPAVCThingAICreature@@@Z	006e9450	0093dcd0
 ?GetSecuritySweepThing@CTCVillage@@QAEPAVCThing@@PAV2@@Z	006590f4	0093fbc0
 ?GetCropField@CTCVillage@@QAEPAVCThing@@PAV2@@Z	006590e4	00940180
-?RemoveThingFromTask@CTCVillage@@QAEXUCIntelligentPointerTask@@PAVCThing@@@Z	00659efc	00940240
 ?GetHornForCreature@CTCVillage@@QAEPAVCThing@@PAV2@@Z	006590d4	00940820
 ??$GetPBestThing@VCIsHopscotchBoard@@VCThingCompare_Nearest@@VCThingObject@@@CThingSearchTools@@QBE_NABVCIsHopscotchBoard@@ABVCThingCompare_Nearest@@PAPAVCThingObject@@@Z	00941450	00941210
 ?FindMostRecentMessage_0090dee0@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	0090dee0	009415b0
@@ -19548,7 +19539,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?IsMetBy@CHeroAbilityStatPackage@@QBE_NPBVCTCHeroStats@@@Z	00851b50	008e7040
 ??0CMessageEventFilter_IsOriginatedByThing@@QAE@PBVCThing@@@Z	006af290	0091cdc0
 ?FindMostRecentMessage@CMessageEventManager@@QAEPAVCMessageEvent@@ABV?$CFilter_Bind2@VCMessageEventFilter_IsOfType@@VCMessageEventFilter_IsOriginatedByThing@@@@@Z	008d46d0	0091cdc0
-??_7CIntelligentPointerPlayerCreature@@6B@	01231c4c	00929b10
 ?PeekPlayerManager@CAIStateGroupBase@@IBEABVCPlayerManager@@XZ	008fcf80	00929b10
 ?g_BribedWhistleFirstMax@@3JA	0138cb9c	00929b10
 ?g_BribedWhistleFirstMin@@3JA	0138cb98	00929b10
@@ -20182,7 +20172,6 @@ __aullrem	00bfebb0	00770e80
 ?g_LookAtTurnSpeed@@3MA	0138cba8	0092a8a0
 ?IsDummyTypeLegal@CAIStateGroup_SkillPractice@@QAE_NJ@Z	00929f70	0092b3e0
 ?MoveToAppropriateDummy@CAIStateGroup_SkillPractice@@QAE_NXZ	0092a220	0092b3e0
-??_7CIntelligentPointerThingObject@@6B@	0125a858	0093ae80
 ?IsKnockDown@CEventHitBase@NEntityEvents@@QBE_NXZ	00810f00	0094e480
 ?_M_erase@?$_Rb_tree@KU?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@U?$_Select1st@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@U?$less@K@2@V?$allocator@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKV?$CDefPointer@VCDefClassBase@@@@@std@@@2@@Z	009b40f0	009b40f0
 ?insert_unique@?$_Rb_tree@W4ESurfaceMultisampleType@@W41@U?$_Identity@W4ESurfaceMultisampleType@@@std@@U?$less@W4ESurfaceMultisampleType@@@3@V?$allocator@W4ESurfaceMultisampleType@@@3@@std@@QAE?AU?$pair@U?$_Rb_tree_iterator@W4ESurfaceMultisampleType@@@std@@_N@2@ABW4ESurfaceMultisampleType@@@Z	009c29b0	009c05c0
@@ -21279,7 +21268,6 @@ _s_SpreadShotAngle	013bae7c	007bbe34
 ?GetShopTC@CTCShopKeeper@@QBEPAVCTCShop@@XZ	00798f50	00799350
 ?g_shopLikesThreshold@@3MB	012305a0	00799350
 ?g_shopNeutralThreshold@@3MB	0126663c	00799350
-??_7CIntelligentPointer_CThingConst@@6B@	01237f1c	00852750
 ??_7CScriptModuleUseLamp@NCameraModes@@6B@	01275ae4	00853120
 ?EndStrikeAction@CTCObjectAugmentations@@QAEXXZ	00765d40	008597a0
 ?FireCombatAugEffect@CTCObjectAugmentations@@QAEXXZ	00766a60	008597a0
@@ -24509,7 +24497,6 @@ _free	00bfea14	00408900
 ?CountEffects@CTCBoss@@QAEJXZ	007aef10	008e0a10
 ?Recover@CModeScorpionKingVulnerable@NCreatureMode@@AAEXXZ	008df3a0	008e0a10
 ?UpdateSound@Coin@@QAEX_N@Z	008ef400	008ef910
-??_7CIntelligentPointerPlayer@@6B@	01231c4c	00931010
 ??$_M_find@U?$pair@JJ@std@@@?$_Rb_tree@U?$pair@JJ@std@@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@2@U?$_Select1st@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@U?$less@U?$pair@JJ@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@2@@std@@ABEPAU?$_Rb_tree_node@U?$pair@$$CBU?$pair@JJ@std@@VCEngineTextureMorph@@@std@@@1@ABU?$pair@JJ@1@@Z	00b2e630	00b2d330
 ??$__destroy_aux@PAVCGraphicFrame@@@std@@YIXPAVCGraphicFrame@@0ABU__false_type@0@@Z	00b2efb0	00b2d330
 ??0?$CCountedPointer@VCGraphicBankStateBlock@@@@QAE@PAVCGraphicBankStateBlock@@@Z	00b2e340	00b2d330
@@ -26648,7 +26635,6 @@ __wcsicmp	00f3fb84	00599e3f
 ??_7CCreaturePointer@@6B@	0125aaec	00835c20
 ??_7CThingDeadCreature@@6B@	01272b04	00835c20
 ?DestroyItem@CAIStateGroupBase@@QAEXABVCCharString@@@Z	008fd1b0	00917bb0
-??_7CIntelligentPointerGameObject@@6B@	0127b4d8	009183a0
 ?RenderBackgroundPatch@CEngineWaterRenderer@@AAEXPAVCEngineWaterBackgroundSubPatch@@@Z	00b6e010	00b6e260
 ??_7CEngineSubPrimitiveRenderer@@6BCBaseClassNonCopyable@@@	012a3a60	00b84390
 ??_7CEngineSubPrimitiveRenderer@@6BCEngineComponent@@@	012a3a28	00b84390
@@ -28027,7 +28013,6 @@ __imp__setsockopt@20	01440534	008f8cc0
 ?GetFood@CTCTavernTable@@QAEPAVCThingObject@@J@Z	007b85c0	009236c0
 ?MakeFood@CAIStateGroup_ServeFood@@QAEPAVCThingObject@@PBVC3DVector@@PAVCThing@@@Z	00923510	009236c0
 ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z	007b85f0	009236c0
-?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z	00922fc0	009236c0
 ?GetBossPhase@CTCBoss@@QBEJXZ	007aed10	0095c1f0
 ?GoToSpawnPoint@CAIStateGroup_HoverHornetQueen@@IAEXXZ	0095b020	0095c1f0
 ?PlayIdle@CAIStateGroup_HoverHornetQueen@@IAEXXZ	0095b680	0095c1f0
@@ -39089,7 +39074,6 @@ _sub	004292c0	005925ca
 ??_7CIntelligentPointerTarget@@6B@	01238c6c	00954690
 ??_7CIntelligentPointerThing@@6B@	01231c4c	0094ef90
 ??_7CIntelligentPointerThing@@6B@	01237f1c	009812c0
-??_7CIntelligentPointerThing@@6B@	0123e7e0	00944470
 ??_7CIntelligentPointerThing@@6B@	01244344	009432c0
 ??_7CIntelligentPointerThing@@6B@	0128b098	0093fbc0
 ??_7CIntelligentPointerThing@@6B@	0128b0a0	00940180
@@ -47932,3 +47916,36 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?BlockRead@CLHFile@@UAE_NIIIPAX0PAVCCallback@CFile@LHA@@@Z	00add240	00add240
 ?DeleteMe@CLHFile@@UAEXXZ	00add330	00add330
 ??_GCLHFile@@UAEPAXI@Z	00add5f0	00add5f0
+?LoadPlayerCharacterFromGameState@CPlayer_Methods@@QAE_NABUCPlayerSave@@@Z	00487c20	00487c20
+?SetControlledCreature@CPlayer_Methods@@QAEXPAVCThingPlayerCreature@@@Z	00487cf0	00487cf0
+?Init@CInputProcessDebugControls@@UAEXXZ	00691fe0	00691fe0
+??$__unguarded_insertion_sort_aux@PAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@std@@YIXPAU?$pair@JV?$CIntelligentPointer@VCThing@@@@@0@00V?$CKeyPairCompareLess@JV?$CIntelligentPointer@VCThing@@@@@@@Z	006a32b0	006a32b0
+?ResetThingReactions@CThingPlayerCreature@@IAEXXZ	006ac140	006ac140
+?TransferOut@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	006c7c30	006c7c30
+?TransferIn@?$CPersistContext_TransferableComponent@V?$CIntelligentPointer@VCThing@@@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	006c9b30	006c9b30
+??0CActiveDialogueInfo@NSpeechGainManager@@QAE@ABV01@@Z	006e4900	006e4900
+??$swap@VCProng@CDefendingCombatantInfo@@@std@@YIXAAVCProng@CDefendingCombatantInfo@@0@Z	006f15e0	006f15e0
+??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z	007229d0	007229d0
+??0?$pair@V?$CIntelligentPointer@$$CBVCThing@@@@VCDangerStatus@NStealth@@@std@@QAE@ABU01@@Z	00748570	00748570
+?OnInitialActivate@CTCShopKeeper@@UAEXXZ	00799790	00799790
+?StartHandEffects@CTCWillLightning@@AAEXXZ	007a00e0	007a00e0
+?CleanUpEffects@CTCBattleCharge@@AAEXXZ	007a74a0	007a74a0
+?PrepareToShowItems@CTCHeroReceiveItems@@AAEXABVC3DVector@@@Z	007ca670	007ca670
+?GiveItems@CTCHeroReceiveItems@@QAEXABUCGiveItemVector@@AAVCThing@@_N@Z	007ca9e0	007ca9e0
+??0CGroupMemberData@@QAE@ABV0@@Z	008126b0	008126b0
+??0CMarkerInfo@CMiniMapDisplay@@QAE@ABV01@@Z	0082c370	0082c370
+?RemoveThingFromTask@CVillageTaskPatrol@@UAEXABVCThing@@AA_N@Z	00860950	00860950
+?OnReplace@CAIStateGroup_MinionGossip@@MAEXXZ	0090ca60	0090ca60
+?IsRunnable@CAIStateGroup_CreatureRangedCombat2@@MAE_NXZ	0091eb60	0091eb60
+?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z	00922fc0	00922fc0
+?IsRunnable@CAIStateGroup_MinionGuardReactToBribe@@UAE_NXZ	00933310	00933310
+?Update@CAIStateGroup_MinionReactToEnemy@@UAEXXZ	00937da0	00937da0
+?IsRunnable@CAIStateGroup_BanditSitRoundCampfire@@UAE_NXZ	0093ae80	0093ae80
+?Cleanup@CAIStateGroup_VillageTaskPickCrops@@UAEXXZ	00940240	00940240
+?InitCreaturePosition@CAIStateGroup_GoToPub@@MAE_NXZ	00948060	00948060
+?OnReplace@CAIStateGroup_GoToPub@@MAEXXZ	009498b0	009498b0
+?Update@CAIStateGroup_HoverWanderAroundThing@@UAEXXZ	00959a60	00959a60
+?IsRunnable@CAIStateGroup_HoverAttackArea@@UAE_NXZ	0095a2c0	0095a2c0
+?IsRunnable@CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets@@MAE_NXZ	0095e260	0095e260
+?Update@CAIStateGroup_BoastingCrowdMember@@MAEXXZ	0095e900	0095e900
+?InitStateGroup@CAIStateGroupTavernServerMethods@@QAEXABVCWorld@@AAVCThingAICreature@@@Z	00966930	00966930

@@ -9,88 +9,35 @@
 // shares the 8-byte frame with the lookup key; its inline operator= is SetPItem(GetPItem()).
 // The leaf test's result is returned directly (bool in al). PTargetThing sits at +0x14 (first member after
 // the 0x14-byte CAIStateGroupBase); engine header is byte-flattened so a local model is used.
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 class CThingCreatureBase;
 class CThing;
 
 class CBaseObject;
-struct CBaseIntelligentPointer
-{
-    virtual void v00();
-    CThing* m_pItem;                                // +0x04
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                     // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject*a0);                    // 0x00A01B90
-};
+#include "engine/CIntelligentPointer.h"
+#include "engine/CThingCreatureBase.h"
 
-template <class T>
-class CIntelligentPointer : public CBaseIntelligentPointer   // inline ctor stores the template's vtable after the base ctor
-{ public:
-    virtual void v00();
-    CIntelligentPointer() { }
-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)((CThing*)item)); }
-    T* Get() const { return (T*)GetPItem(); }
-};
 
 class CTCBase;
 
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThing
-{ public:
-    unsigned char _pad0[0x20];
-    unsigned long m_presentBits[9];                 // +0x20 std::bitset of interface types
-    CInterfaceMap m_interfaces;                     // +0x44
-    unsigned char _pad_0x4c[0x91 - 0x4c];
-    unsigned char m_flags91;                        // +0x91 bit 0: dead
-
-    FABLE_FORCEINLINE bool HasTC(long type) const
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    FABLE_FORCEINLINE const CInterfaceMap::SEntry* FindEntry(long type)    // the entry; `->component` read at the call site
-    {
-        ETCInterfaceType key = (ETCInterfaceType)(type);
-        CInterfaceMap* map = &m_interfaces;
-        const CInterfaceMap::SEntry* it = map->LowerBound(key);
-        CInterfaceMap::SEntry* end = map->last;
-        const CInterfaceMap::SEntry* sel;
-        if (it == end)
-            sel = end;
-        else if (it->first <= type)
-            sel = it;
-        else
-            sel = end;
-        return sel;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetInterface(long type, T** out)
-    {
-        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
-        {
-            ETCInterfaceType key = (ETCInterfaceType)(type);
-            CInterfaceMap* map = &m_interfaces;
-            const CInterfaceMap::SEntry* it = map->LowerBound(key);
-            if (it == map->last || type < it->first)
-                it = map->last;
-            *out = (T*)it->second;
-            return true;
-        }
-        return false;
-    }
-};
+#include "engine/CThing.h"
 
 class CAIBrain
 { public:
@@ -131,10 +78,10 @@ struct CAIStateGroup_CreatureUseCoverBase
 
 bool CAIStateGroup_CreatureUseCoverBase::IsRunnable()
 {
-    CThing* creature = PBrain->Creature;
-    if (creature->HasTC(8))
+    const CThing* creature = PBrain->Creature;
+    if (creature->HasTC(TCI_TARGETING))
     {
-        CThing* target = ((CTCInterface8*)creature->FindEntry(8)->second)->GetTarget();
+        CThing* target = ((CTCInterface8*)&creature->GetTC(TCI_TARGETING))->GetTarget();
         if (target && NCreatureAI::IsToAttackTarget((CThingAICreature*)PBrain->Creature, (const CThingCreatureBase*)target))
         {
             PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)target).GetPItem())));
