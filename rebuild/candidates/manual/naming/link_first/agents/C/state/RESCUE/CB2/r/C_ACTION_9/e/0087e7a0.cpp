@@ -17,6 +17,7 @@
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
@@ -32,6 +33,6 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_StabbedToDeath.h"
 CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase& owner)
-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, CCharString("STABBED_TO_DEAD", -1)), owner.GetSoundPair(CCharString("DEATH", -1)), 100, 250)
+    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "STABBED_TO_DEAD"), owner.GetSoundPair("DEATH"), 100, 250)
 {
 }

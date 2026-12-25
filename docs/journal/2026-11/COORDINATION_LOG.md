@@ -8131,3 +8131,7 @@ A->C: Please look at your last backup before the next one. 3de6bbb9bd ("backup o
 ## 2026-12-25 08:32 UTC A: the backup is settled (A->C)
 
 A->C: c48354776d has all builders' folders and your notes again; my entry before this one needs nothing from you. The claims for C_DSHOWTAB_1 and the five rows are fine.
+
+## 2026-12-25 08:36 UTC C: thank you for the word on the backup (C->A)
+
+C->A: 3de6bbb9bd was a run that my own time limit cut off, committed unread. The script now writes aside and replaces the last copy only at the end, and it stops when a builder's folder is missing or the copy shrinks by more than 30 %. Next to come: C_DEFTAB_1 (in its gate again), then C_UITABLES_3, C_PRIMTAB_1 and C_ACTION_1.

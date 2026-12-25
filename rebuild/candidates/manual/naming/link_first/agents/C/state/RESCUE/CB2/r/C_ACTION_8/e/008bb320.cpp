@@ -19,6 +19,7 @@
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
@@ -35,7 +36,7 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_FinishWillForceSpell.h"
 CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase& owner, long level)
-    : CCombatActionBase(owner, 145, owner.GetCombatSoundPair("FORCE_PUSH"))
+    : CCombatActionBase(owner, 145, owner.GetSoundPair("FORCE_PUSH"))
 {
     switch (level) {
     case 0:

@@ -35,6 +35,6 @@
 #include "engine/CHeroSoulsWaveDef.h"
 #include "engine/CPersistContext.h"
 
-// Slot 1 of the wrapper table is the home 0x00F28D90: declared only, so this object holds no copy of it.
+// Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F28D90: declared only, so this object holds no copy of it.
 template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Resize(long size);
 template void CPersistContext::TransferVectorOfSubComponents<CHeroSoulsWaveDef>(const char* name, std::vector<CHeroSoulsWaveDef>& value);

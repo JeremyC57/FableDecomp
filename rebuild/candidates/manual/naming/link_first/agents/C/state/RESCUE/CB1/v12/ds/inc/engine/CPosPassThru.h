@@ -81,9 +81,9 @@ class CPosPassThru : public IMediaSeeking, public CMediaPosition {   // IMediaSe
 public:
     CPosPassThru(const unsigned short*, IUnknown*, long*, IPin*);
     ~CPosPassThru();                                                 // the same: 0x00CAF070, which the deleting destructor 0x00CAFCC0 calls
-    long __stdcall QueryInterface(const GUID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); }   // 0x00CAFC40
-    unsigned long __stdcall AddRef() { return GetOwner()->AddRef(); }        // 0x00CAFC50
-    unsigned long __stdcall Release() { return GetOwner()->Release(); }      // 0x00CAFC60
+    long __stdcall QueryInterface(const GUID& riid, void** ppv);   // inline in the SDK; the row of its own is 0x00CAFC40
+    unsigned long __stdcall AddRef();   // inline in the SDK; the row of its own is 0x00CAFC50
+    unsigned long __stdcall Release();   // inline in the SDK; the row of its own is 0x00CAFC60
     virtual long GetMediaTime(LONGLONG*, LONGLONG*) { return (long)0x80004005L; }   // E_FAIL; slot 20, 0x00CAFC70
     long __stdcall NonDelegatingQueryInterface(const GUID&, void**);         // 0x00CAD380
     long __stdcall GetCapabilities(unsigned long*);                          // 0x00CAD4C0

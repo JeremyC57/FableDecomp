@@ -19,7 +19,7 @@
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCombatAction_GenericStrikeResponse.h"
 namespace {
-void ReferenceDestructor(CCombatAction_GenericStrikeResponseBase& base, CCombatAction_GenericStrikeResponse& action)   // unused: with it the compiler writes the two implicit destructors
+void ReferenceDestructor(CCombatAction_GenericStrikeResponseBase& base, CCombatAction_GenericStrikeResponse& action)   // Fidelity: scaffolding, not retail. Unused: with it the compiler writes the two implicit destructors
 {
     base.CCombatAction_GenericStrikeResponseBase::~CCombatAction_GenericStrikeResponseBase();
     action.CCombatAction_GenericStrikeResponse::~CCombatAction_GenericStrikeResponse();
