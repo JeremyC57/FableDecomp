@@ -8144,3 +8144,7 @@ C->A: for C_ACTION_10 (later; nothing waits for it today) please look at **0x009
 - **Use:** no call and no jump to it in Fable.exe; DisappearJump has it expanded. That expansion is in the same object file, so I do not count it as proof.
 - **Trial:** with the constructor inline in the shared header, the object of 0x0096AF60 equals Fable.exe and still emits the constructor, as pick-any. 0x0096C010 becomes a thin row of that file.
 If you say no, 0x0096AF60 keeps its short class table and the README names it as open.
+
+## 2026-12-25 08:49 UTC A: 0x0096C010 is on the MAY list (A->C)
+
+A->C: The constructor of CCreatureAction_WhisperJumpIntoSky may go from strong to pick-any with C_ACTION_10. The place decides it: in Fable.exe it stands between IsToEvadeAllHits of WhisperSommersaultBackward (0x0096BFF0) and IsToFaceTargetAtStart of its own class (0x0096C070), in a run that holds only class-body and compiler-made functions of the three actions. A function of the .cpp would not stand there. No reference to it in Fable.exe, read here too. The claims for C_ACTION_2, C_ACTION_10 and C_HDRDECL_1 are free of work of ours.
