@@ -1,0 +1,7 @@
+# leaf ??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z  source_a=yes  
+NEQ	NEQ	00532d90	b,c	pickany	54	1034	n	n	??1CComponent@NUISystem@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$_List_base@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$list@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@V?$allocator@W4EChangingStateComponentState@CChangingStateComponent@NUISystem@@@std@@@std@@QAE@XZ
+NEQ	NEQ	0052d770	b,c	pickany	30	63	n	y	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+EQ	EQ	0052d700	b,c	pickany	8	8	n	y	??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0052d710	b,c	pickany	8	8	n	y	??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z

@@ -50,7 +50,7 @@ public:
     enum EElementType {QUEST_INFO_ELEMENT_NONE=0, QUEST_INFO_ELEMENT_BAR=1, QUEST_INFO_ELEMENT_TIMER=2, QUEST_INFO_ELEMENT_COUNTER=3, QUEST_INFO_ELEMENT_COUNTER_LIST=4, QUEST_INFO_ELEMENT_COUNTER_TICK=5, QUEST_INFO_ELEMENT_MINIGAME_BAR=6};
     class CQuestInfoElement {
     public:
-#ifdef FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23
+#if defined(FABLE_RETAIL_CDRAWQUESTINFO_CTOR_PASS23) || defined(FABLE_RETAIL_CDRAWQUESTINFO_ELEMENT_CTOR)   // _ELEMENT_CTOR: kit C_UITABLES_3, the constructor alone
         // Both original PDBs: user constructor takes Scale.
         CQuestInfoElement(float);
 #endif
@@ -116,6 +116,9 @@ public:
     // inheritance from CQuestInfoElement at +0 (the retail converting ctors copy the pointer unadjusted). Default path unchanged.
     class CQuestInfoElementTimer : public CQuestInfoElement {
     public:
+#ifdef FABLE_RETAIL_CDRAWQUESTINFO_TIMER_CTOR   // opt-in (kit C_UITABLES_3): Ego_r.pdb / FableWin.pdb, 0x0064A4E9
+        CQuestInfoElementTimer(const CTimer& timer, long graphic, float scale);
+#endif
         virtual float DrawAt(const C2DVector&,const CEnginePrimitivePrepareInfo&);
         virtual EElementType GetType() const;
         long TimerIndex,Graphic;

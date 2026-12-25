@@ -1,0 +1,17 @@
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCActionParam@1@@ retail 0124a968 slots 1 OK notes 0
+  BINDING_BY_KIT 0124a968: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@
+  BOUND 0124a968 from the landed bindings; stored by the instruction at 00556390, 005563e0, 005563fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557350 ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCObserver@1@@ retail 0124a970 slots 8 OK notes 0
+  BINDING_BY_KIT 0124a970: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@
+  BOUND 0124a970 from the landed bindings; stored by the instruction at 00556389, 005563d9, 005563f6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557340 ??_ECRedefinerList@NUISystem@@W3AEPAXI@Z ??_G by name
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@ retail 0124a994 slots 142 OK notes 0
+  BINDING_BY_KIT 0124a994: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@
+  BOUND 0124a994 from the landed bindings; stored by the instruction at 00556383, 005563d3, 005563f0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z ??_G by name
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+GATE2 OK

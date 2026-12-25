@@ -2,21 +2,9 @@
 // Leaf: ?SetAngle@CSprite@NUISystem@@UAEXM@Z
 // Flags: none
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0041C680, 13 bytes: `mov eax,[esp+4] ; mov [ecx+164h],eax ; ret 4`.
-// NF104 (q4924, 2026-11-19): moved off its gapscan `T::Set` / `T::Get` pad stand-in onto the shared engine/NUISystem_CSprite.h (the inline
-//   virtual, slot 142). Identity: CSprite vtable 0x0122F5D4 slot 142 (slot order 142..148 = SetAngle, SetWidth, SetHeight,
+// Identity: CSprite vtable 0x0122F5D4 slot 142 (slot order 142..148 = SetAngle, SetWidth, SetHeight,
 //   SetGraphicIndex, GetGraphicIndex, GetWidth, GetHeight; the header's offset note); name Ego_r.pdb 0x0042D390 + FableWin.pdb 0x01D2CCD0 ?SetAngle@CSprite@NUISystem@@UAEXM@Z.
-// TU: the ~CSprite translation unit, as the landed siblings 0x0041C6C0 GetWidth / 0x0041C6D0 GetHeight: defining the virtual destructor
-//   makes VC7.1 emit CSprite's vtables here, and with them the inline virtuals of engine/NUISystem_CSprite.h (slots 142..148) as COMDATs;
-//   retail places them together after the class's code (0x0041C680..0x0041C6F0).
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
-#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
-#define FABLE_RETAIL_CIVCOUNTEDPOINTER
-#include "engine/NUISystem_CSprite.h"
-namespace NUISystem {
-CSprite::~CSprite()
-{
-    Handle.Clear();
-}
-}
+// TU: VC7.1 writes the class's tables, the deleting destructor, its thunks and the inline virtual functions into the file whose code stores the tables.
+//   This function comes from the file of the destructor 0x0041AB40 ??1CSprite@NUISystem@@UAE@XZ, which stores them; it is included below with no code of
+//   its own here (an Option S thin row).
+#include "../src/compiled/00/41/NUISystemCSprite_CSprite_0041ab40.cpp"

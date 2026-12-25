@@ -1,0 +1,10 @@
+??$?9$$CBVCThingPhysical@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@PBVCBaseObject@@@Z
+??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+??C?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ
+?Get@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ
+?Get@CMainGameComponent@@SIPAV1@XZ
+?GetCurrentMapNumber@CThing@@QBEJXZ
+?GetHealth@CThingPhysical@@QBEMXZ
+?GetMaxHealth@CThingPhysical@@QBEMXZ
+?IsDead@CThing@@QBE_NXZ
+?IsInLimbo@CThing@@QBE_NXZ

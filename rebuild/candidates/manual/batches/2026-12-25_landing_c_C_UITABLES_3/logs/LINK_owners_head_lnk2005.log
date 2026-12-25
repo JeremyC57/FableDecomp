@@ -1,0 +1,24 @@
+0041c680.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c690.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6a0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6b0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6c0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6d0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6e0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0041c6f0.obj : error LNK2005: "public: virtual __thiscall NUISystem::CSprite::~CSprite(void)" (??1CSprite@NUISystem@@UAE@XZ) already defined in 0041ab40.obj
+0052d700.obj : error LNK2005: "public: virtual __thiscall NUISystem::CChangingStateComponent::~CChangingStateComponent(void)" (??1CChangingStateComponent@NUISystem@@UAE@XZ) already defined in 0041b870.obj
+0052d710.obj : error LNK2005: "public: virtual __thiscall NUISystem::CChangingStateComponent::~CChangingStateComponent(void)" (??1CChangingStateComponent@NUISystem@@UAE@XZ) already defined in 0041b870.obj
+00540d30.obj : error LNK2005: "public: virtual __thiscall NUISystem::CEditBox::~CEditBox(void)" (??1CEditBox@NUISystem@@UAE@XZ) already defined in 005408f0.obj
+00540d40.obj : error LNK2005: "public: virtual __thiscall NUISystem::CEditBox::~CEditBox(void)" (??1CEditBox@NUISystem@@UAE@XZ) already defined in 005408f0.obj
+00540d50.obj : error LNK2005: "public: virtual __thiscall NUISystem::CEditBox::~CEditBox(void)" (??1CEditBox@NUISystem@@UAE@XZ) already defined in 005408f0.obj
+00540d60.obj : error LNK2005: "public: virtual __thiscall NUISystem::CEditBox::~CEditBox(void)" (??1CEditBox@NUISystem@@UAE@XZ) already defined in 005408f0.obj
+00543b30.obj : error LNK2005: "public: __thiscall NUISystem::CIconText::CIconText(long)" (??0CIconText@NUISystem@@QAE@J@Z) already defined in 00542330.obj
+0054da50.obj : error LNK2005: "public: __thiscall NUISystem::CFrontEndList::CFrontEndList(long)" (??0CFrontEndList@NUISystem@@QAE@J@Z) already defined in 0054c3a0.obj
+0054da60.obj : error LNK2005: "public: __thiscall NUISystem::CFrontEndList::CFrontEndList(long)" (??0CFrontEndList@NUISystem@@QAE@J@Z) already defined in 0054c3a0.obj
+00550c10.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMesh::~CMesh(void)" (??1CMesh@NUISystem@@UAE@XZ) already defined in 00550230.obj
+00550c20.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMesh::~CMesh(void)" (??1CMesh@NUISystem@@UAE@XZ) already defined in 00550230.obj
+00555120.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 005541e0.obj
+00555130.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 005541e0.obj
+00555140.obj : error LNK2005: "public: virtual __thiscall NUISystem::CMorphingSprite::~CMorphingSprite(void)" (??1CMorphingSprite@NUISystem@@UAE@XZ) already defined in 005541e0.obj
+0055b760.obj : error LNK2005: "public: virtual __thiscall NUISystem::CClickable::~CClickable(void)" (??1CClickable@NUISystem@@UAE@XZ) already defined in 00558bc0.obj
+0055bc30.obj : error LNK2005: "public: virtual __thiscall NUISystem::CHoverable::~CHoverable(void)" (??1CHoverable@NUISystem@@UAE@XZ) already defined in 00558bc0.obj

@@ -1,0 +1,1 @@
+leaf equality 0055c560: LEAFEQ_DATA_ADDEND +0x12 ?g_mousePositionY@@3MA 0x013B8ADC+0 == ?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A 0x013B8AD8+4 = 0x013B8ADC ; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH (R-B2-1)

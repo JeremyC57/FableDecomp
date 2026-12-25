@@ -1,0 +1,5 @@
+# leaf ?Initialise@CSpriteInitialiseView@NUISystem@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSpriteGraphicsPointer@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??1CSpriteGraphicsPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCSpriteGraphicsPointer@@QBEPAUCGraphicDataBankCalls@@XZ
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	?GetGraphicsBank@CManager@NUISystem@@QBE?AUCSpriteGraphicsPointer@@XZ

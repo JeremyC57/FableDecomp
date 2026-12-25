@@ -1,0 +1,16 @@
+# leaf ??0CMovie@NUISystem@@QAE@ABV01@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?Release@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+EQ	EQ	0041be50	b,c	pickany	25	25	n	n	??0CEnginePrimitiveHandle@@QAE@XZ
+EQ	EQ	0041be70	b,c	pickany	57	57	n	n	?Clear@CEnginePrimitiveHandle@@QAEXXZ
+EQ	EQ	0041c4a0	b,c	pickany	93	93	n	n	??1CEnginePrimitiveHandle@@UAE@XZ
+EQ	EQ	0041c500	b,c	pickany	114	114	n	y	??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CMovie@NUISystem@@W3AEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	y	?v000@CMovie@NUISystem@@WBI@AEXXZ

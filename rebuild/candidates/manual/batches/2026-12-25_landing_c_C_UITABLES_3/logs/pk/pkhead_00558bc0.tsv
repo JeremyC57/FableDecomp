@@ -1,0 +1,8 @@
+# leaf ??0CNavButton@NUISystem@@QAE@ABV01@@Z  source_a=yes  
+NEQ	NEQ	00532d90	b,c	pickany	54	1034	n	n	??1CComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	0052ccf0	b,c	pickany	54	42	n	n	??1CChangingStateComponent@NUISystem@@UAE@XZ
+NEQ	NEQ	0055bc30	b,c	pickany	54	203	n	n	??1CHoverable@NUISystem@@UAE@XZ
+NEQ	NEQ	0055b760	b,c	pickany	54	197	n	y	??1CClickable@NUISystem@@UAE@XZ
+EQ	EQ	00558d10	c	pickany	8	8	n	y	??_ECNavButton@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00558d20	c	pickany	8	8	n	y	??_ECNavButton@NUISystem@@WBI@AEPAXI@Z
+NEQ	NEQ	00558d30	b,c	pickany	30	50	n	y	??_GCNavButton@NUISystem@@UAEPAXI@Z

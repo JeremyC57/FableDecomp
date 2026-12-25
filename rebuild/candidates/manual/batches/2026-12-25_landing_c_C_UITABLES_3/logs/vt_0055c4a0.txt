@@ -1,0 +1,13 @@
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 8 OK notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055c4a0.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 146 OK notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

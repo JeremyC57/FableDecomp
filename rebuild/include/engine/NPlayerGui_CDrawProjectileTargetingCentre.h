@@ -11,6 +11,9 @@ class CEnginePrimitivePrepareInfo;
 namespace NPlayerGui {
 class CDrawProjectileTargetingCentre : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_DRAWPROJECTILECENTRE_CTOR   // opt-in (kit C_UITABLES_3): the constructor, Ego_r.pdb / FableWin.pdb
+    CDrawProjectileTargetingCentre(CPlayerGui&, std::vector<CDrawBase*>&);   // 0x0064E1BE
+#endif
 #ifdef FABLE_RETAIL_DRAWPROJECTILECENTRE_PASS30
     // FableWin and Ego_r both declare Draw with this parameter.
     void Draw(const CEnginePrimitivePrepareInfo& info);

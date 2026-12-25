@@ -6,18 +6,7 @@
 //   ?SetForbiddenCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z (FableWin emits it right after SetAllowedCharacters).
 //   See 0x00540D30 for the slot proof.
 // Callee: ??4CWideString@@QAEABV0@ABV0@@Z 0x0099B7D0.
-//
-// TU: the ~CEditBox translation unit (landed body 0x005408F0: `CManager::GetInstance()->RemoveObserver(this);`, then the member
-// destructors). Defining the virtual destructor makes VC7.1 emit CEditBox's vtables here, and with them the ??_G 0x00540DD0, both
-// deleting-destructor adjustor thunks and the inline virtuals of engine/NUISystem_CEditBox.h (GetText, IsActive, SetPasswordBox,
-// SetMaxLength, SetAllowedCharacters, SetForbiddenCharacters) as COMDATs; retail places them after the class's code
-// (0x00540CF0..0x00540D60). Precedent: the CText / CMesh / CTextSlider thunks (chunk 749).
-// Headers: engine/NUISystem_CEditBox.h (new, chunk 753), engine/NUISystem_CManager.h.
-#include "engine/NUISystem_CEditBox.h"
-#include "engine/NUISystem_CManager.h"
-namespace NUISystem {
-CEditBox::~CEditBox()
-{
-    CManager::GetInstance()->RemoveObserver(this);
-}
-}
+// TU: VC7.1 writes the class's tables, the deleting destructor, its thunks and the inline virtual functions into the file whose code stores the tables.
+//   This function comes from the file of the destructor 0x005408F0 ??1CEditBox@NUISystem@@UAE@XZ, which stores them; it is included below with no code of
+//   its own here (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCEditBox_CEditBox_005408f0.cpp"

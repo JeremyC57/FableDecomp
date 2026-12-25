@@ -1,0 +1,2 @@
+0064a4e9.obj ??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a458 slots 4 OK notes 0
+GATE2 OK

@@ -1,0 +1,205 @@
+addr       parity           behav  name
+0041a8d0   RELOCATION_MATCH PASS   Initialise
+0041b870   RELOCATION_MATCH PASS   CSprite
+0052ccf0   RELOCATION_MATCH PASS   ~CChangingStateComponent
+005408f0   RELOCATION_MATCH PASS   ~CEditBox
+00544c10   RELOCATION_MATCH PASS   ~CSpellContainerList
+00548550   WARN STANDIN_LEAF ??_GCMovie@NUISystem@@UAEPAXI@Z (catalog NUISystem::CMovie::`scalar_deleting_destructor'; names another function)
+00548550   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0054c420   MATCH            PASS   ProcessEvent
+0054ea60   RELOCATION_MATCH PASS   CViewport
+005541e0   RELOCATION_MATCH PASS   ~CMorphingSprite
+00558d30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0055b760   RELOCATION_MATCH PASS   ~CClickable
+0055bc30   RELOCATION_MATCH PASS   ~CHoverable
+0064a450   RELOCATION_MATCH PASS   CQuestInfoElementBar
+0064cc11   RELOCATION_MATCH PASS   CStatBase
+0064e8dc   RELOCATION_MATCH PASS   CDrawScreenFade
+0064e952   RELOCATION_MATCH PASS   CDrawExperience
+00651a7e   RELOCATION_MATCH PASS   CDrawAbilityButtons
+00654392   RELOCATION_MATCH PASS   CCrimeStatBar
+00656795   RELOCATION_MATCH PASS   CQuestInfoElement
+00656caa   RELOCATION_MATCH PASS   CQuestInfoElementMiniGameBar
+00658240   RELOCATION_MATCH PASS   CDrawMouseCursor
+0041c6a0   MATCH            PASS   SetHeight
+0041c6d0   RELOCATION_MATCH PASS   GetHeight
+0052d700   WARN RELOC_NAME: ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z -> 0052d770 labelled 'NUISystem::CChangingStateComponent::`scalar_deleting_destructor''
+0052d700   RELOCATION_MATCH PASS   `vector deleting destructor'
+00540d30   RELOCATION_MATCH PASS   SetAllowedCharacters
+00540d60   WARN RELOC_NAME: ??_ECEditBox@NUISystem@@UAEPAXI@Z -> 00540dd0 labelled 'NUISystem::CEditBox::`scalar_deleting_destructor''
+00540d60   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0054da60   WARN RELOC_NAME: ??_ECFrontEndList@NUISystem@@UAEPAXI@Z -> 0054da70 labelled 'NUISystem::CFrontEndList::`scalar deleting destructor''
+0054da60   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00550c30   WARN STANDIN_LEAF ??_GCMesh@NUISystem@@UAEPAXI@Z (catalog NUISystem::CMesh::`scalar_deleting_destructor'; names another function)
+00550c30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00555140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 29
+  0041a8d0 RELOCATION_MATCH NUISystem::CSprite::?Initialise@CSprite@NUISystem@@UAEXXZ
+  0041b870 RELOCATION_MATCH NUISystem::CSprite::??0CSprite@NUISystem@@QAE@ABV01@@Z
+  0052ccf0 RELOCATION_MATCH NUISystem::CChangingStateComponent::??1CChangingStateComponent@NUISystem@@UAE@XZ
+  005408f0 RELOCATION_MATCH NUISystem::CEditBox::??1CEditBox@NUISystem@@UAE@XZ
+  00544c10 RELOCATION_MATCH NUISystem::CSpellContainerList::??1CSpellContainerList@NUISystem@@UAE@XZ
+  00548550 RELOCATION_MATCH NUISystem::CMovie::??_GCMovie@NUISystem@@UAEPAXI@Z
+  0054c420 MATCH NUISystem::CFrontEndList::?ProcessEvent@CFrontEndList@NUISystem@@UAEXW4EEvent@2@@Z
+  0054ea60 RELOCATION_MATCH NUISystem::CViewport::??0CViewport@NUISystem@@QAE@ABV01@@Z
+  005541e0 RELOCATION_MATCH NUISystem::CMorphingSprite::??1CMorphingSprite@NUISystem@@UAE@XZ
+  00558d30 RELOCATION_MATCH NUISystem::CNavButton::??_GCNavButton@NUISystem@@UAEPAXI@Z
+  0055b760 RELOCATION_MATCH NUISystem::CClickable::??1CClickable@NUISystem@@UAE@XZ
+  0055bc30 RELOCATION_MATCH NUISystem::CHoverable::??1CHoverable@NUISystem@@UAE@XZ
+  0064a450 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z
+  0064cc11 RELOCATION_MATCH NPlayerGui::CStatBase::??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  0064e8dc RELOCATION_MATCH NPlayerGui::CDrawScreenFade::??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064e952 RELOCATION_MATCH NPlayerGui::CDrawExperience::??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00651a7e RELOCATION_MATCH NPlayerGui::CDrawAbilityButtons::??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00654392 RELOCATION_MATCH NPlayerGui::CCrimeStatBar::??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  00656795 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElement::??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+  00656caa RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+  00658240 RELOCATION_MATCH NPlayerGui::CDrawMouseCursor::??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0041c6a0 MATCH NUISystem::CSprite::?SetHeight@CSprite@NUISystem@@UAEXK@Z
+  0041c6d0 RELOCATION_MATCH NUISystem::CSprite::?GetHeight@CSprite@NUISystem@@UAEKXZ
+  0052d700 RELOCATION_MATCH NUISystem::CChangingStateComponent::??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z
+  00540d30 RELOCATION_MATCH NUISystem::CEditBox::?SetAllowedCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z
+  00540d60 RELOCATION_MATCH NUISystem::CEditBox::??_ECEditBox@NUISystem@@WBI@AEPAXI@Z
+  0054da60 RELOCATION_MATCH NUISystem::CFrontEndList::??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z
+  00550c30 RELOCATION_MATCH NUISystem::CMesh::??_GCMesh@NUISystem@@UAEPAXI@Z
+  00555140 RELOCATION_MATCH NUISystem::CMorphingSprite::??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+addr       parity           behav  name
+0041ab40   RELOCATION_MATCH PASS   ~CSprite
+0041c760   WARN STANDIN_LEAF ??_GCSprite@NUISystem@@UAEPAXI@Z (catalog NUISystem::CSprite::`scalar_deleting_destructor'; names another function)
+0041c760   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00540120   RELOCATION_MATCH PASS   ProcessEvent
+00542330   RELOCATION_MATCH PASS   CIconText
+00548350   RELOCATION_MATCH PASS   CMovie
+0054a5d0   RELOCATION_MATCH PASS   Initialise
+0054da70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00550230   RELOCATION_MATCH PASS   ~CMesh
+005545d0   RELOCATION_MATCH PASS   CMorphingSprite
+0055b460   RELOCATION_MATCH PASS   CClickable
+0055ba20   RELOCATION_MATCH PASS   CHoverable
+0055c4a0   WARN STANDIN_LEAF ??_GCHoverable@NUISystem@@UAEPAXI@Z (catalog NUISystem::CHoverable::`scalar_deleting_destructor'; names another function)
+0055c4a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0064a4e9   RELOCATION_MATCH PASS   CQuestInfoElementTimer
+0064e1be   RELOCATION_MATCH PASS   CDrawProjectileTargetingCentre
+0064e906   RELOCATION_MATCH PASS   CDrawLetterBoxBlackBars
+0064ed06   WARN RELOC_NAME: ??0?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z -> 00655ad8 labelled 'std_list_allocate_sentinel'
+0064ed06   RELOCATION_MATCH PASS   CDrawPerceivers
+006542f7   RELOCATION_MATCH PASS   CDrawWorldTime
+006543af   WARN RELOC_NAME: ??0?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@1@@Z -> 00655ba9 labelled 'std_list_allocate_sentinel_0x14_2'
+006543af   RELOCATION_MATCH PASS   CMultiStatBar
+00656b1b   RELOCATION_MATCH PASS   CQuestInfoElementBar
+006579b0   RELOCATION_MATCH PASS   CDrawAbilityButtonsPC
+0041c680   MATCH            PASS   SetAngle
+0041c6b0   MATCH            PASS   GetGraphicIndex
+0041c6e0   WARN RELOC_NAME: ??_ECSprite@NUISystem@@UAEPAXI@Z -> 0041c760 labelled 'NUISystem::CSprite::`scalar_deleting_destructor''
+0041c6e0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0052d710   WARN RELOC_NAME: ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z -> 0052d770 labelled 'NUISystem::CChangingStateComponent::`scalar_deleting_destructor''
+0052d710   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00540d40   RELOCATION_MATCH PASS   SetForbiddenCharacters
+00540dd0   WARN STANDIN_LEAF ??_GCEditBox@NUISystem@@UAEPAXI@Z (catalog NUISystem::CEditBox::`scalar_deleting_destructor'; names another function)
+00540dd0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00550c10   WARN RELOC_NAME: ??_ECMesh@NUISystem@@UAEPAXI@Z -> 00550c30 labelled 'NUISystem::CMesh::`scalar_deleting_destructor''
+00550c10   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00555120   WARN RELOC_NAME: ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z -> 00555140 labelled 'NUISystem::CMorphingSprite::`scalar deleting destructor''
+00555120   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+
+WINS: 28
+  0041ab40 RELOCATION_MATCH NUISystem::CSprite::??1CSprite@NUISystem@@UAE@XZ
+  0041c760 RELOCATION_MATCH NUISystem::CSprite::??_GCSprite@NUISystem@@UAEPAXI@Z
+  00540120 RELOCATION_MATCH NUISystem::CEditBox::?ProcessEvent@CEditBox@NUISystem@@UAEXW4EEvent@2@@Z
+  00542330 RELOCATION_MATCH NUISystem::CIconText::??0CIconText@NUISystem@@QAE@J@Z
+  00548350 RELOCATION_MATCH NUISystem::CMovie::??0CMovie@NUISystem@@QAE@ABV01@@Z
+  0054a5d0 RELOCATION_MATCH NUISystem::CSlider::?Initialise@CSlider@NUISystem@@UAEXXZ
+  0054da70 RELOCATION_MATCH NUISystem::CFrontEndList::??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+  00550230 RELOCATION_MATCH NUISystem::CMesh::??1CMesh@NUISystem@@UAE@XZ
+  005545d0 RELOCATION_MATCH NUISystem::CMorphingSprite::??0CMorphingSprite@NUISystem@@QAE@J@Z
+  0055b460 RELOCATION_MATCH NUISystem::CClickable::??0CClickable@NUISystem@@QAE@J@Z
+  0055ba20 RELOCATION_MATCH NUISystem::CHoverable::??0CHoverable@NUISystem@@QAE@J@Z
+  0055c4a0 RELOCATION_MATCH NUISystem::CHoverable::??_GCHoverable@NUISystem@@UAEPAXI@Z
+  0064a4e9 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer::??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z
+  0064e1be RELOCATION_MATCH NPlayerGui::CDrawProjectileTargetingCentre::??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064e906 RELOCATION_MATCH NPlayerGui::CDrawLetterBoxBlackBars::??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064ed06 RELOCATION_MATCH NPlayerGui::CDrawPerceivers::??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  006542f7 RELOCATION_MATCH NPlayerGui::CDrawWorldTime::??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  006543af RELOCATION_MATCH NPlayerGui::CMultiStatBar::??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  00656b1b RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z
+  006579b0 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0041c680 MATCH NUISystem::CSprite::?SetAngle@CSprite@NUISystem@@UAEXM@Z
+  0041c6b0 MATCH NUISystem::CSprite::?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ
+  0041c6e0 RELOCATION_MATCH NUISystem::CSprite::??_ECSprite@NUISystem@@W3AEPAXI@Z
+  0052d710 RELOCATION_MATCH NUISystem::CChangingStateComponent::??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z
+  00540d40 RELOCATION_MATCH NUISystem::CEditBox::?SetForbiddenCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z
+  00540dd0 RELOCATION_MATCH NUISystem::CEditBox::??_GCEditBox@NUISystem@@UAEPAXI@Z
+  00550c10 RELOCATION_MATCH NUISystem::CMesh::??_ECMesh@NUISystem@@W3AEPAXI@Z
+  00555120 RELOCATION_MATCH NUISystem::CMorphingSprite::??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z
+addr       parity           behav  name
+0041b800   RELOCATION_MATCH PASS   CSprite
+0052cca0   RELOCATION_MATCH PASS   CChangingStateComponent
+005401b0   RELOCATION_MATCH PASS   SetActive
+00543b30   WARN RELOC_NAME: ??_ECIconText@NUISystem@@UAEPAXI@Z -> 00543c70 labelled 'NUISystem::CIconText::`scalar deleting destructor''
+00543b30   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+005483c0   RELOCATION_MATCH PASS   ~CMovie
+0054c3a0   RELOCATION_MATCH PASS   CFrontEndList
+0054ea00   RELOCATION_MATCH PASS   CViewport
+005540f0   RELOCATION_MATCH PASS   Initialise
+00558bc0   RELOCATION_MATCH PASS   CNavButton
+0055b4c0   RELOCATION_MATCH PASS   CClickable
+0055ba80   RELOCATION_MATCH PASS   CHoverable
+006463ff   WARN SHARED_HEADER_AVAILABLE CThingManager (engine/CThingManager.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+006463ff   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+006463ff   RELOCATION_MATCH PASS   Update
+0064a515   RELOCATION_MATCH PASS   ~CQuestInfoElementMiniGameBar
+0064e2a6   RELOCATION_MATCH PASS   CDrawCombatMultiplier
+0064e92c   RELOCATION_MATCH PASS   CDrawBettingHUD
+00651904   RELOCATION_MATCH PASS   CDrawGuildSeal
+0065431d   RELOCATION_MATCH PASS   CStatBar
+006543ff   WARN RELOC_NAME: ??0?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@1@@Z -> 00655be9 labelled 'std_list_allocate_sentinel_0x14_3'
+006543ff   RELOCATION_MATCH PASS   CAutoPickupBar
+00656c77   RELOCATION_MATCH PASS   CQuestInfoElementTick
+00658020   RELOCATION_MATCH PASS   DrawExpressionButton
+0041c690   MATCH            PASS   SetWidth
+0041c6c0   RELOCATION_MATCH PASS   GetWidth
+0041c6f0   WARN RELOC_NAME: ??_ECSprite@NUISystem@@UAEPAXI@Z -> 0041c760 labelled 'NUISystem::CSprite::`scalar_deleting_destructor''
+0041c6f0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+0052d770   WARN STANDIN_LEAF ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z (catalog NUISystem::CChangingStateComponent::`scalar_deleting_destructor'; names another function)
+0052d770   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00540d50   WARN RELOC_NAME: ??_ECEditBox@NUISystem@@UAEPAXI@Z -> 00540dd0 labelled 'NUISystem::CEditBox::`scalar_deleting_destructor''
+00540d50   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0054da50   WARN RELOC_NAME: ??_ECFrontEndList@NUISystem@@UAEPAXI@Z -> 0054da70 labelled 'NUISystem::CFrontEndList::`scalar deleting destructor''
+0054da50   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+00550c20   WARN RELOC_NAME: ??_ECMesh@NUISystem@@UAEPAXI@Z -> 00550c30 labelled 'NUISystem::CMesh::`scalar_deleting_destructor''
+00550c20   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+00555130   WARN RELOC_NAME: ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z -> 00555140 labelled 'NUISystem::CMorphingSprite::`scalar deleting destructor''
+00555130   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{24}'
+
+WINS: 28
+  0041b800 RELOCATION_MATCH NUISystem::CSprite::??0CSprite@NUISystem@@QAE@J@Z
+  0052cca0 RELOCATION_MATCH NUISystem::CChangingStateComponent::??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z
+  005401b0 RELOCATION_MATCH NUISystem::CEditBox::?SetActive@CEditBox@NUISystem@@UAEX_N@Z
+  00543b30 RELOCATION_MATCH NUISystem::CIconText::??_ECIconText@NUISystem@@W3AEPAXI@Z
+  005483c0 RELOCATION_MATCH NUISystem::CMovie::??1CMovie@NUISystem@@UAE@XZ
+  0054c3a0 RELOCATION_MATCH NUISystem::CFrontEndList::??0CFrontEndList@NUISystem@@QAE@J@Z
+  0054ea00 RELOCATION_MATCH NUISystem::CViewport::??0CViewport@NUISystem@@QAE@J@Z
+  005540f0 RELOCATION_MATCH NUISystem::CMorphingSprite::?Initialise@CMorphingSprite@NUISystem@@UAEXXZ
+  00558bc0 RELOCATION_MATCH NUISystem::CNavButton::??0CNavButton@NUISystem@@QAE@ABV01@@Z
+  0055b4c0 RELOCATION_MATCH NUISystem::CClickable::??0CClickable@NUISystem@@QAE@ABV01@@Z
+  0055ba80 RELOCATION_MATCH NUISystem::CHoverable::??0CHoverable@NUISystem@@QAE@ABV01@@Z
+  006463ff RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementBar::?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
+  0064a515 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+  0064e2a6 RELOCATION_MATCH NPlayerGui::CDrawCombatMultiplier::??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0064e92c RELOCATION_MATCH NPlayerGui::CDrawBettingHUD::??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  00651904 RELOCATION_MATCH NPlayerGui::CDrawGuildSeal::??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+  0065431d RELOCATION_MATCH NPlayerGui::CStatBar::??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  006543ff RELOCATION_MATCH NPlayerGui::CAutoPickupBar::??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+  00656c77 RELOCATION_MATCH NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z
+  00658020 RELOCATION_MATCH NPlayerGui::CDrawAbilityButtonsPC::?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@JV?$allocator@J@std@@@std@@JJJM@Z
+  0041c690 MATCH NUISystem::CSprite::?SetWidth@CSprite@NUISystem@@UAEXK@Z
+  0041c6c0 RELOCATION_MATCH NUISystem::CSprite::?GetWidth@CSprite@NUISystem@@UAEKXZ
+  0041c6f0 RELOCATION_MATCH NUISystem::CSprite::??_ECSprite@NUISystem@@WBI@AEPAXI@Z
+  0052d770 RELOCATION_MATCH NUISystem::CChangingStateComponent::??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+  00540d50 RELOCATION_MATCH NUISystem::CEditBox::??_ECEditBox@NUISystem@@W3AEPAXI@Z
+  0054da50 RELOCATION_MATCH NUISystem::CFrontEndList::??_ECFrontEndList@NUISystem@@W3AEPAXI@Z
+  00550c20 RELOCATION_MATCH NUISystem::CMesh::??_ECMesh@NUISystem@@WBI@AEPAXI@Z
+  00555130 RELOCATION_MATCH NUISystem::CMorphingSprite::??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z

@@ -9486,7 +9486,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0053fdb0	AddParam	NUISystem::CAction	unknown	undefined	0		0	yes	accepted									
 0053fde0	AddParam	NUISystem::CAction	unknown	undefined	0		0	yes	accepted									
 0053fe30	SetPasswordBox	NUISystem::CEditBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0053fe50	AddCharacter	CEditBox	__thiscall	void	2	CEditBox *,wchar_t	1	yes	accepted									
+0053fe50	AddCharacter	NUISystem::CEditBox	__thiscall	void	2	CEditBox *,wchar_t	1	yes	accepted									
 00540120	ProcessEvent	NUISystem::CEditBox	__thiscall	void	2	CEditBox *,EEvent	1	yes	accepted									
 00540180	SetText	NUISystem::CEditBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005401b0	SetActive	NUISystem::CEditBox	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
@@ -9535,7 +9535,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00541f20	SetValue	NUISystem::CIconText	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00541fd0	GetDataFromDef	CIconText	__thiscall	void	1	CIconText *	1	yes	accepted									
 00542140	vfunc_143	NUISystem::CIconText	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-00542330	CIconText	CIconText	__thiscall	undefined	2	CIconText *,long	0	yes	accepted									
+00542330	CIconText	NUISystem::CIconText	__thiscall	undefined	2	CIconText *,long	0	yes	accepted									
 005424b0	~CIconText	NUISystem::CIconText	__thiscall	void	1	CText *	1	yes	accepted									
 00542730	ClearIcons	NUISystem::CIconText	__fastcall	ulong	1	CTVertexLandscapeBackground *	1	yes	accepted									
 00542780	AddIcon	NUISystem::CIconText	__thiscall	void	4	CIconText *,long,long,EIconFlags	1	yes	accepted									
@@ -10031,7 +10031,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0055ad30	OnRightUnclicked	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\55\CClickable_OnRightUnclicked_0055ad30.cpp
 0055ad60	ProcessEvent	NUISystem::CClickable	__thiscall	void	2	CClickable *,EEvent	1	yes	accepted									
 0055aeb0	OnHovered	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
-0055aef0	OnUnhovered	CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
+0055aef0	OnUnhovered	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055af30	OnDeactivate	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055af60	OnLeftClicked	NUISystem::CClickable	__thiscall	void	1	CClickable *	1	yes	accepted									
 0055afd0	OnRightClicked	NUISystem::CClickable	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				

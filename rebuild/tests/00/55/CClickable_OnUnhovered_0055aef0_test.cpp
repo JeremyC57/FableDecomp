@@ -140,7 +140,7 @@ struct CComponentInterface {
     virtual void v132() { }
     virtual void v133() { }
 };
-struct CObserver_Retail {
+struct CObserverModel {
     virtual void v0() { } virtual void ProcessEvent() { } virtual void v2() { }
     virtual void ObserveEvent(long e) { char b[32]; std::sprintf(b, "O%lx;", e); Log(b); }
     virtual void StopObservingEvent(long e) { char b[32]; std::sprintf(b, "S%lx;", e); Log(b); }
@@ -149,34 +149,34 @@ struct CObserver_Retail {
 };
 struct CEventSinkInterface { virtual void v0() { } virtual void v1() { } virtual void v2() { } virtual void v3() { } };
 struct CActionList;
-struct CHoverable_Retail : CComponentInterface, CObserver_Retail, CEventSinkInterface {
+struct CHoverableModel : CComponentInterface, CObserverModel, CEventSinkInterface {
     unsigned char _component[0x15c - 0x1c];
     long StateBeforeHovered; bool WasHovered; CActionList* PActionsOnHovered; CActionList* PActionsOnUnhovered;
-    CHoverable_Retail(long owner) : StateBeforeHovered(owner), WasHovered(true), PActionsOnHovered(0), PActionsOnUnhovered(0) { Log("HovCtor;"); }
+    CHoverableModel(long owner) : StateBeforeHovered(owner), WasHovered(true), PActionsOnHovered(0), PActionsOnUnhovered(0) { Log("HovCtor;"); }
     void OnHovered() { Log("HovOn;"); }
     void OnUnhovered() { Log("HovOff;"); }
     void OnDeactivate() { Log("HovDeact;"); WasHovered = false; }
 };
-struct CClickable_Retail : CHoverable_Retail {
+struct CClickableModel : CHoverableModel {
     long StateBeforeLeftClicked; bool WasLeftClicked; CActionList* PActionsOnLeftClicked; CActionList* PActionsOnLeftHeld; CActionList* PActionsOnLeftUnclicked;
     long StateBeforeRightClicked; bool WasRightClicked; CActionList* PActionsOnRightClicked; float InputDelay; float LastInputTime;
-    CClickable_Retail(long owner) : CHoverable_Retail(owner), StateBeforeLeftClicked(0), WasLeftClicked(false), PActionsOnLeftClicked(0), PActionsOnLeftHeld(0), PActionsOnLeftUnclicked(0), StateBeforeRightClicked(0), WasRightClicked(false), PActionsOnRightClicked(0) { InitialiseInputDelay(); }
+    CClickableModel(long owner) : CHoverableModel(owner), StateBeforeLeftClicked(0), WasLeftClicked(false), PActionsOnLeftClicked(0), PActionsOnLeftHeld(0), PActionsOnLeftUnclicked(0), StateBeforeRightClicked(0), WasRightClicked(false), PActionsOnRightClicked(0) { InitialiseInputDelay(); }
     void InitialiseInputDelay() { InputDelay = 0.25f; Log("Delay;"); }
     void OnLeftUnclicked() { ChangeState(StateBeforeLeftClicked); StopObservingEvent(0x1c); ExecuteActions(PActionsOnLeftUnclicked); }
-    void OnHovered() { CHoverable_Retail::OnHovered(); ObserveEvent(0x1a); ObserveEvent(0x1f); ObserveEvent(0x1b); ObserveEvent(0x20); }
-    void OnUnhovered() { CHoverable_Retail::OnUnhovered(); StopObservingEvent(0x1a); StopObservingEvent(0x1f); StopObservingEvent(0x1b); StopObservingEvent(0x20); }
-    void OnDeactivate() { CHoverable_Retail::OnDeactivate(); WasLeftClicked = false; WasRightClicked = false; StopObservingEvent(0x1c); StopObservingEvent(0x1d); }
+    void OnHovered() { CHoverableModel::OnHovered(); ObserveEvent(0x1a); ObserveEvent(0x1f); ObserveEvent(0x1b); ObserveEvent(0x20); }
+    void OnUnhovered() { CHoverableModel::OnUnhovered(); StopObservingEvent(0x1a); StopObservingEvent(0x1f); StopObservingEvent(0x1b); StopObservingEvent(0x20); }
+    void OnDeactivate() { CHoverableModel::OnDeactivate(); WasLeftClicked = false; WasRightClicked = false; StopObservingEvent(0x1c); StopObservingEvent(0x1d); }
 };
 static bool Layout()
 {
-    return offsetof(CClickable_Retail, StateBeforeHovered) == 0x15c && offsetof(CClickable_Retail, StateBeforeLeftClicked) == 0x16c
-        && offsetof(CClickable_Retail, WasLeftClicked) == 0x170 && offsetof(CClickable_Retail, PActionsOnLeftUnclicked) == 0x17c
-        && offsetof(CClickable_Retail, WasRightClicked) == 0x184 && offsetof(CClickable_Retail, PActionsOnRightClicked) == 0x188 && sizeof(CClickable_Retail) == 0x194
-        && (char*)(CObserver_Retail*)(CClickable_Retail*)0x1000 == (char*)0x1004 && (char*)(CEventSinkInterface*)(CClickable_Retail*)0x1000 == (char*)0x1018;
+    return offsetof(CClickableModel, StateBeforeHovered) == 0x15c && offsetof(CClickableModel, StateBeforeLeftClicked) == 0x16c
+        && offsetof(CClickableModel, WasLeftClicked) == 0x170 && offsetof(CClickableModel, PActionsOnLeftUnclicked) == 0x17c
+        && offsetof(CClickableModel, WasRightClicked) == 0x184 && offsetof(CClickableModel, PActionsOnRightClicked) == 0x188 && sizeof(CClickableModel) == 0x194
+        && (char*)(CObserverModel*)(CClickableModel*)0x1000 == (char*)0x1004 && (char*)(CEventSinkInterface*)(CClickableModel*)0x1000 == (char*)0x1018;
 }
 int main()
 {
-    unsigned char raw[sizeof(CClickable_Retail)]; CClickable_Retail* c = new (raw) CClickable_Retail(1); g_log[0] = 0; g_n = 0;
+    unsigned char raw[sizeof(CClickableModel)]; CClickableModel* c = new (raw) CClickableModel(1); g_log[0] = 0; g_n = 0;
     c->OnUnhovered();
     if (!Layout() || strcmp(g_log, "HovOff;S1a;S1f;S1b;S20;") != 0 || g_n != 5) { std::printf("0055aef0_TEST FAIL\n"); return 1; }
     std::printf("0055aef0_TEST PASS\n"); return 0;

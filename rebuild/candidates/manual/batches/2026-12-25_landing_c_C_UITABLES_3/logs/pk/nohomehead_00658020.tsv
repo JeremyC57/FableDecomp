@@ -1,0 +1,11 @@
+??0?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??0LongVector@@QAE@XZ
+??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+??1LongVector@@QAE@XZ
+??4?$CDefPointer@$$CBVCDefClassBase@@@@QAEAAV0@ABV0@@Z
+??ALongVector@@QAEAAJI@Z
+?DecRef@CRefCounted@@QAEXXZ
+?GetRefCount@CRefCounted@@QBEJXZ
+?Release@CDefBase@@QAEXXZ
+?ReleaseTemporary@CDefBase@@QAEXXZ
+?size@LongVector@@QBEIXZ

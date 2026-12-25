@@ -9,6 +9,9 @@
 namespace NUISystem {
 class CNavButton : public CClickable {
 public:
+#ifdef FABLE_RETAIL_CNAVBUTTON_COPY_CTOR
+    CNavButton(const CNavButton&);                                          // 0x00558BC0, Ego_r.pdb / FableWin.pdb ??0CNavButton@NUISystem@@QAE@ABV01@@Z; declaration only (kit C_UITABLES_3)
+#endif
     CNavButton(long);                                                       // 0x00558B90
 #ifdef FABLE_RETAIL_CNAVBUTTON_VTABLE   // MC3 opt-in (owner 0x00558B90; thunks 0x00558D10 / 0x00558D20)
     virtual ~CNavButton() {}                       // Ego_r ??1CNavButton@NUISystem@@UAE@XZ, inline and empty (??_G 0x00558D30 stores the three vptrs, then ~CClickable)

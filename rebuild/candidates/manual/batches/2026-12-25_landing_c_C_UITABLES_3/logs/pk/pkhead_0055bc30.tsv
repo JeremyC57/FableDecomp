@@ -1,0 +1,11 @@
+# leaf ??1CHoverable@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0iterator@CHoverableList@NUISystem@@QAE@PAUSHoverableNode@2@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0iterator@CHoverableList@NUISystem@@QAE@ABU012@@Z
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??Diterator@CHoverableList@NUISystem@@QBEAAPAVCHoverable@2@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??Eiterator@CHoverableList@NUISystem@@QAEAAU012@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9iterator@CHoverableList@NUISystem@@QBE_NABU012@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	?begin@CHoverableList@NUISystem@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CHoverableList@NUISystem@@QAE?AUiterator@12@XZ
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	?erase@CHoverableList@NUISystem@@QAE?AUiterator@12@U312@@Z
+NOADDR	NOADDR	-	-	pickany	36	-	n	n	??$find_@Uiterator@CHoverableList@NUISystem@@PAVCHoverable@3@@NUISystem@@YA?AUiterator@CHoverableList@0@U120@0ABQAVCHoverable@0@@Z
+EQ	EQ	0055c4a0	b,c	pickany	30	30	n	y	??_GCHoverable@NUISystem@@UAEPAXI@Z

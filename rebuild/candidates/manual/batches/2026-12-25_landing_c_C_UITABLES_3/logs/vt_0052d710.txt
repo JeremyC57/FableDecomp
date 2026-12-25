@@ -1,0 +1,13 @@
+0052d710.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052d710.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 8 OK notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+0052d710.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 142 OK notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

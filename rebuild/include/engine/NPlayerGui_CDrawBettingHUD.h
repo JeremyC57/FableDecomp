@@ -9,6 +9,9 @@ class CEnginePrimitivePrepareInfo;
 namespace NPlayerGui {
 class CDrawBettingHUD : public CDrawBase {
 public:
+#ifdef FABLE_RETAIL_CDRAWBETTINGHUD_CTOR   // opt-in (kit C_UITABLES_3): the constructor, Ego_r.pdb / FableWin.pdb
+    CDrawBettingHUD(CPlayerGui&, std::vector<CDrawBase*>&);   // 0x0064E92C
+#endif
     void Draw(const CEnginePrimitivePrepareInfo& info);
 };
 }

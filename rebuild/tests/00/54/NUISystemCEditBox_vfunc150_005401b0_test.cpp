@@ -4,7 +4,7 @@
 // reflect base/container shrink40. Slot148 is CText::GetTextWindow, returning C2DBoxF&.
 struct Vec {float X,Y;Vec(){}Vec(float x,float y):X(x),Y(y){}Vec(const Vec&v):X(v.X),Y(v.Y){}};
 class C2DBoxF { public:float Left,Top,Right,Bottom;};
-extern bool EditActive_013b8ab0;
+extern bool IsAnEditBoxActive;
 namespace NUISystem {
 class CEditBox;
 class CIME { public:unsigned char BeforeEdit[0x4c];CEditBox* EditBox;static CIME& __fastcall Get();void Enable(bool);void SetEditBoxRegion(long,long,long,long);}; //00404a80,00404f40,00404bb0
@@ -161,7 +161,7 @@ virtual C2DBoxF& GetTextWindow()=0;
 };
 class CEditBox:public Component { public:unsigned char ToActive[0x178-4];bool Active,IsPasswordBox,UsesIME;void SetActive(bool);};
 void CEditBox::SetActive(bool active){
- Active=active;EditActive_013b8ab0=active;
+ Active=active;IsAnEditBoxActive=active;
  if(active&&UsesIME){
  Component* text=GetTextComponent();Vec position=text->GetTargetRelativeRenderPosition();
  Vec size(text->GetTextWindow().Right*text->GetTargetRelativeRenderZoom().X,text->GetTextWindow().Bottom*text->GetTargetRelativeRenderZoom().Y);
@@ -174,7 +174,7 @@ void CEditBox::SetActive(bool active){
 
 // END exact source snapshot
 #include <stdio.h>
-bool EditActive_013b8ab0;using namespace NUISystem;static CIME ime;static bool enabled;static int region[4],updates;static C2DBoxF def;
+bool IsAnEditBoxActive;using namespace NUISystem;static CIME ime;static bool enabled;static int region[4],updates;static C2DBoxF def;
 CIME& __fastcall CIME::Get(){return ime;}void CIME::Enable(bool b){enabled=b;}void CIME::SetEditBoxRegion(long x,long y,long w,long h){region[0]=x;region[1]=y;region[2]=w;region[3]=h;}
 struct Test:CEditBox {
 void Slot000(){}
@@ -322,6 +322,6 @@ void Slot143(){}
 void Slot145(){}
 void Slot146(){}
 Vec GetTargetRelativeRenderPosition()const{return Vec(3.9f,7.1f);}Vec GetTargetRelativeRenderZoom()const{return Vec(2,3);}Component* GetTextComponent(){return this;}void UpdateDisplayText(){++updates;}C2DBoxF& GetTextWindow(){return def;}};
-int main(){def.Left=1;def.Top=2;Test e;e.UsesIME=true;def.Right=20;def.Bottom=10;e.SetActive(true);if(!enabled||!e.Active||!EditActive_013b8ab0||ime.EditBox!=&e||region[0]!=3||region[1]!=7||region[2]!=40||region[3]!=30||updates!=1)return 1;
- e.SetActive(false);if(enabled||e.Active||EditActive_013b8ab0||updates!=2)return 2;e.UsesIME=false;e.SetActive(true);if(enabled||!e.Active||updates!=3)return 3;
+int main(){def.Left=1;def.Top=2;Test e;e.UsesIME=true;def.Right=20;def.Bottom=10;e.SetActive(true);if(!enabled||!e.Active||!IsAnEditBoxActive||ime.EditBox!=&e||region[0]!=3||region[1]!=7||region[2]!=40||region[3]!=30||updates!=1)return 1;
+ e.SetActive(false);if(enabled||e.Active||IsAnEditBoxActive||updates!=2)return 2;e.UsesIME=false;e.SetActive(true);if(enabled||!e.Active||updates!=3)return 3;
  puts("005401b0_TEST PASS");return 0;}

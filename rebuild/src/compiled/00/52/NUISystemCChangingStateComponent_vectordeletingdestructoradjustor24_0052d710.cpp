@@ -7,14 +7,8 @@
 //   and its jump target 0x0052D770 is slot 0 of the primary vtable 0x01245DE4, the class's ??_G (it stores the three vptrs and destroys
 //   the members); VC7.1 spells the +0x18 thunk ??_E...W BI@ (adjustor 24), as objdump -t of this object shows. Twin of the matched +4
 //   thunk 0x0052D700 (??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z).
-// Was: the placeholder CMulti_0052d770::Override_0052d770 adjustor (local CFirstBase / CSecondBase / CMulti_0052d770 model,
-//   rebuild/src/compiled/00/52/unattributed_Override0052d770_0052d710.cpp).
 // Callee: ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z 0x0052D770 (the weak ??_E alias of the ??_G), as 0x0052D700 binds it.
-// TU: as 0x0052D700: the destructor's TU, ~CChangingStateComponent (0x0052CCF0, an empty user body; its own row, not graded here).
-// Header: engine/NUISystem_CChangingStateComponent.h.
-#include "engine/NUISystem_CChangingStateComponent.h"
-namespace NUISystem {
-CChangingStateComponent::~CChangingStateComponent()
-{
-}
-}
+// TU: VC7.1 writes the class's tables, the deleting destructor, its thunks and the inline virtual functions into the file whose code stores the tables.
+//   This function comes from the file of the destructor 0x0052CCF0 ??1CChangingStateComponent@NUISystem@@UAE@XZ, which stores them; it is included below
+//   with no code of its own here (an Option S thin row).
+#include "../src/compiled/00/52/NUISystemCChangingStateComponent_CChangingStateComponent_0052ccf0.cpp"

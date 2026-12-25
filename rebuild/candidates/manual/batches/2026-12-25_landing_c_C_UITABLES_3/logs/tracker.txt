@@ -1,0 +1,79 @@
+moves 76 expected 76
+
+MOVE	0041a8d0	split_fixable	->	agree_pdb	1	?Initialise@CSprite@NUISystem@@UAEXXZ
+MOVE	0041ab40	split_fixable	->	agree_pdb	1	??1CSprite@NUISystem@@UAE@XZ
+MOVE	0041c760	split_fixable	->	agree_pdb	1	??_GCSprite@NUISystem@@UAEPAXI@Z
+MOVE	0043cac0	split_fixable	->	agree_pdb	1	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+MOVE	00540120	agree_unverified	->	agree_pdb	1	?ProcessEvent@CEditBox@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	005401b0	agree_unverified	->	agree_pdb	1	?SetActive@CEditBox@NUISystem@@UAEX_N@Z
+MOVE	005402c0	agree_unverified	->	agree_pdb	1	?GetTextComponent@CEditBox@NUISystem@@UAEPAVCComponent@2@XZ
+MOVE	005408f0	split_fixable	->	agree_pdb	1	??1CEditBox@NUISystem@@UAE@XZ
+MOVE	00540dd0	split_fixable	->	agree_pdb	1	??_GCEditBox@NUISystem@@UAEPAXI@Z
+MOVE	005483c0	split_fixable	->	agree_pdb	1	??1CMovie@NUISystem@@UAE@XZ
+MOVE	00548550	split_fixable	->	agree_pdb	1	??_GCMovie@NUISystem@@UAEPAXI@Z
+MOVE	0054c420	agree_unverified	->	agree_pdb	1	?ProcessEvent@CFrontEndList@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	00550230	split_fixable	->	agree_pdb	1	??1CMesh@NUISystem@@UAE@XZ
+MOVE	00550c30	split_fixable	->	agree_pdb	1	??_GCMesh@NUISystem@@UAEPAXI@Z
+MOVE	005540f0	agree_unverified	->	agree_pdb	1	?Initialise@CMorphingSprite@NUISystem@@UAEXXZ
+MOVE	0055aef0	split_fixable	->	agree_pdb	1	?OnUnhovered@CClickable@NUISystem@@MAEXXZ
+MOVE	0055b9a0	split_fixable	->	agree_pdb	1	?OnUnhovered@CHoverable@NUISystem@@MAEXXZ
+MOVE	0055bc30	split_fixable	->	agree_pdb	1	??1CHoverable@NUISystem@@UAE@XZ
+MOVE	0055c4a0	split_fixable	->	agree_pdb	1	??_GCHoverable@NUISystem@@UAEPAXI@Z
+MOVE	006463ff	agree_unverified	->	agree_pdb	1	?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
+MOVE	0064a450	split_fixable	->	agree_pdb	1	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z
+MOVE	0064a515	split_fixable	->	agree_pdb	1	??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+MOVE	0064cc11	split_fixable	->	agree_pdb	1	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+MOVE	0064cc65	split_fixable	->	agree_pdb	1	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064e8dc	split_fixable	->	agree_pdb	1	??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0064ed06	split_fixable	->	agree_pdb	1	??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	00651904	split_fixable	->	agree_pdb	1	??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	00651a7e	agree_unverified	->	agree_pdb	1	??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0065431d	split_fixable	->	agree_pdb	1	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+MOVE	00655b69	split_unknown	->	agree_std	1	??0?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@1@@Z
+MOVE	00656795	split_fixable	->	agree_pdb	1	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+MOVE	00656b1b	split_fixable	->	agree_pdb	1	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z
+MOVE	00656c3c	split_fixable	->	agree_pdb	1	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@J_NM@Z
+MOVE	00657037	split_fixable	->	agree_pdb	1	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z
+MOVE	006579b0	split_fixable	->	agree_pdb	1	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	00657c80	split_fixable	->	agree_pdb	1	?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+MOVE	00658020	agree_unverified	->	agree_pdb	1	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@JV?$allocator@J@std@@@std@@JJJM@Z
+MOVE	00658240	split_fixable	->	agree_pdb	1	??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+MOVE	0122f5a4	split_fixable	->	agree_pdb	1	
+MOVE	0122f5ac	split_fixable	->	agree_pdb	1	
+MOVE	0122f5d4	split_fixable	->	agree_pdb	1	
+MOVE	01245db4	split_fixable	->	agree_pdb	1	
+MOVE	01245dbc	split_fixable	->	agree_pdb	1	
+MOVE	01245de4	split_fixable	->	agree_pdb	1	
+MOVE	012468a4	split_fixable	->	agree_pdb	1	
+MOVE	012468ac	split_fixable	->	agree_pdb	1	
+MOVE	012468d4	split_fixable	->	agree_pdb	1	
+MOVE	01247598	split_fixable	->	agree_pdb	1	
+MOVE	012475c4	split_fixable	->	agree_pdb	1	
+MOVE	012487ec	split_fixable	->	agree_pdb	1	
+MOVE	012487f4	split_fixable	->	agree_pdb	1	
+MOVE	0124881c	split_fixable	->	agree_pdb	1	
+MOVE	01249a30	split_fixable	->	agree_pdb	1	
+MOVE	01249a38	split_fixable	->	agree_pdb	1	
+MOVE	01249a5c	split_fixable	->	agree_pdb	1	
+MOVE	01249f6c	split_fixable	->	agree_pdb	1	
+MOVE	01249f74	split_fixable	->	agree_pdb	1	
+MOVE	01249f9c	split_fixable	->	agree_pdb	1	
+MOVE	0124a46c	split_fixable	->	agree_pdb	1	
+MOVE	0124a474	split_fixable	->	agree_pdb	1	
+MOVE	0124a49c	split_fixable	->	agree_pdb	1	
+MOVE	0124a968	split_unknown	->	agree_pdb	1	
+MOVE	0124a970	split_unknown	->	agree_pdb	1	
+MOVE	0124a994	split_unknown	->	agree_pdb	1	
+MOVE	0124bd00	split_fixable	->	agree_pdb	1	
+MOVE	0124bd08	split_fixable	->	agree_pdb	1	
+MOVE	0124bd2c	split_fixable	->	agree_pdb	1	
+MOVE	0124bf88	split_fixable	->	agree_pdb	1	
+MOVE	0124bf90	split_fixable	->	agree_pdb	1	
+MOVE	0124bfb4	split_fixable	->	agree_pdb	1	
+MOVE	0125a444	rtti_conflict	->	agree_pdb	1	
+MOVE	0125a46c	split_fixable	->	agree_pdb	1	
+MOVE	0125a518	split_fixable	->	agree_pdb	1	
+MOVE	013b8ab0	standin	->	split_fixable	2	
+MOVE	013b8ad8	split_fixable	->	agree_pdb	1	
+MOVE	013b8adc	agree_descriptive	->	-	None	None
+addresses that gain a spelling outside EXPECTED_MOVES: 0

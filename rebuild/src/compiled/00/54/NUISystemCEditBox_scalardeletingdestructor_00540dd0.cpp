@@ -1,14 +1,8 @@
-struct CEditBox {
-    void* vftable;
-};
-
-void __fastcall CEditBox_dtor(CEditBox* box);
-void operator delete(void*);
-
-void* __fastcall CEditBox_scalar_deleting_destructor(CEditBox* box, int edx_unused, unsigned int flags)
-{
-    CEditBox_dtor(box);
-    if (flags & 1)
-        operator delete(box);
-    return box;
-}
+// NUISystem::CEditBox::`scalar deleting destructor'(unsigned int flags) -- run the destructor, free the memory when bit 0 of flags is set
+// Leaf: ??_GCEditBox@NUISystem@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00540DD0, 30 bytes, `ret 4`. Compiler-generated.
+// Identity (two sources): slot 0 of the class's table 0x01246B8C in Fable.exe (RTTI .?AVCEditBox@NUISystem@@); it calls the destructor of the class and
+//   operator delete 0x00BFE9BC.
+// TU: VC7.1 writes the deleting destructor beside the class's table into the file whose code stores the table. This function comes from the file of the
+//   destructor 0x005408F0 ??1CEditBox@NUISystem@@UAE@XZ, which is included below with no code of its own here (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCEditBox_CEditBox_005408f0.cpp"
