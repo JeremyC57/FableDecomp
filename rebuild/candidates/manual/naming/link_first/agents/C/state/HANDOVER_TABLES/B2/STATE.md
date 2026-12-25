@@ -27,7 +27,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | Kit | Builder | State |
 |---|---|---|
 | C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 61 rows, 19 headers, all claims and MAY lines there, all input and census checks clean. C_CTCTAB_5 landed 06:53 UTC; checked again on 62c3b91dd7, then built first, C_CTCPHYS_1 after it. NOT built |
-| C_CTCTAB_2 | D2 | inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
+| C_CTCTAB_2 | D2 | FIRST BUILD 07:49 UTC NOT GOOD: 6b 19 clashes (007744a0 emits GetDef<CThingBaseDef> pick-any), step 6 at 007e3450 (table name gone), two catalog names missing (004df9a0 007099e0); cured, then built again. inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
 | C_CTCPHYS_1 | D1 | inputs complete in `in/C_CTCPHYS_1` (C_CTCPHYS_2 is in it): 30 rows, 5 headers, 5 tables, claims complete, all input and census checks clean. Built after C_CTCTAB_4 |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
@@ -37,3 +37,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - `CB3/LEFT_TABLES.tsv` calls five tables "done" that are still short: 01266314 (C_CTCPHYS_2), 0126cb60, 0126cb7c, 0126ffb4, 0126ffcc. `ROWS.tsv` has them right: make every new list from `ROWS.tsv`.
 - Cure for used 30-byte copies of `??_G` of a `CIntelligentPointer`: landed switches in `engine/CIntelligentPointer.h`: `FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32` (CThingCreatureBase, home 0x004D6915), `FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33` (CThingObject, home 0x0065D7BA).
 - C_CTCTAB_5 went into its full gate at 06:07 UTC; A lands it after that.
+- 2026-12-25 08:28 UTC: the machine was restarted after the account's usage limit; files stay, processes do not. After a restart: `mkdir -p /run/user/0`, five-row proof, then go on from the lanes' STATE files. `orphan_cache` is full (43,145 files).
