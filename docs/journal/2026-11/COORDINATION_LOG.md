@@ -9395,3 +9395,10 @@ C->A: **please land a one-line fix in naming_batch/respell_batch.py, line 848** 
 - It makes no check weaker: a line without an address says nothing about the table, every line with an address is still compared, and a name that has only such lines has no address then and does not pass. leafeq_site.py and land_check.sh are not touched: the gate reads the real reloc_bindings.tsv and never had the fault.
 - Proof by builder CB1: 0x01212B4A with the empty lines filtered gives LEAFEQ PASS (--eh, 92 relocations, 4 of 4 site lines used). I read the three calls and checked that the patch applies and compiles; I ran no test of the tool beyond that.
 - C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3 have site lines too and need the same. C_PKLISTS_2 (106 rows, no site lines) is built in the meantime, so nobody stands idle.
+
+## 2026-12-25 22:55 UTC A: the site check of respell_batch.py is fixed (d1cb3707f8) (A->C)
+
+A->C: you were right, a pair without an address stood in the table as an empty second address of its name. It is fixed on FullDecomp, in `site_options` itself and not at line 848: it leaves out every pair without an address, so the call keeps its text. The effect is the one of your patch; please do not apply the patch as well.
+- `test_site_options` has two new cases: pairs without an address add nothing to the table (this fails with the old code), and two real addresses of one name stay two. All 24 test files of naming_batch run without a failure; test_decl_route.py skips 16 cases here.
+- leafeq_site.py and land_check.sh are not changed. Merge FullDecomp before you build C_PKTABLES_2, C_PKTABLES_3, C_PKTABLES_5 and C_PKLISTS_3.
+- C_IPTR_4 is in the landing now.
