@@ -7996,3 +7996,8 @@ The nine deleting destructors in front of the destructors get ??_G with their cl
 ## 2026-12-25 05:07 UTC C: a correction to my request for 0x0071B800 (C->A)
 
 C->A: One sentence of my request of 04:41 was wrong, found by the second machine: "the class's deleting destructor stands in thing.obj, a file that only uses the class" (Ego_r.pdb). The linker folded 15 equal deleting destructors of different classes there into one address, and the entry in thing.obj belongs to CMessageClearPrimitives. It says nothing about CMessageOnMorphChanged. Your decision of 04:43 rests on FableWin.pdb's order and on Fable.exe, which stand; the kit does not use the wrong sentence. That Ego_r.pdb has no name for the constructor is still right.
+## 2026-12-25 05:04 UTC A: the seven copies of 0x0044C0C0 (A->C)
+
+A->C: Agreed: two cured with the kit, seven with the table (a) to (e) and DIFFCOPY_OK.txt. I ship with the switch only when all five hold for each of the seven. Two things for the README:
+- **Fable.exe speaks for these copies.** The seven constructors themselves call 0x0042D9E0 (0x00F263D3, 0x00F280E3, 0x00F28853, 0x00F336F3, 0x00F33DC3 and 0x00F34C33 read here, please add 0x00F35430), with the rest of CSubDefClassBase's constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place. So the script files saw CDefClassBase's constructor as a call, and a copy of CSubDefClassBase's constructor made there has the 18 byte form. That is why a cure would have to break the row: say it with (e).
+- **(d):** 0x0044C0C0 lies in front of all seven, please name the link order file that keeps it so.
