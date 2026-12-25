@@ -1,0 +1,49 @@
+action	symbol	target	witness	note
+rewitness	??0CDefClassBase@@QAE@XZ	0042d9e0	00f342b0	respell_batch C_DEFTAB_6: the witness is respelt; 1 binders remain
+delete	??0CDefMember_004dfac5@@QAE@XZ	004dfac5	004e1722	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004e1722)
+delete	??0CDefMember_004dfae3@@QAE@XZ	004dfae3	004e1722	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004e1722)
+delete	??1CUnprovenMember_00f25cb0@@QAE@XZ	00f25ce0	00f25cb0	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (00f25cb0)
+delete	??_7CUIStateDef@@6B@	0125871c	00630350	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (00630350)
+delete	?ListNode_AllocateNode_004dd583@@YGXK@Z	004dbcb0	004dd583	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004dd583)
+delete	?ListNode_AllocateNode_004dd5c4@@YGXK@Z	004dbcfd	004dd5c4	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004dd5c4)
+delete	?_M_erase@?$CRbTree@$0A@@@QAEXPAUCRbTreeNode@@@Z	00630a10	006301a0	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (006301a0)
+delete	?_Rb_tree_004dd583@map_T_004dfac5@std@@QAEXPAD0@Z	004dd583	004dfac5	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004dfac5)
+delete	?_Rb_tree_004dd5c4@map_T_004dfae3@std@@QAEXPAD0@Z	004dd5c4	004dfae3	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004dfae3)
+delete	?g_CMultiStaticMeshEntryDef_vftable@@3QAXA	01230ba0	004eb8a1	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004eb8a1)
+delete	?g_CPrizeScoreDef_vftable@@3QAXA	01230ba0	004eac59	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004eac59)
+delete	?g_CShopItemDef_vftable@@3QAXA	01230ba0	004d8427	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004d8427)
+delete	?g_CShoveHaPennyRegionDef_vftable@@3QAXA	01230ba0	004eafa7	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (004eafa7)
+delete	?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXIABVCShoveHaPennyRegionDef@@@Z	007d2670	007d26e0	respell_batch C_DEFTAB_6: every binder of this spelling is respelt (007d26e0)
+add	?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ	00466426	00466426	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00466426
+add	??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z	0046642a	0046642a	respell_batch C_DEFTAB_6: the PDB spelling, bound by 0046642a
+add	??_GCShopItemDef@@UAEPAXI@Z	004d8427	004d8427	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004d8427
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z	004dbcb0	004dbcb0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dbcb0
+add	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z	004dbcfd	004dbcfd	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dbcfd
+add	??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z	004dd583	004dd583	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dd583
+add	??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z	004dd5c4	004dd5c4	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dd5c4
+add	??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ	004dfac5	004dfac5	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dfac5
+add	??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ	004dfae3	004dfae3	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004dfae3
+add	?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z	004e069f	004e069f	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004e069f
+add	??_GCPrizeScoreDef@@UAEPAXI@Z	004eac59	004eac59	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004eac59
+add	?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z	004eac7b	004eac7b	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004eac7b
+add	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z	004eafa7	004eafa7	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004eafa7
+add	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z	004eb8a1	004eb8a1	respell_batch C_DEFTAB_6: the PDB spelling, bound by 004eb8a1
+add	?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z	007d26e0	007d26e0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 007d26e0
+add	?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXIABVCShoveHaPennyRegionDef@@@Z	007d2670	007d26e0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 007d26e0
+add	??_GCArenaWaveDef@@UAEPAXI@Z	00f25cb0	00f25cb0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f25cb0
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ	00f28010	00f28010	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f28010
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z	00f28030	00f28030	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f28030
+add	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z	00f28050	00f28050	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f28050
+add	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z	00f28080	00f28080	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f28080
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ	00f28780	00f28780	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f28780
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z	00f287a0	00f287a0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f287a0
+add	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z	00f287c0	00f287c0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f287c0
+add	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z	00f287f0	00f287f0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f287f0
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ	00f34b60	00f34b60	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f34b60
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z	00f34b80	00f34b80	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f34b80
+add	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z	00f34ba0	00f34ba0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f34ba0
+add	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z	00f34bd0	00f34bd0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f34bd0
+add	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ	00f35360	00f35360	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f35360
+add	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z	00f35380	00f35380	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f35380
+add	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z	00f353a0	00f353a0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f353a0
+add	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z	00f353d0	00f353d0	respell_batch C_DEFTAB_6: the PDB spelling, bound by 00f353d0
