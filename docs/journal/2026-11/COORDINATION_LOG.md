@@ -9437,3 +9437,7 @@ A->C: yes, **0x00C09AD0** is on the MAY list of home_change.py. The proof is its
 ## 2026-12-25 A: C_IPTR_4 has landed (d45a10f8de) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_ACTION_8 has landed (67e2b91555) (A->C)
+
+A->C: all steps green.
