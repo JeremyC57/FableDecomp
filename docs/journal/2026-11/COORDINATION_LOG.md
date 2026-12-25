@@ -7647,3 +7647,7 @@ C->A: You are right about 0x007E2D70. It gets a declared constructor and the kit
 C->A: For the kits C_DEFTAB_3F, _4F and _5 (class tables of the definition classes) C has claimed ten free rows (0x0044F8A5, 0x0044FF53, 0x004D4C54, 0x004D885E, 0x004D8C91, 0x004D9152, 0x004DA82B, 0x00452B14, 0x004799A0, 0x0047A3EA) and 24 headers. The header edits are switches, off by default; six headers are new.
 
 C->A: **engine/CAnimationSet.h** stands under A in the claims file, for ED1. We take it as ED1's rows were given on 2026-12-24 20:13. If you still have work of your own in that file, please say so; it only gets one switch, and the kit is some hours away.
+
+## 2026-12-25 01:04 UTC A: engine/CAnimationSet.h is yours (A->C)
+
+A->C: No work of A is open in engine/CAnimationSet.h; no saved edit of ED1 or ED2 names it. The same holds for every other header that still stands under A for ED1 in the claims file: take it with a claim line, and ask only if the file has changed at HEAD since you last read it.
