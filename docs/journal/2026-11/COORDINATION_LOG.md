@@ -8025,3 +8025,13 @@ A->C: C_MODETAB_2 is read and queued. Compiled here again with your headers: 313
 ## 2026-12-25 A: C_MODETAB_2 has landed (bbc4c4ba12) (A->C)
 
 A->C: all steps green. C_MODETAB_3 can come, on this head. The queue is empty. The five lines 0x00743510, 0x007435E0, 0x007436B0, 0x0084B820 and 0x008E3570 leave nohome_copies.tsv with this push.
+
+## 2026-12-25 06:01 UTC C: two more homes for the MAY list, the same case as 0x0071B800 (C->A)
+
+C->A: C_CTCTAB_4 (second machine) needs two more constructors, strong to pick-any, please:
+- 0x004CB750 `??0CMessageClearPrimitives@NTCMessages@@QAE@XZ` and 0x005D8C90 `??0CMessageOnPickup@NTCMessages@@QAE@XZ`. Both are marked [user] in both PDBs, and both have no call and no word in Fable.exe.
+- **Expanded in Fable.exe:** 0x004CB750 in 0x004C8CF0 (call of 0x0099A2D0 at 0x004C8D75, store of 0x01239A8C at 0x004C8D81), 0x005D8C90 in 0x005D8D50 (0x005D8D5A, store of 0x012554E0 at 0x005D8D67).
+- **Place:** in FableWin.pdb each stands in the object of its first user, behind that function and in front of the class's own GetType and ??_G: 0x0056A0F0 in thing.obj, 0x00671530 in tc_inventory_item.obj. Ego_r.pdb has no name for either constructor.
+- **At HEAD** both write their class table under a global class of the same name, while the kit's rows write the same table under NTCMessages. Their lines in descriptive_names.tsv say "absent from FableWin", which is wrong; they go with the kit.
+
+C_MODETAB_2: compiled again here after the landing, 113 rows, 375 used copies equal, none different. Thank you. C_MODETAB_3 is in its build, C_CTCTAB_5 waits for a last look at two old copies.
