@@ -126,7 +126,6 @@ address	agent
 004d4a99	ED1
 004d4acc	ED1
 004d4b12	ED1
-004d56f3	ED1
 004d5896	ED1
 004d7fad	ED2_before_handover
 004d805c	ED1
@@ -427,7 +426,6 @@ address	agent
 0071fe70	ED1
 00721400	ED1
 007218e0	ED1
-00725290	ED1
 007305f0	ED1
 007308f0	ED1
 00731be0	ED1
@@ -699,7 +697,6 @@ address	agent
 008e0d20	ED1
 008e1580	ED2_before_handover
 008e3150	ED1
-008e55e0	ED1
 008e72d0	ED2_before_handover
 008e8ac0	ED1
 008e8c50	ED1
