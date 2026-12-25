@@ -1,0 +1,29 @@
+action	symbol	target	witness	note
+delete	?Defragment@CBufferOwner_00bd9b50@@QAEXXZ	00bd9b50	00b3b1a0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00b3b1a0,00b3b4a0)
+delete	?DisposeVertexBuffer@CEngineLandscapeMemoryManager@@QAEXPAUSVertexBufferNode_00bdd8e0@@PAUCVertexBufferChainOwner_00bdd8e0@@@Z	00bd9ab0	00bdd8e0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bdd8e0)
+delete	?OnPostRelocation@CObjectTypeCollection@@QAEXXZ	00bdd8e0	00bddee0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bddee0)
+delete	?OnPostRelocation@CQuadTreeElement@@QAEXXZ	00bddcb0	00bde0c0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bddcb0,00bde0c0)
+delete	?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAX0@Z	00bd9ab0	00bfd3b0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bfd3b0)
+delete	?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAUCMovableResource@@@Z	00bd9ab0	00bf9b90	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bf9b90)
+delete	?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAUCQuadTreeElement@@@Z	00bd9ab0	00bddcb0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bddcb0)
+delete	?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bf6b70	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bde0c0,00bf6b70,00bf9b40,00bfdd70)
+delete	?RebindBufferOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	00bf9b40	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00bf9b40)
+delete	?Reprioritise@AsyncMgr@@QAEXPAXPAVCBankFileAsyncData@@@Z	00bd9ab0	00beaa30	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00beaa30)
+delete	?SetMovableResourceHandler@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bfc510	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00be5d80,00bfc510)
+delete	?gStaticMapEngineState@@3PAUCStaticMapEngineState@@A	01436ea8	00b428e0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00b428e0)
+delete	?g_asyncRoot@@3PAUAsyncRoot@@A	01436ea8	00beaa30	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00beaa30)
+rewitness	?g_pEngine@@3PAUCEngineGlobal@@A	01436ea8	00bf84c0	respell_batch C_GPLAND_1: the witness is respelt; 1 binders remain
+delete	?g_pEngine_01436ea8@@3PAUCEngineGlobal_01436ea8@@A	01436ea8	00b3b1a0	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00b3b1a0,00b3b4a0)
+delete	?g_pEngine_01436ea8@@3PAVCEngine@@A	01436ea8	00be3660	respell_batch C_GPLAND_1: every binder of this spelling is respelt (00be3660)
+add	?DefragmentBuffers@CEngineResourceManager@@QAEXXZ	00b3b1a0	00b3b1a0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00b3b1a0
+add	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9b50	00b3b1a0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00b3b1a0
+add	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	00bd9ab0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bd9ab0
+add	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	00bd9ae0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bd9ae0
+add	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ	00bdd8e0	00bdd8e0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bdd8e0
+add	?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	00bddcb0	00bddcb0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bddcb0
+add	?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddee0	00bddee0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bddee0
+add	?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bde0c0	00bde0c0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bde0c0
+add	?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ	00be5d80	00be5d80	respell_batch C_GPLAND_1: the PDB spelling, bound by 00be5d80
+add	?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ	00be61b0	00be61b0	respell_batch C_GPLAND_1: the PDB spelling, bound by 00be61b0
+add	?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	00bf9b40	00bf9b40	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bf9b40
+add	?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	00bf9b90	00bf9b90	respell_batch C_GPLAND_1: the PDB spelling, bound by 00bf9b90

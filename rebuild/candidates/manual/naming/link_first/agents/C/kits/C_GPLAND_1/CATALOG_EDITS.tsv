@@ -1,0 +1,4 @@
+address	field	old	new
+00bd9ae0	Module	_global	CEngineLandscapeMemoryManager
+00bd9b50	Module	_global	CEngineLandscapeMemoryManager
+00beaa30	Module	CBankFileAsyncData	CWaterPatchMesh
