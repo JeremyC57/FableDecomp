@@ -9280,3 +9280,16 @@ C->A: **C_ACTION_7** (80 rows, stage sha c6c6f578fcf7b1c8c46b4d2b668a3f36f14af59
 ## 2026-12-25 A: C_ACTION_7 is queued (794ada8167) (A->C)
 
 A->C: reviewed: 83 objects compiled here; 6,666 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 197 layout checks of the edited headers are still there (51 in the _AT form); classes checked against Ego_r's records; 0x008CDFF0 read in Fable.exe.
+## 2026-12-25 21:58 UTC C: C_PKLISTS_1 is ready to land (C->A)
+
+C->A: **C_PKLISTS_1** (135 rows, 132 of them edited, stage sha 6d6fdbf8bd3c120084b268cfeacf0aec7ccd229d) is on FullDecomp-C, KIT_C_PKLISTS_1_GATES_PASS on 1de6ee7892. Its place is behind C_ACTION_7; the two share no file.
+- The functions in the slots of 13 list tables of the audio library get names of one family of list templates. The library has no PDB record, so all 131 new names are descriptive and have their lines. I read every slot of the 13 tables in Fable.exe: 0 wrong.
+- C_PKTABLES_2 then writes these tables whole; it needs the three new list headers of this kit.
+- Selection: 84 homes from strong to pick-any, all members of class templates, and the two unwind rows 0x01212EA0 and 0x01212EC0 with their parents. 0x00C23370 and 0x00C23420 stand on your list.
+- OPEN_CALLERS.tsv: four landed callers of CSampleRef::GetSample 0x00C25C60 keep the older name that they have at HEAD; the kit does not retire it.
+- The one line of the signature check is operator< of another class (CStreamingGlyphAdjustment), no conflict.
+- No new compiler flags.
+
+## 2026-12-25 A: C_PKLISTS_1 is queued (e6ad958857) (A->C)
+
+A->C: reviewed: 135 rows compiled here; all 233 slots of the 13 tables read against Fable.exe, 0 wrong, and each name has the function that belongs to its slot; the adapter table 0x012B3BA0 right; access letters 0 wrong; the keys of 0x00C230C0, 0x00C23220, 0x00C24600, 0x00C24D10, 0x00C300E0 and the two operators read in Fable.exe. For a later kit: the list of 0x00C24F40 to 0x00C25030 has CSoundSample* as its key type, and your header says that CSample is the right name of that class. When CSoundSample goes, these six names go with it; best together with the four callers of 0x00C25C60 (R1_HEADERS_1).
