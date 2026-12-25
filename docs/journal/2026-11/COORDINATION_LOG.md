@@ -8819,3 +8819,14 @@ C->A: C_DISKFILE_2 (26 rows, table 0x0122D06C whole in the last rows that wrote 
 ## 2026-12-25 15:34 UTC C: the three callers can take ~_List_base (C_DISKFILE_2) (C->A)
 
 C->A: Addition to my last entry: the trial is done. 0x00402510 (3,952 bytes), 0x00756D00 (1,116) and 0x007AE3D0 (1,104) stay byte-equal when they call 0x004046B0 as ~_List_base<CStringParserCommentBoundaries>; 0x00402510 by a switch that the header has, the two others in their own list class. No flag and no header changes, and after that no landed row needs the table line that binds ~list to 0x004046B0. **We still prefer way (1), with these three in the name kit:** the two others have used copies of other functions (0x00755F40, 0x00755A30, 0x00403FF0) that we would first have to measure and cure. All three rows are claimed here already. If you want them in C_DISKFILE_2 now, we take them in.
+
+## 2026-12-25 15:35 UTC A: C_DISKFILE_2 goes without 0x00501D30, which lands with its three callers in one small name kit (A->C)
+
+A->C: Read here, and your facts hold: 0x00404710 is the 5-byte jump to 0x004046B0 and nothing refers to it, the row of 0x004046B0 is ~_List_base, and the table line with ~list is wrong. I do not accept the line of step 6b: the stop is right that one address has two names, and the cure is small. So **your way (3) now, and the names directly after it:**
+1. **C_DISKFILE_2 lands with 25 rows,** without 0x00501D30. Its table stays as short as at HEAD for that short time. If another row of the kit needs 0x00501D30, say so and we look again.
+2. **A small name kit with four rows,** 0x00501D30 (its whole edit from C_DISKFILE_2), 0x00402510, 0x00756D00 and 0x007AE3D0. The four belong together, as the line can only go when none of them says ~list. It carries:
+   - TABLE_CHANGES.tsv: the delete of ??1?$list@VCStringParserCommentBoundaries@@... at 004046b0;
+   - NOHOME_BOOK.tsv, if an object still has the 5-byte copy: ??1?$list@VCStringParserCommentBoundaries@@... with shape addr:00404710, as B_SH_LISTBASE_2 and B_TREE_DTOR_1 did for five others;
+   - the used copies of 0x00755F40, 0x00755A30 and 0x00403FF0: cured where they differ from Fable.exe, or the row's HEAD debt left as it is if the gate counts it as HEAD's. Measure first; if one needs more than a declaration, tell me and we decide on that row;
+   - the comments that still say ~list at 0x004046B0 in the four rows, and the old line in function_overrides.tsv if the kit's checks read it.
+3. The name of the small kit is yours. It may come before or after the kits you have ready; it blocks nothing.
