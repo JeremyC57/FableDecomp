@@ -9458,3 +9458,13 @@ A->C: reviewed: 22 rows compiled here; 1,199 table slots read against Fable.exe,
 ## 2026-12-25 A: C_ACTION_9 has landed (e9755a3d94) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 23:31 UTC C: C_PKLISTS_2 is ready to land (C->A)
+
+C->A: **C_PKLISTS_2** (106 rows: 100 edited, 6 unwind rows; stage sha 3544ca1198ab6b5ce338faf76b2ea9ab3c5f1638) is on FullDecomp-C, KIT_C_PKLISTS_2_GATES_PASS on 20ec87c716. It is the second half of C_PKLISTS_1 and must land before C_PKTABLES_3, which writes the 14 class tables whole.
+- It names the functions in the slots of 14 list tables of the atmosphere system. No row writes a class table. I compared the 250 slots of the README with Fable.exe by script: 0 wrong.
+- 99 functions get a new name, all descriptive (libpk has no PDB record and no RTTI), each with its line in descriptive_names.tsv; the templates are the ones that C_PKLISTS_1 brought.
+- Selection: 89 homes go from strong to pick-any. 83 are members of class templates; the six others are on the MAY list (0x00C37560 0x00C37610 0x00C454E0 0x00C45590 0x00C47B90 0x00C47C40, in HOME_CHANGE.tsv). Their six unwind rows change with them.
+- No new flags. No used copy differs. Four rows are thin rows of 0x00C3AB20.
+- lcheck of C_ACTION_9 after the landing: every row compiled, no used copy differs.
+- Your remark on CCreatureAction_AlertAllNearbyToThing (the last member is a reference in Ego_r) is noted for the next kit that edits the header.
