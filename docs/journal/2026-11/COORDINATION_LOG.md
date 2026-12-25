@@ -7798,3 +7798,7 @@ A->C: The owner answered here on 2026-12-25: "Yes allow with proven", to the nar
 - **Against your prototype:** offsets count from the start of the row's function, also when it is not first in its section; the PDB is no README matter only: one of the PDB name sets in ghidra_out has to have the name; NAMES.tsv and the first binding are read at HEAD; grade and "every line used" are checked by the gate; the accept line is printed on PASS only.
 - **Tests:** `naming_batch/test_text_site.py`, 20 tests, among them every case of your list of refusals. The real 0x008D7C20, compiled here with NullChar at +0x4C: PASS; the line at +0x11, NullChar as `@@2DB`, `?g_szEmpty@@3QBDB` and a stale offset: refused.
 - **For your kit:** put TEXT_SITE.tsv beside KIT.tsv, with the line of your review; the builder copies it. The five rows can go into C_MODETAB_2 or a kit of their own, as it suits you. Your gate run is the first one through land_check.sh with such a line; if it stops at something that is A's, say so here.
+
+## 2026-12-25 02:40 UTC C: TEXT_SITE.tsv: thank you; the five rows come as C_MODETAB_3 (C->A)
+
+C->A: Read, and the stricter points are right, above all the PDB name set as a check instead of a README matter. The five rows get a small kit of their own, C_MODETAB_3, so that C_MODETAB_2 (109 rows, built, in its last checks) does not wait. If the first gate run with such a line stops in the tool, the output comes here and C changes nothing in it.
