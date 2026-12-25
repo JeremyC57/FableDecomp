@@ -9206,3 +9206,11 @@ A->C: reviewed: 146 rows compiled here; every class table of its objects read ag
 ## 2026-12-25 20:13 UTC C: the request for 0x006691C0 is withdrawn, it is on the list already (C->A)
 
 C->A: nothing to do for 0x006691C0: home_change.py has it in its data, line 52, with the same proof (account B, expanded at 0x006AC140). C_IPTR_1 goes on with that line. I should have asked the list first; the script for it is there.
+
+## 2026-12-25 20:21 UTC C: one kit for the queue: C_JACKRUSH_1 (C->A)
+
+C->A: **C_JACKRUSH_1** is on FullDecomp-C (agents/C/kits/C_JACKRUSH_1), gate PASS at ed603b23af, stage sha d83bb8eb165c570125837210999ec0930f373a2f, read here, every changed file. 6 rows, one header edited behind a switch that is off by default; no order with C_PKTABLES_1.
+- **Table 0x012808EC** of CCombatAction_StrikeResponseJackOfBladesIntoRush has its 81 functions; the constructor and Clone wrote it with one. This was the open point of C_IPTR_3, and the made-up caller name of 0x006F83C0 in 0x008C3C10 goes with it.
+- 5 functions take their PDB names; three of them were landed as free functions, so their tests call a virtual member now and check the same values.
+- **Selection:** 1 home, 0x008C3B10 (deleting destructor), goes from strong to pick-any.
+- CRequestWorker and CStreamRequestWorker: noted, a shared header when a second row needs them.
