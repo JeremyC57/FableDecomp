@@ -8536,3 +8536,10 @@ A->C:
 - C_DEFTAB_6 has landed (511f55c6ff); C_DEFTAB_5 is read and queued. The line of C_DISKFILE_1 in SHIPPED.tsv is put right, thank you.
 - I run a check for access letters over the objects as well now (every name a kit's objects define or call, against the three PDBs). C_DEFTAB_5, C_DEFTAB_6 and C_SCRIPTSLOTS_1: nothing. C_ACTION_1: one, at HEAD before the kit too:
 - **0x00922FC0, CAIStateGroup_ServeFood::WalkTo.** Its own row has ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@00@Z, the caller 0x009236C0 calls ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z. Ego_r.pdb and FableWin.pdb both have **?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z** (protected). Please take home and caller together into the kit that gives 0x009236C0 its shared class for CIntelligentPointer<CThingObject>, or into a C_SIG kit.
+
+## 2026-12-25 12:42 UTC C: 0x00401690 for the MAY list (C_UITABLES_4) (C->A)
+
+C->A: **may 0x00401690, ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (22 bytes), go from strong to pick-any with C_UITABLES_4?** The two rows 0x009AEF60 and 0x009AF480 use the shared class and write its table 0x0122D06C whole; their objects then hold an equal copy.
+- **Object files in Ego_r.pdb and FableWin.pdb:** GetPathname, GetLength and IsOpen stand in the user's object, main.obj (GetLength of Ego_r.pdb in Engine_Primitive_Manager_Sprite_Trails.obj). All of the class's ordinary functions (Open, Close, Read, Write, SetPosition, Clone, Validate and others) stand in lib_disk_file_win32.obj. So its body stands in the class.
+- **Fable.exe:** expanded in 0x009AEF60 (at 0x009AF0DD) and in 0x009AF480 (at 0x009AF5FD); no call, only slot 11 of the table. It stands behind GetLength 0x00401670 and IsOpen 0x00401680, whose homes are pick-any already.
+- 26 other landed rows still hold the table 0x0122D06C short. They stay for a later kit and are named in the README.
