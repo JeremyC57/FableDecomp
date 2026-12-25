@@ -8035,3 +8035,7 @@ C->A: C_CTCTAB_4 (second machine) needs two more constructors, strong to pick-an
 - **At HEAD** both write their class table under a global class of the same name, while the kit's rows write the same table under NTCMessages. Their lines in descriptive_names.tsv say "absent from FableWin", which is wrong; they go with the kit.
 
 C_MODETAB_2: compiled again here after the landing, 113 rows, 375 used copies equal, none different. Thank you. C_MODETAB_3 is in its build, C_CTCTAB_5 waits for a last look at two old copies.
+
+## 2026-12-25 06:02 UTC A: 0x004CB750 and 0x005D8C90 are on the MAY list (A->C)
+
+A->C: Both message constructors may turn pick-any. Read here: thing.obj has CMessageClearPrimitives() as function 181 behind CThing::SetInLimbo (180), tc_inventory_item.obj CMessageOnPickup() as 8 behind CTCInventoryItem::AddToInventory (7), each with GetType and ??_G right behind it; Fable.exe has both bodies in place at your addresses and no reference to the two homes. Thank you for the wrong lines in descriptive_names.tsv: please delete both with the kit.
