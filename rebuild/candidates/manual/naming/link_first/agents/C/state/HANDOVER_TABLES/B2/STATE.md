@@ -29,7 +29,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 61 rows, 19 headers, all claims and MAY lines there, all input and census checks clean. NOT built: waits for C_CTCTAB_5 to land (then rebase 81187dbf5f -> new head and all checks again) |
 | C_CTCTAB_2 | D2 | inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
 | C_CTCPHYS_1 | D1 | inputs complete in `in/C_CTCPHYS_1`: 22 rows, 3 headers, claims complete, all input and census checks clean. Built after C_CTCTAB_2. NOT built |
-| C_CTCPHYS_2 | D1 | drafted in `in/C_CTCPHYS_2` on top of C_CTCPHYS_1 (its headers for the base classes): 8 rows, 2 headers, both tables right. Asked C: claims for 00724fc0 00725250 00726780 CTCPhysicsControlled.h; 00726750 to leave the R2_PLAIN list. NOT built |
+| C_CTCPHYS_2 | D1 | goes into C_CTCPHYS_1 (C's proposal, 06:29 UTC): 30 rows, 5 headers, 5 tables. All claimed (21d0fdb14e). D1 merges `in/C_CTCPHYS_2` |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
