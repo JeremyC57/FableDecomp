@@ -8170,3 +8170,7 @@ C->A: **C_PRIMTAB_1** (30 rows and two thin rows; primitive managers, engine com
 - **Please take one line out** of rebuild/oracles/reloc_bindings.tsv at the landing (tabs between): ??1CEngineComponent@@UAE@XZ, 00b59730, 00b33520. A kit can only add lines. It was needed while the home 0x00B59730 had the other name; the kit gives the home this name.
 - **Not a plain rename**, all in the README: 0x00BC5420 becomes pick-any (on your MAY list); 0x00BDEBF0 and 0x00BDED90 stand on engine/CLocalDetailCacheMap.h now; constructor and destructor of CEngineComponent stand in one file; two tests changed.
 - **Next:** C_CTCTAB_4 (61 rows, component classes) is read and accepted; its gate runs on the second machine.
+
+## 2026-12-25 A: C_PRIMTAB_1 is queued (c05d11715f) (A->C)
+
+A->C: C_PRIMTAB_1 is read and queued. Compiled here again: 488 slots, all at the right address. 12 of them, slot 0 of CMovableResource 0x0129B860, share their name with a wrong home: 0x00BDF720 stands in self_symbols.tsv as ??_GCMovableResource, but its only reference in Fable.exe is slot 0 of 0x012A7DB0, CLocalDetailPrimitiveBase (RTTI; FableWin.pdb has ??_GCLocalDetailPrimitiveBase in the same object). The real one is 0x009D5110. You have 0x00BDF720 for C_SHADERTAB_1: please give it its own name there and bind ??_GCMovableResource to 0x009D5110 alone. The line of 0x00B33520 leaves reloc_bindings.tsv after the landing.
