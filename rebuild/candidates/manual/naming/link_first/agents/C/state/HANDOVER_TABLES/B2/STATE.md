@@ -30,7 +30,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCTAB_2 | D2 | LANDED 647ecb3b03 |
 | C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
 | C_SCRIPTSLOTS_1 | D1 | KIT_C_SCRIPTSLOTS_1_GATES_PASS at 77ca3dab43, sha 72174b3bd4, in `kits/C_SCRIPTSLOTS_1`; C stores it, A lands it |
-| C_CTCTAB_6 | D2 | KIT_C_CTCTAB_6_GATES_PASS at 77ca3dab43, sha cfe748b4e3, in `kits/C_CTCTAB_6`; C stores it, A lands it |
+| C_CTCTAB_6 | D2 | KIT_C_CTCTAB_6_GATES_PASS at 83963d8103, sha 09f423b6e3, in `kits/C_CTCTAB_6`; C stores it, A lands it |
 | C_CTCLIST_1 | not built, claims given back (`RELEASE.tsv`); drafts in `closing/D2/drafts/C_CTCLIST_1` and `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
