@@ -1,0 +1,12 @@
+old	new	address	note
+?Main@CHobbeLarder@@QAEXXZ	?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8f6d0	the self (respell_batch)
+?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	00e0d6a0	the self (respell_batch)
+?Main@CInitialScreamerPoint@@QAEXXZ	?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ	00e1bc70	the self (respell_batch)
+?Destroy@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ	??1CScriptGameResourceObjectScriptedThingBase@@UAE@XZ	00e1bc70	the call / reference to 0x007E74D0 (respell_batch)
+??1CBaseObjectDtor@@UAE@XZ	??1CBaseObject@@MAE@XZ	00e1bc70	the call / reference to 0x0099A430 (respell_batch)
+??_7CScriptGameResourceObjectBaseDtor@@6B@	??_7CScriptGameResourceObjectBase@@6B@	00e1bc70	the call / reference to 0x0126008C (respell_batch)
+??1CScriptThingParam@@UAE@XZ	??1CScriptThing@@UAE@XZ	00f081e0	the call / reference to 0x004AA840 (respell_batch)
+??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	??0CScriptThing@@QAE@ABV0@@Z	00f081e0	the call / reference to 0x004ABE90 (respell_batch)
+?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z	00f081e0	the call / reference to 0x00F07B80 (respell_batch)
+??_7CScriptThingParam@@6B@	??_7CScriptThing@@6B@	00f081e0	the call / reference to 0x01238C8C (respell_batch)
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	00f081e0	the call / reference to 0x012F7EBC (respell_batch)
