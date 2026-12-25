@@ -24,7 +24,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | Kit | Builder | State |
 |---|---|---|
 | C_CTCTAB_4 | D1 | inputs checked on dccc8b1962 and read by B2: 49 rows, 19 headers, tables 49/49 OK, 0 new differing copies. NOT built. Waits for (a) C_CTCTAB_5, then rebase 81187dbf5f -> new head; (b) C's answers: 0071b800 (MAY list), 004c7820 with 004c8cf0 and 005d8d50, slot 0 homes 004c7000 0079dc90 0071ee30, 007eddf0 (claim); (c) the full census for 6b, newdef, predef. Drafts of (b) are being made |
-| C_CTCTAB_2 | D2 | drafts brought to the head, table tool in use; no report yet |
+| C_CTCTAB_2 | D2 | 62 drafts, 19 headers in `drafts_C_CTCTAB_2/`; 25 of 26 tables right (checked twice); NOT built, 6b not proved. Asked C: cut into C_CTCTAB_2 (23 tables), C_CTCPHYS_1 (CTCPhysicsBase, Standard, Light; slot 91) and C_CTCLIST_1 (CTCThingOwner, CTCParticleAttachmentTracker); claims; list homes with STLport names |
 
 ## Facts from C's main session for later kits
 - 0x004DF7FF gets its STLport name in C_DEFTAB_3G: `??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ`. Our row 0x004E7CC3 (CTCInventoryClothing) calls it `??0CSuitPartMap@@QAE@XZ` at the head: bind the new name when its class is built.
