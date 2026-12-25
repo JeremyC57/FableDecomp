@@ -1,0 +1,1 @@
+/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pk1/inc engine/LHA_CAllocator.h libpk/CAmbientEmitterVisitors.h libpk/CDefaultAllocator.h libpk/CEmitterVisitors.h libpk/CEventTriggerVisitors.h libpk/CForwardingAudioFile.h libpk/CPKRiffReader.h libpk/IDataStream.h

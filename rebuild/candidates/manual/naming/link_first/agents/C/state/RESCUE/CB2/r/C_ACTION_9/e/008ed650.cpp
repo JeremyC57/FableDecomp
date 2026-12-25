@@ -8,10 +8,10 @@
 // const CCharString&) @ 0x006924B0 (register arguments), CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, float, float, CAnimationEntry*,
 // const CSoundPair&, long, long) @ 0x00693B30, CCharString::~CCharString @ 0x0099EAE0 (twice). Own vtable 0x01287FC4.
 // Shape: `ret 8`; the shape of CCreatureAction_StabbedToDeath's constructor 0x0087E7A0 plus the flag byte at +0xa8, an initialiser stored before the
-// vtable store; a 0x10-byte frame: both names come from inline helpers returning a CCharString by value, so they are built before any argument
+// vtable store; a 0x10-byte frame: both names are temporaries converted from the literals, so they are built before any argument
 // is pushed (the sound name first: arguments are evaluated right to left), the sound pair is the hidden-pointer result slot, the two strings are
 // destroyed after the base call in reverse order and the vtable store follows them.
-// No engine header used (the PDB headers flatten the base); modelled locally (retail CCreatureActionBase is 0xa8 bytes).
+// Retail CCreatureActionBase is 0xa8 bytes.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

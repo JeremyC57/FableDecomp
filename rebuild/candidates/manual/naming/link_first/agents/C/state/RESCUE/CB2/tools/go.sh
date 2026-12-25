@@ -14,6 +14,7 @@ if [ "$3" = build ]; then
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
   for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; cp $R/patch.final $R/b.patch
   bash $T/textcens.sh $K fill
+  bash $L/r/prekit.sh $K > $R/prekit.txt 2>&1; grep -q "^RETIRE.* other names 0 " $R/prekit.txt && grep -q "to look at 0$" $R/prekit.txt || { [ -f $R/prekit.ok ] && [ "$(grep -c '<-' $R/prekit.txt)" = "$(cat $R/prekit.ok)" ] || { echo "GO STOP a row outside the kit uses another name for a home of the kit"; grep -B1 '<-' $R/prekit.txt | cut -c1-250; exit 1; }; }   # main, 2026-12-25; prekit.ok holds the number of lines read and accepted
   (. $L/e_g.sh; export L; cd $S/wt_cb2_g; mkdir -p $L/extra/$K; python3 $T/thinmodel.py $K)   # 2026-12-25: thin rows outside the kit whose parent the kit changes (respell_batch --model)
   CB2_ENV=$L/e.sh bash $T/bk.sh $K $R/b_all.txt $R/b_ren.txt $R/b_pairs.tsv $R/b.patch > $L/bk_$K.out 2>&1
 fi

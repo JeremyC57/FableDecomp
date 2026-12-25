@@ -49,7 +49,7 @@ npl='| Row | Local classes at HEAD that are gone | Local classes that stay |\n|-
 ne='\n'.join('- %s'%h for h in new)
 one=[q[0] for q in HN]
 open(M+'readme.txt','w').write(f'''[title]
-{n} class tables of the creature actions get their whole list of functions, fifth part
+{n} class tables of the creature actions get their whole list of functions, third part
 [intro]
 Account C link-first kit, from A's list of wrong and short class tables (group ACTION). No function changes: every row's own bytes are Fable.exe's before and after.
 [more]
@@ -71,6 +71,8 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 **Edited headers and new switches** (off by default, no change for a row that does not set them):
 
 {ht}
+**Two constructors become thin rows.** 0x008BD220 (CCreatureAction_ReleaseAndLoopDivineWrathSpell) and 0x008BD390 (CCreatureAction_ReleaseAndLoopUnholyPowerSpell) hold the constructor of their base class expanded in place. Ego_r.pdb and FableWin.pdb have base and derived constructor in one object, creature_action_will.obj. So the files of the base constructors 0x008BD170 and 0x008BD2E0 hold both functions now, in the order of Fable.exe, and the two rows include them. No constructor is inline in a header, and no home changes its kind.
+
 **Right name against the old home name.** The rows call two constructors of CCombatActionBase by their PDB names: 0x00857F30 `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z` and 0x00857E40 `??0CCombatActionBase@@IAE@J@Z`. The homes still have old names; C_SIG_4 gives them these.
 
 **Tests.** Two tests change, because each called the stand-in that its row had before. The test of 0x0085BAF0 calls CCreatureActionHeroJump::FinishAction now and checks the same: one call of GetPItem, then one of the base's FinishAction. The test of 0x0085B8A0 had a copy of the function in itself; it calls the row's IsPreventingNormalMovement now and checks the same two cases. The other tests are unchanged. Every row's test was run with the new text and passes.

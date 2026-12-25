@@ -72,6 +72,7 @@
 #define FABLE_RETAIL_STLP_NOT1
 #define FABLE_RETAIL_STLP_REMOVE_IF_INLINE
 #define FABLE_RETAIL_CRESOURCELIST
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #include "engine/CAIStateGroupBase.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"

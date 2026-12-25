@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a4f0.cpp b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a4f0.cpp
-index 140b01d..8288c02 100644
+index 140b01d..eb4d968 100644
 --- a/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a4f0.cpp
 +++ b/rebuild/src/compiled/00/66/DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_0066a4f0.cpp
 @@ -1,24 +1,27 @@
@@ -42,7 +42,7 @@ index 140b01d..8288c02 100644
 +#include "engine/CThingCreatureBase.h"
 +#include "engine/CCombatAction_GenericStrikeResponse.h"
 +namespace {
-+void ReferenceDestructor(CCombatAction_GenericStrikeResponseBase& base, CCombatAction_GenericStrikeResponse& action)   // unused: with it the compiler writes the two implicit destructors
++void ReferenceDestructor(CCombatAction_GenericStrikeResponseBase& base, CCombatAction_GenericStrikeResponse& action)   // Fidelity: scaffolding, not retail. Unused: with it the compiler writes the two implicit destructors
  {
 -    ((CBaseIntelligentPointer*)(&self->sub))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
 -    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();

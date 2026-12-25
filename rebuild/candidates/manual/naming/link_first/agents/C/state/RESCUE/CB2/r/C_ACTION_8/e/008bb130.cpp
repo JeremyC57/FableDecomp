@@ -37,11 +37,11 @@ CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCre
     , ImmediateCast(immediateCast)
     , LevelToCast(levelToCast)
 {
-    if (!(animationName == "")) {
-        OneAnimCast = true;
-        SetCombatAnimation(animationName);
-    } else {
+    if (animationName == "") {
         OneAnimCast = false;
         SetCombatAnimation("WILL_CAST_FORCE_SPELL_INTO");
+    } else {
+        OneAnimCast = true;
+        SetCombatAnimation(animationName);
     }
 }

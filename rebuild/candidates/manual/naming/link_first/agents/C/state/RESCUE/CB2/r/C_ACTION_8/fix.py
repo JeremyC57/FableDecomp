@@ -60,15 +60,17 @@ if '_pad121' not in t:
 for a in ('008bb130','008bb200'):
     p=A+'e/%s.cpp'%a; t=open(p).read()
     if 'goto empty' in t:
-        i=t.index('    if (animationName.PStringData == 0) {'); t=t[:i]+'''    if (!(animationName == "")) {
-        OneAnimCast = true;
-        SetCombatAnimation(animationName);
-    } else {
+        i=t.index('    if (animationName.PStringData == 0) {'); t=t[:i]+'''    if (animationName == "") {
         OneAnimCast = false;
         SetCombatAnimation("WILL_CAST_FORCE_SPELL_INTO");
+    } else {
+        OneAnimCast = true;
+        SetCombatAnimation(animationName);
     }
 }
 '''
         open(p,'w').write(t)
 
 row('00855af0',('#define FABLE_RETAIL_C3DVECTOR\n','#define FABLE_RETAIL_C3DVECTOR\n#define FABLE_RETAIL_C3DVECTOR_CLEAR\n'),('    , MovementDirection()\n{\n','{\n    MovementDirection.Clear();\n'))
+
+for a in ('008ce4b0','008ce570'): row(a,('#define FABLE_RETAIL_CINTELLIGENTPOINTER\n','#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY\n'))

@@ -11,7 +11,6 @@
 // One of 13 bodies of this shape.
 // HP36 (RHP34-3 unit 00905fd0, the ctor spellings): self respelled to the FableWin.pdb + Ego_r.pdb spelling
 //   ??0CCreatureAction_DiagonalStrafeBL@@QAE@AAVCThingCreatureBase@@0@Z (owner and target both CThingCreatureBase&); was the stand-in (CThingCreatureBase*, CThing*).
-//   The row-local base declaration is unchanged; the target reaches it as the same pointer.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

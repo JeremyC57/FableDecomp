@@ -1,0 +1,4 @@
+address	field	old	new
+00cab120	Module	CVtable_012bf6bc	CEnumMediaTypes
+00cab6d0	Module	CBufferedReader_00cab6d0	CMediaSample
+00cb1f20	Module	_unattributed	global

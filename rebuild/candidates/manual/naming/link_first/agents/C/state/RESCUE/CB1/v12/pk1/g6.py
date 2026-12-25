@@ -1,0 +1,3 @@
+exec(open(__import__('os').environ['L']+'/v12/pk1/w.py').read())
+for a,c,d,t in (('00c19f20','CTextEventTriggerVisitor','0x00C19F00','0x012B2F88'),('00c19f40','CNumericEventTriggerVisitor','0x00C19F10','0x012B2F90')):
+    w(a,"// %s::`scalar deleting destructor'(unsigned int) -- compiler-generated, slot 1 of the class table %s: calls ~%s %s\n// Leaf: ??_G%s@@UAEPAXI@Z\n// Flags: /EHsc\n"%(c,t,c,d,c)+nm(a)+'// Retail: Fable.exe (TLC, VC7.1) @ 0x%s, 30 bytes.\n// Thin row: the file of 0x00C19D90, included below, builds the visitor and emits this function; no code of its own.\n#include "../%s"\n'%(a.upper(),path('00c19d90').split('rebuild/')[1]))

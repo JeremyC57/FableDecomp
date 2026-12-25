@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGCREATUREBASE_ACTIONQUERY
+#define FABLE_RETAIL_CTHINGCREATUREBASE_UNSHEATHEDEFAULTWEAPON_DECL
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_CAMERA_DECL
@@ -124,9 +125,9 @@ struct CAIStateGroup_BanditSitRoundCampfire : CAIStateGroupBase {
 
 void CAIStateGroup_BanditSitRoundCampfire::OnReplace()
 {
-    if (GotSeatPos && PCampfire.GetPItem() && !PCampfire.GetPItem()->IsDead()) {
+    if (GotSeatPos && PCampfire.Get() && !PCampfire.Get()->IsDead()) {
         CTCUserActionPointBase* point;
-        CThing* campfire = PCampfire.GetPItem();
+        CThing* campfire = PCampfire.Get();
         if (campfire->HasTC(TCI_SINGLE_USER_ACTION_POINTS))
             point = (CTCUserActionPointBase*)((CTCUserActionPointBase*)&campfire->GetTC(TCI_SINGLE_USER_ACTION_POINTS));
         ((CTCUserActionPointBase*)point)->SetActionPointAsFree(SeatPosIndex);
