@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00b3b1a0	CB2	self	self	hand_port	?DefragmentBuffers@CEngineResourceManager@@QAEXXZ	00b3b1a0	
+00b3b4a0	CB2	self	self	hand_port	?ChangeScene@CEngineResourceManager@@QAEXXZ	00b3b4a0	
+00b428e0	CB2	self	self	hand_port	?SetStaticMapFileForUse@CEngineWorldMap@@QAEXABVCWideString@@@Z	00b428e0	
+00bd9ab0	CB2	self	self	hand_port	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ab0	
+00bd9ae0	CB2	self	self	hand_port	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	00bd9ae0	
+00bd9b50	CB2	self	self	hand_port	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	00bd9b50	
+00bdd8e0	CB2	self	self	hand_port	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ	00bdd8e0	
+00bdda50	CB2	self	self	hand_port	?RemoveObjectCollections@CQuadTreeElement@@QAEXXZ	00bdda50	
+00bddcb0	CB2	self	self	hand_port	?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ	00bddcb0	
+00bddee0	CB2	self	self	hand_port	?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bddee0	
+00bde020	CB2	self	self	hand_port	?UnloadStaticContents@CQuadTreeElement@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z	00bde020	
+00bde0c0	CB2	self	self	hand_port	?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z	00bde0c0	
+00be3660	CB2	self	self	hand_port	?BuildBridgeVertexAndIndexBuffers@CLandscapeTesselatorBase@@IAE_NW4LANDSCAPE_EDGE_STRIP_SIDE@@PAVCMovableResource@@@Z	00be3660	
+00be5d80	CB2	self	self	hand_port	?OnPostRelocation@CLandscapeBackgroundPatch@@UAEXXZ	00be5d80	
+00be61b0	CB2	self	self	hand_port	?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ	00be61b0	
+00beaa30	CB2	self	self	hand_port	?OnPostRelocation@CWaterPatchMesh@@QAEXXZ	00beaa30	
+00bf6b70	CB2	self	self	hand_port	?OnPostRelocation@CLandscapeBackgroundTreeNode@@QAEXXZ	00bf6b70	
+00bf9b40	CB2	self	self	hand_port	?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	00bf9b40	
+00bf9b90	CB2	self	self	hand_port	?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	00bf9b90	
+00bfc510	CB2	self	self	hand_port	?SetMovableResourceHandler@CPatchTesselationEdgeStrip@@QAEXPAVCMovableResource@@@Z	00bfc510	
+00bfd3b0	CB2	self	self	hand_port	?OnPostRelocation@CEngineWaterBackgroundSubPatch@@QAEXXZ	00bfd3b0	
+00bfdd70	CB2	self	self	hand_port	?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ	00bfdd70	

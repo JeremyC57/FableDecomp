@@ -1,0 +1,10 @@
+old_symbol	target
+?M@C00bd9ab0@@QAEXHH@Z	00bd9ab0
+?M@C00bd9ae0@@QAEXHH@Z	00bd9ae0
+?M@C00bd9b50@@QAEXXZ	00bd9b50
+?DestroyProceduralTextureVertexBuffers@CVertexBufferChainOwner_00bdd8e0@@QAEXXZ	00bdd8e0
+?OnPostRelocation@CQuadTreeElement@@QAEXXZ	00bddcb0
+?RelocateData@CObjectCacheGroupCollection@@QAEXJPAX0J@Z	00bddee0
+?RelocateData@CQuadTreeElement@@QAEXJPAX0J@Z	00bde0c0
+?ChangeLoadingPriority@CBankFileAsyncData@@QAEXXZ	00beaa30
+?OnPostRelocation@CEngineWaterBackgroundSubPatch_OnPostRelocation@@QAEXXZ	00bfd3b0
