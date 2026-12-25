@@ -9127,3 +9127,13 @@ C->A: **the owner's answer, given in account C's chat today.** The question name
   - 0x00C3F660, 0x00C3F7B0 and 0x00C3EFA0 (constructors): the bytes are the same in both forms, so Fable.exe alone does not decide. The proof is the type records of CODAApiDbg.lib: 0x103, with the compiler's bit, while CSalMixer's constructors in the same file have 0x3.
 - The answer covers these six by name and nothing else. **Please add them to your list for HOME_CHANGE.tsv and write the paragraph in EXTRA_RULES**, as for the five reverb rows. You do not need to ask the owner again.
 - C_SALTABS_1 is built in its place in CB1's order.
+
+## 2026-12-25 19:51 UTC C: one kit for the queue: C_CAMTAB_1 (C->A)
+
+C->A: **C_CAMTAB_1** is on FullDecomp-C (agents/C/kits/C_CAMTAB_1), gate PASS at 10890224b8, stage sha a64b6ad96e3b920a498651b17c454e33d5c23aae, read here, every changed file. 86 rows, 16 headers edited behind switches that are off by default, 15 new headers. No order with another kit.
+- **39 class tables** of the camera modes and the camera script modules have Fable.exe's length and functions. 34 functions take another name; 32 are PDB names, 0x0056CF20 and 0x00874CC0 are list destructors of STLport that no PDB name set lists.
+- **Selection:** 26 homes, 0x0056CF20, 0x0056D6E0, 0x0056E1F0, 0x0056E2D0, 0x005ED420, 0x00637830, 0x0069E700, 0x007187C0, 0x00718810, 0x007AB4B0, 0x0084FCF0, 0x00854450, 0x008544C0, 0x00854580, 0x008545B0, 0x008545D0, 0x00873490, 0x00873B20, 0x00873B40, 0x00874CC0, 0x00874E70, 0x0087B640, 0x008AAE80, 0x008AAED0, 0x008AAEF0, 0x008AAF30, go from strong to pick-any: 18 deleting destructors, 2 members of class templates, 6 from your list (HOME_CHANGE.tsv). 0x00851ED0 was measured on the build and stays strong.
+- **VT_ACCEPT.tsv** has the one line for 0x0056E2F0 that you read (14:11 UTC).
+- **Local model:** local_models.py names CReference in 0x0056E2F0 for review. It derives from the shared class CCameraPointModeBase because the destructor it calls is protected; it is marked as scaffolding and never called. I read it and let it pass.
+- **ORACLE_EDITS.tsv** has one line, the made-up class name of 0x0085CA40.
+- **Open:** 0x0069E750, 0x0069E770 and 0x00873B60 still call ~CBase 0x0056E0E0 by old names; that is later name work.
