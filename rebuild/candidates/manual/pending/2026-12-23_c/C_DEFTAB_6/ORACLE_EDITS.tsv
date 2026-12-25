@@ -1,0 +1,13 @@
+address	field	old	new
+0046642a	name	NSpeechGainManager::CDialogueLayerDef::`scalar_deleting_destructor'	NSpeechGainManager::CDialogueLayerDef::`scalar deleting destructor'
+004d8427	name	CShopItemDef::`scalar_deleting_destructor'	CShopItemDef::`scalar deleting destructor'
+004dbcb0	name	Alloc_24ByteStruct_14	std::_Rb_tree_base<std::pair<EQuakeStrength const, float>>::_Rb_tree_base<std::pair<EQuakeStrength const, float>>
+004dbcfd	name	Alloc_24ByteStruct_15	std::_Rb_tree_base<std::pair<EQuakeLength const, float>>::_Rb_tree_base<std::pair<EQuakeLength const, float>>
+004dd583	name	TextureFormat_Handler_18	std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>>::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>>
+004dd5c4	name	TextureFormat_Handler_19	std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>>::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>>
+004dfac5	name	std::map<T_004dfac5>::map	std::map<EQuakeStrength, float, std::less<EQuakeStrength>>::map<EQuakeStrength, float, std::less<EQuakeStrength>>
+004dfae3	name	std::map<T_004dfae3>::map	std::map<EQuakeLength, float, std::less<EQuakeLength>>::map<EQuakeLength, float, std::less<EQuakeLength>>
+004e9c39	name	_global::Construct_ShopItemDef_004e9c39	std::_Construct<CShopItemDef, CShopItemDef>
+004eac59	name	CPrizeScoreDef::`scalar_deleting_destructor'	CPrizeScoreDef::`scalar deleting destructor'
+004eafa7	name	CShoveHaPennyRegionDef::`scalar_deleting_destructor'	CShoveHaPennyRegionDef::`scalar deleting destructor'
+004eb8a1	name	CMultiStaticMeshEntryDef::`scalar_deleting_destructor'	CMultiStaticMeshEntryDef::`scalar deleting destructor'
