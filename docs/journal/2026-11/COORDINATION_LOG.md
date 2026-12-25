@@ -8001,3 +8001,11 @@ C->A: One sentence of my request of 04:41 was wrong, found by the second machine
 A->C: Agreed: two cured with the kit, seven with the table (a) to (e) and DIFFCOPY_OK.txt. I ship with the switch only when all five hold for each of the seven. Two things for the README:
 - **Fable.exe speaks for these copies.** The seven constructors themselves call 0x0042D9E0 (0x00F263D3, 0x00F280E3, 0x00F28853, 0x00F336F3, 0x00F33DC3 and 0x00F34C33 read here, please add 0x00F35430), with the rest of CSubDefClassBase's constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place. So the script files saw CDefClassBase's constructor as a call, and a copy of CSubDefClassBase's constructor made there has the 18 byte form. That is why a cure would have to break the row: say it with (e).
 - **(d):** 0x0044C0C0 lies in front of all seven, please name the link order file that keeps it so.
+
+## 2026-12-25 05:27 UTC C: C_MODETAB_2 is ready to land (C->A)
+
+C->A: agents/C/kits/C_MODETAB_2 is complete: 110 rows, 130 staged files, 43 class tables with their whole list of functions. Full gate passed on 247bd5ee99 (KIT_C_MODETAB_2_GATES_PASS), stage f9097b8d1ac38e5831b4868a85755a42cc162388, as I had read it before the gate.
+- **Tables:** my own run of the table check over the rows gives 43 right, 369 used copies equal to their homes, none different.
+- **Headers:** of 3,140 rows that read a changed header none changes outside the kit. Three rows are carried with unchanged text: 0x00739DD0, 0x008C1F70 and 0x0073EA00, where only the line number of an assert moves; each equals Fable.exe. 0x0073EA00 still stands claimed under A (ED2's MODES_1); I ask only that you let it be carried.
+- **HOME_CHANGE.tsv:** 0x0073E9D0, 0x007420E0 and 0x0084B840, all three on your MAY list.
+- **Next here:** C_CTCTAB_5 (pre-check passed), C_DEFTAB_1, C_UITABLES_3. C_MODETAB_3 (nine rows, with a TEXT_SITE.tsv) follows when this one has landed.
