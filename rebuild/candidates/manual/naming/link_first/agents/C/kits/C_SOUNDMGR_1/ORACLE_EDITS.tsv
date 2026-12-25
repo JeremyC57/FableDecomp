@@ -1,0 +1,22 @@
+address	field	old	new
+00a3f960	name	CBBBSoundAllocator::vfunc_1	CBBBSoundAllocator::Malloc
+00a3f970	name	CBBBSoundAllocator::vfunc_2	CBBBSoundAllocator::Free
+00a3f990	name	CBBBSoundPhysicalAllocator::vfunc_1	CBBBSoundPhysicalAllocator::Malloc
+00a3f9a0	name	CBBBSoundPhysicalAllocator::vfunc_2	CBBBSoundPhysicalAllocator::Free
+00a3ff60	name	std::_List_base<CSoundObjectLH *, std::allocator<CSoundObjectLH *>>::~_List_base	std::_List_base<CASoundEmitter*>::~_List_base
+00a40bd0	name	std::vector<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>, std::allocator<std::pair<std::pair<CCharString, CCharString>, CSoundBankLH *>>>::~vector	std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >::~vector
+00aab7a0	name	CLHFileManager::CreateFile1	CLHFileManager::CreateFileObject
+00aab7d0	name	CLHFileManager::CreateFile0	CLHFileManager::CreateFileObject
+00aab9a0	name	CASoundEmitter::`scalar_deleting_destructor'	CASoundEmitter::`scalar deleting destructor'
+00aacf70	name	CASoundReceiver::`scalar_deleting_destructor'	CASoundReceiver::`scalar deleting destructor'
+00aacf90	name	CSoundReceiverLH::vfunc_2	CSoundReceiverLH::MovePos
+00aacfa0	name	CSoundReceiverLH::vfunc_4	CSoundReceiverLH::GetPos
+00aad060	name	CSoundReceiverLH::vfunc_1	CSoundReceiverLH::SetPos
+00aad090	name	CSoundReceiverLH::vfunc_3	CSoundReceiverLH::SetOrientation
+00aad0d0	name	CSoundReceiverLH::`scalar_deleting_destructor'	CSoundReceiverLH::`scalar deleting destructor'
+00add0e0	name	CFile::ScalarDeletingDestructor	LHA::CFile::`scalar deleting destructor'
+00add160	name	CLHFile::GetSize	CLHFile::GetLength
+00add240	name	CLHFile::Read	CLHFile::BlockRead
+00add330	name	CLHFile::Close	CLHFile::DeleteMe
+00c087c0	name	CSoundSystemConfig::SetChannel	LHA::CInitialiseMusicOptions::SetGainSendFader
+00c08800	name	CSoundSystemConfig::CSoundSystemConfig	LHA::CInitialiseMusicOptions::CInitialiseMusicOptions
