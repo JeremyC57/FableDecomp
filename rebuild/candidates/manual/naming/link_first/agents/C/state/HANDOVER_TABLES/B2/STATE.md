@@ -27,7 +27,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | Kit | Builder | State |
 |---|---|---|
 | C_CTCTAB_4 | D1 | LANDED ae83e465cb |
-| C_CTCTAB_2 | D2 | KIT_C_CTCTAB_2_GATES_PASS at 28d43ba1d2, sha d93e566f5e, in `kits/C_CTCTAB_2`; C stores it, A lands it |
+| C_CTCTAB_2 | D2 | LANDED 647ecb3b03 |
 | C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
 | C_SCRIPTSLOTS_1 | D1 | started 09:20 UTC: SCRIPT order 1, 31 tables with wrong slots, about 85 rows; sample of five first |
 | C_CTCTAB_6 | D2 | started 09:32 UTC: CTC order 1 (0124326c 0125be0c 01266fbc 0126ae78 0126ae94) and part of CTC order 2 |
