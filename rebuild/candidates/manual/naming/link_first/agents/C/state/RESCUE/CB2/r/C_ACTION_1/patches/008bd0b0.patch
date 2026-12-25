@@ -1,0 +1,93 @@
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionBeingForcePushed_CCreatureActionBeingForcePushed_008bd0b0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionBeingForcePushed_CCreatureActionBeingForcePushed_008bd0b0.cpp
+index 30aca2f..e71f1b9 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionBeingForcePushed_CCreatureActionBeingForcePushed_008bd0b0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionBeingForcePushed_CCreatureActionBeingForcePushed_008bd0b0.cpp
+@@ -10,7 +10,12 @@
+ // stores: an embedded object's inline ctor), then this class's vtable (0x0127E604,
+ // rtti-vtables.tsv) and the animation name set through a scoped CCharString (ctor @ 0x0099EBF0, dtor @ 0x0099EAE0; the setter's manifest label is propagated, named as in family 20).
+ // One of 35 bodies of this shape.
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_VT_CCREATUREACTIONBASE
++#define FABLE_RETAIL_BASE_OBJECT
+ #include "fable_string.h"
++#include "engine/CCreatureActionBase.h"
++class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+ 
+ class CThingCreatureBase;
+ 
+@@ -20,16 +25,71 @@ class CSoundPair { public:
+     CSoundPair() : m_first(0), m_second(0) { }
+ };
+ 
+-class CCombatActionBase { public:
+-    virtual void v00();
++class CCombatActionBase : public CCreatureActionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual void FrameUpdate();
++    virtual void UpdateActionRunningTime();
++    virtual float GetFrameUpdateTime() const;
++    virtual void PerformAction();
++    virtual void Initialise();
++    virtual long GetAnimationIndex() const;
++    virtual float GetTotalTimeSeconds() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual long GetAnimDelayTime() const;
++    virtual bool AllowsCombinationAnims() const;
++    virtual bool IsActionReadyForInterruption() const;
++    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
++    virtual unsigned long GetAnimExtraFlags() const;
++    virtual void OnBlowBlocked(bool);
++    virtual C3DVector GetNextPos() const;
++    virtual bool IsStrikeAction() const;
++    virtual bool IsStrikeEvent(long) const;
++    virtual bool IsStrikeEventActive() const;
++    virtual bool IsStrikeEventFinishedBeingActive() const;
++    virtual bool IsToUseRotationInAnimation() const;
++    virtual bool IsToAlignWithGroundNormal() const;
++    virtual bool IsToFaceTarget() const;
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual C3DVector GetActionMovementVector() const;
++    virtual bool IsToPerformActionOnStrike() const;
++    virtual bool IsToHitProneThings() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual float GetIsToFaceTargetMinDist() const;
++    virtual CCharString GetStrikeEventHelperName() const;
++    virtual float GetDamageMultiplier() const;
++protected:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void UpdateActionMoveToPos();
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockCounter() const;
++    virtual bool IsMeleeFlourish() const;
++    virtual bool IsDecapitatingAttack() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsUsingAnimationMovement() const;
++    virtual bool IsMovementUsingPhysics() const;
++    virtual void InitialiseActionMovement();
++    virtual void FinishAction();
++    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
++    virtual bool IsActionWithStrikeEventHelperName() const;
++    virtual void OnAnimationLoaded();
++public:
++    virtual ~CCombatActionBase();                       // 0x0062E900
++ public:
+     // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+     CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+ public:
+     void SetCombatAnimation(const CCharString&);   // 0x008574D0
+ };
+ 
+-class CCreatureAction_BeingForcePushed : public CCombatActionBase { public:
+-    virtual void v00();
++class CCreatureAction_BeingForcePushed : public CCombatActionBase {
++// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
++public:
++    virtual void PerformAction();
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsUsingAnimationMovement() const;
++ public:
+     CCreatureAction_BeingForcePushed(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
+ };
+ 

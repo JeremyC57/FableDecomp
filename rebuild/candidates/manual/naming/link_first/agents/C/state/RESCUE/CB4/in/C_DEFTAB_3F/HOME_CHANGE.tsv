@@ -1,0 +1,12 @@
+address	from	to	rule
+0044fa6d	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19)
+004e017a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); the release and the debug build both have it in tc_register.obj; on the MAY list at 4c60e79468
+004e11f8	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); the release and the debug build both have it in tc_register.obj; on the MAY list at 4c60e79468
+00453ef1	NODUPLICATES	ANY	compiler-generated operator= in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, stores no class table; on the MAY list at 175f9ab6cf
+00453f18	NODUPLICATES	ANY	compiler-generated operator= in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, stores no class table; on the MAY list at 175f9ab6cf
+004e3cb3	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+0044f81a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+004573fd	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+004575fc	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+00457ca0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+004d7fad	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959

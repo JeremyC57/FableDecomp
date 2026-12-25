@@ -1,0 +1,7 @@
+address	field	old	new
+0046642a	name	NSpeechGainManager::CDialogueLayerDef::`scalar_deleting_destructor'	NSpeechGainManager::CDialogueLayerDef::`scalar deleting destructor'
+004d8427	name	CShopItemDef::`scalar_deleting_destructor'	CShopItemDef::`scalar deleting destructor'
+004e9c39	name	_global::Construct_ShopItemDef_004e9c39	std::_Construct<CShopItemDef, CShopItemDef>
+004eac59	name	CPrizeScoreDef::`scalar_deleting_destructor'	CPrizeScoreDef::`scalar deleting destructor'
+004eafa7	name	CShoveHaPennyRegionDef::`scalar_deleting_destructor'	CShoveHaPennyRegionDef::`scalar deleting destructor'
+004eb8a1	name	CMultiStaticMeshEntryDef::`scalar_deleting_destructor'	CMultiStaticMeshEntryDef::`scalar deleting destructor'

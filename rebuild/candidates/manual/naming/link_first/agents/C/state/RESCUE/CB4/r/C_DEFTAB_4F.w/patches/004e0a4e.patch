@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
++++ b/rebuild/src/compiled/00/4e/CBoastingPodiumDef_Copy_004e0a4e.cpp
+@@ -1,15 +1,17 @@
+-class CDefClassBase { public:
+-    int pad[10];
+-    unsigned int field28; // 0x28
+-    CDefClassBase& operator=(const CDefClassBase& other); // __fastcall base copy (external)
+-};
++// CBoastingPodiumDef::Copy(const CDefClassBase* other) -- copy every member of another CBoastingPodiumDef
++// Leaf: ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0A4E.
++// Name: slot 19 of the class table 0x0123BF0C; FableWin.pdb 0x01BAB72C (one PDB).
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "fable_string.h"
++#include "engine/CBoastingPodiumDef.h"
++#pragma optimize("s", on)
+ 
+-class CBoastingPodiumDef : public CDefClassBase { public:
+-    void Copy(const CDefClassBase* src);
+-};
+-
+-void CBoastingPodiumDef::Copy(const CDefClassBase* src)
++void CBoastingPodiumDef::Copy(const CDefClassBase* other)
+ {
+-    CDefClassBase::operator=(*(const CDefClassBase*)(src));
+-    this->field28 = src->field28;
+-}
+\ No newline at end of file
++    const CBoastingPodiumDef& source = *(const CBoastingPodiumDef*)other;
++    CDefClassBase::operator=(source);
++    HeroOnPodiumRadius = source.HeroOnPodiumRadius;
++}

@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp
++++ b/rebuild/src/compiled/00/b8/CEnginePrimitiveRenderUtil_scalardeletingdestructor_00b8b600.cpp
+@@ -1,10 +1,8 @@
+-// Leaf: ?ScalarDeletingDestructor@CEnginePrimitiveRenderUtil@@QAEPAXI@Z
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-#include "engine/CBaseClassNonCopyable.h"
+-struct CEnginePrimitiveRenderUtil : public CBaseClassNonCopyable { void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CEnginePrimitiveRenderUtil::ScalarDeletingDestructor(unsigned flags) {
+-    this->CBaseClassNonCopyable::~CBaseClassNonCopyable();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CEnginePrimitiveRenderUtil::`scalar deleting destructor'(unsigned int) -- calls ~CBaseClassNonCopyable (0x0099A300), then frees `this` when bit 0 of flags is set
++// Leaf: ??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B8B600, 30 bytes.
++// Identity: slot 0 of the class's table 0x012A3BD0, which the constructor 0x00B8B5E0 stores, and of no other table.
++// Shape: the class has no destructor of its own (compiler-made in both PDBs), so the base's is called directly.
++// Option S thin row: the unit 0x00B8B630 stores the class's table, so VC7.1 makes this function there as a pick-any COMDAT, with retail's bytes; it is
++//   included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineBillboardGenerator_CEngineBillboardGenerator_00b8b630.cpp"

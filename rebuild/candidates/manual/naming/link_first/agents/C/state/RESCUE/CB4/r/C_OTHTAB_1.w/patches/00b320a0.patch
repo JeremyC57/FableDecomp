@@ -1,0 +1,62 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveRenderer_ResetVisibilityRatios_00b320a0.cpp
+@@ -1,37 +1,29 @@
++// CEnginePrimitiveRenderer::ResetVisibilityRatios() -- run a CEngineSceneEnumeratorResetVisibilityRatio for the primary view over every scene of the list
+ // Leaf: ?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ
+-// CEnginePrimitiveRenderer::ResetVisibilityRatios() -- run a CEngineSceneEnumeratorResetVisibilityRatio (built on the stack with a null argument) over every scene grid in the vector at +0x338
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B320A0, length 88 bytes.
+-// Callees: CBaseClassNonCopyable::CBaseClassNonCopyable @ 0x0099A2F0 and CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (the enumerator's base, out of line; the enumerator's own constructor is inlined: its vtable
+-// 0x012A12F4 and the argument at +4), the grid's Enumerate @ 0x00B93290 (on each grid; the enumerator by reference; the manifest label is propagated). Shape:
+-// the two-word enumerator lives in the frame; the vector's end is re-read each iteration; the loop head is aligned with `mov edi,edi`; the enumerator has no
+-// destructor of its own (only the base destructor runs: no vtable store).
+-class CBaseClassNonCopyable {
+-protected:
+-    CBaseClassNonCopyable();                                       // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                                      // 0x0099A300
+-};
+-
+-struct CEngineSceneEnumeratorResetVisibilityRatio : CBaseClassNonCopyable {   // vtable 0x012A12F4
+-    void* m_argument;                              // +0x04
+-    CEngineSceneEnumeratorResetVisibilityRatio(void* argument) : CBaseClassNonCopyable(), m_argument(argument) { }
+-};
+-
+-struct CEngineSceneGrid_00b320a0 {
+-    void Enumerate(CEngineSceneEnumeratorResetVisibilityRatio& enumerator);   // 0x00B93290
+-};
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00B320A0, 88 bytes. It expands the enumerator's constructor (0x00B36C00), so this file holds that one too; the row
++//   0x00B36C00 only includes it.
++// Class table 0x012A12F4 (CEngineSceneEnumeratorResetVisibilityRatio, 2 slots). The enumerator's destructor is made by the compiler: only ~CBaseClassNonCopyable runs.
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO
++#define FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE
++#include "engine/CEngineSceneEnumeratorResetVisibilityRatio.h"
++#include "engine/CEngineScene.h"
+ 
+ class CEnginePrimitiveRenderer { public:
+-    unsigned char              _pad[0x338];
+-    CEngineSceneGrid_00b320a0** m_pFirstGrid;      // +0x338
+-    CEngineSceneGrid_00b320a0** m_pLastGrid;       // +0x33c
+-    private:
++    unsigned char   _pad[0x338];
++    CEngineScene**  FirstScene;                    // +0x338 SceneList (Ego_r.pdb: CArray<CEngineScene*>)
++    CEngineScene**  LastScene;                     // +0x33c
++private:
+     void ResetVisibilityRatios();
+-    public:
+ };
+ 
++CEngineSceneEnumeratorResetVisibilityRatio::CEngineSceneEnumeratorResetVisibilityRatio(EEngineOcclusionLayer layer)   // 0x00B36C00
++    : OcclusionLayer(layer)
++{
++}
++
+ void CEnginePrimitiveRenderer::ResetVisibilityRatios()
+ {
+-    CEngineSceneEnumeratorResetVisibilityRatio enumerator(0);
+-    for (CEngineSceneGrid_00b320a0** grid = m_pFirstGrid; grid != m_pLastGrid; ++grid)
+-        (*grid)->Enumerate(enumerator);
+-}
+\ No newline at end of file
++    CEngineSceneEnumeratorResetVisibilityRatio enumerator(OCCLUSION_LAYER_PRIMARY_VIEW);
++    for (CEngineScene** scene = FirstScene; scene != LastScene; ++scene)
++        (*scene)->EnumerateScene(enumerator);
++}

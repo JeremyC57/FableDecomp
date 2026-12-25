@@ -1,0 +1,23 @@
+--- a/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_FindVisible_00aeb2d0.cpp
++++ b/rebuild/src/compiled/00/ae/NParticleEngineCParticleEmitterList_FindVisible_00aeb2d0.cpp
+@@ -61,7 +61,7 @@
+     unsigned char  DieIfOffscreen : 1;
+     bool Initialise(CIEngine* engine);                                      // 0x00AEE240
+     void Kill();                                                            // 0x00AEE8C0
+-    bool IsVisible(float distance, const CEnginePrimitivePrepareInfo* info); // 0x00AED2F0
++    bool IsVisible(float distance, const CEnginePrimitivePrepareInfo& info); // 0x00AED2F0
+     void ClearAllParticles(CIEngine* engine);                               // 0x00AED140
+     void ClearAllDecals(CIEngine* engine);                                  // 0x00AED1E0
+ };
+@@ -141,9 +141,9 @@
+         } else if (emitter->Initialised) {
+             bool isVisible;
+             if (emitter->AlwaysUpdate)
+-                isVisible = emitter->IsVisible(alwaysUpdateDistance, &info);
++                isVisible = emitter->IsVisible(alwaysUpdateDistance, info);
+             else
+-                isVisible = emitter->IsVisible(distance, &info);
++                isVisible = emitter->IsVisible(distance, info);
+             if (isVisible && InsertSorted(visible, entry, maxCount)) {
+                 while (visible.size() > (unsigned long)maxCount) {
+                     CParticleEmitter* last = visible.back().Data;

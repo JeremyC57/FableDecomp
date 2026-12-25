@@ -1,0 +1,81 @@
+--- a/rebuild/src/compiled/00/7b/CActivateQuestDef_Transfer_007b5740.cpp
++++ b/rebuild/src/compiled/00/7b/CActivateQuestDef_Transfer_007b5740.cpp
+@@ -1,8 +1,7 @@
+ // CActivateQuestDef::Transfer(CPersistContext&) -- persist ScriptName (a def-string table position) and LoadResources
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007B5740, length 124 bytes (virtual, `ret 4`).
+ // Callees: CPersistContext::CheckCRC @ 0x00404500 (x2, the empty key "" @ 0x0122D70E), CDefString::
+-// TransferBinaryIn(CMemoryDataInputStream*) @ 0x0044FC00 (manifest label "CPersistTraits<float>::
+-// TransferBinaryIn" is propagated across a byte-identical body), CDataOutputStream::WriteSLONG @ 0x00993EB0
++// TransferBinaryIn(CDataInputStream&) @ 0x0044FC00, CDataOutputStream::WriteSLONG @ 0x00993EB0
+ // (manifest "WriteCBYTE"; it receives the whole dword), CPersistTraits<bool>::TransferBinaryIn @ 0x00403EB0,
+ // CDataOutputStream::WriteEBOOL @ 0x00993E30.
+ //
+@@ -12,21 +11,25 @@
+ // traits forward to the string's own load (on the member, the load stream pushed) and save (its table position
+ // as a dword); the bool load uses the empty traits temporary in the dead argument slot. `this` is the PDB header
+ // layout (ScriptName_TablePos +0x28, LoadResources +0x2c).
+-// Leaf: Transfer
++// Leaf: ?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z
++// Name: slot 18 of the class table 0x0123C7F4; Ego_r.pdb 0x007B5950, FableWin.pdb 0x026E56B0.
++#define FABLE_RETAIL_CCREATUREDEF_TRANSFER
++#define FABLE_RETAIL_CDEFSTRING_TRANSFER
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CACTIVATEQUESTDEF
++#define FABLE_RETAIL_CACTIVATEQUESTDEF_RTTI_DECLS
++#define FABLE_RETAIL_CACTIVATEQUESTDEF_ALLOC
++#define FABLE_RETAIL_CACTIVATEQUESTDEF_CTOR_DECL
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
++#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
++#include "fable_string.h"
+ #include "engine/CActivateQuestDef.h"
+-
+-class CMemoryDataInputStream;
+-
+-class CDataOutputStream { public:
+-public:
+-    void WriteEBOOL(bool);   // 0x00993E30
+-    void WriteSLONG(long);   // 0x00993EB0
+-};
+-
+-class CDefString { public:                                     // a name stored as its def-string table position
+-    long TablePos;
+-    void TransferBinaryIn(CMemoryDataInputStream* stream);   // 0x0044FC00
+-};
++#include "engine/CDefString.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CMemoryDataInputStream.h"
+ 
+ template<class T> struct CPersistTraits;
+ template<> struct CPersistTraits<bool> {
+@@ -36,8 +39,8 @@
+ };
+ template<> struct CPersistTraits<CDefString> {
+     CPersistTraits() {}
+-    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString& value) { value.TransferBinaryIn(&stream); }
+-    static void TransferBinaryOut(CDataOutputStream* stream, const CDefString& value) { stream->WriteSLONG(value.TablePos); }
++    void TransferBinaryIn(CMemoryDataInputStream& stream, CDefString& value) { value.TransferBinaryIn(stream); }
++    static void TransferBinaryOut(CDataOutputStream* stream, const CDefString& value) { value.TransferBinaryOut(*stream); }
+ };
+ 
+ class CPersistContext { public:
+@@ -61,13 +64,8 @@
+     }
+ };
+ 
+-struct CActivateQuestDef_Transfer : CActivateQuestDef {
+-    CDefString& ScriptName() { return *(CDefString*)&ScriptName_TablePos; }
+-    void Transfer(CPersistContext& context);
+-};
+-
+-void CActivateQuestDef_Transfer::Transfer(CPersistContext& context)
++void CActivateQuestDef::Transfer(CPersistContext& context)
+ {
+-    context.Transfer("", ScriptName());
++    context.Transfer("", ScriptName);
+     context.Transfer("", LoadResources);
+-}
+\ No newline at end of file
++}

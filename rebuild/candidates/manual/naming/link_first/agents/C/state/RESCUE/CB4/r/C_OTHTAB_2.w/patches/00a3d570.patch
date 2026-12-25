@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
++++ b/rebuild/src/compiled/00/a3/STLvector_resize_00a3d570.cpp
+@@ -15,31 +15,19 @@
+ //   code (the two-argument resize is only declared).
+ // Label correction: catalogued as `vector<EWeaponClass>::_Umove<EWeaponClass*>` (propagated); the body is
+ //   vector<C3DAnimationStateAlpha>::resize(n).
+-class CIVCountedPointeeBase {
+-public:
+-    virtual ~CIVCountedPointeeBase() { }                            // slot 0 (??_G)
+-    unsigned long IVRefCount;                                       // +0x04
+-    CIVCountedPointeeBase() : IVRefCount(1) { }
+-};
+-
+-class C3DAnimationStateBase : public CIVCountedPointeeBase {
+-public:
+-    C3DAnimationStateBase() { }
+-};
+-
+-class C3DAnimationState : public C3DAnimationStateBase {
+-public:
+-    long  AnimationIndex;                                           // +0x08
+-    float AnimationTime;                                            // +0x0C
+-    C3DAnimationState() : AnimationIndex(-1) { }
+-};
+-
+-class C3DAnimationStateAlpha : public C3DAnimationState {          // vtable 0x01265128
+-public:
+-    float AlphaWeight;                                              // +0x10
+-    C3DAnimationStateAlpha() : AlphaWeight(1.0f) { }
+-};
+ 
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_C3DANIMATIONSTATE
++#define FABLE_RETAIL_C3DANIMATIONSTATEBASE_VIRTUALS
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA
++#define FABLE_RETAIL_CANIMATETHING_CACHE_BINDINGS_PASS32   // C3DAnimationStateAlpha's own slots 2 and 5
++#define FABLE_RETAIL_C3DANIMATIONSTATE_DEFAULT
++#define FABLE_RETAIL_C3DANIMATIONSTATEALPHA_CTOR
++#include "fable_compiler.h"
++#include "rebuild_abi.h"
++#include "engine/CIVCountedPointeeBase.h"
++#include "engine/C3DAnimationStateAlpha.h"
+ namespace std {
+ template <class _Tp> class allocator {
+ public:

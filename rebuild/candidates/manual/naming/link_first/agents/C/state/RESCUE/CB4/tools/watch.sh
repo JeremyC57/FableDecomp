@@ -1,0 +1,2 @@
+# watch.sh: ends when gates.log or a chain log gets a new end line
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/t.sh; f(){ cat $L/gates.log $L/*.chain.log 2>/dev/null | grep -E "GATES_PASS|STOP|NOT GATED|CHAINDONE|OVERLAP " | md5sum; }; a=$(f); for i in $(seq 1 ${1:-110}); do sleep 15; [ "$(f)" = "$a" ] || break; done; tail -n 3 $L/gates.log; for x in $L/*.chain.log; do echo "$(basename $x): $(tail -n 1 $x | cut -c1-150)"; done; date

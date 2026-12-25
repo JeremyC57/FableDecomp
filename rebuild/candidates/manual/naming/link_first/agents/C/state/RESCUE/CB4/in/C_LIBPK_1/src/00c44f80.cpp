@@ -1,0 +1,20 @@
+// CAmbientEmitter::~CAmbientEmitter() -- EH-framed destructor: two out-of-line cleanups on `this` (@ 0x00C44B80, @ 0x00C44D30, body at state 3), the registry at +0x14 of the owner at +0 told to drop `this` (virtual slot 8), the member at +0x80 destroyed out of line (@ 0x00C61BD0, state 2), the two container members at +0x50 (vtable 0x012B7CE8) and +0x20 (vtable 0x012B7CA0) destroyed inline (node at +8 @ 0x00C19250 at states 4 and 5, root vtable 0x012B1AB0 after each), then the member at +8 destroyed out of line (@ 0x00C22A00)
+// Leaf: ??1CAmbientEmitter@@QAE@XZ
+// Naming (naming wave 22, DECISIONS_W21_RESOLVED): the class is the CAmbientEmitter whose ClearEvents 0x00C44D30 this destructor runs on `this` (was the stand-in CGameFilters_00c44f80).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44F80, oracle length 168 bytes. Built under /EHsc.
+// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push edi ; mov [esp+8],esi ; mov dword ptr [esp+18h],3 ; call CleanupA ; mov ecx,esi ; call CleanupB ; mov eax,[esi] ; lea ecx,[eax+14h] ; mov eax,[ecx] ; push esi ; call [eax+20h] ; lea ecx,[esi+80h] ; mov byte ptr [esp+18h],2 ; call ~CPKArray ; lea edi,[esi+50h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],offset vtableB ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],4 ; call ~CNode ; mov dword ptr [edi],offset root ; lea edi,[esi+20h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],offset vtableA ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],5 ; call ~CNode ; lea ecx,[esi+8] ; mov dword ptr [edi],offset root ; call ~CFirst ; ...
+// Not polymorphic itself (no own vtable store); the inlined container destructors take the
+// states after the class's own. The classes come from libpk/PKCTRRedblackTree.h
+// (descriptive names; no PDB covers libpk).
+class CAmbientEmitter;
+#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+#define FABLE_RETAIL_LIBPK_AMBIENT_LISTS_PASS33
+#include "libpk/PKCTRRedblackTree.h"
+
+CAmbientEmitter::~CAmbientEmitter()
+{
+    ReleaseSounds();
+    ClearEvents();
+    m_pWorld->m_registry.Remove(this);
+}

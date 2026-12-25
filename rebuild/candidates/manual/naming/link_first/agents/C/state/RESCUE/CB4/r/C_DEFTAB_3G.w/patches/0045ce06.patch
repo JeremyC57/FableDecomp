@@ -1,0 +1,19 @@
+--- a/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_0045ce06.cpp
++++ b/rebuild/src/compiled/00/45/CLandscapeBackgroundPatch_vectordeletingdestructor_0045ce06.cpp
+@@ -1,10 +1,5 @@
+-#pragma optimize("s", on)
+-// Leaf: ?CLandscapeBackgroundPatch_ScalarDeletingDestructor@@YIPAXPAXHI@Z
+-extern void __fastcall AutoTinyScalarDestructor_0045ce22(void* self);
+-void* __fastcall CLandscapeBackgroundPatch_ScalarDeletingDestructor(void* self, int, unsigned int flags)
+-{
+-    AutoTinyScalarDestructor_0045ce22(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CEntitySoundDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233A44: run the destructor 0x0045CE22, then free the object when flag bit 0 is set
++// Leaf: ??_GCEntitySoundDef@@UAEPAXI@Z
++// Name: written by the compiler; Ego_r.pdb 0x0047243B, FableWin.pdb 0x01937F87 have it, Ego_d.pdb has the ??_E form.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x0045647D, included below with no code of its own (Option S).
++#include "../src/compiled/00/45/CEntitySoundDef_CEntitySoundDef_0045647d.cpp"

@@ -1,0 +1,20 @@
+# go.sh KIT RDIR [build] : rk1 (compile, names, pairs), rk2 (name agreement), hp (header policy), rkfix (comments), lmod (local models), outclash (6b ahead), rk3 (class tables, used copies); with 'build' the kit build follows (bk.sh, own commit base)
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; K=$1; R=$L/r/$K; T=$L/tools
+[ -d $R/e ] && [ -n "$(find $R/e $R/inc -name '*.cpp' -newer $R/more.patch -o -name '*.h' -newer $R/more.patch 2>/dev/null | head -1)" ] && { echo 'GO: texts newer than the patches, hk.sh'; bash $T/hk.sh $K; }   # 2026-12-24: a rebuild ran with old patches
+bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO bad rows, once more: $(tail -1 $R/rk1.txt)"; bash $T/rk1.sh $K $R/in.txt $2 || exit 1; tail -1 $R/rk1.txt | grep -q "bad 0" || { echo "GO STOP bad rows: $(tail -1 $R/rk1.txt)"; exit 1; }; }   # 2026-12-25: a build ran with a row left over
+bash $T/rk2.sh $K; python3 $T/hp.py $K | tee $R/hp.txt; (. $L/e.sh; python3 $T/rkfix.py $K)
+bash $T/lmod.sh $K $2; grep -q ", OK$" $R/lmod.txt || lm=1        # A's shipping check on the texts
+(. $L/e.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/outclash.py $K 40 > $R/outclash.txt 2>&1); grep "^CLASH\|^OUTCLASH\|census failed" $R/outclash.txt | cut -c1-300        # gate step 6b ahead of the build
+(. $L/e_g.sh; cd $S/wt_cb2_g; nice -n 10 python3 $T/newdef.py $K > $R/newdef.txt 2>&1); grep "CLASH\|^HEADPAIR\|^SELECTION\|^NEWDEF\|failed" $R/newdef.txt | cut -c1-300        # 2026-12-25: the same for thin rows inside the kit
+if [ "$3" = build ]; then
+  [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
+  grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }
+  grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
+  ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
+  tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
+  for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; cp $R/patch.final $R/b.patch
+  bash $T/textcens.sh $K fill
+  (. $L/e_g.sh; export L; cd $S/wt_cb2_g; mkdir -p $L/extra/$K; python3 $T/thinmodel.py $K)   # 2026-12-25: thin rows outside the kit whose parent the kit changes (respell_batch --model)
+  CB2_ENV=$L/e.sh bash $T/bk.sh $K $R/b_all.txt $R/b_ren.txt $R/b_pairs.tsv $R/b.patch > $L/bk_$K.out 2>&1
+fi
+bash $T/rk3.sh $K; echo "GO done $K $(date +%T)"

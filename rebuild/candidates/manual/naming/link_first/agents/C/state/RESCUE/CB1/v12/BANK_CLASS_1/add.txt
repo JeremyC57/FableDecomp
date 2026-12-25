@@ -1,0 +1,4 @@
+00c31d90	?AddChildDynamically@CChangingStateComponent@@QAEXXZ	??1PKCAutoFile@@QAE@XZ	00c31d90
+00c31db0	?GetChecked@PKCAutoFile@@QAEPAXXZ	?GetChecked@PKCAutoFile@@QAEPAVCAudioFile@@XZ	00c31db0
+00c31db0	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA	0143bb2c
+00c098f0	??1CScopedObjectPointer@@QAE@XZ	??1?$PKCAutoDelete@VCStreamSoundBank@@@@QAE@XZ	00c098f0

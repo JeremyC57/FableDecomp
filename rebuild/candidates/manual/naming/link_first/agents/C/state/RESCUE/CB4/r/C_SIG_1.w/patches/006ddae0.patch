@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp
++++ b/rebuild/src/compiled/00/6d/CTCTrophy_CTCTrophy_006ddae0.cpp
+@@ -72,11 +72,11 @@
+     long                   CurrentInstructionsPage;         // +0x44
+     bool                   Mountable;              // +0x48
+     virtual void v00();                            // own vtable 0x0125FC54
+-    CTCTrophy(CThing* parent);
++    CTCTrophy(CThing& parent);
+ };
+ 
+-CTCTrophy::CTCTrophy(CThing* parent)
+-    : CTCBase(*parent)
++CTCTrophy::CTCTrophy(CThing& parent)
++    : CTCBase(parent)
+     , NonMinigameDeedHandle(-1)
+     , MinigameInProgress(false)
+     , BestWitnessesAheadToDate(0)
+@@ -94,6 +94,6 @@
+     , CurrentInstructionsPage(0)
+     , Mountable(true)
+ {
+-    if (parent->m_pState && !(parent->m_pState->m_flags & 2))
+-        parent->SetForceFrameUpdate(true);
++    if (parent.m_pState && !(parent.m_pState->m_flags & 2))
++        parent.SetForceFrameUpdate(true);
+ }
+\ No newline at end of file

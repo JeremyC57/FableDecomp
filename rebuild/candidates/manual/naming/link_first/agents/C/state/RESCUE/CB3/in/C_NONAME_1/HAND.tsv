@@ -1,0 +1,5 @@
+owner	old	new	target
+00ecca10	?VecDel@T@@QAEPAXI@Z	??_GCTalkingTrader2@CV_SickChildScript@NScript@@UAEPAXI@Z	00ecca10
+00ea5130	?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z	??_GCLostTraderBrother@CV_LostTraderScript@NScript@@UAEPAXI@Z	00ea5130
+00ecca10	?Dtor@T@@QAEXXZ	??1CEntityScriptBase@@UAE@XZ	00f35b40
+00ea5130	?CLandscapeBackgroundPatch_dtor@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEntityScriptBase@@UAE@XZ	00f35b40

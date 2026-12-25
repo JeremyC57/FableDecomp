@@ -1,0 +1,61 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp
+@@ -7,47 +7,17 @@
+ // Callees: scalar operator new 0x00BFEA1A (0x30), CNavigatorBase::CNavigatorBase(manager, 4, iface) 0x00A47110, and
+ //   CClass::PostConstructionInit(CClassFactory&) 0x00A36F80 (see 0x00A1CBF0). Unlike CNavigatorAStar, the protected
+ //   CNavigatorFlyer constructor is inline (base call + vtable store; DestinationPos has a no-op constructor).
+-class CNavigatorExternalInterface;
++#define FABLE_RETAIL_CNAVIGATORBASE
++#define FABLE_RETAIL_CNAVIGATORFLYER
++#define FABLE_RETAIL_CNAVIGATORFLYER_CREATE
++#define FABLE_RETAIL_VT_CNAVIGATORMANAGER
++#include "fable_string.h"
++#include "engine/CNavigatorFlyer.h"
++#include "engine/CNavigatorManager.h"
+ 
+-class CClassFactory {
+-public:
+-    virtual void v00();
+-};
+-
+-class CNavigatorManager : public CClassFactory {
+-public:
+-    virtual void v00();
+-};
+-
+-class CClass {
+-public:
+-    virtual void v00();
+-    void PostConstructionInit(CClassFactory& factory);  // 0x00A36F80
+-};
+-
+-class CNavigatorBase : public CClass {                  // 0x24 bytes
+-public:
+-    unsigned char _base[0x20];
+-    CNavigatorBase(CNavigatorManager& manager, unsigned long type, const CNavigatorExternalInterface& iface);   // 0x00A47110
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-class CNavigatorFlyer : public CNavigatorBase {         // vtable 0x0129CB54, 0x30 bytes
+-public:
+-    virtual void v00();
+-    C3DVector DestinationPos;                           // +0x24
+-    static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& iface);
+-protected:
+-    CNavigatorFlyer(CNavigatorManager& manager, const CNavigatorExternalInterface& iface)
+-        : CNavigatorBase(manager, 4, iface)
+-    {
+-    }
+-};
+-
+-CNavigatorFlyer* __fastcall CNavigatorFlyer::Create(CNavigatorManager& manager, const CNavigatorExternalInterface& iface)
++CNavigatorFlyer* __fastcall CNavigatorFlyer::Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external_interface)
+ {
+-    CNavigatorFlyer* navigator = new CNavigatorFlyer(manager, iface);
++    CNavigatorFlyer* navigator = new CNavigatorFlyer(manager, external_interface);
+     navigator->PostConstructionInit(manager);
+     return navigator;
+-}
+\ No newline at end of file
++}

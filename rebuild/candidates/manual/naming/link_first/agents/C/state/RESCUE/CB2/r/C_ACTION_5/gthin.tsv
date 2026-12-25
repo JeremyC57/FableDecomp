@@ -1,0 +1,6 @@
+006a08d0	0069f1f0	??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	0069f1f0	
+007186e0	00719d50	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z	00719d50	
+0084ac70	00842db0	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	00842db0 00842df0 00842e40	
+0084b300	0084c070	??_GCCreatureAction_UseLamp@@UAEPAXI@Z	0084c070	
+0084b330	0084c0f0	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	0084c0f0	
+00910c90	00911020	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00911020	

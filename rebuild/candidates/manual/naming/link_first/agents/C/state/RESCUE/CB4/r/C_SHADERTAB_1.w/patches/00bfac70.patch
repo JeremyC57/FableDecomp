@@ -1,0 +1,91 @@
+--- a/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp
++++ b/rebuild/src/compiled/00/bf/CLocalDetailPrimitiveMeshZSpriteBatch_CLocalDetailPrimitiveMeshZSpriteBatch_00bfac70.cpp
+@@ -9,64 +9,24 @@
+ // Layout (Ego_r.pdb, 0x50): CLocalDetailPrimitiveBase 0x38, Objects +0x38, ZSpriteEntries +0x3C, ObjectCount +0x40,
+ //   HasMeshPrimitiveHandles +0x44, ZSpriteHandle CEnginePrimitiveHandle +0x48.
+ // Shape: the landed 0x00BFAA80 model; ObjectCount is left uninitialised (retail never stores +0x40).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle() { }
+-    virtual ~CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
++#define FABLE_RETAIL_CENGINELANDSCAPEMEMORYMANAGER
++#define FABLE_RETAIL_CMOVABLERESOURCE
++#define FABLE_RETAIL_LOCAL_DETAIL_RENDER_PASS29
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEBASE_TABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_LOAD
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_ONPOSTRELOCATION
++#define FABLE_RETAIL_CLOCALDETAILPRIMITIVEMESHZSPRITEBATCH_TABLE
++#define FABLE_RETAIL_CENGINELANDSCAPERENDERER_GPLANDSCAPERENDERER
++#include "engine/CEngineLandscapeMemoryManager.h"
++#include "engine/CLocalDetailPrimitiveMeshZSpriteBatch.h"
++#include "engine/CEngineLandscapeRenderer.h"
+ 
+-#include "engine/C3DVector.h"
+-class C3DBoundingBox {
+-public:
+-    C3DVector Min, Max;
+-};
+-class C3DBoundingSphere {
+-public:
+-    C3DBoundingSphere() : Center(0.0f, 0.0f, 0.0f), Radius(0.0f) { }
+-    C3DVector Center;
+-    float Radius;
+-};
+-
+-class CMovableResource {
+-public:
+-    CMovableResource() { }
+-    virtual ~CMovableResource();
+-};
+-class CLocalDetailObjectCollectionType;
+-class CLocalDetailCacheMap;
+-
+-class CLocalDetailPrimitiveBase : public CMovableResource {
+-public:
+-    CLocalDetailPrimitiveBase(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+-        : Next(0), Type(type), Map(map) { }
+-    CLocalDetailPrimitiveBase* Next;                 // +0x04
+-    C3DBoundingBox BoundingBox;                      // +0x08
+-    C3DBoundingSphere BoundingSphere;                // +0x20
+-    const CLocalDetailObjectCollectionType* Type;    // +0x30
+-    CLocalDetailCacheMap* Map;                       // +0x34
+-};
+-
+-class CLocalDetailPrimitiveMeshZSpriteBatch : public CLocalDetailPrimitiveBase {
+-public:
+-    class CObject;
+-    class CObjectEntry;
+-    CLocalDetailPrimitiveMeshZSpriteBatch(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map);
+-    virtual ~CLocalDetailPrimitiveMeshZSpriteBatch();
+-    CObject* Objects;                                // +0x38
+-    CObjectEntry* ZSpriteEntries;                    // +0x3C
+-    long ObjectCount;                                // +0x40
+-    bool HasMeshPrimitiveHandles;                    // +0x44
+-    CEnginePrimitiveHandle ZSpriteHandle;            // +0x48
+-};
++inline void __fastcall CLocalDetailPrimitiveMeshZSpriteBatch::operator delete(void* block, CMovableResource* owner) { NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(block); }
+ 
+ CLocalDetailPrimitiveMeshZSpriteBatch::CLocalDetailPrimitiveMeshZSpriteBatch(const CLocalDetailObjectCollectionType* type, CLocalDetailCacheMap* map)
+     : CLocalDetailPrimitiveBase(type, map)
+@@ -74,4 +34,4 @@
+     Objects = 0;
+     ZSpriteEntries = 0;
+     HasMeshPrimitiveHandles = false;
+-}
+\ No newline at end of file
++}

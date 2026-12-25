@@ -1,0 +1,3 @@
+address	field	old	new
+004d97ce	name	_unattributed::~CAggregate_004d97ce	CTCAvoidRegionExit::~CTCAvoidRegionExit
+009825c0	name	CEvent_009825c0::~CEvent_009825c0	NEntityEvents::CEventVillagerInteraction::~CEventVillagerInteraction

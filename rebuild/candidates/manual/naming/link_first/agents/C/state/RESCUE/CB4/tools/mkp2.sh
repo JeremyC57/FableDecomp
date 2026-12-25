@@ -1,0 +1,7 @@
+# mkp2.sh KIT: as mkp.sh, without a work tree (HEAD text out of git, diff in a temp folder)
+L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4; source $L/cb.sh; K=$1; R=$L/r/$K.w; mkdir -p $R/patches; rm -f $R/patches/*; T=$R/tmp; rm -rf $T; mkdir -p $T; cd /tmp/claude-0/s/912842151751/scratchpad/wt_cb4_t
+git ls-tree -r --name-only origin/FullDecomp-C rebuild/src/compiled > $T/ls
+for r in $(cat $L/in/$K/rows.txt); do t=$(grep "_$r\.cpp$" $T/ls); mkdir -p $T/a/$(dirname $t) $T/b/$(dirname $t); git show origin/FullDecomp-C:$t > $T/a/$t; cp $L/in/$K/src/$r.cpp $T/b/$t; (cd $T; diff -u a/$t b/$t | sed -E '1,2s/\t.*//' > $R/patches/$r.patch); done; rm -rf $T
+{ printf 'row\tnew_names\n'; cat $L/r/C_*/ren.txt $L/r/X2/ren.txt $L/in/$K/names.txt 2>/dev/null | sed 's/=/\t/' ; } > $R/ALL.tsv; wc -l < $R/ALL.tsv; ls $R/patches | wc -l
+# header edits of the kit (in/KIT/hdr): patch for the trial, applied after the row patches (rk1.sh reads r/KIT/more.patch)
+if [ -d $L/in/$K/hdr ]; then mkdir -p $L/r/$K; T=$R/tmph; rm -rf $T; mkdir -p $T/a/rebuild/include/engine $T/b/rebuild/include/engine; for f in $(ls $L/in/$K/hdr); do p=rebuild/include/engine/$f; git cat-file -e origin/FullDecomp-C:$p 2>/dev/null && git show origin/FullDecomp-C:$p > $T/a/$p; cp $L/in/$K/hdr/$f $T/b/$p; done; (cd $T; git diff --no-index --no-prefix a b | sed -E 's#^(diff --git|---|\+\+\+) a/#\1 a/#') > $L/r/$K/more.patch; rm -rf $T; grep -c "^diff" $L/r/$K/more.patch; fi

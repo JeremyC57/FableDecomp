@@ -1,0 +1,32 @@
+--- a/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp
++++ b/rebuild/src/compiled/00/4d/NThingShotCTCShotDefinitionTearInGround_Alloc_004d8e14.cpp
+@@ -1,4 +1,4 @@
+-// Leaf: ?CTCShotDefinitionTearInGround_Alloc@@YIPAUCTCShotDefinitionTearInGround@@PAX@Z
++// Leaf: ?Alloc@CTCShotDefinitionTearInGround@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z
+ #pragma optimize("s",on)
+ // NThingShot::CTCShotDefinitionTearInGround::Alloc(CThing&) -- factory: new CTCShotDefinitionTearInGround(owner)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8E14, oracle length 32 bytes.
+@@ -12,13 +12,18 @@
+ // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+ 
+ class CThing;
++class CTCBase;
+ // Naming (N3 S1_SIG2): the constructor at 0x004D5500 takes CThing* (registered descriptive name ??0CTCShotDefinitionTearInGround@@QAE@PAVCThing@@@Z, its landed self and callers).
+-struct CTCShotDefinitionTearInGround {
++namespace NThingShot {
++class CTCShotDefinitionTearInGround { public:
++    static CTCBase* __fastcall Alloc(CThing& thing);
+     unsigned char _body[0x9c];       // sizeof(CTCShotDefinitionTearInGround) = 0x9c
+-    CTCShotDefinitionTearInGround(CThing* owner);                   // 0x004D5500
++    CTCShotDefinitionTearInGround(CThing& owner);                   // 0x004D5500
+ };
++}
+ 
+-CTCShotDefinitionTearInGround* __fastcall CTCShotDefinitionTearInGround_Alloc(void* owner)
++// Naming: ?Alloc@CTCShotDefinitionTearInGround@NThingShot@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
++CTCBase* __fastcall NThingShot::CTCShotDefinitionTearInGround::Alloc(CThing& thing)
+ {
+-    return new CTCShotDefinitionTearInGround(static_cast<CThing*>(owner));
++    return (CTCBase*)new NThingShot::CTCShotDefinitionTearInGround(thing);
+ }
+\ No newline at end of file

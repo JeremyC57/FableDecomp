@@ -1,0 +1,16 @@
+00b99d90=??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bdfa10=??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+00bddd10=?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+00bdf9e0=??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+00bdda50=?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00b8cfd0=??_GCEngineEnvironment@@UAEPAXI@Z
+00b59730=??1CEngineComponent@@UAE@XZ
+00b28cf0=??_GCEngineStateBlocks@@UAEPAXI@Z
+00bddfb0=??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
+00bde020=?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddb90=?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddc00=?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bddf30=??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+00bde390=?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+00bdebf0=?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+00bded90=?Update@CLocalDetailCacheMap@@QAE_NN@Z

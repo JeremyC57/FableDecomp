@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
++++ b/rebuild/src/compiled/00/69/CCreatureActionBase_FrameUpdate_00694020.cpp
+@@ -42,16 +42,7 @@
+ public:
+     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+ };
+-namespace NEntityEvents {
+-class CEventBase { public: CEventBase() : Unknown(0) { } virtual void v00(); long Unknown; };
+-}
+-namespace NEntityEvents {
+-class CEventCutSceneAnimEvent : public CEventBase { public:     // RTTI .?AVCEventCutSceneAnimEvent@NEntityEvents@@ (vtable 0x0125C1CC); Ego_r.pdb, 0x0c bytes
+-    CCharString EventName;                                                // +0x08
+-    CEventCutSceneAnimEvent(const CCharString& name) : EventName(name) { }   // Ego_r.pdb ??0CEventCutSceneAnimEvent@NEntityEvents@@QAE@ABVCCharString@@@Z
+-    virtual void v00();
+-};
+-}
++#include "engine/NEntityEvents_CEventCutSceneAnimEvent.h"
+ class CTCEntityEvents : public CTCBase { public:
+     void AddEvent(NEntityEvents::CEventBase* event);                  // 0x008113C0
+ };

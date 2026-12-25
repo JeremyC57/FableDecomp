@@ -1,0 +1,5 @@
+# rk3.sh KIT : on rk1's objects: class tables (vtgate2) head/new, used copies that differ head/new (CB1's usedcopies.py), result r/KIT/rk3.txt
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/e.sh; K=$1; R=$L/r/$K; export W=${W}_t; cd $W; D=$R/cmp; rm -rf $R/o_head $R/o_new; mkdir -p $R/o_head $R/o_new
+for a in $(cat $R/all.txt); do for k in head new; do [ -f $D/$a.$k.obj ] && ln $D/$a.$k.obj $R/o_$k/$a.obj; nice -n 10 python3 $LT/coordinator/vtgate2.py $D/$a.$k.obj > $D/$a.$k.vt 2>&1; done; h=$(tail -1 $D/$a.head.vt); n=$(tail -1 $D/$a.new.vt); [ "$h$n" = "GATE2 OKGATE2 OK" ] || echo "VT $a head: $h | new: $n | $(grep -c 'retail' $D/$a.new.vt) tables"; done > $R/rk3.txt
+for k in head new; do FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=$S/lanes/CB1/t nice -n 10 python3 $S/lanes/CB1/t/usedcopies.py $R/o_$k $R/all.txt > $R/used_$k.txt 2>&1; done
+echo "== used, new object" >> $R/rk3.txt; cat $R/used_new.txt >> $R/rk3.txt; echo "== used, HEAD" >> $R/rk3.txt; cat $R/used_head.txt >> $R/rk3.txt; echo "RK3 done" >> $R/rk3.txt

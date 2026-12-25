@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/4e/CShoveHaPennyRegionDef_scalardeletingdestructor_004eafa7.cpp
++++ b/rebuild/src/compiled/00/4e/CShoveHaPennyRegionDef_scalardeletingdestructor_004eafa7.cpp
+@@ -1,20 +1,5 @@
+-// Leaf: ?CShoveHaPennyRegionDef_scalar_deleting_destructor@@YIPAXPAVCShoveHaPennyRegionDef@@HI@Z
+-#pragma optimize("s", on)
+-class CResource {
+-public:
+-    virtual ~CResource();   // 0x009FC550
+-};
+-class CShoveHaPennyRegionDef
+-{ public:
+-    void* vftable;
+-};
+-extern void* const g_CShoveHaPennyRegionDef_vftable;
+-void operator delete(void*);
+-void* __fastcall CShoveHaPennyRegionDef_scalar_deleting_destructor(CShoveHaPennyRegionDef* def, int, unsigned int flags)
+-{
+-    def->vftable = (void*)&g_CShoveHaPennyRegionDef_vftable;
+-    ((CResource*)(def))->CResource::~CResource();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CShoveHaPennyRegionDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CShoveHaPennyRegionDef: end the object, then free it when flag bit 0 is set
++// Leaf: ??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
++// Name: written by the compiler; Ego_d.pdb has it.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004EAF7E, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/std_Construct_004eaf7e.cpp"

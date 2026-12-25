@@ -1,0 +1,25 @@
+--- a/rebuild/src/compiled/00/b3/CEngineSceneEnumerator_CEngineSceneEnumerator_00b31d80.cpp
++++ b/rebuild/src/compiled/00/b3/CEngineSceneEnumerator_CEngineSceneEnumerator_00b31d80.cpp
+@@ -9,17 +9,10 @@
+ // constructor @ 0x0099A2F0 runs, then the compiler stores this class's vtable (0x012A12E8
+ // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+ // bodies of this shape.
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // 0x0099A300
+-    CBaseClassNonCopyable();                           // 0x0099A2F0
+-};
+-
+-class CEngineSceneEnumerator : public CBaseClassNonCopyable { public:
+-    CEngineSceneEnumerator();
+-};
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#define FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_DECL
++#include "engine/CEngineSceneEnumerator.h"
+ 
+ CEngineSceneEnumerator::CEngineSceneEnumerator()
+-    : CBaseClassNonCopyable()
+ {
+-}
+\ No newline at end of file
++}

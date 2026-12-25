@@ -16,7 +16,6 @@ owner	old	new	target
 0052d770	??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@	??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@	01245de4
 0052d770	??_7CChangingStateComponent@NUISystem@@6BCComponentObserver@1@@	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@	01245dbc
 0052d770	??_7CChangingStateComponent@NUISystem@@6BCComponentListener@1@@	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@	01245db4
-0052d9e0	??0CObserver@NUISystem@@QAE@XZ	??0CObserver@NUISystem@@QAE@XZ	0052d9e0
 0053e950	??1CScrollingViewport@NUISystem@@UAE@XZ	??1CScrollingViewport@NUISystem@@UAE@XZ	0053e950
 0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	??0CScrollingViewport@NUISystem@@QAE@J@Z	0053f120
 0053f120	??_7CScrollingViewport@NUISystem@@6BIViewportPrimary_0053f120@@@	??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@	012468d4

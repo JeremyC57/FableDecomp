@@ -1,0 +1,89 @@
+diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_00953df0.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_00953df0.cpp
+index 12f8dec..a9f02b3 100644
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_00953df0.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_00953df0.cpp
+@@ -7,48 +7,31 @@
+ // Shape: `other` rides in edi; the vtable store follows the base copy, then the members in declaration order through rotating
+ // registers (as the landed CCreatureAction_CastAssassinRush copy constructor 0x008CEF50).
+ // Layout: PDB header + 0x18 = retail offsets.
+-class CThingCreatureBase;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-class CSoundPair { public:                             // two sound ids (user ctor: returned through a hidden pointer)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-CSoundPair __fastcall GetSoundPair(CThingCreatureBase* creature, const CCharString& name);   // 0x008561A0
+-
+-#include "engine/C3DVector.h"
+-struct CVectorC3DVector {                       // std::vector<C3DVector> (retail 12 bytes)
+-    C3DVector* _First;
+-    C3DVector* _Last;
+-    C3DVector* _End;
+-    CVectorC3DVector(const CVectorC3DVector& other);   // 0x006F0810 (out-of-line copy constructor)
+-};
+-
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    CCombatActionBase(const CCombatActionBase& other);                                        // 0x0062F3B0
+-};
+-
+-class CCreatureAction_DragonBurninateInto : public CCombatActionBase { public:   // vtable 0x01294374; retail sizeof 0x14c
+-    C3DVector        PreviousPoint;             // +0x114 (PDB +0x12c)
+-    CVectorC3DVector MovementPoints;            // +0x120 (PDB +0x138)
+-    float            BurnStart;                 // +0x12c (PDB +0x148)
+-    float            BurnStop;                  // +0x130 (PDB +0x14c)
+-    C3DVector        FlameStartPos;             // +0x134 (PDB +0x150)
+-    C3DVector        FlameEndPos;               // +0x140 (PDB +0x15c)
+-    virtual void v00();
+-    CCreatureAction_DragonBurninateInto(CThingCreatureBase* owner, const CVectorC3DVector& movementPoints, const C3DVector& previousPoint,
+-                                        float burnStart, float burnStop, const C3DVector& flameStartPos, const C3DVector& flameEndPos);
+-    CCreatureAction_DragonBurninateInto(const CCreatureAction_DragonBurninateInto& other);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO_COPY_CTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO
++#define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_DragonBurninateInto.h"
+ CCreatureAction_DragonBurninateInto::CCreatureAction_DragonBurninateInto(const CCreatureAction_DragonBurninateInto& other)
+     : CCombatActionBase(other)
+     , PreviousPoint(other.PreviousPoint)
+@@ -58,4 +41,8 @@ CCreatureAction_DragonBurninateInto::CCreatureAction_DragonBurninateInto(const C
+     , FlameStartPos(other.FlameStartPos)
+     , FlameEndPos(other.FlameEndPos)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++void ReferenceDestructor(CCreatureAction_DragonBurninateInto& action) { action.CCreatureAction_DragonBurninateInto::~CCreatureAction_DragonBurninateInto(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

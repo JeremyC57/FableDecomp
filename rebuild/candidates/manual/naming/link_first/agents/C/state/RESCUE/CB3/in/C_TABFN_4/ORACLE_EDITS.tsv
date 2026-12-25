@@ -1,0 +1,2 @@
+address	field	old	new
+004b8680	name	CPersistContext_TransferableComponent<ENumAcceptedBoasts>::TransferOut	CPersistContext_TransferableComponent<int>::TransferOut

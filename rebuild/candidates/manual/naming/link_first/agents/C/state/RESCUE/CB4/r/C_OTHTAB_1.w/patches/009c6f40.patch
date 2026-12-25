@@ -1,0 +1,31 @@
+--- a/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
++++ b/rebuild/src/compiled/00/9c/CACompressor_scalardeletingdestructor_009c6f40.cpp
+@@ -12,19 +12,15 @@
+ //   construction, nothing more. KillOne's qualified explicit destructor call makes VC7.1 define the implicit destructor
+ //   before it generates the vtable's deleting destructor, which then inlines it (without it the deleting destructor
+ //   calls an out-of-line ??1 whose body holds the inline free: 30 bytes against 48).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
+-#include "engine/CArray.h"
+-class CACompressor : public CBaseClass {                  // 0x1c bytes
+-public:
+-    void*                      Workspace;                     // +0x04
+-    unsigned long              WorkspaceSize;                 // +0x08
+-    bool                       CompressionOn;                 // +0x0c
+-    std::vector<unsigned char> OwnWorkspace;                  // +0x10
+-};
+ // LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+ //   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++extern "C" void __cdecl free(void* block);                   // 0x00BFEA14
++#define FABLE_RETAIL_CACOMPRESSOR
++#define FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
++#include "engine/CACompressor.h"
++
+ namespace {
+-void* MakeOne() { return new CACompressor; }
++// Scaffolding, not retail: writes the class table and with it the deleting destructor; one expanded use of the destructor makes VC7.1 expand it there too.
++void* CopyOne(const CACompressor& other) { return new CACompressor(other); }
++void KillOne(CACompressor* compressor) { compressor->CACompressor::~CACompressor(); }
+ }
+-void KillOne(CACompressor* p) { p->CACompressor::~CACompressor(); }
+\ No newline at end of file

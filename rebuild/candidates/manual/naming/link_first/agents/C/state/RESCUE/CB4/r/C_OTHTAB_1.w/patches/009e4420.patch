@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
++++ b/rebuild/src/compiled/00/9e/CJoystick_CJoystick_009e4420.cpp
+@@ -1,5 +1,5 @@
+ // CJoystick::~CJoystick() -- base joystick destructor: reset the vtable, destroy the maintained-event list (clear it, free its sentinel node) and then the 64 stored input events, last to first
+-// Leaf: ??1CJoystick
++// Leaf: ??1CJoystick@@UAE@XZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009E4420, length 65 bytes.
+ // Label correction: the catalog's "JoystickGui_Destructor" is CJoystick's destructor: it stores CJoystick's vtable 0x0129C0EC
+ //   (the landed constructor 0x009E43B0 stores the same one) and is called by the CJoystick deleting destructor 0x009E4980 and by
+@@ -16,22 +16,13 @@
+ //   and the retail member type std::list<CMaintainedEvent> from stlport/fable_containers.h with FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE:
+ //   the inline STLport ~_List_base (clear(); deallocate the sentinel) binds ?clear@?$_List_base@VCMaintainedEvent@@V?$allocator@VCMaintainedEvent@@@std@@@std@@QAEXXZ.
+ #define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_VT_CJOYSTICK
++#define FABLE_RETAIL_CJOYSTICK_TYPED_MEMBERS
+ #include "engine/CInputEvent.h"
+ #include "engine/CMaintainedEvent.h"
+ #include "stlport/fable_containers.h"
+-class CInputManager;
+-class CJoystick {
+-public:
+-    virtual void v00();
+-    CInputEvent          EventStore[64];           // +0x04
+-    CInputManager*       InputManager;             // +0xd04
+-    bool                 ExclusiveMode;            // +0xd08
+-    std::list<CMaintainedEvent> MaintainedEventsList;     // +0xd0c
+-    long                 NoStoredEvents;           // +0xd10
+-    long                 NoEventScansRunning;      // +0xd14
+-    ~CJoystick();
+-};
++#include "engine/CJoystick.h"
+ 
+ CJoystick::~CJoystick()
+ {
+-}
+\ No newline at end of file
++}

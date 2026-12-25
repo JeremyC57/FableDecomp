@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp
++++ b/rebuild/src/compiled/00/b8/CEngineSimulationBase_scalardeletingdestructor_00b829d0.cpp
+@@ -1,10 +1,6 @@
+-// CEngineSimulationBase::`scalar deleting destructor'(unsigned int flags) -- the compiler-generated deleting destructor: ~CEngineSimulationBase, then operator
+-//   delete when bit 0 of flags is set; returns this
++// CEngineSimulationBase::`scalar deleting destructor'(unsigned int flags) -- destroy the object, free it when bit 0 of flags is set, return this
+ // Leaf: ??_GCEngineSimulationBase@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00B829D0, 30 bytes, thiscall, `ret 4`; vftable 0x012A38FC slot 0.
+-// Identity (NF424, S1 header port): retail RTTI .?AV of the vftable plus the FableWin / Ego_r name sets (round-1 histogram).
+-//   Was ?ScalarDeletingDestructor@CEngineSimulationBase@@QAEPAXI@Z.
+-// TU: VC7.1 emits ??_GCEngineSimulationBase@@UAEPAXI@Z as a pick-any COMDAT beside the vtable, only in a TU whose code stores the vptr. 0x00B80900
+-//   ??0CEngineSimulationBase@@QAE@XZ stores vftable 0x012A38FC, so this function is produced by that translation unit, included below with no code of its own
+-//   (the nf251 0x00B2AB10 / Option S thin-row pattern, NF422 ctor-owned units).
+-#include "../src/compiled/00/b8/CEngineSimulationBase_CEngineSimulationBase_00b80900.cpp"
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00B829D0, 30 bytes, thiscall, `ret 4`; slot 0 of the table 0x012A38FC (RTTI .?AVCEngineSimulationBase@@).
++// Shape: the implicit destructor does nothing of its own; ~CBaseClassNonCopyable 0x0099A300 is called.
++// Source: the compiler writes this function next to the class's table. The unit 0x00B81AD0 has the constructor that stores the table; it is included below with no code of its own.
++#include "../src/compiled/00/b8/CEngineClothSimulationMeshBase_CEngineClothSimulationMeshBase_00b81ad0.cpp"

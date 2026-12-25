@@ -1,0 +1,55 @@
+diff --git a/rebuild/build_candidates.ps1 b/rebuild/build_candidates.ps1
+index 215e81a063..4b08afbcc9 100644
+--- a/rebuild/build_candidates.ps1
++++ b/rebuild/build_candidates.ps1
+@@ -204958,6 +204958,7 @@ $catalog = @(
+         Module = 'QuadricOptimiserInternals::COptimisedMesh'
+         Source = '00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp'
+         TestSource = '00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0_test.cpp'
++        CompilerFlags = '/O2 /Oy /W3 /Gr'
+         PassPattern = '00ad88c0_TEST PASS'
+     }
+     [pscustomobject]@{
+diff --git a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp
+index e182aa41ee..c60f2b43bc 100644
+--- a/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp
++++ b/rebuild/src/compiled/00/ad/QuadricOptimiserInternalsCOptimisedMesh_scalardeletingdestructor_00ad88c0.cpp
+@@ -1,28 +1,9 @@
+-// QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'(unsigned int flags) -- destroy the member at +4 (0x00AD83A0, labelled "CActiveFile::OnReadFinished"), then the C3DOptimisedMeshBase base's inline destructor (its vtable 0x0129F048, CBaseClassNonCopyable::~ @ 0x0099A300) and free for flag bit 0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00AD88C0, length 46 bytes.
+-// Leaf: ??_GCLoadedMesh_00ad88c0@@QAEPAXI@Z
+-// The chunk label is propagated; named by address. Shape: the derived class stores no vtable of its own (its vtable folds into the base's), the base's inline destructor stores the base vtable, `ret 4`.
+-void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct CMember_00ad83a0 {
+-    unsigned char _body[4];
+-    ~CMember_00ad83a0();                           // 0x00AD83A0
+-};
+-struct CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
+-public:
+-};
+-class C3DOptimisedMeshBase : public CBaseClassNonCopyable { public:   // vtable 0x0129F048
+-    virtual void v00();
+-    ~C3DOptimisedMeshBase() { }                    // inline: the vtable store then the base destructor
+-};
+-struct CLoadedMesh_00ad88c0 {                      // non-polymorphic: the mesh base is its first member (its inline destructor stores the base vtable)
+-    C3DOptimisedMeshBase m_base;                   // +0x00
+-    CMember_00ad83a0     m_member4;                // +0x04
+-    ~CLoadedMesh_00ad88c0() { }
+-};
+-
+-void Kill_00ad88c0(CLoadedMesh_00ad88c0* object)   // forces the scalar deleting destructor into the object; not part of the retail body
+-{
+-    delete object;
+-}
+\ No newline at end of file
++// QuadricOptimiserInternals::COptimisedMesh::`scalar deleting destructor'(unsigned int flags) -- run the destructor, then free the object when bit 0 of flags is set
++// Leaf: ??_GCOptimisedMesh@QuadricOptimiserInternals@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00AD88C0.
++// Flags: /O2 /Oy /W3 /Gr
++// Identity: slot 0 of the class table 0x0129F05C in Fable.exe, whose type descriptor names QuadricOptimiserInternals::COptimisedMesh; the name
++//   is in FableWin.pdb, Ego_r.pdb (`vector deleting destructor'). It calls 0x0099A300 and 0x00AD83A0 and 0x00BFE9BC.
++// Unit (Option S): the compiler generates this function beside the class table and it has no text of its own. The unit of the constructor
++//   0x00ACE600 emits it.
++#include "../src/compiled/00/ac/QuadricOptimiserInternalsCOptimisedMesh_COptimisedMesh_00ace600.cpp"

@@ -1,0 +1,9 @@
+address	from	to	rule
+0045ce22	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19)
+004e27e0	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19)
+0045645d	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19)
+004e9627	NODUPLICATES	ANY	inline function of the class: expanded in 0x004E2612 (0x004E2628 to 0x004E2640), and FableWin.pdb has it in tc_register.obj, which only uses the class; on the MAY list at 474ecc3918
+0045641a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+004e2365	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+004e3d4a	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table of its own (EXTRA_RULES 2026-12-19); on the MAY list at f0cee2c959
+0046fece	NODUPLICATES	ANY	default constructor, compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py); on the MAY list at f0cee2c959

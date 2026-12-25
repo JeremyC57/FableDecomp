@@ -1,0 +1,73 @@
+--- a/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
++++ b/rebuild/src/compiled/00/4e/CTavernGameCardBaseDef_CTavernGameCardBaseDef_004e1195.cpp
+@@ -1,50 +1,23 @@
+-// CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- def default constructor: CSubDefClassBase base, vtable, then the card-order and card-pack vectors emptied
++// CTavernGameCardBaseDef::CTavernGameCardBaseDef() -- CSubDefClassBase() 0x0044C0C0, the class table 0x0124258C, then the vectors CardOrders (+0x6C) and CardPack (+0x78) empty
+ // Leaf: ??0CTavernGameCardBaseDef@@QAE@XZ
+-// Retail: Fable.exe @ 0x004E1195, 40 bytes (/Os def module: unaligned entry), thiscall `ret`, returns this.
+-// Identity: the stored vtable 0x0124258C is RTTI .?AVCTavernGameCardBaseDef@@; PDB name set
+-// `??0CTavernGameCardBaseDef@@QAE@XZ`; its only caller is the def factory thunk at 0x004E2DC3 (`jmp`). The catalog label
+-// CAIStateGroup_HoverHornetQueen is propagated.
+-// Callee: CSubDefClassBase::CSubDefClassBase() 0x0044C0C0.
+-// Layout: Ego_r.pdb CTavernGameCardBaseDef: CardOrders vector<CCardPositionsDef> +0x6C, CardPack vector<CCardDef>
+-// Ego_r +0x7C -> retail +0x78 (STLport vector 12 bytes). engine/CTavernGameCardBaseDef.h is data-only (flattened
+-// vptr, Dinkumware vector sizes), so the class is modelled locally.
+-// Shape: STLport 4.6 vector() inlined twice; VC7.1 stores the first through esi and the second through `lea eax`.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004E1195, 40 bytes.
++// Name: Ego_r.pdb 0x004FC105, FableWin.pdb 0x01BB7209.
++// Class: engine/CTavernGameCardBaseDef.h with the members of Ego_r.pdb and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
++// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF
++#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDORDERS
++#define FABLE_RETAIL_CTAVERNGAMECARDBASEDEF_CARDPACK
++#include "fable_string.h"
++#include "engine/CCardPositionsDef.h"
++#include "engine/CCardDef.h"
++#include "engine/CTavernGameCardBaseDef.h"
+ #pragma optimize("s", on)
+-namespace std {
+-template <class _Tp> class allocator { public:
+-    allocator() {}
+-};
+-template <class _Value, class _Tp, class _MaybeReboundAlloc>
+-class _STLP_alloc_proxy : public _MaybeReboundAlloc { public:
+-    _Value _M_data;
+-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) {}
+-};
+-template <class _Tp, class _Alloc> class _Vector_base { public:
+-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) {}
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> >
+-class vector : protected _Vector_base<_Tp, _Alloc> { public:
+-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) {}
+-};
+-}
+-#pragma pack(push, 1)
+-class CSubDefClassBase { public:                         // packed 0x25 bytes in retail (CDefClassBase ends in a bit-field byte)
+-    CSubDefClassBase();                                  // 0x0044C0C0
+-    virtual ~CSubDefClassBase();
+-    unsigned char _pad04[0x21];                          // CResource / CDefClassBase members, packed to 0x25
+-};
+-#pragma pack(pop)
+-class CCardPositionsDef;
+-class CCardDef;
+-class CTavernGameCardBaseDef : public CSubDefClassBase { public:
+-    CTavernGameCardBaseDef();
+-    unsigned char                     _pad25[0x47];     // ControlType .. PackOffset (+0x28 .. +0x6B)
+-    std::vector<CCardPositionsDef>    CardOrders;       // +0x6C
+-    std::vector<CCardDef>             CardPack;         // +0x78
+-};
++
+ CTavernGameCardBaseDef::CTavernGameCardBaseDef()
+ {
+-}
+\ No newline at end of file
++}

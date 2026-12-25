@@ -1,0 +1,4 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005d9380	NAMES	self	self	hand_port	?OnCreate@CTCInventoryItem@@UAEXXZ	005d9380	
+005d9bf0	NAMES	self	self	hand_port	?OnSerialise@CTCInventoryItem@@UAEXAAVCPersistContext@@_N@Z	005d9bf0	
+00871250	NAMES	self	self	hand_port	?Dispatch@CActionEventCameraShake@NCreatureAction@@UAEXAAVCCreatureActionBase@@@Z	00871250	

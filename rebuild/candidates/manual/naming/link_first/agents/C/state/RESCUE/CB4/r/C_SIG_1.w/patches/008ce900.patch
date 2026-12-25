@@ -1,0 +1,18 @@
+--- a/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionCastSkillMultiArrow_CCreatureActionCastSkillMultiArrow_008ce900.cpp
+@@ -117,12 +117,12 @@
+ class CCreatureAction_CastSkillMultiArrow : public CCombatActionBase {
+ public:
+     long Level;                                       // +0x114 (PDB +0x12c)
+-    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase* creature, long level);
++    CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level);
+     virtual void v00();
+ };
+ 
+-CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingCreatureBase* creature, long level)
+-    : CCombatActionBase(*creature, 0x91, CSoundPair()), Level(level)
++CCreatureAction_CastSkillMultiArrow::CCreatureAction_CastSkillMultiArrow(CThingCreatureBase& creature, long level)
++    : CCombatActionBase(creature, 0x91, CSoundPair()), Level(level)
+ {
+     SetCombatAnimation("ST_MULTI_ARROW_CAST");
+     CDefPointer<const CSpecialAbilitiesMultiArrowDef> def;

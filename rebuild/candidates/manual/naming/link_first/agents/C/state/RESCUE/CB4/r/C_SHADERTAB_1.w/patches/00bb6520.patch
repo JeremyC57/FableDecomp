@@ -1,0 +1,67 @@
+--- a/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
++++ b/rebuild/src/compiled/00/bb/CEngineParticleSimulationRenderData_scalardeletingdestructor_00bb6520.cpp
+@@ -13,58 +13,12 @@
+ //   the landed byte-exact 0x00BB63A0 (inline CVertexBufferWin32 default constructor, CurrentVB = 0).
+ void __cdecl operator delete(void* p);                       // 0x00BFE9BC
+ 
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass {
+-protected:
+-    CBaseClassNonCopyable();                         // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();                         // 0x0099A300 (protected virtual: Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
+-};
+-
+-struct IDirect3DVertexBuffer9;
+-
+-class CVertexCompressionParams {
+-public:
+-    float PosScaleX, PosScaleY, PosScaleZ, PosScaleW;
+-    float PosBiasX, PosBiasY, PosBiasZ, PosBiasW;
+-    CVertexCompressionParams()
+-        : PosScaleX(1.0f), PosScaleY(1.0f), PosScaleZ(1.0f), PosScaleW(1.0f),
+-          PosBiasX(0.0f), PosBiasY(0.0f), PosBiasZ(0.0f), PosBiasW(0.0f) { }
+-};
+-
+-class CVertexBufferBase : public CBaseClassNonCopyable {
+-public:
+-    CVertexBufferBase() : Length(0), Type(0), CompressionParams() { }
+-    IDirect3DVertexBuffer9*  PVertexBuffer;          // +0x04
+-    unsigned long            Length;                 // +0x08
+-    long                     Type;                   // +0x0C (EVertexType)
+-    unsigned char            Stride;                 // +0x10
+-    CVertexCompressionParams CompressionParams;      // +0x14
+-};
+-
+-class CVertexBufferWin32 : public CVertexBufferBase {
+-public:
+-    CVertexBufferWin32()
+-    {
+-        PVertexBuffer = 0;
+-        Stride = 0;
+-    }
+-    virtual ~CVertexBufferWin32();                   // 0x00B564C0
+-};
+-
+-class CParticleSimulationRenderData : public CBaseClassNonCopyable {
+-public:
+-    virtual bool IsBusy() const = 0;
+-};
+-
+-class CEngineParticleSimulationRenderData : public CParticleSimulationRenderData {
+-public:
+-    CEngineParticleSimulationRenderData();
+-    virtual bool IsBusy() const;
+-    CVertexBufferWin32 VertexBuffers[2];             // +0x04
+-    long CurrentVB;                                  // +0x6C
+-};
++#define FABLE_RETAIL_CVERTEXBUFFERWIN32
++#define FABLE_RETAIL_CPARTICLESIMULATIONRENDERDATA_VIRTUAL_MODEL
++#define FABLE_RETAIL_CENGINEPARTICLESIMULATIONRENDERDATA_IMPLICIT_DTOR
++#include "engine/CEngineParticleSimulationRenderData.h"
+ 
+ CEngineParticleSimulationRenderData::CEngineParticleSimulationRenderData()
+     : CurrentVB(0)
+ {
+-}
+\ No newline at end of file
++}

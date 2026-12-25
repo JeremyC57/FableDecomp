@@ -1,0 +1,37 @@
+--- a/rebuild/src/compiled/00/4d/CSmokeGeneratorDef_Transfer_004dd9dd.cpp
++++ b/rebuild/src/compiled/00/4d/CSmokeGeneratorDef_Transfer_004dd9dd.cpp
+@@ -1,20 +1,18 @@
+-// Leaf: ?CSmokeGeneratorDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+-#pragma optimize("s",on)
+-struct CMember { int x; };
+-
+-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    template <class T> void Transfer(T& value);             // 0x00431061 Transfer(float&)
+-};
+-
+-class CGuildMasterDef { public:
+-    unsigned char pad0[0x28];
+-    CMember m28;
+-    CMember m2c;
++// CSmokeGeneratorDef::Transfer(CPersistContext& context) -- persist GenerationDistance and ParticleEmitter
++// Leaf: ?Transfer@CSmokeGeneratorDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD9DD.
++// Name: slot 18 of the class table 0x0123E924; Ego_r.pdb 0x004F5B7F, FableWin.pdb 0x01B96ED6.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSmokeGeneratorDef.h"
++#pragma optimize("s", on)
++class CPersistContext { public:
++    template <class T> void Transfer(T& value);
+ };
+ 
+-void __fastcall CSmokeGeneratorDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
++void CSmokeGeneratorDef::Transfer(CPersistContext& context)
+ {
+-    ctx->Transfer(*(float*)(&def->m28));
+-    ctx->Transfer(*(long*)(&def->m2c));
++    context.Transfer(GenerationDistance);
++    context.Transfer(ParticleEmitter);
+ }
+-// Stand-in (owner rule 2026-11-05): CSmokeGeneratorDef_Transfer for CSmokeGeneratorDef::Transfer; RTTI vtable slot ?Transfer@CSmokeGeneratorDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

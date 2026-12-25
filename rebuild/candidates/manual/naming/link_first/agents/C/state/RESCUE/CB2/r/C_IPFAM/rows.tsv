@@ -1,0 +1,208 @@
+00487b80	CIntelligentPointe	71	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+004ab270	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+004cbfb0	CIntelligentPointe	78	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	55
+0056e2f0	CIntelligentPointe	49		struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing cons	False	58
+005ed440	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+0062ef60	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062efe0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062f060	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062f0e0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062f160	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062f1e0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0062f330	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0065ee66	CIntelligentPointerConstThin	54	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C	True	39
+006624f0	CIntelligentPointe	85	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThingC	False	45
+00666090	CCreaturePointe	273	?$CIntelligentPointer@VCThing@@@@ x2|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CCreaturePointer : CBaseIntelligentPointer {         // CIntelligentPointer<CThingC	True	172
+00669230	CIntelligentPointe	74	?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	41
+006873d0	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+00687420	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+00688eb0	CIntelligentPointe	406	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThi	False	137
+00693c70	CCreaturePointe	321	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CCreaturePointer : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreat	True	232
+006a3da0	CIntelligentPointe	84	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	58
+006d50c0	CIntelligentPointe	183	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v|struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<	False	88
+006dff30	CIntelligentPointerThin	115	?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerEmitter : CBaseIntelligentPointer {   // vtable 0x0125A26C|struct CIntelligentPointerThing : CBaseIntelligentPointer {     // vtable 0x01238C6C	True	87
+006e8b60	CIntelligentPointe	103	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0123E7D8	False	56
+006e9140	CIntelligentPointe	141	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelli	False	67
+006f17a0	CIntelligentPointe	127	?$CIntelligentPointer@VCThingCreatureBase@@@@ x2	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x0123E7D8 (CIntelli	False	56
+006f5720	CIntelligentPointe	74	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+006f8560	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+006f8890	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+006f89f0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00712c20	CIntelligentPointe	82	?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	45
+00712c80	CIntelligentPointe	70	?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	44
+00713850	CIntelligentPointe	125	?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // CIntelligentPointer<CScriptGa	False	90
+007187c0	CIntelligentPointe	80	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	54
+00719d50	CIntelligentPointe	67	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00719dd0	CIntelligentPointe	67	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0072a4a0	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+00740450	CIntelligentPointerThin	166	?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CT|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	False	129
+007446b0	CIntelligentPointe	124	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing con	False	88
+0074d0d0	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+007509d0	CIntelligentPointe	90	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C	False	50
+00773dc0	CIntelligentPointe	74	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	45
+00784b30	CIntelligentPointerThin	158	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {	True	112
+0078e700	CIntelligentPointerThin,CIntelligentPointerCreatur	49	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C	True	41
+0078e820	CIntelligentPointerCreatur	220	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<	True	92
+0078f4d0	CIntelligentPointe	193	?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vt|struct CIntelligentPointerVector {                            // STLport vector<CIntellige	False	87
+00792430	CIntelligentPointerThin,CIntelligentPointerCreatur	47	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C	True	41
+00793c00	CIntelligentPointerThin,CIntelligentPointerCreatur	49	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C	True	41
+00793d20	CIntelligentPointerConstThin	220	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	True	131
+00797890	CIntelligentPointerThin,CIntelligentPointerCreatur	47	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7D8|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x01238C6C	True	41
+00798e10	CIntelligentPointe	89	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	55
+0079c570	CIntelligentPointe	70		struct CIntelligentPointer : CBaseIntelligentPointer {	False	69
+0079f910	CIntelligentPointe	74	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+0079fe90	CIntelligentPointe	580	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCrea	False	128
+007a0310	CIntelligentPointe	146	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCrea	False	60
+007a09b0	CIntelligentPointe,CCreaturePointe	954	?$CIntelligentPointer@VCThing@@@@ x4|?$CIntelligentPointer@VCThingCreatureBase@@@@ x2	struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing>, vt|struct CCreaturePointer : CBaseIntelligentPointer {     // CIntelligentPointer<CThingCreat	False	259
+007a4350	CIntelligentPointe	78	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C	False	45
+007a62d0	CIntelligentPointe	70		struct CIntelligentPointer : CBaseIntelligentPointer {	False	69
+007a7150	CIntelligentPointe	81	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C	False	44
+007a9ab0	CIntelligentPointe	81	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01238C6C	False	46
+007b85f0	CIntelligentPointe	78	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	44
+007c21a0	CIntelligentPointerConstThin	333	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	False	138
+007c25a0	CIntelligentPointerThin	452	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	206
+007c76d0	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	40
+007ddf90	CIntelligentPointerThin	156	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {                 // vtable 0x01|struct CIntelligentPointerConstCreature : CBaseIntelligentPointer {         // vtable 0x01	True	97
+007e3450	CIntelligentPointe	56	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C	False	42
+007e3490	CIntelligentPointe	75	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // vtable 0x01237F1C	False	41
+007eb260	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+007eb2d0	CIntelligentPointe	132	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	59
+007eb420	CIntelligentPointe	67	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+007eb600	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+007ee160	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+007eea80	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+007f0810	CIntelligentPointe	120	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	58
+007f3b10	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+007f3b60	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+007f5890	CIntelligentPointe	80	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<const CThi	False	47
+007f83f0	CIntelligentPointerConstThin	157	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	True	66
+007fcd00	CIntelligentPointe	71	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00802650	CIntelligentPointe	76	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	49
+008081b0	CIntelligentPointerThin	92	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	34
+008110a0	CIntelligentPointe	87	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C	False	45
+00812890	CIntelligentPointe	53	?$CIntelligentPointer@$$CBVCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {           // vtable 0x01264BAC	False	37
+00835c20	CCreaturePointe	94	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@ x1	struct CCreaturePointer : CBaseIntelligentPointer {         // CIntelligentPointer<const C	True	73
+00842ec0	CIntelligentPointerThin	163	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	76
+00843840	CIntelligentPointe	128	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCrea	False	60
+008438c0	CIntelligentPointe	124	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCrea	False	60
+00843f50	CIntelligentPointe	109	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	63
+0084ae00	CIntelligentPointe	59	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C	False	41
+0084b010	CIntelligentPointe	89	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C	False	66
+0084b1c0	CIntelligentPointe	74	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+0084c070	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c0f0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c240	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c2c0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c5f0	CIntelligentPointe	67	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c670	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c750	CIntelligentPointe	67	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084c880	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084cac0	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0084cb40	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00857e40	CIntelligentPointe	240	?$CIntelligentPointer@VCThing@@@@ x3|?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {         // CIntelligentPointer<CThi	False	106
+00857f30	CIntelligentPointe	256	?$CIntelligentPointer@VCThing@@@@ x3|?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {         // CIntelligentPointer<CThi	False	110
+00858030	CIntelligentPointe	246	?$CIntelligentPointer@VCThing@@@@ x3|?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {         // CIntelligentPointer<CThi	False	113
+0085ab00	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860240	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00860560	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860750	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860a00	CIntelligentPointe	75	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860c00	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860e20	CIntelligentPointe	71	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00860e70	CIntelligentPointe	88	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	38
+00868220	CIntelligentPointerThin	216	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CT|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	154
+0087e690	CIntelligentPointe	115	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	43
+00883180	CIntelligentPointe	31	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {      // CIntelligentPointer<CThing 	False	35
+008abba0	CIntelligentPointe	71	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+008abc90	CIntelligentPointe	74	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+008b8d30	CIntelligentPointerThin	501	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C	True	126
+008b9240	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+008b97e0	CIntelligentPointerThin	237	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	77
+008b9970	CIntelligentPointerThin	235	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	57
+008b9b00	CIntelligentPointerThin	230	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	58
+008ba220	CIntelligentPointerThin	323	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	80
+008ba3c0	CIntelligentPointe	744	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	187
+008ba7f0	CIntelligentPointerThin	375	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	87
+008be820	CIntelligentPointe	67	?$CIntelligentPointer@VCThingGameObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+008c3d10	CIntelligentPointe	67	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+008c7fd0	CIntelligentPointerCreatur	175	?$CIntelligentPointer@VCThingCreatureBase@@@@ x2	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	55
+008c8380	CIntelligentPointerThin	461	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C	True	126
+008c87a0	CIntelligentPointerThin	434	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01238C6C	True	118
+008c8f70	CIntelligentPointe	569	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v|struct CCreaturePointer : CBaseIntelligentPointer {                       // CIntelligentP	False	138
+008c91e0	CIntelligentPointe	217	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v|struct CCreaturePointer : CBaseIntelligentPointer {                       // CIntelligentP	False	97
+008c94d0	CIntelligentPointe	132	?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	54
+008c9790	CIntelligentPointe	67	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+008cd5a0	CIntelligentPointerThin	393	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	98
+008cd730	CIntelligentPointerThin	229	?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	54
+008d5480	CIntelligentPointe	283	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x0125A858	False	78
+008d7510	CIntelligentPointe	111	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	87
+008d8120	CIntelligentPointerThin,CIntelligentPointerCreatur	203	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CT|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	False	147
+008d81f0	CIntelligentPointerThin,CIntelligentPointerCreatur	182	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CT|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	False	129
+008d8330	CIntelligentPointerThin	285	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	112
+008d8580	CIntelligentPointe	148	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	86
+008e78c0	CIntelligentPointerThin,CIntelligentPointerCreatur	218	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1|?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CT	True	122
+008e8bb0	CIntelligentPointe	93	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x01238C6C	False	57
+008e8d60	CIntelligentPointe	79	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {         // vtable 0x01238C6C	False	50
+008e8de0	CIntelligentPointe	67	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+008f5060	CIntelligentPointerThin	445	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointe	True	117
+008f5220	CIntelligentPointerThin	528	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerVector {                    // STLport vector<CIntelligentPointe	True	122
+0090151a	CIntelligentPointerThin,CIntelligentPointerConstThin	71	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {        // vtable 0x01238C6C|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // vtable 0x01237F1C	True	50
+00902233	CIntelligentPointe	97	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01231C4C	False	63
+00911020	CIntelligentPointe	67	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00911630	CIntelligentPointerConstThin,CIntelligentPointerTarge	218	?$CIntelligentPointer@$$CBVCThingGameObject@@@@ x1|?$CIntelligentPointer@$$CBVCThing@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerTarget : CBaseIntelligentPointer {        // vtable 0x0125C29C|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointe	True	172
+00915290	CIntelligentPointerConstThin	185	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	True	176
+00916910	CIntelligentPointerConstThin	302	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointe	True	285
+0091c080	CIntelligentPointe	74	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8	False	42
+0091c3d0	CIntelligentPointerCreatur	616	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<	True	164
+00929820	CIntelligentPointerCreatur,CIntelligentPointerConstThin	623	?$CIntelligentPointer@$$CBVCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	False	179
+0092a8a0	CIntelligentPointerConstThin	1082	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer	False	178
+0092b3e0	CIntelligentPointerConstThin	932	?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer	False	181
+0092e950	CIntelligentPointerCreatur	308	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	180
+00933280	CIntelligentPointe	74	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	39
+00934000	CIntelligentPointe	67	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+009352c0	CIntelligentPointerCreatur,CIntelligentPointerConstThin	572	?$CIntelligentPointer@$$CBVCThing@@@@ x2|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // vtable 0x01237F1C|struct CIntelligentPointerCreature : CBaseIntelligentPointer {      // vtable 0x0123E7D8	False	189
+00935530	CIntelligentPointe	74	?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x01237F14	False	44
+0093fbc0	CIntelligentPointerThin	173	?$CIntelligentPointer@VCVillageTaskSecuritySweep@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	69
+00940180	CIntelligentPointerThin	182	?$CIntelligentPointer@VCVillageTaskPickCrops@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	106
+00940240	CIntelligentPointerThin	208	?$CIntelligentPointer@VCVillageTaskBase@@@@ x1|?$CIntelligentPointer@VCVillageTaskPickCrops@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerTask : CBaseIntelligentPointer {   // CIntelligentPointer<CVilla	True	112
+009406e0	CIntelligentPointe	67	?$CIntelligentPointer@VCThingObject@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00940820	CIntelligentPointerThin	164	?$CIntelligentPointer@VCVillageTaskHorn@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	63
+00941210	CIntelligentPointe	417	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	156
+009432c0	CIntelligentPointerThin	1198	?$CIntelligentPointer@VCThingBuilding@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // vtable 0x01244344	True	222
+00944470	CIntelligentPointerThin	108	?$CIntelligentPointer@VCVillageTaskCarryCrate@@@@ x1|?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointerCrate : CBaseIntelligentPointer {      // vtable 0x0128B0B0|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // vtable 0x0123E7E0	True	42
+0094bad0	CIntelligentPointe	77	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7D8	False	53
+0094c7e0	CIntelligentPointerThin	102	?$CIntelligentPointer@VCThingBuilding@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<..	True	57
+0094c850	CIntelligentPointerThin	169	?$CIntelligentPointer@VCThingBuilding@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	61
+0094ce60	CIntelligentPointerCreatur,CIntelligentPointerConstThin	437	?$CIntelligentPointer@$$CBVCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT|struct CIntelligentPointerConstThing : CBaseIntelligentPointer { // CIntelligentPointer<co	True	151
+0094d480	CIntelligentPointe	69	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {    // vtable 0x0123E7E0	False	37
+0094dac0	CIntelligentPointerCreatur	243	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	257
+0094ef90	CIntelligentPointerThin	111	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<..	True	62
+00952e80	CIntelligentPointerCreatur	380	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	156
+00954690	CIntelligentPointerTarge	170	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerTarget : CBaseIntelligentPointer {   // vtable 0x01238C6C	True	161
+00957400	CIntelligentPointe	67	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+00957480	CIntelligentPointe	67	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+0095aa60	CIntelligentPointerCreatur	204	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	172
+0095b5a0	CIntelligentPointerCreatur	222	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	197
+0095d3a0	CIntelligentPointerThin	285	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	211
+00960f80	CIntelligentPointe	53	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {           // vtable 0x0123E7E0	False	36
+009612f0	CIntelligentPointerThin	174	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThing	True	76
+009614a0	CIntelligentPointerThin	169	?$CIntelligentPointer@VCThingPlayerCreature@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer    // CIntelligentPointer<CThing	True	78
+00962c10	CIntelligentPointerCreatur	313	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	281
+00963640	CIntelligentPointerThin,CIntelligentPointerCreatur	456	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<|struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<	True	222
+00965320	CIntelligentPointerThin,CIntelligentPointerConstThin	498	?$CIntelligentPointer@VCThing@@@@ x2|?$CIntelligentPointer@$$CBVCThing@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<|struct CIntelligentPointerConstThing : CBaseIntelligentPointer {   // CIntelligentPointer<	True	113
+00967650	CIntelligentPointerThin	322	?$CIntelligentPointer@VCThingBuilding@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin	True	96
+009683a0	CIntelligentPointerCreatur	191	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	129
+00968bc0	CIntelligentPointerCreatur	570	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vtable 0x0123E7E0	False	195
+00968e00	CIntelligentPointerCreatur	407	?$CIntelligentPointer@VCThingBuilding@@@@ x1|?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<	True	96
+0096c2e0	CIntelligentPointerThin,CIntelligentPointerCreatur	524	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {          // vtable 0x01238C6C|struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // vtable 0x0123E7D8	True	195
+0096dd10	CIntelligentPointe	137	?$CIntelligentPointer@VCThing@@@@ x2	struct CIntelligentPointer : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, v	False	81
+0096f770	CIntelligentPointerCreatur	674	?$CIntelligentPointer@VCThing@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // vptr 0x01238C6C|template <class T> class CIntelligentPointer;|template <> class CIntelligentPointer<CThing> : public CBaseIntelligentPointer { public:	False	202
+00972280	CIntelligentPointerCreatur	185	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	176
+009723d0	CIntelligentPointerCreatur	186	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	176
+009725b0	CIntelligentPointerCreatur	186	?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThin|struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT	True	176
+0097b900	CIntelligentPointerThin,CIntelligentPointerCreatur	410	?$CIntelligentPointer@VCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x2	struct CIntelligentPointerThing : CBaseIntelligentPointer {        // CIntelligentPointer<|struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<	True	158
+009812c0	CIntelligentPointerThin,CIntelligentPointerCreatur	130	?$CIntelligentPointer@$$CBVCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CT|struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<co	True	44
+00982320	CIntelligentPointe	90	?$CIntelligentPointer@VCThingAICreature@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {   // vtable 0x01238C6C	False	74
+009826d0	CIntelligentPointe	67	?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@ x1	struct CIntelligentPointer : CBaseIntelligentPointer {	False	42
+009857d0	CIntelligentPointerCreatur,CIntelligentPointerConstThin	186	?$CIntelligentPointer@$$CBVCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointe|struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // CIntelligentPointe	True	96
+009859a0	CIntelligentPointerCreatur,CIntelligentPointerConstThin	186	?$CIntelligentPointer@$$CBVCThing@@@@ x1|?$CIntelligentPointer@VCThingCreatureBase@@@@ x1	struct CIntelligentPointerConstThing : CBaseIntelligentPointer {     // CIntelligentPointe|struct CIntelligentPointerCreature : CBaseIntelligentPointer {       // CIntelligentPointe	True	96

@@ -1,0 +1,52 @@
+--- a/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044c29c.cpp
++++ b/rebuild/src/compiled/00/44/CHeroMarriageDef_CHeroMarriageDef_0044c29c.cpp
+@@ -1,31 +1,21 @@
+ // CHeroMarriageDef::CHeroMarriageDef() -- the def base (0x0044C0C0), this class's vtable (0x01232074), then the five CCharString members at +0x7c, +0xa4, +0xa8, +0xb8, +0xc4 constructed in place (0x0099E4B0)
+-// Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CHeroMarriageDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CDefBase_0044c0c0.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C29C, length 70 bytes.
+-// Shape: `this` in esi, the vtable store between the base call and the first string, `mov eax,esi`.
+-class CSubDefClassBase { public:                        // the def base (its constructor @ 0x0044C0C0 is labelled "CShoveHaPennyRegionDef", propagated)
+-    virtual void v00();
+-    CSubDefClassBase();
+-};
+-class CCharString { public:
+-    void* m_pStringData;
+-    CCharString();                                 // 0x0099E4B0
+-};
+-
+-class CHeroMarriageDef : public CSubDefClassBase { public:      // vtable 0x01232074
+-    unsigned char _pad04[0x78];
+-    CCharString   m_string7c;                      // +0x7c
+-    unsigned char _pad80[0x24];
+-    CCharString   m_stringa4;                      // +0xa4
+-    CCharString   m_stringa8;                      // +0xa8
+-    unsigned char _padac[0xc];
+-    CCharString   m_stringb8;                      // +0xb8
+-    unsigned char _padbc[8];
+-    CCharString   m_stringc4;                      // +0xc4
+-    virtual void v00();
+-    CHeroMarriageDef();
+-};
++// Leaf: ??0CHeroMarriageDef@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0044C29C, 70 bytes.
++// Name: Ego_r.pdb 0x00451C59, FableWin.pdb 0x0193CF5E. It stores the class table 0x01232074 (RTTI name CHeroMarriageDef).
++// Class: engine/CHeroMarriageDef.h with the members and the virtual functions of the PDB class record, on the switches of Alloc 0x0044F7E5, so the table this unit writes has all 25 slots of Fable.exe.
++// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTCWIFE_MARRY
++#define FABLE_RETAIL_CHEROMARRIAGEDEF_ALLOC
++#define FABLE_RETAIL_CHEROMARRIAGEDEF_RTTI_DECLS
++#define FABLE_RETAIL_CHEROMARRIAGEDEF_COPY_DECLS
++#define FABLE_RETAIL_CHEROMARRIAGEDEF_DEF_OVERRIDES
++#include "fable_string.h"
++#include "engine/CHeroMarriageDef.h"
++#pragma optimize("s", on)
+ 
+ CHeroMarriageDef::CHeroMarriageDef()
+-    : CSubDefClassBase()
+ {
+-}
+\ No newline at end of file
++}

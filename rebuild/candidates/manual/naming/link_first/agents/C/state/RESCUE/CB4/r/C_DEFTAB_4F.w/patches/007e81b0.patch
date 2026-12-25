@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp
++++ b/rebuild/src/compiled/00/7e/CReadableDef_Transfer_007e81b0.cpp
+@@ -9,7 +9,15 @@
+ // TransferBinaryOut (`xor eax,eax ; mov al,[edi]`), and the load arm's empty traits temporary lives in the dead
+ // context-argument slot (`lea ecx,[esp+14h]`). The method is attached through a derived shell because the generated
+ // header is a plain layout struct.
+-// Leaf: Transfer
++// Leaf: ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z
++// Name: slot 18 of the class table 0x0123E9F4; Ego_r.pdb 0x007E3270, FableWin.pdb 0x025411F0.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CREADABLEDEF_ALLOC
++#define FABLE_RETAIL_CREADABLEDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CREADABLEDEF_USEINFO_PASS24
++#include "fable_string.h"
+ #include "engine/CReadableDef.h"
+ 
+ class CDataOutputStream { public:
+@@ -46,11 +54,7 @@
+     }
+ };
+ 
+-struct CReadableDef_Transfer : CReadableDef {
+-    void Transfer(CPersistContext& context);
+-};
+-
+-void CReadableDef_Transfer::Transfer(CPersistContext& context)
++void CReadableDef::Transfer(CPersistContext& context)
+ {
+     context.Transfer("", UseInfoDisplay);
+-}
+\ No newline at end of file
++}

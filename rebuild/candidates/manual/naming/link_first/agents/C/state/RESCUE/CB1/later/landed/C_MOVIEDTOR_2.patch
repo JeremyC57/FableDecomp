@@ -1,0 +1,283 @@
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
+index d965b1a9cc..ec81548a7b 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCEndGameSister_Main_00d328c0.cpp
+@@ -4,7 +4,7 @@
+ // Identity (proven): Ego_r.pdb ?Main@CEndGameSister@CQ_EndGameBossBattleScript@NScript@@EAEXXZ; slot 1 of the CEndGameSister entity
+ //   vtable stored by the landed Alloc 0x00D2FC00.
+ // Shape: the class model is the new engine/CQ_EndGameBossBattleScript.h (opt-in FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CENDGAMESISTER);
+-//   MOVIEBASE_FORCEINLINE_CTOR + _OUTOFLINE_DTOR (both movie ctors expanded, both dtors call 0x006E7B80), STB OUTOFLINE_DTOR / _ASSIGN
++//   MOVIEBASE_FORCEINLINE_CTOR (both movie ctors expanded) with the implicit movie dtor (both sites call 0x006E7B80), STB OUTOFLINE_ASSIGN
+ //   (seh_me / seh_Hero dtors and the map value assignments are calls), the declared-only map<CCharString, STB> ctor / dtor; the final
+ //   idle loop in the chunk 817 else-wait form `if (T) return; for (;;) { NSF; if (T) return; }`, which VC7.1 tail-merges into the
+ //   loop test (`jmp test`) with the seh_Hero return pad before the loop, as retail.
+@@ -14,11 +14,10 @@
+ #define FABLE_RETAIL_SUSPENDABLE_PROCESS
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CENDGAMESISTER
+ // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
+ //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
+index fcb3f4e0ed..d41034134a 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCSwordVoid_Main_00d33280.cpp
+@@ -23,11 +23,10 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_CPREDICATEBASE_NOVTABLE
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+ #define FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CSWORDVOID
+ // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
+@@ -43,8 +42,6 @@
+ #include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CQ_EndGameBossBattleScript.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+-class CScriptGameResourceObjectMovieBase;
+-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+ #include "engine/CGameScriptInterfaceBase.h"
+ #include "engine/CWideScreenMagicPauseEntities.h"
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
+index c081b281f0..36b28829e5 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQEndGameBossBattleScriptCTheRealGuildmaster_Main_00d33730.cpp
+@@ -14,8 +14,8 @@
+ //   interface slots 7, 8, 70, 72, 309 KickOffQuestStartScreen, 360, 364, 365, 366, 370, 379, 472, 517, 526, 655, 745, 749, 844 and
+ //   235 EntitySetAsAllowedToFollowHero; CScriptThing slots 21, 27, 41, 42, 67 SetFriendsWithEverythingFlag.
+ // Data: engine/CQ_EndGameBossBattleScript.h (opt-in CTHEREALGUILDMASTER): ParentClass GuildmasterChat +0x4c.
+-// Shape: generated entity script (TRetVoid returns, T-check at each nested block head). Levers: MOVIEBASE_FORCEINLINE_CTOR +
+-//   OUTOFLINE_DTOR (retail expands every movie ctor and calls every movie dtor); the CTimer and its loop in a block of their own so the
++// Shape: generated entity script (TRetVoid returns, T-check at each nested block head). Levers: MOVIEBASE_FORCEINLINE_CTOR,
++//   implicit movie dtor (retail expands every movie ctor and calls every movie dtor); the CTimer and its loop in a block of their own so the
+ //   timer overlays the prologue CCharString temporary at 0x10 (chunk 816 / 818); the loop as for (;; NSF) { if (T) return; ... } (the
+ //   loop-entry check then serves retail's expanded natural-exit ~CTimer and the seh_hero ctors stay calls).
+ #include "fable_compiler.h"
+@@ -24,10 +24,10 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_CSCRIPTTHING_IMPLICIT_COPY
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CQ_ENDGAMEBOSSBATTLESCRIPT_CTHEREALGUILDMASTER
+ // Fidelity: scaffolding, not retail (NF353 family port, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
+ //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
+@@ -43,8 +43,6 @@
+ #include "engine/CQ_SunnyvaleMasterData.h"
+ #include "engine/CQ_EndGameBossBattleScript.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+-class CScriptGameResourceObjectMovieBase;
+-template <> CCountedPointer<CScriptGameResourceObjectMovieBase>::~CCountedPointer();
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+ #include "engine/CGameScriptInterfaceBase.h"
+ #include "engine/CWideScreenMagicPauseEntities.h"
+diff --git a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
+index 3a698c7fb1..179d5f8045 100644
+--- a/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
++++ b/rebuild/src/compiled/00/d3/NScriptCQFireHeartScriptCFHGuildMaster_Main_00d368d0.cpp
+@@ -21,7 +21,6 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_FORCEINLINE_CTOR
+ #include "stlport/fable_containers.h"
+ #include "fable_string.h"
+diff --git a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
+index 1df2c54ce6..9c67ebd633 100644
+--- a/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
++++ b/rebuild/src/compiled/00/d4/NScriptCQGuildTrainingScriptCPreMeleeMaze_Main_00d43db0.cpp
+@@ -1,6 +1,5 @@
+ // NScript::CQ_GuildTrainingScript::CPreMeleeMaze::Main() -- Handle the guild warning, marker approach and paused movie responses.
+ // Leaf: ?Main@CPreMeleeMaze@CQ_GuildTrainingScript@NScript@@EAEXXZ
+-// Flags: default
+ // Grade: RELOCATION_MATCH
+ // Inline-budget: Only the hit-movie declaration uses scoped inline_depth(0). PROBES.md records ordinary code and threshold trials.
+ // Inferred: The outer frame loop tests termination with an in-body break. The four movie timeout checks use one return after scope unwinding.
+@@ -13,7 +12,6 @@
+ #define FABLE_RETAIL_CQ_GUILDTRAININGSCRIPT_PREMELEEMAZE
+ #define FABLE_RETAIL_PHASE1_ARCHER_PASS26
+ #define FABLE_RETAIL_SCRIPT_MOVE_ENUM
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/TRetVoid.h"
+ #include "engine/CQ_GuildTrainingScript.h"
+ #include "engine/CQ_SunnyvaleMasterData.h"
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
+index 78cfd87843..224c5f1891 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIGuard_Main_00dac760.cpp
+@@ -21,7 +21,6 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_GUARD
+ #include "engine/C3DVector.h"
+ #include "engine/CQ_NewOakValeIntroScript.h"
+diff --git a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
+index 8bd51497c4..ea1a890476 100644
+--- a/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
++++ b/rebuild/src/compiled/00/da/NScriptCQNewOakValeIntroScriptCNOVIVillager_Main_00dadf80.cpp
+@@ -30,7 +30,6 @@
+ #define FABLE_RETAIL_NSCRIPT
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"
+ #include "engine/TRetVoid.h"
+diff --git a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
+index 47f41db952..46d7bb56a8 100644
+--- a/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
++++ b/rebuild/src/compiled/00/db/NScriptCQNewOakValeIntroScriptCNOVIBarrelMan_Main_00db5330.cpp
+@@ -23,7 +23,6 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_BARRELMAN_THERESA
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+diff --git a/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp b/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
+index 5bbd8db4ef..a66c5bd132 100644
+--- a/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
++++ b/rebuild/src/compiled/00/e4/NScriptCVBordelloScriptCBordelloGuard_Main_00e40420.cpp
+@@ -6,8 +6,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "fable_string.h"
+ #include "engine/CCountedPointer.h"   // header contract: CCountedPointer<T> before CScriptThing (our CV_BordelloScript.h)
+ #include "engine/CV_BordelloScript.h"
+diff --git a/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp b/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
+index 01c99e80fb..88ca46c9e3 100644
+--- a/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
++++ b/rebuild/src/compiled/00/e7/NScriptCVDemonDoorsScriptCDFDressAsBandit_Main_00e71f10.cpp
+@@ -16,7 +16,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/CV_DemonDoorsScript.h"
+ #include "engine/CIsThingAlive.h"
+ #include "engine/CGameScriptInterfaceBase.h"
+diff --git a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
+index 4bc4d77b65..fdc1e74c43 100644
+--- a/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
++++ b/rebuild/src/compiled/00/e8/NScriptCVGhostGrannyNecklaceScriptCGhostGrannySon_Main_00e8ef80.cpp
+@@ -26,10 +26,10 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
+ #define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_INLINE
+ #define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_ASSIGN
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ // Fidelity: scaffolding, not retail (NF347 pilot, T3 nf340 0x00CD3D2E): FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY keeps map::operator[]
+ //   declaration-only, so this TU no longer emits its map<CCharString,CScriptGameResourceObjectScriptedThingBase>::operator[] copy
+ //   (NEQ to retail 0x00CD3D2E: retail's is size-compiled, 118 bytes); the leaf is unchanged and calls the external symbol, which the
+diff --git a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
+index 931e303e29..520a84c257 100644
+--- a/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
++++ b/rebuild/src/compiled/00/ec/NScriptCVSickChildScriptCSickChildsMother_Main_00ecd9e0.cpp
+@@ -3,7 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00ECD9E0, 2679 bytes, thiscall, plain `ret` (eight epilogue copies), frame 0xa4.
+ // Identity (proven): Ego_r.pdb ?Main@CSickChildsMother@CV_SickChildScript@NScript@@EAEXXZ; slot 1 of the CSickChildsMother entity vtable.
+ // Shape: the Codex pass-13 body (rebuild/candidates/manual/pending/2026-11-02_codex_pass13/unmatched/00ecd9e0) on the current headers;
+-//   MOVIEBASE_OUTOFLINE_DTOR (all ten movie dtor sites call 0x006E7B80) with the implicit movie ctor (VC7.1 calls 0x006E7B60 at the
++//   the implicit movie dtor (all ten sites call 0x006E7B80) and the implicit movie ctor (VC7.1 calls 0x006E7B60 at the
+ //   intro and hit sites and expands the talk site, as retail); the plain-inline CIsThingAlive ctor with no inline dtor (retail calls
+ //   ~CIsThingAlive 0x00E241B0); both seh_Mother releases through a `parent` reference (`mov eax,[esi+14h]; lea edi,[eax+48h]`, chunk 808).
+ #define FABLE_RETAIL_CWIDESCREENMAGICPAUSEENTITIES_FORCEINLINE_CTOR
+@@ -11,7 +11,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/C3DVector.h"
+ #include "engine/CV_SickChildScript.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+diff --git a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
+index 0fbe2f4432..c64ff9a832 100644
+--- a/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
++++ b/rebuild/src/compiled/00/ef/NScriptCMarkTestScriptsScriptCTestMan_Main_00efcc50.cpp
+@@ -4,8 +4,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #define FABLE_RETAIL_CCOUNTER
+ #include "engine/CMarkTestScriptsScript.h"
+ #include "engine/CGameScriptInterfaceBase.h"
+diff --git a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
+index 70c84b1f42..8f304cb622 100644
+--- a/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
++++ b/rebuild/src/compiled/00/f0/NScriptCOracleMinigameTestScriptCOracleGamesmaster_Main_00f000e0.cpp
+@@ -7,8 +7,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTSCRIPTEDTHINGBASE_OUTOFLINE_DTOR
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/COracleMinigameTestScript.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+ #include "engine/CScriptGameResourceObjectMovieBase.h"
+diff --git a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
+index 8ea80bf90b..1e316f5428 100644
+--- a/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
++++ b/rebuild/src/compiled/00/f1/NScriptCQArenaScriptCArenaCellDoorGuard_Main_00f17c70.cpp
+@@ -22,7 +22,6 @@
+ #define FABLE_RETAIL_CLEVELSCRIPTBASE
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/C3DVector.h"
+ #include "engine/CQ_ArenaScript.h"
+ #include "engine/CScriptGameResourceObjectScriptedThingBase.h"
+diff --git a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
+index 66f0751aba..2f934b85ab 100644
+--- a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
++++ b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCRoth_Main_00f21880.cpp
+@@ -28,8 +28,8 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/EHeroAbility.h"
+ #include "engine/EScriptingStateGroups.h"
+ #include "engine/ETextGroupSelectionMethod.h"
+diff --git a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
+index 21a30e68ee..3e1510792f 100644
+--- a/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
++++ b/rebuild/src/compiled/00/f2/NScriptCQArenaScriptCWhisperAlly_Main_00f22d80.cpp
+@@ -37,8 +37,8 @@
+ #define FABLE_RETAIL_BASE_OBJECT
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY                    // 0x00CD344A
+ #define FABLE_RETAIL_STLP_MAP_INDEX_DECL_ONLY
+-#define FABLE_RETAIL_CSCRIPTGAMERESOURCEOBJECTMOVIEBASE_OUTOFLINE_DTOR
+ #include "engine/EHeroAbility.h"
+ #include "engine/EScriptingStateGroups.h"
+ #include "engine/ETextGroupSelectionMethod.h"

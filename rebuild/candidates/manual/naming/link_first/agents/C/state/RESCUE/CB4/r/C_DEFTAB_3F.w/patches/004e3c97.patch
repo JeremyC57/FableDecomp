@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp
++++ b/rebuild/src/compiled/00/4e/CContainerRewardHeroDef_scalardeletingdestructor_004e3c97.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("s", on)
+-// Naming (NF423 gen, 2026-11-25): the callee 0x004E3CB3 now binds its PDB spelling ??1CContainerRewardHeroDef@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CContainerRewardHeroDef_Destruct@@YIXPAX@Z.
+-class CContainerRewardHeroDef { public: virtual ~CContainerRewardHeroDef(); };
+-void* __fastcall CContainerRewardHeroDef_ScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    reinterpret_cast<CContainerRewardHeroDef*>(def)->CContainerRewardHeroDef::~CContainerRewardHeroDef();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CContainerRewardHeroDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x012428B4: run the destructor 0x004E3CB3, then free the object when flag bit 0 is set
++// Leaf: ??_GCContainerRewardHeroDef@@UAEPAXI@Z
++// Name: written by the compiler; Ego_d.pdb has it, FableWin.pdb 0x01BA2821 has the ??_E form.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004E247A, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/CContainerRewardHeroDef_CContainerRewardHeroDef_004e247a.cpp"

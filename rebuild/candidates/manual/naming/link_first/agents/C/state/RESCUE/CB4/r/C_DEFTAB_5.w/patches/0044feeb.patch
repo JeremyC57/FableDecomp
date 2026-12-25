@@ -1,0 +1,22 @@
+--- a/rebuild/src/compiled/00/44/CDragonActionHoverDef_scalardeletingdestructor_0044feeb.cpp
++++ b/rebuild/src/compiled/00/44/CDragonActionHoverDef_scalardeletingdestructor_0044feeb.cpp
+@@ -1,13 +1,5 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor that first re-seats the vptr (the compiler-generated
+-// destructor prologue for a polymorphic class), then destroys and optionally frees.
+-// __fastcall this=ecx, flags=stack (ret 4).
+-extern void* g_vtable[];              // 0x01230BA0
+-class CDragonActionHoverDef { public: void** vptr; void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CDragonActionHoverDef::ScalarDeletingDestructor(unsigned flags) {
+-    this->vptr = g_vtable;
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CDragonActionHoverDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01232814: run the destructors of the bases, then free the object when flag bit 0 is set
++// Leaf: ??_GCDragonActionHoverDef@@UAEPAXI@Z
++// Name: written by the compiler; FableWin.pdb 0x0194E4B5 (one PDB) has it.
++// TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x0044FEC7, included below with no code of its own (Option S).
++#include "../src/compiled/00/44/CDragonActionHoverDef_Alloc_0044fec7.cpp"

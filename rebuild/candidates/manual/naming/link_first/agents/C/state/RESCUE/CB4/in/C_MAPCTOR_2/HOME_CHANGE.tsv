@@ -1,0 +1,3 @@
+address	from	to	rule
+0045368c	NODUPLICATES	ANY	home_change.py MAY list: ??0CHeroAbilityStatWeight is compiler-generated in the class records of Ego_r.pdb and FableWin.pdb, and it is expanded in 0x00458AA7
+00453698	NODUPLICATES	ANY	home_change.py MAY list: ??0CHeroAbilityStatPackage is compiler-generated in the class records of Ego_r.pdb and FableWin.pdb, and it is expanded in 0x00458AA7

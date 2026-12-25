@@ -1,0 +1,20 @@
+--- a/rebuild/src/compiled/00/7d/CTCCreatureFlyInCircles_ChangeMode_007ddcc0.cpp
++++ b/rebuild/src/compiled/00/7d/CTCCreatureFlyInCircles_ChangeMode_007ddcc0.cpp
+@@ -36,7 +36,7 @@
+ struct __declspec(novtable) CCreatureAction_DragonFlight : CCombatActionBase {
+     unsigned char FaceTarget;                           // +0x114
+     float         TurnRate;                             // +0x118
+-    CCreatureAction_DragonFlight(CThingCreatureBase* owner, const CCharString& animName);   // 0x008F4CB0
++    CCreatureAction_DragonFlight(CThingCreatureBase& owner, const CCharString& animName);   // 0x008F4CB0
+ };
+ class CThingCreatureBase { public:
+     bool SetCurrentAction(const CCreatureActionBase& action); // 0x006644F0
+@@ -79,7 +79,7 @@
+         targetSpeed = 3.0f;
+         break;
+     }
+-    CCreatureAction_DragonFlight action(Creature, animation);
++    CCreatureAction_DragonFlight action(*Creature, animation);
+     if (Creature->SetCurrentAction(action)) {
+         Transitioning = true;
+         ModeChangeQueued = false;

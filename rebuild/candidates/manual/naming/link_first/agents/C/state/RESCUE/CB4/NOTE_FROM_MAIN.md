@@ -1,0 +1,2 @@
+- engine/CConsoleCommandLine.h: CB4's C_R3HDR_0 adds a switch (FABLE_RETAIL_CCONSOLECOMMANDLINE_GETSTRING); your later C_CONSOLE_1 edits the same header: whoever comes second starts from the landed text (main, 24 Dec 12:14)
+- Before a build run python3 $S/research/overlap.py: rows that stand in open kits of two builders. As of 24 Dec 12:25 yours go first in all of them; CB1 and CB3 have the list (main)

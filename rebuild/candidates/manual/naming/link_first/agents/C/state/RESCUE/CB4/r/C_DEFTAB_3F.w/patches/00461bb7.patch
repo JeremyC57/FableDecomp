@@ -1,0 +1,33 @@
+--- a/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp
++++ b/rebuild/src/compiled/00/46/CCombatAbilityBlockingData_operator_00461bb7.cpp
+@@ -13,18 +13,18 @@
+ // NF70 (round 7, land1117fu): the stand-in tree struct(s) CRetailSet_EWeaponClass are now the STLport std::set<EWeaponClass> from stlport/fable_map.h; the implicit map/set operator= is inline and calls the instance's out-of-line _Rb_tree::operator=.
+ #include "stlport/fable_map.h"
+ #include "engine/EWeaponClass.h"
+-struct CCombatAbilityData_Retail {
++class CCombatAbilityData { public:
+     virtual void v00();
+     long  PercentageChance;                                 // +0x04
+     float SecondsDuration;                                  // +0x08
+     float SecondsToWaitBeforeRepeat;                        // +0x0c
+     long  Anim_TablePos;                                    // +0x10 CDefString
+     long  InterfaceType;                                    // +0x14
+-    CCombatAbilityData_Retail& operator=(const CCombatAbilityData_Retail& other);   // 0x00453F18
++    CCombatAbilityData& operator=(const CCombatAbilityData& other);   // 0x00453F18
+ };
+ 
+ 
+-struct CCombatAbilityBlockingData_Retail : CCombatAbilityData_Retail {
++struct CCombatAbilityBlockingData_Retail : CCombatAbilityData {
+     float BlockAngle;                                       // +0x18
+     bool  BlockCanBeBroken;                                 // +0x1c
+     bool  ForceRecoilWhenBlocking;                          // +0x1d
+@@ -36,7 +36,7 @@
+ 
+ CCombatAbilityBlockingData_Retail& CCombatAbilityBlockingData_Retail::operator=(const CCombatAbilityBlockingData_Retail& other)
+ {
+-    CCombatAbilityData_Retail::operator=(other);
++    CCombatAbilityData::operator=(other);
+     BlockAngle = other.BlockAngle;
+     BlockCanBeBroken = other.BlockCanBeBroken;
+     ForceRecoilWhenBlocking = other.ForceRecoilWhenBlocking;

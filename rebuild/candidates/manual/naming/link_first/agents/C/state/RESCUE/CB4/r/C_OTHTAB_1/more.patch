@@ -1,0 +1,712 @@
+diff --git a/rebuild/include/engine/CACompressor.h b/rebuild/include/engine/CACompressor.h
+index 3bae84e..5de167f 100644
+--- a/rebuild/include/engine/CACompressor.h
++++ b/rebuild/include/engine/CACompressor.h
+@@ -9,6 +9,9 @@ class CCompressionInfo;
+ class CACompressor : public CBaseClass {
+ public:
+     CACompressor(long);
++#ifdef FABLE_RETAIL_CACOMPRESSOR_WORKSPACE_CTOR
++    CACompressor(void* workspace, long workspace_size);          // 0x00A3AE70 (Ego_r.pdb, FableWin.pdb)
++#endif
+ #ifndef FABLE_RETAIL_CACOMPRESSOR_IMPLICIT_DTOR_PASS33
+     virtual ~CACompressor();
+ #endif
+diff --git a/rebuild/include/engine/CAIBrain.h b/rebuild/include/engine/CAIBrain.h
+index 6ba08e9..b3fec68 100644
+--- a/rebuild/include/engine/CAIBrain.h
++++ b/rebuild/include/engine/CAIBrain.h
+@@ -72,6 +72,9 @@ public:
+     unsigned char       _pad_0x10[0x4];                      // +0x10
+ #endif
+     CMainGameComponent* Component;                           // +0x14
++#ifdef FABLE_RETAIL_CAIBRAIN_LIFETIME
++    void OnKill();                                                       // 0x0088B6F0
++#endif
+ #ifdef FABLE_RETAIL_CAIBRAIN_FORCERESET
+     // Opt-in (agentNF5, 2026-11-10, row 0x006D5AB0 CThingAICreature::ForceAIReset): Ego_r.pdb / FableWin.pdb ?ForceReset@CAIBrain@@QAEXXZ,
+     // out of line at 0x0088BB60 (ForceAIReset tail-jumps to it with the PBrain item in ecx). Declaration only; no layout change.
+@@ -176,8 +179,13 @@ public:
+     bool                StateGroupUpdated;                   // +0x8e
+ #endif
+     bool                InitialisedCreaturePosition;         // +0x8f
++#ifdef FABLE_RETAIL_CAIBRAIN_LIFETIME   // opt-in (rows 0x0088C160, 0x0088BBE0): the two members with their types
++    CDefPointer<const CBrainDef> PBrainDef;                  // +0x90
++    std::vector<CBrainUpdateZone> UpdateZones;               // +0x94
++#else
+     CDefPointeeBase*    PBrainDef_Object;                    // +0x90 CDefPointer<CBrainDef_const_>::Object
+     unsigned char       UpdateZones[0xc];                    // +0x94 vector<CBrainUpdateZone,std::allocator<CBrainUpdateZone>_>
++#endif
+ #ifdef FABLE_RETAIL_FLIGHT_PASS29
+     const CBrainUpdateZone* PeekPCurrentUpdateZone() const { return PCurrentUpdateZone; }
+ #endif
+@@ -229,7 +237,9 @@ FABLE_STATIC_ASSERT_AT(132, offsetof(CAIBrain, UpdatingStateGroup) == 0x8d);
+ FABLE_STATIC_ASSERT_AT(133, offsetof(CAIBrain, StateGroupUpdated) == 0x8e);
+ #endif
+ FABLE_STATIC_ASSERT_AT(134, offsetof(CAIBrain, InitialisedCreaturePosition) == 0x8f);
++#ifndef FABLE_RETAIL_CAIBRAIN_LIFETIME
+ FABLE_STATIC_ASSERT_AT(135, offsetof(CAIBrain, PBrainDef_Object) == 0x90);
++#endif
+ FABLE_STATIC_ASSERT_AT(136, offsetof(CAIBrain, UpdateZones) == 0x94);
+ FABLE_STATIC_ASSERT_AT(137, offsetof(CAIBrain, PCurrentUpdateZone) == 0xa0);
+ FABLE_STATIC_ASSERT_AT(138, offsetof(CAIBrain, OnKillCalled) == 0xa4);
+diff --git a/rebuild/include/engine/CEngineScene.h b/rebuild/include/engine/CEngineScene.h
+index 3f1cfa9..6bbf292 100644
+--- a/rebuild/include/engine/CEngineScene.h
++++ b/rebuild/include/engine/CEngineScene.h
+@@ -21,10 +21,26 @@ class CShadowClipVolume;
+ class CEngineSceneMap;
+ class C2DVector;
+ #endif
++#ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
++// Opt-in (row 0x00B94D30): Ego_r.pdb record, 12 bytes, public members; the member UpdateStats below with its type. No layout change.
++class CEngineSceneUpdateStats {
++public:
++    unsigned long StaticPrimitivesAdded, MovingPrimitivesAdded, NonPersistentPrimitives;   // +00,+04,+08
++};
++#endif
+ class CEngineScene : public CBaseClassNonCopyable {
+ public:
+     void RenderEntireScene(EEngineRenderLayer layer);
+     void InvalidateBoundingBoxesAndDrawDistances(); // Ego_r00A46C40/FableWin02E21B80; native00B93500
++#ifdef FABLE_RETAIL_CENGINESCENE_ENUMERATESCENE
++    // Opt-in (row 0x00B320A0): Ego_r.pdb / FableWin.pdb ?EnumerateScene@CEngineScene@@QAEXAAVCEngineSceneEnumerator@@@Z, out of line in retail. Declaration only.
++public:
++    void EnumerateScene(class CEngineSceneEnumerator& enumerator);       // 0x00B93290
++#endif
++#ifdef FABLE_RETAIL_CENGINESCENE_ADDPRIMITIVE
++    // Opt-in (rows 0x00B94D30, 0x00BACDD0, 0x00B9AB30): Ego_r.pdb / FableWin.pdb ?AddPrimitive@CEngineScene@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z. Declaration only.
++    void AddPrimitive(CEngineInternalPrimitiveBase& primitive, unsigned long flags);   // 0x00B94D30
++#endif
+ #ifdef FABLE_RETAIL_CENGINESCENE_FRAMEEND
+     // Opt-in (LF3 link-first, 2026-12-19, row 0x00B94A30): Ego_r.pdb + FableWin.pdb ?FrameEnd@CEngineScene@@QAEXXZ (public) and the private
+     // ?ClearNonPersistent@CEngineScene@@AAEXXZ (retail 0x00B91980) it tail-calls; the per-frame update it calls first (retail 0x00B948E0) is
+@@ -72,7 +88,11 @@ private:
+     CEngineInternalPrimitiveBase* FirstNonPersistentPrimitive; // +24
+     CCharString Name; // +28
+     unsigned char RenderStats[12]; // +2C map<EEngineRenderLayer,CEngineSceneRenderStats>
++#ifdef FABLE_RETAIL_CENGINESCENE_UPDATESTATS
++    CEngineSceneUpdateStats UpdateStats; // +38
++#else
+     unsigned char UpdateStats[12]; // +38 CEngineSceneUpdateStats
++#endif
+     unsigned long CurrentOcclusionMask, OcclusionGroupDelay, OcclusionMinGroupSize; // +44,+48,+4C
+     float MaxPrimitiveCellSizeRatio, MaxAveragePrimitivesPerCell; // +50,+54
+     unsigned long PreloadFramesMoving; // +58
+diff --git b/rebuild/include/engine/CEngineSceneEnumerator.h b/rebuild/include/engine/CEngineSceneEnumerator.h
+new file mode 100644
+index 0000000..d0bf3ea
+--- /dev/null
++++ b/rebuild/include/engine/CEngineSceneEnumerator.h
+@@ -0,0 +1,17 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#ifndef FABLE_ENGINE_CENGINESCENEENUMERATOR_H
++#define FABLE_ENGINE_CENGINESCENEENUMERATOR_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveBase;
++#include "engine/CBaseClassNonCopyable.h"
++class CEngineSceneEnumerator : public CBaseClassNonCopyable {
++public:
++#ifdef FABLE_RETAIL_CENGINESCENEENUMERATOR_CTOR_DECL   // row 0x00B31D80 alone: the constructor is compiler-made in the PDBs
++    CEngineSceneEnumerator();
++#endif
++    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase&) = 0;                                                        // slot 1 (new)
++    // the destructor is implicit (compiler-made in the PDBs)
++};
++#endif
++#endif
+diff --git a/rebuild/include/engine/CEngineSceneEnumeratorResetVisibilityRatio.h b/rebuild/include/engine/CEngineSceneEnumeratorResetVisibilityRatio.h
+index 194ea46..6adae77 100644
+--- a/rebuild/include/engine/CEngineSceneEnumeratorResetVisibilityRatio.h
++++ b/rebuild/include/engine/CEngineSceneEnumeratorResetVisibilityRatio.h
+@@ -1,3 +1,24 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CENGINESCENEENUMERATORRESETVISIBILITYRATIO
++#ifndef FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
++#define FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
++#include "rebuild_abi.h"
++class CEngineInternalPrimitiveBase;
++#ifndef FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#define FABLE_RETAIL_VT_CENGINESCENEENUMERATOR
++#endif
++#include "engine/CEngineSceneEnumerator.h"
++#include "engine/EEngineOcclusionLayer.h"
++class CEngineSceneEnumeratorResetVisibilityRatio : public CEngineSceneEnumerator {
++public:
++    virtual void ProcessPrimitive(CEngineInternalPrimitiveBase&);                                                            // slot 1 0x00B900A0
++    // the destructor is implicit (compiler-made in the PDBs)
++    CEngineSceneEnumeratorResetVisibilityRatio(EEngineOcclusionLayer layer);                                                   // 0x00B36C00
++public:   // members: flat class of this header
++    EEngineOcclusionLayer OcclusionLayer;                    // +0x04
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
+ #define FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -15,8 +36,8 @@ struct CEngineSceneEnumeratorResetVisibilityRatio {
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CEngineSceneEnumeratorResetVisibilityRatio) == 0x8);
+-FABLE_STATIC_ASSERT(offsetof(CEngineSceneEnumeratorResetVisibilityRatio, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CEngineSceneEnumeratorResetVisibilityRatio, OcclusionLayer) == 0x4);
++FABLE_STATIC_ASSERT_AT(18, sizeof(CEngineSceneEnumeratorResetVisibilityRatio) == 0x8);
++FABLE_STATIC_ASSERT_AT(19, offsetof(CEngineSceneEnumeratorResetVisibilityRatio, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(20, offsetof(CEngineSceneEnumeratorResetVisibilityRatio, OcclusionLayer) == 0x4);
+ 
+ #endif // FABLE_ENGINE_CENGINESCENEENUMERATORRESETVISIBILITYRATIO_H
+diff --git a/rebuild/include/engine/CFailedAllocationHandler.h b/rebuild/include/engine/CFailedAllocationHandler.h
+index 3fe127d..b5587fe 100644
+--- a/rebuild/include/engine/CFailedAllocationHandler.h
++++ b/rebuild/include/engine/CFailedAllocationHandler.h
+@@ -4,8 +4,12 @@
+ // Ego_r TPI0xb5fe; retail vtable0129b874.
+ class CFailedAllocationHandler {
+ public:
++#ifdef FABLE_RETAIL_CFAILEDALLOCATIONHANDLER_DTOR_INLINE
++    virtual ~CFailedAllocationHandler() { }                  // Opt-in (row 0x00BD9ED0): retail expands it, here and in 0x009D5140
++#else
+     virtual ~CFailedAllocationHandler();
++#endif
+     virtual bool HandleFailedAllocation(unsigned long)=0;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CFailedAllocationHandler)==4);
++FABLE_STATIC_ASSERT_AT(10, sizeof(CFailedAllocationHandler)==4);
+ #endif
+diff --git a/rebuild/include/engine/CJoystick.h b/rebuild/include/engine/CJoystick.h
+index 73610dc..22c4df0 100644
+--- a/rebuild/include/engine/CJoystick.h
++++ b/rebuild/include/engine/CJoystick.h
+@@ -1,3 +1,57 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CJOYSTICK
++#ifndef FABLE_ENGINE_CJOYSTICK_H
++#define FABLE_ENGINE_CJOYSTICK_H
++#include "rebuild_abi.h"
++class CInputManager;
++class C2DVector;
++class CInputEvent;
++class CInputEventScanInfo;
++class CJoystick {
++public:
++    class CActiveRumble;
++    class CInitRumble;
++protected:
++    virtual bool EventScanStart(CInputEventScanInfo*, CInputEvent*) const;                                                   // slot 0 0x009E4230
++    virtual bool EventScanNext(CInputEventScanInfo*, CInputEvent*) const;                                                    // slot 1 0x009E4280
++    virtual void EventScanEnd(CInputEventScanInfo*) const;                                                                   // slot 2 0x009E41C0
++    virtual float GetXAxis() = 0;                                                                                            // slot 3 0x00BFEA08
++    virtual float GetYAxis() = 0;                                                                                            // slot 4 0x00BFEA08
++    virtual float GetXAxis2() = 0;                                                                                           // slot 5 0x00BFEA08
++    virtual float GetYAxis2() = 0;                                                                                           // slot 6 0x00BFEA08
++public:
++    virtual void SetAxes(const C2DVector&) = 0;                                                                              // slot 7 0x00BFEA08
++    virtual long GetJoystickDeviceNumber() const = 0;                                                                        // slot 8 0x00BFEA08
++    virtual ~CJoystick();                                                                                                    // slot 9 0x009E4980
++    virtual void Update();                                                                                                   // slot 10 0x009E41B0
++    virtual void UpdateInsertionsAndRemovals(unsigned long, unsigned long);                                                  // slot 11 0x009E4930
++    virtual bool SetExclusiveMode(bool);                                                                                     // slot 12 0x009E41A0
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long) = 0;                                                             // slot 13 0x00BFEA08
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const = 0;                                                // slot 14 0x00BFEA08
++    virtual void Clear();                                                                                                    // slot 15 0x009E4940
++    virtual void SetHasInputFocus(bool);                                                                                     // slot 16 0x009E4950
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool) = 0;                                                   // slot 17 0x00BFEA08
++    virtual void ClearAllRumbles() = 0;                                                                                      // slot 18 0x00BFEA08
++    CJoystick(CInputManager& manager, bool exclusive);                                                                        // 0x009E43B0
++public:
++#ifdef FABLE_RETAIL_CJOYSTICK_TYPED_MEMBERS
++    // The members with their types (Ego_r.pdb); needs engine/CInputEvent.h, engine/CMaintainedEvent.h and stlport/fable_containers.h before this header.
++    CInputEvent    EventStore[64];                           // +0x04
++    CInputManager& InputManager;                             // +0xd04
++    bool           ExclusiveMode;                            // +0xd08
++    std::list<CMaintainedEvent> MaintainedEventsList;        // +0xd0c
++#else
++    unsigned char  EventStore[0xd00];                        // +0x04 CInputEvent[64]
++    CInputManager* InputManager;                             // +0xd04
++    bool           ExclusiveMode;                            // +0xd08
++    unsigned char  _pad_0xd09[0x3];                          // +0xd09
++    unsigned char  MaintainedEventsList[0x4];                // +0xd0c list<CMaintainedEvent>
++#endif
++    long           NoStoredEvents;                           // +0xd10
++    long           NoEventScansRunning;                      // +0xd14
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CJOYSTICK_H
+ #define FABLE_ENGINE_CJOYSTICK_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CJoystickDX.h b/rebuild/include/engine/CJoystickDX.h
+index 3c7968b..064f629 100644
+--- a/rebuild/include/engine/CJoystickDX.h
++++ b/rebuild/include/engine/CJoystickDX.h
+@@ -1,3 +1,12 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++#ifndef FABLE_RETAIL_VT_CJOYSTICK
++#define FABLE_RETAIL_VT_CJOYSTICK
++#endif
++#ifndef FABLE_RETAIL_CJOYSTICKDX
++#define FABLE_RETAIL_CJOYSTICKDX
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CJOYSTICKDX_H
+ #define FABLE_ENGINE_CJOYSTICKDX_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+@@ -77,15 +86,38 @@ struct IDirectInputDevice8W {
+     virtual long __stdcall Poll();                                                  // slot 25 (+0x64)
+ #endif
+ };
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++class C2DVector;
++#endif
+ #pragma pack(push, 1)
+ class CJoystickDX : public CJoystick {
++#ifdef FABLE_RETAIL_VT_CJOYSTICKDX
++protected:
++    virtual float GetXAxis();                                                                                                // slot 3 0x00AB6AD0
++    virtual float GetYAxis();                                                                                                // slot 4 0x00AB6AE0
++    virtual float GetXAxis2();                                                                                               // slot 5 0x00AB6AF0
++    virtual float GetYAxis2();                                                                                               // slot 6 0x00AB6B00
++public:
++    virtual void SetAxes(const C2DVector&);                                                                                  // slot 7 0x00AB78E0
++    virtual long GetJoystickDeviceNumber() const;                                                                            // slot 8 0x00AB7900
++    virtual void Update();                                                                                                   // slot 10 0x00AB78D0
++    virtual bool SetExclusiveMode(bool);                                                                                     // slot 12 0x00AB6DE0
++    virtual CJoystick::CActiveRumble* GetRumbleWithID(long);                                                                 // slot 13 0x00AB7910
++    virtual const CJoystick::CActiveRumble* PeekRumbleWithID(long) const;                                                    // slot 14 0x00AB7920
++    virtual void SetHasInputFocus(bool);                                                                                     // slot 16 0x00AB6D10
++    virtual void AddRumble(long, const CJoystick::CInitRumble&, bool);                                                       // slot 17 0x00AB7930
++    virtual void ClearAllRumbles();                                                                                          // slot 18 0x00AB7940
++private:
++#endif
+ public:
+     virtual ~CJoystickDX();                                  // 0x00AB6A90
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_UPDATEEVENTS
+     // Retail opt-in (chunk 792): Ego_r.pdb ?SetHasInputFocus@CJoystickDX@@UAEX_N@Z (slot 16, 0x00AB6D10), the protected
+     // ?UpdateAcquired@CJoystickDX@@IAEXXZ (out of line at 0x00AB6D60 and expanded in place inside UpdateEvents, so defined
+     // here with the landed row's body) and ?UpdateEvents@CJoystickDX@@IAE_NXZ.
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void SetHasInputFocus(bool focus);               // slot 16 0x00AB6D10
++#endif
+ protected:
+     void UpdateAcquired()                                    // 0x00AB6D60
+     {
+@@ -118,10 +150,18 @@ public:
+     // 0x00AB6AF0 vtable 0x0129EA7C slot 5: ?GetXAxis2@CJoystickDX@@MAEMXZ (Ego_r.pdb + FableWin.pdb)
+     // 0x00AB6B00 vtable 0x0129EA7C slot 6: ?GetYAxis2@CJoystickDX@@MAEMXZ (Ego_r.pdb + FableWin.pdb)
+ protected:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetXAxis();                                         // 0x00AB6AD0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetYAxis();                                         // 0x00AB6AE0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetXAxis2();                                        // 0x00AB6AF0
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual float GetYAxis2();                                        // 0x00AB6B00
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_RUMBLE_DECLS
+@@ -131,16 +171,22 @@ public:
+     // 0x00AB7910 vtable 0x0129EA7C slot 13: ?GetRumbleWithID@CJoystickDX@@UAEPAVCActiveRumble@CJoystick@@J@Z
+     // 0x00AB7920 vtable 0x0129EA7C slot 14: ?PeekRumbleWithID@CJoystickDX@@UBEPBVCActiveRumble@CJoystick@@J@Z
+ public:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual CActiveRumble* GetRumbleWithID(long id);                      // 0x00AB7910
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual const CActiveRumble* PeekRumbleWithID(long id) const;       // 0x00AB7920
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_SELFROWS_HP_DEV2P1_2
+     // autoport opt-in (add-only, off by default): retail declarations this header lacks (Ego_r.pdb / FableWin.pdb spellings).
+     // row 0x00AB78E0: ?SetAxes@CJoystickDX@@UAEXABVC2DVector@@@Z
+ public:
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void SetAxes(class C2DVector const & v);
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_CTOR
+     // Opt-in (row 0x00A60050 CInputManagerDX::CInputManagerDX, kit LF2_INPUTDX_1): the constructor it calls (Ego_r.pdb + FableWin.pdb
+     // ??0CJoystickDX@@QAE@AAVCInputManagerDX@@_N@Z, 0x00AB7850) and the three overrides of FABLE_RETAIL_CJOYSTICK_VIRTUALS pure slots
+@@ -148,15 +194,23 @@ public:
+     // Use with FABLE_RETAIL_CJOYSTICKDX_RTTI_DECLS, _RUMBLE_DECLS and _SELFROWS_HP_DEV2P1_2. Declarations only; no layout change.
+ public:
+     CJoystickDX(CInputManagerDX& inputManager, bool exclusiveMode);                       // 0x00AB7850
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual long GetJoystickDeviceNumber() const;                                          // slot 8  0x00AB7900 ?GetJoystickDeviceNumber@CJoystickDX@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void AddRumble(long id, const CInitRumble& rumble, bool replace);              // slot 17 0x00AB7930 ?AddRumble@CJoystickDX@@UAEXJABVCInitRumble@CJoystick@@_N@Z
++#endif
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual void ClearAllRumbles();                                                        // slot 18 0x00AB7940 ?ClearAllRumbles@CJoystickDX@@UAEXXZ
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CJOYSTICKDX_ENUMANDINIT
+     // Opt-in (MC2, rows 0x00AB6B10 / 0x00AB6DE0): the DirectInput device-enumeration callback. Ego_r.pdb (0x00C57100) + FableWin.pdb (0x034BA430)
+     // ?EnumAndInit@CJoystickDX@@KGHPBUDIDEVICEINSTANCEW@@PAX@Z (protected static, __stdcall, BOOL). Declaration only; no layout change.
+     // Row 0x00AB6DE0 (its port onto this header): the slot 12 override that passes EnumAndInit to IDirectInput8W::EnumDevices.
++#ifndef FABLE_RETAIL_VT_CJOYSTICKDX
+     virtual bool SetExclusiveMode(bool exclusive);                                                  // slot 12 0x00AB6DE0
++#endif
+ protected:
+     static int __stdcall EnumAndInit(const struct DIDEVICEINSTANCEW* instance, void* context);   // 0x00AB6B10
+ public:
+diff --git b/rebuild/include/engine/CKeyboardDX.h b/rebuild/include/engine/CKeyboardDX.h
+new file mode 100644
+index 0000000..2395122
+--- /dev/null
++++ b/rebuild/include/engine/CKeyboardDX.h
+@@ -0,0 +1,30 @@
++#ifndef FABLE_ENGINE_CKEYBOARDDX_H
++#define FABLE_ENGINE_CKEYBOARDDX_H
++// Names, types and access from Ego_r.pdb and FableWin.pdb (class record CKeyboardDX : CKeyboard); offsets and the class table 0x0129EA60 (6 slots) from Fable.exe.
++// The base ends at +0x3414 in Fable.exe (its STLport list has 4 bytes), 8 bytes before the end in Ego_r.pdb.
++#include "rebuild_abi.h"
++#include "stlport/fable_containers.h"
++#include "engine/CInputEvent.h"
++#include "engine/CMaintainedEvent.h"
++#define FABLE_RETAIL_CKEYBOARD
++#include "engine/CKeyboard.h"
++#include "engine/DirectInputDevice8.h"
++class CInputManagerDX;
++class CKeyboardDX : public CKeyboard {
++public:
++    CKeyboardDX(CInputManagerDX& manager, bool exclusive);               // 0x00AB64E0
++    virtual ~CKeyboardDX();                                              // slot 0  0x00AB6A50 (??1 0x00AB5FC0)
++    virtual bool Update();                                               // slot 1
++    virtual bool SetExclusiveMode(bool exclusive);                       // slot 2  0x00AB6450
++    virtual void SetHasInputFocus(bool focus);                           // slot 3
++    virtual bool GetKeyName(EInputKey key, CWideString& name) const;     // slot 4  0x00AB6180
++    virtual bool IsKeyPressed(EInputKey key);                            // slot 5
++private:
++    CInputManagerDX&      InputManagerDX;                                // +0x3414
++    IDirectInputDevice8W* DKeyboard;                                     // +0x3418
++    unsigned char         KeyStates[256];                                // +0x341c
++    unsigned short        InputKeyToDXKey[122];                          // +0x351c
++    bool                  Acquired;                                      // +0x3610
++};
++FABLE_STATIC_ASSERT(sizeof(CKeyboardDX) == 0x3614);
++#endif
+diff --git a/rebuild/include/engine/CMovableResourceMemoryPool.h b/rebuild/include/engine/CMovableResourceMemoryPool.h
+index 6d03111..9096742 100644
+--- a/rebuild/include/engine/CMovableResourceMemoryPool.h
++++ b/rebuild/include/engine/CMovableResourceMemoryPool.h
+@@ -19,9 +19,11 @@ virtual void MoveResource(void *,long,void *,void *,unsigned long);
+ virtual bool CanMoveResource(void *,long);
+ virtual void ValidateResource(void *);
+ public:
++#ifndef FABLE_RETAIL_CMOVABLERESOURCEMEMORYPOOL_IMPLICIT_DTOR // retail opt-in: the compiler's own; 0x00A62F90 calls ~CHandleBasedMemoryPool directly
+ virtual ~CMovableResourceMemoryPool();
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMovableResourceMemoryPool)==0x464);
++FABLE_STATIC_ASSERT_AT(24, sizeof(CMovableResourceMemoryPool)==0x464);
+ #endif
+ #else
+ #ifndef FABLE_ENGINE_CMOVABLERESOURCEMEMORYPOOL_H
+diff --git a/rebuild/include/engine/CNavigatorAStar.h b/rebuild/include/engine/CNavigatorAStar.h
+index bbf622e..f8ae1cb 100644
+--- a/rebuild/include/engine/CNavigatorAStar.h
++++ b/rebuild/include/engine/CNavigatorAStar.h
+@@ -1,3 +1,15 @@
++// Virtual functions as in both PDBs and in the retail table (slot addresses beside them); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVIGATORASTAR
++#ifndef FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_BASE_OBJECT
++#endif
++#ifndef FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_CCLASS
++#endif
++#ifndef FABLE_RETAIL_CNAVIGATORBASE
++#define FABLE_RETAIL_CNAVIGATORBASE
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVIGATORASTAR_H
+ #define FABLE_ENGINE_CNAVIGATORASTAR_H
+ #ifdef FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
+@@ -15,15 +27,42 @@ float FABLE_FASTCALL GFGet2DDistance(const C2DVector&,const C2DVector&);
+ #include "stlport/fable_map.h"
+ // Layout: both original PDB types; native states24,three blocked nodes30/40/50,
+ // OpenList60,Route8c,flagsbc..c3. Real containers replace inherited opaque arrays.
++#ifdef FABLE_RETAIL_VT_CNAVIGATORASTAR
++class C2DVector;
++class C3DVector;
++namespace std { template<class, class> class vector; template<class, class> struct pair; template<class> class allocator; }
++#endif
+ class CNavigatorAStar:public CNavigatorBase {
++#ifdef FABLE_RETAIL_VT_CNAVIGATORASTAR
++public:
++    virtual ~CNavigatorAStar();                                                                                              // slot 0 0x00A224D0
++    virtual ENavigatorReturn MoveToPos(const C3DVector&, const C3DVector&, float, C3DVector&, bool, bool, bool, bool, bool, bool, float); // slot 3 0x00A1FB00
++    virtual ENavigatorReturn MoveToPosProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float); // slot 4 0x00A1FB50
++    virtual ENavigatorReturn MoveToNavLineOfSightProximity(const C3DVector&, const C3DVector&, float, float, C3DVector&, bool, bool, bool, bool, bool, bool, float); // slot 5 0x00A1FBA0
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const;                                            // slot 7 0x00A1B5A0
++    virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const;                         // slot 6 0x00A1BA10
++    virtual bool GetNearestNavigablePosTo(const C3DVector&, float, C3DVector&) const;                                        // slot 8 0x00A1AB40
++    virtual bool CanNavigateToPos(const C3DVector&, const C3DVector&, float, bool) const;                                    // slot 9 0x00A1BCA0
++    virtual bool IsNavLineOfSightClear(const C3DVector&, const C3DVector&) const;                                            // slot 10 0x00A1AF00
++    virtual bool IsNewDestinationGoingToCauseRestart(const C3DVector&, float) const;                                         // slot 11 0x00A1ABF0
++    virtual const C3DVector& GetCurrentDestination() const;                                                                  // slot 12 0x00A224C0
++    virtual void CalculateRouteFromTo(const C3DVector&, const C3DVector&, std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&); // slot 14 0x00A1D5D0
++    virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char>,std::allocator<std::pair<C2DVector,unsigned char> > >&, const C3DVector&); // slot 15 0x00A1E370
++    virtual void CreateLineList(std::vector<C3DVector,std::allocator<C3DVector> >&);                                         // slot 17 0x00A1BFC0
++    virtual void Interrupt();                                                                                                // slot 18 0x00A1A150
++    virtual void CalculateNavigableWidthOfLine(const C3DVector&, const C3DVector&, float&, float&);                          // slot 19 0x00A1DF60
++private:
++#endif
+ #ifdef FABLE_NAV_ROUTE_TEST_FIXTURE
+  friend class CNavRouteFixture;
+ #endif
+ #ifdef FABLE_RETAIL_CNAVIGATORASTAR_PRECALC_ROUTE
+ public:
+  // Ego_r and FableWin: CNavigatorAStar overrides slot 15 of the navigator base.
++#ifndef FABLE_RETAIL_VT_CNAVIGATORASTAR
+  virtual void InitialiseFromPreCalculatedRoute(const C3DVector&, const std::vector<std::pair<C2DVector,unsigned char> >&, const C3DVector&);
+ #endif
++#endif
+ private:
+ #ifdef FABLE_RETAIL_CNAVIGATORASTAR_CTOR_PASS23
+  // Both PDBs: Ego_r00b88fc0 and FableWin031a7370; original private constructor.
+@@ -141,18 +180,26 @@ private:
+     C3DVector GetPosInDirection(const C3DVector&, const C2DVector&, float) const;
+ public:
+     // Retail opt-in (Codex pass 24): both PDBs and the native virtual dispatch.
++#ifndef FABLE_RETAIL_VT_CNAVIGATORASTAR
+     virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, bool) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CNAVIGATORASTAR
+     virtual C3DVector GetRandomNavigablePos(const C3DVector&, float, const C2DVector&, float) const;
+ #endif
++#endif
+ public:
+  virtual void UpdateLastPosition(const C3DVector &);
+ public:
+  void UpdateGoal(const C3DVector &, C2DVector, C2DVector);
+ public:
++#ifndef FABLE_RETAIL_VT_CNAVIGATORASTAR
+  void CalculateNavigableWidthOfLine(const C3DVector&);
++#endif
+ #ifdef FABLE_RETAIL_CNAVIGATORASTAR_MOVETOWARD_PASS26
++#ifndef FABLE_RETAIL_VT_CNAVIGATORASTAR
+  void CalculateNavigableWidthOfLine(const CNavWayPoint&,const CNavWayPoint&,float&,float&,bool);
+ #endif
++#endif
+ };
+ #ifdef FABLE_RETAIL_CNAVIGATORASTAR_SEARCH_PASS23
+ class CAStarStateTotalGreaterThan:public std::binary_function<const CNavigatorAStar::CAStarState*,const CNavigatorAStar::CAStarState*,bool> {
+diff --git a/rebuild/include/engine/CNavigatorFlyer.h b/rebuild/include/engine/CNavigatorFlyer.h
+index 2d4c22d..c6dd36c 100644
+--- a/rebuild/include/engine/CNavigatorFlyer.h
++++ b/rebuild/include/engine/CNavigatorFlyer.h
+@@ -12,6 +12,13 @@ protected:
+  // Ego_r 00B84070 and FableWin 031A5480 agree on protected access and both references.
+  CNavigatorFlyer(CNavigatorManager&,const CNavigatorExternalInterface&);
+ public:
++#endif
++#ifdef FABLE_RETAIL_CNAVIGATORFLYER_CREATE
++ // Opt-in (row 0x00A18F70): both PDBs; Fable.exe has the protected constructor expanded in Create only. Without _CTOR_PASS31.
++ static CNavigatorFlyer* __fastcall Create(CNavigatorManager& manager, const CNavigatorExternalInterface& external_interface);   // 0x00A18F70
++protected:
++ CNavigatorFlyer(CNavigatorManager& manager, const CNavigatorExternalInterface& external_interface) : CNavigatorBase(manager, 4, external_interface) {}
++public:
+ #endif
+  virtual ENavigatorReturn MoveToPos(const C3DVector&,const C3DVector&,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
+  virtual ENavigatorReturn MoveToPosProximity(const C3DVector&,const C3DVector&,float,float,C3DVector&,bool,bool,bool,bool,bool,bool,float);
+diff --git a/rebuild/include/engine/CNavigatorManager.h b/rebuild/include/engine/CNavigatorManager.h
+index fe80119..14f49a6 100644
+--- a/rebuild/include/engine/CNavigatorManager.h
++++ b/rebuild/include/engine/CNavigatorManager.h
+@@ -1,3 +1,35 @@
++// Complete class (bases, virtual functions in slot order, access and signatures from both PDBs; slot addresses from the retail table); off by default.
++#ifdef FABLE_RETAIL_VT_CNAVIGATORMANAGER
++#ifndef FABLE_ENGINE_CNAVIGATORMANAGER_H
++#define FABLE_ENGINE_CNAVIGATORMANAGER_H
++#include "rebuild_abi.h"
++class CClassTypeInit;
++#ifndef FABLE_RETAIL_CCLASSFACTORY
++#define FABLE_RETAIL_CCLASSFACTORY
++#endif
++#include "engine/CClassFactory.h"
++#ifdef FABLE_RETAIL_VT_CNAVIGATORMANAGER_MEMBERS
++#include "engine/CNavigatorQueueManager.h"
++class CNavQuadTreeMap;
++class CNavigatorManagerExternalInterface;
++#endif
++class CNavigatorManager : public CClassFactory {
++public:
++    virtual void AddNewClassType(const CClassTypeInit&);                                                                     // slot 1 0x00A17590
++    // the destructor is implicit (compiler-made in the PDBs)
++#ifdef FABLE_RETAIL_VT_CNAVIGATORMANAGER_MEMBERS
++    // Members: Ego_r.pdb names, retail offsets as in the flat class below.
++    CNavigatorManager(unsigned long number_of_layers, unsigned long* seed, const CNavigatorManagerExternalInterface& external_interface);   // 0x00A15680
++private:
++    unsigned long*                      Seed;                                  // +0x1c
++    long                                NumberOfNodeExaminationsLeftThisFrame; // +0x20
++    std::list<CNavQuadTreeMap>          QuadTrees;                             // +0x24
++    const CNavigatorManagerExternalInterface* PInterface;                      // +0x28
++    CNavigatorQueueManager              QueueManager;                          // +0x2c
++#endif
++};
++#endif
++#endif
+ #ifndef FABLE_ENGINE_CNAVIGATORMANAGER_H
+ #define FABLE_ENGINE_CNAVIGATORMANAGER_H
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+diff --git a/rebuild/include/engine/CPhysicsMeshInfo.h b/rebuild/include/engine/CPhysicsMeshInfo.h
+index f40992a..264e8f8 100644
+--- a/rebuild/include/engine/CPhysicsMeshInfo.h
++++ b/rebuild/include/engine/CPhysicsMeshInfo.h
+@@ -16,6 +16,9 @@ public:
+     virtual unsigned long Sizeof() const;
+ private:
+     virtual void Reset();
++#ifdef FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_ACCESS   // opt-in (row 0x00A2B630): its emission helper names the private class
++public:
++#endif
+     class CMeshData;
+     CIVCountedPointer<CMeshData> MeshData;
+ };
+diff --git a/rebuild/include/engine/CRenderManagerCore.h b/rebuild/include/engine/CRenderManagerCore.h
+index 29a413f..f1b1521 100644
+--- a/rebuild/include/engine/CRenderManagerCore.h
++++ b/rebuild/include/engine/CRenderManagerCore.h
+@@ -44,6 +44,13 @@ typedef long HRESULT;
+ #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
+ #include "engine/CSystemFont.h"
+ #endif
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
++// Opt-in (row 0x00A0AFE0, the constructor): the member at +0x3A48 with its class (Ego_r.pdb), so that its own constructor sets it. No layout change.
++#ifndef FABLE_RETAIL_CPIXELFORMAT
++#define FABLE_RETAIL_CPIXELFORMAT
++#endif
++#include "engine/CPixelFormat.h"
++#endif
+ class C2DBoxF;
+ class C2DBoxI;
+ class CDisplayManager;
+@@ -541,7 +548,11 @@ public:
+     CDisplayManager*       DisplayManager;                               // +0x3a3c
+     float                  LastRenderEndTime;                            // +0x3a40
+     long                   NoTrisPerSecond;                              // +0x3a44
++#ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SCREENPIXELFORMAT
++    CPixelFormat           ScreenPixelFormat;                            // +0x3a48
++#else
+     long                   ScreenPixelFormat_FormatIndex;                // +0x3a48 CPixelFormat::FormatIndex
++#endif
+ #ifdef FABLE_RETAIL_CRENDERMANAGERCORE_SYSTEMFONT
+     // Chunk 761 (row 0x00A0B060 ~CRenderManagerCore): the typed member (engine/CSystemFont.h, same 8 bytes); its implicit destructor
+     // is the out-of-line ~CInitBaseClass 0x0099A410 call. Needs FABLE_RETAIL_CINITBASECLASS.
+diff --git a/rebuild/include/engine/CResourceList.h b/rebuild/include/engine/CResourceList.h
+index d16904d..669c5bd 100644
+--- a/rebuild/include/engine/CResourceList.h
++++ b/rebuild/include/engine/CResourceList.h
+@@ -17,6 +17,10 @@ public:
+ #endif
+ #ifdef FABLE_RETAIL_CRESOURCE_UNLOAD_NEXT_PASS33
+     bool UnloadNextResource(unsigned long min_size);
++#endif
++#ifdef FABLE_RETAIL_CRESOURCELIST_CTOR
++    // Opt-in (rows 0x009FC570, 0x009FC5F0): ??0CResourceList@@QAE@XZ. A declaration only.
++    CResourceList();                                                     // 0x009FC570
+ #endif
+     virtual ~CResourceList();
+     virtual bool HandleFailedAllocation(unsigned long);
+diff --git a/rebuild/include/engine/CSteeringAgent.h b/rebuild/include/engine/CSteeringAgent.h
+index 202c27a..b78b385 100644
+--- a/rebuild/include/engine/CSteeringAgent.h
++++ b/rebuild/include/engine/CSteeringAgent.h
+@@ -48,6 +48,10 @@ public:
+     float PeekBestDistRight() const { return BestDistRight; }
+     float PeekBestDistLeft() const { return BestDistLeft; }
+ #endif
++#ifdef FABLE_RETAIL_CSTEERINGAGENT_CREATELINELIST
++ // Opt-in (row 0x00A1BFC0): Ego_r.pdb and FableWin.pdb ?CreateLineList@CSteeringAgent@@QAEXAAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@@Z.
++ void CreateLineList(std::vector<C3DVector, std::allocator<C3DVector> >& lines);   // 0x00A1B470
++#endif
+ #ifdef FABLE_RETAIL_CSTEERINGAGENT_MOVETOWARD_PASS26
+  // Both PDBs and original031ac720 dispatch/accessor chain.
+  void SetCurrentMaxSpeed(float speed){CurrentMaxSpeed=speed;}
+diff --git a/rebuild/include/engine/CSuspendableProcessMicrothread.h b/rebuild/include/engine/CSuspendableProcessMicrothread.h
+index ef38ae0..ecdd4d3 100644
+--- a/rebuild/include/engine/CSuspendableProcessMicrothread.h
++++ b/rebuild/include/engine/CSuspendableProcessMicrothread.h
+@@ -13,7 +13,18 @@
+ #include "stlport/fable_containers.h"
+ #endif
+ 
++#ifdef FABLE_RETAIL_MICROTHREAD_NAMESPACE
++// Opt-in (rows 0x00A44740, 0x00A44620, 0x00A447D0): MicroThreadInfo is a class of the namespace MicroThread and the two functions stand beside it,
++// as in Ego_r.pdb and FableWin.pdb. Declarations only.
++namespace MicroThread {
++    class MicroThreadInfo;
++    MicroThreadInfo* FABLE_FASTCALL CreateMicroThread(void (* const entry)(void*), void* const argument);   // 0x009D8710
++    void FABLE_FASTCALL DeleteMicroThread(MicroThreadInfo* thread);      // 0x009D8640
++}
++using MicroThread::MicroThreadInfo;
++#else
+ struct MicroThreadInfo;
++#endif
+ 
+ class CSuspendableProcessMicrothread : public CASuspendableProcess {
+ public:
+diff --git a/rebuild/include/engine/CSystemManager.h b/rebuild/include/engine/CSystemManager.h
+index 7f1dccf..84d3d27 100644
+--- a/rebuild/include/engine/CSystemManager.h
++++ b/rebuild/include/engine/CSystemManager.h
+@@ -75,7 +75,11 @@ private:
+  CCountedPointer<CProfileManager> ProfileManager;
+  unsigned char SystemColours[100]; // CGuiColoursInfo SystemColours at0x100.
+  CWideString TempPath;
++#ifdef FABLE_RETAIL_CSYSTEMMANAGER_APPLICATIONNAME   // opt-in (rows 0x009A5800, 0x009A7440): the member with its type
++ CCharString ApplicationName;                                           // +0x168
++#else
+  unsigned char ApplicationName[4]; // CCharString ApplicationName at0x168.
++#endif
+  bool ForceMusicPlay;float ForceMusicPlayOffset;
+  bool (__fastcall* ErrorFunc)(ESystemCode);
+  bool (__fastcall* IMEMessageFunc)(HWND,unsigned int,unsigned int,long,long&);
+diff --git b/rebuild/include/engine/DirectInputDevice8.h b/rebuild/include/engine/DirectInputDevice8.h
+new file mode 100644
+index 0000000..7891b37
+--- /dev/null
++++ b/rebuild/include/engine/DirectInputDevice8.h
+@@ -0,0 +1,31 @@
++#ifndef FABLE_ENGINE_DIRECTINPUTDEVICE8_H
++#define FABLE_ENGINE_DIRECTINPUTDEVICE8_H
++// Microsoft DirectX 8 dinput.h (DIRECTINPUT_VERSION 0x0800, Unicode): the COM interfaces and records that the engine's DirectInput devices use, in the order of dinput.h.
++struct _GUID;
++struct DIDEVCAPS;
++struct DIDATAFORMAT;
++struct DIDEVICEOBJECTINSTANCEW;
++struct DIPROPHEADER { unsigned long dwSize, dwHeaderSize, dwObj, dwHow; };
++struct DIPROPDWORD { DIPROPHEADER diph; unsigned long dwData; };
++struct DIDEVICEOBJECTDATA;
++struct IDirectInputDevice8W {
++    virtual long __stdcall QueryInterface(const _GUID& riid, void** object) = 0;                       // slot 0
++    virtual unsigned long __stdcall AddRef() = 0;                                                      // slot 1
++    virtual unsigned long __stdcall Release() = 0;                                                     // slot 2 (+0x08)
++    virtual long __stdcall GetCapabilities(DIDEVCAPS* caps) = 0;                                       // slot 3
++    virtual long __stdcall EnumObjects(int (__stdcall* callback)(const DIDEVICEOBJECTINSTANCEW*, void*), void* ref, unsigned long flags) = 0;   // slot 4
++    virtual long __stdcall GetProperty(const _GUID& property, DIPROPHEADER* header) = 0;               // slot 5
++    virtual long __stdcall SetProperty(const _GUID& property, const DIPROPHEADER* header) = 0;         // slot 6 (+0x18)
++    virtual long __stdcall Acquire() = 0;                                                              // slot 7 (+0x1c)
++    virtual long __stdcall Unacquire() = 0;                                                            // slot 8 (+0x20)
++    virtual long __stdcall GetDeviceState(unsigned long size, void* data) = 0;                         // slot 9
++    virtual long __stdcall GetDeviceData(unsigned long size, DIDEVICEOBJECTDATA* data, unsigned long* count, unsigned long flags) = 0;   // slot 10
++    virtual long __stdcall SetDataFormat(const DIDATAFORMAT* format) = 0;                              // slot 11 (+0x2c)
++};
++struct IDirectInput8W {
++    virtual long __stdcall QueryInterface(const _GUID& riid, void** object) = 0;                       // slot 0
++    virtual unsigned long __stdcall AddRef() = 0;                                                      // slot 1
++    virtual unsigned long __stdcall Release() = 0;                                                     // slot 2
++    virtual long __stdcall CreateDevice(const _GUID& guid, IDirectInputDevice8W** device, void* outer) = 0;   // slot 3 (+0x0c)
++};
++#endif

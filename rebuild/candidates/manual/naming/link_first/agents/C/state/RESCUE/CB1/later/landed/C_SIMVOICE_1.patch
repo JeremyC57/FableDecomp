@@ -1,0 +1,530 @@
+diff --git a/rebuild/include/engine/CGameEventPackage.h b/rebuild/include/engine/CGameEventPackage.h
+index 4e69528108..022564c0d4 100644
+--- a/rebuild/include/engine/CGameEventPackage.h
++++ b/rebuild/include/engine/CGameEventPackage.h
+@@ -6,6 +6,10 @@
+ #ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE
+ class CGameEventPackage {
+ public:
++#ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE_CTOR
++    // Opt-in (row 0x00419323): Ego_r.pdb / FableWin.pdb ??0CGameEventPackage@@QAE@XZ, called out of line there. Declaration only.
++    CGameEventPackage();                                                // 0x00419220
++#endif
+     long GetTimeStamp() const { return TimeStamp; }
+ #ifdef FABLE_RETAIL_CGAMEEVENTPACKAGE_GETEVENTS
+     // Nested opt-in (NF52, row 0x00434A60 CDisplayEngine::ConfirmFeedbackGameEventPackage): Ego_r.pdb / FableWin.pdb
+diff --git a/rebuild/include/engine/CNetworkClient.h b/rebuild/include/engine/CNetworkClient.h
+index 23a2c23fbf..8d699d3e82 100644
+--- a/rebuild/include/engine/CNetworkClient.h
++++ b/rebuild/include/engine/CNetworkClient.h
+@@ -18,6 +18,9 @@ struct CNetworkPlayer;
+ #ifdef FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
+ #include "engine/CNetworkServer.h"
+ #endif
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_EVENTPACKAGE_MEMBER
++#include "engine/CGameEventPackage.h"
++#endif
+ class CNetworkClient : public CInitBaseClass {
+ public:
+ #ifdef FABLE_RETAIL_CNETWORKCLIENT_CTOR
+@@ -62,7 +65,12 @@ private:
+     unsigned char Server[8]; // CNetworkServer
+ #endif
+     unsigned char ReceiveBuffer[8192];
++#ifdef FABLE_RETAIL_CNETWORKCLIENT_EVENTPACKAGE_MEMBER
++    // Opt-in (row 0x00419323, the constructor): the member with its Ego_r.pdb type.
++    CGameEventPackage LocalEventPackage;                     // +0x2010
++#else
+     unsigned char LocalEventPackage[0x648]; // CGameEventPackage
++#endif
+     double LastUpdateTime;
+     bool FirstTime,Host,LocalGame;
+     const CNetworkPlayer* LocalPlayer;
+diff --git a/rebuild/include/engine/CSimVoice.h b/rebuild/include/engine/CSimVoice.h
+index b329d59bfd..e1f725a1b4 100644
+--- a/rebuild/include/engine/CSimVoice.h
++++ b/rebuild/include/engine/CSimVoice.h
+@@ -9,6 +9,10 @@ class CSimVoice : public CInitBaseClass {
+ public:
+     CVectorMap<EReactionSpeechType, long> Voices;
+ 
++#ifdef FABLE_RETAIL_CSIMVOICE_CTOR
++    // Opt-in (rows 0x00455E39 and 0x00455E72): Ego_r.pdb / FableWin.pdb ??0CSimVoice@@QAE@XZ, out of line in Fable.exe.
++    CSimVoice();                                             // 0x00455E39
++#endif
+     bool EntryExists(EReactionSpeechType type) const;
+ };
+ 
+diff --git a/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp b/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
+index 36900d0161..128466750a 100644
+--- a/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
++++ b/rebuild/src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp
+@@ -1,36 +1,14 @@
+-// CFrameRateSmoother::CFrameRateSmoother() -- base CInitBaseClass(), this vtable, then 3 members zeroed
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00419747, oracle length 29 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CInitBaseClass::CInitBaseClass ; xor eax,eax ; mov dword ptr [esi],offset CFrameRateSmoother::`vftable' ; mov [esi+0x8],eax ; mov [esi+0xc],eax ; mov [esi+0x10],eax ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CInitBaseClass() @ 0x0099A310, this class's vtable (0x0122F168, named
+-// through rtti-vtables.tsv), then the 3 consecutive dword members at +0x8..+0x10
+-// are zeroed from one cleared register. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 27 bodies.
+-class CInitBaseClass { public:
+-    virtual void v00();
+-    CInitBaseClass();                           // 0x0099A310
+-};
+-
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x8
+-    long m_01;                          // +0xc
+-    long m_02;                          // +0x10
+-    SZeroed() : m_00(0), m_01(0), m_02(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-struct CFrameRateSmoother : CInitBaseClass {
+-    unsigned char _pad[0x4];
+-    SZeroed m_data;                        // +0x8
+-    virtual void v00();
+-    CFrameRateSmoother();
+-};
++// CFrameRateSmoother::CFrameRateSmoother() -- the base is constructed, the Times array starts empty
++// Leaf: ??0CFrameRateSmoother@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00419747, 29 bytes.
++// Identity: the table it stores, 0x0122F168, is CFrameRateSmoother's (RTTI); Ego_r.pdb and FableWin.pdb have the constructor under this name. Callee: CInitBaseClass::CInitBaseClass 0x0099A310.
++//   The three zeroed words at +0x08 are the array Times; the other members stay as they are.
++// The unit also writes the class table and with it the deleting destructor 0x0041977D, an Option S thin row of it.
++#define FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#include "engine/CFrameRateSmoother.h"
++#pragma optimize("s",on)
+ 
+ CFrameRateSmoother::CFrameRateSmoother()
+-    : CInitBaseClass()
+-    , m_data()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d.cpp b/rebuild/src/compiled/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d.cpp
+index 71e0149bd4..a48c9f458e 100644
+--- a/rebuild/src/compiled/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d.cpp
++++ b/rebuild/src/compiled/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d.cpp
+@@ -1,10 +1,5 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct CFrameRateSmoother { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CFrameRateSmoother::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CFrameRateSmoother::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCFrameRateSmoother@@UAEPAXI@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00419747, whose file writes the class table and with it this function; it has no code of its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041977D, slot 0 of the class table 0x0122F168; the callees are named by the unit.
++#include "../src/compiled/00/41/CFrameRateSmoother_CFrameRateSmoother_00419747.cpp"
+diff --git a/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp b/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
+index fcda968651..1d9df55e23 100644
+--- a/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp
+@@ -1,40 +1,19 @@
+-// CNetworkClient::CNetworkClient() -- default constructor.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00419323, length 47 bytes.
+-// Manifest label "CAIStateGroup_GoToBed" is propagated; the vtable stored at +0, 0x0122EDAC, is CNetworkClient
+-// and the one stored at +8, 0x0122ED30, is CNetworkServer (rtti-vtables.tsv): the client embeds a server
+-// object. Callees: CInitBaseClass::CInitBaseClass @ 0x0099A310 (own base, and again as the embedded
+-// server's base through its inlined constructor), CGameEventPackage::CGameEventPackage @ 0x00419220 for
+-// the member at +0x2010.
+-//
+-// Shape: base ctor, own vtable, then the members in declaration order: the embedded CNetworkServer at
+-// +8 (inline ctor: base CInitBaseClass + its vtable; its body of 0x2008 bytes is not touched here) and
+-// the CGameEventPackage at +0x2010 constructed out of line. Member names are descriptive.
+-class CInitBaseClass { public:
+-    virtual void v00();
+-    CInitBaseClass();                           // 0x0099A310
+-};
+-
+-struct CNetworkServer : CInitBaseClass {        // vtable 0x0122ED30
+-    unsigned char _body[0x2004];                // +0x04 server state (socket table), untouched here
+-    virtual void v00();
+-    CNetworkServer() : CInitBaseClass() { }
+-};
+-
+-class CGameEventPackage { public:
+-    CGameEventPackage();                        // 0x00419220
+-};
+-
+-struct CNetworkClient : CInitBaseClass {        // vtable 0x0122EDAC
+-    long m_connection;                          // +0x04 (uninitialised here)
+-    CNetworkServer m_server;                    // +0x08
+-    CGameEventPackage m_package;                // +0x2010
+-    virtual void v00();
+-    CNetworkClient();
+-};
++// CNetworkClient::CNetworkClient() -- the base, the embedded server and the client's own event package are constructed
++// Leaf: ??0CNetworkClient@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00419323, 47 bytes.
++// Identity: the table it stores, 0x0122EDAC, is CNetworkClient's and the one at +0x08, 0x0122ED30, CNetworkServer's (RTTI); Ego_r.pdb and FableWin.pdb have the constructor under this name.
++//   Callees: CInitBaseClass::CInitBaseClass 0x0099A310 (its own base, and the server's through the server's inline constructor), CGameEventPackage::CGameEventPackage 0x00419220 for the member at +0x2010.
++// The unit also writes the class table and with it the deleting destructor 0x00419365, an Option S thin row of it.
++#define FABLE_RETAIL_CNETWORKCLIENT_UPDATE
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
++#define FABLE_RETAIL_CNETWORKCLIENT_EVENTPACKAGE_MEMBER
++#define FABLE_RETAIL_CNETWORKCLIENT_CTOR              // the constructor, and the destructor without a body: the deleting destructor calls 0x00419352
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE
++#define FABLE_RETAIL_CGAMEEVENTPACKAGE_CTOR
++#include "engine/CNetworkClient.h"
++#pragma optimize("s",on)
+ 
+ CNetworkClient::CNetworkClient()
+-    : CInitBaseClass()
+-    , m_server()
+-    , m_package()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/41/CNetworkClient_scalardeletingdestructor_00419365.cpp b/rebuild/src/compiled/00/41/CNetworkClient_scalardeletingdestructor_00419365.cpp
+index f3610f6f36..50bfe16744 100644
+--- a/rebuild/src/compiled/00/41/CNetworkClient_scalardeletingdestructor_00419365.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkClient_scalardeletingdestructor_00419365.cpp
+@@ -1,10 +1,5 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct CNetworkClient { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CNetworkClient::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CNetworkClient::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCNetworkClient@@UAEPAXI@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00419323, whose file writes the class table and with it this function; it has no code of its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00419365, slot 0 of the class table 0x0122EDAC; the callees are named by the unit.
++#include "../src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp"
+diff --git a/rebuild/src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp b/rebuild/src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp
+index 2ce91b4a73..41cbda67a5 100644
+--- a/rebuild/src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp
++++ b/rebuild/src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp
+@@ -1,14 +1,5 @@
+-// Leaf: ?ScalarDeletingDestructor@CNetworkServer@@QAEPAXI@Z
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-#include "engine/CInitBaseClass.h"
+-struct CNetworkServer { void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CNetworkServer::ScalarDeletingDestructor(unsigned flags) {
+-    // The destructor body is the base's (Ego_r + FableWin ??1CInitBaseClass@@UAE@XZ, 0x0099A410; virtual through CBaseClass), called
+-    // directly by qualified name (was the stand-in ?Dtor@CNetworkServer@@QAEXXZ).
+-    reinterpret_cast<CInitBaseClass*>(this)->CInitBaseClass::~CInitBaseClass();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CNetworkServer::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCNetworkServer@@UAEPAXI@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00419323, whose file writes the class table and with it this function; it has no code of its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00415E67, slot 0 of the class table 0x0122ED30, which the unit writes because the server's constructor is expanded in the client's; the callees are named by the unit.
++#include "../src/compiled/00/41/CNetworkClient_CNetworkClient_00419323.cpp"
+diff --git a/rebuild/src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp b/rebuild/src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp
+index d8c2d25c88..97a6488667 100644
+--- a/rebuild/src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp
++++ b/rebuild/src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp
+@@ -1,41 +1,15 @@
+-// CSimVoice::CSimVoice() -- CInitBaseClass base called, this class's vtable, then the Voices vector map built inline (its sorted vector's three pointers and the dirty flag cleared; the empty comparator byte untouched)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00455E39, length 32 bytes.
+-// Leaf: ??0CSimVoice
+-// Callees: CInitBaseClass::CInitBaseClass() @ 0x0099A310 (vtable 0x0129A7CC, its flag byte +4 cleared, a global
+-// instance counter bumped). Vtable 0x012337AC = CSimVoice (rtti-vtables.tsv); the landed CSimVoicesDef constructor
+-// 0x00455E72 builds this object at +0x3c, and the landed CSimVoice::HasVoice 0x00680910 has the map layout.
+-// Shape: the vtable store between `xor eax,eax` and the member stores -- the zeroes belong to the map member's
+-// inline constructor (vector +8/+0xc/+0x10, dirty flag +0x15).
+-class CInitBaseClass { public:                         // vtable 0x0129A7CC
+-    virtual ~CInitBaseClass();
+-    bool m_initialised;                         // +0x04
+-    CInitBaseClass();                           // 0x0099A310
+-};
+-
+-enum EReactionSpeechType { REACTION_SPEECH_NONE = 0 };
+-
+-struct SVoiceEntry {                            // pair<EReactionSpeechType, long>
+-    EReactionSpeechType first;
+-    long                second;
+-};
+-
+-struct CKeyPairCompareLess { };                 // empty comparator (one byte)
+-
+-struct CVoiceMap {                              // CVectorMap<EReactionSpeechType,long,CKeyPairCompareLess<..>>
+-    SVoiceEntry*        m_pFirst;               // +0x00
+-    SVoiceEntry*        m_pLast;                // +0x04
+-    SVoiceEntry*        m_pEnd;                 // +0x08
+-    CKeyPairCompareLess m_compare;              // +0x0c
+-    bool                m_dirty;                // +0x0d
+-    CVoiceMap() : m_pFirst(0), m_pLast(0), m_pEnd(0), m_dirty(false) { }
+-};
+-
+-class CSimVoice : public CInitBaseClass { public:             // vtable 0x012337AC
+-    CVoiceMap Voices;                           // +0x08
+-    CSimVoice();
+-    virtual ~CSimVoice();
+-};
++// CSimVoice::CSimVoice() -- the base is constructed, the vector map Voices starts empty
++// Leaf: ??0CSimVoice@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00455E39, 32 bytes.
++// Identity: the table it stores, 0x012337AC, is CSimVoice's (RTTI); Ego_r.pdb and FableWin.pdb have the constructor under this name. Callee: CInitBaseClass::CInitBaseClass 0x0099A310.
++//   The words set to zero are the vector's three pointers and the map's dirty flag, by the map's inline constructor.
++// The unit also writes the class table and with it the deleting destructor 0x00455E90, an Option S thin row of it.
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CSIMVOICE_CTOR
++#define FABLE_RETAIL_CVECTORMAP_CTOR
++#include "engine/CSimVoice.h"
++#pragma optimize("s",on)
+ 
+ CSimVoice::CSimVoice()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/45/CSimVoice_scalardeletingdestructor_00455e90.cpp b/rebuild/src/compiled/00/45/CSimVoice_scalardeletingdestructor_00455e90.cpp
+index 90a9aba4bd..0a5c219d7d 100644
+--- a/rebuild/src/compiled/00/45/CSimVoice_scalardeletingdestructor_00455e90.cpp
++++ b/rebuild/src/compiled/00/45/CSimVoice_scalardeletingdestructor_00455e90.cpp
+@@ -1,13 +1,5 @@
+-#pragma optimize("s",on)
+-class CSimVoice { public: int f0; };
+-extern "C" void __fastcall CSimVoice_dtor(CSimVoice* voice);
+-
+-void* __fastcall CSimVoice_scalar_deleting_destructor(CSimVoice* voice, int edx_unused, unsigned int flags)
+-{
+-    (void)edx_unused;
+-    CSimVoice_dtor(voice);
+-    if (flags & 1) {
+-        operator delete(voice);
+-    }
+-    return voice;
+-}
+\ No newline at end of file
++// CSimVoice::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCSimVoice@@UAEPAXI@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00455E39, whose file writes the class table and with it this function; it has no code of its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00455E90, slot 0 of the class table 0x012337AC; the callees are named by the unit.
++#include "../src/compiled/00/45/CSimVoice_CSimVoice_00455e39.cpp"
+diff --git a/rebuild/src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp b/rebuild/src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp
+index a4ee54379b..2ebc2f3d56 100644
+--- a/rebuild/src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp
++++ b/rebuild/src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp
+@@ -9,16 +9,10 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #include "engine/CParentDefClassBase.h"
+ class CPersistContext;
+-#include "engine/CInitBaseClass.h"
+-#include "engine/CVectorMap.h"
+-enum EReactionSpeechType { };                                   // enumerators not needed here (no engine header)
+-class CSimVoice : public CInitBaseClass {                       // RTTI .?AVCSimVoice@@ : CInitBaseClass; vtable 0x012337AC; no engine header
+-public:
+-    CSimVoice();                                                // 0x00455E39 (??0CSimVoice@@QAE@XZ, bound by landed callers)
+-    virtual ~CSimVoice();                                       // 0x00455E59
+-    CVectorMap<EReactionSpeechType, long, CKeyPairCompareLess<EReactionSpeechType, long> > Voices;   // +0x08 (Ego_r.pdb CSimVoice::Voices)
+-};
+-FABLE_STATIC_ASSERT(sizeof(CSimVoice) == 0x18);
++#define FABLE_RETAIL_CINITBASECLASS_VALIDATE
++#define FABLE_RETAIL_CSIMVOICE_CTOR
++#include "engine/CSimVoice.h"
++#pragma optimize("s",on)
+ 
+ class CSimVoicesDef : public CParentDefClassBase {
+ public:
+diff --git a/rebuild/src/compiled/00/45/CSimVoicesDef_scalardeletingdestructor_0045c523.cpp b/rebuild/src/compiled/00/45/CSimVoicesDef_scalardeletingdestructor_0045c523.cpp
+index 89a8d34e10..9f174b8a52 100644
+--- a/rebuild/src/compiled/00/45/CSimVoicesDef_scalardeletingdestructor_0045c523.cpp
++++ b/rebuild/src/compiled/00/45/CSimVoicesDef_scalardeletingdestructor_0045c523.cpp
+@@ -1,15 +1,5 @@
+-#pragma optimize("s", on)
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-extern void __fastcall DestructMember_00455e59(void* member);
+-void* __fastcall CSimVoicesDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    DestructMember_00455e59(static_cast<unsigned char*>(def) + 60);
+-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CSimVoicesDef::`scalar deleting destructor'(unsigned int) -- the compiler's own function of the class: it runs the destructor and frees the object when bit 0 of the flags is set
++// Leaf: ??_GCSimVoicesDef@@UAEPAXI@Z
++// Unit: Option S thin row (owner ruling 2026-11-24) of 0x00455E72, whose file writes the class table and with it this function; it has no code of its own.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045C523, slot 0 of the class table 0x012337BC; the callees are named by the unit.
++#include "../src/compiled/00/45/CSimVoicesDef_CSimVoicesDef_00455e72.cpp"
+diff --git a/rebuild/tests/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d_test.cpp b/rebuild/tests/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d_test.cpp
+index ffd5de5e78..b29ea9282e 100644
+--- a/rebuild/tests/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d_test.cpp
++++ b/rebuild/tests/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d_test.cpp
+@@ -1,2 +1,25 @@
++// The deleting destructor of the row, called through the class table: the base destructor runs, then the object is freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_0041977d\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++#include "../src/compiled/00/41/CFrameRateSmoother_scalardeletingdestructor_0041977d.cpp"
++static void* g_object;
++static int g_step, g_freed;
++void* operator new(unsigned int n) { return malloc(n); }
++void operator delete(void* p) { if (p == g_object) g_freed = ++g_step; }
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CInitBaseClass::CInitBaseClass() { }
++void CInitBaseClass::Validate() const { }
++static int g_base;
++CInitBaseClass::~CInitBaseClass() { if (this == g_object) g_base = ++g_step; }
++int main(void)
++{
++    CFrameRateSmoother* p = new CFrameRateSmoother;
++    if (p->Times.begin() != 0 || p->Times.end() != 0) { printf("FAIL_0041977d times\n"); return 1; }
++    g_object = p;
++    delete p;
++    if (g_base != 1) { printf("FAIL_0041977d destructor\n"); return 1; }
++    if (g_freed != 2) { printf("FAIL_0041977d free\n"); return 1; }
++    printf("PASS_0041977d\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/41/CNetworkClient_scalardeletingdestructor_00419365_test.cpp b/rebuild/tests/00/41/CNetworkClient_scalardeletingdestructor_00419365_test.cpp
+index bb2fa405b0..ab43ba0f80 100644
+--- a/rebuild/tests/00/41/CNetworkClient_scalardeletingdestructor_00419365_test.cpp
++++ b/rebuild/tests/00/41/CNetworkClient_scalardeletingdestructor_00419365_test.cpp
+@@ -1,2 +1,26 @@
++// The deleting destructor of the row, called through the class table: the client's destructor runs first, then the object is freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00419365\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++#include "../src/compiled/00/41/CNetworkClient_scalardeletingdestructor_00419365.cpp"
++static void* g_object;
++static int g_step, g_freed;
++void* operator new(unsigned int n) { return malloc(n); }
++void operator delete(void* p) { if (p == g_object) g_freed = ++g_step; }
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CInitBaseClass::CInitBaseClass() { }
++void CInitBaseClass::Validate() const { }
++CInitBaseClass::~CInitBaseClass() { ++g_step; }
++CGameEventPackage::CGameEventPackage() { }
++static int g_client;
++CNetworkClient::~CNetworkClient() { g_client = ++g_step; }
++int main(void)
++{
++    CNetworkClient* p = new CNetworkClient;
++    g_object = p; g_step = 0;
++    delete p;
++    if (g_client != 1) { printf("FAIL_00419365 destructor\n"); return 1; }
++    if (g_freed != 4) { printf("FAIL_00419365 free\n"); return 1; }   // after the bases of the server and of the client
++    printf("PASS_00419365\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/41/CNetworkServer_scalardeletingdestructor_00415e67_test.cpp b/rebuild/tests/00/41/CNetworkServer_scalardeletingdestructor_00415e67_test.cpp
+index d7a980dc0a..8497c81cb1 100644
+--- a/rebuild/tests/00/41/CNetworkServer_scalardeletingdestructor_00415e67_test.cpp
++++ b/rebuild/tests/00/41/CNetworkServer_scalardeletingdestructor_00415e67_test.cpp
+@@ -1,2 +1,26 @@
++// The deleting destructor of the row, called through the class table: the base destructor runs, then the object is freed.
+ #include <stdio.h>
+-int main(void){ printf("PASS_00415e67\n"); return 0; }
+\ No newline at end of file
++#include <stdlib.h>
++#include "../src/compiled/00/41/CNetworkServer_scalardeletingdestructor_00415e67.cpp"
++static void* g_object;
++static int g_step, g_freed;
++void* operator new(unsigned int n) { return malloc(n); }
++void operator delete(void* p) { if (p == g_object) g_freed = ++g_step; }
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CInitBaseClass::CInitBaseClass() { }
++void CInitBaseClass::Validate() const { }
++static int g_base;
++CInitBaseClass::~CInitBaseClass() { if (this == g_object) g_base = ++g_step; }
++CGameEventPackage::CGameEventPackage() { }
++CNetworkClient::~CNetworkClient() { }
++int main(void)
++{
++    CNetworkServer* p = new CNetworkServer;
++    g_object = p;
++    delete p;
++    if (g_base != 1) { printf("FAIL_00415e67 destructor\n"); return 1; }
++    if (g_freed != 2) { printf("FAIL_00415e67 free\n"); return 1; }
++    printf("PASS_00415e67\n");
++    return 0;
++}
+diff --git a/rebuild/tests/00/45/CSimVoice_scalardeletingdestructor_00455e90_test.cpp b/rebuild/tests/00/45/CSimVoice_scalardeletingdestructor_00455e90_test.cpp
+index 73c385df51..1aca036f91 100644
+--- a/rebuild/tests/00/45/CSimVoice_scalardeletingdestructor_00455e90_test.cpp
++++ b/rebuild/tests/00/45/CSimVoice_scalardeletingdestructor_00455e90_test.cpp
+@@ -1,30 +1,25 @@
+-#include <cstdio>
+-class CSimVoice { public: int f0; };
+-static int g_dtor_called = 0;
+-static int g_delete_called = 0;
+-extern "C" void __fastcall CSimVoice_dtor(CSimVoice* voice) { g_dtor_called++; (void)voice; }
+-extern "C" void __cdecl op_delete(void* p) { g_delete_called++; (void)p; }
+-
+-void* __fastcall CSimVoice_scalar_deleting_destructor(CSimVoice* voice, int edx_unused, unsigned int flags)
++// The deleting destructor of the row, called through the class table: the base destructor runs, then the object is freed.
++#include <stdio.h>
++#include <stdlib.h>
++#include "../src/compiled/00/45/CSimVoice_scalardeletingdestructor_00455e90.cpp"
++static void* g_object;
++static int g_step, g_freed;
++void* operator new(unsigned int n) { return malloc(n); }
++void operator delete(void* p) { if (p == g_object) g_freed = ++g_step; }
++CBaseClass::CBaseClass() { }
++CBaseClass::~CBaseClass() { }
++CInitBaseClass::CInitBaseClass() { }
++void CInitBaseClass::Validate() const { }
++static int g_base;
++CInitBaseClass::~CInitBaseClass() { if (this == g_object) g_base = ++g_step; }
++int main(void)
+ {
+-    (void)edx_unused;
+-    CSimVoice_dtor(voice);
+-    if (flags & 1) {
+-        op_delete(voice);
+-    }
+-    return voice;
+-}
+-
+-int main() {
+-    CSimVoice obj; obj.f0 = 7;
+-    void* r1 = CSimVoice_scalar_deleting_destructor(&obj, 0, 0);
+-    if (r1 != &obj) { std::printf("FAIL: ret mismatch flags=0\n"); return 1; }
+-    if (g_dtor_called != 1) { std::printf("FAIL: dtor not called\n"); return 1; }
+-    if (g_delete_called != 0) { std::printf("FAIL: delete called when flag=0\n"); return 1; }
+-    void* r2 = CSimVoice_scalar_deleting_destructor(&obj, 0, 1);
+-    if (r2 != &obj) { std::printf("FAIL: ret mismatch flags=1\n"); return 1; }
+-    if (g_dtor_called != 2) { std::printf("FAIL: dtor not called 2\n"); return 1; }
+-    if (g_delete_called != 1) { std::printf("FAIL: delete not called when flag=1\n"); return 1; }
+-    std::printf("CLandscapeBackgroundPatch_00455e90_TEST PASS\n");
++    CSimVoice* p = new CSimVoice;
++    if (p->Voices.begin() != 0 || p->Voices.end() != 0) { printf("FAIL_00455e90 voices\n"); return 1; }
++    g_object = p;
++    delete p;
++    if (g_base != 1) { printf("FAIL_00455e90 destructor\n"); return 1; }
++    if (g_freed != 2) { printf("FAIL_00455e90 free\n"); return 1; }
++    printf("CLandscapeBackgroundPatch_00455e90_TEST PASS\n");
+     return 0;
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,61 @@
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionHeroRunningStop_CCreatureActionHeroRunningStop_0085bba0.cpp b/rebuild/src/compiled/00/85/CCreatureActionHeroRunningStop_CCreatureActionHeroRunningStop_0085bba0.cpp
+index e8d0156..c551a25 100644
+--- a/rebuild/src/compiled/00/85/CCreatureActionHeroRunningStop_CCreatureActionHeroRunningStop_0085bba0.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionHeroRunningStop_CCreatureActionHeroRunningStop_0085bba0.cpp
+@@ -11,29 +11,30 @@
+ //   0x00667450). No retail call or reference reaches 0x0085BBA0. A reference passes the same pointer, so the object is unchanged but for the names.
+ // Shape: the action code is 0, so VC reuses the `xor eax,eax` of the sound pair for the pushed code, and the
+ // two zero stores of the pair are sunk below the pushes (`push ecx ; push eax ; push edx ; mov [esp+10h],eax ;
+-// mov [esp+14h],eax ; call`). The row keeps HEAD's local model (base sizeof 0x114);
+-// engine/CCreatureActionHeroRunningStop.h has a retail opt-in (FABLE_RETAIL_CCREATUREACTIONHERORUNNINGSTOP_VIRTUAL_MODEL) this row is not ported to.
+-class CThingCreatureBase;
+-
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-};
+-
+-class CCreatureActionHeroRunningStop : public CCombatActionBase { public:
+-    virtual void v00();                         // own vtable 0x012767EC
+-    CCreatureActionHeroRunningStop(CThingCreatureBase& owner);
+-};
+-
+-CCreatureActionHeroRunningStop::CCreatureActionHeroRunningStop(CThingCreatureBase& owner)
+-    : CCombatActionBase(owner, 0, CSoundPair())
++// mov [esp+14h],eax ; call`).
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTIONHERORUNNINGSTOP_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTIONHERORUNNINGSTOP_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureActionHeroRunningStop.h"
++CCreatureActionHeroRunningStop::CCreatureActionHeroRunningStop(CThingCreatureBase& creature)
++    : CCombatActionBase(creature, 0, CSoundPair())
+ {
+-}
+\ No newline at end of file
++}

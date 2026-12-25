@@ -1,0 +1,162 @@
+// CAIStateGroup_KidHurtSelfRunToMother::SendMessageToMother() -- when the child's mother (+0x180 pointer) is alive,
+// Leaf: ?SendMessageToMother@CAIStateGroup_KidHurtSelfRunToMother@@AAEXXZ
+// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
+// post a NEntityEvents::CEventChildHurtGoToMother naming the child to the mother's entity-event component.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00915290, length 185 bytes (+ int3 padding).
+// Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (the creature's mother pointer, once), CVectorMap::LowerBound
+// @ 0x0040F020 (inlined GetInterface, 0x42 = CTCEntityEvents, bit 2 of +0x28), operator new @ 0x00BFEA1A (0x10
+// bytes), CBaseIntelligentPointer ctor/SetPItem @ 0x00A01B10/0x00A01B90, CTCEntityEvents::AddEvent(CEventBase*)
+// @ 0x008113C0 (also called with null when the allocation fails).
+// Shape: the mother is a named local (one GetPItem, inlined alive test); the component used unconditionally (miss
+// path reads the never-written slot into ebp); the event constructor is a function of the same unit, expanded in the
+// new-expression, and the +0x180 pointer goes through an inline accessor: the word WorldFrame of NEntityEvents::CEventBase
+// (+4 = 0) before the event vtable (0x0128FA80), then the CIntelligentPointer<const CThing> at +8
+// (vtable 0x01237F1C) set to the child.
+// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#include "fable_compiler.h"
+class CTCBase;
+class CThing;
+class CWorld;
+class CThingAICreature;
+
+// A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+// {type, component} vector map at +0x44 searched with CVectorMap::LowerBound @ 0x0040F020 -- the inlined
+// GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#include "engine/CThing.h"
+#include "engine/CVectorMap.h"
+typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+
+class CBaseObject;
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/CIntelligentPointer.h"
+
+struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>, vtable 0x01244344
+    virtual void v00();
+    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+};
+
+// IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+{
+    if (((CThing*)p.GetPItem()) != 0) {
+        if (!((CThing*)p.GetPItem())->IsDead())
+            return true;
+    }
+    return false;
+}
+
+class CAIBrain { public:
+    unsigned char _pad[0x18];
+    CThing* PCreature;                          // +0x18
+};
+
+class CAIStateGroupBase { public:
+protected:
+    const CWorld& PeekWorld() const;    // 0x008FCFA0
+public:
+    virtual ~CAIStateGroupBase();               // slot 0
+    virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
+    virtual void v06(); virtual void v07(); virtual void v08();
+    virtual void Cleanup();                     // slot 9  (+0x24)
+    virtual void OnReplace();                   // slot 10 (+0x28)
+    virtual bool IsRunnable();                  // slot 11 (+0x2c)
+    virtual void Update();                      // slot 12 (+0x30)
+    virtual void v13();
+    virtual long GetTimeToInitiate();           // slot 14 (+0x38)
+    virtual void v15(); virtual void v16(); virtual void v17();
+    CAIBrain* PBrain;                           // +0x04
+    long ScriptAIPriority;                      // +0x08
+    void* Name_PStringData;                     // +0x0c
+    unsigned char Terminated;                   // +0x10
+    unsigned char Priority;                     // +0x11
+    unsigned char Enabled;                      // +0x12
+    unsigned char _pad_0x13;
+protected:
+    CWorld& GetWorld() const;    // 0x008FCFC0 (PBrain->+0x1c->+0x24; manifest "CPlayer::GetCurrentMode" is propagated)
+public:
+};
+
+// Retail builds message filters as an expression chain: `IsOfType(n) && HasExtraData() && IsForThing(t)`.
+// Each `operator&&` returns a CFilter_Bind2/CFilter_Bind3 holding POINTERS to its operands (the filter
+// temporaries live in the caller's frame until the call returns; the empty one-byte filter has a user
+// constructor so it takes no store and sits in the high byte of a slot), and FindMostRecentMessage takes the
+// bound filter by const reference (one `lea ; push`) -- the landed 0x00910D50 / 0x00939D70 model.
+class CMessageEventFilter_IsOfType { public:
+    long m_type;
+    CMessageEventFilter_IsOfType(long type) : m_type(type) { }
+};
+
+class CMessageEventFilter_HasExtraData { public:
+    CMessageEventFilter_HasExtraData() { }
+};
+
+struct CMessageEventFilter_IsForThing {
+    CThing* m_pThing;
+    CMessageEventFilter_IsForThing(CThing* thing) : m_pThing(thing) { }
+};
+
+class CMessageEventFilter_IsOriginatedByThing { public:
+    unsigned __int64 UID;                       // the originator's 64-bit UID (PDB)
+    CMessageEventFilter_IsOriginatedByThing(const CThing* thing);    // 0x006AF2B0 (0x006AF2B0 / 0x006AF290 twins, out of line, `ret 4`)
+};
+
+template<class A, class B> class CFilter_Bind2 { public:
+    const A* m_pFirst;
+    const B* m_pSecond;
+    CFilter_Bind2(const A& a, const B& b) : m_pFirst(&a), m_pSecond(&b) { }
+};
+
+template<class A, class B, class C> class CFilter_Bind3 { public:
+    const A* m_pFirst;
+    const B* m_pSecond;
+    const C* m_pThird;
+    CFilter_Bind3(const CFilter_Bind2<A, B>& ab, const C& c) : m_pFirst(ab.m_pFirst), m_pSecond(ab.m_pSecond), m_pThird(&c) { }
+};
+
+template<class A, class B> inline CFilter_Bind2<A, B> operator&&(const A& a, const B& b) { return CFilter_Bind2<A, B>(a, b); }
+template<class A, class B, class C> inline CFilter_Bind3<A, B, C> operator&&(const CFilter_Bind2<A, B>& ab, const C& c) { return CFilter_Bind3<A, B, C>(ab, c); }
+
+class CMessageEvent;
+class CMessageEventManager;
+class CWorld { public:
+    unsigned char _pad[0x60];
+    CMessageEventManager* m_pMessageManager;    // +0x60
+    CMessageEventManager* GetPMessageManager() { return m_pMessageManager; }
+};
+
+struct CAIStateGroupBaseW : CAIStateGroupBase {
+};
+
+#include "engine/NEntityEvents_CEventChildHurtGoToMother.h"
+// The constructor 0x009156C0 is a function of this unit: SendMessageToMother has it expanded, and the linker keeps the one definition.
+NEntityEvents::CEventChildHurtGoToMother::CEventChildHurtGoToMother(const CThing* child)
+    : PChild(child)
+{
+}
+
+class CTCEntityEvents { public:                        // interface 0x42
+    void AddEvent(NEntityEvents::CEventBase* event);   // 0x008113C0
+};
+
+struct CThingKid {
+    unsigned char _pad[0x180];
+    CBaseIntelligentPointer PMother;            // +0x180
+    CThing* GetPMother() { return ((CThing*)PMother.GetPItem()); }
+};
+
+struct CAIStateGroup_KidHurtSelfRunToMother : CAIStateGroupBase {
+    private: void SendMessageToMother(); public:
+};
+
+void CAIStateGroup_KidHurtSelfRunToMother::SendMessageToMother()
+{
+    CThing* mother = (CThing*)((CThingKid*)PBrain->PCreature)->PMother.GetPItem();
+    if (mother && !mother->IsDead()) {
+        CTCEntityEvents* events;
+        mother->GetTC(TCI_ENTITY_EVENTS, &events);
+        events->AddEvent(new NEntityEvents::CEventChildHurtGoToMother(PBrain->PCreature));
+    }
+}

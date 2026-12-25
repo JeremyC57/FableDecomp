@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/45/CHairCardDef_Transfer_00452b04.cpp
++++ b/rebuild/src/compiled/00/45/CHairCardDef_Transfer_00452b04.cpp
+@@ -1,14 +1,22 @@
+-// CHairCardDef::Transfer(CPersistContext& context) -- persist the hair object
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00452B04, virtual `?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z` (Ego_r).
+-// Callees: CPersistContext::Transfer<long> 0x00431102 (namepass TR2).
+-// Layout: engine/CHairCardDef.h (HairObject +0x28). The generated header declares no members, so the body stays the
+-//   equivalent free __fastcall (this in ecx, the context on the stack).
+-#include "engine/CHairCardDef.h"  // retyped onto the PDB layout; byte parity re-verified
++// CHairCardDef::Transfer(CPersistContext& context) -- persist HairObject
++// Leaf: ?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00452B04.
++// Name: slot 18 of the class table 0x0123241C; Ego_r.pdb 0x00457A8D, FableWin.pdb 0x0194C2A7.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CHAIRCARDDEF
++#define FABLE_RETAIL_CHAIRCARDDEF_ALLOC
++#define FABLE_RETAIL_CHAIRCARDDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CHAIRCARDDEF_RTTI_DECLS
++#include "fable_string.h"
++#include "engine/CHairCardDef.h"
++#pragma optimize("s", on)
+ class CPersistContext { public:
+-    template <class T> void Transfer(T& value);       // one-argument transfer helpers (namepass TR2)
++    template <class T> void Transfer(T& value);
+ };
+ 
+-void __fastcall CHairCardDef_Transfer(CHairCardDef* self, int /*edx*/, CPersistContext& context)
++void CHairCardDef::Transfer(CPersistContext& context)
+ {
+-    context.Transfer(self->HairObject);
++    context.Transfer(HairObject);
+ }

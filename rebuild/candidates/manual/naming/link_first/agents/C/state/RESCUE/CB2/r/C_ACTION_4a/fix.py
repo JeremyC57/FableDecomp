@@ -1,0 +1,5 @@
+f='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/C_ACTION_4/gen.py'; t=open(f).read()
+a=r"FABLE_STATIC_ASSERT_AT\(\d+, offsetof"; assert t.count(a)==1; t=t.replace(a,r"FABLE_STATIC_ASSERT(?:_AT\(\d+, |\()offsetof")
+a="        head=re.sub("; assert t.count(a)==1; t=t.replace(a,r"""        tail=re.sub(r'^FABLE_STATIC_ASSERT\(offsetof\(%s, _pad_\w+\).*\n'%c,lambda m:'#ifndef %s%s_CONSTRUCTORS\n'%(R,U)+m[0]+'#endif\n',tail,flags=re.M)
+"""+a)
+open(f,'w').write(t)

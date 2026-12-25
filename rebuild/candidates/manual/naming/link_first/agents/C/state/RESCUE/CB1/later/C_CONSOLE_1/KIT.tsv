@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0099eae0	C_CONSOLE_1	respell	callee	hand_port	??1CCharString@@QAE@XZ	009eb590	
+0099ec30	C_CONSOLE_1	respell	callee	hand_port	??0CCharString@@QAE@ABV0@@Z	009eb590	
+0099ed10	C_CONSOLE_1	respell	callee	hand_port	?GetAsLowerCase@CCharString@@QBE?AV1@XZ	009eb590	
+009eaf80	C_CONSOLE_1	respell	callee	hand_port	?AddCommandLineToHistory@CConsole@@AAEXABVCConsoleCommandLine@@@Z	009eb260	
+009eb260	C_CONSOLE_1	respell	callee	hand_port	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb590	
+0129aaf4	C_CONSOLE_1	respell	callee	hand_port	?NullChar@CCharString@@1DB	009eb590	
+009eb260	C_CONSOLE_1	respell	self	hand_port	?SendMessageToUser@CConsole@@QAEXABVCCharString@@@Z	009eb260	
+009eb590	C_CONSOLE_1	respell	self	hand_port	?ConsoleConsoleListContainingString@CConsole@@SIXAAV1@ABV?$vector@VCGenericVar@@V?$allocator@VCGenericVar@@@std@@@std@@@Z	009eb590	
+009ed190	C_CONSOLE_1	respell	self	hand_port	?Initialise@CConsole@@QAEXDW4EInputKey@@PBVCFontBank@@@Z	009ed190	
+009eea10	C_CONSOLE_1	respell	self	hand_port	??0CConsoleCommandLine@@QAE@ABVCCharString@@@Z	009eea10	

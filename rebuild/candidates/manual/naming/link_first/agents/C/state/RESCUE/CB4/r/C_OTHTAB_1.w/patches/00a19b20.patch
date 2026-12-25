@@ -1,0 +1,17 @@
+--- a/rebuild/src/compiled/00/a1/CNavigatorFlyer_scalardeletingdestructor_00a19b20.cpp
++++ b/rebuild/src/compiled/00/a1/CNavigatorFlyer_scalardeletingdestructor_00a19b20.cpp
+@@ -1,8 +1,5 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-class CNavigatorFlyer { public: void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* CNavigatorFlyer::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CNavigatorFlyer::`scalar deleting destructor'(unsigned int)
++// Leaf: ??_GCNavigatorFlyer@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A19B20, slot 0 of the class table 0x0129CB54.
++// Thin row: the function stands in the unit of 0x00A18F70, which writes the class table; no code of its own here.
++#include "../src/compiled/00/a1/CNavigatorFlyer_Create_00a18f70.cpp"

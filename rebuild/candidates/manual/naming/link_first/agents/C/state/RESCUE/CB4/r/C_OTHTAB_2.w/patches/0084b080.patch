@@ -1,0 +1,34 @@
+--- a/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
++++ b/rebuild/src/compiled/00/84/NEntityEventsCEventOpenedChest_CEventOpenedChest_0084b080.cpp
+@@ -11,29 +11,4 @@
+ // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
+ //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
+ //   constructor, stores its own vtable, then SetPItem.
+-// Model: local -- the generated engine headers flatten the vptr into a word, which cannot carry these vtables.
+-#define FABLE_RETAIL_CCLASS
+-#define FABLE_RETAIL_BASE_OBJECT
+-#include "engine/CBaseObject.h"                       // : CBaseClass, vtable 0x0129A7D8 (~ slot 0, Validate slot 1)
+-#include "engine/CThing.h"
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-namespace NEntityEvents {
+-class CEventBase {
+-public:
+-    CEventBase() : WorldFrame(0) {}
+-    virtual ~CEventBase() {}
+-    long WorldFrame;                                         // +0x04
+-};
+-class CEventOpenedChest : public CEventBase {
+-public:
+-    CEventOpenedChest(CThing& thing);
+-    CIntelligentPointer<CThing> PChest;            // +0x08
+-};
+-
+-CEventOpenedChest::CEventOpenedChest(CThing& thing)
+-    : PChest(&thing)
+-{
+-}
+-}
+\ No newline at end of file
++#include "../src/compiled/00/84/CCreatureActionOpenChest_PerformAction_008448e0.cpp"
