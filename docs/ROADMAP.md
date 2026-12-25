@@ -9,7 +9,7 @@ Superseded inputs: `docs/journal/2026-09/{PLAN_pre-roadmap,BACKLOG_pre-roadmap,A
 
 The first builds run; new ones wait until the names are consistent. Lists, sizes and order: `rebuild/candidates/manual/naming/link_first/name_risk/README.md`.
 - [ ] Calls in code under a wrong name (558 name pairs), and the 51 shared names whose rows differ (369 rows)
-- [ ] Class tables: declare the 20 classes behind 77 % of the wrong slots in their shared headers, then the rest (2,184 tables without a right copy) Count of 2026-12-25: 2,000 of 4,601 tables faulty (1,043 without a right copy); list `link_first/agents/A/table_sweep_2026-12-24/ALL_FAULTY.tsv`. At 16:35 UTC 22 more kits had landed: 545 of the 2,000 have all their listed rows changed, 1,428 are untouched.
+- [ ] Class tables: declare the 20 classes behind 77 % of the wrong slots in their shared headers, then the rest (2,184 tables without a right copy) Count of 2026-12-25: 2,000 of 4,601 tables faulty (1,043 without a right copy); list `link_first/agents/A/table_sweep_2026-12-24/ALL_FAULTY.tsv`. At 22:15 UTC 34 more kits had landed: 773 of the 2,000 have all their listed rows changed, 1,194 are untouched.
 - [ ] Landed functions with differing copies (3,339; the first 100 have 55 % of the copies)
 - [ ] Calls under another spelling (9,281 names) and the split variables (74)
 - [ ] Proof: `check_link.py` on the uncut objects without an alias list finds nothing wrong and nothing open; the lists get a test with deliberate mistakes
