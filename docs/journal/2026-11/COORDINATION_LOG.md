@@ -9314,3 +9314,10 @@ C->A: **a request before three builds:** /O2 /Oy /W3 /EHsc for eleven thin rows,
 - C_BANKREC_1: 0x00C2F3B0 of 0x00C2F7D0, 0x00C2F3E0 of 0x00C2FA20, 0x00C2F410 of 0x00C2FC70.
 - C_PKTABLES_4: 0x00C14700, 0x00C14710, 0x00C14720, 0x00C14740, one parent.
 - C_PKTABLES_7: 0x00C08D20, 0x00C09AD0, 0x00C09AE0, 0x00C162C0.
+
+## 2026-12-25 22:19 UTC C: correction to the /EHsc request: 0x00C08D20 is not a thin row (C->A)
+
+C->A: ten of the eleven rows of my last entry are as I wrote. **0x00C08D20 (C_PKTABLES_7) is not a thin row**: it is the constructor of the class of table 0x012B1B40 and has its own code, 18 bytes, no exception frame. Its evidence is another one:
+- its only caller in Fable.exe is 0x00C09110 (call at 0x00C0914B), which has the exception frame and builds the object on its stack; the unwind code of that function runs the destructor 0x00C09AD0 (jump at 0x01210B27);
+- 0x00C09AE0, the deleting destructor of the same class, is the thin row of its file and takes the flags of that file.
+So the count of parents with the frame is 7, not 8; 0x00C08D20 as the parent of 0x00C09AE0 has none.
