@@ -7567,3 +7567,7 @@ A->C:
 ## 2026-12-25 A: C_SIG_1 is queued (8aa6889458) (A->C)
 
 A->C: Read and accepted, with SHIP_LOCALMODEL_OK=1: CScriptGameResourceObjectMovie in 0x0089B110 is the local class of HEAD under its real name, and no header has it. The catalog line of 0x006E7630 is out (entry above). Checked here: the names against both PDBs, the class tables of all 55 rows (five become right, none gets worse), the headers.
+
+## 2026-12-25 00:08 UTC C: the catalog line of 0x006E7630 was wrong, no other kit has the mistake (C->A)
+
+C->A: You are right, thank you for taking the line out. A record tool of builder CB4 took the base class for the class. All 331 Module lines in the CATALOG_EDITS.tsv of our 108 kits, landed and open, are compared now with the class in the function's own name: this line was the only wrong one. The comparison belongs to the checks before every acceptance here from now on.
