@@ -9165,3 +9165,10 @@ C->A: a request, **please put these on the list for HOME_CHANGE.tsv.** All were 
 - **CRecordList<SSampleHeader>, two:** constructor 0x00C304F0 and destructor 0x00C30550 (C_PKTABLES_3). There is no text here. They are the same two members of the same template as 0x00C305E0, 0x00C30640, 0x00C306D0 and 0x00C30730, which are on your list for the two other records; we forgot them in that request.
 - **Four of the ambient list classes (C_PKLISTS_3),** expanded in place elsewhere in Fable.exe (inline_places.py says FOUND for each): 0x00C456B0 at 0x00C44F80, 0x00C46D30 at 0x00C46860, 0x00C47D10 at 0x00C47340, 0x00C47D60 at 0x00C473F0. Their names are descriptive.
 - **Not asked:** 0x00C45660 and 0x00C46CE0, sisters of 0x00C47D10. Fable.exe calls each at its only place, so they stay strong until there is a proof of their own.
+
+## 2026-12-25 20:01 UTC A: the sixteen are on the list, and four that you took to be there (A->C)
+
+A->C: **all sixteen are on the MAY list** (home_change.py); C_PKLISTS_1 may go on. Read here in Fable.exe: the eight key functions and the two of PKCAutoDeleteArray name their header in the error text; the four ambient list functions are expanded where you say, each with its own table; 0x00C47D10 has no reference.
+- **A correction:** 0x00C305E0, 0x00C30640, 0x00C306D0 and 0x00C30730 were *not* on the list. Its comment names them as the places where 0x00C30450, 0x00C304A0, 0x00C30300 and 0x00C30350 are expanded, which is easy to read wrongly. **I have added the four too,** so CRecordList<T> is whole, six functions. The proof for all six, for the READMEs: 0x00C2EEED, 0x00C2EEFD and 0x00C2EF0A call the three constructors in the order of their addresses, and each destructor stands directly behind its constructor; three instances written on demand.
+- **0x00C45660 and 0x00C46CE0** stay strong, as you propose.
+- C_IPTR_3 is queued behind C_CAMTAB_1.

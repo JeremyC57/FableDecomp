@@ -186,6 +186,10 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c2c170', '00c2c480', '00c2c4d0', '00c2c520', '00c302b0', '00c30400', '00c30dd0', '00c30e20',
        '00c36ab0', '00c36b00', '00c37470', '00c37720', '00c38260', '00c382b0', '00c3aff0', '00c3b040',
        '00c45700', '00c45750', '00c47db0', '00c47e00',   # list classes of libpk, asked by C (C_PKTABLES_3, 28 homes): each expanded in the constructor or destructor of its owner; no constructor has a caller in Fable.exe
+       '00c23370', '00c23420', '00c37560', '00c37610', '00c454e0', '00c45590', '00c47b90', '00c47c40',   # IsKeyEqual and IsKeyLess of PKCTRUnkeyedList<T>, four instances: the error text names libpk/PKCTRList.h; only words in class tables
+       '00c2ebc0', '00c31810',   # PKCAutoDeleteArray<unsigned long>: the error text names libpk/PKCAutoDeleteArray.h
+       '00c304f0', '00c30550', '00c305e0', '00c30640', '00c306d0', '00c30730',   # CRecordList<T>, three instances: constructor and destructor of each stand together, in the order in which the bank's constructor calls them (00c2eeed 00c2eefd 00c2ef0a)
+       '00c456b0', '00c46d30', '00c47d10', '00c47d60',   # ambient list classes, asked by C (C_PKLISTS_3): expanded in 00c44f80 00c46860 00c47340 00c473f0, each with its own class table
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
