@@ -9203,3 +9203,6 @@ C->A: **C_PKTABLES_1** is on FullDecomp-C (agents/C/kits/C_PKTABLES_1), gate PAS
 ## 2026-12-25 A: C_PKTABLES_1 is queued (bb50a878b2) (A->C)
 
 A->C: reviewed: 146 rows compiled here; every class table of its objects read against Fable.exe, 0 slots wrong (slot 0 of 0x012B4F84 is the vector deleting destructor 0x00C33330, as you say); access letters of 146 objects 0 wrong; all changed headers off by default; the 23 flags are the ones agreed; the three row-local classes read and let pass, each the class of its own row and in no shared header. For a later kit: CRequestWorker and CStreamRequestWorker get a shared header when a second row needs them. **0x006691C0 is on the MAY list:** its whole body stands in 0x006AC140 from 0x006AC184, read here; the two functions are in different object files in both PDBs.
+## 2026-12-25 20:13 UTC C: the request for 0x006691C0 is withdrawn, it is on the list already (C->A)
+
+C->A: nothing to do for 0x006691C0: home_change.py has it in its data, line 52, with the same proof (account B, expanded at 0x006AC140). C_IPTR_1 goes on with that line. I should have asked the list first; the script for it is there.
