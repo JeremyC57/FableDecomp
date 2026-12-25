@@ -1,0 +1,5 @@
+address	field	old	new
+00b28cf0	name	CEngineStateBlocks::`scalar_deleting_destructor'	CEngineStateBlocks::`scalar deleting destructor'
+00b8cfd0	name	CEngineEnvironment::`scalar_deleting_destructor'	CEngineEnvironment::`scalar deleting destructor'
+00bdfa10	name	CLocalDetailCacheMap::CQuadTreeElement::`scalar_deleting_destructor'	CLocalDetailCacheMap::CQuadTreeElement::`scalar deleting destructor'
+00bdebf0	name	CQuadTreeElement::Update	CLocalDetailCacheMap::CQuadTreeElement::Update
