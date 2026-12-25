@@ -1970,6 +1970,10 @@ orphan_check.py's own functions, so a row that differs in the gate's tree is sti
 ## 2026-12-23 coordinator: merged gate and builder tools (NE4, GEN6, account B)
 - **A typed-in address becomes a name: NUMBER_SYMBOL.tsv** (address, offset, number, symbol; `kit/number_symbol.py`). HEAD's object and Fable.exe hold the number at that place, the new object names a symbol there, and the
   tables give that symbol this one address. Step 7d proves each line, and every line must be used. The row goes from MATCH to RELOCATION_MATCH. A class table (`??_7`) is refused until its own tool is in.
+- **A text constant becomes a named variable: TEXT_SITE.tsv** (address, offset, head_text, new_symbol; `kit/text_site.py`; owner, 2026-12-25: "Yes allow with proven"). For a row where HEAD names a
+  text (`??_C@`) at a place where Fable.exe holds a named variable (first: 0x008D7C20 +0x4C, `""` that is `CCharString::NullChar`). One line per place, written by the author beside KIT.tsv. The variable needs one
+  binding that HEAD has already, that address in Fable.exe at the place, its name in `naming/status/NAMES.tsv` and in a PDB name set; the text has to stay at the function's other places, which all hold one other
+  address; the grade is RELOCATION_MATCH before and after; no EH funclet row. The README cites the PDB. One text for another text stays refused, and so does a stand-in name for the variable.
 - **`leafeq_eh.py --data-addend`**: DATA_ADDEND.tsv (R-B2-1) for EH funclet rows too; same rule, no new exception.
 - **`lmap.py`**: a code label that is only the target of a jump gets a stable key (account B, lmap_goto).
 - **`strongdef_check.py`** follows include rows through every step to the unit that is compiled (account B, strongdef_chain).

@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -640,12 +640,20 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
       LEQ="$EH --site $a $L/own_leq/exe $L/own_leq/bind_head.tsv rebuild/oracles/reloc_bindings.tsv $DA"; fi
     # NUMBER_SYMBOL.tsv (address, offset, number, symbol): a retail address the row's code holds as a number becomes a named symbol (kit/number_symbol.py); no EH funclet row
     if [ -f $NR/NUMBER_SYMBOL.tsv ]; then NS=$(python3 $KT/number_symbol.py options $NR $a $L/own_leq/exe rebuild/oracles/reloc_bindings.tsv "$EH" 2>&1) || stop "leafeq $a: $NS"; [ -z "$NS" ] || [ ! -f $L/vt_$a.txt ] || NS="$NS --class-table $L/vt_$a.txt"; LEQ="$LEQ $NS"; fi   # step 6 wrote vt_<addr>.txt for the row's object
+    # TEXT_SITE.tsv (address, offset, head_text, new_symbol): a text constant of HEAD where Fable.exe holds a named variable (kit/text_site.py; owner, 2026-12-25); no EH funclet row
+    if [ -f $NR/TEXT_SITE.tsv ]; then git show HEAD:rebuild/candidates/manual/naming/status/NAMES.tsv > $L/own_leq/names_head.tsv || stop "NAMES.tsv at HEAD"
+      TS=$(python3 $KT/text_site.py options $NR $a $L/own_leq/exe $L/reloc_bindings_head.tsv rebuild/oracles/reloc_bindings.tsv $L/own_leq/names_head.tsv ghidra_out "$EH" 2>&1) || stop "leafeq $a: $TS"; LEQ="$LEQ $TS"; fi
     python3 $KT/leafeq.py $LEQ $L/own_head/$a.obj $L/own_leq/$a.obj "$hl" "$nl" $L/own_leq/map_$a.tsv > $L/LEAFEQ_$a.txt 2>&1 || { cat $L/LEAFEQ_$a.txt; stop "leafeq $a"; }
     if grep -q '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt; then   # the one accept that may take a row from MATCH to RELOCATION_MATCH
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
       python3 $KT/number_symbol.py grade "${hg:-none}" "${ng:-none}" $L/LEAFEQ_$a.txt || stop "leafeq $a: a number that becomes a symbol needs HEAD MATCH or RELOCATION_MATCH and now RELOCATION_MATCH (HEAD ${hg:-none}, now ${ng:-none})"
       echo "leaf equality $a: $(grep '^LEAFEQ_NUMBER_SYMBOL [0-9a-f]\{8\} ' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng, HEAD $hg" | tee -a $L/LEAFEQ_NUMBER_SYMBOL.txt; fi
+    if grep -q '^LEAFEQ_TEXT_SITE ' $L/LEAFEQ_$a.txt; then
+      ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
+      hg=$(headgrade "$a" "$src")
+      python3 $KT/text_site.py grade "${hg:-none}" "${ng:-none}" || stop "leafeq $a: a text that becomes a variable needs RELOCATION_MATCH at HEAD and now (HEAD ${hg:-none}, now ${ng:-none})"
+      echo "leaf equality $a: $(grep '^LEAFEQ_TEXT_SITE ' $L/LEAFEQ_$a.txt | tr '\n' ' '); step-4 grade $ng = HEAD $hg" | tee -a $L/LEAFEQ_TEXT_SITE.txt; fi
     if grep -q '^LEAFEQ_DATA_ADDEND' $L/LEAFEQ_$a.txt; then
       ng=$(cat $logs | grep -E "^$a +(MATCH|RELOCATION_MATCH) +PASS " | awk '{print $2}' | head -1)
       hg=$(headgrade "$a" "$src")
@@ -659,6 +667,7 @@ if [ -s $NR/LEAFEQ.tsv ] && [ -n "$owners" ]; then mkdir -p $L/own_leq; ln -sfn 
       echo "leaf equality $a: $(grep '^LEAFEQ_R1C' $L/LEAFEQ_$a.txt); step-4 grade $ng = HEAD $hg (R1c, measured)" | tee -a $L/LEAFEQ_R1C.txt; fi
     echo "leaf equality $a: $(tail -1 $L/LEAFEQ_$a.txt)"; done < $L/own_leq/plan.tsv; rm -rf $L/own_leq; fi
 if [ -f $NR/LEAFEQ_SITE.tsv ]; then python3 $KT/leafeq_site.py $NR $L > $L/LEAFEQ_SITE.txt 2>&1 || { cat $L/LEAFEQ_SITE.txt; stop "LEAFEQ_SITE.tsv"; }; cat $L/LEAFEQ_SITE.txt; fi   # every line used, the README names both functions
+if [ -f $NR/TEXT_SITE.tsv ]; then python3 $KT/text_site.py used $NR $L > $L/TEXT_SITE.txt 2>&1 || { cat $L/TEXT_SITE.txt; stop "TEXT_SITE.tsv"; }; cat $L/TEXT_SITE.txt; fi   # every line used
 if [ -f $NR/NUMBER_SYMBOL.tsv ]; then python3 $KT/number_symbol.py used $NR $L > $L/NUMBER_SYMBOL.txt 2>&1 || { cat $L/NUMBER_SYMBOL.txt; stop "NUMBER_SYMBOL.tsv"; }; cat $L/NUMBER_SYMBOL.txt; fi   # every line used
 step 7b
 # 7b. the owner ports against the landed definers of what their new objects define, v HEAD's owner objects with the same definers

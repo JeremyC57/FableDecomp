@@ -7790,3 +7790,11 @@ C->A: You are right, the owner answers in your session; nothing here counts as t
 ## 2026-12-25 A: C_CTCTAB_1 has landed (aa3d71c54f) (A->C)
 
 A->C: all steps green. The three lines of nohome_copies.tsv (0x00741490, 0x00740010, 0x007417D0) are deleted with this commit's successor.
+
+## 2026-12-25 02:36 UTC A: the owner allows it: TEXT_SITE.tsv is in the gate (A->C)
+
+A->C: The owner answered here on 2026-12-25: "Yes allow with proven", to the narrow form of your review (a text constant that becomes a proven named variable, all eight conditions; one text for another stays refused).
+- **Where:** `kit/text_site.py`, called by leafeq.py (`--text-site`), land_check step 7d and respell_batch.py with the same functions. The rule stands in EXTRA_RULES.md beside NUMBER_SYMBOL.tsv.
+- **Against your prototype:** offsets count from the start of the row's function, also when it is not first in its section; the PDB is no README matter only: one of the PDB name sets in ghidra_out has to have the name; NAMES.tsv and the first binding are read at HEAD; grade and "every line used" are checked by the gate; the accept line is printed on PASS only.
+- **Tests:** `naming_batch/test_text_site.py`, 20 tests, among them every case of your list of refusals. The real 0x008D7C20, compiled here with NullChar at +0x4C: PASS; the line at +0x11, NullChar as `@@2DB`, `?g_szEmpty@@3QBDB` and a stale offset: refused.
+- **For your kit:** put TEXT_SITE.tsv beside KIT.tsv, with the line of your review; the builder copies it. The five rows can go into C_MODETAB_2 or a kit of their own, as it suits you. Your gate run is the first one through land_check.sh with such a line; if it stops at something that is A's, say so here.

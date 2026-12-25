@@ -110,6 +110,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'coordinator', 'kit'))
 import funclet_row as FR   # noqa: E402
 import leafeq_site as LS   # noqa: E402
 import number_symbol as NUM   # noqa: E402
+import text_site as TSI   # noqa: E402
 ACC = re.compile(r'^\?(\w+)@((?:\w+@)+)@([A-Z])([A-E]?)(.*)$')
 LET = {'A': ('private', False), 'B': ('private', False), 'C': ('private', True), 'D': ('private', True), 'I': ('protected', False),
        'J': ('protected', False), 'K': ('protected', True), 'L': ('protected', True), 'Q': ('public', False), 'R': ('public', False),
@@ -297,7 +298,7 @@ def parentless(inc, src2a, ok):
     """the rows of including_rows() that have no changed source left: every row whose source they include went back, so their object is HEAD's again"""
     return sorted(x for x, ps in inc.items() if not any(src2a.get(p) in ok for p in ps))
 
-AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol
+AUTHOR_FILES = ('HOME_CHANGE.tsv', 'LEAFEQ_SITE.tsv', 'NUMBER_SYMBOL.tsv', 'TEXT_SITE.tsv')   # written by the kit author beside KIT.tsv: a stated selection change; one relocation of a funclet row; a typed-in address that becomes a symbol; a text constant that becomes a named variable
 def funclet_kit(d, a, rows, leafeq):
     """the directory funclet_row.py and leafeq_eh.py read as the kit, before the kit is assembled: the rows of this build, the LEAFEQ.tsv lines proven so
     far (funclet rows come last, so their parents' lines are there), the OPTION_S.tsv lines assemble() will write, and the author's files (AUTHOR_FILES)"""
@@ -482,6 +483,8 @@ def build(a):
     ssl_ = self_lines(); pl_ = planned(rows, L, hand, P_, ssl_, ent, fun_); stop_stale(rows, pl_[0], pl_[1], ent)
     nd = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, NUM.FILE))), ''); nlines, err = NUM.read(nd) if nd else ([], [])
     num = {x[0]: [y for y in nlines if y[0] == x[0]] for x in nlines}; a._num = num
+    td = next((x for x in (os.path.dirname(os.path.abspath(a.kit)), a.out) if os.path.exists(os.path.join(x, TSI.FILE))), ''); tl, terr = TSI.read(td) if td else ([], []); tsi = {x[0] for x in tl}
+    if terr or tsi - set(rows): sys.exit(terr[0] if terr else '%s names rows this build does not change: %s' % (TSI.FILE, ' '.join(sorted(tsi - set(rows)))))
     model, merr = read_model(a.model) if a.model else (set(), '')
     if merr: sys.exit('--model: ' + merr)
     model |= set(inc_)   # the kit respells nothing in them: the unchanged self needs no pair
@@ -830,6 +833,11 @@ def build(a):
             nopt, why = NUM.options(nd, o, os.environ.get('FABLE_EXE', 'Fable.exe'), nt, 'eh' if FR.is_funclet(head_) else '')
             if why or r.returncode == 0: revert(why or '%s names the row, but its object is HEAD\'s: the number is still there' % NUM.FILE); continue
             nopt = nopt + class_table_option(O + '/num', o, no, num[o], nt, ns, nh)
+        if o in tsi:   # TEXT_SITE.tsv (kit/text_site.py): the same function and options as the gate
+            os.makedirs(O + '/tsi', exist_ok=True); th, tn = tables(O + '/tsi', [(p, t) for _, p, _, t, _ in renames if t] + [(p, ln['target']) for _, p, ln in mp if ln['target']]); tm = O + '/tsi/names_head.tsv'; open(tm, 'wb').write(head_bytes('rebuild/candidates/manual/naming/status/NAMES.tsv') or b'')
+            topt, why = TSI.options(td, o, os.environ.get('FABLE_EXE', 'Fable.exe'), th, tn, tm, 'ghidra_out', 'eh' if FR.is_funclet(head_) else '')
+            if why or r.returncode == 0: revert(why or '%s names the row, but its object is HEAD\'s: the text is still there' % TSI.FILE); continue
+            nopt = nopt + topt
         if r.returncode != 0 and FR.is_funclet(head_):   # (B and A, 2026-12-22) never the plain leafeq: it does not read .text$x, where the funclet stands
             why = 'objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]
             fk = funclet_kit(O + '/funclet_kit', a, rows, leafeq); ptx = lambda s: (head_bytes('rebuild/src/compiled/' + s) or b'').decode('utf-8', 'replace')
@@ -848,6 +856,7 @@ def build(a):
                 lf = O + '/%s.leafmap' % o; open(lf, 'w').write('old\tnew\n' + ''.join('\t'.join(c + OFFS.get((o,) + c, ())) + '\n' for c in calls) + lm)   # sixth LEAFEQ column
                 r2 = sh(['python3', os.path.join(KT, 'leafeq.py'), '--retail-addr', o] + nopt + [ho, no, selfm[0], selfm[1], lf])
                 if r2.returncode == 0: proof = 'leafeq'
+                elif o in tsi: revert('leafeq --text-site fails: ' + '; '.join([l for l in (r2.stdout or r2.stderr).splitlines() if not l.startswith('LEAFEQ')][:3])[:400]); continue
                 elif o in num: revert('leafeq --number-symbol fails: ' + '; '.join([l for l in (r2.stdout or r2.stderr).splitlines() if not l.startswith('LEAFEQ')][:3])[:400]); continue
                 else: revert('objeq_rename and leafeq fail: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
             else: revert('objeq_rename fails: ' + (r.stdout.strip().splitlines() or ['?'])[-1][:120]); continue
@@ -955,6 +964,8 @@ def build(a):
     left += decl_skip
     lost = sorted(set(num) - set(ok))
     if lost: write_left(a.out, left); sys.exit('%s names rows that did not prove: ' % NUM.FILE + '; '.join('%s: %s' % (o, next((w for ln, w in left if ln['owner'] == o), '?')[:300]) for o in lost))
+    lost = sorted(tsi - set(ok))
+    if lost: write_left(a.out, left); sys.exit('%s names rows that did not prove: ' % TSI.FILE + '; '.join('%s: %s' % (o, next((w for ln, w in left if ln['owner'] == o), '?')[:300]) for o in lost))
     assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left)
 
 NO_LEAF = 'OWNERS.tsv: no self, no self_symbols line and no // Leaf: line for %d owner rows (add the // Leaf: line to each source): %s'
@@ -1162,7 +1173,7 @@ def assemble(a, ent, L, ok, renames, leafeq, selfs, B, tab, wit, base, left):
     # the gate the kit lands under
     if a.local_gate:
         shutil.copy(os.path.join(KT, 'land_check.sh'), os.path.join(out, 'land_check.sh')); os.makedirs(os.path.join(out, 'tools'), exist_ok=True)
-        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
+        for t in ('apply_new_rows.py', 'catalog_reindent.py', 'comdat_cmp.py', 'leafeq.py', 'leafeq_eh.py', 'leafeq_site.py', 'number_symbol.py', 'text_site.py', 'funclet_row.py', 'home_change.py', 'lmap.py', 'hdr_gate.py', 'strongdef_check.py', 'harmless_copy.py'): shutil.copy(os.path.join(KT, t), os.path.join(out, 'tools', t))
         shutil.copy(os.path.join(CO, 'objeq_rename.py'), os.path.join(out, 'tools', 'objeq_rename.py'))
     else: shutil.copy(os.path.join(KT, 'land_check.stub.sh'), os.path.join(out, 'land_check.sh'))
     # check the prediction with the tracker on the worktree, the kit's tables applied (then restored)

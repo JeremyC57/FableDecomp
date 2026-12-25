@@ -23,6 +23,9 @@ The new spelling's PDB evidence and the RELOCATION_MATCH-before-and-after condit
 number and the new one names as a symbol, one line per place in the kit's NUMBER_SYMBOL.tsv, each proven by number_symbol.py; prints LEAFEQ_NUMBER_SYMBOL lines.
 `--class-table FILE` with it: vtgate2's output for the new object; only then may a line name a class table the object defines (number_symbol.py, 5b).
 Never with --eh. Everything outside the accepted places is compared as without it.
+(Owner, 2026-12-25) `--text-site KIT ROW FABLE_EXE HEAD_BINDINGS NEW_BINDINGS NAMES PDB_FOLDER` (optional, before the positional arguments): a place where
+HEAD names a text constant and Fable.exe holds a named variable, one line per place in the kit's TEXT_SITE.tsv, each proven by text_site.py; prints
+LEAFEQ_TEXT_SITE lines, on PASS only. One text for another stays a FAIL. Never with --eh.
 (B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
 (funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
 import sys, os
@@ -33,10 +36,11 @@ if '--eh' in sys.argv[1:]:
     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
 retail = None
 daddr = None
-nsym = None; vtab = ''
-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table'):
+nsym = None; vtab = ''; tsite = None
+while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table', '--text-site'):
     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
     elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
+    elif sys.argv[1] == '--text-site': tsite = sys.argv[2:9]; del sys.argv[1:9]
     elif sys.argv[1] == '--class-table': vtab = sys.argv[2]; del sys.argv[1:3]
     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
 h, n, hl, nl = sys.argv[1:5]
@@ -66,7 +70,11 @@ def align(ch):
 hr2 = [(o, t, at[o][1] if o in at and at[o][0] == x else mp.get(x, x)) for o, t, x in hr]
 unused = [o for o in at if not any(q == o and x == at[o][0] for q, _, x in hr)]
 if unused: bad.append('per-offset map lines that name no relocation of HEAD: ' + ' '.join('+0x%x' % o for o in unused))
-nused = []
+nused = []; tused = []
+if tsite:
+    import text_site
+    tok, tused, tbad = text_site.accept(*tsite, coff(h), coff(n), hl, nl); bad += tbad
+    hr2 = [(o, t, tok.get(o, x)) for o, t, x in hr2]
 if nsym:
     import number_symbol
     nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl, vtab); bad += nbad
@@ -110,7 +118,7 @@ if not relok: bad.append('relocations differ: %s' % [(a, b) for a, b in zip(hr2,
 for u in nused: print(u)
 if accept and not bad: print(accept)
 if not bad:
-    for d in dacc: print(d)
+    for d in dacc + tused: print(d)
 for b in bad: print(b)
 print('LEAFEQ', 'FAIL' if bad else 'PASS', f'({hs["size"]} bytes, {len(hr)} relocations, map {len(mp) + len(at)} lines)')
 sys.exit(1 if bad else 0)
