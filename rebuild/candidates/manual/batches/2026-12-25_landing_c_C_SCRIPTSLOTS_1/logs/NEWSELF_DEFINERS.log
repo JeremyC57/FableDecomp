@@ -1,0 +1,7 @@
+orphan check: 3 symbols to census (--symbols)
+orphan check: 32 landed candidate objects
+orphan check: preprocessor cache 32 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 32 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ: 0 landed objects define or reference it, 0 not cleared

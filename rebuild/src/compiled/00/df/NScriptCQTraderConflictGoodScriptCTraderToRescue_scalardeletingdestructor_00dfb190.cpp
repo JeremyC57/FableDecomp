@@ -6,52 +6,5 @@
 //   (?Alloc@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z, Ego_r.pdb / FableWin.pdb); FableWin.pdb ??_GCTraderToRescue@CQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z; FableWin.pdb ??1CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@UAE@XZ.
 //   Ego_r.pdb (release) has no out-of-line ??1 for the entity, and retail calls ~CEntityScriptBase directly: the entity destructor is implicit.
 //   Was a free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor stand-in (catalog CVtable_012dec68).
-// Shape: the deleting destructor is emitted with the vtable, i.e. in the TU that constructs the entity: the class model and the PDB Alloc
-//   of the landed row 0x00DFB050 (rebuild/src/compiled/00/df/NScriptCQTraderConflictGoodScriptCTraderToRescue_Alloc_00dfb050.cpp), its user-declared destructor dropped. The Alloc body is not part of this graded body.
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
-#include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_TraderConflictGoodScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CTraderToRescue : public CEntityScriptBase {
-    public:
-        CQ_TraderConflictGoodScript* ParentClass;       // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-        long BarIndex;                                  // +0x1C
-        CTraderToRescue(CQ_TraderConflictGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_TraderConflictGoodScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_TraderConflictGoodScript::CTraderToRescue::Alloc(CQ_TraderConflictGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CTraderToRescue(parent, data, me));
-}
-}
+// TU: VC7.1 writes the function beside the class table 0x012DEC68. The file of Alloc 0x00DFB050 makes the entity and stores the table; it is included with no code of its own.
+#include "../src/compiled/00/df/NScriptCQTraderConflictGoodScriptCTraderToRescue_Alloc_00dfb050.cpp"

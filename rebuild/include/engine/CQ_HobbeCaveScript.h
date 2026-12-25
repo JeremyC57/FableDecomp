@@ -153,6 +153,13 @@ public:
 // ?GetParentScript@..@@UBEPAVCScriptBase@@XZ, ?Alloc@..@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
 // (Alloc 0x00D8F4F0). Declarations only.
 class CQ_HobbeCaveScript::CHobbeRoaming : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_HOBBEROAMING_CTOR
+    // Opt-in (row 0x00D8F4F0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CHobbeRoaming@CQ_HobbeCaveScript@NScript@@.
+public:
+    CHobbeRoaming(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(&parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D8F4F0
+#endif
 public:
     virtual CScriptBase* GetParentScript() const;
 private:
@@ -274,6 +281,12 @@ FABLE_STATIC_ASSERT_AT(245, sizeof(NScript::CQ_HobbeCaveScript::CJames) == 0x28)
 class CScriptDataBase;
 namespace NScript {
 class CQ_HobbeCaveScript::CHobbeLarder : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBELARDER_CTOR
+    // Opt-in (row 0x00D8F5E0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CHobbeLarder@CQ_HobbeCaveScript@NScript@@.
+public:
+    CHobbeLarder(CQ_HobbeCaveScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HobbeCaveScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D8F5E0
     virtual CScriptBase* GetParentScript() const;
@@ -286,7 +299,7 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HobbeCaveScript::CHobbeLarder) == 0x1c);
+FABLE_STATIC_ASSERT_AT(289, sizeof(NScript::CQ_HobbeCaveScript::CHobbeLarder) == 0x1c);
 #endif // FABLE_RETAIL_CQ_HOBBECAVESCRIPT_CHOBBELARDER
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HOBBECAVESCRIPT_H

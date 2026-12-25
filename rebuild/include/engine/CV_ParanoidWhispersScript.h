@@ -47,6 +47,10 @@ public:
 #endif
     void WatchForAngryTraders();
     class CSecretWhisperingMan : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_PARANOIDWHISPERSSCRIPT_CSECRETWHISPERINGMAN_CTOR
+    // Opt-in (row 0x00EBFB00): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@.
+public:
+#endif
     public:
         typedef CV_ParanoidWhispersScript TParentClass;
         CSecretWhisperingMan(CV_ParanoidWhispersScript&,CScriptDataBase*,const CScriptThing&);
@@ -99,4 +103,7 @@ FABLE_STATIC_ASSERT_AT(77, sizeof(NScript::CV_ParanoidWhispersScript)==0x50);
 FABLE_STATIC_ASSERT_AT(78, sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan)==0x28);
 FABLE_STATIC_ASSERT_AT(79, sizeof(NScript::CV_ParanoidWhispersScript::CPW_NecklaceDiggingSpot)==0x1c);
 FABLE_STATIC_ASSERT_AT(80, sizeof(NScript::CV_ParanoidWhispersScript::CSecretWhisperingFriend)==0x28);
+#ifdef FABLE_RETAIL_CV_PARANOIDWHISPERSSCRIPT_CSECRETWHISPERINGMAN_CTOR
+inline NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::CSecretWhisperingMan(CV_ParanoidWhispersScript& parent, CScriptDataBase* data, const CScriptThing& me) : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 #endif

@@ -24853,7 +24853,7 @@ address	symbol	status	leaf_given
 00d8ee50	?WatchForHavingKey@CQ_HobbeCaveScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForHavingKey
 00d8f5b0	?OnPredicateFail@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d8f6a0	?OnPredicateFail@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	MATCH	?OnPredicateFail@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
-00d8f6d0	?Main@CHobbeLarder@@QAEXXZ	RELOCATION_MATCH	?Main@CHobbeLarder@@
+00d8f6d0	?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d8fa30	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CHobbeLeader@CQ_HobbeCaveScript@NScript@@EAEXXZ
 00d90550	??4CCounter@@QAEAAV0@M@Z	RELOCATION_MATCH	??4CCounter
 00d90670	??OCCounter@@QBE_NM@Z	RELOCATION_MATCH	??OCCounter@@QBE_NM@Z
@@ -24970,7 +24970,7 @@ address	symbol	status	leaf_given
 00e06050	?WatchForSurprisingBalverines@CQ_TraderEscortScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForSurprisingBalverines
 00e0b020	?Init@CQ_UndeadRisingScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Init@CQ_UndeadRisingScript@NScript@@UAEXXZ
 00e0c4c0	?LampChecker@CQ_UndeadRisingScript@NScript@@QAEXXZ	RELOCATION_MATCH	LampChecker
-00e0d6a0	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ	RELOCATION_MATCH	OnPredicateFail
+00e0d6a0	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
 00e0dbb0	?LookAfterHealth@CQ_UndeadRisingScript@NScript@@QAEXVCScriptThing@@@Z	RELOCATION_MATCH	LookAfterHealth
 00e0de90	?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ	RELOCATION_MATCH	?OnPredicateFail@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@EAEXXZ
 00e0e040	?ActivateNextLamp@CQ_UndeadRisingScript@NScript@@QAEXXZ	RELOCATION_MATCH	?ActivateNextLamp@CQ_UndeadRisingScript@NScript@@QAEXXZ
@@ -24993,7 +24993,7 @@ address	symbol	status	leaf_given
 00e1a990	?Main@CQ_WizardBattleScript@NScript@@UAEXXZ	RELOCATION_MATCH	?Main@CQ_WizardBattleScript@NScript@@UAEXXZ
 00e1ad30	?InitialiseVariables@CQ_WizardBattleScript@NScript@@QAEXXZ	MATCH	?InitialiseVariables@CQ_WizardBattleScript@NScript@@QAEXXZ
 00e1ad60	?WatchForTermination@CQ_WizardBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	WatchForTermination
-00e1bc70	?Main@CInitialScreamerPoint@@QAEXXZ	RELOCATION_MATCH	Main
+00e1bc70	?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ	RELOCATION_MATCH	?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
 00e1bf60	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_WizardBattleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z	RELOCATION_MATCH	?CreateActiveEntityScript@?$CEntityScriptBinding@VCQ_WizardBattleScript@NScript@@@@MAE?AV?$CCountedPointer@VCActiveEntityScriptBase@@@@ABVCScriptThing@@_K@Z
 00e1c0c0	??_G?$CActiveEntityScript@VCQ_WizardBattleScript@NScript@@@@UAEPAXI@Z	RELOCATION_MATCH	??_G?$CActiveEntityScript@VCQ_WizardBattleScript@NScript@@@@UAEPAXI@Z
 00e1c0f0	?DoMission@CQ_WizardBattleScript@NScript@@QAEXXZ	RELOCATION_MATCH	DoMission

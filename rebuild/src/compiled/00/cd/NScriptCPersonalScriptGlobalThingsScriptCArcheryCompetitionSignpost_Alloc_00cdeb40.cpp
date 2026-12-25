@@ -11,66 +11,19 @@
 // Data: CEntityScriptBase's vtable @ 0x012C3224, CArcheryCompetitionSignpost's vtable @ 0x012C3208.
 // Layout = Ego_r.pdb CArcheryCompetitionSignpost (28 bytes): CEntityScriptBase {vptr, Game +4, CScriptThing Me +8},
 //   ParentClass +0x14 (CPersonalScript_GlobalThingsScript*), PMasterData +0x18 (CQ_SunnyvaleMasterData*).
-// Shape: speed TU (no pragma). Game (= parent's +0x40) is stored before the base vtable store, so it lives in an
-//   inlined root whose own vtable store is dead (the landed 0x00D69E30 factory's model); a null `new` passes 0 to
-//   the counted-pointer ctor on a separate tail.
-// Naming wave 35: identity reg 00cde9a3 "ArcheryCompetitionSignpost" in 00cde420; Alloc 00cdeb40; vtable 012c3208; PDB ?Alloc@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@SI...; refs=1 (registration sites); Anniversary RTTI agrees (high); replaces _global::CreateArcheryCompetitionSignpost: PDB has no such member (wave3/labels_alloc.tsv); PDB ?Alloc@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z in Ego_r.pdb / FableWin.pdb.
-//   Was the free __fastcall `?CreateArcheryCompetitionSignpost@@YI?AV?$CCountedPointer@VCEntityScriptBase@@@@PAVCPersonalScript_GlobalThingsScript@@PAVCScriptDataBase@@ABVCScriptThing@@@Z`: now the PDB static member (the parent by reference, same pointer ABI); the row's outer
-//   stand-in is NScript::CPersonalScript_GlobalThingsScript with the entity nested in it; same bytes.
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
+#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CARCHERYCOMPETITIONSIGNPOST_CTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "stlport/fable_containers.h"
+#include "engine/CEntityScriptBase.h"
+#include "engine/CPersonalScript_GlobalThingsScript.h"
 
-class CScriptThing {                                    // 12 bytes
-public:
-    unsigned char _body[12];
-    CScriptThing(const CScriptThing& other);            // 0x004ABE90
-};
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CPersonalScript_GlobalThingsScript {
-public:
-    unsigned char _scriptBase[0x40];
-    CGameScriptInterfaceBase* Game;                     // +0x40
-    class CArcheryCompetitionSignpost;                  // the entity class below (naming wave 35)
-};
-}
-using NScript::CPersonalScript_GlobalThingsScript;
-
-class CEntityScriptRoot {
-public:
-    CEntityScriptRoot(CGameScriptInterfaceBase* game) : Game(game) {}
-    virtual ~CEntityScriptRoot();
-    CGameScriptInterfaceBase* Game;                     // +4
-};
-
-class CEntityScriptBase : public CEntityScriptRoot {
-public:
-    CEntityScriptBase(CGameScriptInterfaceBase* game, const CScriptThing& me) : CEntityScriptRoot(game), Me(me) {}
-    virtual ~CEntityScriptBase();
-    CScriptThing Me;                                    // +8
-};
-
-template <class T> class CCountedPointer {
-public:
-    CCountedPointer(T* object);                         // 0x00CDEDB0
-    T* PObject;
-    void* PCount;
-};
-
-namespace NScript {
-class CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost : public CEntityScriptBase {
-public:
-    CArcheryCompetitionSignpost(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
-        : CEntityScriptBase(parent.Game, me), ParentClass(&parent), PMasterData((CQ_SunnyvaleMasterData*)data) {}
-    virtual ~CArcheryCompetitionSignpost();
-    static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    CPersonalScript_GlobalThingsScript* ParentClass;    // +0x14
-    CQ_SunnyvaleMasterData* PMasterData;                // +0x18
-};
-CCountedPointer<CEntityScriptBase> __fastcall CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::Alloc(CPersonalScript_GlobalThingsScript& parent,
-                                                                               CScriptDataBase* data, const CScriptThing& me)
+CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::Alloc(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
 {
     return CCountedPointer<CEntityScriptBase>(new CArcheryCompetitionSignpost(parent, data, me));
-}
 }

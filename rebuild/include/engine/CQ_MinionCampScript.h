@@ -164,6 +164,12 @@ FABLE_STATIC_ASSERT_AT(120, sizeof(NScript::CQ_MinionCampScript::CBriarRose) == 
 class CScriptDataBase;
 namespace NScript {
 class CQ_MinionCampScript::CMC_SpawnPoint : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_SPAWNPOINT_CTOR
+    // Opt-in (row 0x00D9ED50): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMC_SpawnPoint@CQ_MinionCampScript@NScript@@.
+public:
+    CMC_SpawnPoint(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9ED50
     virtual CScriptBase* GetParentScript() const;
@@ -176,7 +182,7 @@ private:
     virtual void Init();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CMC_SpawnPoint) == 0x20);
+FABLE_STATIC_ASSERT_AT(179, sizeof(NScript::CQ_MinionCampScript::CMC_SpawnPoint) == 0x20);
 #endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_SPAWNPOINT
 #ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
 // Opt-in (C_SCRIPTNAMES_1): the nested entity script CMC_Minion, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
@@ -186,6 +192,12 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CMC_SpawnPoint) == 0x20
 class CScriptDataBase;
 namespace NScript {
 class CQ_MinionCampScript::CMC_Minion : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION_CTOR
+    // Opt-in (row 0x00D9F0B0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMC_Minion@CQ_MinionCampScript@NScript@@.
+public:
+    CMC_Minion(CQ_MinionCampScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionCampScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D9F0B0
     virtual CScriptBase* GetParentScript() const;
@@ -198,7 +210,7 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionCampScript::CMC_Minion) == 0x1c);
+FABLE_STATIC_ASSERT_AT(201, sizeof(NScript::CQ_MinionCampScript::CMC_Minion) == 0x1c);
 #endif // FABLE_RETAIL_CQ_MINIONCAMPSCRIPT_CMC_MINION
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCAMPSCRIPT_H

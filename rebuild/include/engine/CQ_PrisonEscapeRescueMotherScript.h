@@ -61,6 +61,12 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CQ_PrisonEscapeRescueMotherScript) == 0x80);
 #include "engine/CEntityScriptBase.h"
 namespace NScript {
 class CQ_PrisonEscapeRescueMotherScript::CMotherTorture : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_PRISONESCAPERESCUEMOTHERSCRIPT_MOTHERTORTURE_CTOR
+    // Opt-in (row 0x00DD68A0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@.
+public:
+    CMotherTorture(CQ_PrisonEscapeRescueMotherScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_PrisonEscapeRescueMotherScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;                        // 0x00DD6940
@@ -75,7 +81,7 @@ protected:
     long BrainState;                                                     // +0x1c
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture) == 0x20);
+FABLE_STATIC_ASSERT_AT(78, sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture) == 0x20);
 #endif
 #ifdef FABLE_RETAIL_CQ_PRISONESCAPERESCUEMOTHERSCRIPT_PRISONER
 // Retail opt-in (Codex pass 22, row00DD5A60): both complete original PDB records
@@ -100,7 +106,7 @@ private:
     virtual void Main();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CPrisoner) == 0x20);
+FABLE_STATIC_ASSERT_AT(103, sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CPrisoner) == 0x20);
 #endif
 
 #ifdef FABLE_RETAIL_CQ_PRISONESCAPERESCUEMOTHERSCRIPT_PRISONERACCOMPLICE
@@ -125,6 +131,6 @@ private:
     virtual void Main();                                                 // slot 1 0x00DD4AD0
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CPrisonerAccomplice) == 0x20);
+FABLE_STATIC_ASSERT_AT(128, sizeof(NScript::CQ_PrisonEscapeRescueMotherScript::CPrisonerAccomplice) == 0x20);
 #endif
 #endif

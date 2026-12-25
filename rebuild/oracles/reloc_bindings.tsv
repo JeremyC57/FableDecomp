@@ -28978,11 +28978,6 @@ __imp__VirtualAlloc@16	0143fd44	009f2870
 ?TransferBinaryIn@?$CPersistTraits@W4BriarRoseOpinion@CV_IntroductionToTrophiesScript@NScript@@@@QAEXAAVCMemoryDataInputStream@@AAW4BriarRoseOpinion@CV_IntroductionToTrophiesScript@NScript@@@Z	00e9e350	00e9e270
 ?EndMission@CV_TempleOfLightScript@NScript@@QAEXXZ	00edc640	00edc450
 ?WatchForLeaving@CV_TempleOfLightScript@NScript@@QAEXXZ	00edc5a0	00edc450
-??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	004abe90	00f081e0
-??1CScriptThingParam@@UAE@XZ	004aa840	00f081e0
-??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	012f7ebc	00f081e0
-??_7CScriptThingParam@@6B@	01238c8c	00f081e0
-?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	00f07b80	00f081e0
 ?AddRegionAndTimeInfo@CTCInGameMenu@@AAEXABVCWideString@@@Z	0047f58b	0047fe83
 ?push_back@?$vector@VCDateAndTime@@V?$allocator@VCDateAndTime@@@std@@@std@@QAEXABVCDateAndTime@@@Z	00412970	0047fe83
 ??_7?$CPersistContext_TransferableComponent@W4ArcheryOpenState@CQ_SunnyvaleMasterData@NScript@@@@6B@	012c2ecc	00cdcc20
@@ -47510,3 +47505,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?Clone@CCreatureAction_PickUpJug@@UBEPAVCCreatureActionBase@@XZ	009680d0	009680d0
 ??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z	0096d480	0096d480
 ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	0096d4d0	0096d4d0
+?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ	00d8f6d0	00d8f6d0
+?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ	00e0d6a0	00e0d6a0
+?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ	00e1bc70	00e1bc70

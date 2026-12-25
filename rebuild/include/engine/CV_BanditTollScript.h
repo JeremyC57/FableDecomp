@@ -38,6 +38,12 @@ public:
     long BanditTollFee;
     bool GivenQuestCard;
     class CBanditLeader : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CBANDITLEADER_CTOR
+    // Opt-in (row 0x00E4A890): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CBanditLeader@CV_BanditTollScript@NScript@@.
+public:
+    CBanditLeader(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BanditTollScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
@@ -113,6 +119,12 @@ public:
         NScript::CQ_SunnyvaleMasterData * PMasterData;
     };
     class CReluctantTrader : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CRELUCTANTTRADER_CTOR
+    // Opt-in (row 0x00E49F10): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CReluctantTrader@CV_BanditTollScript@NScript@@.
+public:
+    CReluctantTrader(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BanditTollScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
@@ -129,6 +141,12 @@ public:
 #endif
     };
     class CSafeTrader : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CSAFETRADER_CTOR
+    // Opt-in (row 0x00E4A190): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CSafeTrader@CV_BanditTollScript@NScript@@.
+public:
+    CSafeTrader(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_BanditTollScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;

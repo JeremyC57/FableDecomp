@@ -245894,7 +245894,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e0d6a0'
-        Module = 'CUndeadRisingZombieAttackerBoss'
+        Module = 'NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss'
         Source = '00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp'
         TestSource = '00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0_test.cpp'
         PassPattern = '00e0d6a0_TEST PASS'

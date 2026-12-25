@@ -67,6 +67,12 @@ FABLE_STATIC_ASSERT_AT(44, sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsM
 class CScriptDataBase;
 namespace NScript {
 class CV_FisticuffsClubScript::CFisticuffsClubRing : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSCLUBRING_CTOR
+    // Opt-in (row 0x00E82870): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@.
+public:
+    CFisticuffsClubRing(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
@@ -79,7 +85,7 @@ private:
     void SetRelevantRegion();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsClubRing) == 0x1c);
+FABLE_STATIC_ASSERT_AT(82, sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsClubRing) == 0x1c);
 #endif // FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CFISTICUFFSCLUBRING
 #ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER
 // Opt-in (C_SCRIPTNAMES_1): the nested entity script CRingFighter, from the PDBs (Ego_r.pdb and FableWin.pdb name sets,
@@ -89,6 +95,12 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CFisticuffsClubRing
 class CScriptDataBase;
 namespace NScript {
 class CV_FisticuffsClubScript::CRingFighter : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER_CTOR
+    // Opt-in (row 0x00E83780): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CRingFighter@CV_FisticuffsClubScript@NScript@@.
+public:
+    CRingFighter(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_FisticuffsClubScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
@@ -102,7 +114,7 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_FisticuffsClubScript::CRingFighter) == 0x20);
+FABLE_STATIC_ASSERT_AT(105, sizeof(NScript::CV_FisticuffsClubScript::CRingFighter) == 0x20);
 #endif // FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CV_FISTICUFFSCLUBSCRIPT_H

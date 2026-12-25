@@ -13,58 +13,19 @@
 // Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CBanditLeader 0x012E4FC4.
 // Layout: Ego_r.pdb CV_BanditTollScript::CBanditLeader (36 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, TalkedToHero +0x1C, TalkFrequency +0x20.
 //   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
-// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body
-//   (its store follows the member constructor call); STLport-free counted pointer ctor: Data first, the null test on the
-//   argument, the 12-byte {1, deleter, Data} block read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CBANDITLEADER_CTOR
+#define FABLE_RETAIL_CV_BANDITTOLLSCRIPT_CBANDITLEADER_VIRTUALS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-// CTimer: the retail model from engine/CTimer.h (Ego_r.pdb CTimer {long TimerIndex}, 0x4; the setter is the retail
-//   operator=(long), Ego_r 0x00CCE720). Bodies the row expands inline follow the include.
-#include "engine/CTimer.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#include "stlport/fable_containers.h"
 #include "engine/CEntityScriptBase.h"
+#include "engine/CV_BanditTollScript.h"
 
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_BanditTollScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CBanditLeader : public CEntityScriptBase {
-    public:
-        CV_BanditTollScript* ParentClass;               // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-        long TalkedToHero;                              // +0x1C
-        CTimer TalkFrequency;                           // +0x20
-        CBanditLeader(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CBanditLeader();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CV_BanditTollScript::CBanditLeader::Alloc(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
+CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_BanditTollScript::CBanditLeader::Alloc(CV_BanditTollScript& parent, CScriptDataBase* data, const CScriptThing& me)
 {
     return CCountedPointer<CEntityScriptBase>(new CBanditLeader(parent, data, me));
-}
 }

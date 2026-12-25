@@ -95,6 +95,12 @@ public:
         virtual void Main();
     };
     class CDarkwoodRockTroll : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_TRADERESCORTSCRIPT_CDARKWOODROCKTROLL_CTOR
+    // Opt-in (row 0x00E03A50): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@.
+public:
+    CDarkwoodRockTroll(CQ_TraderEscortScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderEscortScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;

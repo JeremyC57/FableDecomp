@@ -36,6 +36,12 @@ public:
 class CScriptDataBase;
 namespace NScript {
 class CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_SURPRISEBALVERINE_CTOR
+    // Opt-in (row 0x00EA09F0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@.
+public:
+    CKGG_SurpriseBalverine(CV_KnotholeGladeGatesScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_KnotholeGladeGatesScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
@@ -48,6 +54,6 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine) == 0x1c);
+FABLE_STATIC_ASSERT_AT(51, sizeof(NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine) == 0x1c);
 #endif // FABLE_RETAIL_CV_KNOTHOLEGLADEGATESSCRIPT_CKGG_SURPRISEBALVERINE
 #endif

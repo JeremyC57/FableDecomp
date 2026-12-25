@@ -70,6 +70,12 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CQ_TraderConflictGoodScript) == 0x68);
 class CScriptDataBase;
 namespace NScript {
 class CQ_TraderConflictGoodScript::CTraderToRescue : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_TRADERCONFLICTGOODSCRIPT_TRADERTORESCUE_CTOR
+    // Opt-in (row 0x00DFB050): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@.
+public:
+    CTraderToRescue(CQ_TraderConflictGoodScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_TraderConflictGoodScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
@@ -89,7 +95,7 @@ private:   // opt-in (C_SCRIPTNAMES_1): further overrides from the PDB name sets
 #endif
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_TraderConflictGoodScript::CTraderToRescue) == 0x20);
+FABLE_STATIC_ASSERT_AT(92, sizeof(NScript::CQ_TraderConflictGoodScript::CTraderToRescue) == 0x20);
 #endif // FABLE_RETAIL_CQ_TRADERCONFLICTGOODSCRIPT_TRADERTORESCUE
 #ifdef FABLE_RETAIL_CQ_TRADERCONFLICTGOODSCRIPT_BANDITEXTRA
 // Retail opt-in (wfA1, row 0x00DFCA90 CBanditExtra::Main): NScript::CQ_TraderConflictGoodScript::CBanditExtra (Ego_r.pdb, 28 bytes =
@@ -110,7 +116,7 @@ private:
     virtual void Main();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_TraderConflictGoodScript::CBanditExtra) == 0x1c);
+FABLE_STATIC_ASSERT_AT(113, sizeof(NScript::CQ_TraderConflictGoodScript::CBanditExtra) == 0x1c);
 #endif // FABLE_RETAIL_CQ_TRADERCONFLICTGOODSCRIPT_BANDITEXTRA
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_TRADERCONFLICTGOODSCRIPT_H

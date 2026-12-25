@@ -17,6 +17,16 @@ public:
     virtual void Main();
     // Init and OnPersist are inherited from CScriptBase.
     class CArcheryCompetitionSignpost : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CPERSONALSCRIPT_GLOBALTHINGSSCRIPT_CARCHERYCOMPETITIONSIGNPOST_CTOR
+    // Opt-in (row 0x00CDEB40): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@.
+public:
+    CArcheryCompetitionSignpost(CPersonalScript_GlobalThingsScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    // the class table 0x012C3208 has these functions too
+private:
+    virtual void Init();                                                 // slot 2, 0x00CDEC20
+    virtual void OnPersist(CPersistContext&);                            // slot 4, 0x00CDEC30
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CPersonalScript_GlobalThingsScript&, CScriptDataBase*, const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;

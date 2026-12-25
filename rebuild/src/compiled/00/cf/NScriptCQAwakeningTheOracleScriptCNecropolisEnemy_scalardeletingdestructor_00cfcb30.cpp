@@ -6,51 +6,5 @@
 //   (?Alloc@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z, Ego_r.pdb / FableWin.pdb); FableWin.pdb ??_GCNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z; FableWin.pdb ??1CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@UAE@XZ.
 //   Ego_r.pdb (release) has no out-of-line ??1 for the entity, and retail calls ~CEntityScriptBase directly: the entity destructor is implicit.
 //   Was a free __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor stand-in (catalog CVtable_012c7c94).
-// Shape: the deleting destructor is emitted with the vtable, i.e. in the TU that constructs the entity: the class model and the PDB Alloc
-//   of the landed row 0x00CFCA60 (rebuild/src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCNecropolisEnemy_Alloc_00cfca60.cpp), its user-declared destructor dropped. The Alloc body is not part of this graded body.
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// CCountedPointer<T> / CCPPointerInfo: the shared retail model (engine/CCountedPointer.h; 0x00CDEE00 is
-//   CCountedPointer<CEntityScriptBase>::DeleteData). Naming wave 33 replaced the Alloc row's local stand-in (deleter Destroy_00cdee00).
-#include "engine/CCountedPointer.h"
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
-#include "engine/CEntityScriptBase.h"
-
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_AwakeningTheOracleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CNecropolisEnemy : public CEntityScriptBase {
-    public:
-        CQ_AwakeningTheOracleScript* ParentClass;       // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-
-        CNecropolisEnemy(CQ_AwakeningTheOracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_AwakeningTheOracleScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_AwakeningTheOracleScript::CNecropolisEnemy::Alloc(CQ_AwakeningTheOracleScript& parent, CScriptDataBase* data, const CScriptThing& me)
-{
-    return CCountedPointer<CEntityScriptBase>(new CNecropolisEnemy(parent, data, me));
-}
-}
+// TU: VC7.1 writes the function beside the class table 0x012C7C94. The file of Alloc 0x00CFCA60 makes the entity and stores the table; it is included with no code of its own.
+#include "../src/compiled/00/cf/NScriptCQAwakeningTheOracleScriptCNecropolisEnemy_Alloc_00cfca60.cpp"

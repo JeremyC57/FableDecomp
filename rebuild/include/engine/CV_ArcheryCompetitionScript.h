@@ -130,6 +130,12 @@ public:
         virtual void Main();
     };
     class CAC_Owner : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_ARCHERYCOMPETITIONSCRIPT_CAC_OWNER_CTOR
+    // Opt-in (row 0x00E335B0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CAC_Owner@CV_ArcheryCompetitionScript@NScript@@.
+public:
+    CAC_Owner(CV_ArcheryCompetitionScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_ArcheryCompetitionScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;

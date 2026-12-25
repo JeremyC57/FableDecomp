@@ -1,0 +1,7 @@
+moves 4 expected 4
+
+MOVE	00d8f6d0	agree_unverified	->	agree_pdb	1	?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
+MOVE	00e0d6a0	agree_unverified	->	agree_pdb	1	?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
+MOVE	00e1bc70	agree_unverified	->	agree_pdb	1	?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
+MOVE	00f07b80	split_fixable	->	agree_pdb	1	?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXVCScriptThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

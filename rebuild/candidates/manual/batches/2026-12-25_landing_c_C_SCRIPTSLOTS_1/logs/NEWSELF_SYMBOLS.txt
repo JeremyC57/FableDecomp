@@ -1,0 +1,3 @@
+?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
+?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
+?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ

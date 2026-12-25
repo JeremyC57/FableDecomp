@@ -42,6 +42,12 @@ public:
     long BanditsStopChasing;
     bool NoPersistence;
     class COakValeBanditRaidBandit : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_OAKVALEBANDITRAIDSCRIPT_COAKVALEBANDITRAIDBANDIT_CTOR
+    // Opt-in (row 0x00DBFDD0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@.
+public:
+    COakValeBanditRaidBandit(CQ_OakValeBanditRaidScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_OakValeBanditRaidScript&,CScriptDataBase*,const CScriptThing&);
         virtual CScriptBase* GetParentScript() const;
