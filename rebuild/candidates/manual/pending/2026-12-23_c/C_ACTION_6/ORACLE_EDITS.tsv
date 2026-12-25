@@ -1,0 +1,2 @@
+address	field	old	new
+007ed420	name	_global::Dtor_CCreatureActionBaseBase_007ed420	CCreatureAction_GiveMoneyToThing::~CCreatureAction_GiveMoneyToThing
