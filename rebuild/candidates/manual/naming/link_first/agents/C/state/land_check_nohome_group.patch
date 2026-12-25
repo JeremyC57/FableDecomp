@@ -1,0 +1,88 @@
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+index 63321e1641..0fc8c50ec8 100755
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/land_check.sh
+@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
+ DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
+ # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
+ if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
+-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
++for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+ [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
+ # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
+ T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
+@@ -500,6 +500,8 @@ pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOAD
+ echo "harmless copies accepted: $(cat $L/HARMLESS_used.txt 2>/dev/null | grep -c .) (HARMLESS_used.txt); refused: $(cat $L/HARMLESS_refused.txt 2>/dev/null | grep -c .) (HARMLESS_refused.txt)"
+ echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
+ [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
++# (account C, 2026-12-25) the rows of one unit list the same copies: the `listed` lines grouped by copy, none dropped (a unit of 78 rows passed the size guard's 400 KB)
++python3 $KT/nohome_group.py $L/NOHOME_gained.txt || stop "nohome_group"
+ step 6
+ # 6. vtgate2
+ export VTG_HEAD_BINDINGS=$L/reloc_bindings_head.tsv   # tables without a type descriptor are found by a binding whose address HEAD has already
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/nohome_group.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/nohome_group.py
+new file mode 100644
+index 0000000000..bc898af7ca
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/nohome_group.py
+@@ -0,0 +1,32 @@
++#!/usr/bin/env python3
++"""nohome_group.py FILE : (account C, 2026-12-25; kit/land_check.sh step 5) NOHOME_gained.txt with its `listed` lines grouped by copy.
++
++FILE has one line `row<TAB>symbol<TAB>result` per copy and row. The rows of one unit (Option S thin rows, EH funclet rows) all list the unit's
++copies, so a unit of 78 rows wrote 578 KB and stopped at the size guard of step 10 (C_KRAKEN_1). Lines whose result starts with `listed` and that
++agree in symbol and result become one line, its first field the rows in file order, separated by commas. Every other line (STOP, booked) stays as
++it is, one per row, in its place. Nothing is dropped: ungroup() gives the lines back."""
++import sys
++
++def group(lines):
++    out, at = [], {}
++    for l in lines:
++        q = l.split('\t')
++        if len(q) != 3 or not q[2].startswith('listed'): out.append(l); continue
++        k = (q[1], q[2])
++        if k in at: out[at[k]][0].append(q[0])
++        else: at[k] = len(out); out.append([[q[0]], q[1], q[2]])
++    return [l if isinstance(l, str) else ','.join(l[0]) + '\t' + l[1] + '\t' + l[2] for l in out]
++
++def ungroup(lines):
++    out = []
++    for l in lines:
++        q = l.split('\t')
++        if len(q) == 3 and q[2].startswith('listed'): out += ['\t'.join((r, q[1], q[2])) for r in q[0].split(',')]
++        else: out.append(l)
++    return out
++
++if __name__ == '__main__':
++    p = sys.argv[1]; a = open(p, encoding='utf-8', errors='surrogateescape').read().splitlines(); b = group(a)
++    if sorted(ungroup(b)) != sorted(a): sys.exit('nohome_group: %s does not come back from its groups; left as it was' % p)
++    open(p, 'w', encoding='utf-8', errors='surrogateescape').write(''.join(l + '\n' for l in b))
++    print('NOHOME_gained.txt: %d lines in %d (copies of one unit grouped)' % (len(a), len(b)))
+diff --git a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_nohome_group.py b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_nohome_group.py
+new file mode 100644
+index 0000000000..7d1a5fcc3f
+--- /dev/null
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/test_nohome_group.py
+@@ -0,0 +1,22 @@
++#!/usr/bin/env python3
++"""test_nohome_group.py: nohome_group.py groups only `listed` lines and loses none."""
++import os, subprocess, sys, tempfile
++H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
++import nohome_group as N
++L = 'listed: unbooked, unreached'
++A = ['00000001\ts\t' + L, '00000001\tt\tSTOP unbooked and reached', '00000002\ts\t' + L, '00000002\tt\tSTOP unbooked and reached',
++     '00000002\tu\tbooked addr EQ (00000009, reached)', '00000003\tu\tbooked addr EQ (00000009, reached)', '00000003\tv\t' + L]
++B = N.group(A)
++assert B[0] == '00000001,00000002\ts\t' + L                                  # one copy, two rows
++assert [l for l in B if 'STOP' in l] == [A[1], A[3]]                         # a STOP line stays one per row
++assert [l for l in B if 'booked addr' in l] == [A[4], A[5]]                  # so does a graded one
++assert B[-1] == A[6] and len(B) == 6                                         # a copy of one row stays as it was
++assert sorted(N.ungroup(B)) == sorted(A) and N.group([]) == []
++with tempfile.TemporaryDirectory() as d:
++    p = os.path.join(d, 'f'); open(p, 'w').write('\n'.join(A) + '\n')
++    r = subprocess.run([sys.executable, os.path.join(H, 'nohome_group.py'), p], capture_output=True, text=True)
++    assert r.returncode == 0 and open(p).read().splitlines() == B, r.stderr
++    q = '00000001,00000002\ts\t' + L; open(p, 'w').write(q + '\n')           # a first field that holds a comma already: refused, file untouched
++    r = subprocess.run([sys.executable, os.path.join(H, 'nohome_group.py'), p], capture_output=True, text=True)
++    assert r.returncode != 0 and open(p).read() == q + '\n'
++print('nohome_group: all pass')
