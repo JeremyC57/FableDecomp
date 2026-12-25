@@ -1,0 +1,8 @@
+action	symbol	target	witness	note
+rewitness	??1CThingList@@QAE@XZ	004ab490	004b26b0	respell_batch: 0x004B26B0 still defines this spelling (gate step 3d census, N4_TOOLS1); the line stays
+delete	?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	00b2c8e0	respell_batch C_DISKFILE_2: every binder of this spelling is respelt (00b2c8e0)
+rewitness	?resize@?$vector@E@@QAEXKABE@Z	00486189	009e93c0	respell_batch C_DISKFILE_2: the witness is respelt; 1 binders remain
+add	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	009cc9f0	009cc9f0	respell_batch C_DISKFILE_2: the PDB spelling, bound by 009cc9f0
+add	?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ	00ae8680	00ae8680	respell_batch C_DISKFILE_2: the PDB spelling, bound by 00ae8680
+add	?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z	00aeac90	00aeac90	respell_batch C_DISKFILE_2: the PDB spelling, bound by 00aeac90
+delete	?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z	0099a6a0	009cc9f0	by hand: every binder of this spelling is respelt (009cc9f0)
