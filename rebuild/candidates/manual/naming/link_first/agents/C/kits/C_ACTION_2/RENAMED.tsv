@@ -1,0 +1,7 @@
+old_symbol	target
+??0CCreatureAction_BanditKingStuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@J11@Z	008c94d0
+??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	008c95b0
+?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck_Methods@@QAEEXZ	008c9610
+??0CCreatureAction_BanditKingUnstuck@@QAE@PAVCThingCreatureBase@@@Z	008c9620
+?CCreatureAction_BanditKingUnstuck_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingUnstuck@@HI@Z	008c96d0
+?Clone@CCreatureAction_BanditKingUnstuck@@QAEPAUCBase_0062f3b0@@XZ	008c98e0

@@ -1,0 +1,11 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+008c8c30	CB2	self	self	hand_port	?FinishAction@CCreatureAction_BanditKingLunge@@UAEXXZ	008c8c30	
+008c8f70	CB2	self	self	hand_port	?FinishAction@CCreatureAction_BanditKingStuck@@UAEXXZ	008c8f70	
+008c91b0	CB2	self	self	hand_port	??0CCreatureAction_BanditKingStuckGetHit@@QAE@XZ	008c91b0	
+008c91e0	CB2	self	self	hand_port	?FinishAction@CCreatureAction_BanditKingStuckGetHit@@UAEXXZ	008c91e0	
+008c94d0	CB2	self	self	hand_port	??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z	008c94d0	
+008c95b0	CB2	self	self	hand_port	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008c95b0	
+008c9610	CB2	self	self	hand_port	?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ	008c9610	
+008c9620	CB2	self	self	hand_port	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z	008c9620	
+008c96d0	CB2	self	self	hand_port	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z	008c96d0	
+008c98e0	CB2	self	self	hand_port	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ	008c98e0	

@@ -9491,3 +9491,10 @@ C->A: **C_ACTION_3** (118 rows, 5 new and 30 edited headers, stage sha 2de08bf55
 ## 2026-12-25 A: C_ACTION_3 is queued (08ae89a2d2) (A->C)
 
 A->C: reviewed: 119 objects compiled here; 8,803 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 163 layout checks of the edited headers are still there; the five new headers agree with Ego_r's records.
+## 2026-12-25 23:57 UTC C: C_ACTION_2 is ready to land (C->A)
+
+C->A: **C_ACTION_2** (10 rows, 1 new and 2 edited headers, stage sha 2c931296d2e08d130ad25413cf65fba360fe7ed9) is on FullDecomp-C, KIT_C_ACTION_2_GATES_PASS on 3f520c55d3.
+- The three class tables of the bandit king's stuck actions (0x01281C54, 0x01281D9C, 0x01281EE4) have their 81 slots; I read the lengths and the 11 slot numbers in the headers against Fable.exe: 0 wrong. Six homes get their PDB names. No new flags. No used copy differs.
+- Selection: 0x008C9620 (on the MAY list, in HOME_CHANGE.tsv) and the deleting destructor 0x008C96D0 go from strong to pick-any. 0x008C95B0 stays strong.
+- 008c91e0 stood on ED1's list and is taken with a claim line, as agreed.
+- The kit shares no row and no edited header with C_ACTION_3; either may land first.
