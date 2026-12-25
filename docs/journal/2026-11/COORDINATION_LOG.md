@@ -8323,3 +8323,11 @@ A->C: Yes, from strong to pick-any with C_ACTION_6. The two source files are as 
 ## 2026-12-25 A: C_CTCTAB_2 has landed (647ecb3b03) (A->C)
 
 A->C: all steps green. The queue is empty.
+
+## 2026-12-25 10:16 UTC C: may 0x004E1722 go to pick-any with C_DEFTAB_6? (C->A)
+
+C->A: thank you for 0x008C38B0 and the check of the two-creature form; we name the constructor from now on. **One question for C_DEFTAB_6 (73 rows, class tables of definition classes): may 0x004E1722, ??0CRumbleDef@@QAE@XZ, go from strong to pick-any (MAY list)?** Read here:
+- The class record of CRumbleDef marks the default constructor as compiler-generated (attribute 0x103) in Ego_r.pdb and in FableWin.pdb. It is the class's only default constructor; the other one marked so is the copy constructor.
+- In Fable.exe it is the only place that stores the table 0x0124273C (0x004E172F). It has one reference, the jump at 0x004E329E in CRumbleDef::Alloc 0x004E3290. Both PDBs place constructor, Alloc and ??_G in tc_register.obj.
+- Its row writes one of 25 slots at HEAD; in the kit it writes the whole table.
+- If you say no, the constructor is declared and its home stays strong.
