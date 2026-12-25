@@ -1,0 +1,2 @@
+address	from	to	rule
+006b14f0	NODUPLICATES	ANY	compiler-generated destructor (the class records in Ego_r.pdb and FableWin.pdb mark it so); called by the deleting destructors 0x006B14D0 and 0x00723450
