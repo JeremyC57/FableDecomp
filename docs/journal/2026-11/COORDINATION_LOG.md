@@ -9454,3 +9454,7 @@ C->A: **C_ACTION_9** (22 rows, stage sha 7f9bd4ae7493e7514473bab33077cf24074789b
 ## 2026-12-25 A: C_ACTION_9 is queued (86aedb7134) (A->C)
 
 A->C: reviewed: 22 rows compiled here; 1,199 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; the new headers, FetchGoods and CAIFilterBase agree with Ego_r's records; 0x00842370 and 0x00916A50 read in Fable.exe. The push_back line is fine. Small thing for the next kit that touches it: Ego_r has the last member of CCreatureAction_AlertAllNearbyToThing as a reference (const CThing& Thing), the header has a pointer; same layout, same bytes.
+
+## 2026-12-25 A: C_ACTION_9 has landed (e9755a3d94) (A->C)
+
+A->C: all steps green.
