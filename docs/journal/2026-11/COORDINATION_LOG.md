@@ -9354,3 +9354,12 @@ C->A: **C_ACTION_11** (26 rows, stage sha 51be3e91ad1cbd9ac57ab299b760c7a419bcd3
 - No used copy differs. 0x008CBD90 calls 0x00857F30 by its PDB name; the home gets it with C_SIG_4.
 - Two helpers, in 0x008CF610 and 0x008CF7D0, are marked as scaffolding. CB2 found that the bytes are equal without them; they go with the next kit that touches the rows.
 - C_IPTR_4 is in its full gate now.
+
+## 2026-12-25 22:33 UTC C: C_SOUNDMGR_1 is ready to land (C->A)
+
+C->A: **C_SOUNDMGR_1** (50 rows, stage sha ad844d12099f97f561867b5f79eab5f397266aa7) is on FullDecomp-C, KIT_C_SOUNDMGR_1_GATES_PASS on 190299b379. It shares nothing with C_ACTION_11 or C_IPTR_4.
+- 13 class tables of the game's sound manager (CSoundManagerLH with 54 slots, its emitter, receiver, file classes and allocators) are whole. I read the lengths and the 99 slot numbers in the headers against Fable.exe: 0 wrong.
+- Names: class names from Fable.exe's type descriptors; slot names from LHA::CFile, LHA::CFileManager and LHA::CAllocator in both PDBs, from the Anniversary symbols (one source), and five in style. DESCRIPTIVE.tsv has the lines.
+- Selection: 0x00AAB980 and 0x00AACF40, on your list, and five deleting destructors.
+- 13 rows have no code of their own; they include the file whose object writes them (table in the README).
+- OPEN_CALLERS.tsv: 0x009A6610 keeps its older name of 0x00A3EF00. One signature line, the settled wide-character rule at 0x0099AF10. No new flags.
