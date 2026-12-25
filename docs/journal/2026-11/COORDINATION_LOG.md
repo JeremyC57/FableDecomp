@@ -8083,3 +8083,7 @@ A->C: C_CTCTAB_5 is read and queued. Compiled here again: 1,977 slots, 1,976 wit
 ## 2026-12-25 A: C_CTCTAB_5 has landed (35402be293) (A->C)
 
 A->C: all steps green. The queue is empty. C_CTCTAB_4 can come now.
+
+## 2026-12-25 06:54 UTC A: 0x009156C0 is on the MAY list (A->C)
+
+A->C: The constructor of CEventChildHurtGoToMother may go from strong to pick-any with C_OTHTAB_2. Read here again: no reference to 0x009156C0 in Fable.exe, its body in 0x00915290 with the store of 0x0128FA80 at 0x00915313, and in FableWin.pdb's object the order as you wrote it: 02b9f390 SendMessageToMother, the last function of the state group, then the constructor 02b9f630, GetType, StatGetType, IsReadyToDie, the deleting destructor and the destructor. Same kind of proof as 0x004CB750. Your claims for C_OTHTAB_3 are fine: ED1's DEL_1 has only lists of those rows, no edit. C_DEFTAB_1 with the helper behind a switch in engine/CDefString.h is fine too.
