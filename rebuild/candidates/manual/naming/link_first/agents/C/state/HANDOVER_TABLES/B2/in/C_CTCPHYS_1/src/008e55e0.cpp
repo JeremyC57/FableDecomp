@@ -4,7 +4,7 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008E55E0, 143 bytes.
 // Callees: CTCPhysicsStandard::GetOnSurfaceParameters(vector<CThing*>&, bool&, bool&, C3DVector&, CTCPhysicsBase*&) const
-//   @ 0x008E5480, CTCPhysicsBase::SetThingStandingOn(CTCPhysicsBase*) @ 0x006AF6D0.
+//   @ 0x008E5480, CTCPhysicsBase::SetThingStandingOn(const CTCPhysicsBase*) const @ 0x006AF6D0.
 // Layout: CTCPhysicsStandard +0x84 bit 4 OnGround, bit 5 OnMesh (PDB).
 // Shape: the two flags are copied into bool locals (frame bytes 2/3) and the stood-on pointer zeroed (frame word 4) before the
 //   call; the write-back of both bit fields merges into one load/and/or/store; the argument is `OnGround ? 0 : standingOn`
@@ -28,7 +28,7 @@ class CTCPhysicsBase { public:
     bool Moving : 1;                            // +0x3c bit 0
     bool OldMoving : 1;                         // +0x3c bit 1
     void SetAsMoving(bool moving);              // 0x006B0130
-    void SetThingStandingOn(CTCPhysicsBase* standingOn);   // 0x006AF6D0
+    void SetThingStandingOn(const CTCPhysicsBase* other) const;   // 0x006AF6D0
 };
 class CTCPhysicsStandard : public CTCPhysicsBase { public:
     CThingPhysicsMeshInfo* PPhysicsMeshInfo;    // +0x40

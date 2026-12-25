@@ -1,6 +1,6 @@
 # D1: C_CTCTAB_4 (2026-12-25)
 
-wt_cb3 and wt_cb3_t stand detached at bc0e48e5c9; the trials ran on wt_gen (dccc8b1962; the two differ only in log, claims, who.py and home_change.py). NOT built, not gated, nothing committed. Nothing of D1 runs.
+wt_cb3 and wt_cb3_t stand detached at b4b9f0ca55; the trials ran on wt_gen (dccc8b1962; the two differ only in log, claims, who.py and home_change.py). NOT built, not gated, nothing committed. Nothing of D1 runs.
 
 ## Inputs, in/C_CTCTAB_4 (old state with 49 rows: d1/bak/in_49rows)
 - 59 rows, 19 headers (11 changed, 8 new), 23 tests. New rows: 004c7000 004c7820 004c8cf0 004cb780 005d8d50 005d9f50 0071b800 0071ee30 0079dc90 007eddf0. All claimed for C.
@@ -18,10 +18,12 @@ wt_cb3 and wt_cb3_t stand detached at bc0e48e5c9; the trials ran on wt_gen (dccc
 
 ## Next
 - After C_CTCTAB_5 has landed: rebase_in.sh C_CTCTAB_4 81187dbf5fecd01195192dba5b349bbabddaed86 NEWHEAD, then all of the above again (vtpre, uckpre, d1/pt2.sh, slots, leaf, equiv_check).
-- With the full census: newdef.py, predef.py, defown.py, premiss.py, testinc.py; other definers of 004c6fb0 and 0071b800 (CENSUSTEXT).
+- Census checks: done on the trial objects (d1/census.py, d1/chk.sh = newdef (definers out of the census), premiss, testinc, clash, names; slot0.py): 0 clashes, 0 pairs, 0 outside tests, no other definer of 004c6fb0 and 0071b800. Again on the built objects.
 - Build (nv/line4.sh), pre-check, KIT.step6.txt, README, coordinator.
 
-# D1: C_CTCPHYS_1 (draft, folder phys/)
-19 rows, headers CTCPhysicsBase.h, CTCPhysicsStandard.h (changed), CTCPhysicsLight.h (new). src/, hdr/, tests/ (made by mktests.py), HAND, HOME_CHANGE, DESCRIPTIVE, LABELS, MANIFEST_RELABEL, NEW, README_draft.md. Not in in/ yet.
-- phys/try.sh, fin.py, leaf.py, pt.sh, callers.py, homes.py measure it: 19 GATE2 OK, 8 tables with 782 slots right, 19 own functions equal, 0 new differing copies, 19 tests PASS (14 run the row's function), 0 new local models, 1,527 readers of the two headers with the same text.
-- Waits for claims: 00723a60, 008e55e0, 008e5480, engine/CTCPhysicsLight.h. Census checks (6b, other definers of ??1CTCPhysicsBase) not done.
+# D1: C_CTCPHYS_1 (inputs complete: in/C_CTCPHYS_1; working folder phys/)
+22 rows, headers CTCPhysicsBase.h, CTCPhysicsStandard.h (changed), CTCPhysicsLight.h (new), 18 tests (phys/mktests.py), HAND, HOME_CHANGE (006b14f0), DESCRIPTIVE, LABELS, MANIFEST_RELABEL, OPEN_CALLERS (00725ef0, 00727200), NEW, MODEL, KIT, nh. README draft: phys/README_draft.md. All rows and headers claimed for C.
+- Measured on wt_gen dccc8b1962: vtpre 22 OK; uckpre 0 new differing copies (3 NONAME lines: ~CTCPhysicsBase, whose name comes with this kit); 3 tables, 782 slots in 8 copies, 0 wrong; 22 own functions equal; 22 tests PASS (18 run the row's function), 24 mistakes put in and all found; local_models 0 new; 1,527 readers of the headers with the same text; census: no other writer of the three tables, no other definer; newdef, premiss, testinc, clash, slot0: 0.
+- Overlap by name only: C_SIG_2 (008803e0 00880510 00880730) and C_R2PLAIN_5 (006af790) in lanes/CB4/in still list rows that the claims give to this kit.
+- phys/try.sh, fin.py, leaf.py, pt.sh, callers.py, homes.py, bind.py measure it; phys/mutants2.py makes the second set of mistakes.
+- Next: lands after C_CTCTAB_4; rebase, all checks again, build.

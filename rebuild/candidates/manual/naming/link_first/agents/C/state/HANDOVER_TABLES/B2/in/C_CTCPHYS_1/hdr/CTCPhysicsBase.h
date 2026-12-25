@@ -295,6 +295,10 @@ protected:
     void ModifyResponseForNearVerticalSlopes(CPhysicsCollideResponse& response) const;                             // 0x006B0610
 public:
 #endif
+#ifdef FABLE_RETAIL_CTCPHYSICSBASE_SETTHINGSTANDINGON
+    // Opt-in (rows 0x006AF6D0, 0x00723630): Ego_r.pdb and FableWin.pdb ?SetThingStandingOn@CTCPhysicsBase@@QBEXPBV1@@Z. Declaration only.
+    void SetThingStandingOn(const CTCPhysicsBase* other) const;      // 0x006AF6D0
+#endif
 #ifdef FABLE_RETAIL_CTCPHYSICSBASE_SPHERESPHERE
     // Opt-in (rows 0x008803E0, 0x00880510, 0x00880800): the protected sphere tests, Ego_r.pdb and FableWin.pdb. Declarations only.
 protected:
