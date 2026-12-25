@@ -1,0 +1,4 @@
+moves 1 expected 1
+
+MOVE	004046b0	split_fixable	->	agree_std	1	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

@@ -4,7 +4,7 @@
 // Grade: RELOCATION_MATCH 3952v3952 (VC7.1 RTM, /Gr /GS as the same object's landed GFConfigDetection 0x004017B0; Codex pass-12
 //        body ported onto the current shared headers + overlay opt-ins, see hdr/README.md). What closed it: inline
 //        CCharString::GetCRC and CDiskFileWin32::IsOpen, and the one-level CIVCountedPointer destructor for the two CTextEntry
-//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~list<CStringParserCommentBoundaries> declaration-only,
+//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~_List_base<CStringParserCommentBoundaries> 0x004046B0 out of line,
 //        CCountedPointer ReleaseData Data-first).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00402510, 3952 bytes. Name: Ego_r.pdb ?GFMain@@YIJPAUHINSTANCE__@@PADH@Z.
 // The four helpers of this file (GFInitialise / GFUninitialise / GFHandleSystemInitError / GFGetBuildNumber2) are landed rows of
@@ -37,7 +37,7 @@
 #define FABLE_RETAIL_CSTREAMINGFONTBANK_SETUSEFIXEDFUNCTION
 #define FABLE_RETAIL_CMAINGAMECOMPONENT_GENERATEMETFILES
 #define FABLE_RETAIL_NGAMETEXT_CDATABANK_CTOR_DECL
-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
 #define FABLE_RETAIL_CTBASESINGLETON_RELEASE_BODY
 #define FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME

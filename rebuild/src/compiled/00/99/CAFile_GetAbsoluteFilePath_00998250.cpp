@@ -1,6 +1,5 @@
 // CAFile::GetAbsoluteFilePath(const CCharString& basePath, const CCharString& relativePath) -- resolve a backslash path relative to the folder of basePath: drop basePath's last component, then walk relativePath's folders ("..": drop one more, otherwise append) and finally append its file name
 // Leaf: ?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z
-// Flags: /Oa
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00998250, 800 bytes (incl. int3 padding). FableWin.pdb
 //   `?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z`: a public static `__fastcall` returning CCharString (hidden
 //   result in ecx, basePath in edx, relativePath on the stack), `ret 4`. Callers: the CWideString overload 0x00998C30.
@@ -66,43 +65,7 @@ public:
     long Start;                                         // +0x00
     long End;                                           // +0x04
 };
-namespace std {
-class _List_node_base
-{
-public:
-    _List_node_base* _M_next;
-    _List_node_base* _M_prev;
-};
-template <class _Tp> class _List_node : public _List_node_base
-{
-public:
-    _Tp _M_data;
-};
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc = allocator<_Tp> > class list
-{
-public:
-    typedef _List_node<_Tp> _Node;
-    _List_node_base* _M_node;                           // +0x00 the sentinel
-    void clear()
-    {
-        _Node* __cur = (_Node*)_M_node->_M_next;
-        while (__cur != _M_node) {
-            _Node* __tmp = __cur;
-            __cur = (_Node*)__cur->_M_next;
-            free(__tmp);
-        }
-        _M_node->_M_next = _M_node;
-        _M_node->_M_prev = _M_node;
-    }
-    ~list()
-    {
-        clear();
-        if (_M_node)
-            free(_M_node);
-    }
-};
-} // namespace std
+#include "stlport/fable_containers.h"                 // std::list; ~_List_base<CStringParserCommentBoundaries> 0x004046B0
 
 class CParsedItem                                       // 12 bytes
 {

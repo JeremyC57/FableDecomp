@@ -61708,14 +61708,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007560c0'
-        Module = '_global'
+        Module = 'std::_Rb_tree'
         Source = '00/75/CTCCarryable_OnKill_007560c0.cpp'
         TestSource = '00/75/CTCCarryable_OnKill_007560c0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007560C0_TEST PASS'
     }
     [pscustomobject]@{
         Address = '007563e0'
-        Module = '_global'
+        Module = 'std::map'
         Source = '00/75/CTCCarryable_OnKill_007563e0.cpp'
         TestSource = '00/75/CTCCarryable_OnKill_007563e0_test.cpp'
         PassPattern = 'CTCCARRYABLE_ONKILL_007563E0_TEST PASS'
@@ -326178,7 +326178,7 @@ $catalog = @(
         Module = 'CAFile'
         Source = '00/99/CAFile_GetAbsoluteFilePath_00998250.cpp'
         TestSource = '00/99/CAFile_GetAbsoluteFilePath_00998250_test.cpp'
-        CompilerFlags = '/O2 /Oy /W3 /Oa'
+        CompilerFlags = '/O2 /Oy /W3'
         PassPattern = '00998250_TEST PASS'
     }
     [pscustomobject]@{

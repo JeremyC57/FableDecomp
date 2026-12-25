@@ -1,0 +1,11 @@
+??0?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??0?$CPersistTraits@VC3DVector@@@@QAE@XZ
+??0C3DVector@@QAE@MMM@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$CPersistTraits@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??8CCharString@@QBE_NPBD@Z
+?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z
+?PeekData@?$CBasicString@D@@QBEPBDXZ
+?TransferIn@?$CPersistTraits@J@@QAEXAAVCPersistContext@@AAVCStringParser@@AAJ@Z
+?TransferIn@?$CPersistTraits@W4EOpinionDeedType@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAW4EOpinionDeedType@@@Z
+?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z

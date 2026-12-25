@@ -1,0 +1,4 @@
+rc=145 LNK2005/LNK1169 lines=3
+007ae3d0.obj : error LNK2005: "public: void __thiscall CPersistTraits<bool>::TransferIn(class CPersistContext &,class CStringParser &,bool &)" (?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z) already defined in 006c9490.obj
+00401620.obj : error LNK2005: "long __fastcall GFMain(struct HINSTANCE__ *,char *,int)" (?GFMain@@YIJPAUHINSTANCE__@@PADH@Z) already defined in 00402510.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_LISTBASE_1\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

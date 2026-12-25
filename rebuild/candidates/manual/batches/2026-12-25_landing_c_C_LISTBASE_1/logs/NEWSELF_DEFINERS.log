@@ -1,0 +1,12 @@
+orphan check: 8 symbols to census (--symbols)
+orphan check: 34184 landed candidate objects
+orphan check: preprocessor cache 36157 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34184 hits (1973 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@AB_N@Z: 1 landed objects define or reference it, 1 not cleared
+  ?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z: 2 landed objects define or reference it, 2 not cleared
+  ?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?TransferIn@?$CPersistTraits@_N@@QAEXAAVCPersistContext@@AAVCStringParser@@AA_N@Z: 7 landed objects define or reference it, 7 not cleared
+  ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ: 5 landed objects define or reference it, 5 not cleared
+  ?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared

@@ -13,7 +13,7 @@
 //   value is bool (byte at node +0x14, "TRUE" 0x0122D6D4 / "FALSE" 0x0122D6CC), the sibling of 0x00756D00.
 // Callees: CPersistContext::CheckCRC 0x00404500, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / copy 0x0099EC30 /
 //   dtor 0x0099EAE0 / operator+=(const char*) 0x0099F100, CBasicString<char>::operator==(const char*) 0x004115A0, CStringParser
-//   copy 0x0046381B / SkipPastWholeString 0x009B9C00 / ReadAsSymbol 0x009BA790 (inline destructor: ~list 0x004046B0, ~CCharString,
+//   copy 0x0046381B / SkipPastWholeString 0x009B9C00 / ReadAsSymbol 0x009BA790 (inline destructor: ~_List_base 0x004046B0, ~CCharString,
 //   ~CBaseClass 0x0099A2E0), CPersistTraits<CCharString> TransferIn 0x0040E510 / TransferOut 0x0040E630, CPersistTraits<bool>
 //   TransferIn 0x00403FF0 (TransferOut inline), the map's (STLport 4.6 `_Rb_tree<CCharString, pair<const CCharString, bool>, ..>`)
 //   iterator ++ 0x007AB8A0 / _M_find 0x007ACC90 (map::find inlined; landed F012 row -- the landed source called it lower_bound) /
@@ -22,7 +22,7 @@
 //   0x007ADBF0 (mode 2) (__fastcall stream, map; PDB name set), CPersistContext::PersistError 0x009BAA90 / SetAsFoundItem
 //   0x009BAB40 / CleanOutLine 0x009BB0D0.
 // Names (2026-10-31, hand621 NAME_FIXES): PersistError (const) / SetAsFoundItem / CleanOutLine (protected) /
-//   SkipPastWholeString and the comment list's ~list<CStringParserCommentBoundaries> are the Ego_r.pdb spellings; bytes unchanged.
+//   SkipPastWholeString and the comment list's ~_List_base<CStringParserCommentBoundaries> are the Ego_r.pdb spellings; bytes unchanged.
 // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
 //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
 // Layout: CPersistContext per Ego_r.pdb (landed 0x00757160 / 0x00463334 models); CStringParser retail 0x28 bytes; STLport map
@@ -47,6 +47,7 @@ class CCharStringData { public:
     long             NoRefs;
 };
 #pragma pack(pop)
+extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
 class CCharString {
 public:
     CCharStringData* PStringData;
@@ -56,7 +57,8 @@ public:
     ~CCharString();                                    // 0x0099EAE0
     const CCharString& operator+=(const char* text);         // 0x0099F100
     bool operator<(const CCharString& other) const;    // (map key order; only inside the out-of-line tree code)
-    const char* GetString() const { return PStringData != 0 ? PStringData->Data.PData : ""; }
+    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
+    FABLE_FORCEINLINE bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
     FABLE_FORCEINLINE bool operator==(const char* text) const
     {
         if (PStringData == 0) {
@@ -66,17 +68,16 @@ public:
         }
         return PStringData->Data == text;
     }
+protected:
+    static const char NullChar;                        // 0x0129AAF4
 };
+CCharString __fastcall operator+(const char* a, const CCharString& b);   // 0x0099F690
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 class CStringParserCommentBoundaries;
 namespace std {
 template <class _Tp> class allocator { };
-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport list<CStringParserCommentBoundaries> (4 bytes)
-public:
-    void* _M_node;
-    ~list();                                           // 0x004046B0
-};
 } // namespace std
+#include "stlport/fable_list_base_decl.h"            // std::list with ~_List_base 0x004046B0 out of line
 struct CCursorPos {
     bool InQuotes;                                     // +0x00
     long StringPos;                                    // +0x04
@@ -112,22 +113,6 @@ template <> struct CPersistTraits<bool> {              // empty traits (retail `
             out += "FALSE";
     }
 };
-extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
-// CPersistTraits<bool>::TransferIn 0x00403FF0 with its real shape in the TU (GOTCHAS 24l recipe: auto_inline(off) +
-// noinline): the parsed token is compared case-insensitively with the TRUE/FALSE spellings. With the body visible VC7.1
-// aliases the empty traits `this` onto the live `start` slot as retail does. Not landed at 0x00403FF0.
-#pragma auto_inline(off)
-__declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
-{
-    CCharString token = parser.ReadAsString();
-    if (_stricmp(token.GetString(), CCharString("TRUE").GetString()) == 0 ||
-        _stricmp(token.GetString(), CCharString("YES").GetString()) == 0)
-        value = true;
-    else if (_stricmp(token.GetString(), CCharString("FALSE").GetString()) == 0 ||
-             _stricmp(token.GetString(), CCharString("NO").GetString()) == 0)
-        value = false;
-}
-#pragma auto_inline(on)
 namespace std {
 // allocator<_Tp>: declared above with list
 template <class _Value, class _Tp, class _MaybeReboundAlloc>
@@ -259,6 +244,22 @@ protected:
 public:
     template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue);
 };
+
+// CPersistTraits<bool>::TransferIn 0x00403FF0 with its real shape in the TU (GOTCHAS 24l recipe: auto_inline(off) +
+// noinline): the parsed token is compared case-insensitively with TRUE / BTRUE and FALSE / BFALSE, anything else is an error (the text of the landed 0x00403FF0). With the body visible VC7.1
+// aliases the empty traits `this` onto the live `start` slot as retail does.
+#pragma auto_inline(off)
+inline __declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
+{
+    CCharString token = parser.ReadAsString();
+    if (token.EqualsCaseInsensitive("TRUE") || token.EqualsCaseInsensitive("BTRUE"))
+        value = true;
+    else if (token.EqualsCaseInsensitive("FALSE") || token.EqualsCaseInsensitive("BFALSE"))
+        value = false;
+    else
+        context.PersistError(parser, "Unknown boolean value entry " + token);
+}
+#pragma auto_inline(on)
 
 template <class _Tp, class _Key>
 void CPersistContext::TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue)

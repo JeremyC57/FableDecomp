@@ -1,0 +1,2 @@
+??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0
+?NullChar@CCharString@@2DB	0129aaf4

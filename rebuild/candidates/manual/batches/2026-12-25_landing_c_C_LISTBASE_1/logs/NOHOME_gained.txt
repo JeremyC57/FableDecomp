@@ -1,0 +1,40 @@
+00402510,00501d30,00998250,00401620	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@XZ	listed: unbooked, unreached
+00402510,00501d30,00998250,00401620	??1?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00402510	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00402510,00998250,00401620	?clear@?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAEXXZ	listed: unbooked, unreached
+00402510,00998250,00401620	?deallocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEXPAU?$_List_node@VCStringParserCommentBoundaries@@@2@I@Z	listed: unbooked, unreached
+00501d30	??$__uninitialized_fill_n@PADID@std@@YAPADPADIABDABU__true_type@0@@Z	listed: unbooked, unreached
+00501d30	??$fill_n@I@std@@YAPADPADIABD@Z	listed: unbooked, unreached
+00501d30	??$uninitialized_fill_n@PADID@std@@YAPADPADIABD@Z	listed: unbooked, unreached
+00501d30	??0?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@ABV?$allocator@D@1@PAD@Z	listed: unbooked, unreached
+00501d30	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCStringParserCommentBoundaries@@@std@@U12@V?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@1@PAU?$_List_node@VCStringParserCommentBoundaries@@@1@@Z	listed: unbooked, unreached
+00501d30	??0?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@IABV?$allocator@D@1@@Z	listed: unbooked, unreached
+00501d30	??0?$allocator@D@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00501d30	??0?$allocator@D@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@ABV01@@Z	listed: unbooked, unreached
+00501d30	??0?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??0?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??0__true_type@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??1?$_Vector_base@DV?$allocator@D@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??1?$allocator@D@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??1?$allocator@VCStringParserCommentBoundaries@@@std@@QAE@XZ	listed: unbooked, unreached
+00501d30	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00501d30	?_Destroy@std@@YAXPAD0@Z	listed: unbooked, unreached
+00501d30	?allocate@?$allocator@D@std@@QAEPADIPBX@Z	listed: unbooked, unreached
+00501d30	?allocate@?$allocator@U?$_List_node@VCStringParserCommentBoundaries@@@std@@@std@@QAEPAU?$_List_node@VCStringParserCommentBoundaries@@@2@IPBX@Z	listed: unbooked, unreached
+00501d30	?deallocate@?$allocator@D@std@@QAEXPADI@Z	listed: unbooked, unreached
+00501d30	?fill@std@@YAXPAD0ABD@Z	listed: unbooked, unreached
+00509a20	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00509a20	??$_Destroy@VCSwitchableBlockage@CNavigationAreaUpdate@@@std@@YIXPAVCSwitchableBlockage@CNavigationAreaUpdate@@@Z	listed: unbooked, unreached
+00509a20	??1?$list@PBVCThingPhysical@@V?$allocator@PBVCThingPhysical@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00509a20	??1?$list@VC2DLineF@@V?$allocator@VC2DLineF@@@std@@@std@@QAE@XZ	listed: unbooked, unreached
+00509a20	??1CSwitchableBlockage@CNavigationAreaUpdate@@QAE@XZ	listed: unbooked, unreached
+00509a20	??_GCSwitchableBlockage@CNavigationAreaUpdate@@QAEPAXI@Z	listed: unbooked, unreached
+00756d00	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00756d00	?TransferIn@CPersistTraitsSLONG@@SIJAAVCPersistContext@@AAVCStringParser@@@Z	listed: unbooked, unreached
+007ae3d0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+007ae3d0	?EqualsCaseInsensitive@CCharString@@QBE_NABV1@@Z	listed: unbooked, unreached
+0088b0c0	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00998250	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)
+00401620	??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	booked addr EQ (00404710, unreached)

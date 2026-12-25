@@ -67,17 +67,6 @@ template <> struct CPersistTraits<bool> {
             *out += "FALSE";
     }
 };
-// the reconstruction's real-body stand-in (identical logic)
-void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
-{
-    CCharString token = parser->ReadAsString();
-    if (_stricmp(token.GetString(), CCharString("TRUE").GetString()) == 0 ||
-        _stricmp(token.GetString(), CCharString("YES").GetString()) == 0)
-        *value = true;
-    else if (_stricmp(token.GetString(), CCharString("FALSE").GetString()) == 0 ||
-             _stricmp(token.GetString(), CCharString("NO").GetString()) == 0)
-        *value = false;
-}
 void CPersistTraits<CCharString>::TransferIn(CPersistContext*, CStringParser* parser, CCharString* value) { *value = parser->ReadAsString(); }
 void CPersistTraits<CCharString>::TransferOut(CPersistContext*, CCharString* out, CCharString* value) { *out += value->GetString(); }
 
@@ -125,6 +114,21 @@ class CPersistContext { public:
     void CleanText(long start, long end) { CleanedFrom = start; CleanedTo = end; }
     void TransferMap(const char* name, CStringBoolMap& map, const bool& defaultValue);
 };
+
+// the logic of CPersistTraits<bool>::TransferIn 0x00403FF0
+void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
+{
+    CCharString token = parser->ReadAsString();
+    if (_stricmp(token.GetString(), "TRUE") == 0 || _stricmp(token.GetString(), "BTRUE") == 0)
+        *value = true;
+    else if (_stricmp(token.GetString(), "FALSE") == 0 || _stricmp(token.GetString(), "BFALSE") == 0)
+        *value = false;
+    else {
+        CCharString message("Unknown boolean value entry ");
+        message += token.GetString();
+        context->Error(*parser, message);
+    }
+}
 
 // ---- the reconstruction's TransferMap logic (binary modes 2/3 stubbed out: their helpers are separate retail bodies) ----
 void CPersistContext::TransferMap(const char* name, CStringBoolMap& map, const bool& defaultValue)
@@ -188,13 +192,13 @@ void CPersistContext::TransferMap(const char* name, CStringBoolMap& map, const b
 int main()
 {
     bool ok = true;
-    // text load (mode 0): two entries, one with a missing semicolon (error, still inserted), an unknown token keeps the default
-    CStringParser parser("Flags[alpha] TRUE; Flags[beta] false; Flags[gamma] maybe; Flags[delta] YES");
+    // text load (mode 0): two entries, one with a missing semicolon (error, still inserted), an unknown token (error) keeps the default
+    CStringParser parser("Flags[alpha] TRUE; Flags[beta] false; Flags[gamma] maybe; Flags[delta] BTRUE");
     CPersistContext ctx; ctx.PParser = &parser; ctx.UseDefaults = true; ctx.Finished = false; ctx.Mode = 0; ctx.Entries = 0; ctx.Errors = 0; ctx.CleanedFrom = ctx.CleanedTo = -1;
     CStringBoolMap map;
     bool defaultValue = true;
     ctx.TransferMap("Flags", map, defaultValue);
-    ok = ok && map.count == 4 && ctx.Entries == 4 && ctx.Errors == 1;
+    ok = ok && map.count == 4 && ctx.Entries == 4 && ctx.Errors == 2;
     SMapNode* a = map.find(CCharString("alpha")); SMapNode* b = map.find(CCharString("beta"));
     SMapNode* g = map.find(CCharString("gamma")); SMapNode* d = map.find(CCharString("delta"));
     ok = ok && a != map._M_header && a->second == true && b != map._M_header && b->second == false;
@@ -210,12 +214,13 @@ int main()
     ctx.TransferMap("Flags", map, defaultValue);
     ok = ok && map.count == 0 && map.begin() == map._M_header;
     // text load with an existing entry: the old value is the default when the token is unknown
-    CStringParser parser2("Flags[alpha] nonsense;");
+    CStringParser parser2("Flags[alpha] nonsense; Flags[beta] BFALSE;");
     map.insert(CMapValue(CCharString("alpha"), false));
     ctx.PParser = &parser2; ctx.Mode = 0; ctx.UseDefaults = false;
     ctx.TransferMap("Flags", map, defaultValue);
     a = map.find(CCharString("alpha"));
-    ok = ok && map.count == 1 && a != map._M_header && a->second == false;
+    b = map.find(CCharString("beta"));
+    ok = ok && map.count == 2 && a != map._M_header && a->second == false && b != map._M_header && b->second == false && ctx.Errors == 3;
     if (!ok) { std::printf("007ae3d0_TEST FAIL count=%ld entries=%ld errors=%ld cleaned=%ld..%ld out=[%s]\n", map.count, ctx.Entries, ctx.Errors, ctx.CleanedFrom, ctx.CleanedTo, out.GetString()); return 1; }
     std::printf("007ae3d0_TEST PASS\n");
     return 0;

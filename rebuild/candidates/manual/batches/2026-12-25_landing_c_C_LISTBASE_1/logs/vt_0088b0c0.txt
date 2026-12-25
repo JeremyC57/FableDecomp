@@ -1,0 +1,3 @@
+0088b0c0.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+GATE2 OK

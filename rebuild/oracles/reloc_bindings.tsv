@@ -8727,7 +8727,6 @@ _fclose	00bfea20	00402130
 ?GFIsCharStringNumber@@YI_NABVCCharString@@@Z	0099e620	00997bb0
 ?ReadAsStringUntilString@CStringParser@@QAE_NABVCCharString@@AAVCParsedItem@@@Z	009ba110	00998250
 ?Truncate@CCharString@@QAEXK@Z	0099f2a0	00998250
-??1?$list@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	004046b0	00501d30
 ?ParserIsSeparatorNext@CAFile@@CI_NAAVCStringParser@@@Z	00997da0	00998a30
 ?ParserReadPastComponent@CAFile@@CI_NAAVCStringParser@@AAVCCharString@@@Z	00998010	00998a30
 ?ParserReadPastDriveLabel@CAFile@@CI_NAAVCStringParser@@AAVCParsedItem@@@Z	00998170	00998a30
@@ -14461,7 +14460,6 @@ _drftf1@20	00c98e80	00c9bc10
 ??$GFSerialiseMapBinaryOut@U?$pair@JJ@std@@VCCharString@@U?$less@VCCharString@@@2@@@YIXAAVCDataOutputStream@@ABV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@@Z	00756540	00756d00
 ?TransferIn@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAU?$pair@JJ@std@@@Z	00755f40	00756d00
 ?TransferOut@?$CPersistTraits@U?$pair@JJ@std@@@@QAEXAAVCPersistContext@@AAVCCharString@@AAU?$pair@JJ@std@@@Z	00755a30	00756d00
-?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007563e0	00756d00
 ?erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEIABVCCharString@@@Z	00756c60	00756d00
 ?GetUnloadableMemory@CResourceList@@QBEKK@Z	009fc070	009fd660
 ??$GetAllThingsInRoughArea@VCThingCreatureBase@@V?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@V?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@@CThingSearchTools@@QBEXABVC2DBoxI@@ABV?$CFilter_Bind2@VCThingFilter_None@@VCThingFilter_IsThingAbleToBeEngagedInCombat@@@@AAV?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@@Z	0078954d	007881ad
@@ -17499,7 +17497,6 @@ $notRedefined$4401	0068a01d	00689df0
 ?push_back@?$vector@PAULHHttpDocumentParts@LHNetworkLib@@V?$allocator@PAULHHttpDocumentParts@LHNetworkLib@@@std@@@std@@QAEXABQAULHHttpDocumentParts@LHNetworkLib@@@Z	00841a70	0083efe0
 ?resize@?$vector@DV?$allocator@D@std@@@std@@QAEXI@Z	00412880	0083efe0
 _sscanf	00bfed1c	0083efe0
-?NullChar@CCharString@@2DB	0129aaf4	00501d30
 ?resize@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEXI@Z	00412b70	00501d30
 ?AIAction_CombatPerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCombatActionBase@@_N@Z	0097da40	00924c70
 ?HaveAllTentaclesBeenHit@CTCKraken@@QBE_NXZ	007fb240	00924c70
@@ -41639,7 +41636,6 @@ _OffsetPointer_006d9e70	006d9e70	006d9e70
 ?clear_008f9de0@List@@QAEXXZ	008f9de0	008f9de0
 ?Increment_00cd2247@T@@QAEPAU1@XZ	00cd2247	00cd2247
 ?Increment_00cd2290@T@@QAEPAU1@XZ	00cd2290	00cd2290
-?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007560c0	007560c0
 ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@V?$CCountedPointer@VC3DSkeletalMorphTarget@@@@@std@@@2@@Z	004ad690	004ad690
 ?Release_004044d0@CIVCP@@QAEXXZ	004044d0	004044d0
 ?Release_0040e090@CIVCP@@QAEXXZ	0040e090	0040e090
@@ -47719,3 +47715,7 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z	008ca9c0	008ca9c0
 ??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	008ca9e0	008ca9e0
 ?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	008cab70
+?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30	00501d30
+?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007560c0	007560c0
+?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ	007563e0	007563e0
+?ConstructFromLevelScript@CThingAICreature@@UAE_NPBD@Z	008315c0	008315c0

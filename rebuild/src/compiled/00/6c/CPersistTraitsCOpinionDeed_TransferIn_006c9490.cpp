@@ -22,6 +22,7 @@
 //   SLONG reader (the same bytes as the expansion) -- the original spelling at that site is unproven.
 #define FABLE_RETAIL_CPARSEDITEM
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_EQUALSCI  // as in 0x00403FF0: with it the copy of CPersistTraits<bool>::TransferIn here equals that home
 #define FABLE_RETAIL_CCHARSTRING_FORCEINLINE_TEXT_EQ
 #define FABLE_RETAIL_CSTRINGPARSER
 #define FABLE_RETAIL_CPERSISTCONTEXT

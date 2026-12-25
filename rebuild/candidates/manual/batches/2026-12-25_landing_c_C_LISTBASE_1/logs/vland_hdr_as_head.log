@@ -1,0 +1,31 @@
+addr       parity           behav  name
+00501d30   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00501d30   RELOCATION_MATCH PASS   GetLevelFilesFromWorldFile
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+007ae3d0   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007ae3d0   WARN RELOC_NAME: ??E?$_Rb_tree_iterator@U?$pair@$$CBVCCharString@@_N@std@@U?$_Nonconst_traits@U?$pair@$$CBVCCharString@@_N@std@@@2@@std@@QAEAAU01@XZ -> 007ab8a0 labelled 'CRetailTreeIterator::Increment'
+007ae3d0   RELOCATION_MATCH PASS   TransferMap<bool,CCharString>
+
+WINS: 2
+  00501d30 RELOCATION_MATCH CWorldMap::?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  007ae3d0 RELOCATION_MATCH CPersistContext::??$TransferMap@_NVCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@_NU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@_N@std@@@3@@std@@AB_N@Z
+addr       parity           behav  name
+006c9490   WARN SHARED_HEADER_AVAILABLE COpinionDeed (engine/COpinionDeed.h)
+006c9490   RELOCATION_MATCH PASS   TransferIn
+00998250   WARN SHARED_HEADER_AVAILABLE CParsedItem (engine/CParsedItem.h)
+00998250   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00998250   WARN SHARED_HEADER_AVAILABLE CAFile (engine/CAFile.h)
+00998250   RELOCATION_MATCH PASS   GetAbsoluteFilePath
+
+WINS: 2
+  006c9490 RELOCATION_MATCH CPersistTraits<COpinionDeed *>::?TransferIn@?$CPersistTraits@PAVCOpinionDeed@@@@QAEXAAVCPersistContext@@AAVCStringParser@@AAPAVCOpinionDeed@@@Z
+  00998250 RELOCATION_MATCH CAFile::?GetAbsoluteFilePath@CAFile@@SI?AVCCharString@@ABV2@0@Z
+addr       parity           behav  name
+00756d00   WARN SHARED_HEADER_AVAILABLE CStringParser (engine/CStringParser.h)
+00756d00   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00756d00   WARN SHARED_HEADER_AVAILABLE CPersistTraits (engine/CPersistTraits.h)
+00756d00   RELOCATION_MATCH PASS   pair<long, long>, CCharString>
+
+WINS: 1
+  00756d00 RELOCATION_MATCH CPersistContext::??$TransferMap@U?$pair@JJ@std@@VCCharString@@@CPersistContext@@QAEXPBDAAV?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@ABU?$pair@JJ@2@@Z
