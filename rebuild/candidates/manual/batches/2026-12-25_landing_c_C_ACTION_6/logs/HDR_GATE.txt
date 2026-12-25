@@ -1,0 +1,2 @@
+NOTE	rebuild/tests/00/85/CCreatureActionHeroJump_IsPreventingNormalMovement_0085b8a0_test.cpp: gains SHARED_HEADER_AVAILABLE CCreatureActionHeroJump (engine/CCreatureActionHeroJump.h)
+NOTE	rebuild/tests/00/85/CCreatureActionHeroJump_FinishAction_0085baf0_test.cpp: gains SHARED_HEADER_AVAILABLE CCreatureActionHeroJump (engine/CCreatureActionHeroJump.h)

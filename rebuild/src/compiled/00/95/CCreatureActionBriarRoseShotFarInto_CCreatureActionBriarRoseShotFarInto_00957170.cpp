@@ -14,39 +14,34 @@
 //   The callees now bind the PDB spellings: ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (0x00857F30,
 //   the q11677 reference form; was the pointer form) and ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z (0x008574D0;
 //   was the stand-in ?SetName@CCombatActionBase@@QAEXABVCCharString@@@Z).
-#define FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS  // NF264 (q12750): CCombatActionBase::AllowsCombinationAnims override, so emitted tables bind slot 66 = 0x0062EA10 as retail
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+#define FABLE_RETAIL_KRAKEN_ROAR
 #define FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFARINTO_CLASS
 #define FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFARINTO_CTOR
+#define FABLE_RETAIL_VT_CCREATUREACTION_BRIARROSESHOTFARINTO
 #include "fable_string.h"
-#include "engine/fable_ai_action_enums.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CIntelligentPointer.h"
-#include "engine/CCountedPointer.h"
-#include "engine/CSoundMap.h"
 #include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_BriarRoseShotFarInto.h"
-
 CCreatureAction_BriarRoseShotFarInto::CCreatureAction_BriarRoseShotFarInto(CThingCreatureBase& creature, CThingCreatureBase& enemy)
     : CCombatActionBase(creature, enemy, 250, GetSoundPair(creature, "SWORD_SWING"))
 {
     {
-        CCharString name("STRIKE_SHOT_FAR_INTO", -1);      // scoped named local (a bare temporary would reuse eax, GOTCHAS)
-        SetCombatAnimation(name);                          // 0x008574D0
+        CCharString name("STRIKE_SHOT_FAR_INTO", -1);
+        SetCombatAnimation(name);
     }
 }

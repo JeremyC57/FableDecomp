@@ -1,0 +1,10 @@
+??$GetInterface@VCTCHeroStats@@@CThing@@QBE_NPAPAVCTCHeroStats@@J@Z
+??$GetTC@UCTCInterface1A@@@CThing@@QAEPAUCTCInterface1A@@J@Z
+??$GetTCConst@UCTCGoldReceiver@@@CThing@@QBEPAUCTCGoldReceiver@@J@Z
+??$GetTCConst@VCTCTargetingBase@@@CThing@@QBEPAVCTCTargetingBase@@J@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+?HasTC@CThing@@QBEKJ@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

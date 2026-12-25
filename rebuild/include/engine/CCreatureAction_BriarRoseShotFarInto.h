@@ -16,6 +16,11 @@
 // engine/CCombatActionBase.h first.
 class CCreatureAction_BriarRoseShotFarInto : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BRIARROSESHOTFARINTO
+    // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual CCreatureActionBase* Clone() const;
+    virtual bool IsToFaceTarget() const;   // FableWin.pdb only
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFARINTO_CTOR
     // NF137 opt-in (2026-11-20, q5021, row 0x00956FE0): the two-creature constructor 0x00957170, Ego_r.pdb 0x0097BE30 + FableWin.pdb 0x02C02D20
     // ??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z. A declaration only: no layout change.
@@ -42,7 +47,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BriarRoseShotFarInto) == 0x114);
+FABLE_STATIC_ASSERT_AT(45, sizeof(CCreatureAction_BriarRoseShotFarInto) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BriarRoseShotFarInto {

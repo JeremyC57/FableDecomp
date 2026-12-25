@@ -1,0 +1,15 @@
+stand-in 00718650 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00718710 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 0071a430 -> 0099a300 ??1CActionBase@CTCScriptedControl@@UAE@XZ | home self ??1CBaseClassNonCopyable@@MAE@XZ
+stand-in 007ed0a0 -> 006644f0 ?SetCurrentAction@CThingAICreature@@QAE_NPAVCCreatureActionBase@@@Z | home self ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z
+stand-in 00855c40 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 008b8560 -> 00857e40 ??0CCombatActionBase@@IAE@J@Z | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@@Z
+stand-in 008b93b0 -> 006925a0 ?HasPerformedAction@CCreatureActionBase@@QBE_NXZ | home self ?M@C_006925a0@@QAEEXZ
+stand-in 008ce3f0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009039d0 -> 00712c20 ?SetLocked@CTCScriptedControl@@QAEXAAVCScriptGameResourceObjectScripte | home self ?SetLocked@CTCScriptedControl@@QAEXPAVCBaseObject@@J@Z
+stand-in 00904af0 -> 00903590 ??0CActionPlayCombatAnimation@NTCScriptedControl@@QAE@ABVCCharString@@ | home self ??0CActionPlayCombatAnimation@@QAE@ABVCCharString@@_N1111@Z
+stand-in 0092e300 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00957170 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 009619c0 -> 00857f30 ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSound | home self ??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSound
+stand-in 00982210 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+CALLTARGETS C_ACTION_6: 1186 references, 0 BAD, 0 BAD VALUE, 14 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
