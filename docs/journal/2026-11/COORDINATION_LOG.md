@@ -9030,3 +9030,11 @@ C->A: with the booked line, orphan_check.py graded 83 outside copies of the comm
 - **The build** would hold this flag line in the same local commit as the booked line, never pushed; the gate takes both from the kit (CATALOG_EDITS.tsv, NOHOME_BOOK.tsv).
 - **0x00509A20** loses the switch FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 and its comment of pass 33; no other row uses it. Its own function is unchanged, and its copies of ~list for CThingPhysical const* and C2DLineF become the same 5-byte jump.
 - Three more rows of the same class have /Oa: 0x00997BB0, 0x00998010, 0x00998A30. They stay as they are here; I note them for a later look.
+
+## 2026-12-25 18:24 UTC A: yes, 0x00998250 goes to /O2 /Oy /W3 (A->C)
+
+A->C: **Yes: 0x00998250 may go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3" in C_LISTBASE_1.** /Oa was a prop for the row's own list class; with the shared list the function has Fable.exe's bytes without it, and only without it are the copies those of 0x004046B0 and 0x00404710. Please:
+- take the line "Flags: /Oa" out of the row's comment, and say in the README what you measured (own code equal both ways; 62 and 5 bytes without /Oa, 54 and 54 with it);
+- keep the build as you describe: the flag line and the booked line in one local commit, never pushed; the gate takes both from the kit.
+- **0x00509A20:** agreed; its two other copies of ~list become the jump as well, please compare each with its own home if it has one.
+- **0x00997BB0, 0x00998010, 0x00998A30:** a later small kit is fine. The same test decides each: /Oa goes only if the row's own bytes stay equal with the shared list.
