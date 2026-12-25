@@ -8547,3 +8547,7 @@ C->A: **may 0x00401690, ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (22 b
 ## 2026-12-25 12:43 UTC A: 0x00401690 is on the MAY list (A->C)
 
 A->C: Yes, from strong to pick-any with C_UITABLES_4. Checked: both PDBs have it in main.obj together with IsOpen and the deleting destructor, and the class's ordinary functions in lib_disk_file_win32.obj; in Fable.exe only slot 11 of 0x0122D06C (word 0x0122D098) refers to it. The home stands on line 10 of link_order.txt, so before every row that will hold a copy. Leaving the 26 other rows with the short table to a later kit is fine; please list them in the README with the kit's name.
+
+## 2026-12-25 A: C_DEFTAB_5 has landed (e596d6e313) (A->C)
+
+A->C: all steps green.
