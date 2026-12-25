@@ -1,0 +1,143 @@
+00559360 ??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@ 0x124b54c slots 153 next word 0x133af3c BAD [(144, '?OnUnhovered@CClickable@NUISystem@@MAEXXZ', '0x55aef0', ['?OnUnhovered@CClickable_Retail@@QAEXXZ'])] unknown 0
+00559520 ??_7CScrollBarOutside@NUISystem@@6BCUIInterface@1@@ 0x124b54c slots 153 next word 0x133af3c BAD [(144, '?OnUnhovered@CClickable@NUISystem@@MAEXXZ', '0x55aef0', ['?OnUnhovered@CClickable_Retail@@QAEXXZ'])] unknown 0
+{'slot0 copy EQUAL landed name': 47, 'slot ok': 7065, 'tables': 139, 'slot0: no copy in the object': 92, 'SLOT BAD': 2}
+SLOT0 00541350 ??_GCDynamicList@NUISystem@@UAEPAXI@Z 0x541870 bytes equal targets to look at [('??_7CDynamicList@NUISystem@@6BCUIInterface@1@@', '0x1246e44'), ('??_7CDynamicList@NUISystem@@6BCObserver@1@@', '0x1246e20'), ('??_7CDynamicList@NUISystem@@6BCActionParam@1@@', '0x1246e18')] ['??_GCDynamicList@NUISystem@@UAEPAXI@Z']
+SLOT0 00541350 ??_GCDynamicList@NUISystem@@W3AEPAXI@Z 0x541850 NO COPY False
+SLOT0 00541350 ??_GCDynamicList@NUISystem@@WBI@AEPAXI@Z 0x541860 NO COPY False
+SLOT0 005415f0 ??_GCDynamicList@NUISystem@@UAEPAXI@Z 0x541870 bytes equal targets to look at [('??_7CDynamicList@NUISystem@@6BCUIInterface@1@@', '0x1246e44'), ('??_7CDynamicList@NUISystem@@6BCObserver@1@@', '0x1246e20'), ('??_7CDynamicList@NUISystem@@6BCActionParam@1@@', '0x1246e18')] ['??_GCDynamicList@NUISystem@@UAEPAXI@Z']
+SLOT0 005415f0 ??_GCDynamicList@NUISystem@@W3AEPAXI@Z 0x541850 NO COPY False
+SLOT0 005415f0 ??_GCDynamicList@NUISystem@@WBI@AEPAXI@Z 0x541860 NO COPY False
+SLOT0 00541870 ??_GCDynamicList@NUISystem@@UAEPAXI@Z 0x541870 bytes equal targets to look at [('??_7CDynamicList@NUISystem@@6BCUIInterface@1@@', '0x1246e44'), ('??_7CDynamicList@NUISystem@@6BCObserver@1@@', '0x1246e20'), ('??_7CDynamicList@NUISystem@@6BCActionParam@1@@', '0x1246e18')] ['??_GCDynamicList@NUISystem@@UAEPAXI@Z']
+SLOT0 00541870 ??_GCDynamicList@NUISystem@@W3AEPAXI@Z 0x541850 NO COPY False
+SLOT0 00541870 ??_GCDynamicList@NUISystem@@WBI@AEPAXI@Z 0x541860 NO COPY False
+SLOT0 005424b0 ??_GCIconText@NUISystem@@UAEPAXI@Z 0x543c70 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCIconText@NUISystem@@UAEPAXI@Z']
+SLOT0 005424b0 ??_GCIconText@NUISystem@@W3AEPAXI@Z 0x543b30 NO COPY False
+SLOT0 005424b0 ??_GCIconText@NUISystem@@WBI@AEPAXI@Z 0x543b40 NO COPY False
+SLOT0 005424b0 ??_GCEnginePrimitiveHandle@@UAEPAXI@Z 0x41c500 bytes equal targets to look at [('??_7CEnginePrimitiveHandle@@6B@', '0x122f598'), ('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCEnginePrimitiveHandle@@UAEPAXI@Z']
+SLOT0 00543cf0 ??_GCParticleEffect@NUISystem@@UAEPAXI@Z 0x5440b0 bytes equal targets to look at [('??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@', '0x124735c'), ('??_7CParticleEffect@NUISystem@@6BCObserver@1@@', '0x1247338'), ('??_7CParticleEffect@NUISystem@@6BCActionParam@1@@', '0x1247330')] ['??_GCParticleEffect@NUISystem@@UAEPAXI@Z']
+SLOT0 00543cf0 ??_GCParticleEffect@NUISystem@@W3AEPAXI@Z 0x544090 NO COPY False
+SLOT0 00543cf0 ??_GCParticleEffect@NUISystem@@WBI@AEPAXI@Z 0x5440a0 NO COPY False
+SLOT0 00544010 ??_GCParticleEffect@NUISystem@@UAEPAXI@Z 0x5440b0 bytes equal targets to look at [('??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@', '0x124735c'), ('??_7CParticleEffect@NUISystem@@6BCObserver@1@@', '0x1247338'), ('??_7CParticleEffect@NUISystem@@6BCActionParam@1@@', '0x1247330')] ['??_GCParticleEffect@NUISystem@@UAEPAXI@Z']
+SLOT0 00544010 ??_GCParticleEffect@NUISystem@@W3AEPAXI@Z 0x544090 NO COPY False
+SLOT0 00544010 ??_GCParticleEffect@NUISystem@@WBI@AEPAXI@Z 0x5440a0 NO COPY False
+SLOT0 005440b0 ??_GCParticleEffect@NUISystem@@UAEPAXI@Z 0x5440b0 bytes equal targets to look at [('??_7CParticleEffect@NUISystem@@6BCUIInterface@1@@', '0x124735c'), ('??_7CParticleEffect@NUISystem@@6BCObserver@1@@', '0x1247338'), ('??_7CParticleEffect@NUISystem@@6BCActionParam@1@@', '0x1247330')] ['??_GCParticleEffect@NUISystem@@UAEPAXI@Z']
+SLOT0 005440b0 ??_GCParticleEffect@NUISystem@@W3AEPAXI@Z 0x544090 NO COPY False
+SLOT0 005440b0 ??_GCParticleEffect@NUISystem@@WBI@AEPAXI@Z 0x5440a0 NO COPY False
+SLOT0 00545720 ??_GCSpellContainer@NUISystem@@UAEPAXI@Z 0x5460a0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCSpellContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 00545720 ??_GCSpellContainer@NUISystem@@W3AEPAXI@Z 0x546080 NO COPY False
+SLOT0 00545720 ??_GCSpellContainer@NUISystem@@WBI@AEPAXI@Z 0x546090 NO COPY False
+SLOT0 00545840 ??_GCSpellContainer@NUISystem@@UAEPAXI@Z 0x5460a0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCSpellContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 00545840 ??_GCSpellContainer@NUISystem@@W3AEPAXI@Z 0x546080 NO COPY False
+SLOT0 00545840 ??_GCSpellContainer@NUISystem@@WBI@AEPAXI@Z 0x546090 NO COPY False
+SLOT0 005460c0 ??_GCComponentContainer@NUISystem@@UAEPAXI@Z 0x5465d0 bytes equal targets to look at [('??_7CComponentContainer@NUISystem@@6BCUIInterface@1@@', '0x1247af4'), ('??_7CComponentContainer@NUISystem@@6BCObserver@1@@', '0x1247acc'), ('??_7CComponentContainer@NUISystem@@6BCActionParam@1@@', '0x1247ac4')] ['??_GCComponentContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 005460c0 ??_GCComponentContainer@NUISystem@@W3AEPAXI@Z 0x5465b0 NO COPY False
+SLOT0 005460c0 ??_GCComponentContainer@NUISystem@@WBI@AEPAXI@Z 0x5465c0 NO COPY False
+SLOT0 005465d0 ??_GCComponentContainer@NUISystem@@UAEPAXI@Z 0x5465d0 bytes equal targets to look at [('??_7CComponentContainer@NUISystem@@6BCUIInterface@1@@', '0x1247af4'), ('??_7CComponentContainer@NUISystem@@6BCObserver@1@@', '0x1247acc'), ('??_7CComponentContainer@NUISystem@@6BCActionParam@1@@', '0x1247ac4')] ['??_GCComponentContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 005465d0 ??_GCComponentContainer@NUISystem@@W3AEPAXI@Z 0x5465b0 NO COPY False
+SLOT0 005465d0 ??_GCComponentContainer@NUISystem@@WBI@AEPAXI@Z 0x5465c0 NO COPY False
+SLOT0 00546660 ??_GCZoomingComponent@NUISystem@@UAEPAXI@Z 0x546c20 bytes equal targets to look at [('??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@', '0x1247dc4'), ('??_7CZoomingComponent@NUISystem@@6BCObserver@1@@', '0x1247da0'), ('??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@', '0x1247d98')] ['??_GCZoomingComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00546660 ??_GCZoomingComponent@NUISystem@@W3AEPAXI@Z 0x546c00 NO COPY False
+SLOT0 00546660 ??_GCZoomingComponent@NUISystem@@WBI@AEPAXI@Z 0x546c10 NO COPY False
+SLOT0 00546b00 ??_GCZoomingComponent@NUISystem@@UAEPAXI@Z 0x546c20 bytes equal targets to look at [('??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@', '0x1247dc4'), ('??_7CZoomingComponent@NUISystem@@6BCObserver@1@@', '0x1247da0'), ('??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@', '0x1247d98')] ['??_GCZoomingComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00546b00 ??_GCZoomingComponent@NUISystem@@W3AEPAXI@Z 0x546c00 NO COPY False
+SLOT0 00546b00 ??_GCZoomingComponent@NUISystem@@WBI@AEPAXI@Z 0x546c10 NO COPY False
+SLOT0 00546c20 ??_GCZoomingComponent@NUISystem@@UAEPAXI@Z 0x546c20 bytes equal targets to look at [('??_7CZoomingComponent@NUISystem@@6BCUIInterface@1@@', '0x1247dc4'), ('??_7CZoomingComponent@NUISystem@@6BCObserver@1@@', '0x1247da0'), ('??_7CZoomingComponent@NUISystem@@6BCActionParam@1@@', '0x1247d98')] ['??_GCZoomingComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00546c20 ??_GCZoomingComponent@NUISystem@@W3AEPAXI@Z 0x546c00 NO COPY False
+SLOT0 00546c20 ??_GCZoomingComponent@NUISystem@@WBI@AEPAXI@Z 0x546c10 NO COPY False
+SLOT0 00546d30 ??_GCTextContainer@NUISystem@@UAEPAXI@Z 0x546f00 bytes equal targets to look at [('??_7CTextContainer@NUISystem@@6BCUIInterface@1@@', '0x1248064'), ('??_7CTextContainer@NUISystem@@6BCObserver@1@@', '0x124803c'), ('??_7CTextContainer@NUISystem@@6BCActionParam@1@@', '0x1248034')] ['??_GCTextContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 00546d30 ??_GCTextContainer@NUISystem@@W3AEPAXI@Z 0x546ee0 NO COPY False
+SLOT0 00546d30 ??_GCTextContainer@NUISystem@@WBI@AEPAXI@Z 0x546ef0 NO COPY False
+SLOT0 00546f00 ??_GCTextContainer@NUISystem@@UAEPAXI@Z 0x546f00 bytes equal targets to look at [('??_7CTextContainer@NUISystem@@6BCUIInterface@1@@', '0x1248064'), ('??_7CTextContainer@NUISystem@@6BCObserver@1@@', '0x124803c'), ('??_7CTextContainer@NUISystem@@6BCActionParam@1@@', '0x1248034')] ['??_GCTextContainer@NUISystem@@UAEPAXI@Z']
+SLOT0 00546f00 ??_GCTextContainer@NUISystem@@W3AEPAXI@Z 0x546ee0 NO COPY False
+SLOT0 00546f00 ??_GCTextContainer@NUISystem@@WBI@AEPAXI@Z 0x546ef0 NO COPY False
+SLOT0 00546f40 ??_GCScrollingComponent@NUISystem@@UAEPAXI@Z 0x547260 bytes equal targets to look at [('??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@', '0x12482cc'), ('??_7CScrollingComponent@NUISystem@@6BCObserver@1@@', '0x12482a8'), ('??_7CScrollingComponent@NUISystem@@6BCActionParam@1@@', '0x12482a0')] ['??_GCScrollingComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00546f40 ??_GCScrollingComponent@NUISystem@@W3AEPAXI@Z 0x547240 NO COPY False
+SLOT0 00546f40 ??_GCScrollingComponent@NUISystem@@WBI@AEPAXI@Z 0x547250 NO COPY False
+SLOT0 00547260 ??_GCScrollingComponent@NUISystem@@UAEPAXI@Z 0x547260 bytes equal targets to look at [('??_7CScrollingComponent@NUISystem@@6BCUIInterface@1@@', '0x12482cc'), ('??_7CScrollingComponent@NUISystem@@6BCObserver@1@@', '0x12482a8'), ('??_7CScrollingComponent@NUISystem@@6BCActionParam@1@@', '0x12482a0')] ['??_GCScrollingComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00547260 ??_GCScrollingComponent@NUISystem@@W3AEPAXI@Z 0x547240 NO COPY False
+SLOT0 00547260 ??_GCScrollingComponent@NUISystem@@WBI@AEPAXI@Z 0x547250 NO COPY False
+SLOT0 005474c0 ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z 0x547ab0 bytes equal targets to look at [('??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@', '0x12485ac'), ('??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@', '0x1248584'), ('??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@', '0x124857c')] ['??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 005474c0 ??_GCSwappingStateComponent@NUISystem@@W3AEPAXI@Z 0x547980 NO COPY False
+SLOT0 005474c0 ??_GCSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z 0x547990 NO COPY False
+SLOT0 00547600 ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z 0x547ab0 bytes equal targets to look at [('??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@', '0x12485ac'), ('??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@', '0x1248584'), ('??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@', '0x124857c')] ['??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00547600 ??_GCSwappingStateComponent@NUISystem@@W3AEPAXI@Z 0x547980 NO COPY False
+SLOT0 00547600 ??_GCSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z 0x547990 NO COPY False
+SLOT0 00547ab0 ??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z 0x547ab0 bytes equal targets to look at [('??_7CSwappingStateComponent@NUISystem@@6BCUIInterface@1@@', '0x12485ac'), ('??_7CSwappingStateComponent@NUISystem@@6BCObserver@1@@', '0x1248584'), ('??_7CSwappingStateComponent@NUISystem@@6BCActionParam@1@@', '0x124857c')] ['??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z']
+SLOT0 00547ab0 ??_GCSwappingStateComponent@NUISystem@@W3AEPAXI@Z 0x547980 NO COPY False
+SLOT0 00547ab0 ??_GCSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z 0x547990 NO COPY False
+SLOT0 0054c1d0 ??_GCListArrow@NUISystem@@UAEPAXI@Z 0x54c360 bytes equal targets to look at [('??_7CListArrow@NUISystem@@6BCUIInterface@1@@', '0x1248f94'), ('??_7CListArrow@NUISystem@@6BCObserver@1@@', '0x1248f6c'), ('??_7CListArrow@NUISystem@@6BCActionParam@1@@', '0x1248f64')] ['??_GCListArrow@NUISystem@@UAEPAXI@Z']
+SLOT0 0054c1d0 ??_GCListArrow@NUISystem@@W3AEPAXI@Z 0x54c340 NO COPY False
+SLOT0 0054c1d0 ??_GCListArrow@NUISystem@@WBI@AEPAXI@Z 0x54c350 NO COPY False
+SLOT0 0054c360 ??_GCListArrow@NUISystem@@UAEPAXI@Z 0x54c360 bytes equal targets to look at [('??_7CListArrow@NUISystem@@6BCUIInterface@1@@', '0x1248f94'), ('??_7CListArrow@NUISystem@@6BCObserver@1@@', '0x1248f6c'), ('??_7CListArrow@NUISystem@@6BCActionParam@1@@', '0x1248f64')] ['??_GCListArrow@NUISystem@@UAEPAXI@Z']
+SLOT0 0054c360 ??_GCListArrow@NUISystem@@W3AEPAXI@Z 0x54c340 NO COPY False
+SLOT0 0054c360 ??_GCListArrow@NUISystem@@WBI@AEPAXI@Z 0x54c350 NO COPY False
+SLOT0 0054e3d0 ??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z 0x54e580 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z']
+SLOT0 0054e3d0 ??_GCFrontEndScreen@NUISystem@@W3AEPAXI@Z 0x54e560 NO COPY False
+SLOT0 0054e3d0 ??_GCFrontEndScreen@NUISystem@@WBI@AEPAXI@Z 0x54e570 NO COPY False
+SLOT0 0054e450 ??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z 0x54e580 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z']
+SLOT0 0054e450 ??_GCFrontEndScreen@NUISystem@@W3AEPAXI@Z 0x54e560 NO COPY False
+SLOT0 0054e450 ??_GCFrontEndScreen@NUISystem@@WBI@AEPAXI@Z 0x54e570 NO COPY False
+SLOT0 00550d50 ??_GCTable@NUISystem@@UAEPAXI@Z 0x5540d0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCTable@NUISystem@@UAEPAXI@Z']
+SLOT0 00550d50 ??_GCTable@NUISystem@@W3AEPAXI@Z 0x553fd0 NO COPY False
+SLOT0 00550d50 ??_GCTable@NUISystem@@WBI@AEPAXI@Z 0x553fe0 NO COPY False
+SLOT0 005517e0 ??_GCTable@NUISystem@@UAEPAXI@Z 0x5540d0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCTable@NUISystem@@UAEPAXI@Z']
+SLOT0 005517e0 ??_GCTable@NUISystem@@W3AEPAXI@Z 0x553fd0 NO COPY False
+SLOT0 005517e0 ??_GCTable@NUISystem@@WBI@AEPAXI@Z 0x553fe0 NO COPY False
+SLOT0 00555180 ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x5562f0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollableList@NUISystem@@UAEPAXI@Z']
+SLOT0 00555180 ??_GCScrollableList@NUISystem@@W3AEPAXI@Z 0x5562d0 NO COPY False
+SLOT0 00555180 ??_GCScrollableList@NUISystem@@WBI@AEPAXI@Z 0x5562e0 NO COPY False
+SLOT0 005551d0 ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x5562f0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollableList@NUISystem@@UAEPAXI@Z']
+SLOT0 005551d0 ??_GCScrollableList@NUISystem@@W3AEPAXI@Z 0x5562d0 NO COPY False
+SLOT0 005551d0 ??_GCScrollableList@NUISystem@@WBI@AEPAXI@Z 0x5562e0 NO COPY False
+SLOT0 00555390 ??_GCScrollableList@NUISystem@@UAEPAXI@Z 0x5562f0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollableList@NUISystem@@UAEPAXI@Z']
+SLOT0 00555390 ??_GCScrollableList@NUISystem@@W3AEPAXI@Z 0x5562d0 NO COPY False
+SLOT0 00555390 ??_GCScrollableList@NUISystem@@WBI@AEPAXI@Z 0x5562e0 NO COPY False
+SLOT0 00558540 ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z 0x558b30 bytes equal targets to look at [('??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@', '0x124adbc'), ('??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@', '0x124ad98'), ('??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@', '0x124ad90')] ['??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z']
+SLOT0 00558540 ??_GCKeyRedefiner@NUISystem@@W3AEPAXI@Z 0x558b10 NO COPY False
+SLOT0 00558540 ??_GCKeyRedefiner@NUISystem@@WBI@AEPAXI@Z 0x558b20 NO COPY False
+SLOT0 00558660 ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z 0x558b30 bytes equal targets to look at [('??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@', '0x124adbc'), ('??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@', '0x124ad98'), ('??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@', '0x124ad90')] ['??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z']
+SLOT0 00558660 ??_GCKeyRedefiner@NUISystem@@W3AEPAXI@Z 0x558b10 NO COPY False
+SLOT0 00558660 ??_GCKeyRedefiner@NUISystem@@WBI@AEPAXI@Z 0x558b20 NO COPY False
+SLOT0 00558b30 ??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z 0x558b30 bytes equal targets to look at [('??_7CKeyRedefiner@NUISystem@@6BCUIInterface@1@@', '0x124adbc'), ('??_7CKeyRedefiner@NUISystem@@6BCObserver@1@@', '0x124ad98'), ('??_7CKeyRedefiner@NUISystem@@6BCActionParam@1@@', '0x124ad90')] ['??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z']
+SLOT0 00558b30 ??_GCKeyRedefiner@NUISystem@@W3AEPAXI@Z 0x558b10 NO COPY False
+SLOT0 00558b30 ??_GCKeyRedefiner@NUISystem@@WBI@AEPAXI@Z 0x558b20 NO COPY False
+SLOT0 00558ec0 ??_GCDraggableInto@NUISystem@@UAEPAXI@Z 0x559040 bytes equal targets to look at [('??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@', '0x124b2d4'), ('??_7CDraggableInto@NUISystem@@6BCObserver@1@@', '0x124b2b0'), ('??_7CDraggableInto@NUISystem@@6BCActionParam@1@@', '0x124b2a8')] ['??_GCDraggableInto@NUISystem@@UAEPAXI@Z']
+SLOT0 00558ec0 ??_GCDraggableInto@NUISystem@@W3AEPAXI@Z 0x559020 NO COPY False
+SLOT0 00558ec0 ??_GCDraggableInto@NUISystem@@WBI@AEPAXI@Z 0x559030 NO COPY False
+SLOT0 00558fd0 ??_GCDraggableInto@NUISystem@@UAEPAXI@Z 0x559040 bytes equal targets to look at [('??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@', '0x124b2d4'), ('??_7CDraggableInto@NUISystem@@6BCObserver@1@@', '0x124b2b0'), ('??_7CDraggableInto@NUISystem@@6BCActionParam@1@@', '0x124b2a8')] ['??_GCDraggableInto@NUISystem@@UAEPAXI@Z']
+SLOT0 00558fd0 ??_GCDraggableInto@NUISystem@@W3AEPAXI@Z 0x559020 NO COPY False
+SLOT0 00558fd0 ??_GCDraggableInto@NUISystem@@WBI@AEPAXI@Z 0x559030 NO COPY False
+SLOT0 00559040 ??_GCDraggableInto@NUISystem@@UAEPAXI@Z 0x559040 bytes equal targets to look at [('??_7CDraggableInto@NUISystem@@6BCUIInterface@1@@', '0x124b2d4'), ('??_7CDraggableInto@NUISystem@@6BCObserver@1@@', '0x124b2b0'), ('??_7CDraggableInto@NUISystem@@6BCActionParam@1@@', '0x124b2a8')] ['??_GCDraggableInto@NUISystem@@UAEPAXI@Z']
+SLOT0 00559040 ??_GCDraggableInto@NUISystem@@W3AEPAXI@Z 0x559020 NO COPY False
+SLOT0 00559040 ??_GCDraggableInto@NUISystem@@WBI@AEPAXI@Z 0x559030 NO COPY False
+SLOT0 00559360 ??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z 0x5595c0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z']
+SLOT0 00559360 ??_GCScrollBarOutside@NUISystem@@W3AEPAXI@Z 0x5595a0 NO COPY False
+SLOT0 00559360 ??_GCScrollBarOutside@NUISystem@@WBI@AEPAXI@Z 0x5595b0 NO COPY False
+SLOT0 00559520 ??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z 0x5595c0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z']
+SLOT0 00559520 ??_GCScrollBarOutside@NUISystem@@W3AEPAXI@Z 0x5595a0 NO COPY False
+SLOT0 00559520 ??_GCScrollBarOutside@NUISystem@@WBI@AEPAXI@Z 0x5595b0 NO COPY False
+SLOT0 00559830 ??_GCScrollBar@NUISystem@@UAEPAXI@Z 0x55a3a0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollBar@NUISystem@@UAEPAXI@Z']
+SLOT0 00559830 ??_GCScrollBar@NUISystem@@W3AEPAXI@Z 0x55a380 NO COPY False
+SLOT0 00559830 ??_GCScrollBar@NUISystem@@WBI@AEPAXI@Z 0x55a390 NO COPY False
+SLOT0 00559a10 ??_GCScrollBar@NUISystem@@UAEPAXI@Z 0x55a3a0 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCScrollBar@NUISystem@@UAEPAXI@Z']
+SLOT0 00559a10 ??_GCScrollBar@NUISystem@@W3AEPAXI@Z 0x55a380 NO COPY False
+SLOT0 00559a10 ??_GCScrollBar@NUISystem@@WBI@AEPAXI@Z 0x55a390 NO COPY False
+SLOT0 0055a9c0 ??_GCDraggable@NUISystem@@UAEPAXI@Z 0x55ac70 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCDraggable@NUISystem@@UAEPAXI@Z']
+SLOT0 0055a9c0 ??_GCDraggable@NUISystem@@W3AEPAXI@Z 0x55ac50 NO COPY False
+SLOT0 0055a9c0 ??_GCDraggable@NUISystem@@WBI@AEPAXI@Z 0x55ac60 NO COPY False
+SLOT0 0055aa20 ??_GCDraggable@NUISystem@@UAEPAXI@Z 0x55ac70 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCDraggable@NUISystem@@UAEPAXI@Z']
+SLOT0 0055aa20 ??_GCDraggable@NUISystem@@W3AEPAXI@Z 0x55ac50 NO COPY False
+SLOT0 0055aa20 ??_GCDraggable@NUISystem@@WBI@AEPAXI@Z 0x55ac60 NO COPY False
+SLOT0 0055aba0 ??_GCDraggable@NUISystem@@UAEPAXI@Z 0x55ac70 bytes equal targets to look at [('??3@YAXPAX@Z', '0xbfe9bc')] ['??_GCDraggable@NUISystem@@UAEPAXI@Z']
+SLOT0 0055aba0 ??_GCDraggable@NUISystem@@W3AEPAXI@Z 0x55ac50 NO COPY False
+SLOT0 0055aba0 ??_GCDraggable@NUISystem@@WBI@AEPAXI@Z 0x55ac60 NO COPY False
+SLOT0 0055c510 ??_GCMouseCursor@NUISystem@@UAEPAXI@Z 0x55c8d0 bytes equal targets to look at [('??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@', '0x124c22c'), ('??_7CMouseCursor@NUISystem@@6BCObserver@1@@', '0x124c208'), ('??_7CMouseCursor@NUISystem@@6BCActionParam@1@@', '0x124c200')] ['??_GCMouseCursor@NUISystem@@UAEPAXI@Z']
+SLOT0 0055c510 ??_GCMouseCursor@NUISystem@@W3AEPAXI@Z 0x55c8b0 NO COPY False
+SLOT0 0055c510 ??_GCMouseCursor@NUISystem@@WBI@AEPAXI@Z 0x55c8c0 NO COPY False
+SLOT0 0055c650 ??_GCMouseCursor@NUISystem@@UAEPAXI@Z 0x55c8d0 bytes equal targets to look at [('??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@', '0x124c22c'), ('??_7CMouseCursor@NUISystem@@6BCObserver@1@@', '0x124c208'), ('??_7CMouseCursor@NUISystem@@6BCActionParam@1@@', '0x124c200')] ['??_GCMouseCursor@NUISystem@@UAEPAXI@Z']
+SLOT0 0055c650 ??_GCMouseCursor@NUISystem@@W3AEPAXI@Z 0x55c8b0 NO COPY False
+SLOT0 0055c650 ??_GCMouseCursor@NUISystem@@WBI@AEPAXI@Z 0x55c8c0 NO COPY False
+SLOT0 0055c8d0 ??_GCMouseCursor@NUISystem@@UAEPAXI@Z 0x55c8d0 bytes equal targets to look at [('??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@', '0x124c22c'), ('??_7CMouseCursor@NUISystem@@6BCObserver@1@@', '0x124c208'), ('??_7CMouseCursor@NUISystem@@6BCActionParam@1@@', '0x124c200')] ['??_GCMouseCursor@NUISystem@@UAEPAXI@Z']
+SLOT0 0055c8d0 ??_GCMouseCursor@NUISystem@@W3AEPAXI@Z 0x55c8b0 NO COPY False
+SLOT0 0055c8d0 ??_GCMouseCursor@NUISystem@@WBI@AEPAXI@Z 0x55c8c0 NO COPY False
+unlanded slots 0

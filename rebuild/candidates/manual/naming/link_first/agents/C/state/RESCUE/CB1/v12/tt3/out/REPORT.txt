@@ -1,0 +1,111 @@
+TABLE 01245de4 ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0124bf90 ??_7CHoverable@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124bfb4 ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0122f5ac ??_7CSprite@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0122f5d4 ??_7CSprite@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 01245dbc ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 012468ac ??_7CScrollingViewport@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 012468d4 ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 012475c4 ??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 012487f4 ??_7CMovie@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124881c ??_7CMovie@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 01249a38 ??_7CViewport@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 01249a5c ??_7CViewport@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 01249f74 ??_7CMesh@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 01249f9c ??_7CMesh@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0124a474 ??_7CMorphingSprite@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124a49c ??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0124a970 ??_7CRedefinerList@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124a994 ??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0124bd00 ??_7CClickable@NUISystem@@6BCActionParam@1@@ OPEN
+TABLE 0124bd08 ??_7CClickable@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124bd2c ??_7CClickable@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 012491fc ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 01249224 ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 0124b024 ??_7CNavButton@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 0124b04c ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 01246020 ??_7CObserver@NUISystem@@6B@ OPEN
+TABLE 01246b64 ??_7CEditBox@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 01246b8c ??_7CEditBox@NUISystem@@6BCUIInterface@1@@ OPEN
+TABLE 012475a0 ??_7CSpellContainerList@NUISystem@@6BCObserver@1@@ OPEN
+TABLE 012521a8 ??_7CFrontEndManager@NUISystem@@6B@ OK
+TABLE 0125a4e4 ??_7CStatBase@NPlayerGui@@6B@ OPEN
+TABLE 0125a2b4 ??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ OPEN
+TABLE 0125a458 ??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@ OPEN
+TABLE 0125a46c ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ OPEN
+TABLE 0125a518 ??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@ OPEN
+TABLE 0125a600 ??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@ OK
+TABLE 0125a624 ??_7CDrawCombatMultiplier@NPlayerGui@@6B@ OK
+TABLE 0125a640 ??_7CDrawScreenFade@NPlayerGui@@6B@ OK
+TABLE 0125a64c ??_7CDrawLetterBoxBlackBars@NPlayerGui@@6B@ OK
+TABLE 0125a658 ??_7CDrawBettingHUD@NPlayerGui@@6B@ OK
+TABLE 0125a664 ??_7CDrawExperience@NPlayerGui@@6B@ OK
+TABLE 0125a670 ??_7CDrawPerceivers@NPlayerGui@@6B@ OK
+TABLE 0125a6bc ??_7CDrawGuildSeal@NPlayerGui@@6B@ OK
+TABLE 0125a6c8 ??_7CDrawAbilityButtons@NPlayerGui@@6B@ OPEN
+TABLE 0125a72c ??_7CDrawWorldTime@NPlayerGui@@6B@ OK
+TABLE 0125a738 ??_7CStatBar@NPlayerGui@@6B@ OPEN
+TABLE 0125a748 ??_7CCrimeStatBar@NPlayerGui@@6B@ OPEN
+TABLE 0125a758 ??_7CMultiStatBar@NPlayerGui@@6B@ OPEN
+TABLE 0125a768 ??_7CAutoPickupBar@NPlayerGui@@6B@ OPEN
+TABLE 0125a7d8 ??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@ OPEN
+TABLE 0125a814 ??_7CDrawMouseCursor@NPlayerGui@@6B@ OK
+0041ab40 NO table: ??_7CSprite@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECSprite@NUISystem@@WBI@AEPAXI@Z want ??_GCSprite@NUISystem@@WCA@AEPAXI@Z (1)
+0041b800 NO no PDB class behind the table
+0041b870 NO table: ??_7CSprite@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECSprite@NUISystem@@WBI@AEPAXI@Z want ??_GCSprite@NUISystem@@WCA@AEPAXI@Z (1)
+0052cc50 NO no PDB class behind the table
+0052cca0 NO compile: expected unqualified-id
+0052ccf0 NO compile: extraneous template parameter list in template specialization or out-of-line template definition
+0052d770 NO no PDB class behind the table
+0052d9e0 NO table: 0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_ | header: cl own: length 13, landed 59
+0053f120 NO no PDB class behind the table
+005408f0 NO compile: too few template parameters in template redeclaration
+00544c10 NO cl table: ??_7CSpellContainerList@NUISystem@@6BIEventSink@1@@ not emitted; ??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@ not emitted
+00548350 NO no PDB class behind the table
+005483c0 NO table: ??_7CMovie@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECMovie@NUISystem@@WBI@AEPAXI@Z want ??_GCMovie@NUISystem@@WCA@AEPAXI@Z (1)
+0054c3a0 NO table: ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z want ??_GCFrontEndList@NUISystem@@WCA@AEPAXI@Z (1); ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ slot 159: ?SaveState@CList@NUISystem@@UAE?AVCListState@2@XZ want ?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ (2)
+0054da70 NO table: ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z want ??_GCFrontEndList@NUISystem@@WCA@AEPAXI@Z (1); ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ slot 159: ?SaveState@CList@NUISystem@@UAE?AVCListState@2@XZ want ?SaveState@CList@NUISystem@@UAE?AUCListState@2@XZ (2)
+0054ea00 NO table: ??_7CEnginePrimitiveHandle@NUISystem@@6B@ slot 0: ??_GCEnginePrimitiveHandle@NUISystem@@UAEPAXI@Z want ??_GCEnginePrimitiveHandle@@UAEPAXI@Z (1); ??_7CViewport@NUISystem@@6BIComponentB@1@@ slot 0: ?vb00@CViewport@NUISystem@@UAEXXZ want ??_GCViewport@NUISystem@@WBI@AEPAXI@Z (1); ??_7CViewport@NUISystem@@6BIComponentA@1@@ length 1/8; ??_7CViewport@NUISystem@@6BCComponentRoot@1@@ length 1/143
+0054ea60 NO compile: expected unqualified-id
+00550190 NO no PDB class behind the table
+00550230 NO table: ??_7CMesh@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECMesh@NUISystem@@WBI@AEPAXI@Z want ??_GCMesh@NUISystem@@WCA@AEPAXI@Z (1)
+005541e0 NO compile: too few template parameters in template redeclaration
+005545d0 NO cl table: ??_7CMorphingSprite@NUISystem@@6BISecondaryB_005545d0@@@ not emitted; ??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@ not emitted
+00556350 NO no PDB class behind the table
+00557360 NO no PDB class behind the table
+00558bc0 NO table: ??_7CNavButton@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z want ??_GCNavButton@NUISystem@@WCA@AEPAXI@Z (1)
+00558d30 NO table: ??_7CNavButton@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z want ??_GCNavButton@NUISystem@@WCA@AEPAXI@Z (1)
+0055b460 NO no PDB class behind the table
+0055b4c0 NO table: ??_7CClickable@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECClickable@NUISystem@@WBI@AEPAXI@Z want ??_GCClickable@NUISystem@@WCA@AEPAXI@Z (1)
+0055b760 NO compile: redefinition of '_Destroy'
+0055ba20 NO no PDB class behind the table
+0055ba80 NO table: ??_7CHoverable@NUISystem@@6BCActionParam@1@@ slot 0: ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z want ??_GCHoverable@NUISystem@@WCA@AEPAXI@Z (1)
+0055bc30 NO no PDB class behind the table
+005953e2 OK own class (with the PDB name of 0059a238 0059b5c2) | header: compile: extraneous template parameter list in template specialization or out-of-line template definition
+0064a4e9 NO model class NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer not defined
+0064a515 NO compile: no type named 'EElementType' in 'NPlayerGui::CDrawQuestInfo'
+0064cc11 NO table: ??_7CStatBase@NPlayerGui@@6B@ length 3/2
+0064e1be OK own class | header: compile: expected unqualified-id
+0064e2a6 OK own class | header: compile: expected unqualified-id
+0064e8dc OK own class | header: compile: no matching constructor for initialization of 'CDrawBase'
+0064e906 OK own class | header: compile: expected unqualified-id
+0064e92c OK own class | header: compile: expected unqualified-id
+0064e952 OK own class | header: compile: expected unqualified-id
+0064ed06 OK own class | header: compile: out-of-line definition of 'CDrawPerceivers' does not match any declaration in 'NPlayerGui::CDrawPerceivers'
+00651904 OK own class | header: compile: out-of-line definition of 'CDrawGuildSeal' does not match any declaration in 'NPlayerGui::CDrawGuildSeal'
+00651a7e NO compile: use of undeclared identifier 'CDefPointer'
+006542f7 OK own class | header: compile: expected unqualified-id
+0065431d NO table: ??_7CStatBase@NPlayerGui@@6B@ length 3/2; ??_7CStatBar@NPlayerGui@@6B@ length 4/3
+00654392 NO compile: no matching constructor for initialization of 'NPlayerGui::CStatBar'
+006543af NO compile: no matching constructor for initialization of 'NPlayerGui::CStatBar'
+006543ff NO compile: no matching constructor for initialization of 'NPlayerGui::CStatBar'
+00656795 NO model class NPlayerGui::CDrawQuestInfo::CQuestInfoElement not defined
+00656c3c NO compile: no member named 'CDrawQuestInfo' in namespace 'NPlayerGui'
+00656c77 NO model class NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick not defined
+00656caa NO compile: no type named 'EElementType' in namespace 'NPlayerGui::CDrawQuestInfo'
+006579b0 NO compile: no matching constructor for initialization of 'CDrawAbilityButtons'
+00658240 OK own class | header: compile: no matching constructor for initialization of 'CDrawBase'
+TABLES {'open': 41, 'right after a rename, a row keeps its own class': 1, 'right, a row keeps its own class': 10}
+ROWS {'OPEN': 44, 'right after a rename': 1, 'right': 10} {'open': 44, 'own': 11}
+RENAME 0059b5c2	?Update@CFrontEndManager@@QAEXH@Z	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	FableWin+Ego_r	0	1	005953e2
+RENAME 0059a238	?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	FableWin+Ego_r	0	1	005953e2

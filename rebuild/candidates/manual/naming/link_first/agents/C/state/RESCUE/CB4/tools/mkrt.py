@@ -17,13 +17,17 @@ for l in open(I+'HAND.tsv').read().splitlines()[1:]:
     r,o,n,t=l.split('\t')
     if r==t: own[r]=(o,n)
     else: cal[r].append((o,n,t))
-import os
+import os,glob
 if os.path.exists(I+'names.txt'):   # own names that HAND.tsv does not have yet (it is written by the build)
     H={l.split('\t')[0]:l.split('\t')[1].strip() for l in open(S+'/wt_cb4_t/rebuild/oracles/self_symbols.tsv') if '\t' in l}
     for l in open(I+'names.txt'):
         if '=' in l:
             r,n=l.strip().split('=',1)
-            if r not in own and H.get(r) not in (None,n): own[r]=(H[r],n)
+            if r in own: continue
+            if H.get(r) is None:   # a home without a line in self_symbols.tsv at HEAD: the name of the landed text's Leaf line
+                g=glob.glob(S+f'/wt_cb4_t/rebuild/src/compiled/{r[:2]}/{r[2:4]}/*_{r}.cpp'); m=re.search(r'^//\s*Leaf:\s*(\S+)',open(g[0],errors='replace').read(),re.M) if g else None
+                if m: H[r]=m[1]
+            if H.get(r)!=n: own[r]=(H.get(r) or 'no name',n)
 print('| Row | Name at HEAD | Name now | Source |\n|---|---|---|---|')
 for r in rows:
     if r in own:

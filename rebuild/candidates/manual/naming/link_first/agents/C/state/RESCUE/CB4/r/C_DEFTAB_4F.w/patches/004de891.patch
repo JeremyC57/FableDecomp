@@ -1,0 +1,38 @@
+--- a/rebuild/src/compiled/00/4d/CSummonableCreatureDef_Transfer_004de891.cpp
++++ b/rebuild/src/compiled/00/4d/CSummonableCreatureDef_Transfer_004de891.cpp
+@@ -1,21 +1,18 @@
+-// Leaf: ?CSummonableCreatureDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
+-#pragma optimize("s",on)
+-struct CMember { int x; };
+-
+-class CDefString;
+-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    template <class T> void Transfer(T& value);             // 0x00431061 Transfer(float&)
+-};
+-
+-class CGuildMasterDef { public:
+-    unsigned char pad0[0x28];
+-    CMember m28;
+-    CMember m2c;
++// CSummonableCreatureDef::Transfer(CPersistContext& context) -- persist Rank and SummonedBrain
++// Leaf: ?Transfer@CSummonableCreatureDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DE891.
++// Name: slot 18 of the class table 0x0123C3A4; Ego_r.pdb 0x004F9070, FableWin.pdb 0x01BAEB46.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CSummonableCreatureDef.h"
++#pragma optimize("s", on)
++class CPersistContext { public:
++    template <class T> void Transfer(T& value);
+ };
+ 
+-void __fastcall CSummonableCreatureDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
++void CSummonableCreatureDef::Transfer(CPersistContext& context)
+ {
+-    ctx->Transfer(*(float*)(&def->m28));
+-    ctx->Transfer(*(CDefString*)(&def->m2c));
++    context.Transfer(Rank);
++    context.Transfer(SummonedBrain);
+ }
+-// Stand-in (owner rule 2026-11-05): CSummonableCreatureDef_Transfer for CSummonableCreatureDef::Transfer; RTTI vtable slot ?Transfer@CSummonableCreatureDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

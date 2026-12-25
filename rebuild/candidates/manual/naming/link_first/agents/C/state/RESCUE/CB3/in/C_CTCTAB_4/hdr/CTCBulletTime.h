@@ -54,11 +54,10 @@ public: void CancelMove();
 #endif
 
 #if defined(FABLE_RETAIL_CTCBULLETTIME_CTOR) && !defined(FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23)
-public: 
+public:
 #ifndef FABLE_RETAIL_VT_CTCBULLETTIME
-CTCBulletTime(CThing&);
+CTCBulletTime(CThing&);                                                 // 0x0079D360
 #endif
-                                          // 0x0079D360
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
     // Opt-in (B6, row 0x0079D360): the destructor, out of line in retail and landed; the class table's deleting destructor calls it. Declaration only.
@@ -70,11 +69,9 @@ public:
 #ifndef FABLE_RETAIL_VT_CTCBULLETTIME
 CTCBulletTime(CThing&);
 #endif
-
 #ifndef FABLE_RETAIL_VT_CTCBULLETTIME
 virtual void FrameUpdate();
 #endif
-
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_MEMBERS
 #ifdef FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT

@@ -1,0 +1,20 @@
+step4 regrade 5 / 5
+CALLTARGETS C_PRIMHANDLE_1: 11 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+ROWDATA C_PRIMHANDLE_1: 5 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+ownhead C_PRIMHANDLE_1 5 objects
+step5 C_PRIMHANDLE_1 5 rows done
+new-self definers (N4_TOOLS3): 141 landed objects outside the kit define 2 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 5 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 305 candidate objects read (289 landed compiled, 0 not compilable), 298 define the self: 298 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+ 
+strongdef exit 0
+SELECTION_CHANGE 0041be50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEnginePrimitiveHandle@@QAE@XZ
+SELECTION_CHANGE 0041c4a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveHandle@@UAE@XZ
+SELECTION_CHANGE 005bb32e NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 005bb9e4 NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+SELECTION_CHANGE summary: 5 rows measured, 1 unchanged, 4 changed, 0 not measured
+ 
+step6 C_PRIMHANDLE_1: 5 objects with class tables, exit 0
+usedcopies:
+usedcopies exit 0

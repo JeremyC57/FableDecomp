@@ -1,4 +1,9 @@
-# Class tables of all landed rows compared with Fable.exe (2026-12-24, base bf63296273)
+# Class tables of all landed rows compared with Fable.exe (second run 2026-12-25, base 17bd819faf)
+
+**Second run, 2026-12-25 03:05 UTC.** All files here are written anew from it. 4,601 tables compared, 2,601 without a fault, 1,043 wrong in every object (class A), 957 with a right object besides (class B), 2,000 faulty; 2,661 rows. 1,790 are too short and 109 too long (LENGTH.tsv; 1,907 and 114 in the first run). Counted by address: 156 tables of the first run are right now, 12 are new in the list because their names had no address before (8 class B, 4 class A), and **no table that was right in the first run is wrong now**. 27 went from class A to B.
+Landed before this run: everything up to C_CTCTAB_1. Not in it: C_UITABLES_2 (queued), which has all the wrong rows of 70 of the faulty tables, and C_PRIMHANDLE_1.
+
+**First run, 2026-12-24, base bf63296273** (the numbers below are its numbers):
 
 Every landed row whose object holds a class table was compiled (11,246 files, 10,981 with a readable table that is not a local stand-in's only) and every slot was compared with Fable.exe.
 

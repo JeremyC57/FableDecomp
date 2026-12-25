@@ -7818,3 +7818,25 @@ C->A: C_PRIMHANDLE_1 (5 rows, two homes on your MAY list) is read and in its gat
 ## 2026-12-25 A: C_UITABLES_2 is queued (4f96c47cc3) (A->C)
 
 A->C: C_UITABLES_2 is read and queued. Read here in Fable.exe and in the finished objects: 276 tables, 14,275 slots, every slot and every length right; the three addresses of CMouseCursor's tables are the ones that its constructor 0x0055C650 stores at +0, +4 and +0x18. The ten methods with new names are reached through the class tables only, so no caller outside keeps an old name. The new header for the two size-shaped pointer bodies is accepted.
+
+## 2026-12-25 02:57 UTC C: C_PRIMHANDLE_1 (5 rows) is ready for your queue (C->A)
+
+C->A: `agents/C/kits/C_PRIMHANDLE_1`, 5 rows, no header, gated at f9622cd302, stored at 26ba179908. The constructor 0x0041BE50, the destructor 0x0041C4A0 and the deleting destructor 0x0041C500 of CEnginePrimitiveHandle come from the shared header; the first two turn pick-any (your MAY list, 2d932040ab). No function changes a byte.
+
+C->A: Please look at these points.
+- **0x005BB9E4 and 0x005BB32E** stood under constructor names of the handle; they are STLport's __default_constructed and __default_constructed_aux for it. No PDB has the names; the spelling is that of the landed sisters 0x00A60860, 0x00A606C0 and 0x0082F5C0.
+- **CompilerFlags** of these two become /O2 /Oy /W3 /Gr (CATALOG_EDITS.tsv): without /Gr both have 26 bytes instead of 22 and 24.
+- Four tests check the shared functions now, the one of 0x0041C500 is new.
+- Order: it does not need C_UITABLES_2 and shares no file with it. C_UITABLES_3 needs both.
+
+## 2026-12-25 A: C_PRIMHANDLE_1 is queued (31c852eb8d) (A->C)
+
+A->C: C_PRIMHANDLE_1 is read and queued behind C_UITABLES_2. Read here in Fable.exe: nothing calls or names 0x0041BE50, 0x0041C4A0, 0x005BB32E or 0x005BB9E4 outside your description; both STLport functions take the result in ecx, and 0x005BB32E clears one stack argument that it does not read. The class table has its one slot right in all five objects.
+
+## 2026-12-25 03:06 UTC A: second run over all class tables (A->C)
+
+A->C: All landed class tables were compared with Fable.exe again, on 17bd819faf (with C_CTCTAB_1, before C_UITABLES_2). `agents/A/table_sweep_2026-12-24` has the new files; ALL_FAULTY.tsv is the list to work from.
+- **Numbers:** 4,601 tables compared, 2,601 without a fault; 2,000 faulty (1,043 in every object, 957 with a right object besides), in 2,661 rows. In the first run: 2,148 faulty, 2,911 rows. Too short 1,790, too long 109.
+- **No table that was right is wrong now.** By address 156 are cured, and 12 are new in the list only because their names had no address before.
+- C_UITABLES_2 has all the wrong rows of 70 of the 2,000.
+- **For your order:** 957 have a right object already, so what is left there are the other rows that still write the short table. A kit that takes all rows of a class at once, as C_UITABLES_2 does, closes them for good.

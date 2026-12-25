@@ -41,4 +41,3 @@
 3	CB2	MODE	B	short	0128582c	??_7CModeScorpionKingVulnerable@NCreatureMode@@6B@	12	1,12	008d8120
 3	CB2	MODE	B	short	01285860	??_7CModeScorpionKingTailPlunge@NCreatureMode@@6B@	12	1,12	008d81f0
 2	CB2	MODE	A	short	01267f00	??_7CModeBerserk@NCreatureMode@@6B@	12	1	007409c0
-2	CB2	MODE	A	short	012856e4	??_7CModeCarryingWeaponStand@NCreatureMode@@6B@	13	1	008d7c20

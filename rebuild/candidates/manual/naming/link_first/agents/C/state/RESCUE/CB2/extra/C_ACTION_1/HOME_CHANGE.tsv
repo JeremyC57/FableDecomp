@@ -1,0 +1,8 @@
+address	from	to	rule
+006f5530	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5690	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5790	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5a40	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5a70	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5b00	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)
+006f5b20	NODUPLICATES	ANY	default constructor, expanded in place in the factory 0x006F5C10; Ego_d.pdb has it in creature_action_register.obj, the object of the factory (home_change.py MAY list, 4c60e79468)

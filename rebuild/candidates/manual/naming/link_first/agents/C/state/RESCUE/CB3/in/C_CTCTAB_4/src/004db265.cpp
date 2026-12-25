@@ -9,22 +9,13 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004DAC61; the compiler then stores this class's vtable (0x01240634, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+#define FABLE_RETAIL_CTCCARRIEDACTIONUSEFISHINGROD_PASS22
+#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEFISHINGROD
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CTCCarriedActionUseBase.h"
-class CCharString; class CThing;
+#include "engine/CTCCarriedActionUseFishingRod.h"
 #pragma optimize("s",on)
-
-struct CTCCarriedActionUseFishingRod : CTCCarriedActionUseBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnActionUse(CThing &);
-    virtual void OnActionUseInHand(CThing &);
-
-    CTCCarriedActionUseFishingRod(CThing& argument);
-};
 
 CTCCarriedActionUseFishingRod::CTCCarriedActionUseFishingRod(CThing& argument)
     : CTCCarriedActionUseBase(argument)

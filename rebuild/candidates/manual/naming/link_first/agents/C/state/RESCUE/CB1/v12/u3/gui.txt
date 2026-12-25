@@ -1,0 +1,754 @@
+===== 0064a4e9 NPlayerGuiCDrawQuestInfoCQuestInfoElementTimer_CQuestInfoElementTimer_0064a4e9.cpp
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer::CQuestInfoElementTimer(const CTimer& timer, long graphic, float scale) -- a quest-info timer element: the base elem
+// Leaf: ??0CQuestInfoElementTimer
+// Identity (naming wave 11): ??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z (Ego_r.pdb 0x00690EEF,
+//   FableWin.pdb 0x020EEE7D): nested in CDrawQuestInfo, the timer by const reference (same code as the pointer).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064A4E9, length 44 bytes (`ret 0Ch`, unaligned: a /Os module).
+// Caller: the landed CDrawQuestInfo::AddTimer 0x0064F93F (`new CQuestInfoElementTimer(timer, graphic, scale)`, 0x24 bytes).
+// Label correction: the manifest's `_Pair_base<CCharString,unsigned long>` is propagated; the body stores the
+//   NPlayerGui::CDrawQuestInfo::CQuestInfoElementTimer vtable 0x0125A458 (rtti-vtables.tsv) after the base constructor.
+// Callee: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (catalog "CVsyncCallbackTimerInfo", propagated).
+// Layout: as the landed AddTimer / CQuestInfoElementBar (0x0064A450) models: retail CQuestInfoElement is 0x1c bytes
+//   (vptr, ID, ScriptID, Scale, a 12-byte STLport vector); Ego_r.pdb CQuestInfoElementTimer TimerIndex +0x20 / Graphic +0x24
+//   sit 4 bytes lower in retail (+0x1c / +0x20); CTimer is one long (TimerIndex).
+// Shape: the float argument is re-pushed through the x87 (`fld ; push ecx ; fstp [esp]`). Graphic is a plain initialiser
+//   and TimerIndex a BODY assignment: the initialiser store is scheduled above the vtable store and the CTimer read (which
+//   may alias the object) follows it; with both in the initialiser list VC keeps declaration order, TimerIndex first and
+//   both stores below the vtable store.
+--
+#pragma optimize("s", on)
+#define FABLE_RETAIL_NSCRIPT
+#include "engine/CTimer.h"
+public:
+    class CQuestInfoElement {                      // retail 0x1c bytes
+    public:
+        virtual void v00();
+        long  ID;                                  // +0x04
+        long  ScriptID;                            // +0x08
+        float Scale;                               // +0x0c
+        CEnginePrimitiveHandleVector PrimitiveHandles; // +0x10
+        CQuestInfoElement(float scale);            // 0x00656795 ??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z (FableWin.pdb)
+    };
+    class CQuestInfoElementTimer : public CQuestInfoElement {   // retail 0x24 bytes, vtable 0x0125A458
+    public:
+        virtual void v00();
+        long TimerIndex;                           // +0x1c
+        long Graphic;                              // +0x20
+        CQuestInfoElementTimer(const CTimer& timer, long graphic, float scale);
+    };
+};
+CDrawQuestInfo::CQuestInfoElementTimer::CQuestInfoElementTimer(const CTimer& timer, long graphic, float scale)
+    : CQuestInfoElement(scale), Graphic(graphic)
+{
+    TimerIndex = timer.TimerIndex;
+}
+===== 0064a515 NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_CQuestInfoElementMiniGameBar_0064a515.cpp
+
+--
+#pragma optimize("s", on)
+CQuestInfoElementMiniGameBar::~CQuestInfoElementMiniGameBar()
+{
+    for (unsigned long i = 0; i < ExtraElements.size(); ++i)
+        g_pPlayerGui->m_pDrawQuestInfo->RemoveElement(ExtraElements[i]);
+}
+===== 0064cc11 NPlayerGuiCStatBase_CStatBase_0064cc11.cpp
+// NPlayerGui::CStatBase::CStatBase(CPlayerGuiDef*) -- stat-bar base constructor: stores the GUI def, clears the value/max/fade state, sets the GUI mode to 1 and construc
+// Leaf: ??0CStatBase
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064CC11, 84 bytes. No callees. Vtable 0x0125A4E4 (NPlayerGui::CStatBase).
+// Layout: PDB CStatBase (Ego_r 0x50) with retail's 12-byte VC6 vectors (retail 0x48): GuiDef +0x4, ValueInitialised
+// +0x8, CurrentValue..OldRecentMaxValue +0xC..+0x1C (floats), FrameCurrentValueLastMoved +0x20, FrameFullyOpenedOn
+// +0x24, GuiMode +0x28, FadeInTimer +0x2C, PrimitiveHandles +0x30, Effects +0x3C.
+// Shape: an odd-address /Os constructor (the sibling copy 0x0065431D is the one CCrimeStatBar calls): under
+// #pragma optimize("s", on) every float zero is `fldz ; fstp` while the integer zeros share ecx; the vectors are member
+// objects with inline constructors zeroing their three words.
+--
+#pragma optimize("s", on)
+public:
+    CStatBase(CPlayerGuiDef* guiDef);
+    virtual ~CStatBase();
+
+    CPlayerGuiDef*                          GuiDef;                      // +0x04
+    bool                                    ValueInitialised;            // +0x08
+    float                                   CurrentValue;                // +0x0C
+    float                                   OldValue;                    // +0x10
+    float                                   LastOldValue;                // +0x14
+    float                                   RecentMaxValue;              // +0x18
+    float                                   OldRecentMaxValue;           // +0x1C
+    unsigned long                           FrameCurrentValueLastMoved;  // +0x20
+    unsigned long                           FrameFullyOpenedOn;          // +0x24
+    EPlayerGuiMode                          GuiMode;                     // +0x28
+    float                                   FadeInTimer;                 // +0x2C
+    CRetailVector<CEnginePrimitiveHandle>   PrimitiveHandles;            // +0x30
+    CRetailVector<CParticleEmitterPointer>  Effects;                     // +0x3C
+};
+CStatBase::CStatBase(CPlayerGuiDef* guiDef)
+    : GuiDef(guiDef),
+      ValueInitialised(false),
+      CurrentValue(0.0f),
+      OldValue(0.0f),
+      LastOldValue(0.0f),
+      RecentMaxValue(0.0f),
+      OldRecentMaxValue(0.0f),
+      FrameCurrentValueLastMoved(0),
+      FrameFullyOpenedOn(0),
+      GuiMode(PLAYER_GUI_MODE_DEFAULT),
+      FadeInTimer(0.0f)
+{
+}
+===== 0064e1be NPlayerGuiCDrawProjectileTargetingCentre_CDrawProjectileTargetingCentre_0064e1be.cpp
+// NPlayerGui::CDrawProjectileTargetingCentre::CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList),
+// Leaf: ??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E1BE, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawProjectileTargetingCentre::CDrawProjectileTargetingCentre; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stor
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawProjectileTargetingCentre adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawProjectileTargetingCentre::CDrawProjectileTargetingCentre(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(4);
+}
+===== 0064e2a6 NPlayerGuiCDrawCombatMultiplier_CDrawCombatMultiplier_0064e2a6.cpp
+// NPlayerGui::CDrawCombatMultiplier::CDrawCombatMultiplier(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable, then 
+// Leaf: ??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E2A6, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawCombatMultiplier::CDrawCombatMultiplier; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr 0x0125A624
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawCombatMultiplier adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawCombatMultiplier::CDrawCombatMultiplier(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(13);
+}
+===== 0064e8dc NPlayerGuiCDrawScreenFade_CDrawScreenFade_0064e8dc.cpp
+// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
+//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
+//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
+//   resize; the self row and 29 landed callers bind it).
+--
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
+CDrawScreenFade::CDrawScreenFade(CPlayerGui* gui, void* drawList)
+    : CDrawBase(gui, drawList), DrawnFullFadeOut(false)
+{
+    PrimitiveHandles.resize(1);
+}
+===== 0064e906 NPlayerGuiCDrawLetterBoxBlackBars_CDrawLetterBoxBlackBars_0064e906.cpp
+// NPlayerGui::CDrawLetterBoxBlackBars::CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable, t
+// Leaf: ??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E906, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawLetterBoxBlackBars::CDrawLetterBoxBlackBars; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr 0x0125
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawLetterBoxBlackBars adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawLetterBoxBlackBars::CDrawLetterBoxBlackBars(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(2);
+}
+===== 0064e92c NPlayerGuiCDrawBettingHUD_CDrawBettingHUD_0064e92c.cpp
+// NPlayerGui::CDrawBettingHUD::CDrawBettingHUD(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable, then 1 primitive 
+// Leaf: ??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E92C, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawBettingHUD::CDrawBettingHUD; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr 0x0125A658, RTTI .?AVC
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawBettingHUD adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawBettingHUD::CDrawBettingHUD(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(1);
+}
+===== 0064e952 NPlayerGuiCDrawExperience_CDrawExperience_0064e952.cpp
+// NPlayerGui::CDrawExperience::CDrawExperience(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable, then 3 primitive 
+// Leaf: ??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064E952, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawExperience::CDrawExperience; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr 0x0125A664, RTTI .?AVC
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawExperience adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawExperience::CDrawExperience(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(3);
+}
+===== 0064ed06 NPlayerGuiCDrawPerceivers_CDrawPerceivers_0064ed06.cpp
+
+--
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/CEnginePrimitiveHandle.h"
+CDrawPerceivers::CDrawPerceivers(CPlayerGui* gui, void* drawList)
+    : CDrawBase(gui, drawList), m_counterA(0), m_counterB(0), m_progress(0.0f), m_scale(1.0f), m_state(0), m_entries(CRetailAllocator())
+{
+    PrimitiveHandles.resize(3);
+}
+===== 00651904 NPlayerGuiCDrawGuildSeal_CDrawGuildSeal_00651904.cpp
+// Leaf: ??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
+//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
+//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
+//   resize; the self row and 29 landed callers bind it).
+--
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR      // the counted _Deque_base constructor 0x00655C55 is called out of line
+#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY     // no copies of the destructors 0x004432B0 and 0x0043F560 in this size unit
+#define FABLE_RETAIL_STLP_QUEUE
+#include "fable_string.h"
+#include "stlport/fable_deque.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
+public:
+    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
+};     // 0x00438570
+CDrawGuildSeal::CDrawGuildSeal(CPlayerGui* gui, void* drawList)
+    : CDrawBase(gui, drawList), Enabled(false), ReadyToLevelUp(false), FlashAlpha(0), FlashCycles(0), FadeInOut(),
+      ReminderTime(0.0f), LevelUpPositions(), LevelUpGraphic(CPlayerGui::PeekGuiDef().GuildSealLevelUpGraphic), CurrentMessageEndFrame(0),
+      NextMessageDelayEndFrame(0), Messages()
+{
+    PrimitiveHandles.resize(10);
+}
+===== 00651a7e NPlayerGuiCDrawAbilityButtons_CDrawAbilityButtons_00651a7e.cpp
+// Leaf: ??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z
+--
+#include "fable_compiler.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+#define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+#define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
+public:
+    static const CPlayerGuiDef& __fastcall PeekGuiDef();   // 0x00438570
+};     // 0x00438570
+#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+CDrawAbilityButtons::CDrawAbilityButtons(CPlayerGui* gui, void* drawList)
+    : CDrawBase(gui, drawList), Columns(3), BackgroundPrimitiveHandle(), InteractBorderPrimitiveHandle(),
+      SpecialPrimitiveHandles(), Effects()
+{
+    Effects.Resize(CPlayerGui::PeekGuiDef().AbilityButtonEffects.size());
+}
+===== 006542f7 NPlayerGuiCDrawWorldTime_CDrawWorldTime_006542f7.cpp
+// NPlayerGui::CDrawWorldTime::CDrawWorldTime(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable, then 7 primitive ha
+// Leaf: ??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006542F7, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawWorldTime::CDrawWorldTime; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr 0x0125A72C, RTTI .?AVCDr
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the
+//   handle vector, each its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size
+//   TU), std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18,
+//   PrimitiveHandles +0x1C (12 bytes in retail); CDrawWorldTime adds no member the constructor touches. Local classes -- Review at
+//   landing (the landed CDrawHealth 0x0064E1E4 models these with Dinkumware-style local vectors and pointer parameters).
+--
+#pragma optimize("s", on)
+public:
+    virtual void _v0();
+    long Handle;
+};
+public:
+    _Tp* _M_start;                                            // +0x00
+    _Tp* _M_finish;                                           // +0x04
+    _Tp* _M_end_of_storage;                                   // +0x08
+    void resize(unsigned int __new_size);                     // out of line
+};
+public:
+    CDrawBase(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);   // 0x0064CC65
+    virtual void Draw();
+    CPlayerGui*   PlayerGui;                                  // +0x04
+    void*         PlayerManager;                              // +0x08
+    void*         World;                                      // +0x0C
+    void*         Component;                                  // +0x10
+    void*         Bank;                                       // +0x14
+    bool          Drawing;                                    // +0x18
+    std::vector<CEnginePrimitiveHandle> PrimitiveHandles;     // +0x1C
+};
+public:
+    CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList);
+    virtual void Draw();
+};
+CDrawWorldTime::CDrawWorldTime(CPlayerGui& gui, std::vector<CDrawBase*>& drawList)
+    : CDrawBase(gui, drawList)
+{
+    PrimitiveHandles.resize(7);
+}
+===== 0065431d NPlayerGuiCStatBar_CStatBar_0065431d.cpp
+// NPlayerGui::CStatBar::CStatBar(const CPlayerGuiDef& def) -- stat bar constructor: the CStatBase part, zeroed frame/graphic/effect indices, the stat-bar font from the d
+// Leaf: ??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0065431D, 117 bytes, `ret 4`. Size-optimised NPlayerGui TU (frame pointer,
+// `leave`). Vtable 0x0125A738 = NPlayerGui::CStatBar (rtti-vtables: slot 0 0x00646762, 1 ClearPrimitiveHandles 0x00645F8D, 2
+// DrawStatBox 0x00645CE9).
+// Identity: Ego_r.pdb `??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z`. The catalog label "NPlayerGui_CStatBase_CStatBase"
+// (and the landed 0x0064CC11 note calling this "the sibling copy") is wrong: 0x0064CC11 is CStatBase's constructor and
+// this body calls it, then stores CStatBar's vtable.
+// Callees: NPlayerGui::CStatBase::CStatBase(const CPlayerGuiDef&) 0x0064CC11, CFontBankManager::GetFont(const CCharString&)
+// 0x009E2C80 (manager 0x013B838C; CCountedPointer<CFontBank> by value, destroyed by 0x004057A0 as in the landed
+// CDrawScriptScreenText::Draw 0x0064560D), list<CChangeText>(const allocator&) 0x00655B69 (out of line; the allocator
+// temporary in the high byte of the dead `def` slot), vector<CEnginePrimitiveHandle>::Resize 0x00443F90 (5),
+// vector<CIntelligentPointer<CParticleEmitter>>::resize 0x00657037 (1).
+// Layout: Ego_r.pdb CStatBar (0x78) over CStatBase (0x50, retail 0x48: PrimitiveHandles +0x30, Effects +0x3C, the landed
+// 0x0064CC11 model): GraphicFrame +0x48, OldGraphicFrame +0x4C, GraphicIndex +0x50, BorderGraphicIndex +0x54, EffectIndex
+// +0x58, OldEffectIndex +0x5C, FontBank +0x60, ChangeTexts +0x64 (4-byte STLport list). CPlayerGuiDef StatBarsFontName at
+// +0x4E0 (Ego_r.pdb +0x510).
+// Shape: everything in the initialiser list (the six zeros share eax; the vtable store is scheduled after them), the font
+// is the counted-pointer temporary's object pointer; the two resizes are the body, handles first. Retail keeps `def` in
+// edx across the CStatBase call (caller-saved): that needs the landed CStatBase constructor body as a same-TU noinline
+// stand-in (GOTCHAS: same-TU callee register knowledge).
+// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
+//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
+//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
+//   resize; the self row and 29 landed callers bind it).
+--
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/CEnginePrimitiveHandle.h"
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
+#include "engine/CCountedPointer.h"
+#include "engine/CFontManager.h"
+public:
+    CStatBase(const CPlayerGuiDef& def);                      // 0x0064CC11
+    virtual ~CStatBase();
+    const CPlayerGuiDef* GuiDef;                              // +0x04
+    bool                 ValueInitialised;                    // +0x08
+    float                CurrentValue;                        // +0x0C
+    float                OldValue;                            // +0x10
+    float                LastOldValue;                        // +0x14
+    float                RecentMaxValue;                      // +0x18
+    float                OldRecentMaxValue;                   // +0x1C
+    unsigned long        FrameCurrentValueLastMoved;          // +0x20
+    unsigned long        FrameFullyOpenedOn;                  // +0x24
+    EPlayerGuiMode       GuiMode;                             // +0x28
+    float                FadeInTimer;                         // +0x2C
+    std::vector<CEnginePrimitiveHandle>  PrimitiveHandles;                    // +0x30
+    CRetailEmitterVector Effects;                             // +0x3C
+};
+#pragma auto_inline(off)
+__declspec(noinline) CStatBase::CStatBase(const CPlayerGuiDef& def)
+    : GuiDef(&def),
+      ValueInitialised(false),
+      CurrentValue(0.0f),
+      OldValue(0.0f),
+      LastOldValue(0.0f),
+      RecentMaxValue(0.0f),
+      OldRecentMaxValue(0.0f),
+      FrameCurrentValueLastMoved(0),
+      FrameFullyOpenedOn(0),
+      GuiMode(PLAYER_GUI_MODE_DEFAULT),
+      FadeInTimer(0.0f)
+{
+}
+#pragma auto_inline(on)
+public:
+    class CChangeText;
+    class CChangeTextList {                                   // STLport list<CChangeText>: the node pointer
+    public:
+        void* _M_node;
+        explicit CChangeTextList(const std::allocator<CChangeText>& a = std::allocator<CChangeText>());   // 0x00655B69
+    };
+
+    CStatBar(const CPlayerGuiDef& def);
+    virtual ~CStatBar();
+    virtual void ClearPrimitiveHandles();                     // slot 1 0x00645F8D (Ego_r / FableWin; NF538 F536-8, was ClearGraphics)
+
+    unsigned long   GraphicFrame;                             // +0x48
+    unsigned long   OldGraphicFrame;                          // +0x4C
+    long            GraphicIndex;                             // +0x50
+    long            BorderGraphicIndex;                       // +0x54
+    long            EffectIndex;                              // +0x58
+    long            OldEffectIndex;                           // +0x5C
+    CFontBank*      FontBank;                                 // +0x60
+    CChangeTextList ChangeTexts;                              // +0x64
+};
+CStatBar::CStatBar(const CPlayerGuiDef& def)
+    : CStatBase(def),
+      GraphicFrame(0),
+      OldGraphicFrame(0),
+      GraphicIndex(0),
+      BorderGraphicIndex(0),
+      EffectIndex(0),
+      OldEffectIndex(0),
+      FontBank(PFontManager->GetFont(def.GetStatBarsFontName()).Data),
+      ChangeTexts()
+{
+    PrimitiveHandles.resize(5);
+    Effects.Resize(1);
+}
+===== 00654392 NPlayerGuiCCrimeStatBar_CCrimeStatBar_00654392.cpp
+// Leaf: ??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+--
+#pragma optimize("s", on)
+CCrimeStatBar::CCrimeStatBar(const CPlayerGuiDef& def)
+    : CStatBase((CStatBarInfo*)&def), NormalisedTimeLeft(0.0f)
+{
+}
+===== 006543af NPlayerGuiCMultiStatBar_CMultiStatBar_006543af.cpp
+// NPlayerGui::CMultiStatBar::CMultiStatBar(CStatBarInfo*) -- CStatBase(info), own vtable, an empty update list, current update type 6, black opaque colour, no graphic or
+// Leaf: ??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006543AF, length 80 bytes; frame-pointer size TU
+// (`push ebp ; mov ebp,esp`, pass-through `push dword ptr [ebp+8]`, `fldz ; fstp` float zeroes):
+// `optimize("y",off)` + `("s",on)`.
+// Callees: NPlayerGui::CStatBase::CStatBase(CStatBarInfo*) @ 0x0065431D, the update list's constructor
+// @ 0x00655BA9 (out of line: zeroes the sentinel pointer, mallocs the 0x14-byte node and self-links it;
+// manifest "std_list_allocate_sentinel_0x14_2"). Vtable 0x0125A758 = NPlayerGui::CMultiStatBar
+// (rtti-vtables.tsv): the chunk label "CTCCreatureFlyOnSpline::CTCCreatureFlyOnSpline" is propagated.
+// Layout = Ego_r.pdb CMultiStatBar less 0x10 bytes (the shipped CStatBase is 0x10 smaller, as the landed
+// CCrimeStatBar 0x00654392 found, and the list is the 4-byte sentinel pointer): Updates +0x68,
+// CurrentType +0x6c, CurrentColour +0x70, CurrentGraphic +0x74, CurrentEffect +0x78, CurrentTimeLeft
+// +0x7c, WaitingTimeLeft +0x80.
+// Shape: the list takes its allocator by const reference, so the empty allocator temporary is homed in
+// the high byte of the consumed argument slot (`lea eax,[ebp+0Bh]`); CRGBColour is stored R, G, B then
+// A (its byte order is B, G, R, A and its constructor assigns in parameter order).
+--
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+CMultiStatBar::CMultiStatBar(const CPlayerGuiDef& def)
+    : CStatBase((CStatBarInfo*)&def)
+    , Updates()
+    , CurrentType(6)
+    , CurrentColour(0, 0, 0, 255)
+    , CurrentGraphic(0)
+    , CurrentEffect(0)
+    , CurrentTimeLeft(0.0f)
+    , WaitingTimeLeft(0.0f)
+{
+}
+===== 006543ff NPlayerGuiCAutoPickupBar_CAutoPickupBar_006543ff.cpp
+// NPlayerGui::CAutoPickupBar::CAutoPickupBar(CStatBarInfo* info) -- CStatBase(info), own vtable, an empty pickup list, current def index / count 0, both timers 0
+// Leaf: ??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006543FF, length 57 bytes; frame-pointer size TU (`push ebp ; mov ebp,esp`,
+// pass-through `push dword ptr [ebp+8]`, `and dword ptr [..],0` integer zeroes, `fldz ; fstp` float zeroes):
+// `optimize("y",off)` + `("s",on)` like the landed NPlayerGui::CMultiStatBar constructor 0x006543AF.
+// Callees: NPlayerGui::CStatBase::CStatBase(CStatBarInfo*) @ 0x0065431D, the pickup list's constructor @ 0x00655BE9 (manifest
+// "std_list_allocate_sentinel_0x14_3"). Vtable 0x0125A768 = NPlayerGui::CAutoPickupBar (rtti-vtables.tsv): the chunk label
+// "CTCPreCalculatedNavigationRoute::CTCPreCalculatedNavigationRoute" is propagated.
+// Layout = Ego_r.pdb CAutoPickupBar (0x94) less 0x10 bytes (the shipped CStatBase is 0x10 smaller, as the landed CMultiStatBar /
+// CCrimeStatBar found; the list is the 4-byte sentinel pointer): Pickups +0x68, CurrentDefIndex +0x6c, CurrentCount +0x70,
+// CurrentTimeLeft +0x74, WaitingTimeLeft +0x78.
+// Shape: the list takes its allocator by const reference, so the empty allocator temporary is homed in the high byte of the
+// consumed argument slot (`lea eax,[ebp+0Bh]`); the two float zeroes are separate `fldz ; fstp` pairs interleaved with the
+// `and` integer zeroes.
+--
+#pragma optimize("y", off)
+#pragma optimize("s", on)
+CAutoPickupBar::CAutoPickupBar(const CPlayerGuiDef& def)
+    : CStatBase((CStatBarInfo*)&def)
+    , Pickups()
+    , CurrentDefIndex(0)
+    , CurrentCount(0)
+    , CurrentTimeLeft(0.0f)
+    , WaitingTimeLeft(0.0f)
+{
+}
+===== 00656795 NPlayerGuiCDrawQuestInfoCQuestInfoElement_CQuestInfoElement_00656795.cpp
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElement::CQuestInfoElement(float) -- store the vtable, zero ID/ScriptID and the
+// primitive-handle vector, keep the scale argument at +0x0c
+// Leaf: ??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00656795, length 35 bytes. No callees.
+// Name: the body stores vtable 0x0125A2B4 = .?AVCQuestInfoElement@CDrawQuestInfo@NPlayerGui@@ (slot 1 Update 0x006567B8,
+// slot 2 0x00644FE5 walks the +0x10/+0x14 vector); Ego_r.pdb/FableWin.pdb ctor ??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+// (one float). Layout from Ego_r.pdb: ID +4, ScriptID +8, float Scale +0x0c, vector<CEnginePrimitiveHandle> PrimitiveHandles
+// +0x10 (PDB 16 bytes, retail STLport 12: retail object 0x1c). The nine callers are the derived element constructors
+// (CQuestInfoElementBar 0x0064A450 / 0x00656B1B, ...). The catalog label "CVsyncCallbackTimerInfo" is propagated.
+// Shape: argument loaded into edx first, `mov eax,ecx ; xor ecx,ecx`, vtable, then members in order: a plain initialiser list.
+--
+public:
+    class CQuestInfoElement {
+    public:
+        struct CPrimitiveHandleVector {                    // retail STLport vector<CEnginePrimitiveHandle> (12 bytes)
+            CEnginePrimitiveHandle* _M_start;
+            CEnginePrimitiveHandle* _M_finish;
+            CEnginePrimitiveHandle* _M_end_of_storage;
+            CPrimitiveHandleVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+        };
+        virtual void v00();                                // slot 0 (0x00BFEA08, shared stub)
+        virtual bool Update();                             // slot 1 (0x006567B8)
+        virtual void Clear();                              // slot 2 (0x00644FE5)
+        long                   ID;                         // +0x04
+        long                   ScriptID;                   // +0x08
+        float                  Scale;                      // +0x0c (the constructor argument)
+        CPrimitiveHandleVector PrimitiveHandles;           // +0x10 (size 0x1c)
+        CQuestInfoElement(float scale);
+    };
+};
+CDrawQuestInfo::CQuestInfoElement::CQuestInfoElement(float scale) : ID(0), ScriptID(0), Scale(scale), PrimitiveHandles()
+{
+}
+===== 00656c3c NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c3c.cpp
+
+--
+#pragma optimize("s", on)
+#include <stddef.h>
+public:
+    void* PStringData;
+    CWideString(const wchar_t* text);              // 0x0099B6B0
+};
+CQuestInfoElementTick::CQuestInfoElementTick(long graphic, bool ticked, float scale)
+    : CQuestInfoElement(scale), Graphic(graphic), Text(L""), Ticked(ticked)
+{
+}
+===== 00656c77 NPlayerGuiCDrawQuestInfoCQuestInfoElementTick_CQuestInfoElementTick_00656c77.cpp
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick::CQuestInfoElementTick(const CWideString& text, bool ticked, float scale) -- base element(scale), Graphic = 0, the te
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00656C77, length 51 bytes.
+// Leaf: ??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui
+// Retail bytes: fld [esp+0Ch] ; push esi ; push ecx ; fstp [esp] ; mov esi,ecx ; call CQuestInfoElement::CQuestInfoElement ; push dword ptr [esp+8] ;
+//               and dword ptr [esi+1Ch],0 ; lea ecx,[esi+20h] ; mov dword ptr [esi],offset vftable(0x0125A518) ; call CWideString::CWideString(const CWideString&) ;
+//               mov al,[esp+0Ch] ; mov [esi+24h],al ; mov eax,esi ; pop esi ; ret 0Ch
+// Callees: the quest-info element base constructor @ 0x00656795 (one float argument, the scale; the manifest's
+// "CVsyncCallbackTimerInfo" is propagated), the CWideString copy constructor @ 0x0099B720.
+// The manifest label "CScreenFilterSThingByPass::CScreenFilterSThingByPass" is propagated; the vtable 0x0125A518 is
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementTick (rtti-vtables.tsv) and its one caller is the quest-info Update path
+// (0x0064FBD2). Layout (PDB, less the 4 bytes of the retail 12-byte PrimitiveHandles vector in the 0x1c-byte base): Graphic +0x1c,
+// Text +0x20, Ticked +0x24. Shape: a size-optimised TU (`and dword ptr [..],0`, the pass-through push) as the landed sibling
+// CQuestInfoElementCounterList constructor 0x00656C0A.
+--
+#pragma optimize("s", on)
+#include <stddef.h>
+CDrawQuestInfo::CQuestInfoElementTick::CQuestInfoElementTick(const CWideString& text, bool ticked, float scale)
+    : CQuestInfoElement(scale), Graphic(0), Text(text), Ticked(ticked)
+{
+}
+===== 00656caa NPlayerGuiCDrawQuestInfoCQuestInfoElementMiniGameBar_CQuestInfoElementMiniGameBar_00656caa.cpp
+// Leaf: ??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::CQuestInfoElementMiniGameBar(EMiniGameType) -- a quest-info mini-game bar at scale 2: its type, an empty bar,
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00656CAA, length 86 bytes.
+// Callees: CQuestInfoElement::CQuestInfoElement(float scale) @ 0x00656795 (vtable 0x0125A2B4; ID, ScriptID and the
+// handle vector zeroed, Scale = argument; the manifest's "CVsyncCallbackTimerInfo" is propagated). Float 0x0122DCDC
+// = 2.0f. Called by 0x0064FC40.
+// Label correction: the manifest calls this "CTCWeapon::CTCWeapon"; the vtable it stores, 0x0125A46C, is
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar's (rtti-vtables.tsv).
+// Layout: Ego_r.pdb CQuestInfoElementMiniGameBar (72 bytes) with the retail 12-byte vectors (CQuestInfoElement is
+// 0x1c bytes in retail): Type +0x1c, Percentage +0x20, Colour +0x24, FadeColour +0x28 (CRGBColour, B G R A in memory),
+// Updatable +0x2c, Graphic +0x30, ExtraElements +0x34 (vector<long>).
+// Pragma: #pragma optimize("s", on) -- a size-optimised module (its neighbours use `push 6 ; pop eax`). Under "s" VC7.1
+// passes the float literal 2.0f as `fld [pool] ; push ecx ; fstp [esp]` and stores 0.0f as `fldz ; fstp` (the speed
+// build folds both into `push 40000000h` and the shared zero register; /Op does not change that).
+// Shape: the float base argument goes through `fld ; push ecx ; fstp [esp]`; the plain initialisers (Type, the
+// 0.0f Percentage as `fldz ; fstp`) precede the vtable store, the member objects with inline constructors follow it
+// (each CRGBColour(r, g, b, a) stores R, G, B, A = +2, +1, +0, +3 from one `mov al,0FFh`).
+--
+#pragma optimize("s", on)
+CQuestInfoElementMiniGameBar::CQuestInfoElementMiniGameBar(EMiniGameType type)
+    : CQuestInfoElement(2.0f)
+    , Type(type)
+    , Percentage(0.0f)
+    , Colour(255, 255, 255, 255)
+    , FadeColour(255, 255, 255, 255)
+    , Updatable(true)
+    , Graphic(0)
+{
+}
+===== 006579b0 NPlayerGuiCDrawAbilityButtonsPC_CDrawAbilityButtonsPC_006579b0.cpp
+// NPlayerGui::CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui*, std::vector<CDrawBase*>*) -- CDrawAbilityButtons(gui, list), own vtable, the button count at +0x2
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006579B0, length 37 bytes.
+// Callees: NPlayerGui::CDrawAbilityButtons::CDrawAbilityButtons(CPlayerGui*, vector<CDrawBase*>*) @ 0x00651A7E. Vtable 0x0125A7D8 =
+// NPlayerGui::CDrawAbilityButtonsPC (rtti-vtables.tsv). Shape: a speed body (the arguments are loaded into registers, not pushed through),
+// the member store follows the vtable store. No PDB layout for the PC subclass; the member is named descriptively.
+--
+CDrawAbilityButtonsPC::CDrawAbilityButtonsPC(CPlayerGui* gui, void* drawList)
+    : CDrawAbilityButtons(gui, drawList), m_buttonCount(2)
+{
+}
+===== 00658240 NPlayerGuiCDrawMouseCursor_CDrawMouseCursor_00658240.cpp
+// NPlayerGui::CDrawMouseCursor::CDrawMouseCursor(CPlayerGui*, std::vector<CDrawBase*>*) -- CDrawBase(gui, list), own vtable, a zero cursor position, then one primitive h
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00658240, length 50 bytes.
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui*, vector<CDrawBase*>*) @ 0x0064CC65, vector<CEnginePrimitiveHandle>::Resize(long) @ 0x00443F90
+// (on PrimitiveHandles at +0x1c, count 1; the manifest label "CEnginePrimitiveRenderer::AddPrimitive" is propagated). Vtable 0x0125A814 (not in
+// rtti-vtables.tsv; the next drawer vtable after CDrawQuickAccessIconsPC 0x0125A804). PDB CDrawMouseCursor (52 bytes): Pos (C2DVector) at +0x2c,
+// retail +0x28 (the CDrawBase vector is 12 bytes in the shipped build). Shape: a speed body (the two arguments are loaded into registers before
+// the base call, not pushed through), the vtable store sits between the count push and the member call, and the two position words share
+// the eax zero register -- a 2D coordinate of two 4-byte integers (C2DCoordI-style), not float stores (`fldz`/`fstp` or immediates).
+// Naming (NF160, 2026-11-20, q6213): the local CRetailHandleVector stand-in replaced by the shared STLport 4.6 std::vector<CEnginePrimitiveHandle>
+//   (stlport/fable_containers.h, FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL; the landed 0x0064E1E4 / 0x0064ED06 recipe), so its Resize call binds
+//   0x00443F90 as ?resize@?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAEXI@Z (STLport one-argument
+//   resize; the self row and 29 landed callers bind it).
+--
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL
+#include "stlport/fable_containers.h"
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#include "engine/CEnginePrimitiveHandle.h"
+CDrawMouseCursor::CDrawMouseCursor(CPlayerGui* gui, void* drawList)
+    : CDrawBase(gui, drawList), Pos(0, 0)
+{
+    PrimitiveHandles.resize(1);
+}

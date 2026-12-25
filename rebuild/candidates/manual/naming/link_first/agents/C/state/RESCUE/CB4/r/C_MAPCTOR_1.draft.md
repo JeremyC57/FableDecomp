@@ -8,7 +8,25 @@ Account C kit (builder CB4), built from the edits of the lists of readers R2 and
 
 1. **Class tables that led to wrong functions** (list `table_sweep_2026-12-24`). Five rows of this kit modelled their class with one virtual function of an invented name, or left out overrides that the PDB class record has. They use the shared headers now, and every table has all slots and the length of Fable.exe. Five slot functions of `CWorldMap`, the deleting destructors of the two definition classes and `~COpinionPersonalityDef` had made-up names; they take the names of the PDB, so that the slots lead to them.
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01233F8C `COpinionPersonalityDef` | 25 | 26 slots, 4 wrong, 1 unnamed | right | 0x00456F71 0x00456FBC 0x00456FD8 |
+| 0x012352DC `CPlayerGuiDef` | 25 | 26 slots, 4 wrong, 1 unnamed | right | 0x00459BB6 0x00459E2A |
+| 0x01244284 `CIDrawWorldMap` | 12 | 1 slot, 1 wrong | right | 0x005066E0 0x00506940 0x0051CDF0 0x0051D1E0 |
+| 0x01244AB4 `CWorldMap{for `CIDrawWorldMap'}` | 12 | 12 slots, 11 wrong | right | 0x005066E0 0x00506940 0x0051CDF0 0x0051D1E0 |
+| 0x01244AEC `CWorldMap{for `CBaseClassNonCopyable'}` | 31 | 1 slot | right | 0x005066E0 0x00506940 0x0051CDF0 0x0051D1E0 |
+
+5 more tables have every slot right, as at HEAD.
+
+These 5 tables stay as they are at HEAD: the rows model the class with fewer virtual functions than it has (or with one more), so the table in the object is not the one of Fable.exe. No table is worse than at HEAD, and none is new. "Unnamed" is a slot whose name leads to no landed function. They are open work of the kits that give each class its whole virtual list:
+
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01230EEC `NUISystem::CUIMiscThingsDef` | 25 | 25 slots, 1 unnamed | 25 slots, 1 unnamed | 0x004304E0 0x004317D0 |
+| 0x01232D84 `CTargetingDef` | 25 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x004538CB |
+| 0x012336DC `CMaterialDef` | 25 | 25 slots, 3 wrong | 25 slots, 3 wrong | 0x00455CD1 |
+| 0x01242C34 `CClockDef` | 25 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x004E380E |
+| 0x01243054 `CTrapDef` | 25 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x004E3E2A |
 
 Homes whose name changes, with their slot:
 
@@ -23,7 +41,7 @@ Homes whose name changes, with their slot:
 | 0x00456FD8 | called by 0x00456FBC | `~COpinionPersonalityDef` | Ego_r.pdb, FableWin.pdb |
 | 0x00459E2A | 0x012352DC slot 0 | deleting destructor of `CPlayerGuiDef` | written by the compiler; thin row on 0x00459BB6 |
 
-`CWorldMap` has two class tables, 0x01244AB4 for its base `CIDrawWorldMap` and 0x01244AEC for its own functions. engine/COpinionPersonalityDef.h and engine/CPlayerGuiDef.h get one switch each that declares the destructor; it is off by default. The tests of these homes hold their own copy of the body and stay as they are.
+0x00506940 `~CWorldMap`, 0x005066E0 and 0x0051CDF0 keep the class `CWorldMap` of their own that they have at HEAD; it now declares all virtual functions of the two tables in the order of the PDB class record. 0x009F9160 keeps its own STL model too; it was not moved to stlport/fable_map.h. `CWorldMap` has two class tables, 0x01244AB4 for its base `CIDrawWorldMap` and 0x01244AEC for its own functions. engine/COpinionPersonalityDef.h and engine/CPlayerGuiDef.h get one switch each that declares the destructor; it is off by default. The tests of these homes hold their own copy of the body and stay as they are.
 
 2. **0x00451A03 is the destructor of the tree of `std::map<EOpinionAttitudeType, bool>`.** It had a generated name (`dtor_00451a03`), because its element type was thought not to be determinable. `~COpinionPersonalityDef` 0x00456FD8 is its only typed caller: at 0x00456FF1 it calls it for the member at +0x44, which is `AttitudeEnabled`, a `std::map<EOpinionAttitudeType, bool>`, in the member record of Ego_r.pdb. `clear()` 0x004511A6, which it calls, is landed under the same tree. The line of the generated name in `descriptive_names.tsv` is replaced. The only other place that leads to it is the jump at 0x004534BF, which is not landed.
 
@@ -161,9 +179,9 @@ Homes whose name changes, with their slot:
 | 0x00506940 | (caller) | own name unchanged; new callee names: none | |
 | 0x0051CDD0 | `CWorldMap_GetGranularity(unsigned char const *)` | `CWorldMap::GetGranularity(void) const` | Ego_r.pdb and FableWin.pdb |
 | 0x0051CDF0 | (caller) | own name unchanged; new callee names: none | |
-| 0x0051CE00 | (caller) | own name unchanged; new callee names: none | |
-| 0x0051CE20 | (caller) | own name unchanged; new callee names: none | |
-| 0x0051CE40 | (caller) | own name unchanged; new callee names: none | |
+| 0x0051CE00 | `CWorldMap_IsMapUsed(CWorldMap *, int, int)` | `CWorldMap::IsMapUsed(long) const` | Ego_r.pdb and FableWin.pdb |
+| 0x0051CE20 | `CWorldMap_GetMap(CWorldMap *, void *, int)` | `CWorldMap::GetMap(long)` | FableWin.pdb |
+| 0x0051CE40 | `CWorldMap_PeekMap(CWorldMap *, void *, int)` | `CWorldMap::PeekMap(long) const` | Ego_r.pdb and FableWin.pdb |
 | 0x0051D1E0 | (caller) | own name unchanged; new callee names: none | |
 | 0x0062EE80 | (caller) | own name unchanged; new callee names: none | |
 | 0x00738DC0 | (caller) | own name unchanged; new callee names: none | |
@@ -180,9 +198,26 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+| Rows | Predicted | Now | Cause |
+|---|---|---|---|
+| 0x00430022 0x0043019F 0x00450E6E 0x00450F2C 0x00450F79 0x00450FD5 0x00451022 0x004510E8 0x004511CF 0x0045121C 0x00451269 0x00451303 0x0045170F 0x004517BB 0x004517E5 0x00451835 0x00451876 0x00451916 0x004519D9 0x00451A03 0x00451A1A 0x00451A5B 0x00451ADD | split_unknown->agree_std | split_unknown->agree_descriptive | the new name stands in no PDB; it has a line in `DESCRIPTIVE.tsv` or in the registry |
 
-**Open, as at HEAD.** 0x00CBFB7D `RunCutsceneMacro` calls 0x00430345 by its real name already. 0x005066E0, 0x0051CDF0 and 0x0051D1E0 keep an unused copy of the `CPlayerPositionInfo` vector constructor 0x00515720 that differs, as at HEAD. The copy of the array constructor helper `??_H` in 0x00456F71 equals its home 0x004038C0 now (48 bytes; 34 at HEAD).
+**Eight moves that the build listed as a mismatch.** The build compares with the catalog at HEAD, whose `Module` for these eight constructors is a generated class (`std::map<T_00430345>` and so on), and shows `catalog_standin`. `CATALOG_EDITS.tsv` replaces that entry with the type of the map. With the kit applied, the pre-check shows `agree_pdb` for all eight, as predicted:
+
+| Constructor | Status at HEAD | Status with the kit | Evidence for the name | Evidence for the type (member) |
+|---|---|---|---|---|
+| 0x00430345 | split_fixable | agree_pdb | `map<CCharString, long>`; FableWin.pdb 0x018EFA80 | CPlayerGuiDef, CClockDef, CTrapDef |
+| 0x00453309 | split_unknown | agree_pdb | `map<EWorldMapNameGraphic, unsigned long>`; FableWin.pdb 0x01953078 | CUILocaleGraphicsDef +0x3C |
+| 0x0045336D | split_unknown | agree_pdb | `map<long, CBlendedParticleEffectSet>`; FableWin.pdb 0x019537A6 | CMaterialDef +0x8C |
+| 0x00453429 | split_unknown | agree_pdb | `map<ETargetingType, float>`; FableWin.pdb 0x01954FA6 | CTargetingDef +0x74 |
+| 0x004534A6 | split_unknown | agree_pdb | `map<EOpinionAttitudeType, bool>`; FableWin.pdb 0x01956361 | COpinionPersonalityDef +0x44 |
+| 0x00453572 | split_fixable | agree_pdb | `set<EWeaponClass>`; FableWin.pdb 0x0195761C | CCombatAbilityBlockingData +0x20 |
+| 0x00454AD1 | split_fixable | agree_pdb | `map<long, CCharString>`; FableWin.pdb 0x01951349 | CGlobalDef +0xF4 |
+| 0x00454AEF | split_unknown | agree_pdb | `map<CCharString, EGameAction>`; FableWin.pdb 0x01952F46 | CPlayerGuiDef +0x940 |
+
+**Open, as at HEAD.** 0x004304E0 and 0x004317D0 keep a used copy of `_M_erase` 0x0043020A of `map<CCharString, long>` that is compiled for speed: 59 bytes, the home has 53. It is the same at HEAD and a kit of its own has to cure it. 0x00CBFB7D `RunCutsceneMacro` calls 0x00430345 by its real name already. 0x005066E0, 0x0051CDF0 and 0x0051D1E0 keep an unused copy of the `CPlayerPositionInfo` vector constructor 0x00515720 that differs, as at HEAD. The copy of the array constructor helper `??_H` in 0x00456F71 equals its home 0x004038C0 now (48 bytes; 34 at HEAD).
+
+**Copies and the names they call.** All 61 rows were compiled from the stage and every copy with a home was read against Fable.exe: 0 copies that differ are new. Nine copies call a function by a name that HEAD does not have at that address: 0x00430022, 0x00451303 and 0x00456FD8. These are homes that this kit renames, and the names are the new ones.
 
 **Not checked.** The order of functions in a linked image.
 

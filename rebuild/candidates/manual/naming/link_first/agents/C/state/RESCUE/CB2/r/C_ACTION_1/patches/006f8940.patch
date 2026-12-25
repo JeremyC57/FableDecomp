@@ -1,0 +1,65 @@
+diff --git a/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_CCreatureActionNymphGetHit_006f8940.cpp b/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_CCreatureActionNymphGetHit_006f8940.cpp
+index 211b4de..1f45908 100644
+--- a/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_CCreatureActionNymphGetHit_006f8940.cpp
++++ b/rebuild/src/compiled/00/6f/CCreatureActionNymphGetHit_CCreatureActionNymphGetHit_006f8940.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_NymphGetHit::CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit&) -- copy constructor: CCombatAction_GenericStrikeResponseBase copy @ 0x006F83C0, own vtable, 3 dword members copied
++// Leaf: ??0CCreatureAction_NymphGetHit@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F8940, oracle length 63 bytes.
+ // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+ //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+@@ -8,24 +9,35 @@
+ // this class's vtable (0x01263F84, rtti-vtables.tsv) is installed and the 3 trailing dword
+ // members are copied in declaration order; `this` is returned. Member types are not
+ // recoverable beyond their size (`long`). One of 11 bodies of this shape.
+-class CCombatAction_GenericStrikeResponseBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x144];
+-    CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other);     // 0x006F83C0
+-};
+-
+-class CCreatureAction_NymphGetHit : public CCombatAction_GenericStrikeResponseBase { public:
+-    long m_148;                         // +0x148
+-    long m_14c;                         // +0x14c
+-    long m_150;                         // +0x150
+-    virtual void v00();
+-    CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit& other);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_COPY_CTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_PROTOTYPE
++#define FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_COPYCTOR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_NymphGetHit.h"
+ CCreatureAction_NymphGetHit::CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit& other)
+     : CCombatAction_GenericStrikeResponseBase(other)
+-    , m_148(other.m_148)
+-    , m_14c(other.m_14c)
+-    , m_150(other.m_150)
++    , InitDummyPos(other.InitDummyPos)
+ {
+-}
+\ No newline at end of file
++}

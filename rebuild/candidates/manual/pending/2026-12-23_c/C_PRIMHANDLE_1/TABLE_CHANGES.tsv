@@ -1,0 +1,6 @@
+action	symbol	target	witness	note
+add	??0CEnginePrimitiveHandle@@QAE@XZ	0041be50	0041be50	respell_batch C_PRIMHANDLE_1: the PDB spelling, bound by 0041be50
+add	??1CEnginePrimitiveHandle@@UAE@XZ	0041c4a0	0041c4a0	respell_batch C_PRIMHANDLE_1: the PDB spelling, bound by 0041c4a0
+add	??_GCEnginePrimitiveHandle@@UAEPAXI@Z	0041c500	0041c500	respell_batch C_PRIMHANDLE_1: the PDB spelling, bound by 0041c500
+add	??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z	005bb32e	005bb32e	respell_batch C_PRIMHANDLE_1: the PDB spelling, bound by 005bb32e
+add	??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z	005bb9e4	005bb9e4	respell_batch C_PRIMHANDLE_1: the PDB spelling, bound by 005bb9e4

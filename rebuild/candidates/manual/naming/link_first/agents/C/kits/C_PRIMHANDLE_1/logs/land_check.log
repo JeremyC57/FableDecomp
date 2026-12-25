@@ -1,0 +1,93 @@
+[gate_slot] slot 1 02:48:39 nice -n 10 bash $S/wt_cb1/rebuild/candidates/manual/naming/link_first/agents/C/kits/C_PRIMHANDLE_1/land_check.sh $S/lanes/CB1/run_C_PRIMHANDLE_1
+[step 0] 02:48:41 +2s
+[step 0b] 02:49:10 +31s
+[step 0e] 02:49:16 +37s
+header snapshot: 10 staged sources / tests (0 new); HDR_AS_HEAD 5 rows
+[step 1] 02:49:17 +38s
+include_gate: 10 changed path(s), 2 includer line(s) (0 not carried, 0 flags_differ); 2 src/compiled include(s) checked in 10 file(s)
+placeholder_gate: 10 staged files, 0 new placeholder identifiers
+[step 1e] 02:49:24 +45s
+header policy: 10 staged sources / tests, 0 gained warnings, 2 notes (HDR_GATE.txt)
+[step 1b] 02:49:25 +46s
+catalog edits 4
+oracle edits 2
+rows: 0; owners: 5
+[step 2] 02:49:26 +47s
+catalog 0 manifest 0 oracle 0
+bounds added 0
+relabel 2 rows
+manifest gaps added 0 of 0
+flags bad 0
+manifest bad []
+[step 2b] 02:49:30 +51s
+strict headers: 5 rows, 5 in HDR_AS_HEAD.txt, 0 the strict regrade refuses
+strict leaf: 5 owners, 0 the regrade refuses
+[step 3] 02:49:32 +53s
+table lines 5 to apply; 0 adds already in the table
+{'add': 5} misses 0
+multi-target before 25 after 25 new []
+self_symbols lines added 3 replaced (in-place rows) 2
+descriptive lines added/replaced 0 (already present 0 )
+self_symbols symbols at 2+ addresses: HEAD 735, now 735; widened or new 0
+respelt selves 3; descriptive lines left on an old spelling 0
+names with several addresses: 25 (HEAD 25)
+[step 3d] 02:49:36 +57s
+orphan check: 0 symbols lose their last address
+[step 3b] 02:49:38 +59s
+# residual binders: 0
+[step 4] 02:49:41 +62s
+regrade 5 / 5 MATCH or RELOCATION_MATCH with PASS (strict headers + strict leaf)
+[step 4c] 02:49:55 +76s
+CALLTARGETS C_PRIMHANDLE_1: 11 references, 0 BAD, 0 BAD VALUE, 0 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out
+[step 4d] 02:49:56 +77s
+ROWDATA C_PRIMHANDLE_1: 5 rows read, 0 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out
+[step 4b] 02:49:56 +77s
+[step 4w] 02:49:56 +77s
+datum witnesses: none
+[step 4p] 02:49:56 +77s
+einit proc anchors: none; einit thunks: none
+[step 5] 02:49:56 +77s
+0041be50 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 1)
+0041c4a0 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 1)
+0041c500 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 1)
+005bb32e no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+005bb9e4 no-home pick-any copies gained 9: booked and graded EQ 0, listed (unbooked, unreached) 9, stopping 0 (static / strong copies with no address, not graded: 0)
+pk_all EQ 18 NOADDR 49 NEQ 0 (gained, NEQ_AMBIG included, of them debt copies changed: 0; owners' NEQ copies their HEAD objects also have, unchanged: 0; PK_DEBT copies object-identical to the landed emitter's: 0)
+harmless copies accepted: 0 (HARMLESS_used.txt); refused: 0 (HARMLESS_refused.txt)
+no-home pick-any copies gained: 0 stopping, 45 listed (unbooked, unreached; NOHOME_gained.txt)
+[step 6] 02:50:25 +106s
+vtgate2: 5 objects with a vftable, 5 OK, 0 as recorded in VT_ACCEPT.tsv
+[step 6b] 02:50:35 +116s
+new-self definers (N4_TOOLS3): 141 landed objects outside the kit define 2 of the 4 new selves (orphan cache census)
+strong-definition pre-check: 5 row objects, 5 self hits compiled, 0 clashes, 0 HEAD debt, 0 with a declared definer (judged by the link), 0 identical copies of a NODUPLICATES home fixed next (STRONGDEF.txt)
+selection-change check (tools02g): 2 symbols an owner now emits pick-any instead of NODUPLICATES, read with the new selves
+new-self check (S2_CST-2): 5 new selves (0 homes define no copy, 0 anonymous-namespace), 305 candidate objects read (289 landed compiled, 0 not compilable), 298 define the self: 298 identical pick-any copies, 0 T3 pick-any debt, 0 pre-existing outside copies listed (OUTSIDE_COPIES.txt)
+[step 7] 02:55:43 +424s
+link: no new row objects (in-place kit; the owner link 7b covers the changed rows)
+[step 7c] 02:55:43 +424s
+[step 7d] 02:55:43 +424s
+SELECTION_CHANGE 0041be50 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CEnginePrimitiveHandle@@QAE@XZ
+SELECTION_CHANGE 0041c4a0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CEnginePrimitiveHandle@@UAE@XZ
+SELECTION_CHANGE 005bb32e NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
+SELECTION_CHANGE 005bb9e4 NODUPLICATES -> ANY NOT STATED (template) ??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
+SELECTION_CHANGE summary: 5 rows measured, 1 unchanged, 4 changed, 0 not measured
+HOME_CHANGE 0041be50 NODUPLICATES -> ANY, as measured (A's MAY list (2d932040ab): inline constructor of engine/CEnginePrimitiveHandle.h; Fable.exe has it inline in 0x0041B800 and 56 more rows, no reference to the address)
+HOME_CHANGE 0041c4a0 NODUPLICATES -> ANY, as measured (A's MAY list (2d932040ab): inline destructor of engine/CEnginePrimitiveHandle.h; Fable.exe has it inline in 54 rows, no reference to the address)
+leaf equality 0041be50: LEAFEQ PASS (25 bytes, 2 relocations, map 1 lines)
+leaf equality 0041c4a0: LEAFEQ PASS (93 bytes, 2 relocations, map 1 lines)
+leaf equality 0041c500: LEAFEQ PASS (114 bytes, 3 relocations, map 1 lines)
+leaf equality 005bb32e: LEAFEQ PASS (24 bytes, 2 relocations, map 1 lines)
+leaf equality 005bb9e4: LEAFEQ PASS (22 bytes, 2 relocations, map 1 lines)
+[step 7b] 02:55:50 +431s
+owner link: 5 new owner objects + 0 definers: rc=0 LNK2005/LNK1169 lines=0; HEAD owner objects: rc=145 LNK2005/LNK1169 lines=3; LNK2005 symbols or definers gained 0
+[step 8] 02:55:51 +432s
+moves 2 expected 2
+addresses that gain a spelling outside EXPECTED_MOVES: 0
+[step 9] 02:56:09 +450s
+rebuild/candidates/manual/UNMATCHED_ROWS.tsv dropped 0
+rebuild/candidates/manual/UNMATCHED_NOW.tsv dropped 0
+RESERVED marked 0
+[step 10] 02:56:10 +451s
+[step end] 02:56:10 +451s
+steps (s): 0=29 0b=6 0e=1 1=7 1e=1 1b=1 2=4 2b=2 3=4 3d=2 3b=3 4=14 4c=1 4d=0 4b=0 4w=0 4p=0 5=29 6=10 6b=308 7=0 7c=0 7d=7 7b=1 8=18 9=1 10=0 total=451
+KIT_C_PRIMHANDLE_1_GATES_PASS

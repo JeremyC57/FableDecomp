@@ -1,0 +1,95 @@
+diff --git a/rebuild/include/engine/CPersistContext.h b/rebuild/include/engine/CPersistContext.h
+index df00a82..efd84bf 100644
+--- a/rebuild/include/engine/CPersistContext.h
++++ b/rebuild/include/engine/CPersistContext.h
+@@ -118,6 +118,11 @@ public:
+ #ifdef FABLE_RETAIL_CCREATUREDEF_TRANSFER
+     template<class T> void TransferSubComponent(T& value) { CheckCRC(""); value.Transfer(*this); }
+ #endif
++#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
++    // Retail opt-in (row 0x00455F3C): the named overload, Ego_r.pdb / FableWin.pdb ??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
++    // (body below the class).
++    template<class T> void TransferSubComponent(const char*,T&);
++#endif
+ #ifdef FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+     // Retail opt-in (chunk 802, row 0x007ABBD0 CTCAIScratchpad::OnSerialise): Ego_r.pdb 0x0040D2E0 / FableWin.pdb 0x018951E0
+     // ??$Transfer@J@CPersistContext@@QAEXPBDAAJ@Z (and the CCharString twin 0x0040DAD0 / 0x01895D30) is inline in retail: the
+@@ -166,6 +171,9 @@ protected:
+     void TransferVectorSaveText(const char*,CPersistContext_TransferableVectorGenericType&);
+ #endif
+     void TransferSubComponentLoadText(const char*,CPersistContext_TransferableSubComponentGenericType&);
++#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
++    void TransferSubComponentSaveText(const char*,CPersistContext_TransferableSubComponentGenericType&);   // 0x009BADA0, protected in both PDBs
++#endif
+     void CleanOutLine(long,long);
+     // Chunk 728 round 2 (row 0x006D2BD0 CTCWife::OnSerialise): the protected text-arm workers of the three-argument Transfer<T> body
+     // (Ego_r.pdb 0x00B0F770 / 0x00B10710, FableWin.pdb 0x02FEBD50 / 0x02FEBDC0; retail 0x009BAD60 / 0x009BBA40, the only spellings
+@@ -242,6 +250,25 @@ template<class T> void CPersistContext::TransferVectorOfSubComponents(std::vecto
+     }
+ }
+ #endif
++#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
++// Retail opt-in (row 0x00455F3C): the body of the named TransferSubComponent<T>: the binary modes and MODE_CLEAR go to the component's own Transfer, the two
++// text modes hand the wrapper to the text writer 0x009BADA0 and the text loader 0x009BBCC0.
++#include "engine/CPersistContext_TransferableSubComponent.h"
++template<class T> void CPersistContext::TransferSubComponent(const char* name,T& value)
++{
++    CheckCRC(name);
++    long mode=Mode;
++    if (mode!=MODE_LOAD_TEXT && mode!=MODE_SAVE_TEXT) {
++        value.Transfer(*this);
++    } else if (mode==MODE_SAVE_TEXT) {
++        CPersistContext_TransferableSubComponent<T> item(value);
++        TransferSubComponentSaveText(name,item);
++    } else {
++        CPersistContext_TransferableSubComponent<T> item(value);
++        TransferSubComponentLoadText(name,item);
++    }
++}
++#endif
+ #ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
+ // Retail opt-in (chunk 1018): the shared body of the named member template ??$TransferVectorOfSubComponents@V<T>@@@CPersistContext@@QAEXPBDAAV?$vector@
+ // V<T>@@V?$allocator@V<T>@@@std@@@std@@@Z (Ego_r.pdb / FableWin.pdb), `ret 8`. CheckCRC(name), then a closed switch on Mode with
+diff --git b/rebuild/include/engine/CPersistContext_TransferableSubComponent.h b/rebuild/include/engine/CPersistContext_TransferableSubComponent.h
+new file mode 100644
+index 0000000..5bf1922
+--- /dev/null
++++ b/rebuild/include/engine/CPersistContext_TransferableSubComponent.h
+@@ -0,0 +1,16 @@
++#ifndef FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENT_H
++#define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENT_H
++// CPersistContext_TransferableSubComponent<T>: the wrapper that CPersistContext::TransferSubComponent<T> hands to the text loader and the text writer.
++// Ego_r.pdb and FableWin.pdb name the three private overrides for T = CTCNoiseDef (class table 0x012338FC: 0x00455FA0, 0x00455FA8, 0x00455FB4), FableWin.pdb
++// also the constructor. Ego_r.pdb: member at +4. Needs FABLE_RETAIL_DEF_CLASS_BASE (T is a CDefClassBase).
++#include "engine/CPersistContext_TransferableSubComponentGenericType.h"
++template <class T> class CPersistContext_TransferableSubComponent : public CPersistContext_TransferableSubComponentGenericType {
++public:
++    CPersistContext_TransferableSubComponent(T& value) : TransSubComponent(&value) { }
++private:
++    virtual void Transfer(CPersistContext& context) { TransSubComponent->Transfer(context); }
++    virtual bool AreDefaultValsApplied() { return TransSubComponent->AreDefaultValsApplied(); }
++    virtual void SetDefaulValsApplied(bool value) { TransSubComponent->SetDefaultValsApplied(value); }
++    T* TransSubComponent;                                     // +0x04
++};
++#endif
+diff --git b/rebuild/include/engine/CPersistContext_TransferableSubComponentGenericType.h b/rebuild/include/engine/CPersistContext_TransferableSubComponentGenericType.h
+new file mode 100644
+index 0000000..4b0bc52
+--- /dev/null
++++ b/rebuild/include/engine/CPersistContext_TransferableSubComponentGenericType.h
+@@ -0,0 +1,15 @@
++#ifndef FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENTGENERICTYPE_H
++#define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENTGENERICTYPE_H
++// CPersistContext_TransferableSubComponentGenericType: the interface that CPersistContext::TransferSubComponentLoadText and TransferSubComponentSaveText
++// take (Ego_r.pdb, FableWin.pdb and Ego_d.pdb name the class). Three pure virtuals in the order of the class table 0x012338FC of its one derived class in
++// Fable.exe; the names are those of the overrides in Ego_r.pdb and FableWin.pdb (SetDefaulValsApplied without the t: the PDB spelling).
++#include "rebuild_abi.h"
++class CPersistContext;
++class CPersistContext_TransferableSubComponentGenericType {
++public:
++    virtual void Transfer(CPersistContext&) = 0;
++    virtual bool AreDefaultValsApplied() = 0;
++    virtual void SetDefaulValsApplied(bool) = 0;
++};
++FABLE_STATIC_ASSERT(sizeof(CPersistContext_TransferableSubComponentGenericType) == 4);
++#endif

@@ -3,6 +3,7 @@
 S=/tmp/claude-0/s/912842151751/scratchpad; W=$S/wt_coord; export S; N=${1:?}; K=$S/codex_review/kits/$N; L=rebuild/candidates/manual/naming/link_first/agents/C; cd $W || exit 1; git fetch -q origin FullDecomp-C; git merge -q --ff-only FETCH_HEAD
 sha=$(KITS=$S/codex_review/kits bash $S/lanes/CB1/t/stagesha.sh $N | head -1); grep -q "^$N $sha accepted" $S/research/reviewed.txt || { echo "NOT ACCEPTED at $sha"; exit 1; }
 G=$(grep -oE '[0-9a-f]{10,40}' $K/logs/GATED_AT.txt | head -1 | cut -c1-10); [ -n "$G" ] && sed -i "s/GATEDSHA/$G/g" $K/README.md   # the gated commit goes into the README (not part of the sha)
+timeout 420 bash $S/research/stagecheck.sh $N 400 > $S/research/sc_$N.txt 2>&1; grep -E "NEW" $S/research/sc_$N.txt | cut -c1-220; grep -q "^COPIES DIFFERENT, NEW 0$" $S/research/sc_$N.txt || [ "$FORCE_NEWDIFF_READ" = 1 ] || { echo "NOT STORED: copies on the present head differ (or the check did not finish)"; exit 1; }
 python3 $S/research/inflight.py; bash $S/research/preship.sh $N > $S/research/ps_$N.txt 2>&1; tail -14 $S/research/ps_$N.txt; grep -q "^STOP" $S/research/ps_$N.txt && [ "$FORCE_STOP_READ" != 1 ] && { echo "NOT STORED: STOP line"; exit 1; }; python3 $S/research/shipkit.py $N "${@:2}" || exit 1
 undo() { rm -rf "$L/kits/$N"; git checkout -q -- "$L/kits/$N" 2>/dev/null; }   # the copy just made; an older stored version comes back from git
 rm -rf "$L/kits/$N"; cp -r $K $L/kits/

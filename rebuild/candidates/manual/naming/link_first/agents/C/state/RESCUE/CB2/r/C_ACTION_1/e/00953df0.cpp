@@ -42,3 +42,7 @@ CCreatureAction_DragonBurninateInto::CCreatureAction_DragonBurninateInto(const C
     , FlameEndPos(other.FlameEndPos)
 {
 }
+
+namespace {
+void ReferenceDestructor(CCreatureAction_DragonBurninateInto& action) { action.CCreatureAction_DragonBurninateInto::~CCreatureAction_DragonBurninateInto(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+}

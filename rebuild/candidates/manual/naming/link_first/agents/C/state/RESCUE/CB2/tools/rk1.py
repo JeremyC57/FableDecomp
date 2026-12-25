@@ -10,6 +10,10 @@ for p in ('PLAN.tsv','PLAN_2.tsv','EXTRA_ROWS.tsv','ALL.tsv'):
     i=[k for k,x in enumerate(h) if x.startswith('new_name')]
     if not i: continue
     for q in r[1:]: NN.setdefault(q[0],set()).update(q[i[0]].split())
+if os.path.exists(KD+'/HAND0.tsv'):   # names chosen by hand for this kit win (2026-12-25: two functions with the same bytes in one object)
+    for l in open(KD+'/HAND0.tsv'):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>2 and len(q[0])==8: NN[q[0]]={q[2]}
 P_,_=C.CP.pairs(os.environ['HT'],os.environ['CENSUS_CACHE'],addrs=set(rows),ent=C.ent)
 lead=lambda k: k[2] if isinstance(k[2],str) else (k[2][1] if isinstance(k[2],tuple) else k[2])
 x=open(os.environ['FABLE_EXE'],'rb').read(); pe=struct.unpack_from('<I',x,60)[0]; n=struct.unpack_from('<H',x,pe+6)[0]; o=pe+24+struct.unpack_from('<H',x,pe+20)[0]

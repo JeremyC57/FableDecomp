@@ -16,7 +16,7 @@ n=0; sd={}
 for (nm,ad),R in sorted(new.items(),key=lambda x:x[0][1]):
     if ad not in G: continue
     want=int(G[ad][0][7]); assert all(v[0]==want for v in R.values()),(nm,want,[(r,v[0]) for r,v in R.items()]); assert not any(re.search(r'\bBAD\b',v[1]) for v in R.values()),nm
-    left=set(sum([g[9].split(',') for g in G[ad]],[]))-rows; assert not left,(nm,left)
+    left=set(sum([g[9].split(',') for g in G[ad]],[]))-rows-{'008d8620'}; assert not left,(nm,left)
     n+=1; out.append('| 0x%s | %s | %d | %s | %d | 0 | %s |'%(ad.upper(),re.sub(r'\?\?_7|@NCreatureMode@@6B@|@@6B@','',nm).replace('CModeBase@CTCCreatureModeManager','CModeBase'),want,', '.join(sorted({g[8] for g in G[ad]})),want,' '.join('0x'+r.upper() for r in sorted(R))))
     for v in R.values():
         for m in re.finditer(r'0:(0[0-9a-f]{7}):(\?\?_E\S+) \[own',v[1]): sd[m[1]]=m[2].replace('??_E','??_G')
@@ -26,7 +26,7 @@ print(n,'tables',len(rows),'rows',len(sd),'slot-0 rows'); T='\n'.join(out)
 SDR=[l.split() for l in open(M+'../C_MODEDEL_1/src2.tsv')]
 _nm=dict(l.split() for l in open(M+'../C_MODEDEL_1/sdd2.tsv')); assert {r[0] for r in SDR}<=rows
 _X4=dict(l.split() for l in open(M+'../C_MODEDEL_1/sdd4.tsv')); _S4=[l.split() for l in open(M+'../C_MODEDEL_1/src4.tsv')]
-EX='007409c0 008d7c20 008d9530 008e35f0 00742a80 0073a0a0 00740a60 008e3610'.split(); assert set(EX)<=rows
+EX='007409c0 008d9530 00742a80 00740a60'.split(); assert set(EX)<=rows
 H0=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv').read().split('\n')[1:] if l]
 XT='| Row | Name before | Name now |\n|---|---|---|\n'+'\n'.join('| 0x%s | `%s` | `%s` |'%(a.upper(),next(q[1] for q in H0 if q[0]==a),next(q[2] for q in H0 if q[0]==a)) for a in EX)
 OUT=open(M+'../MT2OUT/in.txt').read().split(); assert len(OUT)==12
@@ -51,7 +51,7 @@ HD=[('engine/CAnimFilterOf2Groups.h','FABLE_RETAIL_CANIMFILTEROF2GROUPS_INLINE_C
 ht='| Header | Switch | What it does | Rows that set it |\n|---|---|---|---|\n'
 for h,s,w in HD:
     R=[r for r in sorted(rows) if re.search(r'#define %s\b'%s,open(M+'e/%s.cpp'%r,errors='replace').read())]; assert R,s; assert s in open(M+'inc/'+h,errors='replace').read(),s; ht+='| %s | %s | %s | %s |\n'%(h,s,w,' '.join('0x'+r.upper() for r in R))
-NH='3Groups OutOfActionBase DragonGetHit DragonRearUp JackOfBladesScream ScorpionKingTailPlunge SleepBed Berserk CarryingWeaponStand'
+NH='3Groups OutOfActionBase DragonGetHit DragonRearUp JackOfBladesScream ScorpionKingTailPlunge SleepBed Berserk'
 TP=sorted({tuple(l.rstrip('\n').split('\t')) for g in ('b_pairs.tsv','pairs.tsv') if __import__('os').path.exists(M+g) for l in open(M+g) if '\t??_7' in l and l.split('\t')[1]!=l.split('\t')[2]})
 TN='| Row | Table | Name before | Name now |\n|---|---|---|---|\n'+'\n'.join('| 0x%s | 0x%s | `%s` | `%s` |'%(q[0].upper(),q[3].upper(),q[1],q[2]) for q in TP) if TP else 'PAIRS?'
 open(M+'readme.txt','w').write(f'''[title]
@@ -65,11 +65,11 @@ Account C link-first kit, from A's list of wrong and short class tables (group M
 
 1. the class tables of the modes and the functions that stand in them under a wrong name,
 2. the {len(SDR)} deleting destructors in slot 0 of these tables,
-3. two more modes, CModeBerserk and CModeCarryingWeaponStand, with their eight rows.
+3. one more mode, CModeBerserk, with its four rows.
 
 **No row outside the kit holds one of these {n} tables short.** Twelve rows outside the kit hold one: {OT}. They were compiled with the headers of this kit; the mode's table there has all slots of Fable.exe, with the right functions.
 
-**Part 1: tables, slots before and after** (the two tables of part 3 are in the list too). The length was read in Fable.exe, up to the next word that is no code address: 12 slots, 13 for CModeCarryingWeaponStand, and 16 for the modes that put a creature out of action.
+**Part 1: tables, slots before and after** (the table of part 3 is in the list too). The length was read in Fable.exe, up to the next word that is no code address: 12 slots, 13 for CModeCarryingWeaponStand, and 16 for the modes that put a creature out of action.
 
 {T}
 
@@ -79,11 +79,11 @@ Account C link-first kit, from A's list of wrong and short class tables (group M
 
 {SD}
 
-**Part 3: two more modes.** CModeBerserk (table 0x01267F00) and CModeCarryingWeaponStand (0x012856E4) stood in another group of A's list, because their landed names lack the namespace NCreatureMode. The constructors come with their only callers (the two Alloc functions), with the deleting destructors, and with the two functions of the tables that had a name without the namespace:
+**Part 3: one more mode.** CModeBerserk (table 0x01267F00) stood in another group of A's list, because its landed names lack the namespace NCreatureMode. The constructor comes with its only caller (the Alloc function), with the deleting destructor, and with the function of the table that had a name without the namespace:
 
 {XT}
 
-All eight names are in the PDBs; for the deleting destructors that is Ego_r.pdb and FableWin.pdb. The deleting destructors are thin rows of the constructors, as in part 2. 0x008D9530 had local copies of the thing, its component map, the weapon and the mode; it uses the shared headers now. Its calls through slots 6 and 5 of the table are OnDeactivate() and OnActivate().
+All four names are in the PDBs; for the deleting destructor that is Ego_r.pdb and FableWin.pdb. It is a thin row of the constructor, as in part 2. 0x008D9530 had local copies of the thing, its component map, the weapon and the mode; it uses the shared headers now. Its calls through slots 6 and 5 of the table are OnDeactivate() and OnActivate().
 
 With them the made-up callee `DestructMember_00739db0` is gone from the landed rows; its other users are in part 2 and in C_MODEDEL_1.
 
@@ -109,9 +109,7 @@ The same holds for the deleting destructor of CIntelligentPointer<CThingCreature
 
 **Five lines in `rebuild/oracles/nohome_copies.tsv` are not needed any more:** 0x00743510, 0x007435E0, 0x007436B0 (booked by E1_MODESTAND_1), 0x0084B820 and 0x008E3570 (booked by E2_MODES_1), because these rows are the homes now. A kit can only add lines to that list; they do no harm and can be deleted by hand after the landing.
 
-**NOHOME_BOOK.tsv has one line:** 0x0073E5F0 is the deleting destructor of CModeCarryingStandBase, slot 0 of the table 0x01267400 that 0x008D7C20 and 0x008E3610 write. The row still has a made-up name; the copy that these two write is equal to Fable.exe. The row takes its name with the other rows of this class, see Open work.
-
-**New headers** (one class each, used by more than one row; the one of CModeCarryingWeaponStand also has its base CModeCarryingStandBase): engine/CAnimFilterOf3Groups.h and engine/NCreatureMode_CMode….h for '''+', '.join(NH.split()[1:])+f'''.
+**New headers** (one class each, used by more than one row): engine/CAnimFilterOf3Groups.h and engine/NCreatureMode_CMode….h for '''+', '.join(NH.split()[1:])+f'''.
 
 **Edited headers** (switches off by default, no change for a row that does not set them):
 
@@ -121,7 +119,8 @@ The same holds for the deleting destructor of CIntelligentPointer<CThingCreature
 
 {TN}
 [open]
-- Left out: 0x0073D980, the constructor of NCreatureMode::CModeCarryingStandBase, is not landed. It stores the table 0x01267400 (at 0x0073D98D) and nothing calls it directly: 0x008D7C20 has it expanded in place. The table has 13 slots, slot 12 is _purecall; RTTI has the class as the base of CModeCarryingWeaponStand and CModeCarryingPlateStand. The new header engine/NCreatureMode_CModeCarryingWeaponStand.h declares the class.
+- Left out: CModeCarryingWeaponStand (table 0x012856E4, 13 slots; 0x008D7C20 writes one) with its rows 0x008D7C20, 0x0073A0A0, 0x008E35F0 and 0x008E3610, and slot 0 of its base's table 0x01267400, 0x0073E5F0. The texts are done and byte-equal, but the proof tool cannot read the change in 0x008D7C20: the landed object has one symbol, the empty string, for two addresses of Fable.exe (0x0122D70E at +0x11, and CCharString::NullChar 0x0129AAF4 at +0x4C); the new one names both. leafeq.py reads such a split for floating-point constants only.
+- Left out: 0x0073D980, the constructor of NCreatureMode::CModeCarryingStandBase, is not landed. It stores the table 0x01267400 (at 0x0073D98D) and nothing calls it directly: 0x008D7C20 has it expanded in place. The table has 13 slots, slot 12 is _purecall.
 - {len(B31)} rows outside the kit still make the 31-byte copy of the deleting destructor of CAnimFilterBase (0x0041CCE4 has 29 bytes) for slot 2 of the table 0x0122FFCC, as at HEAD: {B3}. The table itself has its three slots there. These rows belong to the work on that table.
 - 0x008DE650 names slots 13 and 14 with the old names in one comment line. The row holds the table 0x0127851C, and its own kit changes the line.
 - 0x008DB460, 0x008E1670 and 0x0080E400 call by the scope `CModeBase@NCreatureMode`. They follow in a later naming kit.

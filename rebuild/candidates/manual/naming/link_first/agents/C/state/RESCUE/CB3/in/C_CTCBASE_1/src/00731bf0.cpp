@@ -6,6 +6,7 @@
 // float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`.
 #define FABLE_RETAIL_VT_CTCSPOTLIGHT
 #define FABLE_RETAIL_CTCSPOTLIGHT_BASES
+#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY   // CSpotLightInfo is a class, as Ego_r.pdb and FableWin.pdb mangle it
 #define FABLE_RETAIL_CSPOTLIGHTDEF
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

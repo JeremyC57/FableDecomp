@@ -29,3 +29,7 @@ CCreatureActionBase* CCreatureAction_PickUpJug::Clone() const
 {
     return new CCreatureAction_PickUpJug(*this);
 }
+
+namespace {
+void ReferenceDestructor(CCreatureAction_PickUpJug& action) { action.CCreatureAction_PickUpJug::~CCreatureAction_PickUpJug(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
+}

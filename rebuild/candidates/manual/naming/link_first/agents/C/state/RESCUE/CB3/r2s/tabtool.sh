@@ -1,6 +1,7 @@
 # tabtool.sh FOLDER TABLES.tsv: corrects the class tables of a list by program. FOLDER is your own work folder (made at the first run); TABLES.tsv has a line
 # "address<tab>name<tab>slots<tab>row,row,..." for each table (columns 6, 7, 8 and 10 of research/sweep/GROUPS2.tsv), with ALL rows that hold the table.
 # Result in FOLDER/out: src/<row>.cpp, hdr/engine/*.h, REPORT.txt (one line for each row: right / right after a rename / the reason why not), RENAMES.tsv, INCLUDERS.txt.
+[ -z "${TRIALLOCK:-}" ] && { export TRIALLOCK=1; exec flock /tmp/claude-0/s/912842151751/scratchpad/lanes/trial.lock nice -n 19 bash "$0" "$@"; }   # one trial at a time on this machine (main, 2026-12-25)
 set -u; ME=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3; exec 9>$ME/r2s.lock; flock 9      # one run at a time on this machine
 export R2S=$(realpath -m $1); TF=$(realpath $2); SR=$ME/r2s
 if [ ! -e $R2S/env.sh ]; then

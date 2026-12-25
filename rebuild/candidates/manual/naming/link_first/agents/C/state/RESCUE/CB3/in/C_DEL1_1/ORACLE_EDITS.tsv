@@ -1,8 +1,5 @@
 address	field	old	new
-0044fa6d	name	CDefPointeeBase_Derived_0044fa6d::~CDefPointeeBase_Derived_0044fa6d	CTattooDef::~CTattooDef
-0045645d	name	_global::StdList_Dtor_0045645d	CSoundMap::~CSoundMap
 004e26f1	name	CDefPointeeBase_Derived_004e26f1::~CDefPointeeBase_Derived_004e26f1	CShopDef::~CShopDef
-004e27e0	name	CDefPointeeBase_Derived_004e27e0::~CDefPointeeBase_Derived_004e27e0	CExperienceDef::~CExperienceDef
 00730440	name	_unattributed::~CAggregate_00730440	CTCDummyVillager::~CTCDummyVillager
 007b5130	name	CTCCountedComponent_007b5130::~CTCCountedComponent_007b5130	CTCGuard::~CTCGuard
 007b7e70	name	_global::StdList_Clear_007b7e70	std::_List_base<std::pair<long, float> >::~_List_base

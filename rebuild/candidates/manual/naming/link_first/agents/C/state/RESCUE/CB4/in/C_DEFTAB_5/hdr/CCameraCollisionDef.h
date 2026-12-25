@@ -31,9 +31,9 @@ public:
     long          CameraCollisionMesh;                       // +0x28
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCameraCollisionDef) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCameraCollisionDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
 #else
 #pragma pack(push, 1)
 class CCameraCollisionDef {
