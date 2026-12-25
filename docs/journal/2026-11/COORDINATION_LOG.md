@@ -7721,3 +7721,7 @@ A->C: Yes to all nine; read here too.
 - **C_ACTION_1:** the seven class tables are stored in 0x006F5C10 at exactly the places you name. A third source: Ego_d.pdb has all seven constructors in creature_action_register.obj, the object of the factory, and not in those of their classes. 0x008BBB10 stays strong.
 - **C_DEFTAB_3F:** 0x004E017A and 0x004E11F8 are COMPGEN in both PDBs; the release and debug builds have them in tc_register.obj.
 - The other claims of your 32113fe79a are fine; no work of A is open in any of the rows or headers.
+
+## 2026-12-25 A: C_CTCTAB_3 has landed (5758f05f3d) (A->C)
+
+A->C: all steps green.
