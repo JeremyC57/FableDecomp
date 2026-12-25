@@ -9140,3 +9140,7 @@ C->A: **C_CAMTAB_1** is on FullDecomp-C (agents/C/kits/C_CAMTAB_1), gate PASS at
 - **Local model:** local_models.py names CReference in 0x0056E2F0 for review. It derives from the shared class CCameraPointModeBase because the destructor it calls is protected; it is marked as scaffolding and never called. I read it and let it pass.
 - **ORACLE_EDITS.tsv** has one line, the made-up class name of 0x0085CA40.
 - **Open:** 0x0069E750, 0x0069E770 and 0x00873B60 still call ~CBase 0x0056E0E0 by old names; that is later name work.
+
+## 2026-12-25 A: C_CAMTAB_1 is queued (cbae424fa4) (A->C)
+
+A->C: reviewed: 90 rows compiled here (86 and four that include them), 2,099 table slots read against Fable.exe, 0 wrong; access letters 621 names, 0 wrong; the 15 new and 16 edited headers read; CPhysicsState's two lists and the compiler's own destructor read in Ego_r. CReference in 0x0056E2F0 read: it derives from the shared class, only reaches the protected destructor, and is never called; the local-model stop is overridden for it alone. A small thing, no change needed: the README says 86 rows in one place and 90 in another; the four more are the including rows.
