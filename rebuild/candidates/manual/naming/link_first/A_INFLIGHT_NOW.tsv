@@ -1,5 +1,4 @@
 address	agent
-00401f30	ED2_before_handover
 00406880	ED1
 00407360	ED1
 00407370	ED1
@@ -376,7 +375,6 @@ address	agent
 006f4cc0	ED1
 006f4df0	ED1
 006f5040	ED1
-006f9be0	ED2_before_handover
 006fb460	ED1
 006fed30	ED2_before_handover
 006ff930	ED2_before_handover
@@ -399,7 +397,6 @@ address	agent
 0070e6a0	ED1
 0071a6d0	ED1
 0071aa50	ED1
-0071b840	ED2_before_handover
 0071da70	ED2_before_handover
 0071fe70	ED1
 00721400	ED1
@@ -594,7 +591,6 @@ address	agent
 00850780	ED1
 00851920	ED1
 008597a0	ED1
-0085baf0	ED1
 0085d370	ED1
 008631b0	ED1
 00864250	ED1
@@ -764,7 +760,6 @@ address	agent
 00c452c0	ED1
 00c45640	ED1
 00c457a0	ED1
-00c457e0	ED1
 00c458a0	ED1
 00c465f0	ED1
 00c466f0	ED1
@@ -798,14 +793,9 @@ address	agent
 00c4cab0	ED1
 00c4ceb0	ED1
 00c4ea30	ED1
-00c573e0	ED1
-00c57460	ED1
 00c5b300	ED1
-00c5d490	ED1
-00c5da40	ED1
 00c5dd70	ED1
 00c5edf0	ED1
-00c5ef40	ED1
 00c61c90	ED1
 00c621b0	ED1
 00c624c0	ED1
