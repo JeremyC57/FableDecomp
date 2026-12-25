@@ -1,3 +1,6 @@
 address	from	to	rule
-007229d0	NODUPLICATES	ANY	copy constructor of CTCSmokeGenerator::CGenerationPos, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); Fable.exe expands it in __uninitialized_copy 0x00722B70 and never calls it (home_change.py MAY list)
-006691c0	NODUPLICATES	ANY	body written in the class: Fable.exe expands it at 0x006AC184 in CThingPlayerCreature::ResetThingReactions (thing_player_creature.obj in Ego_r.pdb and FableWin.pdb), another source file than the home (thing_creature_base.obj); FableWin.exe calls it there by name (0x01DF7D1A) (home_change.py MAY list)
+00419352	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00419764	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+00455e59	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+0047955b	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23
+007d9ef0	NODUPLICATES	ANY	compiler-generated in the type records of Ego_r.pdb and FableWin.pdb (rule of 2026-12-19, four conditions in the README); MAY list, coordinator 2026-12-23

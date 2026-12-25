@@ -1,0 +1,778 @@
+# C_IPTR_1: every changed line against 0adf0e430e: 26 source files, 1139 lines. X is the class the row declares.
+# lines	files	pattern
+50	20	- };
+23	20	+ (empty line)
+22	14	- virtual void v00();
+12	12	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+12	5	+ public:
+11	11	- class CThing;
+10	10	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
+10	3	- (empty line)
+10	10	- class CBaseObject;
+9	9	- virtual void v00(); // ...
+8	8	+ #define FABLE_RETAIL_CTHINGPHYSICAL
+8	4	+ virtual void EndRound();
+8	4	+ virtual void EnterGame();
+8	4	+ virtual void LeaveGame();
+8	4	+ virtual void NewGame();
+8	4	+ virtual void NewRound();
+8	4	+ virtual void OnInitialActivate();
+8	3	- public:
+7	7	+ #define FABLE_RETAIL_CTCBASE
+7	6	+ }
+6	4	+ virtual ETCInterfaceType GetInterfaceType() const;
+6	4	+ virtual void FrameUpdate();
+6	4	+ virtual void ProcessInput(const CInputEvent &, CProcessedInput &, CInputProcessTavernGame *);
+6	4	+ virtual void QuitMidGame();
+5	5	+ #define FABLE_RETAIL_CCHARSTRING
+5	5	+ #define FABLE_RETAIL_CTHINGCREATUREBASE
+5	5	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+5	3	+ virtual CWideString GetAdditionalInfo();
+5	3	+ virtual bool UpdateValues();
+5	3	+ virtual ~X(); // ...
+5	5	- {
+5	5	- }
+4	4	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+4	4	+ #define FABLE_RETAIL_CTCTAVERNGAME
+4	4	+ #define FABLE_RETAIL_CTHINGGAMEOBJECT
+4	4	+ #include "engine/CTCBase.h"
+4	4	+ #include "fable_string.h"
+4	3	+ virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+4	4	+ virtual void OnSerialise(CPersistContext &, bool);
+4	4	+ virtual void ReactionAndPayout();
+4	4	+ {
+4	3	- virtual ~X(); // ...
+3	3	+ #define FABLE_RETAIL_C3DVECTOR_PACKED
+3	3	+ #define FABLE_RETAIL_CTHING
+3	3	+ #include "engine/CIntelligentPointer.h"
+3	3	+ #include "engine/CThingPlayerCreature.h"
+3	3	+ virtual CCharString GetClassTypeName() const;
+3	3	+ virtual CWideString GetBestScore() = 0;
+3	3	+ virtual CWideString GetBet();
+3	3	+ virtual CWideString GetCurrentScore() = 0;
+3	3	+ virtual CWideString GetCurrentScore();
+3	3	+ virtual CWideString GetPlayersMoney();
+3	3	+ virtual CWideString GetRequiredScore() = 0;
+3	3	+ virtual CWideString GetTotalWinnings();
+3	3	+ virtual CWideString GetWinPhrase();
+3	3	+ virtual bool HasFrameUpdate() const;
+3	3	+ virtual void Betting();
+3	3	+ virtual void DrawBetAndMoney(const CEnginePrimitivePrepareInfo &, float, float, float, float, float, float);
+3	3	+ virtual void Farewell();
+3	3	+ virtual void Greeting();
+3	3	+ virtual void Instructions();
+3	3	+ virtual void Options();
+3	1	- private:
+3	1	- protected:
+2	2	+ #define FABLE_RETAIL_C3DVECTOR
+2	2	+ #define FABLE_RETAIL_CCLASS
+2	2	+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+2	2	+ #define FABLE_RETAIL_CRESOURCELIST
+2	2	+ #define FABLE_RETAIL_CTHINGAICREATURE
+2	2	+ #include "../src/compiled/00/7d/CTCTavernGameSpotTheAddition_CTCTavernGameSpotTheAddition_007d8da0.cpp"
+2	2	+ #include "engine/CDefClassBase.h"
+2	2	+ #include "engine/CDefPointer.h"
+2	2	+ #include "engine/CTCTavernGame.h"
+2	2	+ #include "engine/CTCTavernGameSpotTheAddition.h"
+2	2	+ #include "engine/CTavernGameDef.h"
+2	2	+ #include "engine/CThing.h"
+2	2	+ #include "engine/CThingAICreature.h"
+2	2	+ #include "engine/fable_script_text.h"
+2	2	+ #include "fable_compiler.h"
+2	2	+ virtual CWideString GetBestScore();
+2	2	+ virtual CWideString GetRequiredScore();
+2	2	- virtual ~X();
+1	1	+ #define FABLE_RETAIL_C2DVECTOR
+1	1	+ #define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_AIACTIONS
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PEEK
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_PERFORMACTION
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUPBASE_SPEECH
+1	1	+ #define FABLE_RETAIL_CAISTATEGROUP_MINIONGUARDREACTTOPLAYERWITHWEAPON_UPDATE
+1	1	+ #define FABLE_RETAIL_CARENACREATUREDEF_ASSIGN_DECL
+1	1	+ #define FABLE_RETAIL_CARENACREATUREDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CCREATUREACTIONBASE
+1	1	+ #define FABLE_RETAIL_CFRAMERATESMOOTHER_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
+1	1	+ #define FABLE_RETAIL_CNETWORKCLIENT_SERVER_MEMBER
+1	1	+ #define FABLE_RETAIL_CNETWORKCLIENT_UPDATE
+1	1	+ #define FABLE_RETAIL_COPINIONDEEDREACTIONDEF_IMPLICIT_DTOR
+1	1	+ #define FABLE_RETAIL_CRIGHTHANDEDSET
+1	1	+ #define FABLE_RETAIL_CTAVERNGAMEDEF_PRIZESCORES_VECTOR
+1	1	+ #define FABLE_RETAIL_CTCTAVERNGAME_GETDEF_OUTOFLINE
+1	1	+ #define FABLE_RETAIL_CTHINGPLAYERCREATURE
+1	1	+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+1	1	+ #define FABLE_RETAIL_CWORLD
+1	1	+ #define FABLE_RETAIL_CWORLD_MESSAGEEVENTMANAGER
+1	1	+ #define FABLE_RETAIL_GUARD_PLAYER_WEAPON_PASS32
+1	1	+ #define FABLE_RETAIL_MINION_INTERACTION_UPDATE_PASS29 // ...
+1	1	+ #include "engine/CAIBrain.h"
+1	1	+ #include "engine/CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h"
+1	1	+ #include "engine/CArenaCreatureDef.h"
+1	1	+ #include "engine/CCreatureAction_DeclarePlayerACriminal.h"
+1	1	+ #include "engine/CFrameRateSmoother.h"
+1	1	+ #include "engine/CMainGameComponent.h"
+1	1	+ #include "engine/CMessageEventManager.h"
+1	1	+ #include "engine/CNetworkClient.h"
+1	1	+ #include "engine/COpinionDeedReactionDef.h"
+1	1	+ #include "engine/CSimVoice.h"
+1	1	+ #include "engine/CThingCreatureBase.h"
+1	1	+ #include "engine/CThingDeadCreature.h"
+1	1	+ #include "engine/CThingGameObject.h"
+1	1	+ #include "engine/CThingObject.h"
+1	1	+ #include "engine/CWorld.h"
+1	1	+ #include "engine/EMovementType.h"
+1	1	+ #include "stlport/fable_containers.h"
+1	1	+ private:
+1	1	+ public: // ...
+1	1	+ virtual bool SelectCard();
+1	1	+ virtual long GetCardOrder() = 0;
+1	1	+ virtual void CardsFinishedMoving();
+1	1	+ virtual void CardsMainGame() = 0;
+1	1	+ virtual void CardsMoving();
+1	1	+ virtual void CardsTurning();
+1	1	+ virtual void DealCards();
+1	1	+ virtual void GetRandomCard(long &, long &, long, long);
+1	1	+ virtual void ShuffleCards();
+1	1	+ virtual void TurnCardsBack();
+1	1	+ virtual void UpdateHighlightedCard();
+1	1	- #define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CInitBaseClass.h"
+1	1	- #include "engine/CParentDefClassBase.h"
+1	1	- #include "engine/CThing.h"
+1	1	- #include "fable_compiler.h"
+1	1	- class CMessageEvent;
+1	1	- class CTCInventoryItem;
+1	1	- class CThingObject;
+1	1	- enum EMessageEventType; // ...
+1	1	- virtual void Destroy(); // ...
+1	1	- virtual void NewRound(); // ...
+1	1	- virtual void Update(); // ...
+
+# lines that fit no pattern, in full: 619
+00419352	- // std::pair _Dest_val: release the second member, then tail-call the first
+00419352	- // Leaf: ?Destroy@Pair@@QAEXXZ
+00419352	- // (this+0x0 and this+0x8). __fastcall this=ecx. pack(1) pins the offsets.
+00419352	- // C32X (h12 caller respell): each half is a CInitBaseClass (shared engine/CInitBaseClass.h, 8 bytes); the callee 0x0099A410 is
+00419352	- // ~CInitBaseClass (Ego_r.pdb + FableWin.pdb ??1CInitBaseClass@@UAE@XZ), called directly (qualified), not the stand-in Part::Release_0099a410.
+00419352	- #pragma pack(push,1)
+00419352	- struct Pair {
+00419352	-     CInitBaseClass first;
+00419352	-     CInitBaseClass second;
+00419352	-     void Destroy();
+00419352	- #pragma pack(pop)
+00419352	- void Pair::Destroy() {
+00419352	-     this->second.CInitBaseClass::~CInitBaseClass();
+00419352	-     this->first.CInitBaseClass::~CInitBaseClass();
+00419352	+ // CNetworkClient::~CNetworkClient() -- the compiler-generated destructor: Server (+0x08, its own destructor expanded to ~CInitBaseClass), then the base destructor
+00419352	+ // Leaf: ??1CNetworkClient@@UAE@XZ
+00419352	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00419352, thiscall, plain tail jump into CInitBaseClass::~CInitBaseClass 0x0099A410; size-optimised TU.
+00419352	+ // Identity: the landed ~CMainGameComponent 0x00418B7A binds this name here for its member Client; its other caller is the scalar deleting destructor 0x00419365, slot 0 of vtable 0x0122EDAC (RTTI .?AVCNetworkClient@@).
+00419352	+ //   Ego_r.pdb and FableWin.pdb both list the destructor as compiler-generated (tpi_flags.py: [COMPGEN]). Retail stores no vftable of the class.
+00419352	+ #pragma optimize("s",on)
+00419352	+ // (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+00419352	+ // Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+00419352	+ // Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
+00419352	+ namespace {
+00419352	+ void DestroyCNetworkClient(CNetworkClient* object)
+00419352	+     object->CNetworkClient::~CNetworkClient();
+00419764	+ // CFrameRateSmoother::~CFrameRateSmoother() -- the compiler-generated destructor: the Times array (+0x08) is freed, then the base destructor
+00419764	+ // Leaf: ??1CFrameRateSmoother@@UAE@XZ
+00419764	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00419764, thiscall, plain tail jump into CInitBaseClass::~CInitBaseClass 0x0099A410; size-optimised TU.
+00419764	+ // Identity: the landed ~CMainGameComponent 0x00418B7A binds this name here for its member FrameRateSmoother; its other caller is the scalar deleting destructor 0x0041977D, slot 0 of vtable 0x0122F168 (RTTI .?AVCFrameRateSmoother@@).
+00419764	+ //   Ego_r.pdb and FableWin.pdb both list the destructor as compiler-generated (tpi_flags.py: [COMPGEN]). Retail stores no vftable of the class.
+00419764	- // Leaf: OnDie
+00419764	- class CInitBaseClass {
+00419764	- class CTCInventoryItem { public:
+00419764	-     unsigned char _pad_0x0[0x8];
+00419764	-     void* ptr8;
+00419764	-     unsigned char _pad_0xc[0x4];
+00419764	-     void* PInventory;
+00419764	-     unsigned char _pad_0x14[0xc];
+00419764	-     char DefaultItem;
+00419764	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00419764	+ // (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+00419764	- void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+00419764	+ // Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+00419764	+ // Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
+00419764	+ namespace {
+00419764	+ void DestroyCFrameRateSmoother(CFrameRateSmoother* object)
+00419764	-     void* p = self->ptr8;
+00419764	-     if (p)
+00419764	-         free(p);
+00419764	-     ((CInitBaseClass*)(self))->CInitBaseClass::~CInitBaseClass();
+00419764	+     object->CFrameRateSmoother::~CFrameRateSmoother();
+00455e59	+ // CSimVoice::~CSimVoice() -- the compiler-generated destructor: the Voices vector (+0x08) is freed, then the base destructor
+00455e59	+ // Leaf: ??1CSimVoice@@UAE@XZ
+00455e59	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00455E59, thiscall, plain tail jump into CInitBaseClass::~CInitBaseClass 0x0099A410; size-optimised TU.
+00455e59	+ // Identity: the landed 0x00464B9A binds this name here; its other caller is the scalar deleting destructor 0x00455E90, slot 0 of vtable 0x012337AC (RTTI .?AVCSimVoice@@).
+00455e59	+ //   Ego_r.pdb and FableWin.pdb both list the destructor as compiler-generated (tpi_flags.py: [COMPGEN]). Retail stores no vftable of the class.
+00455e59	- // Leaf: OnDie
+00455e59	- class CInitBaseClass {
+00455e59	- class CTCInventoryItem { public:
+00455e59	-     unsigned char _pad_0x0[0x8];
+00455e59	-     void* ptr8;
+00455e59	-     unsigned char _pad_0xc[0x4];
+00455e59	-     void* PInventory;
+00455e59	-     unsigned char _pad_0x14[0xc];
+00455e59	-     char DefaultItem;
+00455e59	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+00455e59	+ // (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+00455e59	- void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+00455e59	+ // Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+00455e59	+ // Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
+00455e59	+ namespace {
+00455e59	+ void DestroyCSimVoice(CSimVoice* object)
+00455e59	-     void* p = self->ptr8;
+00455e59	-     if (p)
+00455e59	-         free(p);
+00455e59	-     ((CInitBaseClass*)(self))->CInitBaseClass::~CInitBaseClass();
+00455e59	+     object->CSimVoice::~CSimVoice();
+0047955b	+ // COpinionDeedReactionDef::~COpinionDeedReactionDef() -- the compiler-generated destructor: the Attitudes vector (+0x3C) is freed, then the base destructor
+0047955b	+ // Leaf: ??1COpinionDeedReactionDef@@UAE@XZ
+0047955b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0047955B, thiscall, plain tail jump into CParentDefClassBase::~CParentDefClassBase 0x00430300; size-optimised TU.
+0047955b	+ // Identity: the landed 0x00479466 and 0x00479630 bind this name here (the class of vtable 0x012361DC) (RTTI .?AVCOpinionDeedReactionDef@@).
+0047955b	+ //   Ego_r.pdb and FableWin.pdb both list the destructor as compiler-generated (tpi_flags.py: [COMPGEN]). Retail stores no vftable of the class.
+0047955b	- // Leaf: OnDie
+0047955b	- // Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+0047955b	- //   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+0047955b	- //   operator= 0x00431ED0).
+0047955b	- class CTCInventoryItem
+0047955b	- { public:
+0047955b	-     char pad[0x3c];
+0047955b	-     void* field3c;
+0047955b	+ // (the pragma follows the includes: the header inline copies this TU emits keep the default optimisation)
+0047955b	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+0047955b	+ // Emission harness (not a retail function): a qualified call makes VC7.1 emit the implicit destructor's COMDAT.
+0047955b	+ // Fidelity: scaffolding, not retail: never called, makes the compiler emit the copy.
+0047955b	+ namespace {
+0047955b	+ void DestroyCOpinionDeedReactionDef(COpinionDeedReactionDef* object)
+0047955b	+     object->COpinionDeedReactionDef::~COpinionDeedReactionDef();
+0047955b	- void __fastcall OnDie(CTCInventoryItem* self)
+0047955b	-     void* p = self->field3c;
+0047955b	-     if (p)
+0047955b	-         free(p);
+0047955b	-     ((CParentDefClassBase*)(self))->CParentDefClassBase::~CParentDefClassBase();
+004d5995	+ // Leaf: ?Alloc@CTCTavernGameShoveHaPenny@@SIPAVCTCBase@@AAVCThing@@@Z
+004d5995	- // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
+004d5995	+ // is taken from the constructor's manifest label. The members are not modelled; the size is.
+004d5995	+ // Naming: Ego_r.pdb and FableWin.pdb have the constructor as ??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z and this function as the static member Alloc;
+004d5995	+ // the constructor takes `owner` itself, the bytes are the same.
+004d5995	+ // CTCBase is the first base, so the return needs no adjustment (as in CTCHeroRememberCrimes::Alloc 0x004D393C).
+004d5995	- struct CTCTavernGameShoveHaPenny {
+004d5995	-     unsigned char _body[0x158];       // sizeof(CTCTavernGameShoveHaPenny) = 0x158
+004d5995	-     CTCTavernGameShoveHaPenny(CThing* owner);                   // 0x007D09C0
+004d5995	+ class CTCTavernGameShoveHaPenny : public CTCBase {
+004d5995	+     CTCTavernGameShoveHaPenny(CThing& owner);                   // 0x007D09C0
+004d5995	+     static CTCBase* __fastcall Alloc(CThing& owner);
+004d5995	+     unsigned char Members[0x158 - 0xC];                         // the bases between and the class's own members; sizeof(CTCTavernGameShoveHaPenny) = 0x158
+004d5995	- CTCTavernGameShoveHaPenny* __fastcall CTCTavernGameShoveHaPenny_Alloc(CThing* owner)
+004d5995	+ CTCBase* __fastcall CTCTavernGameShoveHaPenny::Alloc(CThing& owner)
+005ec8a0	- // CTCTavernGame::CTCTavernGame(CThing* thing) -- the tavern-game component: CTCBase(thing), empty UI-component and primitive-handle vectors, null fonts and game master, cleared target and bet timers, five-slot bet / money / winnings handle vectors
+005ec8a0	- // Leaf: ??0CTCTavernGame
+005ec8a0	+ // CTCTavernGame::CTCTavernGame(CThing& thing) -- the tavern-game component: CTCBase(thing), empty UI-component and primitive-handle vectors, null fonts and game master, cleared target and bet timers, five-slot bet / money / winnings handle vectors
+005ec8a0	+ // Leaf: ??0CTCTavernGame@@QAE@AAVCThing@@@Z
+005ec8a0	- // rtti-vtables.tsv). Ego_r.pdb `??0CTCTavernGame@@QAE@AAVCThing@@@Z` takes a CThing&; the landed derived constructors
+005ec8a0	- // (CTCTavernGameCardBase 0x008F1CD0 and the coin/blackjack ones) bind this address as `CTCTavernGame(CThing*)`, which
+005ec8a0	- // emits the same code, so that spelling is kept for one symbol per address.
+005ec8a0	+ // rtti-vtables.tsv). Ego_r.pdb (and FableWin.pdb) `??0CTCTavernGame@@QAE@AAVCThing@@@Z` takes a CThing&;
+005ec8a0	+ // since 2026-12-23 this row and its four callers carry that spelling (they wrote CThing* before; the code is the same).
+005ec8a0	+ class CEnginePrimitivePrepareInfo; class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString; enum ETCInterfaceType;
+005ec8a0	- class CTCBase { public:
+005ec8a0	-     CThing*       ParentThing;                      // +0x04
+005ec8a0	-     bool          ToBeRemoved;                      // +0x08
+005ec8a0	-     bool          IsInGlobalUpdateTCs;              // +0x09
+005ec8a0	-     unsigned char _pad0a[2];
+005ec8a0	-     CTCBase(CThing& thing);                         // 0x00686800 (Ego_r.pdb takes the reference)
+005ec8a0	- class CTCTavernGame : public CTCBase { public:                    // vtable 0x012560BC
+005ec8a0	+ class CTCTavernGame : public CTCBase {
+005ec8a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+005ec8a0	-     CTCTavernGame(CThing* thing);
+005ec8a0	+     CTCTavernGame(CThing& thing);
+005ec8a0	- CTCTavernGame::CTCTavernGame(CThing* thing)
+005ec8a0	-     : CTCBase(*thing)
+005ec8a0	+ CTCTavernGame::CTCTavernGame(CThing& thing)
+005ec8a0	+     : CTCBase(thing)
+005eda20	- // Empty member hook. __fastcall this=ecx.
+005eda20	- class CTCTavernGame { public: void QuitMidGame(); };
+005eda20	- void CTCTavernGame::QuitMidGame() {}
+005eda20	+ // CTCTavernGame::QuitMidGame() -- the base class does nothing when a game is quit; the games override it
+005eda20	+ // Leaf: ?QuitMidGame@CTCTavernGame@@UAEXXZ
+005eda20	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x005EDA20, 1 byte (`ret`).
+005eda20	+ // Identity: slot 34 of the CTCTavernGame vftable 0x012560BC (RTTI); FableWin.pdb ?QuitMidGame@CTCTavernGame@@UAEXXZ (one PDB). Retail reaches it only through the table.
+005eda20	+ // Model: the shared class of engine/CTCTavernGame.h; the row had a class of its own with a non-virtual member.
+005eda20	+ void CTCTavernGame::QuitMidGame()
+007c2930	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+007c2930	- // Leaf: ??0?$CIntelligentPointer@
+007c2930	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/7c/CIntelligentPointer_CIntelligentPointer_007c2930.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+007c2930	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<CThing>(CIntelligentPointer<CThing>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+007c2930	+ // Leaf: ??$?0VCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThing@@@@@Z
+007c2930	- #include <stddef.h>
+007c2930	- struct CBaseIntelligentPointer {
+007c2930	-     CBaseIntelligentPointer();                           // 0x00A01B10
+007c2930	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+007c2930	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+007c2930	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+007c2930	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+007c2930	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+007c2930	- template class CIntelligentPointer<const CThing>;
+007c2930	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+007c2930	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. Five landed callers (0x009552C0, 0x00955C90, 0x009663A0, 0x00983770, 0x00986830) bind it so.
+007c2930	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+007c2930	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThing>&);
+007d09c0	- // CTCTavernGameShoveHaPenny::CTCTavernGameShoveHaPenny(CThing* owner) -- constructor: tavern-game ctor, the inlined coin-base members (coin vector, held coin, arrow) zeroed, own vtable, target round = the def's last prize score
+007d09c0	- // Leaf: ??0CTCTavernGameShoveHaPenny
+007d09c0	+ // CTCTavernGameShoveHaPenny::CTCTavernGameShoveHaPenny(CThing& owner) -- constructor: tavern-game ctor, the inlined coin-base members (coin vector, held coin, arrow) zeroed, own vtable, target round = the def's last prize score
+007d09c0	+ // Leaf: ??0CTCTavernGameShoveHaPenny@@QAE@AAVCThing@@@Z
+007d09c0	- // Callees: CTCTavernGame::CTCTavernGame(CThing*) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000;
+007d09c0	+ // Callees: CTCTavernGame::CTCTavernGame(CThing&) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000;
+007d09c0	+ class CCharString; class CEnginePrimitivePrepareInfo; class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString; enum ETCInterfaceType;
+007d09c0	- class CTCTavernGame { public:
+007d09c0	-     CTCTavernGame(CThing* owner);              // 0x005EC8A0
+007d09c0	+ class CTCTavernGame : public CTCBase {
+007d09c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007d09c0	+     CTCTavernGame(CThing& owner);              // 0x005EC8A0
+007d09c0	-     unsigned char _pad_0x04[0x98];
+007d09c0	+     unsigned char _pad_0x04[0x90];
+007d09c0	-     CTCTavernGameCoinBase(CThing* owner) : CTCTavernGame(owner), Held(0) { Arrow = 0; }
+007d09c0	+     CTCTavernGameCoinBase(CThing& owner) : CTCTavernGame(owner), Held(0) { Arrow = 0; }
+007d09c0	-     CTCTavernGameShoveHaPenny(CThing* owner);
+007d09c0	+     CTCTavernGameShoveHaPenny(CThing& owner);
+007d09c0	- CTCTavernGameShoveHaPenny::CTCTavernGameShoveHaPenny(CThing* owner)
+007d09c0	+ CTCTavernGameShoveHaPenny::CTCTavernGameShoveHaPenny(CThing& owner)
+007d49e0	- // Leaf: ??0CTCTavernGameCoinGolf
+007d49e0	+ // Leaf: ??0CTCTavernGameCoinGolf@@QAE@AAVCThing@@@Z
+007d49e0	- // Callees: CTCTavernGame::CTCTavernGame(CThing*) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000;
+007d49e0	+ // Callees: CTCTavernGame::CTCTavernGame(CThing&) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000;
+007d49e0	+ class CCharString; class CEnginePrimitivePrepareInfo; class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString; enum ETCInterfaceType;
+007d49e0	- class CTCTavernGame { public:
+007d49e0	-     CTCTavernGame(CThing* owner);              // 0x005EC8A0
+007d49e0	+ class CTCTavernGame : public CTCBase {
+007d49e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007d49e0	+     CTCTavernGame(CThing& owner);              // 0x005EC8A0
+007d49e0	-     unsigned char _pad_0x04[0x98];
+007d49e0	+     unsigned char _pad_0x04[0x90];
+007d49e0	-     CTCTavernGameCoinBase(CThing* owner) : CTCTavernGame(owner), Held(0) { Arrow = 0; }
+007d49e0	+     CTCTavernGameCoinBase(CThing& owner) : CTCTavernGame(owner), Held(0) { Arrow = 0; }
+007d49e0	- class CTCTavernGameCoinGolf : public CTCTavernGameCoinBase { public:
+007d49e0	+ class CTCTavernGameCoinGolf : public CTCTavernGameCoinBase {
+007d49e0	-     : CTCTavernGameCoinBase(&owner)
+007d49e0	+     : CTCTavernGameCoinBase(owner)
+007d7b80	- // CTCTavernGame::EndCutFade() -- resets the playback info and moves the tavern game to state 0x27
+007d7b80	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7B80, length 32 bytes.
+007d7b80	- // Callees: reset helper @ 0x005E9A90 (manifest "CXMVPlaybackInfo::CXMVPlaybackInfo", a propagated label), CTCTavernGame::
+007d7b80	- // SetState(ETavernGameStates) @ 0x005E9B20 (one immediate argument 0x27).
+007d7b80	- // Class attribution: the manifest labels this (and two unrelated two-call bodies) "CGameScriptInterface::EndCutFade"; the
+007d7b80	- // SetState callee is labelled CTCTavernGame, which is the only class evidence -- provisional. The name is the manifest's.
+007d7b80	- // Shape: two thiscalls on `this` kept in esi.
+007d7b80	- class CTCTavernGame { public:
+007d7b80	-     // NF159 (q4271): Ego_r.pdb / FableWin.pdb ?SetState@CTCTavernGame@@QAEXW4ETavernGameStates@1@@Z: the state is the nested enum
+007d7b80	-     //   CTCTavernGame::ETavernGameStates (enumerator names unproven: values passed as numbers); was SetState(long).
+007d7b80	-     enum ETavernGameStates { };
+007d7b80	-     void SetState(ETavernGameStates state);                      // 0x005E9B20
+007d7b80	-     void EndCutFade();
+007d7b80	+ // CTCTavernGameSpotTheAddition::NewRound() -- run the base game's NewRound, then move the tavern game to state 0x27
+007d7b80	+ // Leaf: ?NewRound@CTCTavernGameSpotTheAddition@@UAEXXZ
+007d7b80	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D7B80, 32 bytes; slot 32 of the class's vtable 0x0126F814 (RTTI .?AVCTCTavernGameSpotTheAddition@@).
+007d7b80	+ // Name: Ego_r.pdb and FableWin.pdb. Until 2026-12-23 the row stood on CTCTavernGame::EndCutFade, a name no PDB has.
+007d7b80	+ // Callees: CTCTavernGame::NewRound 0x005E9A90 (qualified call), CTCTavernGame::SetState(ETavernGameStates) 0x005E9B20; the state's enumerator name is unproven.
+007d7b80	+ #include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+007d7b80	- void CTCTavernGame::EndCutFade()
+007d7b80	+ void CTCTavernGameSpotTheAddition::NewRound()
+007d8da0	- // Retail: Fable.exe @ 0x007D8DA0, 113 bytes (`ret 4`; vtable 0x0126F814 = CTCTavernGameSpotTheAddition per rtti-vtables.tsv).
+007d8da0	- // Callees: CTCTavernGame::CTCTavernGame(CThing*) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; the
+007d8da0	- //          def's virtual slot 1 when its count reaches 0.
+007d8da0	- // Layout: retail = Ego_r.pdb minus 0x18: Pointer +0x104, PointerScale +0x108, KnickKnacks (12-byte vector) +0x110;
+007d8da0	- //         CTCTavernGame::TargetTime +0x98 (PDB +0xb4). Def: PrizeScores (8-byte {Score, Mult}) end pointer +0x178.
+007d8da0	- // Shape: the vector is a member object (_Vector_base + _STLP_alloc_proxy model) zeroed after the vtable store; the two
+007d8da0	- //        scalars are body assignments after the def read, in retail store order; the release is the CDefPointer dtor's
+007d8da0	- //        inline ReleaseTemporary() without a null test (the shared edi zero replaces `test`).
+007d8da0	- // Naming (NF456, r454b): the constructor takes `CThing&`, ??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z as both PDB name sets spell it (was ??0CTCTavernGameSpotTheAddition@@QAE@PAVCThing@@@Z); a reference passes the same pointer, so the object is unchanged.
+007d8da0	- class CPrizeScoreDef { public: float Score; long Mult; };
+007d8da0	- struct CRefCounted {
+007d8da0	-     long m_count;
+007d8da0	-     void DecRef() { --m_count; }
+007d8da0	-     long GetRefCount() const { return m_count; }
+007d8da0	- struct CDefVirtual {
+007d8da0	- class CTavernGameDef : public CDefVirtual, public CRefCounted { public:
+007d8da0	-     unsigned char _pad_0x08[0x16c];
+007d8da0	-     CPrizeScoreDef* PrizeScoresBegin;           // +0x174
+007d8da0	-     CPrizeScoreDef* PrizeScoresEnd;             // +0x178
+007d8da0	-     void ReleaseTemporary()
+007d8da0	-         DecRef();
+007d8da0	-         if (GetRefCount() == 0)
+007d8da0	-             Destroy();
+007d8da0	- template <class T> class CDefPointer;
+007d8da0	- template <> class CDefPointer<const CTavernGameDef> { public:   // agentNF19: the retail class template (Ego_r ?GetDef@CTCTavernGame@@QAEXPAV?$CDefPointer@$$CBVCTavernGameDef@@@@@Z)
+007d8da0	-     CTavernGameDef* Object;
+007d8da0	-     CDefPointer() : Object(0) {}
+007d8da0	-     ~CDefPointer() { Object->ReleaseTemporary(); }
+007d8da0	-     CTavernGameDef* operator->() const { return Object; }
+007d8da0	- template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
+007d8da0	-     T* _M_data;
+007d8da0	-     SRetailAllocProxy(T* data) : _M_data(data) {}
+007d8da0	- template <class T> struct CRetailVector {       // STLport vector (12 bytes)
+007d8da0	-     T* _M_start;
+007d8da0	-     T* _M_finish;
+007d8da0	-     SRetailAllocProxy<T> _M_end_of_storage;
+007d8da0	-     CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+007d8da0	- struct KnickKnack { unsigned char _data[0x10]; };
+007d8da0	- class CTCTavernGame { public:
+007d8da0	-     CTCTavernGame(CThing* owner);              // 0x005EC8A0
+007d8da0	-     void GetDef(CDefPointer<const CTavernGameDef>* out);   // 0x005EA000
+007d8da0	-     unsigned char _pad_0x04[0x94];
+007d8da0	-     float         TargetTime;                  // +0x98
+007d8da0	-     unsigned char _pad_0x9c[0x54];
+007d8da0	- struct CTCTavernGameSpotTheAddition : CTCTavernGame {
+007d8da0	-     long          CurrentRound;                // +0xf0
+007d8da0	-     float         CurrentTime;                 // +0xf4
+007d8da0	-     CThing*       Cover;                       // +0xf8
+007d8da0	-     float         CoverTimer;                  // +0xfc
+007d8da0	-     bool          UpdatedKnickKnacks;          // +0x100
+007d8da0	-     CThingObject* Pointer;                     // +0x104
+007d8da0	-     float         PointerScale;                // +0x108
+007d8da0	-     float         DistFromObject;              // +0x10c
+007d8da0	-     CRetailVector<KnickKnack> KnickKnacks;     // +0x110
+007d8da0	-     CTCTavernGameSpotTheAddition(CThing& owner);
+007d8da0	+ // Leaf: ??0CTCTavernGameSpotTheAddition@@QAE@AAVCThing@@@Z
+007d8da0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007D8DA0, 113 bytes, `ret 4`; vtable 0x0126F814 (RTTI .?AVCTCTavernGameSpotTheAddition@@).
+007d8da0	+ // Name: Ego_r.pdb and FableWin.pdb.
+007d8da0	+ // Callees: CTCTavernGame::CTCTavernGame(CThing&) 0x005EC8A0; CTCTavernGame::GetDef(CDefPointer*) 0x005EA000; the def's virtual slot 1 when its count reaches 0.
+007d8da0	+ // Layout: engine/CTCTavernGameSpotTheAddition.h; the last element of CTavernGameDef::PrizeScores (+0x174, 0x30-byte CPrizeScoreDef) gives the target time.
+007d8da0	+ // TU (2026-12-23): the row's local classes are gone. The object also emits the class table, the deleting destructor 0x007D9ED0 and the compiler-generated
+007d8da0	+ //   destructor 0x007D9EF0; both rows are Option S thin rows of this file.
+007d8da0	+ #include <stddef.h>   // wchar_t = unsigned short under VC7.1 without /Zc:wchar_t
+007d8da0	-     : CTCTavernGame(&owner)
+007d8da0	+     : CTCTavernGame(owner)
+007d8da0	-     TargetTime = (def->PrizeScoresEnd - 1)->Score;
+007d8da0	+     TargetTime = (def->PrizeScores.end() - 1)->Score;
+007d9ed0	- struct CTCTavernGameSpotTheAddition {
+007d9ed0	-     void* vftable;
+007d9ed0	+ // CTCTavernGameSpotTheAddition::`scalar deleting destructor'(unsigned int) -- ~CTCTavernGameSpotTheAddition 0x007D9EF0, then operator delete when bit 0 of the flags is set
+007d9ed0	+ // Leaf: ??_GCTCTavernGameSpotTheAddition@@UAEPAXI@Z
+007d9ed0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007D9ED0, thiscall, `ret 4`; slot 0 of vtable 0x0126F814 (RTTI .?AVCTCTavernGameSpotTheAddition@@).
+007d9ed0	+ // Name: FableWin.pdb (one PDB).
+007d9ed0	+ // TU (2026-12-23): Option S, one compiland with the constructor 0x007D8DA0, whose object emits it beside the class table; this row adds no code.
+007d9ed0	- void __fastcall CTCTavernGameSpotTheAddition_dtor(CTCTavernGameSpotTheAddition* addition);
+007d9ed0	- void operator delete(void*);
+007d9ed0	- void* __fastcall CTCTavernGameSpotTheAddition_scalar_deleting_destructor(CTCTavernGameSpotTheAddition* addition, int edx_unused, unsigned int flags)
+007d9ed0	-     CTCTavernGameSpotTheAddition_dtor(addition);
+007d9ed0	-     if (flags & 1)
+007d9ed0	-         operator delete(addition);
+007d9ed0	-     return addition;
+007d9ef0	- // Byte-exact reconstruction of CTCInventoryItem::OnDie @ 0x007d9ef0
+007d9ef0	- // Leaf: OnDie
+007d9ef0	+ // CTCTavernGameSpotTheAddition::~CTCTavernGameSpotTheAddition() -- the compiler-generated destructor: free the KnickKnacks vector (+0x110), then ~CTCTavernGame 0x005EDA50 (tail jump)
+007d9ef0	+ // Leaf: ??1CTCTavernGameSpotTheAddition@@UAE@XZ
+007d9ef0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x007D9EF0, thiscall. Retail stores no vftable of the class here.
+007d9ef0	+ // Name: FableWin.pdb (one PDB); the type records of both PDBs flag it compiler-generated. Its only caller is the deleting destructor 0x007D9ED0.
+007d9ef0	+ // TU (2026-12-23): Option S, one compiland with the constructor 0x007D8DA0, whose object emits it with the class table; this row adds no code.
+007d9ef0	- // cdecl helper @ 0xbfea14  (add esp,4 after call => __cdecl, one ptr arg)
+007d9ef0	- extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
+007d9ef0	- // base OnDie member @ 0x5eda50 (this-call, void)
+007d9ef0	- void __fastcall CTCInventoryItem_BaseOnDie(CTCInventoryItem* self);
+007d9ef0	- class CTCInventoryItem
+007d9ef0	- { public:
+007d9ef0	-     char pad[0x110];
+007d9ef0	-     void* m_ptr; // at +0x110
+007d9ef0	- void __fastcall CTCInventoryItem_OnDie(CTCInventoryItem* self)
+007d9ef0	-     void* p = self->m_ptr;
+007d9ef0	-     if (p != 0)
+007d9ef0	-         free(p);
+007d9ef0	-     CTCInventoryItem_BaseOnDie(self);
+008f1cd0	- // Callees: CTCTavernGame::CTCTavernGame(CThing*) @ 0x005EC8A0.
+008f1cd0	+ // Callees: CTCTavernGame::CTCTavernGame(CThing&) @ 0x005EC8A0.
+008f1cd0	+ class CInputEvent; class CInputProcessTavernGame; class CPersistContext; class CProcessedInput; class CWideString;
+008f1cd0	- class CTCTavernGame { public:
+008f1cd0	-     unsigned char _body04[0xf0 - 0x04];         // CTCBase + CTCTavernGame members (retail 0xF0)
+008f1cd0	-     CTCTavernGame(CThing* thing);               // 0x005EC8A0
+008f1cd0	- struct CTCTavernGameCardBase : CTCTavernGame {  // vtable 0x01288294
+008f1cd0	+ struct CTCTavernGameCardBase : CTCTavernGame {
+008f1cd0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+008f1cd0	+   // vtable 0x01288294
+008f1cd0	-     : CTCTavernGame(&thing)
+008f1cd0	+     : CTCTavernGame(thing)
+0090dea0	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+0090dea0	- // Leaf: ??0?$CIntelligentPointer@
+0090dea0	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/90/CIntelligentPointer_CIntelligentPointer_0090dea0.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+0090dea0	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<CThingAICreature>(CIntelligentPointer<CThingAICreature>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+0090dea0	+ // Leaf: ??$?0VCThingAICreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingAICreature@@@@@Z
+0090dea0	- #include <stddef.h>
+0090dea0	- struct CBaseIntelligentPointer {
+0090dea0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+0090dea0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+0090dea0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+0090dea0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+0090dea0	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+0090dea0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+0090dea0	- template class CIntelligentPointer<const CThing>;
+0090dea0	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+0090dea0	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands after CAIStateGroup_MinionGossip::Update, beside GetPOriginator<CThingAICreature> (0x0090DF30); landed CAIStateGroup_BanditGossip::Update 0x0090E5D0 expands the same instance.
+0090dea0	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+0090dea0	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThingAICreature>&);
+00910bb0	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00910bb0	- // Leaf: ??0?$CIntelligentPointer@
+00910bb0	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/91/CIntelligentPointer_CIntelligentPointer_00910bb0.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00910bb0	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<const CThingCreatureBase>(CIntelligentPointer<const CThingCreatureBase>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00910bb0	+ // Leaf: ??$?0$$CBVCThingCreatureBase@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingCreatureBase@@@@@Z
+00910bb0	- #include <stddef.h>
+00910bb0	- struct CBaseIntelligentPointer {
+00910bb0	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00910bb0	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00910bb0	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00910bb0	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00910bb0	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00910bb0	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00910bb0	- template class CIntelligentPointer<const CThing>;
+00910bb0	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00910bb0	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands before IS_THING_DEAD<CIntelligentPointer<const CThingCreatureBase> > (0x00910BE0); FableWin has the same two side by side (0x02899CB0 / 0x02899C60).
+00910bb0	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00910bb0	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<const CThingCreatureBase>&);
+00911600	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00911600	- // Leaf: ??0?$CIntelligentPointer@
+00911600	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/91/CIntelligentPointer_CIntelligentPointer_00911600.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00911600	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<const CThingGameObject>(CIntelligentPointer<const CThingGameObject>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00911600	+ // Leaf: ??$?0$$CBVCThingGameObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingGameObject@@@@@Z
+00911600	- #include <stddef.h>
+00911600	- struct CBaseIntelligentPointer {
+00911600	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00911600	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00911600	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00911600	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00911600	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00911600	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00911600	- template class CIntelligentPointer<const CThing>;
+00911600	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00911600	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands beside CAIStateGroup_Guard::Update (0x00911630), as in FableWin (0x02B82F00 after 0x02B82DD0).
+00911600	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00911600	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<const CThingGameObject>&);
+00926660	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00926660	- // Leaf: ??0?$CIntelligentPointer@
+00926660	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/92/CIntelligentPointer_CIntelligentPointer_00926660.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00926660	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<const CThing>(CIntelligentPointer<const CThing>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00926660	+ // Leaf: ??$?0$$CBVCThing@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV0@@Z
+00926660	- #include <stddef.h>
+00926660	- struct CBaseIntelligentPointer {
+00926660	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00926660	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00926660	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00926660	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00926660	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00926660	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00926660	- template class CIntelligentPointer<const CThing>;
+00926660	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00926660	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands among the sort helpers of CIntelligentPointer<const CThing> (0x009265C0, 0x00926690), whose copies read non-const elements: for those the template wins over the copy constructor.
+00926660	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00926660	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<const CThing>&);
+0092fab0	- //   CIntelligentPointer<const CThing>(const CIntelligentPointer<CThingPlayerCreature>&) 0x00930D20; CIntelligentPointer<CThingCreatureBase>
+0092fab0	+ //   CIntelligentPointer<const CThing>(CIntelligentPointer<CThingPlayerCreature>&) 0x00930D20; CIntelligentPointer<CThingCreatureBase>
+00930d20	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00930d20	- // Leaf: ??0?$CIntelligentPointer@
+00930d20	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00930d20.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00930d20	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<CThingPlayerCreature>(CIntelligentPointer<CThingPlayerCreature>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00930d20	+ // Leaf: ??$?0VCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingPlayerCreature@@@@@Z
+00930d20	- #include <stddef.h>
+00930d20	- struct CBaseIntelligentPointer {
+00930d20	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00930d20	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00930d20	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00930d20	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00930d20	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00930d20	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00930d20	- template class CIntelligentPointer<const CThing>;
+00930d20	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00930d20	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. Landed 0x00932B50 and 0x009334F0 bind it so; every caller passes a CIntelligentPointer<CThingPlayerCreature>.
+00930d20	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00930d20	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThingPlayerCreature>&);
+00935500	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00935500	- // Leaf: ??0?$CIntelligentPointer@
+00935500	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00935500.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00935500	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<const CThingPlayerCreature>(CIntelligentPointer<const CThingPlayerCreature>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00935500	+ // Leaf: ??$?0$$CBVCThingPlayerCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@$$CBVCThingPlayerCreature@@@@@Z
+00935500	- #include <stddef.h>
+00935500	- struct CBaseIntelligentPointer {
+00935500	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00935500	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00935500	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00935500	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00935500	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00935500	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00935500	- template class CIntelligentPointer<const CThing>;
+00935500	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00935500	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands beside CAIStateGroup_MinionFaceHero (0x00935530), as in FableWin (0x02B6BFE0 after 0x02B6BE50).
+00935500	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00935500	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<const CThingPlayerCreature>&);
+00935a40	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00935a40	- // Leaf: ??0?$CIntelligentPointer@
+00935a40	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00935a40.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00935a40	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<CThingObject>(CIntelligentPointer<CThingObject>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00935a40	+ // Leaf: ??$?0VCThingObject@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingObject@@@@@Z
+00935a40	- #include <stddef.h>
+00935a40	- struct CBaseIntelligentPointer {
+00935a40	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00935a40	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00935a40	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00935a40	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00935a40	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00935a40	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00935a40	- template class CIntelligentPointer<const CThing>;
+00935a40	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00935a40	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands beside CAIStateGroup_MinionPutOutFires (0x00935A80), as in FableWin (0x02B6CC00).
+00935a40	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00935a40	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThingObject>&);
+00936860	- // CIntelligentPointer<const CThing>::CIntelligentPointer(const CIntelligentPointer<T>&) -- smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00936860	- // Leaf: ??0?$CIntelligentPointer@
+00936860	- // Renamed (fistp2, 2026-10-24) from CIntelligentPointer::CIntelligentPointer @ 00/93/CIntelligentPointer_CIntelligentPointer_00936860.cpp: the constructor stores vtable 0x01237F1C, whose RTTI type descriptor (read from the exe) is `.?AV?$CIntelligentPointer@$$CBVCThing@@@@` = CIntelligentPointer<const CThing>; body = CBaseIntelligentPointer() @ 0x00A01B10 then the vtable then SetPItem(other.GetPItem()) @ 0x00A01B50/0x00A01B90; the manifest's rtti-vtables.tsv lists the vtable as CIntelligentPointer without the template argument
+00936860	+ // CIntelligentPointer<const CThing>::CIntelligentPointer<CThingDeadCreature>(CIntelligentPointer<CThingDeadCreature>&) -- converting smart-pointer constructor: base CBaseIntelligentPointer(), this instantiation's vtable, then SetPItem
+00936860	+ // Leaf: ??$?0VCThingDeadCreature@@@?$CIntelligentPointer@$$CBVCThing@@@@QAE@AAV?$CIntelligentPointer@VCThingDeadCreature@@@@@Z
+00936860	- #include <stddef.h>
+00936860	- struct CBaseIntelligentPointer {
+00936860	-     CBaseIntelligentPointer();                           // 0x00A01B10
+00936860	-     CBaseObject* GetPItem() const;                       // 0x00A01B50
+00936860	-     void SetPItem(CBaseObject* item);                    // 0x00A01B90
+00936860	- template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+00936860	-     CIntelligentPointer(const CIntelligentPointer<T>& other);
+00936860	- template <class T> CIntelligentPointer<T>::CIntelligentPointer(const CIntelligentPointer<T>& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+00936860	- template class CIntelligentPointer<const CThing>;
+00936860	+ // Name: FableWin.pdb, the member-template constructor from a non-const source. Retail keeps ten copies of this body for CIntelligentPointer<const CThing>,
+00936860	+ //   and the PDBs name eleven such constructors with 0x0091F990; the plain copy constructor is 0x00654D58. It stands with the CThingDeadCreature helpers of CAIStateGroup_MinionWatchFires (0x00936750, 0x00936770, 0x00936910), as in FableWin (0x02B6F690).
+00936860	+ // Vtable 0x01237F1C = .?AV?$CIntelligentPointer@$$CBVCThing@@@@ (RTTI).
+00936860	+ template CIntelligentPointer<const CThing>::CIntelligentPointer(CIntelligentPointer<CThingDeadCreature>&);
+0093a080	- // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12). Also: local GetLengthSquared respelled GetSquaredMagnitude (the header / FableWin.pdb method, same computation).
+0093a080	- // Naming wave 18: the global stand-in g_FramesPerSecond (0x01375550) is the protected static long CMainGameComponent::ConstantFPS, read through the
+0093a080	- //   inline static accessor GetConstantFPS() as retail code outside the class does (name-only: the bytes are unchanged).
+0093a080	- // Layout: local model (PBrain +4; WarningCount +0x14, FrameOfLastWarning +0x18, PPlayer +0x20; world message manager +0x60;
+0093a080	- // the criminal action is CCreatureActionBase (0xa8) + a CIntelligentPointer at +0xa8).
+0093a080	- // Name fix (agentNF5 2026-11-10): CMessageEventManager::AddMessage 0x00687540 is ?AddMessage@CMessageEventManager@@QAEPAVCMessageEvent@@W4EMessageEventType@@KABVC3DVector@@PAVCThing@@2MMJ@Z (Ego_r.pdb / FableWin.pdb): EMessageEventType, a const C3DVector reference, CMessageEvent* result.
+0093a080	+ // Headers: the group, the pointers, the world, the message manager and the action are the shared headers. The converting constructor 0x00930D20 is
+0093a080	+ //   CIntelligentPointer<const CThing>(CIntelligentPointer<CThingPlayerCreature>&), out of line for the MoveToThingProximity argument and
+0093a080	+ //   expanded for the two AIAction_LookAtThing arguments, as in retail.
+0093a080	- class CMainGameComponent {
+0093a080	-     static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+0093a080	-     static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+0093a080	- class CThingPhysical : public CThing { public:
+0093a080	-     const C3DVector& PeekPos() const;       // 0x006A4D00
+0093a080	- class CThingCreatureBase : public CThingPhysical { public:
+0093a080	- class CThingAICreature : public CThingCreatureBase { public: };
+0093a080	- class CThingPlayerCreature : public CThingCreatureBase { public: };
+0093a080	- struct CBaseIntelligentPointer {
+0093a080	-     CThing* m_pItem;                            // +0x04
+0093a080	-     CBaseIntelligentPointer();                  // 0x00A01B10
+0093a080	-     CBaseObject* GetPItem() const;                   // 0x00A01B50
+0093a080	-     void SetPItem(CBaseObject*a0);          // 0x00A01B90
+0093a080	- template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { public:
+0093a080	-     template<class U> FABLE_FORCEINLINE CIntelligentPointer(const CIntelligentPointer<U>& other) { SetPItem((CBaseObject*)(other.GetPItem())); }
+0093a080	-     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+0093a080	- struct CIntelligentPointerThing : CBaseIntelligentPointer {    // the MoveToThingProximity argument type
+0093a080	-     CIntelligentPointerThing(const CBaseIntelligentPointer& other);   // 0x00930D20
+0093a080	- FABLE_FORCEINLINE bool IsThingAlive(const CBaseIntelligentPointer& thing) { return thing.GetPItem() != 0 && !((CThing*)thing.GetPItem())->IsDead(); }
+0093a080	- class CMessageEventManager { public:
+0093a080	-     CMessageEvent* AddMessage(EMessageEventType type, unsigned long lifetime, const C3DVector& pos, CThing* from, CThing* to, float range, float radius, long data);   // 0x00687540
+0093a080	- class CWorld { public:
+0093a080	-     unsigned char _pad[0x60];
+0093a080	-     CMessageEventManager* PMessageEventManager; // +0x60
+0093a080	-     static long __fastcall GetFrame();
+0093a080	- class CCreatureActionBase { public:
+0093a080	-     unsigned char _body[0xa4];
+0093a080	- // Naming (NF570, 2026-12-01): the action class takes its PDB scope and members (engine/CCreatureAction_DeclarePlayerACriminal.h declares
+0093a080	- //   both; row-local model, was namespace N_00910c30): ??0CCreatureAction_DeclarePlayerACriminal@@QAE@AAVCThingCreatureBase@@AAVCThingPlayerCreature@@@Z
+0093a080	- //   0x00910C30 (references; was ...@N_00910c30@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z) and the virtual
+0093a080	- //   ??1CCreatureAction_DeclarePlayerACriminal@@UAE@XZ 0x00910B20 (was ...@N_00910c30@@QAE@XZ): the temporary's destructor is still
+0093a080	- //   called directly; the out-of-line constructor keeps the vftable out of this object.
+0093a080	- struct CCreatureAction_DeclarePlayerACriminal : CCreatureActionBase {
+0093a080	-     CBaseIntelligentPointer PPlayer;            // +0xa8
+0093a080	-     CCreatureAction_DeclarePlayerACriminal(CThingCreatureBase& creature, CThingPlayerCreature& player);   // 0x00910C30
+0093a080	- class CAIBrain { public:
+0093a080	-     unsigned char _pad[0x18];
+0093a080	-     CThingAICreature* Creature;                 // +0x18
+0093a080	- class CAIStateGroupBase { public:
+0093a080	-     CAIBrain* PBrain;                           // +0x04
+0093a080	-     unsigned char _pad08[0x0c];
+0093a080	-     CThingAICreature* GetCreature() const { return PBrain->Creature; }
+0093a080	-     const CWorld& PeekWorld() const;    // 0x008FCFA0
+0093a080	-     CWorld& GetWorld() const;    // 0x008FCFC0
+0093a080	-     void Terminate();                           protected: // 0x008FCF40
+0093a080	-     EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
+0093a080	-     protected: EAIActionReturn AIAction_LookAtThing(EAIActionRepeat repeat, CIntelligentPointer<const CThing> thing, long frames, float speed); public:   // 0x0097D6F0
+0093a080	-     long AIAction_MoveToThingProximity(long repeat, CIntelligentPointerThing thing, float proximity, bool* arrived,
+0093a080	-                                        long movement, bool a, bool b, bool c, bool d, float e);   // 0x0097E380
+0093a080	- struct CAIStateGroup_MinionGuardReactToPlayerWithWeapon : CAIStateGroupBase {
+0093a080	-     long WarningCount;                          // +0x14
+0093a080	-     unsigned long FrameOfLastWarning;           // +0x18
+0093a080	-     long LastWarningID;                         // +0x1c
+0093a080	-     CIntelligentPointer<CThingPlayerCreature> PPlayer;   // +0x20
+0093a080	-     bool IsAnotherGuardAdmonishingPlayer();
+0093a080	-      // 0x00939D00
+0093a080	-     bool CheckForOtherGuardsNewWarning();
+0093a080	-        // 0x00939D70
+0093a080	-     void RemoveMessageEventsAdded();            // 0x00939DD0 ?RemoveMessageEventsAdded@...@@AAEXXZ (private; Ego_r / FableWin; the donor Update calls it)
+0093a080	-     bool IsPlayerCarryingWeapon() const;        // 0x00939E70 ?IsPlayerCarryingWeapon@...@@ABE_NXZ (private)
+0093a080	-     FABLE_FORCEINLINE bool IsWithinWarningTime()
+0093a080	-         const CWorld& world = PeekWorld();
+0093a080	-         long framesPerSecond = CMainGameComponent::GetConstantFPS();
+0093a080	-         return world.GetFrame() - FrameOfLastWarning < (unsigned long)(framesPerSecond * 4);
+0093a080	+ FABLE_FORCEINLINE bool IsThingAlive(const CIntelligentPointer<CThingPlayerCreature>& thing) { return thing.Get() != 0 && !thing->IsDead(); }
+0093a080	-     if (IsThingAlive(PPlayer) && IsPlayerCarryingWeapon()) {
+0093a080	-         if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PPlayer, 0xf, 0.0027777f) != 2)
+0093a080	+     if (IsThingAlive(Player) && IsPlayerCarryingWeapon()) {
+0093a080	+         if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, Player, 0xf, 0.0027777f) != AI_ACTION_FINISHED)
+0093a080	-         if (IsThingAlive(PPlayer) && IsPlayerCarryingWeapon()) {
+0093a080	+         if (IsThingAlive(Player) && IsPlayerCarryingWeapon()) {
+0093a080	-                 ++WarningCount;
+0093a080	-                 CThingPlayerCreature* player = PPlayer.GetPItem();
+0093a080	-                 CThingAICreature* creature = GetCreature();
+0093a080	-                 CMessageEventManager* manager = GetWorld().PMessageEventManager;
+0093a080	-                 manager->AddMessage((EMessageEventType)(0x1b), 300, creature->PeekPos(), creature, player, 0.0f, 0.0f, WarningCount);
+0093a080	+                 ++NumberOfTimesPlayerTold;
+0093a080	+                 CThingPlayerCreature* player = Player.Get();
+0093a080	+                 CThingAICreature* creature = &GetCreature();
+0093a080	+                 CMessageEventManager& manager = GetWorld().GetMessageEventManager();
+0093a080	+                 manager.AddMessage((EMessageEventType)0x1b, 300, creature->PeekPos(), creature, player, 0.0f, 0.0f, NumberOfTimesPlayerTold);
+0093a080	-                 if (WarningCount == 1 || WarningCount == 2)
+0093a080	+                 if (NumberOfTimesPlayerTold == 1 || NumberOfTimesPlayerTold == 2)
+0093a080	-                 FrameOfLastWarning = PeekWorld().GetFrame();
+0093a080	-                 while (IsWithinWarningTime()) {
+0093a080	-                     if (!IsThingAlive(PPlayer)) {
+0093a080	+                 FrameLastToldPlayer = PeekWorld().GetFrame();
+0093a080	+                 while (PeekWorld().GetFrame() - FrameLastToldPlayer < (unsigned long)(CMainGameComponent::GetConstantFPS() * 4)) {
+0093a080	+                     if (!IsThingAlive(Player)) {
+0093a080	-                     if ((PPlayer.GetPItem()->GetPos() - GetCreature()->GetPos()).GetSquaredMagnitude() > 25.0f) {
+0093a080	+                     if ((Player->GetPos() - GetCreature().GetPos()).GetSquaredMagnitude() > 25.0f) {
+0093a080	-                         AIAction_MoveToThingProximity(1, PPlayer, 5.0f, &arrived, 5, true, false, true, true, 0.0f);
+0093a080	+                         AIAction_MoveToThingProximity(ACTION_REPEAT_UNTIL_FINISHED, Player, 5.0f, arrived, AI_MOVEMENT_RUNNING, true, false, true, true, 0.0f);
+0093a080	-                     if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PPlayer, 0xf, 0.0027777f) != 2)
+0093a080	+                     if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, Player, 0xf, 0.0027777f) != AI_ACTION_FINISHED)
+0093a080	-                 AIAction_PerformActionAndWait(CCreatureAction_DeclarePlayerACriminal(*GetCreature(), *PPlayer.GetPItem()), false);
+0093a080	+                 AIAction_PerformActionAndWait(CCreatureAction_DeclarePlayerACriminal(GetCreature(), *Player), false);
+0093a080	-                 long result;
+0093a080	+                 EAIActionReturn result;
+0093a080	-                     result = AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, PPlayer, 0xf, 0.0027777f);
+0093a080	-                     if (!IsThingAlive(PPlayer) || !IsPlayerCarryingWeapon()) {
+0093a080	+                     result = AIAction_LookAtThing(ACTION_REPEAT_CALLBACK, Player, 0xf, 0.0027777f);
+0093a080	+                     if (!IsThingAlive(Player) || !IsPlayerCarryingWeapon()) {
+0093a080	-                 } while (result == 4);
+0093a080	+                 } while (result == AI_ACTION_IN_PROGRESS);
+00f25f00	- // Free-function forwarder VC7.1 tail-calls (`jmp rel32`): same signature, no cleanup.
+00f25f00	- extern "C" void ForwardTarget_00f25f10();
+00f25f00	- extern "C" void Forward() { ForwardTarget_00f25f10(); }
+00f25f00	+ // CArenaCreatureDef::Copy(const CDefClassBase* other) -- slot 19: *this = the other def (tail call to operator=)
+00f25f00	+ // Leaf: ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z
+00f25f00	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00F25F00, 5 bytes: `jmp 0x00F25F10`.
+00f25f00	+ // Identity: slot 19 of vtable 0x012FB358 (CArenaCreatureDef; slots 18 and 20 are its landed Transfer 0x00F25E70 and GetSizeofClass 0x00F25E10); Ego_r.pdb and FableWin.pdb
+00f25f00	+ //   ?Copy@CArenaCreatureDef@@UAEXPBVCDefClassBase@@@Z. The callee is the landed ??4CArenaCreatureDef@@QAEAAV0@ABV0@@Z 0x00F25F10.
+00f25f00	+ // Was the free-function forwarder stand-in Forward.
+00f25f00	+ void CArenaCreatureDef::Copy(const CDefClassBase* other)
+00f25f00	+     *this = *static_cast<const CArenaCreatureDef*>(other);
+CAIStateGroup_MinionGuardReactToPlayerWithWeapon.h	(header) see README
+CArenaCreatureDef.h	(header) see README
+CFrameRateSmoother.h	(header) see README
+CNetworkClient.h	(header) see README
+COpinionDeedReactionDef.h	(header) see README
+CNetworkServer.h	(header) see README

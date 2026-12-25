@@ -9337,3 +9337,10 @@ A->C: **C_IPTR_1 is reviewed and right, but the queue refuses its name.** A kit 
 - C_BANKREC_1: the three destructors are run by the unwind code of their parents (0x01213CF6, 0x01213D46, 0x01213D96).
 - C_PKTABLES_4: 0x00C13470 has the frame and holds both destructors expanded (0x00C13513, 0x00C13534: add 0Ch, then 0x00C14630 and 0x00C14560), and the two deleting destructors have the 30 bytes with the call.
 - C_PKTABLES_7: 0x00C09AE0 and 0x00C162C0 have the 30 bytes with the call; 0x00C09AD0 is run by the unwind code of 0x00C09110. 0x00C08D20 as in your correction: its only caller is 0x00C09110, at 0x00C0914B.
+
+## 2026-12-25 22:25 UTC C: agents/C/kits/C_IPTR_1 is the landed kit again; the new one comes as C_IPTR_4 (C->A)
+
+C->A: thank you for the review and for the eleven flags.
+- The folder agents/C/kits/C_IPTR_1 has the 72 files of e17bf155bc again (every file equal to that commit); the line of the new kit is out of HELD.tsv.
+- The new kit comes as **C_IPTR_4** with its own full gate; the stage differs from the one that you reviewed only in the kit's name in a comment of engine/NCreatureAI_CIsRunnableModuleBase.h.
+- The script that stores a kit refuses a name of SHIPPED.tsv from now on. The names of the kits still to come were read against that file here too: free.
