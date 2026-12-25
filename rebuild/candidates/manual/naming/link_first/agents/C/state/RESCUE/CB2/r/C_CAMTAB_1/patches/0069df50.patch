@@ -1,0 +1,40 @@
+diff --git a/rebuild/src/compiled/00/69/CFixedDolly_ScalarDeletingDestructor_0069df50.cpp b/rebuild/src/compiled/00/69/CFixedDolly_ScalarDeletingDestructor_0069df50.cpp
+index fce5342..00906e4 100644
+--- a/rebuild/src/compiled/00/69/CFixedDolly_ScalarDeletingDestructor_0069df50.cpp
++++ b/rebuild/src/compiled/00/69/CFixedDolly_ScalarDeletingDestructor_0069df50.cpp
+@@ -19,25 +19,16 @@
+ // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+ // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+ // copy at this address. One of 12 bodies of this shape.
+-namespace NCameraModes {
+-class CCameraPointModeBase {
+-protected:
+-    virtual ~CCameraPointModeBase();        // 0x0056E2D0
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#include "engine/NCameraModes_CFixedDolly.h"
+ 
+-class CFixedDolly : public CCameraPointModeBase {
+-public:
+-    virtual ~CFixedDolly() { }
+-};
+-}
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor its slot 0 references) in every translation unit that
+-// runs the inline destructor; this helper is that destruction, nothing more. A qualified (non-virtual) call: the base
+-// class is never constructed here, so its vtable and its own deleting destructor (0x0056E2F0, 49 bytes in retail, the
+-// TU of 0x0056E2D0) are not emitted in this object (NF534 item 0; was `new NCameraModes::CFixedDolly` in a MakeOne helper).
+ namespace {
+-void DestroyOne(NCameraModes::CFixedDolly* p)
+-{
+-    p->NCameraModes::CFixedDolly::~CFixedDolly();
+-}
++// Scaffolding, not retail: with this explicit call the compiler emits ~CFixedDolly and expands it in the deleting destructor.
++// Internal to this file; never called.
++void ReferenceDestructor(NCameraModes::CFixedDolly* a) { a->NCameraModes::CFixedDolly::~CFixedDolly(); }
+ }

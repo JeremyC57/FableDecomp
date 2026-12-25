@@ -1,10 +1,10 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
-index 31264df..4597aba 100644
+index 31264df..7e62429 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_Clone_00925ef0.cpp
 @@ -1,26 +1,12 @@
  // CCreatureAction_KrakenRoarLoop::Clone() -- new CCreatureAction_KrakenRoarLoop(*this) with the implicit copy constructor inlined (base copy + one member at +0x114)
-+// Leaf: ?Clone@CCreatureAction_KrakenRoarLoop@?A0x@@UBEPAVCCreatureActionBase@@XZ
++// Leaf: ?Clone@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925EF0, oracle length 59 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

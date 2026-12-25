@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp b/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp
+index 1d0c669..b1f25a2 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCPCMouseLook_scalardeletingdestructor_00874e70.cpp
+@@ -1,15 +1,4 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00874cc0(void* member);
+-namespace NCameraModes {
+-struct CBase {                                         // RTTI base of every camera mode
+-    virtual ~CBase();                                  // 0x0056E0E0 (Ego_r ??1CBase@NCameraModes@@UAE@XZ)
+-};
+-}
+-void* __fastcall CPCMouseLook_CompositeScalarDeletingDestructor(void* look, int, unsigned int flags)
+-{
+-    DestructMember_00874cc0(static_cast<unsigned char*>(look) + 164);
+-    ((NCameraModes::CBase*)look)->NCameraModes::CBase::~CBase();   // the base destructor (namepass CAM2)
+-    if (flags & 1)
+-        operator delete(look);
+-    return look;
+-}
+\ No newline at end of file
++// (no comment at HEAD)
++// Leaf: ??_GCPCMouseLook@NCameraModes@@UAEPAXI@Z
++// TU: thin row of 0x00874E00, whose object makes this function. No code of its own.
++#include "../src/compiled/00/87/NCameraModesCPCMouseLook_CPCMouseLook_00874e00.cpp"

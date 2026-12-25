@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenReturnToWater::CCreatureAction_KrakenReturnToWater(CThingCreatureBase& creature) -- base CCombatActionBase(creature, 250, zeroed CSoundPair), then animation "RETURN_UNDERWATER"
-// Leaf: ??0CCreatureAction_KrakenReturnToWater@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z
+// Leaf: ??0CCreatureAction_KrakenReturnToWater@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009253C0, oracle length 90 bytes.
 // Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0xfa ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; push -1 ; push offset lit ; lea ecx,[esp+18h] ; mov dword ptr [esi],offset vftable ; call CCharString::CCharString ; lea edx,[esp+10h] ; push edx ; mov ecx,esi ; call SetAnimationName ; lea ecx,[esp+10h] ; call CCharString::~CCharString ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
 // Combat-action constructor: the base @ 0x00858030 takes the creature, the action code 250 (0xfa)

@@ -1,0 +1,49 @@
+diff --git a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
+index bfff85d..dc36c4e 100644
+--- a/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
++++ b/rebuild/src/compiled/00/8a/NCameraModesCScriptModuleDolly_CScriptModuleDolly_008aae80.cpp
+@@ -1,6 +1,3 @@
+-// Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
+-//   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
+-//   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration
+ // NCameraModes::CScriptModuleDolly::CScriptModuleDolly(const C3DVector&, const C3DVector&, const float&) -- CScriptModuleBase(), vtable, two vectors and a float
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x008AAE80, oracle length 69 bytes.
+@@ -15,27 +12,14 @@
+ // three dword moves each, and the third argument is read through its pointer (`mov edx,[ecx]`), so it
+ // is a reference to a 4-byte value (a float, the dolly duration/speed) stored at +0x64. No PDB layout
+ // for the camera module classes; member names are descriptive.
+-#include "engine/C3DVector.h"
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++#include "engine/NCameraModes_CScriptModuleDolly.h"
+ 
+-namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
+-    unsigned char m_state[0x4C - 4];       // +0x4 .. +0x4C: base state, untouched here
+-    CScriptModuleBase();                   // 0x005ED070
+-}; } using NCameraModes::CScriptModuleBase;
+-
+-namespace NCameraModes {
+-
+-struct CScriptModuleDolly : CScriptModuleBase {
+-    virtual void v00();                    // own vtable (0x01278160)
+-    C3DVector m_start;                     // +0x4C
+-    C3DVector m_end;                       // +0x58
+-    float     m_time;                      // +0x64
+-    CScriptModuleDolly(const C3DVector& start, const C3DVector& end, const float& time);
+-};
+-
+-CScriptModuleDolly::CScriptModuleDolly(const C3DVector& start, const C3DVector& end, const float& time)
+-    : CScriptModuleBase(), m_start(start), m_end(end), m_time(time)
+-{
++namespace {
++// Scaffolding, not retail: Fable.exe has the constructor of the class body out of line here; this call, with inlining off, makes the compiler emit it.
++// Internal to this file; never called.
++#pragma inline_depth(0)
++void* ReferenceConstructor(const C3DVector& a0, const C3DVector& a1, float& a2) { return new NCameraModes::CScriptModuleDolly(a0, a1, a2); }
++#pragma inline_depth()
+ }
+-
+-}
+\ No newline at end of file

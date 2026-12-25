@@ -405,9 +405,9 @@ GATE2 BAD
   BOUND 012b44b8 from the landed bindings; stored by the instruction at 00c2bc66
   1 OK 00c2bf40 ??_ECEmitterCreateEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c0 starts here, stored by the instruction at 00c2bc86
-00c2bc60.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bc60.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bc80 obj_old
@@ -421,9 +421,9 @@ GATE2 BAD
   BOUND 012b44c0 from the landed bindings; stored by the instruction at 00c2bc86
   1 OK 00c2bf70 ??_ECEmitterDestroyEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c8 starts here, stored by the instruction at 00c2bfb6
-00c2bc80.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bc80.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bcf0 obj_old
@@ -437,9 +437,9 @@ GATE2 BAD
   BOUND 012b44b8 from the landed bindings; stored by the instruction at 00c2bc66
   1 OK 00c2bf40 ??_ECEmitterCreateEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c0 starts here, stored by the instruction at 00c2bc86
-00c2bcf0.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bcf0.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bd40 obj_old
@@ -453,9 +453,9 @@ GATE2 BAD
   BOUND 012b44c0 from the landed bindings; stored by the instruction at 00c2bc86
   1 OK 00c2bf70 ??_ECEmitterDestroyEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c8 starts here, stored by the instruction at 00c2bfb6
-00c2bd40.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bd40.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bf10 obj_old
@@ -465,9 +465,9 @@ GATE2 OK
   RETAIL_LONGER next dword 00c2bf10 is a manifest function start
 GATE2 BAD
 ## 00c2bf10 obj
-00c2bf10.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bf10.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bf30 obj_old
@@ -478,9 +478,9 @@ GATE2 BAD
   BOUND 012b44b8 from the landed bindings; stored by the instruction at 00c2bc66
   1 OK 00c2bf40 ??_ECEmitterCreateEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c0 starts here, stored by the instruction at 00c2bc86
-00c2bf30.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bf30.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bf40 obj_old
@@ -490,9 +490,9 @@ GATE2 OK
   BOUND 012b44b8 from the landed bindings; stored by the instruction at 00c2bc66
   1 OK 00c2bf40 ??_ECEmitterCreateEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c0 starts here, stored by the instruction at 00c2bc86
-00c2bf40.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bf40.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bf60 obj_old
@@ -503,9 +503,9 @@ GATE2 BAD
   BOUND 012b44c0 from the landed bindings; stored by the instruction at 00c2bc86
   1 OK 00c2bf70 ??_ECEmitterDestroyEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c8 starts here, stored by the instruction at 00c2bfb6
-00c2bf60.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bf60.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2bf70 obj_old
@@ -515,9 +515,9 @@ GATE2 OK
   BOUND 012b44c0 from the landed bindings; stored by the instruction at 00c2bc86
   1 OK 00c2bf70 ??_ECEmitterDestroyEntryVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44c8 starts here, stored by the instruction at 00c2bfb6
-00c2bf70.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
+00c2bf70.obj ??_7CEmitterVisitor@@6B@ retail 012b44a8 slots 2 OK notes 0
   BOUND 012b44a8 from the landed bindings; stored by the instruction at 00c2be92, 00c2bec0, 00c2bee0
-  1 OK 00c2bf10 ??_ECVtable_012b44a8@@UAEPAXI@Z ??_G by name
+  1 OK 00c2bf10 ??_ECEmitterVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b44b0 starts here, stored by the instruction at 00c2bcb6
 GATE2 OK
 ## 00c2cd70 obj_old
@@ -887,9 +887,9 @@ GATE2 BAD
   BOUND 012b5284 from the landed bindings; stored by the instruction at 00c37c0e, 00c37eb2
   1 OK 00c37ed0 ??_ECAmbientSourceUpdateVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b528c starts here, stored by the instruction at 00c37bd6
-00c37bf0.obj ??_7CVtable_012b527c@@6B@ retail 012b527c slots 2 OK notes 0
+00c37bf0.obj ??_7CAmbientSourceVisitor@@6B@ retail 012b527c slots 2 OK notes 0
   BOUND 012b527c from the landed bindings; stored by the instruction at 00c37e72, 00c37ea0, 00c37ec0
-  1 OK 00c37ef0 ??_ECVtable_012b527c@@UAEPAXI@Z ??_G by name
+  1 OK 00c37ef0 ??_ECAmbientSourceVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b5284 starts here, stored by the instruction at 00c37c0e
 GATE2 OK
 ## 00c37ec0 obj_old
@@ -900,9 +900,9 @@ GATE2 BAD
   BOUND 012b5284 from the landed bindings; stored by the instruction at 00c37c0e, 00c37eb2
   1 OK 00c37ed0 ??_ECAmbientSourceUpdateVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b528c starts here, stored by the instruction at 00c37bd6
-00c37ec0.obj ??_7CVtable_012b527c@@6B@ retail 012b527c slots 2 OK notes 0
+00c37ec0.obj ??_7CAmbientSourceVisitor@@6B@ retail 012b527c slots 2 OK notes 0
   BOUND 012b527c from the landed bindings; stored by the instruction at 00c37e72, 00c37ea0, 00c37ec0
-  1 OK 00c37ef0 ??_ECVtable_012b527c@@UAEPAXI@Z ??_G by name
+  1 OK 00c37ef0 ??_ECAmbientSourceVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b5284 starts here, stored by the instruction at 00c37c0e
 GATE2 OK
 ## 00c37ed0 obj_old
@@ -912,9 +912,9 @@ GATE2 OK
   BOUND 012b5284 from the landed bindings; stored by the instruction at 00c37c0e, 00c37eb2
   1 OK 00c37ed0 ??_ECAmbientSourceUpdateVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b528c starts here, stored by the instruction at 00c37bd6
-00c37ed0.obj ??_7CVtable_012b527c@@6B@ retail 012b527c slots 2 OK notes 0
+00c37ed0.obj ??_7CAmbientSourceVisitor@@6B@ retail 012b527c slots 2 OK notes 0
   BOUND 012b527c from the landed bindings; stored by the instruction at 00c37e72, 00c37ea0, 00c37ec0
-  1 OK 00c37ef0 ??_ECVtable_012b527c@@UAEPAXI@Z ??_G by name
+  1 OK 00c37ef0 ??_ECAmbientSourceVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b5284 starts here, stored by the instruction at 00c37c0e
 GATE2 OK
 ## 00c37ef0 obj_old
@@ -924,9 +924,9 @@ GATE2 OK
   RETAIL_LONGER next dword 00c37ef0 is a manifest function start
 GATE2 BAD
 ## 00c37ef0 obj
-00c37ef0.obj ??_7CVtable_012b527c@@6B@ retail 012b527c slots 2 OK notes 0
+00c37ef0.obj ??_7CAmbientSourceVisitor@@6B@ retail 012b527c slots 2 OK notes 0
   BOUND 012b527c from the landed bindings; stored by the instruction at 00c37e72, 00c37ea0, 00c37ec0
-  1 OK 00c37ef0 ??_ECVtable_012b527c@@UAEPAXI@Z ??_G by name
+  1 OK 00c37ef0 ??_ECAmbientSourceVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b5284 starts here, stored by the instruction at 00c37c0e
 GATE2 OK
 ## 00c3c3b0 obj_old

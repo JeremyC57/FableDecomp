@@ -34,6 +34,9 @@ def what(h,s):
     if s.endswith('COPYCTOR') or s.endswith('COPY_CTOR'): return 'declares the copy constructor'
     if s.endswith('INLINE_CTOR'): return 'the constructor with its body in the class'
     if s.endswith('_CTOR'): return 'declares the constructor'
+    if s.endswith('_POINTER_MEMBERS'): return 'the two pointers PObstruction and PStuckEffect with the type of both PDBs, CIntelligentPointer<CThing>, in place of byte arrays'
+    if s.endswith('_CREATURE_CTOR_INLINE'): return 'the constructor with the creature only has its body in the class'
+    if s.endswith('_NATURAL'): return 'natural alignment, without named tail bytes; same size and offsets'
     if s.endswith('_CONSTRUCTORS'): return 'declares the constructors of the class (and Clone where the class had none)'
     if s.endswith('_IMPLICIT_DTOR'): return 'no written destructor: the compiler writes it, as in Fable.exe'
     if s.endswith('_TYPED_MEMBERS'): return 'the members with the types of Ego_r.pdb in place of byte arrays'
@@ -86,5 +89,4 @@ land: {n} creature-action class tables have their whole list of functions
 [body]
 The constructors and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables get their real names. No function changes.
 [checks]
-CHECKS?
 ''')

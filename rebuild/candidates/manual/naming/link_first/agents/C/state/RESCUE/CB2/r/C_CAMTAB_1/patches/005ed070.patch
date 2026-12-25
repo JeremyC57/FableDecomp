@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp
+index 0c38b06..58214b5 100644
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_CScriptModuleBase_005ed070.cpp
+@@ -12,51 +12,21 @@
+ // Layout: PDB NCameraModes::CScriptModuleBase (0x4c bytes): PCamPoint +4, PThingOrigin +0xc,
+ // CoordOrigin +0x14, CoordAxis +0x20 (Up, Forward), POwner +0x38, PCameraManager +0x3c,
+ // SelfTerminate +0x40, ShortenOnCollision +0x41, CutOutOverride +0x44, FOVOverride +0x48.
+-class CBaseObject;
+-class CThing;
+-struct CBase;
+-class CGameCameraManager;
+-
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointer_CThing : CBaseIntelligentPointer {        // vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer_CThing() {}
+-};
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst() {}
+-};
+-
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public:
+-    C3DVector Up;
+-    C3DVector Forward;
+-    CRightHandedSet() : Up(0.0f, 0.0f, 1.0f), Forward(1.0f, 0.0f, 0.0f) {}
+-};
+-
+-namespace NCameraModes {
++#define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CRIGHTHANDEDSET
++#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
++#include "engine/NCameraModes_CScriptModuleBase.h"
+ 
+-class CScriptModuleBase { public:                           // vtable 0x01255F74
+-    virtual void v00();
+-    CIntelligentPointer_CThing      PCamPoint;       // +0x04
+-    CIntelligentPointer_CThingConst PThingOrigin;    // +0x0c
+-    C3DVector                       CoordOrigin;     // +0x14
+-    CRightHandedSet                 CoordAxis;       // +0x20
+-    CBase*                          POwner;          // +0x38
+-    CGameCameraManager*             PCameraManager;  // +0x3c
+-    bool                            SelfTerminate;   // +0x40
+-    bool                            ShortenOnCollision; // +0x41
+-    long                            CutOutOverride;  // +0x44
+-    float                           FOVOverride;     // +0x48
+-    CScriptModuleBase();
+-};
+-
+-CScriptModuleBase::CScriptModuleBase()
+-    : PCamPoint(), PThingOrigin(), CoordOrigin(0.0f, 0.0f, 0.0f), CoordAxis(),
+-      POwner(0), PCameraManager(0), SelfTerminate(false), ShortenOnCollision(false),
+-      CutOutOverride(-1), FOVOverride(-1.0f)
++NCameraModes::CScriptModuleBase::CScriptModuleBase()
++    : CoordOrigin(0.0f, 0.0f, 0.0f), CoordAxis(C3DVector(0.0f, 0.0f, 1.0f), C3DVector(1.0f, 0.0f, 0.0f)),
++      POwner(0), PCameraManager(0), SelfTerminate(false), ShortenOnCollision(false), CutOutOverride(-1), FOVOverride(-1.0f)
+ {
+ }
+ 
+-}
+\ No newline at end of file
++namespace {
++// Scaffolding, not retail: with this explicit call the compiler emits ~CScriptModuleBase and expands it in the deleting destructor, as Fable.exe has both.
++// Internal to this file; never called.
++void ReferenceDestructor(NCameraModes::CScriptModuleBase& a) { a.NCameraModes::CScriptModuleBase::~CScriptModuleBase(); }
++}

@@ -1,0 +1,67 @@
+diff --git a/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp b/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
+index 4a57ed8..f873081 100644
+--- a/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
++++ b/rebuild/src/compiled/00/63/CPlayer_InitModeViewHero_00636e90.cpp
+@@ -27,6 +27,14 @@
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_CGAMEDEFINITIONMANAGER
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CAIGAMECAMERABASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C2DVECTOR
++#define FABLE_RETAIL_CCAMERA_CTORS
++#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
++#define FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHCAMERAMODE
+ #include "fable_string.h"
+ #include "engine/CDefClassBase.h"
+ #include "engine/CDefPointer.h"
+@@ -63,31 +71,12 @@ extern CPlayerGui* g_pPlayerGui;                       // 0x013B8790
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_DELETEDATA_DECL_ONLY
+ #include "engine/CCountedPointer.h"
+ 
+-class CGameCameraManager;
+-namespace NCameraModes {
+-    class CBase { public:
+-        CBase(CGameCameraManager* manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+-        virtual ~CBase();
+-        unsigned char _body[0xd0 - 4];
+-    };
+-    struct CMoveOnCylinder : CBase {                   // vtable 0x0125A064
+-        FABLE_FORCEINLINE CMoveOnCylinder(CGameCameraManager* manager, const CDefPointer<const CCameraModeDef>& def) : CBase(manager, def) { }
+-        virtual ~CMoveOnCylinder();
+-    };
+-}
+-class CGameCameraManager {
+-public:
+-    void PushCameraMode(CCountedPointer<NCameraModes::CBase> mode);   // 0x006987A0
+-};
+-struct CCameraManagerSource {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual bool GetCameraManager(CGameCameraManager** camera);   // slot 9 (+0x24)
+-};
+-class CWorld { public:
+-    unsigned char         _pad00[0x34];
+-    CCameraManagerSource* CameraSource;                // +0x34
+-};
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#include "engine/CWorld.h"
++#include "engine/CAIGameCameraBase.h"
++#include "engine/CGameCameraManager.h"
++#include "engine/NCameraModes_CMoveOnCylinder.h"
+ 
+ void CPlayer::InitModeViewHero(EPlayerMode mode, CProcessedInput* input)
+ {
+@@ -100,6 +89,6 @@ void CPlayer::InitModeViewHero(EPlayerMode mode, CProcessedInput* input)
+     CDefPointer<const CCameraModeDef> def;
+     CGameDefinitionManager::Get().GetDef("CAMERA_MODE_PC_VIEW_HERO", &def);
+     CGameCameraManager* camera;
+-    ((CWorld*)World)->CameraSource->GetCameraManager(&camera);
+-    camera->PushCameraMode(CCountedPointer<NCameraModes::CBase>(new NCameraModes::CMoveOnCylinder(camera, def)));
++    World->GetGameCamera()->GetCameraManager(&camera);
++    camera->PushCameraMode(CCountedPointer<NCameraModes::CBase>(new NCameraModes::CMoveOnCylinder(*camera, def)));
+ }
+\ No newline at end of file

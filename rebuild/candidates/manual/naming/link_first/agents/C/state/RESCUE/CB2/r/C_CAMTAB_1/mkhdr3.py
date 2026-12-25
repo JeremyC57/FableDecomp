@@ -9,11 +9,15 @@ AR='CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state
 t=rd('NCameraModes_CPhysicsCoordRigid.h')
 t=rep(t,'''class CPhysicsCoordModelBase {
 public:
+ virtual void FrameUpdate();
 ''',f'''class CPhysicsCoordModelBase {{
 public:
 #ifdef {SW}
  // Opt-in (kit C_CAMTAB_1, 2026-12-25): the constructor, expanded in the constructors of CPhysicsLeaf (0x00850580, 0x0085C950).
  CPhysicsCoordModelBase({AR}) : LinkedState(state), Owner(owner), CameraManager(camera_manager) {{}}
+ virtual void FrameUpdate() = 0; // slot 0: _purecall in the class table 0x01275908
+#else
+ virtual void FrameUpdate();
 #endif
 ''')
 t=rep(t,'''public:virtual void FrameUpdate();
@@ -50,7 +54,6 @@ namespace NCameraModes {{
 class CPhysicsForceModel{n} : public CPhysicsForceModelBase {{
 public:
     CPhysicsForceModel{n}({AR}) : CPhysicsForceModelBase(owner, camera_manager, state) {{}}
-protected:
 {body}}};
 }}
 FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsForceModel{n}) == 0xac);

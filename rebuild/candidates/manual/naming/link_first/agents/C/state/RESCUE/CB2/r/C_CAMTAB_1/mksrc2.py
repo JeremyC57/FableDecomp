@@ -59,13 +59,6 @@ NCameraModes::{n}::{n}({CT}, float string_length,
     DefaultFOV = default_fov;
 }}
 ''',leaf=f'??0{n}@NCameraModes@@QAE@{P2}MMM_NMM@Z')
-row('0069dfe0','CScriptedControl',f'''
-NCameraModes::CScriptedControl::CScriptedControl({CT},
-                                                 CCountedPointer<CScriptModuleBase>& pbase)
-    : CBase(cam_man, cam_mode_def), PScriptModule(pbase), ObservedThingMeshHeightOnInit(1.0f)
-{{
-}}
-''','#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR\n')
 for a,n in (('00873200','CZTargetNew'),('008738f0','CFirstPerson')):
     row(a,n,f'''
 NCameraModes::CBase* NCameraModes::{n}::{n}Init::Alloc({CT}) const

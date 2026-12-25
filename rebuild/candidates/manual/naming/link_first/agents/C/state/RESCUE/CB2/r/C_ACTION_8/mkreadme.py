@@ -83,5 +83,4 @@ land: {n} creature-action class tables have their whole list of functions
 [body]
 The constructors and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables get their real names. No function changes.
 [checks]
-CHECKS?
 ''')

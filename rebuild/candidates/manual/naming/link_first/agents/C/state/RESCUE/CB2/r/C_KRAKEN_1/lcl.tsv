@@ -1,0 +1,78 @@
+00923cd0	CCombatActionBase CCreatureAction_KrakenLowAttackInto	-	-	engine/C3DVector.h engine/CCombatActionBase.h engine/CCountedPointer.h engine/CCreatureActionBase.h engine/CCreatureAction_KrakenRoar.h engine/CDefPointer.h engine/CIntelligentPointer.h engine/CSoundPair.h engine/CTCBoss.h engine/CTCCreatureModeManager.h engine/CTCKraken.h engine/CTCTargeted.h engine/CThingAICreature.h engine/CThingCreatureBase.h engine/ThingAlive.h fable_string.h rebuild_abi.h stlport/fable_containers.h
+00923cf0	CCombatActionBase CCreatureAction_KrakenRiseUp CTCCreatureModeManager CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00923da0	CBaseIntelligentPointer CCombatActionBase CCreatureAction_KrakenRiseUp CIntelligentPointer CTCCreatureModeManager CTCInterface9 CThing CThingAICreature	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00923e10	CBaseIntelligentPointer CCombatActionBase CCreatureAction_KrakenReturnToWater CIntelligentPointer CTCCreatureModeManager CTCInterface9 CThing CThingAICreature	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00923ec0	CCombatActionBase CCreatureAction_KrakenReturnToWater CTCBoss CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00923f60	CCombatActionBase CCreatureAction_KrakenLowAttackOutOf CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00923fd0	CCombatActionBase CCreatureAction_KrakenLowAttackLoop CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924040	CCombatActionBase CCreatureAction_KrakenLowAttackLoop CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009240c0	CBaseClass CBaseIntelligentPointer CBaseObject CCombatActionBase CCreatureActionBase CCreatureAction_KrakenLowAttackInto CIntelligentPointer CKeyPairCompareLess CTCKraken CThing CThingCreatureBase CVectorMap	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924120	CCombatActionBase CCreatureAction_KrakenLowAttackInto CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924180	CBaseIntelligentPointer CCombatActionBase CCreatureAction_KrakenLowChargeLoop CIntelligentPointer CTCKraken CThing	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924200	CBaseClass CBaseIntelligentPointer CBaseObject CCombatActionBase CCreatureActionBase CCreatureAction_KrakenLowPoseInto CIntelligentPointer CKeyPairCompareLess CTCKraken CThing CThingCreatureBase CVectorMap	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924260	CCombatActionBase CCreatureAction_KrakenHighAttackLoop CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009242d0	CCombatActionBase CCreatureAction_KrakenHighAttackLoop CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924350	CBaseClass CBaseIntelligentPointer CBaseObject CCombatActionBase CCreatureActionBase CCreatureAction_KrakenHighAttackInto CIntelligentPointer CKeyPairCompareLess CTCKraken CThing CThingCreatureBase CVectorMap	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009243b0	CCombatActionBase CCreatureAction_KrakenHighAttackOutOf CTCKraken	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924520	CBaseIntelligentPointer CCombatActionBase CCreatureActionBase CCreatureAction_KrakenLowAttackLoop CCreatureAction_KrakenLowAttackOutOf CIntelligentPointer CKeyPairCompareLess CKrakenDef CTCKraken CThing CThingCreatureBase CVectorMap allocator pair vector	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924670	CCombatActionBase CCreatureAction_KrakenLowAttackInto CCreatureAction_KrakenLowAttackLoop CCreatureAction_KrakenLowAttackOutOf CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924720	CBaseIntelligentPointer CCombatActionBase CCreatureAction_KrakenLowAttackInto CCreatureAction_KrakenLowAttackOutOf CCreatureAction_KrakenLowChargeLoop CIntelligentPointer CKrakenDef CTCKraken CThing CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924880	CCombatActionBase CCreatureAction_KrakenLowAttackOutOf CCreatureAction_KrakenLowChargeLoop CCreatureAction_KrakenLowPoseInto CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924930	CCreatureAction_KrakenHighAttackLoop CCreatureAction_KrakenHighAttackOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924a90	CCombatActionBase CCreatureAction_KrakenHighAttackInto CCreatureAction_KrakenHighAttackLoop CCreatureAction_KrakenHighAttackOutOf CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924b40	CCombatActionBase CCreatureActionBase CCreatureAction_KrakenRoarInto CCreatureAction_KrakenRoarLoop CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924b90	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00924c70	CCreatureAction_KrakenHighAttackInto CCreatureAction_KrakenLowPoseInto CCreatureAction_KrakenReturnToWater CCreatureAction_KrakenRiseUp CCreatureAction_KrakenRoarInto CKrakenDef CSoundPair CTCBoss CTCKraken	CAIStateGroup_KrakenAttack	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925330	CCombatActionBase CCreatureAction_KrakenRiseUp CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925390	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009253a0	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009253c0	CCombatActionBase CCreatureAction_KrakenReturnToWater CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925420	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925440	CCombatActionBase CCreatureAction_KrakenLowPoseInto CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009254a0	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009254c0	CCharString CCombatActionBase CCreatureAction_KrakenLowChargeLoop CSoundPair CThingCreatureBase	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925540	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925560	CCombatActionBase CCreatureAction_KrakenLowAttackInto CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009255c0	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009255e0	CCharString CCombatActionBase CCreatureAction_KrakenLowAttackLoop CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925660	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925680	CCombatActionBase CCreatureAction_KrakenLowAttackOutOf CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009256e0	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925700	CCombatActionBase CCreatureAction_KrakenHighAttackInto CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925760	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925780	CCharString CCombatActionBase CCreatureAction_KrakenHighAttackLoop CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925800	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925820	CCombatActionBase CCreatureAction_KrakenHighAttackOutOf CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925880	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009258a0	CCombatActionBase CCreatureAction_KrakenRoarInto CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925900	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925920	CCombatActionBase CCreatureAction_KrakenRoarLoop CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925990	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+009259b0	CCombatActionBase CCreatureAction_KrakenRoarOutOf CSoundPair	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925a10	-	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925a70	CCombatActionBase CCreatureAction_KrakenRiseUp	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925a90	CCombatActionBase CCreatureAction_KrakenReturnToWater	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925ab0	CCombatActionBase CCreatureAction_KrakenLowPoseInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925ad0	CCombatActionBase CCreatureAction_KrakenLowChargeLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925af0	CCombatActionBase CCreatureAction_KrakenLowAttackInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925b10	CCombatActionBase CCreatureAction_KrakenLowAttackLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925b30	CCombatActionBase CCreatureAction_KrakenLowAttackOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925b50	CCombatActionBase CCreatureAction_KrakenHighAttackInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925b70	CCombatActionBase CCreatureAction_KrakenHighAttackLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925b90	CCombatActionBase CCreatureAction_KrakenHighAttackOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925bb0	CCombatActionBase CCreatureAction_KrakenRoarInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925bd0	CCombatActionBase CCreatureAction_KrakenRoarLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925bf0	CCombatActionBase CCreatureAction_KrakenRoarOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925c80	CCombatActionBase CCreatureAction_KrakenRiseUp	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925cb0	CCombatActionBase CCreatureAction_KrakenReturnToWater	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925ce0	CCombatActionBase CCreatureAction_KrakenLowPoseInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925d10	CBase_0062f3b0 CCreatureAction_KrakenLowChargeLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925d60	CCombatActionBase CCreatureAction_KrakenLowAttackInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925d90	CCombatActionBase CCreatureActionBase CCreatureAction_KrakenLowAttackLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925de0	CCombatActionBase CCreatureAction_KrakenLowAttackOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925e10	CCombatActionBase CCreatureAction_KrakenHighAttackInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925e40	CCombatActionBase CCreatureActionBase CCreatureAction_KrakenHighAttackLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925e90	CCombatActionBase CCreatureAction_KrakenHighAttackOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925ec0	CCombatActionBase CCreatureAction_KrakenRoarInto	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925ef0	CBase_0062f3b0 CCreatureAction_KrakenRoarLoop	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp
+00925f30	CCombatActionBase CCreatureAction_KrakenRoarOutOf	-	-	../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp

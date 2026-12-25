@@ -1,0 +1,59 @@
+diff --git a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenGate_CScriptModuleOpenGate_00853190.cpp b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenGate_CScriptModuleOpenGate_00853190.cpp
+index 64bbb2e..09ff47b 100644
+--- a/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenGate_CScriptModuleOpenGate_00853190.cpp
++++ b/rebuild/src/compiled/00/85/NCameraModesCScriptModuleOpenGate_CScriptModuleOpenGate_00853190.cpp
+@@ -15,51 +15,5 @@
+ // and PGate's converting constructor (base call, vtable, SetPItem(gate)). Pos/DeltaPos (+0x5c/+0x68,
+ // plain C3DVectors) are not initialised.
+ // Layout: PDB NCameraModes::CScriptModuleOpenGate (0x74 bytes): PGate +0x54, Pos +0x5c, DeltaPos +0x68.
+-class CWorld { public: static long __fastcall GetFrame(); };                 // 0x0049D870
+-
+-class CBaseObject;
+-class CThing;
+-
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CIntelligentPointer_CThingConst : CBaseIntelligentPointer {   // vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer_CThingConst(const CThing* thing) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)((const CBaseObject*)thing)); }
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-namespace NCameraModes { struct CScriptModuleBase {
+-    virtual void v00();
+-    unsigned char m_state[0x4c - 4];
+-    CScriptModuleBase();                             // 0x005ED070
+-}; } using NCameraModes::CScriptModuleBase;
+-
+-namespace NCameraModes {
+-
+-struct CScriptModuleSelfTerminateBase : CScriptModuleBase {   // vtable 0x012759CC
+-    long WFDuration;                                 // +0x4c
+-    long EndFrame;                                   // +0x50
+-    virtual void v00();
+-    CScriptModuleSelfTerminateBase(long duration)
+-        : WFDuration(duration)
+-    {
+-        EndFrame = CWorld::GetFrame() + WFDuration;
+-    }
+-};
+-
+-struct CScriptModuleOpenGate : CScriptModuleSelfTerminateBase {   // vtable 0x01275B0C
+-    CIntelligentPointer_CThingConst PGate;           // +0x54
+-    C3DVector                       Pos;             // +0x5c
+-    C3DVector                       DeltaPos;        // +0x68
+-    virtual void v00();
+-    CScriptModuleOpenGate(const CThing& gate, long duration);
+-};
+-
+-CScriptModuleOpenGate::CScriptModuleOpenGate(const CThing& gate, long duration)
+-    : CScriptModuleSelfTerminateBase(duration), PGate(&gate)
+-{
+-}
+-
+-}
+\ No newline at end of file
++// TU: thin row of 0x008530B0, whose object makes this function. No code of its own.
++#include "../src/compiled/00/85/NCameraModesCScriptModuleOpenChest_CScriptModuleOpenChest_008530b0.cpp"

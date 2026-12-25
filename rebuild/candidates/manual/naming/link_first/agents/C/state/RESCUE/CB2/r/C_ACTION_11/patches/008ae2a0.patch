@@ -1,0 +1,67 @@
+diff --git a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
+index 5222879..fa22b59 100644
+--- a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
++++ b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
+@@ -8,31 +8,36 @@
+ // Callees: operator new(unsigned int) (import thunk 0x00BFEA1A), CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&) 0x0062EBC0
+ //   (??0CCreatureActionBase@@QAE@ABV0@@Z, catalog-bound and in Ego_r.pdb), CCountedPointer<NCreatureMode::CModeSitBase>::CCountedPointer(const CCountedPointer&) 0x008AA6A0 (??0?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@QAE@ABV0@@Z, unbound in the catalog; FableWin.pdb spelling).
+ // Layout: retail CCreatureActionBase is 0xA8 bytes (12-byte STLport containers; Ego_r.pdb 0xB4), so PSitMode (Ego_r.pdb's only own
+-//   member, CCountedPointer<NCreatureMode::CModeSitBase>) sits at +0xA8 and the class is 0xB0 bytes. Local model: the generated engine headers for these
+-//   classes carry the Ego_r (Dinkumware) layout and a data-member vptr, which cannot give the retail offsets or a vtable store.
+-namespace NCreatureMode { class CModeSitBase; }
+-class CCPPointerInfo;
+-template <class T> class CCountedPointer {      // 8 bytes (Ego_r.pdb)
+-public:
+-    CCountedPointer(const CCountedPointer<T>& other);   // out of line
+-    T*              Data;
+-    CCPPointerInfo* Info;
+-};
+-class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
+-public:
+-    CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
+-    virtual ~CCreatureActionBase();
+-    unsigned char _body[0xA8 - 4];
+-};
+-
+-class CCreatureAction_SitDown : public CCreatureActionBase {
+-public:
+-    virtual ~CCreatureAction_SitDown();
+-    virtual CCreatureActionBase* Clone() const;     // slot 11
+-    CCountedPointer<NCreatureMode::CModeSitBase> PSitMode;   // +0xA8
+-};
+-
++//   member, CCountedPointer<NCreatureMode::CModeSitBase>) sits at +0xA8 and the class is 0xB0 bytes.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_SITDOWN
++#define FABLE_RETAIL_CCREATUREACTION_SITDOWN_RTTI_DECLS
++#define FABLE_RETAIL_CCREATUREACTION_SITDOWN_IMPLICIT_DTOR
++#define FABLE_RETAIL_VT_CCREATUREACTION_SITDOWN
++#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_CCOUNTEDPOINTER_COPY_DECL_ONLY
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_SitDown.h"
+ CCreatureActionBase* CCreatureAction_SitDown::Clone() const
+ {
+     return new CCreatureAction_SitDown(*this);
+-}
+\ No newline at end of file
++}
++
++namespace {
++void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

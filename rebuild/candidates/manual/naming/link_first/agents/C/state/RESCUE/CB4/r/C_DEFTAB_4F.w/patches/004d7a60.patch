@@ -1,7 +1,7 @@
 --- a/rebuild/src/compiled/00/4d/CCreatureNavigationDef_CCreatureNavigationDef_004d7a60.cpp
 +++ b/rebuild/src/compiled/00/4d/CCreatureNavigationDef_CCreatureNavigationDef_004d7a60.cpp
-@@ -1,33 +1,5 @@
-+// CCreatureNavigationDef::CCreatureNavigationDef() -- the implicit constructor: the constructor of the base class, the members' own constructors and the class table 0x0123E98C
+@@ -1,33 +1,22 @@
++// CCreatureNavigationDef::CCreatureNavigationDef() -- the implicit constructor: the constructor of the base class, then the class table 0x0123E98C
  // Leaf: ??0CCreatureNavigationDef@@QAE@XZ
 -// CCreatureNavigationDef::CCreatureNavigationDef() -- base CSubDefClassBase() then this class's vtable
 -// Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCreatureNavigationDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
@@ -28,13 +28,24 @@
 -    : CSubDefClassBase()
 -{
 -}
--
--namespace {
--// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
--#pragma inline_depth(0)
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D7A60, 18 bytes.
++// Name: FableWin.pdb 0x01B97007 (one PDB). Ego_r.pdb and FableWin.pdb mark the constructor as the compiler's own, so none is declared.
++// Table: 0x0123E98C, written whole; the class is that of the shared header, with the switches of its Alloc 0x004DA871.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_ALLOC
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS
++#include "fable_string.h"
++#include "engine/CCreatureNavigationDef.h"
+ 
+ namespace {
+ // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+ #pragma inline_depth(0)
 -void* ReferenceConstructor() { return new CCreatureNavigationDef(); }
--#pragma inline_depth()
--}
-+// Name: FableWin.pdb 0x01B97007 (one PDB).
-+// TU: VC7.1 writes it in the unit of 0x004DA871, where Alloc expands it; included below with no code of its own (Option S).
-+#include "../src/compiled/00/4d/CCreatureNavigationDef_Alloc_004da871.cpp"
++void* ReferenceConstructor() { return new CCreatureNavigationDef; }
+ #pragma inline_depth()
+ }

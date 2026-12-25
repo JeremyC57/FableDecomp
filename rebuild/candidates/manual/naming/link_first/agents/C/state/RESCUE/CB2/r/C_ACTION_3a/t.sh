@@ -1,1 +1,0 @@
-S=/tmp/claude-0/s/912842151751/scratchpad; MYL=$S/lanes/CB2; A=$MYL/r/C_ACTION_3; . $MYL/e.sh; python3 $A/gen.py || exit 1; cd $S/wt_cb2_h; TT=wt_cb2_h XF="-IZ:$A/inc" nice -n 19 bash $MYL/tools/try1.sh C_ACTION_3 ${@:-$(cat $A/e_rows.txt)} > $A/try.out 2>&1; sed 's#Z:/tmp.claude-0.s.912842151751.scratchpad.lanes.CB2.r.C_ACTION_3.##g' $A/try.out | grep -v "^    " | cut -c1-260

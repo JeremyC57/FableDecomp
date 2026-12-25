@@ -1,0 +1,9 @@
+008ca780	CCombatActionBase CCreatureAction_NymphTeleportLimboBase CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_NymphTeleportIntoLimbo.h engine/CCreatureAction_NymphTeleportOutOfLimbo.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008ca7c0	CCombatActionBase CCreatureAction_NymphTeleportLimboBase CSoundPair	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008ca800	CCombatActionBase CCreatureAction_NymphTeleportIntoLimbo CSoundPair	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008ca860	C3DVector CCombatActionBase CCreatureAction_NymphTeleportOutOfLimbo CSoundPair	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008ca960	CCombatActionBase CCreatureAction_NymphTeleportLimboBase	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008ca9c0	CCombatActionBase CCreatureAction_NymphTeleportIntoLimbo	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008ca9e0	CCombatActionBase CCreatureAction_NymphTeleportOutOfLimbo	-	-	../src/compiled/00/8c/CCreatureActionNymphTeleportLimboBase_CCreatureActionNymphTeleportLimboBase_008ca780.cpp
+008caad0	CCombatActionBase CCreatureAction_NymphTeleportOutOfLimbo	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_NymphTeleportOutOfLimbo.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+008cab70	CCombatActionBase CCreatureAction_NymphTeleportIntoLimbo	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_NymphTeleportIntoLimbo.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h

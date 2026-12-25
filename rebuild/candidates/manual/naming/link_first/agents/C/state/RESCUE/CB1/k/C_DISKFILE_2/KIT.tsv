@@ -2,12 +2,16 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00401f30	C_DISKFILE_2	self	self	hand_port	?GFGetBuildNumber2@@YAXXZ	00401f30	
 0040d350	C_DISKFILE_2	self	self	hand_port	?Load@CUserProfileManager@@QAEXXZ	0040d350	
 00446be0	C_DISKFILE_2	self	self	hand_port	??1CGamePlayerInterface@@UAE@XZ	00446be0	
+00486189	C_DISKFILE_2	binder	binder	hand_port	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	009e94a0	
+004ab490	C_DISKFILE_2	binder	binder	hand_port	??1?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ	004fe030	
 004fe030	C_DISKFILE_2	self	self	hand_port	?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z	004fe030	
-00501d30	C_DISKFILE_2	self	self	hand_port	?GetLevelFilesFromWorldFile@CWorldMap@@IAEXABVCWideString@@AAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00501d30	
 006f9be0	C_DISKFILE_2	self	self	hand_port	?Save@CManager@NAnimationEvents@@QAEXABVCWideString@@@Z	006f9be0	
 0071b840	C_DISKFILE_2	self	self	hand_port	?CopyCustomTattooToUserDir@CTattooDef@@QBE_NXZ	0071b840	
 0071c360	C_DISKFILE_2	self	self	hand_port	?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ	0071c360	
 00885f50	C_DISKFILE_2	self	self	hand_port	??0CEnvironmentLookupTexture@NEnvironmentInternal@@QAE@VCWideString@@@Z	00885f50	
+0099a300	C_DISKFILE_2	binder	binder	hand_port	??1CBaseClassNonCopyable@@MAE@XZ	00446be0	
+0099a6a0	C_DISKFILE_2	binder	binder	hand_port	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	009cc9f0	
+0099aa90	C_DISKFILE_2	binder	binder	hand_port	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	00b2c8e0	
 009a7720	C_DISKFILE_2	self	self	hand_port	?CreateRetailBank@CBankFileManager@@AAEXABVCWideString@@@Z	009a7720	
 009cbc50	C_DISKFILE_2	self	self	hand_port	?GetLastModifiedTime@CBankFile@@MAE?AVCDateAndTime@@ABVCCharString@@@Z	009cbc50	
 009cc9f0	C_DISKFILE_2	self	self	hand_port	?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	009cc9f0	
@@ -25,9 +29,3 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00ae8680	C_DISKFILE_2	self	self	hand_port	?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ	00ae8680	
 00aeac90	C_DISKFILE_2	self	self	hand_port	?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z	00aeac90	
 00b2c8e0	C_DISKFILE_2	self	self	hand_port	?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ	00b2c8e0	
-004046b0	C_DISKFILE_2	binder	binder	hand_port	??1?$_List_base@VCStringParserCommentBoundaries@@V?$allocator@VCStringParserCommentBoundaries@@@std@@@std@@QAE@XZ	00501d30	
-00486189	C_DISKFILE_2	binder	binder	hand_port	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z	009e94a0	
-00553603	C_DISKFILE_2	binder	binder	hand_port	??1CBaseClassNonCopyable@@MAE@XZ	00446be0	
-0099a6a0	C_DISKFILE_2	binder	binder	hand_port	?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z	009cc9f0	
-0099aa90	C_DISKFILE_2	binder	binder	hand_port	?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z	00b2c8e0	
-0129aaf4	C_DISKFILE_2	binder	binder	hand_port	?NullChar@CCharString@@1DB	00501d30	

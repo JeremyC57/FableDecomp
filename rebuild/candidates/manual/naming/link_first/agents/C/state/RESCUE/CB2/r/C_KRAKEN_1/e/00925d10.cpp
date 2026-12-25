@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowChargeLoop::Clone() -- new CCreatureAction_KrakenLowChargeLoop(*this) with the implicit copy constructor inlined (base copy @ 0x0062F3B0 + 2 dword members)
-// Leaf: ?Clone@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UBEPAVCCreatureActionBase@@XZ
+// Leaf: ?Clone@CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925D10, oracle length 71 bytes.
 // Retail bytes:  push esi ; push edi ; push 0x11c ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; mov dword ptr [esi],offset CCreatureAction_KrakenLowChargeLoop::`vftable' ; mov eax,[edi+0x114] ; mov [esi+0x114],eax ; mov eax,[edi+0x118] ; mov [esi+0x118],eax ; pop edi ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
 // Virtual clone of a class that adds 2 members to its base: the implicit copy constructor

@@ -47,6 +47,7 @@ symbol	row	use	verdict
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0092e810	references	ORPHAN
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0093f3c0	references	ORPHAN
 ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z	0093fcd0	references	ORPHAN
+??1CCreatureAction_GiveMoneyToThing@@UAE@XZ	007ed560	defines	ORPHAN
 ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z	008c3c80	defines	ORPHAN
 ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z	00855df0	defines	ORPHAN
 ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	009572a0	defines	ORPHAN
@@ -61,6 +62,8 @@ symbol	row	use	verdict
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	0074dbb0	defines	ORPHAN
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	0074df50	defines	ORPHAN
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	007fe040	defines	ORPHAN
+?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z	00936c70	references	ORPHAN
+?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z	009378f0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fbb0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fdf0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00951fb0	references	ORPHAN
@@ -71,3 +74,5 @@ symbol	row	use	verdict
 ?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ	0074dfd0	references	ORPHAN
 ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	0085bc20	references	ORPHAN
 ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	0085bc80	references	ORPHAN
+?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z	004dacad	references	ORPHAN
+?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z	004dc32e	references	ORPHAN

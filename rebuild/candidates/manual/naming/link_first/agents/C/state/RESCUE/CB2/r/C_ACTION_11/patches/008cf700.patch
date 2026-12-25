@@ -1,0 +1,108 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeInto_FinishAction_008cf700.cpp b/rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeInto_FinishAction_008cf700.cpp
+index b75e2d3..a7c5a9f 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeInto_FinishAction_008cf700.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionTentacleStrikeInto_FinishAction_008cf700.cpp
+@@ -12,67 +12,41 @@
+ // StartTick = -1, Interrupt = false, StartHealth = 0 through the zero register shared with the CSoundPair() temporary.
+ // Layout: Ego_r.pdb PTCTentacle +0x12c (retail +0x114); CCreatureAction_TentacleStrikeLoop StartTick / Interrupt /
+ // StartHealth at PDB +0x12c / +0x130 / +0x134, retail +0x114 / +0x118 / +0x11c (CCombatActionBase 0x114 in retail).
+-class CTCBase;
++// Class (account C, 2026-12-25): the shared headers in place of the local copies of the action classes; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
++#define FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKELOOP_INLINE_CTOR
++#define FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEINTO_INLINE_CTOR
++#define FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEINTO_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEINTO_CONSTRUCTORS
+ #include "engine/CThing.h"
+ #include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
++#include "engine/CTCCreatureModeManager.h"
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_TentacleStrikeLoop.h"
++#include "engine/CCreatureAction_TentacleStrikeInto.h"
+ 
+-class CTCCreatureModeManager { public:
+-    bool AddMode(unsigned long mode);           // 0x0073AE10
+-};
+ class CTCKrakenTentacle { public:
+     void QueueStrikeDamage();                   // 0x007F1170
+ };
+ 
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-
+-class CCombatActionBase;
+-// Naming (NF442 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+-//   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+-//   0x006644F0 ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCreatureActionBase@@@Z (was ?SetCurrentAction@CThingCreatureBase@@QAE_NABVCCombatActionBase@@@Z)
+-class CCreatureActionBase;
+-class CThingCreatureBase : public CThing { public:
+-    bool SetCurrentAction(CCreatureActionBase const&);   // 0x006644F0
+-};
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _pad04[4];                    // +0x04
+-    CIntelligentPointer<CThingCreatureBase> PCreature;          // +0x08 CIntelligentPointer<CThingCreatureBase>
+-    unsigned char _pad10[0x114 - 0x10];         // +0x10
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-    virtual ~CCombatActionBase();                       // 0x0062E900
+-protected:
+-    virtual void FinishAction();                // 0x00859A20 ?FinishAction@CCombatActionBase@@MAEXXZ (Ego_r.pdb + FableWin.pdb: protected virtual)
+-public:
+-};
+-
+-class CCreatureAction_TentacleStrikeLoop : public CCombatActionBase { public:   // vtable 0x01284EF4
+-    long  StartTick;                            // +0x114
+-    bool  Interrupt;                            // +0x118
+-    float StartHealth;                          // +0x11c
+-    virtual void v00();
+-    CCreatureAction_TentacleStrikeLoop(CThingCreatureBase* owner)
+-        : CCombatActionBase(*owner, 150, CSoundPair()), StartTick(-1), Interrupt(false), StartHealth(0) { }
+-};
+-
+-class CCreatureAction_TentacleStrikeInto : public CCombatActionBase { public:
+-    CTCKrakenTentacle* PTCTentacle;             // +0x114 (PDB +0x12c)
+-    virtual void FinishAction();                // ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ (Ego_r.pdb + FableWin.pdb: public virtual)
+-};
+-
+ void CCreatureAction_TentacleStrikeInto::FinishAction()
+ {
+     CCombatActionBase::FinishAction();
+@@ -80,5 +54,5 @@ void CCreatureAction_TentacleStrikeInto::FinishAction()
+     if (PCreature.Get()->GetTC(TCI_ENTITY_MODE_MANAGER, &modeManager))
+         modeManager->AddMode(0x53);
+     PTCTentacle->QueueStrikeDamage();
+-    PCreature.Get()->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_TentacleStrikeLoop(PCreature.Get()))));
+-}
+\ No newline at end of file
++    PCreature.Get()->SetCurrentAction(CCreatureAction_TentacleStrikeLoop(*PCreature.Get()));
++}

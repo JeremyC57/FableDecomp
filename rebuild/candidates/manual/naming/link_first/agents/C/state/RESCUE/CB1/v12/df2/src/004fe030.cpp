@@ -20,6 +20,7 @@
 #include "fable_compiler.h"
 #include <stdlib.h>
 // Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<CThing*> 0x004AB490: body visible, called out of line
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CDISKFILEWIN32
@@ -51,18 +52,7 @@ template <> class vector<CCharString, allocator<CCharString> > { public:        
     }
 };
 }
-struct SListNode { SListNode* _M_next; SListNode* _M_prev; void* _M_data; };
-struct CThingList {                                    // STLport list<> (12-byte nodes)
-    SListNode* _M_node;
-    CThingList()
-    {
-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node = node;
-    }
-    ~CThingList();                                     // 0x004AB490
-};
+class CThing;
 
 class CThingManager { public:
     unsigned char _pad[0x80];
@@ -102,20 +92,8 @@ class CWorldMap { public:
     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
 };
 
-// R&D I-3 sweep: a same-TU auto_inline(off) body for the list dtor 0x004AB490 (frees its own nodes) makes the per-map
-// list non-escaping, so the int->float temporary shares the list header's frame word (frame 0x48) as in retail.
-#pragma auto_inline(off)
-CThingList::~CThingList()
-{
-    SListNode* node = _M_node->_M_next;
-    while (node != _M_node) {
-        SListNode* next = node->_M_next;
-        free(node);
-        node = next;
-    }
-    free(_M_node);
-}
-#pragma auto_inline(on)
+// The body of the list destructor 0x004AB490 is visible and the call stays: the per-map list does not escape, so the int->float temporary shares the
+// frame word of the list header (frame 0x48), as in Fable.exe.
 void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filename)
 {
     CCharString script;
@@ -125,7 +103,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
         NProgressDisplay::DisplayProgress("Compiling global things", (float)i / (float)(Maps.size() + 1), false, false);
         CMapInfo& map = Maps[i];
         if (map.Used && map.LoadedOnPlayerProximity) {
-            CThingList things;
+            std::list<CThing*> things;
             LoadLoadableGlobalThingsForLevel(i);
             script += "NEWMAP " + GFIntToCharString(i) + "\r\n";
             std::vector<CCharString> names;

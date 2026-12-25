@@ -69,6 +69,7 @@ B['00699b00']='\n'.join(h)+"""
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
 #define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
 #define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
@@ -89,6 +90,13 @@ B['00699b00']='\n'.join(h)+"""
 
 namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8
 
+// The constructor (0x0069DFE0) is written here: FableWin.pdb has it in game_camera_manager.obj, the object of this function.
+NCameraModes::CScriptedControl::CScriptedControl(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def,
+                                                 CCountedPointer<CScriptModuleBase>& pbase)
+    : CBase(cam_man, cam_mode_def), PScriptModule(pbase), ObservedThingMeshHeightOnInit(1.0f)
+{
+}
+
 void CGameCameraManager::PreloadScriptedCamera(CCountedPointer<NCameraModes::CScriptModuleBase> module)
 {
     CCamera savedCamera(Camera);
@@ -103,5 +111,23 @@ void CGameCameraManager::PreloadScriptedCamera(CCountedPointer<NCameraModes::CSc
     OldCamera = savedOldCamera;
 }
 """
+
+# 00636e90: the camera classes and the world come from the shared headers
+t=open(C+'00636e90.head.cpp',encoding='latin-1').read()
+i=t.index('class CGameCameraManager;\nnamespace NCameraModes {'); j=t.index('void CPlayer::InitModeViewHero'); t=t[:i]+"""#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
+#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+#include "engine/CWorld.h"
+#include "engine/CAIGameCameraBase.h"
+#include "engine/CGameCameraManager.h"
+#include "engine/NCameraModes_CMoveOnCylinder.h"
+
+"""+t[j:]
+a='((CWorld*)World)->CameraSource->GetCameraManager(&camera);'; assert t.count(a)==1
+t=t.replace(a,'World->GetGameCamera()->GetCameraManager(&camera);')
+a='new NCameraModes::CMoveOnCylinder(camera, def)'; assert t.count(a)==1
+t=t.replace(a,'new NCameraModes::CMoveOnCylinder(*camera, def)')
+a='#define FABLE_RETAIL_CGAMEDEFINITIONMANAGER\n'; assert t.count(a)==1
+t=t.replace(a,a+'#define FABLE_RETAIL_CWORLD\n#define FABLE_RETAIL_CAIGAMECAMERABASE\n#define FABLE_RETAIL_CINTELLIGENTPOINTER\n#define FABLE_RETAIL_C2DVECTOR\n#define FABLE_RETAIL_CCAMERA_CTORS\n#define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR\n#define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL\n#define FABLE_RETAIL_CGAMECAMERAMANAGER_PUSHCAMERAMODE\n')
+B['00636e90']=t
 for a,t in B.items(): open(C+'e/%s.cpp'%a,'w',encoding='latin-1').write(t)
 print(' '.join(B))

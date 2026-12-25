@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/4e/CWhisperBattleDef_Copy_004e4648.cpp
 +++ b/rebuild/src/compiled/00/4e/CWhisperBattleDef_Copy_004e4648.cpp
-@@ -1,24 +1,17 @@
+@@ -1,24 +1,20 @@
 -// Leaf: ?CWhisperBattleDef_Copy@@YIXPAVCCardDef@@HPBVCDefClassBase@@@Z
 -#pragma optimize("s",on)
 -// CCardDef::Copy  0x004ec0f0
@@ -36,6 +36,9 @@
 -    BaseCopy(self, edx_, src);
 -    self->f3c = ((CCardDef const*)src)->f3c;
 -    self->CardName = ((CCardDef const*)src)->CardName;
-+    *this = *(const CWhisperBattleDef*)other;
++    const CWhisperBattleDef& source = *(const CWhisperBattleDef*)other;
++    CParentDefClassBase::operator=(source);
++    NumGetHitsBeforeSommersault = source.NumGetHitsBeforeSommersault;
++    NumPhase2Potions = source.NumPhase2Potions;
  }
 -// Stand-in (owner rule 2026-11-05): CWhisperBattleDef_Copy for CWhisperBattleDef::Copy; RTTI vtable slot ?Copy@CWhisperBattleDef@@UAEXPBVCDefClassBase@@@Z + PDB name set (fablewin).

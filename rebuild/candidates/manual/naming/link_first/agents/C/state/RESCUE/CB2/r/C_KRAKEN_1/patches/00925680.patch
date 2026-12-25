@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_CCreatureActionKrakenLowAttackOutOf_00925680.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_CCreatureActionKrakenLowAttackOutOf_00925680.cpp
-index fb69a39..09b08bc 100644
+index fb69a39..eaed487 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_CCreatureActionKrakenLowAttackOutOf_00925680.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_CCreatureActionKrakenLowAttackOutOf_00925680.cpp
 @@ -1,42 +1,13 @@
 -// CCreatureAction_KrakenLowAttackOutOf::CCreatureAction_KrakenLowAttackOutOf(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), then animation "OUT_OF_ATTACK_LOW"
 +// CCreatureAction_KrakenLowAttackOutOf::CCreatureAction_KrakenLowAttackOutOf(CThingCreatureBase& creature) -- base CCombatActionBase(creature, 150, zeroed CSoundPair), then animation "OUT_OF_ATTACK_LOW"
-+// Leaf: ??0CCreatureAction_KrakenLowAttackOutOf@?A0x@@QAE@AAVCThingCreatureBase@@@Z
++// Leaf: ??0CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925680, oracle length 90 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

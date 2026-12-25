@@ -482,3 +482,11 @@ When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, ha
 - C_PKTABLES_1: 115 rows, strong destructors; 00c31e80/90 moved to pk2x. pk2x = draft for C_PKTABLES_2 (IDataStream/CMemoryStream, 7 rows EQUAL: 00c31e80 e90 eb0 f00 f60 2040 + 00c17940; unwind 01214190 012141a2).
 - C_SOUNDMGR_1: v12/sm/readme.tpl + readme_sm.py; trial checks pm/sm2.out.
 - New check before every sha: research/access.py KIT OBJDIR; t/afterpre.sh KIT runs the rest.
+25 Dec 14:30 UTC: C_UITABLES_4 GATES_PASS, queued by A. C_DEFTAB_3F accepted f69c1290, gate started 14:30 in wt_cb4_t (r/gate_3F.out). C_PKTABLES_1 rebuild in W since 14:08 (23 /EHsc rows). NEW ORDER for the libpk lists: kit C_PKLISTS_1 (v12/pkl, 126 rows: slot homes of the lists get their names) BEFORE C_PKTABLES_2 (v12/pk2, 89 rows, all EQUAL). C_DISKFILE_2 README draft written, waits until U4 has LANDED (main tells).
+
+## 25 Dec 15:25 UTC
+- C_DEFTAB_3F landed. C_DISKFILE_2: third build in W (0x004FE030 takes std::list<CThing*>, one more binding line 0x004AB490); then moves, pre, allchecks (never clean W before ALLCHECKS END), afterpre, 7b, access, README (v12/df2/readme.tpl), sha. Unused ~list copy in 00501d30: README text there; tell main the line.
+- C_PKTABLES_1: run4 all clean (0 clash, slot0 fine, kitname 0). Next in W: hdr+flag commit, build.
+- C_PKLISTS_1: 132 rows now (00c24990 00c249a0 00c249c0 claimed; unit 00c25c60 + two operators thin); run3.out = checks; README generator fixed.
+- C_PKTABLES_2: 96 rows compile, run2.out; bad slots only because C_PKLISTS_1's names are not landed; 17 GONE lines to write (abstract base tables).
+- C_DEFTAB_4F: 004e4648 rewritten (siblings' spelling); pm/d4re2.sh = prep, qk of all rows, tests, queue8.

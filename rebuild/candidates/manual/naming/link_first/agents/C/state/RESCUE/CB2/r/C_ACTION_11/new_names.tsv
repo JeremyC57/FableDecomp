@@ -1,0 +1,6 @@
+008cfae0	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+008cc4c0	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+008cc4e0	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
+008ac330	??_GCCreatureAction_SitDown@@UAEPAXI@Z
+008abaa0	??1CCreatureAction_SitDown@@UAE@XZ
+008ab9d0	??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z

@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackInto::OnAnimationLoaded() -- base OnAnimationLoaded, then ActionTime = three quarters of TotalTime
-// Leaf: ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0xe2035276@@UAEXXZ
+// Leaf: ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923CD0, length 32 bytes. OnAnimationLoaded is vtable slot 68 (protected `MAE`); the base is called directly here.
 // Callees: CCombatActionBase::OnAnimationLoaded @ 0x00859EF0 (direct base call).
 // Shape: `lea eax,[eax+eax*2]` then the signed divide-by-4 sequence (`cdq ; and edx,3 ; add ; sar 2`): a long `* 3 / 4`.

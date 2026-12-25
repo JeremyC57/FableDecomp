@@ -11,6 +11,8 @@
 // One of 13 bodies of this shape.
 // Naming (NF457, r454b): the constructor takes `CThingCreatureBase&`, ??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@@Z as both PDB name sets (Ego_r + FableWin) spell it (was ??0CCreatureAction_NymphTeleportLimboBase@@QAE@PAVCThingCreatureBase@@@Z); a reference passes the same pointer, so the object is unchanged.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+// File: the constructors of the three classes stand in one source file (combat_action_nymph.obj in Ego_r.pdb and FableWin.pdb), written out of line in this
+//   order; the compiler expands the first one in the two derived constructors. The rows 0x008CA7C0, 0x008CA800 and 0x008CA860 include this file.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -26,14 +28,32 @@
 #define FABLE_RETAIL_KRAKEN_ROAR
 #define FABLE_RETAIL_CCREATUREACTION_NYMPHTELEPORTLIMBOBASE_VIRTUAL_MODEL
 #define FABLE_RETAIL_CCREATUREACTION_NYMPHTELEPORTLIMBOBASE_CONSTRUCTORS
+#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
-#include "engine/CCreatureAction_NymphTeleportLimboBase.h"
-namespace {
-#pragma inline_depth(0)
-void* ReferenceConstructor(CThingCreatureBase& owner) { return new CCreatureAction_NymphTeleportLimboBase(owner); }   // the constructor is inline in the class: this makes the compiler write its copy
-#pragma inline_depth()
+#include "engine/CCreatureAction_NymphTeleportIntoLimbo.h"
+#include "engine/CCreatureAction_NymphTeleportOutOfLimbo.h"
+CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase& owner)
+    : CCombatActionBase(owner, 150, CSoundPair())
+{
+}
+CCreatureAction_NymphTeleportLimboBase::CCreatureAction_NymphTeleportLimboBase(CThingCreatureBase& owner, CThingCreatureBase& target)
+    : CCombatActionBase(owner, target, 150, CSoundPair())
+{
+}
+CCreatureAction_NymphTeleportIntoLimbo::CCreatureAction_NymphTeleportIntoLimbo(CThingCreatureBase& owner)
+    : CCreatureAction_NymphTeleportLimboBase(owner)
+{
+    {
+        CCharString name("TELEPORT_INTO_LIMBO", -1);
+        SetCombatAnimation(name);
+    }
+}
+CCreatureAction_NymphTeleportOutOfLimbo::CCreatureAction_NymphTeleportOutOfLimbo(CThingCreatureBase& owner, const C3DVector* newPos)
+    : CCreatureAction_NymphTeleportLimboBase(owner)
+    , NewPos(newPos ? *newPos : owner.GetPos())
+{
 }

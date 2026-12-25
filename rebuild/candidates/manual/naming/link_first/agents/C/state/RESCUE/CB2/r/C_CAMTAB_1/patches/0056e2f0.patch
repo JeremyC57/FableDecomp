@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/56/NCameraModesCCameraPointModeBase_scalardeletingdestructor_0056e2f0.cpp b/rebuild/src/compiled/00/56/NCameraModesCCameraPointModeBase_scalardeletingdestructor_0056e2f0.cpp
+index 3f2f601..2305d5d 100644
+--- a/rebuild/src/compiled/00/56/NCameraModesCCameraPointModeBase_scalardeletingdestructor_0056e2f0.cpp
++++ b/rebuild/src/compiled/00/56/NCameraModesCCameraPointModeBase_scalardeletingdestructor_0056e2f0.cpp
+@@ -17,42 +17,18 @@
+ // Shape: a user (empty) inline virtual destructor stores the vtable (scheduled after the member's `lea`);
+ // the intelligent pointer's generated destructor calls the base destructor directly; then the out-of-line
+ // base destructor; a `new` factory pulls the `??_G` into the TU.
+-class CThing;
+-
+-struct CBaseIntelligentPointer {
+-    virtual void v00();
+-    void* PItem;                                         // +0x04
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                          // 0x00A01C10
+-};
+-
+-struct CIntelligentPointer : CBaseIntelligentPointer {  // CIntelligentPointer<CThing const>
+-    virtual void v00();
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-namespace NCameraModes {
+-
+-struct CBase {
+-    CBase();
+-    virtual ~CBase();                          // 0x0056E0E0
+-    unsigned char _body[0xa4 - 4];
+-};
+-
+-struct CCameraPointModeBase : CBase {
+-    CIntelligentPointer PCameraPoint;                    // +0xa4
+-    C3DVector           Pos;                             // +0xac
+-    float               FOV;                             // +0xb8
+-    bool                CutInto;                         // +0xbc
+-    bool                CutOutOf;                        // +0xbd
+-protected:
+-    virtual ~CCameraPointModeBase() {}
+-};
+-
+-} // namespace NCameraModes
+-
+-NCameraModes::CCameraPointModeBase* NewCameraPointModeBase()
+-{
+-    return new NCameraModes::CCameraPointModeBase;
+-}
+\ No newline at end of file
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#define FABLE_RETAIL_NCAMERAMODES_CCAMERAPOINTMODEBASE_DTOR_INLINE
++#include "engine/NCameraModes_CCameraPointModeBase.h"
++
++namespace {
++// Scaffolding, not retail: with this explicit call the compiler emits ~CCameraPointModeBase and expands it in the deleting destructor.
++// The destructor is protected, so the call stands in a derived class. Internal to this file; never called.
++struct CReference : NCameraModes::CCameraPointModeBase { static void ReferenceDestructor(CReference& a); };
++void CReference::ReferenceDestructor(CReference& a) { a.CCameraPointModeBase::~CCameraPointModeBase(); }
++}

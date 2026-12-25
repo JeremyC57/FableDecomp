@@ -12,6 +12,9 @@
 // Increment first; EndFrame adds the ORIGINAL frames argument to the world frame.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
 #include "engine/NCameraModes_CScriptModuleFullTransition.h"
 
 NCameraModes::CScriptModuleFullTransition::CScriptModuleFullTransition(const C3DVector& start_look_at, const C3DVector& start_pos,

@@ -7,7 +7,6 @@
 008c5b30	CCreatureAction_WaspQueenDie	-	-	engine/CCreatureAction_WaspQueenDie.h
 008c9cc0	CCharString CCombatActionBase CCreatureAction_HobbeLungeAttack CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_HobbeLungeAttack.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008c9d20	CBase_00857e40 CCreatureAction_HobbeLungeAttack	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_HobbeLungeAttack.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
-008cc370	CCombatActionBase CCreatureAction_SheatheWeapons CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_SheatheWeapons.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ccbd0	CCombatActionBase CCreatureAction_BalverineDropInFromSky CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BalverineDropInFromSky.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ccc10	CCombatActionBase CCreatureAction_BalverineDropInFromSky CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BalverineDropInFromSky.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ccc50	CBase_00857e40 CCreatureAction_BalverineLungeAttack	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BalverineLungeAttack.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h

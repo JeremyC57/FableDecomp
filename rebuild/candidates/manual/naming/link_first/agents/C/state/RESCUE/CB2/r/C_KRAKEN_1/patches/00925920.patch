@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
-index da6e60a..d910c50 100644
+index da6e60a..12db815 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarLoop_CCreatureActionKrakenRoarLoop_00925920.cpp
 @@ -1,40 +1,12 @@
  // CCreatureAction_KrakenRoarLoop::CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long loopNum) -- CCombatActionBase(creature, 150, zeroed CSoundPair), LoopNum, then the combat animation "ROAR_LOOP"
 -// Leaf: ??0CCreatureAction_KrakenRoarLoop@?A0x
-+// Leaf: ??0CCreatureAction_KrakenRoarLoop@?A0x@@QAE@AAVCThingCreatureBase@@J@Z
++// Leaf: ??0CCreatureAction_KrakenRoarLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@J@Z
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00925920, 100 bytes, thiscall, `ret 8`.
  // Identity (proven): it stores vtable 0x01291494 (RTTI .?AVCCreatureAction_KrakenRoarLoop@?A0x29922355@@) after the CCombatActionBase constructor 0x00858030; Ego_r.pdb ??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z; Ego_r.pdb member LoopNum (the last field; retail +0x114); animation literal 0x012915D8 "ROAR_LOOP".
  // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CCharString::CCharString(

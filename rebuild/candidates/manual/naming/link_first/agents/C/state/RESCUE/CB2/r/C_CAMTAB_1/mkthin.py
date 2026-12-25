@@ -11,8 +11,8 @@ T=[('005ed120','005ed070',D(M+'Base')),('005ed150','005ed070',G(M+'Base')),('005
 # rows to be added: stand-in names in table slots
 ('00718810','00852d10',G(M+'GoToLookAt')),('00854450','00852d90',G(M+'TransitionBetweenPoints')),('005ed420','005ed240',G(M+'TavernGame')),('008aaed0','008aae80',G(M+'Dolly')),('008aaf30','008aaef0',G(M+'DollyThing')),
 ('007ab4b0','007ab450',G(M+'CameraOnAStick')),('008545b0','008525f0',G(M+'FullTransition')),('008545d0','00852710',G(M+'Spline')),('00854580','008530b0',G(M+'OpenGate')),
-('0069e700','0069dfe0',G('CScriptedControl')),('0087b640','00879620',G('CProjectileWeapon')),('00873490','00873200',G('CZTargetNew')),('00873b40','008738f0',G('CFirstPerson')),('00874e70','00874e00',G('CPCMouseLook')),
-('00873b20','00873a10',G('CSimplePointBase')),('0069e6b0','0069de30',G('CStringAndCage')),('008734c0','008733d0',G('CSACCombat'))]
+('0069e700','00699b00',G('CScriptedControl')),('0069dfe0','00699b00','??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z'),('0087b640','00879620',G('CProjectileWeapon')),('00873490','00873200',G('CZTargetNew')),('00873b40','008738f0',G('CFirstPerson')),('00874e70','00874e00',G('CPCMouseLook')),
+('00873b20','00873a10',G('CSimplePointBase')),('0069e6b0','0069de30',G('CStringAndCage')),('008734c0','008733d0',G('CSACCombat')),('0056e1f0','0056e0e0',G('CBase')),('00637830','00636e90',G('CMoveOnCylinder')),('0056d6e0','0056e0e0','??1CPhysicsState@NCameraModes@@QAE@XZ'),('0056cf20','0056e0e0','??1?$_List_base@U?$pair@VC3DVector@@M@std@@V?$allocator@U?$pair@VC3DVector@@M@std@@@2@@std@@QAE@XZ'),('00874cc0','00874e00','??1?$_List_base@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@XZ')]
 if __name__=='__main__':
     for a,p,n in T:
         h=[l for l in head(a) if not re.match(r'// Leaf:',l)] or ['// (no comment at HEAD)']

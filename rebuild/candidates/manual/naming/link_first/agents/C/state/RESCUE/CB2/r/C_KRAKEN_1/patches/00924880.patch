@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_FinishAction_00924880.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_FinishAction_00924880.cpp
-index 73ee93a..220c0b5 100644
+index 73ee93a..ef0c74b 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_FinishAction_00924880.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_FinishAction_00924880.cpp
 @@ -1,5 +1,5 @@
  // CCreatureAction_KrakenLowPoseInto::FinishAction() -- base FinishAction, then make the low charge loop (loop 0) the owner's current action while the target is alive, else the low attack "out of" action
 -// Leaf: ?FinishAction@
-+// Leaf: ?FinishAction@CCreatureAction_KrakenLowPoseInto@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ
  // Grade: RELOCATION_MATCH -- retry wave 2 (sec4): the target's dead test through CThing::IsDead() const (Ego_r.pdb
  //   ?IsDead@CThing@@QBE_NXZ, a bool over the +0x91 bit) resolves the &PTarget edi / ebx register tie (shrink-wrapped push ebx).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924880, length 172 bytes (+ int3 padding), vtable slot 4 of 0x01290854

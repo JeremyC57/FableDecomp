@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_CProjectileWeapon_00879620.cpp b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_CProjectileWeapon_00879620.cpp
+index eddde01..ea6b193 100644
+--- a/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_CProjectileWeapon_00879620.cpp
++++ b/rebuild/src/compiled/00/87/NCameraModesCProjectileWeapon_CProjectileWeapon_00879620.cpp
+@@ -9,54 +9,16 @@
+ // ShotFiredTimer +0xa4, Finished +0xa8, Attractors +0xf0, MaxZoomInFOV +0xfc, MinZoomInFOV +0x100.
+ // Shape: the Finished byte is scheduled before the vtable store, ShotFiredTimer = -1 and the vector's inline
+ // zeroing constructor after it; the float arguments move through edx/eax.
+-class CGameCameraManager;
+-class CCameraModeDef;
+-template <class T> class CDefPointer { public:
+-    T* m_pDef;
+-};
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_C3DVECTOR_PACKED
++#define FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER
++#define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#include "engine/NCameraModes_CProjectileWeapon.h"
+ 
+-#include "engine/C3DVector.h"
+-
+-struct C3DVectorVector {                                    // retail std::vector<C3DVector> (12 bytes)
+-    C3DVector* m_pFirst;
+-    C3DVector* m_pLast;
+-    C3DVector* m_pEnd;
+-    C3DVectorVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+-};
+-
+-namespace NCameraModes {
+-
+-struct CCameraModeBase {
+-    CCameraModeBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+-    virtual void v00();
+-    unsigned char _body[0xa0];                              // +0x04 .. +0xa4
+-};
+-
+-class CProjectileWeapon : public CCameraModeBase { public:                // vtable 0x01277804
+-    long            ShotFiredTimer;                         // +0xa4
+-    bool            Finished;                               // +0xa8
+-    C3DVector       XAxis;                                  // +0xac
+-    C3DVector       YAxis;                                  // +0xb8
+-    C3DVector       ZAxis;                                  // +0xc4
+-    float           Phi;                                    // +0xd0
+-    float           HeightParam;                            // +0xd4
+-    float           DeltaPhi;                               // +0xd8
+-    float           DeltaHeightParam;                       // +0xdc
+-    float           LockDeltaPhi;                           // +0xe0
+-    float           LockDeltaHeightParam;                   // +0xe4
+-    float           DeltaLockDeltaPhi;                      // +0xe8
+-    float           DeltaLockDeltaHeightParam;              // +0xec
+-    C3DVectorVector Attractors;                             // +0xf0
+-    float           MaxZoomInFOV;                           // +0xfc
+-    float           MinZoomInFOV;                           // +0x100
+-    CProjectileWeapon(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, float maxZoomInFOV, float minZoomInFOV);
+-    virtual void v00();
+-};
+-
+-CProjectileWeapon::CProjectileWeapon(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, float maxZoomInFOV, float minZoomInFOV)
+-    : CCameraModeBase(manager, def), ShotFiredTimer(-1), Finished(false),
+-      MaxZoomInFOV(maxZoomInFOV), MinZoomInFOV(minZoomInFOV)
++NCameraModes::CProjectileWeapon::CProjectileWeapon(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def,
++                                                   float max_zoom_in_fov, float min_zoom_in_fov)
++    : CBase(cam_man, cam_mode_def), ShotFiredTimer(-1), Finished(false), MaxZoomInFOV(max_zoom_in_fov), MinZoomInFOV(min_zoom_in_fov)
+ {
+ }
+-
+-}
+\ No newline at end of file

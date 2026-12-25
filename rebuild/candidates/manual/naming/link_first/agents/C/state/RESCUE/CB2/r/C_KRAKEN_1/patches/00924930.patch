@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenHighAttackLoop_FinishAction_00924930.cpp b/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenHighAttackLoop_FinishAction_00924930.cpp
-index 63efe16..bd9b582 100644
+index 63efe16..4f164b4 100644
 --- a/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenHighAttackLoop_FinishAction_00924930.cpp
 +++ b/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenHighAttackLoop_FinishAction_00924930.cpp
 @@ -1,98 +1,20 @@
  // CCreatureAction_KrakenHighAttackLoop::FinishAction() -- creature-action FinishAction; while the target is alive and loops remain, run the next high attack loop (an early finish jumps to the last two loops and marks it interrupted; entering them ends the beam and stops head tracking), otherwise the high attack "out of" action
 -// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0xe2035276@@UAEXXZ
 -// Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
-+// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@UAEXXZ
  // Grade: RELOCATION_MATCH -- retry wave 2 (sec4): IsTargetAlive's dead test through CThing::IsDead() const (Ego_r.pdb
 -//   ?IsDead@CThing@@QBE_NXZ, the bool keeps retail's mov cl,1 ; test cl,dl) plus a same-TU noinline
 -//   CInterfaceMap::LowerBound stand-in (GOTCHAS chunk 240) that lets the kraken share the 0xE2 key word (sub esp,120h).

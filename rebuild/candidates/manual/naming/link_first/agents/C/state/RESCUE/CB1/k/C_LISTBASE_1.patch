@@ -1,0 +1,605 @@
+diff --git a/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp b/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
+index 5868633b98..e054e15542 100644
+--- a/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
++++ b/rebuild/src/compiled/00/40/global_GFMain_00402510.cpp
+@@ -4,7 +4,7 @@
+ // Grade: RELOCATION_MATCH 3952v3952 (VC7.1 RTM, /Gr /GS as the same object's landed GFConfigDetection 0x004017B0; Codex pass-12
+ //        body ported onto the current shared headers + overlay opt-ins, see hdr/README.md). What closed it: inline
+ //        CCharString::GetCRC and CDiskFileWin32::IsOpen, and the one-level CIVCountedPointer destructor for the two CTextEntry
+-//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~list<CStringParserCommentBoundaries> declaration-only,
++//        pointers. Pick-any: every COMDAT copy EQ to Fable.exe (~CAFile too, 0x00401620; ~_List_base<CStringParserCommentBoundaries> 0x004046B0 out of line,
+ //        CCountedPointer ReleaseData Data-first).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00402510, 3952 bytes. Name: Ego_r.pdb ?GFMain@@YIJPAUHINSTANCE__@@PADH@Z.
+ // The four helpers of this file (GFInitialise / GFUninitialise / GFHandleSystemInitError / GFGetBuildNumber2) are landed rows of
+@@ -37,7 +37,7 @@
+ #define FABLE_RETAIL_CSTREAMINGFONTBANK_SETUSEFIXEDFUNCTION
+ #define FABLE_RETAIL_CMAINGAMECOMPONENT_GENERATEMETFILES
+ #define FABLE_RETAIL_NGAMETEXT_CDATABANK_CTOR_DECL
+-#define FABLE_RETAIL_STLP_LIST_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+ #define FABLE_RETAIL_CTBASESINGLETON_RELEASE_BODY
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_DEFAULTPROFILENAME
+diff --git a/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp b/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
+index 14c5a42db1..c24492df04 100644
+--- a/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
++++ b/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
+@@ -21,100 +21,26 @@
+ //   __TI2?AVCGenericException@@ 0x013692F8 (RTTI: CGenericException : CExceptionBase, 1 byte).
+ // Literals: "" 0x0122D70E, "Getting level files from world map" 0x01244730, "NewMap" 0x01244780, "EndMap" 0x01244778,
+ //   "LoadedOnPlayerProximity" 0x01244760, "LevelName" 0x01244754, "TRUE" 0x0122D6D4, "\"" 0x0122DF24; NullChar 0x0129AAF4.
+-// Layout: local models in the landed sibling CWorldMap::LoadAllLoadableGlobalThingsFromSingleFile 0x004FE2A0 style (retail
+-//   CStringParser 0x28 bytes, CDiskFileWin32 0x1c bytes, CParsedItem 12 bytes, STLport 12-byte vectors).
+-// Shape: the file length is read once into a named local (the vector size, Read's count); buffer[file.Length] rereads the
++// Layout: engine/CStringParser.h (0x28 bytes), engine/CDiskFileWin32.h (0x1c bytes), CParsedItem 12 bytes, STLport 12-byte vectors.
++// Shape: the file length is read once into a named local (the vector size, Read's count); buffer[file.GetLength()] rereads the
+ //   member after Read. The vector<char>(n) ctor stores _M_start in each arm of allocate (retail `mov [esp+6Ch],0 ; mov ebp,
+-//   [esp+6Ch]`) and memsets the n bytes. The row-local CBasicString<char> Compare / operator== bodies (landed 0x00837E40
+-//   precedent) let VC7.1 keep the token's PStringData in esi across the out-of-line compare chain and thread the null arm into
++//   [esp+6Ch]`) and memsets the n bytes. The visible CBasicString<char> Compare / operator== bodies (switches of fable_string.h)
++//   let VC7.1 keep the token's PStringData in esi across the out-of-line compare chain and thread the null arm into
+ //   four back-to-back strcmp intrinsics. The non-string arm is written first; the LoadedOnPlayerProximity value is a named
+ //   local (its result is unused in retail: only the _stricmp call is left); operator[] is STLport's `*(begin() + n)` (a plain
+ //   `_M_start + n` computes the element address before the ToWideString call).
+-extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
+-extern "C" void __cdecl free(void* block);              // 0x00BFEA14
+-extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
+-extern "C" int __cdecl strcmp(const char* a, const char* b);
+-extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+-#pragma intrinsic(memset, strcmp)
+ 
+-namespace std {
+-template <class _Tp> class allocator { public: allocator() { } };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
+-public:
+-    typedef unsigned int size_type;
+-    _Tp* _M_start;
+-    _Tp* _M_finish;
+-    _Tp* _M_end_of_storage;
+-    static _Tp* allocate(size_type n) { return n != 0 ? (_Tp*)malloc(n * sizeof(_Tp)) : 0; }
+-    static _Tp* fill(_Tp* first, size_type n) { memset(first, 0, n * sizeof(_Tp)); return first + n; }
+-    explicit vector(size_type n) : _M_start(0), _M_finish(0), _M_end_of_storage(0)
+-    {
+-        _M_start = allocate(n);
+-        _M_finish = _M_start;
+-        _M_end_of_storage = _M_start + n;
+-        _M_finish = fill(_M_start, n);
+-    }
+-    ~vector() { if (_M_start) free(_M_start); }
+-    size_type size() const { return size_type(_M_finish - _M_start); }
+-    _Tp* begin() { return _M_start; }
+-    _Tp& operator[](size_type n) { return *(begin() + n); }
+-    void resize(size_type n);                           // 0x00412B70 (vector<CWideString>)
+-};
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {
+-public:
+-    void* _M_node;
+-    ~list();                                            // 0x004046B0 (list<CStringParserCommentBoundaries>)
+-};
+-} // namespace std
+ 
+-class CCharString;
+-class CWideString { public:
+-    void* PStringData;
+-    ~CWideString();                                     // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
+-    CCharString ToCharString() const;                   // 0x0099B2C0
+-};
+-class CCharString;
+-template<class T> class CBasicString {
+-protected:
+-    T* PData;
+-    unsigned long StringLength;
+-    unsigned long DataLength : 31;
+-    bool UseFastExtend : 1;
+-    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570
+-public:
+-    const T* PeekData() const { return PData; }
+-    bool operator==(const T* text) const;               // 0x004115A0
+-};
+-// Row-local template bodies (the landed 0x00837E40 precedent): with them in the TU VC7.1 knows the out-of-line compare
+-// leaves the token alone and keeps its PStringData in esi across the compare chain.
+-template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
+-{
+-    while (*a || *b) {
+-        if (*a < *b) return -1;
+-        if (*a > *b) return 1;
+-        ++a; ++b;
+-    }
+-    return 0;
+-}
+-template<class T> inline bool CBasicString<T>::operator==(const T* text) const
+-{ return Compare(PData, text) == 0; }
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-    long NoRefs;
+-};
+-class CCharString { public:
+-    CCharStringData* PStringData;
+-    CCharString();                                      // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
+-    CWideString ToWideString() const;                   // 0x0099E480
+-    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PeekData(); }
+-    static const char NullChar;                         // 0x0129AAF4
+-    bool operator==(const char* text) const { if (!PStringData) { if (strcmp(text, "") == 0) return true; return false; } return PStringData->Data == text; }
+-    bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
+-};
++// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
++#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL       // vector<CWideString>::resize 0x00412B70
++#define FABLE_RETAIL_STLP_FILL_CHAR                     // vector<char>(n) fills through memset
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY          // the bodies of 0x004115A0 are visible, the calls stay
++#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDISKFILEWIN32
++#include "fable_string.h"
++#include "engine/CDiskFileWin32.h"
+ CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
+ 
+ namespace NResourceDirectoryNames { CWideString __fastcall GetLevelDir(); }   // 0x0041A060
+@@ -124,66 +50,12 @@ namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString&
+ #define FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR     // ??0CGenericException@@QAE@PBD@Z, text handed to the base (opt-in)
+ #include "engine/CGenericException.h"
+ 
+-class CBaseClass {
+-public:
+-    CBaseClass();                                       // 0x0099A2D0
+-    virtual ~CBaseClass();                              // 0x0099A2E0
+-};
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                   // 0x0099A300
+-};
+-enum FileAccessType { FILE_ACCESS_READ = 1 };
++#include "engine/CBaseClass.h"
+ class CASuspendableProcess;
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:      // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);
+-    virtual void Close();                               // 0x0099A920 (slot 2)
+-    virtual void Read(void* buffer, long length, CASuspendableProcess* process);   // 0x0099A960
+-    long        AccessType;                             // +0x04
+-    long        Position;                               // +0x08
+-    long        Length;                                 // +0x0c
+-    void*       WinFileHandle;                          // +0x10
+-    bool        Opened;                                 // +0x14
+-    CWideString Pathname;                               // +0x18
+-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+-};
+ 
+-enum EParsedItemType { PARSED_ITEM_NULL = 0, PARSED_ITEM_SYMBOL = 1, PARSED_ITEM_STRING = 2, PARSED_ITEM_INTEGER = 3, PARSED_ITEM_FLOAT = 4 };
+-class CParsedItem { public:
+-    EParsedItemType Type;
+-    long            Integer;
+-    CCharString     String;
+-};
+-class CStringParserCommentBoundaries;
+-struct CCommentListNode { CCommentListNode* Next; CCommentListNode* Prev; long Start; long End; };
+-class CStringParser : public CBaseClass { public:     // retail 0x28 bytes, vtable 0x0122D874
+-    const char*   String;                               // +0x04
+-    unsigned long BaseLineOffset;                       // +0x08
+-    CCharString   Filename;                             // +0x0c
+-    CCharString   TempCharString;                       // +0x10
+-    std::list<CStringParserCommentBoundaries> Comments; // +0x14
+-    void (__fastcall* ErrorCallback)(const CCharString&);   // +0x18
+-    long          CursorPos[3];                         // +0x1c
+-    CStringParser(const char* text, void (__fastcall* errorCallback)(const CCharString&) = 0, const CCharString& filename = CCharString(""), long baseLineOffset = 0)
+-    {
+-        CCommentListNode* node;
+-        Comments._M_node = 0;
+-        node = (CCommentListNode*)malloc(sizeof(CCommentListNode));
+-        node->Next = node;
+-        node->Prev = node;
+-        Comments._M_node = node;
+-        Init(text, errorCallback, filename, baseLineOffset);
+-    }
+-    void Init(const char* text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename, long baseLineOffset);   // 0x009B9530
+-    bool NextItemExists();                              // 0x009BA4F0
+-    EParsedItemType PeekNextItemType();                 // 0x009BA900
+-    bool ReadNextItem(CParsedItem& item);               // 0x009BA080
+-    long ReadAsInteger();                               // 0x009BA540
+-    CCharString ReadAsString();                         // 0x009BA6F0
+-    CCharString ReadAsSymbol();                         // 0x009BA790
+-    CCharString ReadAsStringUntilString(const CCharString& end);   // 0x009BA330
+-};
++#define FABLE_RETAIL_CSTRINGPARSER
++#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30        // the constructor from text, expanded here; ~_List_base 0x004046B0 declared only
++#include "engine/CStringParser.h"
+ 
+ class CWorldMap {
+ protected:
+@@ -193,10 +65,10 @@ protected:
+ void CWorldMap::GetLevelFilesFromWorldFile(const CWideString& worldFile, std::vector<CWideString>& levelFiles)
+ {
+     CDiskFileWin32 file(worldFile, FILE_ACCESS_READ, 2);
+-    long length = file.Length;
++    long length = file.GetLength();
+     std::vector<char> buffer(length + 1);
+     file.Read(&buffer[0], length, 0);
+-    buffer[file.Length] = 0;
++    buffer[file.GetLength()] = 0;
+     CParsedItem item;
+     CStringParser parser(&buffer[0]);
+     CCharString levelName;
+diff --git a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+index b3b03f03fe..7d52ee9c36 100644
+--- a/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
++++ b/rebuild/src/compiled/00/75/CPersistContext_TransferMappairlonglongCCharString_00756d00.cpp
+@@ -17,13 +17,13 @@
+ //   0x0099F100, CBasicString<char>::operator==(const char*) 0x004115A0;
+ //   CStringParser copy 0x0046381B / SkipPastWholeString 0x009B9C00 (donor order SkipUntilWholeString -> SkipPastString ->
+ //   SkipPastWholeString -> SkipWhitespace = retail 0x009B9AA0 / 0x009B9BA0 / 0x009B9C00 / 0x009B9C60) / ReadAsSymbol 0x009BA790,
+-//   its compiler-generated destructor inline: std::list<CStringParserCommentBoundaries>::~list 0x004046B0, ~CCharString x2,
++//   its compiler-generated destructor inline: std::_List_base<CStringParserCommentBoundaries>::~_List_base 0x004046B0 (~list inline), ~CCharString x2,
+ //   ~CBaseClass 0x0099A2E0;
+ //   CPersistTraits<CCharString>::TransferIn 0x0040E510 / TransferOut 0x0040E630 (PDB reference forms);
+ //   CPersistTraits<std::pair<long,long> >::TransferIn 0x00755F40 / TransferOut 0x00755A30 (same-TU noinline bodies, GOTCHAS
+ //   24l recipe; PDB reference forms), their long helpers CPersistTraitsSLONG::TransferIn 0x009E2590 / TransferOut 0x009E2560 (static __fastcall);
+ //   the tree's _Rb_tree_iterator::operator++ 0x00755BB0, _Rb_tree::_M_find 0x00756350 (the iterator-free lookup: the result is
+-//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250, clear 0x007563E0;
++//   compared with the header in eax), erase(const key_type&) 0x00756C60, insert_unique 0x00756250; map::clear 0x007563E0 (out of line; it is the higher one of the two clear() bodies of this tree);
+ //   GFSerialiseMapBinaryOut 0x00756540 (mode 3, save stream) / GFSerialiseMapBinaryIn 0x007565E0 (mode 2, load stream), __fastcall.
+ // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
+ //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
+@@ -96,11 +96,12 @@ template <class _T1, class _T2> struct pair {
+ template <class _Arg1, class _Arg2, class _Result> struct binary_function { };
+ template <class _Tp> struct less : public binary_function<_Tp, _Tp, bool> { };
+ template <class _Pair> struct _Select1st { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport 4.6 list: the sentinel node pointer
++template <class _Tp, class _Alloc> class _List_base {                 // STLport 4.6: the sentinel node pointer and its destructor
+ public:
+-    ~list();                                           // 0x004046B0 for CStringParserCommentBoundaries (out of line)
++    ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries (out of line)
+     void* _M_node;
+ };
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+ struct _Rb_tree_node_base {
+     typedef bool _Color_type;
+     typedef _Rb_tree_node_base* _Base_ptr;
+@@ -155,7 +156,7 @@ public:
+     iterator end() { return iterator(this->_M_header._M_data); }
+     pair<iterator, bool> insert_unique(const value_type& __x);   // 0x00756250
+     size_type erase(const key_type& __x);              // 0x00756C60
+-    void clear();                                      // 0x007563E0 (out of line)
++    void clear();                                      // 0x007560C0
+     template <class _KT> iterator find(const _KT& __x) { return iterator(_M_find(__x)); }
+ private:
+     template <class _KT> _Rb_tree_node<_Value>* _M_find(const _KT& __k) const;   // 0x00756350
+@@ -175,7 +176,7 @@ public:
+     iterator end() { return _M_t.end(); }
+     pair<iterator, bool> insert(const value_type& __x) { return _M_t.insert_unique(__x); }
+     size_type erase(const key_type& __x) { return _M_t.erase(__x); }
+-    void clear() { _M_t.clear(); }
++    void clear();                                      // 0x007563E0 (out of line)
+     iterator find(const key_type& __x) { return _M_t.find(__x); }
+ };
+ }
+@@ -232,11 +233,9 @@ protected:
+     void CleanOutLine(long start, long end);              // 0x009BB0D0
+ };
+ 
+-class CPersistTraitsSLONG {                                // Ego_r.pdb + FableWin.pdb: static __fastcall members (the form of the landed 0x00E1E0F0 family)
+-public:
+-    static void __fastcall TransferIn(CPersistContext& context, CStringParser& parser, long& value);         // 0x009E2590
+-    static void __fastcall TransferOut(CPersistContext& context, CCharString& out, const long& value);       // 0x009E2560
+-};
++#define FABLE_RETAIL_CPERSISTTRAITS_SLONG_ONLY
++#define FABLE_RETAIL_CPERSISTTRAITS_TRANSFEROUT
++#include "engine/CPersistTraits.h"
+ 
+ template <class T> class CPersistTraits {
+ public:
+@@ -244,6 +243,11 @@ public:
+     void TransferIn(CPersistContext& context, CStringParser& parser, T& value);         // 0x0040E510 for CCharString
+     void TransferOut(CPersistContext& context, CCharString& out, const T& value);       // 0x0040E630 for CCharString
+ };
++template <> inline void CPersistTraits<long>::TransferOut(CPersistContext& context, CCharString& out, const long& value)   // expanded in the pair's TransferOut, as in 0x00755A30
++{
++    long copy = value;
++    CPersistTraitsSLONG::TransferOut(context, out, copy);
++}
+ // CPersistTraits<std::pair<T1, T2> > (Ego_r: DefaultVal pair at +0, TransferIn/TransferOut by reference). The two members
+ // are given their real shape in the TU, never inlined (GOTCHAS 24l: the same-TU bodies fix the found-branch pair copy).
+ template <class T1, class T2> class CPersistTraits<std::pair<T1, T2> > {
+@@ -252,22 +256,21 @@ public:
+     __declspec(noinline) void TransferIn(CPersistContext& context, CStringParser& parser, std::pair<T1, T2>& value)   // 0x00755F40
+     {
+         if (parser.ReadAsSymbol() == "(") {
+-            long read;
+-            CPersistTraitsSLONG::TransferIn(context, parser, read);
+-            value.first = read;
++            value.first = CPersistTraitsSLONG::TransferIn(context, parser);
+             if (parser.ReadAsSymbol() == ",") {
+-                CPersistTraitsSLONG::TransferIn(context, parser, read);
+-                value.second = read;
++                value.second = CPersistTraitsSLONG::TransferIn(context, parser);
+                 parser.ReadAsSymbol();
+             }
+         }
+     }
+     __declspec(noinline) void TransferOut(CPersistContext& context, CCharString& out, std::pair<T1, T2>& value)       // 0x00755A30
+     {
++        CPersistTraits<T1> firstTraits;
++        CPersistTraits<T2> secondTraits;
+         out += "(";
+-        CPersistTraitsSLONG::TransferOut(context, out, value.first);
++        firstTraits.TransferOut(context, out, value.first);
+         out += ",";
+-        CPersistTraitsSLONG::TransferOut(context, out, value.second);
++        secondTraits.TransferOut(context, out, value.second);
+         out += ")";
+     }
+ };
+diff --git a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
+index 1c5a7449ea..17219c34d6 100644
+--- a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007560c0.cpp
+@@ -1,26 +1,23 @@
+-// std::map<CCharString, std::pair<long, long> >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00755E80 on the root,
+-//   then the header's left / parent / right reset and the count zeroed)
+-// Leaf: ?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
++// std::_Rb_tree<...>::clear() of the map<CCharString, std::pair<long, long> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00755E80 on
++//   the root, then the header's left / parent / right reset and the count zeroed
++// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x007560C0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+-// Identity (LF21, LF21_RTCLEAR_5, ruling R-B1-4): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
++// Identity (LF21, LF21_RTCLEAR_5): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
+ //   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
+ //   bytes but the call displacement), 0x007560C0 and 0x007563E0 (no identical-code folding): the container's clear (STLport's inline forwarder
+ //   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
+-// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
+-//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
+-//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Order: VC7.1 writes a called function before its caller into the object, so the lower address 0x007560C0 is the tree's own clear and the higher one 0x007563E0 the container's
++//   (both in tc_hero_remember_crimes.obj; one unit). Trials and table: link_first/agents/B/plans/O2_CLEARA/CLEAR_ORDER.md. The two rows had these names the other way round.
+ // Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x00755E80 instead of emitting
+ //   a pick-any copy.
+ // Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
+-#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
+-#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+-#include "stlport/fable_containers.h"
+-#include "fable_string.h"
++#define FABLE_RETAIL_STLP_TREE_ERASE
++#define FABLE_RETAIL_STLP_TREE_POSTINC
++#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+ #include "stlport/fable_map.h"
++#include "fable_string.h"
+ 
+-template void std::map<CCharString, std::pair<long, long> >::clear();
++template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
+diff --git a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
+index 4c8e47fa2a..88a367a94f 100644
+--- a/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
++++ b/rebuild/src/compiled/00/75/CTCCarryable_OnKill_007563e0.cpp
+@@ -1,24 +1,25 @@
+-// std::_Rb_tree<...>::clear() of the map<CCharString, std::pair<long, long> > tree -- STLport 4.6 _tree.h clear(): when the tree holds nodes, _M_erase 0x00755E80 on
+-//   the root, then the header's left / parent / right reset and the count zeroed
+-// Leaf: ?clear@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007563E0, 51-byte shape, speed TU; unreferenced (no call or address reference in Fable.exe; /OPT:NOREF).
+-// Identity (LF21, LF21_RTCLEAR_5, ruling R-B1-4): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
++// std::map<CCharString, std::pair<long, long> >::clear() -- STLport 4.6 _map.h clear(): _M_t.clear() inline (when the tree holds nodes, _M_erase 0x00755E80 on the root,
++//   then the header's left / parent / right reset and the count zeroed)
++// Leaf: ?clear@?$map@VCCharString@@U?$pair@JJ@std@@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JJ@std@@@std@@@3@@std@@QAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x007563E0, 51-byte shape, speed TU; one call, at 0x00756D00 (CPersistContext::TransferMap).
++// Identity (LF21, LF21_RTCLEAR_5): the tree type is the proven callee's: 0x00755E80 is STLport _M_erase of map<CCharString, std::pair<long, long> > (landed, see
+ //   that row; GEN3 AGENT_ROWS callee_fixes_T). An exe scan of every rel32 call to it finds exactly two bodies of the 51-byte clear shape (all
+ //   bytes but the call displacement), 0x007560C0 and 0x007563E0 (no identical-code folding): the container's clear (STLport's inline forwarder
+ //   to _M_t.clear(), emitted out of line with the tree's body) and the tree's own _Rb_tree::clear.
+-// Order (R-B1-4): nothing orders the pair (no binding: both unreferenced; $MAP OPEN; no PDB set holds STLport clears); pair order is the
+-//   best guess from the one bound clear pair (0x009AACE0 map::clear < 0x009EF320 _Rb_tree::clear): lower = map::clear, higher =
+-//   _Rb_tree::clear; correct if a binding appears. Best-guess name (descriptive_names.tsv line, basis one-source:callee-tree + R-B1-4 pair order).
++// Order: VC7.1 writes a called function before its caller into the object, so the lower address 0x007560C0 is the tree's own clear and the higher one 0x007563E0 the container's
++//   (both in tc_hero_remember_crimes.obj; one unit). Trials and table: link_first/agents/B/plans/O2_CLEARA/CLEAR_ORDER.md. The two rows had these names the other way round.
+ // Form note: FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY leaves _M_erase declared only, so the unit calls the owner row 0x00755E80 instead of emitting
+ //   a pick-any copy.
+ // Was the stand-in free function CTCCarryable_OnKill over a local model (group-1 collision).
+ #define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_LESS_INLINE
++#define FABLE_RETAIL_CBASICSTRING_LESS_BODY
+ #define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_STLP_TREE_ERASE
+-#define FABLE_RETAIL_STLP_TREE_POSTINC
+-#define FABLE_RETAIL_STLP_TREE_ERASE_KEY
+-#include "stlport/fable_map.h"
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#include "stlport/fable_containers.h"
+ #include "fable_string.h"
++#include "stlport/fable_map.h"
+ 
+-template void std::_Rb_tree<CCharString, std::pair<CCharString const, std::pair<long, long> >, std::_Select1st<std::pair<CCharString const, std::pair<long, long> > >, std::less<CCharString>, std::allocator<std::pair<CCharString const, std::pair<long, long> > > >::clear();
++template void std::map<CCharString, std::pair<long, long> >::clear();
+diff --git a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
+index 774d9c522a..99370bcd6f 100644
+--- a/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
++++ b/rebuild/src/compiled/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0.cpp
+@@ -13,7 +13,7 @@
+ //   value is bool (byte at node +0x14, "TRUE" 0x0122D6D4 / "FALSE" 0x0122D6CC), the sibling of 0x00756D00.
+ // Callees: CPersistContext::CheckCRC 0x00404500, CCharString() 0x0099E4B0 / (const char*, long) 0x0099EBF0 / copy 0x0099EC30 /
+ //   dtor 0x0099EAE0 / operator+=(const char*) 0x0099F100, CBasicString<char>::operator==(const char*) 0x004115A0, CStringParser
+-//   copy 0x0046381B / SkipPastWholeString 0x009B9C00 / ReadAsSymbol 0x009BA790 (inline destructor: ~list 0x004046B0, ~CCharString,
++//   copy 0x0046381B / SkipPastWholeString 0x009B9C00 / ReadAsSymbol 0x009BA790 (inline destructor: ~_List_base 0x004046B0, ~CCharString,
+ //   ~CBaseClass 0x0099A2E0), CPersistTraits<CCharString> TransferIn 0x0040E510 / TransferOut 0x0040E630, CPersistTraits<bool>
+ //   TransferIn 0x00403FF0 (TransferOut inline), the map's (STLport 4.6 `_Rb_tree<CCharString, pair<const CCharString, bool>, ..>`)
+ //   iterator ++ 0x007AB8A0 / _M_find 0x007ACC90 (map::find inlined; landed F012 row -- the landed source called it lower_bound) /
+@@ -22,7 +22,7 @@
+ //   0x007ADBF0 (mode 2) (__fastcall stream, map; PDB name set), CPersistContext::PersistError 0x009BAA90 / SetAsFoundItem
+ //   0x009BAB40 / CleanOutLine 0x009BB0D0.
+ // Names (2026-10-31, hand621 NAME_FIXES): PersistError (const) / SetAsFoundItem / CleanOutLine (protected) /
+-//   SkipPastWholeString and the comment list's ~list<CStringParserCommentBoundaries> are the Ego_r.pdb spellings; bytes unchanged.
++//   SkipPastWholeString and the comment list's ~_List_base<CStringParserCommentBoundaries> are the Ego_r.pdb spellings; bytes unchanged.
+ // Literals: "[" 0x01235434, "]" 0x01235430, ";" 0x0123542C, "] " 0x012353BC, ";\r\n" 0x012353B8, "" 0x0122D70E, the three error
+ //   messages 0x01235404 / 0x012353E0 / 0x012353C0.
+ // Layout: CPersistContext per Ego_r.pdb (landed 0x00757160 / 0x00463334 models); CStringParser retail 0x28 bytes; STLport map
+@@ -47,6 +47,7 @@ class CCharStringData { public:
+     long             NoRefs;
+ };
+ #pragma pack(pop)
++extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+ class CCharString {
+ public:
+     CCharStringData* PStringData;
+@@ -56,7 +57,8 @@ public:
+     ~CCharString();                                    // 0x0099EAE0
+     const CCharString& operator+=(const char* text);         // 0x0099F100
+     bool operator<(const CCharString& other) const;    // (map key order; only inside the out-of-line tree code)
+-    const char* GetString() const { return PStringData != 0 ? PStringData->Data.PData : ""; }
++    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PData; }
++    FABLE_FORCEINLINE bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
+     FABLE_FORCEINLINE bool operator==(const char* text) const
+     {
+         if (PStringData == 0) {
+@@ -66,16 +68,20 @@ public:
+         }
+         return PStringData->Data == text;
+     }
++private:
++    static const char NullChar;                        // 0x0129AAF4
+ };
++CCharString __fastcall operator+(const char* a, const CCharString& b);   // 0x0099F690
+ #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+ class CStringParserCommentBoundaries;
+ namespace std {
+ template <class _Tp> class allocator { };
+-template <class _Tp, class _Alloc = allocator<_Tp> > class list {   // STLport list<CStringParserCommentBoundaries> (4 bytes)
++template <class _Tp, class _Alloc> class _List_base {                 // STLport 4.6: the sentinel node pointer and its destructor
+ public:
++    ~_List_base();                                     // 0x004046B0 for CStringParserCommentBoundaries (out of line)
+     void* _M_node;
+-    ~list();                                           // 0x004046B0
+ };
++template <class _Tp, class _Alloc = allocator<_Tp> > class list : public _List_base<_Tp, _Alloc> { };
+ } // namespace std
+ struct CCursorPos {
+     bool InQuotes;                                     // +0x00
+@@ -112,22 +118,6 @@ template <> struct CPersistTraits<bool> {              // empty traits (retail `
+             out += "FALSE";
+     }
+ };
+-extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
+-// CPersistTraits<bool>::TransferIn 0x00403FF0 with its real shape in the TU (GOTCHAS 24l recipe: auto_inline(off) +
+-// noinline): the parsed token is compared case-insensitively with the TRUE/FALSE spellings. With the body visible VC7.1
+-// aliases the empty traits `this` onto the live `start` slot as retail does. Not landed at 0x00403FF0.
+-#pragma auto_inline(off)
+-__declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
+-{
+-    CCharString token = parser.ReadAsString();
+-    if (_stricmp(token.GetString(), CCharString("TRUE").GetString()) == 0 ||
+-        _stricmp(token.GetString(), CCharString("YES").GetString()) == 0)
+-        value = true;
+-    else if (_stricmp(token.GetString(), CCharString("FALSE").GetString()) == 0 ||
+-             _stricmp(token.GetString(), CCharString("NO").GetString()) == 0)
+-        value = false;
+-}
+-#pragma auto_inline(on)
+ namespace std {
+ // allocator<_Tp>: declared above with list
+ template <class _Value, class _Tp, class _MaybeReboundAlloc>
+@@ -260,6 +250,22 @@ public:
+     template <class _Tp, class _Key> void TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue);
+ };
+ 
++// CPersistTraits<bool>::TransferIn 0x00403FF0 with its real shape in the TU (GOTCHAS 24l recipe: auto_inline(off) +
++// noinline): the parsed token is compared case-insensitively with TRUE / BTRUE and FALSE / BFALSE, anything else is an error (the text of the landed 0x00403FF0). With the body visible VC7.1
++// aliases the empty traits `this` onto the live `start` slot as retail does.
++#pragma auto_inline(off)
++__declspec(noinline) void CPersistTraits<bool>::TransferIn(CPersistContext& context, CStringParser& parser, bool& value)
++{
++    CCharString token = parser.ReadAsString();
++    if (token.EqualsCaseInsensitive("TRUE") || token.EqualsCaseInsensitive("BTRUE"))
++        value = true;
++    else if (token.EqualsCaseInsensitive("FALSE") || token.EqualsCaseInsensitive("BFALSE"))
++        value = false;
++    else
++        context.PersistError(parser, "Unknown boolean value entry " + token);
++}
++#pragma auto_inline(on)
++
+ template <class _Tp, class _Key>
+ void CPersistContext::TransferMap(const char* name, std::map<_Key, _Tp>& map, const _Tp& defaultValue)
+ {
+diff --git a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp b/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
+index 99b687a970..f64ceb5f18 100644
+--- a/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
++++ b/rebuild/tests/00/7a/CPersistContext_TransferMapboolCCharString_007ae3d0_test.cpp
+@@ -67,17 +67,6 @@ template <> struct CPersistTraits<bool> {
+             *out += "FALSE";
+     }
+ };
+-// the reconstruction's real-body stand-in (identical logic)
+-void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
+-{
+-    CCharString token = parser->ReadAsString();
+-    if (_stricmp(token.GetString(), CCharString("TRUE").GetString()) == 0 ||
+-        _stricmp(token.GetString(), CCharString("YES").GetString()) == 0)
+-        *value = true;
+-    else if (_stricmp(token.GetString(), CCharString("FALSE").GetString()) == 0 ||
+-             _stricmp(token.GetString(), CCharString("NO").GetString()) == 0)
+-        *value = false;
+-}
+ void CPersistTraits<CCharString>::TransferIn(CPersistContext*, CStringParser* parser, CCharString* value) { *value = parser->ReadAsString(); }
+ void CPersistTraits<CCharString>::TransferOut(CPersistContext*, CCharString* out, CCharString* value) { *out += value->GetString(); }
+ 
+@@ -126,6 +115,21 @@ class CPersistContext { public:
+     void TransferMap(const char* name, CStringBoolMap& map, const bool& defaultValue);
+ };
+ 
++// the logic of CPersistTraits<bool>::TransferIn 0x00403FF0
++void CPersistTraits<bool>::TransferIn(CPersistContext* context, CStringParser* parser, bool* value)
++{
++    CCharString token = parser->ReadAsString();
++    if (_stricmp(token.GetString(), "TRUE") == 0 || _stricmp(token.GetString(), "BTRUE") == 0)
++        *value = true;
++    else if (_stricmp(token.GetString(), "FALSE") == 0 || _stricmp(token.GetString(), "BFALSE") == 0)
++        *value = false;
++    else {
++        CCharString message("Unknown boolean value entry ");
++        message += token.GetString();
++        context->Error(*parser, message);
++    }
++}
++
+ // ---- the reconstruction's TransferMap logic (binary modes 2/3 stubbed out: their helpers are separate retail bodies) ----
+ void CPersistContext::TransferMap(const char* name, CStringBoolMap& map, const bool& defaultValue)
+ {
+@@ -188,13 +192,13 @@ void CPersistContext::TransferMap(const char* name, CStringBoolMap& map, const b
+ int main()
+ {
+     bool ok = true;
+-    // text load (mode 0): two entries, one with a missing semicolon (error, still inserted), an unknown token keeps the default
+-    CStringParser parser("Flags[alpha] TRUE; Flags[beta] false; Flags[gamma] maybe; Flags[delta] YES");
++    // text load (mode 0): two entries, one with a missing semicolon (error, still inserted), an unknown token (error) keeps the default
++    CStringParser parser("Flags[alpha] TRUE; Flags[beta] false; Flags[gamma] maybe; Flags[delta] BTRUE");
+     CPersistContext ctx; ctx.PParser = &parser; ctx.UseDefaults = true; ctx.Finished = false; ctx.Mode = 0; ctx.Entries = 0; ctx.Errors = 0; ctx.CleanedFrom = ctx.CleanedTo = -1;
+     CStringBoolMap map;
+     bool defaultValue = true;
+     ctx.TransferMap("Flags", map, defaultValue);
+-    ok = ok && map.count == 4 && ctx.Entries == 4 && ctx.Errors == 1;
++    ok = ok && map.count == 4 && ctx.Entries == 4 && ctx.Errors == 2;
+     SMapNode* a = map.find(CCharString("alpha")); SMapNode* b = map.find(CCharString("beta"));
+     SMapNode* g = map.find(CCharString("gamma")); SMapNode* d = map.find(CCharString("delta"));
+     ok = ok && a != map._M_header && a->second == true && b != map._M_header && b->second == false;
+@@ -210,12 +214,13 @@ int main()
+     ctx.TransferMap("Flags", map, defaultValue);
+     ok = ok && map.count == 0 && map.begin() == map._M_header;
+     // text load with an existing entry: the old value is the default when the token is unknown
+-    CStringParser parser2("Flags[alpha] nonsense;");
++    CStringParser parser2("Flags[alpha] nonsense; Flags[beta] BFALSE;");
+     map.insert(CMapValue(CCharString("alpha"), false));
+     ctx.PParser = &parser2; ctx.Mode = 0; ctx.UseDefaults = false;
+     ctx.TransferMap("Flags", map, defaultValue);
+     a = map.find(CCharString("alpha"));
+-    ok = ok && map.count == 1 && a != map._M_header && a->second == false;
++    b = map.find(CCharString("beta"));
++    ok = ok && map.count == 2 && a != map._M_header && a->second == false && b != map._M_header && b->second == false && ctx.Errors == 3;
+     if (!ok) { std::printf("007ae3d0_TEST FAIL count=%ld entries=%ld errors=%ld cleaned=%ld..%ld out=[%s]\n", map.count, ctx.Entries, ctx.Errors, ctx.CleanedFrom, ctx.CleanedTo, out.GetString()); return 1; }
+     std::printf("007ae3d0_TEST PASS\n");
+     return 0;

@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRoarInto::FinishAction() -- the creature-action base FinishAction (skipping CCombatActionBase's), then make the roar loop (loop 0) the owner's current action
-// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@?A0x29922355@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924B40, length 72 bytes (+ int3 padding), vtable slot 4 of 0x0129133C
 // (RTTI `?A0x29922355::CCreatureAction_KrakenRoarInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ).
 // Callees: CCreatureActionBase::FinishAction @ 0x00694430 (first; a qualified call to the grand-base), CBaseIntelligentPointer::GetPItem

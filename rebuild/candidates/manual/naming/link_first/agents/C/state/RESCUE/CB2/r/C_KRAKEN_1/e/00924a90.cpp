@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenHighAttackInto::FinishAction() -- base FinishAction, then make the high attack loop (loop 0) the owner's current action while the target is alive, else the high attack "out of" action
-// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0xe2035276@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924A90, length 175 bytes (+ int3 padding), vtable slot 4 of 0x01290F1C
 // (RTTI `?A0x29922355::CCreatureAction_KrakenHighAttackInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenHighAttackInto@?A0xe2035276@@UAEXXZ).
 // Callees: CCombatActionBase::FinishAction @ 0x00859A20 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PTarget at +0xa8

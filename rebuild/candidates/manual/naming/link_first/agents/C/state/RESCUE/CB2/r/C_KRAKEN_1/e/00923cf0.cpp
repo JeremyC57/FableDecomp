@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRiseUp::Initialise() -- base Initialise, remove creature mode 0x54 through the owner's mode manager, then start the kraken's head effects
-// Leaf: ?Initialise@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ
+// Leaf: ?Initialise@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923CF0, length 166 bytes (+ int3 padding), vtable slot 12 of 0x01290594
 // (RTTI `?A0x29922355::CCreatureAction_KrakenRiseUp`; FableWin.pdb ?Initialise@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ).
 // Callees: CCombatActionBase::Initialise @ 0x00857520 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,

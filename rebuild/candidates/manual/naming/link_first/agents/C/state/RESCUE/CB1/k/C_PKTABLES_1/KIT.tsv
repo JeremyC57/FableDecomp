@@ -41,7 +41,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c2bc80	C_PKTABLES_1	self	self	hand_port	??0CEmitterDestroyEntryVisitor@@QAE@PAX@Z	00c2bc80	
 00c2bcf0	C_PKTABLES_1	self	self	hand_port	?Register@CDispatcherB_00c2c7e0@@QAEXPAUCEvent_00c2c7e0@@@Z	00c2bcf0	
 00c2bd40	C_PKTABLES_1	self	self	hand_port	?Handle@CAgentB_00c2c8f0@@QAEXPAUCEvent_00c2c8f0@@@Z	00c2bd40	
-00c2bf10	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b44a8@@UAEPAXI@Z	00c2bf10	
+00c2bf10	C_PKTABLES_1	self	self	hand_port	??_GCEmitterVisitor@@UAEPAXI@Z	00c2bf10	
 00c2bf30	C_PKTABLES_1	self	self	hand_port	??1CEmitterCreateEntryVisitor@@UAE@XZ	00c2bf30	
 00c2bf40	C_PKTABLES_1	self	self	hand_port	??_GCEmitterCreateEntryVisitor@@UAEPAXI@Z	00c2bf40	
 00c2bf60	C_PKTABLES_1	self	self	hand_port	??1CEmitterDestroyEntryVisitor@@UAE@XZ	00c2bf60	
@@ -84,7 +84,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c37bf0	C_PKTABLES_1	self	self	hand_port	?OnDeactivate@CTextSlider@@QAEXXZ	00c37bf0	
 00c37ec0	C_PKTABLES_1	self	self	hand_port	??1CAmbientSourceUpdateVisitor@@UAE@XZ	00c37ec0	
 00c37ed0	C_PKTABLES_1	self	self	hand_port	??_GCAmbientSourceUpdateVisitor@@UAEPAXI@Z	00c37ed0	
-00c37ef0	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b527c@@UAEPAXI@Z	00c37ef0	
+00c37ef0	C_PKTABLES_1	self	self	hand_port	??_GCAmbientSourceVisitor@@UAEPAXI@Z	00c37ef0	
 00c3c3b0	C_PKTABLES_1	self	self	hand_port	??0CSalBufferBase@@QAE@XZ	00c3c3b0	
 00c3c3e0	C_PKTABLES_1	self	self	hand_port	?Create@CSalBufferBase@@QAEHABU_CBUFFERDESC@@@Z	00c3c3e0	
 00c3c450	C_PKTABLES_1	self	self	hand_port	?Release@CSalBufferBase@@UAEXXZ	00c3c450	
@@ -230,7 +230,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 012b4010	C_PKTABLES_1	binder	binder	hand_port	??_7PKCWorkerThread@@6B@	00c26c10	
 012b4024	C_PKTABLES_1	binder	binder	hand_port	??_7PKCStreamWorkerThread@@6B@	00c27070	
 012b4148	C_PKTABLES_1	binder	binder	hand_port	??_7PKCThread@@6B@	00c2a230	
-012b44a8	C_PKTABLES_1	binder	binder	hand_port	??_7CVtable_012b44a8@@6B@	00c2bf30,00c2bf60	
+012b44a8	C_PKTABLES_1	binder	binder	hand_port	??_7CEmitterVisitor@@6B@	00c2bf10,00c2bf30,00c2bf60	
 012b44b8	C_PKTABLES_1	binder	binder	hand_port	??_7CEmitterCreateEntryVisitor@@6B@	00c2bc60	
 012b44c0	C_PKTABLES_1	binder	binder	hand_port	??_7CEmitterDestroyEntryVisitor@@6B@	00c2bc80	
 012b4e00	C_PKTABLES_1	binder	binder	hand_port	??_7IDataStream@@6B@	00c31e80,00c31e90	
@@ -244,7 +244,7 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 012b50c4	C_PKTABLES_1	binder	binder	hand_port	??_7CAmbientEmitterVisitor@@6B@	00c366d0,00c36700,00c36760	
 012b50d4	C_PKTABLES_1	binder	binder	hand_port	??_7CAmbientEmitterUpdateVisitor@@6B@	00c36340	
 012b50e4	C_PKTABLES_1	binder	binder	hand_port	??_7CEmitterAddCellVisitor@@6B@	00c362d0	
-012b527c	C_PKTABLES_1	binder	binder	hand_port	??_7CVtable_012b527c@@6B@	00c37ec0	
+012b527c	C_PKTABLES_1	binder	binder	hand_port	??_7CAmbientSourceVisitor@@6B@	00c37ec0,00c37ef0	
 012b5284	C_PKTABLES_1	binder	binder	hand_port	??_7CAmbientSourceUpdateVisitor@@6B@	00c37bf0	
 012b5860	C_PKTABLES_1	binder	binder	hand_port	??_7CCodaRefCounter@@6B@	00c3c590,00c3c5c0	
 0143bb34	C_PKTABLES_1	binder	binder	hand_port	?g_DefaultAllocator@@3VCDefaultAllocator@@A	00c16690,00c166b0,00c166d0,01224b40,0122adf0	

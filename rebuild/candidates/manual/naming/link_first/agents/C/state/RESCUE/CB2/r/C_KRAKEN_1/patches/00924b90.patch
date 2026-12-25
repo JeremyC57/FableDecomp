@@ -1,10 +1,10 @@
 diff --git a/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenRoarLoop_FinishAction_00924b90.cpp b/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenRoarLoop_FinishAction_00924b90.cpp
-index a83716c..1739179 100644
+index a83716c..007f47a 100644
 --- a/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenRoarLoop_FinishAction_00924b90.cpp
 +++ b/rebuild/src/compiled/00/92/anonymousnamespaceCCreatureActionKrakenRoarLoop_FinishAction_00924b90.cpp
 @@ -1,38 +1,7 @@
  // CCreatureAction_KrakenRoarLoop::FinishAction -- advance the roar count and select the next action.
-+// Leaf: ?FinishAction@CCreatureAction_KrakenRoarLoop@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenRoarLoop@?A0x29922355@@UAEXXZ
  // Retail: 00924b90,219 bytes.
 -// Leaf: ?FinishAction@CCreatureAction_KrakenRoarLoop@?A0xe2035276@@UAEXXZ
 -// Flags: none

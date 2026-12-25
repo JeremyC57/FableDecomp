@@ -14,8 +14,8 @@ address	head_table	emitter	emitter_table
 00c2a230	??_7CVtable_012b4148@@6B@	00c2a230	??_7PKCThread@@6B@
 00c2bc60	??_7CVtable_012b44b8@@6B@	00c2bc60	??_7CEmitterCreateEntryVisitor@@6B@
 00c2bc80	??_7CVtable_012b44c0@@6B@	00c2bc80	??_7CEmitterDestroyEntryVisitor@@6B@
-00c2bf30	??_7T@@6B@	00c2bf30	??_7CVtable_012b44a8@@6B@
-00c2bf60	??_7T@@6B@	00c2bf60	??_7CVtable_012b44a8@@6B@
+00c2bf30	??_7T@@6B@	00c2bf30	??_7CEmitterVisitor@@6B@
+00c2bf60	??_7T@@6B@	00c2bf60	??_7CEmitterVisitor@@6B@
 00c32fc0	??_7CVtable_012b4f4c@@6B@	00c32fc0	??_7CDefaultAudioFile@@6B@
 00c33000	??_7CVtable_012b4f38@@6B@	00c33000	??_7CAudioFile@@6B@
 00c33040	??_7T@@6B@	00c33040	??_7CAudioFile@@6B@
@@ -33,7 +33,7 @@ address	head_table	emitter	emitter_table
 00c36700	??_7CVtable_012b50c4@@6B@	00c36700	??_7CAmbientEmitterVisitor@@6B@
 00c36760	??_7T@@6B@	00c36760	??_7CAmbientEmitterVisitor@@6B@
 00c37bf0	??_7CSliderVisitor_00c37bf0@@6B@	00c37bf0	??_7CAmbientSourceUpdateVisitor@@6B@
-00c37ec0	??_7T@@6B@	00c37ec0	??_7CVtable_012b527c@@6B@
+00c37ec0	??_7T@@6B@	00c37ec0	??_7CAmbientSourceVisitor@@6B@
 00c3c3b0	??_7CVtable_012b4f74@@6B@	00c3c3b0	??_7CSalBufferBase@@6B@
 00c3c590	??_7CVtable_012b5860@@6B@	00c3c590	??_7CCodaRefCounter@@6B@
 00c3c5c0	??_7CVtable_012b5860@@6B@	00c3c5c0	??_7CCodaRefCounter@@6B@
@@ -69,3 +69,5 @@ address	head_table	emitter	emitter_table
 012137ff	??_7CVtable_012b44b8@@6B@	012137ff	??_7CEmitterCreateEntryVisitor@@6B@
 01213811	??_7CVtable_012b44c0@@6B@	01213811	??_7CEmitterDestroyEntryVisitor@@6B@
 0121445b	??_7CVtable_012b50e4@@6B@	0121445b	??_7CEmitterAddCellVisitor@@6B@
+00c2bf10	??_7CVtable_012b44a8@@6B@	00c2bf10	??_7CEmitterVisitor@@6B@
+00c37ef0	??_7CVtable_012b527c@@6B@	00c37ef0	??_7CAmbientSourceVisitor@@6B@

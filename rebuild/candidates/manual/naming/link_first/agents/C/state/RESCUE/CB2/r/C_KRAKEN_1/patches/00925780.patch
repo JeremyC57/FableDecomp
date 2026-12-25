@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_CCreatureActionKrakenHighAttackLoop_00925780.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_CCreatureActionKrakenHighAttackLoop_00925780.cpp
-index 3e0403c..572f7fc 100644
+index 3e0403c..1e8ec3a 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_CCreatureActionKrakenHighAttackLoop_00925780.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenHighAttackLoop_CCreatureActionKrakenHighAttackLoop_00925780.cpp
 @@ -1,58 +1,15 @@
 -// CCreatureAction_KrakenHighAttackLoop::CCreatureAction_KrakenHighAttackLoop(CThingCreatureBase*, CThing*, long, bool) -- base CCombatActionBase(owner, thing, 150, CSoundPair()), the two settings, animation "ATTACK_HIGH_LOOP"
 +// CCreatureAction_KrakenHighAttackLoop::CCreatureAction_KrakenHighAttackLoop(CThingCreatureBase&, CThing&, long, bool) -- base CCombatActionBase(creature, target, 150, CSoundPair()), the two settings, animation "ATTACK_HIGH_LOOP"
-+// Leaf: ??0CCreatureAction_KrakenHighAttackLoop@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z
++// Leaf: ??0CCreatureAction_KrakenHighAttackLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925780, length 115 bytes (+ int3 padding). Vtable 0x0129107C (RTTI
  // `?A0x29922355::CCreatureAction_KrakenHighAttackLoop`: the class lives in an anonymous namespace of the kraken TU).
 -// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30,

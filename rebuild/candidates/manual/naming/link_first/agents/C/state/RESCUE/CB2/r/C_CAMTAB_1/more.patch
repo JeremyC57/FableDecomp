@@ -1,0 +1,1074 @@
+diff --git a/rebuild/include/engine/NCameraModes_CBase.h b/rebuild/include/engine/NCameraModes_CBase.h
+index 82bad40..102af29 100644
+--- a/rebuild/include/engine/NCameraModes_CBase.h
++++ b/rebuild/include/engine/NCameraModes_CBase.h
+@@ -46,7 +46,11 @@ public:
+  void TransferSubComponentsFrom(const NCameraModes::CBase & p0);
+  const CThingGameObject * GetObservedThing() const;
+  const NCameraModes::CPhysicsState & GetGoToPhase() const;
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR   // opt-in (kit C_CAMTAB_1): expanded in the constructors of CPhysicsLeaf
++ NCameraModes::CPhysicsState & GetGoToPhase() { return GoTo; }
++#else
+  NCameraModes::CPhysicsState & GetGoToPhase();
++#endif
+  void SetGoToPhase(const NCameraModes::CPhysicsState & p0);
+ #ifdef FABLE_RETAIL_NCAMERAMODES_CBASE_LOOKATPHASE_INLINE
+  // wf16 opt-in (row 0x00803D60 CTCTargetingPlayer::UpdateProjectileTargeting): GetLookAtPhase inline in retail (the row reads
+diff --git a/b/rebuild/include/engine/NCameraModes_CCameraPointModeBase.h b/rebuild/include/engine/NCameraModes_CCameraPointModeBase.h
+new file mode 100644
+index 0000000..d278db8
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CCameraPointModeBase.h
+@@ -0,0 +1,37 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CCAMERAPOINTMODEBASE_H
++#define FABLE_ENGINE_NCAMERAMODES_CCAMERAPOINTMODEBASE_H
++// Retail camera-mode class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++namespace NCameraModes {
++class CCameraPointModeBase : public CBase {
++public:
++    CCameraPointModeBase(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const CThing& camera_point);
++    virtual void OnInit();                                       // slot 21, 0x0084FEA0
++    virtual void OnDie();                                        // slot 22, 0x0084FDB0
++    virtual void Update();                                       // slot 1, 0x0084FDC0
++    virtual bool IsUseRightStickLookAround() const;              // slot 4, 0x0056E260
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x0056E270
++    virtual void OnInitLeaf();                                   // slot 24, 0x0056E280
++    virtual void OnDieLeaf();                                    // slot 25, 0x0056E290
++    virtual CCountedPointer<CSubComponentBase> GetPhysicsMode(); // slot 26, 0x0084FF90
++    virtual void UpdateDesiredPos(C3DVector& desired_pos) = 0;   // slot 27
++    virtual bool IsTrackObservedThing() const;                   // slot 28, 0x0056E2A0
++    virtual C3DVector GetLookDirection() const;                  // slot 29, 0x0056E2B0
++protected:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CCAMERAPOINTMODEBASE_DTOR_INLINE
++    virtual ~CCameraPointModeBase() {}                           // 0x0056E2D0, expanded in the deleting destructor 0x0056E2F0
++#else
++    virtual ~CCameraPointModeBase();                             // 0x0056E2D0
++#endif
++    CIntelligentPointer<const CThing> PCameraPoint;              // +0xa4
++    C3DVector Pos;                                               // +0xac
++    float FOV;                                                   // +0xb8
++    bool CutInto;                                                // +0xbc
++    bool CutOutOf;                                               // +0xbd
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CCameraPointModeBase) == 0xc0);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CFirstPerson.h b/rebuild/include/engine/NCameraModes_CFirstPerson.h
+index 4ee0825..ce38e71 100644
+--- a/rebuild/include/engine/NCameraModes_CFirstPerson.h
++++ b/rebuild/include/engine/NCameraModes_CFirstPerson.h
+@@ -1,3 +1,36 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CFIRSTPERSON_H
++#define FABLE_ENGINE_NCAMERAMODES_CFIRSTPERSON_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++#include "engine/NCameraModes_CBaseInit.h"
++namespace NCameraModes {
++class CFirstPerson : public CBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x00873AC0
++    CFirstPerson(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) : CBase(cam_man, cam_mode_def) {}
++    class CFirstPersonInit : public CBaseInit {
++    public:
++        virtual CBase* Alloc(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) const;   // 0x008738F0
++    };
++    virtual void OnInit();                                       // slot 21, 0x008735D0
++    virtual void Update();                                       // slot 1, 0x00873690
++    virtual void OnDie();                                        // slot 22, 0x008735B0
++    virtual bool IsRaiseUpOnHeroNearby() const;                  // slot 7, 0x00873AD0
++private:
++    float OffsetHeight;                                          // +0xa4
++    float CylinderRadius;                                        // +0xa8
++    C3DVector Base;                                              // +0xac
++    C3DVector PrincipleAxis;                                     // +0xb8
++    float Theta;                                                 // +0xc4
++    float Phi;                                                   // +0xc8
++    C2DVector RSVector;                                          // +0xcc
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CFirstPerson) == 0xd4);
++#endif
++#else
+ #ifdef FABLE_RETAIL_CAMERA_FIRST_PERSON_PASS33
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CFIRSTPERSON_H
+ #define FABLE_ENGINE_NCAMERAMODES_CFIRSTPERSON_H
+@@ -23,3 +56,4 @@ private:
+ #endif
+ 
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/b/rebuild/include/engine/NCameraModes_CFixedDolly.h b/rebuild/include/engine/NCameraModes_CFixedDolly.h
+new file mode 100644
+index 0000000..d90eedf
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CFixedDolly.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CFIXEDDOLLY_H
++#define FABLE_ENGINE_NCAMERAMODES_CFIXEDDOLLY_H
++// Retail camera-mode class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CCameraPointModeBase.h"
++namespace NCameraModes {
++class CFixedDolly : public CCameraPointModeBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x0069DF30
++    virtual void OnInitLeaf();                                   // slot 24, 0x0087B6F0
++    virtual void OnDieLeaf();                                    // slot 25, 0x0069DF40
++    virtual void UpdateDesiredPos(C3DVector& desired_pos);       // slot 27, 0x0087B690
++    virtual CCountedPointer<CSubComponentBase> GetPhysicsMode(); // slot 26, 0x0087B770
++    CFixedDolly(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const CThing& camera_point);
++    virtual ~CFixedDolly() {}                                    // expanded in the deleting destructor 0x0069DF50
++private:
++    C3DVector DollyVector;                                       // +0xc0
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CFixedDolly) == 0xcc);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CMoveOnCylinder.h b/rebuild/include/engine/NCameraModes_CMoveOnCylinder.h
+index e2488a9..c403832 100644
+--- a/rebuild/include/engine/NCameraModes_CMoveOnCylinder.h
++++ b/rebuild/include/engine/NCameraModes_CMoveOnCylinder.h
+@@ -1,3 +1,28 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CMOVEONCYLINDER_H
++#define FABLE_ENGINE_NCAMERAMODES_CMOVEONCYLINDER_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++namespace NCameraModes {
++class CMoveOnCylinder : public CBase {
++public:
++    CMoveOnCylinder(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) : CBase(cam_man, cam_mode_def) {}
++    virtual EMode GetModeType() const;                           // slot 2, 0x00637800
++    virtual void OnInit();                                       // slot 21, 0x0085C7D0
++    virtual void Update();                                       // slot 1, 0x0085C470
++    virtual void OnDie();                                        // slot 22, 0x0085C450
++    virtual bool IsRaiseUpOnHeroNearby() const;                  // slot 7, 0x00637810
++    virtual bool IsStretchAroundHero() const;                    // slot 8, 0x00637820
++private:
++    C3DVector AxisX, AxisY, AxisZ;                               // +0xa4
++    float Theta;                                                 // +0xc8
++    float HeightParam;                                           // +0xcc
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CMoveOnCylinder) == 0xd0);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CMOVEONCYLINDER_H
+ #define FABLE_ENGINE_NCAMERAMODES_CMOVEONCYLINDER_H
+ #include "engine/NCameraModes_CBase.h"
+@@ -23,6 +48,7 @@ private:
+ public:
+  virtual ~CMoveOnCylinder();
+ };
+-FABLE_STATIC_ASSERT(sizeof(CMoveOnCylinder)==0xd0);
++FABLE_STATIC_ASSERT_AT(26, sizeof(CMoveOnCylinder)==0xd0);
+ }
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/rebuild/include/engine/NCameraModes_CPCMouseLook.h b/rebuild/include/engine/NCameraModes_CPCMouseLook.h
+index 2e8e0a8..57c5b4c 100644
+--- a/rebuild/include/engine/NCameraModes_CPCMouseLook.h
++++ b/rebuild/include/engine/NCameraModes_CPCMouseLook.h
+@@ -1,3 +1,39 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CPCMOUSELOOK_H
++#define FABLE_ENGINE_NCAMERAMODES_CPCMOUSELOOK_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++namespace NCameraModes {
++class CPCMouseLook : public CBase {
++public:
++    CPCMouseLook(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def);   // 0x00874E00
++    virtual EMode GetModeType() const;                           // slot 2, 0x00874E50
++    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x00874E60
++    virtual void OnInit();                                       // slot 21, 0x00874790
++    virtual void Update();                                       // slot 1, 0x00873E10
++    virtual void OnDie();                                        // slot 22, 0x00873BB0
++    virtual void Recentre();                                     // slot 16, 0x00873BC0
++    virtual void OnCameraInsideObservedThing();                  // slot 3, 0x00873DB0
++private:
++    class CRandomPacketOfVariablesDefiningTheCameraState {
++    public:
++        float AngleXY;
++        float AngleUpDown;
++        float DollyLength;
++        float DeltaAngleXY;
++        long RecentreTimer;
++        C3DVector ViewPosOffset;
++    };
++    std::list<C2DVector> MouseInputs;                            // +0xa4
++    C3DVector AxisX, AxisY, AxisZ;                               // +0xa8
++    CRandomPacketOfVariablesDefiningTheCameraState StateCurrent; // +0xcc
++    CRandomPacketOfVariablesDefiningTheCameraState StateLast;    // +0xec
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPCMouseLook) == 0x10c);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CPCMOUSELOOK_H
+ #define FABLE_ENGINE_NCAMERAMODES_CPCMOUSELOOK_H
+ 
+@@ -52,3 +88,4 @@ private:
+ FABLE_STATIC_ASSERT_AT(37, sizeof(NCameraModes::CPCMouseLook) == 0x10c);
+ #endif
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/b/rebuild/include/engine/NCameraModes_CPhysicsCoordCartesian.h b/rebuild/include/engine/NCameraModes_CPhysicsCoordCartesian.h
+new file mode 100644
+index 0000000..ac6d1fa
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CPhysicsCoordCartesian.h
+@@ -0,0 +1,14 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CPHYSICSCOORDCARTESIAN_H
++#define FABLE_ENGINE_NCAMERAMODES_CPHYSICSCOORDCARTESIAN_H
++// Retail camera physics class (kit C_CAMTAB_1, 2026-12-25): Ego_r.pdb / FableWin.pdb class record, 16 bytes; class table 0x01275910.
++// Needs FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR (the base constructor).
++#include "engine/NCameraModes_CPhysicsCoordRigid.h"
++namespace NCameraModes {
++class CPhysicsCoordCartesian : public CPhysicsCoordModelBase {
++public:
++    CPhysicsCoordCartesian(CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state) : CPhysicsCoordModelBase(owner, camera_manager, state) {}
++    virtual void FrameUpdate();                                  // slot 0
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsCoordCartesian) == 16);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CPhysicsCoordRigid.h b/rebuild/include/engine/NCameraModes_CPhysicsCoordRigid.h
+index b0c8e4a..049bc83 100644
+--- a/rebuild/include/engine/NCameraModes_CPhysicsCoordRigid.h
++++ b/rebuild/include/engine/NCameraModes_CPhysicsCoordRigid.h
+@@ -6,7 +6,13 @@ namespace NCameraModes {
+ class CBase;
+ class CPhysicsCoordModelBase {
+ public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ // Opt-in (kit C_CAMTAB_1, 2026-12-25): the constructor, expanded in the constructors of CPhysicsLeaf (0x00850580, 0x0085C950).
++ CPhysicsCoordModelBase(CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state) : LinkedState(state), Owner(owner), CameraManager(camera_manager) {}
++ virtual void FrameUpdate() = 0; // slot 0: _purecall in the class table 0x01275908
++#else
+  virtual void FrameUpdate();
++#endif
+ protected:
+  const C3DVector& GetAcceleration()const{return LinkedState.Acceleration;}
+  const C3DVector& GetPosition()const{return LinkedState.Position;}
+@@ -19,8 +25,11 @@ protected:
+ };
+ class CPhysicsCoordRigid:public CPhysicsCoordModelBase {
+ public:virtual void FrameUpdate();
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ CPhysicsCoordRigid(CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state) : CPhysicsCoordModelBase(owner, camera_manager, state) {}
++#endif
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsCoordModelBase)==16);
+-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsCoordRigid)==16);
++FABLE_STATIC_ASSERT_AT(24, sizeof(NCameraModes::CPhysicsCoordModelBase)==16);
++FABLE_STATIC_ASSERT_AT(25, sizeof(NCameraModes::CPhysicsCoordRigid)==16);
+ #endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CPhysicsForceModelGotoOutsideSimple.h b/rebuild/include/engine/NCameraModes_CPhysicsForceModelGotoOutsideSimple.h
+new file mode 100644
+index 0000000..8462409
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CPhysicsForceModelGotoOutsideSimple.h
+@@ -0,0 +1,19 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CPHYSICSFORCEMODELGOTOOUTSIDESIMPLE_H
++#define FABLE_ENGINE_NCAMERAMODES_CPHYSICSFORCEMODELGOTOOUTSIDESIMPLE_H
++// Retail camera physics class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb / FableWin.pdb class record;
++// class table 0x01275950, 0xAC bytes, no member of its own. Needs FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30 (the base constructor).
++#include "engine/NCameraModes_CPhysicsForceModelBase.h"
++namespace NCameraModes {
++class CPhysicsForceModelGotoOutsideSimple : public CPhysicsForceModelBase {
++public:
++    CPhysicsForceModelGotoOutsideSimple(CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state) : CPhysicsForceModelBase(owner, camera_manager, state) {}
++    virtual C3DVector DoThingEvasion();            // slot 2, 0x008FCB50
++    virtual C3DVector DoThemeEvasion();            // slot 3, 0x008FCB70
++    virtual C3DVector DoGroundEvasion();           // slot 4, 0x008FCB90
++    virtual C3DVector DoCreatureEvasion();         // slot 5, 0x008FCBB0
++    virtual C3DVector DoAttractToPoint();          // slot 6, 0x008FCBD0
++    virtual C3DVector DoVelocityDamping();         // slot 7, 0x008FCC10
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsForceModelGotoOutsideSimple) == 0xac);
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CPhysicsForceModelRigid.h b/rebuild/include/engine/NCameraModes_CPhysicsForceModelRigid.h
+new file mode 100644
+index 0000000..9dc676d
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CPhysicsForceModelRigid.h
+@@ -0,0 +1,19 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CPHYSICSFORCEMODELRIGID_H
++#define FABLE_ENGINE_NCAMERAMODES_CPHYSICSFORCEMODELRIGID_H
++// Retail camera physics class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb / FableWin.pdb class record;
++// class table 0x01276AC8, 0xAC bytes, no member of its own. Needs FABLE_RETAIL_CPHYSICSFORCEMODELBASE_MESH_SCAN_DECL_PASS30 (the base constructor).
++#include "engine/NCameraModes_CPhysicsForceModelBase.h"
++namespace NCameraModes {
++class CPhysicsForceModelRigid : public CPhysicsForceModelBase {
++public:
++    CPhysicsForceModelRigid(CBase& owner, const CGameCameraManager& camera_manager, CPhysicsState& state) : CPhysicsForceModelBase(owner, camera_manager, state) {}
++    virtual C3DVector DoThingEvasion();            // slot 2, 0x008FCD70
++    virtual C3DVector DoThemeEvasion();            // slot 3, 0x008FCD90
++    virtual C3DVector DoGroundEvasion();           // slot 4, 0x008FCDB0
++    virtual C3DVector DoCreatureEvasion();         // slot 5, 0x008FCDD0
++    virtual C3DVector DoAttractToPoint();          // slot 6, 0x008FCE10
++    virtual C3DVector DoVelocityDamping();         // slot 7, 0x008FCDF0
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CPhysicsForceModelRigid) == 0xac);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CPhysicsLeaf.h b/rebuild/include/engine/NCameraModes_CPhysicsLeaf.h
+index f906e0c..dc842ee 100644
+--- a/rebuild/include/engine/NCameraModes_CPhysicsLeaf.h
++++ b/rebuild/include/engine/NCameraModes_CPhysicsLeaf.h
+@@ -25,7 +25,11 @@ public:
+ #endif
+ protected:
+  const NCameraModes::CBase & GetOwner() const;
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ NCameraModes::CBase & GetOwner() { return Owner; }
++#else
+  NCameraModes::CBase & GetOwner();
++#endif
+  const NCameraModes::CTools & GetCameraTools() const;
+  const CGameCameraManager & GetCameraManager() const;
+ private:
+@@ -35,11 +39,19 @@ private:
+ class CPhysicsTargetModelGoTo : public CSubComponentBase {
+ public:
+  CPhysicsTargetModelGoTo(const NCameraModes::CPhysicsTargetModelGoTo & p0);
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ CPhysicsTargetModelGoTo(NCameraModes::CBase & p0, const CGameCameraManager & p1) : CSubComponentBase(p0, p1) {}   // 0x0084FCF0, expanded in the leaves
++#else
+  CPhysicsTargetModelGoTo(NCameraModes::CBase & p0, const CGameCameraManager & p1);
++#endif
+  static NCameraModes::ESubComponentType FABLE_FASTCALL StatGetType();
+  virtual NCameraModes::ESubComponentType GetType() const;
+  virtual void Reset() = 0;
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ NCameraModes::CPhysicsState & GetPhysicsState() { return GetOwner().GetGoToPhase(); }
++#else
+  NCameraModes::CPhysicsState & GetPhysicsState();
++#endif
+ #ifdef FABLE_RETAIL_NCAMERAMODES_SUBCOMPONENT_INLINE
+  virtual ~CPhysicsTargetModelGoTo() {}
+ #else
+@@ -51,11 +63,38 @@ public:
+  CPhysicsLeaf(CBase&,const CGameCameraManager&);
+  virtual void FrameUpdate();
+  virtual void Reset();
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++ virtual ~CPhysicsLeaf() {}   // expanded in the deleting destructors 0x00850670 and 0x0085CA40
++#else
+  virtual ~CPhysicsLeaf();
++#endif
+ private:
+  boost::scoped_ptr<CPhysicsForceModelBase> OurForce;
+  boost::scoped_ptr<CPhysicsCoordModelBase> OurCoords;
+ };
++#ifdef FABLE_RETAIL_NCAMERAMODES_CPHYSICSLEAF_CONSTRUCTOR
++}
++namespace boost {
++// Fable.exe calls ~scoped_ptr<CPhysicsForceModelBase> (0x00850530) from the leaves' deleting destructors and expands reset (0x00850550) in their
++// constructors: the destructor is declared only, reset keeps Boost's effect (store the new pointer, then delete the old one).
++template<> scoped_ptr<NCameraModes::CPhysicsForceModelBase>::~scoped_ptr();
++template<> inline void scoped_ptr<NCameraModes::CPhysicsForceModelBase>::reset(NCameraModes::CPhysicsForceModelBase* p)
++{
++    NCameraModes::CPhysicsForceModelBase* old = ptr;
++    ptr = p;
++    checked_delete(old);
++}
++}
++namespace NCameraModes {
++// Opt-in (kit C_CAMTAB_1, 2026-12-25): the constructor's body (0x00850580, 0x0085C950). Needs the complete CBase, force model and coordinate model.
++template<class TTarget,class TForce,class TCoord>
++CPhysicsLeaf<TTarget,TForce,TCoord>::CPhysicsLeaf(CBase& owner, const CGameCameraManager& camera_manager) : TTarget(owner, camera_manager)
++{
++    CPhysicsState& state = this->GetPhysicsState();
++    OurForce.reset(new TForce(owner, camera_manager, state));
++    OurCoords.reset(new TCoord(owner, camera_manager, state));
++}
++#endif
+ }
+ 
+ #else
+diff --git a/rebuild/include/engine/NCameraModes_CProjectileWeapon.h b/rebuild/include/engine/NCameraModes_CProjectileWeapon.h
+index 8ab69ff..d243eb8 100644
+--- a/rebuild/include/engine/NCameraModes_CProjectileWeapon.h
++++ b/rebuild/include/engine/NCameraModes_CProjectileWeapon.h
+@@ -1,3 +1,35 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CPROJECTILEWEAPON_H
++#define FABLE_ENGINE_NCAMERAMODES_CPROJECTILEWEAPON_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++namespace NCameraModes {
++class CProjectileWeapon : public CBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x0087B5F0
++    virtual void Update();                                       // slot 1, 0x00879900
++    virtual void OnInit();                                       // slot 21, 0x00878F50
++    virtual void OnDie();                                        // slot 22, 0x00878B40
++    virtual bool IsFinished() const;                             // slot 13, 0x0087B600
++    virtual bool IsRaiseUpOnHeroNearby() const;                  // slot 7, 0x0087B610
++    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x0087B620
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x0087B630
++    CProjectileWeapon(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float max_zoom_in_fov, float min_zoom_in_fov);   // 0x00879620
++private:
++    long ShotFiredTimer;                                         // +0xa4
++    bool Finished;                                               // +0xa8
++    C3DVector XAxis, YAxis, ZAxis;                               // +0xa9 (C3DVector is byte-packed)
++    float Phi, HeightParam, DeltaPhi, DeltaHeightParam;          // +0xd0
++    float LockDeltaPhi, LockDeltaHeightParam, DeltaLockDeltaPhi, DeltaLockDeltaHeightParam;   // +0xe0
++    std::vector<C3DVector> Attractors;                           // +0xf0
++    const float MaxZoomInFOV, MinZoomInFOV;                      // +0xfc
++    float ZoomInFOV;                                             // +0x104
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CProjectileWeapon) == 0x108);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CPROJECTILEWEAPON_H
+ #define FABLE_ENGINE_NCAMERAMODES_CPROJECTILEWEAPON_H
+ #ifdef FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_HEIGHT
+@@ -49,3 +81,4 @@ private:
+ FABLE_STATIC_ASSERT_AT(29,sizeof(NCameraModes::CProjectileWeapon)==0x108);
+ #endif // FABLE_RETAIL_NCAMERAMODES_CPROJECTILEWEAPON_HEIGHT
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/b/rebuild/include/engine/NCameraModes_CSACCombat.h b/rebuild/include/engine/NCameraModes_CSACCombat.h
+new file mode 100644
+index 0000000..44d5791
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CSACCombat.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSACCOMBAT_H
++#define FABLE_ENGINE_NCAMERAMODES_CSACCOMBAT_H
++// Retail camera-mode class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CStringAndCageBase.h"
++namespace NCameraModes {
++class CSACCombat : public CStringAndCageBase {
++public:
++    CSACCombat(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float string_length, float cage_radius,
++        float height_offset, bool auto_go_behind, float auto_go_behind_time, float default_fov);   // 0x008733D0
++    virtual EMode GetModeType() const;                           // slot 2, 0x00873440
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x00873450
++protected:
++    virtual void SetUpPhysics();                                 // slot 26, 0x008732D0
++    virtual void SetSACPosition(const C3DVector& pos);           // slot 30, 0x00871E60
++    virtual bool IsAutoGoBehind() const;                         // slot 28, 0x00873460
++    virtual float GetAutoGoBehindTime() const;                   // slot 29, 0x00873470
++    virtual bool IsDriftToMaxStringLength() const;               // slot 31, 0x00873480
++private:
++    bool AutoGoBehind;                                           // +0xc8
++    float AutoGoBehindTime;                                      // +0xcc
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CSACCombat) == 0xd0);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CScriptModuleBase.h b/rebuild/include/engine/NCameraModes_CScriptModuleBase.h
+index 0b8b1d1..3b4bbd7 100644
+--- a/rebuild/include/engine/NCameraModes_CScriptModuleBase.h
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleBase.h
+@@ -18,7 +18,16 @@ namespace NCameraModes {
+ class CBase;
+ class CScriptModuleBase {
+ public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++    // Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a class table of the script camera modules): the constructor, out of line at
++    // 0x005ED070, and the destructor with its body, as the pick-any home 0x005ED120 has it (Ego_r.pdb, FableWin.pdb: both user-written).
++    CScriptModuleBase();                                          // 0x005ED070
++    virtual ~CScriptModuleBase() { POwner = 0; PCameraManager = 0; }   // slot 0, 0x005ED120
++    void SetCutOutOverride(bool cut_out) { CutOutOverride = cut_out; }   // both FableWin.pdb, inline in retail (0x00715A70)
++    void SetFOVOverride(float fov) { FOVOverride = fov; }
++#else
+     virtual ~CScriptModuleBase();                                 // slot 0
++#endif
+     virtual void Update() = 0;                                    // slot 1
+     virtual bool IsFinished() const;                              // slot 2
+     virtual bool IsShortenOnOcclusion() const;                    // slot 3
+@@ -66,6 +75,9 @@ struct CScriptModuleBaseLayout {
+ // inline in retail: the OnInitLeaf rows read [this+4Ch] once).
+ class CScriptModuleSelfTerminateBase : public CScriptModuleBase {
+ public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++    CScriptModuleSelfTerminateBase(long duration);                // 0x00852490
++#endif
+     virtual bool IsFinished() const;
+ protected:
+     long GetDuration() const { return WFDuration; }
+@@ -86,7 +98,9 @@ struct CScriptModuleSelfTerminateBaseLayout {
+ class CScriptModuleSpline : public CScriptModuleBase {
+ public:
+     CScriptModuleSpline(long node_to_start_on, long node_to_end_on); // 0x00852710
++#ifndef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS   // compiler-generated in both PDBs
+     virtual ~CScriptModuleSpline();
++#endif
+     virtual bool IsFinished() const;
+     virtual void Update();
+     virtual void OnInitLeaf();
+@@ -101,7 +115,7 @@ private:
+     long NodeToStartOn;                                           // +0x5C
+     long NodeToEndOn;                                             // +0x60
+ };
+-FABLE_STATIC_ASSERT(sizeof(CScriptModuleSpline) == 0x64);
++FABLE_STATIC_ASSERT_AT(104, sizeof(CScriptModuleSpline) == 0x64);
+ #endif
+ }
+ #endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleCameraOnAStick.h b/rebuild/include/engine/NCameraModes_CScriptModuleCameraOnAStick.h
+new file mode 100644
+index 0000000..7d72aab
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleCameraOnAStick.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULECAMERAONASTICK_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULECAMERAONASTICK_H
++// NCameraModes::CScriptModuleCameraOnAStick (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x68); class table 0x0126CF04.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleCameraOnAStick : public CScriptModuleBase {
++public:
++    CScriptModuleCameraOnAStick(CThing* thing, const C3DVector& local_rel, const C3DVector& rel_vector);   // 0x007AB450
++    virtual void Update();                                        // slot 1, 0x00852400
++    virtual bool ResetCameraOnEnd() const;                        // slot 7, 0x007AB4A0
++private:
++    CThing*   Thing;                                              // +0x4C
++    C3DVector LocalRel;                                           // +0x50
++    C3DVector RelVector;                                          // +0x5C
++    friend struct CScriptModuleCameraOnAStickLayout;
++};
++struct CScriptModuleCameraOnAStickLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleCameraOnAStick) == 0x68);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleDolly.h b/rebuild/include/engine/NCameraModes_CScriptModuleDolly.h
+new file mode 100644
+index 0000000..044fa29
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleDolly.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEDOLLY_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEDOLLY_H
++// NCameraModes::CScriptModuleDolly (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x68); class table 0x01278160.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleDolly : public CScriptModuleBase {
++public:
++    CScriptModuleDolly(const C3DVector& pos_around, const C3DVector& dolly_vector, float& time_for_360_turn)
++        : PosAround(pos_around), DollyVector(dolly_vector), TimeFor360Turn(time_for_360_turn) {}   // 0x008AAE80; in the class: FableWin.pdb has it in game_script_interface_actions.obj
++    virtual void Update();                                        // slot 1, 0x008522B0
++private:
++    C3DVector PosAround;                                          // +0x4C
++    C3DVector DollyVector;                                        // +0x58
++    float     TimeFor360Turn;                                     // +0x64
++    friend struct CScriptModuleDollyLayout;
++};
++struct CScriptModuleDollyLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleDolly) == 0x68);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleDollyThing.h b/rebuild/include/engine/NCameraModes_CScriptModuleDollyThing.h
+new file mode 100644
+index 0000000..5f6316d
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleDollyThing.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEDOLLYTHING_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEDOLLYTHING_H
++// NCameraModes::CScriptModuleDollyThing (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x60); class table 0x01278188.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleDollyThing : public CScriptModuleBase {
++public:
++    CScriptModuleDollyThing(CThing* thing, const C3DVector& dolly_vector, float& time_for_360_turn)
++        : RotThing(thing), DollyVector(dolly_vector), TimeFor360Turn(time_for_360_turn) {}   // 0x008AAEF0; in the class: FableWin.pdb has it in game_script_interface_actions.obj
++    virtual void Update();                                        // slot 1, 0x00852350
++private:
++    CThing*   RotThing;                                           // +0x4C
++    C3DVector DollyVector;                                        // +0x50
++    float     TimeFor360Turn;                                     // +0x5C
++    friend struct CScriptModuleDollyThingLayout;
++};
++struct CScriptModuleDollyThingLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleDollyThing) == 0x60);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleFullTransition.h b/rebuild/include/engine/NCameraModes_CScriptModuleFullTransition.h
+new file mode 100644
+index 0000000..a48883a
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleFullTransition.h
+@@ -0,0 +1,25 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEFULLTRANSITION_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEFULLTRANSITION_H
++// NCameraModes::CScriptModuleFullTransition (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x80); class table 0x01275A44.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleFullTransition : public CScriptModuleBase {
++public:
++    CScriptModuleFullTransition(const C3DVector& start_look_at, const C3DVector& start_pos, const C3DVector& end_look_at,
++                                const C3DVector& end_pos, long frames);   // 0x008525F0
++    virtual void Update();                                        // slot 1, 0x00852220
++    virtual void OnInitLeaf();                                    // slot 8, 0x008521E0 (public in both PDBs)
++private:
++    C3DVector IncrementForLookAtPoints;                           // +0x4C
++    C3DVector Increment;                                          // +0x58
++    C3DVector LookAtPos;                                          // +0x64
++    C3DVector StartPos;                                           // +0x70
++    long      EndFrame;                                           // +0x7C
++    friend struct CScriptModuleFullTransitionLayout;
++};
++struct CScriptModuleFullTransitionLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleFullTransition) == 0x80);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookAt.h b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookAt.h
+new file mode 100644
+index 0000000..4bcaf96
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookAt.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEGOTOLOOKAT_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEGOTOLOOKAT_H
++// NCameraModes::CScriptModuleGoToLookAt (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x6c); class table 0x012657D8.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleGoToLookAt : public CScriptModuleBase {
++public:
++    CScriptModuleGoToLookAt(const C3DVector& go_to, const CThing& thing);        // 0x00852D10
++    CScriptModuleGoToLookAt(const C3DVector& go_to, const C3DVector& look_at) : GoTo(go_to), LookAt(look_at) {}   // 0x007187C0; in the class: FableWin.pdb has it in tc_scripted_control.obj
++    virtual void Update();                                        // slot 1, 0x008534F0
++private:
++    CIntelligentPointer<const CThing> PThing;                     // +0x4C
++    C3DVector                         GoTo;                       // +0x54
++    C3DVector                         LookAt;                     // +0x60
++    friend struct CScriptModuleGoToLookAtLayout;
++};
++struct CScriptModuleGoToLookAtLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleGoToLookAt) == 0x6c);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookInDirection.h b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookInDirection.h
+new file mode 100644
+index 0000000..fa55ca0
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleGoToLookInDirection.h
+@@ -0,0 +1,20 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEGOTOLOOKINDIRECTION_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULEGOTOLOOKINDIRECTION_H
++// NCameraModes::CScriptModuleGoToLookInDirection (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x64); class table 0x01255F9C.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleGoToLookInDirection : public CScriptModuleBase {
++public:
++    CScriptModuleGoToLookInDirection(const C3DVector& go_to, const C3DVector& look_direction);   // 0x005ED190
++    virtual void Update();                                        // slot 1, 0x00851E70
++private:
++    C3DVector GoTo;                                               // +0x4C
++    C3DVector LookDirection;                                      // +0x58
++    friend struct CScriptModuleGoToLookInDirectionLayout;
++};
++struct CScriptModuleGoToLookInDirectionLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleGoToLookInDirection) == 0x64);
++};
++}
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CScriptModuleOpenChest.h b/rebuild/include/engine/NCameraModes_CScriptModuleOpenChest.h
+index fd30ec9..97ad393 100644
+--- a/rebuild/include/engine/NCameraModes_CScriptModuleOpenChest.h
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleOpenChest.h
+@@ -7,6 +7,9 @@
+ namespace NCameraModes {
+ class CScriptModuleOpenChest : public CScriptModuleSelfTerminateBase {
+ public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++    CScriptModuleOpenChest(const CThing& creature, const CThing& chest, long duration);   // 0x008530B0
++#endif
+     virtual void Update();
+     virtual bool IsShortenOnOcclusion() const;
+ protected:
+diff --git a/rebuild/include/engine/NCameraModes_CScriptModuleOpenGate.h b/rebuild/include/engine/NCameraModes_CScriptModuleOpenGate.h
+index c6793ba..0684231 100644
+--- a/rebuild/include/engine/NCameraModes_CScriptModuleOpenGate.h
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleOpenGate.h
+@@ -6,6 +6,12 @@ namespace NCameraModes {
+ // Both original PDBs, native RTTI 01275B0C and native constructor 008531E0.
+ // Ego_r layout has PGate at 54h, Pos at 5Ch and DeltaPos at 68h.
+ class CScriptModuleOpenGate : public CScriptModuleSelfTerminateBase {
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++public:
++    CScriptModuleOpenGate(const CThing& gate, long duration);     // 0x00853190
++    virtual void Update();                                        // slot 1, 0x008531E0
++    virtual bool IsShortenOnOcclusion() const;                    // slot 3, 0x00854570
++#endif
+ protected:
+     virtual void OnInitLeaf();
+ private:
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleTavernGame.h b/rebuild/include/engine/NCameraModes_CScriptModuleTavernGame.h
+new file mode 100644
+index 0000000..b324d75
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleTavernGame.h
+@@ -0,0 +1,17 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULETAVERNGAME_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULETAVERNGAME_H
++// NCameraModes::CScriptModuleTavernGame (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x64); class table 0x01255FC4.
++#include "engine/NCameraModes_CScriptModuleGoToLookInDirection.h"
++namespace NCameraModes {
++class CScriptModuleTavernGame : public CScriptModuleGoToLookInDirection {
++public:
++    CScriptModuleTavernGame(const C3DVector& go_to, const C3DVector& look_direction);   // 0x005ED240
++    virtual bool GetModuleFOV(float& fov) const;                  // slot 5, 0x005ED260
++    friend struct CScriptModuleTavernGameLayout;
++};
++struct CScriptModuleTavernGameLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleTavernGame) == 0x64);
++};
++}
++#endif
+diff --git a/b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h
+new file mode 100644
+index 0000000..725b41f
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleTransitionBetweenPoints.h
+@@ -0,0 +1,37 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULETRANSITIONBETWEENPOINTS_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTMODULETRANSITIONBETWEENPOINTS_H
++// NCameraModes::CScriptModuleTransitionBetweenPoints (kit C_CAMTAB_1, new header): members, access and offsets from the class record of Ego_r.pdb
++// (size 0x90); class table 0x012759F4.
++#include "engine/NCameraModes_CScriptModuleBase.h"
++namespace NCameraModes {
++class CScriptModuleTransitionBetweenPoints : public CScriptModuleBase {
++public:
++    CScriptModuleTransitionBetweenPoints(const CThing& thing, const C3DVector& start_look_at, const C3DVector& end_look_at, long frames,
++                                         float fov);              // 0x00852D90
++    CScriptModuleTransitionBetweenPoints(const C3DVector& start_pos, const C3DVector& end_pos, const C3DVector& start_look_at,
++                                         const C3DVector& end_look_at, long frames, float fov);   // 0x00852510
++    CScriptModuleTransitionBetweenPoints(const C3DVector& pos, const C3DVector& start_look_at, const C3DVector& end_look_at, long frames,
++                                         float fov);              // 0x008524C0
++    virtual void Update();                                        // slot 1, 0x00853580
++    virtual bool IsFinished() const;                              // slot 2, 0x00852090
++    virtual bool GetModuleFOV(float& fov) const;                  // slot 5, 0x00854340
++protected:
++    virtual void OnInitLeaf();                                    // slot 8, 0x00852040
++private:
++    void SetUpTransitionCamera(const C3DVector& start_pos, const C3DVector& end_pos, const C3DVector& start_look_at,
++                               const C3DVector& end_look_at, long frames, float fov);   // 0x00851ED0
++    CIntelligentPointer<const CThing> PThing;                     // +0x4C
++    C3DVector                         Increment;                  // +0x54
++    C3DVector                         LookAtIncrement;            // +0x60
++    C3DVector                         LookAtPos;                  // +0x6C
++    C3DVector                         StartPos;                   // +0x78
++    long                              EndFrame;                   // +0x84
++    float                             FOV;                        // +0x88
++    bool                              PreventSelfTermination;     // +0x8C
++    friend struct CScriptModuleTransitionBetweenPointsLayout;
++};
++struct CScriptModuleTransitionBetweenPointsLayout {
++    FABLE_STATIC_ASSERT(sizeof(CScriptModuleTransitionBetweenPoints) == 0x90);
++};
++}
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CScriptModuleUseLamp.h b/rebuild/include/engine/NCameraModes_CScriptModuleUseLamp.h
+index dda13d2..0a087b3 100644
+--- a/rebuild/include/engine/NCameraModes_CScriptModuleUseLamp.h
++++ b/rebuild/include/engine/NCameraModes_CScriptModuleUseLamp.h
+@@ -7,6 +7,9 @@
+ namespace NCameraModes {
+ class CScriptModuleUseLamp : public CScriptModuleSelfTerminateBase {
+ public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
++    CScriptModuleUseLamp(const CThing& creature, const CThing& lamp, long duration);   // 0x00853120
++#endif
+     virtual void Update();
+     virtual bool IsShortenOnOcclusion() const;
+ protected:
+diff --git a/rebuild/include/engine/NCameraModes_CScriptedControl.h b/rebuild/include/engine/NCameraModes_CScriptedControl.h
+index c48734b..2a0c129 100644
+--- a/rebuild/include/engine/NCameraModes_CScriptedControl.h
++++ b/rebuild/include/engine/NCameraModes_CScriptedControl.h
+@@ -1,3 +1,34 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H
++#define FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++#include "engine/CCamera.h"
++namespace NCameraModes { class CScriptModuleBase; }
++namespace NCameraModes {
++class CScriptedControl : public CBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x0069E040
++    CScriptedControl(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, CCountedPointer<CScriptModuleBase>& pbase);   // 0x0069DFE0
++    virtual void Update();                                       // slot 1, 0x0087BBC0
++    virtual void OnInit();                                       // slot 21, 0x0087BA90
++    virtual void OnDie();                                        // slot 22, 0x0087BBF0
++    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x0087BBD0
++    virtual bool IsRaiseUpOnHeroNearby() const;                  // slot 7, 0x0069E050
++    virtual bool IsStretchAroundHero() const;                    // slot 8, 0x0087BBE0
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x0087BA30
++    virtual float GetDefaultRollAngle() const;                   // slot 19, 0x0087BA60
++    virtual float GetObservedThingCurrentMeshHeight() const;     // slot 15, 0x0069E060
++private:
++    CCountedPointer<CScriptModuleBase> PScriptModule;            // +0xa4
++    float ObservedThingMeshHeightOnInit;                         // +0xac
++    CCamera InitCamera;                                          // +0xb0
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CScriptedControl) == 0xe8);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H
+ #define FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H
+ // NCameraModes::CScriptedControl -- the camera mode that hands the camera to a script module (hand3c, new header; row 0x00699E60
+@@ -37,3 +68,4 @@ private:
+ FABLE_STATIC_ASSERT_AT(29, sizeof(CScriptedControl) == 0xe8);
+ } // namespace NCameraModes
+ #endif // FABLE_ENGINE_NCAMERAMODES_CSCRIPTEDCONTROL_H
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/rebuild/include/engine/NCameraModes_CSimplePointBase.h b/rebuild/include/engine/NCameraModes_CSimplePointBase.h
+index 5b469d9..4b6779b 100644
+--- a/rebuild/include/engine/NCameraModes_CSimplePointBase.h
++++ b/rebuild/include/engine/NCameraModes_CSimplePointBase.h
+@@ -1,3 +1,32 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSIMPLEPOINTBASE_H
++#define FABLE_ENGINE_NCAMERAMODES_CSIMPLEPOINTBASE_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++namespace NCameraModes {
++class CSimplePointBase : public CBase {
++public:
++#ifdef FABLE_RETAIL_NCAMERAMODES_CSIMPLEPOINTBASE_CTOR_INLINE
++    CSimplePointBase(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& start_pos, const C3DVector& look_at,
++                     bool allow_look_around)
++        : CBase(cam_man, cam_mode_def), Position(start_pos), LookAtPos(look_at), AllowLookAround(allow_look_around) {}   // 0x00873A10
++#else
++    CSimplePointBase(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const C3DVector& start_pos, const C3DVector& look_at,
++                     bool allow_look_around);                    // 0x00873A10
++#endif
++    virtual void OnInit();                                       // slot 21, 0x008734F0
++    virtual void Update();                                       // slot 1, 0x00873530
++    virtual void OnDie();                                        // slot 22, 0x00873570
++    virtual bool IsUseRightStickLookAround() const;              // slot 4, 0x00873A80
++private:
++    C3DVector StartPos, Position, LookAtPos;                     // +0xa4
++    bool AllowLookAround;                                        // +0xc8
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CSimplePointBase) == 0xcc);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CSIMPLEPOINTBASE_H
+ #define FABLE_ENGINE_NCAMERAMODES_CSIMPLEPOINTBASE_H
+ #ifdef FABLE_RETAIL_NCAMERAMODES_LOOKATFRONT_PASS27
+@@ -22,7 +51,8 @@ private:
+     C3DVector LookAtPos;
+     bool AllowLookAround;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CSimplePointBase)==0xcc);
++FABLE_STATIC_ASSERT_AT(25, sizeof(CSimplePointBase)==0xcc);
+ }
+ #endif
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/b/rebuild/include/engine/NCameraModes_CSnapToPoint.h b/rebuild/include/engine/NCameraModes_CSnapToPoint.h
+new file mode 100644
+index 0000000..c035e1b
+--- /dev/null
++++ b/rebuild/include/engine/NCameraModes_CSnapToPoint.h
+@@ -0,0 +1,23 @@
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSNAPTOPOINT_H
++#define FABLE_ENGINE_NCAMERAMODES_CSNAPTOPOINT_H
++// Retail camera-mode class (kit C_CAMTAB_1, 2026-12-25): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CCameraPointModeBase.h"
++namespace NCameraModes {
++class CSnapToPoint : public CCameraPointModeBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x0056E380
++    virtual void OnInitLeaf();                                   // slot 24, 0x00850700
++    virtual void OnDieLeaf();                                    // slot 25, 0x0056E390
++    virtual void UpdateDesiredPos(C3DVector& desired_pos);       // slot 27, 0x008506E0
++    virtual bool IsTrackObservedThing() const;                   // slot 28, 0x0056E3A0
++    virtual C3DVector GetLookDirection() const;                  // slot 29, 0x0056E3B0
++    CSnapToPoint(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, const CThing& camera_point);
++    virtual ~CSnapToPoint() {}                                   // expanded in the deleting destructor 0x0056E3E0
++private:
++    bool TrackThing;                                             // +0xc0
++    C3DVector LookDirection;                                     // +0xc1
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CSnapToPoint) == 0xd0);
++#endif
+diff --git a/rebuild/include/engine/NCameraModes_CStringAndCage.h b/rebuild/include/engine/NCameraModes_CStringAndCage.h
+index 47bf738..4d6d314 100644
+--- a/rebuild/include/engine/NCameraModes_CStringAndCage.h
++++ b/rebuild/include/engine/NCameraModes_CStringAndCage.h
+@@ -1,3 +1,29 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
++#define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CStringAndCageBase.h"
++namespace NCameraModes {
++class CStringAndCage : public CStringAndCageBase {
++public:
++    CStringAndCage(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float string_length, float cage_radius,
++        float height_offset, bool auto_go_behind, float auto_go_behind_time, float default_fov);   // 0x0069DE30
++    virtual EMode GetModeType() const;                           // slot 2, 0x0069DEA0
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x0069DEB0
++protected:
++    virtual void SetUpPhysics();                                 // slot 26, 0x00873250
++    virtual void SetSACPosition(const C3DVector& pos);           // slot 30, 0x00871E40
++    virtual bool IsAutoGoBehind() const;                         // slot 28, 0x0069DEC0
++    virtual float GetAutoGoBehindTime() const;                   // slot 29, 0x0069DED0
++private:
++    bool AutoGoBehind;                                           // +0xc8
++    float AutoGoBehindTime;                                      // +0xcc
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCage) == 0xd0);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
+ #define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGE_H
+ #include "engine/NCameraModes_CStringAndCageBase.h"
+@@ -36,5 +62,6 @@ private:
+  float AutoGoBehindTime;
+ };
+ }
+-FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCage)==208);
++FABLE_STATIC_ASSERT_AT(39, sizeof(NCameraModes::CStringAndCage)==208);
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/rebuild/include/engine/NCameraModes_CStringAndCageBase.h b/rebuild/include/engine/NCameraModes_CStringAndCageBase.h
+index 459a3c7..066a3fc 100644
+--- a/rebuild/include/engine/NCameraModes_CStringAndCageBase.h
++++ b/rebuild/include/engine/NCameraModes_CStringAndCageBase.h
+@@ -1,3 +1,42 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
++#define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++namespace NCameraModes {
++class CStringAndCageBase : public CBase {
++public:
++    CStringAndCageBase(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def, float string_length, float cage_radius, float height_offset)
++        : CBase(cam_man, cam_mode_def), DesiredHeightOffset(height_offset), DesiredStringLength(string_length), DesiredCageRadius(cage_radius),
++          NextAutoGoBehindWF(-1), TimerForExpansion(-1) {}
++    virtual ~CStringAndCageBase() {}
++    virtual void Update();                                       // slot 1, 0x008728C0
++    virtual void OnInit();                                       // slot 21, 0x00872630
++    virtual void OnDie();                                        // slot 22, 0x0069DD00
++    virtual void OnReset();                                      // slot 23, 0x00871EC0
++    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x0069DD10
++    virtual bool IsStringAndCage() const;                        // slot 14, 0x0069DD20
++    virtual bool IsAvoidLandscape() const;                       // slot 9, 0x0069DD30
++protected:
++    virtual C3DVector GetStringBaseOffset() const;               // slot 24, 0x0069DD40
++    virtual C3DVector GetCageBaseOffset() const;                 // slot 25, 0x0069DD60
++    virtual void SetUpPhysics();                                 // slot 26, 0x0069DD80
++    virtual bool IsZTargeting() const;                           // slot 27, 0x0069DD90
++    virtual bool IsAutoGoBehind() const;                         // slot 28, 0x0069DDA0
++    virtual float GetAutoGoBehindTime() const;                   // slot 29, 0x0069DDB0
++    virtual void SetSACPosition(const C3DVector& pos);           // slot 30, 0x0069DDC0
++    virtual bool IsDriftToMaxStringLength() const;               // slot 31, 0x0069DDE0
++private:
++    float DesiredHeightOffset, DesiredStringLength, DesiredCageRadius;
++    float CurrentHeightOffset, CurrentStringLength, CurrentCageRadius;
++    long NextAutoGoBehindWF, TimerForExpansion;
++    bool DriftToMaxStringLength;
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CStringAndCageBase) == 0xc8);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
+ #define FABLE_ENGINE_NCAMERAMODES_CSTRINGANDCAGEBASE_H
+ #include "engine/NCameraModes_CBase.h"
+@@ -81,3 +120,4 @@ public:
+ };
+ }
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
+diff --git a/rebuild/include/engine/NCameraModes_CZTargetNew.h b/rebuild/include/engine/NCameraModes_CZTargetNew.h
+index 60e3ef4..389d20a 100644
+--- a/rebuild/include/engine/NCameraModes_CZTargetNew.h
++++ b/rebuild/include/engine/NCameraModes_CZTargetNew.h
+@@ -1,3 +1,44 @@
++#ifdef FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
++#ifndef FABLE_ENGINE_NCAMERAMODES_CZTARGETNEW_H
++#define FABLE_ENGINE_NCAMERAMODES_CZTARGETNEW_H
++// Opt-in (kit C_CAMTAB_1, 2026-12-25; rows that hold a camera-mode class table): every virtual function in the order of the Ego_r.pdb /
++// FableWin.pdb class record, retail members and size. Needs FABLE_RETAIL_NCAMERAMODES_CBASE_CYLINDER.
++#include "engine/NCameraModes_CBase.h"
++#include "engine/CIntelligentPointer.h"
++#include "engine/NCameraModes_CBaseInit.h"
++class CThing;
++namespace NCameraModes {
++class CZTargetNew : public CBase {
++public:
++    virtual EMode GetModeType() const;                           // slot 2, 0x00873390
++    CZTargetNew(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) : CBase(cam_man, cam_mode_def) {}
++    class CZTargetNewInit : public CBaseInit {
++    public:
++        virtual CBase* Alloc(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def) const;   // 0x00873200
++    };
++    virtual void OnInit();                                       // slot 21, 0x00872A20
++    virtual void OnDie();                                        // slot 22, 0x008733A0
++    virtual void Update();                                       // slot 1, 0x00873030
++    virtual void UpdateCoordSystem();                            // slot 24, 0x00872EC0
++    virtual bool IsFinished() const;                             // slot 13, 0x00871EB0
++    virtual bool IsShortenOnOcclusion() const;                   // slot 6, 0x008733B0
++    virtual bool IsAvoidLandscape() const;                       // slot 9, 0x008733C0
++    virtual bool IsUseRightStickLookAround() const;              // slot 4, 0x00871EA0
++    virtual float GetDefaultFOV() const;                         // slot 18, 0x00872480
++    virtual float GetDefaultRollAngle() const;                   // slot 19, 0x00871E80
++    virtual float GetDefaultObservedPositionZOffset() const;     // slot 20, 0x00871E90
++private:
++    CIntelligentPointer<const CThing> PTargetedThing;            // +0xa4
++    float BaseOffsetXY, BaseHeightOffset, Theta;                 // +0xac
++    float DeltaBaseOffsetXY, DeltaBaseHeightOffset, DeltaTheta;  // +0xb8
++    float TargetBaseOffsetXY, TargetBaseHeightOffset, StringLengthXY, CageRadius;   // +0xc4
++    C3DVector XAxis, YAxis;                                      // +0xd4
++    long FramesForTransition;                                    // +0xec
++};
++}
++FABLE_STATIC_ASSERT(sizeof(NCameraModes::CZTargetNew) == 0xf0);
++#endif
++#else
+ #ifndef FABLE_ENGINE_NCAMERAMODES_CZTARGETNEW_H
+ #define FABLE_ENGINE_NCAMERAMODES_CZTARGETNEW_H
+ #include "engine/NCameraModes_CBase.h"
+@@ -16,3 +57,4 @@ private:
+ };
+ }
+ #endif
++#endif // FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL

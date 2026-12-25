@@ -1,0 +1,4 @@
+25 Dec: table 0x012B8FCC = CSalOutputMM of the GameCODA SDK (engine/CSalOutputMM.h + CSalOutput in engine/CSalOutputKS.h): 00c5d750 = ??0CSalOutputMM@@QAE@XZ, 00c5d790 = ??1CSalOutputMM@@UAE@XZ, 00c5da40 = ??_GCSalOutputMM@@UAEPAXI@Z.
+slots: 0 00c5da40 1 00c5d5f0 Create 2 00c5d600 Release 3 00c5d7f0 CreateBuffer 4 00c572c0 CreateReverbBuffer@CSalOutput 5 00c5d610 ReleaseBuffer 6 00c5d690 FrameIsReady 7 00c5d6a0 FrameLock 8 00c5d6b0 FrameUnlock 9 00c5d780 GetMinBufferSamples.
+Group with 00c577b0 (012b8ed4), 00c5eef0 (012b9174): the CSalOutput family -> C_PKTABLES_4, not _2 (tell main).
+main 25 Dec: SDK names in C_PKTABLES_4 -> descriptive line, basis one-source:gamecoda-sdk; send unclaimed rows before the build; no SDK text

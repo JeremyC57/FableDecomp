@@ -1,0 +1,33 @@
+diff --git a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
+index 5459b62..23bacd0 100644
+--- a/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
++++ b/rebuild/src/compiled/00/69/CStringAndCageBase_ScalarDeletingDestructor_0069de00.cpp
+@@ -10,25 +10,5 @@
+ // manifest label is kept only when unique) and frees the object when bit 0 of the flag is set
+ // (operator delete @ 0x00BFE9BC, landed-trusted). Re-emitted per translation unit; this file is the
+ // copy at this address. One of 12 bodies of this shape.
+-namespace NCameraModes {
+-
+-struct CBase {                                  // RTTI: CStringAndCageBase : NCameraModes::CBase
+-    virtual ~CBase();                           // 0x0056E0E0
+-};
+-
+-struct CStringAndCageBase : CBase {
+-    virtual ~CStringAndCageBase() { }
+-};
+-
+-} // namespace NCameraModes
+-
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new NCameraModes::CStringAndCageBase;
+-}
+-}
+\ No newline at end of file
++// TU: thin row of 0x0069DE30, whose object makes this function. No code of its own.
++#include "../src/compiled/00/69/NCameraModesCStringAndCage_CStringAndCage_0069de30.cpp"

@@ -22,6 +22,8 @@ for _i,_f in enumerate(('Ego_r.pdb','FableWin.pdb','Ego_d.pdb')):
         _m=mmap.mmap(_h2.fileno(),0,access=mmap.ACCESS_READ)
         for _n in set(ren.values()):
             if _n.startswith('?') and _n not in pdb[_i] and _m.find(_n.encode('latin-1')+b'\0')>=0: pdb[_i].add(_n)
+        for _n in set(ren.values()):   # an unnamed namespace: each PDB has the hash of its own build
+            if '?A0x' in _n and _n not in pdb[_i] and re.search(re.sub(rb'\\\?A0x[0-9a-f]{8}',rb'\\?A0x[0-9a-f]{8}',re.escape(_n.encode('latin-1')))+rb'\0',_m): pdb[_i].add(_n)
         _m.close()
 PN=('Ego_r.pdb','FableWin.pdb','Ego_d.pdb'); desc={q[1]:q for q in tsv(X+'DESCRIPTIVE.tsv') if q[0]=='add'}
 def und(ns):

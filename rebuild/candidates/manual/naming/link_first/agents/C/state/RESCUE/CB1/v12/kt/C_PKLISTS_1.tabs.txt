@@ -1,0 +1,576 @@
+## 00c22f40 obj_old
+GATE2 OK
+## 00c22f40 obj
+GATE2 OK
+## 00c22f50 obj_old
+GATE2 OK
+## 00c22f50 obj
+GATE2 OK
+## 00c22f60 obj_old
+GATE2 OK
+## 00c22f60 obj
+GATE2 OK
+## 00c22f80 obj_old
+GATE2 OK
+## 00c22f80 obj
+GATE2 OK
+## 00c22fa0 obj_old
+GATE2 OK
+## 00c22fa0 obj
+GATE2 OK
+## 00c22fc0 obj_old
+GATE2 OK
+## 00c22fc0 obj
+GATE2 OK
+## 00c22fd0 obj_old
+GATE2 OK
+## 00c22fd0 obj
+GATE2 OK
+## 00c22fe0 obj_old
+GATE2 OK
+## 00c22fe0 obj
+GATE2 OK
+## 00c22ff0 obj_old
+GATE2 OK
+## 00c22ff0 obj
+GATE2 OK
+## 00c23000 obj_old
+GATE2 OK
+## 00c23000 obj
+GATE2 OK
+## 00c23010 obj_old
+GATE2 OK
+## 00c23010 obj
+GATE2 OK
+## 00c23080 obj_old
+GATE2 OK
+## 00c23080 obj
+GATE2 OK
+## 00c230a0 obj_old
+GATE2 OK
+## 00c230a0 obj
+GATE2 OK
+## 00c230c0 obj_old
+GATE2 OK
+## 00c230c0 obj
+GATE2 OK
+## 00c230e0 obj_old
+GATE2 OK
+## 00c230e0 obj
+GATE2 OK
+## 00c23100 obj_old
+GATE2 OK
+## 00c23100 obj
+GATE2 OK
+## 00c23170 obj_old
+GATE2 OK
+## 00c23170 obj
+GATE2 OK
+## 00c231e0 obj_old
+GATE2 OK
+## 00c231e0 obj
+GATE2 OK
+## 00c23200 obj_old
+GATE2 OK
+## 00c23200 obj
+GATE2 OK
+## 00c23220 obj_old
+GATE2 OK
+## 00c23220 obj
+GATE2 OK
+## 00c23240 obj_old
+GATE2 OK
+## 00c23240 obj
+GATE2 OK
+## 00c23260 obj_old
+GATE2 OK
+## 00c23260 obj
+GATE2 OK
+## 00c232d0 obj_old
+GATE2 OK
+## 00c232d0 obj
+GATE2 OK
+## 00c23340 obj_old
+GATE2 OK
+## 00c23340 obj
+GATE2 OK
+## 00c23360 obj_old
+GATE2 OK
+## 00c23360 obj
+GATE2 OK
+## 00c23370 obj_old
+GATE2 OK
+## 00c23370 obj
+GATE2 OK
+## 00c23420 obj_old
+GATE2 OK
+## 00c23420 obj
+GATE2 OK
+## 00c23550 obj_old
+GATE2 OK
+## 00c23550 obj
+GATE2 OK
+## 00c23560 obj_old
+GATE2 OK
+## 00c23560 obj
+GATE2 OK
+## 00c23570 obj_old
+GATE2 OK
+## 00c23570 obj
+GATE2 OK
+## 00c235b0 obj_old
+GATE2 OK
+## 00c235b0 obj
+GATE2 OK
+## 00c235d0 obj_old
+GATE2 OK
+## 00c235d0 obj
+GATE2 OK
+## 00c235e0 obj_old
+GATE2 OK
+## 00c235e0 obj
+GATE2 OK
+## 00c235f0 obj_old
+GATE2 OK
+## 00c235f0 obj
+GATE2 OK
+## 00c23600 obj_old
+GATE2 OK
+## 00c23600 obj
+GATE2 OK
+## 00c23610 obj_old
+GATE2 OK
+## 00c23610 obj
+GATE2 OK
+## 00c23660 obj_old
+GATE2 OK
+## 00c23660 obj
+GATE2 OK
+## 00c23670 obj_old
+GATE2 OK
+## 00c23670 obj
+GATE2 OK
+## 00c23680 obj_old
+GATE2 OK
+## 00c23680 obj
+GATE2 OK
+## 00c236c0 obj_old
+GATE2 OK
+## 00c236c0 obj
+GATE2 OK
+## 00c236e0 obj_old
+GATE2 OK
+## 00c236e0 obj
+GATE2 OK
+## 00c236f0 obj_old
+GATE2 OK
+## 00c236f0 obj
+GATE2 OK
+## 00c23700 obj_old
+GATE2 OK
+## 00c23700 obj
+GATE2 OK
+## 00c23710 obj_old
+GATE2 OK
+## 00c23710 obj
+GATE2 OK
+## 00c23720 obj_old
+GATE2 OK
+## 00c23720 obj
+GATE2 OK
+## 00c23770 obj_old
+GATE2 OK
+## 00c23770 obj
+GATE2 OK
+## 00c23780 obj_old
+GATE2 OK
+## 00c23780 obj
+GATE2 OK
+## 00c23790 obj_old
+GATE2 OK
+## 00c23790 obj
+GATE2 OK
+## 00c237d0 obj_old
+GATE2 OK
+## 00c237d0 obj
+GATE2 OK
+## 00c237f0 obj_old
+GATE2 OK
+## 00c237f0 obj
+GATE2 OK
+## 00c23800 obj_old
+GATE2 OK
+## 00c23800 obj
+GATE2 OK
+## 00c23810 obj_old
+GATE2 OK
+## 00c23810 obj
+GATE2 OK
+## 00c23820 obj_old
+GATE2 OK
+## 00c23820 obj
+GATE2 OK
+## 00c23830 obj_old
+GATE2 OK
+## 00c23830 obj
+GATE2 OK
+## 00c23880 obj_old
+GATE2 OK
+## 00c23880 obj
+GATE2 OK
+## 00c23890 obj_old
+GATE2 OK
+## 00c23890 obj
+GATE2 OK
+## 00c238a0 obj_old
+GATE2 OK
+## 00c238a0 obj
+GATE2 OK
+## 00c238c0 obj_old
+GATE2 OK
+## 00c238c0 obj
+GATE2 OK
+## 00c238e0 obj_old
+GATE2 OK
+## 00c238e0 obj
+GATE2 OK
+## 00c23900 obj_old
+GATE2 OK
+## 00c23900 obj
+GATE2 OK
+## 00c23910 obj_old
+GATE2 OK
+## 00c23910 obj
+GATE2 OK
+## 00c23920 obj_old
+GATE2 OK
+## 00c23920 obj
+GATE2 OK
+## 00c23930 obj_old
+GATE2 OK
+## 00c23930 obj
+GATE2 OK
+## 00c23940 obj_old
+GATE2 OK
+## 00c23940 obj
+GATE2 OK
+## 00c24570 obj_old
+GATE2 OK
+## 00c24570 obj
+GATE2 OK
+## 00c245e0 obj_old
+GATE2 OK
+## 00c245e0 obj
+GATE2 OK
+## 00c24600 obj_old
+GATE2 OK
+## 00c24600 obj
+GATE2 OK
+## 00c24620 obj_old
+GATE2 OK
+## 00c24620 obj
+GATE2 OK
+## 00c24640 obj_old
+GATE2 OK
+## 00c24640 obj
+GATE2 OK
+## 00c24660 obj_old
+GATE2 OK
+## 00c24660 obj
+GATE2 OK
+## 00c246d0 obj_old
+GATE2 OK
+## 00c246d0 obj
+GATE2 OK
+## 00c24740 obj_old
+GATE2 OK
+## 00c24740 obj
+GATE2 OK
+## 00c24760 obj_old
+GATE2 OK
+## 00c24760 obj
+GATE2 OK
+## 00c24780 obj_old
+GATE2 OK
+## 00c24780 obj
+GATE2 OK
+## 00c247a0 obj_old
+GATE2 OK
+## 00c247a0 obj
+GATE2 OK
+## 00c247c0 obj_old
+GATE2 OK
+## 00c247c0 obj
+GATE2 OK
+## 00c24830 obj_old
+GATE2 OK
+## 00c24830 obj
+GATE2 OK
+## 00c248a0 obj_old
+GATE2 OK
+## 00c248a0 obj
+GATE2 OK
+## 00c248c0 obj_old
+GATE2 OK
+## 00c248c0 obj
+GATE2 OK
+## 00c248e0 obj_old
+GATE2 OK
+## 00c248e0 obj
+GATE2 OK
+## 00c24900 obj_old
+GATE2 OK
+## 00c24900 obj
+GATE2 OK
+## 00c24920 obj_old
+GATE2 OK
+## 00c24920 obj
+GATE2 OK
+## 00c24940 obj_old
+00c24940.obj ??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c24940.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c24940 obj
+00c24940.obj ??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c24940.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c24990 obj_old
+00c24990.obj ??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c24990.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c24990 obj
+00c24990.obj ??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c24990.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c249a0 obj_old
+GATE2 OK
+## 00c249a0 obj
+GATE2 OK
+## 00c249c0 obj_old
+00c249c0.obj ??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c249c0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c249c0 obj
+00c249c0.obj ??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@ retail 012b3ba0 slots 2 OK notes 0
+  BOUND 012b3ba0 from the landed bindings; stored by the instruction at 00c2495c
+  1 OK 00c249c0 ??_E?$PKCTRItemAdapter@UCCodaPlayback@@@@UAEPAXI@Z ??_G by name
+  END next table 012b3ba8 starts here, stored by the instruction at 00c2244f
+00c249c0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
+## 00c24a30 obj_old
+GATE2 OK
+## 00c24a30 obj
+GATE2 OK
+## 00c24aa0 obj_old
+GATE2 OK
+## 00c24aa0 obj
+GATE2 OK
+## 00c24ac0 obj_old
+GATE2 OK
+## 00c24ac0 obj
+GATE2 OK
+## 00c24ae0 obj_old
+GATE2 OK
+## 00c24ae0 obj
+GATE2 OK
+## 00c24b00 obj_old
+GATE2 OK
+## 00c24b00 obj
+GATE2 OK
+## 00c24b20 obj_old
+GATE2 OK
+## 00c24b20 obj
+GATE2 OK
+## 00c24c80 obj_old
+GATE2 OK
+## 00c24c80 obj
+GATE2 OK
+## 00c24cf0 obj_old
+GATE2 OK
+## 00c24cf0 obj
+GATE2 OK
+## 00c24d10 obj_old
+GATE2 OK
+## 00c24d10 obj
+GATE2 OK
+## 00c24d40 obj_old
+GATE2 OK
+## 00c24d40 obj
+GATE2 OK
+## 00c24d60 obj_old
+GATE2 OK
+## 00c24d60 obj
+GATE2 OK
+## 00c24d80 obj_old
+GATE2 OK
+## 00c24d80 obj
+GATE2 OK
+## 00c24de0 obj_old
+GATE2 OK
+## 00c24de0 obj
+GATE2 OK
+## 00c24e50 obj_old
+GATE2 OK
+## 00c24e50 obj
+GATE2 OK
+## 00c24e70 obj_old
+GATE2 OK
+## 00c24e70 obj
+GATE2 OK
+## 00c24ea0 obj_old
+GATE2 OK
+## 00c24ea0 obj
+GATE2 OK
+## 00c24ec0 obj_old
+GATE2 OK
+## 00c24ec0 obj
+GATE2 OK
+## 00c24ee0 obj_old
+GATE2 OK
+## 00c24ee0 obj
+GATE2 OK
+## 00c24f40 obj_old
+GATE2 OK
+## 00c24f40 obj
+GATE2 OK
+## 00c24fb0 obj_old
+GATE2 OK
+## 00c24fb0 obj
+GATE2 OK
+## 00c24fd0 obj_old
+GATE2 OK
+## 00c24fd0 obj
+GATE2 OK
+## 00c24ff0 obj_old
+GATE2 OK
+## 00c24ff0 obj
+GATE2 OK
+## 00c25010 obj_old
+GATE2 OK
+## 00c25010 obj
+GATE2 OK
+## 00c25030 obj_old
+GATE2 OK
+## 00c25030 obj
+GATE2 OK
+## 00c25c60 obj_old
+GATE2 OK
+## 00c25c60 obj
+GATE2 OK
+## 00c25ce0 obj_old
+GATE2 OK
+## 00c25ce0 obj
+GATE2 OK
+## 00c25d50 obj_old
+GATE2 OK
+## 00c25d50 obj
+GATE2 OK
+## 00c30030 obj_old
+GATE2 OK
+## 00c30030 obj
+GATE2 OK
+## 00c300a0 obj_old
+GATE2 OK
+## 00c300a0 obj
+GATE2 OK
+## 00c300c0 obj_old
+GATE2 OK
+## 00c300c0 obj
+GATE2 OK
+## 00c300e0 obj_old
+GATE2 OK
+## 00c300e0 obj
+GATE2 OK
+## 00c30100 obj_old
+GATE2 OK
+## 00c30100 obj
+GATE2 OK
+## 00c30120 obj_old
+GATE2 OK
+## 00c30120 obj
+GATE2 OK
+## 00c30180 obj_old
+GATE2 OK
+## 00c30180 obj
+GATE2 OK
+## 00c301f0 obj_old
+GATE2 OK
+## 00c301f0 obj
+GATE2 OK
+## 00c30210 obj_old
+GATE2 OK
+## 00c30210 obj
+GATE2 OK
+## 00c30230 obj_old
+GATE2 OK
+## 00c30230 obj
+GATE2 OK
+## 00c30250 obj_old
+GATE2 OK
+## 00c30250 obj
+GATE2 OK
+## 00c30270 obj_old
+GATE2 OK
+## 00c30270 obj
+GATE2 OK
+## 00c3b0b0 obj_old
+GATE2 OK
+## 00c3b0b0 obj
+GATE2 OK
+## 00c3b440 obj_old
+GATE2 OK
+## 00c3b440 obj
+GATE2 OK
+## 00c3b4b0 obj_old
+GATE2 OK
+## 00c3b4b0 obj
+GATE2 OK
+## 00c3b4d0 obj_old
+GATE2 OK
+## 00c3b4d0 obj
+GATE2 OK
+## 00c3b500 obj_old
+GATE2 OK
+## 00c3b500 obj
+GATE2 OK
+## 00c3b520 obj_old
+GATE2 OK
+## 00c3b520 obj
+GATE2 OK
+## 00c3b540 obj_old
+GATE2 OK
+## 00c3b540 obj
+GATE2 OK

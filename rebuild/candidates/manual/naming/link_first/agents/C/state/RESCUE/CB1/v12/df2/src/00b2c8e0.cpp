@@ -17,12 +17,14 @@
 //   +0x8e0 through FableWin.pdb's inline GetLoadingMemoryPool (overlay opt-in _GETLOADINGMEMORYPOOL), +0x954 through GetGraphicBank (_GETGRAPHICBANK,
 //   as same-TU 0x00B2D9F0). The pool is the header CMovableResourceMemoryPool (a CHandleBasedMemoryPool; Allocate / Free from the
 //   CHandleBasedMemoryPool.h overlay opt-in _ALLOCATE, Lock / Unlock from _LOCK); the local CWideString / CBaseClassNonCopyable moved to their headers.
+// vector<unsigned char>: resize 0x00486189 / 0x004861DF and erase 0x00485B18 with the setting and the calls of their homes
 #define FABLE_RETAIL_VECTOR_BYTE_RESIZE_VALUE_OWNER_PASS29
 #define FABLE_RETAIL_VECTOR_BYTE_RESIZE_ONE_OWNER_PASS29
 #define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
 #define FABLE_RETAIL_WATER_BYTE_RESIZE_SPELLINGS_PASS29
 #define FABLE_RETAIL_STLP_COPY
 #define FABLE_RETAIL_WATER_BYTE_ERASE_OWNER_PASS29
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #include "fable_compiler.h"
 #include <stdlib.h>
 #include "rebuild_abi.h"

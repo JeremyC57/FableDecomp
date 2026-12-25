@@ -1,0 +1,24 @@
+diff --git a/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_scalardeletingdestructor_007ab4b0.cpp b/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_scalardeletingdestructor_007ab4b0.cpp
+index 1ae65c5..2c35a0f 100644
+--- a/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_scalardeletingdestructor_007ab4b0.cpp
++++ b/rebuild/src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_scalardeletingdestructor_007ab4b0.cpp
+@@ -1,14 +1,4 @@
+-struct CScriptModuleCameraOnAStick {
+-    void* vftable;
+-};
+-
+-void __fastcall CScriptModuleCameraOnAStick_dtor(CScriptModuleCameraOnAStick* stick);
+-void operator delete(void*);
+-
+-void* __fastcall CScriptModuleCameraOnAStick_scalar_deleting_destructor(CScriptModuleCameraOnAStick* stick, int edx_unused, unsigned int flags)
+-{
+-    CScriptModuleCameraOnAStick_dtor(stick);
+-    if (flags & 1)
+-        operator delete(stick);
+-    return stick;
+-}
+\ No newline at end of file
++// (no comment at HEAD)
++// Leaf: ??_GCScriptModuleCameraOnAStick@NCameraModes@@UAEPAXI@Z
++// TU: thin row of 0x007AB450, whose object makes this function. No code of its own.
++#include "../src/compiled/00/7a/NCameraModesCScriptModuleCameraOnAStick_CScriptModuleCameraOnAStick_007ab450.cpp"

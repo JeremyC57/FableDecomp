@@ -13,5 +13,8 @@
 
 void CWhisperBattleDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CWhisperBattleDef*)other;
+    const CWhisperBattleDef& source = *(const CWhisperBattleDef*)other;
+    CParentDefClassBase::operator=(source);
+    NumGetHitsBeforeSommersault = source.NumGetHitsBeforeSommersault;
+    NumPhase2Potions = source.NumPhase2Potions;
 }

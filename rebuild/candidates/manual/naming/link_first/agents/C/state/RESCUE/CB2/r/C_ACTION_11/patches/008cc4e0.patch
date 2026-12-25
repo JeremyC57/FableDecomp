@@ -1,0 +1,27 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_scalardeletingdestructor_008cc4e0.cpp b/rebuild/src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_scalardeletingdestructor_008cc4e0.cpp
+index 08529f8..78dc40c 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_scalardeletingdestructor_008cc4e0.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_scalardeletingdestructor_008cc4e0.cpp
+@@ -1,17 +1,4 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_SummonerSheatheWeapon { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor(CCreatureAction_SummonerSheatheWeapon* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_SummonerSheatheWeapon::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0128360C: ~CCombatActionBase 0x0062E900, then operator delete when bit 0 of the flags is set
++// Leaf: ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
++// Unit (account C, 2026-12-25): the file of 0x008CBF00, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/8c/CCreatureActionSummonerSheatheWeapon_CCreatureActionSummonerSheatheWeapon_008cbf00.cpp"

@@ -22,3 +22,5 @@
 main, 09:34 UTC 25 Dec: the second machine builds C_SCRIPTSLOTS_1 (31 script tables, 84 rows). 46 of them stand in your drafts: C_NONAME_1 (40), C_NONAME_2 (5), C_SPAWNEDHDR_4 (1). They leave your kits. Before you build one of the three, take its rows.txt minus the rows.txt of C_SCRIPTSLOTS_1.
 
 main, 10:17 UTC 25 Dec: C_SCRIPTSLOTS_1 (second machine) has 87 rows now; three of them stand in C_TABFILL_1 too, if that kit has not landed.
+
+Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-25): rebuild/candidates/manual/naming/link_first/agents/C/state/TABLES_NO_DRAFT.tsv, builder CB4 or CB3. Put each in a table kit before any name kit; check at HEAD first.

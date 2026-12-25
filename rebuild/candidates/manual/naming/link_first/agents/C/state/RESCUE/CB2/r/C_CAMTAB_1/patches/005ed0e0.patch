@@ -1,0 +1,17 @@
+diff --git a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_IsFinished_005ed0e0.cpp b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_IsFinished_005ed0e0.cpp
+index 3ba50ea..a8173cb 100644
+--- a/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_IsFinished_005ed0e0.cpp
++++ b/rebuild/src/compiled/00/5e/NCameraModesCScriptModuleBase_IsFinished_005ed0e0.cpp
+@@ -1,3 +1,9 @@
+ // Constant-return member: returns false. __fastcall this=ecx.
+-struct CScriptModuleBase { bool IsFinished(); };
+-bool CScriptModuleBase::IsFinished() { return false; }
+\ No newline at end of file
++// Leaf: ?IsFinished@CScriptModuleBase@NCameraModes@@UBE_NXZ
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#include "engine/NCameraModes_CScriptModuleBase.h"
++
++bool NCameraModes::CScriptModuleBase::IsFinished() const
++{
++    return false;
++}

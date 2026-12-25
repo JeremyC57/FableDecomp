@@ -14,7 +14,8 @@ for l in open(sys.argv[2]):
     if not m: continue
     for slot,name,adr,old in ast.literal_eval(m.group(1)):
         if not isinstance(adr,str): bad.append((l.split()[0],l.split()[1][:60],slot,str(name)[:90],str(adr),str((old or [''])[0])[:70],'NOADR')); continue
-        if kit.get(int(adr,16))==name: good+=1
+        H=lambda s: re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s or '-')   # an unnamed namespace's hash is each object's own (as in A's vtbetter.py)
+        if H(kit.get(int(adr,16)))==H(name): good+=1
         else: bad.append((l.split()[0],l.split()[1][:60],slot,name[:90],adr,(old or [''])[0][:70],(kit.get(int(adr,16)) or '-')[:90]))
 print('slots named by the kit itself',good,'| still different',len(bad)); [print('  ',*b) for b in bad[:int(__import__('os').environ.get('SHOWBAD','14'))]]
 E

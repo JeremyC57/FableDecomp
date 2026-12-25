@@ -17,7 +17,9 @@ if [ "$3" = build ]; then
   grep -q "^NEWDEF.* clashes 0$" $R/newdef.txt || { echo "GO STOP newdef"; exit 1; }
   ! grep -q "^unused" $R/outclash.txt || { echo "GO STOP outside copies that differ ($(grep -c ^unused $R/outclash.txt))"; exit 1; }   # BUILDER_BRIEF_2 point 11
   tail -1 $R/hp.txt | grep -q "gain 0" || { echo "GO STOP policy"; exit 1; }
-  for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; cp $R/patch.final $R/b.patch
+  for x in all:_all.txt ren:_ren.txt; do :; done; cp $R/all.txt $R/b_all.txt; cp $R/ren.txt $R/b_ren.txt; cp $R/pairs.tsv $R/b_pairs.tsv; [ ! -f $R/anon.txt ] || sed -i "s/?A0x@/?A0x$(cat $R/anon.txt)@/g" $R/b_pairs.tsv;   # A, 2026-12-25: table lines carry the hash of Fable.exe's RTTI
+  cp $R/patch.final $R/b.patch
+  [ ! -f $R/anon.txt ] || python3 $L/tools/anonleaf.py $R/b.patch $(cat $R/anon.txt)
   bash $T/textcens.sh $K fill
   bash $L/r/prekit.sh $K > $R/prekit.txt 2>&1; grep -q "^RETIRE.* other names 0 " $R/prekit.txt && grep -q "to look at 0$" $R/prekit.txt || { [ -f $R/prekit.ok ] && [ "$(grep -c '<-' $R/prekit.txt)" = "$(cat $R/prekit.ok)" ] || { echo "GO STOP a row outside the kit uses another name for a home of the kit"; grep -B1 '<-' $R/prekit.txt | cut -c1-250; exit 1; }; }   # main, 2026-12-25; prekit.ok holds the number of lines read and accepted
   grep -q "^$K new selves .* strong homes beside another definer 0 no name \[\]$" $R/prekit.txt || { echo "GO STOP selfdef: 6b would read a strong new self beside another definer"; grep '\*\*\|CENSUS\|no name' $R/prekit.txt | cut -c1-250; exit 1; }   # main, 2026-12-25

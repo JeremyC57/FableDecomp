@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackLoop::Clone() const -- new CCreatureAction_KrakenLowAttackLoop(*this): the implicit copy constructor inline (CCombatActionBase copy, vtable, Interrupt, LoopNum)
-// Leaf: ?Clone@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UBEPAVCCreatureActionBase@@XZ
+// Leaf: ?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x29922355@@UBEPAVCCreatureActionBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00925D90, 71 bytes, thiscall, plain `ret`.
 // Identity (proven): vtable 0x01290C64 slot 11 (the Clone slot; 0x01290C90 is this function's only reference), RTTI
 //   .?AVCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@ (rtti-vtables.tsv; anonymous namespace of the kraken TU), and the

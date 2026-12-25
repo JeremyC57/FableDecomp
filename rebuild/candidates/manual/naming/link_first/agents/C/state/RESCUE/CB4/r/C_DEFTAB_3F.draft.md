@@ -8,7 +8,47 @@ Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list 
 
 1. **Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01230BA0 `CDefPointeeBase` | 10 | 2 slots, 1 wrong, 1 unnamed | right | 0x0044C108 0x0044C1DC 0x0044C29C 0x0044C3AA 0x0044C503 0x0044C535 0x0044C54D 0x0044C565 0x0044C57D 0x0044C59D 0x0044F753 0x0044F7FE 0x0044F81A 0x0044FA51 0x0044FA6D 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 0x0044FDD3 0x0044FE12 0x00453867 0x004D36FE 0x004D3F83 0x004D5056 0x004D7A25 0x004D7F91 0x004D7FAD 0x004D83EF 0x004D8A48 0x004DA809 0x004DDB2C 0x004DED22 0x004DFF04 0x004E015E 0x004E017A 0x004E11DC 0x004E11F8 0x004E2154 0x004E247A 0x004E3C97 0x004E3CB3 0x00F29C10 0x00F29C50 |
+| 0x01230BCC `CDefClassBase` | 25 | 1 slot | right | 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 0x0044FDD3 0x0044FE12 0x00F29C10 0x00F29C50 |
+| 0x01230CBC `CParentDefClassBase` | 25 | 1 slot | right | 0x00F29C10 0x00F29C50 |
+| 0x01231DBC `CInventoryItemDef` | 25 | 1 slot | right | 0x0044C108 |
+| 0x01231F04 `CCarrySlotDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C1DC 0x0044F753 |
+| 0x01232074 `CHeroMarriageDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C29C 0x0044F7FE 0x0044F81A |
+| 0x012323B4 `CTattooDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C3AA 0x0044FA51 0x0044FA6D |
+| 0x01232484 `CCombatAbilityData` | 4 | 1 slot | right | 0x0044C47B 0x0044C4AB 0x0044C4D5 0x0044C503 0x0044C535 0x0044C54D 0x0044C565 0x0044C57D 0x0044C59D 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 0x0044FDD3 0x0044FE12 0x00452B4D |
+| 0x01232498 `CCombatAbilityMeleeAttackData` | 4 | 1 slot, 1 unnamed | right | 0x0044C47B 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 |
+| 0x012324AC `CCombatAbilityStrafingData` | 4 | 1 slot | right | 0x0044C4AB 0x0044FDD3 |
+| 0x012324C0 `CCombatAbilityProjectileAttackData` | 4 | 1 slot | right | 0x0044C4D5 0x0044FE12 |
+| 0x012324D4 `CCombatAbilityAttackBase` | 25 | 1 slot, 1 unnamed | right | 0x0044C503 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 |
+| 0x0123253C `CCombatAbilityBlockCounterAttackDef` | 25 | 1 slot | right | 0x0044C535 0x0044FD16 |
+| 0x012325A4 `CCombatAbilityFlourishCounterAttackDef` | 25 | 1 slot | right | 0x0044C54D 0x0044FD55 |
+| 0x0123260C `CCombatAbilityGetHitCounterAttackDef` | 25 | 1 slot | right | 0x0044C565 0x0044FD94 |
+| 0x01232674 `CCombatAbilityStrafeDef_Retail` | 25 | 1 slot, 1 unnamed | not written | 0x0044C57D |
+| 0x012326DC `CCombatAbilityUseProjectileWeaponDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C59D 0x0044FE12 |
+| 0x01232D1C `CDegradableDef` | 25 | 1 slot, 1 unnamed | right | 0x00453867 |
+| 0x01233974 `CHeroAbilityDef` | 25 | 25 slots, 3 wrong | right | 0x0045604D |
+| 0x0123405C `CSpecialAbilitiesAssassinRushDef` | 25 | 25 slots, 3 wrong | right | 0x00457073 |
+| 0x012341FC `CSpecialAbilitiesBerserkDef` | 25 | 1 slot, 1 unnamed | right | 0x004572CE 0x004573E1 0x004573FD |
+| 0x01234264 `CSpecialAbilitiesBulletTimeDef` | 25 | 1 slot, 1 unnamed | right | 0x00457537 0x004575E0 0x004575FC |
+| 0x01234334 `CSpecialAbilitiesEnflameDef` | 25 | 25 slots, 3 wrong | right | 0x00457716 |
+| 0x0123460C `CSpecialAbilitiesLightningSpellDef` | 25 | 1 slot, 1 unnamed | right | 0x00457B8B 0x00457C84 0x00457CA0 |
+| 0x01234814 `CSpecialAbilitiesThunderLightningStormDef` | 25 | 25 slots, 3 wrong | right | 0x00457F73 0x00458017 |
+| 0x012354A4 `CResource` | 10 | 1 slot | not written | 0x0044FCD7 0x0044FD16 0x0044FD55 0x0044FD94 0x0044FDD3 0x0044FE12 |
+| 0x012360A4 `CQuickAccessItemButtonGuiDef` | 25 | 26 slots, 4 wrong | right | 0x0046EE2D |
+| 0x01236174 `CLensFlareElementDef` | 25 | 25 slots, 3 wrong | right | 0x0046F6DC 0x00476D9D |
+| 0x01236504 `CAbilityTrackLevelDef` | 25 | 26 slots, 4 wrong | right | 0x004787F6 |
+| 0x0123AC1C `CTrophyDef` | 25 | 1 slot, 1 unnamed | right | 0x004D36FE 0x004D7F91 0x004D7FAD |
+| 0x0123B59C `COpinionOfHeroDef` | 25 | 1 slot, 1 unnamed | right | 0x004D3F83 0x004D83EF |
+| 0x0123C7F4 `CActivateQuestDef` | 25 | 1 slot, 1 unnamed | right | 0x004D5056 0x004D8A48 |
+| 0x0123E8BC `CBedDef` | 25 | 1 slot, 1 unnamed | right | 0x004D7A25 0x004DA809 |
+| 0x0124131C `CBuyableHouseDef` | 25 | 1 slot, 1 unnamed | right | 0x004DDB2C 0x004E015E 0x004E017A |
+| 0x01241A4C `CTavernGameSpotTheAdditionDef` | 25 | 1 slot, 1 unnamed | right | 0x004DED22 0x004E11DC 0x004E11F8 |
+| 0x01241DDC `CVillageDef` | 25 | 1 slot, 1 unnamed | right | 0x004DFF04 0x004E2154 |
+| 0x012428B4 `CContainerRewardHeroDef` | 25 | 1 slot, 1 unnamed | right | 0x004E247A 0x004E3C97 0x004E3CB3 |
+| 0x012FB2F0 `CArenaWaveDef` | 25 | 2 slots, 1 wrong, 1 unnamed | not written | 0x00F25F50 |
+| 0x012FB630 `CRegionScriptDef` | 25 | 2 slots, 1 wrong | right | 0x00F29C10 0x00F29C50 |
 
 2. **The combat ability data.** 0x0044C47B, 0x0044C4AB and 0x0044C4D5 were landed on models with a made-up slot 0; the three rows, the base 0x0044C503 and the five definitions that hold the data now use the shared headers with one switch, `FABLE_RETAIL_CCOMBATABILITY_INTERFACE_CTORS`. 0x0044C57D had a made-up class name (`CCombatAbilityStrafeDef_Retail`). 0x00452B14, 0x00452B93 and 0x00452BB4 hand the base part to `CPersistContext::Transfer<CCombatAbilityData>` 0x00452B4D.
 
@@ -124,7 +164,7 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+No line had to be corrected.
 
 **Open, as at HEAD.** The four block abilities (0x00453E2D, 0x00453E51 and their derived classes) are in another kit.
 

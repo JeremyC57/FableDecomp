@@ -1,0 +1,60 @@
+diff --git a/rebuild/src/compiled/00/7e/CTCCarriedActionUseDrop_OnActionUse_007ed0a0.cpp b/rebuild/src/compiled/00/7e/CTCCarriedActionUseDrop_OnActionUse_007ed0a0.cpp
+index 28391bb..4d7a95b 100644
+--- a/rebuild/src/compiled/00/7e/CTCCarriedActionUseDrop_OnActionUse_007ed0a0.cpp
++++ b/rebuild/src/compiled/00/7e/CTCCarriedActionUseDrop_OnActionUse_007ed0a0.cpp
+@@ -4,18 +4,21 @@
+ //
+ // Retail 0x007ED0A0, 151 bytes (`ret 4`). Vtable slot 28 of CTCCarriedActionUseDrop. Callees: the
+ // base hook @ 0x007EAB90 (empty `ret 4` in another TU), CVectorMap<ETCInterfaceType, CTCBase*>::
+-// LowerBound @ 0x0040F020 (this module's copy), CCreatureAction_AlertToPlayer::
+-// CCreatureAction_AlertToPlayer(CThingAICreature*) @ 0x007ECFD0, CThingCreatureBase::SetCurrentAction
++// LowerBound @ 0x0040F020 (this module's copy), CCreatureAction_DropWeapon::
++// CCreatureAction_DropWeapon(CThingCreatureBase&) @ 0x007ECFD0, CThingCreatureBase::SetCurrentAction
+ // @ 0x006644F0, CCreatureActionBase::~CCreatureActionBase @ 0x00693EF0, CTCCarrying::RemoveThing
+ // (CThing*) @ 0x006A19B0.
+ // Shape: the user's CTCCarrying (interface 0x46: `test byte [edi+28h],40h`) comes from the inline
+ // out-parameter GetInterface whose out pointer is NOT initialised (a clear bit reads the stale frame
+ // word `mov eax,[esp+8]`); the parent thing's interface-0x48 test reads the whole bitset word
+ // (`mov ecx,[edx+28h] ; test ch,1`) and the parent stays in edx for the RemoveThing push. The
+-// 0xa8-byte alert action is a temporary passed straight from its constructor.
++// 0xa8-byte action is a temporary passed straight from its constructor.
+ class CTCBase;
+ class CCreatureActionBase;
+ 
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+ #define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+ #include "engine/CThing.h"
+@@ -30,14 +33,11 @@ class CTCCarrying { public:
+     void RemoveThing(CThing& thing);                        // 0x006A19B0   // agentNF19: ?RemoveThing@CTCCarrying@@QAEXAAVCThing@@@Z (Ego_r/FableWin: by reference)
+ };
+ 
+-class CCreatureActionBase { public:                                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _pad04[0xa8 - 0x04];
+-    virtual ~CCreatureActionBase();                                 // 0x00693EF0
+-};
+-class CCreatureAction_AlertToPlayer : public CCreatureActionBase { public:
+-    CCreatureAction_AlertToPlayer(CThingAICreature* creature);   // 0x007ECFD0
+-};
++#define FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_CONSTRUCTORS
++class CThingCreatureBase;
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_DropWeapon.h"
+ 
+ class CThing;
+ class CTCActionUseBase { public:                 // Ego_r.pdb base of CTCCarriedActionUseBase (row-local view: the one member called)
+@@ -59,7 +59,7 @@ void CTCCarriedActionUseDrop::OnActionUse(CThing& thing)
+     CTCCarrying* carrying;
+     user->GetTC(TCI_CARRYING, &carrying);                    // TC_CARRYING
+     if (ParentThing->HasTC(TCI_WEAPON) && (user->GetTypeFlags() & 8))
+-        user->SetCurrentAction(&CCreatureAction_AlertToPlayer(user));
++        user->SetCurrentAction(&CCreatureAction_DropWeapon(*(CThingCreatureBase*)user));
+     else
+         carrying->RemoveThing(*ParentThing);
+-}
+\ No newline at end of file
++}

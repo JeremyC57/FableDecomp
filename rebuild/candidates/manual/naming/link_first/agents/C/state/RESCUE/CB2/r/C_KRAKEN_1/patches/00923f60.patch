@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_Initialise_00923f60.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_Initialise_00923f60.cpp
-index e86ca20..b292b70 100644
+index e86ca20..5f86390 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_Initialise_00923f60.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackOutOf_Initialise_00923f60.cpp
 @@ -1,48 +1,13 @@
@@ -7,7 +7,7 @@ index e86ca20..b292b70 100644
 -// Leaf: ?Initialise@
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 -// Retail: Fable.exe (TLC, VC7.1) function @ 0x0000923F60, length 101 bytes (+ int3 padding), vtable slot 12 of 0x01290DBC
-+// Leaf: ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0x29922355@@UAEXXZ
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00923F60, length 101 bytes (+ int3 padding), vtable slot 12 of 0x01290DBC
  // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackOutOf`; FableWin.pdb ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@UAEXXZ).
  // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (inlined

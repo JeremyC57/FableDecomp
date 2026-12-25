@@ -12,6 +12,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_C2DVECTOR
 #define FABLE_RETAIL_CCAMERA_CTORS
+#define FABLE_RETAIL_CGAMEPLAYERINTERFACE_CTOR
 #define FABLE_RETAIL_NCAMERAMODES_CTOOLS_CTOR
 #define FABLE_RETAIL_CGAMECAMERAMANAGER_FULL
 #define FABLE_RETAIL_NCAMERAMODES_MODE_VIRTUAL_MODEL
@@ -31,6 +32,13 @@
 #include "engine/CMainGameComponent.h"
 
 namespace { extern CDefPointer<const CCameraModeDef> DEFAULT_CAMERA_MODE_DEF; }   // 0x013BA8D8
+
+// The constructor (0x0069DFE0) is written here: FableWin.pdb has it in game_camera_manager.obj, the object of this function.
+NCameraModes::CScriptedControl::CScriptedControl(CGameCameraManager& cam_man, const CDefPointer<const CCameraModeDef>& cam_mode_def,
+                                                 CCountedPointer<CScriptModuleBase>& pbase)
+    : CBase(cam_man, cam_mode_def), PScriptModule(pbase), ObservedThingMeshHeightOnInit(1.0f)
+{
+}
 
 void CGameCameraManager::PreloadScriptedCamera(CCountedPointer<NCameraModes::CScriptModuleBase> module)
 {

@@ -91,7 +91,7 @@ NCameraModes::CScriptModuleFOVZoom::CScriptModuleFOVZoom(const C3DVector& look_a
     CalculateIncrementVector(start_pos, end_pos, WorldFrames);
     EndFrame = CWorld::GetFrame() + world_frames;
 }
-''')
+''','#define FABLE_RETAIL_CTHING\n#include "engine/CThing.h"\n#include "engine/CWorld.h"\n')
 row('008525f0','FullTransition','''
 NCameraModes::CScriptModuleFullTransition::CScriptModuleFullTransition(const C3DVector& start_look_at, const C3DVector& start_pos,
                                                                        const C3DVector& end_look_at, const C3DVector& end_pos, long frames)
@@ -102,7 +102,7 @@ NCameraModes::CScriptModuleFullTransition::CScriptModuleFullTransition(const C3D
     IncrementForLookAtPoints = (end_look_at - start_look_at) / (float)count;
     EndFrame = CWorld::GetFrame() + frames;
 }
-''')
+''','#define FABLE_RETAIL_CTHING\n#include "engine/CThing.h"\n#include "engine/CWorld.h"\n')
 row('00852710','Spline','''
 NCameraModes::CScriptModuleSpline::CScriptModuleSpline(long node_to_start_on, long node_to_end_on)
     : Index(0.0f), CurrentSplineFOV(0.2f), CurrentSplineRollAngle(0.0f), ReallyFinished(false), FinishedSpline(false),

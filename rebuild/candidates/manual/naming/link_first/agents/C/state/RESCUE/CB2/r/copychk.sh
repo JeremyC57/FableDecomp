@@ -47,5 +47,10 @@ for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
 if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read(): print(K,'READER FAILED')
 for l in new: print('NEWDIFF',l[:260])
+H='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/HAND0.tsv'%K; import os
+kn={q[2] for q in (l.rstrip('\n').split('\t') for l in open(H)) if len(q)>2 and q[1]!=q[2]} if os.path.exists(H) else set()   # CB1's kitname.sh: a differing copy under a name that the kit gives, at HEAD too
+hit=[l for l in rd('new.out') if l.split('\t')[-1] in kn]
+for l in hit: print('KITNAME',l[:260])
+print(K,'kit names',len(kn),'hits',len(hit))
 print(K,'copies equal',t.count('\nEQUAL ')+t.startswith('EQUAL '),'differing as at HEAD',len(rd('new.out'))-len(new),'COPIES DIFFERENT, NEW',len(new))
 P

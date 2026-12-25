@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp
-index 7d5c634..34d0f28 100644
+index 7d5c634..54d9d91 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_CCreatureActionKrakenLowPoseInto_00925440.cpp
 @@ -1,41 +1,12 @@
 -// CCreatureAction_KrakenLowPoseInto::CCreatureAction_KrakenLowPoseInto(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair), then the name "INTO_LOW_POSE" through the setter @ 0x008574D0
 +// CCreatureAction_KrakenLowPoseInto::CCreatureAction_KrakenLowPoseInto(CThingCreatureBase& creature, CThing& target) -- base CCombatActionBase(creature, target, 150, zeroed CSoundPair), then the name "INTO_LOW_POSE" through the setter @ 0x008574D0
-+// Leaf: ??0CCreatureAction_KrakenLowPoseInto@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
++// Leaf: ??0CCreatureAction_KrakenLowPoseInto@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925440, oracle length 95 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

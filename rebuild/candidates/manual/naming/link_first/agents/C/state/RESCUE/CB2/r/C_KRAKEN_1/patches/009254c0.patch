@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_CCreatureActionKrakenLowChargeLoop_009254c0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_CCreatureActionKrakenLowChargeLoop_009254c0.cpp
-index a135e7d..7fbc9ab 100644
+index a135e7d..c5d0c62 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_CCreatureActionKrakenLowChargeLoop_009254c0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_CCreatureActionKrakenLowChargeLoop_009254c0.cpp
 @@ -1,50 +1,12 @@
 -// CCreatureAction_KrakenLowChargeLoop::CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase*, CThing*, long) -- base CCombatActionBase(owner, thing, 150, CSoundPair()), the argument and a word copied from the owner, animation "ATTACK_LOW_CHARGE_LOOP"
 +// CCreatureAction_KrakenLowChargeLoop::CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase&, CThing&, long) -- base CCombatActionBase(creature, target, 150, CSoundPair()), the argument and a word copied from the owner, animation "ATTACK_LOW_CHARGE_LOOP"
-+// Leaf: ??0CCreatureAction_KrakenLowChargeLoop@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
++// Leaf: ??0CCreatureAction_KrakenLowChargeLoop@?A0x29922355@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009254C0, length 119 bytes (+ int3 padding). Vtable 0x012909C4 (RTTI
  // `?A0x29922355::CCreatureAction_KrakenLowChargeLoop`, anonymous namespace of the kraken TU).
 -// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30,

@@ -1,21 +1,3 @@
-diff --git a/rebuild/include/engine/CDiskFileWin32.h b/rebuild/include/engine/CDiskFileWin32.h
-index 0bd9cd799d..041b15a8d8 100644
---- a/rebuild/include/engine/CDiskFileWin32.h
-+++ b/rebuild/include/engine/CDiskFileWin32.h
-@@ -53,7 +53,13 @@ public:
- #else
-     virtual bool IsOpen() const;
- #endif
-+#ifdef FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
-+    // Nested opt-in (C_UITABLES_4, rows 0x009AEF60, 0x009AF480): ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (Ego_r.pdb / FableWin.pdb) is
-+    // defined in the class: slot 11 (0x0122D06C + 0x2C) is the COMDAT 0x00401690, and the calls on a local object are expanded in place.
-+    virtual CWideString GetPathname() const { return Pathname; }
-+#else
-     virtual CWideString GetPathname() const;
-+#endif
-     virtual CFileInformation GetFileInformation();
-     virtual CAFile* Clone() const;
- private:
 diff --git a/rebuild/src/compiled/00/40/CUserProfileManager_Load_0040d350.cpp b/rebuild/src/compiled/00/40/CUserProfileManager_Load_0040d350.cpp
 index 8cdab056df..e077579e36 100644
 --- a/rebuild/src/compiled/00/40/CUserProfileManager_Load_0040d350.cpp
@@ -200,10 +182,10 @@ index bb8a1563a2..f219ff4559 100644
  
  CGamePlayerInterface::~CGamePlayerInterface()
 diff --git a/rebuild/src/compiled/00/4f/CWorldMap_CompileLoadableGlobalThingsToSingleFile_004fe030.cpp b/rebuild/src/compiled/00/4f/CWorldMap_CompileLoadableGlobalThingsToSingleFile_004fe030.cpp
-index fc50393f26..b773a7f552 100644
+index fc50393f26..a6e8da9eaf 100644
 --- a/rebuild/src/compiled/00/4f/CWorldMap_CompileLoadableGlobalThingsToSingleFile_004fe030.cpp
 +++ b/rebuild/src/compiled/00/4f/CWorldMap_CompileLoadableGlobalThingsToSingleFile_004fe030.cpp
-@@ -19,19 +19,12 @@
+@@ -19,19 +19,13 @@
  //   pointer cast of the local CDiskFileWin32 (not derived from CAFile in this model) becomes the matching reference cast (same debt).
  #include "fable_compiler.h"
  #include <stdlib.h>
@@ -221,6 +203,7 @@ index fc50393f26..b773a7f552 100644
 -    void SaveToFile(class CAFile& file) const;        // 0x0099E5F0 (Ego_r / FableWin QBE, CAFile&)
 -};
 +// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE   // ~_List_base<CThing*> 0x004AB490: body visible, called out of line
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
 +#define FABLE_RETAIL_CDISKFILEWIN32
@@ -229,10 +212,23 @@ index fc50393f26..b773a7f552 100644
  CCharString __fastcall GFIntToCharString(long value);                          // 0x0099F830
  CCharString __fastcall operator+(const char* left, const CCharString& right);  // 0x0099F690
  CCharString __fastcall operator+(const CCharString& left, const char* right);  // 0x0099F600
-@@ -71,25 +64,6 @@ struct CThingList {                                    // STLport list<> (12-byt
-     ~CThingList();                                     // 0x004AB490
+@@ -58,37 +52,7 @@ template <> class vector<CCharString, allocator<CCharString> > { public:
+     }
  };
- 
+ }
+-struct SListNode { SListNode* _M_next; SListNode* _M_prev; void* _M_data; };
+-struct CThingList {                                    // STLport list<> (12-byte nodes)
+-    SListNode* _M_node;
+-    CThingList()
+-    {
+-        SListNode* node = (SListNode*)malloc(sizeof(SListNode));
+-        node->_M_next = node;
+-        node->_M_prev = node;
+-        _M_node = node;
+-    }
+-    ~CThingList();                                     // 0x004AB490
+-};
+-
 -class CAFile;
 -class CBaseClassNonCopyable {
 -protected:
@@ -251,11 +247,43 @@ index fc50393f26..b773a7f552 100644
 -    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
 -    ~CDiskFileWin32() { Close(); }
 -};
--
++class CThing;
+ 
  class CThingManager { public:
      unsigned char _pad[0x80];
-     long SavingFlag;                                   // +0x80
-@@ -161,7 +135,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
+@@ -128,20 +92,8 @@ class CWorldMap { public:
+     void CompileLoadableGlobalThingsToSingleFile(const CWideString& filename);
+ };
+ 
+-// R&D I-3 sweep: a same-TU auto_inline(off) body for the list dtor 0x004AB490 (frees its own nodes) makes the per-map
+-// list non-escaping, so the int->float temporary shares the list header's frame word (frame 0x48) as in retail.
+-#pragma auto_inline(off)
+-CThingList::~CThingList()
+-{
+-    SListNode* node = _M_node->_M_next;
+-    while (node != _M_node) {
+-        SListNode* next = node->_M_next;
+-        free(node);
+-        node = next;
+-    }
+-    free(_M_node);
+-}
+-#pragma auto_inline(on)
++// The body of the list destructor 0x004AB490 is visible and the call stays: the per-map list does not escape, so the int->float temporary shares the
++// frame word of the list header (frame 0x48), as in Fable.exe.
+ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filename)
+ {
+     CCharString script;
+@@ -151,7 +103,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
+         NProgressDisplay::DisplayProgress("Compiling global things", (float)i / (float)(Maps.size() + 1), false, false);
+         CMapInfo& map = Maps[i];
+         if (map.Used && map.LoadedOnPlayerProximity) {
+-            CThingList things;
++            std::list<CThing*> things;
+             LoadLoadableGlobalThingsForLevel(i);
+             script += "NEWMAP " + GFIntToCharString(i) + "\r\n";
+             std::vector<CCharString> names;
+@@ -161,7 +113,7 @@ void CWorldMap::CompileLoadableGlobalThingsToSingleFile(const CWideString& filen
          }
      }
      World->GetThingManager()->SavingFlag = oldFlag;
@@ -264,209 +292,6 @@ index fc50393f26..b773a7f552 100644
      script.SaveToFile((CAFile&)file);
  }
  // Naming (HP3, 2026-11-29; R491-1 header unit with the binder 0x00507C30): the self is protected in Ego_r.pdb + FableWin.pdb
-diff --git a/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp b/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
-index 14c5a42db1..c24492df04 100644
---- a/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
-+++ b/rebuild/src/compiled/00/50/CWorldMap_GetLevelFilesFromWorldFile_00501d30.cpp
-@@ -21,100 +21,26 @@
- //   __TI2?AVCGenericException@@ 0x013692F8 (RTTI: CGenericException : CExceptionBase, 1 byte).
- // Literals: "" 0x0122D70E, "Getting level files from world map" 0x01244730, "NewMap" 0x01244780, "EndMap" 0x01244778,
- //   "LoadedOnPlayerProximity" 0x01244760, "LevelName" 0x01244754, "TRUE" 0x0122D6D4, "\"" 0x0122DF24; NullChar 0x0129AAF4.
--// Layout: local models in the landed sibling CWorldMap::LoadAllLoadableGlobalThingsFromSingleFile 0x004FE2A0 style (retail
--//   CStringParser 0x28 bytes, CDiskFileWin32 0x1c bytes, CParsedItem 12 bytes, STLport 12-byte vectors).
--// Shape: the file length is read once into a named local (the vector size, Read's count); buffer[file.Length] rereads the
-+// Layout: engine/CStringParser.h (0x28 bytes), engine/CDiskFileWin32.h (0x1c bytes), CParsedItem 12 bytes, STLport 12-byte vectors.
-+// Shape: the file length is read once into a named local (the vector size, Read's count); buffer[file.GetLength()] rereads the
- //   member after Read. The vector<char>(n) ctor stores _M_start in each arm of allocate (retail `mov [esp+6Ch],0 ; mov ebp,
--//   [esp+6Ch]`) and memsets the n bytes. The row-local CBasicString<char> Compare / operator== bodies (landed 0x00837E40
--//   precedent) let VC7.1 keep the token's PStringData in esi across the out-of-line compare chain and thread the null arm into
-+//   [esp+6Ch]`) and memsets the n bytes. The visible CBasicString<char> Compare / operator== bodies (switches of fable_string.h)
-+//   let VC7.1 keep the token's PStringData in esi across the out-of-line compare chain and thread the null arm into
- //   four back-to-back strcmp intrinsics. The non-string arm is written first; the LoadedOnPlayerProximity value is a named
- //   local (its result is unused in retail: only the _stricmp call is left); operator[] is STLport's `*(begin() + n)` (a plain
- //   `_M_start + n` computes the element address before the ToWideString call).
--extern "C" void* __cdecl malloc(unsigned int size);     // 0x00BFEA0E
--extern "C" void __cdecl free(void* block);              // 0x00BFEA14
--extern "C" void* __cdecl memset(void* dest, int value, unsigned int bytes);
--extern "C" int __cdecl strcmp(const char* a, const char* b);
--extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x00BFEBA8
--#pragma intrinsic(memset, strcmp)
- 
--namespace std {
--template <class _Tp> class allocator { public: allocator() { } };
--template <class _Tp, class _Alloc = allocator<_Tp> > class vector {
--public:
--    typedef unsigned int size_type;
--    _Tp* _M_start;
--    _Tp* _M_finish;
--    _Tp* _M_end_of_storage;
--    static _Tp* allocate(size_type n) { return n != 0 ? (_Tp*)malloc(n * sizeof(_Tp)) : 0; }
--    static _Tp* fill(_Tp* first, size_type n) { memset(first, 0, n * sizeof(_Tp)); return first + n; }
--    explicit vector(size_type n) : _M_start(0), _M_finish(0), _M_end_of_storage(0)
--    {
--        _M_start = allocate(n);
--        _M_finish = _M_start;
--        _M_end_of_storage = _M_start + n;
--        _M_finish = fill(_M_start, n);
--    }
--    ~vector() { if (_M_start) free(_M_start); }
--    size_type size() const { return size_type(_M_finish - _M_start); }
--    _Tp* begin() { return _M_start; }
--    _Tp& operator[](size_type n) { return *(begin() + n); }
--    void resize(size_type n);                           // 0x00412B70 (vector<CWideString>)
--};
--template <class _Tp, class _Alloc = allocator<_Tp> > class list {
--public:
--    void* _M_node;
--    ~list();                                            // 0x004046B0 (list<CStringParserCommentBoundaries>)
--};
--} // namespace std
- 
--class CCharString;
--class CWideString { public:
--    void* PStringData;
--    ~CWideString();                                     // 0x0099B510
--    const CWideString& operator=(const CWideString& other);   // 0x0099B7D0
--    CCharString ToCharString() const;                   // 0x0099B2C0
--};
--class CCharString;
--template<class T> class CBasicString {
--protected:
--    T* PData;
--    unsigned long StringLength;
--    unsigned long DataLength : 31;
--    bool UseFastExtend : 1;
--    static long __fastcall Compare(const T* a, const T* b);   // 0x00411570
--public:
--    const T* PeekData() const { return PData; }
--    bool operator==(const T* text) const;               // 0x004115A0
--};
--// Row-local template bodies (the landed 0x00837E40 precedent): with them in the TU VC7.1 knows the out-of-line compare
--// leaves the token alone and keeps its PStringData in esi across the compare chain.
--template<class T> inline long __fastcall CBasicString<T>::Compare(const T* a, const T* b)
--{
--    while (*a || *b) {
--        if (*a < *b) return -1;
--        if (*a > *b) return 1;
--        ++a; ++b;
--    }
--    return 0;
--}
--template<class T> inline bool CBasicString<T>::operator==(const T* text) const
--{ return Compare(PData, text) == 0; }
--class CCharStringData { public:
--    CBasicString<char> Data;
--    long NoRefs;
--};
--class CCharString { public:
--    CCharStringData* PStringData;
--    CCharString();                                      // 0x0099E4B0
--    CCharString(const char* text, long length = -1);    // 0x0099EBF0
--    ~CCharString();                                     // 0x0099EAE0
--    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
--    CWideString ToWideString() const;                   // 0x0099E480
--    const char* GetAsCharArray() const { return PStringData == 0 ? &NullChar : PStringData->Data.PeekData(); }
--    static const char NullChar;                         // 0x0129AAF4
--    bool operator==(const char* text) const { if (!PStringData) { if (strcmp(text, "") == 0) return true; return false; } return PStringData->Data == text; }
--    bool EqualsCaseInsensitive(const CCharString& other) const { return _stricmp(GetAsCharArray(), other.GetAsCharArray()) == 0; }
--};
-+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
-+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_ONE_DECL       // vector<CWideString>::resize 0x00412B70
-+#define FABLE_RETAIL_STLP_FILL_CHAR                     // vector<char>(n) fills through memset
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_CBASICSTRING_COMPARE_BODY          // the bodies of 0x004115A0 are visible, the calls stay
-+#define FABLE_RETAIL_CBASICSTRING_TEXT_EQ_NOINLINE_COMPARE_ZERO
-+#define FABLE_RETAIL_CWIDESTRING
-+#define FABLE_RETAIL_CDISKFILEWIN32
-+#include "fable_string.h"
-+#include "engine/CDiskFileWin32.h"
- CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
- 
- namespace NResourceDirectoryNames { CWideString __fastcall GetLevelDir(); }   // 0x0041A060
-@@ -124,66 +50,12 @@ namespace NProgressDisplay { void __fastcall DisplayProgress(const CCharString&
- #define FABLE_RETAIL_CGENERICEXCEPTION_TEXT_CTOR     // ??0CGenericException@@QAE@PBD@Z, text handed to the base (opt-in)
- #include "engine/CGenericException.h"
- 
--class CBaseClass {
--public:
--    CBaseClass();                                       // 0x0099A2D0
--    virtual ~CBaseClass();                              // 0x0099A2E0
--};
--class CBaseClassNonCopyable {
--protected:
--    virtual ~CBaseClassNonCopyable();                   // 0x0099A300
--};
--enum FileAccessType { FILE_ACCESS_READ = 1 };
-+#include "engine/CBaseClass.h"
- class CASuspendableProcess;
--class CDiskFileWin32 : public CBaseClassNonCopyable { public:      // vtable 0x0122D06C, 0x1c bytes
--    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);
--    virtual void Close();                               // 0x0099A920 (slot 2)
--    virtual void Read(void* buffer, long length, CASuspendableProcess* process);   // 0x0099A960
--    long        AccessType;                             // +0x04
--    long        Position;                               // +0x08
--    long        Length;                                 // +0x0c
--    void*       WinFileHandle;                          // +0x10
--    bool        Opened;                                 // +0x14
--    CWideString Pathname;                               // +0x18
--    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
--    ~CDiskFileWin32() { Close(); }
--};
- 
--enum EParsedItemType { PARSED_ITEM_NULL = 0, PARSED_ITEM_SYMBOL = 1, PARSED_ITEM_STRING = 2, PARSED_ITEM_INTEGER = 3, PARSED_ITEM_FLOAT = 4 };
--class CParsedItem { public:
--    EParsedItemType Type;
--    long            Integer;
--    CCharString     String;
--};
--class CStringParserCommentBoundaries;
--struct CCommentListNode { CCommentListNode* Next; CCommentListNode* Prev; long Start; long End; };
--class CStringParser : public CBaseClass { public:     // retail 0x28 bytes, vtable 0x0122D874
--    const char*   String;                               // +0x04
--    unsigned long BaseLineOffset;                       // +0x08
--    CCharString   Filename;                             // +0x0c
--    CCharString   TempCharString;                       // +0x10
--    std::list<CStringParserCommentBoundaries> Comments; // +0x14
--    void (__fastcall* ErrorCallback)(const CCharString&);   // +0x18
--    long          CursorPos[3];                         // +0x1c
--    CStringParser(const char* text, void (__fastcall* errorCallback)(const CCharString&) = 0, const CCharString& filename = CCharString(""), long baseLineOffset = 0)
--    {
--        CCommentListNode* node;
--        Comments._M_node = 0;
--        node = (CCommentListNode*)malloc(sizeof(CCommentListNode));
--        node->Next = node;
--        node->Prev = node;
--        Comments._M_node = node;
--        Init(text, errorCallback, filename, baseLineOffset);
--    }
--    void Init(const char* text, void (__fastcall* errorCallback)(const CCharString&), const CCharString& filename, long baseLineOffset);   // 0x009B9530
--    bool NextItemExists();                              // 0x009BA4F0
--    EParsedItemType PeekNextItemType();                 // 0x009BA900
--    bool ReadNextItem(CParsedItem& item);               // 0x009BA080
--    long ReadAsInteger();                               // 0x009BA540
--    CCharString ReadAsString();                         // 0x009BA6F0
--    CCharString ReadAsSymbol();                         // 0x009BA790
--    CCharString ReadAsStringUntilString(const CCharString& end);   // 0x009BA330
--};
-+#define FABLE_RETAIL_CSTRINGPARSER
-+#define FABLE_RETAIL_SKELETAL_MORPH_FILE_PASS30        // the constructor from text, expanded here; ~_List_base 0x004046B0 declared only
-+#include "engine/CStringParser.h"
- 
- class CWorldMap {
- protected:
-@@ -193,10 +65,10 @@ protected:
- void CWorldMap::GetLevelFilesFromWorldFile(const CWideString& worldFile, std::vector<CWideString>& levelFiles)
- {
-     CDiskFileWin32 file(worldFile, FILE_ACCESS_READ, 2);
--    long length = file.Length;
-+    long length = file.GetLength();
-     std::vector<char> buffer(length + 1);
-     file.Read(&buffer[0], length, 0);
--    buffer[file.Length] = 0;
-+    buffer[file.GetLength()] = 0;
-     CParsedItem item;
-     CStringParser parser(&buffer[0]);
-     CCharString levelName;
 diff --git a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp b/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp
 index d82a41a612..d747649c9e 100644
 --- a/rebuild/src/compiled/00/6f/NAnimationEventsCManager_Save_006f9be0.cpp
@@ -1987,7 +1812,7 @@ index 819878ad7e..11008f84f3 100644
  }
 \ No newline at end of file
 diff --git a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CopyIntermediateBank_00b2c8e0.cpp b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CopyIntermediateBank_00b2c8e0.cpp
-index f4286a32fd..8343557f62 100644
+index f4286a32fd..6264dc053f 100644
 --- a/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CopyIntermediateBank_00b2c8e0.cpp
 +++ b/rebuild/src/compiled/00/b2/CEngineSurfaceCompositionManager_CopyIntermediateBank_00b2c8e0.cpp
 @@ -2,7 +2,7 @@
@@ -1999,7 +1824,22 @@ index f4286a32fd..8343557f62 100644
  //         file names +0x9b0 (intermediate) / +0x9b4 (completed); engine 0x01436E98: memory pool CCountedPointer +0x8e0, graphic bank +0x954
  //         (its CCountedPointer<CTextureManager> TextureManager at +0x280); CBankFile virtual slots 3 OpenFileReadOnly, 4 OpenFileReadWrite,
  //         5 Close (Ego_r.pdb).
-@@ -36,24 +36,13 @@ void __cdecl operator delete(void* p);                 // 0x00BFE9BC
+@@ -17,6 +17,14 @@
+ //   +0x8e0 through FableWin.pdb's inline GetLoadingMemoryPool (overlay opt-in _GETLOADINGMEMORYPOOL), +0x954 through GetGraphicBank (_GETGRAPHICBANK,
+ //   as same-TU 0x00B2D9F0). The pool is the header CMovableResourceMemoryPool (a CHandleBasedMemoryPool; Allocate / Free from the
+ //   CHandleBasedMemoryPool.h overlay opt-in _ALLOCATE, Lock / Unlock from _LOCK); the local CWideString / CBaseClassNonCopyable moved to their headers.
++// vector<unsigned char>: resize 0x00486189 / 0x004861DF and erase 0x00485B18 with the setting and the calls of their homes
++#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_VALUE_OWNER_PASS29
++#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_ONE_OWNER_PASS29
++#define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
++#define FABLE_RETAIL_WATER_BYTE_RESIZE_SPELLINGS_PASS29
++#define FABLE_RETAIL_STLP_COPY
++#define FABLE_RETAIL_WATER_BYTE_ERASE_OWNER_PASS29
++#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
+ #include "fable_compiler.h"
+ #include <stdlib.h>
+ #include "rebuild_abi.h"
+@@ -36,24 +44,13 @@ void __cdecl operator delete(void* p);                 // 0x00BFE9BC
  #include "engine/CEngineResourceManager.h"
  namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
  
@@ -2030,7 +1870,7 @@ index f4286a32fd..8343557f62 100644
  
  // NF108 (2026-11-19, q4453): the local CByteVector stand-in replaced by the shared STLport std::vector<unsigned char>
  //   (stlport/fable_containers.h): its inline resize calls ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z 0x00485F3A.
-@@ -110,7 +99,7 @@ void CEngineSurfaceCompositionManager::CopyIntermediateBank()
+@@ -110,7 +107,7 @@ void CEngineSurfaceCompositionManager::CopyIntermediateBank()
      GFGetTime();
      {
          CDiskFileWin32 source(IntermediateDiskCacheFileName, FILE_ACCESS_READ, 2);
@@ -2039,3 +1879,108 @@ index f4286a32fd..8343557f62 100644
          CMovableResourceMemoryPool* pool = NEngineInternal::GPResourceManager->GetLoadingMemoryPool().Get();
          long handle = -1;
          unsigned char* buffer = 0;
+diff --git a/rebuild/tests/00/40/Global_GFGetBuildNumber2_00401f30_test.cpp b/rebuild/tests/00/40/Global_GFGetBuildNumber2_00401f30_test.cpp
+index a1987be7dd..216ed48851 100644
+--- a/rebuild/tests/00/40/Global_GFGetBuildNumber2_00401f30_test.cpp
++++ b/rebuild/tests/00/40/Global_GFGetBuildNumber2_00401f30_test.cpp
+@@ -2,47 +2,15 @@
+ #include <stddef.h>
+ // Behaviour spies for the callees GFGetBuildNumber2 (0x00401F30) binds: the two string classes' ctors and
+ // destructors, CAFile::PathExists, the CDiskFileWin32 ctor/Close and the base destructor.
+-class CAFile;
+-class CWideString
+-{
+-public:
+-    CWideString(const wchar_t* text);
+-    ~CWideString();
+-    void* PStringData;
+-};
+-class CCharString
+-{
+-public:
+-    CCharString();                                   // test-only: GVersionString's placeholder construction
+-    CCharString(CAFile& file, long length);
+-    ~CCharString();
+-    const CCharString& operator=(const CCharString& other);
+-    void* PStringData;
+-};
+-class CBaseClassNonCopyable
+-{
+-protected:
+-    virtual ~CBaseClassNonCopyable();
+-};
+-class CAFile : public CBaseClassNonCopyable
+-{
+-public:
+-    virtual void Close() = 0;
+-    static bool __fastcall PathExists(const CWideString& path);
+-};
+-enum FileAccessType { };
+-class CDiskFileWin32 : public CAFile
+-{
+-public:
+-    CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode);
+-    virtual void Close();
+-    long        AccessType;
+-    long        Position;
+-    long        Length;
+-    void*       WinFileHandle;
+-    bool        Opened;
+-    CWideString Pathname;
+-};
++// The classes come from the shared headers, with the row's switches (kit C_DISKFILE_2), so that both files write one class table.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_ANIMATION_EVENTS_LOAD_PASS29   // CCharString(CAFile&, long)
++#include "fable_string.h"
++#define FABLE_RETAIL_WAD_ADD_FILE_PASS24            // CFileInformation(), complete for the two empty bodies below
++#include "engine/CFileInformation.h"
++#include "engine/CDiskFileWin32.h"
+ void __cdecl GFGetBuildNumber2();
+ enum BuildEvent
+ {
+@@ -104,7 +72,7 @@ CCharString::~CCharString()
+     Record(EVENT_DESTROY, this, 0, 0, 0);
+ }
+ 
+-CDiskFileWin32::CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode) : Pathname(0)
++CDiskFileWin32::CDiskFileWin32(const CWideString& path, FileAccessType accessType, unsigned long shareMode) : Pathname((const wchar_t*)0)
+ {
+     gDiskVtable = *reinterpret_cast<void* const*>(this);
+     Record(EVENT_DISK_CONSTRUCT, this, &path, (int)accessType, (int)shareMode);
+@@ -130,6 +98,34 @@ void CDiskFileWin32::Close()
+     Record(EVENT_DISK_CLOSE, this, *reinterpret_cast<void* const*>(this), 0, 0);   // the vtable the destructor stored
+ }
+ 
++// The other virtual functions fill the class table only; the row does not call them.
++void CDiskFileWin32::Open(const CWideString&, FileAccessType, unsigned long) {}
++void CDiskFileWin32::Read(void*, long, CASuspendableProcess*) {}
++void CDiskFileWin32::Write(const void*, long, CASuspendableProcess*) {}
++void CDiskFileWin32::SetPosition(long) {}
++void CDiskFileWin32::MovePosition(long) {}
++long CDiskFileWin32::GetPosition() const { return 0; }
++void CDiskFileWin32::SetLength(long) {}
++bool CDiskFileWin32::IsOpen() const { return false; }
++CWideString CDiskFileWin32::GetPathname() const { return CWideString((const wchar_t*)0); }
++CFileInformation CDiskFileWin32::GetFileInformation() { return CFileInformation(); }
++CFileInformation CAFile::GetFileInformation() { return CFileInformation(); }
++CAFile* CDiskFileWin32::Clone() const { return 0; }
++long CAFile::GetAlignment() const { return 1; }
++bool CAFile::IsIOFinished() const { return true; }
++
++CBaseClass::CBaseClass()
++{
++}
++
++CBaseClass::~CBaseClass()
++{
++}
++
++CBaseClassNonCopyable::CBaseClassNonCopyable()
++{
++}
++
+ CBaseClassNonCopyable::~CBaseClassNonCopyable()
+ {
+     Record(EVENT_DISK_BASE_CLEANUP, this, 0, 0, 0);

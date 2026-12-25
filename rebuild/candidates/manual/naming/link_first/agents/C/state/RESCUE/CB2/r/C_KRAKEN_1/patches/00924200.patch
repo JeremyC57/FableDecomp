@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_Initialise_00924200.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_Initialise_00924200.cpp
-index 3b124ed..a295567 100644
+index 3b124ed..c7fe9f6 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_Initialise_00924200.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowPoseInto_Initialise_00924200.cpp
 @@ -1,19 +1,7 @@
@@ -23,7 +23,7 @@ index 3b124ed..a295567 100644
 -class CCombatActionBase:public CCreatureActionBase{public:unsigned char UnusedCombatState[276-168];virtual void Initialise();};
 -namespace {class CCreatureAction_KrakenLowPoseInto:public CCombatActionBase{public:virtual void Initialise();};void CCreatureAction_KrakenLowPoseInto::Initialise(){CTCKraken* kraken;PCreature.GetPItem()->GetTC(&kraken);kraken->HeadTrackTarget=true;CCombatActionBase::Initialise();}}
 \ No newline at end of file
-+// Leaf: ?Initialise@CCreatureAction_KrakenLowPoseInto@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_KrakenLowPoseInto@?A0x29922355@@UAEXXZ
 +// Identity: Own full anonymous RTTI01290854 and vtable slot12; both PDB Initialise name; TC226 Kraken, HeadTrackTarget81, CCombatActionBase::Initialise00857520.
 +// File: the class is private to one source file: the anonymous namespace of ai_state_group_kraken_attack.obj (Ego_r.pdb; ?A0xe2035276 in Ego_r, FableWin and Ego_d.pdb,
 +//   ?A0x29922355 in the RTTI of Fable.exe).

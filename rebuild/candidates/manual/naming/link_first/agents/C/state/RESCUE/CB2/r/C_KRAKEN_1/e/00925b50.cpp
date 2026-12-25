@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenHighAttackInto, the scalar deleting destructor -- the compiler makes it: ~CCombatActionBase 0x0062E900 is called in place of the implicit destructor, then operator delete when bit 0 is set
-// Leaf: ??_GCCreatureAction_KrakenHighAttackInto@?A0xe2035276@@UAEPAXI@Z
+// Leaf: ??_GCCreatureAction_KrakenHighAttackInto@?A0x29922355@@UAEPAXI@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00925B50, 30 bytes, slot 0 of the class table 0x01290F1C.
 // File: the class is private to one source file: the anonymous namespace of ai_state_group_kraken_attack.obj (Ego_r.pdb; ?A0xe2035276 in Ego_r, FableWin and Ego_d.pdb,
 //   ?A0x29922355 in the RTTI of Fable.exe).

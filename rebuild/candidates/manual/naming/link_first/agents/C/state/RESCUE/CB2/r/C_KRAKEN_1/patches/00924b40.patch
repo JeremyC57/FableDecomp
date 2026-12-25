@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
-index cf39c85..03f328e 100644
+index cf39c85..be69af6 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarInto_FinishAction_00924b40.cpp
 @@ -1,6 +1,5 @@
  // CCreatureAction_KrakenRoarInto::FinishAction() -- the creature-action base FinishAction (skipping CCombatActionBase's), then make the roar loop (loop 0) the owner's current action
 -// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@@UAEXXZ
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-+// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenRoarInto@?A0x29922355@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924B40, length 72 bytes (+ int3 padding), vtable slot 4 of 0x0129133C
  // (RTTI `?A0x29922355::CCreatureAction_KrakenRoarInto`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRoarInto@?A0xe2035276@@UAEXXZ).
  // Callees: CCreatureActionBase::FinishAction @ 0x00694430 (first; a qualified call to the grand-base), CBaseIntelligentPointer::GetPItem

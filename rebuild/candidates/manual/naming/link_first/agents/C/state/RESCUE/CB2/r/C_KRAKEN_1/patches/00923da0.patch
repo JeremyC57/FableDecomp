@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_FinishAction_00923da0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_FinishAction_00923da0.cpp
-index f452999..f10484a 100644
+index f452999..584f02b 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_FinishAction_00923da0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_FinishAction_00923da0.cpp
 @@ -1,6 +1,5 @@
  // CCreatureAction_KrakenRiseUp::FinishAction() -- set the flag byte +0x10 of the owner's interface-9 component, clear the owner's ImmuneToAttack bit, then the base FinishAction
 -// Leaf: ?FinishAction@
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-+// Leaf: ?FinishAction@CCreatureAction_KrakenRiseUp@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923DA0, length 100 bytes (+ int3 padding), vtable slot 4 of 0x01290594
  // (RTTI `?A0x29922355::CCreatureAction_KrakenRiseUp`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ).
  // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, address CSE'd in ebx), CVectorMap::LowerBound

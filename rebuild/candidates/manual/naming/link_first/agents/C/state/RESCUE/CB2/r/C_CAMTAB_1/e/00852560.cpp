@@ -12,6 +12,9 @@
 // Layout: PDB NCameraModes::CScriptModuleFOVZoom (see 0x008520F0). Parameter names are descriptive.
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_NCAMERAMODES_CSCRIPTMODULE_CONSTRUCTORS
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/CWorld.h"
 #include "engine/NCameraModes_CScriptModuleFOVZoom.h"
 
 NCameraModes::CScriptModuleFOVZoom::CScriptModuleFOVZoom(const C3DVector& look_at_pos, const C3DVector& start_pos, const C3DVector& end_pos,

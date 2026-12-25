@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenReturnToWater_FinishAction_00923ec0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenReturnToWater_FinishAction_00923ec0.cpp
-index ac50ea7..aa72ae4 100644
+index ac50ea7..98d6ae1 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenReturnToWater_FinishAction_00923ec0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenReturnToWater_FinishAction_00923ec0.cpp
 @@ -1,6 +1,5 @@
  // CCreatureAction_KrakenReturnToWater::FinishAction() -- base FinishAction, advance the owner's boss phase, then clear the kraken's ReturnHeadToWater flag
 -// Leaf: ?FinishAction@
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-+// Leaf: ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0x@@UAEXXZ
++// Leaf: ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0x29922355@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923EC0, length 160 bytes, vtable slot 4 of 0x012906F4
  // (RTTI `?A0x29922355::CCreatureAction_KrakenReturnToWater`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ).
  // Callees: CCombatActionBase::FinishAction @ 0x00859A20 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,

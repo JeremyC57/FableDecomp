@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_PerformAction_00924120.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_PerformAction_00924120.cpp
-index b763ee5..80445a1 100644
+index b763ee5..d4d5ff4 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_PerformAction_00924120.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackInto_PerformAction_00924120.cpp
 @@ -1,6 +1,5 @@
  // CCreatureAction_KrakenLowAttackInto::PerformAction() -- start the kraken's low attack beam and switch on its head tracking
 -// Leaf: ?PerformAction@
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-+// Leaf: ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0x@@UAEXXZ
++// Leaf: ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0x29922355@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924120, length 91 bytes (+ int3 padding), vtable slot 3 of 0x01290B0C
  // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackInto`, anonymous namespace of the kraken TU; FableWin.pdb names
  // ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0xe2035276@@UAEXXZ).

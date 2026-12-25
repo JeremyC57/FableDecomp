@@ -1,0 +1,6 @@
+008cfae0	?CCreatureAction_TentacleStrikeLoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeLoop@@HI@Z	??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z	008cfae0
+008cc4c0	?CCreatureAction_SummonerUnsheatheStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerUnsheatheStrike@@HI@Z	??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z	008cc4c0
+008cc4e0	?CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSheatheWeapon@@HI@Z	??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z	008cc4e0
+008ac330	??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z	??_GCCreatureAction_SitDown@@UAEPAXI@Z	008ac330
+008abaa0	??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ	??1CCreatureAction_SitDown@@UAE@XZ	008abaa0
+008ab9d0	??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z	??0CCreatureAction_SitDown@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@V?$CCountedPointer@VCModeSitBase@NCreatureMode@@@@@Z	008ab9d0

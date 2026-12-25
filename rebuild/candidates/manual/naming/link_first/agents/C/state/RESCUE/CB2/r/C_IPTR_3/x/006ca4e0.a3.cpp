@@ -1,0 +1,69 @@
+// CTCHero::OnInitialActivate() -- relink the last equipped weapon from its saved UID, then restore the hero title: the saved title object def, else the hero def's DefaultTitle
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006CA4E0, length 185 bytes (+ int3 padding). __fastcall, `ret`.
+//         Ego_r.pdb: `?OnInitialActivate@CTCHero@@UAEXXZ`.
+// Callees: CTCBase::GetThingManager @ 0x00686AE0, CThingManager::GetPThingWithUID(__int64) @ 0x0051ED80;
+//          CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10
+//          (CIntelligentPointer<CThing> vtable 0x01238C6C); CTCHero::SetTitle(long) @ 0x006CA400;
+//          CDefClassBase::GetSubDef<CHeroDef>(CDefPointer<const T>*) const @ 0x00580034; the def's virtual slot 1.
+// Shape: the weapon is assigned through a converting temporary (`SetPItem(GetPItem())`); a saved title returns at once;
+//        the hero def's out slot lives in its own block (so it shares the temporary's frame word) and is declared after
+//        the base-def read (its zero store follows that load), then read once into a local released by hand.
+// Layout: Ego_r.pdb CTCHero matches retail: HeroTitleObjectDef +0x14, LastWeaponEquipped +0x1D (odd offset: the pointer
+//         classes are pack(1)), LastWeaponEquippedID +0x28; retail CThing PBaseDef.Object +0x70; CHeroDef::DefaultTitle +0x28.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHING_HASBASEDEF
+#define FABLE_RETAIL_CHERODEF_VIRTUAL_MODEL
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#include "fable_string.h"
+#include "engine/CThing.h"
+#include "engine/CDefClassBase.h"
+#include "engine/CDefPointer.h"
+#include "engine/CThingBaseDef.h"
+#include "engine/CHeroDef.h"
+#include "engine/CIntelligentPointer.h"
+
+class CThingManager {
+public:
+    CThing* GetPThingWithUID(unsigned __int64 uid);           // 0x0051ED80
+};
+
+// NF483 class port (2026-11-28, route B / R482-1): the base is the shared CTCBase (its engine header under the landed define
+// block below, copied from the landed includer 00/75/CTCCameraPointDefinitionBase_CTCCameraPointDefinitionBase_0075c180.cpp), replacing this row's stand-in `CTCBase`; CTCHero stays the row's local
+// retail-offset model, now derived from it, so its override is virtual (the Ego_r / FableWin U spelling of the self).
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+
+class CTCHero : public CTCBase {                                     // the vptr as a plain word (an __int64 member pads a real one to 8)
+public:
+    bool WeaponsUsable;                             // +0x0C
+    bool WillUsable;                                // +0x0D
+    bool WeaponUseOverriddenByScripts;              // +0x0E
+    bool WillUseOverriddenByScripts;                // +0x0F
+    long Title;                                     // +0x10 EHeroTitle
+    long HeroTitleObjectDef;                        // +0x14
+    void* PHeroTitleSubDef;                         // +0x18 CDefPointer<const CHeroTitleDef>
+    bool OnBoastingPodium;                          // +0x1C
+    CIntelligentPointer<CThing> LastWeaponEquipped; // +0x1D
+    unsigned char _pad25[3];
+    __int64 LastWeaponEquippedID;                   // +0x28
+    void SetTitle(long titleObjectDef);             // 0x006CA400
+    void OnInitialActivate();
+};
+
+void CTCHero::OnInitialActivate()
+{
+    if (LastWeaponEquippedID != 0)
+        LastWeaponEquipped = CIntelligentPointer<CThing>(GetThingManager().GetPThingWithUID(LastWeaponEquippedID));
+    if (HeroTitleObjectDef) {
+        SetTitle(HeroTitleObjectDef);
+        return;
+    }
+    const CThingBaseDef& baseDef = ParentThing->PeekBaseDef();
+    CDefPointer<const CHeroDef> heroDef;
+    if (&baseDef && baseDef.GetSubDef(&heroDef) && heroDef->DefaultTitle)
+        SetTitle(heroDef->DefaultTitle);
+}

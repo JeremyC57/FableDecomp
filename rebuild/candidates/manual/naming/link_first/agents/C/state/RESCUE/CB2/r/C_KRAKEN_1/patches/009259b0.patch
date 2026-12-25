@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarOutOf_CCreatureActionKrakenRoarOutOf_009259b0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarOutOf_CCreatureActionKrakenRoarOutOf_009259b0.cpp
-index cece2e8..553cf0b 100644
+index cece2e8..d186ba9 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarOutOf_CCreatureActionKrakenRoarOutOf_009259b0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRoarOutOf_CCreatureActionKrakenRoarOutOf_009259b0.cpp
 @@ -1,42 +1,13 @@
 -// CCreatureAction_KrakenRoarOutOf::CCreatureAction_KrakenRoarOutOf(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), then animation "OUT_OF_ROAR"
 +// CCreatureAction_KrakenRoarOutOf::CCreatureAction_KrakenRoarOutOf(CThingCreatureBase& creature) -- base CCombatActionBase(creature, 150, zeroed CSoundPair), then animation "OUT_OF_ROAR"
-+// Leaf: ??0CCreatureAction_KrakenRoarOutOf@?A0x@@QAE@AAVCThingCreatureBase@@@Z
++// Leaf: ??0CCreatureAction_KrakenRoarOutOf@?A0x29922355@@QAE@AAVCThingCreatureBase@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009259B0, oracle length 90 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

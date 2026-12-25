@@ -1,12 +1,12 @@
 diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_Initialise_00923cf0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_Initialise_00923cf0.cpp
-index 3a3f604..02dc5fd 100644
+index 3a3f604..57e0e88 100644
 --- a/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_Initialise_00923cf0.cpp
 +++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenRiseUp_Initialise_00923cf0.cpp
 @@ -1,6 +1,5 @@
  // CCreatureAction_KrakenRiseUp::Initialise() -- base Initialise, remove creature mode 0x54 through the owner's mode manager, then start the kraken's head effects
 -// Leaf: ?Initialise@
 -// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
-+// Leaf: ?Initialise@CCreatureAction_KrakenRiseUp@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_KrakenRiseUp@?A0x29922355@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923CF0, length 166 bytes (+ int3 padding), vtable slot 12 of 0x01290594
  // (RTTI `?A0x29922355::CCreatureAction_KrakenRiseUp`; FableWin.pdb ?Initialise@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ).
  // Callees: CCombatActionBase::Initialise @ 0x00857520 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,

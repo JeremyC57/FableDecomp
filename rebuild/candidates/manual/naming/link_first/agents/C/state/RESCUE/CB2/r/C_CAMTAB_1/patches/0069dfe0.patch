@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp b/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp
+index bb23e17..ecbe454 100644
+--- a/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp
++++ b/rebuild/src/compiled/00/69/NCameraModesCScriptedControl_CScriptedControl_0069dfe0.cpp
+@@ -1,5 +1,5 @@
+ // NCameraModes::CScriptedControl::CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def, CCountedPointer<CScriptModuleBase>& module) -- scripted camera mode: base camera mode, take a reference on the script module, mesh-height-on-init 1.0, an unlocked initial camera
+-// Leaf: ??0CScriptedControl
++// Leaf: ??0CScriptedControl@NCameraModes@@QAE@AAVCGameCameraManager@@ABV?$CDefPointer@$$CBVCCameraModeDef@@@@AAV?$CCountedPointer@VCScriptModuleBase@NCameraModes@@@@@Z
+ // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0069DFE0, length 83 bytes, `ret 0Ch`. FableWin.pdb
+@@ -11,51 +11,5 @@
+ // retail (+0xa4 / +0xac / +0xb0; the retail CBase is 0xa4 bytes); CCamera HeightLocked / ViewVecZLocked +0x24 / +0x25.
+ // Shape: the counted pointer's inline copy constructor (Data, Info, then `if (Info) ++Info->RefCount` against the shared
+ // zero register), the float initialiser, then the camera member's inline constructor clearing its two lock flags.
+-class CGameCameraManager;
+-class CCameraModeDef;
+-template<class T> class CDefPointer { public: T* Object; };
+-
+-#include "engine/CCountedPointer.h"
+-
+-#include "engine/C3DVector.h"
+-class CRightHandedSet { public: C3DVector Forward, Up; CRightHandedSet() { } };
+-class CCamera { public:                                             // 0x38 bytes
+-    C3DVector       WorldPosition;                           // +0x00
+-    CRightHandedSet RHSet;                                   // +0x0c
+-    bool            HeightLocked;                            // +0x24
+-    bool            ViewVecZLocked;                          // +0x25
+-    unsigned long   FOVFlags;                                // +0x28
+-    float           HorizontalFOV;                           // +0x2c
+-    float           VerticalFOV;                             // +0x30
+-    float           Zoom;                                    // +0x34
+-    CCamera() : HeightLocked(false), ViewVecZLocked(false) { }
+-};
+-
+-namespace NCameraModes {
+-
+-class CScriptModuleBase;
+-
+-class CBase { public:                                               // retail sizeof 0xa4
+-    virtual void v00();
+-    unsigned char _body[0xa4 - 4];
+-    CBase(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def);   // 0x0084E420
+-};
+-
+-struct CScriptedControl : CBase {                            // vtable 0x0125C58C
+-    CCountedPointer<CScriptModuleBase> PScriptModule;        // +0xa4 (PDB +0xc8)
+-    float                              ObservedThingMeshHeightOnInit;   // +0xac (PDB +0xd0)
+-    CCamera                            InitCamera;           // +0xb0 (PDB +0xd4)
+-    virtual void v00();
+-    CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def,
+-                     CCountedPointer<CScriptModuleBase>& module);
+-};
+-
+-CScriptedControl::CScriptedControl(CGameCameraManager& manager, const CDefPointer<const CCameraModeDef>& def,
+-                                   CCountedPointer<CScriptModuleBase>& module)
+-    : CBase(manager, def)
+-    , PScriptModule(module)
+-    , ObservedThingMeshHeightOnInit(1.0f)
+-{
+-}
+-
+-}
+\ No newline at end of file
++// TU: thin row of 0x00699B00, whose object makes this function. No code of its own.
++#include "../src/compiled/00/69/CGameCameraManager_PreloadScriptedCamera_00699b00.cpp"

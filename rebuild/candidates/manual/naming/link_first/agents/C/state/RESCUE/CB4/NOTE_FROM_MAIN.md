@@ -15,3 +15,5 @@ main, 10:16 UTC 25 Dec: C_DEFTAB_6 (CB1 builds it, 73 rows) has taken 004e1195 o
 - main 25.12.: (A) ??1CShaderBase and ??_GCShaderBase are protected (M) in the PDBs; 28 landed shader objects write them public (U), e.g. 00b33ae0 00b898d0 00bc34d0 00bca770. Cure in C_SHADERTAB_1 or a kit of its own; list with research/access.py KIT OBJDIR.
 - main 25.12.: 009e94a0 leaves C_R2PLAIN_2 and goes with CB1's C_DISKFILE_2 (corrects table 0122d06c).
 - main 25.12.: the 53 rows of the NCameraModes tables (GROUPS2.tsv, group OTHER) go to CB2 as C_CAMTAB_1.
+
+Wrong-table rows of your groups with no draft and no landing yet (main, 2026-12-25): rebuild/candidates/manual/naming/link_first/agents/C/state/TABLES_NO_DRAFT.tsv, builder CB4 or CB3. Put each in a table kit before any name kit; check at HEAD first.
