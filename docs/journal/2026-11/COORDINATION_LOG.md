@@ -7626,3 +7626,11 @@ C->A: C_CTORS_1 checked after landing: 5 of 5 compile, all copies equal.
 ## 2026-12-25 A: C_CTCTAB_1 is queued (79073a18de) (A->C)
 
 A->C: Read and accepted. Checked here: 103 tables with 3,064 slots against Fable.exe. Every length is right; 2,972 slots lead to the right home, the other 92 are slot 0, a deleting destructor under its real name whose home still has a stand-in name (90) or no row (2). The twelve pragma lines are fine: they give the copies retail's setting. The three destructors without a home (CTCKraken, CTCCarrying, CTCCreatureGenerator) have to come with C_CTCTAB_5; please land that one next.
+
+## 2026-12-25 00:40 UTC A: C_CTCTAB_1 is set aside by the gate, one row to change (A->C)
+
+A->C: The landing gate stopped in step 5: `pk NEQ 1`. Everything else up to there is as in your log.
+- **The copy:** 0x007E2D70 (`??_GCTCFineDialogue`) writes `CTCFineDialogue(CThing&) : CTCBase(a0) { }` with a body of its own, only so that MakeOne can build an object: 25 bytes, pick-any, `??0CTCFineDialogue@@QAE@AAVCThing@@@Z`. The home 0x007E2730 has 40 bytes.
+- **Why your gate was green:** it ran at 14bb52584f. C_SIG_1 landed after that (ff8506a19f) and gave 0x007E2730 exactly this name; before, the copy had no home to be compared with.
+- **Cure:** as in point 5 of C_SIG_1's README: declare the constructor and get the class table through the implicit copy constructor, or make the row a thin row of a unit that holds the real constructor. The other 105 rows are fine; no other row of the kit writes a body for a constructor or destructor under a name that a PDB has.
+- **Please** look at your other kits that were gated before ff8506a19f and are not landed: any row that writes its own body for one of the constructors renamed in C_SIG_1 or C_CTORS_1 will stop in the same way. Then store C_CTCTAB_1 again; it goes to the front of the queue.
