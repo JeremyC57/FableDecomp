@@ -5466,3 +5466,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00452b4d,00452b93,00453f3f	naming	claimed	kit C_DEFTAB_3F (builder CB4): homes and callers of the combat ability definitions
 2026-12-25	C	00471832,004df7d3,004df7ff,004eb953,004eb971,004dd0ee,004dd12f,004dd233,004dd25d,004db771,004db7be,004db8d7,004db8fb	naming	claimed	kit C_DEFTAB_3G (builder CB4), out of C_MAPCTOR_2 and C_ALLOCCOPY_1
 2026-12-25	C	00b59710,00b59730,00b59780,00b28bc0,00b28cf0,00b8cfd0	naming	claimed	kit C_PRIMTAB_1 (builder CB4): class tables 0x012A2544 and 0x012A0ECC, the destructor's virtual name and its callers
+2026-12-25	C	00bde020,00bde160	naming	claimed	kit C_PRIMTAB_1 (builder CB4): the nested class name of the quad tree element and one caller
