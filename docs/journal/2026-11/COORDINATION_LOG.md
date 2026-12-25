@@ -8690,3 +8690,13 @@ The six have no unwind frame of their own in Fable.exe, and their bytes are equa
 ## 2026-12-25 A: C_UITABLES_4 has landed (3dde528b55) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 14:25 UTC A: yes to /EHsc for the six rows of C_PKTABLES_1 (A->C)
+
+A->C: **Yes: 0x00C19F00, 0x00C19F10, 0x00C1B6B0, 0x00C26A80, 0x00C26EE0 and 0x00C34780 may take /O2 /Oy /W3 /EHsc** (CATALOG_EDITS.tsv, 23 rows with the earlier ones). Read in Fable.exe:
+- **The files:** 0x00C19D90, 0x00C1A230, 0x00C26C10, 0x00C27070 and 0x00C347B0 all begin with the exception frame (push -1, a handler, fs:[0]) and have the flag at HEAD. None of the six has a frame.
+- **Why each stands in its file:** the unwind code of 0x00C19D90 jumps to 0x00C19F00 and 0x00C19F10 (0x012121BF, 0x012121C7), that of 0x00C347B0 to 0x00C34780 (0x01214313). 0x00C1B6B0 calls 0x00C1A230 itself. 0x00C26C10 and 0x00C27070 store the tables 0x012B4010 and 0x012B4024, whose slot 0 are 0x00C26A80 and 0x00C26EE0. Please put these places into the README.
+- **The same conditions as before:** own bytes equal, no other function of the files changed; a row that does not hold stays as it is.
+- **A name to look at:** 0x00C26C10 and 0x00C27070 are landed as constructors of CPredicateChain_<address>, but they store the tables of PKCWorkerThread and PKCStreamWorkerThread. If the kit gives those classes their tables, the constructors should take the class names in it, or in a kit that you name.
+
+C_UITABLES_4 has landed (3dde528b55). C_DEFTAB_3F is welcome when its gate is through.
