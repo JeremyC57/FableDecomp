@@ -11,35 +11,38 @@
 //   (Ego_r.pdb member names and types).
 // Shape: the compiler's member-wise copy (the landed CCombatActionBase copy constructor 0x0062F3B0 pattern): each
 //   CIntelligentPointer<T> copy is its base constructor, the template's vtable store and SetPItem(other.GetPItem()).
-class CBaseObject;
-class CThing;
-class CBaseIntelligentPointer {                     // 8 bytes: vptr, the shared pointee record
-public:
-    CBaseIntelligentPointer();                      // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();
-    CBaseObject* GetPItem() const;                  // 0x00A01B50
-    void SetPItem(CBaseObject* item);               // 0x00A01B90
-    void* PRecord;                                  // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
-public:
-    CIntelligentPointer(const CIntelligentPointer<T>& other) { SetPItem(other.GetPItem()); }
-};
-class CCreatureActionBase {                         // 0xA8 bytes in retail (vptr first)
-public:
-    CCreatureActionBase(const CCreatureActionBase& other);   // 0x0062EBC0
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xA8 - 4];
-};
-
-class CCreatureAction_SpiritAttack : public CCreatureActionBase {
-public:
-    CCreatureAction_SpiritAttack(const CCreatureAction_SpiritAttack& other);
-    virtual ~CCreatureAction_SpiritAttack();
-    CIntelligentPointer<CThing> PTarget;          // +0xA8
-    CIntelligentPointer<CThing> PParticleEmitter;          // +0xB0
-};
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_TYPED
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_PERFORMACTION
+#define FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_CONSTRUCTORS
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_SpiritAttack.h"
 CCreatureAction_SpiritAttack::CCreatureAction_SpiritAttack(const CCreatureAction_SpiritAttack& other)
-    : CCreatureActionBase(other), PTarget(other.PTarget), PParticleEmitter(other.PParticleEmitter)
+    : CCreatureActionBase(other)
+    , PTarget(other.PTarget)
+    , PParticleEmitter(other.PParticleEmitter)
 {
+}
+
+namespace {
+void ReferenceDestructor(CCreatureAction_SpiritAttack& action) { action.CCreatureAction_SpiritAttack::~CCreatureAction_SpiritAttack(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

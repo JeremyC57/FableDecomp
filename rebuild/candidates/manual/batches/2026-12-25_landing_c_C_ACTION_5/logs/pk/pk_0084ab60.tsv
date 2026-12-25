@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_ShowFear@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	00842270	b,c	strong	104	104	n	n	??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z

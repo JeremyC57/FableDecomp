@@ -17,6 +17,11 @@
 class CThing;
 class CThingCreatureBase;
 class CCreatureAction_ActivateQuest : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_ACTIVATEQUEST_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_ActivateQuest(const CCreatureAction_ActivateQuest& other);   // 0x0084C900
+#endif
 public:
     CCreatureAction_ActivateQuest(CThingCreatureBase& creature, CThing* object, const CCharString& scriptName, bool loadResources);
     virtual void PerformAction();
@@ -78,12 +83,12 @@ public:
 };
 #pragma pack(pop)
 
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ActivateQuest) == 0xb8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ActivateQuest, __vftable) == 0x0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ActivateQuest, f) == 0x63);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ActivateQuest, ScriptName_PStringData) == 0xa8);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ActivateQuest, LoadResources) == 0xac);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ActivateQuest, PObjectToUse) == 0xad);
+FABLE_STATIC_ASSERT_AT(81, sizeof(CCreatureAction_ActivateQuest) == 0xb8);
+FABLE_STATIC_ASSERT_AT(82, offsetof(CCreatureAction_ActivateQuest, __vftable) == 0x0);
+FABLE_STATIC_ASSERT_AT(83, offsetof(CCreatureAction_ActivateQuest, f) == 0x63);
+FABLE_STATIC_ASSERT_AT(84, offsetof(CCreatureAction_ActivateQuest, ScriptName_PStringData) == 0xa8);
+FABLE_STATIC_ASSERT_AT(85, offsetof(CCreatureAction_ActivateQuest, LoadResources) == 0xac);
+FABLE_STATIC_ASSERT_AT(86, offsetof(CCreatureAction_ActivateQuest, PObjectToUse) == 0xad);
 
 #endif // FABLE_RETAIL_CCREATUREACTION_ACTIVATEQUEST
 #endif // FABLE_ENGINE_CCREATUREACTION_ACTIVATEQUEST_H

@@ -7,6 +7,7 @@
 //   constructor, so with it Clone would call it; the class stays in the row.
 
 #define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
+#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #include "engine/CCreatureAction_PlayAnimation.h"

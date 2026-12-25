@@ -13,57 +13,31 @@
 //   vtable 0x01238C6C, SetPItem).
 // Label correction: catalogued as "CCreatureAction_GiveItemToThing" with a gap-scan module; the landed
 //   PickUpThingAtTable ctor 0x008440C0 binds 0x006924B0 as GetTableAnimation(CThingCreatureBase*, long) (NAME_FIXES.tsv).
-class CCharString {
-public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-class CThing;
-class CThingCreatureBase;
-class CAnimationEntry;
-class CSoundPair {
-public:
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {
-public:
-    CBaseIntelligentPointer();                              // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();
-    void SetPItem(CBaseObject* item);                       // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                              // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
-public:
-    CIntelligentPointer(T* item) : CBaseIntelligentPointer() { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
-};
-class CCreatureActionBase {                                 // retail 0xA8 bytes
-public:
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase& creature, float totalTime, float blendTime, const CAnimationEntry& anim,
-                        const CSoundPair& sounds, long interruptionGroupID, long interruptionPriority);   // 0x00693B30
-protected:
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
-                                                                   const CCharString& name);   // 0x006924B0
-};
-class CCreatureAction_GiveItemToThing : public CCreatureActionBase {   // vtable 0x0125919C
-public:
-    CCreatureAction_GiveItemToThing(CThingCreatureBase& creature, CThing& receivingThing, CThing& itemBeingGiven);
-    CIntelligentPointer<CThing> PReceivingThing;            // +0xA8
-    CIntelligentPointer<CThing> PItemBeingGiven;            // +0xB0
-};
-
-CCreatureAction_GiveItemToThing::CCreatureAction_GiveItemToThing(CThingCreatureBase& creature, CThing& receivingThing,
-                                                                 CThing& itemBeingGiven)
-    : CCreatureActionBase(creature, -1.0f, 0.75f, GetRandomAnimFromName(creature, "STANDARD_GIVE_OBJECT"),
-                          CSoundPair(), 0, 0)
-    , PReceivingThing(&receivingThing)
-    , PItemBeingGiven(&itemBeingGiven)
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_GIVE_ITEM_ACTION_PASS26
+#define FABLE_RETAIL_CCREATUREACTION_GIVEITEMTOTHING_CTOR
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_GiveItemToThing.h"
+CCreatureAction_GiveItemToThing::CCreatureAction_GiveItemToThing(CThingCreatureBase& creature, CThing& receiving_thing, CThing& item)
+    : CCreatureActionBase(creature, -1.0f, 0.75f, GetRandomAnimFromName(creature, "STANDARD_GIVE_OBJECT"), CSoundPair(), 0, 0)
+    , PReceivingThing(&receiving_thing)
+    , PItemBeingGiven(&item)
 {
 }

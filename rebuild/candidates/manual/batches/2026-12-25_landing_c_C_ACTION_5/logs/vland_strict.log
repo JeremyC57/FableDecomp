@@ -1,0 +1,46 @@
+addr       parity           behav  name
+00629a50   RELOCATION_MATCH PASS   EASpiritAttack
+006a0990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00843310   RELOCATION_MATCH PASS   CCreatureAction_PerformExpressionExtended
+008546c0   RELOCATION_MATCH PASS   CCreatureAction_SpiritAttack
+0084aba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00911160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  00629a50 RELOCATION_MATCH CWorld::?EASpiritAttack@CWorld@@QAEXPBVCGameEvent@@@Z
+  006a0990 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::??_GCCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z
+  00843310 RELOCATION_MATCH CCreatureAction_PerformExpressionExtended::??0CCreatureAction_PerformExpressionExtended@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@J_NKJJ@Z
+  008546c0 RELOCATION_MATCH CCreatureAction_SpiritAttack::??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z
+  0084aba0 RELOCATION_MATCH CCreatureAction_AlertToPlayer::??_GCCreatureAction_AlertToPlayer@@UAEPAXI@Z
+  00911160 RELOCATION_MATCH CCreatureAction_OrderSecuritySweep::??_GCCreatureAction_OrderSecuritySweep@@UAEPAXI@Z
+addr       parity           behav  name
+006a0950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006df800   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheToShowToSheatheTrophy
+0084b500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084ab40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00867f40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00911200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  006a0950 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForEnflame::??_GCCreatureAction_SheatheItemToInventory_ForEnflame@@UAEPAXI@Z
+  006df800 RELOCATION_MATCH CCreatureAction_UnsheatheToShowToSheatheTrophy::??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+  0084b500 RELOCATION_MATCH CCreatureAction_ActivateQuest::??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z
+  0084ab40 RELOCATION_MATCH CCreatureAction_DropGenericBox::??_GCCreatureAction_DropGenericBox@@UAEPAXI@Z
+  00867f40 RELOCATION_MATCH CCreatureAction_BeDazed::??_GCCreatureAction_BeDazed@@UAEPAXI@Z
+  00911200 RELOCATION_MATCH CCreatureAction_Curiosity::??_GCCreatureAction_Curiosity@@UAEPAXI@Z
+addr       parity           behav  name
+006a0970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006df970   WARN STANDIN_LEAF ??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z (catalog CCreatureAction_UnsheatheToShowToSheatheTrophy::`scalar_deleting_destructor'; names another function)
+006df970   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008545f0   RELOCATION_MATCH PASS   Initialise
+0084ab60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c93b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00941bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 6
+  006a0970 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::??_GCCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEPAXI@Z
+  006df970 RELOCATION_MATCH CCreatureAction_UnsheatheToShowToSheatheTrophy::??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z
+  008545f0 RELOCATION_MATCH CCreatureAction_SpiritAttack::?Initialise@CCreatureAction_SpiritAttack@@UAEXXZ
+  0084ab60 RELOCATION_MATCH CCreatureAction_ShowFear::??_GCCreatureAction_ShowFear@@UAEPAXI@Z
+  008c93b0 RELOCATION_MATCH CCreatureAction_BanditKingChangeWeapons::??_GCCreatureAction_BanditKingChangeWeapons@@UAEPAXI@Z
+  00941bc0 RELOCATION_MATCH CCreatureAction_PlayHopscotch::??_GCCreatureAction_PlayHopscotch@@UAEPAXI@Z

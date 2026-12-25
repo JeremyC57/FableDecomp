@@ -11,6 +11,7 @@
 //   call, the pointer member is addressed once in edi; Trophy.Set is a body statement after the init list.
 // Name fix (agentNF55, 2026-11-17): moved onto the shared headers (references, as both PDBs spell the constructor and its base); it
 //   modelled CCharString, the intelligent pointer and the base action locally with pointer parameters.
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHETOSHOWTOSHEATHETROPHY_IMPLICIT_DTOR
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_CCLASS

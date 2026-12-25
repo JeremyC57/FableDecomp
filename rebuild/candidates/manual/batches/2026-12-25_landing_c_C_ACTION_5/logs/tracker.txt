@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	005cc091	split_fixable	->	agree_pdb	1	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ
+MOVE	0069f0f0	split_fixable	->	agree_pdb	1	??0CCreatureAction_UnsheatheItemFromInventory@@QAE@AAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+MOVE	0069f1f0	split_fixable	->	agree_pdb	1	??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+MOVE	006a08d0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
+MOVE	006df970	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z
+MOVE	007186e0	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+MOVE	00718710	split_fixable	->	agree_pdb	1	??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+MOVE	007ed420	split_unknown	->	split_fixable	2	?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ
+MOVE	007ed450	agree_unverified	->	agree_pdb	1	??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+MOVE	0084ac70	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
+MOVE	0084b300	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UseLamp@@UAEPAXI@Z
+MOVE	0084b330	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+MOVE	0084b620	rtti_conflict	->	agree_pdb	1	??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z
+MOVE	00910c90	rtti_identified	->	agree_pdb	1	??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

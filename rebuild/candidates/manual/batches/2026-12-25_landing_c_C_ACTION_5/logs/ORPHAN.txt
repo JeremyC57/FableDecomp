@@ -1,0 +1,21 @@
+orphan check: 16 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13846 live self addresses added)
+orphan check: 16 symbols lose their last address
+orphan check: 318 landed candidate objects
+orphan check: preprocessor cache 325 hits, 34 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 318 hits (41 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GiveMoneyToThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAVCCreatureActionBase@@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJ0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CBase_005cc091@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_GiveMoneyToThing@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCBase_005cc091_Derived_006df970@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_PerformExpressionExtended@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_AimMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DeclarePlayerACriminal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UseLamp_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UseWallMount_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCreatureAction_PlayAnimationWithLookTurning@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCreatureAction_PlayAnimationWithLookTurning@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared

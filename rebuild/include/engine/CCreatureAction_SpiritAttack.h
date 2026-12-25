@@ -7,6 +7,13 @@
 #include "engine/CIntelligentPointer.h"
 class CThing;
 class CCreatureAction_SpiritAttack : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_SpiritAttack(const CCreatureAction_SpiritAttack& other);   // 0x00855260
+#else
+private:
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SPIRITATTACK_CTOR
 public:                                           // Opt-in (agent BEH4, 2026-12-06, run ctorref, row 0x008546C0): Ego_r.pdb 0x00843A30 + FableWin.pdb
                                                   // 0x0287A740 ??0CCreatureAction_SpiritAttack@@QAE@AAVCThingCreatureBase@@@Z (public, out of line). Declaration only.

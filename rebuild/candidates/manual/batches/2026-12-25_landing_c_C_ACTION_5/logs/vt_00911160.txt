@@ -1,0 +1,3 @@
+00911160.obj ??_7CCreatureAction_OrderSecuritySweep@@6B@ retail 0128f74c slots 70 OK notes 0
+  0 OK 00911160 ??_ECCreatureAction_OrderSecuritySweep@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

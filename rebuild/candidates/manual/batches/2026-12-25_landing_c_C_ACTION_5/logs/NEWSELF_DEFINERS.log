@@ -1,0 +1,48 @@
+orphan check: 44 symbols to census (--symbols)
+orphan check: 3680 landed candidate objects
+orphan check: preprocessor cache 3936 hits, 49 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3680 hits (305 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z: 7 landed objects define or reference it, 7 not cleared
+  ??0CCreatureAction_ActivateQuest@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BanditKingChangeWeapons@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BeDazed@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_Curiosity@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_DropGenericBox@@QAE@AAVCThingCreatureBase@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_DropWeapon@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_GiveItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_HeroLoadRangedWeapon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_LookThroughWindow@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_OrderSecuritySweep@@QAE@AAVCThingCreatureBase@@@Z: 3 landed objects define or reference it, 3 not cleared
+  ??0CCreatureAction_PerformExpressionExtended@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABV?$CDefPointer@$$CBVCExpressionDef@@@@J_NKJJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N3JJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N3JJ@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_PlayHopscotch@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_SheatheItemToInventory_ForDivineWrath@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_SheatheItemToInventory_ForEnflame@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_SheatheItemToInventory_ForUnholyPower@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_SpiritAttack@@QAE@ABV0@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_StartFillingTankard@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_StartSneaking@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_StopFillingTankard@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_StopSneaking@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_Talk@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_YellOverHere@@QAE@AAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_SheatheTrophy@@UAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_UseLamp@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_UseWallMount@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1275,7 +1275,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CTCTrophy@@6B@	0125fc54	006ddae0
 ?SetForceFrameUpdate@CThing@@QAEX_N@Z	004c7c60	006ddae0
 ??_7CCreatureAction_ShowTrophy@@6B@	0125f7b4	006df730
-??1CBase_005cc091@@QAE@XZ	005cc091	006df970
 ??_7CIntelligentPointerEmitter@@6B@	0125a26c	006dff30
 ??_7CTCDParticleEmitter@@6B@	0125feec	006dff30
 ?EnterTimelineEnd@CParticleEmitter@NParticleEngine@@QAEXXZ	00aed250	006e05f0
@@ -9777,7 +9776,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ??0?$CCountedPointer@VCBase@NCameraModes@@@@QAE@PAVCBase@NCameraModes@@@Z	0056c880	00699a50
 ?LowerBound@?$CVectorMap@KVCDefString@@V?$CKeyPairCompareLess@KVCDefString@@@@@@QBEPBU?$pair@KVCDefString@@@@ABK@Z	0069c740	0069d090
 ??4CEngineInterpolationInfo@@QAEAAV0@ABVCInterpolationInfo@@@Z	0069ed40	0069ede0
-??0CCreatureAction_UnsheatheItemFromInventory@@QAE@PAVCThingCreatureBase@@ABVCCharString@@PAVCThing@@JJPAVCCreatureActionBase@@@Z	0069f0f0	0069f1f0
 ?GetAnimationToUse@CCreatureAction_SheatheItemToInventory@@CI?AVCCharString@@ABVCThing@@@Z	0069f3e0	0069ffd0
 ??0CCreatureAction_UseObject@@QAE@ABV0@@Z	006a0d50	006a0d20
 ??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z	006a0e80	006a0e50
@@ -19592,8 +19590,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z	00640e60	007ecee0
 ??0CCreatureAction_GiveItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z	0062d9e0	007ed170
 ?OnUseFailed@CTCInterface1A@@QAEXXZ	005d8e50	007ed560
-??0CCreatureAction_GiveMoneyToThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@J@Z	007ed450	007ed560
-??1CCreatureAction_GiveMoneyToThing@@QAE@XZ	007ed420	007ed560
 ?GetDefaultGoldGift@@YAJXZ	007898f0	007ed560
 ?GetGoldGiftAmount@CTCGoldReceiver@@QAEJXZ	00789900	007ed560
 ??_7CEventPerformedSpecialAbility@NEntityEvents@@6B@	012723c0	008111f0
@@ -20338,9 +20334,8 @@ __aullrem	00bfebb0	00770e80
 ?IsSociableTime@CTCVillage@@QBE_NXZ	00658d5d	00918900
 ?AutoPlaceNear@CThingCreatureBase@@QAE_NABVC3DVector@@M@Z	00665df0	00919440
 ?FindInterestingThing@CAIStateGroup_LookAtInterestingThings@@AAEPAVCThing@@XZ	00919240	00919440
-??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z	00718710	0092a8a0
 ??1CCreatureAction_FireMissileWeapon@@UAE@XZ	0078adf0	0092a8a0
-?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z	0097d6f0	0092a8a0
+?AIAction_LookAtThing@CAIStateGroupBase@@QAEJJUCIntelligentPointerConstThing@@JM@Z	0097d6f0	009352c0
 ?DestroyItem@CAIStateGroup_ApprenticeHero@@QAEXABVCCharString@@@Z	008fd1b0	0092a8a0
 ?GetDummy@CAIStateGroup_ApprenticeHero@@QAE_NXZ	0092a0c0	0092a8a0
 ?IsDummyTypeLegal@CAIStateGroup_ApprenticeHero@@QAE_NJ@Z	00929f70	0092a8a0
@@ -38386,7 +38381,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?CConsole_dtor@@YIXPAVCConsole@@@Z	009ecf30	009f0040
 ?CCreatureAction_DragonFireBlastBase_dtor@@YIXPAVCCreatureAction_DragonFireBlastBase@@@Z	009536d0	009539e0
 ?CCreatureAction_DragonFireBlastLeft_dtor@@YIXPAVCCreatureAction_DragonFireBlastLeft@@@Z	009536d0	00953a20
-?CCreatureAction_UnsheatheItemFromInventoryWithHasteAction_dtor@@YIXPAVCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@@Z	005cc091	006a08d0
 ?CCreatureDef_dtor@@YIXPAVCCreatureDef@@@Z	006768f0	006768d0
 ?CDeviceIndependent_dtor_00a98470@@YIXPAUCDeviceIndependent@@@Z	00a98470	00a98450
 ?CEngineClothRenderer_dtor@@YIXPAVCEngineClothRenderer@@@Z	00bb6730	00bb6710
@@ -38627,7 +38621,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CComponent@@QAEXXZ	00532d90	00535c10
 ?Dtor@CCompositeSurfaceCache@@QAEXXZ	00b2b910	00b2ee00
 ?Dtor@CCreatureAbilityDef@@QAEXXZ	00430300	00459407
-?Dtor@CCreatureAction_PlayAnimationWithLookTurning@@QAEXXZ	00693ef0	0084ac70
 ?Dtor@CCreatureAction_SummonerFlameSlice@@QAEXXZ	00c5d790	00c5da40
 ?Dtor@CDataBank@@QAEXXZ	009c87c0	009cb840
 ?Dtor@CEngineDynamic3DResource@@QAEXXZ	00b564e0	00bf34b0
@@ -39320,7 +39313,7 @@ _sub	004292c0	005925ca
 ??_7CIntelligentPointer@@6B@	01237f14	00935530
 ??_7CIntelligentPointer@@6B@	01237f1c	005ed440
 ??_7CIntelligentPointer@@6B@	0123e7e0	00843840
-??_7CIntelligentPointer@@6B@	0125a858	00719d50
+??_7CIntelligentPointer@@6B@	0125a858	007b85f0
 ??_7CIntelligentPointer@@6B@	0125aaec	00669230
 ??_7CIntelligentPointer@@6B@	01264bac	00812890
 ??_7CIntelligentPointer@@6B@	0126552c	00712c20
@@ -47536,3 +47529,23 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300	00cad300
 ??_GCPosPassThru@@UAEPAXI@Z	00cafcc0	00cafce0
 ??_GCRendererPosPassThru@@UAEPAXI@Z	00cafd70	00cafce0
+??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z	006a08d0	006a08d0
+??1CCreatureAction_SheatheTrophy@@UAE@XZ	006df920	006df920
+??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z	006df970	006df970
+??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z	007186e0	007186e0
+??0CCreatureAction_DropWeapon@@QAE@AAVCThingCreatureBase@@@Z	007ecfd0	007ecfd0
+??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z	007ed450	007ed450
+?OnActionUse@CTCCarriedActionUseGoldBag@@UAEXAAVCThing@@@Z	007ed560	007ed560
+??1CCreatureAction_GiveMoneyToThing@@UAE@XZ	007ed420	007ed560
+??0CCreatureAction_YellOverHere@@QAE@AAVCThingAICreature@@@Z	008421e0	008421e0
+??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z	00842300	00842300
+??0CCreatureAction_StartFillingTankard@@QAE@AAVCThingCreatureBase@@@Z	00842a80	00842a80
+??0CCreatureAction_StopFillingTankard@@QAE@AAVCThingCreatureBase@@@Z	00842af0	00842af0
+??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z	0084ac70	0084ac70
+??_GCCreatureAction_UseLamp@@UAEPAXI@Z	0084b300	0084b300
+??_GCCreatureAction_UseWallMount@@UAEPAXI@Z	0084b330	0084b330
+??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z	0084b500	0084b500
+??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z	0084b620	0084b620
+??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z	00855100	00855100
+??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z	00910c90	00910c90
+??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z	00933cc0	00933cc0

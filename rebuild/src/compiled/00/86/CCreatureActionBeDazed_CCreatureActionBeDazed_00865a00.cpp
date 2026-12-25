@@ -12,40 +12,29 @@
 //   CCharString::~CCharString() 0x0099EAE0.
 // Shape: the literal converts to a CCharString temporary before any argument is pushed and dies after the base call; the
 //   CSoundPair() temporary's two zero words are stored after its address is pushed; no EH frame (built without /GX).
-class CAnimationEntry;
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
-    ~CCharString();                                          // 0x0099EAE0
-    void* m_pStringData;
-};
-class CSoundPair {
-public:
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-    long FirstSound;
-    long LastSound;
-};
-class CThingCreatureBase {
-public:
-    virtual ~CThingCreatureBase();
-};
-class CThingAICreature : public CThingCreatureBase { };
-class CCreatureActionBase {
-public:
-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
-                        long c, long d);                     // 0x00693B30
-    virtual ~CCreatureActionBase();
-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
-protected:
-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
-                                                                const CCharString& name);   // 0x006924B0
-};
-class CCreatureAction_BeDazed : public CCreatureActionBase {
-public:
-    CCreatureAction_BeDazed(CThingCreatureBase& owner);
-};
-
-CCreatureAction_BeDazed::CCreatureAction_BeDazed(CThingCreatureBase& owner)
-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "DAZED_IDLE"), CSoundPair(), 0, 0)
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CCREATUREACTION_BEDAZED_CLASS
+#define FABLE_RETAIL_CCREATUREACTION_BEDAZED_RTTI_DECLS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_BeDazed.h"
+CCreatureAction_BeDazed::CCreatureAction_BeDazed(CThingCreatureBase& creature)
+    : CCreatureActionBase(creature, -1.0f, 0.0f, GetRandomAnimFromName(creature, "DAZED_IDLE"), CSoundPair(), 0, 0)
 {
 }

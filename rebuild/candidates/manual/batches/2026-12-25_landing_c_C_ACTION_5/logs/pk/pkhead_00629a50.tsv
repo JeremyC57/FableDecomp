@@ -1,0 +1,5 @@
+# leaf ?EASpiritAttack@CWorld@@QAEXPBVCGameEvent@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetPlayerNumber@CGameEvent@@QBECXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??1CCreatureAction_SpiritAttack@@UAE@XZ

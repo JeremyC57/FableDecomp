@@ -17,6 +17,11 @@
 // Opt-in form (NF323 Q1 ruling; NF327, 2026-11-24): the generated flat header below is the default branch; a Clone TU defines FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_VIRTUAL_MODEL. Needs FABLE_RETAIL_CCREATUREACTIONBASE (the retail base).
 #include "engine/CCreatureActionBase.h"
 class CCreatureAction_DropWeapon : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_DROPWEAPON_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_DropWeapon(CThingCreatureBase& creature);   // 0x007ECFD0
+#endif
 public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;

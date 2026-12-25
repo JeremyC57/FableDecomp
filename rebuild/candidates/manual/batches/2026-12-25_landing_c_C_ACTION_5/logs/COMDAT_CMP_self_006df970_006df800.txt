@@ -1,0 +1,10 @@
+selection	2	2	same
+size	54	54	same
+value	0	0	same
+bytes	0b3483f3215024a9de2c8bb8f4b2601029c6c7e3	0b3483f3215024a9de2c8bb8f4b2601029c6c7e3	same
+relocs	4	4	same
+  reloc	+a	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+15	type 20	??1CCharString@@QAE@XZ
+  reloc	+1c	type 20	??1CCreatureAction_UnsheatheItemFromInventory@@UAE@XZ
+  reloc	+29	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,184 @@
+addr       parity           behav  name
+0062d740   RELOCATION_MATCH PASS   CCreatureAction_StartSneaking
+0062e020   RELOCATION_MATCH PASS   CCreatureAction_Talk
+0069f090   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory_ForDivineWrath
+006a08d0   WARN STANDIN_LEAF ??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z (catalog CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::`scalar_deleting_destructor'; names another function)
+006a08d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006df920   RELOCATION_MATCH PASS   ~CCreatureAction_SheatheTrophy
+00719d50   RELOCATION_MATCH PASS   CCreatureAction_AimMissileWeapon
+007eba20   RELOCATION_MATCH PASS   CCreatureAction_LookThroughWindow
+007ed560   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+007ed560   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseGoldBag (engine/CTCCarriedActionUseGoldBag.h)
+007ed560   WARN RELOC_NAME: ?GetDefaultGoldGift@@YAJXZ -> 007898f0 labelled '_global::ReturnConst_50_007898f0'
+007ed560   WARN RELOC_NAME: ?GetGoldGiftAmount@CTCGoldReceiver@@QAEJXZ -> 00789900 labelled 'CTCBribable_00789900::GetBribeAmount'
+007ed560   WARN RELOC_NAME: ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ -> 007ed420 labelled '_global::Dtor_CCreatureActionBaseBase_007ed420'
+007ed560   WARN RELOC_NAME: ?OnUseFailed@CTCInterface1A@@QAEXXZ -> 005d8e50 labelled 'CTCInventoryItem::ReturnToInventory'
+007ed560   RELOCATION_MATCH PASS   OnActionUse
+008421e0   RELOCATION_MATCH PASS   CCreatureAction_YellOverHere
+00842a80   RELOCATION_MATCH PASS   CCreatureAction_StartFillingTankard
+00842df0   RELOCATION_MATCH PASS   CCreatureAction_PlayAnimationWithLookTurning
+0084ac70   WARN STANDIN_LEAF ??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z (catalog CCreatureAction_PlayAnimationWithLookTurning::`scalar_deleting_destructor'; names another function)
+0084ac70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084b620   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084c0f0   RELOCATION_MATCH PASS   CCreatureAction_UseWallMount
+008548b0   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesLightningSpellDef (engine/CSpecialAbilitiesLightningSpellDef.h)
+008548b0   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+008548b0   RELOCATION_MATCH PASS   CreateAttackEffect
+00855260   RELOCATION_MATCH PASS   CCreatureAction_SpiritAttack
+008d6320   RELOCATION_MATCH PASS   CCreatureAction_FireMissileWeapon
+009110f0   RELOCATION_MATCH PASS   CCreatureAction_OrderSecuritySweep
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092b3e0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0092b3e0   RELOCATION_MATCH PASS   PracticeSkills
+006a0950   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006df970   WARN STANDIN_LEAF ??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z (catalog CCreatureAction_UnsheatheToShowToSheatheTrophy::`scalar_deleting_destructor'; names another function)
+006df970   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084aba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c93b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00941bc0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 24
+  0062d740 RELOCATION_MATCH CCreatureAction_StartSneaking::??0CCreatureAction_StartSneaking@@QAE@AAVCThingCreatureBase@@@Z
+  0062e020 RELOCATION_MATCH CCreatureAction_Talk::??0CCreatureAction_Talk@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  0069f090 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::??0CCreatureAction_SheatheItemToInventory_ForDivineWrath@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
+  006a08d0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::??_GCCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@UAEPAXI@Z
+  006df920 RELOCATION_MATCH CCreatureAction_SheatheTrophy::??1CCreatureAction_SheatheTrophy@@UAE@XZ
+  00719d50 RELOCATION_MATCH CCreatureAction_AimMissileWeapon::??0CCreatureAction_AimMissileWeapon@@QAE@ABV0@@Z
+  007eba20 RELOCATION_MATCH CCreatureAction_LookThroughWindow::??0CCreatureAction_LookThroughWindow@@QAE@AAVCThingCreatureBase@@@Z
+  007ed560 RELOCATION_MATCH CTCCarriedActionUseGoldBag::?OnActionUse@CTCCarriedActionUseGoldBag@@UAEXAAVCThing@@@Z
+  008421e0 RELOCATION_MATCH CCreatureAction_YellOverHere::??0CCreatureAction_YellOverHere@@QAE@AAVCThingAICreature@@@Z
+  00842a80 RELOCATION_MATCH CCreatureAction_StartFillingTankard::??0CCreatureAction_StartFillingTankard@@QAE@AAVCThingCreatureBase@@@Z
+  00842df0 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@_N2JABVCSoundPair@@222JJ@Z
+  0084ac70 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::??_GCCreatureAction_PlayAnimationWithLookTurning@@UAEPAXI@Z
+  0084b620 RELOCATION_MATCH CCreatureAction_PerformExpressionExtended::??_GCCreatureAction_PerformExpressionExtended@@UAEPAXI@Z
+  0084c0f0 RELOCATION_MATCH CCreatureAction_UseWallMount::??0CCreatureAction_UseWallMount@@QAE@ABV0@@Z
+  008548b0 RELOCATION_MATCH CCreatureAction_SpiritAttack::?CreateAttackEffect@CCreatureAction_SpiritAttack@@AAEXXZ
+  00855260 RELOCATION_MATCH CCreatureAction_SpiritAttack::??0CCreatureAction_SpiritAttack@@QAE@ABV0@@Z
+  008d6320 RELOCATION_MATCH CCreatureAction_FireMissileWeapon::??0CCreatureAction_FireMissileWeapon@@QAE@ABV0@@Z
+  009110f0 RELOCATION_MATCH CCreatureAction_OrderSecuritySweep::??0CCreatureAction_OrderSecuritySweep@@QAE@AAVCThingCreatureBase@@@Z
+  0092b3e0 RELOCATION_MATCH CAIStateGroup_SkillPractice::?PracticeSkills@CAIStateGroup_SkillPractice@@MAE_NXZ
+  006a0950 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForEnflame::??_GCCreatureAction_SheatheItemToInventory_ForEnflame@@UAEPAXI@Z
+  006df970 RELOCATION_MATCH CCreatureAction_UnsheatheToShowToSheatheTrophy::??_GCCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEPAXI@Z
+  0084aba0 RELOCATION_MATCH CCreatureAction_AlertToPlayer::??_GCCreatureAction_AlertToPlayer@@UAEPAXI@Z
+  008c93b0 RELOCATION_MATCH CCreatureAction_BanditKingChangeWeapons::??_GCCreatureAction_BanditKingChangeWeapons@@UAEPAXI@Z
+  00941bc0 RELOCATION_MATCH CCreatureAction_PlayHopscotch::??_GCCreatureAction_PlayHopscotch@@UAEPAXI@Z
+addr       parity           behav  name
+0062d7f0   RELOCATION_MATCH PASS   CCreatureAction_StopSneaking
+0062f330   RELOCATION_MATCH PASS   CCreatureAction_Talk
+0069f0c0   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory_ForUnholyPower
+006a0c50   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory
+006dfc50   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheToShowToSheatheTrophy
+0078ae30   RELOCATION_MATCH PASS   CCreatureAction_HeroLoadRangedWeapon
+007ecfd0   RELOCATION_MATCH PASS   CCreatureAction_DropWeapon
+007ed780   RELOCATION_MATCH PASS   CCreatureAction_ShowItemToThing
+00842270   RELOCATION_MATCH PASS   CCreatureAction_ShowFear
+00842af0   RELOCATION_MATCH PASS   CCreatureAction_StopFillingTankard
+00842e40   RELOCATION_MATCH PASS   CCreatureAction_PlayAnimationWithLookTurning
+0084b300   WARN STANDIN_LEAF ??_GCCreatureAction_UseLamp@@UAEPAXI@Z (catalog CCreatureAction_UseLamp::`scalar_deleting_destructor'; names another function)
+0084b300   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084be30   RELOCATION_MATCH PASS   CCreatureAction_PerformExpressionExtended
+0084c4e0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimationWithLookTurning (engine/CCreatureAction_PlayAnimationWithLookTurning.h)
+0084c4e0   RELOCATION_MATCH PASS   Clone
+00854dd0   WARN SHARED_HEADER_AVAILABLE CTCCoopSpirit (engine/CTCCoopSpirit.h)
+00854dd0   RELOCATION_MATCH PASS   PerformAction
+00865a00   RELOCATION_MATCH PASS   CCreatureAction_BeDazed
+00910c90   WARN STANDIN_LEAF ??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z (catalog CCreatureAction_DeclarePlayerACriminal::`scalar_deleting_destructor'; names another function)
+00910c90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00911180   RELOCATION_MATCH PASS   CCreatureAction_Curiosity
+00933cc0   RELOCATION_MATCH PASS   CCreatureAction_CallSpouseHome
+006a0970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084ab40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084b500   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00911160   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 23
+  0062d7f0 RELOCATION_MATCH CCreatureAction_StopSneaking::??0CCreatureAction_StopSneaking@@QAE@AAVCThingCreatureBase@@@Z
+  0062f330 RELOCATION_MATCH CCreatureAction_Talk::??0CCreatureAction_Talk@@QAE@ABV0@@Z
+  0069f0c0 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::??0CCreatureAction_SheatheItemToInventory_ForUnholyPower@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
+  006a0c50 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory::??0CCreatureAction_SheatheItemToInventory@@QAE@ABV0@@Z
+  006dfc50 RELOCATION_MATCH CCreatureAction_UnsheatheToShowToSheatheTrophy::??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@ABV0@@Z
+  0078ae30 RELOCATION_MATCH CCreatureAction_HeroLoadRangedWeapon::??0CCreatureAction_HeroLoadRangedWeapon@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  007ecfd0 RELOCATION_MATCH CCreatureAction_DropWeapon::??0CCreatureAction_DropWeapon@@QAE@AAVCThingCreatureBase@@@Z
+  007ed780 RELOCATION_MATCH CCreatureAction_ShowItemToThing::??0CCreatureAction_ShowItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z
+  00842270 RELOCATION_MATCH CCreatureAction_ShowFear::??0CCreatureAction_ShowFear@@QAE@AAVCThingAICreature@@@Z
+  00842af0 RELOCATION_MATCH CCreatureAction_StopFillingTankard::??0CCreatureAction_StopFillingTankard@@QAE@AAVCThingCreatureBase@@@Z
+  00842e40 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N3JJ@Z
+  0084b300 RELOCATION_MATCH CCreatureAction_UseLamp::??_GCCreatureAction_UseLamp@@UAEPAXI@Z
+  0084be30 RELOCATION_MATCH CCreatureAction_PerformExpressionExtended::??0CCreatureAction_PerformExpressionExtended@@QAE@ABV0@@Z
+  0084c4e0 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::?Clone@CCreatureAction_PlayAnimationWithLookTurning@@UBEPAVCCreatureActionBase@@XZ
+  00854dd0 RELOCATION_MATCH CCreatureAction_SpiritAttack::?PerformAction@CCreatureAction_SpiritAttack@@UAEXXZ
+  00865a00 RELOCATION_MATCH CCreatureAction_BeDazed::??0CCreatureAction_BeDazed@@QAE@AAVCThingCreatureBase@@@Z
+  00910c90 RELOCATION_MATCH CCreatureAction_DeclarePlayerACriminal::??_GCCreatureAction_DeclarePlayerACriminal@@UAEPAXI@Z
+  00911180 RELOCATION_MATCH CCreatureAction_Curiosity::??0CCreatureAction_Curiosity@@QAE@AAVCThingCreatureBase@@@Z
+  00933cc0 RELOCATION_MATCH CCreatureAction_CallSpouseHome::??0CCreatureAction_CallSpouseHome@@QAE@AAVCThingCreatureBase@@@Z
+  006a0970 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForDivineWrath::??_GCCreatureAction_SheatheItemToInventory_ForDivineWrath@@UAEPAXI@Z
+  0084ab40 RELOCATION_MATCH CCreatureAction_DropGenericBox::??_GCCreatureAction_DropGenericBox@@UAEPAXI@Z
+  0084b500 RELOCATION_MATCH CCreatureAction_ActivateQuest::??_GCCreatureAction_ActivateQuest@@UAEPAXI@Z
+  00911160 RELOCATION_MATCH CCreatureAction_OrderSecuritySweep::??_GCCreatureAction_OrderSecuritySweep@@UAEPAXI@Z
+addr       parity           behav  name
+0062d9e0   RELOCATION_MATCH PASS   CCreatureAction_GiveItemToThing
+0069f060   RELOCATION_MATCH PASS   CCreatureAction_SheatheItemToInventory_ForEnflame
+0069f1f0   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheItemFromInventoryWithHasteAction
+006a0e80   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheItemFromInventory
+007186e0   WARN STANDIN_LEAF ??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z (catalog CCreatureAction_AimMissileWeapon::`scalar_deleting_destructor'; names another function)
+007186e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007eb260   RELOCATION_MATCH PASS   CCreatureAction_PickupGameObject
+007ed450   RELOCATION_MATCH PASS   CCreatureAction_GiveMoneyToThing
+00842150   RELOCATION_MATCH PASS   CCreatureAction_DropGenericBox
+00842300   RELOCATION_MATCH PASS   CCreatureAction_AlertToPlayer
+00842db0   RELOCATION_MATCH PASS   CCreatureAction_PlayAnimationWithLookTurning
+00843f50   RELOCATION_MATCH PASS   CCreatureAction_ActivateQuest
+0084b330   WARN STANDIN_LEAF ??_GCCreatureAction_UseWallMount@@UAEPAXI@Z (catalog CCreatureAction_UseWallMount::`scalar_deleting_destructor'; names another function)
+0084b330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0084c070   RELOCATION_MATCH PASS   CCreatureAction_UseLamp
+0084c900   RELOCATION_MATCH PASS   CCreatureAction_ActivateQuest
+00855100   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c7f60   RELOCATION_MATCH PASS   CCreatureAction_BanditKingChangeWeapons
+00911020   RELOCATION_MATCH PASS   CCreatureAction_DeclarePlayerACriminal
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCombatManager (engine/CCombatManager.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_FireMissileWeapon (engine/CCreatureAction_FireMissileWeapon.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayCombatAnimation (engine/CCreatureAction_PlayCombatAnimation.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0092a8a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ApprenticeHero (engine/CAIStateGroup_ApprenticeHero.h)
+0092a8a0   RELOCATION_MATCH PASS   PracticeSkills
+00941b20   RELOCATION_MATCH PASS   CCreatureAction_PlayHopscotch
+006a0990   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0084ab60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00867f40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00911200   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 23
+  0062d9e0 RELOCATION_MATCH CCreatureAction_GiveItemToThing::??0CCreatureAction_GiveItemToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@1@Z
+  0069f060 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForEnflame::??0CCreatureAction_SheatheItemToInventory_ForEnflame@@QAE@AAVCThingCreatureBase@@ABVCCharString@@PAVCCreatureActionBase@@J@Z
+  0069f1f0 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventoryWithHasteAction::??0CCreatureAction_UnsheatheItemFromInventoryWithHasteAction@@QAE@PAXAAVCThingCreatureBase@@ABVCCharString@@AAVCThing@@JJPAVCCreatureActionBase@@@Z
+  006a0e80 RELOCATION_MATCH CCreatureAction_UnsheatheItemFromInventory::??0CCreatureAction_UnsheatheItemFromInventory@@QAE@ABV0@@Z
+  007186e0 RELOCATION_MATCH CCreatureAction_AimMissileWeapon::??_GCCreatureAction_AimMissileWeapon@@UAEPAXI@Z
+  007eb260 RELOCATION_MATCH CCreatureAction_PickupGameObject::??0CCreatureAction_PickupGameObject@@QAE@ABV0@@Z
+  007ed450 RELOCATION_MATCH CCreatureAction_GiveMoneyToThing::??0CCreatureAction_GiveMoneyToThing@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+  00842150 RELOCATION_MATCH CCreatureAction_DropGenericBox::??0CCreatureAction_DropGenericBox@@QAE@AAVCThingCreatureBase@@@Z
+  00842300 RELOCATION_MATCH CCreatureAction_AlertToPlayer::??0CCreatureAction_AlertToPlayer@@QAE@AAVCThingAICreature@@@Z
+  00842db0 RELOCATION_MATCH CCreatureAction_PlayAnimationWithLookTurning::??0CCreatureAction_PlayAnimationWithLookTurning@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N3JJ@Z
+  00843f50 RELOCATION_MATCH CCreatureAction_ActivateQuest::??0CCreatureAction_ActivateQuest@@QAE@AAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@_N@Z
+  0084b330 RELOCATION_MATCH CCreatureAction_UseWallMount::??_GCCreatureAction_UseWallMount@@UAEPAXI@Z
+  0084c070 RELOCATION_MATCH CCreatureAction_UseLamp::??0CCreatureAction_UseLamp@@QAE@ABV0@@Z
+  0084c900 RELOCATION_MATCH CCreatureAction_ActivateQuest::??0CCreatureAction_ActivateQuest@@QAE@ABV0@@Z
+  00855100 RELOCATION_MATCH CCreatureAction_SpiritAttack::??_GCCreatureAction_SpiritAttack@@UAEPAXI@Z
+  008c7f60 RELOCATION_MATCH CCreatureAction_BanditKingChangeWeapons::??0CCreatureAction_BanditKingChangeWeapons@@QAE@AAVCThingCreatureBase@@@Z
+  00911020 RELOCATION_MATCH CCreatureAction_DeclarePlayerACriminal::??0CCreatureAction_DeclarePlayerACriminal@@QAE@ABV0@@Z
+  0092a8a0 RELOCATION_MATCH CAIStateGroup_ApprenticeHero::?PracticeSkills@CAIStateGroup_ApprenticeHero@@MAE_NXZ
+  00941b20 RELOCATION_MATCH CCreatureAction_PlayHopscotch::??0CCreatureAction_PlayHopscotch@@QAE@AAVCThingCreatureBase@@@Z
+  006a0990 RELOCATION_MATCH CCreatureAction_SheatheItemToInventory_ForUnholyPower::??_GCCreatureAction_SheatheItemToInventory_ForUnholyPower@@UAEPAXI@Z
+  0084ab60 RELOCATION_MATCH CCreatureAction_ShowFear::??_GCCreatureAction_ShowFear@@UAEPAXI@Z
+  00867f40 RELOCATION_MATCH CCreatureAction_BeDazed::??_GCCreatureAction_BeDazed@@UAEPAXI@Z
+  00911200 RELOCATION_MATCH CCreatureAction_Curiosity::??_GCCreatureAction_Curiosity@@UAEPAXI@Z

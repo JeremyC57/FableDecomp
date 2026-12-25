@@ -21,7 +21,9 @@ class CCreatureAction_SheatheItemToInventory_ForEnflame : public CCreatureAction
 public:
     CCreatureAction_SheatheItemToInventory_ForEnflame(CThingCreatureBase& creature, const CCharString& animation,
                                                       CCreatureActionBase* followUp, long priority);   // 0x0069F060
+#ifndef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_IMPLICIT_DTOR   // opt-in (account C, 2026-12-25), off by default: leaves the destructor to the compiler; the deleting destructor 0x006A0950 then calls 0x0048C950, as in Fable.exe
     virtual ~CCreatureAction_SheatheItemToInventory_ForEnflame();   // 0x0072D390 (FableWin.pdb ??1..@@UAE@XZ; called out of line, 0x0072C8E5)
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_FORENFLAME_VIRTUALS
     // Opt-in (naming kit n03, 2026-12-15, rows 0x0069F740 / 0x006A0C90): this class's overrides at retail vftable 0x0125C95C (RTTI), the slots and
     // spellings the DivineWrath / UnholyPower VIRTUAL_MODEL opt-ins give their twins: slot 3 PerformAction 0x0069F740, slot 4 FinishAction

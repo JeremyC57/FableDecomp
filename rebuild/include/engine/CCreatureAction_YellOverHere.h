@@ -16,11 +16,16 @@
 //   slot 11 = 0x0084C7A0 ?Clone@CCreatureAction_YellOverHere@@UBEPAVCCreatureActionBase@@XZ (FableWin.pdb, Ego_r.pdb)
 #include "engine/CCreatureActionBase.h"
 class CCreatureAction_YellOverHere : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_YELLOVERHERE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_YellOverHere(class CThingAICreature& creature);   // 0x008421E0
+#endif
 public:
     virtual void PerformAction();
     virtual CCreatureActionBase * Clone() const;
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_YellOverHere) == 0xa8);
+FABLE_STATIC_ASSERT_AT(23, sizeof(CCreatureAction_YellOverHere) == 0xa8);
 #else
 
 #pragma pack(push, 1)
