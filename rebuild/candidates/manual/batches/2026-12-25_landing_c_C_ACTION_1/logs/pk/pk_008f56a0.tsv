@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_DragonFlight@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008f4cb0	b,c	strong	76	76	n	n	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z

@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_DragonFlight@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_DragonFlight@@QAE@ABV0@@Z
+EQ	EQ	008f56a0	b,c	pickany	30	30	n	y	??_GCCreatureAction_DragonFlight@@UAEPAXI@Z

@@ -1,0 +1,5 @@
+006f8210.obj ??_7CCreatureAction_CastWillDrainLifeSpell@@6B@ retail 012645ec slots 81 OK notes 0
+  0 OK 006f8260 ??_ECCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+006f8210.obj ??_7CCreatureAction_ScreamerDrainAttack@@6B@ retail 01261f7c slots 81 OK notes 0
+  0 OK 006f7e20 ??_ECCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

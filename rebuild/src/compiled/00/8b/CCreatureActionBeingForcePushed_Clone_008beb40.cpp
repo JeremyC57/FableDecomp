@@ -44,13 +44,18 @@
 #include "engine/CCombatActionBase.h"
 #include "engine/CSoundPair.h"
 #include "engine/CTCPhysicsBase.h"
+class CCreatureActionBase;
 
 class CCreatureAction_BeingForcePushed : public CCombatActionBase
 {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
-    virtual void PerformAction();                                   // ?PerformAction@CCreatureAction_BeingForcePushed@@UAEXXZ (FableWin name set)
+    virtual void PerformAction();
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsUsingAnimationMovement() const;
+
 public:
-    virtual CCreatureActionBase* Clone() const;
+public:
 };
 
 CCreatureActionBase* CCreatureAction_BeingForcePushed::Clone() const

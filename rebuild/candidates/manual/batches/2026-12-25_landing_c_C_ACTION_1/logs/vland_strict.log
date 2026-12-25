@@ -1,0 +1,92 @@
+addr       parity           behav  name
+00667450   WARN RELOC_NAME: ??1CCombatAction_GenericResponseToExplosion@@UAE@XZ -> 0066a670 labelled '_global::Dtor_CCombatActionBaseBase_0066a670'
+00667450   RELOCATION_MATCH PASS   ReactToGenericStrike
+006f5570   MATCH            PASS   GetAnimationTransitionInTime
+006f7e80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00718710   RELOCATION_MATCH PASS   CCreatureAction_ReloadMissileWeapon
+0074dcc0   MATCH            PASS   IsKnockdownStrike
+0074de10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008c9dd0   RELOCATION_MATCH PASS   OnAnimationLoaded
+0094b6a0   RELOCATION_MATCH PASS   Clone
+00968040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0094b350   WARN STANDIN_LEAF ??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z (catalog CCreatureAction_PickUpTankard::`scalar_deleting_destructor'; names another function)
+0094b350   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 14
+  00667450 RELOCATION_MATCH CThingCreatureBase::?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+  006f5570 MATCH CCreatureAction_ScreamerDrainAttack::?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainAttack@@UBEJXZ
+  006f7e80 RELOCATION_MATCH CCreatureAction_ScreamerAdvance::??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+  006f7f20 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z
+  006f7ff0 RELOCATION_MATCH CCreatureAction_MidAttackKnockdown::??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z
+  006f8090 RELOCATION_MATCH CCreatureAction_GenericStrafeLeft::??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z
+  006f8140 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+  00718710 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+  0074dcc0 MATCH CCreatureAction_UndeadRiseUp::?IsKnockdownStrike@CCreatureAction_UndeadRiseUp@@UBE_NXZ
+  0074de10 RELOCATION_MATCH CCreatureAction_UndeadRiseUp::??_GCCreatureAction_UndeadRiseUp@@UAEPAXI@Z
+  008c9dd0 RELOCATION_MATCH CCreatureAction_NymphGetHit::?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ
+  0094b6a0 RELOCATION_MATCH CCreatureAction_PickUpTankard::?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+  00968040 RELOCATION_MATCH CCreatureAction_PickUpJug::??_GCCreatureAction_PickUpJug@@UAEPAXI@Z
+  0094b350 RELOCATION_MATCH CCreatureAction_PickUpTankard::??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z
+addr       parity           behav  name
+006f5550   MATCH            PASS   IsToFaceTargetAtStart
+006f7e20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0074ace0   RELOCATION_MATCH PASS   UpdateUndead
+0074dcd0   MATCH            PASS   IsBlockable
+008b6520   RELOCATION_MATCH PASS   Initialise
+008f55f0   MATCH            PASS   IsToFaceTarget
+00951430   RELOCATION_MATCH PASS   IntoGroundSwoop
+008be170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 13
+  006f5550 MATCH CCreatureAction_ScreamerDrainAttack::?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ
+  006f7e20 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+  006f7ea0 RELOCATION_MATCH CCreatureAction_ScreamerBackOff::??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z
+  006f7f50 RELOCATION_MATCH CCreatureAction_RockTrollFallToDeath::??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z
+  006f8050 RELOCATION_MATCH CCreatureAction_TurnStrikeLeft::??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z
+  006f80b0 RELOCATION_MATCH CCreatureAction_GenericStrafeRight::??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z
+  006f81d0 RELOCATION_MATCH CCreatureAction_SummonerStrike::??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z
+  0074ace0 RELOCATION_MATCH CTCCreatureGenerator::?UpdateUndead@CTCCreatureGenerator@@IAEXXZ
+  0074dcd0 MATCH CCreatureAction_UndeadRiseUp::?IsBlockable@CCreatureAction_UndeadRiseUp@@UBE_NXZ
+  008b6520 RELOCATION_MATCH CCreatureAction_ProjectileCrouch::?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ
+  008f55f0 MATCH CCreatureAction_DragonFlight::?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ
+  00951430 RELOCATION_MATCH CAIStateGroup_JackDragon::?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ
+  008be170 RELOCATION_MATCH CCreatureAction_BeingForcePushed::??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z
+addr       parity           behav  name
+006f5560   MATCH            PASS   IsToFaceTarget
+006f7e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0074dcb0   MATCH            PASS   PerformAction
+0074dcf0   MATCH            PASS   WaitForMeshToLoad
+008bedc0   RELOCATION_MATCH PASS   OnAnimationLoaded
+00947b70   RELOCATION_MATCH PASS   CCreatureAction_PickUpTankard
+009537b0   RELOCATION_MATCH PASS   CCreatureAction_DragonBurninateInto
+00718790   WARN STANDIN_LEAF ??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z (catalog CCreatureAction_ReloadMissileWeapon::`scalar_deleting_destructor'; names another function)
+00718790   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 13
+  006f5560 MATCH CCreatureAction_ScreamerDrainAttack::?IsToFaceTarget@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ
+  006f7e60 RELOCATION_MATCH CCreatureAction_ScreamerIdle::??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z
+  006f7ee0 RELOCATION_MATCH CCreatureAction_ScorpionKingDeath::??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z
+  006f7f70 RELOCATION_MATCH CCreatureAction_InterruptableFarAttack::??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z
+  006f8070 RELOCATION_MATCH CCreatureAction_TurnStrikeRight::??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z
+  006f80d0 RELOCATION_MATCH CCreatureAction_BreakIntoMelee::??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z
+  006f81f0 RELOCATION_MATCH CCreatureAction_SummonerDie::??_GCCreatureAction_SummonerDie@@UAEPAXI@Z
+  0074dcb0 MATCH CCreatureAction_UndeadRiseUp::?PerformAction@CCreatureAction_UndeadRiseUp@@UAEXXZ
+  0074dcf0 MATCH CCreatureAction_UndeadRiseUp::?WaitForMeshToLoad@CCreatureAction_UndeadRiseUp@@MBE_NXZ
+  008bedc0 RELOCATION_MATCH CCreatureAction_GenericAimProjectileWeapon::?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
+  00947b70 RELOCATION_MATCH CCreatureAction_PickUpTankard::??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  009537b0 RELOCATION_MATCH CCreatureAction_DragonBurninateInto::??0CCreatureAction_DragonBurninateInto@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@MM22@Z
+  00718790 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z

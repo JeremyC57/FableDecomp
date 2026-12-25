@@ -1,0 +1,6 @@
+# leaf ?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	58	-	n	n	??0CCreatureAction_InterruptableMidAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??4?$CCountedPointer@VCCombatActionBase@@@@QAEAAU0@PAVCCombatActionBase@@@Z
+EQ	EQ	0085a890	c	pickany	53	53	n	n	??1?$CCountedPointer@VCCombatActionBase@@@@QAE@XZ

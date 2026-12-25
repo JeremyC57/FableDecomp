@@ -1,0 +1,10 @@
+009236c0.obj ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ retail 0125a858 slots 1 OK notes 1
+  0 OK 0065d7ba ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+009236c0.obj ??_7CIntelligentPointerThingObject@@6B@ retail 0125a858 slots 2 BAD notes 0
+  BOUND 0125a858 from the landed bindings; stored by the instruction at 0065d7a1, 0065e141, 00717f98
+  BAD the type descriptor in front of 0125a858 names ?$CIntelligentPointer@VCThingObject@@@@
+  BAD 0125a858 is the table of ??_7?$CIntelligentPointer@VCThingObject@@@@6B@ in this object already
+  0 BAD 0065d7ba ??_ECIntelligentPointerThingObject@@UAEPAXI@Z want ??_E?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingObject@@@@UAEPAXI@Z
+  1 BAD retail slot 0133d820 is not a code address in .text (our vftable longer than retail?)
+  END next table 0125a860 starts here, stored by the instruction at 0065d84a
+GATE2 BAD

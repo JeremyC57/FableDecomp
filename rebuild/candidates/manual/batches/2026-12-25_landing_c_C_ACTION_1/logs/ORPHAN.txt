@@ -1,0 +1,63 @@
+orphan check: 57 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13852 live self addresses added)
+orphan check: 57 symbols lose their last address
+orphan check: 24864 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @FableBase_8c9dd0@4 _CCreatureAction_ProjectileCrouch_Initialise _ForwardTarget_00857520
+orphan check: preprocessor cache 24193 hits, 1618 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 24846 hits (947 of them thin rows read from their unit), 18 compiled ($S/orphan_cache)
+  ??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureActionBase@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@0JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@W4EPickUpMode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PutDownTankard@@QAE@PAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_RemoveFoodFromTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CVectorC3DVector@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCreatureAction_PickUpFoodAtTable@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_GenericStrikeResponse_dtor@@YIXPAVCCombatAction_GenericStrikeResponse@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseJackOfBladesIntoRush_dtor@@YIXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseMazeDoForcePush_dtor@@YIXPAVCCombatAction_StrikeResponseMazeDoForcePush@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseMazeDoForcePush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseMazeDoForcePush@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseScorpionKing_dtor@@YIXPAVCCombatAction_StrikeResponseScorpionKing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseScorpionKing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseScorpionKing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BanditKingGetHit_dtor@@YIXPAVCCreatureAction_BanditKingGetHit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BanditKingGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingGetHit@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseConcentrateOutof_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BriarRoseConcentrateOutof@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_DragonFlight_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFlight@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_HobbeSpellcasterAim_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphGetHitDie_dtor@@YIXPAVCCreatureAction_NymphGetHitDie@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphGetHitDie_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHitDie@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphGetHit_dtor@@YIXPAVCCreatureAction_NymphGetHit@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_NymphGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHit@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_PickUpTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ProjectileCrouch_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ProjectileCrouch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ReloadMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDrainAttack_GetAnimationTransitionInTime@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDrainAttack_IsToFaceTarget@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ScreamerDrainAttack_IsToFaceTargetAtStart@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadRiseUp_IsBlockable@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadRiseUp_IsKnockdownStrike@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadRiseUp_PerformAction@@YIXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_UndeadRiseUp_WaitForMeshToLoad@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_StrikeResponseScorpionKing@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_BanditKingGetHit@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_HobbeSpellcasterFire@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_NymphGetHitDie@@QAEPAUCBase_006f83c0@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_PickUpJug@@QAEPAVCCreatureActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_ShowToSheatheTrophy@@QAEPAVCCreatureAction_ShowTrophy@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_UndeadRiseUp@@QAEPAVCCombatActionBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyMembers@CObject_0066a510@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnAnimationLoaded@CCreatureAction_NymphGetHit_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetHitter@CCombatAction_GenericStrikeResponseBase@@QAEXPAVCBaseObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?oal_sub@@YIXPAVCCreatureAction_GenericAimProjectileWeapon@@@Z: 0 landed objects define or reference it, 0 not cleared
+  @FableBase_8c9dd0@4: 0 landed objects define or reference it, 0 not cleared
+  _CCreatureAction_ProjectileCrouch_Initialise: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget_00857520: 0 landed objects define or reference it, 0 not cleared

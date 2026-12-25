@@ -1,11 +1,26 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_BANDITKINGGETHIT_H
 #define FABLE_ENGINE_CCREATUREACTION_BANDITKINGGETHIT_H
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_PROTOTYPE
 // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
 // prototype `new CCreatureAction_BanditKingGetHit` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x148 at the call site.
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+class CCreatureActionBase;
+#endif
 class CCreatureAction_BanditKingGetHit : public CCombatAction_GenericStrikeResponseBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void FinishAction();
+    virtual bool IsToEvadeAllHits() const;
+#endif
 public:
     CCreatureAction_BanditKingGetHit() { }
 #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_RTTI_DECLS
@@ -14,14 +29,18 @@ public:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x006F5A60: ?IsToEvadeAllHits@CCreatureAction_BanditKingGetHit@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
     virtual bool IsToEvadeAllHits() const;
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_FINISHACTION
     // Opt-in (agent BEH42, 2026-12-07, row 0x008C92C0): declaration only, no layout change. Ego_r.pdb (0x00900B50) + FableWin.pdb (0x02A09630)
     // ?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ (public virtual); it overrides CCombatAction_GenericStrikeResponseBase's
     // FinishAction (that header's _FINISHACTION opt-in): no new slot.
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
     virtual void FinishAction();                                         // 0x008C92C0
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_BanditKingGetHit) == 0x148);
@@ -36,7 +55,19 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_BanditKingGetHit) == 0x148);
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+class CCreatureActionBase;
+#endif
 class CCreatureAction_BanditKingGetHit {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_BanditKingGetHit();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void FinishAction();
+    virtual bool IsToEvadeAllHits() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

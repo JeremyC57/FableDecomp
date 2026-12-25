@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_CastWillDrainLifeSpell@@UAE@XZ
+EQ	EQ	006f7e20	c	pickany	30	30	n	y	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0x7c61d2c7@@YAPAXXZ

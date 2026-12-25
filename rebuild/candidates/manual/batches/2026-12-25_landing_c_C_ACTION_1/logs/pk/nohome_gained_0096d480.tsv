@@ -1,0 +1,11 @@
+??0CCreatureAction_StartEatingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+??0CSoundPair@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+??1CCreatureAction_StartEatingAtTable@@UAE@XZ
+??1CCreatureAction_StopEatingAtTable@@UAE@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroup_EatAtTable@@IBEPAVCThingCreatureBase@@XZ
+?Random@CAIStateGroup_EatAtTable@@IAEKK@Z

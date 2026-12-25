@@ -1,0 +1,7 @@
+# leaf ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_StartEatingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceDestructor@?A0x493f0e84@@YAXAAVCCreatureAction_StartEatingAtTable@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_StartEatingAtTable@@QAE@ABV0@@Z
+EQ	EQ	0096d480	b,c	pickany	43	43	n	y	??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z

@@ -10,7 +10,24 @@
 #include "engine/CCombatActionBase.h"
 class CThingCreatureBase;
 class CThing;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+class CCreatureActionBase;
+#endif
 class CCreatureAction_RiseUp : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual void PerformAction();
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+#endif
 public:
     CCreatureAction_RiseUp(CThingCreatureBase& creature);                    // 0x008BD880
     CCreatureAction_RiseUp(CThingCreatureBase& creature, CThing& target);    // (Ego_r; not bound here)
@@ -26,13 +43,21 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x0074DB40: ?IsKnockdownStrike@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual bool IsKnockdownStrike() const;
+#endif
     // 0x0074DB50: ?IsBlockable@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual bool IsBlockable() const;
+#endif
     // 0x0074DB60: ?IsToEvadeAllHits@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual bool IsToEvadeAllHits() const;
+#endif
     // 0x0074DB80: ?GetAnimationTransitionInTime@CCreatureAction_RiseUp@@UBEJXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual long GetAnimationTransitionInTime() const;
+#endif
 private:
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_RISEUP_RTTI_DECLS2
@@ -41,8 +66,12 @@ private:
     // 0x0074DB90: ?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb), base CCreatureActionBase
     // 0x008B76A0: ?PerformAction@CCreatureAction_RiseUp@@UAEXXZ (FableWin.pdb), base CCreatureActionBase::PerformAction (pure) / CCombatActionBase
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual bool IsOverrideableByActionOfSamePriority() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
     virtual void PerformAction();
+#endif
 private:
 #endif
 };

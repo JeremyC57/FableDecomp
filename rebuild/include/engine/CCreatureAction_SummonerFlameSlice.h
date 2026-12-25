@@ -9,7 +9,19 @@
 class CThing;
 class CCreatureAction_SummonerFlameSlice : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_CTOR_DECLARED
+    CCreatureAction_SummonerFlameSlice();    // 0x006F5B50 defines it (account C, 2026-12-25; off by default)
+#else
     CCreatureAction_SummonerFlameSlice() : CCombatActionBase(150) { }
+#endif
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
+    // Off by default (account C, 2026-12-25): the other virtual functions of the class (Ego_r.pdb and FableWin.pdb class record); FinishAction has its own switch below.
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual void PerformAction();
+    virtual void FrameUpdate();
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
     CIntelligentPointer<CThing> PObstruction;
 #ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_FINISHACTION
     // Opt-in (agent BEH50, 2026-12-07, run uDS): declaration only, no layout change, no new slot. Ego_r.pdb 0x00902430 + FableWin.pdb 0x029F0740

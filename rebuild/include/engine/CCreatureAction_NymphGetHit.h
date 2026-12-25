@@ -1,21 +1,45 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_NYMPHGETHIT_H
 #define FABLE_ENGINE_CCREATUREACTION_NYMPHGETHIT_H
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_PROTOTYPE
 // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
 // prototype `new CCreatureAction_NymphGetHit` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x154 at the call site.
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
 #include "engine/C3DVector.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+class CCreatureActionBase;
+#endif
 class CCreatureAction_NymphGetHit : public CCombatAction_GenericStrikeResponseBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void OnAnimationLoaded();
+    virtual void Initialise();
+    virtual void PerformAction();
+    virtual void FrameUpdate();
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_COPY_CTOR
+    CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit& other);    // 0x006F8940 (account C, 2026-12-25; off by default)
+#endif
     CCreatureAction_NymphGetHit() { }
     C3DVector InitDummyPos;
 #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_OVERRIDES
     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declarations only, no layout change, no new slot. The two overrides of the
     // prototype vftable that row 0x006F5C10 emits (public virtual, Ego_r.pdb + FableWin.pdb): ?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ
     // (0x00901910 / 0x02A2E660; slot 12 = 0x008CA220) and ?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ (0x009014D0 / 0x02A2E820; slot 56 = 0x008C9E60).
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
     virtual void Initialise();                                           // slot 12, 0x008CA220
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
     virtual void FrameUpdate();                                          // slot 56, 0x008C9E60
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_NymphGetHit) == 0x154);   // pinned at its old line (BEH50)
@@ -30,7 +54,21 @@ FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_NymphGetHit) == 0x154);   // p
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+class CCreatureActionBase;
+#endif
 class CCreatureAction_NymphGetHit {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_NymphGetHit();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void OnAnimationLoaded();
+    virtual void Initialise();
+    virtual void PerformAction();
+    virtual void FrameUpdate();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

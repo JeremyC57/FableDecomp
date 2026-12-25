@@ -1,0 +1,5 @@
+00923bb0 no-home debt copy changed: ??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+0094b6a0 no-home debt copy changed: ??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+00953a40 no-home debt copy changed: ??0CCombatActionBase@@QAE@XZ
+00953a40 no-home debt copy changed: ??0CCreatureAction_DragonBurninateInto@@QAE@XZ
+0096d4d0 no-home debt copy changed: ??1CCreatureAction_PickUpThingAtTable@@UAE@XZ

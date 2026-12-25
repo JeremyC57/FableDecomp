@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_RemoveFoodFromTable@@QAE@ABV0@@Z
+NEQ	NEQ	00923b60	b,c	pickany	30	43	n	y	??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z

@@ -1,0 +1,13 @@
+# leaf ??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetConstantFPS@CMainGameComponent@@SIJXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetCreature@CAIStateGroup_EatAtTable@@IBEPAVCThingCreatureBase@@XZ
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	?Random@CAIStateGroup_EatAtTable@@IAEKK@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PlayAnimation@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PutDownThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_StartEatingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_StopEatingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0CCreatureAction_StartEatingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+EQ	EQ	0096c9a0	b,c	strong	373	373	n	n	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z

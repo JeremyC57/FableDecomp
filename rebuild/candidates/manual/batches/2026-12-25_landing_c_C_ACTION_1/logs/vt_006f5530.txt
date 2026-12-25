@@ -1,0 +1,3 @@
+006f5530.obj ??_7CCreatureAction_ScreamerDrainAttack@@6B@ retail 01261f7c slots 81 OK notes 0
+  0 OK 006f7e20 ??_ECCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

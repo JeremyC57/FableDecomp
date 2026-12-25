@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_GenericFireProjectileWeapon@@UAE@XZ
+EQ	EQ	008c0000	b,c	pickany	30	30	n	n	??_GCCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_HobbeSpellcasterFire@@QAE@ABV0@@Z
+EQ	EQ	006f8140	c	pickany	30	30	n	y	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z

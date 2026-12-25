@@ -1,0 +1,3 @@
+006f5ac0.obj ??_7CCreatureAction_HobbeSpellcasterFire@@6B@ retail 01263e3c slots 81 OK notes 0
+  0 OK 006f8140 ??_ECCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

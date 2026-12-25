@@ -100,24 +100,52 @@
 #define FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_PROTOTYPE_FINISHACTION
 #define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISALWAYSPHYSICSPUSHABLE
 #define FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_FINISHACTION
+// Class tables (account C, 2026-12-25): each FABLE_RETAIL_VT_<CLASS> gives the class its whole list of virtual functions, so the 29 tables of this row have retail's 81 slots.
+#define FABLE_RETAIL_CCREATUREACTION_STRAFEFORWARD_RTTI_DECLS
+#define FABLE_RETAIL_CCREATUREACTION_STRAFEBACKWARD_RTTI_DECLS
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+#define FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+#define FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+#define FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+#define FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+#define FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+#define FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
+#define FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+#define FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
+#define FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
+#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
+#define FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
+#define FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+#define FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERAIM_INLINE_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERFIRE_INLINE_CTOR
+#define FABLE_RETAIL_CCREATUREACTION_WASPQUEENDEATH_INLINE_CTOR
+#define FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSEMAZEDOFORCEPUSH_INLINE_CTOR
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
 #include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CIntelligentPointer.h"
+class CThingCreatureBase; class CSoundPair;
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
 
 class CThing;
 
-class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase {
-public:
-    CCreatureAction_CastWillDrainLifeSpell();                                   // 0x008BBB10
-    long Level;
-    long DrainDefIndex;
-};
+#include "engine/CCreatureAction_CastWillDrainLifeSpell.h"
 #include "engine/CCreatureAction_UnsheatheWeapons.h"
 #include "engine/CCreatureAction_GenericAimProjectileWeapon.h"
 #include "engine/CCreatureAction_GenericFireProjectileWeapon.h"
@@ -128,17 +156,13 @@ public:
 class CCreatureAction_RockTrollFallToDeath : public CCombatActionBase {
 public:
     CCreatureAction_RockTrollFallToDeath() : CCombatActionBase(250) { }
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+    virtual void FinishAction();                                         // slot 4
+    virtual void Initialise();                                           // slot 12
 };
 #include "engine/CCreatureAction_ScorpionKingDeath.h"
-class CCreatureAction_WaspQueenDeath : public CCombatActionBase {
-public:
-    CCreatureAction_WaspQueenDeath() : CCombatActionBase(250) { }
-    CIntelligentPointer<CThing> PEmitter;
-};
-class CCombatAction_StrikeResponseMazeDoForcePush : public CCombatAction_GenericStrikeResponseBase {
-public:
-    CCombatAction_StrikeResponseMazeDoForcePush() { }
-};
+#include "engine/CCreatureAction_WaspQueenDeath.h"
+#include "engine/CCombatAction_StrikeResponseMazeDoForcePush.h"
 #include "engine/CCreatureAction_BanditKingGetHit.h"
 class CCreatureAction_BanditKingStuckGetHit : public CCombatActionBase {
 public:
@@ -155,6 +179,8 @@ public:
 class CCreatureAction_BreakIntoMelee : public CCombatActionBase {
 public:
     CCreatureAction_BreakIntoMelee() : CCombatActionBase(50) { }
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+    virtual void Initialise();                                           // slot 12
 };
 #include "engine/CCreatureAction_SummonCreatures.h"
 #include "engine/CCreatureAction_LeapBack.h"
@@ -170,16 +196,22 @@ public:
 class CCreatureAction_MidAttackKnockdown : public CCombatActionBase {
 public:
     CCreatureAction_MidAttackKnockdown() : CCombatActionBase(150) { }
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+    virtual void Initialise();                                           // slot 12
 };
 #include "engine/CCreatureAction_InterruptableNearAttack.h"
 #include "engine/CCreatureAction_BodgeSideStrike.h"
 class CCreatureAction_TurnStrikeLeft : public CCombatActionBase {
 public:
     CCreatureAction_TurnStrikeLeft() : CCombatActionBase(150) { }
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+    virtual void Initialise();                                           // slot 12
 };
 class CCreatureAction_TurnStrikeRight : public CCombatActionBase {
 public:
     CCreatureAction_TurnStrikeRight() : CCombatActionBase(150) { }
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+    virtual void Initialise();                                           // slot 12
 };
 class CCreatureAction_ChargeStrike : public CCombatActionBase {
 public:
@@ -189,17 +221,8 @@ public:
 #include "engine/CCreatureAction_BalverineLungeAttack.h"
 #include "engine/CCreatureAction_BalverineBreakOffFromCombat.h"
 #include "engine/CCreatureAction_BalverineBreakOffFromCombatLong.h"
-class CCreatureAction_HobbeSpellcasterAim : public CCreatureAction_GenericAimProjectileWeapon {
-public:
-    CCreatureAction_HobbeSpellcasterAim() { }
-    virtual void FinishAction();                                        // slot 4, 0x008C99C0 (BEH50 uDS; Ego_r 0x00901050 + FableWin 0x029F6220)
-    virtual void Initialise();                                          // slot 12, 0x008C9BA0 (BEH50 uDS; Ego_r 0x00901260 + FableWin 0x029F60E0)
-    CIntelligentPointer<CThing> PEffect;
-};
-class CCreatureAction_HobbeSpellcasterFire : public CCreatureAction_GenericFireProjectileWeapon {
-public:
-    CCreatureAction_HobbeSpellcasterFire() { }
-};
+#include "engine/CCreatureAction_HobbeSpellcasterAim.h"
+#include "engine/CCreatureAction_HobbeSpellcasterFire.h"
 #include "engine/CCreatureAction_HobbeLungeAttack.h"
 class CCreatureAction_ScreamerDie : public CCombatActionBase {
 public:

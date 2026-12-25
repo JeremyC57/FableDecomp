@@ -1,0 +1,1 @@
+006f5c10.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(void)" (??0CCreatureAction_SummonerFlameSlice@@QAE@XZ) already defined in 006f5b50.obj

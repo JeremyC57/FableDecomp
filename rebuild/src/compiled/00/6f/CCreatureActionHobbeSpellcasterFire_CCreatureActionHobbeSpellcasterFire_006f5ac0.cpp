@@ -1,5 +1,5 @@
-// Leaf: ??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ
 // CCreatureAction_HobbeSpellcasterFire::CCreatureAction_HobbeSpellcasterFire() -- base C3DAnimFileHelpersChunk() then this class's vtable
+// Leaf: ??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006F5AC0, oracle length 18 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -9,24 +9,32 @@
 // constructor @ 0x008BFA40 runs, then the compiler stores this class's vtable (0x01263E3C
 // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
 // bodies of this shape.
-namespace N_008bfa40 { struct C3DAnimFileHelpersChunk {
-    virtual void v00();
-    C3DAnimFileHelpersChunk();                           // 0x008BFA40
-}; } using N_008bfa40::C3DAnimFileHelpersChunk;
-
-class CCreatureAction_HobbeSpellcasterFire : public C3DAnimFileHelpersChunk { public:
-    virtual void v00();                    // this class has its own vtable
-    CCreatureAction_HobbeSpellcasterFire();
-};
-
-inline CCreatureAction_HobbeSpellcasterFire::CCreatureAction_HobbeSpellcasterFire()
-    : C3DAnimFileHelpersChunk()
-{
-}
-
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_PROTOTYPE
+#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+#define FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERFIRE_INLINE_CTOR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_HobbeSpellcasterFire.h"
 namespace {
-// Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
 #pragma inline_depth(0)
-void* ReferenceConstructor() { return new CCreatureAction_HobbeSpellcasterFire(); }
+void* ReferenceConstructor() { return new CCreatureAction_HobbeSpellcasterFire(); }   // the constructor is inline in the class: this makes the compiler write its copy
 #pragma inline_depth()
 }

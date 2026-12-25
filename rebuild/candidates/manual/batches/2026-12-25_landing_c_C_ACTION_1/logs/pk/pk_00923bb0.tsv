@@ -1,0 +1,7 @@
+# leaf ?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_RemoveFoodFromTable@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceDestructor@?A0xeda2dafe@@YAXAAVCCreatureAction_RemoveFoodFromTable@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_RemoveFoodFromTable@@QAE@ABV0@@Z
+EQ	EQ	00923b60	b,c	pickany	43	43	n	y	??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z

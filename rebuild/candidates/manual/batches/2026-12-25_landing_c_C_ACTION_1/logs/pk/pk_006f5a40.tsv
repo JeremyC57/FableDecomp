@@ -1,0 +1,3 @@
+# leaf ??0CCreatureAction_BanditKingGetHit@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0xac4c3246@@YAPAXXZ
+EQ	EQ	006f80f0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z
