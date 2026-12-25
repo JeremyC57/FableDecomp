@@ -5462,3 +5462,8 @@ date	account	item	kind	status	note
 2026-12-25	C	00472033,engine/CThingObjectDef.h	naming	claimed	taken from ED1/ED2 where it stood there: kit C_DEFTAB_1 (builder CB4): the destructor of CThingObjectDef is the compiler's own
 2026-12-25	C	engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h	naming	claimed	kit C_DEFTAB_6 (builder CB4): one switch, off by default
 2026-12-25	C	0071a730	naming	claimed	kit C_CTCTAB_5 (builder CB3): thin row of the constructor 0x0071A670, whose object has the function too
+2026-12-25	C	00453ef1,00453f18,00461bb7	naming	claimed	taken from ED1 (A 2026-12-24 20:13 UTC, points 3 and 4; name as in the draft OWN_1): kit C_DEFTAB_3F (builder CB4)
+2026-12-25	C	00452b4d,00452b93,00453f3f	naming	claimed	kit C_DEFTAB_3F (builder CB4): homes and callers of the combat ability definitions
+2026-12-25	C	00471832,004df7d3,004df7ff,004eb953,004eb971,004dd0ee,004dd12f,004dd233,004dd25d,004db771,004db7be,004db8d7,004db8fb	naming	claimed	kit C_DEFTAB_3G (builder CB4), out of C_MAPCTOR_2 and C_ALLOCCOPY_1
+2026-12-25	C	00b59710,00b59730,00b59780,00b28bc0,00b28cf0,00b8cfd0	naming	claimed	kit C_PRIMTAB_1 (builder CB4): class tables 0x012A2544 and 0x012A0ECC, the destructor's virtual name and its callers
+2026-12-25	C	00bde020,00bde160	naming	claimed	kit C_PRIMTAB_1 (builder CB4): the nested class name of the quad tree element and one caller
