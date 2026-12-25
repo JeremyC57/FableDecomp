@@ -1,6 +1,6 @@
 # D2: open work at the end (2026-12-25)
 
-Landed: C_CTCTAB_2. Built, waits for the gate: C_CTCTAB_6. Nothing else of D2 is half built.
+Landed: C_CTCTAB_2. C_CTCTAB_6 passed its gates (`kits/C_CTCTAB_6`). Nothing else of D2 is half built.
 
 ## CTC tables, order 2: shot definitions (14 tables, 17 rows) - drafts/shot_definitions
 - `TABLES.tsv` has the tables and rows. `REPORT.txt` has the result of the table tool, row by row.

@@ -31,7 +31,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
 | C_SCRIPTSLOTS_1 | D1 | KIT_C_SCRIPTSLOTS_1_GATES_PASS at 77ca3dab43, sha 72174b3bd4, in `kits/C_SCRIPTSLOTS_1`; C stores it, A lands it |
 | C_CTCTAB_6 | D2 | KIT_C_CTCTAB_6_GATES_PASS at 77ca3dab43, sha cfe748b4e3, in `kits/C_CTCTAB_6`; C stores it, A lands it |
-| C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
+| C_CTCLIST_1 | not built, claims given back (`RELEASE.tsv`); drafts in `closing/D2/drafts/C_CTCLIST_1` and `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
 - 0x004DF7FF gets its STLport name in C_DEFTAB_3G: `??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ`. Our row 0x004E7CC3 (CTCInventoryClothing) calls it `??0CSuitPartMap@@QAE@XZ` at the head: bind the new name when its class is built.
@@ -52,3 +52,6 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - **Claims to release or move:** `RELEASE.tsv` (766 lines: item, kit, action). 753 of them belong to drafts that rest in `state/RESCUE/CB3/in` and go with those drafts.
 - **Drafts:** `closing/D1/drafts` (tools), `closing/D2/drafts` (C_CTCLIST_1, shot definitions, test tools), `drafts_later`.
 - **SCRIPT order 3** (98 tables) has the same cure as C_SCRIPTSLOTS_1: rows on the shared script header, the constructor behind a `_CTOR` switch, the deleting destructor as a thin row of `Alloc`.
+- **The work on this machine has ended (2026-12-25, order of the owner).** Five kits: C_CTCTAB_4, C_CTCPHYS_1, C_CTCTAB_2 landed; C_SCRIPTSLOTS_1 and C_CTCTAB_6 passed all gates and go to the queue. Nothing is running, no builder is at work, no half-built kit exists.
+- First gate run of C_SCRIPTSLOTS_1: 0x00CDEC30 matched only with a swept flag, then plainly in eight single regrades and in the second whole run; cause not proved (probably one failed compile). `step4.sh` deletes its folder after a stop: keep it if this comes again.
+- The full scratch folder is not saved: compilers, game files, census cache (58,960 rows at 77ca3dab43) and `orphan_cache` have to be made again on a new machine as `BRIEF_B2.md` says.

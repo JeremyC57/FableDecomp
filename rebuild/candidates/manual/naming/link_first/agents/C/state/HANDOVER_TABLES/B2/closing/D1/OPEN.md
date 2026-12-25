@@ -4,7 +4,7 @@
 - Not worked on here: what LEFT_TABLES.tsv gives as open after the landed C_CTCTAB kits. The list was not measured again at the present head.
 - 0x007E8590 was claimed for C_CTCTAB_4 and is not in the kit; it can be released.
 
-**SCRIPT tables, order 1:** the 31 tables are in C_SCRIPTSLOTS_1 (built, not gated).
+**SCRIPT tables, order 1:** the 31 tables are in C_SCRIPTSLOTS_1 (gates passed, `kits/C_SCRIPTSLOTS_1`).
 - Tried and failed before the final form of 0x00E1BC70: shared classes with `while (screamer.IsAlive())` gave 728 of 751 bytes, the same with the out-of-line destructor switch of the handle 631. `while (!screamer.IsDead())` is right.
 - 0x00F081E0 needs `#pragma inline_depth(1)`; without it the function has 512 bytes in place of 440 (marker `Revisit: inline-depth`).
 
