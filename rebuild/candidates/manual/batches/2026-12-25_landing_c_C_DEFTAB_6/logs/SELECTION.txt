@@ -1,0 +1,16 @@
+SELECTION_CHANGE 0044c0c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CSubDefClassBase@@QAE@XZ
+SELECTION_CHANGE 004663e7 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z
+SELECTION_CHANGE 0046642a NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
+SELECTION_CHANGE 004d8427 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCShopItemDef@@UAEPAXI@Z
+SELECTION_CHANGE 004dbcb0 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+SELECTION_CHANGE 004dbcfd NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+SELECTION_CHANGE 004dd583 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+SELECTION_CHANGE 004dd5c4 NODUPLICATES -> ANY NOT STATED (template) ??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+SELECTION_CHANGE 004dfac5 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004dfae3 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
+SELECTION_CHANGE 004e1722 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CRumbleDef@@QAE@XZ
+SELECTION_CHANGE 004e9c39 NODUPLICATES -> ANY NOT STATED (template) ??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z
+SELECTION_CHANGE 004eac59 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCPrizeScoreDef@@UAEPAXI@Z
+SELECTION_CHANGE 004eafa7 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+SELECTION_CHANGE 004eb8a1 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+SELECTION_CHANGE summary: 74 rows measured, 59 unchanged, 15 changed, 0 not measured

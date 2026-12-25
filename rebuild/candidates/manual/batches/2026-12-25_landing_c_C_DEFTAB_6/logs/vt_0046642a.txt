@@ -1,0 +1,7 @@
+0046642a.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0046642a.obj ??_7CDialogueLayerDef@NSpeechGainManager@@6B@ retail 0123543c slots 25 OK notes 0
+  0 OK 0046642a ??_ECDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z ??_G bytes EQ (34)
+0046642a.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

@@ -97,6 +97,8 @@
 #pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@VCFeatDef@@V?$allocator@VCFeatDef@@@std@@@std@@QAEXPAVCFeatDef@@IABV3@@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@VCFireHeartPatternDef@@V?$allocator@VCFireHeartPatternDef@@@std@@@std@@QAEXPAVCFireHeartPatternDef@@IABV3@@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?_M_fill_insert@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@QAEXPAVCHeroSoulsRoundDef@@IABV3@@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z=_unused_dep")
+#pragma comment(linker,"/alternatename:?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z=_unused_dep")
 #pragma comment(linker,"/alternatename:?erase@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAEPAVCCharString@@PAV3@0@Z=@erase_for_fixture@16")
 #pragma comment(linker,"/alternatename:@run_transfer@12=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z")
 #pragma comment(linker,"/alternatename:__purecall=_unused_dep")

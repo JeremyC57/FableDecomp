@@ -1,0 +1,47 @@
+orphan check: 42 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13851 live self addresses added)
+orphan check: 42 symbols lose their last address
+orphan check: 31996 landed candidate objects
+orphan check: preprocessor cache 30576 hits, 2734 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 31847 hits (1314 of them thin rows read from their unit), 149 compiled ($S/orphan_cache)
+  ??0CDefMember_004dfac5@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CDefMember_004dfae3@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CUIStateDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CUnprovenMember_00f25cb0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7CUIStateDef@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_14@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc_24ByteStruct_15@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CDialogueLayerDef_vector_dtor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Construct_ShopItemDef_004e9c39@@YIXPAVCShopItemDef@@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CShopItemDef_Methods@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CDialogueLayerDef@@QAEHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd583@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_AllocateNode_004dd5c4@@YGXK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_18@ListNodeOwner_004dd583@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TextureFormat_Handler_19@ListNodeOwner_004dd5c4@@QAEPAU1@KK@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@UAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@UAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@UAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@UAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@?$CRbTree@$0A@@@QAEXPAUCRbTreeNode@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd583@map_T_004dfac5@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd5c4@map_T_004dfae3@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CMultiStaticMeshEntryDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CPrizeScoreDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CShopItemDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CShoveHaPennyRegionDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004dfac5@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004dfae3@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXIABVCShoveHaPennyRegionDef@@@Z: 0 landed objects define or reference it, 0 not cleared

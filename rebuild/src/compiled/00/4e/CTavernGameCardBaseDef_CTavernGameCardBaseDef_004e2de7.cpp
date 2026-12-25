@@ -9,8 +9,10 @@
 // Shape: no vptr store of CTavernGameCardBaseDef's own (the destructor is implicit: VC7.1 stores the vptr only in user-written destructors);
 //   the members' destructors run in reverse order, then CDefPointeeBase's inline user-written destructor stores vtable 0x01230BA0
 //   (RTTI .?AVCDefPointeeBase@@) and the call to CResource::~CResource() becomes the tail `jmp`. A size-optimised TU (odd addresses, no
-//   16-byte alignment): `#pragma optimize("s", on)`. The class is constructed once (MakeOne) so its vtable, scalar
-//   deleting destructor and this destructor are emitted.
+//   16-byte alignment): `#pragma optimize("s", on)`. The class is destroyed once (DestroyOne) so
+//   that the destructor is emitted.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CSubDefClassBase.h"
 #pragma optimize("s", on)
 namespace std {
 template <class _Tp> class allocator { public: allocator() { } };
@@ -34,33 +36,6 @@ public:
     ~map();
 };
 }
-class CResourceList;
-class CResource {                                        // vtable 0x012354A4
-public:
-    unsigned long  IVRefCount;                           // +0x04
-    CResourceList* ResourceList;                         // +0x08
-    CResource*     PrevResource;                         // +0x0c
-    CResource*     NextResource;                         // +0x10
-    unsigned long  ResourceSize;                         // +0x14
-    unsigned long  LastUsedFrame;                        // +0x18
-    virtual ~CResource();                                // 0x009FC550
-};
-class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
-public:
-    virtual ~CDefPointeeBase() { }
-};
-class CDefinitionManager;
-#pragma pack(push, 1)
-class CDefClassBase : public CDefPointeeBase {           // 0x25 bytes
-public:
-    CDefinitionManager* PDefManager;                     // +0x1c
-    unsigned long       GlobalIndex;                     // +0x20
-    unsigned char       Setup : 1;                       // +0x24
-    unsigned char       Template : 1;
-    unsigned char       DefaultValsApplied : 1;
-};
-class CSubDefClassBase : public CDefClassBase { };
-#pragma pack(pop)
 enum ETavernGameControlType { TAVERN_GAME_CONTROL_NONE = 0 };
 class CRGBColour { public: unsigned long Colour; };
 class C2DVector { public: float X, Y; };
@@ -87,8 +62,7 @@ public:
     std::vector<CCardPositionsDef> CardOrders;           // +0x6c (~vector 0x004DFA12)
     std::vector<CCardDef> CardPack;                      // +0x78 (~vector 0x004DFA35)
 };
-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
 namespace {
-void* MakeOne() { return new CTavernGameCardBaseDef; }
+// Scaffolding, not retail: the qualified call makes VC7.1 write the implicit destructor. It needs no constructor, so this unit holds no class table and no constructor of the bases.
+void DestroyOne(CTavernGameCardBaseDef* object) { object->CTavernGameCardBaseDef::~CTavernGameCardBaseDef(); }
 }

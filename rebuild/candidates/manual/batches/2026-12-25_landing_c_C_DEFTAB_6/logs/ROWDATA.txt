@@ -1,0 +1,1 @@
+ROWDATA C_DEFTAB_6: 74 rows read, 965 things compared, 0 rows differ, 0 not read, 0 without an object, 0 library rows left out

@@ -1,0 +1,14 @@
+# leaf ??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	112	-	n	n	?Read@CDataInputStream@@QAEXPAXJ@Z
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	??$ReadType@J@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	29	-	n	n	?size@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPersistContext_TransferableVectorOfSubComponentsGenericType@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEPAVCArenaRoundDef@@XZ
+NOADDR	NOADDR	-	-	pickany	92	-	n	n	?ReadSLONG@CDataInputStream@@QAEJXZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??A?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@QAEAAVCArenaRoundDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@QAE@AAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
+EQ	EQ	00f34b60	b,c	pickany	28	28	n	y	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ
+NEQ	NEQ	00f35170	c	pickany	8	99	n	y	?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z
+EQ	EQ	00f34b80	b,c	pickany	24	24	n	y	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z
+EQ	EQ	00f34ba0	b,c	pickany	38	38	n	y	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z
+EQ	EQ	00f34bd0	b,c	pickany	28	28	n	y	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z

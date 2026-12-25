@@ -1,0 +1,6 @@
+# leaf ??_GCUnprovenDef_00f25cb0@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	0042d910	c	pickany	18	18	n	n	??0CDefPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??0CUnprovenDef_00f25cb0@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	46	-	n	n	?MakeDef_00f25cb0@@YAPAVCUnprovenDef_00f25cb0@@XZ

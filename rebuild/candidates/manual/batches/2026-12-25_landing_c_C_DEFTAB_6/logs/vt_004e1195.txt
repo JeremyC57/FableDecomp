@@ -1,0 +1,5 @@
+004e1195.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004e1195.obj ??_7CTavernGameCardBaseDef@@6B@ retail 0124258c slots 25 OK notes 0
+  0 OK 004e2dcb ??_ECTavernGameCardBaseDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

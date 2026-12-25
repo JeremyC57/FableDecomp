@@ -1,0 +1,12 @@
+??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YAXPAVCShoveHaPennyRegionDef@@ABV1@@Z
+??$_Destroy@PAVCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@0@Z
+??$_Destroy@VCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@@Z
+??$max@I@std@@YAABIABI0@Z
+??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+??0__false_type@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+?_M_set@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@00@Z
+?allocate@?$allocator@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@I@Z
+?deallocate@?$allocator@VCShoveHaPennyRegionDef@@@std@@QAEXPAVCShoveHaPennyRegionDef@@I@Z
+?size@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QBEIXZ

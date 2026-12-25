@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	37	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NEQ	NEQ	007d10c0	c	pickany	18	29	n	n	??0CPrizeScoreDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CPrizeScoreDef@@UAE@XZ
+NEQ	NEQ	004eac59	b,c	pickany	37	34	n	y	??_GCPrizeScoreDef@@UAEPAXI@Z

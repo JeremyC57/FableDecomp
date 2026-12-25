@@ -1,0 +1,4 @@
+00f351f0.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@6B@ retail 01301c7c slots 5 OK notes 0
+  BOUND 01301c7c from the landed bindings; stored by the instruction at 00f3532a
+??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

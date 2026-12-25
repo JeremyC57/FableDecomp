@@ -1,0 +1,10 @@
+selection	2	2	same
+size	46	46	same
+value	0	0	same
+bytes	a323dce90da2e55985e0992aa5a16ffc057e4425	a323dce90da2e55985e0992aa5a16ffc057e4425	same
+relocs	4	4	same
+  reloc	+7	type 20	??1?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ
+  reloc	+f	type 6	??_7CDefPointeeBase@@6B@
+  reloc	+14	type 20	??1CResource@@UAE@XZ
+  reloc	+21	type 20	??3@YAXPAX@Z
+IDENTICAL

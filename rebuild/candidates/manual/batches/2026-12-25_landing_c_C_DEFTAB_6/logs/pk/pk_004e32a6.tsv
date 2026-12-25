@@ -1,0 +1,9 @@
+# leaf ??_GCRumbleDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004e1722	b,c	pickany	34	34	n	n	??0CRumbleDef@@QAE@XZ
+EQ	EQ	004e32c2	a,b	pickany	33	33	y	y	??1CRumbleDef@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	16	-	n	n	?BuildOne@?A0xeb15293e@@YAPAVCRumbleDef@@PAX@Z

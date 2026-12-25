@@ -1,0 +1,10 @@
+# leaf ?resize@?$vector@VCShoveHaPennyRegionDef@@@std@@QAEXI@Z  source_a=yes  
+EQ	EQ	0042d910	c	pickany	18	18	n	n	??0CDefPointeeBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+EQ	EQ	0042d9e0	b	pickany	29	29	n	n	??0CDefClassBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	007d10f0	c	pickany	29	29	n	n	??0CShoveHaPennyRegionDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CShoveHaPennyRegionDef@@UAE@XZ
+NEQ	NEQ	004eafa7	b,c	pickany	36	34	n	y	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+EQ	EQ	0042dab0	c	pickany	36	36	n	n	??_GCDefClassBase@@UAEPAXI@Z

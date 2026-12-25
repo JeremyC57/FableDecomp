@@ -1,5 +1,5 @@
 // std::vector<CPrizeScoreDef>::_M_fill_insert(CPrizeScoreDef* pos, unsigned int n, const CPrizeScoreDef& x) -- STLport vector insert(pos, n, x) for the 48-byte prize score defs: shift the tail in place when capacity allows, else grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004EDB3E, 349 bytes, thiscall `ret 0Ch`, ebp frame (the size-optimised /Gr defs TU).
 //   The catalog label "Vector_InsertRange_CCardDef" is wrong twice over: a fill insert, and the element is CPrizeScoreDef
 //   (x_copy's vtable 0x012437D4 is CPrizeScoreDef's in rtti-vtables.tsv; manifest 0x004EDC9B "CCardDef::CCardDef" is
@@ -9,48 +9,25 @@
 //   @ 0x00431F10 (the inline fill), uninitialized_fill_n @ 0x004EDDF9 (tag-less, __fastcall), the base destructor
 //   @ 0x009FC550 after the inline CDefPointeeBase destructor's vtable store 0x01230BA0, _M_insert_overflow @ 0x004EDD13.
 // Layout: CPrizeScoreDef (Ego_r.pdb, 0x30 = `push 30h ; pop ecx ; idiv`): CDefClassBase (0x25 bytes, byte-packed) +
-//   Score +0x28 + Mult +0x2C -- the 0x004ED161 model.
+//   Score +0x28 + Mult +0x2C: engine/CPrizeScoreDef.h with its whole class table.
 // Shape: STLport 4.6 `_M_fill_insert` verbatim under `optimize("y", off)` + `optimize("s", on)`; helpers retail inlined are
 //   `__forceinline`, the out-of-line ones declarations (which keeps the zero-filled tag stores).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CPRIZESCOREDEF_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
 #include "fable_compiler.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)
+#include "engine/CPrizeScoreDef.h"
+namespace {
+// Fidelity: scaffolding, not retail. Never called; it stands before the "y" pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+// class without a frame, as their homes 0x004EDC9B and 0x004EAC59 have none.
+void FirstUse(CPrizeScoreDef* object, const CPrizeScoreDef& other) { object->CPrizeScoreDef::CPrizeScoreDef(other); }
+}
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
 inline void* operator new(unsigned int, void* p) { return p; }
-
-class CResource {
-public:
-    virtual void v00();
-    virtual ~CResource();                               // 0x009FC550 (labelled "~CMemoryBlock")
-};
-class CDefPointeeBase : public CResource {      // vtable 0x01230BA0
-public:
-    virtual void v00();
-    ~CDefPointeeBase() { }
-};
-#pragma pack(push, 1)
-class CDefClassBase : public CDefPointeeBase {       // 0x25 bytes, byte-packed (landed 0x004E9C39 / 0x004E9BDA model)
-public:
-    unsigned char _body[0x21];                       // +0x04..+0x25
-    virtual void v00();
-    CDefClassBase(const CDefClassBase& other);       // 0x0046644C
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
-#pragma pack(pop)
-class CPrizeScoreDef : public CDefClassBase {        // vtable 0x012437D4, 0x30 bytes (Ego_r.pdb)
-public:
-    float Score;                                     // +0x28
-    long  Mult;                                      // +0x2c
-    virtual void v00();
-    // copy constructor: the implicit one (under "s" VC7.1 emits it out of line, 0x004EDC9B)
-    FABLE_FORCEINLINE CPrizeScoreDef& operator=(const CPrizeScoreDef& o)
-    {
-        CDefClassBase::operator=(o);
-        Score = o.Score;
-        Mult = o.Mult;
-        return *this;
-    }
-};
 
 namespace std {
 struct __false_type { };

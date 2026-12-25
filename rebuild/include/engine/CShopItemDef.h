@@ -21,6 +21,16 @@ public:
 // Declaration only (elaborated `class`: needs no include); no layout change.
 public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 #endif
+#ifdef FABLE_RETAIL_CSHOPITEMDEF_COPY_FORCEINLINE
+    // Inline-budget opt-in (row 0x004E9C39 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
+public:
+    FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& other) : CSubDefClassBase(other), Type(other.Type), Item(other.Item) { }
+#endif
+#ifdef FABLE_RETAIL_CSHOPITEMDEF_ASSIGN_FORCEINLINE
+    // Inline-budget opt-in (row 0x004ED161 std::vector::_M_fill_insert): the body of the compiler's own assignment, forced; Fable.exe expands it in the fill loop.
+public:
+    FABLE_FORCEINLINE CShopItemDef& operator=(const CShopItemDef& other) { CDefClassBase::operator=(other); Type = other.Type; Item = other.Item; return *this; }
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CShopItemDef) == 0x48);
 #endif // FABLE_ENGINE_CSHOPITEMDEF_H

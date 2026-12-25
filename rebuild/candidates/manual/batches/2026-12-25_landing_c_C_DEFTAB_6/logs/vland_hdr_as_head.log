@@ -1,0 +1,131 @@
+addr       parity           behav  name
+00431be0   RELOCATION_MATCH PASS   CUIIconsDef
+004d405a   RELOCATION_MATCH PASS   CShopItemDef
+004e1195   RELOCATION_MATCH PASS   CTavernGameCardBaseDef
+004e32a6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004eac30   RELOCATION_MATCH PASS   _Construct<CPrizeScoreDef, CPrizeScoreDef>
+004eaf7e   RELOCATION_MATCH PASS   _Construct<CShoveHaPennyRegionDef, CShoveHaPennyRegionDef>
+004eb8a1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004edc9b   RELOCATION_MATCH PASS   CPrizeScoreDef
+007d10c0   RELOCATION_MATCH PASS   CPrizeScoreDef
+007d2370   RELOCATION_MATCH PASS   __uninitialized_fill_n
+007d26e0   RELOCATION_MATCH PASS   resize
+00f28010   MATCH            PASS   Size
+00f28080   MATCH            PASS   Transfer
+00f287a0   MATCH            PASS   AreDefaultValsApplied
+00f28d90   WARN RELOC_NAME: ??0?$_STLP_alloc_proxy@PAVCHeroSoulsCreatureDef@@V1@V?$allocator@VCHeroSoulsCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsCreatureDef@@@1@PAVCHeroSoulsCreatureDef@@@Z -> 00f28e00 labelled '__EH_epilog3'
+00f28d90   RELOCATION_MATCH PASS   Resize
+00f34b80   MATCH            PASS   AreDefaultValsApplied
+00f35170   WARN RELOC_NAME: ??0?$_STLP_alloc_proxy@PAVCArenaWaveDef@@V1@V?$allocator@VCArenaWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaWaveDef@@@1@PAVCArenaWaveDef@@@Z -> 00f351e0 labelled '__EH_epilog3'
+00f35170   RELOCATION_MATCH PASS   Resize
+00f353a0   MATCH            PASS   SetDefaultValsApplied
+00625160   WARN STANDIN_LEAF ??_GCUIStateDef@NUISystem@@UAEPAXI@Z (catalog NUISystem::CUIStateDef::`scalar_deleting_destructor'; names another function)
+00625160   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 19
+  00431be0 RELOCATION_MATCH NUISystem::CUIIconsDef::??0CUIIconsDef@NUISystem@@QAE@XZ
+  004d405a RELOCATION_MATCH CShopItemDef::??0CShopItemDef@@QAE@XZ
+  004e1195 RELOCATION_MATCH CTavernGameCardBaseDef::??0CTavernGameCardBaseDef@@QAE@XZ
+  004e32a6 RELOCATION_MATCH CRumbleDef::??_GCRumbleDef@@UAEPAXI@Z
+  004eac30 RELOCATION_MATCH std::??$_Construct@VCPrizeScoreDef@@V1@@std@@YIXPAVCPrizeScoreDef@@ABV1@@Z
+  004eaf7e RELOCATION_MATCH std::??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YIXPAVCShoveHaPennyRegionDef@@ABV1@@Z
+  004eb8a1 RELOCATION_MATCH CMultiStaticMeshEntryDef::??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+  004edc9b RELOCATION_MATCH CPrizeScoreDef::??0CPrizeScoreDef@@QAE@ABV0@@Z
+  007d10c0 RELOCATION_MATCH CPrizeScoreDef::??0CPrizeScoreDef@@QAE@XZ
+  007d2370 RELOCATION_MATCH std::??$__uninitialized_fill_n@PAVCShoveHaPennyRegionDef@@IV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@IABV1@ABU__false_type@0@@Z
+  007d26e0 RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef>::?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z
+  00f28010 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ
+  00f28080 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+  00f287a0 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z
+  00f28d90 RELOCATION_MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ@Z
+  00f34b80 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z
+  00f35170 RELOCATION_MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ@Z
+  00f353a0 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z
+  00625160 RELOCATION_MATCH NUISystem::CUIStateDef::??_GCUIStateDef@NUISystem@@UAEPAXI@Z
+addr       parity           behav  name
+004663e7   RELOCATION_MATCH PASS   CDialogueLayerDef
+004d8427   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e1722   RELOCATION_MATCH PASS   CRumbleDef
+004e32c2   WARN SHARED_HEADER_AVAILABLE CRumbleDef (engine/CRumbleDef.h)
+004e32c2   RELOCATION_MATCH PASS   ~CRumbleDef
+004eac59   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004eafa7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004ed161   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCShopItemDef@@IV1@@std@@YIPAVCShopItemDef@@PAV1@IABV1@@Z -> 004ed437 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+004ed161   RELOCATION_MATCH PASS   _M_fill_insert
+006301a0   RELOCATION_MATCH PASS   ~CUIDef
+007d10f0   RELOCATION_MATCH PASS   CShoveHaPennyRegionDef
+007d23b0   RELOCATION_MATCH PASS   _M_insert_overflow
+007d7a00   RELOCATION_MATCH PASS   CCardDef
+00f28030   MATCH            PASS   AreDefaultValsApplied
+00f28550   WARN RELOC_NAME: ??0?$_STLP_alloc_proxy@PAVCArenaCreatureDef@@V1@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@PAVCArenaCreatureDef@@@Z -> 00f285c0 labelled '__EH_epilog3'
+00f28550   RELOCATION_MATCH PASS   Resize
+00f287c0   MATCH            PASS   SetDefaultValsApplied
+00f2d270   RELOCATION_MATCH PASS   CFeatDef
+00f34ba0   MATCH            PASS   SetDefaultValsApplied
+00f35360   MATCH            PASS   Size
+00f353d0   MATCH            PASS   Transfer
+
+WINS: 18
+  004663e7 RELOCATION_MATCH NSpeechGainManager::CDialogueLayerDef::??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z
+  004d8427 RELOCATION_MATCH CShopItemDef::??_GCShopItemDef@@UAEPAXI@Z
+  004e1722 RELOCATION_MATCH CRumbleDef::??0CRumbleDef@@QAE@XZ
+  004e32c2 RELOCATION_MATCH CRumbleDef::??1CRumbleDef@@UAE@XZ
+  004eac59 RELOCATION_MATCH CPrizeScoreDef::??_GCPrizeScoreDef@@UAEPAXI@Z
+  004eafa7 RELOCATION_MATCH CShoveHaPennyRegionDef::??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+  004ed161 RELOCATION_MATCH std::vector<CShopItemDef>::?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z
+  006301a0 RELOCATION_MATCH NUISystem::CUIDef::??1CUIDef@NUISystem@@UAE@XZ
+  007d10f0 RELOCATION_MATCH CShoveHaPennyRegionDef::??0CShoveHaPennyRegionDef@@QAE@XZ
+  007d23b0 RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef>::?_M_insert_overflow@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@ABV3@ABU__false_type@2@I_N@Z
+  007d7a00 RELOCATION_MATCH CCardDef::??0CCardDef@@QAE@XZ
+  00f28030 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z
+  00f28550 RELOCATION_MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ@Z
+  00f287c0 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z
+  00f2d270 RELOCATION_MATCH CFeatDef::??0CFeatDef@@QAE@ABV0@@Z
+  00f34ba0 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z
+  00f35360 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ
+  00f353d0 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+addr       parity           behav  name
+0046642a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e069f   RELOCATION_MATCH PASS   Copy
+004e2de7   WARN SHARED_HEADER_AVAILABLE CRGBColour (engine/CRGBColour.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+004e2de7   WARN SHARED_HEADER_AVAILABLE CTavernGameCardBaseDef (engine/CTavernGameCardBaseDef.h)
+004e2de7   RELOCATION_MATCH PASS   ~CTavernGameCardBaseDef
+004e9c39   RELOCATION_MATCH PASS   _Construct<CShopItemDef, CShopItemDef>
+004eac7b   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+004eac7b   RELOCATION_MATCH PASS   Transfer
+004eb864   RELOCATION_MATCH PASS   CMultiStaticMeshEntryDef
+004edb3e   WARN RELOC_NAME: ??$uninitialized_fill_n@PAVCPrizeScoreDef@@IV1@@std@@YIPAVCPrizeScoreDef@@PAV1@IABV1@@Z -> 004eddf9 labelled '_global::_Fill_n<unsigned_long*,unsigned_int,unsigned_long>'
+004edb3e   RELOCATION_MATCH PASS   _M_fill_insert
+00630350   RELOCATION_MATCH PASS   CUIStateDef
+007d22f0   RELOCATION_MATCH PASS   __uninitialized_copy
+007d24f0   RELOCATION_MATCH PASS   _M_fill_insert
+00f25cb0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f28050   MATCH            PASS   SetDefaultValsApplied
+00f28780   MATCH            PASS   Size
+00f287f0   MATCH            PASS   Transfer
+00f34b60   MATCH            PASS   Size
+00f34bd0   MATCH            PASS   Transfer
+00f35380   MATCH            PASS   AreDefaultValsApplied
+00f35970   WARN RELOC_NAME: ??0?$_STLP_alloc_proxy@PAVCHeroSoulsWaveDef@@V1@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@QAE@ABV?$allocator@VCHeroSoulsWaveDef@@@1@PAVCHeroSoulsWaveDef@@@Z -> 00f359e0 labelled '__EH_epilog3'
+00f35970   RELOCATION_MATCH PASS   Resize
+
+WINS: 18
+  0046642a RELOCATION_MATCH NSpeechGainManager::CDialogueLayerDef::??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
+  004e069f RELOCATION_MATCH CShopItemDef::?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z
+  004e2de7 RELOCATION_MATCH CTavernGameCardBaseDef::??1CTavernGameCardBaseDef@@UAE@XZ
+  004e9c39 RELOCATION_MATCH std::??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z
+  004eac7b RELOCATION_MATCH CPrizeScoreDef::?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z
+  004eb864 RELOCATION_MATCH CMultiStaticMeshEntryDef::??0CMultiStaticMeshEntryDef@@QAE@ABV0@@Z
+  004edb3e RELOCATION_MATCH std::vector<CPrizeScoreDef>::?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z
+  00630350 RELOCATION_MATCH NUISystem::CUIStateDef::??0CUIStateDef@NUISystem@@QAE@XZ
+  007d22f0 RELOCATION_MATCH std::??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PBV1@0PAV1@ABU__false_type@0@@Z
+  007d24f0 RELOCATION_MATCH std::vector<CShoveHaPennyRegionDef>::?_M_fill_insert@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXPAVCShoveHaPennyRegionDef@@IABV3@@Z
+  00f25cb0 RELOCATION_MATCH CArenaWaveDef::??_GCArenaWaveDef@@UAEPAXI@Z
+  00f28050 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z
+  00f28780 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ
+  00f287f0 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+  00f34b60 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ
+  00f34bd0 MATCH CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+  00f35380 MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z
+  00f35970 RELOCATION_MATCH CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ@Z

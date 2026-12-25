@@ -1,0 +1,8 @@
+selection	2	2	same
+size	57	57	same
+value	0	0	same
+bytes	039c16cbd2a82655841833a9fa69cb64767fe531	039c16cbd2a82655841833a9fa69cb64767fe531	same
+relocs	2	2	same
+  reloc	+8	type 6	??_7CIVCountedPointeeBase@@6B@
+  reloc	+14	type 6	??_7CResource@@6B@
+IDENTICAL

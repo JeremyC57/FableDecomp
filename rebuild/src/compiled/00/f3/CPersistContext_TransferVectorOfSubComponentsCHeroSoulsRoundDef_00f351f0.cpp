@@ -30,4 +30,6 @@
 #include "engine/CHeroSoulsRoundDef.h"
 #include "engine/CPersistContext.h"
 
+// Scaffolding, not retail. Slot 1 of the wrapper table is the home 0x00F35970: declared only, so this object holds no copy of it.
+template <> void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size);
 template void CPersistContext::TransferVectorOfSubComponents<CHeroSoulsRoundDef>(const char* name, std::vector<CHeroSoulsRoundDef>& value);

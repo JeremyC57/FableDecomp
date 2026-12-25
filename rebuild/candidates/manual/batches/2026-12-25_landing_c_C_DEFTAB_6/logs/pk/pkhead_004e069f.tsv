@@ -1,0 +1,5 @@
+# leaf ?Copy@CShopItemDef_Methods@@QAEXPBVCDefClassBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Item@CShopItemDef_Methods@@QAEAAVCShopItem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?Item@CShopItemDef_Methods@@QBEABVCShopItem@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Base@CShopItemDef_Methods@@QAEAAVCDefClassBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Base@CShopItemDef_Methods@@QBEABVCDefClassBase@@XZ
