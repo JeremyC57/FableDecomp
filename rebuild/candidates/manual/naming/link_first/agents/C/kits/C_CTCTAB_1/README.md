@@ -1,7 +1,7 @@
 # C_CTCTAB_1: class tables of 106 component rows
 
 Account C kit (builder CB3), from account A's list `name_risk/research/editors/ROWS_TABLES_B.tsv` (ED3) and A's drafts in `name_risk/research/RS2`. 106 rows. No shared header, no catalog flag (`CompilerFlags`) and no function name of a landed row changes. Twelve `#pragma optimize` lines in the sources change; section 1 lists them.
-Built with `respell_batch.py prep / build` (`--model`, `--hand`) at e1b1e6835d, gated at 14bb52584f.
+Built with `respell_batch.py prep / build` (`--model`, `--hand`) at e1b1e6835d, gated at c87feafef3.
 
 ## 1. What changes, and why
 
@@ -42,7 +42,7 @@ Built with `respell_batch.py prep / build` (`--model`, `--hand`) at e1b1e6835d, 
 - Bytes of a copy changed: `??_GCTCWaterWader@@UAEPAXI@Z` in 0x007B5B40.
 - Bytes of a copy changed: `?deallocate@?$allocator@V?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@@std@@QAEXPAV?$CCountedPointer@VCLightningBranch@CTCLightningNode@@@@I@Z` in 0x004E769F.
 - Left the objects: `??0CTCFineDialogue@@QAE@XZ` (0x007E2D70); `??1CTCCreatureGenerator@@UAE@XZ` (0x0074AA00); `??1CTCKraken@@UAE@XZ` (0x004DEFA7); `?MakeOne_007e2d70@@YAPAXXZ` (0x007E2D70).
-- Came into the objects: `??0CTCFineDialogue@@QAE@AAVCThing@@@Z` (0x007E2D70); `??_GCTCAmbientBird@@UAEPAXI@Z` (0x004D5EFB); `??_GCTCBoastingPosition@@UAEPAXI@Z` (0x00781DA0); `??_GCTCBob@@UAEPAXI@Z` (0x00787750); `??_GCTCForcePushed@@UAEPAXI@Z` (0x00798570); `??_GCTCOpinionSource@@UAEPAXI@Z` (0x00771360); `??_GCTCQuickAccessMenu@@UAEPAXI@Z` (0x006259E0); `??_GCTCTeleporter@@UAEPAXI@Z` (0x007DFEE0); `??_GCTCTurncoat@@UAEPAXI@Z` (0x007C78C0); `?MakeOne_007e2d70@@YAPAXAAVCThing@@@Z` (0x007E2D70).
+- Came into the objects: `??_GCTCAmbientBird@@UAEPAXI@Z` (0x004D5EFB); `??_GCTCBoastingPosition@@UAEPAXI@Z` (0x00781DA0); `??_GCTCBob@@UAEPAXI@Z` (0x00787750); `??_GCTCForcePushed@@UAEPAXI@Z` (0x00798570); `??_GCTCOpinionSource@@UAEPAXI@Z` (0x00771360); `??_GCTCQuickAccessMenu@@UAEPAXI@Z` (0x006259E0); `??_GCTCTeleporter@@UAEPAXI@Z` (0x007DFEE0); `??_GCTCTurncoat@@UAEPAXI@Z` (0x007C78C0); `??1CTCFineDialogue@@UAE@XZ` (0x007E2D70, a thin row of 0x007E2760 now, whose object is the same: `OPTION_S.tsv`).
 
 **Tables before and after.** "wrong" = the slot names a function that stands at another address. "unnamed" = the name in the slot belongs to no landed row. In the objects of this kit no slot is wrong and no table is short or long after it. 27 of the tables are still short in rows outside the kit (section 4). The table 0x0126A3A4 `CTCObjectAugmentations` has 28 slots; the words behind it in Fable.exe are text, not functions. The one unnamed slot that is left in most tables is slot 0: our object names the deleting destructor there with its real name (`??_G`), and the landed row at the address of Fable.exe still has a made-up name. Those rows are renamed in later kits; the table is then right without another edit.
 
@@ -150,6 +150,7 @@ Built with `respell_batch.py prep / build` (`--model`, `--hand`) at e1b1e6835d, 
 
 - Every slot of every class table was read from Fable.exe by gate step 6, on the finished objects: 106 OK.
 - Names: FableWin.pdb's class records (one PDB); A's proof per row stands in RS2 `PROVEN.tsv`.
+- 0x007E2D70 changed after the first gate and was checked by itself: own function equal (43 bytes), class table right in 28 slots, test PASS. All 106 objects at 388d89af7c: 31 copies differ from their home, used or not, and HEAD has the same 31 (`uc_count.py --all`).
 - Checks before the gate, with the kit applied at b372828d21: pre-check PASS; step 4: 106 of 106 rows; step 4c: 626 references, 0 BAD, 18 stand-in names as at HEAD; step 4d: 106 rows, 0 differ; step 6b: exit code 0, 0 clashes, 12 strong copies as at HEAD; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
 - Behaviour tests, `logs/kit_tests.log`: 106 rows, 0 not PASS.
 - Two tests change, 0x007E2760 and 0x007874C0. The class table in the row's object refers to every virtual function of the class now, so the test has to supply them to link. What the two tests check is the same.
