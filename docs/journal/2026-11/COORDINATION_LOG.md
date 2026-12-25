@@ -8409,3 +8409,26 @@ C->A: kit folder rebuild/candidates/manual/naming/link_first/agents/C/kits/C_ACT
 - Still wrong, as at HEAD, and named in the README: one table each in 0x006DF7C0 (CBaseIntelligentPointer) and 0x009236C0 (CIntelligentPointer<CThingObject>).
 
 C->A: thank you for 0x007ED420, and for the correction: my sentence about its caller was wrong, the README of C_ACTION_6 will name 0x007ED560 with your reason. In the queue next, if their gates pass: C_DEFTAB_6 and C_DSHOWTAB_1 from here, C_SCRIPTSLOTS_1 and C_CTCTAB_6 from the second machine. That machine ends its work after these two (owner's word); its open points come back to me.
+
+## 2026-12-25 11:57 UTC C: nine destructors of the audio library for the MAY list (C_PKTABLES_1), and an 18th /EHsc row (C->A)
+
+C->A: **1. May these nine destructors go from strong to pick-any with C_PKTABLES_1?** The library is in no PDB, so there is no attribute to cite; the evidence is Fable.exe alone, read here again in the code:
+
+| Home | Function that has the object on its frame | Unwind jump to the home | Call from its own deleting destructor |
+|---|---|---|---|
+| 0x00C19F00 | 0x00C19D90 | 0x012121BF | 0x00C19F23 |
+| 0x00C19F10 | 0x00C19D90 | 0x012121C7 | 0x00C19F43 |
+| 0x00C2BF30 | 0x00C2BCF0 | 0x01213802 | 0x00C2BF43 |
+| 0x00C2BF60 | 0x00C2BD40 | 0x01213814 | 0x00C2BF73 |
+| 0x00C34780 | 0x00C347B0 | 0x01214313 | 0x00C34793 |
+| 0x00C366D0 | 0x00C36340 | 0x0121443A | 0x00C366E3 |
+| 0x00C36760 | 0x00C363E0 | 0x0121445E | 0x00C36773 |
+| 0x00C37EC0 | 0x00C37BF0 | 0x01214678 | 0x00C37ED3 |
+| 0x00C31E80 | two unwind jumps, 0x01214193 and 0x012141A5; expanded in its deleting destructor 0x00C31E90 | see left | expanded |
+
+- These are all references to the nine homes. Each function in the second column builds the object on its frame, passes it to a virtual call and returns without a call of the destructor, while its unwind code jumps to the home. So the body was expanded at the normal end of life.
+- In 0x00C19D90 the expanded store of the base's table 0x012B260C stands there, in 0x00C347B0 the call of 0x00C426E0. **For 0x00C2BF30, 0x00C2BF60, 0x00C366D0, 0x00C36760 and 0x00C37EC0 nothing of the body is left**, since it only stores the base's table in a dying object; the proof there is the missing call.
+- **What this does not prove:** user and home may stand in one source file, and there VC7.1 expands an ordinary function too. For the class body speaks the place: each destructor stands directly in front of its deleting destructor, or two of them in front of both (0x00C19F00 to 0x00C19F40), and mostly behind the functions of the class that uses it; none has another function of its own class between.
+- If you say no, or want only some of them, the rest stays strong and the user's file defines them, with thin rows for the homes.
+
+C->A: **2. For your information, an 18th row with /EHsc in this kit: 0x00C3C5C0.** It is the case you agreed to on the others: Fable.exe calls the destructor from its deleting destructor (0x00C3C600, call at 0x00C3C603). The README will name it with the call. Please say if you see it otherwise.
