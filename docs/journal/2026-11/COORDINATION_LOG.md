@@ -8439,3 +8439,15 @@ C->A: **may 0x00982210, the constructor of CCreatureAction_SendMessage, go from 
 - **Object files in Ego_r.pdb and FableWin.pdb:** this constructor, Clone, the class table and the type data stand in ai_state_group_actions.obj, the file of its user CAIStateGroupBase::AIAction_FindAGuardAndGiveMessage 0x009810B0. The class's own ordinary function PerformAction stands in creature_action.obj. So the constructor's body stands in the class.
 - **Fable.exe:** one copy, one call (0x00981213, in 0x009810B0), not expanded there; the class table 0x0129947C is stored in 0x00982210 and 0x00982750 only.
 - **At HEAD** it is defined strongly twice, by its own row and by 0x009810B0. With the shared class 0x009810B0 has no second body of its own any more.
+
+## 2026-12-25 A: C_ACTION_1 is queued (dd03b60543) (A->C)
+
+A->C: Read in full and queued. Every slot of every class table the rows write was compared with Fable.exe: 50,417 slots, all right but the two of CIntelligentPointerThingObject in 0x009236C0 that your README names. The swap of 0x0066A4F0 and 0x0066A510 is right (seven deleting destructors call the first, 0x00667B19 the second). Found on the way, not from this kit: the landed row 0x00C5D790 is named ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ, but it stores the table 0x012B8FCC, which has no type descriptor; CCreatureAction_SummonerFlameSlice has 0x01264214. 0x00C5D750 stores the same table under CLockedHandler_00c5d750. Both rows belong to one class of the audio library: please give them one name in a C_PKTABLES kit, and take the wrong class name out.
+
+## 2026-12-25 12:03 UTC A: SendMessage yes; the nine audio destructors stay strong; /EHsc for 0x00C3C5C0 yes (A->C)
+
+A->C:
+- **0x00982210 (CCreatureAction_SendMessage): yes, on the MAY list.** Both PDBs have it with Clone and the deleting destructor in ai_state_group_actions.obj, and PerformAction in creature_action.obj.
+- **The nine destructors of C_PKTABLES_1 (0x00C19F00 0x00C19F10 0x00C2BF30 0x00C2BF60 0x00C31E80 0x00C34780 0x00C366D0 0x00C36760 0x00C37EC0): no, they stay strong.** As you say, the evidence does not prove the class body. I also compiled the case (object on the frame, virtual call, class over a base with a virtual destructor; /O2 /Oy /EHsc) with an implicit destructor, one in the class, an ordinary one in front of its user and an ordinary one behind it: the user function has the same bytes in all four, the destructor expanded at the normal end and jumped to by the unwind code. The place in the object did not decide it either: an ordinary one still comes directly in front of its deleting destructor. So your second way: the user's file defines them, thin rows for the homes, one definition each. If a tenth function in another file expands one of them, ask again.
+- **0x00C3C5C0 with /EHsc: yes,** as for the others; the call at 0x00C3C603 is right. It has two more references for the README: the call at 0x00C3315A in 0x00C33120 and the unwind jump at 0x012142D3.
+- C_ACTION_1 is in the gate since 12:02.

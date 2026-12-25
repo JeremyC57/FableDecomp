@@ -1,0 +1,105 @@
+address	head_leaf	new_leaf	map_old	map_new
+00667450	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ	??1CCombatAction_GenericStrikeResponse@@UAE@XZ
+0066a4f0	?DestVal_Music_B@@YIXPAUObj@@PAX@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+0066a510	?DestroyMembers@CObject_0066a510@@QAEXXZ	??1CCombatAction_GenericStrikeResponse@@UAE@XZ
+006dd8f0	?FinishAction@CCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEXXZ	?FinishAction@CCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEXXZ
+006df7c0	??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z	??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z
+006df8c0	??_GCCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z	??_GCCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z
+006dfcb0	?Clone@CCreatureAction_ShowToSheatheTrophy@@QAEPAVCCreatureAction_ShowTrophy@@XZ	?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ
+006f5530	??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ	??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ
+006f5690	??0CCombatAction_StrikeResponseMazeDoForcePush@@QAE@XZ	??0CCombatAction_StrikeResponseMazeDoForcePush@@QAE@XZ
+006f5720	?SetHitter@CCombatAction_GenericStrikeResponseBase@@QAEXPAVCBaseObject@@@Z	?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@
+006f5790	??0CCombatAction_StrikeResponseScorpionKing@@QAE@XZ	??0CCombatAction_StrikeResponseScorpionKing@@QAE@XZ
+006f5a40	??0CCreatureAction_BanditKingGetHit@@QAE@XZ	??0CCreatureAction_BanditKingGetHit@@QAE@XZ
+006f5a70	??0CCreatureAction_HobbeSpellcasterAim@@QAE@XZ	??0CCreatureAction_HobbeSpellcasterAim@@QAE@XZ
+006f5ac0	??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ	??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ	??0C3DAnimFileHelpersChunk@N_008bfa40@@QAE@XZ	??0CCreatureAction_GenericFireProjectileWeapon@@QAE@XZ
+006f5b00	??0CCreatureAction_NymphGetHit@@QAE@XZ	??0CCreatureAction_NymphGetHit@@QAE@XZ
+006f5b20	??0CCreatureAction_NymphGetHitDie@@QAE@XZ	??0CCreatureAction_NymphGetHitDie@@QAE@XZ
+006f5b50	??0CCreatureAction_SummonerFlameSlice@@QAE@XZ	??0CCreatureAction_SummonerFlameSlice@@QAE@XZ
+006f5c10	?StatRegisterClass@CCreatureActionBase@@SIXXZ	?StatRegisterClass@CCreatureActionBase@@SIXXZ
+006f7e20	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+006f7e60	??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z	??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z
+006f7e80	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z	??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+006f7ea0	??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z	??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z
+006f7ec0	?CCombatAction_StrikeResponseMazeDoForcePush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseMazeDoForcePush@@HI@Z	??_GCCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z	?CCombatAction_StrikeResponseMazeDoForcePush_dtor@@YIXPAVCCombatAction_StrikeResponseMazeDoForcePush@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+006f7ee0	??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z	??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z
+006f7f00	?CCombatAction_StrikeResponseScorpionKing_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseScorpionKing@@HI@Z	??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z	?CCombatAction_StrikeResponseScorpionKing_dtor@@YIXPAVCCombatAction_StrikeResponseScorpionKing@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+006f7f20	??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z	??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z
+006f7f50	??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z	??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z
+006f7f70	??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z	??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z
+006f7ff0	??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z	??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z
+006f8050	??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z	??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z
+006f8070	??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z	??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z
+006f8090	??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z	??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z
+006f80b0	??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z	??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z
+006f80d0	??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z	??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z
+006f80f0	?CCreatureAction_BanditKingGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BanditKingGetHit@@HI@Z	??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z	?CCreatureAction_BanditKingGetHit_dtor@@YIXPAVCCreatureAction_BanditKingGetHit@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+006f8110	?CCreatureAction_HobbeSpellcasterAim_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z
+006f8140	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+006f8160	?CCreatureAction_NymphGetHit_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHit@@HI@Z	??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z	?CCreatureAction_NymphGetHit_dtor@@YIXPAVCCreatureAction_NymphGetHit@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+006f8180	?CCreatureAction_NymphGetHitDie_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphGetHitDie@@HI@Z	??_GCCreatureAction_NymphGetHitDie@@UAEPAXI@Z	?CCreatureAction_NymphGetHitDie_dtor@@YIXPAVCCreatureAction_NymphGetHitDie@@@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+006f81a0	?CCreatureAction_SummonerFlameSlice_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+006f81d0	??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z	??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z
+006f81f0	??_GCCreatureAction_SummonerDie@@UAEPAXI@Z	??_GCCreatureAction_SummonerDie@@UAEPAXI@Z
+006f8210	?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ
+006f8390	?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@XZ
+006f8500	?Clone@CCombatAction_StrikeResponseScorpionKing@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ
+006f8560	??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	??0CBase_0062f3b0@@QAE@ABU0@@Z	??0CCombatActionBase@@QAE@ABV0@@Z
+006f8560	??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+006f8830	?Clone@CCreatureAction_BanditKingGetHit@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ
+006f8890	??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z	??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z	??0CBase_0062f3b0@@QAE@ABU0@@Z	??0CCombatActionBase@@QAE@ABV0@@Z
+006f8890	??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z	??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+006f88e0	?Clone@CCreatureAction_HobbeSpellcasterFire@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ
+006f8940	??0CCreatureAction_NymphGetHit@@QAE@ABV0@@Z	??0CCreatureAction_NymphGetHit@@QAE@ABV0@@Z
+006f8980	?Clone@CCreatureAction_NymphGetHitDie@@QAEPAUCBase_006f83c0@@XZ	?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ	??0CBase_006f83c0@@QAE@ABU0@@Z	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+00718710	??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z
+00718790	?CCreatureAction_ReloadMissileWeapon_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z
+00719dd0	??0CCreatureAction_ReloadMissileWeapon@@QAE@ABV0@@Z	??0CCreatureAction_ReloadMissileWeapon@@QAE@ABV0@@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThingObject@@@@6B@
+0074ace0	?UpdateUndead@CTCCreatureGenerator@@IAEXXZ	?UpdateUndead@CTCCreatureGenerator@@IAEXXZ
+0074dac0	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+0074de10	??_GCCreatureAction_UndeadRiseUp@@UAEPAXI@Z	??_GCCreatureAction_UndeadRiseUp@@UAEPAXI@Z
+0074df80	?Clone@CCreatureAction_UndeadRiseUp@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ
+008440c0	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z	?GetTableAnimation@@YIPAVCAnimationEntry@@PAVCThingCreatureBase@@J@Z	?GetRandomAnimFromName@CCreatureActionBase@@KIABVCAnimationEntry@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+008440c0	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@JJ@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z	??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMPAVCAnimationEntry@@ABVCSoundPair@@JJ@Z	??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z
+008ae160	??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008b8260	??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0_N@Z	??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0_N@Z
+008b8310	??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z	??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+008b87c0	?CCreatureAction_ProjectileCrouch_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ProjectileCrouch@@HI@Z	??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+008b8a10	??0CCreatureAction_ProjectileCrouch@@QAE@ABV0@@Z	??0CCreatureAction_ProjectileCrouch@@QAE@ABV0@@Z
+008b9010	?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ	?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ
+008bbb10	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@XZ	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@XZ	??0CCreatureActionBase@@QAE@J@Z	??0CCombatActionBase@@IAE@J@Z
+008bd0b0	??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z
+008bd880	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z	??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z
+008beb40	?Clone@CCreatureAction_BeingForcePushed@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_BeingForcePushed@@UBEPAVCCreatureActionBase@@XZ
+008c2cb0	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@0JJ@Z	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@AAVCThingCreatureBase@@PAV1@JJ@Z
+008c3bc0	?CCreatureAction_BriarRoseConcentrateOutof_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BriarRoseConcentrateOutof@@HI@Z	??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z
+008c3d60	?Clone@CCreatureAction_BriarRoseConcentrateOutof@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ
+008f4cb0	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+008f4d00	??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+008f4d60	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z
+008f56a0	?CCreatureAction_DragonFlight_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFlight@@HI@Z	??_GCCreatureAction_DragonFlight@@UAEPAXI@Z
+008f5740	?Clone@CCreatureAction_DragonFlight@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_DragonFlight@@UBEPAVCCreatureActionBase@@XZ
+00906ac0	??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z
+00906b00	??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z	??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z
+00909e30	?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ	?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+0090a1f0	?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ	?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ	??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+00922ee0	??0CCreatureAction_RemoveFoodFromTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z
+009236c0	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?Update@CAIStateGroup_ServeFood@@MAEXXZ	??0CCreatureAction_RemoveFoodFromTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+009236c0	?Update@CAIStateGroup_ServeFood@@MAEXXZ	?Update@CAIStateGroup_ServeFood@@MAEXXZ	??0CCreatureAction_PutDownTankard@@QAE@PAVCThingCreatureBase@@@Z	??0CCreatureAction_AddFoodToTable@@QAE@AAVCThingCreatureBase@@@Z
+00923b60	?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z
+00923bb0	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
+00947b70	??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_PickUpTankard@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z
+0094b350	?CCreatureAction_PickUpTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z
+0094b6a0	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ
+00951430	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ	?IntoGroundSwoop@CAIStateGroup_JackDragon@@AAEXXZ
+009537b0	??0CCreatureAction_DragonBurninateInto@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@MM22@Z	??0CCreatureAction_DragonBurninateInto@@QAE@AAVCThingCreatureBase@@AAV?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@AAVC3DVector@@MM22@Z
+00953a40	??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z	??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z
+00953df0	??0CCreatureAction_DragonBurninateInto@@QAE@ABV0@@Z	??0CCreatureAction_DragonBurninateInto@@QAE@ABV0@@Z	??0CVectorC3DVector@@QAE@ABU0@@Z	??0?$vector@VC3DVector@@V?$allocator@VC3DVector@@@std@@@std@@QAE@ABV01@@Z
+00967930	?PickUpJug@CAIStateGroup_TavernServer@@QAE_NXZ	?PickUpJug@CAIStateGroup_TavernServer@@QAE_NXZ	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@J@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z
+00968040	??_GCCreatureAction_PickUpJug@@UAEPAXI@Z	??_GCCreatureAction_PickUpJug@@UAEPAXI@Z
+009680d0	?Clone@CCreatureAction_PickUpJug@@QAEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_PickUpJug@@UBEPAVCCreatureActionBase@@XZ
+0096c9a0	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@W4EPickUpMode@@@Z	??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z
+0096c9a0	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	??_7CCreatureAction_PickUpFoodAtTable@@6B@	??_7CCreatureAction_StartEatingAtTable@@6B@
+0096d480	?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z
+0096d4d0	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ	?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
+008be170	??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z	??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z
