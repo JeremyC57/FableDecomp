@@ -5549,3 +5549,4 @@ date	account	item	kind	status	note
 2026-12-25	C	008ccd70,008df510,008e06e0	naming	claimed	kit C_ACTION_10 (builder CB2): move over from C_SIG_4
 2026-12-25	C	00917130	naming	claimed	kit C_ACTION_9 (builder CB2): caller of 0x00915890
 2026-12-25	C	00c2bf30,00c2bf40,00c2bf60,00c2bf70	naming	claimed	kit C_PKTABLES_1 (builder CB1): destructors and deleting destructors of two visitor classes; slot 1 of the class tables 0x012B44B8 and 0x012B44C0
+2026-12-25	C	00689df0	naming	claimed	kit C_UITABLES_4 (builder CB1): last reader of 0x013B8AB0 under its old name (A 2026-12-25 09:16 UTC)
