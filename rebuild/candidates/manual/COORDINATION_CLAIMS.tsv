@@ -5643,3 +5643,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00c361f0,00c44b40,00c61c50,engine/CAmbientCube.h,libpk/CAmbientEvent.h,libpk/CResourceLists.h	naming	claimed	kit C_PKTABLES_5 (builder CB1): callees of the grid visitors with their real class; opt-ins off by default (the two libpk headers moved from R1_HEADERS_1)
 2026-12-25	C	00c457e0	naming	claimed	taken from ED1 (CALLS_3) for kit C_PKTABLES_5 (builder CB1): CAmbientCube::ResetDistances, one caller 0x00C361F0
 2026-12-25	C	stlport/fable_list_base_decl.h	naming	claimed	kit C_LISTBASE_1 (builder CB1): new small header, one declaration of _List_base for two rows
+2026-12-25	C	engine/CSalMixer.h,libpk/CAmbientSoundList.h	naming	claimed	headers of kits C_SALTABS_1 (one switch, off by default) and C_PKLISTS_2 (new header, cut out of libpk/CResourceLists.h), builder CB1
