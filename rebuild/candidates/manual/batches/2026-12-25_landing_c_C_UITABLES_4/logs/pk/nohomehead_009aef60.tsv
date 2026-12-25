@@ -1,0 +1,9 @@
+??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+??0__false_type@std@@QAE@XZ
+??A?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEAAVCWideString@@I@Z
+?GetPathname@CDiskFileWin32@@QBE?AVCWideString@@XZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?begin@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAEPAVCWideString@@XZ
+?end@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEPBVCWideString@@XZ
+?size@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QBEIXZ

@@ -6938,6 +6938,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = 'FSE2_00596CCE_TEST PASS'
     }
     [pscustomobject]@{
@@ -6952,6 +6953,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00597006_TEST PASS'
     }
     [pscustomobject]@{
@@ -6959,6 +6961,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00599d5c_TEST PASS'
     }
     [pscustomobject]@{
@@ -273594,6 +273597,7 @@ $catalog = @(
         Module = 'NUISystem::CFrontEndManager'
         Source = '00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp'
         TestSource = '00/59/NUISystemCFrontEndManager_Update_00599e3f_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /GS'
         PassPattern = '00599e3f_TEST PASS'
     }
     [pscustomobject]@{

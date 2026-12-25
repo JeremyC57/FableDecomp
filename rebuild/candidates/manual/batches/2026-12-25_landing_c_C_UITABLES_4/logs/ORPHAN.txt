@@ -1,0 +1,16 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13865 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 40134 landed candidate objects
+orphan check: preprocessor cache 41927 hits, 490 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40074 hits (2283 of them thin rows read from their unit), 60 compiled ($S/orphan_cache)
+  ??0?$map@VCWideString@@_N@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHoverable_ProcessEvent@@YIXPAXHH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CFrontEndManager@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?EditActive_013b8ab0@@3_NA: 0 landed objects define or reference it, 0 not cleared
+  ?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Update@CFrontEndManager@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ: 0 landed objects define or reference it, 0 not cleared

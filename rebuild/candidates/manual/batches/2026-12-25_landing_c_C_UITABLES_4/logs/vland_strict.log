@@ -1,0 +1,49 @@
+addr       parity           behav  name
+00401690   RELOCATION_MATCH PASS   GetPathname
+00596763   RELOCATION_MATCH PASS   GotoNextScreen
+00598463   RELOCATION_MATCH PASS   RefreshAvailableSavedGamesForProfile
+005ad571   RELOCATION_MATCH PASS   ConstructTradeDescription
+005ce0e6   WARN RELOC_NAME: ??0?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z -> 005d84b6 labelled 'DoublyLinkedList_InitSentinelNode'
+005ce0e6   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ -> 005d864b labelled 'std::list<T_005d864b>::~list'
+005ce0e6   RELOCATION_MATCH PASS   ConstructPersonalityList
+00599d5c   RELOCATION_MATCH PASS   DoPressStart
+
+WINS: 6
+  00401690 RELOCATION_MATCH CDiskFileWin32::?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ
+  00596763 RELOCATION_MATCH NUISystem::CFrontEndManager::?GotoNextScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@_N@Z
+  00598463 RELOCATION_MATCH NUISystem::CFrontEndManager::?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ
+  005ad571 RELOCATION_MATCH CTCInventoryTrade::?ConstructTradeDescription@CTCInventoryTrade@@QAEPAVCComponent@NUISystem@@JK_N0@Z
+  005ce0e6 RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityList@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  00599d5c RELOCATION_MATCH NUISystem::CFrontEndManager::?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ
+addr       parity           behav  name
+0055b9d0   WARN STANDIN_LEAF ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z (catalog NUISystem::CHoverable::Update; names another function)
+0055b9d0   MATCH            PASS   Update
+00596cce   RELOCATION_MATCH PASS   RefreshAvailableProfiles
+00598a1c   WARN RELOC_NAME: ?GetDisplayModes@CUserProfileManager@@QBEABV?$vector@VCDisplayModeDesc@@V?$allocator@VCDisplayModeDesc@@@std@@@std@@XZ -> 00406880 labelled 'NCreatureMode::CModeBlock::GetAnimFilter'
+00598a1c   RELOCATION_MATCH PASS   BuildComponents
+005b76d1   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ -> 005bb090 labelled '_global::StdList_Dtor_005bb090'
+005b76d1   RELOCATION_MATCH PASS   ConstructScreen
+005d1f0c   WARN RELOC_NAME: ??0?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@VCWideString@@J@std@@@1@@Z -> 005d84b6 labelled 'DoublyLinkedList_InitSentinelNode'
+005d1f0c   WARN RELOC_NAME: ??1?$_List_base@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@std@@QAE@XZ -> 005d864b labelled 'std::list<T_005d864b>::~list'
+005d1f0c   RELOCATION_MATCH PASS   ConstructPersonalityListPC
+
+WINS: 5
+  0055b9d0 MATCH NUISystem::CHoverable::?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+  00596cce RELOCATION_MATCH NUISystem::CFrontEndManager::?RefreshAvailableProfiles@CFrontEndManager@NUISystem@@IAEJXZ
+  00598a1c RELOCATION_MATCH NUISystem::CFrontEndManager::?BuildComponents@CFrontEndManager@NUISystem@@QAEX_N@Z
+  005b76d1 RELOCATION_MATCH CTCInventoryClothing::?ConstructScreen@CTCInventoryClothing@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+  005d1f0c RELOCATION_MATCH CTCInventoryStats::?ConstructPersonalityListPC@CTCInventoryStats@@UAEPAVCComponent@NUISystem@@PAV23@@Z
+addr       parity           behav  name
+005955ab   RELOCATION_MATCH PASS   GetProfileNames
+00597006   RELOCATION_MATCH PASS   RefreshAvailableProfilesForDelete
+00599e3f   RELOCATION_MATCH PASS   Update
+005b8743   WARN RELOC_NAME: ??1?$_Rb_tree@W4EClothingSuitPart@@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@U?$less@W4EClothingSuitPart@@@3@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@_N@std@@@3@@std@@QAE@XZ -> 005bb090 labelled '_global::StdList_Dtor_005bb090'
+005b8743   RELOCATION_MATCH PASS   ConstructScreenPC
+005cd6b7   RELOCATION_MATCH PASS   ConvertMap
+
+WINS: 5
+  005955ab RELOCATION_MATCH NUISystem::CFrontEndManager::?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+  00597006 RELOCATION_MATCH NUISystem::CFrontEndManager::?RefreshAvailableProfilesForDelete@CFrontEndManager@NUISystem@@IAEJXZ
+  00599e3f RELOCATION_MATCH NUISystem::CFrontEndManager::?Update@CFrontEndManager@NUISystem@@QAEXM@Z
+  005b8743 RELOCATION_MATCH CTCInventoryClothing::?ConstructScreenPC@CTCInventoryClothing@@QAEPAVCComponent@NUISystem@@PAV23@@Z
+  005cd6b7 RELOCATION_MATCH CTCInventoryStats::?ConvertMap@CTCInventoryStats@@QAEXABV?$map@KJU?$less@K@std@@V?$allocator@U?$pair@$$CBKJ@std@@@2@@std@@AAV?$list@U?$pair@VCWideString@@J@std@@V?$allocator@U?$pair@VCWideString@@J@std@@@2@@3@@Z

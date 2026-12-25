@@ -16,6 +16,9 @@
 // CursorPos +0x168, LeftMostCharacter +0x16C, RightMostCharacter +0x170, Adjustment +0x174, Active +0x178, IsPasswordBox
 // +0x179, UsesIME +0x17A, DisallowSpaceAsFirstChar +0x17B, DeleteAllOnKeyPress +0x17C, MaxLength +0x180,
 // AllowedCharacters +0x184, ForbiddenCharacters +0x188; sizeof 0x18C.
+#ifdef FABLE_RETAIL_CEDITBOX_ISANEDITBOXACTIVE_ONLY   // opt-in (kit C_UITABLES_4, row 0x00689DF0): only the static flag, for a file with its own model of CManager and C2DVector
+namespace NUISystem { class CEditBox { public: static bool IsAnEditBoxActive; }; }         // 0x013B8AB0
+#else
 #include "engine/NUISystem_CChangingStateComponent.h"
 namespace NUISystem {
 class CEditBox : public CChangingStateComponent {
@@ -61,4 +64,5 @@ protected:
 };
 }
 FABLE_STATIC_ASSERT_AT(60, sizeof(NUISystem::CEditBox) == 0x18c);
+#endif
 #endif

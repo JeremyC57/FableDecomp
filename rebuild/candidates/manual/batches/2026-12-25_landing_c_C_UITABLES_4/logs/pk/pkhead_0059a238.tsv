@@ -1,0 +1,12 @@
+# leaf ?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??8CWideString@@QBE_NABV0@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?StartGame@CNewFrontendGameComponent@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CNewFrontendGameComponent@@SIPAV1@XZ
+NEQ	NEQ	0059b5d7	a,b	strong	17	69	y	y	??A?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAEAAPAVCComponent@NUISystem@@ABW4FRONTEND_SCREEN@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCDataBank@NGameText@@@@QBEAAVCDataBank@NGameText@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?empty@?$list@PAVCActionParam@NUISystem@@@std@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?front@?$list@PAVCActionParam@NUISystem@@@std@@QAEAAPAVCActionParam@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?back@?$list@PAVCActionParam@NUISystem@@@std@@QAEAAPAVCActionParam@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsAllocated@?$CTBaseSingleton@VCFileInstaller@@@@SI_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCAction@NUISystem@@@@QBEPAVCAction@NUISystem@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ

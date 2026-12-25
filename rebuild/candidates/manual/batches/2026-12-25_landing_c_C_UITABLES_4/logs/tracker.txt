@@ -1,0 +1,13 @@
+moves 10 expected 10
+
+MOVE	0040f0a0	split_unknown	->	agree_std	1	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z
+MOVE	00486055	split_unknown	->	split_fixable	3	?map@map_T_00486055@std@@QAEPAU12@XZ
+MOVE	0055b9d0	split_fixable	->	agree_pdb	1	?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	005954ad	split_fixable	->	agree_pdb	1	??1CFrontEndManager@NUISystem@@UAE@XZ
+MOVE	005955ab	split_fixable	->	agree_pdb	1	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+MOVE	0059a238	agree_unverified	->	agree_pdb	1	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+MOVE	0059b32a	split_unknown	->	split_fixable	2	?map@map_T_0059b32a@std@@QAEPAU12@XZ
+MOVE	0059b5c2	agree_unverified	->	agree_pdb	1	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z
+MOVE	0059b641	agree_unverified	->	agree_pdb	1	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z
+MOVE	013b8ab0	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

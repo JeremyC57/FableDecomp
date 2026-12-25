@@ -1,0 +1,11 @@
+??0?$map@VCWideString@@_N@std@@QAE@XZ	00486055
+??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@QAE@XZ	0059b32a
+?Action@CFrontEndManager@NUISystem@@QAEXABV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238
+?CHoverable_ProcessEvent@@YIXPAXHH@Z	0055b9d0
+?Compare_Unsigned16Array@CWideString@@SA_NPBX0@Z	0040f0a0
+?Dtor@CFrontEndManager@@QAEXXZ	005954ad
+?EditActive_013b8ab0@@3_NA	013b8ab0
+?GetProfileNames@CFrontEndManager@NUISystem@@QAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	005955ab
+?ScalarDeletingDestructor@CFrontEndManager@@QAEPAXI@Z	0059b641
+?Update@CFrontEndManager@@QAEXH@Z	0059b5c2
+?top@CScreenStack@NUISystem@@QAEAAPAVCComponent@2@XZ	0059b039

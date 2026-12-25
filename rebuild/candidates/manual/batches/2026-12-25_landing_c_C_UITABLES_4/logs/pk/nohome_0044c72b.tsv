@@ -1,0 +1,8 @@
+??0?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@PAVCWideString@@@Z
+??0?$allocator@VCWideString@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCWideString@@@std@@QAE@XZ
+??0?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@ABV?$allocator@VCWideString@@@1@@Z
+??1?$_STLP_alloc_proxy@PAVCWideString@@V1@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ
+??1?$allocator@VCWideString@@@std@@QAE@XZ
+??1CDefClassInit@@QAE@XZ
+?deallocate@?$allocator@VCWideString@@@std@@QAEXPAVCWideString@@I@Z

@@ -1,0 +1,86 @@
+addr       parity           behav  name
+0044c72b   WARN SHARED_HEADER_AVAILABLE CTextureReplacementDef (engine/CTextureReplacementDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CPlayerDef (engine/CPlayerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CThingGroupDef (engine/CThingGroupDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CEngineThemeDef (engine/CEngineThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CBrainDef (engine/CBrainDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSoundThemeDef (engine/CSoundThemeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CThingNoiseDef (engine/CThingNoiseDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CObjectFamilyDef (engine/CObjectFamilyDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CFactionDef (engine/CFactionDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CControlsDef (engine/CControlsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraModeDef (engine/CCameraModeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCameraManagerDef (engine/CCameraManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionPersonalityDef (engine/COpinionPersonalityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionManagerDef (engine/COpinionReactionManagerDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionReactionMaskDef (engine/COpinionReactionMaskDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE COpinionSourceDef (engine/COpinionSourceDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesAssassinRushDef (engine/CSpecialAbilitiesAssassinRushDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBattleChargeDef (engine/CSpecialAbilitiesBattleChargeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesSummonSpellDef (engine/CSpecialAbilitiesSummonSpellDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDef (engine/CSpecialAbilitiesDrainLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesHealLifeDef (engine/CSpecialAbilitiesHealLifeDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesGhostSwordDef (engine/CSpecialAbilitiesGhostSwordDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesLightningSpellDef (engine/CSpecialAbilitiesLightningSpellDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesElectrocutedEffectDef (engine/CSpecialAbilitiesElectrocutedEffectDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagePeopleDef (engine/CVillagePeopleDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CVillagerInteractionsDef (engine/CVillagerInteractionsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CAttackPatternDef (engine/CAttackPatternDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CHitLocationsDef (engine/CHitLocationsDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CCoopSpiritDef (engine/CCoopSpiritDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CDragonActionHoverDef (engine/CDragonActionHoverDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesDrainLifeDataDef (engine/CSpecialAbilitiesDrainLifeDataDef.h)
+0044c72b   WARN SHARED_HEADER_AVAILABLE CConfigOptionsDefaultsDef (engine/CConfigOptionsDefaultsDef.h)
+0044c72b   RELOCATION_MATCH PASS   InitAndCompile
+00599d5c   RELOCATION_MATCH PASS   DoPressStart
+0059b641   WARN STANDIN_LEAF ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z (catalog NUISystem::CFrontEndManager::`scalar_deleting_destructor'; names another function)
+0059b641   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009af480   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009af480   WARN RELOC_NAME: ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> 00999c50 labelled 'CAFile::StartFileScan'
+009af480   RELOCATION_MATCH PASS   DoCompilePathList
+
+WINS: 4
+  0044c72b RELOCATION_MATCH CGameDefinitionManager::?InitAndCompile@CGameDefinitionManager@@UAEXXZ
+  00599d5c RELOCATION_MATCH NUISystem::CFrontEndManager::?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ
+  0059b641 RELOCATION_MATCH NUISystem::CFrontEndManager::??_GCFrontEndManager@NUISystem@@UAEPAXI@Z
+  009af480 RELOCATION_MATCH CDefinitionManager::?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@ABVCCharString@@@Z
+addr       parity           behav  name
+005953e2   WARN RELOC_NAME: ??0?$stack@PAVCComponent@NUISystem@@V?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@std@@QAE@XZ -> 0059b310 labelled 'CGameEvent::AddUBYTE'
+005953e2   RELOCATION_MATCH PASS   CFrontEndManager
+0059a238   RELOCATION_MATCH PASS   Action
+00689df0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputEvent (engine/CInputEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CProcessedInput (engine/CProcessedInput.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CManager (engine/CManager.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CGameEvent (engine/CGameEvent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayerGui (engine/CPlayerGui.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventoryMap (engine/CTCInventoryMap.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CTCInventory (engine/CTCInventory.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CThingPlayerCreature (engine/CThingPlayerCreature.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CPlayer (engine/CPlayer.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessGameBase (engine/CInputProcessGameBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventoryBase (engine/CInputProcessInventoryBase.h)
+00689df0   WARN SHARED_HEADER_AVAILABLE CInputProcessInventory (engine/CInputProcessInventory.h)
+00689df0   RELOCATION_MATCH PASS   ProcessInput
+
+WINS: 3
+  005953e2 RELOCATION_MATCH NUISystem::CFrontEndManager::??0CFrontEndManager@NUISystem@@QAE@XZ
+  0059a238 RELOCATION_MATCH NUISystem::CFrontEndManager::?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  00689df0 RELOCATION_MATCH CInputProcessInventory::?ProcessInput@CInputProcessInventory@@UAEXABVCInputEvent@@AAVCProcessedInput@@@Z
+addr       parity           behav  name
+00597bf2   WARN SHARED_HEADER_AVAILABLE CUserProfileManager (engine/CUserProfileManager.h)
+00597bf2   WARN SHARED_HEADER_AVAILABLE CVirtualKeyboard (engine/CVirtualKeyboard.h)
+00597bf2   WARN SHARED_HEADER_AVAILABLE CFrontEndManager (engine/CFrontEndManager.h)
+00597bf2   RELOCATION_MATCH PASS   GotoPreviousScreen
+0059b5c2   MATCH            PASS   ProcessEvent
+009aef60   WARN SHARED_HEADER_AVAILABLE CSymbolMap (engine/CSymbolMap.h)
+009aef60   WARN SHARED_HEADER_AVAILABLE CDefinitionManager (engine/CDefinitionManager.h)
+009aef60   WARN RELOC_NAME: ?ScanFirstFile@@YI_NABVCWideString@@AAUCFileScanState@@AAV1@@Z -> 00999c50 labelled 'CAFile::StartFileScan'
+009aef60   RELOCATION_MATCH PASS   CreateSymbolsFromPathList
+
+WINS: 3
+  00597bf2 RELOCATION_MATCH CFrontEndManager::?GotoPreviousScreen@CFrontEndManager@NUISystem@@QAEX_N@Z
+  0059b5c2 MATCH NUISystem::CFrontEndManager::?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z
+  009aef60 RELOCATION_MATCH CDefinitionManager::?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z
