@@ -1,0 +1,123 @@
+address	head_leaf	new_leaf	map_old	map_new
+0041a8d0	?Initialise@CSpriteInitialiseView@NUISystem@@QAEXXZ	?Initialise@CSprite@NUISystem@@UAEXXZ
+0041ab40	??1CSprite@NUISystem@@UAE@XZ	??1CSprite@NUISystem@@UAE@XZ
+0041b800	??0CSprite@NUISystem@@QAE@J@Z	??0CSprite@NUISystem@@QAE@J@Z	??_7CSprite@NUISystem@@6BCDraggableInterface@1@@	??_7CSprite@NUISystem@@6BCActionParam@1@@
+0041b800	??0CSprite@NUISystem@@QAE@J@Z	??0CSprite@NUISystem@@QAE@J@Z	??_7CSprite@NUISystem@@6BCDrawableInterface@1@@	??_7CSprite@NUISystem@@6BCObserver@1@@
+0041b800	??0CSprite@NUISystem@@QAE@J@Z	??0CSprite@NUISystem@@QAE@J@Z	??_7CSprite@NUISystem@@6BCComponentInterface@1@@	??_7CSprite@NUISystem@@6BCUIInterface@1@@
+0041b870	??0CSprite@NUISystem@@QAE@ABV01@@Z	??0CSprite@NUISystem@@QAE@ABV01@@Z
+0041c760	?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z	??_GCSprite@NUISystem@@UAEPAXI@Z	?Dtor@CSprite@@QAEXXZ	??1CSprite@NUISystem@@UAE@XZ
+0052cc50	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??_7CChangingStateComponent@NUISystem@@6BIComponentB@1@@	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@
+0052cc50	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@
+0052cc50	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??0CChangingStateComponent@NUISystem@@QAE@J@Z	??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@	??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@
+0052cca0	??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z	??0CChangingStateComponent@NUISystem@@QAE@ABV01@@Z
+0052ccf0	??1CChangingStateComponent@NUISystem@@UAE@XZ	??1CChangingStateComponent@NUISystem@@UAE@XZ
+0052d700	??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z	??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z
+0052d710	??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z	??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z
+0052d770	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_7CChangingStateComponent@NUISystem@@6BCComponentListener@1@@	??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@
+0052d770	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_7CChangingStateComponent@NUISystem@@6BCComponentObserver@1@@	??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@
+0052d770	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z	??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@	??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@
+0053e950	??1CScrollingViewport@NUISystem@@UAE@XZ	??1CScrollingViewport@NUISystem@@UAE@XZ
+0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	??0CScrollingViewport@NUISystem@@QAE@J@Z	??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryB_0053f120@@@	??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@
+0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	??0CScrollingViewport@NUISystem@@QAE@J@Z	??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryA_0053f120@@@	??_7CScrollingViewport@NUISystem@@6BCObserver@1@@
+0053f120	??0CScrollingViewport@NUISystem@@QAE@J@Z	??0CScrollingViewport@NUISystem@@QAE@J@Z	??_7CScrollingViewport@NUISystem@@6BIViewportPrimary_0053f120@@@	??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@
+005401b0	?SetActive@CEditBox@NUISystem@@QAEX_N@Z	?SetActive@CEditBox@NUISystem@@UAEX_N@Z	?EditActive_013b8ab0@@3_NA	?IsAnEditBoxActive@CEditBox@NUISystem@@2_NA
+005402c0	?GetTextComponent@CEditBox@NUISystem@@QAEPAVCComponent@2@XZ	?GetTextComponent@CEditBox@NUISystem@@UAEPAVCComponent@2@XZ
+005408f0	??1CEditBox@NUISystem@@UAE@XZ	??1CEditBox@NUISystem@@UAE@XZ
+00540d30	?SetAllowedCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z	?SetAllowedCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z
+00540d40	?SetForbiddenCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z	?SetForbiddenCharacters@CEditBox@NUISystem@@UAEXABVCWideString@@@Z
+00540d50	??_ECEditBox@NUISystem@@W3AEPAXI@Z	??_ECEditBox@NUISystem@@W3AEPAXI@Z
+00540d60	??_ECEditBox@NUISystem@@WBI@AEPAXI@Z	??_ECEditBox@NUISystem@@WBI@AEPAXI@Z
+00540dd0	?CEditBox_scalar_deleting_destructor@@YIPAXPAUCEditBox@@HI@Z	??_GCEditBox@NUISystem@@UAEPAXI@Z	?CEditBox_dtor@@YIXPAUCEditBox@@@Z	??1CEditBox@NUISystem@@UAE@XZ
+00542330	??0CIconText@NUISystem@@QAE@J@Z	??0CIconText@NUISystem@@QAE@J@Z
+00543b30	??_ECIconText@NUISystem@@W3AEPAXI@Z	??_ECIconText@NUISystem@@W3AEPAXI@Z
+00544c10	??1CSpellContainerList@NUISystem@@UAE@XZ	??1CSpellContainerList@NUISystem@@UAE@XZ	??_7CSpellContainerList@NUISystem@@6BIEventSink@1@@	??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@
+00544c10	??1CSpellContainerList@NUISystem@@UAE@XZ	??1CSpellContainerList@NUISystem@@UAE@XZ	??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@	??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@
+00548350	??0CMovie@NUISystem@@QAE@ABV01@@Z	??0CMovie@NUISystem@@QAE@ABV01@@Z	??_7CMovie@NUISystem@@6BCDraggableInterface@1@@	??_7CMovie@NUISystem@@6BCActionParam@1@@
+00548350	??0CMovie@NUISystem@@QAE@ABV01@@Z	??0CMovie@NUISystem@@QAE@ABV01@@Z	??_7CMovie@NUISystem@@6BCDrawableInterface@1@@	??_7CMovie@NUISystem@@6BCObserver@1@@
+00548350	??0CMovie@NUISystem@@QAE@ABV01@@Z	??0CMovie@NUISystem@@QAE@ABV01@@Z	??_7CMovie@NUISystem@@6BCComponentInterface@1@@	??_7CMovie@NUISystem@@6BCUIInterface@1@@
+005483c0	??1CMovie@NUISystem@@UAE@XZ	??1CMovie@NUISystem@@UAE@XZ
+00548550	?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z	??_GCMovie@NUISystem@@UAEPAXI@Z	?CMovie_dtor@@YIXPAUCMovie@@@Z	??1CMovie@NUISystem@@UAE@XZ
+0054a5d0	?Initialise@CSlider@NUISystem@@UAEXXZ	?Initialise@CSlider@NUISystem@@UAEXXZ	?Initialise@CSprite@@UAEXXZ	?Initialise@CSprite@NUISystem@@UAEXXZ
+0054c3a0	??0CFrontEndList@NUISystem@@QAE@J@Z	??0CFrontEndList@NUISystem@@QAE@J@Z
+0054da70	??_GCFrontEndList@NUISystem@@UAEPAXI@Z	??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+0054ea00	??0CViewport@NUISystem@@QAE@J@Z	??0CViewport@NUISystem@@QAE@J@Z	??_7CEnginePrimitiveHandle@NUISystem@@6B@	??_7CEnginePrimitiveHandle@@6B@
+0054ea00	??0CViewport@NUISystem@@QAE@J@Z	??0CViewport@NUISystem@@QAE@J@Z	??_7CViewport@NUISystem@@6BIComponentB@1@@	??_7CViewport@NUISystem@@6BCActionParam@1@@
+0054ea00	??0CViewport@NUISystem@@QAE@J@Z	??0CViewport@NUISystem@@QAE@J@Z	??_7CViewport@NUISystem@@6BIComponentA@1@@	??_7CViewport@NUISystem@@6BCObserver@1@@
+0054ea00	??0CViewport@NUISystem@@QAE@J@Z	??0CViewport@NUISystem@@QAE@J@Z	??_7CViewport@NUISystem@@6BCComponentRoot@1@@	??_7CViewport@NUISystem@@6BCUIInterface@1@@
+0054ea60	??0CViewport@NUISystem@@QAE@ABV01@@Z	??0CViewport@NUISystem@@QAE@ABV01@@Z
+00550190	??0CMesh@NUISystem@@QAE@J@Z	??0CMesh@NUISystem@@QAE@J@Z	??_7CBatchRecord_0122f598@@6B@	??_7CEnginePrimitiveHandle@@6B@
+00550190	??0CMesh@NUISystem@@QAE@J@Z	??0CMesh@NUISystem@@QAE@J@Z	??_7CMesh@NUISystem@@6BIViewportSecondaryB_00550190@@@	??_7CMesh@NUISystem@@6BCActionParam@1@@
+00550190	??0CMesh@NUISystem@@QAE@J@Z	??0CMesh@NUISystem@@QAE@J@Z	??_7CMesh@NUISystem@@6BIViewportSecondaryA_00550190@@@	??_7CMesh@NUISystem@@6BCObserver@1@@
+00550190	??0CMesh@NUISystem@@QAE@J@Z	??0CMesh@NUISystem@@QAE@J@Z	??_7CMesh@NUISystem@@6BIViewportPrimary_00550190@@@	??_7CMesh@NUISystem@@6BCUIInterface@1@@
+00550230	??1CMesh@NUISystem@@UAE@XZ	??1CMesh@NUISystem@@UAE@XZ
+00550c30	?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z	??_GCMesh@NUISystem@@UAEPAXI@Z	?Dtor@CMesh@@QAEXXZ	??1CMesh@NUISystem@@UAE@XZ
+005541e0	??1CMorphingSprite@NUISystem@@UAE@XZ	??1CMorphingSprite@NUISystem@@UAE@XZ
+005545d0	??0CMorphingSprite@NUISystem@@QAE@J@Z	??0CMorphingSprite@NUISystem@@QAE@J@Z	??_7CMorphingSprite@NUISystem@@6BISecondaryB_005545d0@@@	??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@
+005545d0	??0CMorphingSprite@NUISystem@@QAE@J@Z	??0CMorphingSprite@NUISystem@@QAE@J@Z	??_7CMorphingSprite@NUISystem@@6BCObserver@@@	??_7CMorphingSprite@NUISystem@@6BCObserver@1@@
+005545d0	??0CMorphingSprite@NUISystem@@QAE@J@Z	??0CMorphingSprite@NUISystem@@QAE@J@Z	??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@	??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@
+00555120	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z	??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z
+00555130	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z	??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z
+00555140	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z	??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+00556350	??0CRedefinerList@NUISystem@@QAE@J@Z	??0CRedefinerList@NUISystem@@QAE@J@Z	??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@	??_7CRedefinerList@NUISystem@@6BCActionParam@1@@
+00556350	??0CRedefinerList@NUISystem@@QAE@J@Z	??0CRedefinerList@NUISystem@@QAE@J@Z	??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@	??_7CRedefinerList@NUISystem@@6BCObserver@1@@
+00556350	??0CRedefinerList@NUISystem@@QAE@J@Z	??0CRedefinerList@NUISystem@@QAE@J@Z	??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@
+00557360	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@	??_7CRedefinerList@NUISystem@@6BCActionParam@1@@
+00557360	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@	??_7CRedefinerList@NUISystem@@6BCObserver@1@@
+00557360	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_GCRedefinerList@NUISystem@@UAEPAXI@Z	??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@	??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@
+00558bc0	??0CNavButton@NUISystem@@QAE@ABV01@@Z	??0CNavButton@NUISystem@@QAE@ABV01@@Z
+00558d30	??_GCNavButton@NUISystem@@UAEPAXI@Z	??_GCNavButton@NUISystem@@UAEPAXI@Z
+0055b460	??0CClickable@NUISystem@@QAE@J@Z	??0CClickable@NUISystem@@QAE@J@Z	??_7CClickable@NUISystem@@6BCEventSinkInterface@1@@	??_7CClickable@NUISystem@@6BCActionParam@1@@
+0055b460	??0CClickable@NUISystem@@QAE@J@Z	??0CClickable@NUISystem@@QAE@J@Z	??_7CClickable@NUISystem@@6BCObserver_Retail@1@@	??_7CClickable@NUISystem@@6BCObserver@1@@
+0055b460	??0CClickable@NUISystem@@QAE@J@Z	??0CClickable@NUISystem@@QAE@J@Z	??_7CClickable@NUISystem@@6BCComponentInterface@1@@	??_7CClickable@NUISystem@@6BCUIInterface@1@@
+0055b4c0	??0CClickable@NUISystem@@QAE@ABV01@@Z	??0CClickable@NUISystem@@QAE@ABV01@@Z
+0055b760	??1CClickable@NUISystem@@UAE@XZ	??1CClickable@NUISystem@@UAE@XZ
+0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	??0CHoverable@NUISystem@@QAE@J@Z	??_7CHoverable@NUISystem@@6BIComponentB@1@@	??_7CHoverable@NUISystem@@6BCActionParam@1@@
+0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	??0CHoverable@NUISystem@@QAE@J@Z	??_7CHoverable@NUISystem@@6BIComponentA@1@@	??_7CHoverable@NUISystem@@6BCObserver@1@@
+0055ba20	??0CHoverable@NUISystem@@QAE@J@Z	??0CHoverable@NUISystem@@QAE@J@Z	??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	??_7CHoverable@NUISystem@@6BCUIInterface@1@@
+0055ba80	??0CHoverable@NUISystem@@QAE@ABV01@@Z	??0CHoverable@NUISystem@@QAE@ABV01@@Z
+0055bc30	??1CHoverable@NUISystem@@UAE@XZ	??1CHoverable@NUISystem@@UAE@XZ	??_7CHoverable@NUISystem@@6BIComponentB@1@@	??_7CHoverable@NUISystem@@6BCActionParam@1@@
+0055bc30	??1CHoverable@NUISystem@@UAE@XZ	??1CHoverable@NUISystem@@UAE@XZ	??_7CHoverable@NUISystem@@6BIComponentA@1@@	??_7CHoverable@NUISystem@@6BCObserver@1@@
+0055bc30	??1CHoverable@NUISystem@@UAE@XZ	??1CHoverable@NUISystem@@UAE@XZ	??_7CHoverable@NUISystem@@6BCComponentRoot@1@@	??_7CHoverable@NUISystem@@6BCUIInterface@1@@
+0055bc30	??1CHoverable@NUISystem@@UAE@XZ	??1CHoverable@NUISystem@@UAE@XZ	?g_hoverables@NUISystem@@3UCHoverableList@1@A	?GAlreadyHovered@CHoverable@NUISystem@@1V?$list@PAVCHoverable@NUISystem@@V?$allocator@PAVCHoverable@NUISystem@@@std@@@std@@A
+0055c4a0	?CHoverable_scalar_deleting_destructor@@YIPAXPAUCHoverable@@HI@Z	??_GCHoverable@NUISystem@@UAEPAXI@Z	?CHoverable_dtor@@YIXPAUCHoverable@@@Z	??1CHoverable@NUISystem@@UAE@XZ
+006463ff	?Update@CQuestInfoElementBar@@QAE_NXZ	?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElement@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+0064a450	??0CQuestInfoElementBar@@QAE@PAVCThingPhysical@@ABVCRGBColour@@JM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@ABVCThingPhysical@@ABVCRGBColour@@JM@Z	??_7CQuestInfoElementBar@@6B@	??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@
+0064a4e9	??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z	??0CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@QAE@ABVCTimer@@JM@Z
+0064a515	??1CQuestInfoElementMiniGameBar@NPlayerGui@@UAE@XZ	??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	??1CRetailHandleVector@NPlayerGui@@QAE@XZ	??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+0064a515	??1CQuestInfoElementMiniGameBar@NPlayerGui@@UAE@XZ	??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@	??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@
+0064a515	??1CQuestInfoElementMiniGameBar@NPlayerGui@@UAE@XZ	??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ	?g_pPlayerGui@NPlayerGui@@3PAUCPlayerGui@1@A	?PClass@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@0V?$CCountedPointer@VCPlayerGui@@@@A
+0064cc11	??0CStatBase@NPlayerGui@@QAE@PAVCPlayerGuiDef@@@Z	??0CStatBase@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+0064e1be	??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawProjectileTargetingCentre@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064e2a6	??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawCombatMultiplier@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064e8dc	??0CDrawScreenFade@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawScreenFade@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064e906	??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawLetterBoxBlackBars@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064e92c	??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBettingHUD@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064e952	??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawExperience@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064ed06	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0064ed06	??0CDrawPerceivers@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawPerceivers@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CRetailList_0064ed06@@QAE@ABUCRetailAllocator@@@Z	??0?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@$$CBVCThing@@@@@1@@Z
+00651904	??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CFadeInFadeOutBase@NPlayerGui@@QAE@XZ	??0CFadeInFadeOutBase@@QAE@XZ
+00651904	??0CDrawGuildSeal@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawGuildSeal@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00651a7e	??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00651a7e	??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z
+006542f7	??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0065431d	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CChangeTextList@CStatBar@NPlayerGui@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@Z	??0?$_List_base@VCChangeText@CStatBar@NPlayerGui@@V?$allocator@VCChangeText@CStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCChangeText@CStatBar@NPlayerGui@@@1@@Z
+0065431d	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	?Resize@CRetailEmitterVector@NPlayerGui@@QAEXJ@Z	?resize@?$vector@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@V?$allocator@V?$CIntelligentPointer@VCParticleEmitter@NParticleEngine@@@@@std@@@std@@QAEXI@Z
+00654392	??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CCrimeStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+006543af	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+006543af	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CMultiStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CRetailList_StatUpdate@NPlayerGui@@QAE@ABUCRetailAllocator@1@@Z	??0?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCStatUpdate@CMultiStatBar@NPlayerGui@@@1@@Z
+006543ff	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CStatBase@NPlayerGui@@QAE@PAUCStatBarInfo@@@Z	??0CStatBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z
+006543ff	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CAutoPickupBar@NPlayerGui@@QAE@ABVCPlayerGuiDef@@@Z	??0CRetailList_AutoPickup@NPlayerGui@@QAE@ABUCRetailAllocator@1@@Z	??0?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@std@@@std@@QAE@ABV?$allocator@VCAutoPickup@CAutoPickupBar@NPlayerGui@@@1@@Z
+00656795	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+00656b1b	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElement@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+00656b1b	??0CQuestInfoElementBar@@QAE@MMABVCRGBColour@@0JJM@Z	??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z	??_7CQuestInfoElementBar@@6B@	??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@
+00656c3c	??0CQuestInfoElementTick@NPlayerGui@@QAE@J_NM@Z	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@J_NM@Z	??0CQuestInfoElement@NPlayerGui@@QAE@M@Z	??0CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@M@Z
+00656c3c	??0CQuestInfoElementTick@NPlayerGui@@QAE@J_NM@Z	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@J_NM@Z	??_7CQuestInfoElementTick@NPlayerGui@@6B@	??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@
+00656c77	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z	??0CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@QAE@ABVCWideString@@_NM@Z
+00656caa	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z	??0CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@W4EMiniGameType@@@Z
+006579b0	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawAbilityButtonsPC@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawAbilityButtons@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawAbilityButtons@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+00658020	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@PAULongVector@@JJJM@Z	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@JV?$allocator@J@std@@@std@@JJJM@Z	?size@ButtonVector@@QBEJXZ	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAbilityButtonGuiDef@@@std@@@std@@QBEIXZ
+00658020	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@PAULongVector@@JJJM@Z	?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitivePrepareInfo@@AAV?$vector@JV?$allocator@J@std@@@std@@JJJM@Z	?GetExpressionButtonTypes@CDrawAbilityButtonsPC@NPlayerGui@@QAEXAAULongVector@@@Z	?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlayerGui@@IAEXAAV?$vector@JV?$allocator@J@std@@@std@@@Z
+00658240	??0CDrawMouseCursor@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawMouseCursor@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z	??0CDrawBase@NPlayerGui@@QAE@PAVCPlayerGui@@PAX@Z	??0CDrawBase@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+0055c560	?Initialise@CMouseCursor@NUISystem@@UAEXXZ	?Initialise@CMouseCursor@NUISystem@@UAEXXZ	?Initialise@CSprite@@QAEXXZ	?Initialise@CSprite@NUISystem@@UAEXXZ
+0055c560	?Initialise@CMouseCursor@NUISystem@@UAEXXZ	?Initialise@CMouseCursor@NUISystem@@UAEXXZ	?g_mousePositionX@@3MA	?GPosition@CMouseCursor@NUISystem@@1VC2DVector@@A
