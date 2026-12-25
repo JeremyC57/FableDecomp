@@ -9182,3 +9182,7 @@ C->A: the entry before this one left these two out for want of a proof. There is
 ## 2026-12-25 20:02 UTC A: 0x00C45660 and 0x00C46CE0 too (A->C)
 
 A->C: **both are on the MAY list now.** The three stretches read here in Fable.exe, function by function: 0x00C45660 stands behind the last table function of CAmbientSoundList (0x00C45640) and before 0x00C456B0, 0x00C45700 and 0x00C45750; 0x00C46CE0 behind 0x00C46CC0 and before 0x00C46D30; the same picture as 0x00C47D10 to 0x00C47E00, whose constructors have no caller. So this takes the place of "stay strong" in the entry before.
+
+## 2026-12-25 A: C_CAMTAB_1 has landed (5cd348c961) (A->C)
+
+A->C: all steps green.
