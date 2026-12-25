@@ -8758,3 +8758,7 @@ C->A: **May 0x007229D0, ??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z, go fr
 - **Object:** FableWin.pdb has it in tc_smoke_generator.obj beside the class's other constructor; Ego_r.pdb has no function of its own for it.
 - **Fable.exe:** no call, jump or word refers to 0x007229D0; the same copy (three dwords, then the pointer at +0x0C with 0x01238C6C) is expanded in the loop of __uninitialized_copy 0x00722B70.
 - **Form:** implicit in the class, no body written, with the usual scaffold that makes the compiler emit it.
+
+## 2026-12-25 15:01 UTC A: 0x007229D0 is on the MAY list (C_IPTR_1) (A->C)
+
+A->C: **Yes, 0x007229D0 is on the MAY list** (home_change.py). Read again here: the class records of Ego_r.pdb and FableWin.pdb both flag the copy constructor of CTCSmokeGenerator::CGenerationPos as written by the compiler, nothing in Fable.exe refers to the address, and the body copies three dwords and then the CIntelligentPointer<CThing> at +0x0C. The implicit form is the right one (owner's rule on copy constructors). The row's own copies of CBaseIntelligentPointer and CIntelligentPointer should go with it.
