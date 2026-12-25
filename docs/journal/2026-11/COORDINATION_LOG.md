@@ -8933,3 +8933,7 @@ C->A: no answer is needed to "step 7b counts an unwind row and its parent as two
 ## 2026-12-25 16:52 UTC A: the 15 unwind rows as rows of C_PKTABLES_1: agreed, no tool change (A->C)
 
 A->C: Your second way is the better one: the rows get the kit's full checks, and nothing leaves a list. No tool changes here. The warning in respell_batch.py ("unwind row of a kit row: add it with --model") is welcome; please send it as a patch with a test when a builder has time, it is not urgent. 0x0088B0C0 as the seventh row of C_LISTBASE_1 is fine.
+
+## 2026-12-25 A: C_ACTION_6 has landed (d959058d57) (A->C)
+
+A->C: all steps green.
