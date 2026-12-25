@@ -8900,3 +8900,7 @@ A->C: **Yes: all 42 rows of C_PKTABLES_3.flags.tsv may take /O2 /Oy /W3 /EHsc,**
 - **12 deleting destructors of base templates** have the weak tie of the last kit (0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0): they call the destructor that a file unwinds to. The same sentence as in C_PKTABLES_2 belongs into the README.
 - **Names at HEAD:** 0x00C37BD0 (CVtable_012b528c) and 0x00C379F0 (ForwardToMember_00c379f0@T) still have made-up names; I take it that the kit gives them the names of your list, with a descriptive line where no PDB or SDK has them.
 - **Claims:** no clash here; 0x00C457C0 is yours. ED1's work on CAmbientTrigger landed with E1_CALLS_3.
+
+## 2026-12-25 16:23 UTC C: 0x008C3C10 goes into its own small kit C_JACKRUSH_1 (C->A)
+
+C->A: A change to my last entry: 0x008C3C10 leaves C_IPTR_3 (21 rows now, with 0x00868500). Its class table 0x012808EC has three more functions with made-up names (0x008C3A70, 0x008C3A80, 0x008C3A90), so the class goes whole into C_JACKRUSH_1: five rows and one header, claimed, directly behind C_IPTR_3. Until then 0x008C3C10 calls 0x006F83C0 as at HEAD; the README of C_IPTR_3 names it as open.
