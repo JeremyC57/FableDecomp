@@ -15,7 +15,7 @@ for u,p in sorted(U.items()):
     if old!=new and u<'01200000':
         out.append('\t'.join((u,SELF[u],SELF[u],u))); out.append('\t'.join((u,old,new,'-')))
     elif old!=new:
-        out.append('\t'.join((u,old,new,u))); out.append('\t'.join((u,'__ehhandler$'+old,'__ehhandler$'+new,'-'))); 
+        out.append('\t'.join((u,'__ehhandler$'+old,'__ehhandler$'+new,'-'))); 
         if '\t'.join((p,'__ehhandler$'+old,'__ehhandler$'+new,'-')) not in out: out.append('\t'.join((p,'__ehhandler$'+old,'__ehhandler$'+new,'-')))
     for q in B.get(p,[]):
         if q[0]!=q[3] and q[1]!=q[2]: out.append('\t'.join((u,q[1],q[2],'-')))

@@ -1,0 +1,5 @@
+# leaf ??0CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@QAE@MMABVCRGBColour@@0JJM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z

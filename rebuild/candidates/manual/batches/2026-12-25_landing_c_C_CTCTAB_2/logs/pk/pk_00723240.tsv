@@ -1,0 +1,20 @@
+# leaf ??_GCTCSmokeGenerator@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCGenerationPos@CTCSmokeGenerator@@V12@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAEXPAVCGenerationPos@CTCSmokeGenerator@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCGenerationPos@CTCSmokeGenerator@@V12@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@PAVCGenerationPos@CTCSmokeGenerator@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CGenerationPos@CTCSmokeGenerator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@@Z
+EQ	EQ	00722930	c	pickany	33	33	n	n	??_GCGenerationPos@CTCSmokeGenerator@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy_aux@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$__destroy@PAVCGenerationPos@CTCSmokeGenerator@@V12@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@00@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@0@Z
+EQ	EQ	00722eb0	a,b	pickany	50	50	y	y	??1?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
+EQ	EQ	00722540	b	strong	42	42	n	n	??0CTCSmokeGenerator@@QAE@AAVCThing@@@Z

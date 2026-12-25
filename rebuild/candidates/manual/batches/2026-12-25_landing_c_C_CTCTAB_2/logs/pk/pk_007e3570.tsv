@@ -1,0 +1,6 @@
+# leaf ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	007e3450	b	strong	56	56	n	n	??0CTCDeadShotInThingTracker@@QAE@AAVCThing@@@Z

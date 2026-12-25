@@ -1,0 +1,3 @@
+006d4e10.obj ??_7CTCFollowed@@6B@ retail 0125f644 slots 28 OK notes 0
+  0 OK 006d58f0 ??_ECTCFollowed@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

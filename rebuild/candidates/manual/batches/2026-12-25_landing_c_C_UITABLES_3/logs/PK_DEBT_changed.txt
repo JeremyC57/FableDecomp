@@ -1,0 +1,7 @@
+00544c10 no-home debt copy changed: ??_GCAction@NUISystem@@QAEPAXI@Z
+00555120 no-home debt copy changed: ??1?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+00555130 no-home debt copy changed: ??1?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+00555140 no-home debt copy changed: ??1?$map@KKU?$less@K@std@@V?$allocator@U?$pair@$$CBKK@std@@@2@@std@@QAE@XZ
+0064a450 no-home debt copy changed: ??0CRGBColour@@QAE@ABV0@@Z
+00656b1b no-home debt copy changed: ??0CRGBColour@@QAE@ABV0@@Z
+00656caa no-home debt copy changed: ??0CRGBColour@@QAE@EEEE@Z

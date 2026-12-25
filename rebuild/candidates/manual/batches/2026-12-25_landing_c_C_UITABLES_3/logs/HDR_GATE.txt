@@ -1,0 +1,6 @@
+NOTE	rebuild/tests/00/41/NUISystemCSprite_Initialise_0041a8d0_test.cpp: new local class CSpriteModel (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCMorphingSprite_Initialise_005540f0_test.cpp: new local class CMorphingSpriteModel (no shared header)
+NOTE	rebuild/tests/00/55/NUISystemCMorphingSprite_Initialise_005540f0_test.cpp: new local class CSpriteModel (no shared header)
+NOTE	rebuild/tests/00/55/CClickable_OnUnhovered_0055aef0_test.cpp: new local class CClickableModel (no shared header)
+NOTE	rebuild/tests/00/55/CClickable_OnUnhovered_0055aef0_test.cpp: new local class CHoverableModel (no shared header)
+NOTE	rebuild/tests/00/55/CClickable_OnUnhovered_0055aef0_test.cpp: new local class CObserverModel (no shared header)

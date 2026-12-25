@@ -1,0 +1,17 @@
+??$_Destroy@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0@Z
+??$__destroy@PAPAVCComponent@NUISystem@@PAV12@@std@@YAXPAPAVCComponent@NUISystem@@00@Z
+??$__destroy_aux@PAPAVCComponent@NUISystem@@@std@@YAXPAPAVCComponent@NUISystem@@0ABU__true_type@0@@Z
+??0__true_type@std@@QAE@XZ
+??1?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAPAVCComponent@NUISystem@@PAV12@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??1?$allocator@PAVCComponent@NUISystem@@@std@@QAE@XZ
+??1?$vector@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAE@XZ
+??C?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEPAVCEnginePersistentPrimitiveBase@@XZ
+?AddRef@CIVCountedPointeeBase@@QBEXXZ
+?GetRefCount@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QBEKXZ
+?GetRefCount@CIVCountedPointeeBase@@QBEJXZ
+?Release@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXXZ
+?Release@CIVCountedPointeeBase@@QBEJXZ
+?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z
+?deallocate@?$allocator@PAVCComponent@NUISystem@@@std@@QAEXPAPAVCComponent@NUISystem@@I@Z

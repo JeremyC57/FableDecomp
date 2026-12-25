@@ -1,0 +1,3 @@
+0070b320.obj ??_7CTCTextureDecal@@6B@ retail 01264fac slots 28 OK notes 0
+  0 OK 0070b320 ??_ECTCTextureDecal@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

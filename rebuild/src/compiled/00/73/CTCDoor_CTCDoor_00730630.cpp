@@ -38,6 +38,7 @@
 #define FABLE_RETAIL_CDOORDEF
 #define FABLE_RETAIL_CTCDOOR
 #define FABLE_RETAIL_CTCDOOR_CTOR
+#define FABLE_RETAIL_VT_CTCDOOR
 #include "fable_string.h"
 #include "engine/CThing.h"
 #include "engine/CThingBaseDef.h"

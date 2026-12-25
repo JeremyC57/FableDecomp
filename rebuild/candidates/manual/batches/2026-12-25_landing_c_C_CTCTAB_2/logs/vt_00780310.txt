@@ -1,0 +1,3 @@
+00780310.obj ??_7CTCHeroGuide@@6B@ retail 0126b0f4 slots 28 OK notes 0
+  0 OK 00780310 ??_ECTCHeroGuide@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

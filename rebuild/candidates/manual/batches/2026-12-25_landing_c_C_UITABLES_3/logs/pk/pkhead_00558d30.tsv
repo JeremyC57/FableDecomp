@@ -1,0 +1,5 @@
+# leaf ??_GCNavButton@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CNavButton@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeOne@@YAPAVCNavButton@NUISystem@@XZ
+EQ	EQ	00558d10	c	pickany	8	8	n	y	??_ECNavButton@NUISystem@@W3AEPAXI@Z
+EQ	EQ	00558d20	c	pickany	8	8	n	y	??_ECNavButton@NUISystem@@WBI@AEPAXI@Z

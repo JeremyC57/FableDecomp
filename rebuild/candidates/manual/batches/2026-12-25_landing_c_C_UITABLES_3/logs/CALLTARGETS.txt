@@ -1,0 +1,27 @@
+stand-in 0041c6e0 -> 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z | home self ??_GCSprite@NUISystem@@UAEPAXI@Z
+stand-in 0041c6f0 -> 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z | home self ??_GCSprite@NUISystem@@UAEPAXI@Z
+stand-in 0052d700 -> 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z | home self ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+stand-in 0052d710 -> 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z | home self ??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+stand-in 0053fe50 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 0053fe50 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 0053fe50 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 0053fe50 -> 0099bdb0 ?GetSubString@CWideString@@QBE?AV1@KK@Z | home self ?SetSubstring@CWideString@@QAEPAV1@PAV1@KK@Z
+stand-in 005408f0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 005408f0 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 00540d50 -> 00540dd0 ??_ECEditBox@NUISystem@@UAEPAXI@Z | home self ??_GCEditBox@NUISystem@@UAEPAXI@Z
+stand-in 00540d60 -> 00540dd0 ??_ECEditBox@NUISystem@@UAEPAXI@Z | home self ??_GCEditBox@NUISystem@@UAEPAXI@Z
+stand-in 00543b30 -> 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z | home self ??_GCIconText@NUISystem@@UAEPAXI@Z
+stand-in 0054da50 -> 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+stand-in 0054da60 -> 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z | home self ??_GCFrontEndList@NUISystem@@UAEPAXI@Z
+stand-in 00550c10 -> 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z | home self ??_GCMesh@NUISystem@@UAEPAXI@Z
+stand-in 00550c20 -> 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z | home self ??_GCMesh@NUISystem@@UAEPAXI@Z
+stand-in 00555120 -> 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z | home self ??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+stand-in 00555130 -> 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z | home self ??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+stand-in 0055b760 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0055b760 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0055b760 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0055b760 -> 005356a0 ?clear@?$_List_base@V?$CCountedPointer@VCAction@NUISystem@@@@V?$alloca | home self ?clear@CRetailList_CountedPointer@@QAEXXZ
+stand-in 0064ed06 -> 00655ad8 ??0?$_List_base@V?$CIntelligentPointer@$$CBVCThing@@@@V?$allocator@V?$ | home self ?std_list_allocate_sentinel@@YIPAPAXPAPAXPAX1@Z
+stand-in 006543af -> 00655ba9 ??0?$_List_base@VCStatUpdate@CMultiStatBar@NPlayerGui@@V?$allocator@VC | home self ?std_list_allocate_sentinel_0x14_2@@YIPAPAXPAPAXPAX1@Z
+stand-in 006543ff -> 00655be9 ??0?$_List_base@VCAutoPickup@CAutoPickupBar@NPlayerGui@@V?$allocator@V | home self ?std_list_allocate_sentinel_0x14_3@@YIPAPAXPAPAXPAX1@Z
+CALLTARGETS C_UITABLES_3: 455 references, 0 BAD, 0 BAD VALUE, 26 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

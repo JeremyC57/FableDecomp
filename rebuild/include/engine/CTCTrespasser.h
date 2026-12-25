@@ -43,6 +43,14 @@ private:
     CIntelligentPointer<CThing> TrespassingThing;
     std::list<CIntelligentPointer<CThingAICreature> > OccupantsOfCurrentTrespassingThing;
 #endif
+#ifdef FABLE_RETAIL_VT_CTCTRESPASSER
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x0126DE14, slot beside each. Declarations only.
+public:
+    CTCTrespasser(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+    virtual bool HasFrameUpdate() const;                                                            // slot 8
+#endif // FABLE_RETAIL_VT_CTCTRESPASSER
 };
 #endif
 #endif // FABLE_ENGINE_CTCTRESPASSER_H

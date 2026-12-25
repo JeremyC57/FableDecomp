@@ -12,3 +12,4 @@
 00976f30	??0CCreatureAction_JackShotFloat@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z	00976f30
 0097c760	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c760
 0097c830	??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z	0097c830
+00968070	?CCreatureAction_PutDownJug_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_PutDownJug@@HI@Z	??_GCCreatureAction_PutDownJug@@UAEPAXI@Z	00968070

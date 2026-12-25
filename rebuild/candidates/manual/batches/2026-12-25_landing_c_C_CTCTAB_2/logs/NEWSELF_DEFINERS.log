@@ -1,0 +1,37 @@
+orphan check: 33 symbols to census (--symbols)
+orphan check: 45867 landed candidate objects
+orphan check: preprocessor cache 48237 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 45866 hits (2371 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??_GCTCAnimatingObject@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCBetting@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCarryable@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCDoor@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCEntityEvents@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCFollowed@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHaste@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHeroGuide@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHeroStats@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCJackShield@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCOverheadDisplay@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCPerceiveThing@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCRegionFollower@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCScriptedControl@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCSmokeGenerator@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCStealableItemLocation@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTargetingBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTextureDecal@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCTrespasser@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCDoor@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCDoor@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTargetingBase@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

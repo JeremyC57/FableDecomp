@@ -1,0 +1,13 @@
+00555140.obj ??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@ retail 0124a46c slots 1 OK notes 0
+  BOUND 0124a46c from the landed bindings; stored by the instruction at 005541f7, 005545ed, 0055467d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555130 ??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00555140.obj ??_7CMorphingSprite@NUISystem@@6BCObserver@1@@ retail 0124a474 slots 8 OK notes 0
+  BOUND 0124a474 from the landed bindings; stored by the instruction at 005541f0, 005545e6, 00554676
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555120 ??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+00555140.obj ??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@ retail 0124a49c slots 152 OK notes 0
+  BOUND 0124a49c from the landed bindings; stored by the instruction at 005541ea, 005545e0, 00554670
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,20 @@
+# leaf ??_GCTCTrespasser@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@2@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@@std@@QAE@XZ
+EQ	EQ	00510d40	a2,b	pickany	58	58	n	y	?clear@?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@1@PAU?$_List_node@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+EQ	EQ	00512890	b,c	pickany	25	25	n	n	??1?$_List_base@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@ABV?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@1@@Z
+EQ	EQ	005142e0	a,b,c	pickany	25	25	y	y	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+EQ	EQ	007bae00	b	strong	98	98	n	n	??0CTCTrespasser@@QAE@AAVCThing@@@Z

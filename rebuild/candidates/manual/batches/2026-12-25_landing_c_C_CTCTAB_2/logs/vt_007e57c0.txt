@@ -1,0 +1,3 @@
+007e57c0.obj ??_7CTCBetting@@6B@ retail 01270624 slots 29 OK notes 0
+  0 OK 007e5920 ??_ECTCBetting@@UAEPAXI@Z ??_G bytes EQ (48)
+GATE2 OK

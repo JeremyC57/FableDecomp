@@ -1,0 +1,9 @@
+stand-in 004db68f -> 004da3e7 ?clear@?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@Q | home self ?clear_004da3e7@List@@QAEXXZ
+stand-in 004df9a0 -> 004dd4b1 ??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@ | home self ?TextureFormat_Handler_15@ListNodeOwner_004dd4b1@@QAEPAU1@KK@Z
+stand-in 004e1bbb -> 004dfb5e ?clear@?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V? | home self ?clear@CRetailList_CValue_004d78ed@@QAEXXZ
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 0057cdb5 -> 004428f0 ?resize@CLongVector@@QAEXKABJ@Z | home self ?resize@?$vector@JV?$allocator@J@std@@@std@@QAEXIABJ@Z
+stand-in 007f98e0 -> 007ea960 ?GetSubDef@CDefClassBase@@QBE_NPAV?$CDefPointer@UCTargetingSpiritDef@@ | home self ??$GetSubDef@VCTargetingDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$C
+CALLTARGETS C_CTCTAB_2: 255 references, 0 BAD, 0 BAD VALUE, 8 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

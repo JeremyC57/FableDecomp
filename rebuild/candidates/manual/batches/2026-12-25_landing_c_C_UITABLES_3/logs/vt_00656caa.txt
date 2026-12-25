@@ -1,0 +1,2 @@
+00656caa.obj ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a46c slots 4 OK notes 0
+GATE2 OK

@@ -1,3 +1,4 @@
 00cab120	CEnumMediaTypes	`scalar deleting destructor'	DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp, vendor object: slot 7 of table 0x012BF6BC; the compiled name of the row is ??_GCEnumMediaTypes@@UAEPAXI@Z
 00cab6d0	CMediaSample	`scalar deleting destructor'	DirectShow BaseClasses (dxsdk-sum2004) amfilter.cpp, vendor object: slot 21 of table 0x012BF6E0; the compiled name of the row is ??_GCMediaSample@@UAEPAXI@Z
 00cb1f20	global	DeleteMediaType	DirectShow BaseClasses (dxsdk-sum2004) mtype.cpp, vendor object: ?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+00cac570	=flags	-	/O2 /Oy /W3 /EHsc

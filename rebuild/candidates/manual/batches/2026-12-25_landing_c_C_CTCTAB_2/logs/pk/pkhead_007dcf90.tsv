@@ -1,0 +1,4 @@
+# leaf ??0CTCCreatureFlyOnSpline@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCountedPointer_CardinalSpline@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector_EngineHandle@@QAE@XZ
+NEQ	NEQ	007dd1c0	b,c	pickany	30	48	n	y	??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z

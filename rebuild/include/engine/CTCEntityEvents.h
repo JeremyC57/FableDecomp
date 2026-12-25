@@ -68,6 +68,12 @@ public:
     virtual bool HasFrameUpdate() const;  // slot 8, 0x004E3D12
 public:
 #endif
+#ifdef FABLE_RETAIL_VT_CTCENTITYEVENTS
+// Off by default. Virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x01242FDC, slot beside each. Declarations only.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21
+    virtual CCharString GetClassTypeName() const;                        // slot 22
+#endif // FABLE_RETAIL_VT_CTCENTITYEVENTS
 };
 FABLE_STATIC_ASSERT_AT(50, sizeof(CTCEntityEvents)==0x10);
 #ifdef FABLE_RETAIL_CTCENTITYEVENTS_GETEVENT_BODY

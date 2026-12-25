@@ -1,0 +1,10 @@
+address	name	evidence
+004db60e	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::_List_base	STLport 4.6; member CTCEntityEvents::Events, list<CCountedPointer<NEntityEvents::CEventBase> > (Ego_r.pdb); called by the constructor 0x004E3CD7; the list constructor 0x004E34D5 passes its allocator on to it
+004db674	std::_List_base<CAnimInit>::_List_base	STLport 4.6; member CTCAnimatingObject::QueuedAnims, list<CAnimInit> (Ego_r.pdb); called by the constructor 0x004DE839; the list constructor 0x004DD050 passes its allocator on to it
+004db68f	std::_List_base<CAnimInit>::~_List_base	STLport 4.6; member CTCAnimatingObject::QueuedAnims, list<CAnimInit> (Ego_r.pdb); called by the deleting destructor 0x004E0C3B; the list destructor 0x004DD062 is a jump to it
+004df9a0	std::map<void*, float>::map	FableWin.pdb; member CTCHaste::Multipliers (Ego_r.pdb)
+004e1bbb	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::~_List_base	STLport 4.6; member CTCEntityEvents::Events, list<CCountedPointer<NEntityEvents::CEventBase> > (Ego_r.pdb); called by the deleting destructor 0x004E4913; the list destructor 0x004E34E7 is a jump to it
+007099e0	std::vector<CEngineTextureDecal>::~vector	FableWin.pdb; members CTCTextureDecal::EngineDecals and CEnginePrimitiveMorphedAnimatingMesh::TextureDecals (Ego_r.pdb)
+0070a7f0	std::_List_base<CTCTextureDecal::CEntry>::~_List_base	STLport 4.6; member CTCTextureDecal::Decals, list<CTCTextureDecal::CEntry> (Ego_r.pdb); called by the deleting destructor 0x0070B320; the list destructor 0x0070A930 is a jump to it
+00780000	std::_List_base<CTCHeroGuide::CQuestReward>::~_List_base	STLport 4.6; member CTCHeroGuide::QuestRewards, list<CTCHeroGuide::CQuestReward> (Ego_r.pdb); called by the deleting destructor 0x00780310; the list destructor 0x00780060 is a jump to it
+007f59c0	CTCTargetingBase::OnInitialActivate	slot 6 of the CTCTargetingBase table 0x01271E74; Ego_r.pdb and FableWin.pdb ?OnInitialActivate@CTCTargetingBase@@UAEXXZ

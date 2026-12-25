@@ -130,6 +130,14 @@ public:
     virtual bool HasFrameUpdate() const;  // slot 8, 0x004E0CA4
 public:
 #endif
+#ifdef FABLE_RETAIL_VT_CTCHASTE
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x012423CC, slot beside each. Declarations only.
+public:
+    CTCHaste(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21
+    virtual CCharString GetClassTypeName() const;                        // slot 22
+    virtual void FrameUpdate();                                          // slot 9
+#endif // FABLE_RETAIL_VT_CTCHASTE
 };
 #else
 class CTCHaste : public CTCBase {

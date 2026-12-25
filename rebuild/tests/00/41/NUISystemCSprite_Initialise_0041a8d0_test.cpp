@@ -6,7 +6,7 @@
 #define FABLE_ENGINE_CGRAPHICDATABANK_H
 #endif
 // NUISystem::CSprite::Initialise() -- initialise component and fetch default graphic-frame dimensions into inherited size
-// Leaf: Initialise@CSpriteInitialiseView
+// Leaf: ?Initialise@CSprite@NUISystem@@UAEXXZ
 // Retail0041A8D0,176 bytes through ret0041A97F. Actual RTTI0122F5D4 slot43 isCSprite.
 // Shared CSprite donor inherited Size+dc->retailcc and GraphicIndex+1a8->178;
 // native three8-byte handle/angle/dimension groups follow changing-state base15c.
@@ -69,16 +69,16 @@ struct CChangingStateComponentInitialiseCalls {
     unsigned long GraphicIndex;
     void Initialise(); //0052C730
 };
-struct CSpriteInitialiseView : CChangingStateComponentInitialiseCalls {void Initialise();};
-void CSpriteInitialiseView::Initialise() {
+struct CSpriteModel : CChangingStateComponentInitialiseCalls {void Initialise();};
+void CSpriteModel::Initialise() {
     CChangingStateComponentInitialiseCalls::Initialise();
     SizeX=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameWidth(GraphicIndex,0);
     SizeY=(float)CManager::GetInstance()->GetGraphicsBank()->GetGraphicFrameHeight(GraphicIndex,0);
 }
 }
 
-using NUISystem::CSpriteInitialiseView;
-static CSpriteInitialiseView* active;
+using NUISystem::CSpriteModel;
+static CSpriteModel* active;
 static NUISystem::CManager* managers[2];
 static CSpriteGraphicsInfo* infos[2];
 static unsigned long dimensions[2],owners;
@@ -140,7 +140,7 @@ static void __fastcall deleted(void* data) {
     else if(heights!=1 || active->SizeY!=expectedSizes[1]) bad=1;
 }
 static int run(int nullInfo,int finalRelease,unsigned long refs,unsigned long width,unsigned long height) {
-    CSpriteInitialiseView sprite;active=&sprite;
+    CSpriteModel sprite;active=&sprite;
     NUISystem::CManager m0,m1;managers[0]=&m0;managers[1]=&m1;
     Bank b0(0),b1(1);CGraphicDataBankCalls* banks[2]={&b0,&b1};
     owners=refs;releaseOwner=finalRelease;dimensions[0]=width;dimensions[1]=height;expectedSizes[0]=(float)width;expectedSizes[1]=(float)height;

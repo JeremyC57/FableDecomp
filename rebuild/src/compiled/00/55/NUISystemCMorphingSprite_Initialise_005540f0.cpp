@@ -1,16 +1,20 @@
-#include "rebuild_abi.h"
-// NUISystem::CMorphingSprite::Initialise @ 0x005540f0
-// push esi; mov esi,ecx; call base; mov [esi+0x198],0; pop esi; ret
-// Reset the base stream, then clear the length field.
-struct CMorphingSprite;
-extern "C" void FABLE_FASTCALL FableStreamBaseClear_5540f0(CMorphingSprite *sprite);
-struct CMorphingSprite {
-    char pad00[0x198];
-    long m_length;   // +0x198
-    void Initialise();
-};
+// NUISystem::CMorphingSprite::Initialise() -- CSprite::Initialise(), then forget the sprite's own graphic index
+// Leaf: ?Initialise@CMorphingSprite@NUISystem@@UAEXXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x005540F0, 20 bytes. Slot 43 of CMorphingSprite's first class table 0x0124A49C (RTTI .?AVCMorphingSprite@NUISystem@@).
+// Callee: CSprite::Initialise 0x0041A8D0 (called qualified). SpriteGraphicIndex +0x198: Ego_r.pdb.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_CRGBCOLOUR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#include "engine/NUISystem_CMorphingSprite.h"
+namespace NUISystem {
 void CMorphingSprite::Initialise()
 {
-    FableStreamBaseClear_5540f0(this);
-    m_length = 0;
+    CSprite::Initialise();
+    SpriteGraphicIndex = 0;
+}
 }

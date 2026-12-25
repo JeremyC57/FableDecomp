@@ -1,0 +1,3 @@
+004e3cd7.obj ??_7CTCEntityEvents@@6B@ retail 01242fdc slots 28 OK notes 0
+  0 OK 004e4913 ??_ECTCEntityEvents@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

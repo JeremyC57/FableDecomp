@@ -1,0 +1,3 @@
+006543ff.obj ??_7CAutoPickupBar@NPlayerGui@@6B@ retail 0125a768 slots 3 OK notes 0
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+GATE2 OK

@@ -1,3 +1,5 @@
 address	head_table	emitter	emitter_table
 00630350	??_7CUIStateDef@@6B@	00630350	??_7CUIStateDef@NUISystem@@6B@
 00f25cb0	??_7CUnprovenDef_00f25cb0@@6B@	00f25cb0	??_7CArenaWaveDef@@6B@
+004e2de7	??_7CDefClassBase@@6B@	0042d9e0	??_7CDefClassBase@@6B@
+004e32c2	??_7CDefClassBase@@6B@	0042d9e0	??_7CDefClassBase@@6B@

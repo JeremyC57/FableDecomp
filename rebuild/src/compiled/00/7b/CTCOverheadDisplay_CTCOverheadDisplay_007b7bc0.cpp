@@ -11,46 +11,17 @@
 // Shape: as the landed CTCTrophy ctor (0x006DDAE0): each inline list ctor nulls its head before malloc and links the node
 // to itself before storing it; the three malloc pushes are popped together; one edi zero register; the vector is the STLport
 // _Vector_base + alloc-proxy model (it places the `add esp,0Ch` before the last zero store).
-extern "C" void* __cdecl malloc(unsigned int size);       // 0x00BFEA0E
-
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-struct CRetailList_node0x10 {                   // list<pair<long, float> >
-    struct node { node* next; node* prev; long first; float second; };
-    node* head;
-    CRetailList_node0x10() : head(0)
-    {
-        node* sentinel = (node*)malloc(sizeof(node));
-        sentinel->next = sentinel;
-        sentinel->prev = sentinel;
-        head = sentinel;
-    }
-};
-struct CDefPointer_COverheadDisplayDef {
-    const void* m_pDef;
-    CDefPointer_COverheadDisplayDef() : m_pDef(0) {}
-};
-template <class T> struct SRetailAllocProxy {   // STLport _STLP_alloc_proxy: the end-of-storage pointer
-    T* _M_data;
-    SRetailAllocProxy(T* data) : _M_data(data) {}
-};
-template <class T> struct CRetailVector {       // STLport vector (12 bytes): _Vector_base start / finish + the alloc proxy
-    T* _M_start;
-    T* _M_finish;
-    SRetailAllocProxy<T> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
-};
-class CEnginePrimitiveHandle;
-class CTCOverheadDisplay : public CTCBase { public:
-    CRetailList_node0x10 DamageValues;          // +0x0c
-    CRetailList_node0x10 RepairValues;          // +0x10
-    CRetailList_node0x10 RenownValues;          // +0x14
-    CDefPointer_COverheadDisplayDef PDef;       // +0x18
-    CRetailVector<CEnginePrimitiveHandle> PrimitiveHandles;  // +0x1c
-    virtual void v01();
-    CTCOverheadDisplay(CThing& parent);
-};
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CTCOVERHEADDISPLAY_DTOR_DECL   // a call in the deleting destructor 0x007B8090
+#include "engine/CEnginePrimitiveHandle.h"
+#include "engine/CTCOverheadDisplay.h"
 
 CTCOverheadDisplay::CTCOverheadDisplay(CThing& parent)
     : CTCBase(parent)

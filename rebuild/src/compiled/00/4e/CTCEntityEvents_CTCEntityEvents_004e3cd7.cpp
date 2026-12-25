@@ -1,5 +1,3 @@
-#pragma optimize("y", off)
-#pragma optimize("s", on)
 // CTCEntityEvents::CTCEntityEvents(CThing&) -- CThingComponent(owner), this vtable, the member list constructed (sentinel node), nothing else.
 // Leaf: ??0CTCEntityEvents@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CThingComponent (which bound ??0CThingComponent@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
@@ -14,21 +12,19 @@
 // const reference (`explicit list(const allocator&)`), so the caller passes the ADDRESS of an empty allocator
 // temporary. The temporary has a user constructor that writes nothing, which is why VC homes it in the high
 // byte of the already-consumed argument slot (`lea eax,[ebp+0Bh]`) instead of reserving a stack slot.
+#pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-struct CRetailAllocator { CRetailAllocator() { } };
-
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE            // _List_base's constructor 0x004DB60E and destructor 0x004E1BBB stay calls
+#define FABLE_RETAIL_CTCENTITYEVENTS
+#define FABLE_RETAIL_CTCENTITYEVENTS_CTOR_PASS23
+#define FABLE_RETAIL_CTCENTITYEVENTS_FRAMEUPDATE
+#define FABLE_RETAIL_CTCENTITYEVENTS_VSLOTS
+#define FABLE_RETAIL_VT_CTCENTITYEVENTS
 class CThing;
-
-namespace N_004db60e { struct CRetailList_node0x10 {                   // retail std::list, one sentinel-node pointer
-    void* head;
-    CRetailList_node0x10(const CRetailAllocator& al = CRetailAllocator());   // 0x004DB60E
-}; } using N_004db60e::CRetailList_node0x10;
-
-class CTCEntityEvents : public CTCBase { public:
-    CRetailList_node0x10 Events;                  // +0x0C
-    CTCEntityEvents(CThing& owner);
-};
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCEntityEvents.h"
 
 CTCEntityEvents::CTCEntityEvents(CThing& owner)
     : CTCBase(owner), Events()

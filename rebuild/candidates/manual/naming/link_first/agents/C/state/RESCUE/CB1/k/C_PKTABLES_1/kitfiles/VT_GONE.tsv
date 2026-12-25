@@ -1,5 +1,7 @@
 address	head_table	emitter	emitter_table
 00a3e290	??_7CAllocator@@6B@	00a3e290	??_7CAllocator@LHA@@6B@
+00a3f9c0	??_7CAllocator@@6B@	00a3f9c0	??_7CAllocator@LHA@@6B@
+00a3f9e0	??_7CAllocator@@6B@	00a3f9e0	??_7CAllocator@LHA@@6B@
 00c16620	??_7T@@6B@	00c16620	??_7CAllocator@LHA@@6B@
 00c166f0	??_7CDefaultAllocator_00c166f0@@6B@	00c166f0	??_7CDefaultAllocator@@6B@
 00c19d90	??_7CPartVisitor_00c19d90@@6B@	00c19d90	??_7CTextEventTriggerVisitor@@6B@
@@ -14,6 +16,8 @@ address	head_table	emitter	emitter_table
 00c2a230	??_7CVtable_012b4148@@6B@	00c2a230	??_7PKCThread@@6B@
 00c2bc60	??_7CVtable_012b44b8@@6B@	00c2bc60	??_7CEmitterCreateEntryVisitor@@6B@
 00c2bc80	??_7CVtable_012b44c0@@6B@	00c2bc80	??_7CEmitterDestroyEntryVisitor@@6B@
+00c2bf30	??_7T@@6B@	00c2bf30	??_7CVtable_012b44a8@@6B@
+00c2bf60	??_7T@@6B@	00c2bf60	??_7CVtable_012b44a8@@6B@
 00c31e80	??_7T@@6B@	00c31e80	??_7IDataStream@@6B@
 00c31e90	??_7CVtable_012b4e00@@6B@	00c31e90	??_7IDataStream@@6B@
 00c32fc0	??_7CVtable_012b4f4c@@6B@	00c32fc0	??_7CDefaultAudioFile@@6B@

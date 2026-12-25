@@ -1,0 +1,2 @@
+006579b0.obj ??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@ retail 0125a7d8 slots 10 OK notes 0
+GATE2 OK

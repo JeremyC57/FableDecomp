@@ -1,5 +1,10 @@
 #ifndef FABLE_ENGINE_NUISYSTEM_CREDEFINERLIST_H
 #define FABLE_ENGINE_NUISYSTEM_CREDEFINERLIST_H
+#ifdef FABLE_RETAIL_CREDEFINERLIST_OVERRIDES
+#ifndef FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+#endif
+#endif
 // NUISystem::CRedefinerList (new, chunk 765): RTTI .?AVCRedefinerList@NUISystem@@, single direct base NUISystem::CScrollableList at +0 (ghidra_out/rtti_bases.tsv).
 // Vtables 0x0124A994 (+0, slot 0 the ??_G 0x00557360), 0x0124A970 (+4, CObserver) and 0x0124A968 (+0x18, CActionParam) (rtti-vtables.tsv).
 // Name set: Ego_r.pdb / FableWin.pdb ??0CRedefinerList@NUISystem@@QAE@J@Z, ??0CRedefinerList@NUISystem@@QAE@ABV01@@Z, ??1CRedefinerList@NUISystem@@UAE@XZ.
@@ -30,6 +35,16 @@ public:
     CRedefinerList(long);
     CRedefinerList(const CRedefinerList&);
     virtual ~CRedefinerList();
+#ifdef FABLE_RETAIL_CREDEFINERLIST_OVERRIDES
+    // Opt-in (kit C_UITABLES_3): the slots in which the table 0x0124A994 differs from CScrollableList's, as in Fable.exe;
+    // Ego_r.pdb / FableWin.pdb spellings. Declarations only, no layout change. It takes FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES along.
+#ifndef FABLE_RETAIL_REDEFINER_KEY_LIST_PASS33
+    virtual void Update(float);                                     //   1 0x00557080
+    virtual void OnActivate();                                      // 140 0x005570F0
+#endif
+    virtual void Initialise();                                      //  43 0x005566A0
+    virtual void OnDeactivate();                                    // 141 0x00556580
+#endif
 #ifdef FABLE_RETAIL_CREDEFINERLIST_CANACCEPTCHANGES
     // Opt-in (agent DEF25, 2026-12-06, row 0x00555CF0 CScrollableList::ProcessEvent): Ego_r.pdb + FableWin.pdb ?CanAcceptChanges@CRedefinerList@NUISystem@@SI_NXZ
     // (public static __fastcall), out of line at 0x00556540 (landed row; reloc_bindings witness 0x005966F2). Declaration only.

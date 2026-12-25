@@ -11,6 +11,9 @@
 #ifdef FABLE_RETAIL_CMOVIE_MEMBERS
 #include "engine/CEnginePrimitiveHandle.h"
 class CIEngine;
+#ifdef FABLE_RETAIL_CMOVIE_FREETEXTURES
+#include "engine/CIEngine.h"                                         // with FABLE_RETAIL_CIENGINE: the virtual list
+#endif
 class CXMVPlaybackInfo {                                             // Ego_r.pdb CXMVPlaybackInfo (24 bytes); only its out-of-line ctor
 public:
     CXMVPlaybackInfo();                                              // 0x009BC7D0 ??0CXMVPlaybackInfo@@QAE@XZ
@@ -44,6 +47,21 @@ protected:
     CXMVPlaybackInfo Playback;                                       // +0x178
     float Angle;                                                     // +0x190
     bool AttempToPlay;                                               // +0x194
+#ifdef FABLE_RETAIL_CMOVIE_FREETEXTURES
+    // Nested opt-in (kit C_UITABLES_3, row 0x005483C0 ~CMovie): the protected ?FreeTextures@CMovie@NUISystem@@IAEXXZ (Ego_r.pdb / FableWin.pdb; own
+    // body 0x00547B90), which Fable.exe expands in the destructor, and the two statics it and the destructor use. No layout change.
+public:
+    static CMovie* PlayingMovie;                                     // 0x013B8AB4
+    static CTexture* MovieTexture;                                   // 0x013B8AC0
+protected:
+    void FreeTextures()
+    {
+        if (MovieTexture) {
+            PEngine->FreeTextureFromEngineResourcePools(MovieTexture);
+            MovieTexture = 0;
+        }
+    }
+#endif
 #else
     unsigned char _pad_0x15c[0x198 - 0x15c];                         // +0x15c CMovie members (generated layout below)
 #endif

@@ -23,6 +23,7 @@ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
 
 template <class T> inline const T& Max(const T& a, const T& b) { return a < b ? b : a; }
 
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32   // ??_G of CIntelligentPointer<CThingCreatureBase> 0x004D6915 is size code
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #define FABLE_RETAIL_CCHARSTRING
@@ -87,36 +88,18 @@ class CWorld { public:
 #include "engine/CIntelligentPointer.h"
 class CThingCreatureBase;
 
-template <class T> struct CRetailVector {       // STLport vector (12 bytes)
-    T* _M_start;
-    T* _M_finish;
-    T* _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-
 // NF120 (PRIORITY q4270): the local SStockNode / CStockTreeBase / CStockTree / CStockMap stand-ins replaced by the shared STLport
 //   std::map<long, CShopItem> (stlport/fable_map.h); its operator[] 0x00778280 is
 //   ??A?$map@JVCShopItem@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCShopItem@@@std@@@3@@std@@QAEAAVCShopItem@@ABJ@Z (the spelling the
 //   landed 0x00774730 / 0x00774D20 / 0x00775C60 and the self row bind).
 #include "stlport/fable_map.h"
-class CTCShop : public CTCBase { public:                      // vtable 0x0126A94C
-    long          StockState;                   // +0x0c
-    CIntelligentPointer<CThingCreatureBase> PShopKeeper;   // +0x10
-    CRetailVector<CIntelligentPointer<CThingCreatureBase> > Shoppers;   // +0x18
-    bool          ShopKeeperAvailable;          // +0x24
-    CRetailVector<long> GoodsPlaces;            // +0x28
-    std::map<long, CShopItem> Stock;            // +0x34
-    long          SpecialItem;                  // +0x40
-    long          DaysSinceSpecialItemPlaced;   // +0x44
-    long          DayLastChecked;               // +0x48
-    long          GoldDonated;                  // +0x4c
-    bool          StallLike;                    // +0x50
-    unsigned long Alarm;                        // +0x54
-    CTCShop(CThing& thing);
-};
+#include "engine/ETCInterfaceType.h"
+#include "engine/CRightHandedSet.h"
+class CPersistContext;
+#include "engine/CTCShop.h"                     // the class, its class table 0x0126A94C and GoodsPlace
 
 CTCShop::CTCShop(CThing& thing)
-    : CTCBase(thing), StockState(1), SpecialItem(-1), DaysSinceSpecialItemPlaced(0), GoldDonated(0), StallLike(false),
+    : CTCBase(thing), StockState(STOCKED_NO), SpecialItem(-1), DaysSinceSpecialItemPlaced(0), GoldDonated(0), StallLike(false),
       Alarm(0)
 {
     CDefPointer<const CThingBaseDef> thingDef;

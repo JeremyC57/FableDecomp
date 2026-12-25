@@ -1,0 +1,145 @@
+diff --git a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
+index 3e8154d..16adc98 100644
+--- a/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
++++ b/rebuild/src/compiled/00/96/CAIStateGroupTavernServer_PutDownJug_00967a20.cpp
+@@ -18,27 +18,41 @@
+ //   ?AIAction_PerformActionAndWait@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@_N@Z (Ego_r.pdb 0x00848940 + FableWin.pdb
+ //   0x02892570: protected, const CCreatureActionBase&, EAIActionReturn; engine/fable_ai_action_enums.h); was the derived stand-in
+ //   ?AIAction_PerformActionAndWait@CAIStateGroup_TavernServer@@QAEJPAVCCreatureActionBase@@_N@Z.
+-class CTCBase;
++// Class (account C, 2026-12-25): the shared headers in place of the local action classes; the class table 0x012964DC has retail's 70 slots.
+ class CWorld;
+ 
+ // A thing's component table: the presence bitset at +0x20 (tested inline, bit N of dword N/32) and the sorted
+ // {type, component} vector map at +0x44 searched with CVectorMap::LowerBound (this TU's copy) -- the inlined
+ // GetInterface<T>() shape of the landed AI bodies (hit path: lookup result; miss path: the never-written slot).
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
+ #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
++#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_DRINK_FIXTURE_PASS27
++#define FABLE_RETAIL_CCREATUREACTION_PUTDOWNJUG_INLINE_CTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThing.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingObject.h"
+ #include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CBaseObject;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-struct CIntelligentPointerThing : CBaseIntelligentPointer {   // CIntelligentPointer<CThing>
+-    virtual void v00();
+-    CIntelligentPointerThing(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerThing& operator=(const CIntelligentPointerThing& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_PutDownJug.h"
+ 
+ // IS_THING_ALIVE(ptr): the pointer is set and the thing's dead bit (+0x91 bit 0) is clear (inlined).
+ inline bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
+@@ -55,9 +69,6 @@ class CAIBrain { public:
+     CThing* PCreature;                          // +0x18
+ };
+ 
+-long __fastcall GFGetCurrentFrame();            // 0x0049D870
+-unsigned long __fastcall GFROR13(unsigned long value);   // 0x00497890
+-
+ #include "engine/fable_ai_action_enums.h"
+ class CCreatureActionBase;
+ class CAIStateGroupBase { public:
+@@ -78,56 +89,16 @@ class CAIStateGroupBase { public:
+     unsigned char Priority;                     // +0x11
+     unsigned char Enabled;                      // +0x12
+     unsigned char _pad_0x13;
+-    unsigned long* GetPWorldSeed();             // 0x008FCFD0
+ protected:
+     EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool interruptible);   // 0x0097DB70
+-public:
+-    // the landed GetRandomObject random step: seed = ror13(seed*0x24A1 + 0x24DF), r = seed % range
+-    unsigned long Random(unsigned long range)
+-    {
+-        unsigned long* seed = GetPWorldSeed();
+-        unsigned long next = *seed * 0x24A1U + 0x24DFU;
+-        *seed = next;
+-        unsigned long rotated = GFROR13(next);
+-        *seed = rotated;
+-        return rotated % range;
+-    }
+ };
+ 
+-// vtable padding helpers: V4/V16 declare 4/16 placeholder virtual slots
+-#define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
+-#define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
+-extern "C" double __cdecl sqrt(double);
+-#pragma intrinsic(sqrt)
+-class CThingCreatureBase;
+-#include "engine/NCreatureMode.h"
+-
+-class CCreatureActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0xa4];                      // +0x04..+0xa7
+-    virtual ~CCreatureActionBase();                         // 0x00693EF0
+-};
+-class CCreatureAction_PutDownThingAtTable : public CCreatureActionBase { public:
+-    NCreatureMode::EMode Mode;                      // +0xa8 (PDB +0xb4)
+-    CCreatureAction_PutDownThingAtTable(CThingCreatureBase& owner, const CCharString& animation, NCreatureMode::EMode mode);   // 0x00842A20
+-};
+-class CCreatureAction_PutDownJug : public CCreatureAction_PutDownThingAtTable { public:   // vtable 0x012964DC
+-    virtual void v00();
+-    CCreatureAction_PutDownJug(CThingCreatureBase* owner)
+-        : CCreatureAction_PutDownThingAtTable(*owner, "PUT_EMPTY_JUG_ON_BAR", NCreatureMode::MODE_HOLD_JUG) { }
+-};
+ struct CTCJugHolder {                               // interface 0xBB on the jug
+     unsigned char _pad[0x0c];
+     CThing* m_pHolder;                              // +0x0c
+ };
+-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
+-    virtual void v00();
+-    CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-    CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
+-};
+-
+ struct CAIStateGroup_TavernServer : CAIStateGroupBase {
+-    CIntelligentPointerObject PJug;                 // +0x14
++    CIntelligentPointer<CThingObject> PJug;         // +0x14
+     CBaseIntelligentPointer PBar;                   // +0x1c
+     CBaseIntelligentPointer PTable;                 // +0x24
+     CBaseIntelligentPointer PTankard;               // +0x2c
+@@ -143,7 +114,7 @@ bool CAIStateGroup_TavernServer::PutDownJug()
+     CThingCreatureBase* creature = (CThingCreatureBase*)PBrain->PCreature;
+     bool failed;
+     {
+-        CCreatureAction_PutDownJug action(creature);
++        CCreatureAction_PutDownJug action(*creature);
+         failed = AIAction_PerformActionAndWait(action, false) != 2;
+     }
+     FreeBarPoint();
+@@ -157,7 +128,7 @@ bool CAIStateGroup_TavernServer::PutDownJug()
+             holder->m_pHolder = 0;
+         }
+     }
+-    PJug = CIntelligentPointerObject(0);
++    PJug = CIntelligentPointer<CThingObject>(0);
+     ServingActionPointIndex = -1;
+     return true;
+ }
+\ No newline at end of file

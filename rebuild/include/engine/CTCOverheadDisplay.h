@@ -15,6 +15,9 @@ class CEnginePrimitiveHandle;                                            // engi
 class CTCOverheadDisplay : public CTCBase {
 public:
     CTCOverheadDisplay(CThing& thing);                                   // 0x007B7BC0
+#ifdef FABLE_RETAIL_CTCOVERHEADDISPLAY_DTOR_DECL
+    virtual ~CTCOverheadDisplay();                                       // off by default: the compiler's own in both PDBs; only declared, for a file beside its home 0x007B80B0
+#endif
     virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21, 0x007B8050
     virtual CCharString GetClassTypeName() const;                        // slot 22, 0x007B8060
     virtual void OnCreate();                                             // slot 4, 0x007B7B60
@@ -28,5 +31,5 @@ private:
     CDefPointer<const COverheadDisplayDef> PDef;                         // +0x18
     std::vector<CEnginePrimitiveHandle>    PrimitiveHandles;             // +0x1c
 };
-FABLE_STATIC_ASSERT(sizeof(CTCOverheadDisplay) == 0x28);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CTCOverheadDisplay) == 0x28);
 #endif

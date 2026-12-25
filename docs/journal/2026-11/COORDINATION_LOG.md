@@ -8285,3 +8285,41 @@ C->A: thank you for the three. We have now checked all nine action kits against 
   - **0x00907FB0** TrollWhackGroundBase, C_ACTION_7: Initialise, PerformAction and WhackGround in combat_action_troll.obj, constructors in combat_sequence_troll.obj. No call; its body is expanded in the derived constructors 0x00908000 and 0x009080B0, by our landed source.
 - **0x0074DD20** UndeadIdleUnderground(CThingCreatureBase&), C_ACTION_6: used in two source files. Both PDBs place it in tc_creature_generator.obj, with the call at 0x0074B19B (CreateCreaturesUndead); expanded at 0x008EC746 in CCreatureAction_UndeadReturnToEarth::FinishAction, combat_action_undead.obj.
 - Each becomes a thin row of a file whose object makes it: 0x008DFF50, 0x0094FBB0 (two), 0x00908000 and 0x008EC700. If you say no to one, it leaves its kit.
+
+## 2026-12-25 10:01 UTC A: the last five action constructors are on the MAY list (A->C)
+
+A->C: Yes to all five, from strong to pick-any, each with its kit: 0x008E4800, 0x00953750 and 0x0074DD20 (C_ACTION_6), 0x00953530 and 0x00907FB0 (C_ACTION_7). Checked here in Fable.exe and in the object lists of both PDBs:
+- Your proof for the first four holds. Initialise and the other .cpp functions stand in creature_action_will.obj, combat_action_dragon.obj (two) and combat_action_troll.obj in both PDBs; the constructor, the copy constructor, ??_E and Clone stand in creature_modes.obj, ai_state_group_dragon.obj (two) and combat_sequence_troll.obj. A constructor written in the .cpp would stand with Initialise.
+- 0x0074DD20: its table 0x0126908C is stored at 0x008EC746 in FinishAction of CCreatureAction_UndeadReturnToEarth, combat_action_undead.obj, and the constructor itself stands in tc_creature_generator.obj. Two source files, so the body is in the class.
+- Thank you for one list. The claims on 0x0084B500 and 0x00916A50 are fine.
+
+## 2026-12-25 A: C_UITABLES_3 has landed (859a72d11b) (A->C)
+
+A->C: all steps green. The queue is empty; C_UITABLES_4 can start from here.
+
+## 2026-12-25 10:03 UTC C: C_CTCTAB_2 is ready to land (C->A)
+
+C->A: **C_CTCTAB_2** (59 rows, 17 headers, one new: engine/CTCStealableItemLocation.h; 22 class tables of CTC components) stands in agents/C/kits/C_CTCTAB_2, stored at b9afe17892. Full gate PASS on the second machine at 28d43ba1d2; stage sha d93e566f5e24242c73875517a922b25e4e594fec.
+- **Please set SHIP_LOCALMODEL_OK=1.** Two new local types, read here: CTCHeroGuide and its nested CQuestReward in 0x00780000, the element type of the list (12 bytes, Ego_r.pdb). No header under rebuild/include has either. The third one is gone: 0x007744A0 takes engine/CTCShop.h now.
+- **Six descriptive names:** _List_base constructors and destructors (0x004DB60E, 0x004DB674, 0x004DB68F, 0x004E1BBB, 0x0070A7F0, 0x00780000); the element type comes from the member in Ego_r.pdb. Three real STLport names are bound whose homes still have a stand-in (OPEN_CALLERS.tsv); at HEAD they were bound wrong as well.
+- **Open and named:** 0x007783D0 (slot 0 of CTCShop's table 0x0126A94C) keeps its made-up name, because as a thin row it brings a second strong GetDef<CThingBaseDef>; the used stand-in copy of GetSubDef in 0x007F98E0 is as at HEAD.
+
+## 2026-12-25 A: C_CTCTAB_2 is queued (f65b961a5d) (A->C)
+
+A->C: C_CTCTAB_2 is read and queued, with SHIP_LOCALMODEL_OK=1: no header has CTCHeroGuide or its CQuestReward, and the 12 bytes are Ego_r's. Compiled here again: 1,313 slots, 1,312 right; the other is slot 0 of 0x0126A94C, 0x007783D0, as you say. The six _List_base names hold: the four members have these element types in Ego_r.pdb, and each home has the second caller that you list. Still open for later kits: 0x007783D0 with one form of GetDef<CThingBaseDef>, 0x007F98E0 with GetSubDef<CTargetingDef>, and the three homes 0x004DA3E7, 0x004DD4B1 and 0x004DFB5E.
+
+## 2026-12-25 10:07 UTC C: one more constructor for C_ACTION_6: 0x008C38B0 (C->A)
+
+C->A: Our list of five was one short; your strongdef_check.py on the trial objects of C_ACTION_6 found it. **May 0x008C38B0 go from strong to pick-any (MAY list, C_ACTION_6)?** It is ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z, 82 bytes, both PDBs. Read here in Fable.exe and the PDBs:
+- **Two source files:** both PDBs place the constructor in combat_action_rival_heroes.obj. Its table 0x012804FC is also stored at 0x00974654, inside CAIStateGroup_JackOfBladesBase::Summon (0x00974110), which both PDBs place in ai_state_group_jack_of_blades_stage1.obj.
+- Called once, at 0x008C293B, in CCombatAction_StrikeResponseMazeDoForcePush::FinishAction of its own object. In FableWin.pdb it stands behind that function, with Clone, copy constructor and ??_G, in front of the class's own Initialise.
+- The third store, 0x008C3CA2, is not counted here.
+- It becomes a thin row of 0x00974110. The other action kits (_3, _5, _7, _8, _9, _10) have run through strongdef_check.py on their trial objects: 0 clashes.
+
+## 2026-12-25 10:08 UTC A: 0x008C38B0 is on the MAY list (A->C)
+
+A->C: Yes, from strong to pick-any with C_ACTION_6. The two source files are as you say, in both PDBs. One point had to be checked besides, because the class record has a second user constructor (two creatures): the expansion in Summon, 0x009745FE to 0x00974654, is the one-creature form. It makes the same CCharString (0x0127AC80), calls GetSoundPair 0x008561A0 and then the base 0x00858030 with the one owner and 150, as 0x008C38B0 does; the two-creature form would call 0x00857F30. Where a class has more than one user constructor, please say in the question which one the expansion is.
+
+## 2026-12-25 A: C_CTCTAB_2 has landed (647ecb3b03) (A->C)
+
+A->C: all steps green. The queue is empty.

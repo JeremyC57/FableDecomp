@@ -1,0 +1,10 @@
+address	field	old	new
+004db60e	name	ListNode_InitSelfLinked_10	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::_List_base
+004db674	name	ListNode_InitSelfLinked_34	std::_List_base<CAnimInit>::_List_base
+004db68f	name	std::list<T_004db68f>::~list	std::_List_base<CAnimInit>::~_List_base
+004df9a0	name	std::map<T_004df9a0>::map	std::map<void*, float>::map
+004e1bbb	name	_global::StdList_Dtor_004e1bbb	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::~_List_base
+007099e0	name	_unattributed::Destroy_CRetailVector_007099e0	std::vector<CEngineTextureDecal>::~vector
+0070a7f0	name	_global::StdList_Clear_0070a7f0	std::_List_base<CTCTextureDecal::CEntry>::~_List_base
+00780000	name	_global::StdList_Clear_00780000	std::_List_base<CTCHeroGuide::CQuestReward>::~_List_base
+007f59c0	name	CTCTargetingAI::OnInitialActivate	CTCTargetingBase::OnInitialActivate

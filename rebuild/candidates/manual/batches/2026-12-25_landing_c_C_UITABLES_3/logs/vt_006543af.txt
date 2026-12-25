@@ -1,0 +1,2 @@
+006543af.obj ??_7CMultiStatBar@NPlayerGui@@6B@ retail 0125a758 slots 3 OK notes 0
+GATE2 OK

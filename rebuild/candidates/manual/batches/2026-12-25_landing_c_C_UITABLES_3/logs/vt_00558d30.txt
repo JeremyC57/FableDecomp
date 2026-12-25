@@ -1,0 +1,13 @@
+00558d30.obj ??_7CNavButton@NUISystem@@6BCActionParam@1@@ retail 0124b01c slots 1 OK notes 0
+  BOUND 0124b01c from the landed bindings; stored by the instruction at 00558baa, 00558bda, 00558bfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d20 ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00558d30.obj ??_7CNavButton@NUISystem@@6BCObserver@1@@ retail 0124b024 slots 8 OK notes 0
+  BOUND 0124b024 from the landed bindings; stored by the instruction at 00558ba3, 00558bd3, 00558bf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d10 ??_ECNavButton@NUISystem@@W3AEPAXI@Z ??_G by name
+00558d30.obj ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ retail 0124b04c slots 150 OK notes 0
+  BOUND 0124b04c from the landed bindings; stored by the instruction at 00558b9d, 00558bcd, 00558bf0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d30 ??_ECNavButton@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK

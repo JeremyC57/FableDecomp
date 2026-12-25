@@ -1,0 +1,6 @@
+# leaf ??0CTCOverheadDisplay@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CRetailList_node0x10@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer_COverheadDisplayDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SRetailAllocProxy@VCEnginePrimitiveHandle@@@@QAE@PAVCEnginePrimitiveHandle@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CRetailVector@VCEnginePrimitiveHandle@@@@QAE@XZ
+EQ	EQ	007b8090	b,c	pickany	30	30	n	y	??_GCTCOverheadDisplay@@UAEPAXI@Z

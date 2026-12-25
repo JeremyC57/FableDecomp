@@ -1,18 +1,5 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("t", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-void* __fastcall CTCDeadShotInThingTracker_CompositeScalarDeletingDestructor(void* tracker, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(tracker) + 12))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CTCBase*)(tracker))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(tracker);
-    return tracker;
-}
+// CTCDeadShotInThingTracker::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007E3570, slot 0 of the class table 0x0127040C of CTCDeadShotInThingTracker.
+// TU: VC7.1 writes the function beside the class table. The file of the function 0x007E3450 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7e/CTCDeadShotInThingTracker_CTCDeadShotInThingTracker_007e3450.cpp"

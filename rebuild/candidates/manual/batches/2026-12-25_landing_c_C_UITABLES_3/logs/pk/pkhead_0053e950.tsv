@@ -1,0 +1,6 @@
+# leaf ??1CScrollingViewport@NUISystem@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?GetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIPAV12@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?SetPViewportListeningToMouse@CScrollingViewport@NUISystem@@SIXPAV12@@Z
+EQ	EQ	0053fc30	c	pickany	87	87	n	y	??_GCScrollingViewport@NUISystem@@UAEPAXI@Z
+EQ	EQ	0053fc10	b,c	pickany	8	8	n	y	??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0053fc20	b,c	pickany	8	8	n	y	??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z

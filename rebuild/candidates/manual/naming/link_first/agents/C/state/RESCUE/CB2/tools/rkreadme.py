@@ -63,6 +63,13 @@ b=[l for l in vt if 'new: GATE2 OK' in l]; s=[l for l in vt if 'head: GATE2 BAD 
 w('- Class tables (`vtgate2.py`), HEAD against kit: no row gets worse'+('; better in '+', '.join(ax(l.split()[1]) for l in b) if b else '')+('; wrong as at HEAD in '+', '.join(ax(l.split()[1]) for l in s) if s else '')+'.')
 if z: print('WORSE TABLE',z)
 u=[l for l in tsv(R+'used_new.txt') if len(l)>5 and l[0] in rows and l[1]!='NONAME']; h={(l[0],l[1]) for l in tsv(R+'used_head.txt') if len(l)>5}
+_bound={}   # copies read as different only because the reader has HEAD's binding: every reason is "CALL <name> not <address>" and this kit gives <name> that address
+for q in tsv(S+'/codex_review/kits/'+K+'/TABLE_CHANGES.tsv'):
+    if q[0]=='add' and len(q)>2: _bound[q[1]]=q[2]
+def _stale(l):
+    m=re.match(r'DIFF(?: at \d+)? (.*)',l[5]); return bool(m) and all((x:=re.match(r'(\S+) not ([0-9a-f]+)$',c.strip())) and _bound.get(x[1])==x[2] for c in m[1].split('CALL ') if c.strip())
+_s=[l for l in u if _stale(l)]; u=[l for l in u if not _stale(l)]
+if _s: print('read as different only through the binding of HEAD:',len(_s))
 new=[l for l in u if (l[0],l[1]) not in h]
 if new: print('NEW USED COPY',new)
 if u: w('- Used copies that differ from their home, the same as at HEAD (open work):'); [w(f"  - {ax(l[0])}: `{l[-1][:150]}` (home {ax(l[1])}, {l[2]} bytes)") for l in u]

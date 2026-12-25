@@ -3,8 +3,8 @@
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008026A0, 481 bytes (+int3), plain `ret`; CTCTargetingPlayer vtable 0x0124280C
 //   slot 6 (abs ref @ 0x01242824). LABEL: the catalog/manifest name "CTCInventoryItem::OnCreate" is propagated from the
-//   byte-identical-prefix base; CTCTargetingAI::OnInitialActivate @ 0x007F59C0 is slot 6 of 0x012411FC (landed).
-// Callees: CTCTargetingAI::OnInitialActivate @ 0x007F59C0. Float 1.2f @ 0x0125A690.
+//   byte-identical-prefix base; CTCTargetingBase::OnInitialActivate @ 0x007F59C0 is slot 6 of 0x01271E74 (CTCTargetingBase).
+// Callees: CTCTargetingBase::OnInitialActivate @ 0x007F59C0. Float 1.2f @ 0x0125A690.
 // Shape: STLport map<long, float> walk (header node pointer at def +0x74; begin = header->_M_left; node value +0x14) with the
 //   tree increment written as a static `_M_increment(node)` returning the next node (an in-place member increment
 //   CSEs the 0 constant into a register shared with the float zero store); `if (value > Max) Max = value` copies the float
@@ -13,8 +13,12 @@
 // Layout: engine/CTCTargetingPlayer.h is the PDB view with 16-byte vectors at +0x68/+0x78; retail STLport vectors are 12 bytes,
 //   so everything after them is 8 lower: TargetedPos +0x84, OldTargetedPos +0x90, TargetedPosOffset3D +0x9C,
 //   OldTargetedPosOffset3D +0xA8, the four C2DVectors +0xB4..+0xCC; MaxTargetingDistance +0x48 and ZLockTargetSelectionTimer
-//   +0x38 agree. CTCTargetingAI PSubDef +0x30 (as the landed 0x007F59C0).
+//   +0x38 agree. CTCTargetingBase::PTargetingDef +0x30 (engine/CTCTargetingBase.h).
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
+#include "engine/CTCTargetingBase.h"            // the base class, 0x38 bytes; OnInitialActivate 0x007F59C0, PTargetingDef +0x30
 class C2DVector { public:
     float X, Y;
     C2DVector(float x, float y) : X(x), Y(y) {}
@@ -64,14 +68,7 @@ struct CTargetingPlayerDef {
     unsigned char _pad00[0x74];
     CRangeMap TargetingRanges;                     // +0x74
 };
-class CTCTargetingAI { public:
-    virtual ~CTCTargetingAI();                     // +0x00 vptr (retail slot 0)
-    unsigned char _pad04[0x2c];
-    CTargetingPlayerDef* PSubDef;                  // +0x30
-    unsigned char _pad34[0x4];
-    void OnInitialActivate();                      // 0x007F59C0
-};
-class CTCTargetingPlayer : public CTCTargetingAI { public:
+class CTCTargetingPlayer : public CTCTargetingBase { public:
     long          ZLockTargetSelectionTimer;       // +0x38
     unsigned char _pad3c[0x48 - 0x3c];
     float         MaxTargetingDistance;            // +0x48
@@ -89,8 +86,8 @@ class CTCTargetingPlayer : public CTCTargetingAI { public:
 
 void CTCTargetingPlayer::OnInitialActivate()
 {
-    CTCTargetingAI::OnInitialActivate();
-    CTargetingPlayerDef* def = PSubDef;
+    CTCTargetingBase::OnInitialActivate();
+    const CTargetingPlayerDef* def = (const CTargetingPlayerDef*)PTargetingDef.InternalGetObject();
     MaxTargetingDistance = 0.0f;
     for (CRangeIterator it = def->TargetingRanges.begin(); it != def->TargetingRanges.end(); ++it) {
         if (it->second > MaxTargetingDistance)

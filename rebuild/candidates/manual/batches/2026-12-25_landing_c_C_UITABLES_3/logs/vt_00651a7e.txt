@@ -1,0 +1,4 @@
+00651a7e.obj ??_7CDrawAbilityButtons@NPlayerGui@@6B@ retail 0125a6c8 slots 9 OK notes 0
+00651a7e.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK

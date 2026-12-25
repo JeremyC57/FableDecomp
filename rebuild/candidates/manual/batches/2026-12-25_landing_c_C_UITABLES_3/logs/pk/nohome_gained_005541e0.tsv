@@ -1,0 +1,9 @@
+??0?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@PAU_List_node_base@1@@Z
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCEnginePrimitiveHandle@@@std@@U12@V?$allocator@U?$_List_node@PAVCEnginePrimitiveHandle@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBKK@std@@@std@@@std@@QAE@XZ
+??D?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QBEAAPAVCEnginePrimitiveHandle@@XZ
+??E?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@std@@QAEAAU01@XZ
+?begin@?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@2@XZ
+?end@?$list@PAVCEnginePrimitiveHandle@@V?$allocator@PAVCEnginePrimitiveHandle@@@std@@@std@@QAE?AU?$_List_iterator@PAVCEnginePrimitiveHandle@@U?$_Nonconst_traits@PAVCEnginePrimitiveHandle@@@std@@@2@XZ

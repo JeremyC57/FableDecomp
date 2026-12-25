@@ -1,0 +1,50 @@
+addr       parity           behav  name
+004db60e   RELOCATION_MATCH PASS   _List_base
+004df9a0   WARN RELOC_NAME: ??0?$_Rb_tree@PAXU?$pair@QAXM@std@@U?$_Select1st@U?$pair@QAXM@std@@@2@U?$less@PAX@2@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@ABU?$less@PAX@1@ABV?$allocator@U?$pair@QAXM@std@@@1@@Z -> 004dd4b1 labelled 'TextureFormat_Handler_15'
+004df9a0   RELOCATION_MATCH PASS   map
+007099e0   RELOCATION_MATCH PASS   ~vector
+007311f0   RELOCATION_MATCH PASS   FrameUpdate
+007e57c0   RELOCATION_MATCH PASS   CTCBetting
+00780310   WARN STANDIN_LEAF ??_GCTCHeroGuide@@UAEPAXI@Z (catalog CTCHeroGuide::`scalar_deleting_destructor'; names another function)
+00780310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  004db60e RELOCATION_MATCH std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::??0?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@1@@Z
+  004df9a0 RELOCATION_MATCH std::map<void*, float>::??0?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ
+  007099e0 RELOCATION_MATCH std::vector<CEngineTextureDecal>::??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ
+  007311f0 RELOCATION_MATCH CTCDoor::?FrameUpdate@CTCDoor@@UAEXXZ
+  007e57c0 RELOCATION_MATCH CTCBetting::??0CTCBetting@@QAE@AAVCThing@@@Z
+  00780310 RELOCATION_MATCH CTCHeroGuide::??_GCTCHeroGuide@@UAEPAXI@Z
+addr       parity           behav  name
+004db674   RELOCATION_MATCH PASS   _List_base
+006af080   WARN STANDIN_LEAF ??_GCTCRegionFollower@@UAEPAXI@Z (catalog CTCRegionFollower::`scalar_deleting_destructor'; names another function)
+006af080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0070a7f0   RELOCATION_MATCH PASS   ~_List_base
+00780000   RELOCATION_MATCH PASS   ~_List_base
+007f5d00   WARN STANDIN_LEAF ??_GCTCTargetingBase@@UAEPAXI@Z (catalog CTCTargetingBase::`scalar_deleting_destructor'; names another function)
+007f5d00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e5920   WARN STANDIN_LEAF ??_GCTCBetting@@UAEPAXI@Z (catalog CTCBetting::`scalar_deleting_destructor'; names another function)
+007e5920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  004db674 RELOCATION_MATCH std::_List_base<CAnimInit>::??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z
+  006af080 RELOCATION_MATCH CTCRegionFollower::??_GCTCRegionFollower@@UAEPAXI@Z
+  0070a7f0 RELOCATION_MATCH std::_List_base<CTCTextureDecal::CEntry>::??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+  00780000 RELOCATION_MATCH std::_List_base<CTCHeroGuide::CQuestReward>::??1?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ
+  007f5d00 RELOCATION_MATCH CTCTargetingBase::??_GCTCTargetingBase@@UAEPAXI@Z
+  007e5920 RELOCATION_MATCH CTCBetting::??_GCTCBetting@@UAEPAXI@Z
+addr       parity           behav  name
+004db68f   RELOCATION_MATCH PASS   ~_List_base
+006d58f0   WARN STANDIN_LEAF ??_GCTCFollowed@@UAEPAXI@Z (catalog CTCFollowed::`scalar_deleting_destructor'; names another function)
+006d58f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00730630   RELOCATION_MATCH PASS   CTCDoor
+00780070   RELOCATION_MATCH PASS   CTCHeroGuide
+00731310   WARN STANDIN_LEAF ??_GCTCDoor@@UAEPAXI@Z (catalog CTCDoor::`scalar_deleting_destructor'; names another function)
+00731310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 5
+  004db68f RELOCATION_MATCH std::_List_base<CAnimInit>::??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ
+  006d58f0 RELOCATION_MATCH CTCFollowed::??_GCTCFollowed@@UAEPAXI@Z
+  00730630 RELOCATION_MATCH CTCDoor::??0CTCDoor@@QAE@AAVCThing@@@Z
+  00780070 RELOCATION_MATCH CTCHeroGuide::??0CTCHeroGuide@@QAE@AAVCThing@@@Z
+  00731310 RELOCATION_MATCH CTCDoor::??_GCTCDoor@@UAEPAXI@Z

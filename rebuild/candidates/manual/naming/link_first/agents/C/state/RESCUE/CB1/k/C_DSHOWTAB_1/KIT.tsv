@@ -4,15 +4,11 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00ca7360	C_DSHOWTAB_1	self	self	hand_port	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	00ca7360	
 00cab120	C_DSHOWTAB_1	self	self	hand_port	??_GCEnumMediaTypes@@UAEPAXI@Z	00cab120	
 00cab6d0	C_DSHOWTAB_1	self	self	hand_port	??_GCMediaSample@@UAEPAXI@Z	00cab6d0	
-00cac570	C_DSHOWTAB_1	self	self	hand_port	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	
 00cac9d0	C_DSHOWTAB_1	self	self	hand_port	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	00cac9d0	
 00cafce0	C_DSHOWTAB_1	self	self	hand_port	??0CRendererPosPassThru@@QAE@PBGPAUIUnknown@@PAJPAUIPin@@@Z	00cafce0	
 00cad300	C_DSHOWTAB_1	self	self	hand_port	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300	
 00cb1f20	C_DSHOWTAB_1	self	self	hand_port	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	00cb1f20	
-012169c0	C_DSHOWTAB_1	self	self	hand_port	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	012169c0	
-012169c8	C_DSHOWTAB_1	self	self	hand_port	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	012169c8	
-012169d3	C_DSHOWTAB_1	self	self	hand_port	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	012169d3	
-01217140	C_DSHOWTAB_1	self	self	hand_port	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	01217140	
+00cac570	C_DSHOWTAB_1	self	self	hand_port	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570	
 00cb1f20	C_DSHOWTAB_1	binder	binder	hand_port	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	00cab6d0	
 012bf6bc	C_DSHOWTAB_1	binder	binder	hand_port	??_7CEnumMediaTypes@@6B@	00cab120	
 012bf6e0	C_DSHOWTAB_1	binder	binder	hand_port	??_7CMediaSample@@6B@	00cab6d0	

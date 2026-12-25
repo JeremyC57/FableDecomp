@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_0084bd40.cpp b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_0084bd40.cpp
-index f36e67e..79748a5 100644
+index f36e67e..bd6a162 100644
 --- a/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_0084bd40.cpp
 +++ b/rebuild/src/compiled/00/84/CCreatureActionPerformExpression_CCreatureActionPerformExpression_0084bd40.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index f36e67e..79748a5 100644
  // CCreatureAction_PerformExpression::CCreatureAction_PerformExpression(const CCreatureAction_PerformExpression&) -- member-wise
  //   copy: base action copy, the counted expression-def pointer, the intelligent target pointer and the expression scalars
  // Retail: Fable.exe (TLC, VC7.1) @ 0x0084BD40, 0xB4 bytes. Callees: CCreatureActionBase::CCreatureActionBase(const
-@@ -6,48 +7,42 @@
+@@ -6,48 +7,43 @@
  //   0x00A01B90. Vtable stores: 0x012743DC = CCreatureAction_PerformExpression, 0x01238C6C = CIntelligentPointer.
  // Layout: PDB (Ego_r) names/types; the TLC CCreatureActionBase is 0xa8 bytes (PDB 0xb4), so each retail offset is the
  //   PDB offset - 0x0c. CDefPointer's pointee keeps its count at +0x04. Local model: no engine/ header exists for these.
@@ -75,6 +75,7 @@ index f36e67e..79748a5 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CDEFPOINTER_CEXPRESSIONDEF_SIZE_BODY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#include "engine/CThingCreatureBase.h"

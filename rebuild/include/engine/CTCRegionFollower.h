@@ -39,6 +39,13 @@ protected:
     void CullNullFollowers();                                            // 0x006AECF0
     std::list<CIntelligentPointer<CThing> > Followers;                   // +0x0C
 #endif
+#ifdef FABLE_RETAIL_VT_CTCREGIONFOLLOWER
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x0125D234, slot beside each. Declarations only.
+public:
+    CTCRegionFollower(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+#endif // FABLE_RETAIL_VT_CTCREGIONFOLLOWER
 };
 #endif
 #if defined(FABLE_RETAIL_CTCREGIONFOLLOWER_FOLLOWERS_ONLY) && !defined(FABLE_RETAIL_CTCREGIONFOLLOWER)

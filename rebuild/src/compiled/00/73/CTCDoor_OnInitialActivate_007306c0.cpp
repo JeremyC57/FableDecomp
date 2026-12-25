@@ -1,5 +1,5 @@
 // CTCDoor::OnInitialActivate() -- set the door up when first activated: look up its def name, snap the animation to the end of the open or close animation (per CurrentOpen), switch the navigation blocker and fire the def's open/close event, update a building's damage state and keep proximity doors frame-updating
-// Leaf: ?OnInitialActivate@CTCDoor_Methods@@QAEXXZ
+// Leaf: ?OnInitialActivate@CTCDoor@@UAEXXZ
 // Link-first (strong-copy rows, 2026-12-22): GetSubDef<CAppearanceDef> 0x0042B0A2 is the shared template of engine/CDefinitionManager.h under its PDB
 //   name, body visible, where the row defined its own strong CThingBaseDef / CDefClassBase member; the def classes come from the shared headers.
 // Plan phase 2 (2026-11-04), CVectorMap wave (stand-in map): the local CInterfaceMap stand-in (and its same-TU LowerBound body) replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<ETCInterfaceType,CTCBase*,CKeyPairCompareLess<..> > derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D; the same-TU noinline LowerBound is the header's); entries read as pair first/second, the map end through end(). Spellings unified: 0040f020: ?LowerBound@CInterfaceMap@@QAEPAUSEntry@1@PBJ@Z -> ?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase@@V?$CKeyPairCompareLess@W4ETCInterfaceType@@PAVCTCBase@@@@@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@ABW4ETCInterfaceType@@@Z
@@ -13,8 +13,9 @@
 // CAnimInit::Set @ 0x0070C050, CTCSwitchableNavigation::SetBlocking @ 0x00787580, the event sink's slot 85, the thing's
 // slot 59, CThing::SetForceFrameUpdate @ 0x004C7C60.
 // Globals: SDoorOpenAnim (was g_DoorOpenAnimName) 0x013BAD34, SDoorCloseAnim (was g_DoorCloseAnimName) 0x013BAD38 (CCharString).
-// Model: the landed CTCDoor::Open (0x00730C00): engine/CTCDoor.h (+0x04 ParentThing, +0x10 CurrentOpen, +0x20 PDef);
-// CDoorDef TriggerType +0x28, open/close events +0x30/+0x34; CThing type byte +0x10, event sink +0x60, PBaseDef +0x70.
+// Name: slot 6 of the class table 0x01266DE4 (retail RTTI .?AVCTCDoor@@); Ego_r.pdb and FableWin.pdb.
+// Model: engine/CTCDoor.h (+0x04 ParentThing, +0x10 CurrentOpen, +0x20 PDef);
+// CDoorDef TriggerType +0x28, OpenCollisionMesh +0x30, ClosedCollisionMesh +0x34; CThing type byte +0x10, event sink +0x60, PBaseDef +0x70.
 // Name fix (agentNF5 2026-11-10): CDefStringTable::GetString 0x009D49B0 is ?GetString@CDefStringTable@@QBE?AVCCharString@@J@Z (Ego_r.pdb / FableWin.pdb): const, takes the long table index (the CDefString's one word).
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
@@ -52,11 +53,13 @@
 #endif
 #include "engine/CDefinitionManager.h"
 #include "engine/CDefString.h"
+#define FABLE_RETAIL_CDOORDEF
+#define FABLE_RETAIL_CDOORDEF_MEMBERS
+#include "engine/CDoorDef.h"
+#define FABLE_RETAIL_VT_CTCDOOR
+#include "engine/ETCInterfaceType.h"
 #include "engine/CTCDoor.h"
 
-struct CTCBaseInterface;
-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
-class CTCBase;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -222,33 +225,23 @@ class CThing { public:
     CDefPointer<const CThingBaseDef> GetPBaseDef() const { return PBaseDef; }
     void SetForceFrameUpdate(bool force);       // 0x004C7C60
 };
-class CDoorDef { public:
-    unsigned char _pad00[0x28];
-    long TriggerType;                           // +0x28 EDoorTriggerType
-    unsigned char _pad2c[0x30 - 0x2c];
-    long OpenEvent;                             // +0x30
-    long CloseEvent;                            // +0x34
-};
 
-struct CTCDoor_Methods : CTCDoor {
-    CThing* Parent() const { return (CThing*)m4; }
-    const CDoorDef* Def() const { return (const CDoorDef*)PDef_Object; }
-    FABLE_FORCEINLINE CTCAnimationComplex* GetAnimationComplex() const
-    {
-        CTCAnimationComplex* complex;
-        if (Parent()->HasTC(0x5a))
-            complex = Parent()->GetTC<CTCAnimationComplex>(0x5a);
-        return complex;
-    }
-    void OnInitialActivate();
-};
-
-void CTCDoor_Methods::OnInitialActivate()
+namespace {
+FABLE_FORCEINLINE CTCAnimationComplex* GetAnimationComplex(CThing* thing)
 {
-    CCharString defName = Parent()->GetDefNameString();
-    CAnimateThing& animate = GetAnimationComplex()->GetAnimation();
+    CTCAnimationComplex* complex;
+    if (thing->HasTC(0x5a))
+        complex = thing->GetTC<CTCAnimationComplex>(0x5a);
+    return complex;
+}
+}
+
+void CTCDoor::OnInitialActivate()
+{
+    CCharString defName = ParentThing->GetDefNameString();
+    CAnimateThing& animate = GetAnimationComplex(ParentThing)->GetAnimation();
     animate.ClearAllAnims();
-    const CThingBaseDef* baseDef = Parent()->GetPBaseDef().operator->();
+    const CThingBaseDef* baseDef = ParentThing->GetPBaseDef().operator->();
     CDefPointer<const CAppearanceDef> def;
     baseDef->GetSubDef(&def);
     const CAnimationEntry* entry = &def->Animation.GetAnim(CurrentOpen ? SDoorOpenAnim : SDoorCloseAnim, 0, CAnimFilterNoGroup());
@@ -258,22 +251,22 @@ void CTCDoor_Methods::OnInitialActivate()
     animate.LastPercentageComplete = 1.0f;
     if (CurrentOpen) {
         CTCSwitchableNavigation* navigation;
-        if (Parent()->GetInterface(&navigation, 0x79))
+        if (ParentThing->GetInterface(&navigation, 0x79))
             navigation->SetAsBlockingNavigation(false);
-        long event = Def()->OpenEvent;
+        long event = PDef->OpenCollisionMesh;
         if (event)
-            Parent()->PEventSink->TriggerEvent(event);
+            ParentThing->PEventSink->TriggerEvent(event);
     } else {
         CTCSwitchableNavigation* navigation;
-        if (Parent()->GetInterface(&navigation, 0x79))
+        if (ParentThing->GetInterface(&navigation, 0x79))
             navigation->SetAsBlockingNavigation(true);
-        long event = Def()->CloseEvent;
+        long event = PDef->ClosedCollisionMesh;
         if (event)
-            Parent()->PEventSink->TriggerEvent(event);
+            ParentThing->PEventSink->TriggerEvent(event);
     }
-    CThing* parent = Parent();
+    CThing* parent = ParentThing;
     if (parent->ThingType == 5)
         parent->SetDamageState(parent->MaxHealthLike - parent->HealthLike, false);
-    if (Def()->TriggerType == 0)
-        Parent()->SetForceFrameUpdate(true);
+    if (PDef->TriggerType == DOOR_TRIGGER_ON_PERSON)
+        ParentThing->SetForceFrameUpdate(true);
 }

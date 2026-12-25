@@ -1,16 +1,5 @@
-#pragma optimize("t", on)
-class CTCBase {
-public:
-    virtual ~CTCBase();   // 0x00686830
-};
-extern void __fastcall DestructFirstMember_00440c40(void* member);
-extern void __fastcall DestructSecondMember_0075f2b0(void* member);
-void* __fastcall CTCCreatureFlyOnSpline_CompositeScalarDeletingDestructor(void* spline, int, unsigned int flags)
-{
-    DestructFirstMember_00440c40(static_cast<unsigned char*>(spline) + 20);
-    DestructSecondMember_0075f2b0(static_cast<unsigned char*>(spline) + 12);
-    ((CTCBase*)(spline))->CTCBase::~CTCBase();
-    if (flags & 1)
-        operator delete(spline);
-    return spline;
-}
+// CTCCreatureFlyOnSpline::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007DD1C0, slot 0 of the class table 0x0126F9F4 of CTCCreatureFlyOnSpline.
+// TU: VC7.1 writes the function beside the class table. The file of the constructor 0x007DCF90 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7d/CTCCreatureFlyOnSpline_CTCCreatureFlyOnSpline_007dcf90.cpp"

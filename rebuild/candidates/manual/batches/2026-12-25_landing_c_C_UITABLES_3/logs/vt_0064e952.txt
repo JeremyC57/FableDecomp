@@ -1,0 +1,2 @@
+0064e952.obj ??_7CDrawExperience@NPlayerGui@@6B@ retail 0125a664 slots 2 OK notes 0
+GATE2 OK

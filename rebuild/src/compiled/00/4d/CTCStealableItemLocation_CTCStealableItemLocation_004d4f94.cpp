@@ -15,13 +15,10 @@
 
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+#include "engine/CTCStealableItemLocation.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
 
-class CTCStealableItemLocation : public CTCBase { public:   // vtable 0x0123C65C
-    float RadiusToBeWithin;                         // +0x0c
-    float RadiusToTakeItemsBackTo;                  // +0x10
-    CTCStealableItemLocation(CThing& thing);
-};
 
 CTCStealableItemLocation::CTCStealableItemLocation(CThing& thing)
     : CTCBase(thing)

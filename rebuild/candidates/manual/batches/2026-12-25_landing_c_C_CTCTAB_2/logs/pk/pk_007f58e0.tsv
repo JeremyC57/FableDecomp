@@ -1,0 +1,9 @@
+# leaf ??0CTCTargetingBase@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	004d6954	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+EQ	EQ	004d9947	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCTargetingDef@@@@QAE@W4ENullDef@@@Z
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	007f5d00	b,c	pickany	30	30	n	y	??_GCTCTargetingBase@@UAEPAXI@Z

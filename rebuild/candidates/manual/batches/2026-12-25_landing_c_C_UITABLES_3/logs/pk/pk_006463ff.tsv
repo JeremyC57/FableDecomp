@@ -1,0 +1,13 @@
+# leaf ?Update@CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@UAE_NXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?GetCurrentMapNumber@CThing@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?IsInLimbo@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetHealth@CThingPhysical@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetMaxHealth@CThingPhysical@@QBEMXZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThingPhysical@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ
+EQ	EQ	0040dce0	a,b	pickany	21	21	y	y	??$IS_THING_ALIVE@PAVCThing@@@@YI_NABQAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??C?$CIntelligentPointer@$$CBVCThingPhysical@@@@QBEPBVCThingPhysical@@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??$?9$$CBVCThingPhysical@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@PBVCBaseObject@@@Z
+EQ	EQ	00655d04	a,b,c	pickany	36	36	y	y	??$IS_THING_ALIVE@V?$CIntelligentPointer@$$CBVCThingPhysical@@@@@@YI_NABV?$CIntelligentPointer@$$CBVCThingPhysical@@@@@Z

@@ -1,0 +1,11 @@
+# leaf ?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0C3DVector@@QAE@MMM@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0C2DVector@@QAE@MM@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CRangeIterator@@QAE@PAUSRangeNode@@@Z
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??9CRangeIterator@@QBE_NABU0@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??CCRangeIterator@@QBEPAUSRangeNode@@XZ
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	?_M_increment@CRangeIterator@@SAPAUSRangeNode@@PAU2@@Z
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??ECRangeIterator@@QAEAAU0@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	?begin@CRangeMap@@QBE?AUCRangeIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?end@CRangeMap@@QBE?AUCRangeIterator@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCTargetingDef@@@@QBEPAVCDefPointeeBase@@XZ

@@ -1,0 +1,12 @@
+# leaf ?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@QAEXPAVCEnginePrimitivePrepareInfo@@PAULongVector@@JJJM@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0LongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1LongVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	?size@LongVector@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	??ALongVector@@QAEAAJI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?DecRef@CRefCounted@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?GetRefCount@CRefCounted@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?ReleaseTemporary@CDefBase@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	62	-	n	n	??4?$CDefPointer@$$CBVCDefClassBase@@@@QAEAAV0@ABV0@@Z

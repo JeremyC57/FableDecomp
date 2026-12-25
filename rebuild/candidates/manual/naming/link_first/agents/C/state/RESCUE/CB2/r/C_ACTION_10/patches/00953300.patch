@@ -1,0 +1,71 @@
+diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp
+index e3e7d38..3ad3777 100644
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonRoar_CCreatureActionDragonRoar_00953300.cpp
+@@ -6,40 +6,30 @@
+ // @ 0x00857F30, CCharString::~CCharString @ 0x0099EAE0.
+ // Shape: the landed GetSoundPair-constructor family (0x008C4F50) without a name setter: the literal converts implicitly to a
+ // CCharString temporary (re-addressed with `lea`), the CSoundPair result lands in a frame temporary and is passed by
+-// reference to the base; the string dies after the base call, then the vtable is stored. The string is modelled locally
+-// so the literal converts implicitly (fable_string.h has no defaulted length). `ret 8`: two arguments.
+-class CThingCreatureBase;
+-class CThing;
+-
+-class CCharString { public:                        // one pointer; the default length makes the literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // a user constructor makes the 8-byte result return through the hidden pointer
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-
+-class CCombatActionBase { public:
+-    // NF123 (2026-11-20, q6403): Ego_r.pdb ?GetSoundPair@CCombatActionBase@@KI?AVCSoundPair@@ABVCThingCreatureBase@@ABVCCharString@@@Z
+-    //   (protected static __fastcall, 0x008561A0; engine/CCombatActionBase.h SOUNDCTOR); was a free GetSoundPair(CThingCreatureBase*, ...).
+-protected:
+-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+-public:
+-    virtual void v00();
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* target, long actionCode, const CSoundPair& sound);   // 0x00857F30
+-};
+-
+-class CCreatureAction_DragonRoar : public CCombatActionBase { public:   // vtable 0x012937EC
+-    virtual void v00();
+-    CCreatureAction_DragonRoar(CThingCreatureBase& owner, CThing& target);
+-};
+-
++// reference to the base; the string dies after the base call, then the vtable is stored. `ret 8`: two arguments.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONROAR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_DragonRoar.h"
+ CCreatureAction_DragonRoar::CCreatureAction_DragonRoar(CThingCreatureBase& owner, CThing& target)
+-    : CCombatActionBase(&owner, &target, 250, GetSoundPair(owner, "SWORD_SWING"))
++    : CCombatActionBase(owner, target, 250, GetSoundPair(owner, "SWORD_SWING"))
+ {
+-}
+\ No newline at end of file
++}

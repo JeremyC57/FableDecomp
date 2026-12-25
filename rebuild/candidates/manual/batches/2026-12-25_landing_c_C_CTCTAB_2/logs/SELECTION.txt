@@ -1,0 +1,31 @@
+SELECTION_CHANGE 004d833e NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCarryable@@UAEPAXI@Z
+SELECTION_CHANGE 004d8998 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCStealableItemLocation@@UAEPAXI@Z
+SELECTION_CHANGE 004db60e NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@1@@Z
+SELECTION_CHANGE 004db674 NODUPLICATES -> ANY NOT STATED (template) ??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z
+SELECTION_CHANGE 004db68f NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 004df9a0 NODUPLICATES -> ANY NOT STATED (template) ??0?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ
+SELECTION_CHANGE 004e0c3b NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCAnimatingObject@@UAEPAXI@Z
+SELECTION_CHANGE 004e1bbb NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 004e2b68 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHaste@@UAEPAXI@Z
+SELECTION_CHANGE 004e4913 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCEntityEvents@@UAEPAXI@Z
+SELECTION_CHANGE 005814c9 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroStats@@UAEPAXI@Z
+SELECTION_CHANGE 006866d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z
+SELECTION_CHANGE 006af080 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCRegionFollower@@UAEPAXI@Z
+SELECTION_CHANGE 006d58f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCFollowed@@UAEPAXI@Z
+SELECTION_CHANGE 007099e0 NODUPLICATES -> ANY NOT STATED (template) ??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 0070a7f0 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 0070b320 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTextureDecal@@UAEPAXI@Z
+SELECTION_CHANGE 00719c50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCScriptedControl@@UAEPAXI@Z
+SELECTION_CHANGE 00723240 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCSmokeGenerator@@UAEPAXI@Z
+SELECTION_CHANGE 00731310 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCDoor@@UAEPAXI@Z
+SELECTION_CHANGE 00731a50 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCJackShield@@UAEPAXI@Z
+SELECTION_CHANGE 007462d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCPerceiveThing@@UAEPAXI@Z
+SELECTION_CHANGE 00780000 NODUPLICATES -> ANY NOT STATED (template) ??1?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ
+SELECTION_CHANGE 00780310 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroGuide@@UAEPAXI@Z
+SELECTION_CHANGE 007b8090 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCOverheadDisplay@@UAEPAXI@Z
+SELECTION_CHANGE 007bb630 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTrespasser@@UAEPAXI@Z
+SELECTION_CHANGE 007dd1c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+SELECTION_CHANGE 007e3570 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z
+SELECTION_CHANGE 007e5920 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCBetting@@UAEPAXI@Z
+SELECTION_CHANGE 007f5d00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCTargetingBase@@UAEPAXI@Z
+SELECTION_CHANGE summary: 59 rows measured, 29 unchanged, 30 changed, 0 not measured

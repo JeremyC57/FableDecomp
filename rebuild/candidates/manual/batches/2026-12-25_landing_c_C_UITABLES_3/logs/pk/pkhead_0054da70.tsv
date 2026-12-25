@@ -1,0 +1,5 @@
+# leaf ??_GCFrontEndList@NUISystem@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CFrontEndList@NUISystem@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	52	-	n	n	?MakeOne@@YAPAVCFrontEndList@NUISystem@@XZ
+EQ	EQ	0054da50	b,c	pickany	8	8	n	y	??_ECFrontEndList@NUISystem@@W3AEPAXI@Z
+EQ	EQ	0054da60	b,c	pickany	8	8	n	y	??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z

@@ -1,0 +1,2 @@
+00651904.obj ??_7CDrawGuildSeal@NPlayerGui@@6B@ retail 0125a6bc slots 2 OK notes 0
+GATE2 OK

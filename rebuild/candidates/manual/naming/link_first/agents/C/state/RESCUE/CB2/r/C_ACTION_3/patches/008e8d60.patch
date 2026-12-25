@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp
-index 6ee9bfc..09353e1 100644
+index 6ee9bfc..1d3e6dd 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionBriarRoseConcentrateInto_CCreatureActionBriarRoseConcentrateInto_008e8d60.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index 6ee9bfc..09353e1 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008E8D60, length 80 bytes.
  // Callees: CCombatActionBase::CCombatActionBase(const CCombatActionBase&) @ 0x0062F3B0, CBaseIntelligentPointer::CBaseIntelligentPointer
  // @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (the inline
-@@ -8,43 +9,33 @@
+@@ -8,43 +9,34 @@
  // is rejected: the vtable stored is CCreatureAction_BriarRoseConcentrateInto's (rtti-vtables.tsv).
  // The retail layout is byte-packed (bool members followed by unaligned dwords/vectors: +0x115, +0x125...), as the
  // PDB-derived engine headers also declare (#pragma pack(push, 1)); the pragma here reproduces that real layout.
@@ -64,6 +64,7 @@ index 6ee9bfc..09353e1 100644
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSECONCENTRATEINTO
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTION_BRIARROSECONCENTRATEINTO_CONSTRUCTORS
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"
