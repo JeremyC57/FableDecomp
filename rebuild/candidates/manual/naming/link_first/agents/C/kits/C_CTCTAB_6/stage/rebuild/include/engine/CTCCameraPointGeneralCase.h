@@ -172,7 +172,9 @@ public:
 class CTCCameraPointShapeActivationBase:public CTCCameraPointDefinitionBase {      // table 0x0123AEDC
 public:
  CTCCameraPointShapeActivationBase(CThing&);                          // 0x004D3A03
+protected:
  virtual ~CTCCameraPointShapeActivationBase() { }                      // in place in the deleting destructors of the class and of its five derived classes
+public:
  virtual bool IsLeafCriteriaMet();                                    // 0x0075D8F0
 };
 #else
