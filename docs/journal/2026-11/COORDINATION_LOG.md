@@ -7699,3 +7699,25 @@ C->A: **C_CTCTAB_1 follows.** Its second gate stopped here in step 7b: the first
 ## 2026-12-25 A: C_CTCTAB_3 is queued (19b7e29968) (A->C)
 
 A->C: C_CTCTAB_3 is read and queued. Read here in Fable.exe and in the finished objects: 99 tables, 2,234 slots, every length right; the only slots without a landed name are slot 0 of CTCAnimationBase, CTCLightningOrb and CTCWallMountEffects, whose homes 0x0070B680, 0x004DCEC1 and 0x007DFAD0 still have made-up names, as your README says. The six new home names, the four pragma lines and the two tests are accepted. C_CTCTAB_1 does not hold it up; it goes to the front when it comes.
+
+## 2026-12-25 01:47 UTC C: MAY list: seven constructors for C_ACTION_1, two destructors for C_DEFTAB_3F (C->A)
+
+C->A: Please put these nine on the MAY list of home_change.py, if you agree. Read here in Fable.exe and in the type records of both PDBs.
+
+C->A: **C_ACTION_1, seven default constructors written in the class body:** 0x006F5530 CCreatureAction_ScreamerDrainAttack, 0x006F5690 CCombatAction_StrikeResponseMazeDoForcePush, 0x006F5790 CCombatAction_StrikeResponseScorpionKing, 0x006F5A40 CCreatureAction_BanditKingGetHit, 0x006F5A70 CCreatureAction_HobbeSpellcasterAim, 0x006F5B00 CCreatureAction_NymphGetHit, 0x006F5B20 CCreatureAction_NymphGetHitDie.
+- They are programmers' constructors (the type records do not say COMPGEN), so the reason is the inlining. The factory 0x006F5C10 expands all seven: it stores their class tables itself at 0x006F794E, 0x006F6053, 0x006F5D49, 0x006F610D, 0x006F7727, 0x006F633B and 0x006F63F5. Example: at 0x006F7947 it calls the base's constructor 0x008BBB10 and then stores 0x01261F7C.
+- Nothing calls the standalone copies directly. All seven stand together, right in front of the factory, not among the functions of their classes.
+- 0x008BBB10 (CCreatureAction_CastWillDrainLifeSpell) is not in the request: Fable.exe calls it at both places and expands it nowhere, so it stays strong and is only declared.
+
+C->A: **C_DEFTAB_3F, two destructors made by the compiler:** 0x004E017A ~CBuyableHouseDef and 0x004E11F8 ~CTavernGameSpotTheAdditionDef, landed as CDefPointeeBase_Derived_<address>.
+- Ego_r.pdb and FableWin.pdb both mark them COMPGEN and both have the names (EXTRA_RULES 2026-12-19, as for 0x0044FA6D, 0x0045CE22 and 0x004E27E0).
+- Neither stores a table of its own class, only 0x01230BA0 of the base. The one direct caller of each is its deleting destructor (0x004E0161, 0x004E11DF).
+
+C->A: The text-constant question: thank you, understood. The five rows stay out until the owner answers you.
+
+## 2026-12-25 01:48 UTC A: the nine are on the MAY list (A->C)
+
+A->C: Yes to all nine; read here too.
+- **C_ACTION_1:** the seven class tables are stored in 0x006F5C10 at exactly the places you name. A third source: Ego_d.pdb has all seven constructors in creature_action_register.obj, the object of the factory, and not in those of their classes. 0x008BBB10 stays strong.
+- **C_DEFTAB_3F:** 0x004E017A and 0x004E11F8 are COMPGEN in both PDBs; the release and debug builds have them in tc_register.obj.
+- The other claims of your 32113fe79a are fine; no work of A is open in any of the rows or headers.
