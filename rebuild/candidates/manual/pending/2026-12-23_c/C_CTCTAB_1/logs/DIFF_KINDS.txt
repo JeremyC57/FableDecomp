@@ -1,0 +1,901 @@
+# C_CTCTAB_1: every changed line against e1b1e6835d: 106 source files, 2191 lines. X is the class the row declares.
+# lines	files	pattern
+165	85	+ public:
+104	104	+ virtual ETCInterfaceType GetInterfaceType() const;
+93	93	+ virtual CCharString GetClassTypeName() const;
+75	61	- };
+68	63	+ virtual bool HasFrameUpdate() const;
+63	58	+ virtual void FrameUpdate();
+60	60	+ #define FABLE_RETAIL_CTCBASE
+60	60	+ #include "engine/CTCBase.h"
+52	41	- virtual ~X(); // ...
+50	39	+ (empty line)
+44	40	- virtual ~X();
+35	33	+ virtual void OnKill();
+33	31	+ virtual void OnInitialActivate();
+33	32	+ virtual ~X();
+32	28	+ virtual void OnCreate();
+29	28	+ virtual void OnRemove();
+24	15	- virtual void v00();
+23	22	+ virtual bool IsComponentSerialisable() const;
+22	21	+ virtual void OnSerialise(CPersistContext &, bool);
+18	17	+ virtual void GlobalUpdate(bool);
+18	18	+ virtual ~X(); // ...
+18	16	- protected:
+16	15	+ protected:
+16	15	+ virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+13	12	+ virtual void OnSetInLimbo(bool);
+11	11	- public:
+10	10	+ virtual X GetClassTypeName() const;
+10	10	+ virtual void OnDie();
+9	8	+ virtual void BulletTimeFrameUpdate();
+9	9	- (empty line)
+8	8	+ virtual bool IsDriver() const;
+8	8	+ virtual bool IsSerialiseCreatable() const;
+8	7	+ virtual void Copy(const X &);
+8	7	+ virtual void HandleMessage(const NTCMessages::CMessageBase &);
+8	8	+ virtual void InitialActivate();
+7	7	+ virtual CCharString GetClassTypeName() const = 0;
+7	7	+ virtual ETCInterfaceType GetInterfaceType() const = 0;
+7	7	+ virtual bool IsCopyable() const;
+7	7	+ virtual bool IsFreeForDeletion() const;
+7	7	+ virtual bool IsSerialisableForHeroState() const;
+7	7	+ virtual bool Validate(CCharString &) const;
+7	7	+ virtual void ConstructFromParams(const CTCParamsBase &);
+7	7	+ virtual void OnLevelUnload();
+7	7	+ virtual void RenderUpdate(float);
+4	2	+ virtual void OnActionUse(CThing &);
+4	4	- virtual void v01();
+3	3	+ private:
+3	3	+ {
+3	3	- virtual CCharString GetClassTypeName() const;
+3	3	- virtual ETCInterfaceType GetInterfaceType() const;
+2	2	+ #define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
+2	2	+ #define FABLE_RETAIL_CTCWIFE_MARRY
+2	2	+ enum ETCInterfaceType;
+2	2	+ private: // ...
+2	2	+ virtual EWhenToActivate GetWhenToActivate() const;
+2	2	+ virtual bool IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess() const;
+2	2	+ virtual bool IsUsableWhileThingPerformingAction() const;
+2	2	+ virtual void InitTrap();
+1	1	+ #define FABLE_RETAIL_CTCTRAPBASE
+1	1	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	+ #include "engine/CTCTrapBase.h"
+1	1	+ #include "engine/ETCInterfaceType.h"
+1	1	+ class CCharString;
+1	1	+ class CEnginePrimitivePrepareInfo;
+1	1	+ enum ELevitationLeaves;
+1	1	+ virtual X::ELevitationLeaves GetLeafType() const = 0;
+1	1	+ virtual bool IsDriverType(long) const = 0;
+1	1	+ virtual bool Validate(X &) const;
+1	1	+ virtual long GetMaxNumItems() const = 0;
+1	1	+ virtual void Copy(const CTCBase &);
+1	1	+ virtual void CreateAdditionalTCs();
+1	1	+ virtual void DropItems();
+1	1	+ virtual void LeafUpdate();
+1	1	+ virtual void OnHitByMelee();
+1	1	+ virtual void OnHitByShot();
+1	1	+ virtual void OnTriggerActivate(bool);
+1	1	+ virtual void ResetTrap() = 0;
+1	1	+ virtual void ResetTrap();
+1	1	+ virtual void SetNotAbleToFire();
+1	1	+ virtual void TriggerTrap() = 0;
+1	1	+ virtual void TriggerTrap();
+1	1	+ virtual void UpdateTrap() = 0;
+1	1	+ virtual void UpdateTrap();
+1	1	+ }
+1	1	- virtual void FrameUpdate();
+1	1	- virtual void OnCreate();
+1	1	- virtual void OnSerialise(CPersistContext& context, bool loading);
+1	1	- {
+1	1	- }
+
+# lines that fit no pattern, in full: 808
+004c00e0	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+004c00e0	+ namespace NTCMessages { class CMessageBase; }
+004c00e0	- class CTCBase { public:CGraphicThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);virtual ~CTCBase();}; //686800/686830
+004c00e0	+ class CTCBase {
+004c00e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004c00e0	+ public:CGraphicThing* ParentThing;bool ToBeRemoved,IsInGlobalUpdateTCs;CTCBase(CThing&);}; //686800/686830
+004c00e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d2b2a	+ class CCharString; enum ETCInterfaceType;
+004d2b2a	+     ~CCharString();                          // 0x0099EAE0
+004d2b2a	- class CTCRotate : public CTCBase { public:
+004d2b2a	+ class CTCRotate : public CTCBase {
+004d2b2a	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d369b	+ class CCharString; enum ETCInterfaceType;
+004d369b	- class CTCBase {                                            // retail 0x0C bytes
+004d369b	+ class CTCCupboard : public CTCBase {
+004d369b	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d369b	-     CTCBase(CThing& thing);                                // 0x00686800
+004d369b	-     CThing* ParentThing;                                   // +0x04
+004d369b	-     bool ToBeRemoved;                                      // +0x08
+004d369b	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d369b	- class CTCCupboard : public CTCBase {
+004d40bf	+ class CCharString; enum ETCInterfaceType;
+004d40bf	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d416d	+ class CCharString; enum ETCInterfaceType;
+004d416d	- class CTCGift : public CTCBase { public:
+004d416d	+ class CTCGift : public CTCBase {
+004d416d	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d43b9	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+004d43b9	- class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
+004d43b9	-     CTCBase(CThing& thing);                              // 0x00686800
+004d43b9	-     CThing* ParentThing;                                 // +0x04
+004d43b9	-     bool ToBeRemoved;                                    // +0x08
+004d43b9	-     bool IsInGlobalUpdateTCs;                            // +0x09
+004d43b9	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d45c7	+ class CCharString; enum ETCInterfaceType;
+004d45c7	- class CTCBase {                                            // retail 0x0C bytes
+004d45c7	+ class CTCCreatureHive : public CTCBase {
+004d45c7	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d45c7	-     CTCBase(CThing& thing);                                // 0x00686800
+004d45c7	-     CThing* ParentThing;                                   // +0x04
+004d45c7	-     bool ToBeRemoved;                                      // +0x08
+004d45c7	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d45c7	- class CTCCreatureHive : public CTCBase {
+004d49dd	+ class CCharString; enum ETCInterfaceType;
+004d49dd	- class CTCMoneyReceiver : public CTCBase { public:        // 0x10 bytes
+004d49dd	+ class CTCMoneyReceiver : public CTCBase {   // 0x10 bytes
+004d49dd	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d4eef	+ class CCharString; enum ETCInterfaceType;
+004d4eef	- class CTCBase {                                            // retail 0x0C bytes
+004d4eef	+ class CTCCombatLeader : public CTCBase {
+004d4eef	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d4eef	-     CTCBase(CThing& thing);                                // 0x00686800
+004d4eef	-     CThing* ParentThing;                                   // +0x04
+004d4eef	-     bool ToBeRemoved;                                      // +0x08
+004d4eef	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d4eef	- class CTCCombatLeader : public CTCBase {
+004d51c8	+ class CCharString; enum ETCInterfaceType;
+004d51c8	- class CTCTavernJug : public CTCBase { public:
+004d51c8	+ class CTCTavernJug : public CTCBase {
+004d51c8	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d5769	+ class CCharString; enum ETCInterfaceType;
+004d5769	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d5b2c	+ class CCharString; enum ETCInterfaceType;
+004d5b2c	- class CTCBase {                                            // retail 0x0C bytes
+004d5b2c	+ class CTCTavernGameMaster : public CTCBase {
+004d5b2c	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d5b2c	-     CTCBase(CThing& thing);                                // 0x00686800
+004d5b2c	-     CThing* ParentThing;                                   // +0x04
+004d5b2c	-     bool ToBeRemoved;                                      // +0x08
+004d5b2c	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d5b2c	- class CTCTavernGameMaster : public CTCBase {
+004d5efb	- // Leaf: ??0CTCAmbientBird
+004d5efb	+ // Leaf: ??0CTCAmbientBird@@QAE@AAVCThing@@@Z
+004d5efb	+ class CCharString; enum ETCInterfaceType;
+004d5efb	- class CTCBase { public:                               // engine/CTCBase.h layout, modelled polymorphic
+004d5efb	-     CThing* ParentThing;                       // +0x04
+004d5efb	-     bool    ToBeRemoved;                       // +0x08
+004d5efb	-     bool    IsInGlobalUpdateTCs;               // +0x09
+004d5efb	-     CTCBase(CThing& owner);                    // 0x00686800
+004d5efb	- struct CTCAmbientBird : CTCBase {              // vtable 0x0123DC0C
+004d5efb	+ struct CTCAmbientBird : CTCBase {   // vtable 0x0123DC0C
+004d5efb	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d60e5	+ class CCharString; enum ETCInterfaceType;
+004d60e5	- class CTCSleep : public CTCBase { public:
+004d60e5	+ class CTCSleep : public CTCBase {
+004d60e5	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d6379	+ class CCharString; enum ETCInterfaceType;
+004d6379	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d63ba	+ class CCharString; enum ETCInterfaceType;
+004d63ba	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d656f	+ class CCharString; enum ETCInterfaceType;
+004d656f	- class CTCBase {                                            // retail 0x0C bytes
+004d656f	+ class CTCFireRangedWeaponOnLeavingStateGroup : public CTCBase {
+004d656f	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d656f	-     CTCBase(CThing& thing);                                // 0x00686800
+004d656f	-     CThing* ParentThing;                                   // +0x04
+004d656f	-     bool ToBeRemoved;                                      // +0x08
+004d656f	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d656f	- class CTCFireRangedWeaponOnLeavingStateGroup : public CTCBase {
+004d6760	+ class CCharString; enum ETCInterfaceType;
+004d6760	- class CTCBase {                                            // retail 0x0C bytes
+004d6760	+ class CTCAbsorbHits : public CTCBase {
+004d6760	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d6760	-     CTCBase(CThing& thing);                                // 0x00686800
+004d6760	-     CThing* ParentThing;                                   // +0x04
+004d6760	-     bool ToBeRemoved;                                      // +0x08
+004d6760	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d6760	- class CTCAbsorbHits : public CTCBase {
+004d7d7e	- class CTCBase {                                            // retail 0x0C bytes
+004d7d7e	+ class CCharString; enum ETCInterfaceType;
+004d7d7e	+ class CTCExclusiveUse : public CTCBase {
+004d7d7e	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d7d7e	-     CTCBase(CThing& thing);                                // 0x00686800
+004d7d7e	-     CThing* ParentThing;                                   // +0x04
+004d7d7e	-     bool ToBeRemoved;                                      // +0x08
+004d7d7e	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d7d7e	- class CTCExclusiveUse : public CTCBase {
+004d7d7e	+ #pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+004d7de2	- class CTCBase {                                            // retail 0x0C bytes
+004d7de2	+ class CCharString; enum ETCInterfaceType;
+004d7de2	+ class CTCCreatedEntity : public CTCBase {
+004d7de2	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d7de2	-     CTCBase(CThing& thing);                                // 0x00686800
+004d7de2	-     CThing* ParentThing;                                   // +0x04
+004d7de2	-     bool ToBeRemoved;                                      // +0x08
+004d7de2	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d7de2	- class CTCCreatedEntity : public CTCBase {
+004d7de2	+ #pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+004d7ff6	- class CTCBase {                                            // retail 0x0C bytes
+004d7ff6	+ class CCharString; enum ETCInterfaceType;
+004d7ff6	+ class CTCGeneratedCreature : public CTCBase {
+004d7ff6	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d7ff6	-     CTCBase(CThing& thing);                                // 0x00686800
+004d7ff6	-     CThing* ParentThing;                                   // +0x04
+004d7ff6	-     bool ToBeRemoved;                                      // +0x08
+004d7ff6	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d7ff6	- class CTCGeneratedCreature : public CTCBase {
+004d7ff6	+ #pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+004d8896	- class CTCBase {                                            // retail 0x0C bytes
+004d8896	+ class CCharString; enum ETCInterfaceType;
+004d8896	+ class CTCSinglePersonOccupiable : public CTCBase {
+004d8896	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d8896	-     CTCBase(CThing& thing);                                // 0x00686800
+004d8896	-     CThing* ParentThing;                                   // +0x04
+004d8896	-     bool ToBeRemoved;                                      // +0x08
+004d8896	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d8896	- class CTCSinglePersonOccupiable : public CTCBase {
+004d8b3c	+ class CCharString; enum ETCInterfaceType;
+004d8b3c	- class CTCBase {                                            // retail 0x0C bytes
+004d8b3c	+ class CTCTavernTankard : public CTCBase {
+004d8b3c	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d8b3c	-     CTCBase(CThing& thing);                                // 0x00686800
+004d8b3c	-     CThing* ParentThing;                                   // +0x04
+004d8b3c	-     bool ToBeRemoved;                                      // +0x08
+004d8b3c	-     bool IsInGlobalUpdateTCs;                              // +0x09
+004d8b3c	- class CTCTavernTankard : public CTCBase {
+004d8c27	+ class CCharString; enum ETCInterfaceType;
+004d8c27	- class CTCGossip : public CTCBase { public:
+004d8c27	+ class CTCGossip : public CTCBase {
+004d8c27	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d8fdd	+ class CCharString; enum ETCInterfaceType;
+004d8fdd	- class CTCGamePlayer : public CTCBase { public:
+004d8fdd	+ class CTCGamePlayer : public CTCBase {
+004d8fdd	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d8fdd	+ #pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+004d95eb	+ class CCharString; enum ETCInterfaceType;
+004d95eb	- class CTCBase { public:
+004d95eb	-     unsigned char _pad04[8];
+004d95eb	- class CTCObstacle : public CTCBase { public:           // vtable 0x0123E28C
+004d95eb	+ class CTCObstacle : public CTCBase {   // vtable 0x0123E28C
+004d95eb	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004d95eb	-     ~CTCObstacle();
+004de6b6	- // Shape: a frame-pointer size TU with pass-through `push dword ptr [ebp+8]` = `#pragma optimize("y", off)` +
+004de6b6	- // `("s", on)`; the default allocator temporary bound to the list constructor's `const&` lands in the high byte of the
+004de6b6	+ // Shape: a frame-pointer size TU with pass-through `push dword ptr [ebp+8]` = `// `("s", on)`; the default allocator temporary bound to the list constructor's `const&` lands in the high byte of the
+004de6b6	- #pragma optimize("y", off)
+004de6b6	- class CTCCreatureItemLevitationBase : public CTCBase { public:
+004de6b6	+ class CTCCreatureItemLevitationBase : public CTCBase {
+004de6b6	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004defa7	- #pragma optimize("y", off)
+004defa7	+ class CCharString; enum ETCInterfaceType;
+004defa7	- class CTCKraken : public CTCBase { public:
+004defa7	+ class CTCKraken : public CTCBase {
+004defa7	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004defa7	+ #pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected
+004df2d4	- #pragma optimize("y", off)
+004df2d4	+ class CCharString; enum ETCInterfaceType;
+004df2d4	- class CTCAISummon : public CTCBase { public:
+004df2d4	+ class CTCAISummon : public CTCBase {
+004df2d4	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004e0cdf	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+004e0cdf	- class CTCPreCalculatedNavigationRoute : public CTCBase { public:    // vtable 0x01242444
+004e0cdf	+ class CTCPreCalculatedNavigationRoute : public CTCBase {   // vtable 0x01242444
+004e0cdf	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004e0cdf	+ #pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected
+004e748a	- #pragma optimize("y", off)
+004e748a	+ class CCharString; enum ETCInterfaceType;
+004e748a	- class CTCCarrying : public CTCBase { public:
+004e748a	+ class CTCCarrying : public CTCBase {
+004e748a	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004e769f	- class CTCBase { public:
+004e769f	-     CTCBase(CThing* owner);                        // 0x00686800
+004e769f	-     CThing* m_pThing;                              // +0x04
+004e769f	-     long    m_baseWord;                            // +0x08
+004e769f	+ class CCharString; enum ETCInterfaceType;
+004e769f	- class CTCLightningNode : public CTCBase { public:
+004e769f	+ class CTCLightningNode : public CTCBase {
+004e769f	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+004e769f	-     CTCLightningNode(CThing* owner) : CTCBase(owner), Timer(0) { }
+004e769f	+     CTCLightningNode(CThing* owner) : CTCBase(*owner), Timer(0) { }
+004e769f	+ #pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected
+00562ec0	- // Leaf: ??0CTCHeroOnlineScoreboard
+00562ec0	+ // Leaf: ??0CTCHeroOnlineScoreboard@@QAE@AAVCThing@@@Z
+00562ec0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+00562ec0	- class CTCBase { public:
+00562ec0	-     CTCBase(CThing& thing);                             // 0x00686800
+00562ec0	-     CThing* ParentThing;                                // +0x04
+00562ec0	-     bool    ToBeRemoved;                                // +0x08
+00562ec0	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+00562ec0	-     void AddToGlobalTCs();   // 0x00686ED0
+00562ec0	- class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 0x0124DB34
+00562ec0	+ class CTCHeroOnlineScoreboard : public CTCBase {   // vtable 0x0124DB34
+00562ec0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00562ff0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+00562ff0	- class CTCBase { public:
+00562ff0	-     CThing* ParentThing;                                // +0x04
+00562ff0	-     bool    ToBeRemoved;                                // +0x08
+00562ff0	-     bool    IsInGlobalUpdateTCs;                        // +0x09
+00562ff0	-     void RemoveFromGlobalTCs();                         // 0x00686DF0
+00562ff0	- class CTCHeroOnlineScoreboard : public CTCBase { public:              // vtable 0x0124DB34
+00562ff0	+ class CTCHeroOnlineScoreboard : public CTCBase {   // vtable 0x0124DB34
+00562ff0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0056ac80	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+0056ac80	- class CBaseClassNonCopyable : public CBaseClass { public:
+0056ac80	- class CTCBase : public CBaseClassNonCopyable { public:
+0056ac80	-     CThing* ParentThing;                                    // +0x04
+0056ac80	-     bool    ToBeRemoved;                                    // +0x08
+0056ac80	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+0056ac80	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+0056ac80	- class CTCBoastUI : public CTCBase { public:
+0056ac80	+ class CTCBoastUI : public CTCBase {
+0056ac80	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006259e0	- // Leaf: ??0CTCQuickAccessMenu
+006259e0	+ // Leaf: ??0CTCQuickAccessMenu@@QAE@AAVCThing@@@Z
+006259e0	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+006259e0	- class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
+006259e0	-     CThing* ParentThing;                                    // +0x04
+006259e0	-     bool    ToBeRemoved;                                    // +0x08
+006259e0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+006259e0	-     CTCBase(CThing& thing);                           // 0x00686800
+006259e0	-     void AddToGlobalTCs();   // 0x00686ED0
+006259e0	- class CTCQuickAccessMenu : public CTCBase { public:                 // vtable 0x01258B74
+006259e0	+ class CTCQuickAccessMenu : public CTCBase {   // vtable 0x01258B74
+006259e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00625a20	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+00625a20	- class CBaseClassNonCopyable : public CBaseClass { public:
+00625a20	- class CTCBase : public CBaseClassNonCopyable { public:
+00625a20	-     CThing* ParentThing;                                    // +0x04
+00625a20	-     bool    ToBeRemoved;                                    // +0x08
+00625a20	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00625a20	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+00625a20	- class CTCQuickAccessMenu : public CTCBase { public:
+00625a20	+ class CTCQuickAccessMenu : public CTCBase {
+00625a20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0065b598	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+0065b598	- class CTCBase {
+0065b598	-     unsigned char _pad_0x04[0x8];
+0065b598	- class CTCVillage : public CTCBase { public:                   // vtable 0x0125A9AC
+0065b598	+ class CTCVillage : public CTCBase {   // vtable 0x0125A9AC
+0065b598	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006cc170	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+006cc170	- class CTCCreatureNavigation : public CTCBase { public:
+006cc170	+ class CTCCreatureNavigation : public CTCBase {
+006cc170	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006cc1e0	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+006cc1e0	- class CBaseClassNonCopyable : public CBaseClass { public:
+006cc1e0	- class CTCBase : public CBaseClassNonCopyable { public:
+006cc1e0	-     CThing* ParentThing;                                    // +0x04
+006cc1e0	-     bool    ToBeRemoved;                                    // +0x08
+006cc1e0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+006cc1e0	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+006cc1e0	- class CTCCreatureNavigation : public CTCBase { public:
+006cc1e0	+ class CTCCreatureNavigation : public CTCBase {
+006cc1e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006cf1d0	- // Leaf: ??1CTCWife
+006cf1d0	+ // Leaf: ??1CTCWife@@UAE@XZ
+006cf1d0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+006cf1d0	-  public: void AddData(long, void const*); };
+006cf1d0	+ public: void AddData(long, void const*); };
+006cf1d0	- class CTCBase { public:
+006cf1d0	-     CThing* ParentThing;                           // +0x04
+006cf1d0	-     bool ToBeRemoved;                              // +0x08
+006cf1d0	-     bool IsInGlobalUpdateTCs;                      // +0x09
+006cf1d0	-     void RemoveFromGlobalTCs();                    // 0x00686DF0
+006cf1d0	-     const CWorld& PeekWorld() const;   // 0x00686A80
+006cf1d0	- class CTCWife : public CTCBase { public:                         // vtable 0x0125ED5C
+006cf1d0	+ class CTCWife : public CTCBase {   // vtable 0x0125ED5C
+006cf1d0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+006cf1d0	-     ~CTCWife();
+0071a810	- // Leaf: ??_GCTCMapwho
+0071a810	+ // Leaf: ??_GCTCMapwho@@UAEPAXI@Z
+0071a810	+ class CCharString; enum ETCInterfaceType;
+0071a810	- class CTCBase { public:
+0071a810	-     CTCBase(CThing* owner);                        // 0x00686800
+0071a810	-     CThing* m_pThing;                              // +0x04
+0071a810	-     long    m_baseWord;                            // +0x08
+0071a810	-     CWorldMap& GetWorldMap();   // 0x00686D30
+0071a810	- class CTCMapwho : public CTCBase { public:
+0071a810	+ class CTCMapwho : public CTCBase {
+0071a810	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0071a810	+     FABLE_FORCEINLINE virtual ~CTCMapwho()
+0071a810	+         RemoveFromMapwho();
+0071a810	-         : CTCBase(owner), SearchID(0)
+0071a810	+         : CTCBase(*owner), SearchID(0)
+0071a810	-     FABLE_FORCEINLINE virtual ~CTCMapwho()
+0071a810	-         RemoveFromMapwho();
+0072a730	- // Leaf: ??_GCTCActionUseBuyOrSteal
+0072a730	+ // Leaf: ??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z
+0072a730	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; class CThing; enum ETCInterfaceType; enum EWhenToActivate;
+0072a730	+ namespace NTCMessages { class CMessageBase; }
+0072a730	- class CTCBase { public:                               // engine/CTCBase.h layout, modelled polymorphic
+0072a730	+ class CTCBase {   // engine/CTCBase.h layout, modelled polymorphic
+0072a730	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072a730	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072a730	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072a730	+     FABLE_FORCEINLINE virtual ~CTCActionUseBuyOrSteal() { RemoveFromGlobalTCs(); }
+0072a730	-     FABLE_FORCEINLINE virtual ~CTCActionUseBuyOrSteal() { RemoveFromGlobalTCs(); }
+0072c6e0	- // Leaf: ??0CTCSpecialAbilities
+0072c6e0	+ // Leaf: ??0CTCSpecialAbilities@@QAE@AAVCThing@@@Z
+0072c6e0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+0072c6e0	- class CTCBase {
+0072c6e0	-     CTCBase(CThing& thing);                     // 0x00686800
+0072c6e0	-     CThing* ParentThing;                        // +0x04
+0072c6e0	-     bool ToBeRemoved;                           // +0x08
+0072c6e0	-     bool IsInGlobalUpdateTCs;                   // +0x09
+0072c6e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072f040	- // Leaf: ??_GCTCActionUseBuyHouse
+0072f040	+ // Leaf: ??_GCTCActionUseBuyHouse@@UAEPAXI@Z
+0072f040	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; class CThing; enum ETCInterfaceType; enum EWhenToActivate;
+0072f040	+ namespace NTCMessages { class CMessageBase; }
+0072f040	- class CTCBase { public:                                      // engine/CTCBase.h layout (0xc bytes)
+0072f040	-     CThing* ParentThing;                                    // +0x04
+0072f040	-     bool    ToBeRemoved;                                    // +0x08
+0072f040	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+0072f040	-     CTCBase(CThing* thing);                           // 0x00686800
+0072f040	-     void RemoveFromGlobalTCs();   // 0x00686DF0
+0072f040	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072f040	- struct CTCActionUseBuyHouse : CTCActionUseBase {            // vtable 0x01266A7C
+0072f040	+ struct CTCActionUseBuyHouse : CTCActionUseBase {   // vtable 0x01266A7C
+0072f040	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0072f040	+     FABLE_FORCEINLINE virtual ~CTCActionUseBuyHouse() { RemoveFromGlobalTCs(); }
+0072f040	-     FABLE_FORCEINLINE virtual ~CTCActionUseBuyHouse() { RemoveFromGlobalTCs(); }
+007315f0	+ class CCharString; enum ETCInterfaceType;
+007315f0	- class CTCJackPillar : public CTCBase { public:
+007315f0	+ class CTCJackPillar : public CTCBase {
+007315f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00735340	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+00735340	- class CBaseClassNonCopyable : public CBaseClass { public:
+00735340	- class CTCBase : public CBaseClassNonCopyable { public:
+00735340	-     CThing* ParentThing;                                    // +0x04
+00735340	-     bool    ToBeRemoved;                                    // +0x08
+00735340	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00735340	- class CTCCombat : public CTCBase { public:                  // vtable 0x0126724C
+00735340	+ class CTCCombat : public CTCBase {   // vtable 0x0126724C
+00735340	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0073aea0	+ class CCharString; enum ETCInterfaceType;
+0073aea0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00747820	- // Leaf: ??0CTCStealth
+00747820	+ // Leaf: ??0CTCStealth@@QAE@AAVCThing@@@Z
+00747820	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+00747820	+ namespace NTCMessages { class CMessageBase; }
+00747820	- class CTCBase { public:
+00747820	+ class CTCBase {
+00747820	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00747820	- class CTCStealth : public CTCBase { public:                       // vtable 0x012689EC
+00747820	+ class CTCStealth : public CTCBase {   // vtable 0x012689EC
+00747820	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00749a70	+ class CCharString; enum ETCInterfaceType;
+00749a70	- class CTCNoise : public CTCBase {                           // vtable 0x01268A74
+00749a70	+ class CTCNoise : public CTCBase {   // vtable 0x01268A74
+00749a70	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0074aa00	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+0074aa00	- class CTCCreatureGenerator : public CTCBase { public:                 // vtable 0x01268C24
+0074aa00	+ class CTCCreatureGenerator : public CTCBase {   // vtable 0x01268C24
+0074aa00	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007509a0	+ class CCharString; enum ETCInterfaceType;
+007509a0	- class CTCDiscovery : public CTCBase { public:
+007509a0	+ class CTCDiscovery : public CTCBase {
+007509a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007676a0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+007676a0	- class CTCBase {
+007676a0	-     CThing* PThing;                                         // +0x04
+007676a0	-     bool    ToBeRemoved;                                    // +0x08
+007676a0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007676a0	- class CTCObjectAugmentations : public CTCBase {             // vtable 0x0126A3A4
+007676a0	+ class CTCObjectAugmentations : public CTCBase {   // vtable 0x0126A3A4
+007676a0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0076d930	+ class CCharString; enum ETCInterfaceType;
+0076d930	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00771140	+ class CCharString; enum ETCInterfaceType;
+00771140	- class CTCThingUIDDummyForSerialisation : public CTCBase { public:   // vtable 0x0126A724
+00771140	+ class CTCThingUIDDummyForSerialisation : public CTCBase {   // vtable 0x0126A724
+00771140	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00771200	- class CTCDriverBase : public CTCBase { public:
+00771200	+ class CTCDriverBase : public CTCBase {
+00771200	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00771360	+ class CCharString; enum ETCInterfaceType;
+00771360	- class CTCBase {
+00771360	+ class CTCOpinionSource : public CTCBase {
+00771360	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00771360	-     CThing*       ParentThing;                      // +0x04
+00771360	-     unsigned char _pad08[4];
+00771360	-     CTCBase(CThing& parent);                        // 0x00686800
+00771360	- class CTCOpinionSource : public CTCBase { public:
+00771a90	+ class CCharString; enum ETCInterfaceType;
+00771a90	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+00771a90	+ class CTCOpinionSource : public CTCBase {   // vtable 0x0126A81C
+00771a90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00771a90	-     CTCBase(CThing& parent);                                // 0x00686800
+00771a90	-     CThing* ParentThing;                                    // +0x04
+00771a90	-     bool    ToBeRemoved;                                    // +0x08
+00771a90	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00771a90	- class CTCOpinionSource : public CTCBase {                   // vtable 0x0126A81C
+00771f30	+ class CCharString; enum ETCInterfaceType;
+00771f30	- class CBaseClassNonCopyable : public CBaseClass { public:
+00771f30	- class CTCBase : public CBaseClassNonCopyable { public:
+00771f30	-     CThing* ParentThing;                                    // +0x04
+00771f30	-     bool    ToBeRemoved;                                    // +0x08
+00771f30	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00771f30	-     CTCBase(CThing& parent);                                // 0x00686800
+00771f30	- class CTCHeroPodium : public CTCBase { public:              // vtable 0x0126A89C
+00771f30	+ class CTCHeroPodium : public CTCBase {   // vtable 0x0126A89C
+00771f30	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0077f570	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+0077f570	- struct CTCHeroCentreDoorMarker : CTCBase {                  // vtable 0x0126B044
+0077f570	+ struct CTCHeroCentreDoorMarker : CTCBase {   // vtable 0x0126B044
+0077f570	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00781da0	- // Leaf: ??0CTCBoastingPosition
+00781da0	+ // Leaf: ??0CTCBoastingPosition@@QAE@AAVCThing@@@Z
+00781da0	+ class CCharString; enum ETCInterfaceType;
+00781da0	- class CTCBase
+00781da0	- { public:
+00781da0	-     CThing* ParentThing;                            // +0x04
+00781da0	-     bool    ToBeRemoved;                            // +0x08
+00781da0	-     bool    IsInGlobalUpdateTCs;                    // +0x09
+00781da0	-     unsigned char _pad_0x0a[0x2];                   // +0x0a
+00781da0	-     CTCBase(CThing& owner);                         // 0x00686800
+00781da0	-     ~CTCBase();                                     // 0x00686830
+00781da0	- { public:
+00781da0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007874c0	+ class CCharString; class CTCBase; enum ETCInterfaceType;
+007874c0	- class CTCBase { public:                                   // engine/CTCBase.h offsets, modelled polymorphic
+007874c0	-     CThing* ParentThing;                           // +0x04
+007874c0	-     bool    ToBeRemoved;                           // +0x08
+007874c0	-     bool    IsInGlobalUpdateTCs;                   // +0x09
+007874c0	-     CTCBase(CThing& owner);                        // 0x00686800
+007874c0	- class CTCSkeletalMorph : public CTCBase { public:                // vtable 0x0126B6F4
+007874c0	+ class CTCSkeletalMorph : public CTCBase {   // vtable 0x0126B6F4
+007874c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007874c0	+     FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
+007874c0	-     FABLE_FORCEINLINE virtual ~CTCSkeletalMorph() { }
+00787750	- // Leaf: ??0CTCBob
+00787750	+ // Leaf: ??0CTCBob@@QAE@AAVCThing@@@Z
+00787750	+ class CCharString; enum ETCInterfaceType;
+00787750	- class CTCBase
+00787750	- { public:
+00787750	-     CThing* ParentThing;                            // +0x04
+00787750	-     bool    ToBeRemoved;                            // +0x08
+00787750	-     bool    IsInGlobalUpdateTCs;                    // +0x09
+00787750	-     unsigned char _pad_0x0a[0x2];                   // +0x0a
+00787750	-     CTCBase(CThing& owner);                         // 0x00686800
+00787750	- { public:
+00787750	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00787dbc	- class CTCTrapBase {                                            // retail 0x60 bytes (members not touched here)
+00787dbc	+ class CTCMeleeTrap : public CTCTrapBase {
+00787dbc	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00787dbc	-     CTCTrapBase(CThing& arg);                                   // 0x0078918D
+00787dbc	-     unsigned char _body[0x60 - 4];
+00787dbc	- class CTCMeleeTrap : public CTCTrapBase {
+0078918d	- class CTCTrapBase : public CTCBase { public:
+0078918d	+ class CTCTrapBase : public CTCBase {
+0078918d	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0078918d	+ #pragma optimize("", on)   // the copy of CIntelligentPointer<T>'s deleting destructor gets the setting that Fable.exe has for it; the function above is not affected
+0078c080	+ class CCharString; enum ETCInterfaceType;
+0078c080	- class CBaseClassNonCopyable : public CBaseClass { public:
+0078c080	- class CTCBase : public CBaseClassNonCopyable { public:
+0078c080	-     CThing* ParentThing;                                    // +0x04
+0078c080	-     bool    ToBeRemoved;                                    // +0x08
+0078c080	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+0078c080	- class CTCBerserk : public CTCBase { public:                // vtable 0x0126BB94
+0078c080	+ class CTCBerserk : public CTCBase {   // vtable 0x0126BB94
+0078c080	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00794ac0	+ class CCharString; enum ETCInterfaceType;
+00794ac0	- class CBaseClassNonCopyable : public CBaseClass { public:
+00794ac0	- class CTCBase : public CBaseClassNonCopyable { public:
+00794ac0	-     CThing* ParentThing;                                    // +0x04
+00794ac0	-     bool    ToBeRemoved;                                    // +0x08
+00794ac0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00794ac0	-     CWorld& GetWorld() const;                               // 0x00686A70
+00794ac0	- class CTCUnholyPower : public CTCBase { public:            // vtable 0x0126BFDC
+00794ac0	+ class CTCUnholyPower : public CTCBase {   // vtable 0x0126BFDC
+00794ac0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00798570	- // Leaf: ??0CTCForcePushed
+00798570	+ // Leaf: ??0CTCForcePushed@@QAE@AAVCThing@@@Z
+00798570	+ class CCharString; enum ETCInterfaceType;
+00798570	- class CTCBase {
+00798570	+ class CTCForcePushed : public CTCBase {   // vtable 0x0126C09C
+00798570	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+00798570	-     CTCBase(CThing& parent);                        // 0x00686800
+00798570	-     CThing* ParentThing;                            // +0x04
+00798570	-     unsigned char _pad08[0x4];                      // ToBeRemoved, IsInGlobalUpdateTCs
+00798570	- class CTCForcePushed : public CTCBase {             // vtable 0x0126C09C
+00798620	+ class CCharString; enum ETCInterfaceType;
+00798620	- class CBaseClassNonCopyable : public CBaseClass { public:
+00798620	- class CTCBase : public CBaseClassNonCopyable { public:
+00798620	-     CThing* ParentThing;                                    // +0x04
+00798620	-     bool    ToBeRemoved;                                    // +0x08
+00798620	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00798620	- class CTCForcePushed : public CTCBase { public:            // vtable 0x0126C09C
+00798620	+ class CTCForcePushed : public CTCBase {   // vtable 0x0126C09C
+00798620	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0079bdf0	- // Leaf: ??_GCTCSummonSpell
+0079bdf0	+ // Leaf: ??_GCTCSummonSpell@@UAEPAXI@Z
+0079bdf0	+ class CCharString; enum ETCInterfaceType;
+0079bdf0	- class CTCBase { public:                               // engine/CTCBase.h layout, modelled polymorphic
+0079bdf0	-     CThing* ParentThing;                       // +0x04
+0079bdf0	-     bool    ToBeRemoved;                       // +0x08
+0079bdf0	-     bool    IsInGlobalUpdateTCs;               // +0x09
+0079bdf0	-     CTCBase(CThing& owner);                    // 0x00686800
+0079bdf0	- class CTCSummonSpell : public CTCBase { public:   // vtable 0x0126C2B4
+0079bdf0	+ class CTCSummonSpell : public CTCBase {   // vtable 0x0126C2B4
+0079bdf0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+0079bdf0	+     FABLE_FORCEINLINE virtual ~CTCSummonSpell() { }
+0079bdf0	-     FABLE_FORCEINLINE virtual ~CTCSummonSpell() { }
+007a07f0	+ class CCharString; enum ETCInterfaceType;
+007a07f0	- class CTCBase {
+007a07f0	-     CThing* ParentThing;                        // +0x04
+007a07f0	-     unsigned char _pad_0x08[0x4];
+007a07f0	- class CTCWillLightning : public CTCBase { public:             // vtable 0x0126C724
+007a07f0	+ class CTCWillLightning : public CTCBase {   // vtable 0x0126C724
+007a07f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007a50f0	- // Leaf: ??_GCTCWillEnflame
+007a50f0	+ // Leaf: ??_GCTCWillEnflame@@UAEPAXI@Z
+007a50f0	+ class CCharString; enum ETCInterfaceType;
+007a50f0	- class CTCBase { public:                               // engine/CTCBase.h layout, modelled polymorphic
+007a50f0	-     CThing* ParentThing;                       // +0x04
+007a50f0	-     bool    ToBeRemoved;                       // +0x08
+007a50f0	-     bool    IsInGlobalUpdateTCs;               // +0x09
+007a50f0	-     CTCBase(CThing& owner);                    // 0x00686800
+007a50f0	- class CTCWillEnflame : public CTCBase { public:   // vtable 0x0126C824
+007a50f0	+ class CTCWillEnflame : public CTCBase {   // vtable 0x0126C824
+007a50f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007a50f0	+     FABLE_FORCEINLINE virtual ~CTCWillEnflame() { }
+007a50f0	-     FABLE_FORCEINLINE virtual ~CTCWillEnflame() { }
+007a73f0	+ class CCharString; enum ETCInterfaceType;
+007a73f0	- class CBaseClassNonCopyable : public CBaseClass { public:
+007a73f0	- class CTCBase : public CBaseClassNonCopyable { public:
+007a73f0	-     CThing* ParentThing;                                    // +0x04
+007a73f0	-     bool    ToBeRemoved;                                    // +0x08
+007a73f0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007a73f0	- class CTCBattleCharge : public CTCBase { public:           // vtable 0x0126CBFC
+007a73f0	+ class CTCBattleCharge : public CTCBase {   // vtable 0x0126CBFC
+007a73f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007a9d60	+ class CCharString; enum ETCInterfaceType;
+007a9d60	- class CBaseClassNonCopyable : public CBaseClass { public:
+007a9d60	- class CTCBase : public CBaseClassNonCopyable { public:
+007a9d60	-     CThing* ParentThing;                                    // +0x04
+007a9d60	-     bool    ToBeRemoved;                                    // +0x08
+007a9d60	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007a9d60	-     CWorld& GetWorld() const;                               // 0x00686A70
+007a9d60	- class CTCAssassinRush : public CTCBase { public:           // vtable 0x0126CF2C
+007a9d60	+ class CTCAssassinRush : public CTCBase {   // vtable 0x0126CF2C
+007a9d60	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007adaa0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+007adaa0	- class CTCAIScratchpad : public CTCBase {                    // vtable 0x0126D07C
+007adaa0	+ class CTCAIScratchpad : public CTCBase {   // vtable 0x0126D07C
+007adaa0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007aefd0	+ class CCharString; enum ETCInterfaceType;
+007aefd0	- class CTCBoss : public CTCBase {                // vtable 0x0126D494
+007aefd0	+ class CTCBoss : public CTCBase {   // vtable 0x0126D494
+007aefd0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007aff70	+ class CCharString; enum ETCInterfaceType;
+007aff70	- class CTCBase : public CBaseClassNonCopyable {                           // Ego_r.pdb CTCBase, 0xc
+007aff70	-     CTCBase(CThing& thing);
+007aff70	-     CThing* ParentThing;                                                 // +0x04
+007aff70	-     bool    ToBeRemoved;                                                 // +0x08
+007aff70	-     bool    IsInGlobalUpdateTCs;                                         // +0x09
+007aff70	- class CTCBoss : public CTCBase {                                         // vtable 0x0126D494
+007aff70	+ class CTCBoss : public CTCBase {   // vtable 0x0126D494
+007aff70	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007b5b40	+ class CCharString; enum ETCInterfaceType;
+007b5b40	- struct CTCWaterWader : CTCBase {                      // vtable 0x0126D95C
+007b5b40	+ struct CTCWaterWader : CTCBase {   // vtable 0x0126D95C
+007b5b40	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007babc0	+ class CCharString; enum ETCInterfaceType;
+007babc0	- class CTCTavern : public CTCBase { public:
+007babc0	+ class CTCTavern : public CTCBase {
+007babc0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007bad20	+ class CCharString; enum ETCInterfaceType;
+007bad20	- class CTCTrespassable : public CTCBase { public:
+007bad20	+ class CTCTrespassable : public CTCBase {
+007bad20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c3f10	+ class CCharString; enum ETCInterfaceType;
+007c3f10	- class CBaseClassNonCopyable : public CBaseClass { public:
+007c3f10	- class CTCBase : public CBaseClassNonCopyable { public:
+007c3f10	-     CThing* ParentThing;                                    // +0x04
+007c3f10	-     bool    ToBeRemoved;                                    // +0x08
+007c3f10	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007c3f10	- class CTCHealLife : public CTCBase { public:               // vtable 0x0126E36C
+007c3f10	+ class CTCHealLife : public CTCBase {   // vtable 0x0126E36C
+007c3f10	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c5660	+ class CCharString; enum ETCInterfaceType;
+007c5660	- class CTCBase : public CBaseClassNonCopyable {                           // Ego_r.pdb CTCBase, 0xc
+007c5660	-     CTCBase(CThing& thing);
+007c5660	-     CThing* ParentThing;                                                 // +0x04
+007c5660	-     bool    ToBeRemoved;                                                 // +0x08
+007c5660	-     bool    IsInGlobalUpdateTCs;                                         // +0x09
+007c5660	- class CTCGhostSword : public CTCBase {                                   // vtable 0x0126E494
+007c5660	+ class CTCGhostSword : public CTCBase {   // vtable 0x0126E494
+007c5660	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c66f0	+ class CCharString; enum ETCInterfaceType;
+007c66f0	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+007c66f0	+ class CTCTurncoatSpell : public CTCBase {   // vtable 0x0126E5C4
+007c66f0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c66f0	-     CTCBase(CThing& parent);                                // 0x00686800
+007c66f0	-     CThing* ParentThing;                                    // +0x04
+007c66f0	-     bool    ToBeRemoved;                                    // +0x08
+007c66f0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007c66f0	- class CTCTurncoatSpell : public CTCBase {                   // vtable 0x0126E5C4
+007c78c0	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+007c78c0	+ namespace NTCMessages { class CMessageBase; }
+007c78c0	- class CTCBase { public:
+007c78c0	+ class CTCBase {
+007c78c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c78c0	- class CTCTurncoat : public CTCBase { public:
+007c78c0	+ class CTCTurncoat : public CTCBase {
+007c78c0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c7960	+ class CCharString; enum ETCInterfaceType;
+007c7960	- class CBaseClassNonCopyable : public CBaseClass { public:
+007c7960	- class CTCBase : public CBaseClassNonCopyable { public:
+007c7960	-     CThing* ParentThing;                                    // +0x04
+007c7960	-     bool    ToBeRemoved;                                    // +0x08
+007c7960	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007c7960	- class CTCTurncoat : public CTCBase { public:               // vtable 0x0126E6F4
+007c7960	+ class CTCTurncoat : public CTCBase {   // vtable 0x0126E6F4
+007c7960	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c8560	+ class CCharString; enum ETCInterfaceType;
+007c8560	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+007c8560	+ class CTCHitOnCollision : public CTCBase {
+007c8560	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007c8560	-     CTCBase(CThing& parent);                                // 0x00686800
+007c8560	-     CThing* ParentThing;                                    // +0x04
+007c8560	-     bool    ToBeRemoved;                                    // +0x08
+007c8560	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007c8560	- class CTCHitOnCollision : public CTCBase {                  // vtable 0x0126E7A4
+007c8760	+ class CCharString; enum ETCInterfaceType;
+007c8760	- class CTCBase { public:
+007c8760	-     CThing* ParentThing;                                    // +0x04
+007c8760	-     bool    ToBeRemoved;                                    // +0x08
+007c8760	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007c8760	- class CTCFireballSpell : public CTCBase { public:                         // vtable 0x0126E964
+007c8760	+ class CTCFireballSpell : public CTCBase {   // vtable 0x0126E964
+007c8760	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007ca8e0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+007ca8e0	- class CBaseClassNonCopyable : public CBaseClass { public:
+007ca8e0	- class CTCBase : public CBaseClassNonCopyable { public:
+007ca8e0	-     CThing* ParentThing;                                    // +0x04
+007ca8e0	-     bool    ToBeRemoved;                                    // +0x08
+007ca8e0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007ca8e0	-     void RemoveFromGlobalTCs();                             // 0x00686DF0
+007ca8e0	- class CTCHeroReceiveItems : public CTCBase { public:       // vtable 0x0126EBFC
+007ca8e0	+ class CTCHeroReceiveItems : public CTCBase {   // vtable 0x0126EBFC
+007ca8e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cbda0	+ class CCharString; enum ETCInterfaceType;
+007cbda0	- class CTCBase {                                          // retail 0x0C bytes (Ego_r.pdb)
+007cbda0	+ class CTCGold : public CTCBase {
+007cbda0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cbda0	-     CTCBase(CThing& thing);                              // 0x00686800
+007cbda0	-     CThing* ParentThing;                                 // +0x04
+007cbda0	-     bool ToBeRemoved;                                    // +0x08
+007cbda0	-     bool IsInGlobalUpdateTCs;                            // +0x09
+007cbda0	- class CTCGold : public CTCBase {
+007cbf60	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+007cbf60	+ namespace NTCMessages { class CMessageBase; }
+007cbf60	- class CTCBase : public CBaseClassNonCopyable { protected:
+007cbf60	+ class CTCBase : public CBaseClassNonCopyable {
+007cbf60	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cbf60	- class CTCMultiArrow : public CTCBase { private:             // vtable 0x0126ED7C
+007cbf60	+ class CTCMultiArrow : public CTCBase {
+007cbf60	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cc7d0	+ class CCharString; enum ETCInterfaceType;
+007cc7d0	- class CTCMultiArrow : public CTCBase { public:
+007cc7d0	+ class CTCMultiArrow : public CTCBase {
+007cc7d0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cca90	+ class CCharString; enum ETCInterfaceType;
+007cca90	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+007cca90	+ class CTCMultiStrike : public CTCBase {   // vtable 0x0126EE0C
+007cca90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cca90	-     CTCBase(CThing& parent);                                // 0x00686800
+007cca90	-     CThing* ParentThing;                                    // +0x04
+007cca90	-     bool    ToBeRemoved;                                    // +0x08
+007cca90	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007cca90	- class CTCMultiStrike : public CTCBase {                     // vtable 0x0126EE0C
+007cdc20	+ class CCharString; enum ETCInterfaceType;
+007cdc20	- class CBaseClassNonCopyable : public CBaseClass { public:
+007cdc20	- class CTCBase : public CBaseClassNonCopyable { public:
+007cdc20	-     CThing* ParentThing;                                    // +0x04
+007cdc20	-     bool    ToBeRemoved;                                    // +0x08
+007cdc20	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007cdc20	- class CTCBurntEffect : public CTCBase { public:            // vtable 0x0126EFBC
+007cdc20	+ class CTCBurntEffect : public CTCBase {   // vtable 0x0126EFBC
+007cdc20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cf0b0	+ class CCharString; enum ETCInterfaceType;
+007cf0b0	- class CTCCreatureTintEffect : public CTCBase {              // vtable 0x0126F13C
+007cf0b0	+ class CTCCreatureTintEffect : public CTCBase {   // vtable 0x0126F13C
+007cf0b0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007cf0b0	-     CTCCreatureTintEffect(CThing& thing);                   // ??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z (0x007CF110)
+007cf0b0	+     CTCCreatureTintEffect(CThing& thing);                   // ??0CTCCreatureTintEffect@@QAE@AAVCThing@@@Z (0x007CF110)
+007dfe20	- // Leaf: ??1CTCTeleporter
+007dfe20	+ // Leaf: ??1CTCTeleporter@@UAE@XZ
+007dfe20	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+007dfe20	- class CTCBase { public:
+007dfe20	-     CThing* ParentThing;                                // +0x04
+007dfe20	-     unsigned char _pad_0x08[0x4];
+007dfe20	- class CTCTeleporter : public CTCBase { public:
+007dfe20	+ class CTCTeleporter : public CTCBase {
+007dfe20	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007dfee0	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+007dfee0	+ namespace NTCMessages { class CMessageBase; }
+007dfee0	- class CTCBase { public:
+007dfee0	+ class CTCBase {
+007dfee0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007dfee0	- class CTCTeleporter : public CTCBase { public:
+007dfee0	+ class CTCTeleporter : public CTCBase {
+007dfee0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e0b90	- // Leaf: ??1CTCEffectOnDie
+007e0b90	+ // Leaf: ??1CTCEffectOnDie@@UAE@XZ
+007e0b90	+ class CCharString; enum ETCInterfaceType;
+007e0b90	- class CTCBase { public:                                    // vtable 0x0125BE0C, 0xc bytes
+007e0b90	-     unsigned char _pad04[0x08];                     // +0x04
+007e0b90	- class CTCEffectOnDie : public CTCBase { public:                   // vtable 0x0126FEB4
+007e0b90	+ class CTCEffectOnDie : public CTCBase {   // vtable 0x0126FEB4
+007e0b90	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e0b90	-     ~CTCEffectOnDie();
+007e1ac0	+ class CCharString; class CPersistContext; enum ETCInterfaceType;
+007e1ac0	+     ~CCharString();                                 // 0x0099EAE0
+007e1ac0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e2450	+ class CCharString; enum ETCInterfaceType;
+007e2450	- class CTCFishingRod : public CTCBase { public:
+007e2450	+ class CTCFishingRod : public CTCBase {
+007e2450	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e24d0	+ class CCharString; enum ETCInterfaceType;
+007e24d0	- class CTCBase : public CBaseClassNonCopyable {
+007e24d0	+ class CTCFishingRod : public CTCBase {   // vtable 0x01270104
+007e24d0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e24d0	-     CTCBase(CThing& parent);                                // 0x00686800
+007e24d0	-     CThing* ParentThing;                                    // +0x04
+007e24d0	-     bool    ToBeRemoved;                                    // +0x08
+007e24d0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007e24d0	- class CTCFishingRod : public CTCBase {                      // vtable 0x01270104
+007e25e0	+ class CCharString; enum ETCInterfaceType;
+007e25e0	- class CTCElectrocuteOnTouch : public CTCBase { public:
+007e25e0	+ class CTCElectrocuteOnTouch : public CTCBase {
+007e25e0	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e2760	- class CTCBase {
+007e2760	+ class CCharString; enum ETCInterfaceType;
+007e2760	+ class CTCFineDialogue : public CTCBase {
+007e2760	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e2760	-     void RemoveFromGlobalTCs();       // 0x00686DF0
+007e2760	- class CTCFineDialogue : public CTCBase {
+007e2d70	- class CTCBase {                                         // RTTI: CTCBase : CBaseClassNonCopyable : CBaseClass
+007e2d70	+ class CCharString; enum ETCInterfaceType;
+007e2d70	+ class CTCFineDialogue : public CTCBase {
+007e2d70	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e2d70	-     CTCBase();
+007e2d70	-     void RemoveFromGlobalTCs();                         // 0x00686DF0
+007e2d70	+     virtual ~CTCFineDialogue() { RemoveFromGlobalTCs(); }
+007e2d70	+     CTCFineDialogue(CThing & a0) : CTCBase(a0) { }
+007e2d70	- class CTCFineDialogue : public CTCBase {
+007e2d70	-     CTCFineDialogue() { }
+007e2d70	-     virtual ~CTCFineDialogue() { RemoveFromGlobalTCs(); }
+007e2d70	- void* MakeOne_007e2d70()
+007e2d70	+ void* MakeOne_007e2d70(CThing & a0)
+007e2d70	-     return new CTCFineDialogue;
+007e2d70	+     return new CTCFineDialogue(a0);
+007e3370	+ class CCharString; enum ETCInterfaceType;
+007e3370	- class CTCBase : public CBaseClassNonCopyable {
+007e3370	+ class CTCCameraCollision : public CTCBase {   // vtable 0x01270394
+007e3370	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e3370	-     CTCBase(CThing& parent);                                // 0x00686800
+007e3370	-     CThing* ParentThing;                                    // +0x04
+007e3370	-     bool    ToBeRemoved;                                    // +0x08
+007e3370	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+007e3370	- class CTCCameraCollision : public CTCBase {                 // vtable 0x01270394
+007e5f00	- // Leaf: ??0CTCOracleMinigame
+007e5f00	+ // Leaf: ??0CTCOracleMinigame@@QAE@AAVCThing@@@Z
+007e5f00	+ class CCharString; class CEnginePrimitivePrepareInfo; class CPersistContext; class CTCBase; class CTCParamsBase; enum ETCInterfaceType;
+007e5f00	+ namespace NTCMessages { class CMessageBase; }
+007e5f00	- class CTCBase { public:
+007e5f00	+ class CTCBase {
+007e5f00	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e5f00	- class CTCOracleMinigame : public CTCBase { public:            // vtable 0x012707B4
+007e5f00	+ class CTCOracleMinigame : public CTCBase {   // vtable 0x012707B4
+007e5f00	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+007e7640	+ class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
+007e7640	- class CTCFireheartMinigame : public CTCBase { public:                     // vtable 0x012709CC
+007e7640	+ class CTCFireheartMinigame : public CTCBase {   // vtable 0x012709CC
+007e7640	+ // Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
