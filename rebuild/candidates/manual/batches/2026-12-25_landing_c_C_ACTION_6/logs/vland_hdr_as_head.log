@@ -1,0 +1,143 @@
+addr       parity           behav  name
+0074dd20   RELOCATION_MATCH PASS   CCreatureAction_UndeadIdleUnderground
+007ed420   RELOCATION_MATCH PASS   ~CCreatureAction_GiveMoneyToThing
+0085baf0   RELOCATION_MATCH PASS   FinishAction
+008b8560   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheWeapons
+008bb5b0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpWillEnflameSpell
+008bbc00   RELOCATION_MATCH PASS   CCreatureAction_BuildDrainLifeSpell
+008bcd10   RELOCATION_MATCH PASS   CCreatureAction_CastWillFireballSpell
+008bd170   RELOCATION_MATCH PASS   CCreatureAction_BuildUpDivineWrathSpell
+008bd390   RELOCATION_MATCH PASS   CCreatureAction_ReleaseAndLoopUnholyPowerSpell
+008c3b50   WARN STANDIN_LEAF ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z (catalog CCombatAction_WillForcePushInto::`scalar_deleting_destructor'; names another function)
+008c3b50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ce630   RELOCATION_MATCH PASS   CCreatureAction_BattleChargeTurnLeft
+008dff50   RELOCATION_MATCH PASS   FrameUpdate
+008e8d00   WARN STANDIN_LEAF ??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z (catalog CCreatureAction_BriarRoseInvulnerableTeleport::`scalar_deleting_destructor'; names another function)
+008e8d00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00929340   WARN SHARED_HEADER_AVAILABLE CTCExclusiveUse (engine/CTCExclusiveUse.h)
+00929340   WARN SHARED_HEADER_AVAILABLE CCreatureAction_SheatheWeapons (engine/CCreatureAction_SheatheWeapons.h)
+00929340   RELOCATION_MATCH PASS   Update
+00953eb0   RELOCATION_MATCH PASS   Clone
+00957400   RELOCATION_MATCH PASS   CCreatureAction_BriarRoseIntoInvulnerable
+009810b0   WARN SHARED_HEADER_AVAILABLE CAIFilter_NoOtherYellForHelp (engine/CAIFilter_NoOtherYellForHelp.h)
+009810b0   RELOCATION_MATCH PASS   AIAction_FindAGuardAndGiveMessage
+00982750   RELOCATION_MATCH PASS   CCreatureAction_SendMessage
+
+WINS: 18
+  0074dd20 RELOCATION_MATCH CCreatureAction_UndeadIdleUnderground::??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z
+  007ed420 RELOCATION_MATCH _global::??1CCreatureAction_GiveMoneyToThing@@UAE@XZ
+  0085baf0 RELOCATION_MATCH CCreatureActionHeroJump::?FinishAction@CCreatureActionHeroJump@@UAEXXZ
+  008b8560 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??0CCreatureAction_UnsheatheWeapons@@QAE@XZ
+  008bb5b0 RELOCATION_MATCH CCreatureAction_BuildUpWillEnflameSpell::??0CCreatureAction_BuildUpWillEnflameSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bbc00 RELOCATION_MATCH CCreatureAction_BuildDrainLifeSpell::??0CCreatureAction_BuildDrainLifeSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bcd10 RELOCATION_MATCH CCreatureAction_CastWillFireballSpell::??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd170 RELOCATION_MATCH CCreatureAction_BuildUpDivineWrathSpell::??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+  008bd390 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopUnholyPowerSpell::??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008c3b50 RELOCATION_MATCH CCombatAction_WillForcePushInto::??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z
+  008ce630 RELOCATION_MATCH CCreatureAction_BattleChargeTurnLeft::??0CCreatureAction_BattleChargeTurnLeft@@QAE@AAVCThingCreatureBase@@@Z
+  008dff50 RELOCATION_MATCH NCreatureMode::CModeChargeForcePush::?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ
+  008e8d00 RELOCATION_MATCH CCreatureAction_BriarRoseInvulnerableTeleport::??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z
+  00929340 RELOCATION_MATCH CAIStateGroup_BanditPlayDice::?Update@CAIStateGroup_BanditPlayDice@@MAEXXZ
+  00953eb0 RELOCATION_MATCH CCreatureAction_DragonFireBlastForward::?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ
+  00957400 RELOCATION_MATCH CCreatureAction_BriarRoseIntoInvulnerable::??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@ABV0@@Z
+  009810b0 RELOCATION_MATCH CAIStateGroupBase::?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z
+  00982750 RELOCATION_MATCH CCreatureAction_SendMessage::??0CCreatureAction_SendMessage@@QAE@ABV0@@Z
+addr       parity           behav  name
+0074ddf0   WARN STANDIN_LEAF ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z (catalog CCreatureAction_OnGenerate::`scalar_deleting_destructor'; names another function)
+0074ddf0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00855c40   RELOCATION_MATCH PASS   CCreatureAction_BlockCounter
+0085bb60   RELOCATION_MATCH PASS   CCreatureActionHeroJump
+008b85d0   RELOCATION_MATCH PASS   CCreatureAction_UnsheatheWeapons
+008bb7d0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpPhysicalShieldSpell
+008bc000   RELOCATION_MATCH PASS   CCreatureAction_BuildGhostSwordSpell
+008bcd60   RELOCATION_MATCH PASS   CCreatureAction_CastWillFireballSpell
+008bd220   RELOCATION_MATCH PASS   CCreatureAction_ReleaseAndLoopDivineWrathSpell
+008be0d0   WARN STANDIN_LEAF ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z (catalog CCreatureAction_CastWillFireballSpell::`scalar_deleting_destructor'; names another function)
+008be0d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008cdf90   RELOCATION_MATCH PASS   CCreatureAction_BuildUpTimeSpell
+008ce690   RELOCATION_MATCH PASS   CCreatureAction_BattleChargeTurnRight
+008e4800   RELOCATION_MATCH PASS   CCreatureAction_ForcePushOutOf
+008e8de0   RELOCATION_MATCH PASS   CCreatureAction_BriarRoseInvulnerableTeleport
+00933bb0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00933bb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00933bb0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_MinionMotherProtectFamily (engine/CAIStateGroup_MinionMotherProtectFamily.h)
+00933bb0   RELOCATION_MATCH PASS   Update
+00957340   WARN STANDIN_LEAF ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z (catalog CCreatureAction_BriarRoseIntoInvulnerable::`scalar_deleting_destructor'; names another function)
+00957340   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00957480   RELOCATION_MATCH PASS   CCreatureAction_BriarRoseForcePush
+00982210   RELOCATION_MATCH PASS   CCreatureAction_SendMessage
+00982c10   RELOCATION_MATCH PASS   CCreatureAction_BeetleTakeOff
+
+WINS: 18
+  0074ddf0 RELOCATION_MATCH CCreatureAction_OnGenerate::??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+  00855c40 RELOCATION_MATCH CCreatureAction_BlockCounter::??0CCreatureAction_BlockCounter@@QAE@AAVCThingCreatureBase@@0@Z
+  0085bb60 RELOCATION_MATCH CCreatureActionHeroJump::??0CCreatureActionHeroJump@@QAE@AAVCThingCreatureBase@@@Z
+  008b85d0 RELOCATION_MATCH CCreatureAction_UnsheatheWeapons::??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@W4EUnsheatheWeaponType@@@Z
+  008bb7d0 RELOCATION_MATCH CCreatureAction_BuildUpPhysicalShieldSpell::??0CCreatureAction_BuildUpPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc000 RELOCATION_MATCH CCreatureAction_BuildGhostSwordSpell::??0CCreatureAction_BuildGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bcd60 RELOCATION_MATCH CCreatureAction_CastWillFireballSpell::??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@@Z
+  008bd220 RELOCATION_MATCH CCreatureAction_ReleaseAndLoopDivineWrathSpell::??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008be0d0 RELOCATION_MATCH CCreatureAction_CastWillFireballSpell::??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z
+  008cdf90 RELOCATION_MATCH CCreatureAction_BuildUpTimeSpell::??0CCreatureAction_BuildUpTimeSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008ce690 RELOCATION_MATCH CCreatureAction_BattleChargeTurnRight::??0CCreatureAction_BattleChargeTurnRight@@QAE@AAVCThingCreatureBase@@@Z
+  008e4800 RELOCATION_MATCH CCreatureAction_ForcePushOutOf::??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
+  008e8de0 RELOCATION_MATCH CCreatureAction_BriarRoseInvulnerableTeleport::??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@ABV0@@Z
+  00933bb0 RELOCATION_MATCH CAIStateGroup_MinionMotherProtectFamily::?Update@CAIStateGroup_MinionMotherProtectFamily@@UAEXXZ
+  00957340 RELOCATION_MATCH CCreatureAction_BriarRoseIntoInvulnerable::??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z
+  00957480 RELOCATION_MATCH CCreatureAction_BriarRoseForcePush::??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z
+  00982210 RELOCATION_MATCH CCreatureAction_SendMessage::??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z
+  00982c10 RELOCATION_MATCH CCreatureAction_BeetleTakeOff::??0CCreatureAction_BeetleTakeOff@@QAE@AAVCThingCreatureBase@@@Z
+addr       parity           behav  name
+007ed0a0   WARN SHARED_HEADER_AVAILABLE CThingAICreature (engine/CThingAICreature.h)
+007ed0a0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+007ed0a0   WARN SHARED_HEADER_AVAILABLE CTCActionUseBase (engine/CTCActionUseBase.h)
+007ed0a0   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseBase (engine/CTCCarriedActionUseBase.h)
+007ed0a0   WARN SHARED_HEADER_AVAILABLE CTCCarriedActionUseDrop (engine/CTCCarriedActionUseDrop.h)
+007ed0a0   RELOCATION_MATCH PASS   OnActionUse
+00855db0   WARN STANDIN_LEAF ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z (catalog CCreatureAction_BlockCounter::`scalar_deleting_destructor'; names another function)
+00855db0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0085bba0   RELOCATION_MATCH PASS   CCreatureActionHeroRunningStop
+008bb2c0   RELOCATION_MATCH PASS   CCreatureAction_BuildWillForceSpell
+008bba50   RELOCATION_MATCH PASS   CCreatureAction_BuildWillTurncoatSpell
+008bc6d0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpWillSummonSpell
+008bcdb0   RELOCATION_MATCH PASS   CCreatureAction_BuildFireballSpell
+008bd2e0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpUnholyPowerSpell
+008c38b0   RELOCATION_MATCH PASS   CCombatAction_WillForcePushInto
+008ce3f0   RELOCATION_MATCH PASS   CCreatureAction_BuildUpBattleCharge
+008ced70   WARN STANDIN_LEAF ??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z (catalog CCreatureAction_BuildUpBattleCharge::`scalar_deleting_destructor'; names another function)
+008ced70   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e4d00   WARN STANDIN_LEAF ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z (catalog CCreatureAction_ForcePushOutOf::`scalar_deleting_destructor'; names another function)
+008e4d00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008ec700   RELOCATION_MATCH PASS   FinishAction
+00953750   RELOCATION_MATCH PASS   CCreatureAction_DragonFireBlastForward
+00957370   WARN STANDIN_LEAF ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z (catalog CCreatureAction_BriarRoseForcePush::`scalar_deleting_destructor'; names another function)
+00957370   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00967b40   WARN SHARED_HEADER_AVAILABLE CTCTavernTankard (engine/CTCTavernTankard.h)
+00967b40   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00967b40   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+00967b40   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00967b40   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00967b40   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernServer (engine/CAIStateGroup_TavernServer.h)
+00967b40   RELOCATION_MATCH PASS   FillTankard
+00982550   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00982c70   RELOCATION_MATCH PASS   CCreatureAction_BeetleLand
+
+WINS: 18
+  007ed0a0 RELOCATION_MATCH CTCCarriedActionUseDrop::?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z
+  00855db0 RELOCATION_MATCH CCreatureAction_BlockCounter::??_GCCreatureAction_BlockCounter@@UAEPAXI@Z
+  0085bba0 RELOCATION_MATCH CCreatureActionHeroRunningStop::??0CCreatureActionHeroRunningStop@@QAE@AAVCThingCreatureBase@@@Z
+  008bb2c0 RELOCATION_MATCH CCreatureAction_BuildWillForceSpell::??0CCreatureAction_BuildWillForceSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bba50 RELOCATION_MATCH CCreatureAction_BuildWillTurncoatSpell::??0CCreatureAction_BuildWillTurncoatSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bc6d0 RELOCATION_MATCH CCreatureAction_BuildUpWillSummonSpell::??0CCreatureAction_BuildUpWillSummonSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bcdb0 RELOCATION_MATCH CCreatureAction_BuildFireballSpell::??0CCreatureAction_BuildFireballSpell@@QAE@AAVCThingCreatureBase@@@Z
+  008bd2e0 RELOCATION_MATCH CCreatureAction_BuildUpUnholyPowerSpell::??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z
+  008c38b0 RELOCATION_MATCH CCombatAction_WillForcePushInto::??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z
+  008ce3f0 RELOCATION_MATCH CCreatureAction_BuildUpBattleCharge::??0CCreatureAction_BuildUpBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008ced70 RELOCATION_MATCH CCreatureAction_BuildUpBattleCharge::??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z
+  008e4d00 RELOCATION_MATCH CCreatureAction_ForcePushOutOf::??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z
+  008ec700 RELOCATION_MATCH CCreatureAction_UndeadReturnToEarth::?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+  00953750 RELOCATION_MATCH CCreatureAction_DragonFireBlastForward::??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00957370 RELOCATION_MATCH CCreatureAction_BriarRoseForcePush::??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z
+  00967b40 RELOCATION_MATCH CAIStateGroup_TavernServer::?FillTankard@CAIStateGroup_TavernServer@@QAE_NXZ
+  00982550 RELOCATION_MATCH CCreatureAction_SendMessage::??_GCCreatureAction_SendMessage@@UAEPAXI@Z
+  00982c70 RELOCATION_MATCH CCreatureAction_BeetleLand::??0CCreatureAction_BeetleLand@@QAE@AAVCThingCreatureBase@@@Z

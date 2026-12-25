@@ -1,0 +1,5 @@
+# leaf ??_GCCreatureAction_SendMessage@@QAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?Release@SSharedBlock@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CSharedPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	52	-	n	n	??1CCreatureAction_SendMessage@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	68	-	n	n	?DestroySendMessage@@YAXPAVCCreatureAction_SendMessage@@@Z

@@ -9,6 +9,15 @@ class CThingCreatureBase;
 class CThing;
 class CCreatureAction_BanditKingLunge : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGLUNGE
+    // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual bool IsToCauseRecoil() const;   // FableWin.pdb only
+    virtual void OnAnimationLoaded();
+#endif
     CCreatureAction_BanditKingLunge(CThingCreatureBase& creature, CThing& target);   // 0x009619C0
 #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGLUNGE_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
@@ -57,7 +66,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BanditKingLunge) == 0x114);
+FABLE_STATIC_ASSERT_AT(60, sizeof(CCreatureAction_BanditKingLunge) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BanditKingLunge {

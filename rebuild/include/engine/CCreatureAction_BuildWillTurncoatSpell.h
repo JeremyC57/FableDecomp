@@ -20,13 +20,18 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_BuildWillTurncoatSpell : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_BUILDWILLTURNCOATSPELL_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_BuildWillTurncoatSpell(CThingCreatureBase& creature);   // 0x008BBA50
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008BDA00 ?PerformAction@CCreatureAction_BuildWillTurncoatSpell@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008BE560 ?Clone@CCreatureAction_BuildWillTurncoatSpell@@UBEPAVCCreatureActionBase@@XZ
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BuildWillTurncoatSpell) == 0x114);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_BuildWillTurncoatSpell) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_BuildWillTurncoatSpell {

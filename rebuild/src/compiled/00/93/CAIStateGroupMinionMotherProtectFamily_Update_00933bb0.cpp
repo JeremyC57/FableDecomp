@@ -1,9 +1,9 @@
 // CAIStateGroup_MinionMotherProtectFamily::Update() -- while the protected family member is alive, perform the
 // Leaf: ?Update@CAIStateGroup_MinionMotherProtectFamily@@UAEXXZ
-// "alert to player" action and wait for it; then terminate.
+// "call spouse home" action and wait for it; then terminate.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00933BB0, length 93 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PFamilyMember at +0x14, twice: null test, then the
-// dead flag), CCreatureAction_AlertToPlayer::CCreatureAction_AlertToPlayer(CThingAICreature*) @ 0x00933CC0,
+// dead flag), CCreatureAction_CallSpouseHome::CCreatureAction_CallSpouseHome(CThingCreatureBase&) @ 0x00933CC0,
 // CAIStateGroupBase::AIAction_PerformActionAndWait(CCreatureActionBase*, bool) @ 0x0097DB70, the action base
 // destructor @ 0x00693EF0 (manifest "CPhysicsMeshInfo::~CPhysicsMeshInfo" is a propagated label: it is the
 // out-of-line destructor of the 0xa8-byte action base), CAIStateGroupBase::Terminate @ 0x008FCF40.
@@ -17,23 +17,21 @@
 // PDB pattern (PFamilyMember descriptive).
 class CThingAICreature;
 
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #include "engine/CThing.h"
 
 class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#define FABLE_RETAIL_CCREATUREACTION_CALLSPOUSEHOME_VIRTUAL_MODEL
+#define FABLE_RETAIL_CCREATUREACTION_CALLSPOUSEHOME_CONSTRUCTORS
+class CThingCreatureBase;
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_CallSpouseHome.h"
 
-
-class CCreatureActionBase { public:
-    virtual void v00();
-    unsigned char _body[0xa4];              // +0x04..+0xa7
-    virtual ~CCreatureActionBase();                 // 0x00693EF0
-};
-
-namespace N_00933cc0 { struct CCreatureAction_AlertToPlayer : CCreatureActionBase {
-    CCreatureAction_AlertToPlayer(CThingAICreature* creature);     // 0x00933CC0
-}; } using N_00933cc0::CCreatureAction_AlertToPlayer;
 
 class CAIBrain { public:
     unsigned char _pad[0x18];
@@ -58,7 +56,7 @@ void CAIStateGroup_MinionMotherProtectFamily::Update()
 {
     if (PFamilyMember.Get() != 0 && !PFamilyMember.Get()->IsDead()) {
         CThingAICreature* creature = PBrain->Creature;
-        long result = AIAction_PerformActionAndWait(CCreatureAction_AlertToPlayer(creature), false);
+        long result = AIAction_PerformActionAndWait(CCreatureAction_CallSpouseHome(*(CThingCreatureBase*)creature), false);
         if (result == 2) {
             Terminate();
             return;

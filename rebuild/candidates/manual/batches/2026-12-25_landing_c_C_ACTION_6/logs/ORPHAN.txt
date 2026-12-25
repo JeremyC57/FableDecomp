@@ -1,0 +1,26 @@
+orphan check: 20 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13875 live self addresses added)
+orphan check: 20 symbols lose their last address
+orphan check: 2532 landed candidate objects
+orphan check: 3 names no text rule can read, candidates from the symbol cache only: @CCreatureActionHeroJump_FinishAction@4 _CCreatureAction_UndeadIdleUnderground_FinishAction _ForwardTarget
+orphan check: preprocessor cache 2545 hits, 151 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 2529 hits (164 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ??0CCreatureAction_AlertToPlayer@@QAE@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_AlertToPlayer@N_00933cc0@@QAE@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillFireballSpell@@QAE@PAVCThingCreatureBase@@J_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FillTankardFromJug@@QAE@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_PutDownJug@@QAE@PAVCThingAICreature@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_SendMessage@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_WillForcePushInto_scalar_deleting_destructor@@YIPAXPAVCCombatAction_WillForcePushInto@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BlockCounter_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BlockCounter@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseForcePush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseIntoInvulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BriarRoseInvulnerableTeleport_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_BuildUpBattleCharge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_BuildUpBattleCharge@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_CastWillFireballSpell_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_CastWillFireballSpell@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_ForcePushOutOf_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ForcePushOutOf@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_OnGenerate_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_OnGenerate@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCreatureAction_DragonFireBlastForward@@QAEPAVCCreatureAction_DragonFireBlastBase@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @CCreatureActionHeroJump_FinishAction@4: 0 landed objects define or reference it, 0 not cleared
+  _CCreatureAction_UndeadIdleUnderground_FinishAction: 0 landed objects define or reference it, 0 not cleared
+  _ForwardTarget: 0 landed objects define or reference it, 0 not cleared

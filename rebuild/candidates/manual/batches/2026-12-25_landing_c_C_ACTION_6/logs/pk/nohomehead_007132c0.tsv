@@ -1,0 +1,14 @@
+??8CCharString@@QBE_NPBD@Z
+??A?$CArray@VCSubtitledMessage@@@@QBEABVCSubtitledMessage@@I@Z
+??D?$CCountedPointer@VCPlayerGui@@@@QBEAAVCPlayerGui@@XZ
+?Get@?$CTBaseSingletonNoDefaultAlloc@VCPlayerGui@@@@SIAAVCPlayerGui@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetParentThing@CActionBase@CTCScriptedControl@@IAEAAVCThing@@XZ
+?GetParentThing@CTCBase@@QAEAAVCThing@@XZ
+?GetSpeechDurationSeconds@CActionTalkBase@NTCScriptedControl@@IBEMXZ
+?GetSubtitleRenderer@CPlayerGui@@QAEAAVCSubtitleRenderer@@XZ
+?GetText@CActionTalkBase@NTCScriptedControl@@IBE?AVCWideString@@XZ
+?GetText@CSubtitledMessage@@QBEABVCWideString@@XZ
+?IsSoundPlaying@CActionTalkBase@NTCScriptedControl@@IBE_NXZ
+?PeekCutSceneMainFont@CMainGameComponent@@QBEABVCFontBank@@XZ
+?SetAsUpdatingTimer@CSubtitleRenderer@@QAEX_N@Z

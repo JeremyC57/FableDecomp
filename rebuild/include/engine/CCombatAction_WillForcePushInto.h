@@ -11,6 +11,13 @@ class CThingCreatureBase;
 class CCombatAction_WillForcePushInto : public CCombatActionBase {
 public:
     CCombatAction_WillForcePushInto(CThingCreatureBase& owner) : CCombatActionBase(owner, 150, GetSoundPair(owner, "SWORD_SWING")) { }
+#ifdef FABLE_RETAIL_CCOMBATACTION_WILLFORCEPUSHINTO_CLONE_INITIALISE
+    // Opt-in (account C, 2026-12-25), off by default: the class's other two virtual functions, as in Ego_r.pdb and FableWin.pdb. Declarations only.
+private:
+    virtual CCreatureActionBase* Clone() const;                          // slot 11
+public:
+    virtual void Initialise();                                           // slot 12
+#endif
 #ifdef FABLE_RETAIL_CCOMBATACTION_WILLFORCEPUSHINTO_FINISHACTION
     // NF93 opt-in (round 8, q11261 / q11262 row 0x008C2980): Ego_r.pdb / FableWin.pdb ?FinishAction@CCombatAction_WillForcePushInto@@UAEXXZ
     // (vtable slot 4, 0x008C2980). Declaration only: no layout change.

@@ -1,0 +1,34 @@
+orphan check: 30 symbols to census (--symbols)
+orphan check: 8192 landed candidate objects
+orphan check: preprocessor cache 8557 hits, 1 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 8191 hits (366 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CCombatAction_WillForcePushInto@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BanditKingLunge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BeetleLand@@QAE@AAVCThingCreatureBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BlockCounter@@QAE@AAVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z: 1 landed objects define or reference it, 1 not cleared
+  ??0CCreatureAction_BuildUpBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CCreatureAction_UnsheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BlockCounter@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z: 6 landed objects define or reference it, 6 not cleared
+  ??_GCCreatureAction_SendMessage@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ: 4 landed objects define or reference it, 4 not cleared
+  ?FinishAction@CCreatureActionHeroJump@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ: 2 landed objects define or reference it, 2 not cleared
+  ?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ: 2 landed objects define or reference it, 2 not cleared
+  ?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Update@CAIStateGroup_MinionMotherProtectFamily@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared

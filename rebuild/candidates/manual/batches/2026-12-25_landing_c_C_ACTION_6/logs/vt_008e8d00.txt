@@ -1,0 +1,5 @@
+008e8d00.obj ??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@ retail 0123e7d8 slots 1 OK notes 0
+  0 OK 004d6915 ??_E?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z ??_G bytes EQ (28)
+008e8d00.obj ??_7CCreatureAction_BriarRoseInvulnerableTeleport@@6B@ retail 01287a4c slots 81 OK notes 0
+  0 OK 008e8d00 ??_ECCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK
