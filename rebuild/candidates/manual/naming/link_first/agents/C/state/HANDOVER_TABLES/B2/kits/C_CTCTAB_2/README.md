@@ -93,7 +93,7 @@ Fable.exe stores each of these tables in one place, its constructor; no row outs
 ## 3. Counts by list entry
 
 - 22 tables of the list closed; 0x0126A94C is right in the row's object, but slot 0 has a home with a made-up name (0x007783D0, above).
-- Tracker: 42 addresses move (`EXPECTED_MOVES.tsv`; the builder predicts agree_std for the six `_List_base` functions, and `d2/expect.py` of the lane corrects that to agree_descriptive, because they have descriptive lines): 36 to agree_pdb, 6 to agree_descriptive (the `_List_base` functions); none moves back.
+- Tracker: 42 addresses move (`EXPECTED_MOVES.tsv`; the build tool predicts agree_std for the six `_List_base` functions; the lines were corrected to agree_descriptive by hand, because the functions have descriptive lines): 36 to agree_pdb, 6 to agree_descriptive (the `_List_base` functions); none moves back.
 
 ## 4. Not checked, and left out
 
