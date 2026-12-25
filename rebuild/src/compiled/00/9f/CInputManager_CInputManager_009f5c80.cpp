@@ -17,35 +17,19 @@
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-struct CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();   // slot 0 (retail scalar deleting dtor; was placeholder v00); 0x0099A300
-public:
-};
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                         // 0x0099B510
-};
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:             // vtable 0x0122D06C
-    long        AccessType;                                 // +0x04
-    long        Position;                                   // +0x08
-    long        Length;                                     // +0x0c
-    void*       WinFileHandle;                              // +0x10
-    bool        Opened;                                     // +0x14
-    CWideString Pathname;                                   // +0x18
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Close();                                   // 0x0099A920
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL    // 0x009F6750 (CCountedPointer<CJoystick>*), 0x009F6E00 (CInputEventPackage*)
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 
 class CInputEventPackage;
 
 class CJoystick;
 #include "engine/CCountedPointer.h"
-namespace std {
-struct __false_type { __false_type() { } };
-template <class _ForwardIterator>
-void __fastcall __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, const __false_type&);   // 0x009F6750 (CCountedPointer<CJoystick>*), 0x009F6E00 (CInputEventPackage*)
-}
+#include "stlport/fable_containers.h"
 
 template<class T> struct CRangeVector {                     // vector whose elements are destroyed by an out-of-line range helper
     T* _M_start;
@@ -117,7 +101,9 @@ public:
     long                     TimeStamp;                     // +0x5c
     CDiskFileWin32           PackageFile;                   // +0x60
     unsigned long            NoUpdates;                     // +0x7c
-    virtual ~CInputManager();
+    virtual ~CInputManager();                             // slot 0
+    virtual bool SetExclusiveMode(bool);                    // slot 1, 0x009F4E70
+    virtual void Update();                                  // slot 2, 0x009F57A0
 };
 
 CInputManager::~CInputManager()

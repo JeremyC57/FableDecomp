@@ -1,0 +1,27 @@
+# leaf ?InitialiseCustomTattoos@CTCHeroMorph@@IBEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?StatGetTypeName@CTattooDef@@SI?AVCCharString@@XZ
+EQ	EQ	00485033	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@VCDefClassBase@@@@QAEXXZ
+EQ	EQ	0048550c	b,c	pickany	24	24	n	n	??1?$CDefPointer@VCDefClassBase@@@@QAE@XZ
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCTattooDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	10	-	n	n	?IsNull@?$CDefPointer@$$CBVCThingBaseDef@@@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDefClassBase@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCTattooDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@VCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?InternalGetObject@?$CDefPointer@$$CBVCDefClassBase@@@@QBEPAVCDefPointeeBase@@XZ
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	?Assign@?$CDefPointer@$$CBVCTattooDef@@@@AAEXPAVCDefPointeeBase@@@Z
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDefClassBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCTattooDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCTattooDef@@@@QBEPBVCTattooDef@@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0VCDefClassBase@@@?$CDefPointer@$$CBVCDefClassBase@@@@QAE@ABV?$CDefPointer@VCDefClassBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??$SetDynamicCast@$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCTattooDef@@@@QAEXABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	??$?0$$CBVCDefClassBase@@@?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV?$CDefPointer@$$CBVCDefClassBase@@@@@Z
+EQ	EQ	005b1efc	a,b,c	pickany	162	162	y	y	??$GetSubDef@VCTattooDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCTattooDef@@@@@Z

@@ -2,7 +2,7 @@
 // (NF344, 2026-11-24) /d2inlS100 /d2inlT200 dropped: the leaf grades the same without them, and the vector<unsigned char>::resize(n) COMDAT then takes retail's 25-byte forwarding body (0x00412880 / 0x007B9E50) instead of a 94-byte expansion found nowhere in Fable.exe (NF340 /d2inl audit).
 // Leaf: ?CopyIntermediateBank@CEngineSurfaceCompositionManager@@AAEXXZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCPPointerInfo members Count->RefCount, Destroy->DeleteFunc, Item->Data are the header CCPPointerInfo's (same offsets).
-// Layout: local model; retail offsets: CachedSurfaces list +0x88 (STLport list = one node pointer), CompletedBankFile +0x398, disk-cache
+// Layout: retail offsets: CachedSurfaces list +0x88 (STLport list = one node pointer), CompletedBankFile +0x398, disk-cache
 //         file names +0x9b0 (intermediate) / +0x9b4 (completed); engine 0x01436E98: memory pool CCountedPointer +0x8e0, graphic bank +0x954
 //         (its CCountedPointer<CTextureManager> TextureManager at +0x280); CBankFile virtual slots 3 OpenFileReadOnly, 4 OpenFileReadWrite,
 //         5 Close (Ego_r.pdb).
@@ -17,6 +17,14 @@
 //   +0x8e0 through FableWin.pdb's inline GetLoadingMemoryPool (overlay opt-in _GETLOADINGMEMORYPOOL), +0x954 through GetGraphicBank (_GETGRAPHICBANK,
 //   as same-TU 0x00B2D9F0). The pool is the header CMovableResourceMemoryPool (a CHandleBasedMemoryPool; Allocate / Free from the
 //   CHandleBasedMemoryPool.h overlay opt-in _ALLOCATE, Lock / Unlock from _LOCK); the local CWideString / CBaseClassNonCopyable moved to their headers.
+// vector<unsigned char>: resize 0x00486189 / 0x004861DF and erase 0x00485B18 with the setting and the calls of their homes
+#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_VALUE_OWNER_PASS29
+#define FABLE_RETAIL_VECTOR_BYTE_RESIZE_ONE_OWNER_PASS29
+#define FABLE_RETAIL_STLP_VECTOR_ORIGINAL_RESIZE_INSERT_CHAIN_PASS22
+#define FABLE_RETAIL_WATER_BYTE_RESIZE_SPELLINGS_PASS29
+#define FABLE_RETAIL_STLP_COPY
+#define FABLE_RETAIL_WATER_BYTE_ERASE_OWNER_PASS29
+#define FABLE_RETAIL_STLP_COPY_TRIVIAL_OUTOFLINE
 #include "fable_compiler.h"
 #include <stdlib.h>
 #include "rebuild_abi.h"
@@ -36,24 +44,13 @@ void __cdecl operator delete(void* p);                 // 0x00BFE9BC
 #include "engine/CEngineResourceManager.h"
 namespace NEngineInternal { extern CEngineResourceManager* GPResourceManager; }   // 0x01436E98
 
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CASuspendableProcess;
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                         // vtable 0x0122D06C
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);
-    virtual void Close();                               // 0x0099A920
-    long        AccessType;                             // +0x04
-    long        Position;                               // +0x08
-    long        Length;                                 // +0x0c
-    void*       WinFileHandle;                          // +0x10
-    bool        Opened;                                 // +0x14
-    CWideString Pathname;                               // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-    virtual void Read(void*a0, long a1, CASuspendableProcess*a2);          // 0x0099A960
-    void Write(const void* data, long size, CASuspendableProcess* process);   // 0x0099AA90
-    long GetLength() const { return Length; }
-};
-
 
 // NF108 (2026-11-19, q4453): the local CByteVector stand-in replaced by the shared STLport std::vector<unsigned char>
 //   (stlport/fable_containers.h): its inline resize calls ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std@@QAEXPAEIABE@Z 0x00485F3A.
@@ -110,7 +107,7 @@ void CEngineSurfaceCompositionManager::CopyIntermediateBank()
     GFGetTime();
     {
         CDiskFileWin32 source(IntermediateDiskCacheFileName, FILE_ACCESS_READ, 2);
-        CDiskFileWin32 dest(CompletedDiskCacheFileName, FILE_ACCESS_WRITE, 2);
+        CDiskFileWin32 dest(CompletedDiskCacheFileName, FILE_ACCESS_CREATE, 2);
         CMovableResourceMemoryPool* pool = NEngineInternal::GPResourceManager->GetLoadingMemoryPool().Get();
         long handle = -1;
         unsigned char* buffer = 0;

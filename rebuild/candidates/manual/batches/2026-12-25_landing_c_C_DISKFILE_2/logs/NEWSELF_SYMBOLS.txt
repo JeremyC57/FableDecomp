@@ -1,0 +1,4 @@
+?CreateRetailBank@CBankFileManager@@AAEXABVCWideString@@@Z
+?DumpToFile@CMemoryFile@@QAEXXZ
+?Save@CChecksumCacheFile@@AAEXXZ
+?WriteRecoveryFile@CBankFile@@AAEXKKK@Z

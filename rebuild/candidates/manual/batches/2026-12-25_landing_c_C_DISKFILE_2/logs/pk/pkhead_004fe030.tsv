@@ -1,0 +1,11 @@
+# leaf ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVCWideString@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	24	-	n	n	??0CThingList@@QAE@XZ
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoArray@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??ACMapInfoArray@@QAEAAVCMapInfo@@K@Z
+NEQ	NEQ	004ab490	a,b	strong	49	62	y	y	??1CThingList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	?_Destroy@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@SAXPAVCCharString@@0@Z
+EQ	EQ	00414ea0	b	pickany	49	49	n	n	??1?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ

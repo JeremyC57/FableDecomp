@@ -1,5 +1,5 @@
 // NParticleEngine::CParticleEmitterDatabase::GenerateHeaderFile() -- write the C++ header that enumerates the emitter templates: "enum EParticleEmitter {", one upper-cased "\tNAME = n," line per emitter numbered from 1, then "};"
-// Leaf: GenerateHeaderFile
+// Leaf: ?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AE8680, length 386 bytes (padded to 400), `ret`.
 // Ego_r.pdb: `?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ`.
 // Callees: CCharString::ToWideString @ 0x0099E480, CDiskFileWin32 ctor @ 0x0099AD80 and its inlined dtor (vtable 0x0122D06C, Close
@@ -13,45 +13,17 @@
 // Shape: every write goes through an inline `CAFile& operator<<(CAFile&, const CCharString&)` (the string temporary is built
 //   before the file reference is pushed; a direct `CCharString("..").SaveToFile(file)` pushes the file first); the line is one `"\t" + name + " = " + GFIntToCharString(index) + ",\r\n"` expression (VC builds the number first, then the
 //   left chain); the end iterator is re-read every pass; the counter is bumped before the line and name die.
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                     // 0x0099B510
-};
-class CAFile;
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    CCharString(const CCharString& other);              // 0x0099EC30
-    ~CCharString();                                     // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    CCharString GetAsUpperCase() const;                        // 0x0099EE20 NF35: Ego_r + FableWin ?GetAsUpperCase@CCharString@@QBE?AV1@XZ (was ToUpper)
-    CWideString ToWideString() const;                   // 0x0099E480
-    void SaveToFile(CAFile& file) const;                // 0x0099E5F0
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CCHARSTRING_GETASUPPERCASE
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 CCharString __fastcall operator+(const char* left, const CCharString& right);          // 0x0099F690
 CCharString __fastcall operator+(const CCharString& left, const char* right);          // 0x0099F600
 CCharString __fastcall operator+(const CCharString& left, const CCharString& right);   // 0x0099F570
 CCharString __fastcall GFIntToCharString(long value);                                  // 0x0099F830
-
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CAFile : public CBaseClassNonCopyable { public:
-};
-class CDiskFileWin32 : public CAFile { public:                        // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                               // 0x0099A920 (slot 2)
-    long        AccessType;                             // +0x04
-    long        Position;                               // +0x08
-    long        Length;                                 // +0x0c
-    void*       WinFileHandle;                          // +0x10
-    bool        Opened;                                 // +0x14
-    CWideString Pathname;                               // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-};
 
 inline CAFile& operator<<(CAFile& file, const CCharString& text)
 {
@@ -84,7 +56,7 @@ public:
 
 void CParticleEmitterDatabase::GenerateHeaderFile()
 {
-    CDiskFileWin32 file(HeaderFilename.ToWideString(), FILE_ACCESS_WRITE, 2);
+    CDiskFileWin32 file(HeaderFilename.ToWideString(), FILE_ACCESS_CREATE, 2);
     file << CCharString("enum EParticleEmitter\r\n{\r\n");
     long index = 1;
     for (CEmitterEntry* it = m_entriesBegin; it != m_entriesEnd; ++it) {

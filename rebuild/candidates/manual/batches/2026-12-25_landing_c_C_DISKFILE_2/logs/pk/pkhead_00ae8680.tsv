@@ -1,0 +1,5 @@
+# leaf ?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ  source_a=yes  
+EQ	EQ	00401620	b,c	pickany	5	5	n	n	??1CAFile@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??6@YAAAVCAFile@@AAV0@ABVCCharString@@@Z
+EQ	EQ	00401630	b,c	pickany	30	30	n	n	??1CDiskFileWin32@@UAE@XZ
+EQ	EQ	004016b0	b,c	pickany	51	51	n	y	??_GCDiskFileWin32@@UAEPAXI@Z

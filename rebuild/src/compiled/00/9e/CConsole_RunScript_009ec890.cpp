@@ -19,76 +19,26 @@
 // Literals: "//" 0x0129B204, "\n" 0x0129B208, "\r" 0x0129B200, "\0" 0x0129C5F0, "/*" 0x0129B1F8, "*/" 0x0129B1FC, "" 0x0122D70E.
 // Layout: Ego_r.pdb CDiskFileWin32 (0x1c) and CStringParser (retail 0x28: STLport list is 4 bytes); CParsedItem as the
 //   landed RunTextCommand 0x009EC710.
-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
-class CCharString { public:
-    void* PStringData;
-    CCharString();                                      // 0x0099E4B0
-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
-    ~CCharString();                                     // 0x0099EAE0
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                      // 0x0099AED0
-    ~CWideString();                                     // 0x0099B510
-};
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                            // 0x0099A2F0 (Ego_r.pdb ??0CBaseClassNonCopyable@@IAE@XZ)
-    virtual ~CBaseClassNonCopyable();                   // 0x0099A300 (Ego_r.pdb ??1CBaseClassNonCopyable@@MAE@XZ)
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE   // DEF60 bq409: retail calls CArray<char>(unsigned) 0x00411910 out of line (FableWin twin 0x030AC8E3 calls ??0?$CArray@D@@QAE@I@Z)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CASuspendableProcess;
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:     // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                               // 0x0099A920
-    virtual void Read(void* data, long size, CASuspendableProcess* process);   // 0x0099A960
-    FileAccessType AccessType;                          // +0x04
-    long        Position;                               // +0x08
-    long        Length;                                 // +0x0c
-    void*       WinFileHandle;                          // +0x10
-    bool        Opened;                                 // +0x14
-    CWideString Pathname;                               // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-};
-class CAFile { public:
-    static bool __fastcall PathExists(const CWideString& pathname);   // 0x00999230
-};
 void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
 
+#define FABLE_RETAIL_CSTRINGPARSER                     // the constructor 0x00414E30 is declared only
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-class CStringParserCommentBoundaries;
 // NF245 (2026-11-22, the 0x004046B0 family; nf243 ruling 2 (a)): the row-local std::allocator / std::list stand-ins replaced by the
 //   shared STLport list (declaration-only _List_base ctor / dtor): the comment list's destructor call
 //   binds ??1?$_List_base@VCStringParserCommentBoundaries@@..@std@@QAE@XZ (0x004046B0; list's own ~list is the 5-byte jmp 0x00404710).
-#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE
-#define FABLE_RETAIL_CARRAY_SIZE_CTOR_OUTOFLINE   // DEF60 bq409: retail calls CArray<char>(unsigned) 0x00411910 out of line (FableWin twin 0x030AC8E3 calls ??0?$CArray@D@@QAE@I@Z)
 #include "stlport/fable_containers.h"
 #include "engine/CArray.h"
-struct CCursorPos {
-    bool          InQuotes;
-    unsigned long StringPos;
-    unsigned long Line;
-};
-class CStringParser : public CBaseClass { public:       // retail 0x28 bytes
-    char*                    String;                    // +0x04
-    unsigned long            BaseLineOffset;            // +0x08
-    CCharString              Filename;                  // +0x0c
-    CCharString              TempCharString;            // +0x10
-    std::list<CStringParserCommentBoundaries> Comments;  // +0x14
-    void (__fastcall *ErrorCallback)(const CCharString&);   // +0x18
-    CCursorPos               CursorPos;                 // +0x1c
-    CStringParser(const char* text, void (__fastcall *errorCallback)(const CCharString&), const CCharString& filename,
-                  long baseLineOffset);                 // 0x00414E30
-};
-class CParsedItem { public:                             // 12 bytes
-    long        Type;
-    long        Value;
-    CCharString Text;
-};
+#include "engine/CStringParser.h"
 // NF245 / DEF60 bq409: the row-local CArray stand-in replaced by engine/CArray.h (the size constructor declared only).
 
 class CConsole { public:
@@ -102,9 +52,9 @@ void CConsole::RunScript(const CWideString& filename)
     if (!CAFile::PathExists(filename))
         return;
     file.Open(filename, FILE_ACCESS_READ, 2);
-    CArray<char> buffer(file.Length + 1);
-    file.Read(&buffer[0], file.Length, 0);
-    buffer[file.Length] = 0;
+    CArray<char> buffer(file.GetLength() + 1);
+    file.Read(&buffer[0], file.GetLength(), 0);
+    buffer[file.GetLength()] = 0;
     GFRemoveComments(&buffer[0], "//", "\n");
     GFRemoveComments(&buffer[0], "//", "\r");
     GFRemoveComments(&buffer[0], "//", "\0");             // 0x0129C5F0: a 4-aligned literal of zero bytes (not the shared "" 0x0122D70E)

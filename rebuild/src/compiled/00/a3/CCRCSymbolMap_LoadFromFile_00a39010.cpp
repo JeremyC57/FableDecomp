@@ -20,144 +20,27 @@
 // Shape: Clear and UpdateDirty are plain members defined earlier in the file (retail keeps both out of line and inlines
 //   them here); the result flag is a stack bool set only on success; the buffer is the real STLport vector<char>.
 //   CurrentFilename is protected, as its definition row 0x012242F0 (the Ego_r dynamic initializer) spells it (kit P4B_EP5).
-extern "C" void* __cdecl malloc(unsigned int size);        // 0x00BFEA0E
-extern "C" void __cdecl free(void* block);                 // 0x00BFEA14
-extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
-class CCharString { public:
-    void* PStringData;
-};
-class CWideString { public:
-    void* PStringData;
-    CWideString();                                      // 0x0099AED0
-    ~CWideString();                                     // 0x0099B510
-    const CWideString& operator=(const CWideString& other);       // 0x0099B7D0
-    const CWideString& operator=(const unsigned short* text);     // 0x0099B800
-};
-class CBaseClassNonCopyable {
-protected:
-    CBaseClassNonCopyable();                            // 0x0099A2F0
-    virtual ~CBaseClassNonCopyable();                   // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_STLP_FILL_CHAR                     // vector<char>(n) fills through memset
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#define FABLE_RETAIL_STLP_SORT_FASTCALL                // std::sort 0x009B8520
+#define FABLE_RETAIL_STLP_TREE_ERASE                   // set::clear
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY        // 0x004CF810
+#define FABLE_RETAIL_CVECTORMAP_SORT
+#define FABLE_RETAIL_CVECTORMAP_DEALLOCATEMEMORY       // 0x00A39900
+#define FABLE_RETAIL_CARRAY_DEALLOCATEUNUSEDMEMORY     // 0x00A39A00
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 class CASuspendableProcess;
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:     // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                               // 0x0099A920
-    virtual void Read(void* data, long size, CASuspendableProcess* process);   // 0x0099A960
-    FileAccessType AccessType;                          // +0x04
-    long        Position;                               // +0x08
-    long        Length;                                 // +0x0c
-    void*       WinFileHandle;                          // +0x10
-    bool        Opened;                                 // +0x14
-    CWideString Pathname;                               // +0x18
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-};
 void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
 
-namespace std {
-struct __true_type { __true_type() { } };
-template <class _Tp> struct less { bool operator()(const _Tp& a, const _Tp& b) const { return a < b; } };
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    _Tp* allocate(unsigned int __n) { return __n != 0 ? (_Tp*)malloc(__n * sizeof(_Tp)) : 0; }
-    void deallocate(_Tp* __p, unsigned int) { if (__p) free(__p); }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p) : _MaybeReboundAlloc(__a), _M_data(__p) { }
-};
-template <class _A, class _B> struct pair { _A first; _B second; };
-template <class _RandomAccessIter, class _Compare>
-void __fastcall sort(_RandomAccessIter __first, _RandomAccessIter __last, _Compare __comp);   // 0x009B8520
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(unsigned int __n, const _Alloc& __a)
-        : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0)
-    {
-        _M_start = _M_end_of_storage.allocate(__n);
-        _M_finish = _M_start;
-        _M_end_of_storage._M_data = _M_start + __n;
-    }
-    ~_Vector_base() { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    explicit vector(unsigned int __n) : _Vector_base<_Tp, _Alloc>(__n, _Alloc())
-    {
-        memset(this->_M_start, 0, __n);
-        this->_M_finish = this->_M_start + __n;
-    }
-    _Tp& operator[](unsigned int __n) { return *(this->_M_start + __n); }
-    _Tp* begin() { return this->_M_start; }
-    _Tp* end() { return this->_M_finish; }
-};
-struct _Rb_tree_node_base {
-    typedef _Rb_tree_node_base* _Base_ptr;
-    bool      _M_color;
-    _Base_ptr _M_parent;
-    _Base_ptr _M_left;
-    _Base_ptr _M_right;
-};
-template <class _Value> struct _Rb_tree_node : public _Rb_tree_node_base { _Value _M_value_field; };
-template <class _Tp, class _Alloc> struct _Rb_tree_base {
-    typedef _Rb_tree_node<_Tp> _Node;
-    _STLP_alloc_proxy<_Node*, _Node, allocator<_Node> > _M_header;
-};
-template <class _Tp> struct _Identity { };
-template <class _Key, class _Value, class _KeyOfValue, class _Compare, class _Alloc = allocator<_Value> >
-class _Rb_tree : public _Rb_tree_base<_Value, _Alloc> {
-public:
-    typedef _Rb_tree_node_base* _Base_ptr;
-    typedef _Rb_tree_node<_Value>* _Link_type;
-    unsigned int _M_node_count;
-    _Compare     _M_key_compare;
-protected:
-    _Base_ptr& _M_root() const { return (_Base_ptr&)this->_M_header._M_data->_M_parent; }
-    _Base_ptr& _M_leftmost() const { return (_Base_ptr&)this->_M_header._M_data->_M_left; }
-    _Base_ptr& _M_rightmost() const { return (_Base_ptr&)this->_M_header._M_data->_M_right; }
-private:
-    void _M_erase(_Link_type __x);                        // 0x004CF810
-public:
-    void clear() {
-        if (_M_node_count != 0) {
-            _M_erase((_Link_type)_M_root());
-            _M_leftmost() = this->_M_header._M_data;
-            _M_root() = 0;
-            _M_rightmost() = this->_M_header._M_data;
-            _M_node_count = 0;
-        }
-    }
-};
-template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
-class set {
-public:
-    _Rb_tree<_Key, _Key, _Identity<_Key>, _Compare, _Alloc> _M_t;
-    void clear() { _M_t.clear(); }
-};
-}
-template <class T> class CArray : public std::vector<T> {
-public:
-    void DeallocateUnusedMemory();                      // 0x00A39A00
-};
-template <class K, class V> class CKeyPairCompareLess { public:
-    bool operator()(const std::pair<K, V>& a, const std::pair<K, V>& b) const { return a.first < b.first; }
-};
-template <class K, class V, class C = CKeyPairCompareLess<K, V> > class CVectorMap { public:
-    CArray<std::pair<K, V> > Data;                      // +0x00
-    C                        Compare;                   // +0x0c
-    bool                     Dirty;                     // +0x0d
-    void DeallocateMemory();                            // 0x00A39900
-    void Sort() { std::sort(Data.begin(), Data.end(), Compare); Dirty = false; }
-    void Update() { if (Dirty) Sort(); }
-};
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/CArray.h"
+#include "engine/CVectorMap.h"
 
 class CCRCSymbolMap : public CBaseClassNonCopyable { public:      // vtable 0x0129CF84
     mutable CVectorMap<unsigned long, long> SLONGMap;   // +0x04
@@ -180,7 +63,7 @@ void CCRCSymbolMap::Clear()
 void CCRCSymbolMap::UpdateDirty() const
 {
     SLONGMap.Update();
-    SLONGMap.Data.DeallocateUnusedMemory();
+    SLONGMap.DeallocateUnusedMemory();
 }
 
 bool CCRCSymbolMap::LoadFromFile(const CWideString& filename, const CCharString& enumName)
@@ -190,9 +73,9 @@ bool CCRCSymbolMap::LoadFromFile(const CWideString& filename, const CCharString&
     CurrentFilename = filename;
     CDiskFileWin32 file;
     file.Open(filename, FILE_ACCESS_READ, 2);
-    std::vector<char> buffer(file.Length + 1);
-    buffer[file.Length] = 0;
-    file.Read(&buffer[0], file.Length, 0);
+    std::vector<char> buffer(file.GetLength() + 1);
+    buffer[file.GetLength()] = 0;
+    file.Read(&buffer[0], file.GetLength(), 0);
     GFRemoveComments(&buffer[0], "//", "\n");
     GFRemoveComments(&buffer[0], "//", "\r");
     GFRemoveComments(&buffer[0], "/*", "*/");

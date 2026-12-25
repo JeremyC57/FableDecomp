@@ -22,26 +22,12 @@
 //   offsets, so the class is modelled locally.
 extern "C" void __cdecl free(void* block);          // 0x00BFEA14
 
-class CWideString { public:
-    void* PStringData;
-    ~CWideString();                                  // 0x0099B510
-};
-struct CBaseClassNonCopyable {                       // vtable 0x0129A7C4
-    virtual void v00();
-    ~CBaseClassNonCopyable();                        // 0x0099A300
-};
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:      // vtable 0x0122D06C
-    virtual void v00();
-    virtual void Open();                             // slot 1
-    virtual void Close();                            // slot 2 (+8), 0x0099A920
-    long        AccessType;                          // +0x04
-    long        Position;                            // +0x08
-    long        Length;                              // +0x0c
-    void*       WinFileHandle;                       // +0x10
-    bool        Opened;                              // +0x14
-    CWideString Pathname;                            // +0x18
-    ~CDiskFileWin32() { Close(); }
-};
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#include "fable_string.h"
+#include "engine/CDiskFileWin32.h"
 
 class CInputEvent { public:
     unsigned char Data[0x34];
@@ -102,6 +88,7 @@ class CInputProcessManager { public:
 
 class CMainGameComponent;
 class CPlayerManager;
+class CGameEvent;
 class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x01231BDC (slot 0 the ??_G 0x00449420)
     CMainGameComponent* Component;                   // +0x6f8
     CPlayerManager*     PlayerManager;               // +0x6fc
@@ -119,6 +106,7 @@ class CGamePlayerInterface : public CInputProcessManager { public: // vtable 0x0
     CRetailVector<CCountedPointer<CInputTypeBase> > ContextSensitiveItemButtons;    // +0x7d0
     long                CurrentQueuedProcessedInputNo;   // +0x7dc
     virtual ~CGamePlayerInterface();                 // both PDBs: ??1CGamePlayerInterface@@UAE@XZ (public virtual)
+    virtual bool GetGameEvent(CGameEvent& event) const;   // slot 1, 0x00446A30
 };
 
 CGamePlayerInterface::~CGamePlayerInterface()

@@ -1,0 +1,11 @@
+??$__uninitialized_fill_n@PADID@std@@YAPADPADIABDABU__true_type@0@@Z
+??$fill_n@I@std@@YAPADPADIABD@Z
+??$uninitialized_fill_n@PADID@std@@YAPADPADIABD@Z
+??0?$allocator@D@std@@QAE@ABV01@@Z
+??0__true_type@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PADDV?$allocator@D@std@@@std@@QAE@XZ
+??1?$allocator@D@std@@QAE@XZ
+?_Destroy@std@@YAXPAD0@Z
+?allocate@?$allocator@D@std@@QAEPADIPBX@Z
+?begin@?$vector@DV?$allocator@D@std@@@std@@QAEPADXZ
+?fill@std@@YAXPAD0ABD@Z

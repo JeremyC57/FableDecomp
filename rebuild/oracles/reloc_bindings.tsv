@@ -4675,7 +4675,7 @@ __CIasin	00bfedc4	009de2a0
 ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinion@@M@@@Z	0045f2ea	0045f178
 ?Transfer@CPersistContext@@QAEXAAU?$CRetailMap@W4EOpinionReactionType@@_N@@@Z	0045dee9	0045f178
 ?PeekData@CMemoryDataOutputStream@@QBEPBXXZ	00995e70	006f92a0
-?resize@?$vector@E@@QAEXKABE@Z	00486189	009e94a0
+?resize@?$vector@E@@QAEXKABE@Z	00486189	009e93c0
 ?Initialise@COrbitState@NParticleEngine@@QAEXABUCOrbitSettings@2@PAK@Z	00b161a0	00b16d50
 ?Update@COrbitState@NParticleEngine@@QAEXABUCOrbitSettings@2@AAVCMatrix3x4@@M@Z	00b16410	00b16d50
 ?RenderUIBackground@CUserProfileManager@@QAEXM@Z	004075c0	005bc6d6
@@ -10380,7 +10380,6 @@ __imp__MultiByteToWideChar@24	0143fe74	00a10800
 ?_Destroy@@YIXPAVCDataBankTextEntry@NGameText@@0ABU_Allocator_tag@@@Z	009cabc0	009c8660
 ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ	0099a5a0	009cbc50
 ?AddSymbolDirty@CSymbolMap@@QAEXABVCCharString@@0J@Z	009e54e0	009cc530
-?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z	0099a6a0	009cc9f0
 ?FindIndicesByFilename@CBankFile@@QBE?AV?$CArray@K@@ABVCCharString@@J_N@Z	009ccef0	009cd140
 ?DeallocateMemory@?$CArray@VCCharString@@@@QAEXXZ	009d3fb0	009cd850
 ?Reset@?$CCountedPointer@VCDiskFileWin32@@@@QAEXPAVCDiskFileWin32@@@Z	009d1ee0	009d1090
@@ -28390,7 +28389,7 @@ _time	00bfed22	008405f0
 ?TransferBoasts@CQuestManager@@QAEXAAVCPersistContext@@@Z	004b05c0	004b64e0
 ?TransferBinaryIn@?$CPersistTraits@K@@QAEXPAVCMemoryDataInputStream@@PAK@Z	0040f8a0	004fde80
 ?TransferGameState@CRegion@@QAEXAAVCPersistContext@@@Z	006bc290	004fde80
-??1CThingList@@QAE@XZ	004ab490	004fe030
+??1CThingList@@QAE@XZ	004ab490	004b26b0
 ?DeleteAllThings@CThingManager@@QAEXXZ	0051fba0	004fe030
 ?SaveToScript@CThingManager@@QAEXAAVCCharString@@JAAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@@Z	00522600	004fe030
 ?ReadAsStringUntilPastString@CStringParser@@QAE?AVCCharString@@ABV2@@Z	009ba3e0	005079c0
@@ -28419,7 +28418,6 @@ _time	00bfed22	008405f0
 ?LoadAnimFile@C3DAnimFileLoader@@QAE?AV?$CCountedPointer@VC3DAnimFile@@@@AAVCDataInputStream@@@Z	00a99420	00a99510
 ?EnableXBoxShaderConstants@CRenderManagerCore@@QAEX_N@Z	00a0aa20	00987fe0
 ??_7CMovableResourceMemoryPool@@6B@	0129d6a0	00a62e20
-?Write@CDiskFileWin32@@QAEXPBXJPAVCASuspendableProcess@@@Z	0099aa90	00b2c8e0
 ?InitialiseAsLocal@CNetworkClient@@QAE_NPAVCMainGameComponent@@@Z	004ae940	004166a8
 ?Uninitialise@CNetworkClient@@QAEXXZ	004ae990	004166a8
 ?GetHelperPointNamesFromStrikeEventName@?A0x18bdb817@@YIXABVCCharString@@AAV?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@_N22@Z	00858e00	00859040
@@ -47621,3 +47619,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z	00957340	00957340
 ??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	00957370	00957370
 ??_GCCreatureAction_SendMessage@@UAEPAXI@Z	00982550	00982550
+?PrepareDataForInclusion@CBankFile@@QAEXJABU?$CSourcePointer@VCCharString@@@@JV?$CCountedPointer@UCBankEntryInfo@@@@PAUCDataWriter@@J@Z	009cc9f0	009cc9f0
+?GenerateHeaderFile@CParticleEmitterDatabase@NParticleEngine@@QAEXXZ	00ae8680	00ae8680
+?DumpInfo@CParticleEmitterManager@NParticleEngine@@QAEXABVCWideString@@@Z	00aeac90	00aeac90

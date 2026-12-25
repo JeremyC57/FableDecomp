@@ -20,29 +20,13 @@
 #include "fable_string.h"
 #include "engine/CBaseClassNonCopyable.h"
 
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+// Table (kit C_DISKFILE_2): CDiskFileWin32 comes from engine/CDiskFileWin32.h and the strings from fable_string.h; the class table 0x0122D06C is whole.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CWIDESTRING
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_DEFAULTCTOR
+#include "engine/CDiskFileWin32.h"
 class CASuspendableProcess;
-
-class CAFile : public CBaseClassNonCopyable {
-public:
-    CAFile() { }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags) = 0;
-    virtual void Close() = 0;
-};
-
-class CDiskFileWin32 : public CAFile {
-public:
-    CDiskFileWin32() { Opened = false; }
-    virtual ~CDiskFileWin32() { Close(); }
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099A6A0
-    virtual void Close();                                                                       // 0x0099A920
-    FileAccessType AccessType;          // +0x04
-    long           Position;            // +0x08
-    long           Length;              // +0x0c
-    void*          WinFileHandle;       // +0x10
-    bool           Opened;              // +0x14
-    CWideString    Pathname;            // +0x18
-};
 
 class CDataOutputStream {
 public:
@@ -72,7 +56,7 @@ void CBankFile::WriteRecoveryFile(unsigned long a, unsigned long b, unsigned lon
 {
     CWideString path = GetRecoveryFilePath();
     CDiskFileWin32 file;
-    file.Open(path, FILE_ACCESS_WRITE, 4);
+    file.Open(path, FILE_ACCESS_CREATE, 4);
     CFileDataOutputStream stream(file);
     char id[5] = "BREC";
     stream.Write(id, 4);

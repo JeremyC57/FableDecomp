@@ -1,0 +1,16 @@
+??0?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@ABV?$allocator@PAVCThing@@@1@@Z
+??0?$_STLP_alloc_proxy@PAU?$_List_node@PAVCThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCThing@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@PAVCThing@@@std@@@1@PAU?$_List_node@PAVCThing@@@1@@Z
+??0?$allocator@PAVCThing@@@std@@QAE@XZ
+??0?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@ABV01@@Z
+??0?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@XZ
+??0?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@PAVCThing@@@std@@U12@V?$allocator@U?$_List_node@PAVCThing@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@PAVCThing@@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAE@XZ
+??1?$list@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAE@XZ
+??ACMapInfoArray@@QAEAAVCMapInfo@@K@Z
+?_Destroy@?$vector@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@SAXPAVCCharString@@0@Z
+?allocate@?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAEPAU?$_List_node@PAVCThing@@@2@IPBX@Z
+?clear@?$_List_base@PAVCThing@@V?$allocator@PAVCThing@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@PAVCThing@@@std@@@std@@QAEXPAU?$_List_node@PAVCThing@@@2@I@Z
+?size@CMapInfoArray@@QBEKXZ
