@@ -1,0 +1,5 @@
+0071ee30.obj ??_7CTCAppearanceMorphBase@@6B@ retail 01265b34 slots 30 OK notes 0
+  0 OK 0071ee30 ??_ECTCAppearanceMorphBase@@UAEPAXI@Z ??_G bytes EQ (30)
+0071ee30.obj ??_7CTCHeroMorph@@6B@ retail 01265cf4 slots 30 OK notes 0
+  0 OK 007223b0 ??_ECTCHeroMorph@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

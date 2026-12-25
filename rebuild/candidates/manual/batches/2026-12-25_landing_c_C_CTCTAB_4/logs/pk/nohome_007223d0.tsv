@@ -1,0 +1,11 @@
+??0__false_type@std@@QAE@XZ
+??1?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAE@XZ
+??1?$_Rb_tree_base@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@U12@V?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@2@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@U12@V?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@@std@@QAE@XZ
+??1CTCAppearanceMorphBase@@UAE@XZ
+??1CThingBaseDefPointerVector@@QAE@XZ
+?deallocate@?$allocator@U?$_List_node@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAEXPAU?$_List_node@V?$CIntelligentPointer@VCThing@@@@@2@I@Z
+?deallocate@?$allocator@U?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@std@@@std@@QAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@I@Z

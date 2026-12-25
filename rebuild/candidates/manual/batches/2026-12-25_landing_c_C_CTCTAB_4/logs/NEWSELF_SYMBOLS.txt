@@ -1,0 +1,14 @@
+??0CMessageBase@NTCMessages@@QAE@XZ
+??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+??0CMessageOnPickup@NTCMessages@@QAE@XZ
+??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+??_GCTCBulletTime@@UAEPAXI@Z
+??_GCTCHeroMorph@@UAEPAXI@Z
+?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
+?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z
+?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z

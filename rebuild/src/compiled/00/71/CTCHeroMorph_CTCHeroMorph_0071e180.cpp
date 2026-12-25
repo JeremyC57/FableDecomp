@@ -1,5 +1,5 @@
 // CTCHeroMorph::CTCHeroMorph(CThing&) -- empty emitter lists, tattoos and custom-tattoo map, neutral morph values (morality 0.5) and a fresh mesh morph set
-// Retry 10: RELOCATION_MATCH -- CMeshMorphSet modelled as two STLport vectors (_M_end_of_storage an _STLP_alloc_proxy with its own ctor); six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
+// CMeshMorphSet is the shared class (engine/CTCAppearanceMorphBase.h): two arrays, six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
 // Leaf: ??0CTCHeroMorph@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCHeroMorph@@QAE@AAVCThing@@@Z).
@@ -17,34 +17,25 @@
 // +0x0C, ParticleEmitters +0x14, IdleParticleEmitters +0x18, Tattoos +0x1C, CustomToBankIndex +0x28,
 // FrameTattoosChanged +0x34 .. Teenager +0x60 -- as in the landed destructor 0x007223D0.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
+#define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE       // every virtual function of the base, in the order of the FableWin.pdb class record
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET   // CMeshMorphSet, 24 bytes
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#include "stlport/fable_containers.h"
+#include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CArray.h"
+#include "engine/CEngineTextureMorph.h"
+#include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
 
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
 
-template <class P> struct CAllocProxy {              // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
-    P p;
-    CAllocProxy(P v) : p(v) { }
-};
-template <class T> struct CRetailVector {            // STLport _Vector_base, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T*> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-struct CMeshMorphSet {                               // CTCAppearanceMorphBase::CMeshMorphSet, 24 bytes: two vectors
-    CRetailVector<long> Morphs;
-    CRetailVector<long> Weights;
-    CMeshMorphSet() { }
-};
-
-struct CCountedPointerMeshMorphSet {                 // CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>
-    CMeshMorphSet* Data;
-    void*          Info;
-    CCountedPointerMeshMorphSet() : Data(0), Info(0) {}
-    void Reset(CMeshMorphSet* p);                    // 0x007222F0
-};
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY      // 0x007222F0, called
+#include "engine/CCountedPointer.h"
 
 struct SEmitterNode { SEmitterNode* _M_next; SEmitterNode* _M_prev; unsigned char _M_data[8]; };
 struct CEmitterList {                                // std::list<CIntelligentPointer<CThing>>: the header-node pointer
@@ -82,8 +73,22 @@ struct CTattooMap {                                  // std::map<CCharString, pa
     }
 };
 
-class CTCHeroMorph : public CTCBase { public:                      // vtable 0x01265CF4
-    CCountedPointerMeshMorphSet PMeshMorphSet;       // +0x0C
+class CCharString; class CPersistContext;
+class CTCHeroMorph : public CTCAppearanceMorphBase {               // vtable 0x01265CF4
+public:
+    virtual void OnSerialise(CPersistContext&, bool);
+    virtual void OnInitialActivate();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void Copy(const CTCBase&);
+    virtual CCharString GetClassTypeName() const;
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void DoMorphUpdate();                                                    // 0x0071E130
+public:
+    virtual CTCAppearanceMorphBase::CMeshMorphSet* GetMeshTextureMorphs() const;     // 0x007223A0
+public:
+    CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet> PMeshMorphSet;   // +0x0C
     CEmitterList  ParticleEmitters;                  // +0x14
     CEmitterList  IdleParticleEmitters;              // +0x18
     CTattooVector Tattoos;                           // +0x1C
@@ -107,7 +112,7 @@ public:
 };
 
 CTCHeroMorph::CTCHeroMorph(CThing& thing)
-    : CTCBase(thing), FrameTattoosChanged(0), FrameHeroBecameIdle(0), IdleParticlesAdded(false), Changed(false),
+    : CTCAppearanceMorphBase(thing), FrameTattoosChanged(0), FrameHeroBecameIdle(0), IdleParticlesAdded(false), Changed(false),
       Strength(0.0f), Berserk(0.0f), Will(0.0f), Skill(0.0f), Age(0.0f), Morality(0.5f), Fatness(0.0f), Tan(0.0f),
       Teenager(false)
 {

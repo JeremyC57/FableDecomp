@@ -1,0 +1,7 @@
+# leaf ??1CTCDExperienceOrb@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?AddRef@CIVCountedPointeeBase@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCDriverBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCExperienceDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCExperienceDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Reset@?$CDefPointer@$$CBVCExperienceDef@@@@QAEXPBVCExperienceDef@@@Z
+EQ	EQ	0077ace0	c	pickany	93	93	n	y	??_GCTCDExperienceOrb@@UAEPAXI@Z

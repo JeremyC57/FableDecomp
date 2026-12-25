@@ -5317,7 +5317,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 004cb5e0	__unguarded_linear_insert	std	unknown	undefined	0		0	yes	accepted									
 004cb640	__push_heap	std	__fastcall	void	5	pair<float,EConversationAttitude> *,int,int,pair<float,enum_EConversationAttitude> *,CKeyPairCompareLess<float,EConversationAttitude>	1	yes	accepted									
 004cb6e0	GetMapwhoPosition	CTCPhysicsBase	__thiscall	C3DVector	1	CTCPhysicsBase *	1	yes	accepted									
-004cb750	CMessageClearPrimitives	CMessageClearPrimitives	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+004cb750	CMessageClearPrimitives	NTCMessages::CMessageClearPrimitives	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 004cb770	vfunc_1	NTCMessages::CMessageClearPrimitives	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 004cb780	`scalar_deleting_destructor'	NTCMessages::CMessageClearPrimitives	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\4c\CLandscapeBackgroundPatch_vectordeletingdestructor_004cb780.cpp
 004cb9f0	for_each<std::pair<ETCInterfaceType, CTCBase *> *, CCallOnKill>	std	__fastcall	CPixelFormat *	3	CPixelFormat *,CPixelFormat *,CPixelFormat *	1	yes	accepted									
@@ -12149,7 +12149,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 005d8933	operator[]	std::map<unsigned long, long, std::less<unsigned long>, std::allocator<std::pair<unsigned long const, long>>>	__thiscall	long *	2	map<NUISystem::CComponent*,long,std::less<NUISystem::CComponent*>,std::allocator<std::pair<NUISystem::CComponent*_const,long>_>_> *,CComponent * *	1	yes	accepted									
 005d8978	TransferMap<long,unsigned long>	CPersistContext	__thiscall	void	4	CPersistContext *,char *,map<long,long,std::less<long>,std::allocator<std::pair<long_const_,long>_>_> *,long *	1	yes	accepted									
 005d8c6a	TransferMap<long, unsigned long>	CPersistContext	__thiscall	void	3	CPersistContext *,char *,long *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CPersistContext_Transferlong_005d8c6a.cpp
-005d8c90	CMessageOnPickup	CMessageOnPickup	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+005d8c90	CMessageOnPickup	NTCMessages::CMessageOnPickup	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 005d8cb0	vfunc_1	NTCMessages::CMessageOnPickup	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 005d8d50	AddToInventory	CTCInventoryItem	__thiscall	bool	7	CTCInventoryItem *,CTCInventoryBase *,bool,bool,long,bool,bool	1	yes	accepted									
 005d8e20	RemoveFromInventory	CTCInventoryItem	__thiscall	void	1	CTCInventoryItem *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\5d\CTCInventoryItem_RemoveFromInventory_005d8e20.cpp
@@ -18716,7 +18716,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0071b700	for_each	std	__fastcall	CSetThingAsDrawable	3	_List_unchecked_iterator<std::_List_val<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>_>,_List_unchecked_iterator<std::_List_val<CIntelligentPointer<CThing>,std::allocator<CIntelligentPointer<CThing>_>_>_>,CSetThingAsDrawable	1	yes	accepted									
 0071b790	GetInterfaceType	CTCAppearanceMorphBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0071b7a0	DoMorphUpdate	CTCAppearanceMorphBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-0071b800	CMessageOnMorphChanged	CMessageOnMorphChanged	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
+0071b800	CMessageOnMorphChanged	NTCMessages::CMessageOnMorphChanged	__thiscall	undefined	1	C3DAnimationUtil *	0	yes	accepted									
 0071b820	vfunc_1	NTCMessages::CMessageOnMorphChanged	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0071b840	CopyCustomTattooToUserDir	CTattooDef	__thiscall	bool	1	CTattooDef *	1	yes	accepted									
 0071ba40	SetAsTeenager	CTCHeroMorph	__thiscall	void	2	CTCHeroMorph *,bool	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\CTCHeroMorph_SetAsTeenager_0071ba40.cpp
@@ -18751,7 +18751,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 0071dd50	GetTattoos	CTCHeroMorph	__thiscall	float	1	CTCObjectAugmentations *	1	yes	accepted									
 0071de20	GetTattooThings	CTCHeroMorph	unknown	undefined	0		0	yes	accepted									
 0071de80	UpdateTextureMorphs	CTCHeroMorph	__thiscall	void	1	CTCHeroMorph *	1	yes	accepted									
-0071e130	ApplyChanges	CTCHeroMorph	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+0071e130	DoMorphUpdate	CTCHeroMorph	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 0071e180	CTCHeroMorph	CTCHeroMorph	__thiscall	undefined	2	CTCHeroMorph *,CThing *	0	yes	accepted									
 0071e4a0	Release	CDefPointer<const CHeroMorphDef>	__fastcall	void	2	allocator<CIVCountedPointer<N3DPrimitive::CTriangleList>_> *,CIVCountedPointer<N3DPrimitive::CTriangleList> *	1	yes	accepted						PASS	PASS	MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorCIVCountedPointerN3DPrimitiveCTriangleListCIVCountedPointerN3_CTriangleList_0071e4a0.cpp
 0071e8a0	ReleaseData	CCountedPointer<CTCAppearanceMorphBase::CMeshMorphSet>	__fastcall	void	2	allocator<CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive>_> *,CCountedPointer<QuadricOptimiserInternals::COptimisedPrimitive> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\71\DestvalstdallocatorCCountedPointerQuadricOptimiserInternalsCOptimisedPrimitiveCC_COptimisedPrimitive_0071e8a0.cpp
@@ -23400,7 +23400,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007eda90	CTCCarriedActionUseFood::vfunc_28	CTCCarriedActionUseFood	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007edb80	IsWallMountTargeted	CTCCarriedActionUseFish	__thiscall	bool	2	CTCCarriedActionUseFish *,CThing *	1	yes	accepted									
 007edbe0	OnActionUse	CTCCarriedActionUseFish	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007edcd0	vfunc_32	CTCCarriedActionUseFish	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007edcd0	OnActionUseInHand	CTCCarriedActionUseFish	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007edd60	OnActionUse	CTCCarriedActionUsePotion	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007eddf0	OnActionUse	CTCCarriedActionUseWallMount	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007edee0	OnActionUseCommon	CTCCarriedActionUseTrophy	__thiscall	void	2	CTCCarriedActionUseTrophy *,CThing *	1	yes	accepted									

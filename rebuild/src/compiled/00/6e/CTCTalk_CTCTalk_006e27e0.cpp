@@ -13,19 +13,24 @@
 // (sharing the ebx zero register) while LastNarrator's constructor arguments are already pushed; the bools between the
 // two strings are stored before DialogueVoice's default constructor.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 class CThing;
-
-class CCharString { public:
-    void* m_pData;
-    CCharString();                           // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-};
 
 class CASoundBank;
 typedef long EConversationAttitude;
 
-class CTCTalk : public CTCBase { public:                   // vtable 0x0125FFEC
+class CTCTalk : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+ public:                   // vtable 0x0125FFEC
     long                  SpeechSample;          // +0x0c
     long                  SampleStartedFrame;    // +0x10
     long                  SampleDurationFrames;  // +0x14

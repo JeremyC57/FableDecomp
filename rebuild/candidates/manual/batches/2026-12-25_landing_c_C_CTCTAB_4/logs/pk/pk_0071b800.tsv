@@ -1,0 +1,7 @@
+# leaf ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ  source_a=yes  
+EQ	EQ	004c6fb0	b,c	pickany	18	18	n	n	??0CMessageBase@NTCMessages@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMessageBase@NTCMessages@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMessageOnMorphChanged@NTCMessages@@UAE@XZ
+EQ	EQ	0071e130	b,c	strong	77	77	n	n	?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
+EQ	EQ	004c7000	b,c	pickany	30	30	n	n	??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+EQ	EQ	0071ee50	b,c	pickany	30	30	n	y	??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z

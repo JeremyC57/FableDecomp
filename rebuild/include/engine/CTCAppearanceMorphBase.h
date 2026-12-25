@@ -15,8 +15,26 @@
 #include "engine/CEngineTextureMorph.h"
 #endif
 class CIEngine;
+#ifdef FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
+enum ETCInterfaceType;
+#endif
 class CTCAppearanceMorphBase : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    class CMeshMorphSet;
+    virtual ETCInterfaceType GetInterfaceType() const;
+protected:
+    virtual void DoMorphUpdate();
+public:
+    virtual CTCAppearanceMorphBase::CMeshMorphSet *GetMeshTextureMorphs() const = 0;
+#endif
+public:
+#ifdef FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+    // Off by default. In line in Fable.exe: 0x0071E180 (CTCHeroMorph) calls CTCBase's constructor 0x00686800 itself. No descriptive name:
+    // FableWin.pdb ??0CTCAppearanceMorphBase@@QAE@AAVCThing@@@Z.
+    CTCAppearanceMorphBase(CThing& thing) : CTCBase(thing) { }
+#endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_APPEARANCE_MORPH; }
     void UploadTextureMorphsToEngine(CIEngine& engine, const std::set<long>* morphs, bool, float);   // 0x006CA7F0
 #ifdef FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET
@@ -37,9 +55,13 @@ public:
     };
 #ifdef FABLE_RETAIL_CLOTHING_MANNEQUIN_DRAW
 protected:
+#ifndef FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
     virtual void DoMorphUpdate();
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
     virtual CMeshMorphSet* GetMeshTextureMorphs() const = 0;
+#endif
 #endif
 #endif
 };

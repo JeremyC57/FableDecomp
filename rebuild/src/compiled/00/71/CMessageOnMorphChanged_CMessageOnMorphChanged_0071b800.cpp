@@ -1,22 +1,6 @@
-// CMessageOnMorphChanged::CMessageOnMorphChanged() -- base CBase() then this class's vtable
-// Leaf: ??0CMessageOnMorphChanged@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B800, oracle length 18 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CMessageOnMorphChanged::`vftable' ; mov eax,esi ; pop esi ; ret
-// Default constructor of a polymorphic class with no members of its own to initialise: the base
-// constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x01265BB0
-// -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 57
-// bodies of this shape.
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-
-struct CMessageOnMorphChanged : CBaseClass {
-    virtual void v00();                    // this class has its own vtable
-    CMessageOnMorphChanged();
-};
-
-CMessageOnMorphChanged::CMessageOnMorphChanged()
-    : CBaseClass()
-{
-}
+// NTCMessages::CMessageOnMorphChanged::CMessageOnMorphChanged() -- the constructor of CBaseClass 0x0099A2D0, then this class's table; returns this
+// Leaf: ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0071B800, 18 bytes; stores the class table 0x01265BB0. No code in Fable.exe calls it; 0x0071E130 has it in line.
+// Name: FableWin.pdb. The class is NTCMessages::CMessageOnMorphChanged (RTTI .?AVCMessageOnMorphChanged@NTCMessages@@ at the class table).
+// TU: the constructor is written in the class, so VC7.1 writes it as a copy that a link may pick from any object. The file of 0x0071E130 makes the message; it is included with no code of its own.
+#include "../src/compiled/00/71/CTCHeroMorph_ApplyChanges_0071e130.cpp"

@@ -1,0 +1,7 @@
+# leaf ??0CMessageOnPickup@NTCMessages@@QAE@XZ  source_a=yes  
+EQ	EQ	004c6fb0	b,c	pickany	18	18	n	n	??0CMessageBase@NTCMessages@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMessageBase@NTCMessages@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CMessageOnPickup@NTCMessages@@UAE@XZ
+EQ	EQ	005d8d50	b	strong	197	197	n	n	?AddToInventory@CTCInventoryItem@@QAE_NAAVCTCInventoryBase@NInventory@@_N1J11@Z
+EQ	EQ	004c7000	b,c	pickany	30	30	n	n	??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+EQ	EQ	005d9f50	b,c	pickany	30	30	n	y	??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z

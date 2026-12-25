@@ -1,77 +1,41 @@
-// Behaviour test for CTCInventoryItem::AddToInventory @ 0x005D8D50 (model copy, stub thing and inventory).
+// Behaviour test for 0x005D8D50 CTCInventoryItem::AddToInventory: runs the row's own function: pickup message, the inventory asked, the flags of the thing set by the result, then the thing killed.
 #include <cstdio>
-class CBaseClass { public:
-    CBaseClass() { ++constructed; }
-    ~CBaseClass() { ++destructed; }
-    virtual void v00() {}
-    static long constructed, destructed;
-};
-long CBaseClass::constructed = 0; long CBaseClass::destructed = 0;
-namespace NTCMessages { class CMessageOnPickup : public CBaseClass { public: virtual void v01() {} }; }
-class CThing { public:
-    unsigned char _pad00[0x92];
-    unsigned char DeletedOnOwnerLevelOutOfScope : 1; unsigned char Drawable : 1; unsigned char Dying : 1; unsigned char ForceFrameUpdate : 1;
-    unsigned char LevelPersistent : 1; unsigned char GameStatePersisted : 1; unsigned char PersistOnUnloadWhenInLimbo : 1; unsigned char PausedDuringCutscenes : 1;
-    unsigned char NotPausedDuringCutscenes : 1; unsigned char DeathPersistent : 1; unsigned char KillOnLevelUnload : 1; unsigned char ActivatedScript : 1; unsigned char _93_4 : 4;
-    long messages; long persistedCalls; bool lastPersisted; long kills; bool lastKillFlag;
-    void SendMessage(CBaseClass* message) { if (message) ++messages; }
-    void SetAsGameStatePersisted(bool persisted) { ++persistedCalls; lastPersisted = persisted; }
-    void Kill(bool flag) { ++kills; lastKillFlag = flag; }
-};
-namespace NInventory {
-class CTCInventoryBase { public:
-    bool accept; CThing* seenThing; bool seenA, seenB, seenD; long seenC; long adds;
-    virtual bool AddItemToInventory(CThing* thing, bool a, bool b, long c, bool d) { ++adds; seenThing = thing; seenA = a; seenB = b; seenC = c; seenD = d; return accept; }
-};
+#include <cstring>
+#include "engine/CBaseClass.h"
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static int g_order = 0, g_made = 0, g_gone = 0;
+CBaseClass::CBaseClass() { ++g_made; }
+CBaseClass::~CBaseClass() { ++g_gone; }
+namespace NTCMessages {
+class CMessageBase : public CBaseClass { public: virtual unsigned long GetType() const; };
+class CMessageOnPickup : public CMessageBase { public: virtual unsigned long GetType() const; };
+unsigned long CMessageBase::GetType() const { return 77; }
+unsigned long CMessageOnPickup::GetType() const { return 5; }
 }
-class CTCInventoryItem { public:
-    void* __vftable; CThing* ParentThing; long field8; void* PDef_Object; NInventory::CTCInventoryBase* PInventory;
-    bool AddToInventory(NInventory::CTCInventoryBase& inventory, bool a, bool b, long c, bool d, bool levelPersistent);
-};
-bool CTCInventoryItem::AddToInventory(NInventory::CTCInventoryBase& inventory, bool a, bool b, long c, bool d, bool levelPersistent)
-{
-    {
-        NTCMessages::CMessageOnPickup message;
-        ParentThing->SendMessage(&message);
-    }
-    bool added = false;
-    CThing* thing = ParentThing;
-    if (inventory.AddItemToInventory(thing, a, b, c, d)) {
-        PInventory = &inventory;
-        added = true;
-        if (levelPersistent) {
-            ParentThing->LevelPersistent = 1;
-            ParentThing->SetAsGameStatePersisted(true);
-            ParentThing->DeathPersistent = 1;
-        } else {
-            ParentThing->LevelPersistent = 0;
-            ParentThing->SetAsGameStatePersisted(false);
-        }
-    }
-    ParentThing->Kill(false);
-    return added;
-}
-static void ResetThing(CThing& t) { t.LevelPersistent = 1; t.DeathPersistent = 0; t.Drawable = 1; t.messages = 0; t.persistedCalls = 0; t.kills = 0; t.lastKillFlag = true; }
+static int g_sent = 0, g_persisted = 0, g_kills = 0, g_persistedValue = -1, g_killValue = -1; static unsigned long g_type = 0; static void* g_thingSelf = 0;
+class CThing { public: void SendMessageW(const NTCMessages::CMessageBase& message); void SetAsGameStatePersisted(bool persisted); void Kill(bool flag); };
+void CThing::SendMessageW(const NTCMessages::CMessageBase& message) { ++g_sent; g_type = message.GetType(); g_thingSelf = this; }
+void CThing::SetAsGameStatePersisted(bool persisted) { ++g_persisted; g_persistedValue = persisted; }
+void CThing::Kill(bool flag) { ++g_kills; g_killValue = flag; }
+static int g_asked = 0; static bool g_accept = true; static void* g_askedThing = 0; static int g_a, g_b, g_d; static long g_c;
+static bool __fastcall AddItem(void*, int, void* thing, int a, int b, long c, int d)
+{ ++g_asked; g_askedThing = thing; g_a = a & 0xff; g_b = b & 0xff; g_c = c; g_d = d & 0xff; CHECK(g_sent == g_asked && g_gone == g_asked); return g_accept; }
+namespace NInventory { class CTCInventoryBase; }
+class CTCInventoryItem { public: bool AddToInventory(NInventory::CTCInventoryBase& inventory, bool a, bool b, long c, bool d, bool levelPersistent); };
 int main()
 {
-    CThing thing; ResetThing(thing);
-    NInventory::CTCInventoryBase inv; inv.accept = true; inv.adds = 0;
-    CTCInventoryItem item; item.ParentThing = &thing; item.PInventory = 0;
-    bool ok = true;
-    // accepted + level persistent: flags set, persisted, death persistent, killed
-    bool r = item.AddToInventory(inv, true, false, 77, true, true);
-    if (!r || item.PInventory != &inv || inv.adds != 1 || inv.seenThing != &thing || !inv.seenA || inv.seenB || inv.seenC != 77 || !inv.seenD) ok = false;
-    if (!thing.LevelPersistent || !thing.DeathPersistent || thing.persistedCalls != 1 || !thing.lastPersisted || thing.kills != 1 || thing.lastKillFlag) ok = false;
-    if (thing.messages != 1 || CBaseClass::constructed != 1 || CBaseClass::destructed != 1 || !thing.Drawable) ok = false;
-    // accepted + not level persistent: flag cleared, not persisted, death persistence untouched
-    ResetThing(thing); item.PInventory = 0;
-    r = item.AddToInventory(inv, false, true, 5, false, false);
-    if (!r || item.PInventory != &inv || thing.LevelPersistent || thing.DeathPersistent || thing.persistedCalls != 1 || thing.lastPersisted || thing.kills != 1) ok = false;
-    // refused: nothing changes but the message and the kill
-    ResetThing(thing); item.PInventory = 0; inv.accept = false;
-    r = item.AddToInventory(inv, true, true, 1, true, true);
-    if (r || item.PInventory != 0 || !thing.LevelPersistent || thing.DeathPersistent || thing.persistedCalls != 0 || thing.kills != 1 || thing.messages != 1) ok = false;
-    if (!ok) { std::printf("005d8d50_TEST FAIL\n"); return 1; }
-    std::printf("005d8d50_TEST PASS\n");
-    return 0;
+    static unsigned char thing[0x98]; static void* item[10]; static void* table[96]; table[80] = (void*)AddItem; void* inventoryObject[1] = { table };
+    NInventory::CTCInventoryBase& inventory = *(NInventory::CTCInventoryBase*)inventoryObject; CTCInventoryItem* self = (CTCInventoryItem*)item; item[1] = thing;
+    CHECK(self->AddToInventory(inventory, true, false, 77, true, true));                    // accepted, level persistent
+    CHECK(item[4] == inventoryObject && g_sent == 1 && g_type == 5 && g_thingSelf == thing && g_asked == 1 && g_askedThing == thing && g_a == 1 && g_b == 0 && g_c == 77 && g_d == 1);
+    CHECK(thing[0x92] == 0x10 && thing[0x93] == 0x02 && g_persisted == 1 && g_persistedValue == 1 && g_kills == 1 && g_killValue == 0);
+    thing[0x92] = 0xff; thing[0x93] = 0; item[4] = 0;
+    CHECK(self->AddToInventory(inventory, false, true, -5, false, false));                  // accepted, not level persistent
+    CHECK(item[4] == inventoryObject && thing[0x92] == 0xef && thing[0x93] == 0 && g_persisted == 2 && g_persistedValue == 0 && g_kills == 2 && g_a == 0 && g_b == 1 && g_c == -5 && g_d == 0);
+    thing[0x92] = 0x10; item[4] = 0; g_accept = false;
+    CHECK(!self->AddToInventory(inventory, true, true, 1, true, true));                     // refused: only the message and the kill
+    CHECK(item[4] == 0 && thing[0x92] == 0x10 && thing[0x93] == 0 && g_persisted == 2 && g_kills == 3 && g_sent == 3);
+    std::printf(g_failed ? "005d8d50_TEST FAIL\n" : "005d8d50_TEST PASS\n");
+    return g_failed;
 }

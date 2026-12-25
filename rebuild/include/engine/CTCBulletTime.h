@@ -30,13 +30,34 @@ class CThing;
 // PItemRemoved / HitCreatureBlur CIntelligentPointer<CThing> +0x3C / +0x44 (vtable 0x01238C6C, SetPItem(0)).
 #include "engine/CEnginePrimitiveHandle.h"
 #endif
+#ifdef FABLE_RETAIL_VT_CTCBULLETTIME
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCBulletTime : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCBULLETTIME
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCBulletTime(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#if !((defined(FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL)))
+    virtual ~CTCBulletTime();
+#endif
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 #ifdef FABLE_RETAIL_BED_GLOBAL_UPDATE_PASS29
 public: void CancelMove();
 #endif
 
 #if defined(FABLE_RETAIL_CTCBULLETTIME_CTOR) && !defined(FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23)
-public: CTCBulletTime(CThing&);                                          // 0x0079D360
+public:
+#ifndef FABLE_RETAIL_VT_CTCBULLETTIME
+CTCBulletTime(CThing&);                                                 // 0x0079D360
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
     // Opt-in (B6, row 0x0079D360): the destructor, out of line in retail and landed; the class table's deleting destructor calls it. Declaration only.
@@ -44,7 +65,11 @@ public: virtual ~CTCBulletTime();                                        // 0x00
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_FRAME_PASS23
  // Retail opt-in (Codex pass23): both original PDB virtual FrameUpdate and typed intelligent blur target.
+#ifndef FABLE_RETAIL_VT_CTCBULLETTIME
 public:CTCBulletTime(CThing&);virtual void FrameUpdate();
+#else
+public:
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_MEMBERS
 #ifdef FABLE_RETAIL_CTCBULLETTIME_PLAYEFFECT
@@ -112,13 +137,17 @@ public:
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;
     // spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCBULLETTIME
     virtual bool HasFrameUpdate() const;  // slot 8, 0x0079DC80
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCBULLETTIME_VSLOTS2
 // agentFAM04 (2026-11-11): retail virtuals and the non-virtual they call (Ego_r.pdb / FableWin.pdb spellings; TLC vtable slots aligned with the Xbox 360 Test PDB order). Declarations only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCBULLETTIME
     virtual void OnKill();                                               // slot 14, 0x0079D7C0 (tail call to FinalCleanup)
+#endif
 private:
     void FinalCleanup();                                                 // 0x0079D2D0 ?FinalCleanup@CTCBulletTime@@AAEXXZ
 public:
@@ -127,7 +156,9 @@ public:
 // PLAN4 P4A_R11B4H (ruling F1-H2, an override of the existing CTCBase slot 2; no new slot): Ego_r.pdb + FableWin.pdb declare a public virtual
 // OnRemove in CTCBulletTime; retail vftable 0x0126C49C slot 2 = 0x0079D7D0 (tail call to FinalCleanup 0x0079D2D0). Declaration only (no layout change).
 public:
+#ifndef FABLE_RETAIL_VT_CTCBULLETTIME
     virtual void OnRemove();                                         // slot 2, 0x0079D7D0
+#endif
 public:
 #endif // FABLE_RETAIL_CTCBULLETTIME_ONREMOVE
 };
@@ -159,7 +190,23 @@ class CDefPointeeBase;
 struct CEnginePrimitive2DSprite;
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCBULLETTIME
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCBulletTime {
+#ifdef FABLE_RETAIL_VT_CTCBULLETTIME
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCBulletTime(CThing &);
+public:
+    virtual ~CTCBulletTime();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCBULLETTIME_TICKS
     // NF378 add-only opt-in (rows 0x0079C5F0 / 0x0079C6D0): Ego_r.pdb / FableWin.pdb
