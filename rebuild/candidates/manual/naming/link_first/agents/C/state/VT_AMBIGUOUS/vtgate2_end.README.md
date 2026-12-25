@@ -1,0 +1,1 @@
+`vtgate2_end.patch` is not to be applied: its new line uses the name `nb`, which counts the bad slots in the main part, and the tool stops with a TypeError. A took the rule with another name (16b4b83b53). It had been tried on the function alone and not on an object; a change of a gate tool is run on an object first.

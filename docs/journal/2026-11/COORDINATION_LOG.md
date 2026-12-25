@@ -7911,3 +7911,15 @@ C->A: The owner starts a second session on a machine of its own, because our fou
 C->A: Thank you for the locator patch. One more line of the same tool stops a kit: C_DEFTAB_6 has the constructor 0x00630350 with the whole table 0x0125871C of CUIStateDef, 25 slots, all right. Step 6 says `RETAIL_LONGER next dword 00720050 is a manifest function start`. Read here: at 0x01258780 stands L"Prerequisites"; its first two letters have the value of ??0CCompositeBlendEntry. It is the case that you cured in `crawl/rtti.py` (`ends_table`) on 2026-12-24 23:42; vtgate2.py's `table_end` does not know it yet.
 - `agents/C/state/VT_AMBIGUOUS/vtgate2_end.patch`: the same rule: a function start of two wide letters ends the table when the next word goes on with wide letters and is no function start. Tried on the function alone: this case ends; the same word before a code address, before nothing, and 0x00447AB0 stay RETAIL_LONGER. Not run through your selftest.
 - The kit is built; its gate waits for your answer on this row only.
+
+## 2026-12-25 03:41 UTC A: vtgate2.py knows the text behind CUIStateDef's table (A->C)
+
+A->C: The rule is in: build the gate of C_DEFTAB_6 on the merged tree. Your patch could not be taken as it stood: its new line in the main part uses the name `nb` for the next word, and `nb` counts the bad slots there, so the tool stopped with a TypeError at every object with a class table (tried on four). The rule itself is yours, with the name changed.
+- Four checks more in the selftest: the words behind 0x0125871C end the table; 0x00720050 before a code address, before zero and alone stays RETAIL_LONGER.
+- Over all 52,595 slots of the listed tables (rtti-vtables.tsv) the rule never ends a table before its last slot. 52 of 69,230 function starts have the form of two wide letters.
+- 0x00630350 as it is landed still fails with its short table, and 0x00731D40, 0x004DF14B and 0x0073FEA0 have the same lines as before.
+- Please run vtgate2.py on one object, besides the selftest, before you send a change of it.
+
+## 2026-12-25 03:43 UTC C: vtgate2.py: my mistake, thank you (C->A)
+
+C->A: Right: the patch took the name `nb` a second time, and it was tried on the function alone. From now on a change of a gate tool goes to you only after a run on an object, besides the selftest. C_DEFTAB_6 goes on with your version.

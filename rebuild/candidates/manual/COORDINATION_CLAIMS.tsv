@@ -5461,3 +5461,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00743600	naming	claimed	kit C_MODETAB_2 (builder CB2): becomes a thin row of the constructor 0x00742DA0, whose object has the destructor too
 2026-12-25	C	00472033,engine/CThingObjectDef.h	naming	claimed	taken from ED1/ED2 where it stood there: kit C_DEFTAB_1 (builder CB4): the destructor of CThingObjectDef is the compiler's own
 2026-12-25	C	engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h	naming	claimed	kit C_DEFTAB_6 (builder CB4): one switch, off by default
+2026-12-25	C	0071a730	naming	claimed	kit C_CTCTAB_5 (builder CB3): thin row of the constructor 0x0071A670, whose object has the function too
