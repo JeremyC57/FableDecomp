@@ -13,8 +13,8 @@
 //   CCreatureActionBase::CCreatureActionBase(CThingCreatureBase&, float, float, const CAnimationEntry&, const CSoundPair&,
 //   long, long) 0x00693B30 (PDB), CBaseIntelligentPointer::CBaseIntelligentPointer() 0x00A01B10,
 //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
-// Layout: retail CCreatureActionBase is 0xa8 bytes (Ego_r 0xb4), so Goods sits at +0xa8. Local model (the generated
-//   engine headers carry the flattened Ego_r layout).
+// Layout: retail CCreatureActionBase is 0xa8 bytes (Ego_r 0xb4), so Goods sits at +0xa8. Class:
+//   engine/CCreatureAction_ShopkeeperPutAway.h.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
 #define FABLE_RETAIL_VT_CCREATUREACTION_SHOPKEEPERPUTAWAY
 #define FABLE_RETAIL_CCHARSTRING

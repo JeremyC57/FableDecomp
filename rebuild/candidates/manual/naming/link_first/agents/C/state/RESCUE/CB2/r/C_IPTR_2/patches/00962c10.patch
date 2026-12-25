@@ -1,11 +1,24 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp b/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
-index 2f8a7f4..13bf0c5 100644
+index 2f8a7f4..3c75166 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupVersusRockTroll_IsRunnable_00962c10.cpp
-@@ -13,269 +13,67 @@
- // Shape: the def holder is zeroed up front and its pointer copied to a local (edi) right after GetSubDef; the local
- // is released by hand (`if (--count == 0) Destroy()`), without a null test on the success path.
- // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+@@ -2,280 +2,79 @@
+ // CAIStateGroup_VersusRockTroll::IsRunnable() -- runnable against a live enemy whose definition carries an ability
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: map pointer made const (the row grades the const LowerBound) re-padded by-value maps +8.
+-// sub-def of one of the two rock-troll-relevant kinds (0x10000 / 0x8000); latch the enemy and flip a coin (> 50 of
+-// 100) for the rock-throwing variant.
++// sub-def of one of two creature groups (CCreatureDef::CreatureGroup 0x10000 / 0x8000); latch the enemy and flip a coin (> 50 of
++// 100) for the direction of the circling (GoClockwise).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00962C10, length 309 bytes (+ int3 padding).
+ // Callees: CVectorMap::LowerBound const @ 0x004365B0 (inlined GetInterface, type 8, ternary form into ecx for the
+ // component's virtual slot 29 +0x74 GetEnemy), CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreatureDef>*)
+ // @ 0x00485815 on the enemy's def (+0x70), CAIStateGroupBase::GetWorld @ 0x008FCFC0, CWorld::GetPRandomSeed
+ // @ 0x0049D810, GFROR13 @ 0x00497890, CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor (vtable 0x0123E7D8), the
+ // ability def's virtual slot 1 (destroy on the last release).
+-// Shape: the def holder is zeroed up front and its pointer copied to a local (edi) right after GetSubDef; the local
+-// is released by hand (`if (--count == 0) Destroy()`), without a null test on the success path.
+-// ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 -#include "fable_compiler.h"
 -class CTCBase;
 -class CWorld;
@@ -123,6 +136,8 @@ index 2f8a7f4..13bf0c5 100644
 -};
 -
 -class CBaseObject;
++// Shape: GetSubDef<CCreatureDef> keeps its own size-optimised out-of-line body in this object (engine/CDefClassBase_GetSubDef.h), so VC7.1
++// keeps the def in a register; its destructor releases it.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CCLASS
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -266,6 +281,8 @@ index 2f8a7f4..13bf0c5 100644
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 +#define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
++#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
++#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
 +#define FABLE_RETAIL_CWORLD
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_GOTOBED_WORLD
 +#define FABLE_RETAIL_CRESOURCELIST

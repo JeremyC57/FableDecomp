@@ -1,6 +1,6 @@
 // Test for 0x00C426C0 StreamReader::Open: takes the buffer and its size, goes to the start, and answers true.
 #include <cstdio>
-#include "../../../src/compiled/00/c4/CCompressorZlib_SetStreamInput_00c426c0.cpp"
+#include "../src/compiled/00/c4/CCompressorZlib_SetStreamInput_00c426c0.cpp"
 void StreamReader::Close() { }
 bool StreamReader::Read(void*, unsigned long) { return false; }
 

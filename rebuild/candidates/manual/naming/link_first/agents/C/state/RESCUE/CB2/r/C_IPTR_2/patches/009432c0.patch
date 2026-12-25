@@ -1,8 +1,17 @@
 diff --git a/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp b/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp
-index 0a81d41..e6e194d 100644
+index 0a81d41..f18ab5e 100644
 --- a/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp
 +++ b/rebuild/src/compiled/00/94/CAIStateGroupWorkAtSchool_Update_009432c0.cpp
-@@ -17,56 +17,32 @@
+@@ -10,63 +10,39 @@
+ // GetPWorldSeed @ 0x008FCFD0, GFROR13 @ 0x00497890, GFRandom @ 0x004CDAE0, GetRandomFreeSeatInBuilding @ 0x009431E0,
+ // AIAction_DoNothing @ 0x0097E200, AIAction_LookAtPos @ 0x0097D580, MoveAndFace @ 0x009425F0, talk helpers @ 0x009428A0 /
+ // 0x00942C70 / 0x00942820, GetPos @ 0x004C73D0, Terminate @ 0x008FCF40. Data: 2^32 @ 0x0122DCB4, 3.0f @ 0x01292A20.
+-// Layout: local model (PBrain +4; brain PCreature +0x18; creature workplace pointer +0x170; thing graphic appearance +0x64;
+-// village lesson flag +0xBC; time of day now +0x08).
++// Layout: the things and the creature are the shared headers (WorkBuilding +0x170, PTCGraphicAppearance +0x64); the group, the brain
++// (PCreature +0x18), the village (lesson flag +0xBC) and the time manager (+0x08) are local models.
+ // Shape: the time-of-day pointer goes through a named local (fixes the eax/ecx rotation of every following lea); the dummy
+ // names are scoped named CCharStrings with the appearance read into a local after the ctor; the coin flip is
  // `long side = r & 1; bool b = side == 1;` (cmp/sete); MoveAndFace is written in each arm (the common arg-push prefix is
  // hoisted by VC7.1) and GFRandom is called inside each talk arm (hoisted too); the look speed is 0.0027777f (0x3B360A13).
  // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).

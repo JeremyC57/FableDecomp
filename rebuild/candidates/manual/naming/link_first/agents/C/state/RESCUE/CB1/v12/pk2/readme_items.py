@@ -21,7 +21,47 @@ FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and t
 - 14 deleting destructors stand in the class table that the file stores: slot 4 of the list tables for 0x00C234D0 0x00C234F0 0x00C23510 0x00C24BE0 0x00C24C00 0x00C24C20 0x00C24C40 0x00C25640 0x00C25660 0x00C25680 0x00C303C0 0x00C303E0 0x00C3B620, and slot 1 of 0x012B4E08 for 0x00C32040.
 - 0x00C31E90 is slot 1 of 0x012B4E00, which `~IDataStream` stores.
 - 13 deleting destructors belong to the base templates: 0x00C24DA0 0x00C24F00 0x00C25050 0x00C25090 0x00C250D0 0x00C25110 0x00C25150 0x00C25190 0x00C251D0 0x00C25210 0x00C30140 0x00C30290 0x00C3B560. No function of the 14 files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the 13 by itself, and each is equal to Fable.exe.'''
-CALLERS='''OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; R1_HEADERS_1 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.'''
+CALLERS='''OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; C_PKTABLES_4 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.'''
 OPEN='''The type records that 0x00C30F60 and 0x00C31230 use for their records differ from each other, as at HEAD.'''
 SUBJECT='the lists and the memory stream of the audio library write whole class tables'
 BODY='The typed lists of the sound events, buffers and bank records, the pool of the sound events and the memory stream of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.'
+# MAY54 BEGIN
+ITEMS=ITEMS+['''## The constructors and destructors of the list classes
+
+13 constructors and 13 destructors of the list classes go from strong to pick-any (HOME_CHANGE.tsv; on the MAY list by A's answer of 2026-12-25 18:41 UTC). They are inline functions of the shared headers. Fable.exe has them expanded in the constructor or destructor of the object that owns the list:
+
+| Constructor | Class | Table | In Fable.exe |
+|---|---|---|---|
+| 0x00C25230 | CPooledResourceList | 0x012B3EC8 | expanded in 0x00C222D0; no caller |
+| 0x00C252D0 | CSoundControlList | 0x012B3F10 | called by 0x00C222D0 only |
+| 0x00C25370 | CEventSampleList | 0x012B3F58 | called by 0x00C222D0 only |
+| 0x00C25410 | CEventPriorityList | 0x012B3AC8 | called by 0x00C222D0 only |
+| 0x00C25460 | CListeningEventList | 0x012B3B10 | called by 0x00C222D0 only |
+| 0x00C254B0 | CPlaybackPriorityList | 0x012B3B58 | called by 0x00C222D0 only |
+| 0x00C25500 | CCachedBufferList | 0x012B3BA8 | expanded in 0x00C222D0; no caller |
+| 0x00C25550 | CIdleBufferList | 0x012B3860 | expanded in 0x00C222D0; no caller |
+| 0x00C255A0 | CBusyBufferList | 0x012B38A8 | expanded in 0x00C222D0; no caller |
+| 0x00C255F0 | CLoadingBufferList | 0x012B38F0 | expanded in 0x00C222D0; no caller |
+| 0x00C30450 | CDriverRecordList | 0x012B4B90 | expanded in 0x00C305E0; no caller |
+| 0x00C304A0 | CEventRecordList | 0x012B4BD8 | expanded in 0x00C306D0; no caller |
+| 0x00C3B580 | CSampleIndexList | 0x012B5650 | expanded in 0x00C3B180; no caller |
+
+| Destructor | Class | Table | Expanded in | Callers in Fable.exe (address of the call or jump) |
+|---|---|---|---|---|
+| 0x00C22EF0 | CIdleBufferList | 0x012B3860 | 0x00C22520 | the deleting destructor (0x00C234D3); unwind code 0x01212C55, 0x01212D9F |
+| 0x00C23120 | CBusyBufferList | 0x012B38A8 | 0x00C22520 | the deleting destructor (0x00C234F3); unwind code 0x01212C6B, 0x01212DAD |
+| 0x00C23280 | CLoadingBufferList | 0x012B38F0 | 0x00C22520 | the deleting destructor (0x00C23513); unwind code 0x01212C81, 0x01212DBB |
+| 0x00C24520 | CEventPriorityList | 0x012B3AC8 | 0x00C22520 | the deleting destructor (0x00C24BE3); unwind code 0x01212BD5, 0x01212BE3, 0x01212BF1, 0x01212D2F, 0x01212D3D, 0x01212D4B |
+| 0x00C24680 | CListeningEventList | 0x012B3B10 | 0x00C22520 | the deleting destructor (0x00C24C03); unwind code 0x01212BFF, 0x01212D59 |
+| 0x00C247E0 | CPlaybackPriorityList | 0x012B3B58 | 0x00C22520 | the deleting destructor (0x00C24C23); unwind code 0x01212C29, 0x01212D83 |
+| 0x00C249E0 | CCachedBufferList | 0x012B3BA8 | 0x00C22520 | the deleting destructor (0x00C24C43); unwind code 0x01212C3F, 0x01212D91 |
+| 0x00C25280 | CPooledResourceList | 0x012B3EC8 | 0x00C22520 | the deleting destructor (0x00C25643); unwind code 0x01212B55, 0x01212CAF |
+| 0x00C25320 | CSoundControlList | 0x012B3F10 | 0x00C22520 | the deleting destructor (0x00C25663); unwind code 0x01212BB9, 0x01212D13 |
+| 0x00C253C0 | CEventSampleList | 0x012B3F58 | 0x00C22520 | the deleting destructor (0x00C25683); unwind code 0x01212BC7, 0x01212D21 |
+| 0x00C30300 | CDriverRecordList | 0x012B4B90 | 0x00C30640 | the deleting destructor (0x00C303C3); unwind code 0x01213EDB, 0x01213EF3 |
+| 0x00C30350 | CEventRecordList | 0x012B4BD8 | 0x00C30730 | the deleting destructor (0x00C303E3); unwind code 0x01213F1B, 0x01213F33 |
+| 0x00C3B5D0 | CSampleIndexList | 0x012B5650 | 0x00C3B1D0 | the deleting destructor (0x00C3B623); unwind code 0x01214E15 |
+
+That they are inline functions, and not functions of one source file, shows in their order. 0x00C222D0 (`CSoundEventSet`) uses ten list constructors, and the ten stand in Fable.exe in exactly the order in which it uses them, expanded or called alike: 0x00C25230, 0x00C252D0, 0x00C25370, 0x00C25410, 0x00C25460, 0x00C254B0, 0x00C25500, 0x00C25550, 0x00C255A0, 0x00C255F0. The constructors that 0x00C2A8C0 (four) and 0x00C2BD90 (two) use stand in the order of use as well. The destructors of seven of the ten classes stand 0xB20 bytes and more before their constructors. A source file that defines both one after the other does not give that: the compiler wrote them on demand, from inline bodies. The class names are descriptive, each with its line in rebuild/oracles/descriptive_names.tsv.
+''']
+# MAY54 END

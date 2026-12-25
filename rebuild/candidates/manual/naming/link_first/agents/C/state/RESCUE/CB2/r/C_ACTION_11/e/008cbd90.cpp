@@ -8,7 +8,7 @@
 // "CTCInGameMenu::SetPDef" label is propagated), CCharString::~CCharString @ 0x0099EAE0. Own vtable 0x012830EC (rtti-vtables.tsv).
 // Shape: `ret 8`; the landed 0x008CBCF0 constructor shape (sound-pair temporary zeroed from eax, a scoped named CCharString in the 8-byte frame)
 // plus the default-constructed intelligent pointer member, whose vtable store is scheduled after the string constructor's pushes.
-// The PDB header (CCreatureAction_SummonerLightningOrbInto.h) flattens the base; modelled locally (CCombatActionBase is 0x114 bytes in retail).
+// CCombatActionBase is 0x114 bytes in retail.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

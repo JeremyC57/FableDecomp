@@ -290,3 +290,4 @@ C_TABLES_A: step 6b clash -> unit of 00a84ee0/00a84f00 becomes 00a79a30 (needs c
 PAUSED 04:50, see RESUME.md
 RESUMED 10:31: job C_R3PLAIN_1, _3, then R4_NAMES_01 03 07 08 02 (BUILDER_BRIEF_2.md); own nine kits rest, STOP stays
 19:55 24.12: C_CALLERNAMES_5 (82 rows, B's hand-over) GIVEN AWAY to CB4 by main's order; not ours any more.
+- 2026-12-25 19:12 C_SHAPES_1: old kit folder (24 Dec) moved from codex_review/kits to /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/kits_out/C_SHAPES_1 on main's order (C_LISTBASE_1 of CB1 edits 0x00756D00, 0x007560C0, 0x007563E0). To cut again after the table kits: without these three rows and on the landed engine/CTCShapeManager.h.

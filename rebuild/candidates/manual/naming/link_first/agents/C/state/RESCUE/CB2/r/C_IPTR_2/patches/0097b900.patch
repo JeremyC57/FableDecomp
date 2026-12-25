@@ -1,17 +1,20 @@
 diff --git a/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp b/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
-index 496bc11..2b16188 100644
+index 496bc11..900a62f 100644
 --- a/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
 +++ b/rebuild/src/compiled/00/97/CAIStateGroupScorpionKing_IsRunnable_0097b900.cpp
-@@ -14,123 +14,56 @@
+@@ -12,125 +12,54 @@
+ //          virtual slot 29 (+0x74, the current enemy), CanCreatureSeeCreature @ 0x008645E0 (`__fastcall`; manifest
+ //          "BeginInputLoading" is wrong), CAIStateGroupBase::GetPWorld @ 0x008FCFC0, CCombatManager::RegisterCombatant
  //          @ 0x006EDC50.
- // Layout: Ego_r.pdb CAIStateGroup_ScorpionKing with the retail 12-byte STLport vector (TrapThings +0x1c, so
- //          bIsRangeAttack +0x28, ChargeCount +0x2c, PEnemy +0x30, EnemyKnockDownFrame +0x38, HealthAtLastTailStrike +0x3c
+-// Layout: Ego_r.pdb CAIStateGroup_ScorpionKing with the retail 12-byte STLport vector (TrapThings +0x1c, so
+-//          bIsRangeAttack +0x28, ChargeCount +0x2c, PEnemy +0x30, EnemyKnockDownFrame +0x38, HealthAtLastTailStrike +0x3c
 -//          against the PDB's +0x2c..+0x40); PArenaCentre +0x14; CWorld PCombatManager +0x4c; CThing health dword +0xb4
 -//          (copied as raw bits). The generated header has no members past the base, so the class is modelled locally.
  // Shape: the arena search's out-pointer is initialised to 0 and the name is a named CCharString in a block (the filter
- //          is a temporary copied from it); GetPFirstThing gets a same-TU noinline stand-in that does not let the out
- //          pointer's address escape -- with an external declaration VC loads the arena pointer into edi before the name
- //          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
+-//          is a temporary copied from it); GetPFirstThing gets a same-TU noinline stand-in that does not let the out
+-//          pointer's address escape -- with an external declaration VC loads the arena pointer into edi before the name
+-//          destructor and the IP base ctor (and the frame grows by 4), retail reloads it after.
++//          is a temporary copied from it); the body of GetPFirstThing is visible (engine/CThingSearchTools.h).
  // Name fix (agentNF6 2026-11-10): NCreatureAI::IsAwareOfThing 0x008645E0 is ?IsAwareOfThing@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z (Ego_r.pdb / FableWin.pdb), was a free CanCreatureSeeCreature(const CThing*, const CThing*, bool).
 -#include "fable_compiler.h"
 -class CTCBase;
@@ -170,7 +173,7 @@ index 496bc11..2b16188 100644
  
  bool CAIStateGroup_ScorpionKing::IsRunnable()
  {
-@@ -139,20 +72,19 @@ bool CAIStateGroup_ScorpionKing::IsRunnable()
+@@ -139,20 +68,19 @@ bool CAIStateGroup_ScorpionKing::IsRunnable()
          CCharString name("ScorpionArenaCentre", -1);
          PeekThingSearchTools().GetPFirstThing(CThingFilter_HasScriptName(name), &arena);
      }

@@ -1,0 +1,19 @@
+// PKCAutoDelete<CEventRecord>::~PKCAutoDelete() -- deletes the record that it still owns
+// Leaf: ??1?$PKCAutoDelete@UCEventRecord@@@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2F270.
+// Identity: descriptive; this part of libpk has no PDB and no RTTI.
+#define FABLE_RETAIL_BANK_LOAD_WRAPPER_PASS23
+#define FABLE_RETAIL_SSAMPLEHEADER_FORMAT
+#define FABLE_RETAIL_BANK_PLAY_FIELDS_PASS33
+#define FABLE_RETAIL_CBANKRECORDS_SERIALISE
+#define FABLE_RETAIL_PKSERIALISECPARSER_READER_PASS23
+#define FABLE_RETAIL_PKSERIALISECPARSER_TRANSFER
+#define FABLE_RETAIL_SDRIVERRECORD_NAME
+#define FABLE_RETAIL_CEVENTRECORD_ARRAY
+#define FABLE_RETAIL_PKCAUTODELETEARRAY_ULONG
+#define FABLE_RETAIL_CSTRING_BUILDERS
+#define FABLE_RETAIL_CSTRING_DEFAULT_CTOR
+#include <new>
+#include "libpk/CBankProcessor.h"
+#include "libpk/PKCAutoDelete.h"
+template PKCAutoDelete<CEventRecord>::~PKCAutoDelete();

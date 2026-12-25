@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
-index 9108fc3..b6ae6f9 100644
+index 9108fc3..2188bac 100644
 --- a/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
 +++ b/rebuild/src/compiled/00/7c/NThingShotCTCShotDefinitionBase_Update_007c21a0.cpp
-@@ -24,37 +24,15 @@ class CTCPhysicsBase { public:
+@@ -24,37 +24,17 @@ class CTCPhysicsBase { public:
  };
  #include "engine/CThing.h"
  class CBaseObject;
@@ -41,6 +41,8 @@ index 9108fc3..b6ae6f9 100644
 +#define FABLE_RETAIL_STLP_FIND_RANDOM_DISPATCH
 +#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
 +#define FABLE_RETAIL_CTCTARGETINGPLAYER_UPDATE_LIST
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_DIRECT
 +#include "engine/CIntelligentPointer.h"
 +class CThing;
 +typedef CIntelligentPointer<const CThing> CPtr;
@@ -49,7 +51,7 @@ index 9108fc3..b6ae6f9 100644
  class CThingShotDef { public:                          // descriptive
      unsigned char _pad00[0x98];
      long NumSubShots;                           // +0x98
-@@ -93,7 +71,7 @@ protected:
+@@ -93,7 +73,7 @@ protected:
  struct CTCShotDefinitionBase : public CTCBase {
      CThing* ParentThing;                        // +0x04 (CTCBase)
      unsigned char _pad08[0x14 - 0x08];
@@ -58,7 +60,7 @@ index 9108fc3..b6ae6f9 100644
      unsigned char _pad20[0x38 - 0x20];
      CThingShotDef* PShotDef;                    // +0x38 (CDefPointer<CThingShotDef const>)
      unsigned char _pad3c[0x4c - 0x3c];
-@@ -115,7 +93,7 @@ void CTCShotDefinitionBase::Update()
+@@ -115,7 +95,7 @@ void CTCShotDefinitionBase::Update()
      UpdateMovement();
      UpdateFacingDirection();
      {

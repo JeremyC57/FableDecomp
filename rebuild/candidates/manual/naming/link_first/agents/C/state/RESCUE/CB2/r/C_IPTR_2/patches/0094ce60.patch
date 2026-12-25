@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp
-index 98ce414..f370085 100644
+index 98ce414..4e0448b 100644
 --- a/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp
 +++ b/rebuild/src/compiled/00/94/CAIStateGroupGameMaster_OfferPlayerAGame_0094ce60.cpp
 @@ -21,6 +21,16 @@
@@ -47,10 +47,11 @@ index 98ce414..f370085 100644
  class CWorld { public: static long __fastcall GetFrame(); };            // 0x0049D870
  long __fastcall GFROR13(unsigned long value);   // 0x00497890
  class CMainGameComponent {
-@@ -110,8 +114,8 @@ class CAIStateGroupBase { public:
+@@ -109,9 +113,8 @@ class CAIStateGroupBase { public:
+     public:
  protected:
      EAIActionReturn AIAction_PerformAction(const CCreatureActionBase& action);   // 0x0097D8B0 (NF35: Ego_r + FableWin IAE?AW4EAIActionReturn@@ABVCCreatureActionBase@@@Z)
- public:
+-public:
 -    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointerCreature speaker,
 -        CIntelligentPointerConstThing target, unsigned long speech, bool interrupt, long priority);   // 0x009812C0
 +    EAIActionReturn AIAction_SpeakAISpeechToTarget(EAIActionRepeat repeat, CIntelligentPointer<CThingCreatureBase> speaker,
@@ -58,7 +59,7 @@ index 98ce414..f370085 100644
  };
  struct CAIStateGroup_GameMaster : CAIStateGroupBase {
      unsigned char _pad14[0x10];
-@@ -138,9 +142,9 @@ bool CAIStateGroup_GameMaster::OfferPlayerAGame()
+@@ -138,9 +141,9 @@ bool CAIStateGroup_GameMaster::OfferPlayerAGame()
      }
      EAIActionReturn result;
      do {

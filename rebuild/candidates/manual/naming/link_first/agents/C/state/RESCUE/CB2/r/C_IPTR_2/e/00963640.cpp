@@ -13,16 +13,9 @@
 //          0x0123E7D8 CIntelligentPointer<CThingCreatureBase>), CAIStateGroupBase::GetPWorld @ 0x008FCFC0 (manifest
 //          "CPlayer::GetCurrentMode" is wrong), CWorld::GetWorldSeed @ 0x0049D810, GFROR13 @ 0x00497890; the def's
 //          virtual slot 1 on the last release.
-// Layout: engine/CAIStateGroup_VersusScorpionKing.h (packed: GoClockwise +0x1c, PArenaCentreThing +0x1d) with the
-//          generated header's flattened base modelled as the landed CAIStateGroupBase and PEnemy (+0x14, the base's
-//          CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8); CThing PBaseDef +0x70, dead bit +0x91 (retail
-//          CThing sits 0x10 below the PDB). The def's +0xAC dword (compared with 0x80000) is not identified.
-// Shape: the def is a CDefPointer local (zeroed after the enemy is fetched) filled by a same-TU GetSubDef stand-in (the
-//          landed AddWound 0x00757B30 / PickUpGoods 0x00848730 model); the name and filter are named locals in a block
-//          and the NEGATED search result is the bool kept in bl across both destructors (`neg ; sbb ; inc`); the target
-//          is a ternary `missing ? enemy : centre`; GetPFirstThing gets a same-TU noinline stand-in that does not let
-//          the out-pointer's address escape -- with an external declaration VC keeps the out slot alive across the IP
-//          temporaries and the frame words shift by 4 (out +0x18 / temps +0x10 instead of retail's shared +0x14).
+// Shape: GetSubDef<CCreatureDef> keeps its own size-optimised out-of-line body in this object (engine/CDefClassBase_GetSubDef.h), so VC7.1
+//          keeps the def in a register; the name and filter are named locals in a block and the NEGATED search result is the bool
+//          kept in bl across both destructors (`neg ; sbb ; inc`); the target is a ternary `missing ? enemy : centre`.
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
@@ -45,6 +38,8 @@
 #define FABLE_RETAIL_CAISTATEGROUPBASE_GETCREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #define FABLE_RETAIL_CDEFPOINTER_SETDYNAMICCAST_REREAD
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+#define FABLE_RETAIL_CDEFPOINTER_CCREATUREDEF_SIZE_BODY
 #define FABLE_RETAIL_CTHING_SCANINCLUSION_ISALIVE
 #define FABLE_RETAIL_CTHING_STATEACCESS
 #define FABLE_RETAIL_CTHING_STATTYPEFLAGS

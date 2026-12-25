@@ -34,7 +34,7 @@ Rows of the kit that stand in none of these tables:
 
 ## Names
 
-128 functions get a new name. libpk has no PDB record and no RTTI, so all of them are descriptive, and rebuild/oracles/descriptive_names.tsv has a line for each with its table and slot.
+131 functions get a new name. libpk has no PDB record and no RTTI, so all of them are descriptive, and rebuild/oracles/descriptive_names.tsv has a line for each with its table and slot.
 
 - `PKCTRList` is the only class name with a direct source: the string `d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h` in Fable.exe (0x012B1D14).
 - `PKCTRKeyedList`, `PKCTRMultiKeyedList` and `PKCTRUnkeyedList` are descriptive names in the style of it. The three kinds differ in Fable.exe in the comparison functions of slots 0 to 3. A keyed list has one item per key. A multi-keyed list may hold several items with one key: IsEqual compares the addresses, and items with equal keys are ordered by address. An unkeyed list compares addresses, its two key comparators report an error, and it has no FindByKey slot.
@@ -127,6 +127,9 @@ Descriptive names, all of this kit:
 - 0x00C24900 `PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyEqual`
 - 0x00C24920 `PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::IsKeyLess`
 - 0x00C24940 `PKCTRList<CCodaPlayback>::ForEach(void* visitor)`
+- 0x00C24990 `PKCTRItemAdapter<CCodaPlayback>::~PKCTRItemAdapter()`
+- 0x00C249A0 `PKCTRItemAdapter<CCodaPlayback>::Visit(void* item)`
+- 0x00C249C0 `PKCTRItemAdapter<CCodaPlayback>::`scalar deleting destructor'(unsigned int)`
 - 0x00C24A30 `PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::TransferAllFrom`
 - 0x00C24AA0 `PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::FindByKey`
 - 0x00C24AC0 `PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::IsEqual`
@@ -177,6 +180,8 @@ Descriptive names, all of this kit:
 
 New: libpk/CSoundEventLists.h, libpk/CIndexNodeLists.h, libpk/CBankRecordLists.h (the list classes with their items).
 
+New: libpk/CSoundControl.h, the interface with twelve functions that an event, a group of events and an emitter share. No name in it comes from a PDB or from the GameCODA SDK. The number and the order of the functions are read from three class tables of Fable.exe: 0x012B3674 (CSoundEvent), 0x012B40A4 (CSoundEventGroup) and 0x012B5370 (CSoundEmitter), twelve slots each. The function names are the ones that the landed rows of CSoundEvent and CSoundEventGroup already have, and those are descriptive. The class name CSoundControl is descriptive too. It is the item type of the list CSoundControlList (table 0x012B3F10), so it also stands in the template names of that list's functions. Fable.exe has no table of the class, so it is marked novtable.
+
 Changed, each by a switch that is off by default: @@HDRS@@
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
@@ -198,7 +203,7 @@ The two operators of CSampleRef and `GetSample` are one unit now. Both operators
 - **Tables.** @@TABLES@@
 - **Copies that the rows use.** @@COPIES@@
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@
+- **Selection change (step 7d).** @@SELG@@ Of these 0x00C23370 0x00C23420 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01212EA0, 0x01212EC0), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them pushes the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes) in its own error text in Fable.exe, so its body stood in that header.
 - **Tests.** @@TESTS@@
 - **Rows that include the headers or a changed source (--headers).** @@INCL@@
 - **Local models.** @@LOCALS@@

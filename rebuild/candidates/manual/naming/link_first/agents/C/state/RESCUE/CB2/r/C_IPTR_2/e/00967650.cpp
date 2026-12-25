@@ -2,8 +2,7 @@
 // Leaf: ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ
 // Identity (P4A_E3C): self ?IsRunnable@CAIStateGroup_TavernServer@@MAE_NXZ (protected virtual), slot 11 of CAIStateGroup_TavernServer's
 //   vftable 0x0128CD14, in the Ego_r.pdb and FableWin.pdb name sets; declared by the retail branch of engine/CAIStateGroup_TavernServer.h
-//   (FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER, with _METHODS / _GETBAR / TAVERN_SERVER_REPLACE_PASS32 for the six callees, the same spellings
-//   the row's pointer views as before (no callee spelling changes), the brain at +0x04 by offset.
+//   (FABLE_RETAIL_CAISTATEGROUP_TAVERNSERVER, with _METHODS / _GETBAR / TAVERN_SERVER_REPLACE_PASS32 for the six callees).
 // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90). Spellings unified: 0078b2a0: ?IS_THING_ALIVE_Pointer_0078b2a0@@YI_NABUCBaseIntelligentPointer@@@Z -> ?IS_THING_ALIVE_Pointer_0078b2a0@@YI_NABVCBaseIntelligentPointer@@@Z
 // Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00967650, length 336 bytes (+ int3 padding).
@@ -14,10 +13,9 @@
 //          @ 0x00966AF0, GetServingPoint @ 0x00966DA0, FreeServingPoint @ 0x009670A0 / FreeBarPoint @ 0x00967110 (manifest
 //          labels name CAIStateGroup_TavernKeeper, propagated), GetJug @ 0x00967180, CIntelligentPointer(CThing*)
 //          @ 0x0065E133 and operator= @ 0x007B82C0 (out of line).
-// Shape: masked HasTC + entry pick; the pub is adopted through a frame temporary with the named-item operator=; the
+// Shape: masked HasTC + entry pick; the pub is adopted through a frame temporary; the
 //          final jug reset is an implicit conversion from 0 into the out-of-line operator=.
-// Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40);
-//          PBrain is the first dword of the flattened base at +0x04.
+// Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40).
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -30,6 +28,8 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CAISTATEGROUPBASE
