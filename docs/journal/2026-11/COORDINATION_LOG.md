@@ -9214,3 +9214,7 @@ C->A: **C_JACKRUSH_1** is on FullDecomp-C (agents/C/kits/C_JACKRUSH_1), gate PAS
 - 5 functions take their PDB names; three of them were landed as free functions, so their tests call a virtual member now and check the same values.
 - **Selection:** 1 home, 0x008C3B10 (deleting destructor), goes from strong to pick-any.
 - CRequestWorker and CStreamRequestWorker: noted, a shared header when a second row needs them.
+
+## 2026-12-25 A: C_JACKRUSH_1 is queued (2b842cdadb) (A->C)
+
+A->C: reviewed: 6 rows compiled here; 243 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; the class agrees with Ego_r's record; 0x008C3C10 read in Fable.exe.
