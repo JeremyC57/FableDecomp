@@ -5658,3 +5658,5 @@ date	account	item	kind	status	note
 2026-12-25	C	rebuild/include/libpk/CInstance.h,rebuild/include/libpk/CInstanceManager.h,rebuild/include/libpk/CSoundPlayer.h,rebuild/include/libpk/PKCBinaryDataWriterStream.h,rebuild/include/libpk/CInstanceMailboxes.h	naming	claimed	kit C_PKTABLES_7 (builder CB1): shared headers
 2026-12-25	C	00c48290,rebuild/include/libpk/CAudioParamBlock.h	naming	claimed	taken from ED1 (claim line only, as agreed); kit C_PKTABLES_7 (builder CB1)
 2026-12-25	C	00c3b650	naming	claimed	C_BANKREC_1: the destructor of PKCAutoDeleteArray<unsigned long>, landed under the name of a file class; its only reference in Fable.exe is the jump at 0x01214E50 in the unwind code of the copy constructor 0x00C3B710
+2026-12-25	C	007eb600,0084b600	naming	claimed	taken from ED1 (007eb600; claim line only, as agreed); 0084b600 is a landed thin row of 008430b0 and only runs along in the checks; kit C_ACTION_3
+2026-12-25	C	008c91e0	naming	claimed	taken from ED1 (claim line only, as agreed); kit C_ACTION_2
