@@ -1,0 +1,26 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+@@ -82,8 +82,13 @@
+     scanner reads on into following data, whose dwords are no code); None when it lists none"""
+     d={k:v for k,v in RTV.get(rv,{}).items() if v in MAN or is_code(v)}
+     return max(d)+1 if d else None
+-def table_end(nx):
++def wide2(w):
++    """two printable wide letters"""
++    b=struct.pack('<I',w); return b[1]==b[3]==0 and 32<=b[0]<127 and 32<=b[2]<127
++def table_end(nx,nx2=None):
+     """(ends, line): the dword after the emitted slots ends the retail table unless it is a manifest function start"""
++    if nx in MAN and nx2 is not None and wide2(nx) and wide2(nx2) and nx2 not in MAN:   # as crawl/rtti.py ends_table: L"Pr" of L"Prerequisites" is 0x00720050
++        return True,'END next dword %08x is wide text that goes on with %08x (it only happens to be a function start)'%(nx,nx2)
+     if nx in MAN: return False,'RETAIL_LONGER next dword %08x is a manifest function start'%nx
+     if TXT[0]<=nx<TXT[1]: return True,'END next dword %08x is in .text but no manifest function start (A4.1)%s'%(nx,' [heuristic start: after CC / C3 / C2, or a label]' if is_code(nx) else '')
+     return True,''
+@@ -295,7 +300,7 @@
+             nb+=not ok
+             if not ok or 'NOTE' in why or '??_G' in why: lines.append(f'  {k} {"OK" if ok else "BAD"} {a} {s} {why}')
+         nx=struct.unpack('<I',rd(rv+4*nslot,4))[0]
+-        ends,why=table_end(nx); nt=table_stores(rv+4*nslot) if byb else []
++        nb=rd(rv+4*nslot+4,4); ends,why=table_end(nx,struct.unpack('<I',nb)[0] if nb and len(nb)==4 else None); nt=table_stores(rv+4*nslot) if byb else []
+         if nt: ends,why=True,'END next table %08x starts here, stored by the instruction at %08x'%(rv+4*nslot,nt[0])
+         if not ends: nb+=1; lines.append('  '+why)
+         elif why: lines.append('  '+why)

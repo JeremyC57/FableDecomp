@@ -20,7 +20,7 @@ Checks are never left out and no gate tool is changed. No made-up names in new l
 
 1. The lane: `docs/pipeline/FRESH_SESSION_HANDOFF.md` section 2, `rebuild_lane.sh`, ends with `LANE_OK`. The ids of the files come in the owner's session, never from the repository. Then prove the five rows, and fill the census in the background (about an hour).
 2. The scripts name C's scratchpad by its full path. Make that path a link to your own: `mkdir -p /tmp/claude-0/s/912842151751 && ln -sfn "$S" /tmp/claude-0/s/912842151751/scratchpad` (first look that nothing stands there).
-3. `mkdir -p $S/lanes/CB3 $S/research/pe`; copy `CB3/` to `$S/lanes/CB3/`, `helpers/` to `$S/research/` (`who.py` to `$S/research/pe/`, `stagesha.sh` to `$S/lanes/CB1/t/`, `gate_slot.sh` to `$S/lanes/CB4/ktroot/`), `GROUPS2.tsv` from `../RESCUE/coordinator/` to `$S/research/sweep/`.
+3. `helpers/paths/` has the same folders as the scratchpad: `cp -rn helpers/paths/. $S/` (nothing that stands there is replaced). Then `mkdir -p $S/lanes/CB3 $S/research/pe`; copy `CB3/` to `$S/lanes/CB3/`, `helpers/` to `$S/research/` (`who.py` to `$S/research/pe/`, `stagesha.sh` to `$S/lanes/CB1/t/`, `gate_slot.sh` to `$S/lanes/CB4/ktroot/`), `GROUPS2.tsv` from `../RESCUE/coordinator/` to `$S/research/sweep/`.
 4. The table tool `CB3/r2s/tabtool.sh` needs the links `dl pdb wine wt_gen thirdparty sdk` in `r2s/`; `wt_gen` leads to a work tree at the head of FullDecomp-C with a file `BASE`. Prove it on one small list before you trust a result: every table that it calls right must agree with Fable.exe in step 6 of `land_check.sh`.
 
 If a script needs a file that is not here, ask C's main session; do not write a new one from memory.

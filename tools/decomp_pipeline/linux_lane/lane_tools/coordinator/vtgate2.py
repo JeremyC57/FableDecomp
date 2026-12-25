@@ -108,7 +108,7 @@ def _retail_vft(td):
             if q>=12 and struct.unpack_from('<II',E,q-12)==(0,0):
                 colva=f2va(q-12); c=E.find(struct.pack('<I',colva))
                 while c>=0:
-                    if c%4==0 or True: out.append(f2va(c)+4)
+                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text
                     c=E.find(struct.pack('<I',colva),c+1)
             q=E.find(pat,q+1)
         p=E.find(td,p+1)
@@ -161,6 +161,9 @@ if sys.argv[1:2]==['--selftest']:
     chk('A4.1 00730041 (string after 012318c8) ends the table',table_end(0x00730041)[0],True)
     chk('A4.1 00447ab0 (a manifest start) is RETAIL_LONGER',table_end(0x00447ab0)[0],False)
     chk('A4.1 RTTI manifest code slots of 012318c8 end at 8 (slots 8 / 12 are the string)',rtti_slots(0x012318c8),8)
+    # chance bytes in .text that equal a locator's address are no class table (account C, 2026-12-25): eight unaligned ones, one aligned one
+    chk('one table for NCreatureMode::CModeSitChair',retail_vft('CModeSitChair@NCreatureMode@@'),[0x01267b74])
+    chk('one table for CAIStateGroup_SeekEnemy',retail_vft('CAIStateGroup_SeekEnemy@@'),[0x0128b7c8])
     print('SELFTEST', 'PASS' if ok else 'FAIL'); sys.exit(0 if ok else 1)
 # Tables the type information does not give (owner, 2026-12-22): a class without a type descriptor (libpk, libcoda, script classes) and the
 # `??_7X@@6B<Base>@@@` tables of a class with several bases. The retail address is the symbol's binding, and every slot is compared as above. Proof asked of the address:
