@@ -1,0 +1,9 @@
+# leaf ??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QAEXPAVCThingCreatureBase@@@Z
+EQ	EQ	00668b60	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@PAVCThingCreatureBase@@@Z
+NEQ	NEQ	004d6915	c	pickany	30	28	n	y	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z

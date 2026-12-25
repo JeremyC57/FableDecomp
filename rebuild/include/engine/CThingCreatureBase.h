@@ -366,6 +366,10 @@ public:
     // retail at 0x00661E70 (`mov al,[ecx+15Dh] ; shr al,2 ; and al,1`: bit 2 of the +0x15D flag byte). Declaration only: no layout change.
     bool IsAbortingCurrentAction() const;                            // 0x00661E70
 #endif
+#ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDPARTICLEINDEX
+    // Opt-in (account C, 2026-12-24, row 0x00662020): Ego_r.pdb 0x0053CE70 + FableWin.pdb 0x01D9A490 ?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ. Declaration only.
+    long GetStunnedParticleIndex() const;                                // 0x00662020
+#endif
 #ifdef FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDHEALTHTHRESHOLD
     // Opt-in (PLAN5 P5C_TCB_1, row 0x00662030): Ego_r.pdb / FableWin.pdb ?GetStunnedHealthThreshold@CThingCreatureBase@@QBEMXZ, out of line in
     // retail at 0x00662030 (`mov eax,[ecx+0E0h] ; fld [eax+78h]`: the def's StunHealthThreshold). Declaration only: no layout change.

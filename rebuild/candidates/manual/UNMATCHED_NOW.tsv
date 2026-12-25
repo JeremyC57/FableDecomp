@@ -18,7 +18,6 @@ address	name	group	body	status	best_grade	original	length	reserved_in	reserve_no
 004e3e0b	CSkeletalMorphDef::~CSkeletalMorphDef	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 004e3e89	CReplaceableMeshDef::~CReplaceableMeshDef	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 005df8e0	CAnimComponentStrikeSpeedMultiplier::Alloc	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
-00739dd0	CAnimFilterBase::~CAnimFilterBase	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00788198	CTCMeleeTrap::InitialiseContinuousPlay	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 00864600	CMainGameComponent::BeginInputLoading	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				
 0088e340	CGameScriptInterface::GetRegionName	landed but baked data address	matches (landed)	landed, baked data address (not counted until spelled)		original				

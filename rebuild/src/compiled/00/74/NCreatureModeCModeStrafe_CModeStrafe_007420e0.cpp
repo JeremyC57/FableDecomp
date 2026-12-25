@@ -1,7 +1,5 @@
 // NCreatureMode::CModeStrafe::~CModeStrafe() -- release the four projectile-anim counted pointers, destroy the filter and the strafe anim name, then the inlined CModeBase destructor
-// Leaf: ??1CModeStrafe
-// Naming (NF455, r454b): the destructor is virtual, ??1CModeStrafe@NCreatureMode@@UAE@XZ as both PDB name sets spell it (was ??1CModeStrafe@NCreatureMode@@QAE@XZ); the class stays
-//   `__declspec(novtable)` here, so the TU emits no vftable or deleting destructor for it and the object is unchanged.
+// Leaf: ??1CModeStrafe@NCreatureMode@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pBlock->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x007420E0, 210 bytes (`ret`).
 // Callees: operator delete 0x00BFE9BC (the count block), ~CCharString 0x0099EAE0 (filter group, StrafeAnimName,
@@ -13,62 +11,32 @@
 // PAnimProjectileAim +0x50, PAnimProjectileBuildUp +0x58, PAnimProjectilePullBack +0x60, PAnimStrafeUpperBody +0x68.
 // Shape: each CCountedPointer dtor drops a reference, calls the block's member-function destroy on the item when it
 // reaches zero, deletes the block and zeroes both words; members are destroyed in reverse order.
-void __cdecl operator delete(void* block);          // 0x00BFE9BC
-
-class CCharString { public:
-    void* m_pData;
-    ~CCharString();                                  // 0x0099EAE0
-};
-
-struct CCountedItem { };
-#include "engine/CCountedPointer.h"
-
-
-class CAnimFilterBase { public:                             // vtable 0x0122FFCC
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
-
-class CAnimFilterOfGroup : public CAnimFilterBase { public:        // vtable 0x01267568 (not stored by the implicit destructor)
-    CCharString   Group;                             // +4
-    unsigned long GroupCRC;                          // +8
-};
-
-class CThing;
-struct CModeBase {                                   // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
-    virtual void v00();
-    CThing*            ParentThing;                  // +0x04
-    CAnimFilterOfGroup WeaponBasedFilter;            // +0x08
-    long               FramesBeforeRemovingSelf;     // +0x14
-    bool               Active;                       // +0x18
-    ~CModeBase() { }
-};
-
-namespace NAnimationEntryBodge { class CAnimEntryLite; }
-
-namespace NCreatureMode {
-
-struct __declspec(novtable) CModeStrafe : CModeBase {   // vtable 0x01268588
-    float              AnimMovementDistance;   // +0x1c
-    CCharString        StrafeAnimName;         // +0x20
-    long               AnimIndex;              // +0x24
-    bool               LastUsable;             // +0x28
-    CAnimFilterOfGroup Filter;                 // +0x2c
-    long               ActiveWeapon;           // +0x38
-    long               AimingNumFrames;        // +0x3c
-    long               AimingCenterFrame;      // +0x40
-    float              RumbleParam;            // +0x44
-    float              PullBackAmount;         // +0x48
-    bool               ForceAnimNoBlendIn;     // +0x4c
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileAim;       // +0x50
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectileBuildUp;   // +0x58
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimProjectilePullBack;  // +0x60
-    CCountedPointer<NAnimationEntryBodge::CAnimEntryLite> PAnimStrafeUpperBody;     // +0x68
-    virtual ~CModeStrafe();
-};
-
-CModeStrafe::~CModeStrafe()
+// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeStrafe.h with the implicit destructor in place of the local copy with a written one and `__declspec(novtable)`: retail stores no table of the class itself, as an implicit destructor does.
+//   The base's table 0x012673CC has its 12 slots (it had one).
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_NCREATUREMODE_CMODESTRAFE_PASS24
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NCreatureMode_CModeStrafe.h"
+namespace {
+// Not part of the function: this use makes VC7.1 emit the implicit destructor (as in 0x0073EAC0).
+void ReferenceDestructor(NCreatureMode::CModeStrafe* mode)
 {
+    mode->NCreatureMode::CModeStrafe::~CModeStrafe();
 }
-
 }

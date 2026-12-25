@@ -1,0 +1,9 @@
+??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z
+??0CIntelligentPointerCreature@@QAE@XZ
+??0CIntelligentPointerThing@@QAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ

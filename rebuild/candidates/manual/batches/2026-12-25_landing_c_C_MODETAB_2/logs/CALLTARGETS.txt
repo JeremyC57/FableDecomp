@@ -1,0 +1,3 @@
+stand-in 008d9530 -> 005da7f0 ?GetWeaponClass@CTCWeapon@@QBE?AW4EWeaponClass@@XZ | home self ?GetWeaponClass@@YIHPAUCCategory@@@Z
+stand-in 008e7a00 -> 008621a0 ?OnActivate@CModeStandBase@@QAEXXZ | home self ?OnActivate@CModeStandBase@@UAEXXZ
+CALLTARGETS C_MODETAB_2: 851 references, 0 BAD, 0 BAD VALUE, 2 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

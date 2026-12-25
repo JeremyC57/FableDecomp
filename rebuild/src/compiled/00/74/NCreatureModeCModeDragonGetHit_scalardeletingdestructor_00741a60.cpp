@@ -1,20 +1,5 @@
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-#pragma optimize("t", on)
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CModeStandBase {
-public:
-    virtual ~CModeStandBase();   // 0x0073D860
-};
-extern void __fastcall DestructSecondMember(void* member);
-void* __fastcall CModeDragonGetHit_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(mode) + 116))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    DestructSecondMember(static_cast<unsigned char*>(mode) + 104);
-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// NCreatureMode::CModeDragonGetHit::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
+// Leaf: ??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00741A60, slot 0 of the class table 0x012683E4 (RTTI .?AVCModeDragonGetHit@NCreatureMode@@); no other caller.
+// Unit (account C, 2026-12-24): the file of the constructor 0x007419B0, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/74/NCreatureModeCModeDragonGetHit_CModeDragonGetHit_007419b0.cpp"

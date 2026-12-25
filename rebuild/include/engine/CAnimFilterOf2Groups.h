@@ -14,7 +14,12 @@
 #include "engine/CAnimFilterBase.h"
 class CAnimFilterOf2Groups : public CAnimFilterBase {
 public:
+#ifdef FABLE_RETAIL_CANIMFILTEROF2GROUPS_INLINE_CTOR
+    // Opt-in (account C, 2026-12-24, rows 0x0073FEA0, 0x009380E0, 0x009381B0): the constructor 0x0073E9D0 with its body; retail expands it in those rows (the call of 0x0073E040 stands in them).
+    CAnimFilterOf2Groups(const CCharString& group1, const CCharString& group2) { SetCurrentGroupNames(group1, group2); }
+#else
     CAnimFilterOf2Groups(const CCharString& group1, const CCharString& group2);          // 0x0073E9D0
+#endif
     virtual bool operator()(const CAnimationEntry& entry) const;                         // slot 0  0x0073EA00
     virtual CAnimFilterBase* Clone() const;                                              // slot 1  0x0073EA70
     void SetCurrentGroupNames(const CCharString& group1, const CCharString& group2);     // 0x0073E040

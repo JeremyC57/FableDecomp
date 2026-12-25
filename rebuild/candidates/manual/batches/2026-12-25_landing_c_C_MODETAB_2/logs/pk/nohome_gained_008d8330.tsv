@@ -1,0 +1,15 @@
+??$?9$$CBVCThing@@@@YI_NABV?$CIntelligentPointer@$$CBVCThing@@@@H@Z
+??0?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@ABV0@@Z
+??1?$CDefPointer@$$CBVCThingBaseDef@@@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??C?$CDefPointer@$$CBVCSpecialEffectsDef@@@@QBEPBVCSpecialEffectsDef@@XZ
+??C?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+??C?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+?Get@?$CIntelligentPointer@$$CBVCThing@@@@QBEPBVCThing@@XZ
+?GetPBaseDef@CThing@@QBE?AV?$CDefPointer@$$CBVCThingBaseDef@@@@XZ
+?GetParentThing@CModeBase@CTCCreatureModeManager@@QAEAAVCThing@@XZ
+?GetType@CClass@@QBEKXZ
+?IsDead@CThing@@QBE_NXZ
+?Release@?$CDefPointer@$$CBVCThingBaseDef@@@@QAEXXZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z

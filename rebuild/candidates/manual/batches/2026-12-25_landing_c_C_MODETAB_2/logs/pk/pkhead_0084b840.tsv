@@ -1,0 +1,5 @@
+# leaf ??1CModeSleepBed@NCreatureMode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1CModeBase@@QAE@XZ

@@ -1,8 +1,5 @@
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-struct CModeBasic { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CModeBasic::ScalarDeletingDestructor(unsigned flags) {
-    this->Dtor();
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NCreatureMode::CModeBasic::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
+// Leaf: ??_GCModeBasic@NCreatureMode@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0073EBC0, slot 0 of the class table 0x012675BC (RTTI .?AVCModeBasic@NCreatureMode@@); no other caller.
+// Unit (account C, 2026-12-24): the file of 0x00742460, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/74/NCreatureModeCModeBasic_Alloc_00742460.cpp"

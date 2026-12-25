@@ -1,0 +1,6 @@
+# leaf ??1CModeSitBase@NCreatureMode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedActionPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	26	-	n	n	??1CModeBase@NCreatureMode@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	y	??_GCModeBase@NCreatureMode@@UAEPAXI@Z
+EQ	EQ	008e3570	b,c	pickany	30	30	n	y	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z

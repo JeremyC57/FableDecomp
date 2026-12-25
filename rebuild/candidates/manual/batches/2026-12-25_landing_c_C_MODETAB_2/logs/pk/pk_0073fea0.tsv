@@ -1,0 +1,8 @@
+# leaf ??0CModeSitChair@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+EQ	EQ	0041cce4	c	pickany	29	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	0073e9d0	b,c	pickany	48	48	n	n	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+EQ	EQ	00739dd0	a2,b,c	pickany	27	27	n	y	??1CAnimFilterOf2Groups@@UAE@XZ
+EQ	EQ	0073ea40	c	pickany	47	47	n	y	??_GCAnimFilterOf2Groups@@UAEPAXI@Z
+EQ	EQ	0073ff40	t	pickany	40	40	n	y	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z

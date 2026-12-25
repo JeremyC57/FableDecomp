@@ -1,0 +1,85 @@
+addr       parity           behav  name
+00662020   WARN STANDIN_LEAF ?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ (catalog Getter_FieldE0_FC; names another function)
+00662020   MATCH            PASS   Getter_FieldE0_FC
+0073ea00   WARN STANDIN_LEAF ??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z (catalog CAnimFilterOf2Groups::Accepts; names another function)
+0073ea00   RELOCATION_MATCH PASS   Accepts
+00740310   WARN STANDIN_LEAF ??_GCModeDazed@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeDazed::`scalar_deleting_destructor'; names another function)
+00740310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00742460   RELOCATION_MATCH PASS   Alloc
+00743510   WARN STANDIN_LEAF ??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeGuildmasterPowerUpHeal::`scalar_deleting_destructor'; names another function)
+00743510   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007436b0   WARN STANDIN_LEAF ??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeGuildmasterPowerUpSpeed::`scalar_deleting_destructor'; names another function)
+007436b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c1f70   RELOCATION_MATCH PASS   Initialise
+008e3570   WARN STANDIN_LEAF ??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitBase::`scalar_deleting_destructor'; names another function)
+008e3570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e3a00   WARN STANDIN_LEAF ??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeScorpionKingVulnerable::`scalar_deleting_destructor'; names another function)
+008e3a00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0094b5d0   WARN STANDIN_LEAF ??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitTavernStool::`scalar_deleting_destructor'; names another function)
+0094b5d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 10
+  00662020 MATCH _global::?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ
+  0073ea00 RELOCATION_MATCH CAnimFilterOf2Groups::??RCAnimFilterOf2Groups@@UBE_NABVCAnimationEntry@@@Z
+  00740310 RELOCATION_MATCH NCreatureMode::CModeDazed::??_GCModeDazed@NCreatureMode@@UAEPAXI@Z
+  00742460 RELOCATION_MATCH NCreatureMode::CModeBasic::?Alloc@CModeBasic@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  00743510 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpHeal::??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z
+  007436b0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpSpeed::??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z
+  008c1f70 RELOCATION_MATCH CCreatureAction_BriarRoseInvulnerableTeleport::?Initialise@CCreatureAction_BriarRoseInvulnerableTeleport@@UAEXXZ
+  008e3570 RELOCATION_MATCH NCreatureMode::CModeSitBase::??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z
+  008e3a00 RELOCATION_MATCH NCreatureMode::CModeScorpionKingVulnerable::??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z
+  0094b5d0 RELOCATION_MATCH NCreatureMode::CModeSitTavernStool::??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+00739dd0   RELOCATION_MATCH PASS   ~CAnimFilterOf2Groups
+0073ebc0   WARN STANDIN_LEAF ??_GCModeBasic@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeBasic::`scalar_deleting_destructor'; names another function)
+0073ebc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00740400   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00742a80   RELOCATION_MATCH PASS   Alloc
+007435e0   WARN STANDIN_LEAF ??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeGuildmasterPowerUpShield::`scalar_deleting_destructor'; names another function)
+007435e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00743fc0   WARN STANDIN_LEAF ??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::`scalar_deleting_destructor'; names another function)
+00743fc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008c36b0   WARN STANDIN_LEAF ??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeBriarRoseTeleportInvulnerable::`scalar_deleting_destructor'; names another function)
+008c36b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008e37a0   WARN STANDIN_LEAF ??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeScorpionKingTailPlunge::`scalar_deleting_destructor'; names another function)
+008e37a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00938180   WARN STANDIN_LEAF ??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitChairBored::`scalar_deleting_destructor'; names another function)
+00938180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  00739dd0 RELOCATION_MATCH CAnimFilterOf2Groups::??1CAnimFilterOf2Groups@@UAE@XZ
+  0073ebc0 RELOCATION_MATCH NCreatureMode::CModeBasic::??_GCModeBasic@NCreatureMode@@UAEPAXI@Z
+  00740400 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesFloat::??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z
+  00742a80 RELOCATION_MATCH NCreatureMode::CModeBerserk::?Alloc@CModeBerserk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  007435e0 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpShield::??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z
+  00743fc0 RELOCATION_MATCH NCreatureMode::CModeIceTrollGroundSmashIcicleAssault::??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z
+  008c36b0 RELOCATION_MATCH NCreatureMode::CModeBriarRoseTeleportInvulnerable::??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z
+  008e37a0 RELOCATION_MATCH NCreatureMode::CModeScorpionKingTailPlunge::??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z
+  00938180 RELOCATION_MATCH NCreatureMode::CModeSitChairBored::??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z
+addr       parity           behav  name
+0073da30   WARN STANDIN_LEAF ??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeOutOfActionBase::`scalar_deleting_destructor'; names another function)
+0073da30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00740220   WARN STANDIN_LEAF ??_GCModeStunned@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeStunned::`scalar_deleting_destructor'; names another function)
+00740220   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00740520   WARN STANDIN_LEAF ??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeJackOfBladesScream::`scalar_deleting_destructor'; names another function)
+00740520   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00743100   WARN STANDIN_LEAF ??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeBriarRoseConcentrate::`scalar_deleting_destructor'; names another function)
+00743100   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00743600   RELOCATION_MATCH PASS   ~CModeGuildmasterPowerUpShield
+0084b820   WARN STANDIN_LEAF ??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSleepBed::`scalar_deleting_destructor'; names another function)
+0084b820   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008d9530   RELOCATION_MATCH PASS   FrameUpdate
+008e3860   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00938250   WARN STANDIN_LEAF ??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z (catalog NCreatureMode::CModeSitChairSleeping::`scalar_deleting_destructor'; names another function)
+00938250   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 9
+  0073da30 RELOCATION_MATCH NCreatureMode::CModeOutOfActionBase::??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z
+  00740220 RELOCATION_MATCH NCreatureMode::CModeStunned::??_GCModeStunned@NCreatureMode@@UAEPAXI@Z
+  00740520 RELOCATION_MATCH NCreatureMode::CModeJackOfBladesScream::??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z
+  00743100 RELOCATION_MATCH NCreatureMode::CModeBriarRoseConcentrate::??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z
+  00743600 RELOCATION_MATCH NCreatureMode::CModeGuildmasterPowerUpShield::??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
+  0084b820 RELOCATION_MATCH NCreatureMode::CModeSleepBed::??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+  008d9530 RELOCATION_MATCH NCreatureMode::CModeBerserk::?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ
+  008e3860 RELOCATION_MATCH NCreatureMode::CModeDragonFireBeam::??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z
+  00938250 RELOCATION_MATCH NCreatureMode::CModeSitChairSleeping::??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z

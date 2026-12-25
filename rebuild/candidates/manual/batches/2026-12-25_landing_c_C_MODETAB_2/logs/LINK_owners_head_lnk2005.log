@@ -1,0 +1,4 @@
+0073fea0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj
+00743600.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeGuildmasterPowerUpShield::CModeGuildmasterPowerUpShield(class CThing &)" (??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z) already defined in 00742da0.obj
+009380e0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj
+009381b0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj

@@ -19,6 +19,10 @@ public:
  static bool FABLE_FASTCALL IsThingForcePushable(const CThing*);   // 0x007E4430
 #endif
  static void FABLE_FASTCALL SetThingIsForcePushable(CThing*,bool);
+#ifdef FABLE_RETAIL_CTCWILLRESPONSE_EPICSPELLABLE_SET
+ // Opt-in (account C, 2026-12-24, row 0x008D6A30): Ego_r.pdb + FableWin.pdb ?SetThingIsEpicSpellable@CTCWillResponse@@SIXPAVCThing@@_N@Z. Declaration only.
+ static void FABLE_FASTCALL SetThingIsEpicSpellable(CThing*,bool);   // 0x007E4330
+#endif
  static void FABLE_FASTCALL SetThingAsNotBloodyWillableAtAll(CThing*,bool);
 private:
  CDefPointer<const CWillResponseDef> PDef;

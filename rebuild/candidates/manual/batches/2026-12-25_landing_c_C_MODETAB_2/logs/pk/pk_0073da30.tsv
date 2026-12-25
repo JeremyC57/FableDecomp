@@ -1,0 +1,5 @@
+# leaf ??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+EQ	EQ	008d7580	a,b,c	strong	72	72	y	y	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ

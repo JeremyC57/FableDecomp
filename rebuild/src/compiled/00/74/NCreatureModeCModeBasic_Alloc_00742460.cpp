@@ -11,6 +11,7 @@
 // NCreatureMode::CModeBasic has no shared header: its slot-1 override GetType (0x0073EBB0, landed) and the factory are declared here; it adds no data
 //   (sizeof 0x1C = sizeof(CModeBase)); its inline constructor is the expanded one above.
 // Callees: operator new 0x00BFEA1A, CTCCreatureModeManager::CModeBase::CModeBase(CThing&) 0x0073EAC0.
+// Table (account C, 2026-12-24): the base's virtuals come from FABLE_RETAIL_CMODEBASE_VIRTUALS, so the class table 0x012675BC has retail's 12 slots.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CCLASS
@@ -19,6 +20,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"

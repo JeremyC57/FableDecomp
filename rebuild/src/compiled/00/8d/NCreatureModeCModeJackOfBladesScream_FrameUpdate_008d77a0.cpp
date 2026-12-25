@@ -1,5 +1,5 @@
 // NCreatureMode::CModeJackOfBladesScream::FrameUpdate() -- while the sword is alive and falling, for the first 30 frames interpolate its orientation from InitialSwordRHS towards (forward 0,1,0 / up 0,0,-1) and its position from InitialSwordPos towards SwordFallPos by timer/30, then advance the timer
-// Leaf: FrameUpdate
+// Leaf: ?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
 // Plan phase 4 (2026-11-05), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008D77A0, 316 bytes (+ int3 padding).
 // Callees: CBaseIntelligentPointer::GetPItem 0x00A01B50, CRightHandedSet::Interpolate 0x00A23190 (result by hidden pointer),
@@ -10,6 +10,7 @@
 //   interpolated set and the position are NAMED locals (GetPItem runs after them); the placement pointer comes through an
 //   inline getter, which loads it straight into ecx (a direct member access loads eax and copies); the position is
 //   `(SwordFallPos - InitialSwordPos) * t + InitialSwordPos` through inline C3DVector operators.
+// Name (account C, 2026-12-24): Ego_r.pdb + FableWin.pdb ?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ, slot 3 of the class table 0x01267D5C. Was ?FrameUpdate@CModeJackOfBladesScream@@QAEXXZ.
 #define V4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
 #define V16(n) V4(n##a) V4(n##b) V4(n##c) V4(n##d)
 #include "engine/C3DVector.h"
@@ -58,8 +59,11 @@ inline bool IS_THING_ALIVE(const CIntelligentPointer<CThing>& p)
     }
     return false;
 }
-struct CModeJackOfBladesScream {
-    unsigned char           _pad00[0x74];
+namespace NCreatureMode {
+class CModeJackOfBladesScream {
+public:
+    virtual void            FrameUpdate();         // slot 3
+    unsigned char           _pad04[0x70];
     CIntelligentPointer<CThing> PSword;                // +0x74
     CRightHandedSet         InitialSwordRHS;       // +0x7c
     bool                    SwordFalling;          // +0x94
@@ -67,10 +71,10 @@ struct CModeJackOfBladesScream {
     CIntelligentPointer<CThing> PEmitter;              // +0x9c
     C3DVector               SwordFallPos;          // +0xa4
     C3DVector               InitialSwordPos;       // +0xb0
-    void FrameUpdate();
 };
+}
 
-void CModeJackOfBladesScream::FrameUpdate()
+void NCreatureMode::CModeJackOfBladesScream::FrameUpdate()
 {
     if (IS_THING_ALIVE(PSword) && SwordFalling) {
         CRightHandedSet target(0.0f, 1.0f, 0.0f, 0.0f, 0.0f, -1.0f);

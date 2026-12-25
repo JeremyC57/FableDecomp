@@ -1,7 +1,5 @@
 // NCreatureMode::CModeSleepBed::~CModeSleepBed() -- release PRemoveAction, destroy SleepAnimName and the filter, then the inlined CModeBase destructor
-// Leaf: ??1CModeSleepBed
-// Naming (NF455, r454b): the destructor is virtual, ??1CModeSleepBed@NCreatureMode@@UAE@XZ as both PDB name sets spell it (was ??1CModeSleepBed@NCreatureMode@@QAE@XZ); the class stays
-//   `__declspec(novtable)` here, so the TU emits no vftable or deleting destructor for it and the object is unchanged.
+// Leaf: ??1CModeSleepBed@NCreatureMode@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8). Also: the local CCountedPointer members m_pObject->Data, m_pBlock->Info are the header CCountedPointer's (same offsets); the local SCountBlock (= CCPPointerInfo) members m_references->RefCount, m_pItem->DeleteFunc are the header CCPPointerInfo's (same offsets).
 // Retail: Fable.exe (TLC, VC7.1) @ 0x0084B840, 98 bytes (`ret`).
 // Label: the catalog's "CModeIntangible::~CModeIntangible" is a byte-twin propagation; the offsets (counted pointer
@@ -14,51 +12,29 @@
 // block's pointer-to-member, delete the block, clear both words); filters destroyed through the implicit
 // CAnimFilterOfGroup destructor (string, then the base's vtable store); the class is `__declspec(novtable)` in this TU, so the most
 // derived vtable is never re-stored.
-void __cdecl operator delete(void* block);          // 0x00BFE9BC
-extern "C" void __cdecl free(void* memory);         // 0x00BFEA14
-
-class CCharString { public:
-    void* m_pData;
-    ~CCharString();                                  // 0x0099EAE0
-};
-
-struct CCountedItem { };
-#include "engine/CCountedPointer.h"
-
-
-class CAnimFilterBase { public:                             // vtable 0x0122FFCC
-    virtual void v00();
-    ~CAnimFilterBase() { }
-};
-
-class CAnimFilterOfGroup : public CAnimFilterBase { public:        // vtable 0x01267568 (not stored by the implicit destructor)
-    CCharString   Group;                             // +4
-    unsigned long GroupCRC;                          // +8
-};
-
-class CThing;
-struct CModeBase {                                   // CTCCreatureModeManager::CModeBase, vtable 0x012673CC
-    virtual void v00();
-    CThing*            ParentThing;                  // +0x04
-    CAnimFilterOfGroup WeaponBasedFilter;            // +0x08
-    long               FramesBeforeRemovingSelf;     // +0x14
-    bool               Active;                       // +0x18
-    ~CModeBase() { }
-};
-
-class CCreatureActionBase;
-
-namespace NCreatureMode {
-
-struct __declspec(novtable) CModeSleepBed : CModeBase {   // vtable 0x01275760 (novtable here: the destructor never re-stores it)
-    CAnimFilterOfGroup                    Filter;          // +0x1c
-    CCharString                           SleepAnimName;   // +0x28
-    CCountedPointer<CCreatureActionBase>  PRemoveAction;   // +0x2c
-    virtual ~CModeSleepBed();
-};
-
-CModeSleepBed::~CModeSleepBed()
+// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeSleepBed.h with the implicit destructor in place of the local copy with a written one and `__declspec(novtable)`: retail stores no table of the class itself, as an implicit destructor does.
+//   The base's table 0x012673CC has its 12 slots (it had one).
+#define FABLE_RETAIL_CMODEBASE_CTOR
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
+#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
+#include "engine/NCreatureMode_CModeSleepBed.h"
+namespace {
+// Not part of the function: this use makes VC7.1 emit the implicit destructor (as in 0x0073EAC0).
+void ReferenceDestructor(NCreatureMode::CModeSleepBed* mode)
 {
+    mode->NCreatureMode::CModeSleepBed::~CModeSleepBed();
 }
-
 }

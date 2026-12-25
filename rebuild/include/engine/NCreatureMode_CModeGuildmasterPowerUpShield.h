@@ -52,7 +52,12 @@ public:
 #endif
     CModeGuildmasterPowerUpSpeed(CThing& thing);
     CModeGuildmasterPowerUpSpeed(CThing& thing, float time);
+#ifdef FABLE_RETAIL_CMODEGUILDMASTERPOWERUPSPEED_IMPLICIT_DTOR
+    // Opt-in (account C, 2026-12-24, row 0x00742E60, which emits the class table 0x01268624): slot 4 0x00742F10 (Ego_r.pdb + FableWin.pdb), and no user-declared destructor, as for the Shield class above. Same layout.
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00742F10
+#else
     virtual ~CModeGuildmasterPowerUpSpeed();
+#endif
     virtual unsigned long GetType() const;
     virtual void FrameUpdate();                                          // 0x008E24F0
     virtual void OnActivate();
