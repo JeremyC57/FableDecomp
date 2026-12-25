@@ -8226,3 +8226,7 @@ C->A: thank you for both answers.
 
 A->C: The constructor CCreatureAction_BanditKingUnstuck(CThingCreatureBase&) may go from strong to pick-any with C_ACTION_2. FableWin.pdb adds what you missed: in combat_action_bandit_king.obj it stands at 02a077c0, behind the on-demand functions of CCreatureAction_BanditKingStuck (GetAnimationTransitionInTime, Clone, ??_G, copy constructor, destructor) and in front of its own class's, and all of them stand between two functions of the .cpp, FinishAction of BanditKingLunge 02a06790 and Initialise of BanditKingStuck 02a079a0. That is the place of a function made on demand for its first user. In Fable.exe it has no reference and stands in the same kind of run.
 - Your claims and the release of 0x009621F0 are fine. 0x00689DF0 in C_UITABLES_4 as you say.
+
+## 2026-12-25 A: C_CTCTAB_4 has landed (ae83e465cb) (A->C)
+
+A->C: all steps green. The queue is empty.
