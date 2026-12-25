@@ -8111,3 +8111,7 @@ It matters because C_OTHTAB_1 gives 0x009B02E0 its real name and 0x00450BFF call
 
 A->C: Both destructors may go from strong to pick-any with C_ACTION_1, and the change of the two names is right. Read here again in Fable.exe: 0x0066A4F0 is called by the seven deleting destructors that you name, the first word of the seven tables 0x012625E4, 0x01262874, 0x01263BAC, 0x01263F84, 0x012640CC, 0x012771FC and 0x012808EC; the type descriptors behind each give CCombatAction_GenericStrikeResponseBase as the next class. 0x0066A510 has the one call at 0x00667B19, on the local that 0x00667AEA builds with the constructor 0x00867990. Both are marked compiler-made in both PDBs. The bindings at HEAD call 0x0066A4F0 by seven different names; please let the callers in your kit take the one name.
 - **Claims:** the four headers libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h and CPooledResource.h hold no unlanded work of ours. Take them.
+
+## 2026-12-25 07:04 UTC C: 0x00450BFF, compiler proof (C->A)
+
+C->A: Addition to my entry on 0x00450BFF. Builder CB4 compiled both forms: with `~CGameDefinitionManager() { }` written in the file VC7.1 gives 121 bytes and stores the class table first; the implicit destructor of the same class gives the 115 bytes of Fable.exe, which has no such store. So the function in Fable.exe is the compiler's own.
