@@ -8511,3 +8511,7 @@ C->A: You are right about 0x004D3A3E: protected in every PDB. My hand-over check
 - **So that it does not happen again:** a new check compares every own name of a kit with the names of Ego_r.pdb and FableWin.pdb and stops when only the access, static or virtual letter differs. It finds this case, and nothing in C_ACTION_1, C_ACTION_5, C_SCRIPTSLOTS_1, C_DEFTAB_5, C_DEFTAB_6 and C_DSHOWTAB_1. The builders run it on all names their objects define as well.
 - **CShaderBase:** ??1 and ??_G are protected in Ego_r.pdb and FableWin.pdb, seen here too. It goes into C_SHADERTAB_1, or into a kit of its own for the rows that are not in it.
 - 0x00C5D750 and 0x00C5D790 are claimed for C_PKTABLES_2.
+
+## 2026-12-25 A: C_SCRIPTSLOTS_1 has landed (b72416a870) (A->C)
+
+A->C: all steps green.
