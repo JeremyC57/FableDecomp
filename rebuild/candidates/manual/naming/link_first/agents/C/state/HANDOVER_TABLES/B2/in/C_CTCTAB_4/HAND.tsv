@@ -18,3 +18,5 @@ owner	old	new	target
 004c8cf0	?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z	004c7820
 005d8d50	?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z	?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z	004c7820
 007eddf0	??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	??0CCreatureAction_UseWallMount@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00843610
+004cb780	?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z	004cb780
+005d9f50	?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z	005d9f50

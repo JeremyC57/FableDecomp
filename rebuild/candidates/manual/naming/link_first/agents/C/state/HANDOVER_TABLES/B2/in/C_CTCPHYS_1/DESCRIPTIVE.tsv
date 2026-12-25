@@ -1,0 +1,2 @@
+action	address	symbol	basis	note
+delete	006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	the row has its real name now (Ego_r.pdb and FableWin.pdb)	was:?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z

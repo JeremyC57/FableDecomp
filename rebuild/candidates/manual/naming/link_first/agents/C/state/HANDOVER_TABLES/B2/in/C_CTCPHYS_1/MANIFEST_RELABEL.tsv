@@ -1,0 +1,5 @@
+address	module	name	manifest_name_now	manifest_module_now
+006afbf0	CTCPhysicsBase	DrawGetPhysicsDebugInfo	GetPhysicsStateFlags	CTCPhysicsBase
+006b0150	CTCPhysicsBase	OnDroppedFromUpdateList	ClearGraphicPersistenceFlags	CTCPhysicsBase
+006b14f0	CTCPhysicsBase	~CTCPhysicsBase	~CSharedOwner_006b14f0	_unattributed
+00880510	CTCPhysicsBase	HasSphereSphereCollidedFromTo	HasSphereSphereCollidedAt	CTCPhysicsBase
