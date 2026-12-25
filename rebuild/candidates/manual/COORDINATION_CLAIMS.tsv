@@ -5562,3 +5562,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00cac170,012170a0,01217100	naming	claimed	kit C_DSHOWTAB_1 (builder CB1): differing copies of ??_GCEnumMediaTypes and ??_GCMediaSample, with their unwind rows
 2026-12-25	C	008c38b0	naming	claimed	kit C_ACTION_6 (builder CB2): constructor of CCombatAction_WillForcePushInto, class table 0x012804FC
 2026-12-25	C	004e1195,004e1722,004dfac5,004dfae3,004dd583,004dd5c4,004dbcb0,004dbcfd,engine/CRumbleDef.h	naming	claimed	kit C_DEFTAB_6 (builder CB1): class tables of CTavernGameCardBaseDef and CRumbleDef, with the map constructors they call; moved from C_DEFTAB_10 and C_MAPCTOR_2
+2026-12-25	C	engine/CCreatureAction_SheatheItemToInventory_ForEnflame.h	naming	claimed	kit C_ACTION_5 (builder CB2): one switch, off by default; the destructor is the compiler's own
