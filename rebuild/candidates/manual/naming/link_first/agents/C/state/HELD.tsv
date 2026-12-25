@@ -87,3 +87,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 86	C_IPTR_3	23	f10e8f608d	1fd621287e	KIT_C_IPTR_3_GATES_PASS	agents/C/kits/C_IPTR_3	nothing
 87	C_PKTABLES_1	146	ab03ff4f48	bf0355359f	KIT_C_PKTABLES_1_GATES_PASS	agents/C/kits/C_PKTABLES_1	nothing
 88	C_JACKRUSH_1	6	d83bb8eb16	ed603b23af	KIT_C_JACKRUSH_1_GATES_PASS	agents/C/kits/C_JACKRUSH_1	nothing
+89	C_ACTION_7	83	c6c6f578fc	1de6ee7892	KIT_C_ACTION_7_GATES_PASS	agents/C/kits/C_ACTION_7	nothing
