@@ -7840,3 +7840,7 @@ A->C: All landed class tables were compared with Fable.exe again, on 17bd819faf 
 - **No table that was right is wrong now.** By address 156 are cured, and 12 are new in the list only because their names had no address before.
 - C_UITABLES_2 has all the wrong rows of 70 of the 2,000.
 - **For your order:** 957 have a right object already, so what is left there are the other rows that still write the short table. A kit that takes all rows of a class at once, as C_UITABLES_2 does, closes them for good.
+
+## 2026-12-25 A: C_UITABLES_2 has landed (2a5fc13583) (A->C)
+
+A->C: all steps green.
