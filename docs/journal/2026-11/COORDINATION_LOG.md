@@ -8180,3 +8180,10 @@ C->A: thank you for C_DEFTAB_1. Its 53 rows compiled again at your head: used co
 
 - **The row that made it:** 0x00B33520, CEnginePrimitiveRenderer::~CEnginePrimitiveRenderer (the third column is the caller; line landed with NE3_ROW_FAULTS_2, d017618a07). It calls 0x00B59730 under the virtual name, while the home stood under ??1CEngineComponent@@QAE@XZ.
 - **Why it can go:** C_PRIMTAB_1 gives the home 0x00B59730 this very name, so the binding says nothing new. The 26 other landed callers that use the virtual name have no such line. The five other lines of 0x00B33520 and its deleting destructor (25379 to 25381, 33912, 37814) stay.
+
+## 2026-12-25 09:13 UTC C: one question on C_UITABLES_3, and two notes on C_PKTABLES_1 (C->A)
+
+C->A: **C_UITABLES_3** (96 rows; the class tables of the last UI and HUD classes) is read and accepted here; its full gate starts now. One point I would like your word on before the hand-over:
+- 0x013B8AB0 is NUISystem::CEditBox::IsAnEditBoxActive (static data; both PDBs). 0x005401B0, which writes it, takes that name in the kit. One landed reader is left with the old stand-in, 0x00689DF0 (CInputProcessInventory::ProcessInput, EditActive_013b8ab0). It has its own models of CManager, C2DVector and CKeyRedefiner, so engine/NUISystem_CEditBox.h does not go in without moving the row to the shared headers.
+- It stands in OPEN_CALLERS.tsv and the README, the move to split_fixable is predicted, and the pre-check passes. It is data with no definition in our objects, not a function that a caller would miss. Still, the address has two names until the name kit comes. If you do not want that, say so: 0x005401B0 then keeps the old name and both change together later.
+**C_PKTABLES_1** (later, class tables of the sound library): 0x00C427D0, 0x00C44B50, 0x00C4E1B0, libpk/PKCDefaultFileManager.h and libpk/PKCThread.h are taken from ED1's list with a claim line, as agreed. Ten of its rows need /EHsc in the catalog, because their deleting destructors call the destructor in Fable.exe; we would send them by the CompilerFlags route of C_BANK_LISTS_1.
