@@ -5569,3 +5569,5 @@ date	account	item	kind	status	note
 2026-12-25	C	006f7e20,006f7e60,006f7e80,006f7ea0,006f7ee0,006f7f20,006f7f50,006f7f70,006f7ff0,006f8050,006f8070,006f8090,006f80b0,006f80d0,006f8140,006f81d0,006f81f0,0074de10,00968040,008be170	naming	claimed	kit C_ACTION_1 (builder CB2): thin rows, the file includes the changed parent
 2026-12-25	C	0084c4e0	naming	claimed	kit C_ACTION_5 (builder CB2): one switch line; its unused copy of 0x0084AC70
 2026-12-25	C	0044c72b,005ad571,005cd6b7,005ce0e6,005d1f0c,stlport/fable_vector_cwidestring_dtor.h	naming	claimed	kit C_UITABLES_4 (builder CB1): their copies of ~vector<CWideString> differ from the home 0x00412130; one declaration in a new header; 005ad571 given by A
+2026-12-25	C	006df970,0084b620,00982550	naming	claimed	kit C_ACTION_5 (builder CB2): deleting destructors in slot 0 of the cured tables take their PDB names
+2026-12-25	C	00977440	naming	claimed	kit C_ACTION_3 (builder CB2): deleting destructor in slot 0 of a cured table takes its PDB name
