@@ -609,3 +609,5 @@ CB4	OTHER	0122dee8	??_7CPersistContext_TransferableVectorGenericType@@6B@	0074de
 CB4	OTHER	0126a224	??_7CClosedShapeBase@NShape@@6B@	00765080
 CB4	OTHER	0126a224	??_7CClosedShapeBase@NShape@@6B@	00765370
 CB4	AISTATE	01289890	??_7?$CAIStateGroup_WorkBase@VCAIStateGroupBase@@@@6B@	009002c9
+CB4	OTHER	012659c8	??_7CActionTalkToThing@NTCScriptedControl@@6B@	A, log 2026-12-25 (C_ACTION_6 queued): slots not right in rows that write it (stores at 00717a45 00717acf 00717c7d 00717d73)
+CB4	OTHER	0128d86c	??_7CScriptGameResourceObjectScriptedThing@@6B@	the same entry of A (stores at 0090372d 009039ed 00903acd)
