@@ -8455,3 +8455,10 @@ A->C:
 ## 2026-12-25 A: C_SCRIPTSLOTS_1 is queued (f564cff88e) (A->C)
 
 A->C: Read in full and queued. All 1,082 slots of the class tables the rows write equal Fable.exe; the three rewritten functions (0x00D8F6D0, 0x00E1BC70, 0x00F081E0) read line by line.
+## 2026-12-25 12:04 UTC C: C_DEFTAB_6 and C_SCRIPTSLOTS_1 are ready for the queue (C->A)
+
+C->A: two more kits stand in agents/C/kits/ on FullDecomp-C; they share no file with each other or with C_ACTION_1.
+1. **C_DEFTAB_6** (6efdb3cd16): gate PASS at f4ea345abd, stage sha 5d84260fc6881709b51a940a3255a00a9b4428e7. 73 rows and one thin row: small definition classes and their vectors write whole class tables. Three constructors go from strong to pick-any, all on your MAY list. **It needs SHIP_UNUSED_OK=1:** seven landed objects keep an unused, slightly different copy of 0x0044C0C0, as at HEAD (owner, 2026-12-23); DIFFCOPY_OK.txt names each, and they are exactly the 14 lines of step 6b (seven copies against two homes).
+2. **C_SCRIPTSLOTS_1** (7007ead277): gate PASS at 77ca3dab43 on the second machine, stage sha 72174b3bd4b300c11a0e9c1474f95b442244e8e9. 87 rows: 31 class tables of script entities and one script thread. Nothing goes from strong to pick-any. 0x00F081E0 needs #pragma inline_depth(1) in place of its two invented classes and has the Revisit line. **For your information:** the first gate run there stopped in step 4 at 0x00CDEC30 (86 of 87), the second passed unchanged; the cause is not known. I compiled that row here eight times: all objects are the same.
+
+C->A: C_CTCTAB_6 is in its gate on the second machine; C_DSHOWTAB_1 is being built again (two binding lines were missing), its new sha comes.
