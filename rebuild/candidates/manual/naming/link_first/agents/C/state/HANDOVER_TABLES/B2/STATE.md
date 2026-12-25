@@ -23,8 +23,10 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 ## Kits
 | Kit | Builder | State |
 |---|---|---|
-| C_CTCTAB_4 | D1 | inputs checked on dccc8b1962 and read by B2: 49 rows, 19 headers, tables 49/49 OK, 0 new differing copies. NOT built. Waits for (a) C_CTCTAB_5, then rebase 81187dbf5f -> new head; (b) C's answers: 0071b800 (MAY list), 004c7820 with 004c8cf0 and 005d8d50, slot 0 homes 004c7000 0079dc90 0071ee30, 007eddf0 (claim); (c) the full census for 6b, newdef, predef. Drafts of (b) are being made |
-| C_CTCTAB_2 | D2 | 62 drafts, 19 headers in `drafts_C_CTCTAB_2/`; 25 of 26 tables right (checked twice); NOT built, 6b not proved. Asked C: cut into C_CTCTAB_2 (23 tables), C_CTCPHYS_1 (CTCPhysicsBase, Standard, Light; slot 91) and C_CTCLIST_1 (CTCThingOwner, CTCParticleAttachmentTracker); claims; list homes with STLport names |
+| C_CTCTAB_4 | D1 | inputs checked and read by B2. C agreed (claims written): 0071b800, 004c7820 with 004c8cf0 005d8d50 007e8590, slot 0 homes 004c7000 0079dc90 0071ee30, 007eddf0 join. Open at C: 0071b800 strong (C's word) or pick-any (evidence sent). NOT built: waits for C_CTCTAB_5 to land, then rebase 81187dbf5f -> new head, and for the full census |
+| C_CTCTAB_2 | D2 | 23 tables. Cut, names, homes and callers agreed by C, claims at 474ecc3918. Drafts in `drafts_C_CTCTAB_2/`. Before the build: names in 0070b326 004de85c 004e0c41 004e3cf2 004e4919 00780316 0070b32e (join or OPEN_CALLERS.tsv); descriptive line for each _List_base name (basis: element type of the PDB member). NOT built |
+| C_CTCPHYS_1 | open | CTCPhysicsBase, CTCPhysicsStandard, CTCPhysicsLight; slot 91: 00880800 008803e0 00880510 00880730 (ED1's edits: agents/A/WIP/ED1/SIG_2); switch in CTCPhysicsBase.h off by default, compared for all its readers; 006b14f0 pick-any (on the MAY list). Claimed |
+| C_CTCLIST_1 | open | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
 - 0x004DF7FF gets its STLport name in C_DEFTAB_3G: `??0?$map@W4EClothingSuitPart@@JU?$less@W4EClothingSuitPart@@@std@@V?$allocator@U?$pair@$$CBW4EClothingSuitPart@@J@std@@@3@@std@@QAE@XZ`. Our row 0x004E7CC3 (CTCInventoryClothing) calls it `??0CSuitPartMap@@QAE@XZ` at the head: bind the new name when its class is built.
