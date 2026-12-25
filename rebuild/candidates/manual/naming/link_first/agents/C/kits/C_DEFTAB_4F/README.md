@@ -60,7 +60,7 @@ One more table has every slot right, as at HEAD.
 
 6. **The Alloc rows 0x0044F8A5, 0x0044FF53, 0x004D885E, 0x004D8C91, 0x004D9152 and 0x004DA82B** use the shared header in place of a class of their own. The bytes and the calls do not change. 0x004D885E had a model with an opaque body; its constructor 0x004D4C3E is not expanded there but called, in Fable.exe and in the object.
 
-7. **Selection change (step 7d).** 2 homes, 0x004D4C3E, 0x004D537C, go from strong to pick-any. They are the default constructors of `CSummonableCreatureDef` and `CFireballSpellLevelDef`; both PDBs mark them as compiler-generated in the class records, and VC7.1 writes such a constructor as a pick-any copy in the unit that uses it (`Alloc`). They stand on the MAY list and in HOME_CHANGE.tsv.
+7. **Selection change (step 7d).** 2 homes, 0x004D4C3E, 0x004D537C, go from strong to pick-any. They are the default constructors of `CSummonableCreatureDef` and `CFireballSpellLevelDef`; both PDBs mark them as compiler-generated in the class records, and VC7.1 writes such a constructor as a pick-any copy in the unit that uses it (`Alloc`). They stand on the MAY list and in HOME_CHANGE.tsv. Seven more homes, 0x00456779, 0x00459732, 0x004D8874, 0x004E391D, 0x004E3970, 0x004E3C52, 0x004E3FB4 (all of them deleting destructors), go from strong to pick-any.
 
 8. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 

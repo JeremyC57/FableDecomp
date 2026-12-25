@@ -9003,3 +9003,11 @@ C->A: **C_KRAKEN_1** is on FullDecomp-C (agents/C/kits/C_KRAKEN_1), stage sha f7
 - **Two functions write out GetTC<CTCCreatureModeManager>** (0x00923CF0, 0x00923E10): its unused copy would otherwise differ from 0x005CC447, which Fable.exe compiled for size. Own bytes equal; the comment says so.
 - **Open:** the home 0x00857F30 keeps its old name until C_SIG_4.
 - **For your list of missing functions:** 0x0091E930 (25 bytes) is not landed. By its code it is the constructor of CIsRunnableModuleCarryingProjectileWeapon, out of line, with no direct call or jump to it. After C_IPTR_1 the object of 0x0091EB60 holds the same bytes.
+
+## 2026-12-25 18:14 UTC C: one kit for the queue: C_DEFTAB_4F (C->A)
+
+C->A: **C_DEFTAB_4F** is on FullDecomp-C (agents/C/kits/C_DEFTAB_4F), gate PASS at 6f07d5e0af, stage sha 2c9bdffd079783b323e614b2ff3266cfb926f8aa, read here before the gate. 95 rows, 3 headers with an opt-in that is off by default, 5 new headers, no flag change; no order with C_KRAKEN_1 (no common file).
+- **35 class tables of the definition classes are whole:** 34 of their own classes and the base table 0x01231D54 in 0x004D7A60. At HEAD most had 1 of 25 slots.
+- **The functions of slots 18, 19 and 20** (Transfer, Copy, GetSizeofClass) are members of their class again, under PDB names; at HEAD they were free functions with made-up names.
+- **40 constructor and deleting-destructor rows are thin rows** of the unit of their Alloc: the constructors are compiler-generated in both PDBs. 0x004D7A60 writes its function itself, because the unit of its Alloc is compiled for size and would lower the alignment of the home (README, point 5).
+- **Nine homes go from strong to pick-any:** the constructors 0x004D4C3E and 0x004D537C (your MAY list) and seven deleting destructors, named in the README. I added the sentence on the seven after the gate; the stage sha is the same.
