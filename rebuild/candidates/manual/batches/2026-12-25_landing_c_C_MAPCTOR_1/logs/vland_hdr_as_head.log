@@ -1,0 +1,80 @@
+addr       parity           behav  name
+00451a03   RELOCATION_MATCH PASS   less<EOpinionAttitudeType>>
+00456f71   WARN RELOC_NAME: ??_H@YGXPAXIHP6EPAX0@Z@Z -> 004038c0 labelled '`vector_constructor_iterator''
+00456f71   RELOCATION_MATCH PASS   COpinionPersonalityDef
+00459bb6   RELOCATION_MATCH PASS   CPlayerGuiDef
+004e3e2a   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e3e2a   WARN SHARED_HEADER_AVAILABLE CTrapDef (engine/CTrapDef.h)
+004e3e2a   RELOCATION_MATCH PASS   CTrapDef
+0051cdf0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+0051cdf0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+0051cdf0   WARN RELOC_NAME: ??_ECWorldMap@@UAEPAXI@Z -> 0051d1e0 labelled 'CWorldMap::`scalar_deleting_destructor''
+0051cdf0   RELOCATION_MATCH PASS   `vector deleting destructor'`adjustor{4}'
+0051ce40   MATCH            PASS   PeekMap
+
+WINS: 6
+  00451a03 RELOCATION_MATCH std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool>>, std::less<EOpinionAttitudeType>>::??1?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ
+  00456f71 RELOCATION_MATCH COpinionPersonalityDef::??0COpinionPersonalityDef@@QAE@XZ
+  00459bb6 RELOCATION_MATCH CPlayerGuiDef::??0CPlayerGuiDef@@QAE@XZ
+  004e3e2a RELOCATION_MATCH CTrapDef::??0CTrapDef@@QAE@XZ
+  0051cdf0 RELOCATION_MATCH CWorldMap::??_ECWorldMap@@W3AEPAXI@Z
+  0051ce40 MATCH CWorldMap::?PeekMap@CWorldMap@@UBEABVCMap@@J@Z
+addr       parity           behav  name
+004538cb   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004538cb   WARN SHARED_HEADER_AVAILABLE CTargetingDef (engine/CTargetingDef.h)
+004538cb   RELOCATION_MATCH PASS   CTargetingDef
+00456fbc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00459e2a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+005066e0   WARN SHARED_HEADER_AVAILABLE C2DBoxI (engine/C2DBoxI.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CArray (engine/CArray.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+005066e0   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+005066e0   WARN RELOC_NAME: ??0?$CArray@VCMapInfo@@@@QAE@I@Z -> 00515ad0 labelled 'std::vector<CMapInfo,std::allocator<CMapInfo> >::vector'
+005066e0   RELOCATION_MATCH PASS   CWorldMap
+0051ce00   MATCH            PASS   IsMapUsed
+009f9160   WARN SHARED_HEADER_AVAILABLE CDisplayManager (engine/CDisplayManager.h)
+009f9160   WARN SHARED_HEADER_AVAILABLE CSystemManager (engine/CSystemManager.h)
+009f9160   RELOCATION_MATCH PASS   CProfileManager
+
+WINS: 6
+  004538cb RELOCATION_MATCH CTargetingDef::??0CTargetingDef@@QAE@XZ
+  00456fbc RELOCATION_MATCH COpinionPersonalityDef::??_GCOpinionPersonalityDef@@UAEPAXI@Z
+  00459e2a RELOCATION_MATCH CPlayerGuiDef::??_GCPlayerGuiDef@@UAEPAXI@Z
+  005066e0 RELOCATION_MATCH CWorldMap::??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z
+  0051ce00 MATCH CWorldMap::?IsMapUsed@CWorldMap@@UBE_NJ@Z
+  009f9160 RELOCATION_MATCH CProfileManager::??0CProfileManager@@QAE@XZ
+addr       parity           behav  name
+00455cd1   WARN SHARED_HEADER_AVAILABLE CMaterialDef (engine/CMaterialDef.h)
+00455cd1   RELOCATION_MATCH PASS   CMaterialDef
+00456fd8   RELOCATION_MATCH PASS   ~COpinionPersonalityDef
+004e380e   WARN SHARED_HEADER_AVAILABLE CSubDefClassBase (engine/CSubDefClassBase.h)
+004e380e   RELOCATION_MATCH PASS   CClockDef
+00506940   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CCountedPointer (engine/CCountedPointer.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CRegion (engine/CRegion.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CMapInfo (engine/CMapInfo.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CThingMapManager (engine/CThingMapManager.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CEngineManager (engine/CEngineManager.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CWADBank (engine/CWADBank.h)
+00506940   WARN SHARED_HEADER_AVAILABLE CWorldMap (engine/CWorldMap.h)
+00506940   WARN RELOC_NAME: ?DestroyMapInfoRange@@YIXPAVCMapInfo@@0ABUSAllocTag@@@Z -> 00515250 labelled '_global::_Destroy_range_CMapInfo'
+00506940   RELOCATION_MATCH PASS   ~CWorldMap
+0051ce20   MATCH            PASS   GetMap
+0051d1e0   WARN STANDIN_LEAF ??_GCWorldMap@@UAEPAXI@Z (catalog CWorldMap::`scalar_deleting_destructor'; names another function)
+0051d1e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 6
+  00455cd1 RELOCATION_MATCH CMaterialDef::??0CMaterialDef@@QAE@XZ
+  00456fd8 RELOCATION_MATCH COpinionPersonalityDef::??1COpinionPersonalityDef@@UAE@XZ
+  004e380e RELOCATION_MATCH CClockDef::??0CClockDef@@QAE@XZ
+  00506940 RELOCATION_MATCH CWorldMap::??1CWorldMap@@UAE@XZ
+  0051ce20 MATCH CWorldMap::?GetMap@CWorldMap@@UAEAAVCMap@@J@Z
+  0051d1e0 RELOCATION_MATCH CWorldMap::??_GCWorldMap@@UAEPAXI@Z

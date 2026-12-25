@@ -1,0 +1,5 @@
+004538cb.obj ??_7CTargetingDef@@6B@ retail 01232d84 slots 1 BAD notes 0
+  0 BAD 0045470e ?v00@CTargetingDef@@UAEXXZ want ?CTargetingDef_scalar_deleting_destructor@CTargetingDef@@QAEPAXE@Z
+  RETAIL_LONGER next dword 0042d930 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 20, 1 emitted (our table is short)
+GATE2 BAD

@@ -88,6 +88,12 @@ public:
     virtual void Transfer(CPersistContext&);
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_COPINIONPERSONALITYDEF_DTOR_DECL
+    // Opt-in (rows 0x00456F71, 0x00456FD8): the written destructor ??1COpinionPersonalityDef@@UAE@XZ (Ego_r.pdb 0x0045F3D9, FableWin.pdb 0x0193E299), 0x00456FD8.
+    // Declaration only; slot 0 is the base's.
+public:
+    virtual ~COpinionPersonalityDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(33, offsetof(COpinionPersonalityDef, PersonalityTraits) == 0x3c);
 #ifdef FABLE_RETAIL_COPINIONPERSONALITYDEF_RETAIL_SIZE

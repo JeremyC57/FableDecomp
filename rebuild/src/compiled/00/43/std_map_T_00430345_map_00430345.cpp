@@ -1,31 +1,15 @@
-// std::map<T_00430345>::map() -- STLport map default constructor (Compare() and allocator() temporaries passed to _Rb_tree(comp, alloc) @ 0x0043019F); kept as the landed by-value method shape returning this
-// Leaf: ?map@map_T_00430345@std@@
-// Renamed (fistp2, 2026-10-24) from CDisplayManager::CopyBackBufferToTexture @ 00/43/CDisplayManager_CopyBackBufferToTexture_00430345.cpp: map/set default constructor: two empty temporaries (the Compare and the allocator) are built in one reused [ebp-1] slot and passed by reference to the two-argument tree constructor @ 0x0043019F (whose body is _Rb_tree(comp, alloc): _Rb_tree_base(alloc) then size = 0, head colour/parent cleared, left/right self-linked); the CDisplayManager::CopyBackBufferToTexture label is propagated nonsense (no display manager, no texture); key/value types not recoverable from the bytes
-#pragma optimize("s",on)
-// CDisplayManager::CopyBackBufferToTexture @ 0x004df7ff
-// __fastcall CTexture* (CDisplayManager*)
-//
-// The retail body forms two 1-byte stack temporaries in disjoint lifetimes
-// (so both reuse the same [ebp-1] slot), takes the address of each, passes
-// the pair to a __fastcall member helper (call 0x004dd12f), keeps `this` in a
-// callee-saved register (esi) across the call, and returns `this` cast to
-// CTexture*. VC7.1 emits two separate `lea eax,[ebp-1]` because the two temps
-// are distinct source objects that happen to share the reused slot.
-
-
-namespace std {
-struct map_T_00430345 {
-    void Grab(char* a, char* b);
-    map_T_00430345* map();
-};
-}
-
-std::map_T_00430345* std::map_T_00430345::map()
-{
-    char* p;
-    char* q;
-    { char a; p = &a; }
-    { char b; q = &b; }
-    Grab(p, q);
-    return (map_T_00430345*)this;
-}
+// std::map<CCharString, long>::map() -- STLport 4.6 map default constructor: the tree constructor with empty less / allocator temporaries
+// Leaf: ??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00430345, 25 bytes, thiscall, plain `ret`, /Os (frame; both empty temporaries share the slot [ebp-1]; returns this).
+// Type: Callers: CClockDef 0x004E380E and CTrapDef 0x004E3E2A (Sound), CPlayerGuiDef 0x00459BB6 (ScriptSprites, MiniMapGraphics), RunCutsceneMacro 0x00CBFB7D.
+// Name: STLport 4.6 _map.h `map() : _M_t(_Compare(), allocator_type()) {}`; FableWin.pdb has the name too.
+// Callee: the tree constructor 0x0043019F.
+// Model: the landed 0x00453554 form (map<EDamageAttribute, float>).
+#pragma optimize("s", on)
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_CTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "rebuild_abi.h"
+#include "stlport/fable_map.h"
+#include "fable_string.h"
+template std::map<CCharString, long, std::less<CCharString>, std::allocator<std::pair<CCharString const, long> > >::map();

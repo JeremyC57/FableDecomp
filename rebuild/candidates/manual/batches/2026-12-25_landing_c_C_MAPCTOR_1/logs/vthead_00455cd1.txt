@@ -1,0 +1,6 @@
+00455cd1.obj ??_7CMaterialDef@@6B@ retail 012336dc slots 25 BAD notes 0
+  0 OK 00455d28 ??_ECMaterialDef@@UAEPAXI@Z ??_G bytes EQ (28)
+  18 BAD 0046923d __purecall want ?Transfer@CMaterialDef@@UAEXAAVCPersistContext@@@Z
+  19 BAD 0045c10d __purecall want ?Copy@CMaterialDef@@UAEXPBVCDefClassBase@@@Z
+  20 BAD 00455d22 __purecall want ?GetSizeofClass@CMaterialDef@@UAEKXZ
+GATE2 BAD

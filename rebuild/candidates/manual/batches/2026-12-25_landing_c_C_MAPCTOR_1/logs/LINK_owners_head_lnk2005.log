@@ -1,0 +1,3 @@
+004317d0.obj : error LNK2005: "public: static class CDefClassBase * __fastcall NUISystem::CUIMiscThingsDef::Alloc(void)" (?Alloc@CUIMiscThingsDef@NUISystem@@SIPAVCDefClassBase@@XZ) already defined in 004304e0.obj
+0051cdf0.obj : error LNK2005: "public: __thiscall CWorldMap::CWorldMap(class CMainGameComponent const &,class CWorld &,class C2DBoxI const &,unsigned long)" (??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z) already defined in 005066e0.obj
+0051d1e0.obj : error LNK2005: "public: __thiscall CWorldMap::CWorldMap(class CMainGameComponent const &,class CWorld &,class C2DBoxI const &,unsigned long)" (??0CWorldMap@@QAE@ABVCMainGameComponent@@AAVCWorld@@ABVC2DBoxI@@K@Z) already defined in 005066e0.obj

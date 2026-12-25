@@ -1,0 +1,14 @@
+stand-in 00465c54 -> 00452b4d ??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbili | home self ?CScrollingComponent_ChangeState@@YIXPAUCScrollingComponent@@PAXPAUIVi
+stand-in 00465c54 -> 00465e44 ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@U?$_Const_ | home self ??$_M_range_initialize@U?$_Rb_tree_iterator@W4EWeaponClass@@@std@@@?$v
+stand-in 00465c54 -> 00463f3c ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4 | home self ?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+stand-in 00465c54 -> 00463f3c ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4 | home self ?TransferBinary_00463f3c@CPersistContext@@QAEXPAUSValue@@@Z
+stand-in 005066e0 -> 00515ad0 ??0?$CArray@VCMapInfo@@@@QAE@I@Z | home self ??0?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QAE@I@Z
+stand-in 00506940 -> 00436fb0 ?Get@CEngineManager@@SIPAV1@XZ | home self ?Get@?$CTBaseSingleton@VCEngineManager@@@@SIAAVCEngineManager@@XZ
+stand-in 00506940 -> 00515250 ?DestroyMapInfoRange@@YIXPAVCMapInfo@@0ABUSAllocTag@@@Z | home self ?_Destroy_range_CMapInfo@@YIXPAVCMapInfo@@0USAllocator@@@Z
+stand-in 00506940 -> 0043020a ?_M_erase@CScriptedBrushMap@@QAEXPAUSRbNode@@@Z | home self ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?
+stand-in 0051cdf0 -> 0051d1e0 ??_ECWorldMap@@UAEPAXI@Z | home self ??_GCWorldMap@@UAEPAXI@Z
+stand-in 007808b0 -> 00431606 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@st | home self ?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2
+stand-in 007808b0 -> 007813d0 ??0CFirePoint@NFire@@QAE@ABV01@@Z | home self ??0CFirePoint@@QAE@ABU0@@Z
+stand-in 007808b0 -> 007813d0 ??0CFirePoint@NFire@@QAE@ABV01@@Z | home self ??0CFirePoint@@QAE@ABU0@@Z
+stand-in 00b420f0 -> 00431606 ?insert_unique@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@st | home self ?insert_unique@_Rb_tree@std@@QAE?AU?$pair@U_Rb_tree_iterator@std@@_N@2
+CALLTARGETS C_MAPCTOR_1: 383 references, 0 BAD, 0 BAD VALUE, 13 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

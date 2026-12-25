@@ -1,0 +1,99 @@
+addr       parity           behav  name
+00430022   RELOCATION_MATCH PASS   pair<CCharString const, long>>
+004304e0   RELOCATION_MATCH PASS   CUIMiscThingsDef
+00450f2c   RELOCATION_MATCH PASS   pair<CCharString const, EGameAction>>
+00451022   RELOCATION_MATCH PASS   pair<ECombatCreatureType const, long>>
+0045121c   RELOCATION_MATCH PASS   pair<EOpinion const, float>>
+0045170f   RELOCATION_MATCH PASS   less<long>>
+00451835   RELOCATION_MATCH PASS   less<long>>
+004519d9   RELOCATION_MATCH PASS   less<EOpinionAttitudeType>>
+00451add   RELOCATION_MATCH PASS   less<EWeaponClass>>
+0045338b   RELOCATION_MATCH PASS   less<ECombatCreatureType>>
+004534c4   RELOCATION_MATCH PASS   less<EOpinion>>
+00454ad1   RELOCATION_MATCH PASS   less<long>>
+00465c54   WARN RELOC_NAME: ??$TransferVector@W4EWeaponClass@@@CPersistContext@@QAEXAAV?$vector@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@@Z -> 00463f3c labelled 'CPersistContext::TransferBinary_00463f3c'
+00465c54   RELOCATION_MATCH PASS   Transfer
+0051d1e0   WARN STANDIN_LEAF ??_GCWorldMap@@UAEPAXI@Z (catalog CWorldMap::`scalar_deleting_destructor'; names another function)
+0051d1e0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007808b0   RELOCATION_MATCH PASS   InitFirePoints
+
+WINS: 15
+  00430022 RELOCATION_MATCH std::_Rb_tree_base<std::pair<CCharString const, long>>::??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@J@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+  004304e0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??0CUIMiscThingsDef@NUISystem@@QAE@XZ
+  00450f2c RELOCATION_MATCH std::_Rb_tree_base<std::pair<CCharString const, EGameAction>>::??0?$_Rb_tree_base@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
+  00451022 RELOCATION_MATCH std::_Rb_tree_base<std::pair<ECombatCreatureType const, long>>::??0?$_Rb_tree_base@U?$pair@$$CBW4ECombatCreatureType@@J@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
+  0045121c RELOCATION_MATCH std::_Rb_tree_base<std::pair<EOpinion const, float>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinion@@M@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
+  0045170f RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>>::??0?$_Rb_tree@JU?$pair@$$CBJVCCharString@@@std@@U?$_Select1st@U?$pair@$$CBJVCCharString@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z
+  00451835 RELOCATION_MATCH std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet>>, std::less<long>>::??0?$_Rb_tree@JU?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@U?$_Select1st@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@U?$less@J@2@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@ABU?$less@J@1@ABV?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@1@@Z
+  004519d9 RELOCATION_MATCH std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool>>, std::less<EOpinionAttitudeType>>::??0?$_Rb_tree@W4EOpinionAttitudeType@@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@U?$_Select1st@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@U?$less@W4EOpinionAttitudeType@@@3@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@ABU?$less@W4EOpinionAttitudeType@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z
+  00451add RELOCATION_MATCH std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>>::??0?$_Rb_tree@W4EWeaponClass@@W41@U?$_Identity@W4EWeaponClass@@@std@@U?$less@W4EWeaponClass@@@3@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABU?$less@W4EWeaponClass@@@1@ABV?$allocator@W4EWeaponClass@@@1@@Z
+  0045338b RELOCATION_MATCH std::map<ECombatCreatureType, long, std::less<ECombatCreatureType>>::??0?$map@W4ECombatCreatureType@@JU?$less@W4ECombatCreatureType@@@std@@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@XZ
+  004534c4 RELOCATION_MATCH std::map<EOpinion, float, std::less<EOpinion>>::??0?$map@W4EOpinion@@MU?$less@W4EOpinion@@@std@@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@XZ
+  00454ad1 RELOCATION_MATCH std::map<long, CCharString, std::less<long>>::??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@XZ
+  00465c54 RELOCATION_MATCH CCombatAbilityBlockDefBase::?Transfer@CCombatAbilityBlockDefBase@@UAEXAAVCPersistContext@@@Z
+  0051d1e0 RELOCATION_MATCH CWorldMap::??_GCWorldMap@@UAEPAXI@Z
+  007808b0 RELOCATION_MATCH CTCFlammable::?InitFirePoints@CTCFlammable@@AAEXXZ
+addr       parity           behav  name
+0043019f   RELOCATION_MATCH PASS   less<CCharString>>
+004317d0   RELOCATION_MATCH PASS   ~CUIMiscThingsDef
+00450f79   RELOCATION_MATCH PASS   pair<EWorldMapNameGraphic const, unsigned long>>
+004510e8   RELOCATION_MATCH PASS   pair<ETargetingType const, float>>
+00451269   RELOCATION_MATCH PASS   pair<EObjectAugmentationType const, float>>
+004517bb   RELOCATION_MATCH PASS   less<CCharString>>
+00451876   RELOCATION_MATCH PASS   less<ECombatCreatureType>>
+00451a1a   RELOCATION_MATCH PASS   less<EOpinion>>
+00453309   RELOCATION_MATCH PASS   less<EWorldMapNameGraphic>>
+00453429   RELOCATION_MATCH PASS   less<ETargetingType>>
+00453536   RELOCATION_MATCH PASS   less<EObjectAugmentationType>>
+00454aef   RELOCATION_MATCH PASS   less<CCharString>>
+004fb2d0   MATCH            PASS   DrawGetGranularity
+0062ee80   RELOCATION_MATCH PASS   map
+00b420f0   RELOCATION_MATCH PASS   OpenStaticMapsUsingCommonRetailHeader
+
+WINS: 15
+  0043019f RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>>::??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@J@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@J@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@J@std@@@1@@Z
+  004317d0 RELOCATION_MATCH NUISystem::CUIMiscThingsDef::??1CUIMiscThingsDef@NUISystem@@UAE@XZ
+  00450f79 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EWorldMapNameGraphic const, unsigned long>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
+  004510e8 RELOCATION_MATCH std::_Rb_tree_base<std::pair<ETargetingType const, float>>::??0?$_Rb_tree_base@U?$pair@$$CBW4ETargetingType@@M@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@1@@Z
+  00451269 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EObjectAugmentationType const, float>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
+  004517bb RELOCATION_MATCH std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CCharString>>::??0?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@3@@std@@QAE@ABU?$less@VCCharString@@@1@ABV?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@1@@Z
+  00451876 RELOCATION_MATCH std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long>>, std::less<ECombatCreatureType>>::??0?$_Rb_tree@W4ECombatCreatureType@@U?$pair@$$CBW4ECombatCreatureType@@J@std@@U?$_Select1st@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@U?$less@W4ECombatCreatureType@@@3@V?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@3@@std@@QAE@ABU?$less@W4ECombatCreatureType@@@1@ABV?$allocator@U?$pair@$$CBW4ECombatCreatureType@@J@std@@@1@@Z
+  00451a1a RELOCATION_MATCH std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float>>, std::less<EOpinion>>::??0?$_Rb_tree@W4EOpinion@@U?$pair@$$CBW4EOpinion@@M@std@@U?$_Select1st@U?$pair@$$CBW4EOpinion@@M@std@@@3@U?$less@W4EOpinion@@@3@V?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@3@@std@@QAE@ABU?$less@W4EOpinion@@@1@ABV?$allocator@U?$pair@$$CBW4EOpinion@@M@std@@@1@@Z
+  00453309 RELOCATION_MATCH std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>>::??0?$map@W4EWorldMapNameGraphic@@KU?$less@W4EWorldMapNameGraphic@@@std@@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@XZ
+  00453429 RELOCATION_MATCH std::map<ETargetingType, float, std::less<ETargetingType>>::??0?$map@W4ETargetingType@@MU?$less@W4ETargetingType@@@std@@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@XZ
+  00453536 RELOCATION_MATCH std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>>::??0?$map@W4EObjectAugmentationType@@MU?$less@W4EObjectAugmentationType@@@std@@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@XZ
+  00454aef RELOCATION_MATCH std::map<CCharString, EGameAction, std::less<CCharString>>::??0?$map@VCCharString@@W4EGameAction@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@W4EGameAction@@@std@@@4@@std@@QAE@XZ
+  004fb2d0 MATCH CWorldMap::?DrawGetGranularity@CWorldMap@@UBEJXZ
+  0062ee80 RELOCATION_MATCH std::map::??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@ABV01@@Z
+  00b420f0 RELOCATION_MATCH CEngineWorldMap::?OpenStaticMapsUsingCommonRetailHeader@CEngineWorldMap@@AAEXJ@Z
+addr       parity           behav  name
+00430345   RELOCATION_MATCH PASS   less<CCharString>>
+00450e6e   RELOCATION_MATCH PASS   pair<long const, CCharString>>
+00450fd5   RELOCATION_MATCH PASS   pair<long const, CBlendedParticleEffectSet>>
+004511cf   RELOCATION_MATCH PASS   pair<EOpinionAttitudeType const, bool>>
+00451303   RELOCATION_MATCH PASS   _Rb_tree_base<EWeaponClass>
+004517e5   RELOCATION_MATCH PASS   less<EWorldMapNameGraphic>>
+00451916   RELOCATION_MATCH PASS   less<ETargetingType>>
+00451a5b   RELOCATION_MATCH PASS   less<EObjectAugmentationType>>
+0045336d   RELOCATION_MATCH PASS   less<long>>
+004534a6   RELOCATION_MATCH PASS   less<EOpinionAttitudeType>>
+00453572   RELOCATION_MATCH PASS   less<EWeaponClass>>
+0045a0ee   RELOCATION_MATCH PASS   CUILocaleGraphicsDef
+0051cdd0   MATCH            PASS   GetGranularity
+00738dc0   RELOCATION_MATCH PASS   set
+
+WINS: 14
+  00430345 RELOCATION_MATCH std::map<CCharString, long, std::less<CCharString>>::??0?$map@VCCharString@@JU?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@J@std@@@3@@std@@QAE@XZ
+  00450e6e RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const, CCharString>>::??0?$_Rb_tree_base@U?$pair@$$CBJVCCharString@@@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCCharString@@@std@@@1@@Z
+  00450fd5 RELOCATION_MATCH std::_Rb_tree_base<std::pair<long const, CBlendedParticleEffectSet>>::??0?$_Rb_tree_base@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@1@@Z
+  004511cf RELOCATION_MATCH std::_Rb_tree_base<std::pair<EOpinionAttitudeType const, bool>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@1@@Z
+  00451303 RELOCATION_MATCH std::_Rb_tree_base<EWeaponClass>::??0?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@@Z
+  004517e5 RELOCATION_MATCH std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>>::??0?$_Rb_tree@W4EWorldMapNameGraphic@@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@U?$_Select1st@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@U?$less@W4EWorldMapNameGraphic@@@3@V?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@3@@std@@QAE@ABU?$less@W4EWorldMapNameGraphic@@@1@ABV?$allocator@U?$pair@$$CBW4EWorldMapNameGraphic@@K@std@@@1@@Z
+  00451916 RELOCATION_MATCH std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float>>, std::less<ETargetingType>>::??0?$_Rb_tree@W4ETargetingType@@U?$pair@$$CBW4ETargetingType@@M@std@@U?$_Select1st@U?$pair@$$CBW4ETargetingType@@M@std@@@3@U?$less@W4ETargetingType@@@3@V?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@3@@std@@QAE@ABU?$less@W4ETargetingType@@@1@ABV?$allocator@U?$pair@$$CBW4ETargetingType@@M@std@@@1@@Z
+  00451a5b RELOCATION_MATCH std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float>>, std::less<EObjectAugmentationType>>::??0?$_Rb_tree@W4EObjectAugmentationType@@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@U?$_Select1st@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@U?$less@W4EObjectAugmentationType@@@3@V?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@3@@std@@QAE@ABU?$less@W4EObjectAugmentationType@@@1@ABV?$allocator@U?$pair@$$CBW4EObjectAugmentationType@@M@std@@@1@@Z
+  0045336d RELOCATION_MATCH std::map<long, CBlendedParticleEffectSet, std::less<long>>::??0?$map@JVCBlendedParticleEffectSet@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCBlendedParticleEffectSet@@@std@@@3@@std@@QAE@XZ
+  004534a6 RELOCATION_MATCH std::map<EOpinionAttitudeType, bool, std::less<EOpinionAttitudeType>>::??0?$map@W4EOpinionAttitudeType@@_NU?$less@W4EOpinionAttitudeType@@@std@@V?$allocator@U?$pair@$$CBW4EOpinionAttitudeType@@_N@std@@@3@@std@@QAE@XZ
+  00453572 RELOCATION_MATCH std::set<EWeaponClass, std::less<EWeaponClass>>::??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@XZ
+  0045a0ee RELOCATION_MATCH NUISystem::CUILocaleGraphicsDef::??0CUILocaleGraphicsDef@NUISystem@@QAE@XZ
+  0051cdd0 MATCH CWorldMap::?GetGranularity@CWorldMap@@UBEJXZ
+  00738dc0 RELOCATION_MATCH std::set::??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z

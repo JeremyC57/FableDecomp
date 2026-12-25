@@ -498,6 +498,12 @@ public: static class CDefClassBase* FABLE_FASTCALL Alloc();
 public:
     CPlayerGuiDef();
 #endif
+#ifdef FABLE_RETAIL_CPLAYERGUIDEF_DTOR_DECL
+    // Opt-in (row 0x00459BB6): the destructor ??1CPlayerGuiDef@@UAE@XZ 0x00459E46 (Ego_r.pdb 0x004757A2, FableWin.pdb 0x01926704) stays a call in the
+    // deleting destructor, slot 0 of 0x012352DC, as in Fable.exe. Declaration only; slot 0 is the base's.
+public:
+    virtual ~CPlayerGuiDef();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(489, sizeof(CPlayerGuiDef) == 0xab4);
 FABLE_STATIC_ASSERT_AT(490, offsetof(CPlayerGuiDef, InventoryNoMovementSound) == 0x03c);

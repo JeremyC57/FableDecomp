@@ -1,0 +1,3 @@
+00459bb6.obj ??_7CPlayerGuiDef@@6B@ retail 012352dc slots 25 OK notes 0
+  0 OK 00459e2a ??_ECPlayerGuiDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

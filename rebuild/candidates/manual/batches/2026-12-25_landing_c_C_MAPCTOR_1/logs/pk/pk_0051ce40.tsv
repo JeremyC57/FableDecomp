@@ -1,0 +1,4 @@
+# leaf ?PeekMap@CWorldMap@@UBEABVCMap@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CCountedPointer@VCMap@@@@QBEAAVCMap@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?begin@?$vector@VCMapInfo@@V?$allocator@VCMapInfo@@@std@@@std@@QBEPBVCMapInfo@@XZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??A?$CArray@VCMapInfo@@@@QBEABVCMapInfo@@I@Z

@@ -39,6 +39,9 @@
 #include "stlport/fable_containers.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
+#include "engine/EWeaponClass.h"
+// The tree base constructor 0x00451303 stays a call here, as retail has it in 0x00451ADD; STLport's body, so that the caller sees the same as before.
+template <> __declspec(noinline) inline std::_Rb_tree_base<EWeaponClass, std::allocator<EWeaponClass> >::_Rb_tree_base(const std::allocator<EWeaponClass>& a) : _M_header(std::allocator<std::_Rb_tree_node<EWeaponClass> >(), (std::_Rb_tree_node<EWeaponClass>*)0) { _M_header._M_data = _M_header.allocate(1); }
 #include "engine/CCombatAbilityBlockDefBase.h"
 #include "engine/CPersistContext.h"
 
@@ -57,3 +60,4 @@ void CCombatAbilityBlockDefBase::Transfer(CPersistContext& context)
         CombatAbility.ValidBlockWeaponTypes = std::set<EWeaponClass>(weaponTypes.begin(), weaponTypes.end());
     }
 }
+#pragma optimize("y", on)   // the template copies are compiled at the end of the unit; 0x00451ADD has no ebp frame

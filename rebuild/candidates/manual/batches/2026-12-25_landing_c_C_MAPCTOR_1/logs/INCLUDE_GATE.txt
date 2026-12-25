@@ -1,0 +1,4 @@
+includer	00456fbc	rebuild/src/compiled/00/45/COpinionPersonalityDef_scalardeletingdestructor_00456fbc.cpp	../src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456fd8.cpp	rebuild/src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456fd8.cpp	carried
+includer	00459e2a	rebuild/src/compiled/00/45/CPlayerGuiDef_scalardeletingdestructor_00459e2a.cpp	../src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp	rebuild/src/compiled/00/45/CPlayerGuiDef_CPlayerGuiDef_00459bb6.cpp	carried
+includer	0051d1e0	rebuild/src/compiled/00/51/CWorldMap_scalardeletingdestructor_0051d1e0.cpp	../src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp	rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp	carried
+include_gate: 61 changed path(s), 3 includer line(s) (0 not carried, 0 flags_differ); 3 src/compiled include(s) checked in 125 file(s)

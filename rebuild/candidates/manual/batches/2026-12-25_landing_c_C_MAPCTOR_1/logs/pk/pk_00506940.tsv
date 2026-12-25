@@ -1,0 +1,21 @@
+# leaf ??1CWorldMap@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CIDrawWorldMap@@UAE@XZ
+EQ	EQ	004fa550	c	pickany	31	31	n	y	??_GCIDrawWorldMap@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCRegion@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0SAllocTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@CMapInfoArray@@QBEJXZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CMapInfoArray@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CScriptedBrushMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??1?$CAutoPtr@UCThingMapManager@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCRegionGraph@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@G@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CRetailVector@E@@QAE@XZ
+EQ	EQ	0050d570	c	pickany	53	53	n	n	??1?$CCountedPointer@VCWADBank@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	?Release@?$CCountedPointer@VCWADBank@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CCountedPointer@VCWADBank@@@@QBEPAVCWADBank@@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@VCThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	23	-	n	n	?DestroyRange@@YAXPAVCRegion@@0@Z
+NOADDR	NOADDR	-	-	pickany	49	-	n	n	??1CRegionVector@@QAE@XZ
+EQ	EQ	0051cdf0	c	pickany	8	8	n	y	??_ECWorldMap@@W3AEPAXI@Z
+EQ	EQ	0051d1e0	c	pickany	30	30	n	y	??_GCWorldMap@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+selection	2	2	same
+size	42	42	same
+value	0	0	same
+bytes	baab6f91af565b7de42ba49f2bea427b71456960	baab6f91af565b7de42ba49f2bea427b71456960	same
+relocs	1	1	same
+  reloc	+8	type 20	??0?$_Rb_tree_base@W4EWeaponClass@@V?$allocator@W4EWeaponClass@@@std@@@std@@QAE@ABV?$allocator@W4EWeaponClass@@@1@@Z
+IDENTICAL

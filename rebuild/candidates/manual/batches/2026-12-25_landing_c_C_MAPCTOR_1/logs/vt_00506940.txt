@@ -1,0 +1,11 @@
+00506940.obj ??_7CIDrawWorldMap@@6B@ retail 01244284 slots 12 OK notes 0
+  11 OK 004fa550 ??_ECIDrawWorldMap@@UAEPAXI@Z ??_G bytes EQ (31)
+00506940.obj ??_7CWorldMap@@6BCBaseClassNonCopyable@@@ retail 01244aec slots 31 OK notes 0
+  BOUND 01244aec from the landed bindings; stored by the instruction at 005066fc, 00506950
+  BASE CBaseClassNonCopyable@@ at offset 0 by the type descriptor
+  0 OK 0051d1e0 ??_ECWorldMap@@UAEPAXI@Z ??_G by name
+00506940.obj ??_7CWorldMap@@6BCIDrawWorldMap@@@ retail 01244ab4 slots 12 OK notes 0
+  BOUND 01244ab4 from the landed bindings; stored by the instruction at 00506702, 00506956
+  BASE CIDrawWorldMap@@ at offset 4 by the type descriptor
+  11 OK 0051cdf0 ??_ECWorldMap@@W3AEPAXI@Z ??_G by name
+GATE2 OK

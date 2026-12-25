@@ -7,8 +7,8 @@
 //   RTTI vftable placement is the second source; the scalar body (no vector-delete path) makes it ??_G.
 // Thin row of the constructor row 0x005066E0 (Option S): that TU emits ??_7CWorldMap and this ??_G (measured BYTES EQ to the retail 30 bytes, the
 //   ~CWorldMap call bound to ??1CWorldMap@@UAE@XZ 0x00506940).
-// Pick-any (EXTRA_RULES 2026-11-24, extended to respells by the 2026-12-15 ruling Q1): as a thin row this object also carries the unit's two
-//   unreferenced NEQ copies std::map<CCharString,long>::map (0x00430345, 54 v 25 B) and vector<CWorldMap::CPlayerPositionInfo>::vector(unsigned)
-//   (0x00515720, 114 v 105 B). Neither is called by this leaf. Both are object-identical (comdat_cmp) to the copies landed 0x005066E0's HEAD object
-//   already emits (PK_DEBT.tsv). A copy-EQ text would change the parent TU 0x005066E0, not this row.
+// Pick-any (EXTRA_RULES 2026-11-24, extended to respells by the 2026-12-15 ruling Q1): as a thin row this object also carries the unit's
+//   unreferenced copy of vector<CWorldMap::CPlayerPositionInfo>::vector(unsigned) (0x00515720, 114 v 105 B), object-identical (comdat_cmp) to
+//   the copy in the object of 0x005066E0. This leaf does not call it. The unit's copies of the map<CCharString, long> constructors equal
+//   their homes 0x00430345, 0x0043019F and 0x00430022.
 #include "../src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp"

@@ -1,5 +1,5 @@
 // std::set::set(const set& x) -- (set<EWeaponClass>) STLport copy constructor with the _Rb_tree copy inline: zero the header proxy, malloc the 0x14-byte header node, then either the empty initialisation (root 0, leftmost = rightmost = header) or the out-of-line _M_copy of x's root with leftmost / rightmost found by walking it; copy the node count
-// Leaf: ??0?$set@
+// Leaf: ??0?$set@W4EWeaponClass@@U?$less@W4EWeaponClass@@@std@@V?$allocator@W4EWeaponClass@@@3@@std@@QAE@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00738DC0, 161 bytes (+ int3 padding), thiscall, `ret 4`, returns this.
 // Identity: set<EWeaponClass> -- proven; evidence: the landed CCombatAbilityBlockingData copy constructor 0x00739760 copies Ego_r.pdb ValidBlockWeaponTypes (set<EWeaponClass>) with it; its _M_copy is 0x00461C63; FableWin.pdb names ??0?$set@W4EWeaponClass@@...@QAE@ABV01@@Z.
 // Label: the manifest's "BinaryTree_Clone" is propagated across byte-identical bodies (the eight rows differ only in the header
@@ -120,6 +120,12 @@ public:
         _M_node_count = __x._M_node_count;
     }
 };
+// Fidelity: scaffolding, not retail. STLport's body of the tree base constructor, compiled for size as its home 0x00451303 is; the copy constructor
+//   below still expands it.
+#pragma optimize("s", on)
+template<> inline _Rb_tree_base<EWeaponClass, allocator<EWeaponClass > >::_Rb_tree_base(const allocator<EWeaponClass >& __a)
+    : _M_header(_M_node_allocator_type(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+#pragma optimize("", on)
 template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
 class set {
 public:

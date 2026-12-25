@@ -1,5 +1,5 @@
 // std::map::map(const map& x) -- (map<long, CCharString>) STLport copy constructor with the _Rb_tree copy inline: zero the header proxy, malloc the 0x18-byte header node, then either the empty initialisation (root 0, leftmost = rightmost = header) or the out-of-line _M_copy of x's root with leftmost / rightmost found by walking it; copy the node count
-// Leaf: ??0?$map@
+// Leaf: ??0?$map@JVCCharString@@U?$less@J@std@@V?$allocator@U?$pair@$$CBJVCCharString@@@std@@@3@@std@@QAE@ABV01@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0062EE80, 161 bytes (+ int3 padding), thiscall, `ret 4`, returns this.
 // Identity: map<long, CCharString> -- proven; evidence: the CCreatureActionBase copy constructor 0x0062EBC0 (it stores the CCreatureActionBase vtable 0x01259D24) copies +0x90 with it: Ego_r.pdb CCreatureActionBase::CutSceneEvents (map<long, CCharString>, Ego_r +0x94 less the 4-byte-smaller retail ActionEvents vector); 0x18-byte nodes; its _M_copy is the shared COMDAT 0x004661C5 whose node constructor 0x00466255 copies the long and copy-constructs the string; FableWin.pdb names ??0?$map@JVCCharString@@...@QAE@ABV01@@Z.
 // Label: the manifest's "CCreatureActionBase_CloneTree" is propagated across byte-identical bodies (the eight rows differ only in the header
@@ -126,6 +126,12 @@ public:
         _M_node_count = __x._M_node_count;
     }
 };
+// Fidelity: scaffolding, not retail. STLport's body of the tree base constructor, compiled for size as its home 0x00450E6E is; the copy constructor
+//   below still expands it.
+#pragma optimize("s", on)
+template<> inline _Rb_tree_base<pair<const long, CCharString>, allocator<pair<const long, CCharString> > >::_Rb_tree_base(const allocator<pair<const long, CCharString> >& __a)
+    : _M_header(_M_node_allocator_type(__a), (_Node*)0) { _M_header._M_data = _M_header.allocate(1); }
+#pragma optimize("", on)
 template <class _Key, class _Compare = less<_Key>, class _Alloc = allocator<_Key> >
 class set {
 public:

@@ -1,0 +1,7 @@
+NOTE	rebuild/src/compiled/00/45/CMaterialDef_CMaterialDef_00455cd1.cpp: 1 declarations added to the local model of CMaterialDef, which has a shared header
+NOTE	rebuild/src/compiled/00/45/COpinionPersonalityDef_COpinionPersonalityDef_00456f71.cpp: new local class CPersonalityTraitsArray (no shared header)
+NOTE	rebuild/src/compiled/00/4e/CTrapDef_CTrapDef_004e3e2a.cpp: 1 declarations added to the local model of CTrapDef, which has a shared header
+NOTE	rebuild/src/compiled/00/50/CWorldMap_CWorldMap_005066e0.cpp: 41 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/src/compiled/00/50/CWorldMap_CWorldMap_00506940.cpp: 41 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/src/compiled/00/51/CWorldMap_vectordeletingdestructor_0051cdf0.cpp: 41 declarations added to the local model of CWorldMap, which has a shared header
+NOTE	rebuild/src/compiled/00/9f/CProfileManager_CProfileManager_009f9160.cpp: new local class _Select1st (no shared header)

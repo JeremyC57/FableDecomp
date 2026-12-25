@@ -1,3 +1,4 @@
+// Leaf: ??0CMaterialDef@@QAE@XZ
 // CMaterialDef::CMaterialDef() -- CParentDefClassBase base, this class's vtable, five empty particle-effect vectors (inline), the blended-effects map (out of line); scalars left uninitialised
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00455CD1, length 81 bytes.
 // Callees: 0x00430370 CParentDefClassBase::CParentDefClassBase, 0x0045336D std::map<long,CBlendedParticleEffectSet>::map
@@ -5,6 +6,9 @@
 // header exists; the PDB layout is shifted down by 4 (retail base 0x3c) and its vectors are 12 bytes. The fifth
 // vector starts at +0x80, past the 8-bit displacement range, so its three stores go through a `lea` base.
 //
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
+#include "stlport/fable_map.h"
 #pragma optimize("s", on)   // the def-class module is size-optimised (disp8 `lea` bases, late argument setup)
 #include "rebuild_abi.h"
 
@@ -18,10 +22,9 @@ template<class T> struct CRetailVector {               // VC6-era Dinkumware vec
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CParentDefClassBase.h"
 
-struct CBlendedEffectsMap {                            // std::map<long, CBlendedParticleEffectSet>: header, count, comparator
-    unsigned char _body[0x0c];
-    CBlendedEffectsMap();                              // 0x0045336D
-};
+class CBlendedParticleEffectSet;
+typedef std::map<long, CBlendedParticleEffectSet > CBlendedEffectsMap;
+template <> std::map<long, CBlendedParticleEffectSet >::map();   // 0x0045336D
 class CMaterialDef : public CParentDefClassBase { public:
     long                FirstHitSound;                       // +0x3c (PDB +0x40)
     long                LastHitSound;                        // +0x40
@@ -36,6 +39,7 @@ class CMaterialDef : public CParentDefClassBase { public:
     CRetailVector<long> BerserkedSwordHitParticleEffect;     // +0x80
     CBlendedEffectsMap  BlendedSwordHitEffects;              // +0x8c   sizeof == 0x98
     CMaterialDef();
+    virtual ~CMaterialDef();   // 0x00455D44
 };
 FABLE_STATIC_ASSERT(sizeof(CMaterialDef) == 0x98);
 CMaterialDef::CMaterialDef()

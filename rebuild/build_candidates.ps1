@@ -3528,7 +3528,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451a03'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool>>, std::less<EOpinionAttitudeType>>'
         Source = '00/45/CActiveFile_OnReadFinished_00451a03.cpp'
         TestSource = '00/45/CActiveFile_OnReadFinished_00451a03_test.cpp'
         PassPattern = 'CActiveFile_00451a03_TEST PASS'
@@ -93900,7 +93900,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00430345'
-        Module = 'std::map<T_00430345>'
+        Module = 'std::map<CCharString, long, std::less<CCharString>>'
         Source = '00/43/std_map_T_00430345_map_00430345.cpp'
         TestSource = '00/43/std_map_T_00430345_map_00430345_test.cpp'
         PassPattern = '00430345_TEST PASS'
@@ -94075,21 +94075,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453309'
-        Module = 'std::map<T_00453309>'
+        Module = 'std::map<EWorldMapNameGraphic, unsigned long, std::less<EWorldMapNameGraphic>>'
         Source = '00/45/std_map_T_00453309_map_00453309.cpp'
         TestSource = '00/45/std_map_T_00453309_map_00453309_test.cpp'
         PassPattern = '00453309_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0045336d'
-        Module = 'std::map<T_0045336d>'
+        Module = 'std::map<long, CBlendedParticleEffectSet, std::less<long>>'
         Source = '00/45/std_map_T_0045336d_map_0045336d.cpp'
         TestSource = '00/45/std_map_T_0045336d_map_0045336d_test.cpp'
         PassPattern = '0045336d_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0045338b'
-        Module = 'std::map<ECombatCreatureType,long,std::less<ECombatCreatureType>,std::allocator<std::pair<ECombatCreatureType const,long>>>'
+        Module = 'std::map<ECombatCreatureType, long, std::less<ECombatCreatureType>>'
         Source = '00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b.cpp'
         TestSource = '00/45/stdmapECombatCreatureTypelongstdlessECombatCreatureTypestdallocatorstdpairEComba_map_0045338b_test.cpp'
         PassPattern = '0045338b_TEST PASS'
@@ -94103,7 +94103,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453429'
-        Module = 'std::map<T_00453429>'
+        Module = 'std::map<ETargetingType, float, std::less<ETargetingType>>'
         Source = '00/45/std_map_T_00453429_map_00453429.cpp'
         TestSource = '00/45/std_map_T_00453429_map_00453429_test.cpp'
         PassPattern = '00453429_TEST PASS'
@@ -94124,21 +94124,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004534a6'
-        Module = 'std::map<T_004534a6>'
+        Module = 'std::map<EOpinionAttitudeType, bool, std::less<EOpinionAttitudeType>>'
         Source = '00/45/std_map_T_004534a6_map_004534a6.cpp'
         TestSource = '00/45/std_map_T_004534a6_map_004534a6_test.cpp'
         PassPattern = '004534a6_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004534c4'
-        Module = 'std::map<EOpinion,float,std::less<EOpinion>,std::allocator<std::pair<EOpinion const,float>>>'
+        Module = 'std::map<EOpinion, float, std::less<EOpinion>>'
         Source = '00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4.cpp'
         TestSource = '00/45/stdmapEOpinionfloatstdlessEOpinionstdallocatorstdpairEOpinionconstfloat_map_004534c4_test.cpp'
         PassPattern = '004534c4_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00453536'
-        Module = 'std::map<EObjectAugmentationType,float,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,float>>>'
+        Module = 'std::map<EObjectAugmentationType, float, std::less<EObjectAugmentationType>>'
         Source = '00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536.cpp'
         TestSource = '00/45/stdmapEObjectAugmentationTypefloatstdlessEObjectAugmentationTypestdallocatorstdp_map_00453536_test.cpp'
         PassPattern = '00453536_TEST PASS'
@@ -94152,7 +94152,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00453572'
-        Module = 'std::map<T_00453572>'
+        Module = 'std::set<EWeaponClass, std::less<EWeaponClass>>'
         Source = '00/45/std_map_T_00453572_map_00453572.cpp'
         TestSource = '00/45/std_map_T_00453572_map_00453572_test.cpp'
         PassPattern = '00453572_TEST PASS'
@@ -94201,14 +94201,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00454ad1'
-        Module = 'std::map<T_00454ad1>'
+        Module = 'std::map<long, CCharString, std::less<long>>'
         Source = '00/45/std_map_T_00454ad1_map_00454ad1.cpp'
         TestSource = '00/45/std_map_T_00454ad1_map_00454ad1_test.cpp'
         PassPattern = '00454ad1_TEST PASS'
     }
     [pscustomobject]@{
         Address = '00454aef'
-        Module = 'std::map<T_00454aef>'
+        Module = 'std::map<CCharString, EGameAction, std::less<CCharString>>'
         Source = '00/45/std_map_T_00454aef_map_00454aef.cpp'
         TestSource = '00/45/std_map_T_00454aef_map_00454aef_test.cpp'
         PassPattern = '00454aef_TEST PASS'
@@ -123523,7 +123523,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450e6e'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, CCharString>>'
         Source = '00/45/global_ListNodeAllocateNode_00450e6e.cpp'
         TestSource = '00/45/global_ListNodeAllocateNode_00450e6e_test.cpp'
         PassPattern = 'LIST_NODE_ALLOC_PASS'
@@ -123572,7 +123572,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451303'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<EWeaponClass>'
         Source = '00/45/global_CListAllocateNode_00451303.cpp'
         TestSource = '00/45/global_CListAllocateNode_00451303_test.cpp'
         PassPattern = 'CLIST_ALLOCATE_PASS'
@@ -123586,14 +123586,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451022'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<ECombatCreatureType const, long>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantG_00451022.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantG_00451022_test.cpp'
         PassPattern = 'LISTNODE_G_PASS'
     }
     [pscustomobject]@{
         Address = '0045121c'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EOpinion const, float>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantM_0045121c.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantM_0045121c_test.cpp'
         PassPattern = 'LISTNODE_M_PASS'
@@ -123614,7 +123614,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450fd5'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<long const, CBlendedParticleEffectSet>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantF_00450fd5.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantF_00450fd5_test.cpp'
         PassPattern = 'LISTNODE_F_PASS'
@@ -123628,7 +123628,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00450f2c'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<CCharString const, EGameAction>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantD_00450f2c.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantD_00450f2c_test.cpp'
         PassPattern = 'LISTNODE_D_PASS'
@@ -123649,14 +123649,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451269'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EObjectAugmentationType const, float>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantN_00451269.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantN_00451269_test.cpp'
         PassPattern = 'LISTNODE_N_PASS'
     }
     [pscustomobject]@{
         Address = '004510e8'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<ETargetingType const, float>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantI_004510e8.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantI_004510e8_test.cpp'
         PassPattern = 'LISTNODE_I_PASS'
@@ -123670,7 +123670,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00430022'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<CCharString const, long>>'
         Source = '00/43/global_QueueInitialize_00430022.cpp'
         TestSource = '00/43/global_QueueInitialize_00430022_test.cpp'
         PassPattern = 'QUEUE_INITIALIZE_PASS'
@@ -123684,14 +123684,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004511cf'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EOpinionAttitudeType const, bool>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantL_004511cf.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantL_004511cf_test.cpp'
         PassPattern = 'LISTNODE_L_PASS'
     }
     [pscustomobject]@{
         Address = '00450f79'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EWorldMapNameGraphic const, unsigned long>>'
         Source = '00/45/global_ListNodeAllocateNodeVariantE_00450f79.cpp'
         TestSource = '00/45/global_ListNodeAllocateNodeVariantE_00450f79_test.cpp'
         PassPattern = 'LISTNODE_E_PASS'
@@ -124007,7 +124007,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0045170f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CCharString>, std::_Select1st<std::pair<long const, CCharString>>, std::less<long>>'
         Source = '00/45/global_ListNodeInit_0045170f.cpp'
         TestSource = '00/45/global_ListNodeInit_0045170f_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124028,21 +124028,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004517bb'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CCharString, std::pair<CCharString const, EGameAction>, std::_Select1st<std::pair<CCharString const, EGameAction>>, std::less<CCharString>>'
         Source = '00/45/global_ListNodeInitD_004517bb.cpp'
         TestSource = '00/45/global_ListNodeInitD_004517bb_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '004517e5'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long>>, std::less<EWorldMapNameGraphic>>'
         Source = '00/45/global_ListNodeInitE_004517e5.cpp'
         TestSource = '00/45/global_ListNodeInitE_004517e5_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '00451835'
-        Module = '_global'
+        Module = 'std::_Rb_tree<long, std::pair<long const, CBlendedParticleEffectSet>, std::_Select1st<std::pair<long const, CBlendedParticleEffectSet>>, std::less<long>>'
         Source = '00/45/global_ListNodeInitF_00451835.cpp'
         TestSource = '00/45/global_ListNodeInitF_00451835_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124056,7 +124056,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451916'
-        Module = '_global'
+        Module = 'std::_Rb_tree<ETargetingType, std::pair<ETargetingType const, float>, std::_Select1st<std::pair<ETargetingType const, float>>, std::less<ETargetingType>>'
         Source = '00/45/global_ListNodeInitI_00451916.cpp'
         TestSource = '00/45/global_ListNodeInitI_00451916_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124077,21 +124077,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004519d9'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinionAttitudeType, std::pair<EOpinionAttitudeType const, bool>, std::_Select1st<std::pair<EOpinionAttitudeType const, bool>>, std::less<EOpinionAttitudeType>>'
         Source = '00/45/global_ListNodeInitL_004519d9.cpp'
         TestSource = '00/45/global_ListNodeInitL_004519d9_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '00451a1a'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EOpinion, std::pair<EOpinion const, float>, std::_Select1st<std::pair<EOpinion const, float>>, std::less<EOpinion>>'
         Source = '00/45/global_ListNodeInitM_00451a1a.cpp'
         TestSource = '00/45/global_ListNodeInitM_00451a1a_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '00451a5b'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EObjectAugmentationType, std::pair<EObjectAugmentationType const, float>, std::_Select1st<std::pair<EObjectAugmentationType const, float>>, std::less<EObjectAugmentationType>>'
         Source = '00/45/global_ListNodeInitN_00451a5b.cpp'
         TestSource = '00/45/global_ListNodeInitN_00451a5b_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124112,14 +124112,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0043019f'
-        Module = '_global'
+        Module = 'std::_Rb_tree<CCharString, std::pair<CCharString const, long>, std::_Select1st<std::pair<CCharString const, long>>, std::less<CCharString>>'
         Source = '00/43/global_LinkedListInitialize_0043019f.cpp'
         TestSource = '00/43/global_LinkedListInitialize_0043019f_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
     }
     [pscustomobject]@{
         Address = '00451876'
-        Module = '_global'
+        Module = 'std::_Rb_tree<ECombatCreatureType, std::pair<ECombatCreatureType const, long>, std::_Select1st<std::pair<ECombatCreatureType const, long>>, std::less<ECombatCreatureType>>'
         Source = '00/45/global_ListNodeInitG_00451876.cpp'
         TestSource = '00/45/global_ListNodeInitG_00451876_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
@@ -124133,7 +124133,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00451add'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EWeaponClass, EWeaponClass, std::_Identity<EWeaponClass>, std::less<EWeaponClass>>'
         Source = '00/45/global_CListInitialize_00451add.cpp'
         TestSource = '00/45/global_CListInitialize_00451add_test.cpp'
         PassPattern = 'LISTNODE_INIT_FAMILY_PASS'
