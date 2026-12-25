@@ -1,4 +1,4 @@
-// CVtable_012b4f84::~CVtable_012b4f84() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
+// CSalBuffer::~CSalBuffer() -- EH-framed destructor: stores the vtable (0x012B4F84), shuts down out of line (@ 0x00C3C720), then the base destructor (out of line @ 0x00C33120)
 // Leaf: ??1CSalBuffer@@UAE@XZ
 // Naming (R1, 2026-12-24): the self was ??1CScriptDefinitionManager@@QAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C331A0, oracle length 79 bytes. Built under /EHsc.

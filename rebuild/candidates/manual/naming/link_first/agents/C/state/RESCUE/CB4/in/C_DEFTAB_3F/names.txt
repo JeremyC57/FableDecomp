@@ -55,3 +55,5 @@
 00452b4d=??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
 00453ef1=??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z
 00453f18=??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+00458017=??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+00476d9d=??$uninitialized_fill_n@PAVCLensFlareElementDef@@IV1@@std@@YIPAVCLensFlareElementDef@@PAV1@IABV1@@Z

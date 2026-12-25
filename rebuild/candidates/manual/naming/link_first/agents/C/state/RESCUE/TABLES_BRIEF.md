@@ -138,3 +138,6 @@ Run `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/local_m
 
 ## trial.lock: take it once, and look when you wait (2026-12-25, main)
 A script that holds lanes/trial.lock must not call another script that takes it (deadlock from 06:24 to 07:06 today). If you wait longer than 10 minutes, look who holds it: `fuser -v lanes/trial.lock`, then `ps -o pid,etime,time,args -p PID`. A holder whose CPU time does not grow is stuck: tell its owner and main; do not kill what is not yours.
+
+## Before every build: no landed row outside the kit may use a name the kit retires (2026-12-25, main; script by CB2)
+`bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/prekit.sh FOLDER` (absolute folder with in.txt = the rows, and HAND0.tsv = address, old name, new name, tab-separated). It has to say "other names 0" and "groups to look at 0"; each row it names joins the kit, or main accepts it. It takes about a minute and changes nothing.

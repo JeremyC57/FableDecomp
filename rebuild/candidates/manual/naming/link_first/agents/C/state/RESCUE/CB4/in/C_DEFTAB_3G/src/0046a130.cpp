@@ -24,11 +24,18 @@
 #include "engine/CAppearanceDef.h"
 #pragma optimize("s", on)
 
-CAppearanceDef::CAppearanceDef()
-{
-}
-
 namespace {
 // Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x0046CDFC, as Fable.exe does.
-void KillOne(CAppearanceDef* p) { p->CAppearanceDef::~CAppearanceDef(); }
+typedef CArray<std::pair<unsigned long, CAnimationEntry> > AnimArray;
+typedef CVectorMap<unsigned long, CAnimationEntry> AnimMap;
+void KillArray(AnimArray* p) { p->~CArray(); }
+void KillMap(AnimMap* p) { p->~CVectorMap(); }
+void KillSet(CAnimationSet* p) { p->~CAnimationSet(); }
+void KillDefBase(CDefClassBase* p) { p->CDefClassBase::~CDefClassBase(); }
+void KillSubDef(CSubDefClassBase* p) { p->CSubDefClassBase::~CSubDefClassBase(); }
+void KillOne(CAppearanceDef* p) { p->~CAppearanceDef(); }
+}
+
+CAppearanceDef::CAppearanceDef()
+{
 }

@@ -9,3 +9,4 @@
 00bb6710=??_GCEngineClothRenderer@@UAEPAXI@Z
 00bc99e0=??_GCEnginePrimitiveManagerLines@@UAEPAXI@Z
 00b80900=??0CEngineSimulationBase@@IAE@XZ
+00b84470=??0CEngineSubPrimitiveRenderer@@QAE@XZ

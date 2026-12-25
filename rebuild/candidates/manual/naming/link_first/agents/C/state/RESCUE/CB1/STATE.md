@@ -460,3 +460,8 @@ Additions (claimed): ATEXIT_1 + 25 rows (0x01229F10..0x0122AA60 under 0099EAE0 "
 pk tool: v12/pk/slots.py TABLE N = slots with home names; hand kit _4 needs home renames per table (CAudioParamBlock, CPooledResource, CVtable_012b8ed4/8e20 = CSalOutput family, 012b9174 = CSalOutputNull)
 - 07:05 main: all 4 LIBPK lists claimed; move C_PKTABLES_1 to front (after DSHOWTAB_1) if it does not stand on BANK_CLASS_1/R1_HEADERS_1; tell main what it stands on. Before each build clash, callkit, local_models, 6b; no landed caller keeps a retired name
 - main AGREED: order _3, DSHOWTAB_1, C_PKTABLES_1 (91 rows v12/pk/pk1a.lst + pk1a.hd), UITABLES_4, ATMOS, EVENT, BANK_CLASS, R1_HEADERS_1, PK2, PK3, rest+27. Do not wait with DSHOWTAB_1 if _3 queues
+
+## 2026-12-25 ~08:55 ORDER of main (owner repeated: tables first, nothing in between)
+C_UITABLES_3, C_DSHOWTAB_1, C_PKTABLES_1, C_UITABLES_4, then the other table kits. Kits or parts that correct no wrong table wait until all tables are done:
+C_SYSTEM_LIST_1, C_BANK_LISTS_2, rows of R1_HEADERS_1 / C_EVENT_LISTS_1 / C_ATMOS_1 that no table row needs (cut when reached, send main the new row numbers then).
+When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, hand-over at the top of lanes/CB4/STATE.md).

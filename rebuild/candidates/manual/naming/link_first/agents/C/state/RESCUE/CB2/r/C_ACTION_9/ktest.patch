@@ -1,0 +1,1553 @@
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionAlertAllNearbyToThing_CCreatureActionAlertAllNearbyToThing_00842370.cpp b/rebuild/src/compiled/00/84/CCreatureActionAlertAllNearbyToThing_CCreatureActionAlertAllNearbyToThing_00842370.cpp
+index 600e03f..2210de2 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionAlertAllNearbyToThing_CCreatureActionAlertAllNearbyToThing_00842370.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionAlertAllNearbyToThing_CCreatureActionAlertAllNearbyToThing_00842370.cpp
+@@ -7,40 +7,31 @@
+ // Shape: the animation name is an implicit conversion temporary built first and re-addressed with `lea`; base arguments
+ // right to left (`push 1 ; push 0`, the zeroed sound pair, the lookup, 0.0f, 0.0f, the owner); the temporary dies after
+ // the base constructor; the two argument words are loaded before `pop edi`, stored after the vtable. `ret 0Ch`.
+-// Layout: retail CCreatureActionBase is 0xa8 bytes; no engine header exists for this class, so `this` is modelled locally.
+-class CThingCreatureBase;
+-class CAnimationEntry;
+-
+-class CCharString { public:                        // one pointer; the defaulted length lets the literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (frame stores before the base call)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-class CCreatureAction_AlertAllNearbyToThing : public CCreatureActionBase { public:   // vtable 0x012736A4
+-    long m_thingToAlertTo;                  // +0xa8: the thing (UID word) the nearby creatures are alerted to
+-    long m_alertRadius;                     // +0xac: the second argument word
+-    virtual void v00();
+-    CCreatureAction_AlertAllNearbyToThing(CThingCreatureBase* owner, long thingToAlertTo, long alertRadius);
+-};
+-
+-CCreatureAction_AlertAllNearbyToThing::CCreatureAction_AlertAllNearbyToThing(CThingCreatureBase* owner, long thingToAlertTo, long alertRadius)
+-    : CCreatureActionBase(owner, 0.0f, 0.0f, GetRandomLoadedAnimation(owner, "ALARM"), CSoundPair(), 0, 1)
+-    , m_thingToAlertTo(thingToAlertTo)
+-    , m_alertRadius(alertRadius)
++// Layout: retail CCreatureActionBase is 0xa8 bytes.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CTHINGAICREATURE
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_AlertAllNearbyToThing.h"
++CCreatureAction_AlertAllNearbyToThing::CCreatureAction_AlertAllNearbyToThing(CThingAICreature& owner, long radius, const CThing& thing)
++    : CCreatureActionBase(owner, 0.0f, 0.0f, GetRandomAnimFromName(owner, "ALARM"), CSoundPair(), 0, 1)
++    , Radius(radius)
++    , Thing(&thing)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_008424f0.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_008424f0.cpp
+index 92303c6..affca05 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_008424f0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_008424f0.cpp
+@@ -8,37 +8,31 @@
+ // initialiser-list entries in declaration order (StayOnLastFrame, Looping and NumberOfTimesToLoop share the zero register).
+ // Naming (NF568, F567-4): self respelled to the Ego_r (0x0051CA00) / FableWin (0x01DDEED0) spelling: the creature by reference
+ //   (AAVCThingCreatureBase, R489-3; the body only forwards it), with every landed PAV / PAVCThing binder rebound in the same unit.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CCharString;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-CAnimationEntry* __fastcall GetAnimationEntry(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+-    bool UseAnimationMovement;              // +0xa8
+-    bool UsePhysics;                        // +0xa9
+-    bool StayOnLastFrame;                   // +0xaa
+-    bool Looping;                           // +0xab
+-    long NumberOfTimesToLoop;               // +0xac
+-    bool AnimMayNeedCameraPositionUpdatedInSpeakAndWait;   // +0xb0
+-    virtual void v00();
+-    CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
+-                                  bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PlayAnimation.h"
+ CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CCharString& animationName, const CSoundPair& sound,
+                                                              bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d)
+-    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetAnimationEntry(&owner, animationName), sound, c, d)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, animationName), sound, c, d)
+     , UseAnimationMovement(useAnimationMovement)
+     , UsePhysics(usePhysics)
+     , StayOnLastFrame(false)
+@@ -46,4 +40,4 @@ CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase&
+     , NumberOfTimesToLoop(0)
+     , AnimMayNeedCameraPositionUpdatedInSpeakAndWait(cameraUpdate)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp
+index cdbb1f7..c46da97 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayAnimation_CCreatureActionPlayAnimation_00842570.cpp
+@@ -2,34 +2,29 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842570, length 106 bytes (+ int3 padding). Vtable 0x01273A0C.
+ // Callees: CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, float, float, CAnimationEntry*, const CSoundPair&, long, long) @ 0x00693B30.
+ // Shape: the 0x008424F0 overload with the animation entry passed in directly (no lookup); `ret 20h`; initialiser-list members.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CCharString;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:   // vtable 0x01273A0C; members = engine header names (PDB +0xb4.. sit 0xc high)
+-    bool UseAnimationMovement;              // +0xa8
+-    bool UsePhysics;                        // +0xa9
+-    bool StayOnLastFrame;                   // +0xaa
+-    bool Looping;                           // +0xab
+-    long NumberOfTimesToLoop;               // +0xac
+-    bool AnimMayNeedCameraPositionUpdatedInSpeakAndWait;   // +0xb0
+-    virtual void v00();
+-    CCreatureAction_PlayAnimation(CThingCreatureBase* owner, CAnimationEntry* animation, const CSoundPair& sound,
+-                                  bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d);
+-};
+-
+-CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase* owner, CAnimationEntry* animation, const CSoundPair& sound,
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION
++#define FABLE_RETAIL_CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PlayAnimation.h"
++CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase& owner, const CAnimationEntry& animation, const CSoundPair& sound,
+                                                              bool useAnimationMovement, bool usePhysics, bool cameraUpdate, long c, long d)
+     : CCreatureActionBase(owner, -1.0f, 1.0f, animation, sound, c, d)
+     , UseAnimationMovement(useAnimationMovement)
+@@ -39,4 +34,4 @@ CCreatureAction_PlayAnimation::CCreatureAction_PlayAnimation(CThingCreatureBase*
+     , NumberOfTimesToLoop(0)
+     , AnimMayNeedCameraPositionUpdatedInSpeakAndWait(cameraUpdate)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842740.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842740.cpp
+index 092fbfc..ac5e0f4 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842740.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842740.cpp
+@@ -4,49 +4,36 @@
+ // float, CAnimationEntry*, const CSoundPair&, long, long) @ 0x00693B30, CCharString::CCharString(const CCharString&) @ 0x0099EC30 (twice).
+ // Shape: `ret 20h`; the zeroed sound pair shares ebx with the later zero stores; Stage / NumberOfTimesToLoop / FrameToFinish /
+ // UseAnimationMovement and the two string members are initialiser-list entries (AmountOfTimeToLoop is left alone); the CCharString
+-// class is modelled locally so its copy constructor stays out of line.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-class CCharString { public:                        // modelled locally: retail calls the out-of-line copy constructor
+-    void* m_pData;
+-    CCharString();                          // 0x0099E4B0
+-    CCharString(const CCharString& other);  // 0x0099EC30
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-CAnimationEntry* __fastcall GetAnimationEntry(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:   // vtable 0x01273B2C; members = PDB names (PDB +0xb4.. sit 0xc high)
+-    long        Stage;                      // +0xa8 EStage
+-    long        NumberOfTimesToLoop;        // +0xac
+-    float       AmountOfTimeToLoop;         // +0xb0
+-    long        FrameToFinish;              // +0xb4
+-    bool        UseAnimationMovement;       // +0xb8
+-    CCharString LoopAnimName;               // +0xbc
+-    CCharString OutOfAnimName;              // +0xc0
+-    virtual void v00();
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase* owner, const CCharString& intoAnimName, const CCharString& loopAnimName,
+-                                               const CCharString& outOfAnimName, long numberOfTimesToLoop, bool useAnimationMovement, long c, long d);
+-};
+-
+-CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase* owner, const CCharString& intoAnimName,
++// copy constructor stays out of line.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
++CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& intoAnimName,
+         const CCharString& loopAnimName, const CCharString& outOfAnimName, long numberOfTimesToLoop, bool useAnimationMovement, long c, long d)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationEntry(owner, intoAnimName), CSoundPair(), c, d)
+-    , Stage(0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, intoAnimName), CSoundPair(), c, d)
++    , Stage(STAGE_INTO)
+     , NumberOfTimesToLoop(numberOfTimesToLoop)
+     , FrameToFinish(0)
+     , UseAnimationMovement(useAnimationMovement)
+     , LoopAnimName(loopAnimName)
+     , OutOfAnimName(outOfAnimName)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp
+index a4b1ee9..f4b4c35 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008427e0.cpp
+@@ -14,78 +14,31 @@
+ // Globals: 0x01375550, the game's frames-per-second long (descriptive name; no PDB data symbol).
+ // Layout: Ego_r.pdb members Stage / NumberOfTimesToLoop / AmountOfTimeToLoop / FrameToFinish / UseAnimationMovement /
+ //   LoopAnimName / OutOfAnimName at PDB +0xB4.., 0xC lower in retail (CCreatureActionBase is 0xA8 bytes here).
+-#define CCreatureActionBase CCreatureActionBasePdb
+-#include "engine/CCreatureActionBase.h"
+-#undef CCreatureActionBase
+-#define CThingCreatureBase CThingCreatureBasePdb
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CMAINGAMECOMPONENT
++#define FABLE_RETAIL_CWORLD
++#define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThingCreatureBase.h"
+-#undef CThingCreatureBase
+-#define CWorld CWorldPdb
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CMainGameComponent.h"
+ #include "engine/CWorld.h"
+-#undef CWorld
+-class CAnimationEntry;
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-    ~CCharString();                                          // 0x0099EAE0
+-    void* m_pStringData;
+-};
+-class CSoundPair {
+-public:
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-    long FirstSound;
+-    long LastSound;
+-};
+-class CThingCreatureBase {
+-public:
+-    virtual ~CThingCreatureBase();
+-};
+-class CWorld {
+-public:
+-    static long __fastcall GetFrame();                       // 0x0049D870
+-};
+-class CMainGameComponent {
+-protected:
+-    static long ConstantFPS;                             // 0x01375550 ?ConstantFPS@CMainGameComponent@@1JA (protected static)
+-public:
+-    static long __fastcall GetConstantFPS() { return ConstantFPS; }   // Ego_r / FableWin ?GetConstantFPS@CMainGameComponent@@SIJXZ (inline)
+-};
+-class CCreatureActionBase {
+-public:
+-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
+-                        long c, long d);                     // 0x00693B30
+-    virtual ~CCreatureActionBase();
+-    unsigned char _pad04[0x18 - 4];
+-    long AnimDelayTime;                                      // +0x18
+-    unsigned char _pad1c[0xa8 - 0x1c];                       // retail sizeof(CCreatureActionBase) 0xA8
+-protected:
+-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
+-                                                                const CCharString& name);   // 0x006924B0
+-};
+-class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase {
+-public:
+-    enum EStage { STAGE_INTO, STAGE_LOOP, STAGE_OUT_OF };
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& intoAnimName,
+-        const CCharString& loopAnimName, const CCharString& outOfAnimName, long numberOfTimesToLoop, bool useAnimationMovement,
+-        long c, long d);
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& intoAnimName,
+-        const CCharString& loopAnimName, const CCharString& outOfAnimName, float amountOfTimeToLoop, bool useAnimationMovement,
+-        long c, long d);
+-private:
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& loopAnimName,
+-        const CCharString& outOfAnimName, long numberOfTimesToLoop, float frameToFinish, bool useAnimationMovement, long c, long d);
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& animName, bool useAnimationMovement,
+-        long c, long d);
+-public:
+-    EStage      Stage;                                       // +0xA8
+-    long        NumberOfTimesToLoop;                         // +0xAC
+-    float       AmountOfTimeToLoop;                          // +0xB0
+-    long        FrameToFinish;                               // +0xB4
+-    bool        UseAnimationMovement;                        // +0xB8
+-    CCharString LoopAnimName;                                // +0xBC
+-    CCharString OutOfAnimName;                               // +0xC0
+-};
+-
++#include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
+ CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner,
+         const CCharString& intoAnimName, const CCharString& loopAnimName, const CCharString& outOfAnimName,
+         float amountOfTimeToLoop, bool useAnimationMovement, long c, long d)
+@@ -100,4 +53,4 @@ CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAni
+     long framesPerSecond = CMainGameComponent::GetConstantFPS();
+     FrameToFinish = (long)(framesPerSecond * AmountOfTimeToLoop + CWorld::GetFrame());
+     AmountOfTimeToLoop = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008428b0.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008428b0.cpp
+index a48abcd..ce0a7fd 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008428b0.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_008428b0.cpp
+@@ -10,65 +10,27 @@
+ //   CCharString::CCharString(const CCharString&) 0x0099EC30 (x2), _ftol2.
+ // Layout: Ego_r.pdb member names, 0xC lower in retail (CCreatureActionBase is 0xA8 bytes here); AnimDelayTime is the base
+ //   member at +0x18 (the landed 0x00842960 clears it the same way, in the body).
+-#define CCreatureActionBase CCreatureActionBasePdb
+-#include "engine/CCreatureActionBase.h"
+-#undef CCreatureActionBase
+-#define CThingCreatureBase CThingCreatureBasePdb
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThingCreatureBase.h"
+-#undef CThingCreatureBase
+-class CAnimationEntry;
+-class CCharString {
+-public:
+-    CCharString(const CCharString& other);                  // 0x0099EC30
+-    ~CCharString();                                          // 0x0099EAE0
+-    void* m_pStringData;
+-};
+-class CSoundPair {
+-public:
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-    long FirstSound;
+-    long LastSound;
+-};
+-class CThingCreatureBase {
+-public:
+-    virtual ~CThingCreatureBase();
+-};
+-class CCreatureActionBase {
+-public:
+-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
+-                        long c, long d);                     // 0x00693B30
+-    virtual ~CCreatureActionBase();
+-    unsigned char _pad04[0x18 - 4];
+-    long AnimDelayTime;                                      // +0x18
+-    unsigned char _pad1c[0xa8 - 0x1c];                       // retail sizeof(CCreatureActionBase) 0xA8
+-protected:
+-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
+-                                                                const CCharString& name);   // 0x006924B0
+-};
+-class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase {
+-public:
+-    enum EStage { STAGE_INTO, STAGE_LOOP, STAGE_OUT_OF };
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& intoAnimName,
+-        const CCharString& loopAnimName, const CCharString& outOfAnimName, long numberOfTimesToLoop, bool useAnimationMovement,
+-        long c, long d);
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& intoAnimName,
+-        const CCharString& loopAnimName, const CCharString& outOfAnimName, float amountOfTimeToLoop, bool useAnimationMovement,
+-        long c, long d);
+-private:
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& loopAnimName,
+-        const CCharString& outOfAnimName, long numberOfTimesToLoop, float frameToFinish, bool useAnimationMovement, long c, long d);
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& animName, bool useAnimationMovement,
+-        long c, long d);
+-public:
+-    EStage      Stage;                                       // +0xA8
+-    long        NumberOfTimesToLoop;                         // +0xAC
+-    float       AmountOfTimeToLoop;                          // +0xB0
+-    long        FrameToFinish;                               // +0xB4
+-    bool        UseAnimationMovement;                        // +0xB8
+-    CCharString LoopAnimName;                                // +0xBC
+-    CCharString OutOfAnimName;                               // +0xC0
+-};
+-
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
+ CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner,
+         const CCharString& loopAnimName, const CCharString& outOfAnimName, long numberOfTimesToLoop, float frameToFinish,
+         bool useAnimationMovement, long c, long d)
+@@ -81,4 +43,4 @@ CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAni
+     , OutOfAnimName(outOfAnimName)
+ {
+     AnimDelayTime = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842960.cpp b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842960.cpp
+index 798c6af..1c0acfc 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842960.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionPlayIntoLoopOutOfAnimation_CCreatureActionPlayIntoLoopOutOfAnimation_00842960.cpp
+@@ -5,46 +5,32 @@
+ // Shape: `ret 14h`; the zeroed sound pair is written with immediates (no spare zero register); Stage and UseAnimationMovement are
+ // initialiser-list entries, the two strings default-constructed members, and the base's AnimDelayTime (+0x18) is cleared in the body
+ // (its store follows the member constructors).
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (register-zeroed stack stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _pad04[0x18 - 4];
+-    long AnimDelayTime;                     // +0x18
+-    unsigned char _pad1c[0xa8 - 0x1c];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-class CCharString { public:                        // modelled locally: retail calls the out-of-line copy constructor
+-    void* m_pData;
+-    CCharString();                          // 0x0099E4B0
+-    CCharString(const CCharString& other);  // 0x0099EC30
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-CAnimationEntry* __fastcall GetAnimationEntry(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { public:   // vtable 0x01273B2C; members = PDB names (PDB +0xb4.. sit 0xc high)
+-    long        Stage;                      // +0xa8 EStage
+-    long        NumberOfTimesToLoop;        // +0xac
+-    float       AmountOfTimeToLoop;         // +0xb0
+-    long        FrameToFinish;              // +0xb4
+-    bool        UseAnimationMovement;       // +0xb8
+-    CCharString LoopAnimName;               // +0xbc
+-    CCharString OutOfAnimName;              // +0xc0
+-    virtual void v00();
+-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase* owner, const CCharString& animName, bool useAnimationMovement, long c, long d);
+-};
+-
+-CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase* owner, const CCharString& animName,
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
++CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& animName,
+         bool useAnimationMovement, long c, long d)
+-    : CCreatureActionBase(owner, -1.0f, 1.0f, GetAnimationEntry(owner, animName), CSoundPair(), c, d)
+-    , Stage(2)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, animName), CSoundPair(), c, d)
++    , Stage(STAGE_OUT_OF)
+     , UseAnimationMovement(useAnimationMovement)
+ {
+     AnimDelayTime = 0;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp b/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp
+index 3a7bfb6..cc19ea7 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionShopkeeperGetOut_CCreatureActionShopkeeperGetOut_00842c70.cpp
+@@ -11,51 +11,31 @@
+ // dword by dword through their memberwise copy constructors.
+ // Layout: Ego_r.pdb TCShop +0xb4, Goods +0xb8, Pos +0xbc, RHSet +0xc8 (0x18 bytes); retail CCreatureActionBase is 0xa8,
+ // so they sit 12 bytes lower (+0xa8 / +0xac / +0xb0 / +0xbc).
+-class CThingCreatureBase;
+-class CTCShop;
+-class CAnimationEntry;
+-
+-class CCharString { public:
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                    // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-const CAnimationEntry& __fastcall GetAnimationFromName(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, const CAnimationEntry& animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-#include "engine/C3DVector.h"
+-
+-class CRightHandedSet { public:                    // 0x18 bytes: two vectors
+-    C3DVector Up;
+-    C3DVector Forward;
+-};
+-
+-class CCreatureAction_ShopkeeperGetOut : public CCreatureActionBase { public:   // vtable 0x01273FCC
+-    CTCShop*        TCShop;                 // +0xa8 (PDB +0xb4)
+-    long            Goods;                  // +0xac (PDB +0xb8)
+-    C3DVector       Pos;                    // +0xb0 (PDB +0xbc)
+-    CRightHandedSet RHSet;                  // +0xbc (PDB +0xc8)
+-    virtual void v00();
+-    CCreatureAction_ShopkeeperGetOut(CThingCreatureBase& owner, CTCShop* shop, const C3DVector& pos, const CRightHandedSet& rhSet, long goods);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ShopkeeperGetOut.h"
+ CCreatureAction_ShopkeeperGetOut::CCreatureAction_ShopkeeperGetOut(CThingCreatureBase& owner, CTCShop* shop, const C3DVector& pos, const CRightHandedSet& rhSet, long goods)
+-    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetAnimationFromName(&owner, "GET_OUT"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "GET_OUT"), CSoundPair(), 0, 0)
+     , TCShop(shop)
+     , Goods(goods)
+     , Pos(pos)
+     , RHSet(rhSet)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp b/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp
+index b3a4f8f..0724a6a 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionDrink_CCreatureActionDrink_00843510.cpp
+@@ -11,56 +11,31 @@
+ //   after the base call; then the vtable store and the two pointer members, each addressed once in edi: PThingToDrink
+ //   (base ctor, vtable, SetPItem(drink)) and the default PThingPreviouslyCarrying (base ctor, vtable).
+ // Layout: Ego_r.pdb puts the pointers at +0xb4/+0xbc (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8): +0xa8/+0xb0 here.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CCharString { public:                        // one pointer; the defaulted length makes a literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer() { }
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_Drink : public CCreatureActionBase { public:   // vtable 0x0127473C
+-    CIntelligentPointer<CThing> PThingToDrink;              // +0xa8 (PDB +0xb4)
+-    CIntelligentPointer<CThing> PThingPreviouslyCarrying;   // +0xb0 (PDB +0xbc)
+-    virtual void v00();
+-    CCreatureAction_Drink(CThingCreatureBase& owner, CThing& drink);   // Ego_r + FableWin ??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
++#define FABLE_RETAIL_CCREATUREACTION_DRINK_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_Drink.h"
+ CCreatureAction_Drink::CCreatureAction_Drink(CThingCreatureBase& owner, CThing& drink)
+-    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetRandomLoadedAnim(&owner, "SCRIPT_HERO_DRINK"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "SCRIPT_HERO_DRINK"), CSoundPair(), 0, 0)
+     , PThingToDrink(&drink)
+     , PThingPreviouslyCarrying()
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp b/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
+index fea4f93..c32fc16 100644
+--- a/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
++++ b/rebuild/src/compiled/00/84/CCreatureActionDowseFire_CCreatureActionDowseFire_00843790.cpp
+@@ -7,52 +7,37 @@
+ // the two intelligent pointers are init-list members constructed from raw pointers (inline converting ctors: base ctor, derived
+ // vtable -- CIntelligentPointer<CThingAICreature> 0x0123E7E0, CIntelligentPointer<CThingBuilding> 0x01244344 -- SetPItem).
+ // Layout: PAICreature / PBuilding / FireNumber at retail +0xa8 / +0xb0 / +0xb8 (PDB +0xb4 / +0xbc / +0xc4).
+-class CThingAICreature;
+-class CThingBuilding;
+-class CThingCreatureBase;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CCharString { public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);    // 0x0099EBF0
+-    ~CCharString();                             // 0x0099EAE0
+-};
+-class CSoundPair { public:                             // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CCreatureActionBase { public:                    // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-CAnimationEntry* __fastcall GetAnimationEntry(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-struct CIntelligentPointerAICreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingAICreature>, vtable 0x0123E7E0
+-    virtual void v00();
+-    CIntelligentPointerAICreature(CThingAICreature* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-struct CIntelligentPointerBuilding : CBaseIntelligentPointer {     // CIntelligentPointer<CThingBuilding>, vtable 0x01244344
+-    virtual void v00();
+-    CIntelligentPointerBuilding(CThingBuilding* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureAction_DowseFire : public CCreatureActionBase { public:   // vtable 0x01274D0C
+-    CIntelligentPointerAICreature PAICreature;  // +0xa8 (PDB +0xb4)
+-    CIntelligentPointerBuilding   PBuilding;    // +0xb0 (PDB +0xbc)
+-    unsigned long                 FireNumber;   // +0xb8 (PDB +0xc4)
+-    virtual void v00();
+-    CCreatureAction_DowseFire(CThingAICreature* creature, CThingBuilding* building, unsigned long fireNumber);
+-};
+-
+-CCreatureAction_DowseFire::CCreatureAction_DowseFire(CThingAICreature* creature, CThingBuilding* building, unsigned long fireNumber)
+-    : CCreatureActionBase((CThingCreatureBase*)creature, -1.0f, 1.0f, GetAnimationEntry((CThingCreatureBase*)creature, "STANDARD_SCARED"), CSoundPair(), 0, 0)
+-    , PAICreature(creature)
+-    , PBuilding(building)
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CTHINGAICREATURE
++#define FABLE_RETAIL_CTHINGBUILDING
++#define FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
++#define FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_CONSTRUCTORS
++#define FABLE_RETAIL_TRESPASSER_CREATURE_POINTER_OWNER_PASS32
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingAICreature.h"
++#include "engine/CThing.h"
++#include "engine/CThingBuilding.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_DowseFire.h"
++CCreatureAction_DowseFire::CCreatureAction_DowseFire(CThingAICreature& creature, CThingBuilding& building, unsigned long fireNumber)
++    : CCreatureActionBase(creature, -1.0f, 1.0f, GetRandomAnimFromName(creature, "STANDARD_SCARED"), CSoundPair(), 0, 0)
++    , PAICreature(&creature)
++    , PBuilding(&building)
+     , FireNumber(fireNumber)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/86/CCreatureActionBeStunned_CCreatureActionBeStunned_00865940.cpp b/rebuild/src/compiled/00/86/CCreatureActionBeStunned_CCreatureActionBeStunned_00865940.cpp
+index 86f2bba..7f614bf 100644
+--- a/rebuild/src/compiled/00/86/CCreatureActionBeStunned_CCreatureActionBeStunned_00865940.cpp
++++ b/rebuild/src/compiled/00/86/CCreatureActionBeStunned_CCreatureActionBeStunned_00865940.cpp
+@@ -11,38 +11,29 @@
+ // Shape: the animation name is an implicit conversion temporary built first and re-addressed with `lea`; base arguments
+ // right to left (0, 0, the zeroed sound pair, the lookup, 0.0f as `push 0`, -1.0f, the owner); the temporary dies after
+ // the base constructor; the argument byte is loaded (`mov cl`) before `pop edi` and stored after the vtable. `ret 8`.
+-// Layout: retail CCreatureActionBase is 0xa8 bytes; no engine header exists for this class, so `this` is modelled locally.
+-class CThingCreatureBase;
+-class CAnimationEntry;
+-
+-class CCharString { public:                        // one pointer; the defaulted length lets the literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (frame stores before the base call)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-class CCreatureAction_BeStunned : public CCreatureActionBase { public:   // vtable 0x01276E24
+-    bool m_stunnedByHero;                   // +0xa8: the flag argument (read back by Initialise @ 0x008EDA10's sibling)
+-    virtual void v00();
+-    CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero);
+-};
+-
++// Layout: retail CCreatureActionBase is 0xa8 bytes.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_BeStunned.h"
+ CCreatureAction_BeStunned::CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero)
+-    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetRandomLoadedAnimation(&owner, "KNOCKDOWN_IDLE"), CSoundPair(), 0, 0)
+-    , m_stunnedByHero(stunnedByHero)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "KNOCKDOWN_IDLE"), CSoundPair(), 0, 0)
++    , Flip(stunnedByHero)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_CCreatureActionStabbedToDeath_0087e7a0.cpp b/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_CCreatureActionStabbedToDeath_0087e7a0.cpp
+index ed54e99..494c87f 100644
+--- a/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_CCreatureActionStabbedToDeath_0087e7a0.cpp
++++ b/rebuild/src/compiled/00/87/CCreatureActionStabbedToDeath_CCreatureActionStabbedToDeath_0087e7a0.cpp
+@@ -5,48 +5,34 @@
+ // vtable slot 89 (`call [eax+164h]`: the sound pair for a name, returned by value through a hidden pointer), GetTableAnimation(CThingCreatureBase*,
+ // const CCharString&) @ 0x006924B0 (register arguments), CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, float, float, CAnimationEntry*,
+ // const CSoundPair&, long, long) @ 0x00693B30, CCharString::~CCharString @ 0x0099EAE0 (twice). Own vtable 0x01277B74.
+-// Shape: `ret 4`; a 0x10-byte frame: both names come from inline helpers returning a CCharString by value, so they are built before any argument
++// Shape: `ret 4`; a 0x10-byte frame: both names are temporaries converted from the literals, so they are built before any argument
+ // is pushed (the sound name first: arguments are evaluated right to left), the sound pair is the hidden-pointer result slot, the two strings are
+ // destroyed after the base call in reverse order and the vtable store follows them.
+-// The PDB header (CCreatureAction_StabbedToDeath.h) flattens the base; modelled locally (retail CCreatureActionBase is 0xa8 bytes).
++// Retail CCreatureActionBase is 0xa8 bytes.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_STABBEDTODEATH_VIRTUAL_MODEL
++#define FABLE_RETAIL_STABTHING_PASS29
+ #include "fable_string.h"
+-class CAnimationEntry;
+-class CSoundPair { public:                         // two sound ids (user constructor: returned through a hidden pointer)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CThingCreatureBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
+-    virtual void v88();
+-    virtual CSoundPair GetSoundPair(const CCharString& name);   // slot 89 (+0x164)
+-};
+-CAnimationEntry* __fastcall GetTableAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-static inline CCharString AnimationName() { return CCharString("STABBED_TO_DEAD", -1); }
+-static inline CCharString SoundName() { return CCharString("DEATH", -1); }
+-class CCreatureAction_StabbedToDeath : public CCreatureActionBase { public:   // vtable 0x01277B74
+-    virtual void v00();
+-    CCreatureAction_StabbedToDeath(CThingCreatureBase& owner);   // Ego_r / FableWin signature (reference; plan 3 kit S2_03)
+-};
+-
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_StabbedToDeath.h"
+ CCreatureAction_StabbedToDeath::CCreatureAction_StabbedToDeath(CThingCreatureBase& owner)
+-    : CCreatureActionBase(&owner, -1.0f, 1.0f, GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
++    : CCreatureActionBase(owner, -1.0f, 1.0f, GetRandomAnimFromName(owner, "STABBED_TO_DEAD"), owner.GetSoundPair("DEATH"), 100, 250)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5200.cpp b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5200.cpp
+index 210447d..7642234 100644
+--- a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5200.cpp
++++ b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5200.cpp
+@@ -8,49 +8,30 @@
+ //   constructor, vtable store and SetPItem(target); GlobalIndex is the last initialiser (third argument slot).
+ // Layout: Ego_r.pdb puts PTarget/GlobalIndex at +0xb4/+0xbc (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8):
+ //   +0xa8/+0xb0 here; no engine header exists for this class.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>: vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_FireMissileTest : public CCreatureActionBase { public:   // vtable 0x01285544
+-    CIntelligentPointer<const CThing> PTarget;   // +0xa8 (PDB +0xb4)
+-    long GlobalIndex;                            // +0xb0 (PDB +0xbc)
+-    virtual void v00();
+-    CCreatureAction_FireMissileTest(CThingCreatureBase* owner, const CThing* target, long globalIndex,
+-                                    CAnimationEntry* animation, float speed, long c, long d);
+-};
+-
+-CCreatureAction_FireMissileTest::CCreatureAction_FireMissileTest(CThingCreatureBase* owner, const CThing* target, long globalIndex,
+-                                                                 CAnimationEntry* animation, float speed, long c, long d)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_FireMissileTest.h"
++CCreatureAction_FireMissileTest::CCreatureAction_FireMissileTest(CThingCreatureBase& owner, const CThing& target, long globalIndex,
++                                                                 const CAnimationEntry& animation, float speed, long c, long d)
+     : CCreatureActionBase(owner, -1.0f, speed, animation, CSoundPair(), c, d)
+-    , PTarget(target)
++    , PTarget(&target)
+     , GlobalIndex(globalIndex)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5280.cpp b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5280.cpp
+index 7abaa10..fc57233 100644
+--- a/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5280.cpp
++++ b/rebuild/src/compiled/00/8d/CCreatureActionFireMissileTest_CCreatureActionFireMissileTest_008d5280.cpp
+@@ -8,49 +8,30 @@
+ //   comes from the second argument slot.
+ // Layout: Ego_r.pdb puts PTarget/GlobalIndex at +0xb4/+0xbc (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8):
+ //   +0xa8/+0xb0 here; no engine header exists for this class.
+-class CThingCreatureBase;
+-class CThing;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<const CThing>: vtable 0x01237F1C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_FireMissileTest : public CCreatureActionBase { public:   // vtable 0x01285544
+-    CIntelligentPointer<const CThing> PTarget;   // +0xa8 (PDB +0xb4)
+-    long GlobalIndex;                            // +0xb0 (PDB +0xbc)
+-    virtual void v00();
+-    CCreatureAction_FireMissileTest(CThingCreatureBase* owner, long globalIndex,
+-                                    CAnimationEntry* animation, float speed, long c, long d);
+-};
+-
+-CCreatureAction_FireMissileTest::CCreatureAction_FireMissileTest(CThingCreatureBase* owner, long globalIndex,
+-                                                                 CAnimationEntry* animation, float speed, long c, long d)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_FireMissileTest.h"
++CCreatureAction_FireMissileTest::CCreatureAction_FireMissileTest(CThingCreatureBase& owner, long globalIndex,
++                                                                 const CAnimationEntry& animation, float speed, long c, long d)
+     : CCreatureActionBase(owner, -1.0f, speed, animation, CSoundPair(), c, d)
+     , PTarget(0)
+     , GlobalIndex(globalIndex)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp b/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp
+index 29c051c..900c8fa 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionDie_CCreatureActionDie_008ed650.cpp
+@@ -8,50 +8,36 @@
+ // const CCharString&) @ 0x006924B0 (register arguments), CCreatureActionBase::CCreatureActionBase(CThingCreatureBase*, float, float, CAnimationEntry*,
+ // const CSoundPair&, long, long) @ 0x00693B30, CCharString::~CCharString @ 0x0099EAE0 (twice). Own vtable 0x01287FC4.
+ // Shape: `ret 8`; the shape of CCreatureAction_StabbedToDeath's constructor 0x0087E7A0 plus the flag byte at +0xa8, an initialiser stored before the
+-// vtable store; a 0x10-byte frame: both names come from inline helpers returning a CCharString by value, so they are built before any argument
++// vtable store; a 0x10-byte frame: both names are temporaries converted from the literals, so they are built before any argument
+ // is pushed (the sound name first: arguments are evaluated right to left), the sound pair is the hidden-pointer result slot, the two strings are
+ // destroyed after the base call in reverse order and the vtable store follows them.
+-// No engine header used (the PDB headers flatten the base); modelled locally (retail CCreatureActionBase is 0xa8 bytes).
++// Retail CCreatureActionBase is 0xa8 bytes.
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHING_ORIGINAL_VTABLE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_DIE
++#define FABLE_RETAIL_ACTION_DIE_CLONE_PASS33
++#define FABLE_RETAIL_CCREATUREACTION_DIE_RTTI_DECLS
+ #include "fable_string.h"
+-class CAnimationEntry;
+-class CSoundPair { public:                         // two sound ids (user constructor: returned through a hidden pointer)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-class CThingCreatureBase { public:
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23();
+-    virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
+-    virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47();
+-    virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55();
+-    virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63();
+-    virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71();
+-    virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79();
+-    virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87();
+-    virtual void v88();
+-    virtual CSoundPair GetSoundPair(const CCharString& name);   // slot 89 (+0x164)
+-};
+-CAnimationEntry* __fastcall GetTableAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
+-};
+-
+-static inline CCharString AnimationName() { return CCharString("STANDARD_DIE", -1); }
+-static inline CCharString SoundName() { return CCharString("DEATH", -1); }
+-class CCreatureAction_Die : public CCreatureActionBase { public:             // vtable 0x01287FC4
+-    bool Violent;                           // +0xa8
+-    virtual void v00();
+-    CCreatureAction_Die(CThingCreatureBase& owner, bool violent);
+-};
+-
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_Die.h"
+ CCreatureAction_Die::CCreatureAction_Die(CThingCreatureBase& owner, bool violent)
+-    : CCreatureActionBase(&owner, -1.0f, 0.0f, GetTableAnimation(&owner, AnimationName()), owner.GetSoundPair(SoundName()), 100, 250)
+-    , Violent(violent)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, "STANDARD_DIE"), owner.GetSoundPair("DEATH"), 100, 250)
++    , Flip(violent)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp b/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp
+index b2abc34..6bc40c4 100644
+--- a/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp
++++ b/rebuild/src/compiled/00/91/CCreatureActionPickUpGoods_CCreatureActionPickUpGoods_00916590.cpp
+@@ -10,48 +10,31 @@
+ // Shape: with the 0.0f speed among the arguments every zero stays an immediate (`push 0` x3 and the two CSoundPair
+ //   stores; the same source with 1.0f shares one eax zero, see 0x007EE7E0); the name reference argument is loaded into edx first; after the base call and the vtable store the
+ //   PThingToPickUp member runs its out-of-line base constructor, its vtable store and SetPItem(goods) (inline converting ctor).
+-class CThingCreatureBase;
+-class CThing;
+-class CCharString;
+-class CAnimationEntry;
+-class CBaseObject;
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-struct CBaseIntelligentPointer {            // 8 bytes: vtable + item pointer
+-    virtual void v00();
+-    CBaseObject* m_pItem;                   // +4
+-    CBaseIntelligentPointer();              // 0x00A01B10
+-    void SetPItem(CBaseObject* item);       // 0x00A01B90
+-};
+-
+-template <class T>
+-class CIntelligentPointer : public CBaseIntelligentPointer { public:   // CIntelligentPointer<CThing>: vtable 0x01238C6C
+-    virtual void v00();
+-    CIntelligentPointer(T* item) { SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_PickUpGoods : public CCreatureActionBase { public:   // vtable 0x0128FBF4
+-    CIntelligentPointer<CThing> PThingToPickUp;     // +0xa8 (PDB +0xb4)
+-    virtual void v00();
+-    CCreatureAction_PickUpGoods(CThingCreatureBase* owner, CThing* goods, const CCharString& animation);
+-};
+-
+-CCreatureAction_PickUpGoods::CCreatureAction_PickUpGoods(CThingCreatureBase* owner, CThing* goods, const CCharString& animation)
+-    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomLoadedAnim(owner, animation), CSoundPair(), 0, 0)
+-    , PThingToPickUp(goods)
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_TYPED_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_PickUpGoods.h"
++CCreatureAction_PickUpGoods::CCreatureAction_PickUpGoods(CThingCreatureBase& owner, CThing& goods, const CCharString& animation)
++    : CCreatureActionBase(owner, -1.0f, 0.0f, GetRandomAnimFromName(owner, animation), CSoundPair(), 0, 0)
++    , PThingToPickUp(&goods)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp b/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp
+index e1e8a24..b979a54 100644
+--- a/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp
++++ b/rebuild/src/compiled/00/94/CCreatureActionGetItemOutOfPocket_CCreatureActionGetItemOutOfPocket_00945410.cpp
+@@ -9,38 +9,28 @@
+ //   (second argument slot).
+ // Layout: Ego_r.pdb puts ItemDefIndex at +0xb4 (PDB CCreatureActionBase 0xb4 bytes, retail 0xa8): +0xa8 here; no
+ //   engine header exists for this class.
+-class CThingCreatureBase;
+-class CAnimationEntry;
+-
+-class CCharString { public:                        // one pointer; the defaulted length makes a literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                                     // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-CAnimationEntry* __fastcall GetRandomLoadedAnim(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
+-
+-class CCreatureActionBase { public:                // retail sizeof 0xa8
+-    virtual void v00();
+-    unsigned char _body[0xa8 - 4];
+-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation,
+-                        const CSoundPair& sound, long c, long d);                 // 0x00693B30
+-};
+-
+-class CCreatureAction_GetItemOutOfPocket : public CCreatureActionBase { public:   // vtable 0x01292BC4
+-    long ItemDefIndex;                      // +0xa8 (PDB +0xb4)
+-    virtual void v00();
+-    CCreatureAction_GetItemOutOfPocket(CThingCreatureBase& owner, long itemDefIndex);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_GetItemOutOfPocket.h"
+ CCreatureAction_GetItemOutOfPocket::CCreatureAction_GetItemOutOfPocket(CThingCreatureBase& owner, long itemDefIndex)
+-    : CCreatureActionBase(&owner, -1.0f, 0.5f, GetRandomLoadedAnim(&owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
++    : CCreatureActionBase(owner, -1.0f, 0.5f, GetRandomAnimFromName(owner, "ST_GET_ITEM_OUT_OF_POCKET"), CSoundPair(), 0, 0)
+     , ItemDefIndex(itemDefIndex)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h
+new file mode 100644
+index 0000000..c5261b9
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_AlertAllNearbyToThing.h
+@@ -0,0 +1,19 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_ALERTALLNEARBYTOTHING_H
++#define FABLE_ENGINE_CCREATUREACTION_ALERTALLNEARBYTOTHING_H
++// CCreatureAction_AlertAllNearbyToThing (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012736A4, 70 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
++// Names and order: FableWin.pdb and Ego_r.pdb class records. 
++class CThingAICreature;
++#include "engine/CCreatureActionBase.h"
++class CThing; class CThingCreatureBase;
++class CCreatureAction_AlertAllNearbyToThing : public CCreatureActionBase {
++public:
++    CCreatureAction_AlertAllNearbyToThing(CThingAICreature& owner, long radius, const CThing& thing);   // 0x00842370
++    virtual CCreatureActionBase* Clone() const;
++    virtual void PerformAction();
++protected:
++    long Radius;                      // +0xa8
++    const CThing* Thing;              // +0xac
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_AlertAllNearbyToThing) == 0xb0);
++#endif
+diff --git a/b/rebuild/include/engine/CCreatureAction_BeStunned.h b/rebuild/include/engine/CCreatureAction_BeStunned.h
+new file mode 100644
+index 0000000..9c418b0
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_BeStunned.h
+@@ -0,0 +1,21 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_BESTUNNED_H
++#define FABLE_ENGINE_CCREATUREACTION_BESTUNNED_H
++// CCreatureAction_BeStunned (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01276E24, 70 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
++// Names and order: FableWin.pdb and Ego_r.pdb class records. 
++#include "engine/CCreatureActionBase.h"
++class CThing; class CThingCreatureBase;
++class CCreatureAction_BeStunned : public CCreatureActionBase {
++public:
++    CCreatureAction_BeStunned(CThingCreatureBase& owner, bool stunnedByHero);   // 0x00865940
++    virtual CCreatureActionBase* Clone() const;
++    virtual long GetAnimDelayTime() const;   // FableWin.pdb only
++    virtual long GetAnimationTransitionInTime() const;   // FableWin.pdb only
++    virtual void Initialise();
++    virtual void OnAnimationLoaded();
++    virtual void PerformAction();   // FableWin.pdb only
++protected:
++    bool Flip;    // +0xa8
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BeStunned) == 0xac);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_DowseFire.h b/rebuild/include/engine/CCreatureAction_DowseFire.h
+index ee6d70b..82dad6f 100644
+--- a/rebuild/include/engine/CCreatureAction_DowseFire.h
++++ b/rebuild/include/engine/CCreatureAction_DowseFire.h
+@@ -24,6 +24,11 @@ class CThingAICreature;
+ class CThingBuilding;
+ #endif
+ class CCreatureAction_DowseFire : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_DOWSEFIRE_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_DowseFire(CThingAICreature& creature, CThingBuilding& building, unsigned long fireNumber);   // 0x00843790
++#endif
+ public:
+ #ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+     CCreatureAction_DowseFire();
+@@ -45,10 +50,10 @@ public:
+     unsigned long FireNumber;                                // +0xb8
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_DowseFire) == 0xbc);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, PAICreature) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, PBuilding) == 0xb0);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_DowseFire, FireNumber) == 0xb8);
++FABLE_STATIC_ASSERT_AT(48, sizeof(CCreatureAction_DowseFire) == 0xbc);
++FABLE_STATIC_ASSERT_AT(49, offsetof(CCreatureAction_DowseFire, PAICreature) == 0xa8);
++FABLE_STATIC_ASSERT_AT(50, offsetof(CCreatureAction_DowseFire, PBuilding) == 0xb0);
++FABLE_STATIC_ASSERT_AT(51, offsetof(CCreatureAction_DowseFire, FireNumber) == 0xb8);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_DowseFire {
+diff --git a/rebuild/include/engine/CCreatureAction_Drink.h b/rebuild/include/engine/CCreatureAction_Drink.h
+index f567787..0e71637 100644
+--- a/rebuild/include/engine/CCreatureAction_Drink.h
++++ b/rebuild/include/engine/CCreatureAction_Drink.h
+@@ -5,6 +5,11 @@
+ #include "engine/CIntelligentPointer.h"
+ class CThing;
+ class CCreatureAction_Drink : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRINK_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_Drink(CThingCreatureBase& owner, CThing& drink);   // 0x00843510
++#endif
+ public:
+ #ifdef FABLE_TEST_CREATURE_ACTION_LIFETIME
+     CCreatureAction_Drink();
+@@ -19,7 +24,7 @@ private:
+     CIntelligentPointer<CThing> PThingToDrink;
+     CIntelligentPointer<CThing> PThingPreviouslyCarrying;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_Drink) == 0xb8);
++FABLE_STATIC_ASSERT_AT(22, sizeof(CCreatureAction_Drink) == 0xb8);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_Drink = 0xc4.
+@@ -72,10 +77,10 @@ public:
+ };
+ #pragma pack(pop)
+ 
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_Drink) == 0xb8);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_Drink, __vftable) == 0x0);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_Drink, PThingToDrink) == 0xa8);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_Drink, PThingPreviouslyCarrying) == 0xb0);
++FABLE_STATIC_ASSERT_AT(75, sizeof(CCreatureAction_Drink) == 0xb8);
++FABLE_STATIC_ASSERT_AT(76, offsetof(CCreatureAction_Drink, __vftable) == 0x0);
++FABLE_STATIC_ASSERT_AT(77, offsetof(CCreatureAction_Drink, PThingToDrink) == 0xa8);
++FABLE_STATIC_ASSERT_AT(78, offsetof(CCreatureAction_Drink, PThingPreviouslyCarrying) == 0xb0);
+ 
+ #endif
+ #endif // FABLE_ENGINE_CCREATUREACTION_DRINK_H
+diff --git a/b/rebuild/include/engine/CCreatureAction_FireMissileTest.h b/rebuild/include/engine/CCreatureAction_FireMissileTest.h
+new file mode 100644
+index 0000000..5da4f9b
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_FireMissileTest.h
+@@ -0,0 +1,20 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_FIREMISSILETEST_H
++#define FABLE_ENGINE_CCREATUREACTION_FIREMISSILETEST_H
++// CCreatureAction_FireMissileTest (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01285544, 70 slots: slot 0 the deleting destructor; the own functions carry their slot below, the other slots are the base's.
++// Names and order: FableWin.pdb and Ego_r.pdb class records. 
++#include "engine/CCreatureActionBase.h"
++#include "engine/CIntelligentPointer.h"
++class CThing; class CThingCreatureBase;
++class CCreatureAction_FireMissileTest : public CCreatureActionBase {
++public:
++    CCreatureAction_FireMissileTest(CThingCreatureBase& owner, const CThing& target, long globalIndex, const CAnimationEntry& animation, float speed, long c, long d);   // 0x008D5200
++    CCreatureAction_FireMissileTest(CThingCreatureBase& owner, long globalIndex, const CAnimationEntry& animation, float speed, long c, long d);   // 0x008D5280
++    virtual CCreatureActionBase* Clone() const;
++    virtual void PerformAction();
++protected:
++    CIntelligentPointer<const CThing> PTarget;    // +0xa8
++    long GlobalIndex;                             // +0xb0
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_FireMissileTest) == 0xb4);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_PickUpGoods.h b/rebuild/include/engine/CCreatureAction_PickUpGoods.h
+index 9a0b135..5f5db67 100644
+--- a/rebuild/include/engine/CCreatureAction_PickUpGoods.h
++++ b/rebuild/include/engine/CCreatureAction_PickUpGoods.h
+@@ -18,16 +18,25 @@
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
+ class CCreatureAction_PickUpGoods : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CONSTRUCTORS
++public:
++    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
++    CCreatureAction_PickUpGoods(CThingCreatureBase& owner, CThing& goods, const CCharString& animation);   // 0x00916590
++#endif
+ public:
+     virtual void PerformAction();                                         // slot 3 0x00848730 ?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
+     virtual unsigned long GetAnimExtraFlags() const;                      // slot 10 0x00916600 ?GetAnimExtraFlags@CCreatureAction_PickUpGoods@@UBEKXZ
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00916710 ?Clone@CCreatureAction_PickUpGoods@@UBEPAVCCreatureActionBase@@XZ
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_TYPED_MEMBERS
++    CIntelligentPointer<CThing> PThingToPickUp;              // +0xa8
++#else
+     unsigned char PThingToPickUp[0x8];                       // +0xa8 CIntelligentPointer<CThing>
++#endif
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PickUpGoods) == 0xb0);
+-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PickUpGoods, PThingToPickUp) == 0xa8);
++FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_PickUpGoods) == 0xb0);
++FABLE_STATIC_ASSERT_AT(30, offsetof(CCreatureAction_PickUpGoods, PThingToPickUp) == 0xa8);
+ #else
+ #pragma pack(push, 1)
+ class CCreatureAction_PickUpGoods {

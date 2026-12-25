@@ -116,3 +116,6 @@ C_CTCTAB_5 2cadc8f649a55e30e9fae898237f4a7339068652 accepted
 C_DEFTAB_1 3e1f00700b220b78be16517994a4c309bdb09d7b withdrawn (CDefStringArray stands in two files: local_models.py STOP)
 C_MODETAB_3 00b61a67bf940fe29962706edf51f6c19ab2bf55 accepted
 C_DEFTAB_1 13003ce7833d08e7a6d5e158959fed9c37a6ed80 accepted
+C_PRIMTAB_1 3ae64c5d0f68e5e6ff19db394ac8f6a003b1e3b3 accepted
+C_CTCTAB_4 d50fe358f88e908a845e96dc2c81b73f4105bdc9 accepted (gate on the second machine)
+C_UITABLES_3 27388416a41ec53f5834a653bbe073e3014e0eee accepted

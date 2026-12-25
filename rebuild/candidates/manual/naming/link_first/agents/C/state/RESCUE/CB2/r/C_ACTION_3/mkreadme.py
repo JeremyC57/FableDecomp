@@ -46,7 +46,7 @@ npl='| Row | Local classes at HEAD that are gone | Local classes that stay |\n|-
 ne='\n'.join('- %s'%h for h in new)
 one=[q[0] for q in HN]
 open(M+'readme.txt','w').write(f'''[title]
-{n} class tables of the creature actions get their whole list of functions, third part
+{n} class tables of the creature actions get their whole list of functions, fifth part
 [intro]
 Account C link-first kit, from A's list of wrong and short class tables (group ACTION). No function changes: every row's own bytes are Fable.exe's before and after.
 [more]

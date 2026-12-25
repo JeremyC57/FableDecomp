@@ -9,8 +9,7 @@
 // name setter: the float argument copied as an integer move to +0x114, then the owner's position copied through
 // `lea ecx,[esi+118h]` (C3DVector with a user copy constructor and the implicit assignment). `ret 0Ch`: three
 // arguments. Vtable 0x01281024.
-// Layout: engine/CCreatureAction_ScorpionCharge.h places ChargeDistance at +0x12c / StartPos at +0x130 (PDB
-// CCombatActionBase is 0x12c bytes, retail 0x114), so `this` is modelled locally 24 bytes lower.
+// Layout: ChargeDistance +0x114, StartPos +0x118 (PDB +0x12c / +0x130; the PDB CCombatActionBase is 0x12c bytes, retail 0x114).
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

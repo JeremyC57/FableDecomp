@@ -18,6 +18,9 @@ class CCodaRefCounter : public CCodaObject {
 public:
     CCodaRefCounter();
     ~CCodaRefCounter();
+#ifdef FABLE_RETAIL_CSALBUFFER_METHODS
+    virtual void Release();                        // slot 1 of the class table 0x012B5860: 0x00C3C5B0, empty; CSalBufferBase and CSalBuffer override it
+#endif
     bool IncRefCount();
     void DecRefCount();
 #ifdef FABLE_RETAIL_CSALBUFFERBASE_ISUSED
