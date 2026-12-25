@@ -1,0 +1,30 @@
+@@ -26,17 +26,18 @@
+ (B and A, 2026-12-22) `--eh --funclet HEX` (first arguments, with no other option): for an EH funclet row whose parent function moves into a unit
+ (funclet_row.py says which rows). The leaf is the parent; leafeq_eh.py compares the leaf's section and every section tied to it."""
+ import sys, os
+ from objeq_rename import coff, N
+ if '--eh' in sys.argv[1:]:
+     import leafeq_eh; sys.exit(leafeq_eh.main(sys.argv[1:]))
+ retail = None
+ daddr = None
+-nsym = None; vtab = ''
+-while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table'):
++nsym = None; vtab = ''; tsite = None
++while len(sys.argv) > 2 and sys.argv[1] in ('--retail-addr', '--data-addend', '--number-symbol', '--class-table', '--text-site'):
+     if sys.argv[1] == '--retail-addr': retail = int(sys.argv[2], 16); del sys.argv[1:3]
+     elif sys.argv[1] == '--number-symbol': nsym = sys.argv[2:6]; del sys.argv[1:6]
++    elif sys.argv[1] == '--text-site': tsite = sys.argv[2:8]; del sys.argv[1:8]
+     elif sys.argv[1] == '--class-table': vtab = sys.argv[2]; del sys.argv[1:3]
+     else: daddr = (sys.argv[2], sys.argv[3]); del sys.argv[1:4]
+ h, n, hl, nl = sys.argv[1:5]
+@@ -67,6 +68,10 @@
+ unused = [o for o in at if not any(q == o and x == at[o][0] for q, _, x in hr)]
+ if unused: bad.append('per-offset map lines that name no relocation of HEAD: ' + ' '.join('+0x%x' % o for o in unused))
+ nused = []
++if tsite:
++    import text_site
++    tok, nused, tbad = text_site.accept(*tsite, coff(h), coff(n), hl, nl); bad += tbad
++    hr2 = [(o, t, tok[o][1]) if o in tok else (o, t, x) for o, t, x in hr2]
+ if nsym:
+     import number_symbol
+     nok, nused, nbad = number_symbol.accept(*nsym, coff(h), coff(n), hl, nl, vtab); bad += nbad
