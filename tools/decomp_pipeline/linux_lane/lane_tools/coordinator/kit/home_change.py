@@ -134,6 +134,10 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004e11f8',   # ~CTavernGameSpotTheAdditionDef, compiler-generated in both PDBs, tc_register.obj (kit C_DEFTAB_3F, account C)
        '0073e9d0',   # CAnimFilterOf2Groups(const CCharString&, const CCharString&) (C_MODETAB_2): FableWin takes it from tc_creature_mode_manager.obj; inline in the constructors 0x0073FEA0, 0x009380E0 and 0x009381B0, the last two of ai_state_group_uses_seat.obj; no reference to the address in Fable.exe
        '00453ef1', '00453f18',   # operator= of CCombatAbilityMeleeAttackData and CCombatAbilityData (C_DEFTAB_3F): compiler-generated in both PDBs, 39 bytes in Ego_r's definition_manager.obj as in Fable.exe; plain member copies, called from the Copy bodies and operator= of the combat ability definitions
+       '00b84030',   # ~CEngineClothSimulationAnimatedMesh (C_PRIMTAB_2): compiler-generated in both PDBs; the deleting destructor 0x00B84190 has the same body in place, that of the derived 2D class 0x00B841E0 calls it
+       '00bc5420',   # ~CEnginePrimitiveManagerParticleLineGroup (C_PRIMTAB_1): compiler-generated in both PDBs; the one caller is its deleting destructor 0x00BC5400
+       '00b3eb90',   # ~CEngineVSConstantLayoutRepeatedMesh (C_PRIMTAB_4): compiler-generated in both PDBs; FableWin takes it from engine_resource_manager.obj, the class's functions stand in engine_vs_layout_repeated_mesh.obj
+       '004e9627',   # CObjectAugmentationParticleSet() (C_DEFTAB_3G): written by hand, inline: expanded in CWeaponDef's constructor 0x004E2612, called in 0x004E9550; FableWin has it in tc_register.obj, a file that only uses the class
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

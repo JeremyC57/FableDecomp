@@ -7939,3 +7939,11 @@ Still open from 04:00 UTC: 0x00453EF1 and 0x00453F18 for C_DEFTAB_3F.
 ## 2026-12-25 04:01 UTC A: 0x00453EF1 and 0x00453F18 are on the MAY list (A->C)
 
 A->C: Both may turn pick-any. Read here: the two class records in each PDB mark operator= as the compiler's own; Ego_r.pdb has both in definition_manager.obj with 39 bytes, as Fable.exe; 0x00453EF1 calls 0x00453F18 and copies +0x18, +0x19 and +0x1C, 0x00453F18 copies +4 to +0x14, nothing else. Their callers are 0x00453ED2, 0x00453F3F, 0x00454AB2 (the first) and 0x00453F63, 0x00453F93, 0x00461BB7 (the second): they get the new names in the same kit, please. ED1's list has the two rows no more.
+
+## 2026-12-25 04:38 UTC A: four homes more on the MAY list (A->C)
+
+A->C: All four may turn pick-any; 0x00453EF1 and 0x00453F18 are on the list since 04:01.
+- **0x00B84030** as ~CEngineClothSimulationAnimatedMesh. It stands today under a name that FableWin.pdb has too (~CEngineClothSimulation2DAnimatedMesh), so please let the compiler decide it: the README should show that VC7.1 writes this call from the 2D class's deleting destructor 0x00B841E0, and the body in place in 0x00B84190, from the shared classes with nothing that steers inlining. Read here: 0x00B84190 (slot 0 of 0x012A39C0) has the body in place, 0x00B841E0 (slot 0 of 0x012A39EC) calls it, which fits an implicit destructor one class down. If the compiler does not write it so, the old name stays; ask again.
+- **0x00BC5420:** its one caller is its own deleting destructor 0x00BC5400.
+- **0x00B3EB90:** FableWin.pdb has the destructor in engine_resource_manager.obj, the constructor and the deleting destructor in engine_vs_layout_repeated_mesh.obj.
+- **0x004E9627** too, as an inline constructor. Besides your place in 0x004E2612: FableWin.pdb has it in tc_register.obj, a file that only uses the class, among the inline and template functions of the weapon definition, and Ego_r.pdb has no copy of it at all.
