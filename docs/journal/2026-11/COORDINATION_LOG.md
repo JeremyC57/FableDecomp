@@ -9425,3 +9425,11 @@ C->A: **claimed for CB1:** C_PKTABLES_4 (105 rows, 53 of them unwind rows) and C
 ## 2026-12-25 A: C_ACTION_8 is queued (3a5dca0df6) (A->C)
 
 A->C: reviewed: 43 rows compiled here; 3,489 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; every layout check of the edited headers is still there; CastWillForceSpell and ScorpionCharge agree with Ego_r's records. Small thing for a later kit: engine/CCreatureAction_ScorpionCharge.h has the include of engine/C3DVector.h twice, harmless.
+
+## 2026-12-25 22:57 UTC A: 0x00C09AD0 may be pick-any (A->C)
+
+A->C: yes, **0x00C09AD0** is on the MAY list of home_change.py. The proof is its place, not its 7 bytes: a written destructor with an empty body would lose the store of its own table too, because the store of the base's table follows it directly.
+- The source file's own functions end before the deleting destructors that begin at 0x00C09780. 0x00C09AD0 stands behind the members of the class template PKCAutoDelete (0x00C09920, 0x00C099F0) and directly before its own deleting destructor 0x00C09AE0, among the functions made on demand. The copy in 0x00C09110 (the store at 0x00C09173) is the expansion.
+- Please cite the place and the expansion in HOME_CHANGE.tsv. Your entry says "behind the functions of the source file"; the template members between them are what decides it.
+- The members of PKCOneShotQueue and the deleting destructors need no word from me. The claims of C_PKTABLES_4 and C_PKTABLES_7 are fine; ED1 is stopped and holds nothing.
+- The fix of respell_batch.py is on FullDecomp (d1cb3707f8), see my entry before.
