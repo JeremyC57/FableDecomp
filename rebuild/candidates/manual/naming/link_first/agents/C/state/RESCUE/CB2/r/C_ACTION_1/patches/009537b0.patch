@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_009537b0.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_009537b0.cpp
+index 1e532dd..dbdd087 100644
+--- a/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_009537b0.cpp
++++ b/rebuild/src/compiled/00/95/CCreatureActionDragonBurninateInto_CCreatureActionDragonBurninateInto_009537b0.cpp
+@@ -58,6 +58,9 @@
+ #define FABLE_RETAIL_CDEFINITIONMANAGER
+ #define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO
++// Class table (account C, 2026-12-25): the switches give the class its whole list of virtual functions.
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+ #include "fable_string.h"
+ #include "engine/C3DVector.h"
+ #include "engine/CThing.h"
+@@ -78,3 +81,7 @@ CCreatureAction_DragonBurninateInto::CCreatureAction_DragonBurninateInto(CThingC
+     , FlameEndPos(flame_end_pos)
+ {
+ }
++
++namespace {
++void ReferenceDestructor(CCreatureAction_DragonBurninateInto& action) { action.CCreatureAction_DragonBurninateInto::~CCreatureAction_DragonBurninateInto(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

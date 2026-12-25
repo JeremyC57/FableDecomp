@@ -1,0 +1,21 @@
+// Leaf: ??0CMovie@NUISystem@@QAE@ABV01@@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_CIVCOUNTEDPOINTER
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+#define FABLE_RETAIL_CCHANGINGSTATECOMPONENT_COPY_CTOR
+#define FABLE_RETAIL_CMOVIE
+#define FABLE_RETAIL_CMOVIE_MEMBERS
+#define FABLE_RETAIL_CMOVIE_FORWARDS
+#define FABLE_RETAIL_CMOVIE_OVERRIDES
+#include "engine/CMovie.h"
+namespace NUISystem {
+CMovie::CMovie(const CMovie& other)
+    : CChangingStateComponent(other)
+    , Playing(false)
+    , AttempToPlay(false)
+{
+    GetDataFromDef();
+}
+}

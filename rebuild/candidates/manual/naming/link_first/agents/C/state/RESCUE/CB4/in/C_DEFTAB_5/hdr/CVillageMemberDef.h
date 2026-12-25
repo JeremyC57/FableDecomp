@@ -30,8 +30,8 @@ public:
     bool          NeedsVillageToFunctionCorrectly;           // +0x25
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CVillageMemberDef) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CVillageMemberDef) == 0x26);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
 #else
 #pragma pack(push, 1)
 class CVillageMemberDef {

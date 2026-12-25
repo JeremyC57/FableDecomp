@@ -1,0 +1,7 @@
+00b99d90=??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bb6710=??_GCEngineClothRenderer@@UAEPAXI@Z
+00b8b600=??_GCEnginePrimitiveRenderUtil@@UAEPAXI@Z
+00bdfa10=??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
+00bddd10=?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+00bdf9e0=??_GCObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEPAXI@Z
+00bdda50=?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ

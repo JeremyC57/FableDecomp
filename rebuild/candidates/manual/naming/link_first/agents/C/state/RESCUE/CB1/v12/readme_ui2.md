@@ -126,25 +126,27 @@ VT_GONE.tsv pairs each table name that leaves an object with the name that stand
 - **Tables.** vtgate2.py read each table of each object against Fable.exe, slot by slot, with the results above.
 - **Copies.** The pick-any functions that each object holds beside its own were compared with their homes in Fable.exe (pk_all.py). No used copy differs any more, and no unused one. Many differed at HEAD; the row's own bytes are unchanged by the cures:
   - ReleaseData and the destructor of CCountedPointer<CAction> (0x00429160, 0x00429B72) and of CCountedPointer<CComponent>: size-shaped by the two switches named above, or only declared by existing switches of engine/CCountedPointer.h.
-  - The list functions of list<CActionParam*> and list<long>: only declared (`FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY`, `FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL`), or a specialization with the shared text in the size state.
+  - List functions (0x00545720, 0x00545840, 0x00558540): only declared, by the existing switches `FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY` and `FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL`.
   - 0x005424B0: CCountedPointer<CFontBank>::ReleaseData (0x004057A0) by `FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA`, and Reset (0x0041947A, size-shaped) by a specialization with the shared text.
   - 0x00545F00: _Rb_global::_M_increment (0x004292C0) only declared (`FABLE_RETAIL_STLP_RB_INCREMENT_SIZE_OWNER_PASS27`); the map iterator's operator++ (0x00429CFB, size-shaped) by a specialization with the shared text.
   - 0x00555390: CDeletion's two constructors (0x0042BED4, 0x0042CD84) get their shared texts in the size state, and the list<CComponent*> templates (0x0042ABCA and eight more) the size state at the end of the file.
-- **Copies outside the kit (step 6b).** OUTSIDE
-- **Selection change (step 7d).** SELX
-- **Tests.** TESTX
-- **Rows that include the headers or a changed source (--headers).** INCL
-- **Local models.** LOCALS
+- **Copies outside the kit (step 6b).** No outside copy stands in the list of step 6b, and there is no clash. The objects of 0x005424B0, 0x00543B40 and 0x00543C70 hold a pick-any copy of ~CEnginePrimitiveHandle beside the strong home 0x0041C4A0, as at HEAD; the copy equals the home, and C_PRIMHANDLE_1 makes the home pick-any.
+- **Selection change (step 7d).** 96 of 101 rows are unchanged. Five deleting destructors go from strong to pick-any: 0x005460A0 (CSpellContainer), 0x0054E580 (CFrontEndScreen), 0x005562F0 (CScrollableList), 0x005595C0 (CScrollBarOutside) and 0x0055AC70 (CDraggable). They get their real names `??_G...`, and the compiler writes a deleting destructor beside the table, so the language makes it pick-any; no line in HOME_CHANGE.tsv is needed.
+- **Tests.** 101 of 101 pass (logs/kit_tests.log). The tests of the thin rows model the behaviour; the object of the row is that of its unit.
+- **Rows that include the headers or a changed source (--headers).** 314 landed rows include one of the changed headers or source files. 95 of them see a different text after the preprocessor, and all 95 are rows of this kit. The gate's own step 4b, run alone, says the same: 257 rows outside the kit reach the headers, 0 differ.
+- **Local models.** 0 new (local_models.py). The local copies of the UI classes in the rows go away.
 
-**Names closed.** MOVES
+**Names closed.** EXPECTED_MOVES.tsv has 67 moves. 65 names go to agree_pdb (52 from split_fixable, most of them class tables) and one, an STLport function at 0x00535B10, to agree_std. 0x0041A8D0 (CSprite::Initialise) goes from split_unknown to split_fixable, because 0x0054C250 now binds the PDB's name; see Open work.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): NONAMEX
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
 **Signature check** (pdb_sig_check.py): it reports only the 19 adjustor thunks `??_E...@@WBI@AEPAXI@Z` as names with another PDB signature. The PDBs hold the same thunk with the adjustor of their own layout (`WCA@`, 0x20); Fable.exe subtracts 0x18, and the name states the number that is subtracted. Not a fault.
 
-**LEFT.tsv.** LEFTX
+**LEFT.tsv.** Empty.
 
-**Open work.** CSprite::Initialise 0x0041A8D0 has five spellings in landed rows; 0x0054C250 uses the PDB's now, the home and the other callers follow in C_UITABLES_3 with CSprite's tables. The constructor of CIconText 0x00542330 and its thunk 0x00543B30 keep their local classes and their short tables. With the whole class their object needs a copy of ~CEnginePrimitiveHandle, which is a strong function at 0x0041C4A0 today; step 6b stops that. C_PRIMHOMES_1 makes 0x0041C4A0 pick-any (A's MAY list has it), and the two rows follow in a UI table kit after it. 0x013B8AC8 is called g_pSelectedKeyRedefiner in the landed tree; Ego_r.pdb has CKeyRedefiner::PActiveRedefiner as a private static. The name changes in a kit of its own with all users. The other class tables of the UI follow in C_UITABLES_3 and C_UITABLES_4.
+**Rows outside the kit that hold one of these tables:** only 0x00542330 and 0x00543B30 (CIconText, see Open work). Searched by table name in the symbols of all 51,928 landed objects and by table address in reloc_bindings.tsv.
+
+**Open work.** Slot 144 of CScrollBarOutside's first table (rows 0x00559360 and 0x00559520) holds the right function 0x0055AEF0 under its PDB name, `?OnUnhovered@CClickable@NUISystem@@MAEXXZ`; the landed row there still stands under a stand-in class, CClickable_Retail. It gets the name in C_UITABLES_3, with CClickable's tables. CSprite::Initialise 0x0041A8D0 has five spellings in landed rows; 0x0054C250 uses the PDB's now, the home and the other callers follow in C_UITABLES_3 with CSprite's tables. The constructor of CIconText 0x00542330 and its thunk 0x00543B30 keep their local classes and their short tables. With the whole class their object needs a copy of ~CEnginePrimitiveHandle, which is a strong function at 0x0041C4A0 today; step 6b stops that. C_PRIMHANDLE_1, the next kit, makes 0x0041C4A0 pick-any (A's MAY list has it), and the two rows follow in the next UI table kit. 0x013B8AC8 is called g_pSelectedKeyRedefiner in the landed tree; Ego_r.pdb has CKeyRedefiner::PActiveRedefiner as a private static. The name changes in a kit of its own with all users. The other class tables of the UI follow in C_UITABLES_3.
 
 **Not checked.** The game was not run.
 

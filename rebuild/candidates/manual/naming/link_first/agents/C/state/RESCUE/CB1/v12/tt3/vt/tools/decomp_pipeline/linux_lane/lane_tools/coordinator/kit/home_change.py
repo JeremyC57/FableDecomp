@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""home_change.py --report <kit> <measure.tsv> : prints every row whose own COMDAT selection changes, stated or not (measure.tsv: all rows of the kit).
+home_change.py <kit> <measure.tsv> <STRONGDEF.txt> : the kit file HOME_CHANGE.tsv (address, from, to, rule), one line per row whose own COMDAT selection
+changes on purpose from NODUPLICATES (a strong home) to ANY (pick-any), with the rule that allows it.
+The file only states a change; for now it may hold these rows and nothing else: the five reverb rows (EXTRA_RULES 2026-12-22: the owner lets these five
+land in the compiler-generated form, and such a function is pick-any), the four libpk item destructors (EXTRA_RULES 2026-12-23: the same answer for
+these four) and nine more of them (EXTRA_RULES 2026-12-23), and 0x00C09B70 ~CItemList of kit GEN_CTR_1 and 0x00C17AD0 of kit NE3_MORPHABLE_1 (EXTRA_RULES "Inline-dtor header opt-in +
+DEFDTOR harness home: confirmed": a user-written destructor, inline in the shared header, all copies equal).
+land_check runs this before step 7d. measure.tsv: address, HEAD object, new object, head leaf, new leaf, for the rows of the file. It stops when a
+line is malformed, names a row that is not in the kit's rows.txt, does not fit the selections measured in the two objects, or when the
+strong-definition check has a CLASH line for the row. leafeq_eh.py reads the same lines for the parent of an EH funclet row (accept)."""
+import os, re, sys
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.dirname(os.path.dirname(os.path.abspath(__file__)))]
+FILE = 'HOME_CHANGE.tsv'
+MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RULES 2026-12-22, five reverb rows
+       '00c1f540', '00c1fea0', '00c1fef0', '00c202f0',   # EXTRA_RULES 2026-12-23, four libpk item destructors
+       '00c1ff20', '00c1ff90', '00c20000', '00c1f550', '00c1f5a0', '00c1f5f0', '00c200d0', '00c20150', '00c201d0',   # EXTRA_RULES 2026-12-23, nine more of them
+       '00c09b70',   # ~CItemList, inline-dtor header opt-in with a harness home (kit GEN_CTR_1)
+       '00c09f30', '00c0a610', '00c0a5c0',   # the destructor and the two constructors of the two item lists, the same rule (kit NE3_ITEM_LISTS_1): retail has them inline in 0x00C0A6D0, 0x00C10400, 0x00C104F0
+       # account B, 2026-12-23: inline functions of shared headers; the code at the named places in Fable.exe was read (inline_places.py)
+       '006689e0', '006b62b0', '004a8f50',   # kit B_UIQUEST_1
+       '004afd80', '00a0bd00', '009ea2b0', '009ea2e0',   # kits B_EVENTVEC_QUEST_1, B_SOUNDBANK_1, B_CONSTRUCT_2
+       '007f9f00',   # kit B_TARGETSORT_1
+       '00aa7590', '00aa75c0', '00aa76d0', '00abc890', '00abc7b0',   # kit B_CHUNKEDFILE_1
+       '0042bec0', '009c5be0', '009f0080', '009f00f0',   # destructors that both PDBs flag as compiler-generated (EXTRA_RULES 2026-12-19, four conditions): no inline place needed
+       '00401490', '0042dae0', '0041c830', '009fc5c0', '009e2540',   # kits B_CALLERNAMES_4, B_CALLERNAMES_10, B_SHARED_1
+       '0073cf70', '0078df30', '007936c0', '00513bf0',   # flagged as compiler-generated in both PDBs: ~CIcicleData, two ~PerCreatureInfo (kit B_BANKTREES_1), CMapInfo::operator= (B_CALLERNAMES_6)
+       '007f9660', '007f9e70', '007f9480', '00789238',   # inline by the PDBs' object files (EXTRA_RULES, same section): the targeting comparators (kit B_TARGETSORT_1) and a CHitParameters constructor (B_SHAPES_1)
+       # account A, editor ED2, 2026-12-23 (obj_homes.py): inline because a place stands in another object than the home, or two builds took the home from two objects
+       '004159b0', '004159e0', '00415bf0', '00419220', '0041c930', '00429880', '00429e29', '0042be50',
+       '00434840', '004348d0', '00436560', '0044c32d', '0047cfee', '00485cf1', '0048db13', '0048db35',
+       '004979a0', '004c3090', '005812ae', '005b33f4', '005bb9fa', '0063ef50', '0073e8f0',
+       # ... because the only object that supplies them has nothing to do with their class
+       '0041c850', '004c3120', '00535cd0', '005485b0', '00548610', '00642000',
+       # ... written by the compiler (COMPGEN in both PDBs): never strong in retail
+       '0046f6af', '0046f6dc', '004d6c66', '004d78c5', '004eb864', '004edc9b', '005110b0', '007d10c0', '007d7a00',
+       '00b564e0',   # ~CIndexBuffer, inline at 0x00B621A0 (engine_sky_renderer.obj; home in engine_landscape.obj; account C)
+       '00487520',   # CPlayer::IsMainPlayer, inline at 0x0087C580 (player_global_event.obj; home in player.obj; editor ED2)
+       '00987e50',   # CPixelShader::operator=, inline at 0x00B8B630 (engine_billboard_generator.obj; home in engine_landscape.obj; account C)
+       # account B, 2026-12-23: compiler-generated destructors and one copy constructor (both PDBs' class records, no class table stored) ...
+       '00a5eb70', '00a98640', '00a986d0', '00419352', '00419764', '00455e59', '0047955b', '007d9ef0', '0049d380',
+       '006af2b0', '00401400',   # ... CMessageEventFilter_IsOriginatedByThing's constructor, inline at 0x009415B0; ??_I, the compiler's own vector destructor iterator
+       '00a0be10', '0084b010',   # account B: CRightHandedSet::Normalise, inline at 0x00A0C570; CEventExpressionPerformedTo's constructor (every member of the class comes from objects that are not its own: creature_action, tc_guard, game_script_thing, ...)
+       '00a32960',   # C3DMeshVolume::operator=, compiler-generated in both PDBs (account C)
+       '00742fd0', '00743000', '0073a5d0',   # ~CModeDragonFlyingBase, ~CModeDragonFlying, ~CModeDragonBase: compiler-generated in both PDBs, no table of their own stored (editor ED2)
+       '0041c090', '0041c150', '0041c700',   # CGraphicFrameData::Release, CGraphicFrame::UnInitialise: expanded in place at 00a69f70 and 00b2d330 (account B)
+       '0048bc40',   # CThing::IsIncludedInThingScans: both PDBs take it from global_console.obj, not thing.obj (account B)
+       '00471a09',   # CAnimationEntry::operator=: compiler-generated in both PDBs, body written out behind an opt-in (account B)
+       '00415c10',   # CAFile::CAFile(): two PDBs take it from main_game_component.obj, the class's own functions stand in lib_file_abstract.obj (account B)
+       '00a98710', '00a98680',   # CVertexShaderInputStatic / InputAnimated(unsigned long, bool): expanded in place at 00a91390 / 00a90fc0 (account B)
+       '007f9730',   # copy constructor of CThingCompare_BestForTargeting2: compiler-generated in both PDBs, supplied by two different objects (account B)
+       '006691c0',   # CThingCreatureBase::ClearAttackedByCreature: expanded in place at 006ac140, an object of another class (account B)
+       '00414e30',   # CStringParser(const char*, ...): expanded in place at six addresses; both PDBs take it from command_line.obj (account B)
+       # account A, editor ED2, 2026-12-23, kits E2_HOME_2 to _4: compiler-generated in Ego_r.pdb and FableWin.pdb (constructors, copies, assignments, destructors; each name read against both type streams twice, by the editor and by the coordinator)
+       '004131a0', '004131d0', '00415e50', '0042f7c1', '00431be0', '00433f90', '004340d0', '00434240', '00436d30', '0043e3d0', '00441380', '00447bb0',
+       '0044c146', '0044c301', '0044c317', '0044c368', '0044c37e', '0044c394', '0044c3d8', '0044c5bd', '0044c5d3', '0044c5e9', '0044c5ff', '0044c615',
+       '0044c62b', '0044c641', '0044c657', '0044c66d', '0044c683', '0044c699', '0044f607', '00454eff', '00455572', '004556b8', '0045654c', '00456802',
+       '0045686d', '00456de3', '004579f7', '00457efd', '00457f73', '004588fb', '00458c87', '0045933d', '00459537', '0045956c', '004595ff', '004596ee',
+       '0045974e', '00459783', '0046a130', '0046f1b4', '00473046', '0047318d', '004784b3', '0047bde0', '004935f8', '004b73a0', '004c4160', '004d324b',
+       '004d3291', '004d330a', '004d33b0', '004d33c6', '004d340c', '004d3452', '004d35cc', '004d3642', '004d3826', '004d38b7', '004d3926', '004d3dc9',
+       '004d40fe', '004d4144', '004d4199', '004d4578', '004d462a', '004d46e3', '004d488b', '004d4b85', '004d4e66', '004d4ffd', '004d50a0', '004d5116',
+       '004d512c', '004d51ff', '004d52e8', '004d5392', '004d583d', '004d5969', '004d597f', '004d59c8', '004d5b03', '004d5c31', '004d5c77', '004d5cbd',
+       '004d5d83', '004d5dac', '004d5dd5', '004d5dfe', '004d5f95', '004d6165', '004d618e', '004d6239', '004d648d', '004d64e6', '004d65ef', '004d665e',
+       '004d669a', '004d79f9', '004d7a0f', '004d7a4a', '004d7a60', '004d7ad3', '004e25f1', '004e382c', '004e38ce', '004e3939', '004e398c', '004e39ce',
+       '004e3aca', '004e3b6c', '004e3c0e', '004e3f65', '0050b420', '0050b490', '0050f910', '00517850', '005195b0', '0051a110', '00528200', '00579c35',
+       '00675b10', '00687270', '006b0e00', '006e4900', '006e6b60', '006e7150', '006f46d0', '006f4850', '006f4990', '0070b930', '00710b80', '00711d50',
+       '0078e300', '00792830', '00793940', '007d10f0', '008126b0', '0082c370', '00850330', '008f0080', '008fd255', '008fd3f8', '008fd459', '008fd50d',
+       '008fd532', '008fd5ce', '008fd6e8', '008fd70d', '008fd732', '008fd757', '008fd7a2', '008fd7c7', '008fd880', '008fd98c', '008fd9da', '008fdc7c',
+       '008fdde3', '008fde1b', '008fde40', '008fe0cd', '008fe191', '008fe227', '008fe272', '008fe29b', '008fe4c3', '008fe593', '008fe5b8', '008fe697',
+       '008fe6bc', '008fe6e1', '008fe706', '008fe72b', '008fe750', '008fe818', '008fe83d', '008fe8a6', '008fe940', '008fec6b', '008feddb', '008fef8b',
+       '008ff247', '008ff2bb', '008ff2ec', '008ff35a', '008ff720', '008ff94e', '008ff98e', '008ff9c0', '00900008', '0090004b', '0090035d', '009003a0',
+       '00900720', '00900b41', '00900b81', '00901178', '009011b8', '009013fa', '009019aa', '009019ea', '00902122', '009021c8', '0090233c', '009025ee',
+       '00902b74', '00902c55', '009439d0',
+       # ... two builds took them from different objects, or the one object is not the class's own (obj_homes.py)
+       '0052ada0',   # one object, not the class's own: FableWin thing_manager.obj
+       '006f5610',   # one object, not the class's own: FableWin creature_action_register.obj
+       '006f5650',   # one object, not the class's own: FableWin creature_action_register.obj
+       '006f5ac0',   # one object, not the class's own: FableWin creature_action_register.obj
+       '00485400',   # one object, not the class's own: tc_in_game_menu.obj (Ego_r, FableWin)
+       '00434870',   # two builds took it from different objects: subtitle_renderer.obj (Ego_d, FableWin), display_engine.obj (Ego_r)
+       '0041c800',   # static function of STLport's tree node, inline in _tree.h
+       '006a06e0',   # two builds took it from different objects: Ego_d: tcd_particle_emitter.obj; Ego_r: creature_action.obj; FableWin: tcd_particle_emitter.obj
+       '007beb10',   # two builds took it from different objects: Ego_r: tc_creature_mode_manager.obj,tc_light.obj,tc_shot_definition_base.obj; FableWin: tc_shot_definition_base.obj
+       '00bbbdb0',   # CEngineSubPrimitiveParticleGroup's constructor: expanded at 00be0d0f, in another object (engine_primitive_manager_2d_particle_group.obj), and at 00bbbfa0 (account B)
+       '00bd92e0', '00bd9940', '00bd9830', '00bd94e0', '00bd9710',   # constructors of the internal animated mesh primitives: nothing in Fable.exe refers to them, both factories (00bd6df0, 00bd6b90) have them expanded; as plain functions they need an inline flag that spoils 31 other copies of the objects (table in the log, 2026-12-23; account C, C_IPRIM_3)
+       '00af8d50',   # GFPackFloat: expanded at 00b103f0 and 00b13530, in another object (psc_emitter_generic.obj); nothing in Fable.exe calls it (account C, C_PSC_1)
+       '004c20d0', '004c2110', '004c2dd0', '004c2e20',   # constructors of the position, orientation, blend state and animation interpolators: expanded at 00bd92e0, in another object than the home (account C, C_IPRIM_3)
+       '0041bdb0',   # ~CGraphicFrameData: expanded at 009fe72b in 009fe6c0, lib_graphic_data_bank.obj, home in ui_sprite.obj (account C, C_RES_1)
+       '00abef60',   # C3DMeshMaterial::CFilenames::CFilenames(): compiler-generated in both PDBs (account C, C_RES_1)
+       '00cd2ae2', '00f37970', '00cdbc50',   # B_FILLN_1: compiler-generated in both PDBs (COMPGEN in the class records), read by A: two copy constructors that copy member by member, one destructor (CScreenFilterSThingByPass, CGPUScratchBufferTextureManager::CResourceEntry, CQ_AmbushTradersScript::TeleportData)
+       '009a0b00',   # ~CFontBank: expanded at 00ab7aec in 00ab7a70 (~CStaticFontBank, lib_font_bank.obj), home in lib_streaming_font_bank.obj (account C, C_STRINGS_2)
+       '009eea10',   # CConsoleCommandLine(const CCharString&) (C_CONSOLE_1): inline at 0x009EB260; behind its first user in FableWin, among the template instances in Ego_r and in Fable.exe
+       '00b8b5e0',   # CEnginePrimitiveRenderUtil() (C_BILLBOARD_1): expanded in another object, CEngineClothRenderer's constructor 0x00BB5040 (engine_primitive_manager_cloth.obj), and at 0x00B8B630
+       '00b80660',   # CParticleContext() (C_CLOTHSIM_1): compiler-generated in Ego_r and FableWin; expanded in 0x00B80900 and 0x00B81AD0, whose own table store overwrites its store
+       '009cb910',   # CBankCreatorException(const CCharString&) (C_STRINGS_4): lib_bank_file.obj in Ego_d, lib_text_bank.obj in FableWin; expanded at 0x009CE630 (thrown there)
+       '009a07a0', '009a07f0',   # CCharStringData(long, char) and (const char*, long) (C_STRINGS_2): expanded at 0x0099EB40, 0x0099F2E0 and 0x0099EA60; 82nd and 83rd in lib_char_string.obj (FableWin), behind their users and the file's last ordinary function (66th), among the inline members
+       '004a8fb0', '004af240', '004b65c0', '004fad50',   # C_STRINGS_3: ~CAtmosCopyInfo, ~CQuestManager::CQuestCard, ~CRuntimeQuestPersistence::CPersistInfo, ~CThingAICreatureInit:
+       '00525df0', '00564890', '006f8fc0', '00754b90',   # ~CThingTypeInit, ~CTCHeroOnlineScoreboard::CClanMember, ~CSymbolMap::CSymbolInfo, ~CEnginePrimitiveAttachmentInfo; compiler-generated in Ego_r and FableWin
+       '00bd91c0', '00bd9200',   # CEngineInternalPrimitiveAnimatedMesh::CCache() and ~CCache (C_LAST_1): compiler-generated in Ego_r and FableWin; the constructor's body stays written out
+       '00a9d330',   # ~CMirroredTextureHighlightsChunk (C_CHUNKEDFILE_1): FableWin and Ego_d take it from lib_3d_mesh_file.obj, not from the class's own object; expanded at 0x00A9BBE0 with its table store
+       '00cdb360', '00cdb3c0',   # CQ_OrchardFarmRaidScript::CCrateTeamManager (C_CRATETEAM_1): the constructor is expanded whole at 0x00DCC0C0 in 0x00DCC040, nothing calls it; ~ is compiler-generated in Ego_r and FableWin
+       '0041be50', '0041c4a0',   # CEnginePrimitiveHandle() and ~CEnginePrimitiveHandle (C_PRIMHOMES_1): FableWin takes them from subtitle_renderer.obj and global_console.obj, two users; inline in 57 and 54 rows of Fable.exe, no reference to either address
+       '006558ce',   # CEnginePrimitiveSprite(..., EEnginePrimitiveBlendMode, ...) (asked by C): both PDBs take it from thing_creature_base.obj, a user; it stands among that object's pick-any std:: copies (00655884) and 0065595c
+       '0077bd70',   # CEnginePrimitiveStaticMesh(...) (asked by C): both PDBs take it from tc_graphic_appearance_static_mesh.obj, a user; it stands between that object's own functions 0077bd20 and 0077be30
+       '0066c2f0', '006ca760', '007b2720', '009005ec', '0090190f', '00903456',   # ~CTCSoundPlayer, ~CTCHero, ~CTCFishing, ~CAIStateGroup_NymphFloatAround, _Thunder, _ScorpionKing (E1_CTORDTOR_1): compiler-generated in Ego_r and FableWin; members, then a jump to the base's destructor (0x00686830 / 0x008FD288), no class table stored
+       '004ad960',   # ~CBulletTimeManager (E1_THIN_3): compiler-generated in Ego_r and FableWin, no class table stored
+       '00550800',   # ~CIVCountedPointeeBase (E1_THIN_3): FableWin takes it from definition_manager.obj, a user; inline in 0x004C2F50 (deleting destructor of CEngineMeshEffect) and other files
+       '00c0fdf0', '00c0fe90', '00c0fee0', '00c0ff30', '00c0fe40', '00c0f580', '00c0f780', '00c0f980',   # list classes of libpk, asked by C (BANK_LISTS_1): constructors inline in 00c0edf0, destructors in 00c0ece0, each with its own class table
+       '00c2cfe0', '00c15900', '00c159a0', '00c15950', '00c154f0', '00c0a660', '00c0a160',   # the same (ATMOS_1 00c2cbd0; EVENT_LISTS_1 00c14e40, 00c14f90; SYSTEM_LIST_1 00c094a0, 00c09380); no constructor has a caller in Fable.exe
+       '006a92b0',   # CJoystick::CInitRumble's constructor: two PDBs take it from thing_player_creature.obj, the class's own functions stand in lib_joystick.obj; expanded at 007a8681 and 007b0f32 in two other objects (asked by C)
+       '0045368c', '00453698',   # CHeroAbilityStatWeight's and CHeroAbilityStatPackage's constructors, asked by C (C_MAPCTOR_1): compiler-generated in both type records, no call, jump or word goes to them; expanded in 00458aa7 (0045326d seven times, 0045324f once) and 00458c19 (0045324f)
+       '00c35d10',   # CCodaBufferQueue::GetPlayBuffer, asked by C (C_CODASOURCE_2): COMDAT of the header inline in the SDK's CodaSource.obj; one call (00c5b40a), expanded at 00c43927, 00c43de7 and 00c440a2 with the size tested twice in a row
+       '00c0f000',   # destructor of the sound bank's find-driver visitor, asked by C (C_BANK_CLASS_1): the visitor stands on the stack of 00c0ea70, the unwind code 01211070 jumps to it, the normal end has no call: expanded there, its dead table store dropped
+       '00453e51', '004d97ce', '00710900', '008fddaa', '008fe880', '009825c0',   # six destructors, asked by C (C_NONAME_3): compiler-generated in both PDBs, no table of their own class stored (EXTRA_RULES 2026-12-19, four conditions)
+       '00bcbea0', '00bcd7c0',   # destructors of the sprite-trail and weapon-trail primitive managers, asked by C (C_TREEFILER_1): compiler-generated in both PDBs, only tables of members and bases stored (EXTRA_RULES 2026-12-19, four conditions)
+       '0044fa6d', '0045ce22', '004e0d7e', '004e26f1', '004e27e0', '006b14f0',
+       '00719c70', '00730440', '007b5130', '007b80b0', '0084b690',   # flagged as compiler-generated in both PDBs, no store of their own class table: five defs, five components, one event (kit C_DEL1_1, account C)
+       '0045645d',   # ~CSoundMap, flagged as compiler-generated in both PDBs, a class without virtual functions (kit C_DEL1_1, account C)
+       '008b9150', '008c5b30', '0090a760',   # constructors of three creature actions, inline by the PDBs' object files and at 0x008B90C8, 0x008C532C, 0x008C53D5, 0x0090A58D (kit C_CTORS_1, account C)
+       '0099a540',   # CFileInformation(), flagged as compiler-generated in both PDBs, a class without virtual functions; the body stays written out (kit C_CWADFILE_1, account C)
+       '00b98b10',   # CEngineSubPrimitiveBoundingBox(CEngineInternalPrimitiveOcclusionBase*), inline in engine/CEngineSubPrimitiveBoundingBox.h; FableWin.pdb has it from Engine_Primitive_Manager_Animated_Meshes.obj, its first user (kit C_ENGCOMP_1, account C)
+       '004c6fb0',   # NTCMessages::CMessageBase(), compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); Fable.exe has it inline in 0x0071E130 and never calls it (kit C_CTCTAB_4, account C)
+       '004e1437',   # CTCKraken::~CTCKraken, compiler-generated in the PDB type records; its deleting destructor calls it (kit C_CTCTAB_5, account C)
+       '004e74f8',   # CTCCarrying::~CTCCarrying, the same (kit C_CTCTAB_5, account C)
+       '004da939',   # CTCActionUseBase(CThing&), inline by the PDBs' object files (tc_register.obj in both) and expanded in 0x0072A630 and 0x0072E690 (kit C_CTCTAB_5, account C)
+       '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
+       '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
+       '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
+       '00982db0',   # CThingFilter_IsCreatureType::operator(), inline at 0x00986E8A (kit E1_SHARED_1)
+       '00c17ad0')   # ~PKCContainer_00c17b70, the same rule (kit NE3_MORPHABLE_1): only unwind funclets jump to it, its users store the table 0x012B2DB0 themselves
+NAMES = {0: 'NONE', 1: 'NODUPLICATES', 2: 'ANY', 3: 'SAME_SIZE', 4: 'EXACT_MATCH', 5: 'ASSOCIATIVE', 6: 'LARGEST'}
+def name(sel): return NAMES.get(sel, str(sel))
+def read(d):
+    """({address: (from, to, rule)}, errors) of the file in directory d, against the rows.txt beside it; no file is no line"""
+    p = os.path.join(d, FILE)
+    if not os.path.exists(p): return {}, []
+    L = open(p, encoding='utf-8').read().splitlines(); out, bad = {}, []
+    if not L or L[0].split('\t') != ['address', 'from', 'to', 'rule']: bad.append('%s: the header is not address, from, to, rule' % FILE)
+    r = os.path.join(d, 'rows.txt'); rows = set(open(r, encoding='utf-8').read().split()) if os.path.exists(r) else set()
+    for l in L[1:]:
+        q = [x.strip() for x in l.split('\t')]
+        if len(q) != 4 or not re.fullmatch(r'[0-9a-f]{8}', q[0]) or not q[3]: bad.append('%s: not a line of four filled columns: %s' % (FILE, l[:120])); continue
+        if q[0] in out: bad.append('%s: two lines for %s' % (FILE, q[0]))
+        if q[1:3] != ['NODUPLICATES', 'ANY']: bad.append('%s: %s: only NODUPLICATES to ANY can be stated, not %s to %s' % (FILE, q[0], q[1], q[2]))
+        if q[0] not in MAY: bad.append('%s: %s is none of the rows the file may hold' % (FILE, q[0]))
+        if q[0] not in rows: bad.append('%s: %s is no row of the kit (rows.txt)' % (FILE, q[0]))
+        out[q[0]] = tuple(q[1:])
+    return out, bad
+def accept(d, row, a, b):
+    """(line to print, '') when the selection change a -> b of the row is stated in the kit directory d, else ('', reason); a and b differ"""
+    lines, bad = read(d)
+    if bad: return '', bad[0]
+    if row not in lines: return '', 'no line for %s in %s' % (row, FILE)
+    f, t, rule = lines[row]
+    if (name(a), name(b)) != (f, t): return '', '%s states %s -> %s for %s' % (FILE, f, t, row)
+    return 'HOME_CHANGE %s %s -> %s (%s)' % (row, f, t, rule), ''
+def selection(path, leaf):
+    from leafeq_eh import defs
+    from objeq_rename import coff, N
+    secs, syms = coff(path); d = [y['sec'] for y in syms.values() if N(y['name']) == N(leaf) and y['sec'] > 0]
+    if len(d) != 1: return None
+    return defs(path).get(d[0], (0, 0))[0] if secs[d[0] - 1]['ch'] & 0x1000 else 0
+def main(kit, measure, strongdef):
+    lines, bad = read(kit); seen = set()
+    for l in open(measure, encoding='utf-8').read().splitlines():
+        q = l.split('\t')
+        if len(q) != 5 or q[0] not in lines: continue
+        seen.add(q[0]); f, t, rule = lines[q[0]]; a, b = (selection(p, x) if os.path.exists(p) else None for p, x in ((q[1], q[3]), (q[2], q[4])))
+        if a is None or b is None: bad.append('%s: %s: its function is not found in the %s object' % (FILE, q[0], 'HEAD' if a is None else 'new')); continue
+        if (name(a), name(b)) != (f, t): bad.append('%s: %s: stated %s -> %s, measured %s -> %s' % (FILE, q[0], f, t, name(a), name(b)))
+        else: print('HOME_CHANGE %s %s -> %s, as measured (%s)' % (q[0], f, t, rule))
+    bad += ['%s: %s: no objects to measure' % (FILE, a) for a in sorted(set(lines) - seen)]
+    if lines and not os.path.exists(strongdef): bad.append('%s: no result of the strong-definition check' % FILE)
+    elif lines:
+        for l in open(strongdef, encoding='utf-8', errors='replace').read().splitlines():
+            bad += ['%s: %s: the strong-definition check is not clean: %s' % (FILE, a, l[:200]) for a in lines if l.startswith('CLASH\t') and a in l.lower()]
+    for x in bad: print(x)
+    return 1 if bad else 0
+def kind(leaf):
+    """what makes a function pick-any by itself: 'template' (a template function, or a member of a class template or of a class inside one), 'deleting destructor', or ''"""
+    if re.match(r'\?\?_[GE]', leaf): return 'deleting destructor'
+    if leaf.startswith('??$'): return 'template'
+    # the scope is what stands before the first @@ of the name; an argument type behind it does not count
+    q = leaf[1:]; i = 0
+    if q.startswith('?'): q = re.sub(r'^\?(_[0-9A-Z]|[0-9A-Z])', '', q)
+    else: q = q.split('@', 1)[1] if '@' in q else ''
+    return 'template' if q.startswith('?$') else ''
+def report(kit, measure):
+    """every selection change of the kit's rows, stated or not; it only reports, a wrong HOME_CHANGE.tsv is stopped by main()"""
+    lines, _ = read(kit); n = same = 0; out = []
+    for l in open(measure, encoding='utf-8').read().splitlines():
+        q = l.split('\t')
+        if len(q) != 5: out.append('SELECTION_CHANGE unreadable line: %s' % l[:120]); continue
+        try: a, b = (selection(p, x) if os.path.exists(p) else None for p, x in ((q[1], q[3]), (q[2], q[4])))
+        except Exception as e: out.append('SELECTION_CHANGE %s not measured: %s: %s' % (q[0], type(e).__name__, str(e)[:120])); continue      # a report never stops a landing
+        if a is None or b is None: out.append('SELECTION_CHANGE %s not measured: its function is not found in the %s object' % (q[0], 'HEAD' if a is None else 'new')); continue
+        n += 1
+        if a == b: same += 1; continue
+        k = kind(q[4])
+        out.append('SELECTION_CHANGE %s %s -> %s %s %s' % (q[0], name(a), name(b), 'stated in ' + FILE if q[0] in lines else 'NOT STATED (%s)' % (k or 'no template and no deleting destructor'), q[4]))
+    for x in out: print(x)
+    print('SELECTION_CHANGE summary: %d rows measured, %d unchanged, %d changed, %d not measured' % (n, same, n - same, len(out) - (n - same)))
+    return 0
+if __name__ == '__main__':
+    if len(sys.argv) == 4 and sys.argv[1] == '--report': sys.exit(report(*sys.argv[2:4]))
+    if len(sys.argv) != 4: sys.exit(__doc__)
+    sys.exit(main(*sys.argv[1:4]))

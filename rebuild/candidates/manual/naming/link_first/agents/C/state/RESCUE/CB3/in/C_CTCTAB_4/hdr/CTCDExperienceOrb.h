@@ -49,22 +49,20 @@ public:
 #endif
 #ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_PASS22_INITIALACTIVATE
 // Retail opt-in (Codex pass22): both PDBs OnInitialActivate virtual and private const GetDef; native vtable slot6.
-public: 
+public:
 #ifndef FABLE_RETAIL_VT_CTCDEXPERIENCEORB
 virtual void OnInitialActivate();
 #endif
-
 private: const CExperienceDef& GetDef() const { return *PDef; }
 #endif
 #ifdef FABLE_RETAIL_CTCDEXPERIENCEORB_FRAMEUPDATE
 // Opt-in (hand3c3, row 0x0077A430 CTCDExperienceOrb::FrameUpdate): Ego_r.pdb / FableWin.pdb / Ego_d.pdb ?FrameUpdate@CTCDExperienceOrb@@UAEXXZ
 // (the CTCBase slot 9 override) and the private ?CombineWithExperienceOrb@CTCDExperienceOrb@@AAEXAAVCThing@@@Z (FableWin 0x01F58660,
 // Ego_d; retail 0x0077A130, `ret 4`: FrameUpdate pushes the touching orb, 0x0077A6E0). Declarations only: no layout change.
-public: 
+public:
 #ifndef FABLE_RETAIL_VT_CTCDEXPERIENCEORB
 virtual void FrameUpdate();
 #endif
-
 private: void CombineWithExperienceOrb(CThing&);                          // 0x0077A130
 #endif
 private:CDefPointer<const CExperienceDef>PDef;long ExperiencePoints,CombinationImmunityTimer,LifeTimer;bool DecayOverTime,PickedUp;

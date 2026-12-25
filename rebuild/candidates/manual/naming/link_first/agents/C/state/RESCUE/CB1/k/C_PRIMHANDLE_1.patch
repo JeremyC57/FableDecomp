@@ -1,0 +1,736 @@
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
+index d51e701255..38e31441bb 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp
+@@ -1,30 +1,17 @@
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- base CBase_0099a2d0(), this vtable, then 1 members zeroed
+-// Leaf: ??0CEnginePrimitiveHandle@
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041BE50, oracle length 25 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; mov esi,ecx ; call CBaseClass::CBaseClass ; mov dword ptr [esi],offset CEnginePrimitiveHandle::`vftable' ; mov [esi+0x4],0 ; mov eax,esi ; pop esi ; ret
+-// Default constructor: base CBaseClass() @ 0x0099A2D0, this class's vtable (0x0122F598, named
+-// through rtti-vtables.tsv), then the 1 consecutive dword members at +0x4..+0x4
+-// are zeroed. The vtable store comes BEFORE the stores only when the zeroed
+-// members belong to an embedded member object whose inline constructor is inlined here (a plain
+-// init list or body assignment sinks the vtable store below them). Member types are not recoverable from the
+-// body (any 4-byte scalar or pointer); `long` models them. One of 10 bodies.
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
++// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- the inline default constructor: CBaseClass(), the class table, a null Data pointer
++// Leaf: ??0CEnginePrimitiveHandle@@QAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041BE50, 25 bytes, /O2 (16-aligned). FableWin.pdb has the name.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// Unit: the inline functions of engine/CEnginePrimitiveHandle.h. One handle that is built and destroyed makes VC7.1 emit them all, each equal to its retail body:
++//   this constructor, Clear 0x0041BE70, the destructor 0x0041C4A0 (a thin row of this unit) and the deleting destructor 0x0041C500.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
+ 
+-struct SZeroed {                        // the zeroed block is one embedded member object
+-    long m_00;                          // +0x4
+-    SZeroed() : m_00(0) { }           // inlined into every constructor that embeds it
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:
+-    SZeroed m_data;                        // +0x4
+-    CEnginePrimitiveHandle();
+-};
+-
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-    : CBaseClass()
+-    , m_data()
+-{
+-}
+\ No newline at end of file
++namespace {
++// Fidelity: scaffolding, not retail. The use that emits the inline functions.
++void UseHandle() { CEnginePrimitiveHandle handle; }
++}
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
+index 2db6153c4c..e0959c01d8 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0.cpp
+@@ -1,48 +1,7 @@
+-// CEnginePrimitiveHandle::~CEnginePrimitiveHandle() -- tell the primitive when this was its last handle, drop the counted reference, then the CBaseClass base
++// CEnginePrimitiveHandle::~CEnginePrimitiveHandle() -- the inline destructor: Clear() (tell the primitive that its last handle goes, release it), then the Data member's own release and ~CBaseClass
+ // Leaf: ??1CEnginePrimitiveHandle@@UAE@XZ
+-// Retail: Fable.exe @ 0x0041C4A0, 93 bytes, tail `jmp` to ~CBaseClass 0x0099A2E0. Catalog label
+-// CLocalDetailPrimitiveMeshZSpriteBatch::CObject::~CObject is wrong: the body stores vptr 0x0122F598, whose COL is
+-// .?AVCEnginePrimitiveHandle@@ : CBaseClass (slots.py), and its slot 0 (0x0041C500) is the matching deleting destructor
+-// (Ego_r.pdb ??_GCEnginePrimitiveHandle@@UAEPAXI@Z).
+-// Body: the inline Clear() (Ego_r.pdb ?Clear@CEnginePrimitiveHandle@@QAEXXZ): if the counted primitive is unique,
+-// its slot 3 (+0xc) is told (this); Data = 0 (release + two zero stores); then the CIVCountedPointer destructor (a second,
+-// null-tested release), then the base destructor.
+-// Layout: Ego_r.pdb CEnginePrimitiveHandle (8 bytes): vptr, CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +0x04,
+-// as the landed CPSCDecalRenderer::~CPSCDecalRenderer 0x00B1FFC0 model of the same inline destructor.
+-// Shape: /O2 (16-aligned entry).
+-#include "fable_compiler.h"
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase {
+-public:
+-    virtual void v000();
+-    virtual void Destroy();                                          // slot 1 (+0x04)
+-    virtual void v002();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
+-    long RefCount;                                                   // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-class CIVCountedPointer {                          // CIVCountedPointer<CEnginePersistentPrimitiveBase>
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
+-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
+-    FABLE_FORCEINLINE void ReleaseRef() { if (Object) { Object->Release(); Object = 0; } }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int) { ReleaseRef(); Object = 0; return *this; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { ReleaseRef(); }
+-};
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
+-public:
+-    CIVCountedPointer Data;                        // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.IsUnique())
+-            Data->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    virtual ~CEnginePrimitiveHandle();
+-};
+-CEnginePrimitiveHandle::~CEnginePrimitiveHandle()
+-{
+-    Clear();
+-}
+\ No newline at end of file
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C4A0, 93 bytes, /O2 (16-aligned); stores the class table 0x0122F598 (RTTI .?AVCEnginePrimitiveHandle@@).
++//   Its deleting destructor is slot 0 of that table, 0x0041C500. Ego_r.pdb has ??_GCEnginePrimitiveHandle@@UAEPAXI@Z and ?Clear@CEnginePrimitiveHandle@@QAEXXZ.
++// Callee: CBaseClass::~CBaseClass 0x0099A2E0 (tail jump).
++// Unit: the inline functions of the handle, emitted by the row of the constructor 0x0041BE50, included below with no code of its own (thin row).
++#include "../src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp"
+diff --git a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
+index ebdf85d69b..d28058bf70 100644
+--- a/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
++++ b/rebuild/src/compiled/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500.cpp
+@@ -1,75 +1,6 @@
+-// CEnginePrimitiveHandle::`scalar deleting destructor'(unsigned int flags) -- the inlined destructor (Clear: tell the primitive its last handle is going, drop the counted Data pointer; then the member's own release and ~CBaseClass) and, for flag bit 0, operator delete
+-// Grade: RELOCATION_MATCH -- the inlined Clear tests the handle data through a null-safe `long GetRefCount() const { return Object ? Object->m_refCount : 0; }` compared with 1 (GOTCHAS chunk-137 shape): Data loads into eax, the vtable store goes first and `mov ecx,eax` precedes the slot-3 call
++// CEnginePrimitiveHandle::`scalar deleting destructor'(unsigned int) -- the inline destructor expanded (Clear, the Data member's own release, ~CBaseClass), then operator delete for flag bit 0
+ // Leaf: ??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C500, length 115 bytes (128 with padding).
+-// Callees: the primitive's virtual slot 3 (+0xC, "last handle released", called with the handle) when its count is exactly 1,
+-// its virtual destroy (slot 1) at zero count, CBaseClass::~CBaseClass @ 0x0099A2E0 (out of line), operator delete @ 0x00BFE9BC.
+-// Shape: the vtable store (0x0122F598, CEnginePrimitiveHandle) then the inline Clear (the same body as the retail
+-// CEnginePrimitiveHandle::Clear @ 0x0041BE70): `Data = 0` through CIVCountedPointer::operator=(pointee*) -- a release of a
+-// LOCAL copy (`dec [ecx+4] ; jne`), its null store, then the unconditional store of the new (null) value -- followed by the
+-// member's inline destructor (re-reads Data: release + null store again). Layout as the landed constructor @ 0x005BB32E:
+-// {vptr, CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +4}. Both the destructor and the counted pointer's members
+-// are `__forceinline` (GOTCHAS 24i: a `??_G` with an inlined counted release), and a `new` factory pulls in the vtable.
+-#include "fable_compiler.h"
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-
+-class CEnginePrimitiveHandle;
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    virtual void v02();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3
+-    long m_refCount;                               // +0x04
+-    void NotifyIfLastHandle(CEnginePrimitiveHandle* handle)
+-    {
+-        if (m_refCount == 1)
+-            OnLastHandleReleased(handle);
+-    }
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    long GetRefCount() const { return Object ? Object->m_refCount : 0; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CIVCountedPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->m_refCount == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(CIVCountedPointeeBase* object)
+-    {
+-        Release();
+-        Object = object;
+-        if (object)
+-            ++object->m_refCount;
+-        return *this;
+-    }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x0122F598
+-    CIVCountedPointer Data;                        // +0x04
+-    CEnginePrimitiveHandle() { }
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.GetRefCount() == 1)
+-            Data.Object->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle() { Clear(); }
+-};
+-
+-// VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
+-// LF7 (link-first, LF7_MAKEONE_2): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 (19 after LF5_MAKEONE_1) landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+-namespace {
+-void* MakeOne()
+-{
+-    return new CEnginePrimitiveHandle;
+-}
+-}
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0041C500, 114 bytes, /O2 (16-aligned); slot 0 of the class table 0x0122F598 (RTTI .?AVCEnginePrimitiveHandle@@). Name: Ego_r.pdb.
++// Callees: the primitive's slot 3 NotifyReleased for the last handle, its slot 1 Delete at count zero, CBaseClass::~CBaseClass 0x0099A2E0, operator delete 0x00BFE9BC.
++// Unit: the inline functions of the handle, emitted by the row of the constructor 0x0041BE50, included below with no code of its own (thin row).
++#include "../src/compiled/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50.cpp"
+diff --git a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
+index 037793f155..5928b5456d 100644
+--- a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
++++ b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e.cpp
+@@ -1,25 +1,22 @@
+-#pragma optimize("s", on)
+-// Leaf: ??0CEnginePrimitiveHandle@@QAE@J@Z
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle(long) -- CBaseClass base (@ 0x0099A2D0), own vtable (0x0122F598), null counted Data pointer; the argument is unused (ret 4)
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x005BB32E, length 24 bytes.
+-// Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (stores vtable 0x01231710).
+-// The manifest label (C3DAnimationBlendState::C3DAnimationBlendState) is propagated; the stored
+-// vtable is CEnginePrimitiveHandle's (rtti-vtables.tsv) and the PDB layout is {vptr,
+-// CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +4}. Size-optimised TU (`and [m],0`).
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
+-
+-class CIVCountedPointeeBase;
+-
+-struct CIVCountedPointer {                 // embedded member with an inline constructor: keeps the
+-    CIVCountedPointeeBase* Object;         // vtable store above its null store
+-    CIVCountedPointer() : Object(0) { }
+-};
+-
+-class CEnginePrimitiveHandle : public CBaseClass { public:   // vtable 0x0122F598
+-    CIVCountedPointer Data;                // +4
+-    CEnginePrimitiveHandle(long unused);
+-};
+-
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle(long unused)
+-{
+-}
+\ No newline at end of file
++// std::__default_constructed_aux<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, const __false_type&) -- STLport's default value of a type that is no integer: `return CEnginePrimitiveHandle();`
++// Leaf: ??$__default_constructed_aux@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@ABU__false_type@0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB32E, 24 bytes, __fastcall (/Gr): ecx is the hidden result, eax returns it, the null pointer in edx is not read, the tag is on the stack (`ret 4`).
++//   A COMDAT of the CTCInventoryClothing object, beside map<long, CEnginePrimitiveHandle>::operator[] 0x005BBFD6, which expands it.
++// Name: STLport 4.6 type_traits.h, called by __default_constructed 0x005BB9E4; as the landed pair 0x00A606C0 / 0x00A60860 of map<.., CChecksumCacheFile::CEntry>. No PDB has the name: their STL is another one.
++//   The row stood under a constructor of the handle with a long argument, which no PDB has; the unused argument is the tag.
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// TU: size-optimised (`and [m],0`); the handle's own inline functions are speed code, as in the row 0x005BBFD6.
++// Flags: /O2 /Oy /W3 /Gr
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed_aux in fable_map.h
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor expanded in place (the size mode would call it), as retail does
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#pragma optimize("t",on)
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s",on)
++#include "stlport/fable_map.h"
++template CEnginePrimitiveHandle std::__default_constructed_aux<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*, const std::__false_type&);
+diff --git a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
+index ab7083f3db..8ac024d1b8 100644
+--- a/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
++++ b/rebuild/src/compiled/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4.cpp
+@@ -1,24 +1,22 @@
+-// CEnginePrimitiveHandle::CEnginePrimitiveHandle() -- default constructor: the CBaseClass base, the vtable, then the CIVCountedPointer member's default
+-// Leaf: ??0CEnginePrimitiveHandle@@QAE@XZ
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB9E4, 22 bytes, thiscall, plain `ret` (size-optimised module).
+-// Identity (proven): stores vtable 0x0122F598 (RTTI .?AVCEnginePrimitiveHandle@@); Ego_r.pdb CEnginePrimitiveHandle: Data (CIVCountedPointer<CEnginePersistentPrimitiveBase>, Object = 0) at +4.
+-// Callees: CBaseClass::CBaseClass() 0x0099A2D0.
+-// Shape (family M031, representative 0x0044C213): `optimize("s", on)` -- the base constructor out of line, the vtable store,
+-//   then the member's inline default constructor as a size-form store (`and dword ptr [esi + 4], 0`).
+-#pragma optimize("s", on)
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CIVCountedPointeeBase;
+-template <class T> class CIVCountedPointer {
+-public:
+-    CIVCountedPointer() : Object(0) { }
+-    CIVCountedPointeeBase* Object;
+-};
+-class CEnginePersistentPrimitiveBase;
+-class CEnginePrimitiveHandle : public CBaseClass {
+-public:
+-    CEnginePrimitiveHandle();
+-    CIVCountedPointer<CEnginePersistentPrimitiveBase> Data;   // +0x04
+-};
+-CEnginePrimitiveHandle::CEnginePrimitiveHandle()
+-{
+-}
+\ No newline at end of file
++// std::__default_constructed<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*) -- STLport's default value of the mapped type: `return CEnginePrimitiveHandle();` through the __false_type helper
++// Leaf: ??$__default_constructed@VCEnginePrimitiveHandle@@@std@@YI?AVCEnginePrimitiveHandle@@PAV1@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x005BB9E4, 22 bytes, __fastcall (/Gr): ecx is the hidden result, eax returns it, the null pointer in edx is not read; plain `ret`.
++//   A COMDAT of the CTCInventoryClothing object, beside map<long, CEnginePrimitiveHandle>::operator[] 0x005BBFD6, which expands it.
++// Name: STLport 4.6 type_traits.h (_STLP_DEFAULT_CONSTRUCTED in map::operator[]), as the landed pair 0x00A60860 / 0x00A606C0 of map<.., CChecksumCacheFile::CEntry>. No PDB has the name: their STL is another one.
++//   The row stood under the handle's own default constructor, which is 0x0041BE50 (25 bytes, /O2).
++// Callee: CBaseClass::CBaseClass 0x0099A2D0; the class table is 0x0122F598.
++// TU: size-optimised (`and [m],0`); the handle's own inline functions are speed code, as in the row 0x005BBFD6.
++// Flags: /O2 /Oy /W3 /Gr
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ   // STLport's __default_constructed in fable_map.h
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor expanded in place (the size mode would call it), as retail does
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#pragma optimize("t",on)
++#include "engine/CEnginePrimitiveHandle.h"
++#pragma optimize("s",on)
++#include "stlport/fable_map.h"
++template CEnginePrimitiveHandle std::__default_constructed<CEnginePrimitiveHandle>(CEnginePrimitiveHandle*);
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
+index 22d781f0ca..ee52213078 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041be50_test.cpp
+@@ -1,10 +1,30 @@
+-#include <cstdio>
+-static int g_b = 0; struct Base { virtual void v00() {} Base() { ++g_b; } };
+-struct Z { long a, b, c; Z() : a(0), b(0), c(0) {} }; struct D : Base { unsigned char pad[4]; Z z; virtual void v00() {} D() : Base(), z() {} };
+-int main()
+-{
+-    D d; if (g_b != 1 || d.z.a || d.z.b || d.z.c) { std::printf("0041be50_TEST FAIL\n"); return 1; }
++// Behaviour test for 0x0041BE50 CEnginePrimitiveHandle::CEnginePrimitiveHandle(): one base constructor call, and a null primitive in memory that was not zero.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
+ 
+-    std::printf("0041be50_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++int main(void)
++{
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle;
++    bool ok = sizeof(CEnginePrimitiveHandle) == 8 && (void*)handle == (void*)raw && g_base_ctors == 1 && handle->IsNull() && raw[1] == 0;
++    printf(ok ? "0041be50_TEST PASS\n" : "0041be50_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
+index caa698a3fc..0e611ccef1 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_CEnginePrimitiveHandle_0041c4a0_test.cpp
+@@ -1,62 +1,50 @@
+-#include "fable_compiler.h"
+-#include <cstdio>
+-class CEnginePrimitiveHandle;
+-class CEnginePersistentPrimitiveBase {
+-public:
+-    virtual void v000();
+-    virtual void Destroy();                                          // slot 1 (+0x04)
+-    virtual void v002();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle); // slot 3 (+0x0C)
+-    long RefCount;                                                   // +0x04
+-    void Release() { if (--RefCount == 0) Destroy(); }
+-};
+-class CIVCountedPointer {                          // CIVCountedPointer<CEnginePersistentPrimitiveBase>
+-public:
+-    CEnginePersistentPrimitiveBase* Object;
+-    CEnginePersistentPrimitiveBase* operator->() const { return Object; }
+-    bool IsUnique() const { return Object != 0 && Object->RefCount == 1; }
+-    FABLE_FORCEINLINE void ReleaseRef() { if (Object) { Object->Release(); Object = 0; } }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(int) { ReleaseRef(); Object = 0; return *this; }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { ReleaseRef(); }
+-};
+-class CBaseClass {                                 // vtable 0x01231710
+-public:
+-    virtual ~CBaseClass();                         // 0x0099A2E0
+-};
+-class CEnginePrimitiveHandle : public CBaseClass { // vtable 0x0122F598, 8 bytes
++// Behaviour test for 0x0041C4A0 CEnginePrimitiveHandle::~CEnginePrimitiveHandle(): only the last handle tells its primitive, before the release; a shared or empty handle does not; ~CBaseClass runs each time.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++class CRecordingPrimitive : public CEnginePersistentPrimitiveBase {
+ public:
+-    CIVCountedPointer Data;                        // +0x04
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.IsUnique())
+-            Data->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    virtual ~CEnginePrimitiveHandle();
++    CRecordingPrimitive() : CEnginePersistentPrimitiveBase(0), Events(0), Told(0) { }
++    mutable int Events;                             // 1 = told, 2 = deleted, in order
++    const CEnginePrimitiveHandle* Told;
++    virtual void Delete() const { Events = Events * 10 + 2; }
++    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle) { Events = Events * 10 + 1; Told = &handle; }
++    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>,
++        std::allocator<std::pair<const unsigned long, unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const { }
+ };
+-CEnginePrimitiveHandle::~CEnginePrimitiveHandle()
+-{
+-    Clear();
+-}
+ 
+-static int g_destroyed, g_told, g_base; static CEnginePrimitiveHandle* g_toldHandle;
+-void CEnginePersistentPrimitiveBase::v000() {}
+-void CEnginePersistentPrimitiveBase::Destroy() { ++g_destroyed; }
+-void CEnginePersistentPrimitiveBase::v002() {}
+-void CEnginePersistentPrimitiveBase::OnLastHandleReleased(CEnginePrimitiveHandle* h) { ++g_told; g_toldHandle = h; }
+-CBaseClass::~CBaseClass() { ++g_base; }
+-int main()
++int main(void)
+ {
+-    CEnginePersistentPrimitiveBase prim; prim.RefCount = 1;
+-    CEnginePrimitiveHandle* h1 = new CEnginePrimitiveHandle; h1->Data.Object = &prim;
+-    CEnginePrimitiveHandle* keep = h1;
+-    delete h1;                                                   // unique: told, then released to 0 -> Destroy
+-    bool ok = g_told == 1 && g_toldHandle == keep && g_destroyed == 1 && prim.RefCount == 0 && g_base == 1;
+-    prim.RefCount = 2;
+-    { CEnginePrimitiveHandle h2; h2.Data.Object = &prim; }      // shared: not told, count 2 -> 1
+-    ok = ok && g_told == 1 && g_destroyed == 1 && prim.RefCount == 1 && g_base == 2;
+-    { CEnginePrimitiveHandle h3; h3.Data.Object = 0; }          // empty
+-    ok = ok && g_told == 1 && g_destroyed == 1 && g_base == 3;
+-    std::printf(ok ? "0041c4a0_TEST PASS\n" : "0041c4a0_TEST FAIL\n");
++    CRecordingPrimitive primitive;
++    long a[2], b[2], c[2];
++    CEnginePrimitiveHandle* first = new (a) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* second = new (b) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* empty = new (c) CEnginePrimitiveHandle;
++    first->SetData(&primitive);
++    second->SetData(&primitive);
++    first->~CEnginePrimitiveHandle();
++    bool ok = primitive.Events == 0 && primitive.GetRefCount() == 1 && a[1] == 0 && g_base_dtors == 1;
++    second->~CEnginePrimitiveHandle();
++    ok = ok && primitive.Events == 12 && primitive.Told == second && primitive.GetRefCount() == 0 && b[1] == 0 && g_base_dtors == 2;
++    empty->~CEnginePrimitiveHandle();
++    ok = ok && primitive.Events == 12 && g_base_dtors == 3;
++    printf(ok ? "0041c4a0_TEST PASS\n" : "0041c4a0_TEST FAIL\n");
+     return ok ? 0 : 1;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp b/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
+index 0ee725b88c..969bf73be1 100644
+--- a/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
++++ b/rebuild/tests/00/41/CEnginePrimitiveHandle_scalardeletingdestructor_0041c500_test.cpp
+@@ -1,117 +1,56 @@
+-// behaviour test for 0x0041C500 CEnginePrimitiveHandle scalar deleting destructor (body verbatim, callees stubbed)
+-#include "fable_compiler.h"
++// Behaviour test for 0x0041C500, the deleting destructor of CEnginePrimitiveHandle: `delete` on the last handle tells the primitive, deletes it, runs ~CBaseClass once and frees the memory once;
++//   a shared or an empty handle does not tell; without the delete flag nothing is freed.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#include "engine/CEnginePrimitiveHandle.h"
++#include <new>
+ #include <stdio.h>
+ #include <string.h>
+-// CEnginePrimitiveHandle::`scalar deleting destructor'(unsigned int flags) -- the inlined destructor (Clear: tell the primitive its last handle is going, drop the counted Data pointer; then the member's own release and ~CBaseClass) and, for flag bit 0, operator delete
+-// Grade: RELOCATION_MATCH -- the inlined Clear tests the handle data through a null-safe `long GetRefCount() const { return Object ? Object->m_refCount : 0; }` compared with 1 (GOTCHAS chunk-137 shape): Data loads into eax, the vtable store goes first and `mov ecx,eax` precedes the slot-3 call
+-// Leaf: ??_G
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0041C500, length 115 bytes (128 with padding).
+-// Callees: the primitive's virtual slot 3 (+0xC, "last handle released", called with the handle) when its count is exactly 1,
+-// its virtual destroy (slot 1) at zero count, CBaseClass::~CBaseClass @ 0x0099A2E0 (out of line), operator delete @ 0x00BFE9BC.
+-// Shape: the vtable store (0x0122F598, CEnginePrimitiveHandle) then the inline Clear (the same body as the retail
+-// CEnginePrimitiveHandle::Clear @ 0x0041BE70): `Data = 0` through CIVCountedPointer::operator=(pointee*) -- a release of a
+-// LOCAL copy (`dec [ecx+4] ; jne`), its null store, then the unconditional store of the new (null) value -- followed by the
+-// member's inline destructor (re-reads Data: release + null store again). Layout as the landed constructor @ 0x005BB32E:
+-// {vptr, CIVCountedPointer<CEnginePersistentPrimitiveBase> Data +4}. Both the destructor and the counted pointer's members
+-// are `__forceinline` (GOTCHAS 24i: a `??_G` with an inlined counted release), and a `new` factory pulls in the vtable.
+-class CBaseClass { public:                                // vtable 0x01231710
+-    virtual ~CBaseClass();                         // 0x0099A2E0
+-};
+-
+-class CEnginePrimitiveHandle;
+-
+-class CIVCountedPointeeBase { public:
+-    virtual void v00();
+-    virtual void Destroy();                        // slot 1
+-    virtual void v02();
+-    virtual void OnLastHandleReleased(CEnginePrimitiveHandle* handle);   // slot 3
+-    long m_refCount;                               // +0x04
+-    void NotifyIfLastHandle(CEnginePrimitiveHandle* handle)
+-    {
+-        if (m_refCount == 1)
+-            OnLastHandleReleased(handle);
+-    }
+-};
+-
+-struct CIVCountedPointer {
+-    CIVCountedPointeeBase* Object;
+-    CIVCountedPointer() : Object(0) { }
+-    long GetRefCount() const { return Object ? Object->m_refCount : 0; }
+-    FABLE_FORCEINLINE void Release()
+-    {
+-        CIVCountedPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->m_refCount == 0)
+-                object->Destroy();
+-            Object = 0;
+-        }
+-    }
+-    FABLE_FORCEINLINE CIVCountedPointer& operator=(CIVCountedPointeeBase* object)
+-    {
+-        Release();
+-        Object = object;
+-        if (object)
+-            ++object->m_refCount;
+-        return *this;
+-    }
+-    FABLE_FORCEINLINE ~CIVCountedPointer() { Release(); }
+-};
+ 
+-class CEnginePrimitiveHandle : public CBaseClass { public:       // vtable 0x0122F598
+-    CIVCountedPointer Data;                        // +0x04
+-    CEnginePrimitiveHandle() { }
+-    FABLE_FORCEINLINE void Clear()
+-    {
+-        if (Data.GetRefCount() == 1)
+-            Data.Object->OnLastHandleReleased(this);
+-        Data = 0;
+-    }
+-    FABLE_FORCEINLINE virtual ~CEnginePrimitiveHandle() { Clear(); }
++static int g_base_ctors = 0, g_base_dtors = 0, g_frees = 0;
++static void* g_freed = 0;
++void operator delete(void* memory) { ++g_frees; g_freed = memory; }
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++class CRecordingPrimitive : public CEnginePersistentPrimitiveBase {
++public:
++    CRecordingPrimitive() : CEnginePersistentPrimitiveBase(0), Events(0), Told(0) { }
++    mutable int Events;                             // 1 = told, 2 = deleted, in order
++    const CEnginePrimitiveHandle* Told;
++    virtual void Delete() const { Events = Events * 10 + 2; }
++    virtual void NotifyReleased(const CEnginePrimitiveHandle& handle) { Events = Events * 10 + 1; Told = &handle; }
++    virtual void CollectStats(std::map<unsigned long, unsigned long, std::less<unsigned long>,
++        std::allocator<std::pair<const unsigned long, unsigned long> > >&, EEnginePrimitiveStatIndex, unsigned long) const { }
+ };
+ 
+-// VC7.1 emits the class's vtable and scalar deleting destructor in a TU that constructs it; this helper is that construction.
+-// LF7 (LF7_MAKEONE_2): the row's MakeOne is file-local now (anonymous namespace; it was the external ?MakeOne@@YAPAXXZ that 204
+-//   rows defined strongly), so this test's own construction helper is TU-local too (static).
+-static void* MakeOne()
++int main(void)
+ {
+-    return new CEnginePrimitiveHandle;
++    CRecordingPrimitive primitive;
++    long a[2], b[2], c[2], d[2];
++    CEnginePrimitiveHandle* first = new (a) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* second = new (b) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* empty = new (c) CEnginePrimitiveHandle;
++    CEnginePrimitiveHandle* kept = new (d) CEnginePrimitiveHandle;
++    first->SetData(&primitive);
++    second->SetData(&primitive);
++    delete first;                                    // slot 0 with flag 1: a shared handle
++    bool ok = primitive.Events == 0 && primitive.GetRefCount() == 1 && g_base_dtors == 1 && g_frees == 1 && g_freed == a;
++    delete second;                                   // the last handle
++    ok = ok && primitive.Events == 12 && primitive.Told == second && primitive.GetRefCount() == 0 && g_base_dtors == 2 && g_frees == 2 && g_freed == b;
++    delete empty;
++    ok = ok && primitive.Events == 12 && g_base_dtors == 3 && g_frees == 3 && g_freed == c;
++    kept->~CEnginePrimitiveHandle();                 // flag 0: nothing is freed
++    ok = ok && g_base_dtors == 4 && g_frees == 3;
++    printf(ok ? "0041c500_TEST PASS\n" : "0041c500_TEST FAIL\n");
++    return ok ? 0 : 1;
+ }
+-
+-
+-static int fails = 0;
+-#define CHECK(c) do { if (!(c)) { printf("FAIL line %d: %s\n", __LINE__, #c); ++fails; } } while (0)
+-static int baseDtor, lastCalls, destroyCalls;
+-static CEnginePrimitiveHandle* lastArg;
+-CBaseClass::~CBaseClass() { ++baseDtor; }
+-void CIVCountedPointeeBase::v00() { }
+-void CIVCountedPointeeBase::Destroy() { ++destroyCalls; }
+-void CIVCountedPointeeBase::v02() { }
+-void CIVCountedPointeeBase::OnLastHandleReleased(CEnginePrimitiveHandle* h) { ++lastCalls; lastArg = h; }
+-static void Reset() { baseDtor = lastCalls = destroyCalls = 0; lastArg = 0; }
+-
+-int main()
+-{
+-    CIVCountedPointeeBase prim;
+-    // count 1: last handle -> notify, then release to 0 -> destroy
+-    Reset(); prim.m_refCount = 0;
+-    CEnginePrimitiveHandle* h = (CEnginePrimitiveHandle*)MakeOne();
+-    h->Data = &prim; CHECK(prim.m_refCount == 1);
+-    delete h;
+-    CHECK(lastCalls == 1 && lastArg == h && destroyCalls == 1 && prim.m_refCount == 0 && baseDtor == 1);
+-    // count 2: not the last handle -> no notify, count drops to 1, no destroy
+-    Reset(); prim.m_refCount = 1;
+-    h = (CEnginePrimitiveHandle*)MakeOne(); h->Data = &prim; CHECK(prim.m_refCount == 2);
+-    delete h;
+-    CHECK(lastCalls == 0 && destroyCalls == 0 && prim.m_refCount == 1 && baseDtor == 1);
+-    // empty handle
+-    Reset(); h = (CEnginePrimitiveHandle*)MakeOne(); delete h;
+-    CHECK(lastCalls == 0 && destroyCalls == 0 && baseDtor == 1);
+-    // explicit destructor call (flag bit 0 clear: no free) on a stack handle
+-    Reset(); prim.m_refCount = 0;
+-    {
+-        CEnginePrimitiveHandle local; local.Data = &prim;
+-    }
+-    CHECK(lastCalls == 1 && destroyCalls == 1 && baseDtor == 1);
+-    if (fails == 0) printf("0041c500_TEST PASS\n");
+-    return fails;
+-}
+\ No newline at end of file
+diff --git a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
+index c4d2371f68..0912a1208d 100644
+--- a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
++++ b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb32e_test.cpp
+@@ -1,13 +1,36 @@
+-#include <cstdio>
++// Behaviour test for 0x005BB32E std::__default_constructed_aux<CEnginePrimitiveHandle>: the returned handle is empty and constructed in the caller's memory; the null pointer argument is not read.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#include "engine/CEnginePrimitiveHandle.h"
++#include "stlport/fable_map.h"
+ #include <new>
+-static int g_base = 0;
+-class CBaseClass { public: virtual void v00() { } CBaseClass() { ++g_base; } };
+-struct CIVCountedPointer { void* Object; CIVCountedPointer() : Object(0) { } };
+-class CEnginePrimitiveHandle : public CBaseClass { public: CIVCountedPointer Data; CEnginePrimitiveHandle(long) { } };
+-int main()
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++int main(void)
+ {
+-    unsigned char raw[sizeof(CEnginePrimitiveHandle)]; for (int k = 0; k < (int)sizeof(raw); ++k) raw[k] = 0xAA;
+-    CEnginePrimitiveHandle* h = new (raw) CEnginePrimitiveHandle(123);
+-    if (sizeof(CEnginePrimitiveHandle) != 8 || g_base != 1 || h->Data.Object != 0) { std::printf("005bb32e_TEST FAIL\n"); return 1; }
+-    std::printf("005bb32e_TEST PASS\n"); return 0;
+-}
+\ No newline at end of file
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle(std::__default_constructed_aux((CEnginePrimitiveHandle*)0, std::__false_type()));
++    bool ok = handle->IsNull() && raw[1] == 0 && g_base_ctors >= 1;
++    int alive = g_base_ctors - g_base_dtors;
++    handle->~CEnginePrimitiveHandle();
++    ok = ok && alive >= 0 && g_base_dtors >= 1;
++    printf(ok ? "005bb32e_TEST PASS\n" : "005bb32e_TEST FAIL\n");
++    return ok ? 0 : 1;
++}
+diff --git a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
+index 2a4bae0855..86002a2098 100644
+--- a/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
++++ b/rebuild/tests/00/5b/CEnginePrimitiveHandle_CEnginePrimitiveHandle_005bb9e4_test.cpp
+@@ -1,10 +1,36 @@
+-// behaviour test for 0x005BB9E4: the constructor sets the CIVCountedPointer member to its default and leaves the scalars alone
+-#include <cstdio>
+-struct D { int base; int member; int scalar; D() : base(0), member(12345), scalar(7) { } void Construct() { base = 1; member = 0; } };
+-int main()
++// Behaviour test for 0x005BB9E4 std::__default_constructed<CEnginePrimitiveHandle>: the returned handle is empty and constructed in the caller's memory; the null pointer argument is not read.
++#define FABLE_RETAIL_CENGINEINTERNALPRIMITIVEBASE_ATTACHED   // SetData, IsNull
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
++#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_PASS22_LIP_SYNC_SAMPLE_READ
++#include "engine/CEnginePrimitiveHandle.h"
++#include "stlport/fable_map.h"
++#include <new>
++#include <stdio.h>
++#include <string.h>
++
++static int g_base_ctors = 0, g_base_dtors = 0;
++CBaseClass::CBaseClass() { ++g_base_ctors; }
++CBaseClass::~CBaseClass() { ++g_base_dtors; }
++void CIVCountedPointeeBase::Delete() const { }
++CEnginePersistentPrimitiveBase::CEnginePersistentPrimitiveBase(long type) : Type(type) { IVRefCount = 0; }
++CEnginePersistentPrimitiveBase::~CEnginePersistentPrimitiveBase() { }
++void CEnginePersistentPrimitiveBase::NotifyReleased(const CEnginePrimitiveHandle&) { }
++bool CEnginePersistentPrimitiveBase::WasRendered() const { return false; }
++
++int main(void)
+ {
+-    D d; d.Construct();
+-    if (d.base != 1 || d.member != 0 || d.scalar != 7) { std::printf("005bb9e4_TEST FAIL\n"); return 1; }
+-    std::printf("005bb9e4_TEST PASS\n");
+-    return 0;
+-}
+\ No newline at end of file
++    long raw[2];
++    memset(raw, 0xAA, sizeof(raw));
++    CEnginePrimitiveHandle* handle = new (raw) CEnginePrimitiveHandle(std::__default_constructed((CEnginePrimitiveHandle*)0));
++    bool ok = handle->IsNull() && raw[1] == 0 && g_base_ctors >= 1;
++    int alive = g_base_ctors - g_base_dtors;
++    handle->~CEnginePrimitiveHandle();
++    ok = ok && alive >= 0 && g_base_dtors >= 1;
++    printf(ok ? "005bb9e4_TEST PASS\n" : "005bb9e4_TEST FAIL\n");
++    return ok ? 0 : 1;
++}

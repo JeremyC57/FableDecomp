@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/4d/CCreatureNavigationDef_Transfer_004dd9fe.cpp
++++ b/rebuild/src/compiled/00/4d/CCreatureNavigationDef_Transfer_004dd9fe.cpp
+@@ -1,26 +1,26 @@
+-// Leaf: ?CCreatureNavigationDef_Transfer@@YIXPAVCCarrySlotDef@@PAXPAVCPersistContext@@@Z
+-#pragma optimize("s",on)
+-struct A { int x; };
+-struct B { int x; };
+-struct C { int x; };
+-
+-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
+-    template <class T> void Transfer(T& value);                // 0x00431061 Transfer(float&)
+-};
+-
+-class CCarrySlotDef { public:
+-    unsigned char _pad[0x28];
+-    A a;   // +0x28
+-    B b;   // +0x2c
+-    C c;   // +0x30
+-    A a2;  // +0x34
++// CCreatureNavigationDef::Transfer(CPersistContext& context) -- persist MinPathCost, MaxPathCost, Radius and AvoidDynamicObstacles
++// Leaf: ?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004DD9FE.
++// Name: slot 18 of the class table 0x0123E98C; Ego_r.pdb 0x004F5BBE, FableWin.pdb 0x01B97055.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_SUBDEF_BASE
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_ALLOC
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_DEF_VIRTUALS
++#define FABLE_RETAIL_CCREATURENAVIGATIONDEF_RTTI_DECLS
++#include "fable_string.h"
++#include "engine/CCreatureNavigationDef.h"
++#pragma optimize("s", on)
++class CPersistContext { public:
++    template <class T> void Transfer(T& value);
+ };
+ 
+-void __fastcall CCreatureNavigationDef_Transfer(CCarrySlotDef* def, void* edx, CPersistContext* ctx)
++void CCreatureNavigationDef::Transfer(CPersistContext& context)
+ {
+-    ctx->Transfer(*(float*)(&def->a));
+-    ctx->Transfer(*(float*)(&def->b));
+-    ctx->Transfer(*(float*)(&def->c));
+-    ctx->Transfer(*(bool*)(&def->a2));
++    context.Transfer(MinPathCost);
++    context.Transfer(MaxPathCost);
++    context.Transfer(Radius);
++    context.Transfer(AvoidDynamicObstacles);
+ }
+-// Stand-in (owner rule 2026-11-05): CCreatureNavigationDef_Transfer for CCreatureNavigationDef::Transfer; RTTI vtable slot ?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

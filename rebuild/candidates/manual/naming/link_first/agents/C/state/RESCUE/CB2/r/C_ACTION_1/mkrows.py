@@ -74,3 +74,7 @@ t=land('008b9010'); i=t.index('class CCreatureAction_CastWillDrainLifeSpell : pu
 t=t[:i]+'#include "engine/CCreatureAction_CastWillDrainLifeSpell.h"\n'+t[j:]; i=t.index('#include')
 put('008b9010',t[:i]+'// Class table (account C, 2026-12-25): the switches give the classes their whole list of virtual functions.\n#define FABLE_RETAIL_VT_CCOMBATACTIONBASE\n#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF\n#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK\n'+t[i:])
 
+# rows whose object holds the deleting destructor: Fable.exe has the implicit destructor expanded in it
+for a,c in (('009680d0','CCreatureAction_PickUpJug'),('006dfcb0','CCreatureAction_ShowToSheatheTrophy'),('00953df0','CCreatureAction_DragonBurninateInto'),('009537b0','CCreatureAction_DragonBurninateInto')):
+    t=open(A+'e/%s.cpp'%a,encoding='latin-1',newline='').read(); assert 'ReferenceDestructor' not in t
+    put(a,t.rstrip('\n')+'\n\nnamespace {\nvoid ReferenceDestructor(%s& action) { action.%s::~%s(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it\n}\n'%(c,c,c))

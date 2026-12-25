@@ -1,5 +1,6 @@
 // behaviour test for 0x00466426: NSpeechGainManager::CDialogueLayerDef::GetSizeofClass gives 0x40, the packed base of 0x25 bytes, three bytes of alignment and six floats
 // The class is a model that is never constructed (no class table).
+// The pass text is the PassPattern of the catalog entry.
 #include <cstdio>
 
 namespace NSpeechGainManager {
@@ -18,6 +19,6 @@ int main()
         std::printf("00466426_TEST FAIL got %lu\n", r);
         return 1;
     }
-    std::printf("00466426_TEST PASS\n");
+    std::printf("PASS_00466426\n");
     return 0;
 }

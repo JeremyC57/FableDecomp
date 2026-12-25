@@ -13,6 +13,7 @@
 #define FABLE_RETAIL_VT_CTCSPOTLIGHT                     // every virtual function of the class, in the order of the FableWin.pdb class record
 #define FABLE_RETAIL_CTCSPOTLIGHT_BASES                  // the class with its two bases
 #define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCSPOTLIGHT_SPOTLIGHTINFO_CLASS_KEY   // CSpotLightInfo is a class, as Ego_r.pdb and FableWin.pdb mangle it
 #define FABLE_RETAIL_CSPOTLIGHTDEF
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

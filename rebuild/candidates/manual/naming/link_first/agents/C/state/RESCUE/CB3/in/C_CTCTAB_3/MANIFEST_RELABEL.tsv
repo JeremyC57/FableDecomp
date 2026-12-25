@@ -1,4 +1,0 @@
-address	module	name	manifest_name_now	manifest_module_now
-00640d00	CTCLight	FrameUpdate	RequestAppearanceUpdate	CTCLight
-007ece60	CTCCarriedActionUseBase	OnActionUseInHand	vfunc_32	CTCCarriedActionUseBase
-007edfd0	CTCCarriedActionUseTrophy	OnActionUseInHand	vfunc_32	CTCCarriedActionUseTrophy

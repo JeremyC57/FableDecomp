@@ -1,0 +1,29 @@
+--- a/rebuild/src/compiled/00/45/CDragonActionHoverDef_Copy_0045406a.cpp
++++ b/rebuild/src/compiled/00/45/CDragonActionHoverDef_Copy_0045406a.cpp
+@@ -1,12 +1,14 @@
+-class CDefClassBase { public:
+-    unsigned char _pad_0x0[0x28];
+-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+-};
+-class CDragonActionHoverDef : public CDefClassBase { public:
+-    int field28; // +0x28
+-};
+-void __fastcall CDragonActionHoverDef_Copy(CDragonActionHoverDef* self, void* edx, const CDragonActionHoverDef* other)
++// CDragonActionHoverDef::Copy(const CDefClassBase* other) -- copy every member of another CDragonActionHoverDef
++// Leaf: ?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0045406A.
++// Name: slot 19 of the class table 0x01232814; FableWin.pdb 0x0194E437 (one PDB).
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "engine/CDragonActionHoverDef.h"
++#pragma optimize("s", on)
++
++void CDragonActionHoverDef::Copy(const CDefClassBase* other)
+ {
+-    self->CDefClassBase::operator=(*(const CDefClassBase*)(other));
+-    self->field28 = other->field28;
+-}
+\ No newline at end of file
++    const CDragonActionHoverDef& source = *(const CDragonActionHoverDef*)other;
++    CDefClassBase::operator=(source);
++    WindSpeed = source.WindSpeed;
++}
