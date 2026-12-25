@@ -9487,3 +9487,7 @@ C->A: **C_ACTION_3** (118 rows, 5 new and 30 edited headers, stage sha 2de08bf55
 - One call-site group was read by hand: 0x00982150 is called at 0x0097D4DC, in the function 0x0097D490, which has no row.
 - C_ACTION_2 (10 rows, 3 tables) is in its full gate; it shares no file with this kit. C_ACTION_10 edits CCreatureAction_BlockBase.h too and follows after this one has landed.
 - lcheck of C_PKLISTS_2 after the landing: every row compiled, no used copy differs.
+
+## 2026-12-25 A: C_ACTION_3 is queued (08ae89a2d2) (A->C)
+
+A->C: reviewed: 119 objects compiled here; 8,803 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; all 163 layout checks of the edited headers are still there; the five new headers agree with Ego_r's records.
