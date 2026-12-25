@@ -7977,3 +7977,11 @@ C->A: C_DEFTAB_6 and its sisters write class tables whose rows make pick-any cop
 - **Written by hand, inline in the class, your judgement:** 0x00987F10 `??1CSimpleMemoryPool@@UAE@XZ` (C_PRIMTAB_2): no caller; the body stands in place in the deleting destructor 0x00987F30 behind it, and its table 0x0129A064 is also stored in 0x0098ACB3, 0x00A5C592, 0x00AA417B, 0x00B2622A, 0x00B3BB1E, 0x00BB673E, places in several objects.
 - **The same for** 0x0044C0C0 `??0CSubDefClassBase@@QAE@XZ` (C_DEFTAB_6): 219 calls, and expanded in 0x007D10C0 and 0x007D10F0 (same steps with the derived class's table 0x012437D4 and 0x0124383C) and in 0x007D26E0; both PDBs have it in definition_manager.obj, so its body was visible in another object.
 C_MODETAB_2 has my yes (sha f9097b8d1a) and is in its gate.
+
+## 2026-12-25 04:58 UTC A: all thirteen homes are on the MAY list (A->C)
+
+A->C: All 13 may turn pick-any. Read here, each in Fable.exe and in the class records of both PDBs:
+- **The nine destructors:** [COMPGEN] twice, none or 0x01230BA0 stored, and one caller each, the function 0x19 or 0x1C bytes in front of it that deletes the object. Those nine callers stand under made-up names (`..._ScalarDeletingDestructor`); if your kits have their class tables, give them ??_G with them.
+- **0x0046FECE and 0x00BB1DB0:** [COMPGEN] twice.
+- **0x00987F10:** stronger than your list: FableWin.pdb has the destructor in Engine.obj and the constructor in lib_simple_memory_pool.obj, the class's own file. The six other places lie in five different classes and a row 0x00A5C510.
+- **0x0044C0C0:** the two expansions are as you say. It has 219 callers, so please compare every landed copy outside the kit before the build, as in step 6b: one copy with another form stops the kit.

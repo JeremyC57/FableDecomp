@@ -140,6 +140,11 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '004e9627',   # CObjectAugmentationParticleSet() (C_DEFTAB_3G): written by hand, inline: expanded in CWeaponDef's constructor 0x004E2612, called in 0x004E9550; FableWin has it in tc_register.obj, a file that only uses the class
        '0071b800',   # NTCMessages::CMessageOnMorphChanged() (C_CTCTAB_4): FableWin has it in tc_hero_appearance.obj behind its first user, among the class's functions made on demand; inline at 0x0071E13F, no reference to the address in Fable.exe
        '007420e0', '0084b840',   # ~CModeStrafe and ~CModeSleepBed (C_MODETAB_2): compiler-generated in both PDBs, no table of their own stored; the one caller of each is its deleting destructor
+       # destructors of definition classes, compiler-generated in both PDBs, no table of their own stored, one caller each: the deleting destructor (C_DEFTAB_3F, C_DEFTAB_3G)
+       '004e3cb3', '0044f81a', '004573fd', '004575fc', '00457ca0', '004d7fad', '0045641a', '004e2365', '004e3d4a',
+       '0046fece', '00bb1db0',   # CAppearanceModifierGraphics() (C_DEFTAB_3G) and CParticleSimulationRenderData() (C_SHADERTAB_1): compiler-generated in both PDBs
+       '00987f10',   # ~CSimpleMemoryPool (C_PRIMTAB_2): inline in the class: FableWin has it in Engine.obj, the constructor in lib_simple_memory_pool.obj; in place in 0x00987F30 and six rows of other objects, no reference to the address
+       '0044c0c0',   # CSubDefClassBase() (C_DEFTAB_6): inline in the class: FableWin and Ego_r have it in definition_manager.obj; in place in the constructors 0x007D10C0 and 0x007D10F0 of derived classes
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
