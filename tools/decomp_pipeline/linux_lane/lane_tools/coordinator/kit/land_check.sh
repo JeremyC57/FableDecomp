@@ -73,7 +73,7 @@ LT=tools/decomp_pipeline/linux_lane/lane_tools; LC=$LT/coordinator; C32=$LC/c32;
 DAY=${DAY:-$(date -u +%F)}; BATCH=${BATCH:-${DAY}_landing_adv_$KIT}
 # (tools02) the helpers: the shared ones beside this script once tools02 is applied, else the kit's own tools/ (a pre-tools02 kit-local copy)
 if [ -f $LC/kit/leafeq.py ]; then KT=$LC/kit; OBJEQ=$LC/objeq_rename.py; else KT=$NR/tools; OBJEQ=$NR/tools/objeq_rename.py; fi
-for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
+for t in apply_new_rows.py catalog_reindent.py comdat_cmp.py leafeq.py leafeq_eh.py leafeq_site.py number_symbol.py text_site.py funclet_row.py home_change.py lmap.py hdr_gate.py strongdef_check.py vland_par.py lnk_gained.py datum_witness.py einit_proc_anchor.py rowdata.py harmless_copy.py nohome_group.py; do [ -f $KT/$t ] || { echo "CHAIN_STOP helper $KT/$t missing"; exit 1; }; done
 [ -f $OBJEQ ] || { echo "CHAIN_STOP $OBJEQ missing"; exit 1; }
 # (tools02) per-step timestamps: `[step ID] time +seconds since the start`, STEPS.tsv (step, utc, seconds since start, seconds of the step before)
 T0=$(date +%s); TP=$T0; printf 'step\tutc\tsince_start\tprevious_step_s\n' > $L/STEPS.tsv
@@ -500,6 +500,8 @@ pkd=$(cat $L/PK_DEBT_used.txt 2>/dev/null | grep -c .); echo "pk_all EQ $eq NOAD
 echo "harmless copies accepted: $(cat $L/HARMLESS_used.txt 2>/dev/null | grep -c .) (HARMLESS_used.txt); refused: $(cat $L/HARMLESS_refused.txt 2>/dev/null | grep -c .) (HARMLESS_refused.txt)"
 echo "no-home pick-any copies gained: $nhstop stopping, $nhlist listed (unbooked, unreached; NOHOME_gained.txt)"; [ $nhstop -eq 0 ] || grep -P '\tSTOP ' $L/NOHOME_gained.txt
 [ $neq -eq 0 ] && [ $nhstop -eq 0 ] && [ -z "$ostop" ] || stop "${ostop}pk NEQ $neq; no-home pick-any copies gained that stop: $nhstop"
+# (account C, 2026-12-25) the rows of one unit list the same copies: the `listed` lines grouped by copy, none dropped (a unit of 78 rows passed the size guard's 400 KB)
+python3 $KT/nohome_group.py $L/NOHOME_gained.txt || stop "nohome_group"
 step 6
 # 6. vtgate2
 export VTG_HEAD_BINDINGS=$L/reloc_bindings_head.tsv   # tables without a type descriptor are found by a binding whose address HEAD has already
