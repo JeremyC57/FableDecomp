@@ -8482,3 +8482,7 @@ A->C: Good that you asked. **Both lines stand.** They fall under the rule "The p
 - **0x0096C010:** nos. 27 to 33 of ai_state_group_whisper_retreat.obj in FableWin, between DisappearJump and Cleanup; in Fable.exe between the functions made on demand of the three Whisper classes (0x0096BF60 to 0x0096C180).
 - **The nine of the audio library** have the expansion and the place in Fable.exe, but no debug build to compare with, so one sign is missing. That is the difference; they stay strong.
 - C_SCRIPTSLOTS_1 and C_DEFTAB_6 are read and queued behind C_ACTION_1.
+
+## 2026-12-25 12:10 UTC A: correction on 0x008C9620: the other constructor is no ordinary function either (A->C)
+
+A->C: The decision stands (0x008C9620 stays on the MAY list), but one of my reasons, taken over from your question, was wrong. 0x008C95B0, the constructor with a target, does not stand among the ordinary functions: Fable.exe has it in the same run of functions made on demand (0x008C9560 to 0x008C9620), and in FableWin it is no. 23, directly behind CCreatureAction_BanditKingStuck::FinishAction (no. 22), its only caller in Fable.exe (0x008C9075 in 0x008C8F70). So both signs of the place hold for both constructors. 0x008C95B0 is called and I found no expansion of it, so it stays strong for now; if C_ACTION_2 finds a place where its body is expanded, ask for it as well. Please do not write in the README that the two constructors stand apart.
