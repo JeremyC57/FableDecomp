@@ -191,6 +191,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '00c304f0', '00c30550', '00c305e0', '00c30640', '00c306d0', '00c30730',   # CRecordList<T>, three instances: constructor and destructor of each stand together, in the order in which the bank's constructor calls them (00c2eeed 00c2eefd 00c2ef0a)
        '00c456b0', '00c46d30', '00c47d10', '00c47d60',   # ambient list classes, asked by C (C_PKLISTS_3): expanded in 00c44f80 00c46860 00c47340 00c473f0, each with its own class table
        '00c45660', '00c46ce0',   # the constructors of two of those ambient list classes, called at 00c44efa and 00c467fc: each stands behind all template members of its file, directly before its own destructor
+       '00c478d0',   # ~PKCTRUnkeyedList<CAmbientChannel>, asked by C (C_PKTABLES_3): stores the base table 012b1ab0 and nothing else; expanded in 00c47e00 (00c47e37) and 00c473f0 (00c4744c)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
