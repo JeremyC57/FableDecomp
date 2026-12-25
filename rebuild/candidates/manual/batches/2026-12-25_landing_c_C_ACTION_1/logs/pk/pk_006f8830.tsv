@@ -1,0 +1,3 @@
+# leaf ?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_BanditKingGetHit@@QAE@ABV0@@Z
+EQ	EQ	006f80f0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z

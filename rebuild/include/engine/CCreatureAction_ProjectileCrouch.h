@@ -24,6 +24,14 @@ class CThingCreatureBase;
 class __declspec(align(4)) CCreatureAction_ProjectileCrouch : public CCombatActionBase {
 public:
     CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, const C3DVector& face_pos);   // 0x008B8310
+#ifdef FABLE_RETAIL_CCREATUREACTION_PROJECTILECROUCH_VIRTUALS
+    // Off by default (account C, 2026-12-25). Every virtual function of the class, order of the FableWin.pdb class record; and the two other constructors.
+    virtual CCreatureActionBase* Clone() const;
+    virtual void Initialise();
+    virtual void FrameUpdate();
+    CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, bool turn_to_face_target);    // 0x008B8260
+    CCreatureAction_ProjectileCrouch(const CCreatureAction_ProjectileCrouch& other);    // 0x008B8A10
+#endif
 private:
     bool      TurnToFaceTarget;                                          // +0x114
     C3DVector FacePos;                                                   // +0x115
@@ -31,10 +39,10 @@ private:
 };
 #pragma pack(pop)
 struct CCreatureAction_ProjectileCrouchLayout {
-    FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ProjectileCrouch, TurnToFaceTarget) == 0x114);
-    FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ProjectileCrouch, FacePos) == 0x115);
+    FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_ProjectileCrouch, TurnToFaceTarget) == 0x114);
+    FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_ProjectileCrouch, FacePos) == 0x115);
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ProjectileCrouch) == 0x124);
+FABLE_STATIC_ASSERT_AT(37, sizeof(CCreatureAction_ProjectileCrouch) == 0x124);
 #else
 
 #pragma pack(push, 1)

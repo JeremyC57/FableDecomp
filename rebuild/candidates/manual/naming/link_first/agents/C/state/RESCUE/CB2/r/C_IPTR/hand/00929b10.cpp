@@ -16,22 +16,19 @@
 // Shape: the random delays are a static CWorld random called through (&GetWorld()) (the discarded call); the in-loop sound lookup
 // inlines the vector-map lower_bound, the after-loop one calls it.
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_LookAtPos 0x0097D580 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, long, float) (?AIAction_LookAtPos@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@W4EAIActionRepeat@@VC3DVector@@JM@Z, Ego_r.pdb / FableWin.pdb).
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CCHARSTRING
 enum EAIActionRepeat;                         // MS forward enum
 #include "fable_compiler.h"
 class CTCBase;
 #include "engine/C3DVector.h"
+class CCharString { public:
+    void* m_pData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                             // 0x0099EAE0
+};
 // agentNF16: the stand-in CInterfaceMap struct is the explicit specialisation of CVectorMap<ETCInterfaceType, CTCBase*> (the landed
 //   0x0074EE90 idiom); 0x0040F020 is its LowerBound (NF14 / established spelling).
+enum ETCInterfaceType { };
+namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class C> class CVectorMap;
 template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
@@ -56,9 +53,38 @@ template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETC
     }
 };
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#include "fable_string.h"
-#include "engine/CThing.h"
-#include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad4c[0x91 - 0x4c];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1u << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->_M_finish || interfaceType < it->first) ? map->_M_finish : it)->second;
+            return true;
+        }
+        return false;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterfaceInline(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1u << (interfaceType & 31))) {
+            CInterfaceMap::value_type* end = m_interfaces._M_finish;
+            CInterfaceMap::value_type* it = CInterfaceMap::LowerBoundInline(m_interfaces._M_start, end, interfaceType);
+            *ppOut = (T*)((it == end || interfaceType < it->first) ? end : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
+class CThingPlayerCreature : public CThing { public: };
 class CTCSoundPlayer { public:                           // interface 0x10
 public:
     void StopAttachedSound(unsigned long);   // 0x0066ADD0
@@ -81,7 +107,7 @@ struct CIntelligentPointerPlayerCreature : CBaseIntelligentPointer {   // CIntel
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->IsDead()))
+        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
             return true;
     }
     return false;
@@ -164,11 +190,11 @@ void CAIStateGroup_MinionGuardBribed::Update()
     }
     if (sample != g_InvalidSoundHandle) {
         CTCSoundPlayer* sound;
-        if (GetCreature()->GetInterface(&sound, TCI_SOUND_PLAYER))
+        if (GetCreature()->GetInterface(&sound, 0x10))
             sound->StopAttachedSound(sample);
     }
     CTCVillageMember* member;
-    if (GetCreature()->GetInterface(&member, TCI_VILLAGE_MEMBER) && member->GetPVillage())
+    if (GetCreature()->GetInterface(&member, 0x23) && member->GetPVillage())
         member->GetPVillage()->BribedFrame = 0;
     Terminate();
 }

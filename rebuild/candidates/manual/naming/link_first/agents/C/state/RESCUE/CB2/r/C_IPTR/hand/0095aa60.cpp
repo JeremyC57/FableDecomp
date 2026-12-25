@@ -12,6 +12,7 @@
 // the boss lookup used unconditionally (miss path reads the never-written slot); phase 3 / 6 tests then two
 // early-out tests with `mov al,1` / shared `xor al,al`.
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

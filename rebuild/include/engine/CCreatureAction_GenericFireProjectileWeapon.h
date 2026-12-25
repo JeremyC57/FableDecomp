@@ -5,14 +5,29 @@
 // prototype `new CCreatureAction_GenericFireProjectileWeapon` builds it: RTTI base CCombatActionBase; default ctor out of line at 0x008BFA40;
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+class CCreatureActionBase;
+#endif
 class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     CCreatureAction_GenericFireProjectileWeapon();                                   // 0x008BFA40
 #ifdef FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_PROTOTYPE_FINISHACTION
     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x008F76A0 +
     // FableWin.pdb 0x02A02040 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ (public virtual; slot 4 = 0x008BF500), so the
     // vftable of the derived prototype CCreatureAction_HobbeSpellcasterFire (row 0x006F5C10) inherits it at slot 4, as retail.
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void FinishAction();                                         // slot 4, 0x008BF500
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);   // pinned at its old line (BEH50)
@@ -33,12 +48,31 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericFireProjectileWeapon) =
 // GetIsToFaceTargetCone (UBE). Needs engine/CCombatActionBase.h with FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.
 #include "engine/CCombatActionBase.h"
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+class CCreatureActionBase;
+#endif
 class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& creature, CThingCreatureBase& target);
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void Initialise();
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void PerformAction();                                        // slot 3 0x008BF280
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void FinishAction();                                         // slot 4 0x008BF500
+#endif
 };
 FABLE_STATIC_ASSERT_AT(26, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);
 #else
@@ -53,21 +87,65 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+class CCreatureActionBase;
+#endif
 class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_GenericFireProjectileWeapon();
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void PerformAction();                                         // slot 3 0x008BF280 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void FinishAction();                                          // slot 4 0x008BF500 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0180 ?Clone@CCreatureAction_GenericFireProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual void Initialise();                                            // slot 12 0x008BED40 ?Initialise@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5AE0 ?IsToFaceTarget@CCreatureAction_GenericFireProjectileWeapon@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F5AF0 ?GetIsToFaceTargetCone@CCreatureAction_GenericFireProjectileWeapon@@UBEMXZ
+#endif
 public:
 };
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(61, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);   // pinned at its old line (BEH50)
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+class CCreatureActionBase;
+#endif
 class CCreatureAction_GenericFireProjectileWeapon {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_GenericFireProjectileWeapon();
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

@@ -20,37 +20,48 @@
 // Layout: Ego_r.pdb CAIStateGroup_MinionReactToCriminal (PHero +0x14, PHome +0x1c, FrameLastLeftStategroup +0x24);
 // CThingAICreature HomeBuilding +0x168 / WorkBuilding +0x170 as in the landed 0x00831F80; CTCShop StockState +0x0c,
 // StallLike +0x50 (12-byte retail containers). The engine header flattens the base, so the model is local.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingAICreature.h"
-#include "engine/CThingPlayerCreature.h"
 class CTCBase;
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad9[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    FABLE_FORCEINLINE unsigned long HasTC(long interfaceType) const
+    {
+        return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31));
+    }
+    template<class T> FABLE_FORCEINLINE T* GetTC(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+    }
+};
+class CThingPlayerCreature : public CThing { };
 class CThingBuilding;
 
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 // The (T*) constructor on the incomplete CThingBuilding (engine/CThingBuilding.h is not included here): the header's body static_casts
 // to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
 template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
-class CThingPlayerCreature;
 
+class CThingAICreature : public CThing { public:
+    unsigned char _pad94[0x168 - 0x94];
+    CBaseIntelligentPointer HomeBuilding;       // +0x168
+    CBaseIntelligentPointer WorkBuilding;       // +0x170
+};
 namespace NCreatureAI { bool __fastcall IsAwareOfThingIndirectly(const CThingAICreature* creature, const CThing* thing, bool flag); }   // 0x00864700  NF37: Ego_r + FableWin ?IsAwareOfThingIndirectly@NCreatureAI@@YI_NPBVCThingAICreature@@PBVCThing@@_N@Z
 
 class CPlayer { public:

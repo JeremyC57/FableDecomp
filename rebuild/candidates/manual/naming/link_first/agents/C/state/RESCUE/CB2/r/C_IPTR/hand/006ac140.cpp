@@ -12,15 +12,6 @@
 // Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
 //   keeps the member's address (this of SetPItem) after the source's GetPItem call and colours the registers as retail; the
 //   inline `SetPItem(other.GetPItem())` form evaluates the inlined member's `this` first.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
 class CThingCreatureBase;
 extern "C" void* __cdecl malloc(unsigned int size);         // 0x00BFEA0E
 extern "C" void __cdecl free(void* p);                      // 0x00BFEA14
@@ -42,9 +33,18 @@ template <class T> class CIntelligentPointer : public CBaseIntelligentPointer { 
 };
 
 class CThingSearchTools;
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingPlayerCreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x91 - 0x08];
+    unsigned char m_flags;                                  // +0x91 (bit 2 active, 3 in world, 0 dead, 5 limbo)
+    unsigned char _pad92[0xf4 - 0x92];
+    CIntelligentPointer<CThingCreatureBase> m_reactionTarget;          // +0xf4 (descriptive)
+protected:
+    // NF155 (q5082): Ego_r.pdb / FableWin.pdb ?GetThingSearchTools@CThing@@IAEAAVCThingSearchTools@@XZ (protected, out of line at
+    // 0x004C7A50, engine/CThing.h); was declared on CThingPlayerCreature returning a pointer.
+    CThingSearchTools& GetThingSearchTools();               // 0x004C7A50
+};
 
 struct SThingNode {                                         // STLport list<CThing*> node, 12 bytes
     SThingNode* _M_next;
@@ -105,6 +105,11 @@ void CThingSearchTools::GetAllLeafThings(const CThingFilter_None&, CThingList& o
 }
 #pragma auto_inline(on)
 
+class CThingPlayerCreature : public CThing { public:
+    protected:
+    void ResetThingReactions();
+    public:
+};
 
 void CThingPlayerCreature::ResetThingReactions()
 {

@@ -18,6 +18,7 @@
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
 // Shape: the CIntelligentPointer operator= names the GetPItem() CALL result (`item = other.GetPItem(); SetPItem(item);`), which
 //   keeps the member's address (this of SetPItem) after the temporary's GetPItem call as retail; the inline form hoists it.
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

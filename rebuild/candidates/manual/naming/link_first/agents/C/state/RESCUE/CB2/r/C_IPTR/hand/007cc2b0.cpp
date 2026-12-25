@@ -21,6 +21,8 @@
 // Layout: Ego_r.pdb CTCMultiArrow with the retail 12-byte vector (as the landed siblings 0x007CC230 / 0x007CC060):
 //   PDef +0x0C, CreateAmmoEffectCount +0x24, AmmoEffects +0x30.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -126,7 +128,7 @@ void CTCMultiArrow::CreateAmmoEffect()
             CIntelligentPointer<CThing> effect(CTCSpecialAbilities::CreateParticleEffect(effectIndex, ParentThing->GetPos()));
             if (IS_THING_ALIVE(effect)) {
                 CTCDParticleEmitter* emitter;
-                ((CThing*)effect.GetPItem())->GetInterface(&emitter, TCI_PARTICLE_EMITTER);
+                ((CThing*)effect.GetPItem())->GetTC(TCI_PARTICLE_EMITTER, &emitter);
                 if (emitter)
                     emitter->AttachToThing(*ParentThing, 8, "", 0, 0.0f);
             }

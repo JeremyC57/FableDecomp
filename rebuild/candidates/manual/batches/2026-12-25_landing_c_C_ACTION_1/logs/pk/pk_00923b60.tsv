@@ -1,0 +1,7 @@
+# leaf ??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	static	17	-	n	n	?AnimationName@@YA?AVCCharString@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_RemoveFoodFromTable@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceDestructor@?A0x265093b9@@YAXAAVCCreatureAction_RemoveFoodFromTable@@@Z
+EQ	EQ	00922ee0	b,c	strong	66	66	n	n	??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z

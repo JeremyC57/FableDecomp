@@ -20,19 +20,18 @@
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CDEFPOINTER
 #define FABLE_RETAIL_CCHARSTRING
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThingCreatureBase.h"
 #include "engine/EMovementType.h"   // NF313: the PDB parameter enum of AIAction_MinionWander
 class CThing;
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThing.h"
 class CThingCreatureBase;
 class CCombatManager { public:
     void CreatureUnsheathWeapon(CThingCreatureBase* creature, long mode);   // 0x006EBDD0
 };
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CThingCreatureBase.h"
 class CCreatureActionBase { public:                    // retail sizeof 0xa8
     virtual void v00();
     unsigned char _body[0xa8 - 4];

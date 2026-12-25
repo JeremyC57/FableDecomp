@@ -21,12 +21,12 @@
 // Layout: Ego_r.pdb CTCMultiArrow with the retail 12-byte vector (as the landed siblings 0x007CC230 / 0x007CC060):
 //   PDef +0x0C, CreateAmmoEffectCount +0x24, AmmoEffects +0x30.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
 #include "engine/C3DVector.h"
 class CThing;
 class CBaseObject;
@@ -55,6 +55,8 @@ class CSpecialAbilitiesMultiArrowDef : public CDefClassBase { public: };
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
 // NF49 (round 7): CreateParticleEffect 0x0072AB70 is the public static __fastcall
 // ?CreateParticleEffect@CTCSpecialAbilities@@SIPAVCThing@@JABVC3DVector@@@Z (Ego_r.pdb / FableWin.pdb), declared by
 // engine/CTCSpecialAbilities.h; was a free stand-in.
@@ -116,7 +118,7 @@ void CTCMultiArrow::CreateAmmoEffect()
             CIntelligentPointer<CThing> effect(CTCSpecialAbilities::CreateParticleEffect(effectIndex, ParentThing->GetPos()));
             if (IS_THING_ALIVE(effect)) {
                 CTCDParticleEmitter* emitter;
-                ((CThing*)effect.GetPItem())->GetInterface(&emitter, 0x4b);
+                ((CThing*)effect.GetPItem())->GetTC(TCI_PARTICLE_EMITTER, &emitter);
                 if (emitter)
                     emitter->AttachToThing(*ParentThing, 8, "", 0, 0.0f);
             }

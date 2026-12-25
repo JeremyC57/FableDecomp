@@ -50,6 +50,11 @@
 #define FABLE_RETAIL_CRESOURCELIST
 #define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
 #define FABLE_RETAIL_STLP_VECTOR_COPY_OUTOFLINE
+#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
+#define FABLE_RETAIL_STLP_UNINIT_FILL_N_FORCEINLINE
+// Class table (account C, 2026-12-25): the switches give the class its whole list of virtual functions.
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/C3DVector.h"
@@ -62,6 +67,7 @@
 #include "engine/CThingAICreature.h"
 #include "engine/CAIStateGroupBase.h"
 #include "engine/CAIBrain.h"
+class CThingCreatureBase; class CSoundPair;
 #include "engine/CCreatureActionBase.h"
 #include "engine/CSoundPair.h"
 #include "engine/CCombatActionBase.h"
@@ -71,14 +77,6 @@
 #include "engine/CWorld.h"
 #include "engine/GFRandom.h"
 #include "engine/ThingAlive.h"
-
-// The same-TU IsStillRunnable (retail 0x0094FDF0: alive enemy and not stopping), visible so VC7.1 can expand it.
-bool CAIStateGroup_JackDragon::IsStillRunnable()
-{
-    if (!IS_THING_ALIVE(PEnemy)) return false;
-    if (IsStopping()) return false;
-    return true;
-}
 
 // The same-TU constructor (retail 0x009537B0, landed), visible but kept out of line as in the retail TU.
 #ifdef _MSC_VER
@@ -116,7 +114,7 @@ void CAIStateGroup_JackDragon::IntoGroundSwoop()
     route.push_back(DragonPosIntoGround3);
     route.push_back(swoop_offset + PLandedMarker->GetPos());
     StartFlying(GetCreature(), route, PreviousFlightPos, CCountedPointer<CCreatureActionBase>());
-    if (!IsStillRunnable()) {
+    if ((IS_THING_ALIVE(PEnemy) && !IsStopping()) == false) {   // CAIStateGroup_JackDragon::IsStillRunnable (0x0094FDF0), expanded here in Fable.exe; written out, because its body in this file would define it a second time
         Terminate();
         return;
     }
@@ -144,7 +142,7 @@ void CAIStateGroup_JackDragon::IntoGroundSwoop()
         PreviousFlightPos = DragonPosOutOfGround3Right;
     }
     StartFlying(GetCreature(), route, PreviousFlightPos, CCountedPointer<CCreatureActionBase>());
-    if (!IsStillRunnable()) {
+    if ((IS_THING_ALIVE(PEnemy) && !IsStopping()) == false) {   // CAIStateGroup_JackDragon::IsStillRunnable (0x0094FDF0), expanded
         Terminate();
         return;
     }

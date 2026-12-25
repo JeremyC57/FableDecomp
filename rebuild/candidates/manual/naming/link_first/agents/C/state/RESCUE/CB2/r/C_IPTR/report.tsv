@@ -28,7 +28,6 @@
 00793c00	EQUAL			
 00797890	EQUAL			
 0079f910	EQUAL			
-007b85f0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007b85f0.cpp(42) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
 007c21a0	EQUAL			
 007f3b10	EQUAL			
 007f3b60	EQUAL			
@@ -41,7 +40,6 @@
 0080e2f0	EQUAL	COPY		
 008110a0	EQUAL	HEADERS		
 008126b0	EQUAL	COPY		
-00812890	COMPILE	HEADERS	_IPTR\e\00812890.cpp(39) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CBaseObject *' to 'const CThingAICreature *'	
 0082c370	EQUAL	COPY		
 00835c20	EQUAL			
 0084ae00	EQUAL	HEADERS		
@@ -58,8 +56,6 @@
 00860e70	EQUAL	ASSIGN,HEADERS		
 00868220	EQUAL			
 00883180	EQUAL	HEADERS		
-00883a30	COMPILE	CTOR_OUTOFLINE	anes\CB2\r\C_IPTR\e\00883a30.cpp(21) : error C2511: 'CIntelligentPointer<T>::CIntelligentPointer(long)' : overloaded member function not found in 'CIntelligentPointer<T>'	
-008840b0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008840b0.cpp(19) : error C2065: 'm_locked' : undeclared identifier	
 008abc90	EQUAL			
 008d7370	EQUAL	ASSIGN		
 008d7430	EQUAL	ASSIGN		
@@ -68,23 +64,14 @@
 008eff40	EQUAL	COPY,ASSIGN		
 00933280	EQUAL			
 00944470	EQUAL	COPY		
-00960f80	COMPILE	HEADERS	B2\r\C_IPTR\e\00960f80.cpp(38) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CBaseObject *' to 'CThingAICreature *'	
 004ab270	EQUAL			
-004cbfb0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
 005ed440	EQUAL			
 005edc00	EQUAL	ASSIGN,HEADERS		
-006d50c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006d50c0.cpp(82) : error C2039: 'SetAsGameStatePersisted' : is not a member of 'CThing'	
 00712c20	EQUAL			
 00712c80	EQUAL			
-00713850	DIFF	ASSIGN	own 125, text sizes [125, 32, 30, 26]	
 007229d0	EQUAL	COPY		
-007446b0	DIFF	ASSIGN	own 124, text sizes [124, 49, 32, 30]	
 0074d0d0	EQUAL			
-007509d0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
-0076cc00	DIFF		own 210, text sizes [210, 63, 60, 58]	
 00773dc0	EQUAL	COPY,ASSIGN		
-0078e820	DIFF	ASSIGN	own 220, text sizes [192, 60, 52, 32]	
-00793d20	DIFF	ASSIGN	own 220, text sizes [200, 52, 33, 30]	
 00798e10	EQUAL	COPY,ASSIGN		
 00799000	EQUAL			
 0079fe90	EQUAL	COPY		
@@ -104,53 +91,124 @@
 007e3490	EQUAL	ASSIGN,HEADERS		
 007f0810	EQUAL			
 007f11d0	EQUAL	ASSIGN		
-007f5890	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CClass.h(37) : error C2118: negative subscript	
 007f83f0	EQUAL	ASSIGN		
 00802650	EQUAL			
 0085ab00	EQUAL			
 008abba0	EQUAL			
 0091c080	EQUAL	ASSIGN,HEADERS		
 0090151a	EQUAL			
-00902233	DIFF	ASSIGN	own 97, text sizes [75, 34, 31, 29]	
-00911630	COMPILE	ASSIGN,HEADERS	\r\C_IPTR\e\00911630.cpp(159) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'const CThingGameObject *'	CIntelligentPointerThing guessed CThing
 00915290	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
 009183a0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
 0091c3d0	EQUAL	ASSIGN		
 009236c0	EQUAL_TABLE		??_7CIntelligentPointerThingObject@@6B@ should be ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	LEFT CIntelligentPointerThingObject
 0092e950	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
-00933310	DIFF	ASSIGN	own 340, text sizes [320, 112, 63, 60]	
 00935530	EQUAL	ASSIGN,HEADERS		
-0093ae80	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0093ae80.cpp(129) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
-0093fbc0	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\0093fbc0.cpp(65) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
-00940820	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940820.cpp(57) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
-00941210	DIFF	ASSIGN	own 417, text sizes [417, 112, 63, 60]	
 009490d0	EQUAL	COPY,ASSIGN,HEADERS		
 009498b0	EQUAL	ASSIGN,HEADERS		
 0094a840	EQUAL	COPY,ASSIGN		
 0094bad0	EQUAL	ASSIGN,HEADERS		
 0094c7e0	EQUAL	ASSIGN,HEADERS		
-0094c850	COMPILE	ASSIGN,HEADERS	lanes\CB2\r\C_IPTR\e\0094c850.cpp(52) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'CThing *' to 'CThingBuilding *'	
 0094cb40	EQUAL	ASSIGN		
 0094ce60	EQUAL	HEADERS		
 0094d480	EQUAL	ASSIGN,HEADERS		
-0094ef90	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0094ef90.cpp(64) : error C2440: 'type cast' : cannot convert from 'CThing *' to 'CIntelligentPointer<T>'	
 00954690	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
-00959a60	COMPILE		-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00959a60.cpp(109) : error C2440: 'type cast' : cannot convert from 'CBaseIntelligentPointer' to 'CIntelligentPointer<T>'	
 0095a2c0	EQUAL	ASSIGN,HEADERS		
 00965320	EQUAL	ASSIGN		
 00966930	EQUAL	ASSIGN,HEADERS		
-009683a0	COMPILE	ASSIGN	\CB2\r\C_IPTR\e\009683a0.cpp(124) : error C2679: binary '=' : no operator found which takes a right-hand operand of type 'CThing *' (or there is no acceptable conversion)	
 009812c0	EQUAL	COPY		
-009857d0	COMPILE	HEADERS	B2\r\C_IPTR\e\009857d0.cpp(98) : error C2664: 'CAIStateGroupBase::AIAction_SpeakAISpeechToTarget' : cannot convert parameter 2 from 'CThing *' to 'CIntelligentPointer<T>'	
-009859a0	COMPILE	HEADERS	B2\r\C_IPTR\e\009859a0.cpp(98) : error C2664: 'CAIStateGroupBase::AIAction_SpeakAISpeechToTarget' : cannot convert parameter 2 from 'CThing *' to 'CIntelligentPointer<T>'	
 0096dd10	EQUAL	HEADERS		CIntelligentPointer guessed CThing
 006c0f70	EQUAL	ASSIGN,HEADERS		
 007df4b0	EQUAL	ASSIGN,HEADERS		
-006ac140	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006ac140.cpp(82) : error C2039: 'm_flags' : is not a member of 'CThing'	
-0084b010	COMPILE	HEADERS	nes\CB2\r\C_IPTR\e\0084b010.cpp(65) : error C2664: 'CIntelligentPointer<T>::CIntelligentPointer(T *)' : cannot convert parameter 1 from 'void *' to 'CThingCreatureBase *'	
-00852750	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00852750.cpp(92) : error C2039: 'GetPlaceholder' : is not a member of 'CThing'	CIntelligentPointer_CThing guessed CThing
-008af780	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008af780.cpp(63) : error C2065: 'ETCInterfaceType' : undeclared identifier	
-008afc40	COMPILE	ASSIGN	ude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008afc40.cpp(135) : error C2440: 'type cast' : cannot convert from 'CThingCreatureBase *' to 'CIntelligentPointer<T>'	
+0092a8a0	EQUAL			
+0092b3e0	EQUAL			
+007cc2b0	EQUAL			
+0090ca60	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+00970ab0	EQUAL	HEADERS		
+00972280	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+009723d0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+009725b0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+008af780	EQUAL	ASSIGN		
+008afc40	EQUAL	ASSIGN		
+00929820	EQUAL			
+00948060	EQUAL	ASSIGN,HEADERS		
+0095aa60	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+0095b5a0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0095d3a0	EQUAL	ASSIGN		
+0095e260	EQUAL			
+007b85f0	EQUAL	ASSIGN,HEADERS		
+00812890	EQUAL	HEADERS		
+00960f80	EQUAL	HEADERS		
+004cbfb0	EQUAL	ASSIGN,HEADERS		
+007509d0	EQUAL	ASSIGN,HEADERS		
+007f5890	EQUAL	HEADERS		
+0093ae80	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0093fbc0	EQUAL	ASSIGN,HEADERS		
+00940820	EQUAL	ASSIGN,HEADERS		
+0094c850	EQUAL	ASSIGN,HEADERS		
+0094ef90	EQUAL	ASSIGN,HEADERS		
+009683a0	EQUAL	ASSIGN,HEADERS		
+009857d0	EQUAL	HEADERS		
+009859a0	EQUAL	HEADERS		
+00852750	EQUAL	ASSIGN		CIntelligentPointer_CThing guessed CThing
+008d8330	EQUAL	ASSIGN,FORCEINLINE_CTOR		CIntelligentPointerThing guessed CThing
+0078f4d0	EQUAL	ASSIGN		LEFT CIntelligentPointerVector
+00799790	EQUAL	ASSIGN		
+007a00e0	EQUAL	ASSIGN		
+007a6f00	EQUAL	ASSIGN		
+007a9b70	EQUAL	ASSIGN		
+007ba1d0	EQUAL	COPY		
+007ba8c0	EQUAL	COPY		
+007c25a0	EQUAL			
+007ca670	EQUAL	ASSIGN,HEADERS		
+007ccb00	EQUAL	ASSIGN,ASSIGN_DIRECT		
+007ee270	EQUAL	ASSIGN		
+007f8890	EQUAL			
+00916910	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+0091e750	EQUAL			
+00929b10	EQUAL			
+00931010	EQUAL	ASSIGN		
+009352c0	EQUAL			
+00713850	DIFF	ASSIGN	own 125, text sizes [125, 32, 30, 26]	
+007446b0	DIFF	ASSIGN	own 124, text sizes [124, 49, 32, 30]	
+0076cc00	DIFF		own 210, text sizes [210, 63, 60, 58]	
+0078e820	DIFF	ASSIGN	own 220, text sizes [192, 60, 52, 32]	
+00793d20	DIFF	ASSIGN	own 220, text sizes [200, 52, 33, 30]	
+00902233	EQUAL	ASSIGN,ASSIGN_FORCEINLINE,FORCEINLINE_CTOR,HEADERS		
+00933310	DIFF	ASSIGN	own 340, text sizes [320, 112, 63, 60]	
+00941210	DIFF	ASSIGN	own 417, text sizes [417, 112, 63, 60]	
+00956ce0	EQUAL	ASSIGN,FORCEINLINE_CTOR		
+00952e80	DIFF	ASSIGN	own 380, text sizes [352, 112, 63, 60]	
+00959a60	DIFF		own 388, text sizes [390, 112, 63, 60]	
+009357f0	DIFF		own 384, text sizes [352, 112, 63, 60]	
+0097b900	COMPILE	ASSIGN	tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+0097fbe0	EQUAL			CIntelligentPointerConstThing guessed const CThing
+00883a30	COMPILE	CTOR_OUTOFLINE	anes\CB2\r\C_IPTR\e\00883a30.cpp(21) : error C2511: 'CIntelligentPointer<T>::CIntelligentPointer(long)' : overloaded member function not found in 'CIntelligentPointer<T>'	
+008840b0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008840b0.cpp(19) : error C2065: 'm_locked' : undeclared identifier	
+006d50c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006d50c0.cpp(85) : error C2039: 'SetAsGameStatePersisted' : is not a member of 'CThing'	
+00911630	COMPILE	ASSIGN,HEADERS	_IPTR\e\00911630.cpp(161) : error C2664: 'CAIStateGroupBaseA::AIAction_LookAtThing' : cannot convert parameter 2 from 'CIntelligentPointer<T>' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+006ac140	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006ac140.cpp(36) : error C2011: 'CThing' : 'class' type redefinition	
+0084b010	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0084b010.cpp(21) : error C2143: syntax error : missing ';' before '*'	
 008d7510	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\wine\vc71rtm\include\cstddef(7) : error C2039: 'ptrdiff_t' : is not a member of 'operator``global namespace'''	CIntelligentPointer guessed CThing
-008d8330	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008d8330.cpp(85) : error C2039: 'State' : is not a member of 'CThing'	CIntelligentPointerThing guessed CThing
-008d8580	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008d8580.cpp(41) : error C2039: 'm_pData' : is not a member of 'CCharString'	CIntelligentPointer guessed CThing
+008d8580	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(445) : error C2011: 'CCharStringData' : 'class' type redefinition	CIntelligentPointer guessed CThing
+007a09b0	COMPILE	ASSIGN	tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+007df130	EQUAL	ASSIGN		
+0080ca20	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0080ca20.cpp(175) : error C2039: 'GetTypeFlags' : is not a member of 'CThingGameObject'	
+0080fad0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0080fad0.cpp(233) : error C2039: 'IsAlive' : is not a member of 'CIntelligentPointer<T>'	
+00937da0	COMPILE	COPY	pad\lanes\CB2\r\C_IPTR\e\00937da0.cpp(73) : error C2664: 'NCreatureAI::IsToAttackTarget' : cannot convert parameter 2 from 'CBaseObject *' to 'const CThingCreatureBase *'	
+00940180	COMPILE	ASSIGN	pad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CVillageTaskPickCrops *' to 'const CBaseObject *'	
+00940240	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940240.cpp(103) : error C2664: 'CTCVillage::RemoveThingFromTask' : cannot convert parameter 1 from 'CIntelligentPointer<T>' to 'CIntelligentPointer<T>'	
+009432c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+0094dac0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+0095e900	COMPILE		2151751\scratchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThing *' to 'const CBaseObject *'	
+009612f0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009612f0.cpp(67) : error C2228: left of '.GetPItem' must have class/struct/union type	
+009614a0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009614a0.cpp(69) : error C2228: left of '.GetPItem' must have class/struct/union type	
+00962c10	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+00963640	COMPILE	ASSIGN	tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+00967650	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00967650.cpp(91) : error C2039: 'PWorkplace' : is not a member of 'CThing'	
+00968bc0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00968bc0.cpp(150) : error C2011: 'CThingCreatureBase' : 'class' type redefinition	
+00968e00	EQUAL	ASSIGN		
+0096c2e0	DIFF	ASSIGN	own 524, text sizes [486, 86, 86, 60]	
+0096f770	COMPILE		) : error C2535: 'CIntelligentPointer<CThing> &CIntelligentPointer<CThing>::operator =(const CIntelligentPointer<CThing> &)' : member function already defined or declared	
+009357f0	DIFF		own 384, text sizes [350, 112, 63, 60]	
+00959a60	EQUAL	HEADERS		
+009236c0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\CCreatureActionBase.h(445) : error C2118: negative subscript	

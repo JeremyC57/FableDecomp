@@ -183,6 +183,158 @@ index bdc513eb84..e9ea21ef76 100644
      unsigned short GainSendFaders, PitchSendFaders;
      unsigned int OutputPCMBufferCount, OutputPCMBufferSampleSize;
      unsigned int OutputPCMPreloadBufferCount, DiskByteGranularity;
+diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
+index 5dfff97730..b23496ea14 100644
+--- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
++++ b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9c0.cpp
+@@ -1,26 +1,15 @@
+-// CAllocator::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCAllocator@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F9C0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAllocator::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAllocator() {}`: it
+-// restores the class's vtable (0x0129D264, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 94
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CAllocator {
+-    virtual ~CAllocator() { }
+-};
++// CBBBSoundAllocator::`scalar deleting destructor'(unsigned int) -- the base's empty destructor puts the table 0x0129D264 back, then operator delete when bit 0 is set
++// Leaf: ??_GCBBBSoundAllocator@@UAEPAXI@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ??_GCAllocator@@UAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F9C0, 31 bytes, slot 0 of the class table 0x0129D294 (RTTI .?AVCBBBSoundAllocator@@), its only reference.
++// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset LHA::CAllocator::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Table (kit C_SOUNDMGR_1): the row had a local class CAllocator with one slot, on the base's table 0x0129D264, which has three.
++#include "engine/CBBBSoundAllocator.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: the object built here makes the compiler write the class table and this function.
++void* MakeCBBBSoundAllocator()
+ {
+-    return new CAllocator;
++    return new CBBBSoundAllocator;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+index 799d5c44d3..debf4d0ac3 100644
+--- a/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
++++ b/rebuild/src/compiled/00/a3/CAllocator_ScalarDeletingDestructor_00a3f9e0.cpp
+@@ -1,26 +1,15 @@
+-// CAllocator::`scalar deleting destructor'(unsigned int) -- empty virtual destructor, this copy from one translation unit
+-// Leaf: ??_GCAllocator@@UAEPAXI@Z
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F9E0, oracle length 31 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset CAllocator::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
+-// The compiler-generated deleting destructor for an empty inline `virtual ~CAllocator() {}`: it
+-// restores the class's vtable (0x0129D264, named through rtti-vtables.tsv), frees the object when
+-// the flag's bit 0 is set (operator delete @ 0x00BFE9BC, landed-trusted) and returns `this`. The
+-// inline destructor is re-emitted in every translation unit that needs it, which is why 72
+-// byte-identical copies exist; this file is the copy at this address.
+-struct CAllocator {
+-    virtual ~CAllocator() { }
+-};
++// CBBBSoundPhysicalAllocator::`scalar deleting destructor'(unsigned int) -- the base's empty destructor puts the table 0x0129D264 back, then operator delete when bit 0 is set
++// Leaf: ??_GCBBBSoundPhysicalAllocator@@UAEPAXI@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ??_GCAllocator@@UAEPAXI@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F9E0, 31 bytes, slot 0 of the class table 0x0129D2A4 (RTTI .?AVCBBBSoundPhysicalAllocator@@), its only reference.
++// Retail bytes:  test byte ptr [esp+4],1 ; push esi ; mov esi,ecx ; mov dword ptr [esi],offset LHA::CAllocator::`vftable' ; je K ; push esi ; call operator delete ; add esp,4 ; K: mov eax,esi ; pop esi ; ret 4
++// Table (kit C_SOUNDMGR_1): the row had a local class CAllocator with one slot, on the base's table 0x0129D264, which has three.
++#include "engine/CBBBSoundAllocator.h"
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
+ namespace {
+-void* MakeOne()
++// Fidelity: scaffolding, not retail: the object built here makes the compiler write the class table and this function.
++void* MakeCBBBSoundPhysicalAllocator()
+ {
+-    return new CAllocator;
++    return new CBBBSoundPhysicalAllocator;
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp b/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
+index ecfd341220..164c1961ac 100644
+--- a/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
++++ b/rebuild/src/compiled/00/a3/CBBBSoundAllocator_vfunc1_00a3f960.cpp
+@@ -1,19 +1,12 @@
+-// CBBBSoundAllocator::vfunc_1(void*) -- returns the result of the `__cdecl` function @ 0x00BFEA0E applied to the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F960, oracle length 16 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
++// CBBBSoundAllocator::Malloc(unsigned int size) -- slot 1 of the class table 0x0129D294: the C library's malloc
++// Leaf: ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?vfunc_1@CBBBSoundAllocator@@QAEPAXPAX@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F960, 16 bytes. Name: Malloc is slot 1 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
+ // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea0e ; add esp, 4 ; ret 4
+-// Tiny-body shape `ForwardArgResult` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
++#include "engine/CBBBSoundAllocator.h"
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
+ 
+-struct CBBBSoundAllocator {
+-    void* vfunc_1(void* argument);            // the result is returned: that is what makes VC clean the slot with `add esp, 4` rather than `pop ecx`
+-};
+-
+-void* CBBBSoundAllocator::vfunc_1(void* argument)
++void* CBBBSoundAllocator::Malloc(unsigned int size)
+ {
+-    return malloc((unsigned int)argument);
+-}
+\ No newline at end of file
++    return malloc(size);
++}
+diff --git a/rebuild/src/compiled/00/a3/CBBBSoundPhysicalAllocator_vfunc1_00a3f990.cpp b/rebuild/src/compiled/00/a3/CBBBSoundPhysicalAllocator_vfunc1_00a3f990.cpp
+index 9520ced298..81f06b1b1e 100644
+--- a/rebuild/src/compiled/00/a3/CBBBSoundPhysicalAllocator_vfunc1_00a3f990.cpp
++++ b/rebuild/src/compiled/00/a3/CBBBSoundPhysicalAllocator_vfunc1_00a3f990.cpp
+@@ -1,19 +1,12 @@
+-// CBBBSoundPhysicalAllocator::vfunc_1(void*) -- returns the result of the `__cdecl` function @ 0x00BFEA0E applied to the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F990, oracle length 16 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
++// CBBBSoundPhysicalAllocator::Malloc(unsigned int size) -- slot 1 of the class table 0x0129D2A4: the C library's malloc
++// Leaf: ?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?vfunc_1@CBBBSoundPhysicalAllocator@@QAEPAXPAX@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F990, 16 bytes. Name: Malloc is slot 1 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
+ // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea0e ; add esp, 4 ; ret 4
+-// Tiny-body shape `ForwardArgResult` synthesised from the instruction pattern (the class comes from the
+-// manifest label when it is a plain class name, else the method is landed under a descriptive
+-// placeholder); member names are descriptive. 
++#include "engine/CBBBSoundAllocator.h"
+ extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E (MSVCR71)
+ 
+-struct CBBBSoundPhysicalAllocator {
+-    void* vfunc_1(void* argument);            // the result is returned: that is what makes VC clean the slot with `add esp, 4` rather than `pop ecx`
+-};
+-
+-void* CBBBSoundPhysicalAllocator::vfunc_1(void* argument)
++void* CBBBSoundPhysicalAllocator::Malloc(unsigned int size)
+ {
+-    return malloc((unsigned int)argument);
+-}
+\ No newline at end of file
++    return malloc(size);
++}
 diff --git a/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp b/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp
 index a95d26aa11..6a17654c68 100644
 --- a/rebuild/src/compiled/00/a3/CSoundManagerLH_CSoundManagerLH_00a3ede0.cpp
@@ -1443,6 +1595,72 @@ index 4fda9f5a31..a68f8b85ad 100644
 +        (*it)->StopSpecificSample(sampleID);
 +    Emitter2D->StopSpecificSample(sampleID);
 +}
+diff --git a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
+index e91592e651..e509bd0b72 100644
+--- a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
++++ b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f970.cpp
+@@ -1,19 +1,12 @@
+-// vfunc_2(void*) -- deletes the argument (free @ 0x00BFEA14 (MSVCR71 free thunk, not operator delete)); stdcall
+-// Leaf: ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
+-// Name: CBBBSoundAllocator_FreeArgument_00a3f970 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (CBBBSoundAllocator_FreeArgument) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F970, oracle length 14 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
++// CBBBSoundAllocator::Free(void* block) -- slot 2 of the class table 0x0129D294: the C library's free
++// Leaf: ?Free@CBBBSoundAllocator@@UAEXPAX@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F970, 14 bytes. Name: Free is slot 2 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
+ // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea14 ; pop ecx ; ret 4
+-// Tiny-body shape `FreeBlock`: a `__stdcall` wrapper that deletes its argument as a raw block (a
+-// delete-expression over a trivially destructible pointee: the block is loaded into eax, pushed to
+-// `free` @ 0x00BFEA14 -- the FSE label `Game_free` -- and the slot is cleaned with `pop ecx`;
+-// a plain `free` call pushes the stack slot directly). The manifest label is propagated; the name is descriptive.
++#include "engine/CBBBSoundAllocator.h"
+ extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __stdcall CBBBSoundAllocator_FreeArgument_00a3f970(void* block)
++
++void CBBBSoundAllocator::Free(void* block)
+ {
+     free(block);
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f9a0.cpp b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f9a0.cpp
+index 39323d64e1..ab419a6fc3 100644
+--- a/rebuild/src/compiled/00/a3/global_vfunc2_00a3f9a0.cpp
++++ b/rebuild/src/compiled/00/a3/global_vfunc2_00a3f9a0.cpp
+@@ -1,19 +1,12 @@
+-// vfunc_2(void*) -- deletes the argument (free @ 0x00BFEA14 (MSVCR71 free thunk, not operator delete)); stdcall
+-// Leaf: ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z
+-// Name: CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (CBBBSoundPhysicalAllocator_FreeArgument) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3F9A0, oracle length 14 bytes.
+-// Grade: candidate -- generated for a repeated body shape and graded in the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); the batch README records the lane verdict.
+-//
++// CBBBSoundPhysicalAllocator::Free(void* block) -- slot 2 of the class table 0x0129D2A4: the C library's free
++// Leaf: ?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z.
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A3F9A0, 14 bytes. Name: Free is slot 2 of the base LHA::CAllocator in Ego_r.pdb and FableWin.pdb; the class is RTTI's.
+ // Retail bytes:  mov eax, dword ptr [esp + 4] ; push eax ; call 0xbfea14 ; pop ecx ; ret 4
+-// Tiny-body shape `FreeBlock`: a `__stdcall` wrapper that deletes its argument as a raw block (a
+-// delete-expression over a trivially destructible pointee: the block is loaded into eax, pushed to
+-// `free` @ 0x00BFEA14 -- the FSE label `Game_free` -- and the slot is cleaned with `pop ecx`;
+-// a plain `free` call pushes the stack slot directly). The manifest label is propagated; the name is descriptive.
++#include "engine/CBBBSoundAllocator.h"
+ extern "C" void __cdecl free(void* block);   // MSVCR71 import thunk 0x00BFEA14
+-void __stdcall CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0(void* block)
++
++void CBBBSoundPhysicalAllocator::Free(void* block)
+ {
+     free(block);
+-}
+\ No newline at end of file
++}
 diff --git a/rebuild/src/compiled/00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60.cpp b/rebuild/src/compiled/00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60.cpp
 index c6cce11a08..115cb1090c 100644
 --- a/rebuild/src/compiled/00/a3/stdListbaseCSoundObjectLH_Listbase_00a3ff60.cpp
@@ -1585,10 +1803,10 @@ index 6151cd3740..d7551ccb8c 100644
 +// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?ScalarDeletingDestructor@CASoundEmitter@@QAEPAXI@Z.
 +#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp b/rebuild/src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp
-index 45feb663de..6c946749b4 100644
+index 45feb663de..1e74af95db 100644
 --- a/rebuild/src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp
 +++ b/rebuild/src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp
-@@ -9,14 +9,9 @@
+@@ -9,14 +9,6 @@
  // constructor @ 0x0099A2D0 runs, then the compiler stores this class's vtable (0x0129E754
  // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
  // bodies of this shape.
@@ -1598,17 +1816,17 @@ index 45feb663de..6c946749b4 100644
 -    virtual void v00();                    // this class has its own vtable
 -    CASoundReceiver();
 -};
-+#define FABLE_RETAIL_CASOUNDRECEIVER_CTOR_DECL
-+#include "engine/CSoundReceiverLH.h"
- 
- CASoundReceiver::CASoundReceiver()
+-
+-CASoundReceiver::CASoundReceiver()
 -    : CBaseClass()
- {
+-{
 -}
 \ No newline at end of file
-+}
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the compiler's own constructor, written in the file of 0x00AAD020, whose constructor expands it (Option S). Nothing in
++// Fable.exe calls it.
++#include "../src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CASoundReceiver_scalardeletingdestructor_00aacf70.cpp b/rebuild/src/compiled/00/aa/CASoundReceiver_scalardeletingdestructor_00aacf70.cpp
-index 24094555d4..356a326a35 100644
+index 24094555d4..072433b970 100644
 --- a/rebuild/src/compiled/00/aa/CASoundReceiver_scalardeletingdestructor_00aacf70.cpp
 +++ b/rebuild/src/compiled/00/aa/CASoundReceiver_scalardeletingdestructor_00aacf70.cpp
 @@ -1,10 +1,4 @@
@@ -1623,10 +1841,10 @@ index 24094555d4..356a326a35 100644
 -    return this;
 -}
 \ No newline at end of file
-+// CASoundReceiver's scalar deleting destructor, slot 0 of the class table 0x0129E754, written by the compiler in the unit of the constructor 0x00AACF40 (Option S)
++// CASoundReceiver's scalar deleting destructor, slot 0 of the class table 0x0129E754, written by the compiler in the unit of 0x00AAD020, which also holds the constructor 0x00AACF40 (Option S)
 +// Leaf: ??_GCASoundReceiver@@UAEPAXI@Z
 +// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ?ScalarDeletingDestructor@CASoundReceiver@@QAEPAXI@Z.
-+#include "../src/compiled/00/aa/CASoundReceiver_CASoundReceiver_00aacf40.cpp"
++#include "../src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CLHFileManager_CreateFile0_00aab7d0.cpp b/rebuild/src/compiled/00/aa/CLHFileManager_CreateFile0_00aab7d0.cpp
 index 48d2e6d7df..3f17fff535 100644
 --- a/rebuild/src/compiled/00/aa/CLHFileManager_CreateFile0_00aab7d0.cpp
@@ -1692,10 +1910,10 @@ index a76874cf65..4d5c1a9576 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp
-index f206881552..7f3a60f717 100644
+index f206881552..39309edaee 100644
 --- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp
 +++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp
-@@ -16,67 +16,12 @@
+@@ -16,67 +16,5 @@
  //   declares no destructor (no 0x0129E684 store), so the tail is ~CBaseClass.
  // Layout: the landed ctors 0x00AAC530 / 0x00AAC580: manager +0x04, position +0x08, ActiveSounds +0x14 (4-byte STLport
  //   list), three flag bytes +0x18..+0x1A, emitter id +0x1C (member names descriptive: no PDB).
@@ -1758,19 +1976,16 @@ index f206881552..7f3a60f717 100644
 -    bool                                    m_finished;    // +0x1a
 -    long                                    m_number;      // +0x1c
 -};
-+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h.
-+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
-+#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
-+#include "engine/CSoundEmitterLH.h"
- 
- CSoundEmitterLH::~CSoundEmitterLH()
- {
-     StopAllSamples();
+-
+-CSoundEmitterLH::~CSoundEmitterLH()
+-{
+-    StopAllSamples();
 -}
 \ No newline at end of file
-+}
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00AAC530 (Option S); this file has no code of its own.
++#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
-index d981ee100a..f580f269a7 100644
+index d981ee100a..34283e93aa 100644
 --- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
 +++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp
 @@ -1,5 +1,5 @@
@@ -1780,12 +1995,20 @@ index d981ee100a..f580f269a7 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAC530, length 72 bytes (+8 int3), `ret 4`.
  // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, malloc @ 0x00BFEA0E (the 16-byte list sentinel),
  //   CSoundManagerLH::GetNextEmitterID @ 0x00A3E420 (post-increments the manager's emitter counter; result at +0x1c; chunk 687 -- the landed
-@@ -9,47 +9,15 @@
+@@ -9,47 +9,31 @@
  //   "NHeroInformationScreens_CBase_Constructor" comes from the propagated CBase name of the 0x0099A2D0 call.
  // Shape: the three flag bytes are all false here, so VC shares one zero register (ebx) between the list head's
  //   pre-allocation zero store and the three byte stores; the position members get no initialiser (no stores).
 -extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
--
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h, the callee 0x00A3E420 has its own name AllocateSampleID.
++// One file with the destructor 0x00AAC4F0 and the second constructor 0x00AAC580, in the order of Fable.exe. The compiler writes the class table here and with it
++//   the deleting destructor 0x00AACEA0, which has the destructor expanded; it also writes CASoundEmitter's constructor 0x00AAB980 and deleting destructor 0x00AAB9A0.
++#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
++#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
++#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
++#include "engine/CSoundManagerLH.h"
++#include "engine/CSoundEmitterLH.h"
+ 
 -class CSoundManagerLH { public:
 -    long GetNextEmitterID();                       // 0x00A3E420 (chunk 687: CSoundManagerLH::GetNextEmitterID, the post-incremented emitter counter at +0x50; naming wave 20)
 -};
@@ -1819,11 +2042,10 @@ index d981ee100a..f580f269a7 100644
 -    virtual ~CSoundEmitterLH();
 -    CSoundEmitterLH(CSoundManagerLH* manager);
 -};
-+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h, the callee 0x00A3E420 has its own name AllocateSampleID.
-+#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
-+#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
-+#include "engine/CSoundManagerLH.h"
-+#include "engine/CSoundEmitterLH.h"
++CSoundEmitterLH::~CSoundEmitterLH()                                  // 0x00AAC4F0
++{
++    StopAllSamples();
++}
  
  CSoundEmitterLH::CSoundEmitterLH(CSoundManagerLH* manager)
 -    : CBaseClass()
@@ -1834,12 +2056,20 @@ index d981ee100a..f580f269a7 100644
 +    : PManager(manager)
 +    , Positional(false), Playing(false), Active(false)
 +    , EmitterID(PManager->AllocateSampleID())
++{
++}
++
++CSoundEmitterLH::CSoundEmitterLH(CSoundManagerLH* manager, const C3DVector& position)       // 0x00AAC580
++    : PManager(manager)
++    , Position(position)
++    , Positional(true), Playing(false), Active(false)
++    , EmitterID(PManager->AllocateSampleID())
  {
 -}
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
-index 66d92e90aa..704612267f 100644
+index 66d92e90aa..e0786765d8 100644
 --- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
 +++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac580.cpp
 @@ -1,4 +1,5 @@
@@ -1848,7 +2078,7 @@ index 66d92e90aa..704612267f 100644
  // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00AAC580, length 94 bytes.
  // Callees: CBaseClass::CBaseClass @ 0x0099A2D0, malloc @ 0x00BFEA0E (the 16-byte sentinel), the manager's counter @ 0x00A3E420 (`return Counter++;`
-@@ -9,50 +10,16 @@
+@@ -9,50 +10,6 @@
  // DecrementScriptCounter (a propagated label; the body increments).
  // Vtable 0x0129E6EC = CSoundEmitterLH (rtti-vtables.tsv). Shape: the VC6 list constructor inlined (`mov [esi+14h],0 ; push 10h ; call malloc ; mov [eax],eax ;
  // mov [eax+4],eax ; mov [esi+14h],eax`), the three bytes stored around the `add esp,4`, the manager re-read from +4 for the last call.
@@ -1889,29 +2119,22 @@ index 66d92e90aa..704612267f 100644
 -    virtual void v00();
 -    CSoundEmitterLH(CSoundManagerLH* manager, const C3DVector& position);
 -};
-+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h, the callee 0x00A3E420 has its own name AllocateSampleID. The self was ??0CSoundEmitterLH@@QAE@PAUCSoundManagerLH@@ABVC3DVector@@@Z.
-+#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
-+#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
-+#include "engine/CSoundManagerLH.h"
-+#include "engine/CSoundEmitterLH.h"
- 
- CSoundEmitterLH::CSoundEmitterLH(CSoundManagerLH* manager, const C3DVector& position)
+-
+-CSoundEmitterLH::CSoundEmitterLH(CSoundManagerLH* manager, const C3DVector& position)
 -    : CBaseClass()
 -    , m_pManager(manager)
 -    , m_positionX(position.X), m_positionY(position.Y), m_positionZ(position.Z)
 -    , m_sounds()
 -    , m_active(true), m_paused(false), m_finished(false)
 -    , m_number(m_pManager->GetNextEmitterID())
-+    : PManager(manager)
-+    , Position(position)
-+    , Positional(true), Playing(false), Active(false)
-+    , EmitterID(PManager->AllocateSampleID())
- {
+-{
 -}
 \ No newline at end of file
-+}
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h, the callee 0x00A3E420 has its own name AllocateSampleID. The self was ??0CSoundEmitterLH@@QAE@PAUCSoundManagerLH@@ABVC3DVector@@@Z.
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00AAC530 (Option S); this file has no code of its own.
++#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CSoundEmitterLH_scalardeletingdestructor_00aacea0.cpp b/rebuild/src/compiled/00/aa/CSoundEmitterLH_scalardeletingdestructor_00aacea0.cpp
-index bdd34f0092..a9790e1e74 100644
+index bdd34f0092..297134d9a7 100644
 --- a/rebuild/src/compiled/00/aa/CSoundEmitterLH_scalardeletingdestructor_00aacea0.cpp
 +++ b/rebuild/src/compiled/00/aa/CSoundEmitterLH_scalardeletingdestructor_00aacea0.cpp
 @@ -1,44 +1,4 @@
@@ -1962,7 +2185,7 @@ index bdd34f0092..a9790e1e74 100644
 -    return new CSoundEmitterLH;
 -}
 \ No newline at end of file
-+#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac4f0.cpp"
++#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"
 diff --git a/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp b/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp
 index c049d814f8..9e824990de 100644
 --- a/rebuild/src/compiled/00/aa/CSoundReceiverLH_CSoundReceiverLH_00aad020.cpp
@@ -2180,7 +2403,7 @@ index 49f5be10d6..b46f5c48cb 100644
 +    return Position;
 +}
 diff --git a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
-index 27c935d0ce..5f1a217388 100644
+index 27c935d0ce..41d8ec3686 100644
 --- a/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
 +++ b/rebuild/src/compiled/00/ad/CFile_ScalarDeletingDestructor_00add0e0.cpp
 @@ -1,26 +1,5 @@
@@ -2214,12 +2437,12 @@ index 27c935d0ce..5f1a217388 100644
 -}
 \ No newline at end of file
 +// Naming (kit C_SOUNDMGR_1, 2026-12-25): the self was ??_GCFile@@UAEPAXI@Z.
-+#include "../src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp"
++#include "../src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp"
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp
-index 5b55d0b46b..b44eea2f2e 100644
+index 5b55d0b46b..52a54fd36c 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp
-@@ -1,42 +1,10 @@
+@@ -1,42 +1,7 @@
  // CLHFile::~CLHFile() -- this class's vtable (0x0129F094), the counted pointer at +0x4 released (the count block's references decremented, the object destroyed through the block's function and the block freed at zero; object and block then cleared), then the CFile base's inline destructor stores its vtable (0x0129F06C)
 +// Leaf: ??1CLHFile@@UAE@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00ADD1F0, length 80 bytes.
@@ -2259,16 +2482,16 @@ index 5b55d0b46b..b44eea2f2e 100644
 -    CCountedPointer_00add1f0 m_pointer;             // +0x4
 -    ~CLHFile();
 -};
-+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CLHFile.h. The self was ??1CLHFile@@QAE@XZ.
-+#include "engine/CLHFile.h"
- 
- CLHFile::~CLHFile()
- {
+-
+-CLHFile::~CLHFile()
+-{
 -}
 \ No newline at end of file
-+}
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CLHFile.h. The self was ??1CLHFile@@QAE@XZ.
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00ADD380 (Option S); this file has no code of its own.
++#include "../src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp"
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp
-index 31c3c6b0f7..59202a3760 100644
+index 31c3c6b0f7..50a338f592 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp
 @@ -26,6 +26,7 @@
@@ -2279,7 +2502,7 @@ index 31c3c6b0f7..59202a3760 100644
  #include "fable_compiler.h"
  #include "engine/CCountedPointer.h"
  #include <string.h>
-@@ -84,55 +85,28 @@ public:
+@@ -84,55 +85,32 @@ public:
      bool                  OpenedForWrite;                          // +0x18
      bool                  OpenFlag;                                // +0x19
  };
@@ -2296,7 +2519,8 @@ index 31c3c6b0f7..59202a3760 100644
 -};
 -}
 -class CLHFileManager;                                              // RTTI .?AVCLHFileManager@@ : LHA::CFileManager
--
++#include "engine/CLHFile.h"
+ 
 -class CLHFile : public LHA::CFile {                                // vtable 0x0129F094
 -public:
 -    CCountedPointer<CThreadedFile> m_pFile;                        // +0x04
@@ -2311,7 +2535,9 @@ index 31c3c6b0f7..59202a3760 100644
 -    virtual void Close();
 -    virtual ~CLHFile();                                            // 0x00ADD1F0 (landed)
 -};
-+#include "engine/CLHFile.h"
++CLHFile::~CLHFile()                                                  // 0x00ADD1F0
++{
++}
  
  CLHFile::CLHFile(CLHFileManager*, const char* fileName)
 -    : m_unknown0C(0)
@@ -2349,21 +2575,71 @@ index 31c3c6b0f7..59202a3760 100644
 +    File->Open(fileName, true);
 +}
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add4a0.cpp b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add4a0.cpp
-index 7db15efb72..70ab1c638e 100644
+index 7db15efb72..3a153b43f8 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add4a0.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_CLHFile_00add4a0.cpp
-@@ -26,6 +26,7 @@
+@@ -26,113 +26,6 @@
  //   CWideString(fileName) temporary is built after it, a named local takes a new frame slot: probes 3 / 4).
  // Layout: CThreadedFile restates the Ego_r.pdb members (no engine/CThreadedFile.h); CCountedPointer from engine/CCountedPointer.h.
  //   LHA::CFile vtable 0x0129F06C = four _purecall slots + the virtual destructor (slot 4).
-+// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class and its table 0x0129F094 come from engine/CLHFile.h, with the slot names of LHA::CFile in both PDBs.
- #include "fable_compiler.h"
- #include "engine/CCountedPointer.h"
- #include <string.h>
-@@ -84,55 +85,28 @@ public:
-     bool                  OpenedForWrite;                          // +0x18
-     bool                  OpenFlag;                                // +0x19
- };
+-#include "fable_compiler.h"
+-#include "engine/CCountedPointer.h"
+-#include <string.h>
+-
+-template <class T> class CBasicString { public:
+-    T*            PData;
+-    unsigned long StringLength;
+-    bool operator==(const T* text) const;                         // 0x004115A0
+-};
+-class CCharStringData { public:
+-    CBasicString<char> Data;
+-};
+-class CWideString;
+-class CCharString {
+-public:
+-    CCharStringData* PStringData;
+-    CCharString();                                                 // 0x0099E4B0
+-    CCharString(const char* text, long length = -1);               // 0x0099EBF0
+-    ~CCharString();                                                // 0x0099EAE0
+-    CCharString GetAsUpperCase() const;                                   // 0x0099EE20 NF35: Ego_r + FableWin ?GetAsUpperCase@CCharString@@QBE?AV1@XZ (was ToUpper)
+-    CWideString ToWideString() const;                              // 0x0099E480
+-    FABLE_FORCEINLINE bool operator==(const char* text) const
+-    {
+-        if (PStringData == 0) {
+-            if (strcmp(text, "") == 0)
+-                return true;
+-            return false;
+-        }
+-        return PStringData->Data == text;
+-    }
+-};
+-class CWideString {
+-public:
+-    void* PStringData;
+-    CWideString();                                                 // 0x0099AED0
+-    CWideString(const unsigned short* text);                       // 0x0099B6B0
+-    ~CWideString();                                                // 0x0099B510
+-    CCharString ToCharString() const;                              // 0x0099B2C0
+-};
+-enum EThreadedFileDeviceID { };
+-class CAFile {
+-public:
+-    static void __fastcall SplitPath(const CCharString& path, CCharString* drive, CCharString* dir, CCharString* name, CCharString* ext);   // 0x009976D0
+-    static void __fastcall SplitPath(const CWideString& path, CWideString* drive, CWideString* dir, CWideString* name, CWideString* ext);   // 0x00997620
+-};
+-class CThreadedFile {
+-public:
+-    CThreadedFile();                                               // 0x0098DFD0
+-    virtual ~CThreadedFile();
+-    bool Open(const CWideString& fileName, bool readOnly);         // 0x0098E1E0
+-    EThreadedFileDeviceID DeviceID;                                // +0x04
+-    void*                 FileHandle;                              // +0x08
+-    CWideString           Filename;                                // +0x0C
+-    unsigned long         Length;                                  // +0x10
+-    unsigned long         PhysicalSortKey;                         // +0x14
+-    bool                  OpenedForWrite;                          // +0x18
+-    bool                  OpenFlag;                                // +0x19
+-};
 -namespace LHA {
 -class CFileReadCallback;
 -class CFile {                                                      // vtable 0x0129F06C
@@ -2392,43 +2668,34 @@ index 7db15efb72..70ab1c638e 100644
 -    virtual void Close();
 -    virtual ~CLHFile();                                            // 0x00ADD1F0 (landed)
 -};
-+#include "engine/CLHFile.h"
- 
- CLHFile::CLHFile(CLHFileManager*, const char* fileName)
+-
+-CLHFile::CLHFile(CLHFileManager*, const char* fileName)
 -    : m_unknown0C(0)
-+    : Unknown0C(0)
- {
+-{
 -    m_pFile.Reset(new CThreadedFile);
 -    m_bIsWMA = false;
-+    File.Reset(new CThreadedFile);
-+    IsWMA = false;
-     CCharString ext;
-     CAFile::SplitPath(CCharString(fileName), 0, 0, 0, &ext);
-     if (ext.GetAsUpperCase() == ".WMA")
+-    CCharString ext;
+-    CAFile::SplitPath(CCharString(fileName), 0, 0, 0, &ext);
+-    if (ext.GetAsUpperCase() == ".WMA")
 -        m_bIsWMA = true;
 -    m_pFile->Open(CCharString(fileName).ToWideString(), true);
-+        IsWMA = true;
-+    File->Open(CCharString(fileName).ToWideString(), true);
- }
- 
- CLHFile::CLHFile(CLHFileManager*, const unsigned short* fileName)
+-}
+-
+-CLHFile::CLHFile(CLHFileManager*, const unsigned short* fileName)
 -    : m_unknown0C(0)
-+    : Unknown0C(0)
- {
+-{
 -    m_pFile.Reset(new CThreadedFile);
 -    m_bIsWMA = false;
-+    File.Reset(new CThreadedFile);
-+    IsWMA = false;
-     CWideString ext;
-     CAFile::SplitPath(CWideString(fileName), 0, 0, 0, &ext);
-     if (ext.ToCharString().GetAsUpperCase() == ".WMA")
+-    CWideString ext;
+-    CAFile::SplitPath(CWideString(fileName), 0, 0, 0, &ext);
+-    if (ext.ToCharString().GetAsUpperCase() == ".WMA")
 -        m_bIsWMA = true;
 -    m_pFile->Open(fileName, true);
 -}
 \ No newline at end of file
-+        IsWMA = true;
-+    File->Open(fileName, true);
-+}
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): the class and its table 0x0129F094 come from engine/CLHFile.h, with the slot names of LHA::CFile in both PDBs.
++// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00ADD380 (Option S); this file has no code of its own.
++#include "../src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp"
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_Close_00add330.cpp b/rebuild/src/compiled/00/ad/CLHFile_Close_00add330.cpp
 index 7e39ff6cb3..2afaccc225 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_Close_00add330.cpp
@@ -2707,7 +2974,7 @@ index 14512932f4..4d5efa6b42 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/ad/CLHFile_scalardeletingdestructor_00add5f0.cpp b/rebuild/src/compiled/00/ad/CLHFile_scalardeletingdestructor_00add5f0.cpp
-index e3bd0d0fd3..97fe7628e4 100644
+index e3bd0d0fd3..2cbfca19bf 100644
 --- a/rebuild/src/compiled/00/ad/CLHFile_scalardeletingdestructor_00add5f0.cpp
 +++ b/rebuild/src/compiled/00/ad/CLHFile_scalardeletingdestructor_00add5f0.cpp
 @@ -1,48 +1,4 @@
@@ -2762,7 +3029,7 @@ index e3bd0d0fd3..97fe7628e4 100644
 -}
 \ No newline at end of file
 +// Retail: Fable.exe (TLC, VC7.1) function @ 0x00ADD5F0, length 84 bytes.
-+#include "../src/compiled/00/ad/CLHFile_CLHFile_00add1f0.cpp"
++#include "../src/compiled/00/ad/CLHFile_CLHFile_00add380.cpp"
 diff --git a/rebuild/src/compiled/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800.cpp b/rebuild/src/compiled/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800.cpp
 index a5a4b0d9b5..7ac7f891a6 100644
 --- a/rebuild/src/compiled/00/c0/CSoundSystemConfig_CSoundSystemConfig_00c08800.cpp

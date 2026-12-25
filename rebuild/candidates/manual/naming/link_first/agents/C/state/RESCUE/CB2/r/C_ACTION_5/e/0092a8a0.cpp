@@ -12,6 +12,14 @@
 #include "fable_compiler.h"
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CDEFPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
@@ -20,17 +28,12 @@
 class CThing;
 class CBaseObject;
 #include "engine/CIntelligentPointer.h"
-struct CIntelligentPointerConstThing : CBaseIntelligentPointer {    // CIntelligentPointer<const CThing>, vtable 0x01237F1C
-    virtual void v00();
-    FABLE_FORCEINLINE CIntelligentPointerConstThing(const CThing* item) { SetPItem((CBaseObject*)item); }
-};
 class CThingCreatureBase;
 class CCombatManager { public:
     void CreatureUnsheathWeapon(CThingCreatureBase* creature, long mode);   // 0x006EBDD0
 };
-class CThingCreatureBase { public:
-    CCombatManager& GetCombatManager();         // 0x00661ED0
-};
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCreatureAction_ReloadMissileWeapon.h"   // ctor 0x00718710, sizeof 0xb0
 class CCreatureAction_FireMissileWeapon : public CCreatureActionBase { public:   // retail sizeof 0xc8
@@ -67,7 +70,7 @@ class CAIStateGroupBase { public:
     unsigned long* GetPWorldSeed() const;             // 0x008FCFD0
     public:
     protected: EAIActionReturn AIAction_DoNothing(); public:                  // 0x0097E200
-    long AIAction_LookAtThing(long repeat, CIntelligentPointerConstThing thing, long frames, float speed);   protected: // 0x0097D6F0
+    long AIAction_LookAtThing(long repeat, CIntelligentPointer<const CThing> thing, long frames, float speed);   protected: // 0x0097D6F0
     EAIActionReturn AIAction_PerformActionAndWait(const CCreatureActionBase& action, bool wait); public:   // 0x0097DB70
     protected: void CreateItem(const CCharString& definitionName, const CCharString& itemName); public:   // 0x008FD0A0 (Ego_r.pdb / FableWin.pdb, IAE)
     protected: EAIActionReturn AIAction_MinionWander(EMovementType movementType, CThingBuilding* building); public:   // 0x0097F870 (NF313: IAE, both PDBs)
@@ -124,7 +127,7 @@ bool CAIStateGroup_ApprenticeHero::PracticeSkills()
     if (!MoveToAppropriateDummy() || !IsDummyTypeLegal(DummyType))
         goto failed;
     for (long i = 0; i < repetitions; ++i) {
-        if (AIAction_LookAtThing(1, CIntelligentPointerConstThing(PDummy), 1, g_LookAtTurnSpeed) != 2)
+        if (AIAction_LookAtThing(1, CIntelligentPointer<const CThing>(PDummy), 1, g_LookAtTurnSpeed) != 2)
             goto failed;
         bool stepFailed;
         if (DummyType == 1) {

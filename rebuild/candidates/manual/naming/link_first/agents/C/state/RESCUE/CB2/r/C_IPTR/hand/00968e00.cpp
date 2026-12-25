@@ -14,14 +14,6 @@
 // Shape: the workplace is reached through an inline `GetCreature()` getter and a cast to the creature view (retail
 // `lea ecx,[eax+170h]`; the direct member chain gives `add ecx,170h`); one nested `if` with a single `return false`.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
 class CTCBase;
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -37,8 +29,12 @@ class CThingBuilding;
 // static_casts to CBaseObject, so the row supplies the same body (base ctor, vptr 0x01244344, SetPItem) for this instantiation.
 template<> inline CIntelligentPointer<CThingBuilding>::CIntelligentPointer(CThingBuilding* pointer) { SetPItem((CBaseObject*)pointer); }
 
-#include "stlport/fable_containers.h"
-#include "engine/CThingAICreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThingAICreature : public CBaseObject { public:
+    unsigned char _pad[0x170 - 0x08];
+    CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+};
 struct CIntelligentPointerCreature : CBaseIntelligentPointer {     // CIntelligentPointer<CThingAICreature> (vtable 0x0123E7E0)
     virtual void v00();
     CIntelligentPointerCreature(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }

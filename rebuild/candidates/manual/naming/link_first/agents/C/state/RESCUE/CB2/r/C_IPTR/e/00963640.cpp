@@ -24,23 +24,19 @@
 //          the out-pointer's address escape -- with an external declaration VC keeps the out slot alive across the IP
 //          temporaries and the frame words shift by 4 (out +0x18 / temps +0x10 instead of retail's shared +0x14).
 // Name fix (agentNF5 2026-11-10): CWorld 0x0049D810 is ?GetWorldSeed@CWorld@@QBEPAKXZ (Ego_r.pdb / FableWin.pdb; engine/CWorld.h), was GetPRandomSeed.
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
 class CTCBase;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+class CCharString { public:
+    void* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    CCharString(const CCharString& other);      // 0x0099EC30
+    ~CCharString();                             // 0x0099EAE0
+};
 static FABLE_FORCEINLINE bool DecRefToZero(long& count) { return --count == 0; }
 class CCreatureDef { public:
     virtual void v00();
@@ -101,12 +97,30 @@ template <> bool CDefClassBase::GetSubDef<CCreatureDef>(CDefPointer<const CCreat
     return false;
 }
 #pragma auto_inline(on)
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x1c];
+    CDefClassBase* m_pDef;                      // +0x70
+    unsigned char _pad74[0x91 - 0x74];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType) const
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            const CInterfaceMap* map = &m_interfaces;
+            const CInterfaceMap::value_type* it = map->LowerBound(type);
+            *ppOut = (T*)((it == map->end() || interfaceType < it->first) ? map->end() : it)->second;
+            return true;
+        }
+        return false;
+    }
+};
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingCreatureBase.h"
-class CThing;
 class CThingCreatureBase;
 class CThingFilter_HasScriptName { public:
     CCharString ScriptName;
@@ -194,7 +208,7 @@ bool CAIStateGroup_VersusScorpionKing::IsRunnable()
             PArenaCentreThing = CIntelligentPointer<CThing>(target);
             unsigned long* seed = GetWorld().GetWorldSeed();
             GoClockwise = WorldRandomRange(*seed, 100) > 50;
-            PEnemy = CIntelligentPointer<CThingCreatureBase>(enemy);
+            PEnemy = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)enemy);
             return true;
         }
     }

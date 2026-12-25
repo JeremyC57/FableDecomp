@@ -1,0 +1,3 @@
+00923bb0.obj ??_7CCreatureAction_RemoveFoodFromTable@@6B@ retail 0129007c slots 70 OK notes 0
+  0 OK 00923b60 ??_ECCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

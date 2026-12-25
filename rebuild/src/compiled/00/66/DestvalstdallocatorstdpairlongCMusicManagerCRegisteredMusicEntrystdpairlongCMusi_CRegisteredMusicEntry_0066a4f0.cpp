@@ -1,24 +1,27 @@
-class CBaseObject;
-class CBaseObjectPointer;
+// CCombatAction_GenericStrikeResponseBase::~CCombatAction_GenericStrikeResponseBase() -- compiler-generated: the destructor of PThingThatHit (+0x114), then the one of CCombatActionBase
+// Leaf: ??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0066A4F0, 22 bytes, thiscall. Seven functions call it, all deleting destructors of classes whose RTTI has CCombatAction_GenericStrikeResponseBase as direct base
+//   (0x006F7EC0 0x006F7F00 0x006F80F0 0x006F8160 0x006F8180 0x00868330 0x008C3B10). Name: FableWin.pdb (thing_creature_base.obj).
+// Class (account C, 2026-12-25): the shared headers in place of the local copies. The object of 0x00667450 writes this function too; it is not the parent of this row because its copy of
+//   ?Release@?$CDefPointer@$$CBVCExplosionDef@@@@QAEXXZ (0x004D6AD8) has other bytes than Fable.exe. 0x0066A510 is a thin row of this file.
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
+#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_IMPLICIT_DTOR
+#include "engine/C3DVector.h"
 #include "engine/CIntelligentPointer.h"
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
-};
-struct Sub;
-// Leaf: ?DestVal_Music_B@@YIXPAUObj@@PAX@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-struct Obj;
-
-struct Sub { int x; };
-struct Obj {
-    char pad[0x114];
-    Sub sub;
-};
-
-void __fastcall DestVal_Music_B(Obj* self, void* /*edx*/)
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCombatAction_GenericStrikeResponse.h"
+namespace {
+void ReferenceDestructor(CCombatAction_GenericStrikeResponseBase& base, CCombatAction_GenericStrikeResponse& action)   // Fidelity: scaffolding, not retail. Unused: with it the compiler writes the two implicit destructors
 {
-    ((CBaseIntelligentPointer*)(&self->sub))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCombatActionBase*)(self))->CCombatActionBase::~CCombatActionBase();
+    base.CCombatAction_GenericStrikeResponseBase::~CCombatAction_GenericStrikeResponseBase();
+    action.CCombatAction_GenericStrikeResponse::~CCombatAction_GenericStrikeResponse();
+}
 }

@@ -1,0 +1,7 @@
+00953a40.obj ??_7CCombatActionBase@@6B@ retail 01259e44 slots 81 OK notes 0
+  0 OK 0062f6f0 ??_ECCombatActionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00953a40.obj ??_7CCreatureActionBase@@6B@ retail 01259d24 slots 70 OK notes 0
+  0 OK 0062ed20 ??_ECCreatureActionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+00953a40.obj ??_7CCreatureAction_DragonBurninateInto@@6B@ retail 01294374 slots 81 OK notes 0
+  0 OK 00953a40 ??_ECCreatureAction_DragonBurninateInto@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK

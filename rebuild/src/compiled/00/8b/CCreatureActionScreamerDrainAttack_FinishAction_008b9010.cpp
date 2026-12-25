@@ -44,6 +44,10 @@
 #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_CTORS
 #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_PROTOTYPE
 #define FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_FINISHACTION
+// Class table (account C, 2026-12-25): the switches give the classes their whole list of virtual functions.
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+#define FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
 #include "rebuild_abi.h"
 #include "fable_string.h"
 #include "engine/ETCInterfaceType.h"
@@ -60,13 +64,7 @@
 #include "engine/ThingAlive.h"
 #include "engine/CCreatureAction_ScreamerDrainOutOf.h"
 
-class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase {   // RTTI base of ScreamerDrainAttack (no shared header)
-public:
-    CCreatureAction_CastWillDrainLifeSpell();                            // 0x008BBB10
-protected:
-    long Level;                                                          // +0x114 (Ego_r.pdb +0x12C)
-    long DrainDefIndex;                                                  // +0x118
-};
+#include "engine/CCreatureAction_CastWillDrainLifeSpell.h"
 #include "engine/CCreatureAction_ScreamerDrainAttack.h"
 
 void CCreatureAction_ScreamerDrainAttack::FinishAction()

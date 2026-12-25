@@ -45,3 +45,4 @@
 0097c920	??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z	0097c920
 0097ca00	?CCreatureAction_ScorpionPrepareTailPlunge_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_ScorpionPrepareTailPlunge@@HI@Z	??_GCCreatureAction_ScorpionPrepareTailPlunge@@UAEPAXI@Z	0097ca00
 009821e0	?CCreatureAction_MagicBlast_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_MagicBlast@@UAEPAXI@Z	009821e0
+00977440	??_GSPairCMember_0062e900CountedPointer_00977440@@QAEPAXI@Z	??_GCCreatureAction_JackScream@@UAEPAXI@Z	00977440

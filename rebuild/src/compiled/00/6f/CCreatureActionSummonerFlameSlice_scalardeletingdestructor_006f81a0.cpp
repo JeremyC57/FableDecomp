@@ -1,19 +1,5 @@
-#pragma optimize("t", on)
-// Leaf: ?CCreatureAction_SummonerFlameSlice_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-class CCombatActionBase {
-public:
-    virtual ~CCombatActionBase();   // 0x0062E900
-};
-void* __fastcall CCreatureAction_SummonerFlameSlice_CompositeScalarDeletingDestructor(void* action, int, unsigned int flags)
-{
-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(action) + 276))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
-    if (flags & 1)
-        operator delete(action);
-    return action;
-}
+// CCreatureAction_SummonerFlameSlice::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x006F81A0, 43 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01264214 (RTTI .?AVCCreatureAction_SummonerFlameSlice@@). Name: the class name of the RTTI.
+// Unit (account C, 2026-12-25): the file of the constructor 0x006F5B50, whose object emits the class table and with it this function (no code of its own).
+#include "../src/compiled/00/6f/CCreatureActionSummonerFlameSlice_CCreatureActionSummonerFlameSlice_006f5b50.cpp"

@@ -12,6 +12,8 @@
 //   named begin pointer: VC7.1 then spills `this` and reuses edi for the vector start like retail); `slot++` gives the
 //   load/inc/store of the reference.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
@@ -69,7 +71,7 @@ class CTCTavernBar { public:
     FABLE_FORCEINLINE CIntelligentPointer<CThingObject> GetJug(long index) const
     {
         if ((unsigned long)index >= Jugs.size())
-            return CIntelligentPointer<CThingObject>(0);
+            return CIntelligentPointer<CThingObject>((CThingObject*)0);
         CIntelligentPointer<CThingObject>* first = Jugs.first;
         return first[index];
     }
@@ -84,7 +86,7 @@ bool CTCTavernBar::GetEmptyJugSlot(CThing& user, C3DVector& pos, CRightHandedSet
     for (slot = 0; (unsigned long)slot < Jugs.size(); slot++) {
         CIntelligentPointer<CThingObject> jug = GetJug(slot);
         if (jug.GetPItem()) {
-            CThingObject* item = jug.GetPItem();
+            CThingObject* item = jug.Get();
             if (!item->HasTC(TCI_TAVERN_JUG))
                 continue;
             CTCJug* tc = ((CTCJug*)&item->GetTC(TCI_TAVERN_JUG));

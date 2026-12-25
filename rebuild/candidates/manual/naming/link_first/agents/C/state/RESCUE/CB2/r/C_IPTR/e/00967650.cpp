@@ -19,17 +19,13 @@
 //          final jug reset is an implicit conversion from 0 into the out-of-line operator=.
 // Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40);
 //          PBrain is the first dword of the flattened base at +0x04.
-#include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThingAICreature.h"
+#define FABLE_RETAIL_CTHINGBUILDING
+#define FABLE_RETAIL_CTHINGOBJECT
+#include "fable_compiler.h"
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
@@ -50,6 +46,8 @@ class CTCBase;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
+#include "engine/CThingBuilding.h"
+#include "engine/CThingObject.h"
 
 class CTCVillage;
 class CTCVillageMember { public:                       // interface 0x23
@@ -70,6 +68,12 @@ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointer<CThingBuilding>&
 class CThingObject;
 template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 (FableWin 0x01DE6D80)
 
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThingAICreature : public CBaseObject { public:
+    unsigned char _pad[0x170 - 0x08];
+    CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+};
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18
@@ -84,7 +88,7 @@ bool CAIStateGroup_TavernServer::IsRunnable()
     if (GetCreature(this)->GetTC(TCI_VILLAGE_MEMBER, &member)) {
         CTCVillage* village = member->GetPVillage();
         if (!((CThing*)(*(CIntelligentPointer<CThingBuilding>*)&PPub).GetPItem()))
-            (*(CIntelligentPointer<CThingBuilding>*)&PPub) = CIntelligentPointer<CThingBuilding>(((CThing*)((CThingAICreature*)GetCreature(this))->PWorkplace.GetPItem()));
+            (*(CIntelligentPointer<CThingBuilding>*)&PPub) = CIntelligentPointer<CThingBuilding>((CThingBuilding*)(((CThing*)((CThingAICreature*)GetCreature(this)))->PWorkplace.GetPItem()));
         if (IS_THING_ALIVE((*(CIntelligentPointer<CThingBuilding>*)&PPub)) && village
             && (IS_THING_ALIVE<CIntelligentPointer<CThingObject> >((*(CIntelligentPointer<CThingObject>*)&PBar)) || GetBar())
             && (ServingActionPointIndex != -1 || GetServingPoint())) {

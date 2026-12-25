@@ -1,0 +1,211 @@
+00487b80	EQUAL			
+00487c20	EQUAL	ASSIGN,HEADERS		
+00487cf0	EQUAL	ASSIGN,HEADERS		
+0056e2f0	EQUAL			CIntelligentPointer guessed CThing
+005ed070	EQUAL			
+0065ee66	EQUAL			
+006624f0	EQUAL			
+00666090	EQUAL			
+00669230	EQUAL			
+006873d0	EQUAL			
+00687420	EQUAL			
+00688eb0	EQUAL			
+00691fe0	EQUAL	ASSIGN		
+006a32b0	EQUAL	COPY,ASSIGN		
+006a3da0	EQUAL	COPY		
+006c5460	EQUAL	ASSIGN		
+006e4900	EQUAL	COPY		
+006e8b60	EQUAL	ASSIGN,HEADERS		
+006e9140	EQUAL			
+006f15e0	EQUAL	COPY,ASSIGN		
+006f17a0	EQUAL			
+007187c0	EQUAL			
+0072a4a0	EQUAL			
+00740450	EQUAL			CIntelligentPointerCreature guessed CThingCreatureBase
+00748570	EQUAL	COPY		
+0078e700	EQUAL			
+00792430	EQUAL			
+00793c00	EQUAL			
+00797890	EQUAL			
+0079f910	EQUAL			
+007c21a0	EQUAL			
+007f3b10	EQUAL			
+007f3b60	EQUAL			
+007fcd00	EQUAL			
+008073d0	EQUAL	COPY,ASSIGN		
+008081b0	EQUAL	COPY,ASSIGN		
+0048a210	EQUAL	ASSIGN,HEADERS		
+006c9a10	EQUAL	ASSIGN_OUTOFLINE		
+0080de90	EQUAL	COPY		
+0080e2f0	EQUAL	COPY		
+008110a0	EQUAL	HEADERS		
+008126b0	EQUAL	COPY		
+0082c370	EQUAL	COPY		
+00835c20	EQUAL			
+0084ae00	EQUAL	HEADERS		
+0084b1c0	EQUAL			
+00852d10	EQUAL			
+00852d90	EQUAL			
+00853120	EQUAL	HEADERS		
+00860560	EQUAL			
+00860750	EQUAL			
+00860950	EQUAL	ASSIGN		
+00860a00	EQUAL	ASSIGN,HEADERS		
+00860c00	EQUAL			
+00860e20	EQUAL			
+00860e70	EQUAL	ASSIGN,HEADERS		
+00868220	EQUAL			
+00883180	EQUAL	HEADERS		
+008abc90	EQUAL			
+008d7370	EQUAL	ASSIGN		
+008d7430	EQUAL	ASSIGN		
+008d8120	EQUAL			CIntelligentPointerThing guessed CThing / CIntelligentPointerCreature guessed CThingCreatureBase
+008d81f0	EQUAL			CIntelligentPointerThing guessed CThing / CIntelligentPointerCreature guessed CThingCreatureBase
+008eff40	EQUAL	COPY,ASSIGN		
+00933280	EQUAL			
+00944470	EQUAL	COPY		
+004ab270	EQUAL			
+005ed440	EQUAL			
+005edc00	EQUAL	ASSIGN,HEADERS		
+00712c20	EQUAL			
+00712c80	EQUAL			
+00713850	DIFF	ASSIGN	own 125, text sizes [125, 32, 30, 26]	
+007229d0	EQUAL	COPY		
+007446b0	DIFF	ASSIGN	own 124, text sizes [124, 49, 32, 30]	
+0074d0d0	EQUAL			
+0076cc00	DIFF		own 210, text sizes [210, 63, 60, 58]	
+00773dc0	EQUAL	COPY,ASSIGN		
+0078e820	DIFF	ASSIGN	own 220, text sizes [192, 60, 52, 32]	
+00793d20	DIFF	ASSIGN	own 220, text sizes [200, 52, 33, 30]	
+00798e10	EQUAL	COPY,ASSIGN		
+00799000	EQUAL			
+0079fe90	EQUAL	COPY		
+007a0310	EQUAL	COPY		
+007a4350	EQUAL			
+007a7150	EQUAL			
+007a7bf0	EQUAL	COPY		
+007a9ab0	EQUAL			
+007b01c0	EQUAL	ASSIGN		
+007b66c0	EQUAL	ASSIGN,HEADERS		
+007b6790	EQUAL	ASSIGN,HEADERS		
+007c6940	EQUAL	ASSIGN,HEADERS		
+007c6aa0	EQUAL	ASSIGN		
+007c76d0	EQUAL			
+007ca9e0	EQUAL	COPY,ASSIGN		
+007cab30	EQUAL	COPY		
+007e3490	EQUAL	ASSIGN,HEADERS		
+007f0810	EQUAL			
+007f11d0	EQUAL	ASSIGN		
+007f83f0	EQUAL	ASSIGN		
+00802650	EQUAL			
+0085ab00	EQUAL			
+008abba0	EQUAL			
+0091c080	EQUAL	ASSIGN,HEADERS		
+0090151a	EQUAL			
+00902233	DIFF	ASSIGN	own 97, text sizes [75, 34, 31, 29]	
+00915290	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+009183a0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0091c3d0	EQUAL	ASSIGN		
+009236c0	EQUAL_TABLE		??_7CIntelligentPointerThingObject@@6B@ should be ??_7?$CIntelligentPointer@VCThingObject@@@@6B@	LEFT CIntelligentPointerThingObject
+0092e950	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+00933310	DIFF	ASSIGN	own 340, text sizes [320, 112, 63, 60]	
+00935530	EQUAL	ASSIGN,HEADERS		
+00941210	DIFF	ASSIGN	own 417, text sizes [417, 112, 63, 60]	
+009490d0	EQUAL	COPY,ASSIGN,HEADERS		
+009498b0	EQUAL	ASSIGN,HEADERS		
+0094a840	EQUAL	COPY,ASSIGN		
+0094bad0	EQUAL	ASSIGN,HEADERS		
+0094c7e0	EQUAL	ASSIGN,HEADERS		
+0094cb40	EQUAL	ASSIGN		
+0094ce60	EQUAL	HEADERS		
+0094d480	EQUAL	ASSIGN,HEADERS		
+00954690	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+0095a2c0	EQUAL	ASSIGN,HEADERS		
+00965320	EQUAL	ASSIGN		
+00966930	EQUAL	ASSIGN,HEADERS		
+009812c0	EQUAL	COPY		
+0096dd10	EQUAL	HEADERS		CIntelligentPointer guessed CThing
+006c0f70	EQUAL	ASSIGN,HEADERS		
+007df4b0	EQUAL	ASSIGN,HEADERS		
+0092a8a0	EQUAL			
+0092b3e0	EQUAL			
+007cc2b0	EQUAL			
+0090ca60	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+00956ce0	DIFF		own 170, text sizes [144, 63, 60, 58]	
+00970ab0	EQUAL	HEADERS		
+00972280	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+009723d0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+009725b0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+008af780	EQUAL	ASSIGN		
+008afc40	EQUAL	ASSIGN		
+00929820	EQUAL			
+00948060	EQUAL	ASSIGN,HEADERS		
+00952e80	DIFF	ASSIGN	own 380, text sizes [352, 112, 63, 60]	
+0095aa60	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+0095b5a0	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0095d3a0	EQUAL	ASSIGN		
+0095e260	EQUAL			
+0097b900	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0097b900.cpp(61) : error C2039: 'm_pData' : is not a member of 'CCharString'	
+0097fbe0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0097fbe0.cpp(83) : error C2039: 'm_flags6c' : is not a member of 'CThing'	CIntelligentPointerConstThing guessed const CThing
+007b85f0	EQUAL	ASSIGN,HEADERS		
+00812890	EQUAL	HEADERS		
+00883a30	COMPILE	CTOR_OUTOFLINE	anes\CB2\r\C_IPTR\e\00883a30.cpp(21) : error C2511: 'CIntelligentPointer<T>::CIntelligentPointer(long)' : overloaded member function not found in 'CIntelligentPointer<T>'	
+008840b0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\008840b0.cpp(19) : error C2065: 'm_locked' : undeclared identifier	
+00960f80	EQUAL	HEADERS		
+004cbfb0	EQUAL	ASSIGN,HEADERS		
+006d50c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006d50c0.cpp(84) : error C2039: 'SetAsGameStatePersisted' : is not a member of 'CThing'	
+007509d0	EQUAL	ASSIGN,HEADERS		
+007f5890	EQUAL	HEADERS		
+00911630	COMPILE	ASSIGN,HEADERS	_IPTR\e\00911630.cpp(161) : error C2664: 'CAIStateGroupBaseA::AIAction_LookAtThing' : cannot convert parameter 2 from 'CIntelligentPointer<T>' to 'CIntelligentPointer<T>'	CIntelligentPointerThing guessed CThing
+0093ae80	EQUAL	ASSIGN,HEADERS		CIntelligentPointerThing guessed CThing
+0093fbc0	EQUAL	ASSIGN,HEADERS		
+00940820	EQUAL	ASSIGN,HEADERS		
+0094c850	EQUAL	ASSIGN,HEADERS		
+0094ef90	EQUAL	ASSIGN,HEADERS		
+00959a60	DIFF		own 388, text sizes [390, 112, 63, 60]	
+009683a0	EQUAL	ASSIGN,HEADERS		
+009857d0	EQUAL	HEADERS		
+009859a0	EQUAL	HEADERS		
+006ac140	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\006ac140.cpp(36) : error C2011: 'CThing' : 'class' type redefinition	
+0084b010	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0084b010.cpp(21) : error C2143: syntax error : missing ';' before '*'	
+00852750	EQUAL	ASSIGN		CIntelligentPointer_CThing guessed CThing
+008d7510	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\wine\vc71rtm\include\cstddef(7) : error C2039: 'ptrdiff_t' : is not a member of 'operator``global namespace'''	CIntelligentPointer guessed CThing
+008d8330	EQUAL	ASSIGN,FORCEINLINE_CTOR		CIntelligentPointerThing guessed CThing
+008d8580	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(445) : error C2011: 'CCharStringData' : 'class' type redefinition	CIntelligentPointer guessed CThing
+0078f4d0	EQUAL	ASSIGN		LEFT CIntelligentPointerVector
+00799790	EQUAL	ASSIGN		
+007a00e0	EQUAL	ASSIGN		
+007a09b0	COMPILE	ASSIGN	tchpad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CThingCreatureBase *' to 'const CBaseObject *'	
+007a6f00	EQUAL	ASSIGN		
+007a9b70	EQUAL	ASSIGN		
+007ba1d0	EQUAL	COPY		
+007ba8c0	EQUAL	COPY		
+007c25a0	EQUAL			
+007ca670	EQUAL	ASSIGN,HEADERS		
+007ccb00	EQUAL	ASSIGN,ASSIGN_DIRECT		
+007df130	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\007df130.cpp(114) : error C2039: 'm_flags92' : is not a member of 'CThing'	
+007ee270	EQUAL	ASSIGN		
+007f8890	EQUAL			
+0080ca20	COMPILE		ratchpad\lanes\CB2\r\C_IPTR\e\0080ca20.cpp(148) : error C2664: 'bool CThing::GetTC<CTCBurntEffect>(T ** )' : cannot convert parameter 1 from 'int' to 'CTCBurntEffect ** '	
+0080fad0	COMPILE	ASSIGN	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0080fad0.cpp(233) : error C2039: 'IsAlive' : is not a member of 'CIntelligentPointer<T>'	
+00916910	EQUAL	ASSIGN		CIntelligentPointerThing guessed CThing
+0091e750	EQUAL			
+00929b10	EQUAL			
+00931010	EQUAL	ASSIGN		
+009352c0	EQUAL			
+009357f0	DIFF		own 384, text sizes [352, 112, 63, 60]	
+00937da0	COMPILE	COPY	pad\lanes\CB2\r\C_IPTR\e\00937da0.cpp(73) : error C2664: 'NCreatureAI::IsToAttackTarget' : cannot convert parameter 2 from 'CBaseObject *' to 'const CThingCreatureBase *'	
+00940180	COMPILE	ASSIGN	pad\wt_cb2_h\rebuild\include\engine\CIntelligentPointer.h(193) : error C2440: 'static_cast' : cannot convert from 'const CVillageTaskPickCrops *' to 'const CBaseObject *'	
+00940240	COMPILE	ASSIGN	s\CB2\r\C_IPTR\e\00940240.cpp(103) : error C2664: 'CTCVillage::RemoveThingFromTask' : cannot convert parameter 1 from 'CIntelligentPointer<T>' to 'CIntelligentPointer<T>'	
+009432c0	COMPILE	HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\fable_string.h(710) : error C2011: 'CCharString' : 'class' type redefinition	
+0094dac0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\wt_cb2_h\rebuild\include\engine\ETCInterfaceType.h(4) : error C2011: 'ETCInterfaceType' : 'enum' type redefinition	CIntelligentPointerThing guessed CThing
+0095e900	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0095e900.cpp(79) : error C2039: 'GetInterface' : is not a member of 'CThing'	
+009612f0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009612f0.cpp(78) : error C2228: left of '.GetPItem' must have class/struct/union type	
+009614a0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\009614a0.cpp(80) : error C2228: left of '.GetPItem' must have class/struct/union type	
+00962c10	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00962c10.cpp(159) : error C2440: 'const_cast' : cannot convert from 'CDefPointeeBase *' to 'CCreatureDef *'	CIntelligentPointerThing guessed CThing
+00963640	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00963640.cpp(58) : error C2143: syntax error : missing ';' before '<'	
+00967650	COMPILE	ASSIGN	ntPointer.h(129) : error C2535: 'CIntelligentPointer<T> &CIntelligentPointer<T>::operator =(const CIntelligentPointer<T> &)' : member function already defined or declared	
+00968bc0	COMPILE		Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00968bc0.cpp(168) : error C2039: 'IsPerformingAnyAction' : is not a member of 'CThingCreatureBase'	
+00968e00	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\00968e00.cpp(95) : error C2039: 'PWorkplace' : is not a member of 'CThingAICreature'	
+0096c2e0	COMPILE	ASSIGN,HEADERS	Z:\tmp\claude-0\s\912842151751\scratchpad\lanes\CB2\r\C_IPTR\e\0096c2e0.cpp(41) : error C2146: syntax error : missing ';' before identifier 'ScriptName'	
+0096f770	COMPILE		) : error C2535: 'CIntelligentPointer<CThing> &CIntelligentPointer<CThing>::operator =(const CIntelligentPointer<CThing> &)' : member function already defined or declared	

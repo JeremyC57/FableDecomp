@@ -14,24 +14,37 @@
 // returning an unset local when the thing has no 0xed driver; the
 // caster is wrapped in a CIntelligentPointer<CThing> temporary (the thing read before the base ctor) for the out-of-line push_back;
 // the obstruction pointer is set through a second temporary and the inline operator= (`SetPItem(other.GetPItem())`).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
 #include "engine/C3DVector.h"
 class CTCPhysicsBase { public:
     unsigned char _pad00[0x34];
     float Radius;                                       // +0x34
 };
 class CTCDPhysicalObstruction;
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x20 - 0x08];
+    unsigned long   m_presentBits[9];                   // +0x20 interface-present bitset
+    unsigned char   _pad44[0x5c - 0x44];
+    CTCDPhysicalObstruction* PTCDriver;                 // +0x5c
+    CTCPhysicsBase* PhysicsTC;                          // +0x60
+    unsigned char   _pad64[0x91 - 0x64];
+    unsigned char   Flags91;                            // +0x91 bit 0 Dead
+    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+    FABLE_FORCEINLINE CTCDPhysicalObstruction* GetObstructionDriver()
+    {
+        CTCDPhysicalObstruction* driver;                // deliberately unset when absent (retail reads a dead slot)
+        if (HasTC(0xed))
+            driver = PTCDriver;
+        return driver;
+    }
+    const C3DVector& GetPos() const;               // 0x004C73D0
+};
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-class CThing;
 struct CIntelligentPointerVector {                            // STLport vector<CIntelligentPointer<CThing> >
     CIntelligentPointer<CThing>* _M_start;
     CIntelligentPointer<CThing>* _M_finish;

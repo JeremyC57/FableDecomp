@@ -10,9 +10,10 @@
 // Layout (retail): SpeechGroupInfoMap +0x00 (12-byte STLport map), PDialogueDef +0x0C, PCurrentTalker +0x10
 // (CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8), CurrentTalkerTextGroupIndex +0x18, LastSpeechFrame +0x1C,
 // LastBattleCryFrame +0x20. CThing interface bits at +0x20, the interface CVectorMap at +0x44, Dead = +0x91 bit 0.
-// Shape: `if (GetInterface(&talk, TCI_TALK) && talk->IsTalking()) return;` (esi pushed only inside the interface branch); the reset
-// assigns a temporary CIntelligentPointer<CThingCreatureBase>(0).
+// Shape: `if (GetTC(TCI_TALK, &talk) && talk->IsTalking()) return;` (esi pushed only inside the interface branch); the reset
+// assigns a temporary CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)0).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -152,8 +153,8 @@ void CombatDialogueManager::Update()
         return;
     }
     CTCTalk* talk;
-    if (PCurrentTalker->GetInterface(&talk, TCI_TALK) && talk->IsTalking())
+    if (PCurrentTalker->GetTC(TCI_TALK, &talk) && talk->IsTalking())
         return;
-    PCurrentTalker = CIntelligentPointer<CThingCreatureBase>(0);
+    PCurrentTalker = CIntelligentPointer<CThingCreatureBase>((CThingCreatureBase*)0);
     LastSpeechFrame = CMainGameComponent::Get()->GetCurrentWorldFrame();
 }

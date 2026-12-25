@@ -1,0 +1,7 @@
+# leaf ?Clone@CCreatureAction_PickUpTankard@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpTankard@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceDestructor@?A0x235bb443@@YAXAAVCCreatureAction_PickUpTankard@@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_PickUpTankard@@QAE@ABV0@@Z
+EQ	EQ	0094b350	b,c	pickany	43	43	n	y	??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z

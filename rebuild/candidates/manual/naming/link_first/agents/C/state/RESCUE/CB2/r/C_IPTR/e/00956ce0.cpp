@@ -7,32 +7,29 @@
 // Shape: `GetPWorld()->GetWorldFrame()` keeps the accessor call before the static call; the target's dead bit is tested
 // inline; PTargetThing = CIntelligentPointer<CThing>(target) (vtable 0x01238C6C) through SetPItem(GetPItem()).
 // Layout: PTargetThing +0x14, next-use frame +0x1c (local model; the header is byte-flattened).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
 class CThing;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
 
 class CTCBase;
 
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#include "engine/CThing.h"
 
 class CAIBrain
 { public:
@@ -76,10 +73,10 @@ struct CAIStateGroup_BriarRoseWillUse : CAIStateGroupBase
 
 bool CAIStateGroup_BriarRoseWillUse::IsRunnable()
 {
-    if (GetWorld().GetFrame() >= NextUseFrame && PBrain->Creature->HasTC(8))
+    if (GetWorld().GetFrame() >= NextUseFrame && PBrain->Creature->HasTC(TCI_TARGETING))
     {
-        CThing* target = ((CTCAttackTarget*)PBrain->Creature->FindEntry(8)->second)->GetTarget();
-        if (target && !(target->m_flags91 & 1))
+        CThing* target = ((CTCAttackTarget*)&PBrain->Creature->GetTC(TCI_TARGETING))->GetTarget();
+        if (target && !(target->IsDead()))
         {
             PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThing>(target).GetPItem())));
             return true;

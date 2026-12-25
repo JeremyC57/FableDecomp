@@ -1,0 +1,10 @@
+??0CCreatureAction_PickUpFoodAtTable@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_PickUpFoodAtTable@@UAE@XZ
+??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+??1CCreatureAction_PlayAnimation@@UAE@XZ
+??1CCreatureAction_StopEatingAtTable@@UAE@XZ
+??_GCCreatureAction_PickUpFoodAtTable@@UAEPAXI@Z
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetCreature@CAIStateGroup_EatAtTable@@IBEPAVCThingCreatureBase@@XZ
+?Random@CAIStateGroup_EatAtTable@@IAEKK@Z

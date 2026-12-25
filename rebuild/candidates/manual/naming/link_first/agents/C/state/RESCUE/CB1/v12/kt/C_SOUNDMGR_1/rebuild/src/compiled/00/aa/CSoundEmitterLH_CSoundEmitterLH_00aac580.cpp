@@ -11,15 +11,5 @@
 // Vtable 0x0129E6EC = CSoundEmitterLH (rtti-vtables.tsv). Shape: the VC6 list constructor inlined (`mov [esi+14h],0 ; push 10h ; call malloc ; mov [eax],eax ;
 // mov [eax+4],eax ; mov [esi+14h],eax`), the three bytes stored around the `add esp,4`, the manager re-read from +4 for the last call.
 // Naming (kit C_SOUNDMGR_1, 2026-12-25): the class comes from engine/CSoundEmitterLH.h, the callee 0x00A3E420 has its own name AllocateSampleID. The self was ??0CSoundEmitterLH@@QAE@PAUCSoundManagerLH@@ABVC3DVector@@@Z.
-#define FABLE_RETAIL_CSOUNDMANAGERLH_CLASS
-#define FABLE_RETAIL_CSOUNDEMITTERLH_CLASS
-#include "engine/CSoundManagerLH.h"
-#include "engine/CSoundEmitterLH.h"
-
-CSoundEmitterLH::CSoundEmitterLH(CSoundManagerLH* manager, const C3DVector& position)
-    : PManager(manager)
-    , Position(position)
-    , Positional(true), Playing(false), Active(false)
-    , EmitterID(PManager->AllocateSampleID())
-{
-}
+// Naming (kit C_SOUNDMGR_1, 2026-12-25): one file with 0x00AAC530 (Option S); this file has no code of its own.
+#include "../src/compiled/00/aa/CSoundEmitterLH_CSoundEmitterLH_00aac530.cpp"

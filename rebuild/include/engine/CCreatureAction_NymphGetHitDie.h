@@ -1,11 +1,28 @@
 #ifndef FABLE_ENGINE_CCREATUREACTION_NYMPHGETHITDIE_H
 #define FABLE_ENGINE_CCREATUREACTION_NYMPHGETHITDIE_H
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_PROTOTYPE
 // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
 // prototype `new CCreatureAction_NymphGetHitDie` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x14c at the call site.
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_NymphGetHitDie : public CCombatAction_GenericStrikeResponseBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+#endif
 public:
     CCreatureAction_NymphGetHitDie() { }
     float HeightOnInit;
@@ -15,19 +32,25 @@ public:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x006F5B40: ?IsUsingAnimationMovement@CCreatureAction_NymphGetHitDie@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
     virtual bool IsUsingAnimationMovement() const;
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FINISHACTION
     // Opt-in (agent BEH50, 2026-12-07, run uDS, rows 0x008C9FC0 / 0x006F5C10): declaration only, no layout change, no new slot. Ego_r.pdb 0x00901650 + FableWin.pdb 0x02A2EFB0
     // ?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; vftable slot 4 = 0x008C9FC0, the RTTI-port label too).
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
     virtual void FinishAction();                                         // slot 4, 0x008C9FC0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FRAMEUPDATE
     // Opt-in (agent BEH52, 2026-12-07, run uNG, row 0x008C9F40): declaration only, no layout change, no new slot. Ego_r.pdb 0x009015D0 + FableWin.pdb 0x02A2EF00
     // ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; overrides CCombatActionBase::FrameUpdate, vftable 0x012640CC).
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
     virtual void FrameUpdate();                                          // slot 56, 0x008C9F40
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
@@ -42,7 +65,21 @@ FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_NymphGetHitDie {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_NymphGetHitDie();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

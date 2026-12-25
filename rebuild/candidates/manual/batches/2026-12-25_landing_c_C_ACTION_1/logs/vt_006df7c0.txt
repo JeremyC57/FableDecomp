@@ -1,0 +1,9 @@
+006df7c0.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+006df7c0.obj ??_7CBaseIntelligentPointer@@6B@ retail 0129c95c slots 1 BAD notes 1
+  0 BAD 00a01c50 ??_ECBaseIntelligentPointer@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+006df7c0.obj ??_7CCreatureActionBase@@6B@ retail 01259d24 slots 70 OK notes 0
+  0 OK 0062ed20 ??_ECCreatureActionBase@@UAEPAXI@Z ??_G bytes EQ (30)
+006df7c0.obj ??_7CCreatureAction_ShowTrophy@@6B@ retail 0125f7b4 slots 70 OK notes 0
+  0 OK 006df7c0 ??_ECCreatureAction_ShowTrophy@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 BAD

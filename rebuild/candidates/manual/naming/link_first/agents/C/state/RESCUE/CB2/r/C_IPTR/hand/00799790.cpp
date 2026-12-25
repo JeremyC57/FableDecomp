@@ -16,13 +16,10 @@
 //        through an inline operator=; the HasTC filter, the lookup key and the loop's temporary share that frame word; the
 //        found shop leaves the loop by `break` and both "no shop" exits skip SetShopKeeper.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 extern "C" void free(void* p);                  // 0x00BFEA14
 class CTCBase;
 class CBaseObject;
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 class CThing;
@@ -38,6 +35,27 @@ template<class T> class CIntelligentPointer : public CBaseIntelligentPointer { p
     virtual void v00();
     CIntelligentPointer(T* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
     void operator=(const CIntelligentPointer& other) { CBaseObject* item = (CBaseObject*)other.GetPItem(); SetPItem(item); }
+};
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    unsigned char _pad00[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 interface-present bitset
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x3d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    unsigned char _pad92[0x170 - 0x92];
+    CBaseIntelligentPointer ShopThing;          // +0x170 (creature's shop thing; name unverified)
+    FABLE_FORCEINLINE unsigned long HasTC(long type) const { return m_presentBits[type >> 5] & (1UL << (type & 31)); }
+    FABLE_FORCEINLINE CTCBase* GetTC(long interfaceType)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        if (it == map->end() || interfaceType < it->first)
+            it = map->end();
+        return it->second;
+    }
 };
 class CThingCreatureBase;
 
@@ -67,9 +85,12 @@ class CTCShop { public:
     void SetShopKeeper(CThingCreatureBase*keeper);
 };
 
-#include "stlport/fable_containers.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
+class CTCBase { public:                             // the PDB base the accessor belongs to (its first virtual slot only: offset 0)
+    virtual void v00();
+    virtual void OnInitialActivate();                       // 0x00686870 ?OnInitialActivate@CTCBase@@UAEXXZ (Ego_r; vtable slot 6)
+protected:
+    const CThingSearchTools& PeekThingSearchTools() const;   // 0x00686D90 ?PeekThingSearchTools@CTCBase@@IBEABVCThingSearchTools@@XZ (Ego_r / FableWin)
+};
 class CTCShopKeeper : public CTCBase { public:
     virtual void v00();
     CThing* ParentThing;                        // +0x04 (CTCBase)
@@ -92,10 +113,10 @@ void CTCShopKeeper::OnInitialActivate()
         PeekThingSearchTools().GetAllThings(CThingFilter_HasTC(0x53), shops);
         for (CThing** it = shops._M_start; it != shops._M_finish; ++it) {
             CTCShop* candidate = 0;
-            if ((*it)->HasTC(TCI_SHOP))
-                candidate = (CTCShop*)(*it)->GetTC(TCI_SHOP);
+            if ((*it)->HasTC(0x53))
+                candidate = (CTCShop*)(*it)->GetTC(0x53);
             CThing* keeper = ((CThing*)candidate->PShopKeeper.GetPItem());
-            if (!keeper || (keeper->IsDead())) {
+            if (!keeper || (keeper->m_flags91 & 1)) {
                 Shop = CIntelligentPointer<CThing>(*it);
                 shop = candidate;
                 break;

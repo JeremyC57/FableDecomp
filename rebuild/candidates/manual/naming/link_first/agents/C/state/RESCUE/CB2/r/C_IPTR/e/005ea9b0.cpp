@@ -15,6 +15,7 @@
 // Shape: each lookup is the `T* p; GetInterface(type, &p);` out-parameter form whose miss path reads the never-written
 // local (it shares the dead defIndex argument slot with the key and the string temporaries).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -23,11 +24,6 @@
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGOBJECT
 #define FABLE_RETAIL_CCHARSTRING
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CTCBase.h"
-#include "engine/CThing.h"
-#include "engine/CThingObject.h"
 
 #include "engine/C3DVector.h"
 class CRightHandedSet { public:
@@ -78,6 +74,11 @@ struct CTCInterface5B {                                 // interface 0x5b
 //   GetMainPlayerNumber 0x00449700).
 #include "engine/CPlayerManager.h"
    // 0x00449700 (Ego_r.pdb)
+#include "stlport/fable_containers.h"
+#include "fable_string.h"
+#include "engine/CTCBase.h"
+#include "engine/CThing.h"
+#include "engine/CThingObject.h"
 
 class CTCTavernGame : public CTCBase { public:
     void*   __vftable;                                  // +0x00
@@ -95,14 +96,14 @@ CThingObject* CTCTavernGame::CreateGamePiece(long defIndex)
     piece->_flags91 |= 2;
     piece->AddTC("CTCCreatedEntity", false, 0);
     CTCOwnedEntityA* owned;
-    piece->GetInterface(0x32, &owned);
+    piece->GetInterface(TCI_CREATED_ENTITY, &owned);
     owned->POwner = CIntelligentPointer<const CThing>(ParentThing);
     piece->AddTC("CTCOwnedEntity", false, 0);
     CTCOwnedEntity* entity;
-    piece->GetInterface(0x33, &entity);
+    piece->GetInterface(TCI_OWNED_ENTITY, &entity);
     entity->SetPOwner(ParentThing);
     CTCInterface5B* tc5b;
-    piece->GetInterface(0x5b, &tc5b);
+    piece->GetInterface(TCI_GRAPHIC_APPEARANCE_NEW, &tc5b);
     tc5b->Flags |= 2;
     piece->SetActive(false);
     return piece;

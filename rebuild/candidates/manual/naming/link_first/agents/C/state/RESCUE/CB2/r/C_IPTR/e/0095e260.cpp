@@ -8,32 +8,27 @@
 // Shape: the module is a temporary in the condition (landed 0x0091EB60 form); the component's target pointer is a
 // CIntelligentPointer at the odd +0x1d (byte-packed component), read twice; the copy is an inline
 // CIntelligentPointer<T>(item) temporary (vtable 0x01237F1C) assigned through SetPItem(GetPItem()).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "engine/CThing.h"
 class CThing;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
 
 class CTCBase;
 
-namespace std { template <class T1, class T2> struct pair { T1 first; T2 second; }; }   // STLport 4.6 <utility>
 template <class K, class V> class CKeyPairCompareLess;
 template <class K, class V, class TCompare> class CVectorMap;
-template <> class CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > { public:
-    typedef std::pair<ETCInterfaceType, CTCBase*> SEntry;
-    SEntry* first;                                  // +0x00
-    SEntry* last;                                   // +0x04
-    const SEntry* LowerBound(const ETCInterfaceType& type) const;           // 0x004365B0
-};
+#include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
+#include "engine/CThing.h"
 
 class CAIBrain
 { public:
@@ -97,9 +92,9 @@ struct CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets : CAIStateGroupBa
 bool CAIStateGroup_CreatureRangedCombatFireAtSpecificTargets::IsRunnable()
 {
     if (NCreatureAI::CIsRunnableModuleCarryingProjectileWeapon(&GetWorld(), PBrain->Creature).IsRunnable()
-        && PBrain->Creature->HasTC(8))
+        && PBrain->Creature->HasTC(TCI_TARGETING))
     {
-        CTCTargetHolder* holder = (CTCTargetHolder*)PBrain->Creature->FindEntry(8)->second;
+        CTCTargetHolder* holder = (CTCTargetHolder*)&PBrain->Creature->GetTC(TCI_TARGETING);
         if (holder->PSpecificTarget.GetPItem())
         {
             PTarget.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<const CThing>(((CThing*)holder->PSpecificTarget.GetPItem())).GetPItem())));

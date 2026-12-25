@@ -13,14 +13,19 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #include "engine/CIntelligentPointer.h"
 #include "engine/CCreatureActionBase.h"
+class CCreatureActionBase;
 class CThing;
 class CThingCreatureBase;
-class CCreatureAction_ShowTrophy : public CCreatureActionBase {          // vtable 0x0125F7B4
+class CCreatureAction_ShowTrophy : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual void Initialise();
+    virtual void PerformAction();
+    virtual void FinishAction();
+    virtual CCreatureActionBase *Clone() const;
+          // vtable 0x0125F7B4
 public:
     CCreatureAction_ShowTrophy(CThingCreatureBase& creature, CThing& trophy, const CCharString& animation, long deed);   // 0x006DF730
-    virtual void PerformAction();                                       // Ego_r.pdb ?PerformAction@CCreatureAction_ShowTrophy@@UAEXXZ
-    virtual void FinishAction();
-    virtual CCreatureActionBase* Clone() const;                         // Ego_r.pdb ?Clone@..@@UBEPAVCCreatureActionBase@@XZ
     CIntelligentPointer<CThing> PTrophyBeingShown;                      // +0xA8
     unsigned long ShowingTrophyDeedHandle;                              // +0xB0
     bool PostedDeed;                                                    // +0xB4

@@ -6,7 +6,60 @@
 #include "engine/CCountedPointer.h"
 #include "engine/CIntelligentPointer.h"
 class CCombatManager;class CMeshDataBank;class CMeleeCombatAbilityDef;class CThingGameObject;
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+#endif
 class CCombatActionBase:public CCreatureActionBase {
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
+    virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+    virtual bool IsToFaceTarget() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual C3DVector GetActionMovementVector() const;
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToHitProneThings() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+#endif
 public:class CStrikeEvent;
 #ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
 public:
@@ -33,45 +86,107 @@ public:
  CCombatActionBase(CThingCreatureBase & p0, long p1, const CSoundPair & p2);
  CCombatActionBase(CThingCreatureBase & p0, CThing & p1, long p2, const CSoundPair & p3);
  static CCountedPointer<CCombatActionBase> FABLE_FASTCALL GetPCombatActionFromEnum(EActionRegisteredType p0, CThingCreatureBase & p1, CThingCreatureBase & p2);
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void FrameUpdate();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void UpdateActionRunningTime();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual float GetFrameUpdateTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void PerformAction();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void Initialise();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual long GetAnimationIndex() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual float GetTotalTimeSeconds() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual long GetAnimationTransitionInTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual long GetAnimDelayTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool AllowsCombinationAnims() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsActionReadyForInterruption() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsActionReadyForInterruptionByMovement(const C3DVector & p0) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual unsigned long GetAnimExtraFlags() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void OnBlowBlocked(bool p0);
+#endif
  float GetAnimMovementDistance() const;
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual C3DVector GetNextPos() const;
+#endif
  bool IsThingInStruckThingList(const CThingGameObject & p0) const;
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsStrikeAction() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsStrikeEvent(long p0) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsStrikeEventActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsStrikeEventFinishedBeingActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToUseRotationInAnimation() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToAlignWithGroundNormal() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToFaceTarget() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToFaceTargetAtStart() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual C3DVector GetActionMovementVector() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToPerformActionOnStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsToHitProneThings() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual float GetIsToFaceTargetCone() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual float GetIsToFaceTargetMinDist() const;
+#endif
  CThing * GetWeaponUsedInStrikeAction() const;
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual CCharString GetStrikeEventHelperName() const;
+#endif
  void SetCombatAnimation(const std::vector<CAnimationEntry const *,std::allocator<CAnimationEntry const *> > & p0);
  void SetCombatAnimation(const CCharString & p0);
  const CThing * GetTarget() const;
  void SetTarget(CThing & p0);
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual float GetDamageMultiplier() const;
+#endif
 protected:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual CCreatureActionBase * Clone() const;
+#endif
  const CMeshDataBank * PeekMeshBank() const;
  void UpdateFacingDirection();
  void InitialiseActionTimes();
@@ -86,17 +201,39 @@ protected:
  void ProcessStrikeEvents();
  bool IsStrikeActionHitThing() const;
  bool IsStrikeActionHitCreature() const;
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void UpdateActionMoveToPos();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsVitalStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsKnockdownStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsBlockCounter() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsMeleeFlourish() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsDecapitatingAttack() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsBlockable() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsUsingAnimationMovement() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsMovementUsingPhysics() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void InitialiseActionMovement();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void FinishAction();
+#endif
  static CSoundPair FABLE_FASTCALL GetSoundPair(const CThingCreatureBase & p0, const CCharString & p1);
  float GetTimeThroughCurrentAnimation() const;
  float GetLastTimeThroughCurrentAnimation() const;
@@ -105,8 +242,12 @@ protected:
  void SetupCombatStrikeEvents();
  void SetupCombatInterrupts();
  void ProcessPlayerControl();
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual CTCWeaponTrail * GetWeaponTrailUsedInStrikeAction(long & p0) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual bool IsActionWithStrikeEventHelperName() const;
+#endif
  CCombatActionBase::CStrikeEvent * GetPActiveStrikeEvent();
  const CCombatActionBase::CStrikeEvent * GetPActiveStrikeEvent() const;
  long GetLastStrikeEventEndTime() const;
@@ -121,7 +262,9 @@ public:
 #else
  CDefPointer<CMeleeCombatAbilityDef const > GetPMeleeAbility() const;
 #endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
  virtual void OnAnimationLoaded();
+#endif
  CIntelligentPointer<CThing> PTarget;
  CIntelligentPointer<CThing const > PCameraPoint;
  CDefPointer<CMeleeCombatAbilityDef const > PMeleeAbilityDef;
@@ -173,123 +316,37 @@ class CThingCreatureBase; class CSoundPair; class CCharString;
 // Needs engine/CIntelligentPointer.h (FABLE_RETAIL_CINTELLIGENTPOINTER), engine/CDefPointer.h, engine/CCountedPointer.h,
 // stlport/fable_containers.h and engine/C3DVector.h first.
 class CThing;class CMeleeCombatAbilityDef;class CAnimationEntry;
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+#endif
 class CCombatActionBase : public CCreatureActionBase {
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-public: CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);   // 0x00858030
-protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-    // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
-    // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
-    // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
-public: CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);   // 0x00857F30
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
-    // NF148 opt-in (2026-11-20, q11785, row 0x00956960 CCreatureAction_ThrowShotObject::Clone): Ego_r.pdb 0x00545FD0 + FableWin.pdb
-    // 0x01D919A0 ??0CCombatActionBase@@QAE@ABV0@@Z, out of line in retail at 0x0062F3B0 (the derived classes' implicit copy constructors
-    // call it, then store their own vftable). The first branch above declares it too. Declaration only; no layout change.
-public: CCombatActionBase(const CCombatActionBase& other);               // 0x0062F3B0
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
-    // NF257 opt-in (2026-11-22, q12722, row 0x008B83C0 CCreatureAction_SummonCreatures::CCreatureAction_SummonCreatures()): Ego_r.pdb 0x00838AC0
-    // + FableWin.pdb 0x02823960 ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40 (the third branch's PRIORITYCTOR
-    // declares the same constructor). Declaration only; no layout change.
-protected: CCombatActionBase(long priority);                             // 0x00857E40
-#endif
-public: virtual ~CCombatActionBase();
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+protected:
+    CCombatActionBase(long);
+public:
+    CCombatActionBase(CThingCreatureBase &, long, const CSoundPair &);
+    CCombatActionBase(CThingCreatureBase &, CThing &, long, const CSoundPair &);
+public:
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
     virtual void PerformAction();
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
-    // 0096DF50: native temporary's vtable retains these base overrides. Both donor
-    // PDBs give the actual access and signatures. These are declarations only.
-    virtual long GetAnimDelayTime() const;
+    virtual void Initialise();
     virtual long GetAnimationIndex() const;
-    virtual long GetAnimationTransitionInTime() const;
-    virtual unsigned long GetAnimExtraFlags() const;
-    virtual bool IsStrikeEvent(long) const;
-    virtual bool IsStrikeEventActive() const;
-    virtual bool IsStrikeAction() const;
-    virtual bool IsStrikeEventFinishedBeingActive() const;
-    virtual CCharString GetStrikeEventHelperName() const;
-    virtual bool IsActionReadyForInterruption() const;
-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
     virtual float GetTotalTimeSeconds() const;
-    virtual void OnBlowBlocked(bool);
-    virtual void UpdateActionRunningTime();
-    virtual float GetFrameUpdateTime() const;
-    virtual bool AllowsCombinationAnims() const;
-protected:
-    virtual bool IsVitalStrike() const;
-    virtual bool IsKnockdownStrike() const;
-    virtual bool IsBlockCounter() const;
-    virtual bool IsMeleeFlourish() const;
-    virtual bool IsActionWithStrikeEventHelperName() const;
-    virtual bool IsBlockable() const;
-    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
-    virtual bool IsDecapitatingAttack() const;
-    virtual bool IsUsingAnimationMovement() const;
-    virtual bool IsMovementUsingPhysics() const;
-    virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
-public:
-#endif
-#ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
-    // Original virtual overrides, in the native 81-entry action vtable.
+    virtual long GetAnimationTransitionInTime() const;
     virtual long GetAnimDelayTime() const;
-    virtual long GetAnimationIndex() const;
-    virtual long GetAnimationTransitionInTime() const;
-    virtual unsigned long GetAnimExtraFlags() const;
-    virtual bool IsStrikeEvent(long) const;
-    virtual bool IsStrikeEventActive() const;
-    virtual bool IsStrikeAction() const;
-    virtual bool IsStrikeEventFinishedBeingActive() const;
-    virtual CCharString GetStrikeEventHelperName() const;
-    virtual bool IsActionReadyForInterruption() const;
-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
-    virtual float GetTotalTimeSeconds() const;
-    virtual void OnBlowBlocked(bool);
-    virtual void UpdateActionRunningTime();
-    virtual float GetFrameUpdateTime() const;
     virtual bool AllowsCombinationAnims() const;
-protected:
-    virtual bool IsVitalStrike() const;
-    virtual bool IsKnockdownStrike() const;
-    virtual bool IsBlockCounter() const;
-    virtual bool IsMeleeFlourish() const;
-    virtual bool IsActionWithStrikeEventHelperName() const;
-    virtual bool IsBlockable() const;
-    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
-    virtual bool IsDecapitatingAttack() const;
-    virtual bool IsUsingAnimationMovement() const;
-    virtual bool IsMovementUsingPhysics() const;
-    virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
-#endif
-protected: virtual CCreatureActionBase* Clone() const;
-public: class CStrikeEvent;
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
-    // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
-    // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
-    // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
-public: virtual void FrameUpdate();                                      // 0x00859D80
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
-    // Chunk 764 (row 0x0096DBC0): Ego_r.pdb ?Initialise@CCombatActionBase@@UAEXXZ (0x00857520, called directly by the derived
-    // Initialise) and ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z (0x008574D0).
-public:
-    virtual void Initialise();                                           // 0x00857520
-    void SetCombatAnimation(const CCharString& name);                    // 0x008574D0
-#endif
-protected:
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
-    virtual void FinishAction();
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
-    // NF175 opt-in (q11895 / q11896, rows 0x00956720 / 0x00956730): the eleven virtuals CCombatActionBase adds to CCreatureActionBase's
-    // seventy, in the MELEE branch (the same Ego_r.pdb class-record names and order as the other branch's _OWN_VIRTUALS), declared after
-    // every other virtual of this class so they take slots 70..80 (retail vftable 0x012944D4 of CCreatureAction_ThrowShotObject has 81
-    // slots; NF148 NOTES). Declarations only; no layout change.
-public:
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
     virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
     virtual bool IsToUseRotationInAnimation() const;
     virtual bool IsToAlignWithGroundNormal() const;
     virtual bool IsToFaceTarget() const;
@@ -299,7 +356,315 @@ public:
     virtual bool IsToHitProneThings() const;
     virtual float GetIsToFaceTargetCone() const;
     virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
     virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);
+#endif
+   // 0x00858030
+protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+    // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
+    // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
+    // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);
+#endif
+   // 0x00857F30
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+    // NF148 opt-in (2026-11-20, q11785, row 0x00956960 CCreatureAction_ThrowShotObject::Clone): Ego_r.pdb 0x00545FD0 + FableWin.pdb
+    // 0x01D919A0 ??0CCombatActionBase@@QAE@ABV0@@Z, out of line in retail at 0x0062F3B0 (the derived classes' implicit copy constructors
+    // call it, then store their own vftable). The first branch above declares it too. Declaration only; no layout change.
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(const CCombatActionBase& other);
+#endif
+               // 0x0062F3B0
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
+    // NF257 opt-in (2026-11-22, q12722, row 0x008B83C0 CCreatureAction_SummonCreatures::CCreatureAction_SummonCreatures()): Ego_r.pdb 0x00838AC0
+    // + FableWin.pdb 0x02823960 ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40 (the third branch's PRIORITYCTOR
+    // declares the same constructor). Declaration only; no layout change.
+protected: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(long priority);
+#endif
+                             // 0x00857E40
+#endif
+public: virtual ~CCombatActionBase();
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void PerformAction();
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
+    // 0096DF50: native temporary's vtable retains these base overrides. Both donor
+    // PDBs give the actual access and signatures. These are declarations only.
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimDelayTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationIndex() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationTransitionInTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual unsigned long GetAnimExtraFlags() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEvent(long) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeAction() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CCharString GetStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruption() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetTotalTimeSeconds() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void OnBlowBlocked(bool);
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionRunningTime();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetFrameUpdateTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool AllowsCombinationAnims() const;
+#endif
+protected:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsVitalStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsKnockdownStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockCounter() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMeleeFlourish() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionWithStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockable() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsDecapitatingAttack() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsUsingAnimationMovement() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMovementUsingPhysics() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionMoveToPos();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void InitialiseActionMovement();
+#endif
+public:
+#endif
+#ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+    // Original virtual overrides, in the native 81-entry action vtable.
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimDelayTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationIndex() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationTransitionInTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual unsigned long GetAnimExtraFlags() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEvent(long) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeAction() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CCharString GetStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruption() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetTotalTimeSeconds() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void OnBlowBlocked(bool);
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionRunningTime();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetFrameUpdateTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool AllowsCombinationAnims() const;
+#endif
+protected:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsVitalStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsKnockdownStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockCounter() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMeleeFlourish() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionWithStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockable() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsDecapitatingAttack() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsUsingAnimationMovement() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMovementUsingPhysics() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionMoveToPos();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void InitialiseActionMovement();
+#endif
+#endif
+protected: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+virtual CCreatureActionBase* Clone() const;
+#endif
+
+public: class CStrikeEvent;
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+    // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
+    // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
+    // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+virtual void FrameUpdate();
+#endif
+                                      // 0x00859D80
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+    // Chunk 764 (row 0x0096DBC0): Ego_r.pdb ?Initialise@CCombatActionBase@@UAEXXZ (0x00857520, called directly by the derived
+    // Initialise) and ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z (0x008574D0).
+public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void Initialise();                                           // 0x00857520
+#endif
+    void SetCombatAnimation(const CCharString& name);                    // 0x008574D0
+#endif
+protected:
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void FinishAction();
+#endif
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+    // NF175 opt-in (q11895 / q11896, rows 0x00956720 / 0x00956730): the eleven virtuals CCombatActionBase adds to CCreatureActionBase's
+    // seventy, in the MELEE branch (the same Ego_r.pdb class-record names and order as the other branch's _OWN_VIRTUALS), declared after
+    // every other virtual of this class so they take slots 70..80 (retail vftable 0x012944D4 of CCreatureAction_ThrowShotObject has 81
+    // slots; NF148 NOTES). Declarations only; no layout change.
+public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual C3DVector GetNextPos() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToUseRotationInAnimation() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToAlignWithGroundNormal() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToFaceTarget() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual C3DVector GetActionMovementVector() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToPerformActionOnStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToHitProneThings() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetIsToFaceTargetCone() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetIsToFaceTargetMinDist() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetDamageMultiplier() const;
+#endif
 protected:
 #endif
 #if defined(FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS) && !defined(FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27) && !defined(FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27)
@@ -309,7 +674,9 @@ protected:
     // tables of classes that do not override it bind slot 66 to 0x0062EA10, not to CCreatureActionBase's 0x00692890. Both class branches;
     // the PASS27 blocks above already declare it. Declaration only; no layout change; the access before and after is protected.
 public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
     virtual bool AllowsCombinationAnims() const;                         // 0x0062EA10
+#endif
 protected:
 #endif
 #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
@@ -323,7 +690,9 @@ protected:
     void SetUpCombatAnimationNotes();                                    // 0x00859EC0
     void SetupCombatStrikeEvents();                                      // 0x00859A70
     void SetupCombatInterrupts();                                        // 0x00858A20
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
     virtual void OnAnimationLoaded();                                    // 0x00859EF0
+#endif
 #endif
 #ifdef FABLE_RETAIL_COMBAT_NEXT_POS_PASS27
 protected:
@@ -372,80 +741,37 @@ protected:
     C3DVector PreferredMovementVector;                                   // +0x108
 };
 #else
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
+#endif
 class CCombatActionBase : public CCreatureActionBase {
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_PRIORITYCTOR
-    // Retail opt-in (wfE11, row 0x006F5C10): Ego_r.pdb ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40;
-    // the derived action constructors expanded in CCreatureActionBase::StatRegisterClass call it with 50 / 150 / 250. Declaration only.
-protected: CCombatActionBase(long priority);                             // 0x00857E40
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-public: CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);   // 0x00858030
-protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-    // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
-    // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
-    // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
-public: CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);   // 0x00857F30
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_STRIKEEVENT
-    // Per-TU opt-in (agentFAM01 2026-11-11, row 0x0062D9A0 ~CCountedPointer<CCombatActionBase::CStrikeEvent>): the PDB nested class
-    // (Ego_r.pdb / FableWin.pdb ??1?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@XZ), declared as in the other branches.
-    // Declaration only; no layout change.
-public: class CStrikeEvent;
-#endif
-public: virtual ~CCombatActionBase();
-    virtual void PerformAction();
-protected: virtual CCreatureActionBase* Clone() const;
-#ifdef FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
-    // Original overrides from the first CCombatActionBase model. They occupy existing slots in the
-    // Forward and HoverOutOf tables at retail 0x012940E4 and 0x01293D0C.
+#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+protected:
+    CCombatActionBase(long);
 public:
-    virtual long GetAnimDelayTime() const;
-    virtual long GetAnimationIndex() const;
-    virtual long GetAnimationTransitionInTime() const;
-    virtual unsigned long GetAnimExtraFlags() const;
-    virtual bool IsStrikeEvent(long event) const;
-    virtual bool IsStrikeEventActive() const;
-    virtual bool IsStrikeAction() const;
-    virtual bool IsStrikeEventFinishedBeingActive() const;
-    virtual CCharString GetStrikeEventHelperName() const;
-    virtual bool IsActionReadyForInterruption() const;
-    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector& position) const;
-    virtual float GetTotalTimeSeconds() const;
-    virtual void OnBlowBlocked(bool blocked);
+    CCombatActionBase(CThingCreatureBase &, long, const CSoundPair &);
+    CCombatActionBase(CThingCreatureBase &, CThing &, long, const CSoundPair &);
+public:
+    virtual void FrameUpdate();
     virtual void UpdateActionRunningTime();
     virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
     virtual bool AllowsCombinationAnims() const;
-protected:
-    virtual void FinishAction();
-    virtual bool IsVitalStrike() const;
-    virtual bool IsKnockdownStrike() const;
-    virtual bool IsBlockCounter() const;
-    virtual bool IsMeleeFlourish() const;
-    virtual bool IsActionWithStrikeEventHelperName() const;
-    virtual bool IsBlockable() const;
-    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long& trail) const;
-    virtual bool IsDecapitatingAttack() const;
-    virtual bool IsUsingAnimationMovement() const;
-    virtual bool IsMovementUsingPhysics() const;
-    virtual void UpdateActionMoveToPos();
-    virtual void InitialiseActionMovement();
-    virtual void OnAnimationLoaded();
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
-    // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
-    // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
-    // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
-public: virtual void FrameUpdate();                                      // 0x00859D80
-#endif
-#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_OWN_VIRTUALS
-    // Retail opt-in (wf8, row 0x008C61C0 CCreatureAction_TrollWhackGroundBase::WhackGround): the eleven virtuals CCombatActionBase
-    // adds to CCreatureActionBase's seventy (Ego_r.pdb class record, the names and order of the PDB branch above), so a derived
-    // class's own virtuals land on their retail slots (vtable 0x0128E0EC: slot 81 InitAnimation, slot 82 GetEffectName, called as
-    // `call [edx+148h]` at 0x008C6202). Declarations only; no layout change.
-public:
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
     virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
     virtual bool IsToUseRotationInAnimation() const;
     virtual bool IsToAlignWithGroundNormal() const;
     virtual bool IsToFaceTarget() const;
@@ -455,7 +781,212 @@ public:
     virtual bool IsToHitProneThings() const;
     virtual float GetIsToFaceTargetCone() const;
     virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
     virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_PRIORITYCTOR
+    // Retail opt-in (wfE11, row 0x006F5C10): Ego_r.pdb ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40;
+    // the derived action constructors expanded in CCreatureActionBase::StatRegisterClass call it with 50 / 150 / 250. Declaration only.
+protected: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(long priority);
+#endif
+                             // 0x00857E40
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);
+#endif
+   // 0x00858030
+protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+    // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
+    // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
+    // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);
+#endif
+   // 0x00857F30
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_STRIKEEVENT
+    // Per-TU opt-in (agentFAM01 2026-11-11, row 0x0062D9A0 ~CCountedPointer<CCombatActionBase::CStrikeEvent>): the PDB nested class
+    // (Ego_r.pdb / FableWin.pdb ??1?$CCountedPointer@VCStrikeEvent@CCombatActionBase@@@@QAE@XZ), declared as in the other branches.
+    // Declaration only; no layout change.
+public: class CStrikeEvent;
+#endif
+public: virtual ~CCombatActionBase();
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void PerformAction();
+#endif
+protected: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+virtual CCreatureActionBase* Clone() const;
+#endif
+
+#ifdef FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
+    // Original overrides from the first CCombatActionBase model. They occupy existing slots in the
+    // Forward and HoverOutOf tables at retail 0x012940E4 and 0x01293D0C.
+public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimDelayTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationIndex() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual long GetAnimationTransitionInTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual unsigned long GetAnimExtraFlags() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEvent(long event) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeAction() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CCharString GetStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruption() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector& position) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetTotalTimeSeconds() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void OnBlowBlocked(bool blocked);
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionRunningTime();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetFrameUpdateTime() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool AllowsCombinationAnims() const;
+#endif
+protected:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void FinishAction();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsVitalStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsKnockdownStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockCounter() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMeleeFlourish() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsActionWithStrikeEventHelperName() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsBlockable() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long& trail) const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsDecapitatingAttack() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsUsingAnimationMovement() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsMovementUsingPhysics() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void UpdateActionMoveToPos();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void InitialiseActionMovement();
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual void OnAnimationLoaded();
+#endif
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+    // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
+    // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
+    // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
+public: 
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+virtual void FrameUpdate();
+#endif
+                                      // 0x00859D80
+#endif
+#ifdef FABLE_RETAIL_CCOMBATACTIONBASE_OWN_VIRTUALS
+    // Retail opt-in (wf8, row 0x008C61C0 CCreatureAction_TrollWhackGroundBase::WhackGround): the eleven virtuals CCombatActionBase
+    // adds to CCreatureActionBase's seventy (Ego_r.pdb class record, the names and order of the PDB branch above), so a derived
+    // class's own virtuals land on their retail slots (vtable 0x0128E0EC: slot 81 InitAnimation, slot 82 GetEffectName, called as
+    // `call [edx+148h]` at 0x008C6202). Declarations only; no layout change.
+public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual C3DVector GetNextPos() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToUseRotationInAnimation() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToAlignWithGroundNormal() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToFaceTarget() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual C3DVector GetActionMovementVector() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToPerformActionOnStrike() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual bool IsToHitProneThings() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetIsToFaceTargetCone() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetIsToFaceTargetMinDist() const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+    virtual float GetDamageMultiplier() const;
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
     // Nested opt-in (chunk 854, row 0x00924C70: the inline CCreatureAction_KrakenReturnToWater ctor): Ego_r.pdb
@@ -464,7 +995,9 @@ public: void SetCombatAnimation(const CCharString& name);              // 0x0085
 #endif
 #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
 public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
     virtual void Initialise();
+#endif
     void SetCombatAnimation(const CCharString&);
 #endif
 #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_GETPCOMBATACTIONFROMENUM
@@ -484,7 +1017,9 @@ public:
     // NF264 opt-in (2026-11-22, q12750): the declaration the MELEE branch has under the same macro (FableWin.pdb 0x01D916B0
     // ?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ + retail vftable 0x01259E44 slot 66 = 0x0062EA10). Declaration only.
 public:
+#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
     virtual bool AllowsCombinationAnims() const;                         // 0x0062EA10
+#endif
 #endif
 protected: unsigned char _pad_0xa8[0x6c];
 };

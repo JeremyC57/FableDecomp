@@ -9,21 +9,12 @@
 // CBaseIntelligentPointer ctor/SetPItem/GetPItem/dtor @ 0x00A01B10/0x00A01B90/0x00A01B50/0x00A01C10.
 // Shape: `dist2 > R` gives `fcomp ; test ah,41h ; jne`; the inline distance helper keeps both differences on the FPU;
 // PTargetThing = CIntelligentPointer<..>(hero) (inline ctor, vtable 0x01231C4C).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGPLAYERCREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThingPlayerCreature.h"
 #include "engine/C3DVector.h"
 
 #include "engine/CThing.h"
+class CThingPlayerCreature : public CThing { };
 
 class CPlayer
 { public:
@@ -36,10 +27,8 @@ class CPlayer
 #include "engine/CPlayerManager.h"
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-class CThingPlayerCreature;
 
 class CAIBrain
 { public:
@@ -75,7 +64,7 @@ bool CAIStateGroup_BanditKingCharge::IsRunnable()
     if (hero && !hero->IsDead()
         && GetDistanceSquaredXY(hero->GetPos(), PBrain->GetCreature()->GetPos()) > 49.0f)
     {
-        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingPlayerCreature>(hero).GetPItem())));
+        PTargetThing.SetPItem((CBaseObject*)(((CThing*)CIntelligentPointer<CThingPlayerCreature>((CThingPlayerCreature*)(hero).GetPItem()))));
         return true;
     }
     return false;

@@ -20,6 +20,8 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 class CTCBase;
 class CThing;
 class CWorld;
@@ -33,8 +35,6 @@ class CThingAICreature;
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingGameObject.h"
 
@@ -156,7 +156,7 @@ struct CAIStateGroup_Guard : CAIStateGroupBaseA {
 
 void CAIStateGroup_Guard::Update()
 {
-    CIntelligentPointer<const CThingGameObject> target((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound());
+    CIntelligentPointer<const CThingGameObject> target((const CThingGameObject*)((CThing*)((const CThingAICreature*)PBrain->PCreature)->PeekPLoudestDetectableSound()));
     if (((CThing*)target.GetPItem())) {
         if (AIAction_LookAtThing(AI_ACTION_REPEAT_ONCE, target, 0x11, 0.0027777f) == AI_ACTION_RETURN_SUCCEEDED) {
             bool arrived = false;

@@ -17,13 +17,12 @@
 //          expression (VC7.1 sums Z first).
 // Layout: no engine header for this class; modelled locally on the PDB CAIStateGroupBase (PBrain +0x04), the hero
 //          intelligent pointer at +0x14.
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_CONVERT_MUTABLE
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
 #include "engine/EAIAction.h"
 class CTCBase;
 struct CInterfaceMap {
@@ -47,6 +46,8 @@ struct CInterfaceMap {
     }
 };
 #include "engine/C3DVector.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
 class CTCPerceiveThing { public:                       // interface 0x34
     bool IsPlayerLineOfSight() const;                 // 0x00744830
 };
@@ -60,6 +61,7 @@ public:
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "engine/CIntelligentPointer.h"
 class CThing;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
@@ -91,7 +93,7 @@ class CAIStateGroupBase { public:
 };
 
 struct CAIStateGroup_MinionFaceHero : CAIStateGroupBase {
-    CBaseIntelligentPointer PHero;              // +0x14
+    CIntelligentPointer<CThing> PHero;              // +0x14
     virtual void Update();   // virtual: RTTI slot, Ego_r / FableWin `U` (plan 3 kit SW1)
 };
 
@@ -102,12 +104,12 @@ void CAIStateGroup_MinionFaceHero::Update()
         unsigned long fps = CMainGameComponent::GetConstantFPS();
         if (CWorld::GetFrame() - start > fps * 6)
             break;
-        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, CIntelligentPointer<const CThing>(PHero), 0xf, 0.0027777f) != 2) {
+        if (AIAction_LookAtThing(ACTION_REPEAT_UNTIL_FINISHED, PHero, 0xf, 0.0027777f) != 2) {
             Terminate();
             return;
         }
         CTCPerceiveThing* perceive;
-        if (GetCreature()->GetInterface(&perceive, 0x34) && perceive->IsPlayerLineOfSight()
+        if (GetCreature()->GetTC(TCI_PERCEIVE_THING, &perceive) && perceive->IsPlayerLineOfSight()
             && IS_THING_ALIVE(PHero)) {
             CThing* creature = GetCreature();
             const C3DVector& hero = ((CThing*)PHero.GetPItem())->GetPos();

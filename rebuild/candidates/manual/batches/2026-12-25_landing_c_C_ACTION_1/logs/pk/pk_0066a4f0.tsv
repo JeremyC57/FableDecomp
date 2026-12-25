@@ -1,0 +1,4 @@
+# leaf ??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+EQ	EQ	0066a510	b,c	pickany	22	22	n	n	??1CCombatAction_GenericStrikeResponse@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	46	-	n	n	?ReferenceDestructor@?A0xfa51f59e@@YAXAAVCCombatAction_GenericStrikeResponseBase@@AAVCCombatAction_GenericStrikeResponse@@@Z

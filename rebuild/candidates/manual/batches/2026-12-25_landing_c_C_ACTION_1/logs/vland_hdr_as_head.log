@@ -1,0 +1,276 @@
+addr       parity           behav  name
+0066a4f0   RELOCATION_MATCH PASS   ~CCombatAction_GenericStrikeResponseBase
+006df7c0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ShowTrophy (engine/CCreatureAction_ShowTrophy.h)
+006df7c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f5530   RELOCATION_MATCH PASS   CCreatureAction_ScreamerDrainAttack
+006f5790   RELOCATION_MATCH PASS   CCombatAction_StrikeResponseScorpionKing
+006f5ac0   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterFire
+006f5b50   RELOCATION_MATCH PASS   CCreatureAction_SummonerFlameSlice
+006f7f00   WARN STANDIN_LEAF ??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z (catalog CCombatAction_StrikeResponseScorpionKing::`scalar_deleting_destructor'; names another function)
+006f7f00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8160   WARN STANDIN_LEAF ??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z (catalog CCreatureAction_NymphGetHit::`scalar_deleting_destructor'; names another function)
+006f8160   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8210   RELOCATION_MATCH PASS   Clone
+006f8560   RELOCATION_MATCH PASS   CCreatureAction_WaspQueenDeath
+006f88e0   RELOCATION_MATCH PASS   Clone
+00718790   WARN STANDIN_LEAF ??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z (catalog CCreatureAction_ReloadMissileWeapon::`scalar_deleting_destructor'; names another function)
+00718790   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0074df80   RELOCATION_MATCH PASS   Clone
+008ae160   RELOCATION_MATCH PASS   CCreatureAction_InterruptableMidAttack
+008b87c0   WARN STANDIN_LEAF ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z (catalog CCreatureAction_ProjectileCrouch::`scalar_deleting_destructor'; names another function)
+008b87c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008bbb10   RELOCATION_MATCH PASS   CCreatureAction_CastWillDrainLifeSpell
+008bd880   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd880   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd880   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+008bd880   RELOCATION_MATCH PASS   CCreatureAction_RiseUp
+008c3b10   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f4cb0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008f4cb0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f4cb0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonFlight (engine/CCreatureAction_DragonFlight.h)
+008f4cb0   RELOCATION_MATCH PASS   CCreatureAction_DragonFlight
+008f56a0   WARN STANDIN_LEAF ??_GCCreatureAction_DragonFlight@@UAEPAXI@Z (catalog CCreatureAction_DragonFlight::`scalar_deleting_destructor'; names another function)
+008f56a0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00906b00   RELOCATION_MATCH PASS   CCreatureAction_CombatBoast
+00922ee0   RELOCATION_MATCH PASS   CCreatureAction_RemoveFoodFromTable
+00923bb0   RELOCATION_MATCH PASS   Clone
+00953df0   RELOCATION_MATCH PASS   CCreatureAction_DragonBurninateInto
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CMainGameComponent (engine/CMainGameComponent.h)
+0096c9a0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_EatAtTable (engine/CAIStateGroup_EatAtTable.h)
+0096c9a0   RELOCATION_MATCH PASS   Eat
+006f7e20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ea0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00968040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 32
+  0066a4f0 RELOCATION_MATCH _global::??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+  006df7c0 RELOCATION_MATCH CCreatureAction_ShowTrophy::??_GCCreatureAction_ShowTrophy@@UAEPAXI@Z
+  006f5530 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ
+  006f5790 RELOCATION_MATCH CCombatAction_StrikeResponseScorpionKing::??0CCombatAction_StrikeResponseScorpionKing@@QAE@XZ
+  006f5ac0 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ
+  006f5b50 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::??0CCreatureAction_SummonerFlameSlice@@QAE@XZ
+  006f7f00 RELOCATION_MATCH CCombatAction_StrikeResponseScorpionKing::??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z
+  006f8160 RELOCATION_MATCH CCreatureAction_NymphGetHit::??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z
+  006f8210 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ
+  006f8560 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::??0CCreatureAction_WaspQueenDeath@@QAE@ABV0@@Z
+  006f88e0 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::?Clone@CCreatureAction_HobbeSpellcasterFire@@UBEPAVCCreatureActionBase@@XZ
+  00718790 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z
+  0074df80 RELOCATION_MATCH CCreatureAction_UndeadRiseUp::?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ
+  008ae160 RELOCATION_MATCH CCreatureAction_InterruptableMidAttack::??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  008b87c0 RELOCATION_MATCH CCreatureAction_ProjectileCrouch::??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+  008bbb10 RELOCATION_MATCH CCreatureAction_CastWillDrainLifeSpell::??0CCreatureAction_CastWillDrainLifeSpell@@QAE@XZ
+  008bd880 RELOCATION_MATCH CCreatureAction_RiseUp::??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@@Z
+  008c3b10 RELOCATION_MATCH CCombatAction_StrikeResponseJackOfBladesIntoRush::?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z
+  008f4cb0 RELOCATION_MATCH CCreatureAction_DragonFlight::??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+  008f56a0 RELOCATION_MATCH CCreatureAction_DragonFlight::??_GCCreatureAction_DragonFlight@@UAEPAXI@Z
+  00906b00 RELOCATION_MATCH CCreatureAction_CombatBoast::??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z
+  00922ee0 RELOCATION_MATCH CCreatureAction_RemoveFoodFromTable::??0CCreatureAction_RemoveFoodFromTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00923bb0 RELOCATION_MATCH CCreatureAction_RemoveFoodFromTable::?Clone@CCreatureAction_RemoveFoodFromTable@@UBEPAVCCreatureActionBase@@XZ
+  00953df0 RELOCATION_MATCH CCreatureAction_DragonBurninateInto::??0CCreatureAction_DragonBurninateInto@@QAE@ABV0@@Z
+  0096c9a0 RELOCATION_MATCH CAIStateGroup_EatAtTable::?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z
+  006f7e20 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z
+  006f7ea0 RELOCATION_MATCH CCreatureAction_ScreamerBackOff::??_GCCreatureAction_ScreamerBackOff@@UAEPAXI@Z
+  006f7f50 RELOCATION_MATCH CCreatureAction_RockTrollFallToDeath::??_GCCreatureAction_RockTrollFallToDeath@@UAEPAXI@Z
+  006f8050 RELOCATION_MATCH CCreatureAction_TurnStrikeLeft::??_GCCreatureAction_TurnStrikeLeft@@UAEPAXI@Z
+  006f80b0 RELOCATION_MATCH CCreatureAction_GenericStrafeRight::??_GCCreatureAction_GenericStrafeRight@@UAEPAXI@Z
+  006f81d0 RELOCATION_MATCH CCreatureAction_SummonerStrike::??_GCCreatureAction_SummonerStrike@@UAEPAXI@Z
+  00968040 RELOCATION_MATCH CCreatureAction_PickUpJug::??_GCCreatureAction_PickUpJug@@UAEPAXI@Z
+addr       parity           behav  name
+0066a510   RELOCATION_MATCH PASS   ~CCombatAction_GenericStrikeResponseBase
+006df8c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f5690   RELOCATION_MATCH PASS   CCombatAction_StrikeResponseMazeDoForcePush
+006f5a40   RELOCATION_MATCH PASS   CCreatureAction_BanditKingGetHit
+006f5b00   RELOCATION_MATCH PASS   CCreatureAction_NymphGetHit
+006f5c10   RELOCATION_MATCH PASS   StatRegisterClass
+006f80f0   WARN STANDIN_LEAF ??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z (catalog CCreatureAction_BanditKingGetHit::`scalar_deleting_destructor'; names another function)
+006f80f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8180   WARN STANDIN_LEAF ??_GCCreatureAction_NymphGetHitDie@@UAEPAXI@Z (catalog CCreatureAction_NymphGetHitDie::`scalar_deleting_destructor'; names another function)
+006f8180   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8390   RELOCATION_MATCH PASS   Clone
+006f8830   RELOCATION_MATCH PASS   Clone
+006f8940   RELOCATION_MATCH PASS   CCreatureAction_NymphGetHit
+00719dd0   RELOCATION_MATCH PASS   CCreatureAction_ReloadMissileWeapon
+008440c0   RELOCATION_MATCH PASS   CCreatureAction_PickUpThingAtTable
+008b8260   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8260   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ProjectileCrouch (engine/CCreatureAction_ProjectileCrouch.h)
+008b8260   RELOCATION_MATCH PASS   CCreatureAction_ProjectileCrouch
+008b8a10   RELOCATION_MATCH PASS   CCreatureAction_ProjectileCrouch
+008bbba0   RELOCATION_MATCH PASS   CCreatureAction_CastWillDrainLifeSpell
+008beb40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeingForcePushed (engine/CCreatureAction_BeingForcePushed.h)
+008beb40   RELOCATION_MATCH PASS   Clone
+008c3bc0   WARN STANDIN_LEAF ??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z (catalog CCreatureAction_BriarRoseConcentrateOutof::`scalar_deleting_destructor'; names another function)
+008c3bc0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008f4d00   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008f4d00   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f4d00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonFlight (engine/CCreatureAction_DragonFlight.h)
+008f4d00   RELOCATION_MATCH PASS   CCreatureAction_DragonFlight
+008f5740   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f5740   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonFlight (engine/CCreatureAction_DragonFlight.h)
+008f5740   RELOCATION_MATCH PASS   Clone
+00909e30   RELOCATION_MATCH PASS   OnCreate
+009236c0   WARN SHARED_HEADER_AVAILABLE CRightHandedSet (engine/CRightHandedSet.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingObject (engine/CThingObject.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CTCTavernTable (engine/CTCTavernTable.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+009236c0   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ServeFood (engine/CAIStateGroup_ServeFood.h)
+009236c0   WARN RELOC_NAME: ?NotifyFoodServed@CTCTavernTable@@QAEXJPAVCThing@@@Z -> 007b85f0 labelled 'CSeatTable_007b85f0::SetOccupant'
+009236c0   RELOCATION_MATCH PASS   Update
+0094b350   WARN STANDIN_LEAF ??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z (catalog CCreatureAction_PickUpTankard::`scalar_deleting_destructor'; names another function)
+0094b350   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00967930   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00967930   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+00967930   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_TavernServer (engine/CAIStateGroup_TavernServer.h)
+00967930   RELOCATION_MATCH PASS   PickUpJug
+0096d480   WARN STANDIN_LEAF ??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z (catalog CCreatureAction_StartEatingAtTable::`scalar_deleting_destructor'; names another function)
+0096d480   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f7e60   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ee0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8070   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f80d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f81f0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  0066a510 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::??1CCombatAction_GenericStrikeResponse@@UAE@XZ
+  006df8c0 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::??_GCCreatureAction_ShowToSheatheTrophy@@UAEPAXI@Z
+  006f5690 RELOCATION_MATCH CCombatAction_StrikeResponseMazeDoForcePush::??0CCombatAction_StrikeResponseMazeDoForcePush@@QAE@XZ
+  006f5a40 RELOCATION_MATCH CCreatureAction_BanditKingGetHit::??0CCreatureAction_BanditKingGetHit@@QAE@XZ
+  006f5b00 RELOCATION_MATCH CCreatureAction_NymphGetHit::??0CCreatureAction_NymphGetHit@@QAE@XZ
+  006f5c10 RELOCATION_MATCH CCreatureActionBase::?StatRegisterClass@CCreatureActionBase@@SIXXZ
+  006f80f0 RELOCATION_MATCH CCreatureAction_BanditKingGetHit::??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z
+  006f8180 RELOCATION_MATCH CCreatureAction_NymphGetHitDie::??_GCCreatureAction_NymphGetHitDie@@UAEPAXI@Z
+  006f8390 RELOCATION_MATCH CCombatAction_StrikeResponseMazeDoForcePush::?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@XZ
+  006f8830 RELOCATION_MATCH CCreatureAction_BanditKingGetHit::?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ
+  006f8940 RELOCATION_MATCH CCreatureAction_NymphGetHit::??0CCreatureAction_NymphGetHit@@QAE@ABV0@@Z
+  00719dd0 RELOCATION_MATCH CCreatureAction_ReloadMissileWeapon::??0CCreatureAction_ReloadMissileWeapon@@QAE@ABV0@@Z
+  008440c0 RELOCATION_MATCH CCreatureAction_PickUpThingAtTable::??0CCreatureAction_PickUpThingAtTable@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@W4EMode@NCreatureMode@@@Z
+  008b8260 RELOCATION_MATCH CCreatureAction_ProjectileCrouch::??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0_N@Z
+  008b8a10 RELOCATION_MATCH CCreatureAction_ProjectileCrouch::??0CCreatureAction_ProjectileCrouch@@QAE@ABV0@@Z
+  008bbba0 RELOCATION_MATCH CCreatureAction_CastWillDrainLifeSpell::??0CCreatureAction_CastWillDrainLifeSpell@@QAE@AAVCThingCreatureBase@@PAV1@JJ@Z
+  008beb40 RELOCATION_MATCH CCreatureAction_BeingForcePushed::?Clone@CCreatureAction_BeingForcePushed@@UBEPAVCCreatureActionBase@@XZ
+  008c3bc0 RELOCATION_MATCH CCreatureAction_BriarRoseConcentrateOutof::??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z
+  008f4d00 RELOCATION_MATCH CCreatureAction_DragonFlight::??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+  008f5740 RELOCATION_MATCH CCreatureAction_DragonFlight::?Clone@CCreatureAction_DragonFlight@@UBEPAVCCreatureActionBase@@XZ
+  00909e30 RELOCATION_MATCH CCombatSequenceWhisperAttackBigCombo::?OnCreate@CCombatSequenceWhisperAttackBigCombo@@UAEXXZ
+  009236c0 RELOCATION_MATCH CAIStateGroup_ServeFood::?Update@CAIStateGroup_ServeFood@@MAEXXZ
+  0094b350 RELOCATION_MATCH CCreatureAction_PickUpTankard::??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z
+  00967930 RELOCATION_MATCH CAIStateGroup_TavernServer::?PickUpJug@CAIStateGroup_TavernServer@@QAE_NXZ
+  0096d480 RELOCATION_MATCH CCreatureAction_StartEatingAtTable::??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z
+  006f7e60 RELOCATION_MATCH CCreatureAction_ScreamerIdle::??_GCCreatureAction_ScreamerIdle@@UAEPAXI@Z
+  006f7ee0 RELOCATION_MATCH CCreatureAction_ScorpionKingDeath::??_GCCreatureAction_ScorpionKingDeath@@UAEPAXI@Z
+  006f7f70 RELOCATION_MATCH CCreatureAction_InterruptableFarAttack::??_GCCreatureAction_InterruptableFarAttack@@UAEPAXI@Z
+  006f8070 RELOCATION_MATCH CCreatureAction_TurnStrikeRight::??_GCCreatureAction_TurnStrikeRight@@UAEPAXI@Z
+  006f80d0 RELOCATION_MATCH CCreatureAction_BreakIntoMelee::??_GCCreatureAction_BreakIntoMelee@@UAEPAXI@Z
+  006f81f0 RELOCATION_MATCH CCreatureAction_SummonerDie::??_GCCreatureAction_SummonerDie@@UAEPAXI@Z
+addr       parity           behav  name
+006dd8f0   RELOCATION_MATCH PASS   FinishAction
+006dfcb0   RELOCATION_MATCH PASS   Clone
+006f5720   RELOCATION_MATCH PASS   SetHitter
+006f5a70   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterAim
+006f5b20   RELOCATION_MATCH PASS   CCreatureAction_NymphGetHitDie
+006f7ec0   WARN STANDIN_LEAF ??_GCCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z (catalog CCombatAction_StrikeResponseMazeDoForcePush::`scalar_deleting_destructor'; names another function)
+006f7ec0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f8110   WARN STANDIN_LEAF ??_GCCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z (catalog CCreatureAction_HobbeSpellcasterAim::`scalar_deleting_destructor'; names another function)
+006f8110   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006f81a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8500   RELOCATION_MATCH PASS   Clone
+006f8890   RELOCATION_MATCH PASS   CCreatureAction_HobbeSpellcasterAim
+006f8980   RELOCATION_MATCH PASS   Clone
+0074dac0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0074dac0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+0074dac0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_RiseUp (engine/CCreatureAction_RiseUp.h)
+0074dac0   RELOCATION_MATCH PASS   CCreatureAction_RiseUp
+00868330   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+008b8310   WARN SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CThingBaseDef (engine/CThingBaseDef.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CThingPhysical (engine/CThingPhysical.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CThingGameObject (engine/CThingGameObject.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CMeleeCombatAbilityDef (engine/CMeleeCombatAbilityDef.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008b8310   WARN SHARED_HEADER_AVAILABLE CCreatureAction_ProjectileCrouch (engine/CCreatureAction_ProjectileCrouch.h)
+008b8310   RELOCATION_MATCH PASS   CCreatureAction_ProjectileCrouch
+008b9010   RELOCATION_MATCH PASS   FinishAction
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008bd0b0   WARN SHARED_HEADER_AVAILABLE CCreatureAction_BeingForcePushed (engine/CCreatureAction_BeingForcePushed.h)
+008bd0b0   RELOCATION_MATCH PASS   CCreatureAction_BeingForcePushed
+008c2cb0   RELOCATION_MATCH PASS   CCreatureAction_BriarRoseConcentrateOutof
+008c3d60   RELOCATION_MATCH PASS   Clone
+008f4d60   WARN SHARED_HEADER_AVAILABLE CTCPhysicsBase (engine/CTCPhysicsBase.h)
+008f4d60   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+008f4d60   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+008f4d60   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+008f4d60   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonFlight (engine/CCreatureAction_DragonFlight.h)
+008f4d60   RELOCATION_MATCH PASS   CCreatureAction_DragonFlight
+00906ac0   RELOCATION_MATCH PASS   CCreatureAction_CombatIdle
+0090a1f0   RELOCATION_MATCH PASS   OnCreate
+00923b60   WARN STANDIN_LEAF ??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z (catalog CCreatureAction_RemoveFoodFromTable::`scalar_deleting_destructor'; names another function)
+00923b60   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00953a40   WARN SHARED_HEADER_AVAILABLE CCombatActionBase (engine/CCombatActionBase.h)
+00953a40   WARN SHARED_HEADER_AVAILABLE CCreatureAction_DragonBurninateInto (engine/CCreatureAction_DragonBurninateInto.h)
+00953a40   WARN STANDIN_LEAF ??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z (catalog CCreatureAction_DragonBurninateInto::`scalar_deleting_destructor'; names another function)
+00953a40   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+009680d0   RELOCATION_MATCH PASS   Clone
+0096d4d0   RELOCATION_MATCH PASS   Clone
+006f7e80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7f20   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f7ff0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8090   RELOCATION_MATCH PASS   `scalar deleting destructor'
+006f8140   RELOCATION_MATCH PASS   `scalar deleting destructor'
+008be170   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 31
+  006dd8f0 RELOCATION_MATCH CCreatureAction_UnsheatheToShowToSheatheTrophy::?FinishAction@CCreatureAction_UnsheatheToShowToSheatheTrophy@@UAEXXZ
+  006dfcb0 RELOCATION_MATCH CCreatureAction_ShowToSheatheTrophy::?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ
+  006f5720 RELOCATION_MATCH CCombatAction_GenericStrikeResponseBase::?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z
+  006f5a70 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterAim::??0CCreatureAction_HobbeSpellcasterAim@@QAE@XZ
+  006f5b20 RELOCATION_MATCH CCreatureAction_NymphGetHitDie::??0CCreatureAction_NymphGetHitDie@@QAE@XZ
+  006f7ec0 RELOCATION_MATCH CCombatAction_StrikeResponseMazeDoForcePush::??_GCCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z
+  006f8110 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterAim::??_GCCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z
+  006f81a0 RELOCATION_MATCH CCreatureAction_SummonerFlameSlice::??_GCCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+  006f8500 RELOCATION_MATCH CCombatAction_StrikeResponseScorpionKing::?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ
+  006f8890 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterAim::??0CCreatureAction_HobbeSpellcasterAim@@QAE@ABV0@@Z
+  006f8980 RELOCATION_MATCH CCreatureAction_NymphGetHitDie::?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ
+  0074dac0 RELOCATION_MATCH CCreatureAction_RiseUp::??0CCreatureAction_RiseUp@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00868330 RELOCATION_MATCH CCombatAction_GenericStrikeResponse::?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z
+  008b8310 RELOCATION_MATCH CCreatureAction_ProjectileCrouch::??0CCreatureAction_ProjectileCrouch@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
+  008b9010 RELOCATION_MATCH CCreatureAction_ScreamerDrainAttack::?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ
+  008bd0b0 RELOCATION_MATCH CCreatureAction_BeingForcePushed::??0CCreatureAction_BeingForcePushed@@QAE@AAVCThingCreatureBase@@@Z
+  008c2cb0 RELOCATION_MATCH CCreatureAction_BriarRoseConcentrateOutof::??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z
+  008c3d60 RELOCATION_MATCH CCreatureAction_BriarRoseConcentrateOutof::?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ
+  008f4d60 RELOCATION_MATCH CCreatureAction_DragonFlight::??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z
+  00906ac0 RELOCATION_MATCH CCreatureAction_CombatIdle::??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z
+  0090a1f0 RELOCATION_MATCH CCombatSequenceJacksCombo::?OnCreate@CCombatSequenceJacksCombo@@UAEXXZ
+  00923b60 RELOCATION_MATCH CCreatureAction_RemoveFoodFromTable::??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z
+  00953a40 RELOCATION_MATCH CCreatureAction_DragonBurninateInto::??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z
+  009680d0 RELOCATION_MATCH CCreatureAction_PickUpJug::?Clone@CCreatureAction_PickUpJug@@UBEPAVCCreatureActionBase@@XZ
+  0096d4d0 RELOCATION_MATCH CCreatureAction_StartEatingAtTable::?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ
+  006f7e80 RELOCATION_MATCH CCreatureAction_ScreamerAdvance::??_GCCreatureAction_ScreamerAdvance@@UAEPAXI@Z
+  006f7f20 RELOCATION_MATCH CCreatureAction_WaspQueenDeath::??_GCCreatureAction_WaspQueenDeath@@UAEPAXI@Z
+  006f7ff0 RELOCATION_MATCH CCreatureAction_MidAttackKnockdown::??_GCCreatureAction_MidAttackKnockdown@@UAEPAXI@Z
+  006f8090 RELOCATION_MATCH CCreatureAction_GenericStrafeLeft::??_GCCreatureAction_GenericStrafeLeft@@UAEPAXI@Z
+  006f8140 RELOCATION_MATCH CCreatureAction_HobbeSpellcasterFire::??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+  008be170 RELOCATION_MATCH CCreatureAction_BeingForcePushed::??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z

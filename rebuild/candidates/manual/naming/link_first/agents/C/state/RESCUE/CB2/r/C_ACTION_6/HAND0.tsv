@@ -12,3 +12,5 @@
 00953eb0	?Clone@CCreatureAction_DragonFireBlastForward@@QAEPAVCCreatureAction_DragonFireBlastBase@@XZ	?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00953eb0
 00957340	?CCreatureAction_BriarRoseIntoInvulnerable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z	00957340
 00957370	?CCreatureAction_BriarRoseForcePush_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	00957370
+007ed420	?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ	??1CCreatureAction_GiveMoneyToThing@@UAE@XZ	007ed420
+00982550	??_GCCreatureAction_SendMessage@@QAEPAXI@Z	??_GCCreatureAction_SendMessage@@UAEPAXI@Z	00982550

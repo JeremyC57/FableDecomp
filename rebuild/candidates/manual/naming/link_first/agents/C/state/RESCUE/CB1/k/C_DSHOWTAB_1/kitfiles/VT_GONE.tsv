@@ -1,3 +1,4 @@
 address	head_table	emitter	emitter_table
 00cab120	??_7CVtable_012bf6bc@@6B@	00cab120	??_7CEnumMediaTypes@@6B@
 00cab6d0	??_7CBufferedReader_00cab6d0@@6B@	00cab6d0	??_7CMediaSample@@6B@
+00cab120	??_7CReleasingRoot_00cab120@@6B@	00cab120	??_7CEnumMediaTypes@@6B@

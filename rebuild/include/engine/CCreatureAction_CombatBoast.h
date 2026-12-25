@@ -5,7 +5,17 @@
 // prototype `new CCreatureAction_CombatBoast` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatBoast : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATBOAST_PROTOTYPE
     CCreatureAction_CombatBoast() : CCombatActionBase(50) { }
@@ -35,11 +45,27 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatBoast : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8710 ?Clone@CCreatureAction_CombatBoast@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
     virtual void Initialise();                                            // slot 12 0x008B6E60 ?Initialise@CCreatureAction_CombatBoast@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5970 ?IsToFaceTargetAtStart@CCreatureAction_CombatBoast@@UBE_NXZ
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATBOAST_INLINE_CTOR
     // Opt-in (agent BEH44, 2026-12-07, rows 0x009069E0 / 0x0090A0B0): no layout change. Ego_r.pdb (0x0092D6C0) + FableWin.pdb (0x02B3F890)
     // ??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor
@@ -52,7 +78,20 @@ public:
 FABLE_STATIC_ASSERT_AT(46, sizeof(CCreatureAction_CombatBoast) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatBoast {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_CombatBoast(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_CombatBoast();
+public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

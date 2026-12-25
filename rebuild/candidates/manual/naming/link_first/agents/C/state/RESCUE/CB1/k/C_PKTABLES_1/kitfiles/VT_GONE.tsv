@@ -1,7 +1,5 @@
 address	head_table	emitter	emitter_table
 00a3e290	??_7CAllocator@@6B@	00a3e290	??_7CAllocator@LHA@@6B@
-00a3f9c0	??_7CAllocator@@6B@	00a3f9c0	??_7CAllocator@LHA@@6B@
-00a3f9e0	??_7CAllocator@@6B@	00a3f9e0	??_7CAllocator@LHA@@6B@
 00c16620	??_7T@@6B@	00c16620	??_7CAllocator@LHA@@6B@
 00c166f0	??_7CDefaultAllocator_00c166f0@@6B@	00c166f0	??_7CDefaultAllocator@@6B@
 00c19d90	??_7CPartVisitor_00c19d90@@6B@	00c19d90	??_7CTextEventTriggerVisitor@@6B@

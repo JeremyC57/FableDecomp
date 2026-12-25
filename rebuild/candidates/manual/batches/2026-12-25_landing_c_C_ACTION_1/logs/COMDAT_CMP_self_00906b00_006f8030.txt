@@ -1,0 +1,8 @@
+selection	2	2	same
+size	55	55	same
+value	0	0	same
+bytes	dade147c475315bf62584925418375a48cd41d70	dade147c475315bf62584925418375a48cd41d70	same
+relocs	2	2	same
+  reloc	+24	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z
+  reloc	+2a	type 6	??_7CCreatureAction_CombatBoast@@6B@
+IDENTICAL

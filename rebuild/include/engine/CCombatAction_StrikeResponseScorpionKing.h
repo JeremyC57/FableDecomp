@@ -1,23 +1,43 @@
 #ifndef FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSESCORPIONKING_H
 #define FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSESCORPIONKING_H
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+#endif
+#endif
 #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_PROTOTYPE
 // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
 // prototype `new CCombatAction_StrikeResponseScorpionKing` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x148 at the call site.
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+class CCreatureActionBase;
+#endif
 class CCombatAction_StrikeResponseScorpionKing : public CCombatAction_GenericStrikeResponseBase {
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+private:
+    virtual CCreatureActionBase *Clone() const;
+public:
+    virtual bool AllowsCombinationAnims() const;
+    virtual void Initialise();
+#endif
 public:
     CCombatAction_StrikeResponseScorpionKing() { }
 #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_ALLOWSCOMBINATIONANIMS
     // NF264 opt-in (2026-11-22, q12750, row 0x006F57B0): FableWin.pdb 0x023F2520
     // ?AllowsCombinationAnims@CCombatAction_StrikeResponseScorpionKing@@UBE_NXZ (public virtual const) + retail vftable 0x01262874 slot 66
     // = 0x006F57B0 (body `mov al,1 ; ret`; every other CCombatActionBase table has 0x0062EA10 there). Declaration only.
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
     virtual bool AllowsCombinationAnims() const;                         // 0x006F57B0
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_INITIALISE
     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x008FBD80 +
     // FableWin.pdb 0x02A25A30 ?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ (public virtual; vftable slot 12 = 0x008C4B80).
+#ifndef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
     virtual void Initialise();                                           // slot 12, 0x008C4B80
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCombatAction_StrikeResponseScorpionKing) == 0x148);
@@ -32,7 +52,20 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCombatAction_StrikeResponseScorpionKing) == 0
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+class CCreatureActionBase;
+#endif
 class CCombatAction_StrikeResponseScorpionKing {
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCombatAction_StrikeResponseScorpionKing();
+private:
+    virtual CCreatureActionBase *Clone() const;
+public:
+    virtual bool AllowsCombinationAnims() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

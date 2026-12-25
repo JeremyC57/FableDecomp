@@ -1,4 +1,4 @@
-// NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a) -- the event base (type 0), this class's vtable, a cleared byte at +8, the intelligent pointer at +9 (the class is byte-packed) set to the villager, the counted data copied at +0x14, a cleared byte at +0x18, the sentinel 0x7fffffff at +0x1c, `a` at +0x20
+// NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(CThingAICreature* villager, const CIVCountedPointer& data, long a) -- the event base (type 0), this class's vtable, a cleared byte at +8, the intelligent pointer at +9 (the class is byte-packed) set to the villager, the counted data copied at +0x14, a cleared byte at +0x18, the sentinel 0x7fffffff at +0x1c, `a` at +0x20
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00982320, length 88 bytes.
 // Callees: CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 and SetPItem @ 0x00A01B90 (on +9; the CIntelligentPointer vtable 0x0123E7E0 stored between
 // them). Vtable 0x012995A8 = NEntityEvents::CEventVillagerInteraction (rtti-vtables.tsv). Shape: `lea edi,[esi+9]`: the intelligent pointer sits at an odd offset
@@ -55,12 +55,12 @@ class CEventVillagerInteraction : public CEventBase_NEntityEvents { public:   //
     long                m_sentinel;                // +0x1c
     long                m_a;                       // +0x20
     virtual void v00();
-    CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a);
+    CEventVillagerInteraction(CThingAICreature* villager, const CIVCountedPointer& data, long a);
 };
 }
 #pragma pack(pop)
 
-NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(void* villager, const CIVCountedPointer& data, long a)
+NEntityEvents::CEventVillagerInteraction::CEventVillagerInteraction(CThingAICreature* villager, const CIVCountedPointer& data, long a)
     : CEventBase_NEntityEvents()
     , m_flag(0)
     , m_villager(villager)

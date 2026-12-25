@@ -9,6 +9,7 @@
 // Shape: the success body inside a positive `if (CanSaySpeech(...))` (retail's `je fail` to the tail); the talker is set by
 // assigning a temporary CIntelligentPointer<CThingCreatureBase>(&creature) (inline ctor: base ctor, own vtable, SetPItem).
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE

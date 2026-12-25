@@ -13,22 +13,12 @@
 // Shape: the found flag of the inlined navigation lookup is written through the bool that MoveToPos later fills (one
 // frame byte); the 2D personal-space test compares a named distance against a named squared radius.
 // Name fix (agentNF5 2026-11-10): CAIStateGroupBase::AIAction_MoveToPos 0x0097EC00 is protected, EAIActionReturn(EAIActionRepeat, C3DVector, bool&, EMovementType, bool, bool, const CThing*, bool, float) (Ego_r.pdb / FableWin.pdb).
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingCreatureBase.h"
 class CTCBase;
 #include "engine/C3DVector.h"
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
@@ -38,13 +28,54 @@ class CTCCreatureNavigation { public:                  // interface type 7
     // NF122 (2026-11-20, q5010): Ego_r.pdb / FableWin.pdb ?GetNearbyWanderPosition@CTCCreatureNavigation@@QBE_NABVC3DVector@@MAAV2@_N@Z (const, result by reference); was GetNearbyWanderPosition(const C3DVector&, float, C3DVector*, bool) non-const.
     bool GetNearbyWanderPosition(const C3DVector& from, float radius, C3DVector& out, bool flag) const;   // 0x006CB6E0
 };
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject { public:
+    const C3DVector& GetPos() const;       // 0x004C73D0
+    unsigned char _pad0[0x20 - 0x08];
+    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+    CInterfaceMap m_interfaces;                 // +0x44
+    unsigned char _pad54[0x18];
+    unsigned char m_flags6c;                    // +0x6c bit 3 tested
+    unsigned char _pad6d[0x91 - 0x6d];
+    unsigned char m_flags91;                    // +0x91 bit 0: dead
+    bool TestTC(long interfaceType) const
+    {
+        return ((m_presentBits[interfaceType >> 5] >> (interfaceType & 31)) & 1) != 0;
+    }
+    template<class T> FABLE_FORCEINLINE void GetInterfaceR(T** ppOut, long interfaceType, bool& has)
+    {
+        has = TestTC(interfaceType);
+        if (has) {
+            long type = interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+        }
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterfaceT(T** ppOut, long interfaceType)
+    {
+        bool has = TestTC(interfaceType);
+        if (has) {
+            long type = interfaceType;
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound((const ETCInterfaceType&)type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+        }
+        return has;
+    }
+};
 class CCreatureActionBase;
+class CThingCreatureBase : public CThing { public:
+    static float __fastcall GetPersonalSpaceRadius();   // 0x00661CC0 ?GetPersonalSpaceRadius@CThingCreatureBase@@SIMXZ (Ego_r.pdb; donor 0x0053CA80 in the CThingCreatureBase run)
+};
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-class CThing;
-class CThingCreatureBase;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
@@ -81,7 +112,7 @@ EAIActionReturn CAIStateGroupBase::AIAction_RunAwayFrom(CIntelligentPointer<cons
 {
     if (!IS_THING_ALIVE(threat) || !(((CThing*)threat.GetPItem())->m_flags6c & 8))
         return AI_ACTION_ABORTED;
-    CIntelligentPointer<const CThingCreatureBase> enemy(((CThing*)threat.GetPItem()));
+    CIntelligentPointer<const CThingCreatureBase> enemy((const CThingCreatureBase*)(((CThing*)threat.GetPItem())));
     for (;;) {
         if (!IS_THING_ALIVE(enemy) || !NCreatureAI::IsAwareOfThingIndirectly((const CThingAICreature*)GetCreature(), ((CThing*)enemy.GetPItem()), false))
             return AI_ACTION_DONE;

@@ -5,7 +5,17 @@
 // prototype `new CCreatureAction_CombatIdle` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatIdle : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATIDLE_PROTOTYPE
     CCreatureAction_CombatIdle() : CCombatActionBase(50) { }
@@ -17,9 +27,15 @@ public:
 #ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
     CCreatureAction_CombatIdle(CThingCreatureBase& creature, CThingCreatureBase& target)
         : CCombatActionBase(creature, target, 50, CSoundPair()) { }
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual CCreatureActionBase* Clone() const;                          // 0x006F86E0
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual void Initialise();                                         // 0x008B6650
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual bool IsToFaceTargetAtStart() const;                          // 0x006F5940
+#endif
 #else
     CCreatureAction_CombatIdle(CThingCreatureBase& creature, CThingCreatureBase& target); // 0x00906AC0
 #endif
@@ -47,18 +63,50 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatIdle : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CCreatureAction_CombatIdle(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_CombatIdle();
+public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F86E0 ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual void Initialise();                                            // slot 12 0x008B6650 ?Initialise@CCreatureAction_CombatIdle@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5940 ?IsToFaceTargetAtStart@CCreatureAction_CombatIdle@@UBE_NXZ
+#endif
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CombatIdle) == 0x114);
+FABLE_STATIC_ASSERT_AT(58, sizeof(CCreatureAction_CombatIdle) == 0x114);
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+class CCreatureActionBase;
+#endif
 class CCreatureAction_CombatIdle {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_CombatIdle(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_CombatIdle();
+public:
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

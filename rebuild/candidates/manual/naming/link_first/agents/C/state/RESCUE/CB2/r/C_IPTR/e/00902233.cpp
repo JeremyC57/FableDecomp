@@ -34,6 +34,8 @@ enum EScriptAIPriority;                    // MS forward enum (int-sized)
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_FORCEINLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
 #include "engine/CIntelligentPointer.h"
 #include "engine/CThingPlayerCreature.h"

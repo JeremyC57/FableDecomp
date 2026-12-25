@@ -1,0 +1,27 @@
+SELECTION_CHANGE 0066a4f0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ
+SELECTION_CHANGE 0066a510 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCombatAction_GenericStrikeResponse@@UAE@XZ
+SELECTION_CHANGE 006f5530 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_ScreamerDrainAttack@@QAE@XZ
+SELECTION_CHANGE 006f5690 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_StrikeResponseMazeDoForcePush@@QAE@XZ
+SELECTION_CHANGE 006f5790 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCombatAction_StrikeResponseScorpionKing@@QAE@XZ
+SELECTION_CHANGE 006f5a40 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_BanditKingGetHit@@QAE@XZ
+SELECTION_CHANGE 006f5a70 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_HobbeSpellcasterAim@@QAE@XZ
+SELECTION_CHANGE 006f5b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_NymphGetHit@@QAE@XZ
+SELECTION_CHANGE 006f5b20 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_NymphGetHitDie@@QAE@XZ
+SELECTION_CHANGE 006f7ec0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_StrikeResponseMazeDoForcePush@@UAEPAXI@Z
+SELECTION_CHANGE 006f7f00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCombatAction_StrikeResponseScorpionKing@@UAEPAXI@Z
+SELECTION_CHANGE 006f80f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BanditKingGetHit@@UAEPAXI@Z
+SELECTION_CHANGE 006f8110 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_HobbeSpellcasterAim@@UAEPAXI@Z
+SELECTION_CHANGE 006f8160 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z
+SELECTION_CHANGE 006f8180 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_NymphGetHitDie@@UAEPAXI@Z
+SELECTION_CHANGE 006f81a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerFlameSlice@@UAEPAXI@Z
+SELECTION_CHANGE 00718790 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ReloadMissileWeapon@@UAEPAXI@Z
+SELECTION_CHANGE 008ae160 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+SELECTION_CHANGE 008b87c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_ProjectileCrouch@@UAEPAXI@Z
+SELECTION_CHANGE 008c3bc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z
+SELECTION_CHANGE 008f56a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_DragonFlight@@UAEPAXI@Z
+SELECTION_CHANGE 00906ac0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z
+SELECTION_CHANGE 00906b00 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z
+SELECTION_CHANGE 00923b60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z
+SELECTION_CHANGE 0094b350 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z
+SELECTION_CHANGE 0096d480 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z
+SELECTION_CHANGE summary: 113 rows measured, 87 unchanged, 26 changed, 0 not measured

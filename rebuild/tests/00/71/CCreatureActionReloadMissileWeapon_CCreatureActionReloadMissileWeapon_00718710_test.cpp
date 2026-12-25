@@ -259,6 +259,8 @@ extern "C" void __cdecl UnusedActionBoundary66(){ printf("Unexpected ?OnFrameUpd
 #pragma comment(linker,"/alternatename:?OnFrameUpdate@CCreatureActionBase@@UAEXM@Z=_UnusedActionBoundary66")
 extern "C" void __cdecl UnusedActionBoundary67(){ printf("Unexpected ?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:?OverrideFaceWithDefault@CCreatureActionBase@@MBE_NXZ=_UnusedActionBoundary67")
+extern "C" void __cdecl UnusedActionBoundary68b(){ printf("Unexpected ?FinishAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ\n"); fflush(stdout); exit(16); }
+#pragma comment(linker,"/alternatename:?FinishAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ=_UnusedActionBoundary68b")
 extern "C" void __cdecl UnusedActionBoundary68(){ printf("Unexpected ?PerformAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ\n"); fflush(stdout); exit(16); }
 #pragma comment(linker,"/alternatename:?PerformAction@CCreatureAction_ReloadMissileWeapon@@UAEXXZ=_UnusedActionBoundary68")
 extern "C" void __cdecl UnusedActionBoundary69(){ printf("Unexpected ?PreventSneaking@CCreatureActionBase@@UBE_NXZ\n"); fflush(stdout); exit(16); }

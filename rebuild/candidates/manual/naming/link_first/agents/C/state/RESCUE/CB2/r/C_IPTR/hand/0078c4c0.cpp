@@ -16,6 +16,8 @@
 // ebp thanks to the GetSubDef stand-in (`dec [ebp+4] ; jne`); found and effect lookups are nested ifs; the effect name is a temporary in the dead out
 // slot; StartUpEffect is assigned from an intelligent-pointer temporary; the emitter is the out-parameter GetInterface.
 #include "fable_compiler.h"
+#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
@@ -98,7 +100,7 @@ void CTCBerserk::CreateStartingEffect()
             StartUpEffect = CIntelligentPointer<CThing>(CTCSpecialAbilities::CreateParticleEffect(effect, ParentThing->GetPos()));
             if (IS_THING_ALIVE(StartUpEffect)) {
                 CTCDParticleEmitter* emitter;
-                ((CThing*)StartUpEffect.GetPItem())->GetInterface(&emitter, TCI_PARTICLE_EMITTER);
+                ((CThing*)StartUpEffect.GetPItem())->GetTC(TCI_PARTICLE_EMITTER, &emitter);
                 emitter->AttachToThing(*ParentThing, 0x28, "", 0, 0.0f);
             }
         }

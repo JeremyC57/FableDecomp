@@ -13,7 +13,9 @@
 //          loaded into esi once before the loop; the six-state switch is a jump table whose default loops again.
 // Layout: the generated engine/CAIStateGroup_JackDragon.h is packed (#pragma pack(1)) and misplaces every member after
 //          +0x64, so the class is modelled locally like the landed JackDragon rows (PEnemy +0x14, CurrentState +0x5c).
-#define FABLE_RETAIL_CDEFPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #include "fable_compiler.h"
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
@@ -24,9 +26,6 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
-#include "engine/CThingPlayerCreature.h"
 class CTCBase;
 class CThing;
 
@@ -51,17 +50,17 @@ struct CInterfaceMap {
     }
 };
 
+#include "stlport/fable_containers.h"
+#include "engine/CThing.h"
+#include "engine/CThingPlayerCreature.h"
 
 class CBaseObject;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #include "engine/CIntelligentPointer.h"
-#include "engine/CThingCreatureBase.h"
 class CThingCreatureBase;
 FABLE_FORCEINLINE bool IS_THING_ALIVE(const CBaseIntelligentPointer& p)
 {
     if (((CThing*)p.GetPItem()) != 0) {
-        if (!(((CThing*)p.GetPItem())->m_flags91 & 1))
+        if (!(((CThing*)p.GetPItem())->IsDead()))
             return true;
     }
     return false;
@@ -132,7 +131,7 @@ void CAIStateGroup_JackDragon::Update()
     PEnemy = CIntelligentPointer<CThingCreatureBase>(GetPlayerManager().GetMainPlayer().GetPControlledCreature());
     CTCBoss* boss;
     while (IS_THING_ALIVE(PEnemy) && !IsStopping()) {
-        GetCreature()->GetInterface(&boss, 0xad);
+        GetCreature()->GetTC(TCI_BOSS, &boss);
         if (boss->IsReadyForPhaseChange())
             boss->IncrementBossPhase();
         switch (CurrentState) {

@@ -49,6 +49,10 @@
 #define FABLE_RETAIL_CTCCREATUREGENERATOR
 #define FABLE_RETAIL_CTCCREATUREGENERATOR_UNDEAD
 #define FABLE_RETAIL_CTCCREATUREGENERATOR_TRIGGERERS
+// Class table (account C, 2026-12-25): the switches give the class its whole list of virtual functions.
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+#define FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
 #include "rebuild_abi.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
@@ -63,6 +67,7 @@
 #include "engine/NCreatureMode.h"
 #include "engine/CArray.h"
 #include "engine/CDefIndex.h"
+class CThingCreatureBase; class CSoundPair;
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_RiseUp.h"

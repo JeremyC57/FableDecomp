@@ -1,0 +1,5 @@
+006f88e0.obj ??_7CCreatureAction_GenericFireProjectileWeapon@@6B@ retail 0127f384 slots 81 OK notes 0
+  0 OK 008c0000 ??_ECCreatureAction_GenericFireProjectileWeapon@@UAEPAXI@Z ??_G bytes EQ (30)
+006f88e0.obj ??_7CCreatureAction_HobbeSpellcasterFire@@6B@ retail 01263e3c slots 81 OK notes 0
+  0 OK 006f8140 ??_ECCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

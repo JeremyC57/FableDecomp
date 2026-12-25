@@ -10,10 +10,23 @@
 class CSoundPair;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableNearAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual void Initialise();
+    virtual CCreatureActionBase *Clone() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8610 ?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
     virtual void Initialise();                                            // slot 12 0x0087C7C0 ?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_INLINE_CTOR
     // FableWin.pdb only (one PDB; 0x02B3F570) ??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; two
     // parameters, so user-declared). Inline: retail expands it in the OnCreate callers (base ctor with priority 150 and a zeroed CSoundPair, then the

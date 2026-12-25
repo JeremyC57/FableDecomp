@@ -20,14 +20,6 @@
 // Layout: engine/CAIStateGroup_TavernServer.h (PJug +0x14, PBar +0x1c, PPub +0x34, ServingActionPointIndex +0x40);
 //          PBrain is the first dword of the flattened base at +0x04.
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CTHINGAICREATURE
-#define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_CTOR_OUTOFLINE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
@@ -70,8 +62,12 @@ FABLE_FORCEINLINE bool IS_THING_ALIVE(const CIntelligentPointerThing& p)
 class CThingObject;
 template<class T> bool __fastcall IS_THING_ALIVE(const T& thing);   // IS_THING_ALIVE<CIntelligentPointer<CThingObject> > 0x0078B2A0 (FableWin 0x01DE6D80)
 
-#include "stlport/fable_containers.h"
-#include "engine/CThingAICreature.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThingAICreature : public CBaseObject { public:
+    unsigned char _pad[0x170 - 0x08];
+    CBaseIntelligentPointer PWorkplace;         // +0x170 (descriptive)
+};
 class CAIBrain { public:
     unsigned char _pad[0x18];
     CThing* PCreature;                          // +0x18

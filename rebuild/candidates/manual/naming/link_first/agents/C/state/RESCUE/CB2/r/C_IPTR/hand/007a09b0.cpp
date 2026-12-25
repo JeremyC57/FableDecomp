@@ -18,9 +18,6 @@
 //   +0x98, m_bPlayedSound +0xd8, m_OnhitEveryFrame +0xdc, m_CombatMultiplierTimer +0xe0.
 // Naming wave 17: the CWillButtonHelperTimer ctor is c672's (EHeroAbility, CThing&) one (??0CWillButtonHelperTimer@@QAE@W4EHeroAbility@@AAVCThing@@@Z);
 //   the ability is a cast of the landed value (no enumerator ordinal source) -- name-only.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "engine/EHeroAbility.h"   // NF34: ?GetAbilityLevel@CTCInventoryAbilities@@QBEJW4EHeroAbility@@@Z (Ego_r + FableWin)
@@ -62,10 +59,49 @@ public:
 extern long g_LightningBeamLargeEffect;                 // 0x013BAE14
 extern long g_LightningBeamEffect;                      // 0x013BAE10
 
+enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
-#include "stlport/fable_containers.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x10 - 0x08];
+    unsigned char ThingType;                            // +0x10 (descriptive)
+    unsigned char _pad11[0x20 - 0x11];
+    unsigned long m_presentBits[9];                     // +0x20
+    CInterfaceMap m_interfaces;                         // +0x44
+    unsigned long HasTC(long interfaceType) const { return m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31)); }
+    template<class T> FABLE_FORCEINLINE T* GetTC(long wanted)
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+        CInterfaceMap* map = &m_interfaces;
+        CInterfaceMap::value_type* it = map->LowerBound(type);
+        if (it == map->end() || wanted < it->first)
+            it = map->end();
+        return (T*)it->second;
+    }
+    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+    {
+        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+            CInterfaceMap* map = &m_interfaces;
+            CInterfaceMap::value_type* it = map->LowerBound(type);
+            if (it == map->end() || interfaceType < it->first)
+                it = map->end();
+            *ppOut = (T*)it->second;
+            return true;
+        }
+        return false;
+    }
+    template<class T> FABLE_FORCEINLINE T* GetTCConst(long wanted) const
+    {
+        ETCInterfaceType type = (ETCInterfaceType)(wanted);
+        const CInterfaceMap* map = &m_interfaces;
+        const CInterfaceMap::value_type* it = map->LowerBound(type);
+        return (T*)((it == map->end() || wanted < it->first) ? map->end() : it)->second;
+    }
+};
 struct CTCAbilityUser {                                 // interface 0xA7 (descriptive)
     unsigned char _pad00[0x0c];
     bool Active;                                        // +0x0c
@@ -175,7 +211,7 @@ CTCWillLightning::CTCWillLightning(CThing& parent)
     , m_OnhitEveryFrame(0)
     , m_CombatMultiplierTimer(0)
 {
-    if (ParentThing->HasTC(TCI_SPECIAL_ABILITIES)) {
+    if (ParentThing->HasTC(0xa7)) {
         CTCAbilityUser* user = ParentThing->GetTC<CTCAbilityUser>(0xa7);
         user->Active = true;
         user->Ability = 11;
@@ -187,7 +223,7 @@ CTCWillLightning::CTCWillLightning(CThing& parent)
         index = ((CDefinitionManager*)&(CGameDefinitionManager::Get()))->GetGlobalIndexFromClassIndex(defName, 1);
     }
     CGameDefinitionManager::Get().GetDef(index, &m_lspDef);
-    if (ParentThing->HasTC(TCI_SOUND_PLAYER)) {
+    if (ParentThing->HasTC(0x10)) {
         CTCSoundPlayer* sound = ParentThing->GetTC<CTCSoundPlayer>(0x10);
         {
             CCharString name = m_lspDef->InitSound.GetString();
@@ -204,14 +240,14 @@ CTCWillLightning::CTCWillLightning(CThing& parent)
     m_cbpPlayer = CCreaturePointer(ParentThing);
     long level = 0;
     CThing* caster = ((CThing*)m_cbpPlayer.GetPItem());
-    if (caster->HasTC(TCI_HERO_ABILITIES))
+    if (caster->HasTC(0x6f))
         level = caster->GetTCConst<CTCInventoryAbilities>(0x6f)->GetAbilityLevel(HERO_ABILITY_LIGHTNING_SPELL);
     SetLevel(level);
     if (ParentThing->ThingType == 1)
         m_tTimer.IsPlayer = true;
     CThing* player = ((CThing*)m_cbpPlayer.GetPItem());
     CTCHeroStats* stats;
-    if (player->GetInterface(&stats, TCI_HERO_STATS) && stats->WillPower <= 0) {
+    if (player->GetInterface(&stats, 4) && stats->WillPower <= 0) {
         m_lsState = 6;
     } else {
         m_lsState = 2;

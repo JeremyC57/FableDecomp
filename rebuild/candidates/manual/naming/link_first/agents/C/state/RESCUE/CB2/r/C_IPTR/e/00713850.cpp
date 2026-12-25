@@ -26,6 +26,7 @@ class CThing;
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_GET_ORIGINAL_CHAIN
 #include "engine/CIntelligentPointer.h"
 #include "engine/CScriptGameResourceObjectScriptedThing.h"
 class CScriptGameResourceObjectScriptedThing;

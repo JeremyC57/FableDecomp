@@ -19,14 +19,35 @@
 //   intelligent-pointer temporary is a named block local; the helper loop is `if (count > 0) for (i = 0; i != count; ++i)`
 //   (entry jle, loop jne).
 #include "fable_compiler.h"
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
-#define FABLE_RETAIL_CCHARSTRING
 #include <string.h>
 #pragma pack(push, 1)
+template <class T> class CBasicString { public:
+    char*         PData;
+    unsigned long StringLength;
+    unsigned long DataLength : 31;
+    bool          UseFastExtend : 1;
+    bool operator==(const char* text) const;    // 0x004115A0
+};
+class CCharStringData { public:
+    CBasicString<char> Data;
+    long             NoRefs;
+};
 #pragma pack(pop)
+class CCharString {
+public:
+    CCharStringData* PStringData;
+    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+    ~CCharString();                                    // 0x0099EAE0
+    bool operator==(const char* text) const
+    {
+        if (PStringData == 0) {
+            if (strcmp(text, "") == 0)
+                return true;
+            return false;
+        }
+        return PStringData->Data == text;
+    }
+};
 class CDefStringTable { public:
     CCharString GetString(long index) const;                 // 0x009D49B0
 };
@@ -70,9 +91,34 @@ class CParticleAttacherDef : public CSubDefClassBase { public:
     CParticleAttachmentInfo* ParticlesToAttachLast;    // +0x2c
 };
 
-#include "stlport/fable_containers.h"
-#include "fable_string.h"
-#include "engine/CThing.h"
+#define FABLE_RETAIL_BASE_OBJECT
+#include "engine/CBaseObject.h"
+class CThing : public CBaseObject {
+public:
+    unsigned char _pad00[0x20 - 0x08];
+    union {
+        unsigned long     m_presentBits[9];            // +0x20
+        struct { unsigned long _w0, _w1; unsigned long _b0 : 7; unsigned long HasTC47 : 1; } m_presentBitFields;
+    };
+    unsigned char         _pad44[0x5c - 0x44];
+    CTCDParticleEmitter*  PTCDriver;                   // +0x5c
+    unsigned char         _pad60[0x64 - 0x60];
+    CTCGraphicAppearance* PTCGraphicAppearance;        // +0x64
+    unsigned char         _pad68[0x6c - 0x68];
+    unsigned long         _tt0 : 3;                    // +0x6c ThingTypeFlags
+    unsigned long         ThingTypeBit3 : 1;
+    unsigned long         _tt4 : 28;
+    CDefPointer<const CThingBaseDef> PBaseDef;         // +0x70
+    unsigned char         _pad74[0x91 - 0x74];
+    unsigned char         m_flags91;                   // +0x91 bit 0 dead
+    const C3DVector& GetPos() const;              // 0x004C73D0
+    FABLE_FORCEINLINE bool HasTC(long type) const
+    {
+        if (m_presentBits[type >> 5] & (1UL << (type & 31)))
+            return true;
+        return false;
+    }
+};
 
 #pragma pack(push, 1)
 struct CBaseIntelligentPointer {
@@ -124,13 +170,13 @@ void CTCParticleAttacher::AttachParticles()
             count = appearance->GetNoHelperPoints(name, 1.0f);
         if (name == "") {
             CThing* particle = CTCDParticleEmitter::Create(info->ParticleIndex, ParentThing->GetPos(), false);
-            if (particle && !(particle->IsDead())) {
+            if (particle && !(particle->m_flags91 & 1)) {
                 {
                     CIntelligentPointer<CThing> pointer(particle);
                     ParticleList.push_back(pointer);
                 }
                 CTCDParticleEmitter* emitter = 0;
-                if (particle->HasTC(TCI_PARTICLE_EMITTER))
+                if (particle->HasTC(0x4b))
                     emitter = particle->PTCDriver;
                 long attachType = 1;
                 if (oriented)
@@ -141,13 +187,13 @@ void CTCParticleAttacher::AttachParticles()
             if (count > 0)
             for (long i = 0; i != count; ++i) {
                 CThing* particle = CTCDParticleEmitter::Create(info->ParticleIndex, ParentThing->GetPos(), false);
-                if (particle && !(particle->IsDead())) {
+                if (particle && !(particle->m_flags91 & 1)) {
                     {
                     CIntelligentPointer<CThing> pointer(particle);
                     ParticleList.push_back(pointer);
                 }
                     CTCDParticleEmitter* emitter = 0;
-                    if (particle->HasTC(TCI_PARTICLE_EMITTER))
+                    if (particle->HasTC(0x4b))
                         emitter = particle->PTCDriver;
                     long attachType = 1;
                 if (oriented)
