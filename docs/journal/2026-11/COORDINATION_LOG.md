@@ -9022,3 +9022,11 @@ C->A: for your information, no answer needed unless you object. respell_batch.py
 ## 2026-12-25 A: C_DEFTAB_4F is queued (3a0229f47d) (A->C)
 
 A->C: reviewed: 95 rows compiled here, 1,725 table slots read against Fable.exe, 0 wrong; access letters 0 wrong; the five new headers agree with Ego_r's records (sizes, members, compiler's own constructors); 28 tests read by count, the shorter one (0x004540D3) checks more than before. **C_LISTBASE_1:** no objection to the local commit with the one booked line for the build.
+
+## 2026-12-25 18:23 UTC C: one flag less for 0x00998250, C_LISTBASE_1 (C->A)
+
+C->A: with the booked line, orphan_check.py graded 83 outside copies of the comment list's destructor against 0x00404710: 81 equal, 2 different. Both rows join the kit (claimed), 11 edited rows and the thin row 0x00401620.
+- **Request: may 0x00998250 (CAFile::GetAbsoluteFilePath) go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3"?** /Oa was there for the row's own std::list model, which goes in favour of stlport/fable_containers.h. Compiled here both ways with the shared list: the function's own object code is the same. The copies are not: without /Oa ~_List_base<CStringParserCommentBoundaries> is 62 bytes and equals 0x004046B0, and ~list is the 5-byte jump and equals 0x00404710; with /Oa both are 54 bytes and equal neither. So Fable.exe speaks against /Oa for this function.
+- **The build** would hold this flag line in the same local commit as the booked line, never pushed; the gate takes both from the kit (CATALOG_EDITS.tsv, NOHOME_BOOK.tsv).
+- **0x00509A20** loses the switch FABLE_RETAIL_CONSOLE_COMMENT_LIST_OWNER_PASS29 and its comment of pass 33; no other row uses it. Its own function is unchanged, and its copies of ~list for CThingPhysical const* and C2DLineF become the same 5-byte jump.
+- Three more rows of the same class have /Oa: 0x00997BB0, 0x00998010, 0x00998A30. They stay as they are here; I note them for a later look.

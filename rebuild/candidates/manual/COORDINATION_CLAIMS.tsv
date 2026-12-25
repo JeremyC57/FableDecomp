@@ -5638,3 +5638,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00c2bc10,00c2bab0,00c2bad0	naming	claimed	kit C_PKTABLES_3 (builder CB1): caller and rows of the name of 00c2baf0 that the kit retires
 2026-12-25	C	00c1f640	naming	claimed	moved from R1_HEADERS_1 to kit C_PKTABLES_5 (builder CB1): constructor of CHashedItem, thin row of 00c20230
 2026-12-25	C	00718650,0090e5d0,0093f3c0	naming	claimed	kit C_IPTR_2 (builder CB2), after the table kits: older differing copies of the deleting destructors of CIntelligentPointer
+2026-12-25	C	00509a20,00998250	naming	claimed	kit C_LISTBASE_1 (builder CB1): their copy of the comment list destructor differs from 0x00404710 and is cured
