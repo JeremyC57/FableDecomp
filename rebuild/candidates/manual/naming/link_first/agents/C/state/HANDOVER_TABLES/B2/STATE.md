@@ -29,8 +29,8 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 | C_CTCTAB_4 | D1 | LANDED ae83e465cb |
 | C_CTCTAB_2 | D2 | LANDED 647ecb3b03 |
 | C_CTCPHYS_1 | D1 | LANDED (its files stand at FullDecomp-C 28d43ba1d2) |
-| C_SCRIPTSLOTS_1 | D1 | 87 rows, 24 headers, 31 tables; claims and overlap cleared by C 10:17 UTC, D1 may build once its checks are clean at 04c0645bfb. 00e1bc70 stays: natural source `drafts_later/00e1bc70_e1.cpp` (loop on `!screamer.IsDead()`), cures 0127094C and 0126008C too |
-| C_CTCTAB_6 | D2 | started 09:32 UTC: CTC order 1 (0124326c 0125be0c 01266fbc 0126ae78 0126ae94) and part of CTC order 2 |
+| C_SCRIPTSLOTS_1 | D1 | built and read, sha 72174b3bd4, `in/C_SCRIPTSLOTS_1` (87 rows, 24 headers, 31 tables); waits for C, then full gate |
+| C_CTCTAB_6 | D2 | built and read, sha cfe748b4e3, `in/C_CTCTAB_6` (77 rows, 23 headers, 33 tables); waits for C, then full gate |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
 
 ## Facts from C's main session for later kits
@@ -44,3 +44,4 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 - What is left (without the kits here and C_CTCLIST_1): 256 tables in 351 rows, `tools/left.py [GROUP ORDER]`. Next after the kits in work: CTC order 1 (0124326c, 0125be0c, 01266fbc, 0126ae78, 0126ae94), then CTC order 2 (89 tables), SCRIPT order 3 (98), CTC order 3 (30).
 - Before every build (C, 2026-12-25): `strongdef_check.py` on ALL trial objects (also rows without a self_symbols line); each table a row stops writing needs a row that writes it whole; no landed row keeps a retired name; constructors and destructors from strong to pick-any go in one list with their proof, and C asks A once.
 - A call through the class table on a local object can mean an expanded member that calls the virtual through `this`: `!x.IsDead()` gives a call of slot 75 (IsAlive) in retail (00e1bc70).
+- Owner, 2026-12-25: finish C_SCRIPTSLOTS_1 and C_CTCTAB_6, then end all work on this machine. No new kit is started here.

@@ -1,0 +1,5 @@
+// CTCSmashableBase::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCSmashableBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x007EEF60, slot 0 of the class table 0x0127185C of CTCSmashableBase.
+// TU: VC7.1 writes the function beside the class table. The file of 0x007EEBE0 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/7e/CTCSmashableBase_CTCSmashableBase_007eebe0.cpp"
