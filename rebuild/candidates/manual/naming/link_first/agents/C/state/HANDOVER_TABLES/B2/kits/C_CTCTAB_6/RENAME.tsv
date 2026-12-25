@@ -1,5 +1,5 @@
 old	new	address	note
-?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z	??_GCTCCameraPointShapeActivationBase@@UAEPAXI@Z	004d3a3e	the self (respell_batch)
+?CTCCameraPointShapeActivationBase_scalar_deleting_destructor@@YIPAXPAUCTCCameraPointShapeActivationBase@@HI@Z	??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z	004d3a3e	the self (respell_batch)
 ?g_CTCCameraPointShapeActivationBase_vftable@@3QAXA	??_7CTCCameraPointShapeActivationBase@@6B@	004d3a3e	the call / reference to 0x0123AEDC (respell_batch)
 ?DrawPreparePrimitivesForRendering@CTCDNone@@QAEXH@Z	?DrawPreparePrimitivesForRendering@CTCDNone@@UAEXABVCEnginePrimitivePrepareInfo@@@Z	004d3f4d	the self (respell_batch)
 ?CTCDCameraPoint_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDCameraPoint@@UAEPAXI@Z	004d8177	the self (respell_batch)

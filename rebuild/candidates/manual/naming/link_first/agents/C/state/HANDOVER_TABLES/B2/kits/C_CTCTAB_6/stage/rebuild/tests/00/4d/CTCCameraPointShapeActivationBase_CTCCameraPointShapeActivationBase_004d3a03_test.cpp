@@ -129,7 +129,7 @@ int main()
     CallTable(component);
     CHECK(strcmp(g_ran, "PBBBBBBPPBBBBBBBBBBBPPBBBBDPPPPPP") == 0);
     g_log[0] = 0; g_quiet = false;
-    delete component;
+    delete static_cast<CTCBase*>(component);
     CHECK(strcmp(g_log, "base-0 delete ") == 0);
     if (g_fails) { printf("log %s\ntable %s\n", g_log, g_ran); return 1; }
     printf("004d3a03_TEST PASS\n");

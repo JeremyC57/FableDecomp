@@ -1,6 +1,0 @@
-symbol	reason
-??0CTCCameraCollision@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCCameraCollision::CTCCameraCollision`, which also matches 3 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x007EEBE0
-??0CTCInventoryBase@@QAE@AAVCThing@@@Z	respell_batch: the text census greps `CTCInventoryBase::CTCInventoryBase`, which also matches 5 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BFF07
-??0CTCInventoryBase@@QAE@PAVCThing@@@Z	respell_batch: the text census greps `CTCInventoryBase::CTCInventoryBase`, which also matches 5 other landed rows and 9 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x005BFF07
-_Clear@8	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x0057A253
-_Clear@8	respell_batch: the text census greps `?::?`, which also matches 1 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00619F30
