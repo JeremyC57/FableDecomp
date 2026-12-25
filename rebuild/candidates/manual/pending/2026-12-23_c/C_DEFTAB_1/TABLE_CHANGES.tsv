@@ -1,0 +1,47 @@
+action	symbol	target	witness	note
+delete	?CCombatTypeDef_dtor@@YIXPAX@Z	00455dff	00455de3	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (00455de3)
+delete	?CHeroStatsDef_dtor@@YIXPAVCHeroStatsDef@@@Z	0045619e	00456182	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (00456182)
+delete	?CSpecialAbilitiesBattleChargeDef_dtor@@YIXPAX@Z	00457132	00457116	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (00457116)
+delete	?CSpecialAbilitiesDivineWrathDef_dtor@@YIXPAVCSpecialAbilitiesDivineWrathDef@@@Z	00458111	004580f5	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004580f5)
+delete	?CSpecialAbilitiesDrainLifeDef_dtor@@YIXPAVCSpecialAbilitiesDrainLifeDef@@@Z	00457936	0045791a	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045791a)
+delete	?CSpecialAbilitiesMultiStrikeDef_dtor@@YIXPAVCSpecialAbilitiesMultiStrikeDef@@@Z	0045720a	004571ee	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004571ee)
+delete	?CSpecialAbilitiesPhysicalShieldDef_Copy_impl@@YIPAVCSpecialAbilitiesPhysicalShieldDef@@PAV1@PAXPBVCDefClassBase@@@Z	0045fee3	0045fede	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045fede)
+delete	?CThingCreatureDef_dtor@@YIXPAVCThingCreatureDef@@@Z	00671100	006710e0	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (006710e0)
+delete	?CThingMarkerDef_Destruct@@YIXPAX@Z	00454b4c	00459471	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (00459471)
+delete	?CThingPhysicalSwitchDef_Destruct@@YIXPAX@Z	00454b4c	0045951b	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045951b)
+delete	?Dtor@CThingHolySiteDef@@QAEXXZ	00454b4c	0045943c	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045943c)
+delete	?Dtor@CThingObjectDef@@QAEXXZ	00454b4c	004592ec	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004592ec)
+delete	?Dtor@CThingVillageDef@@QAEXXZ	00454b4c	004594e6	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004594e6)
+delete	@CSoundDef_dtor@4	00458476	0045845a	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045845a)
+delete	@CSpecialAbilitiesDrainLifeDef_Copy_base@8	004600cb	004600c6	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004600c6)
+delete	@CSpecialAbilitiesHealLifeDef_dtor@4	004579c2	004579a6	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (004579a6)
+delete	@CSpecialAbilitiesPhysicalShieldDef_scalar_dtor@4	0045784b	0045782f	respell_batch C_DEFTAB_1: every binder of this spelling is respelt (0045782f)
+add	??_GCInventoryDef@@UAEPAXI@Z	004554aa	004554aa	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004554aa
+add	??_GCCombatTypeDef@@UAEPAXI@Z	00455de3	00455de3	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00455de3
+add	??1CCombatTypeDef@@UAE@XZ	00455dff	00455de3	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00455de3
+add	??_GCHeroStatsDef@@UAEPAXI@Z	00456182	00456182	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00456182
+add	??1CHeroStatsDef@@UAE@XZ	0045619e	00456182	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00456182
+add	??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z	00457116	00457116	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00457116
+add	??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z	004571ee	004571ee	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004571ee
+add	?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ	00457829	00457829	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00457829
+add	??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z	0045782f	0045782f	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045782f
+add	??1CSpecialAbilitiesPhysicalShieldDef@@UAE@XZ	0045784b	0045782f	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045782f
+add	??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z	0045791a	0045791a	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045791a
+add	??1CSpecialAbilitiesDrainLifeDef@@UAE@XZ	00457936	0045791a	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045791a
+add	??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z	004579a6	004579a6	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004579a6
+add	??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z	004580f5	004580f5	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004580f5
+add	??1CSpecialAbilitiesDivineWrathDef@@UAE@XZ	00458111	004580f5	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004580f5
+add	??_GCSoundDef@@UAEPAXI@Z	0045845a	0045845a	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045845a
+add	??_GCArmourDef@@UAEPAXI@Z	004585a1	004585a1	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004585a1
+add	??_GCThingObjectDef@@UAEPAXI@Z	004592ec	004592ec	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004592ec
+add	??_GCThingHolySiteDef@@UAEPAXI@Z	0045943c	0045943c	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045943c
+add	??_GCThingMarkerDef@@UAEPAXI@Z	00459471	00459471	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00459471
+add	??_GCThingVillageDef@@UAEPAXI@Z	004594e6	004594e6	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004594e6
+add	??_GCThingPhysicalSwitchDef@@UAEPAXI@Z	0045951b	0045951b	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045951b
+add	??_GCThingGroupDef@@UAEPAXI@Z	00459550	00459550	respell_batch C_DEFTAB_1: the PDB spelling, bound by 00459550
+add	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z	0045fede	0045fede	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045fede
+add	??4CSpecialAbilitiesPhysicalShieldDef@@QAEAAV0@ABV0@@Z	0045fee3	0045fede	respell_batch C_DEFTAB_1: the PDB spelling, bound by 0045fede
+add	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z	004600c6	004600c6	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004600c6
+add	??4CSpecialAbilitiesDrainLifeDef@@QAEAAV0@ABV0@@Z	004600cb	004600c6	respell_batch C_DEFTAB_1: the PDB spelling, bound by 004600c6
+add	??_GCThingCreatureDef@@UAEPAXI@Z	006710e0	006710e0	respell_batch C_DEFTAB_1: the PDB spelling, bound by 006710e0
+add	??1CThingCreatureDef@@UAE@XZ	00671100	006710e0	respell_batch C_DEFTAB_1: the PDB spelling, bound by 006710e0
