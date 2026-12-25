@@ -1,0 +1,4 @@
+symbol	reason
+?RelocateData@CObjectCacheGroupCollection@@QAEXJPAX0J@Z	respell_batch: the text census greps `CObjectCacheGroupCollection::RelocateData`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDDEE0
+?RelocateData@CQuadTreeElement@@QAEXJPAX0J@Z	respell_batch: the text census greps `CQuadTreeElement::RelocateData`, which also matches 0 other landed rows and 2 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BDE0C0
+?ChangeLoadingPriority@CBankFileAsyncData@@QAEXXZ	respell_batch: the text census greps `CBankFileAsyncData::ChangeLoadingPriority`, which also matches 3 other landed rows and 0 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00BEAA30

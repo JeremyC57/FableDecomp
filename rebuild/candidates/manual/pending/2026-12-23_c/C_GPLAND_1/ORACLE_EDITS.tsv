@@ -1,0 +1,5 @@
+address	field	old	new
+00bd9ae0	name	_global::Nop_ret8_00bd9ae0	CEngineLandscapeMemoryManager::SetAlignedVirtualBlockMovableResource
+00bd9b50	name	_global::Nop_ret0_00bd9b50	CEngineLandscapeMemoryManager::Defragment
+00beaa30	name	CBankFileAsyncData::ChangeLoadingPriority	CWaterPatchMesh::OnPostRelocation
+00bd9ab0	name	CEngineLandscapeMemoryManager::SetMovableResourceHandler	CEngineLandscapeMemoryManager::SetVirtualBlockMovableResource

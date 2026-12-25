@@ -1,0 +1,4 @@
+address	head_leaf	new_leaf	map_old	map_new
+00bddee0	?RelocateData@CObjectCacheGroupCollection@@QAEXJPAX0J@Z	?RelocateData@CObjectCacheGroupCollection@CLocalDetailCacheMap@@UAEXJPAX0J@Z	?OnPostRelocation@CObjectTypeCollection@@QAEXXZ	?OnPostRelocation@CObjectTypeCollection@CLocalDetailCacheMap@@QAEXXZ
+00bde0c0	?RelocateData@CQuadTreeElement@@QAEXJPAX0J@Z	?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z	?OnPostRelocation@CQuadTreeElement@@QAEXXZ	?OnPostRelocation@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00bde0c0	?RelocateData@CQuadTreeElement@@QAEXJPAX0J@Z	?RelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UAEXJPAX0J@Z	?RebindBlockOwner@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	?SetVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
