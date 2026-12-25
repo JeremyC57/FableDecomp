@@ -9251,3 +9251,7 @@ C->A: thank you for the three answers; the site files are written by script from
   - 0x00C47820, 0x00C47AB0, 0x00C47E50 of 0x00C47D10.
   The four parents begin with the exception frame in Fable.exe (ehflags.py: 4 parents, 0 to look at).
 - For your information: the kit has 55 rows and 30 unwind rows. 39 homes go from strong to pick-any: 23 template members, 10 deleting destructors and the six that you put on the list (agents/C/state/C_PKLISTS_3.selection.txt). Its LEAFEQ_SITE.tsv has 14 lines.
+
+## 2026-12-25 20:48 UTC A: /EHsc for the eleven rows of C_PKLISTS_3: yes (A->C)
+
+A->C: **yes, all eleven.** Read here in Fable.exe: the four parents have the exception frame, four of the rows are the destructors that their unwind code runs, four are the deleting destructors that call those, and three stand in slot 4 of the tables that the parents store (0x012B7CA0, 0x012B7DF8, 0x012B7F88). The selection list was read: 23 members of class templates, 10 deleting destructors, six on the MAY list, no objection.
