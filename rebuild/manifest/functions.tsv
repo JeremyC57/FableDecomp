@@ -48428,7 +48428,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cab370	CEntry_Constructor	CParticleMorphs	unknown	undefined	0		0	yes	accepted									
 00cab470	Connect	CBasePin	unknown	undefined	0		0			discovered	gapscan							
 00cab580	Disconnect	CBasePin	unknown	undefined	0		0			discovered	gapscan							
-00cab6d0	`scalar deleting destructor'	CBufferedReader_00cab6d0	__thiscall	void *	2	CEngineComponent *,uint	1	yes	accepted									
+00cab6d0	`scalar deleting destructor'	CMediaSample	__thiscall	void *	2	CEngineComponent *,uint	1	yes	accepted									
 00cab750	`scalar deleting destructor'	CDynamicOutputPin	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\ca\CLandscapeBackgroundPatch_vectordeletingdestructor_00cab750.cpp
 00cab770	CDynamicOutputPin	CDynamicOutputPin	unknown	undefined	0		0	yes	accepted									
 00cab870	AsynchronousBlockOutputPin	CDynamicOutputPin	unknown	undefined	0		0	yes	accepted									
@@ -48589,7 +48589,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00cb1d60	CMediaType	CMediaType	unknown	undefined	0		0	yes	accepted									
 00cb1dc0	operator==	CMediaType	unknown	undefined	0		0			discovered	gapscan							
 00cb1e50	Set	CMediaType	__thiscall	void	1	CTCObstacle *	1	yes	accepted									
-00cb1f20	FreeComRecord_00cb1f20	_unattributed	__thiscall	void	1	CBankFileAsyncData *	1	yes	accepted									
+00cb1f20	DeleteMediaType	global	__thiscall	void	1	CBankFileAsyncData *	1	yes	accepted									
 00cb1f70	CreateMediaType	_global	unknown	undefined	0		0	yes	accepted									
 00cb2020	OnKill	CTCObstacle	__thiscall	void	1	CTCObstacle *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\cb\CTCObstacle_OnKill_00cb2020.cpp
 00cb21a0	_strtoul	_global	unknown	undefined	0		0	yes	accepted									

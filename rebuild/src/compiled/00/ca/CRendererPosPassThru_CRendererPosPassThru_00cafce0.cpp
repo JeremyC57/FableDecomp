@@ -23,77 +23,27 @@
 // three vtables, constructs its CCritSec (+0x1c, InitializeCriticalSection inline) and zeroes the two
 // REFERENCE_TIMEs (+0x38/+0x40, 8-aligned after the 24-byte critical section) and sets m_bReset = TRUE
 // (+0x48). MIDL interfaces are `__declspec(novtable)` (no interface vtable stores).
-struct CRITICAL_SECTION_ { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION_* section);   // [0x0143FEE4]
+#include "engine/CPosPassThru.h"
 
-struct IPin;
-struct IUnknown;
-const long E_POINTER_ = 0x80004003L;
+inline CMediaPosition::CMediaPosition(const unsigned short* pName, IUnknown* pUnk)
+    : CUnknown(pName, pUnk)
+{
+}
 
-struct __declspec(novtable) INonDelegatingUnknown {
-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object) = 0;
-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
-};
-
-class CMyBaseObject { public: };                 // combase.h CBaseObject, renamed in Fable's strmbase (??1CMyBaseObject@@QAE@XZ 0x00CACAF0)
-
-struct __declspec(novtable) CUnknown : INonDelegatingUnknown, CMyBaseObject {
-    IUnknown* m_pUnknown;                  // +0x04 within CUnknown
-    volatile long m_cRef;                   // +0x08
-    CUnknown(const unsigned short* name, IUnknown* outer);   // 0x00CACC80
-};
-
-struct __declspec(novtable) IMediaSeeking {
-    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
-};
-
-struct __declspec(novtable) IMediaPosition {
-    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
-};
-
-struct CBaseDispatch {
-    void* m_pti;                            // ITypeInfo*
-    CBaseDispatch() : m_pti(0) { }
-};
-
-struct __declspec(novtable) CMediaPosition : IMediaPosition, CUnknown {
-    CBaseDispatch m_basedisp;               // +0x14 (object offsets)
-    CMediaPosition(const unsigned short* name, IUnknown* outer) : CUnknown(name, outer) { }
-};
-
-struct CPosPassThru : IMediaSeeking, CMediaPosition {
-    IPin* m_pPin;                           // +0x18
-    CPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin)
-        : CMediaPosition(name, outer), m_pPin(pin)
-    {
-        if (pin == 0) {
-            *result = E_POINTER_;
-            return;
-        }
+inline CPosPassThru::CPosPassThru(const unsigned short* pName, IUnknown* pUnk, long* phr, IPin* pPin)
+    : CMediaPosition(pName, pUnk),
+      m_pPin(pPin)
+{
+    if (pPin == 0) {
+        *phr = E_POINTER;
+        return;
     }
-    virtual long __stdcall QueryInterface(const void* iid, void** object);
-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object);
-    virtual unsigned long __stdcall NonDelegatingAddRef();
-    virtual unsigned long __stdcall NonDelegatingRelease();
-};
+}
 
-struct CCritSec {
-    CRITICAL_SECTION_ m_CritSec;
-    CCritSec() { InitializeCriticalSection(&m_CritSec); }
-};
-
-struct CRendererPosPassThru : CPosPassThru {
-    CCritSec m_PositionLock;                // +0x1c
-    __int64 m_StartMedia;                   // +0x38
-    __int64 m_EndMedia;                     // +0x40
-    long m_bReset;                          // +0x48 BOOL
-    CRendererPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin);
-    virtual long __stdcall QueryInterface(const void* iid, void** object);
-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object);
-};
-
-CRendererPosPassThru::CRendererPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin)
-    : CPosPassThru(name, outer, result, pin), m_StartMedia(0), m_EndMedia(0), m_bReset(1)
+CRendererPosPassThru::CRendererPosPassThru(const unsigned short* pName, IUnknown* pUnk, long* phr, IPin* pPin)
+    : CPosPassThru(pName, pUnk, phr, pPin),
+      m_StartMedia(0),
+      m_EndMedia(0),
+      m_bReset(1)
 {
 }

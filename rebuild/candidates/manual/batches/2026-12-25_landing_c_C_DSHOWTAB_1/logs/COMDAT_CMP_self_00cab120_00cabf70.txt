@@ -1,0 +1,8 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	180286c464366f586624afeef7091ad57ec0c4ac	180286c464366f586624afeef7091ad57ec0c4ac	same
+relocs	2	2	same
+  reloc	+b	type 6	??_7CEnumMediaTypes@@6B@
+  reloc	+1e	type 20	??3@YAXPAX@Z
+IDENTICAL

@@ -1,0 +1,4 @@
+00cac170.obj ??_7CEnumMediaTypes@@6B@ retail 012bf6bc slots 8 OK notes 0
+  BOUND 012bf6bc from the landed bindings; stored by the instruction at 00ca7b90, 00cab129, 00cabf7d
+  7 OK 00cab120 ??_ECEnumMediaTypes@@UAEPAXI@Z ??_G by name
+GATE2 OK

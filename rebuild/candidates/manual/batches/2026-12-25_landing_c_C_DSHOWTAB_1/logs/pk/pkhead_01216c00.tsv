@@ -1,0 +1,5 @@
+# leaf ??1CEnumPins@@UAE@XZ  source_a=yes  EH funclet slice
+EQ	EQ	00ca7a10	a,b,c	pickany	5	5	y	y	??1?$CGenericList@VCBasePin@@@@QAE@XZ
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L1437
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$??1CEnumPins@@UAE@XZ
+EQ	EQ	00caaf90	b,c	pickany	30	30	n	y	??_GCEnumPins@@UAEPAXI@Z

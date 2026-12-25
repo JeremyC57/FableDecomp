@@ -1,0 +1,8 @@
+00cac570.obj ??_7CMemAllocator@@6BCUnknown@@@ retail 012bf83c slots 6 OK notes 0
+  BOUND 012bf83c from the landed bindings; stored by the instruction at 00caa430, 00cabc9d, 00cac61d
+  3 OK 00cabc60 ??_ECMemAllocator@@UAEPAXI@Z ??_G by name
+  END next dword 006c004f is in .text but no manifest function start (A4.1)
+00cac570.obj ??_7CMemAllocator@@6BIMemAllocatorCallbackTemp@@@ retail 012bf810 slots 11 OK notes 0
+  BOUND 012bf810 from the landed bindings; stored by the instruction at 00caa436, 00cabca3, 00cac623
+  END next table 012bf83c starts here, stored by the instruction at 00caa430
+GATE2 OK

@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L613 in HEAD, $L1064 in new, at section 1 (.text$x) +0x13
+LEAFEQ_EH map line used: ??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z -> ??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+LEAFEQ_EH map line used: __ehhandler$??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z -> __ehhandler$??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+LEAFEQ_EH other functions in the objects, not compared: 5 in HEAD, 9 in new
+LEAFEQ PASS (--eh: leaf 248 bytes, 2 tied and 0 named sections, 92 bytes, 22 relocations, 2 map lines used)

@@ -1,0 +1,5 @@
+01217020.obj ??_7CEnumPins@@6B@ retail 012bf69c slots 8 OK notes 0
+  BOUND 012bf69c from the landed bindings; stored by the instruction at 00ca7a3d, 00cabe29
+  7 OK 00caaf90 ??_ECEnumPins@@UAEPAXI@Z ??_G by name
+  END next table 012bf6bc starts here, stored by the instruction at 00ca7b90
+GATE2 OK

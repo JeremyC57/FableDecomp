@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+00cabf70.obj : error LNK2005: "public: __thiscall CEnumMediaTypes::CEnumMediaTypes(class CBasePin *,class CEnumMediaTypes *)" (??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z) already defined in 00cac170.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DSHOWTAB_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

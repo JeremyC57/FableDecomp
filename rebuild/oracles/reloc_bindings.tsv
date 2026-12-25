@@ -3994,11 +3994,8 @@ _CLSID_FilterMapper	012ab184	00caaea0
 _IID_IFilterMapper	012a99e4	00caaea0
 __imp__CoCreateInstance@20	01440640	00caaea0
 __imp__CoFreeUnusedLibraries@0	01440634	00caaea0
-??_7CVtable_012bf6bc@@6B@	012bf6bc	00cab120
 ??0CMediaType@@QAE@XZ	00cb1d00	00cab370
 __imp__lstrlenW@4	0143fe48	00cab370
-??_7CBufferedReader_00cab6d0@@6B@	012bf6e0	00cab6d0
-?FreeBuffer@CBufferedReader_00cab6d0@@QAEXPAX@Z	00cb1f20	00cab6d0
 __imp__DuplicateHandle@28	0143fe50	00cab870
 __imp__GetCurrentThreadId@0	0143fe98	00cab870
 _IID_IPinConnection	012a93f4	00cab990
@@ -47530,3 +47527,12 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCCameraCollisionDef@@UAEPAXI@Z	004d9489	004d9489
 ??_GCVillageMemberDef@@UAEPAXI@Z	004da7d1	004da7d1
 ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z	004e0d33	004e0d33
+?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	00ca62d0	00ca62d0
+??_GCEnumMediaTypes@@UAEPAXI@Z	00cab120	00cab120
+??_GCMediaSample@@UAEPAXI@Z	00cab6d0	00cab6d0
+?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	00cac170	00cac170
+?Alloc@CMemAllocator@@MAEJXZ	00cac640	00cac640
+?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	00cac9d0	00cac9d0
+?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300	00cad300
+??_GCPosPassThru@@UAEPAXI@Z	00cafcc0	00cafce0
+??_GCRendererPosPassThru@@UAEPAXI@Z	00cafd70	00cafce0

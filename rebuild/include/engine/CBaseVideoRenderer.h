@@ -172,7 +172,7 @@ struct IEnumPins;
 struct IFilterGraph;
 struct IMediaEventSink;
 struct _AMMediaType;
-struct IMediaSample : IUnknown {
+struct FABLE_AM_NOVTABLE IMediaSample : IUnknown {
  virtual long __stdcall GetPointer(unsigned char**) = 0;
  virtual long __stdcall GetSize() = 0;
  virtual long __stdcall GetTime(REFERENCE_TIME*,REFERENCE_TIME*) = 0;
@@ -245,7 +245,11 @@ public:
     CBaseFilter(const unsigned short*,IUnknown*,CCritSec*,const GUID&);
     ~CBaseFilter();
     // DECLARE_IUNKNOWN
+#ifdef FABLE_RETAIL_CBASEFILTER_QUERYINTERFACE_INLINE      // opt-in (row 0x00CA62D0): amfilter.h has the three members in the class; Fable.exe keeps one copy of this one
+    long __stdcall QueryInterface(const GUID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); }   // 0x00CA62D0
+#else
     long __stdcall QueryInterface(const GUID& riid, void** ppv);
+#endif
     unsigned long __stdcall AddRef();
     unsigned long __stdcall Release();
     long __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv);   // 0x00CA7500
@@ -375,11 +379,11 @@ public:
 enum QualityMessageType { Famine, Flood };
 struct tagQuality { QualityMessageType Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };
 typedef tagQuality Quality;
-struct IQualityControl : IUnknown {
+struct FABLE_AM_NOVTABLE IQualityControl : IUnknown {
     virtual long __stdcall Notify(IBaseFilter* pSelf, Quality q) = 0;          // 3
     virtual long __stdcall SetSink(IQualityControl* piqc) = 0;                 // 4
 };
-struct IQualProp : IUnknown {
+struct FABLE_AM_NOVTABLE IQualProp : IUnknown {
     virtual long __stdcall get_FramesDroppedInRenderer(int* pcFrames) = 0;   // 3
     virtual long __stdcall get_FramesDrawn(int* pcFramesDrawn) = 0;          // 4
     virtual long __stdcall get_AvgFrameRate(int* piAvgFrameRate) = 0;        // 5

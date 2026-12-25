@@ -1,0 +1,9 @@
+??0CMediaSample@@QAE@PAGPAVCBaseAllocator@@PAJPAEJ@Z
+??0IMediaSample2@@QAE@XZ
+??0IMediaSample@@QAE@XZ
+??0IUnknown@@QAE@XZ
+?Add@CSampleList@CBaseAllocator@@QAEXPAVCMediaSample@@@Z
+?Alloc@CBaseAllocator@@MAEJXZ
+?Lock@CCritSec@@QAEXXZ
+?NextSample@CBaseAllocator@@KAAAPAVCMediaSample@@PAV2@@Z
+?Unlock@CCritSec@@QAEXXZ

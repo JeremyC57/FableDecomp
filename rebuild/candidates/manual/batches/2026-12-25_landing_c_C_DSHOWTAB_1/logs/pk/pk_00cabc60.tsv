@@ -1,0 +1,4 @@
+# leaf ??_GCMemAllocator@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00caa410	a,b,c	strong	96	96	y	y	??1CMemAllocator@@UAE@XZ
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L1413
+EQ	EQ	01216dc8	a2	static	10	-	n	y	__ehhandler$??1CMemAllocator@@UAE@XZ

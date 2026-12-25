@@ -1,0 +1,14 @@
+# leaf ??_GCBaseVideoRenderer@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00ca7310	a,b	strong	45	45	y	y	??1CBaseVideoRenderer@@UAE@XZ
+EQ	EQ	00a3bd00	a2,c	pickany	15	15	n	y	?QueryInterface@CBaseVideoRenderer@@UAGJABU_GUID@@PAPAX@Z
+EQ	EQ	00a3bd10	a2,t	pickany	16	16	n	y	?AddRef@CBaseVideoRenderer@@UAGKXZ
+EQ	EQ	00a3bd20	a2,t	pickany	16	16	n	y	?Release@CBaseVideoRenderer@@UAGKXZ
+EQ	EQ	00a3bd30	t	pickany	10	10	n	y	?QueryInterface@CBaseVideoRenderer@@W3AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00a3bd40	t	pickany	10	10	n	y	?AddRef@CBaseVideoRenderer@@W3AGKXZ
+EQ	EQ	00a3bd50	t	pickany	10	10	n	y	?Release@CBaseVideoRenderer@@W3AGKXZ
+EQ	EQ	00a3bd60	t	pickany	13	13	n	y	?QueryInterface@CBaseVideoRenderer@@WNE@AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00a3bd70	t	pickany	13	13	n	y	?AddRef@CBaseVideoRenderer@@WNE@AGKXZ
+EQ	EQ	00a3bd80	t	pickany	13	13	n	y	?Release@CBaseVideoRenderer@@WNE@AGKXZ
+EQ	EQ	00a3bd90	t	pickany	13	13	n	y	?QueryInterface@CBaseVideoRenderer@@WNI@AGJABU_GUID@@PAPAX@Z
+EQ	EQ	00a3bda0	t	pickany	13	13	n	y	?AddRef@CBaseVideoRenderer@@WNI@AGKXZ
+EQ	EQ	00a3bdb0	t	pickany	13	13	n	y	?Release@CBaseVideoRenderer@@WNI@AGKXZ

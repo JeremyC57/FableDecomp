@@ -1,0 +1,5 @@
+# leaf ??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IUnknown@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IQualProp@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IQualityControl@@QAE@XZ
+EQ	EQ	00ca73d0	b,c	pickany	30	30	n	y	??_GCBaseVideoRenderer@@UAEPAXI@Z

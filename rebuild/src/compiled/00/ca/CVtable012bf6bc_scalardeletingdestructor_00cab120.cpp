@@ -1,31 +1,21 @@
-// CVtable_012bf6bc::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x012BF6BC, no RTTI), the owner's (+8) embedded interface at +0xc released through its COM-style virtual slot 2 (`__stdcall`, the interface pushed), then free for flag bit 0
+// CEnumMediaTypes::`scalar deleting destructor'(unsigned int flags) -- release the pin, restore the class table, optional delete
 // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??_GCEnumMediaTypes@@UAEPAXI@Z -- 43 bytes verified against Fable.exe 0x00CAB120
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB120, length 43 bytes.
-// Leaf: ??_GCVtable_012bf6bc@@UAEPAXI@Z
-// The chunk label is propagated; the vtable (0x012BF6BC) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
-#include "fable_compiler.h"
+// Leaf: ??_GCEnumMediaTypes@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB120, length 43 bytes; slot 7 of the class table 0x012BF6BC (no RTTI).
+// Callees: CBasePin::Release (slot 2 of the pin's IPin table at +0x0C), operator delete 0x00BFE9BC when bit 0 of the flag is set.
+// Naming (kit C_DSHOWTAB_1): the self was ??_GCVtable_012bf6bc@@UAEPAXI@Z; the class is engine/CEnumMediaTypes.h's.
+#include "engine/CEnumMediaTypes.h"
 void __cdecl operator delete(void* block);         // 0x00BFE9BC
-struct IReleasable_00cab120 {                     // COM-style: __stdcall slots with `this` pushed
-    virtual void __stdcall v000(); virtual void __stdcall v001();
-    virtual void __stdcall Release();              // slot 2 (+8)
-};
-struct COwner_00cab120 {
-    unsigned char       _pad[0xc];
-    IReleasable_00cab120 m_interface;              // +0x0c
-};
-struct CReleasingRoot_00cab120 {
-    virtual void v00();
-};
-struct CVtable_012bf6bc : CReleasingRoot_00cab120 {              // vtable 0x012BF6BC
-    long              m_4;
-    COwner_00cab120*  m_pOwner;                    // +0x08
-    FABLE_FORCEINLINE virtual ~CVtable_012bf6bc()
-    {
-        m_pOwner->m_interface.Release();
-    }
-};
 
-void* MakeOne_00cab120()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
+inline CEnumMediaTypes::~CEnumMediaTypes()         // amfilter.cpp; its own copy stands at 0x00CA7B90
 {
-    return new CVtable_012bf6bc;
+    m_pPin->Release();
+}
+
+// VC7.1 emits the class table (and the deleting destructor in it) with a constructor call; this helper is that call, nothing more.
+namespace {
+void* MakeOne(CEnumMediaTypes* from)
+{
+    return new CEnumMediaTypes(*from);
+}
 }

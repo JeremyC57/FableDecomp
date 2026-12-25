@@ -192702,7 +192702,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cb1f20'
-        Module = '_unattributed'
+        Module = 'global'
         Source = '00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp'
         TestSource = '00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20_test.cpp'
         PassPattern = '00cb1f20_TEST PASS'
@@ -200215,7 +200215,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cab6d0'
-        Module = 'CBufferedReader_00cab6d0'
+        Module = 'CMediaSample'
         Source = '00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp'
         TestSource = '00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0_test.cpp'
         PassPattern = '00cab6d0_TEST PASS'
@@ -205122,7 +205122,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00cab120'
-        Module = 'CVtable_012bf6bc'
+        Module = 'CEnumMediaTypes'
         Source = '00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp'
         TestSource = '00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120_test.cpp'
         PassPattern = '00cab120_TEST PASS'
@@ -352576,6 +352576,7 @@ $catalog = @(
         Module = 'CBaseAllocator'
         Source = '00/ca/CBaseAllocator_CBaseAllocator_00cac570.cpp'
         TestSource = '00/ca/CBaseAllocator_CBaseAllocator_00cac570_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00cac570_TEST PASS'
     }
     [pscustomobject]@{
@@ -373525,6 +373526,7 @@ $catalog = @(
         Module = 'CBaseFilter'
         Source = '00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp'
         TestSource = '00/ca/CBaseFilter_QueryInterface_00ca62d0_test.cpp'
+        CompilerFlags = '/O2 /Oy /W3 /EHsc'
         PassPattern = '00ca62d0_TEST PASS'
     }
     [pscustomobject]@{

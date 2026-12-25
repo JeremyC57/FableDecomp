@@ -1,0 +1,11 @@
+??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+??0CRendererPosPassThru@@QAE@PBGPAUIUnknown@@PAJPAUIPin@@@Z
+??_GCEnumMediaTypes@@UAEPAXI@Z
+??_GCMediaSample@@UAEPAXI@Z
+?Alloc@CMemAllocator@@MAEJXZ
+?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z
+?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z
+?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z
+?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z

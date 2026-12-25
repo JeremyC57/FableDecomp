@@ -1,0 +1,5 @@
+LEAFEQ_EH funclet: label $L1298 in HEAD, $L1320 in new, at section 1 (.text$x) +0x0
+LEAFEQ_EH map line used: ?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z -> ?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z
+LEAFEQ_EH map line used: __ehhandler$?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z -> __ehhandler$?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z
+LEAFEQ_EH other functions in the objects, not compared: 4 in HEAD, 4 in new
+LEAFEQ PASS (--eh: leaf 171 bytes, 2 tied and 0 named sections, 57 bytes, 12 relocations, 2 map lines used)

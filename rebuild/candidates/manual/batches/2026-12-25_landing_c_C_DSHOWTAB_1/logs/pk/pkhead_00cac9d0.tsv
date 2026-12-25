@@ -1,0 +1,10 @@
+# leaf ?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??0CCritSecAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CAllocatorSampleList@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0IMemAllocatorCallbackTemp@@QAE@XZ
+NEQ	NEQ	00ca9d00	b,c	pickany	5	108	n	n	??1CBaseAllocator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	111	-	n	n	??0CBaseAllocator@@QAE@PAUIUnknown@@PAJ@Z
+NOADDR	NOADDR	-	-	pickany	127	-	n	n	??0CMemAllocator@@QAE@PAUIUnknown@@PAJ@Z
+EQ	EQ	00cabc60	b,c	pickany	30	30	n	y	??_GCMemAllocator@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	static	11	-	n	n	$L569
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z

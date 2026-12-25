@@ -1,0 +1,5 @@
+00cac640.obj ??_7CMediaSample@@6B@ retail 012bf6e0 slots 22 OK notes 0
+  BOUND 012bf6e0 from the landed bindings; stored by the instruction at 00ca8fe0, 00cab6d8, 00cab729
+  21 OK 00cab6d0 ??_ECMediaSample@@UAEPAXI@Z ??_G by name
+  END next table 012bf738 starts here, stored by the instruction at 00ca96b6
+GATE2 OK

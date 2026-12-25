@@ -24113,9 +24113,9 @@ address	symbol	status	leaf_given
 00cab160	?Next@CEnumMediaTypes@@UAGJKPAPAU_AMMediaType@@PAK@Z	RELOCATION_MATCH	?Next@CEnumMediaTypes
 00cab2b0	?Skip@CEnumMediaTypes@@UAGJK@Z	RELOCATION_MATCH	?Skip@CEnumMediaTypes
 00cab370	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	RELOCATION_MATCH	??0CBasePin@@QAE@PADPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
-00cab6d0	??_GCBufferedReader_00cab6d0@@UAEPAXI@Z	RELOCATION_MATCH	`scalar deleting destructor'
+00cab6d0	??_GCMediaSample@@UAEPAXI@Z	RELOCATION_MATCH	??_GCMediaSample@@UAEPAXI@Z
 00cabe00	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z	RELOCATION_MATCH	??0CEnumPins@@QAE@PAVCBaseFilter@@PAV0@@Z
-00cabf70	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	RELOCATION_MATCH	??0CEnumMediaTypes
+00cabf70	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	RELOCATION_MATCH	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z
 00cac070	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z	RELOCATION_MATCH	??0CBasePin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBGW4_PinDirection@@@Z
 00cac260	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	RELOCATION_MATCH	??0CBaseInputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
 00cac300	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z	RELOCATION_MATCH	??0CDynamicOutputPin@@QAE@PAGPAVCBaseFilter@@PAVCCritSec@@PAJPBG@Z
@@ -24131,7 +24131,7 @@ address	symbol	status	leaf_given
 00cacd90	?GetTypeInfo@CBaseDispatch@@QAGJABU_GUID@@IKPAPAUITypeInfo@@@Z	RELOCATION_MATCH	?GetTypeInfo@CBaseDispatch
 00cad290	?GetTypeInfoCount@CMediaPosition@@UAGJPAI@Z	MATCH	?GetTypeInfoCount@CMediaPosition
 00cad2b0	?GetTypeInfo@CMediaPosition@@UAGJIKPAPAUITypeInfo@@@Z	RELOCATION_MATCH	?GetTypeInfo@CMediaPosition
-00cad300	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	RELOCATION_MATCH	?Invoke@CMediaPosition
+00cad300	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	RELOCATION_MATCH	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z
 00cad380	?NonDelegatingQueryInterface@CPosPassThru@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?NonDelegatingQueryInterface@CPosPassThru
 00cad400	?GetPeer@CPosPassThru@@AAEJPAPAUIMediaPosition@@@Z	RELOCATION_MATCH	?GetPeer@CPosPassThru
 00cad460	?GetPeerSeeking@CPosPassThru@@AAEJPAPAUIMediaSeeking@@@Z	RELOCATION_MATCH	?GetPeerSeeking@CPosPassThru
@@ -24196,7 +24196,7 @@ address	symbol	status	leaf_given
 00cb1bd0	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CopyMediaType@@YGJPAU_AMMediaType@@PBU1@@Z
 00cb1d60	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z	RELOCATION_MATCH	??0CMediaType@@QAE@ABU_AMMediaType@@PAJ@Z
 00cb1e50	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABU_AMMediaType@@@Z
-00cb1f20	?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	RELOCATION_MATCH	FreeComRecord_00cb1f20
+00cb1f20	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	RELOCATION_MATCH	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
 00cb1f70	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z	RELOCATION_MATCH	?CreateMediaType@@YGPAU_AMMediaType@@PBU1@@Z
 00cb2020	?Set@CMediaType@@QAEJABV1@@Z	RELOCATION_MATCH	?Set@CMediaType@@QAEJABV1@@Z
 00cb2670	?GetCandidateList@@YIKPAUHIMC__@@KPAPAUtagCANDIDATELIST@@@Z	RELOCATION_MATCH	?GetCandidateList@@
@@ -34437,3 +34437,11 @@ address	symbol	status	leaf_given
 004d9489	??_GCCameraCollisionDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCameraCollisionDef@@UAEPAXI@Z
 004da7d1	??_GCVillageMemberDef@@UAEPAXI@Z	RELOCATION_MATCH	??_GCVillageMemberDef@@UAEPAXI@Z
 004e0d33	?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z	RELOCATION_MATCH	?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+00ca61d0	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	RELOCATION_MATCH	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+00ca62d0	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	RELOCATION_MATCH	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z
+00ca7360	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	RELOCATION_MATCH	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z
+00cab120	??_GCEnumMediaTypes@@UAEPAXI@Z	RELOCATION_MATCH	??_GCEnumMediaTypes@@UAEPAXI@Z
+00cac170	?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	RELOCATION_MATCH	?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z
+00cac640	?Alloc@CMemAllocator@@MAEJXZ	RELOCATION_MATCH	?Alloc@CMemAllocator@@MAEJXZ
+00cac9d0	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	RELOCATION_MATCH	?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z
+00cafce0	??0CRendererPosPassThru@@QAE@PBGPAUIUnknown@@PAJPAUIPin@@@Z	RELOCATION_MATCH	??0CRendererPosPassThru@@QAE@PBGPAUIUnknown@@PAJPAUIPin@@@Z

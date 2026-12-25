@@ -1,0 +1,6 @@
+??_7CBufferedReader_00cab6d0@@6B@	012bf6e0
+??_7CVtable_012bf6bc@@6B@	012bf6bc
+??_GCBufferedReader_00cab6d0@@UAEPAXI@Z	00cab6d0
+?FreeBuffer@CBufferedReader_00cab6d0@@QAEXPAX@Z	00cb1f20
+?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	00cb1f20
+?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	00cad300

@@ -1,0 +1,8 @@
+moves 5 expected 5
+
+MOVE	00cab120	standin	->	agree_std	1	??_GCEnumMediaTypes@@UAEPAXI@Z
+MOVE	00cab6d0	standin	->	agree_std	1	??_GCMediaSample@@UAEPAXI@Z
+MOVE	00cb1f20	split_unknown	->	agree_std	1	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+MOVE	012bf6bc	split_unknown	->	agree_unverified	1	
+MOVE	012bf6e0	split_unknown	->	agree_descriptive	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
