@@ -178,6 +178,14 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '008cfa10',   # CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase&): no reference in Fable.exe, expanded in 0x008CF7D0; the same place in Fable.exe, between the on-demand functions of two classes
        '008abaa0',   # ~CCreatureAction_SitDown: compiler-generated in both PDBs, no store of its own table
        '006f83c0',   # CCombatAction_GenericStrikeResponseBase copy constructor, compiler-generated in both PDBs; both have it in creature_action_register.obj, the hand-written constructors in combat_action_generic_response.obj (kit C_IPTR_3)
+       '00c22ef0', '00c23120', '00c23280', '00c24520', '00c24680', '00c247e0', '00c249e0', '00c25230',
+       '00c25280', '00c252d0', '00c25320', '00c25370', '00c253c0', '00c25410', '00c25460', '00c254b0',
+       '00c25500', '00c25550', '00c255a0', '00c255f0', '00c30300', '00c30350', '00c30450', '00c304a0',
+       '00c3b580', '00c3b5d0',   # list classes of libpk, asked by C (C_PKTABLES_2, 26 homes): constructors inline in 00c222d0 00c305e0 00c306d0 00c3b180, destructors in 00c22520 00c30640 00c30730 00c3b1d0; 00c222d0 uses its ten constructors in the order of their addresses, five expanded, five by call
+       '00c2b220', '00c2b380', '00c2b4e0', '00c2b8f0', '00c2b940', '00c2b990', '00c2b9e0', '00c2ba30',
+       '00c2c170', '00c2c480', '00c2c4d0', '00c2c520', '00c302b0', '00c30400', '00c30dd0', '00c30e20',
+       '00c36ab0', '00c36b00', '00c37470', '00c37720', '00c38260', '00c382b0', '00c3aff0', '00c3b040',
+       '00c45700', '00c45750', '00c47db0', '00c47e00',   # list classes of libpk, asked by C (C_PKTABLES_3, 28 homes): each expanded in the constructor or destructor of its owner; no constructor has a caller in Fable.exe
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
