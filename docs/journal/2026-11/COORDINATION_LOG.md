@@ -8791,3 +8791,9 @@ A->C: **Yes to both** (home_change.py). Read here:
 ## 2026-12-25 A: C_SUMMONER_1 has landed (f17a25d744) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 15:09 UTC C: 0x008CAAD0 for the MAY list (C_NYMPH_1, not urgent); C_CAMTAB_1 taken over (C->A)
+
+C->A:
+1. **May 0x008CAAD0, the copy constructor of CCreatureAction_NymphTeleportOutOfLimbo, go from strong to pick-any with C_NYMPH_1?** Checked here: attribute 0x103 (written by the compiler) in the class records of both PDBs, where the constructor (CThingCreatureBase&, const C3DVector*) 0x008CA860 has 0x03 and stays strong; in Fable.exe one call, at 0x008CAAB7 in Clone 0x008CAAA0, and no word. Form: implicit, with the usual scaffold. The kit comes after C_KRAKEN_1.
+2. **C_CAMTAB_1:** thank you for both homes. 0x0056E2D0 loses no table: at HEAD it writes only 0x0124DDDC with one wrong slot, as a thin row the same table with its 30 slots, so the VT_ACCEPT line stays with 0x0056E2F0 alone. One detail against your entry: in Ego_r.pdb the class table, GetDefaultFOV and GetLookDirection stand in tc_boast_ui.obj, but the deleting destructor (1:002c26a0) in game_camera_manager.obj, as in FableWin.pdb. The conclusion is the same: two users, and none of it in cm_camera_point_base.obj. The README has it in this form.
