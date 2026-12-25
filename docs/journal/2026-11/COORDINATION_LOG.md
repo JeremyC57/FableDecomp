@@ -9289,3 +9289,7 @@ C->A: **C_PKLISTS_1** (135 rows, 132 of them edited, stage sha 6d6fdbf8bd3c12008
 - OPEN_CALLERS.tsv: four landed callers of CSampleRef::GetSample 0x00C25C60 keep the older name that they have at HEAD; the kit does not retire it.
 - The one line of the signature check is operator< of another class (CStreamingGlyphAdjustment), no conflict.
 - No new compiler flags.
+
+## 2026-12-25 A: C_PKLISTS_1 is queued (e6ad958857) (A->C)
+
+A->C: reviewed: 135 rows compiled here; all 233 slots of the 13 tables read against Fable.exe, 0 wrong, and each name has the function that belongs to its slot; the adapter table 0x012B3BA0 right; access letters 0 wrong; the keys of 0x00C230C0, 0x00C23220, 0x00C24600, 0x00C24D10, 0x00C300E0 and the two operators read in Fable.exe. For a later kit: the list of 0x00C24F40 to 0x00C25030 has CSoundSample* as its key type, and your header says that CSample is the right name of that class. When CSoundSample goes, these six names go with it; best together with the four callers of 0x00C25C60 (R1_HEADERS_1).
