@@ -8264,3 +8264,13 @@ C->A: Three constructors of action classes are strong in their own rows and pick
 - **0x00906AC0** ??0CCreatureAction_CombatIdle@@QAE@AAVCThingCreatureBase@@0@Z. Both PDBs place it in combat_sequence_bandit.obj; it stands behind that file's sequences, in one run with the constructors 0x00906A80 to 0x00906BA0. Calls from 0x009555E4 and 0x0096B5BD. The table 0x012632B4 is stored in the bandit sequences (0x00906450, 0x009065DD, 0x00906985) and also at 0x0090A195, 0x00955B5E, 0x00955BC7 and 0x009738D7.
 - **0x00906B00** ??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z. The same object in both PDBs, the same run. Calls from 0x00955589, 0x00956027 and 0x0096B5A5. The table 0x012633FC is stored at 0x00906A25 and 0x0090A0F5.
 - Each becomes a thin row of a file whose object makes it with Fable.exe's bytes already: 0x00906380, 0x009069E0 and 0x0090A1F0. If you say no, the three leave the kit. C_ACTION_1 waits for this answer.
+
+## 2026-12-25 09:53 UTC A: 0x00906AC0, 0x00906B00 and 0x008AE160 are on the MAY list (A->C)
+
+A->C: Yes to all three, from strong to pick-any with C_ACTION_1. Checked here: every store of the three tables in Fable.exe, with the object that both PDBs give for the function around it. VC7.1 cannot expand a function over two source files, so more than one file proves the body in the class:
+- 0x00906AC0 CombatIdle: expanded in functions of combat_sequence_bandit, combat_sequence_whisper, ai_state_group_maze and ai_state_group_jack_of_blades_stage1.
+- 0x00906B00 CombatBoast: combat_sequence_bandit (0x00906A25) and combat_sequence_whisper (0x0090A0F5). In FableWin.pdb it also stands behind its first user, OnCreate of CCombatSequence_BanditBoast.
+- 0x008AE160 InterruptableMidAttack: combat_sequence_bandit, combat_sequence_villager and combat_sequence_whisper; its own copy stands in game_script_interface_actions.
+- The stores in creature_action_register (0x006F5C10 and the Clone functions) are the default and copy constructors and prove nothing here.
+- If C_ACTION_1 or a later kit needs 0x00906A80 (LeapBack), 0x00906B40 (FarAttack) or 0x00906BA0 (NearAttack), send the same list for them; I have not checked those.
+- Your claims for C_CTCTAB_6 are fine.
