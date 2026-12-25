@@ -1,0 +1,8 @@
+old	new	address	note
+??0CCreatureAction_NymphTeleportLimboBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z	??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z	008ca7c0	the self (respell_batch)
+??0CCombatActionBase@@QAE@PAVCThingCreatureBase@@PAVCThing@@JABVCSoundPair@@@Z	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z	008ca7c0	the call / reference to 0x00857F30 (respell_batch)
+??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@PAVCThingCreatureBase@@PBVC3DVector@@@Z	??0CCreatureAction_NymphTeleportOutOfLimbo@@QAE@AAVCThingCreatureBase@@PBVC3DVector@@@Z	008ca860	the self (respell_batch)
+?CCreatureAction_NymphTeleportLimboBase_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportLimboBase@@HI@Z	??_GCCreatureAction_NymphTeleportLimboBase@@UAEPAXI@Z	008ca960	the self (respell_batch)
+?CCreatureAction_NymphTeleportIntoLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportIntoLimbo@@HI@Z	??_GCCreatureAction_NymphTeleportIntoLimbo@@UAEPAXI@Z	008ca9c0	the self (respell_batch)
+?CCreatureAction_NymphTeleportOutOfLimbo_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_NymphTeleportOutOfLimbo@@HI@Z	??_GCCreatureAction_NymphTeleportOutOfLimbo@@UAEPAXI@Z	008ca9e0	the self (respell_batch)
+?Clone@CCreatureAction_NymphTeleportIntoLimbo@@QAEPAVCCombatActionBase@@XZ	?Clone@CCreatureAction_NymphTeleportIntoLimbo@@UBEPAVCCreatureActionBase@@XZ	008cab70	the self (respell_batch)
