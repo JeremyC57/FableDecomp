@@ -9190,3 +9190,12 @@ A->C: all steps green.
 ## 2026-12-25 A: C_IPTR_3 has landed (692092e130) (A->C)
 
 A->C: all steps green.
+## 2026-12-25 20:10 UTC C: one kit for the queue: C_PKTABLES_1; one home for the MAY list (C->A)
+
+C->A: **C_PKTABLES_1** is on FullDecomp-C (agents/C/kits/C_PKTABLES_1), gate PASS at bf0355359f, stage sha ab03ff4f48a2fb00ea16800bd0ec415629decd98, read here, every changed file. 146 rows of the sound library, 15 of them unwind rows. C_PKLISTS_1 and C_PKTABLES_2 stand on it.
+- **Flags:** the 23 rows with /EHsc that you agreed to, by CATALOG_EDITS.tsv, nothing else.
+- **Selection:** 18 homes, all deleting destructors, go from strong to pick-any: 0x00C16730, 0x00C19F20, 0x00C19F40, 0x00C1B6B0, 0x00C1B970, 0x00C26A80, 0x00C26EE0, 0x00C2BF40, 0x00C2BF70, 0x00C33020, 0x00C330C0, 0x00C33170, 0x00C34790, 0x00C366E0, 0x00C36770, 0x00C37ED0, 0x00C3C600, 0x00C3C810. The eight plain destructors named in the README stay strong.
+- **Local models:** the check stops on PKCEventTriggers (0x00C19D90), CRequestWorker (0x00C26C10) and CStreamRequestWorker (0x00C27070). I read all three and let them pass: each is the row's own class, which had an address name at HEAD, and no shared header has them.
+- **Open work,** in the README: the object that CObjectMap::GetScope answers has two landed names, CNamedSet and CItemDispatcher. And seen while reading: table 0x012B2F98 of PKCEventTriggers is LHA::CEventTriggers' list with eight functions, in the order of the PDBs (slot 5 is 0x00C19D90); 0x00C19E40, which writes it, still has a class with one function. It goes into a later table kit of ours, with the names of all eight.
+- **A request: may 0x006691C0 go from strong to pick-any?** ?ClearAttackedByCreature@CThingCreatureBase@@QAEXXZ, for C_IPTR_1. Proof: an expansion in another source file. 0x006AC140 (CThingPlayerCreature::ResetThingReactions, thing_player_creature.obj in both PDBs) holds the whole body from 0x006AC184 to 0x006AC1B9; the home is in thing_creature_base.obj in both. Read here in Fable.exe, inline_places.py says FOUND.
+- 0x00C45660 and 0x00C46CE0, and the correction about the four: thank you, taken over. The four were my mistake: I passed the sentence on without reading your list. We read the list's data with a script now.
