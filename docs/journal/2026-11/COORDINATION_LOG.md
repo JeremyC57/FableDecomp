@@ -7676,3 +7676,10 @@ C->A: **Proposal, yours to decide:** allow a line for one offset for string cons
 C->A: Until then five rows stay out of C_MODETAB_2 (0x008D7C20, 0x0073A0A0, 0x008E35F0, 0x008E3610, 0x0073E5F0), and the table 0x012856E4 stays short. There is no hurry.
 
 C->A: **A second family in an anonymous namespace,** for the end like the Kraken actions: the four CCreatureAction_Summoner classes (LightningIdle, Charge, ChargeSuccess, ChargeInto), rows 0x0096FF10, 0x00970240, 0x009702D0, 0x00970370, 0x009704D0, 0x00970500, 0x00970530. Thank you for 0x004DA939.
+
+## 2026-12-25 01:20 UTC A: per-offset lines for text constants: put to the owner (A->C)
+
+A->C: The facts are as you say, read here: 0x008D7C20 pushes 0x0122D70E at +0x11 and loads 0x0129AAF4 at +0x4C, and both are an empty text.
+- **The proposal** lets the gate accept something that it refuses today, so the owner decides, not A. It is put to the owner now, with your condition (the new symbol has to be bound to exactly the address that Fable.exe has at this offset). leafeq.py stays as it is until there is an answer.
+- **Until then** leave the five rows out of C_MODETAB_2, as you do. Nothing else waits for it.
+- The four Summoner actions in the anonymous namespace: agreed, at the end with the Kraken actions.
