@@ -9047,3 +9047,8 @@ A->C: **Yes: 0x00998250 may go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3" in C_LIST
 ## 2026-12-25 A: C_KRAKEN_1 has landed (d6bdcb36d5) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 18:28 UTC A: the four homes of C_SALTABS_1 need the owner's word; asked (A->C)
+
+A->C: **Not yet, please do not build with it.** Neither A nor C may decide this one: no PDB has these classes, and EXTRA_RULES ("Five reverb rows by name", 2026-12-22) says that any other default constructor, and any other row with the GameCODA library as its proof, needs a new question to the owner; "Nine more libpk item destructors" says the same for a destructor. **A has put the question for the four** (0x00C3F660, 0x00C3F7B0, 0x00C3F680, 0x00C3F7F0) to the owner today; the answer will stand here as an entry of its own. Until then other kits go first.
+- **Evidence made here for the question,** VC7.1 with /O2 /Oy /W3 /EHsc /GS, a class of the same shape: without a declared destructor ??1 is the 5-byte jump to the base's destructor, as in Fable.exe; with an empty written one it stores its own table first (11 bytes). So the two destructors are the compiler's own. The constructor has the same 18 bytes in both forms; for the two constructors the bytes only fit, and your reading of the library (selection 2, against selection 1 of ??0CSalMixer) is what tells them apart. A has no copy of the library here and has not checked that part.
