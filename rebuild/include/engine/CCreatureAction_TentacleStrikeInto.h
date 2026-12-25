@@ -22,6 +22,15 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_TentacleStrikeInto : public CCombatActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEINTO_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+#ifdef FABLE_RETAIL_CCREATUREACTION_TENTACLESTRIKEINTO_INLINE_CTOR
+    CCreatureAction_TentacleStrikeInto(CThingCreatureBase& creature) : CCombatActionBase(creature, 150, CSoundPair()) { }
+#else
+    CCreatureAction_TentacleStrikeInto(CThingCreatureBase& creature);   // 0x009252C0
+#endif
+#endif
 public:
     virtual void FinishAction();                                          // slot 4 0x008CF700 ?FinishAction@CCreatureAction_TentacleStrikeInto@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00925C40 ?Clone@CCreatureAction_TentacleStrikeInto@@UBEPAVCCreatureActionBase@@XZ
@@ -32,8 +41,8 @@ public:
     CTCKrakenTentacle* PTCTentacle;                          // +0x114
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_TentacleStrikeInto) == 0x118);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_TentacleStrikeInto, PTCTentacle) == 0x114);
+FABLE_STATIC_ASSERT_AT(35, sizeof(CCreatureAction_TentacleStrikeInto) == 0x118);
+FABLE_STATIC_ASSERT_AT(36, offsetof(CCreatureAction_TentacleStrikeInto, PTCTentacle) == 0x114);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_TentacleStrikeInto {

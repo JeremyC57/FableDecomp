@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCountedPointer_CModeSitBase@@QAE@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CModeSitBase@@QAE@XZ

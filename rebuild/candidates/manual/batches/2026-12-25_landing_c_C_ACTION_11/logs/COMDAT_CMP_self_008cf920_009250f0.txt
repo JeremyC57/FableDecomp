@@ -1,0 +1,8 @@
+selection	2	2	same
+size	50	50	same
+value	0	0	same
+bytes	e0bcb39870d07e5f072ecb2e378ba2ceeb870e0b	e0bcb39870d07e5f072ecb2e378ba2ceeb870e0b	same
+relocs	2	2	same
+  reloc	+1f	type 20	??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z
+  reloc	+25	type 6	??_7CCreatureAction_TentacleIdle@@6B@
+IDENTICAL

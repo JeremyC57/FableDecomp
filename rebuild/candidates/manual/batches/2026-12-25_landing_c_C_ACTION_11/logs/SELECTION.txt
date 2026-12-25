@@ -1,0 +1,12 @@
+SELECTION_CHANGE 008abaa0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CCreatureAction_SitDown@@UAE@XZ
+SELECTION_CHANGE 008cc370 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_SheatheWeapons@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008cc4c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerUnsheatheStrike@@UAEPAXI@Z
+SELECTION_CHANGE 008cc4e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z
+SELECTION_CHANGE 008cf920 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008cf990 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TentacleStrikeLoop@@QAE@AAVCThingCreatureBase@@J@Z
+SELECTION_CHANGE 008cfa10 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 008cfae0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_TentacleStrikeLoop@@UAEPAXI@Z
+SELECTION_CHANGE 008e4b80 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 00925250 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE 009252c0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z
+SELECTION_CHANGE summary: 29 rows measured, 18 unchanged, 11 changed, 0 not measured

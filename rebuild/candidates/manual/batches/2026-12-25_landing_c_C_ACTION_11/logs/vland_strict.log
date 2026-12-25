@@ -1,0 +1,15 @@
+addr       parity           behav  name
+008cfac0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  008cfac0 RELOCATION_MATCH CCreatureAction_TentacleIdle::??_GCCreatureAction_TentacleIdle@@UAEPAXI@Z
+addr       parity           behav  name
+008e4de0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  008e4de0 RELOCATION_MATCH CCreatureAction_SummonerDead::??_GCCreatureAction_SummonerDead@@UAEPAXI@Z
+addr       parity           behav  name
+008cfb00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  008cfb00 RELOCATION_MATCH CCreatureAction_TentacleStrikeOutOf::??_GCCreatureAction_TentacleStrikeOutOf@@UAEPAXI@Z

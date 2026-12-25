@@ -1,0 +1,12 @@
+orphan check: 7 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13847 live self addresses added)
+orphan check: 7 symbols lose their last address
+orphan check: 841 landed candidate objects
+orphan check: preprocessor cache 897 hits, 20 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 841 hits (76 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CCreatureAction_SitDown@@QAE@PAVCThingCreatureBase@@PAVCAnimationEntry@@UCCountedPointer_CModeSitBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CPhysicsMeshInfo@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CPhysicsMeshInfo_Derived_008abaa0@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GSPairCPhysicsMeshInfoCountedPointer_008ac330@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerSheatheWeapon_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerSheatheWeapon@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_SummonerUnsheatheStrike_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_SummonerUnsheatheStrike@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCreatureAction_TentacleStrikeLoop_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_TentacleStrikeLoop@@HI@Z: 0 landed objects define or reference it, 0 not cleared

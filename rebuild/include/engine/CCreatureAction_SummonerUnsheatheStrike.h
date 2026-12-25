@@ -31,6 +31,11 @@ class CAnimationEntry;
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_SummonerUnsheatheStrike : public CCreatureAction_UnsheatheWeapons {
+#ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERUNSHEATHESTRIKE_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_SummonerUnsheatheStrike();   // 0x008CBEE0
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x008CB6E0 ?PerformAction@CCreatureAction_SummonerUnsheatheStrike@@UAEXXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008CC650 ?Clone@CCreatureAction_SummonerUnsheatheStrike@@UBEPAVCCreatureActionBase@@XZ
@@ -41,7 +46,7 @@ public:
 public:
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerUnsheatheStrike) == 0x118);
+FABLE_STATIC_ASSERT_AT(44, sizeof(CCreatureAction_SummonerUnsheatheStrike) == 0x118);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_SummonerUnsheatheStrike {

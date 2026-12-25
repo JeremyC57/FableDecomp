@@ -11,8 +11,13 @@
 class CThingCreatureBase;
 class CCreatureAction_SheatheWeapons : public CCombatActionBase {
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_SHEATHEWEAPONS_INLINE_CTOR
+    // Opt-in (account C, 2026-12-25), off by default: the constructor where Fable.exe expands it (0x008CBF00).
+    CCreatureAction_SheatheWeapons(CThingCreatureBase& creature) : CCombatActionBase(creature, 0, CSoundPair()), PlayedSound(false) { }
+#else
     CCreatureAction_SheatheWeapons(CThingCreatureBase& creature);        // 0x008CC370
-#ifdef FABLE_RETAIL_CAISTATEGROUP_GOSSIP
+#endif
+#if defined(FABLE_RETAIL_CAISTATEGROUP_GOSSIP) || defined(FABLE_RETAIL_VT_CCREATUREACTION_SHEATHEWEAPONS)   // VT_ (account C, 2026-12-25): the whole class table
     // Retail opt-in (Codex pass22,row0090E5D0): both original complete class records.
     virtual void Initialise();
     virtual void PerformAction();

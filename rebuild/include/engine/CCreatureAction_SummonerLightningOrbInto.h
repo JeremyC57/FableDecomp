@@ -24,6 +24,13 @@ public:
     // destructor the compiler makes (??1CCreatureAction_SummonerLightningOrbInto@@UAE@XZ); a declaration gives the call.
     virtual ~CCreatureAction_SummonerLightningOrbInto();                 // 0x00719C30
 #endif
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO
+    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+    virtual CCreatureActionBase* Clone() const;                          // slot 11 0x008CC5A0
+    virtual void PerformAction();                                        // slot 3 0x008CB1A0
+    virtual void FrameUpdate();                                          // slot 56 0x008CAD50
+    virtual void FinishAction();                                         // slot 4 0x008CABE0
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERLIGHTNINGORBINTO_FINISHACTION
     // Add-only opt-in (agent BEH41, uFA: row 0x008CABE0): Ego_r + FableWin ?FinishAction@CCreatureAction_SummonerLightningOrbInto@@UAEXXZ
     // (public virtual, vftable slot 4). Declaration only; the includer defines FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.

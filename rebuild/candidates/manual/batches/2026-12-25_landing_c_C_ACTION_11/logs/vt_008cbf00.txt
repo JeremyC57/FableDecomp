@@ -1,0 +1,5 @@
+008cbf00.obj ??_7CCreatureAction_SheatheWeapons@@6B@ retail 01282cec slots 81 OK notes 0
+  0 OK 008cc3f0 ??_ECCreatureAction_SheatheWeapons@@UAEPAXI@Z ??_G bytes EQ (30)
+008cbf00.obj ??_7CCreatureAction_SummonerSheatheWeapon@@6B@ retail 0128360c slots 81 OK notes 0
+  0 OK 008cc4e0 ??_ECCreatureAction_SummonerSheatheWeapon@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

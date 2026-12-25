@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+008cf920.obj : error LNK2005: "public: __thiscall CCreatureAction_TentacleIdle::CCreatureAction_TentacleIdle(class CThingCreatureBase &)" (??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z) already defined in 008cf610.obj
+008cfa10.obj : error LNK2005: "public: __thiscall CCreatureAction_TentacleStrikeOutOf::CCreatureAction_TentacleStrikeOutOf(class CThingCreatureBase &)" (??0CCreatureAction_TentacleStrikeOutOf@@QAE@AAVCThingCreatureBase@@@Z) already defined in 008cf7d0.obj
+008cfac0.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_TentacleRise::FinishAction(void)" (?FinishAction@CCreatureAction_TentacleRise@@UAEXXZ) already defined in 008cf610.obj
+008e4b80.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerDead::CCreatureAction_SummonerDead(class CThingCreatureBase &)" (??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z) already defined in 008dfef0.obj
+008e4de0.obj : error LNK2005: "public: virtual void __thiscall NCreatureMode::CModeSummonerDie::FrameUpdate(void)" (?FrameUpdate@CModeSummonerDie@NCreatureMode@@UAEXXZ) already defined in 008dfef0.obj
+00925250.obj : error LNK2005: "public: __thiscall CCreatureAction_TentacleRise::CCreatureAction_TentacleRise(class CThingCreatureBase &)" (??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z) already defined in 00925170.obj
+009252c0.obj : error LNK2005: "public: __thiscall CCreatureAction_TentacleStrikeInto::CCreatureAction_TentacleStrikeInto(class CThingCreatureBase &)" (??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z) already defined in 009251e0.obj
+008cfb00.obj : error LNK2005: "public: virtual void __thiscall CCreatureAction_TentacleStrikeLoop::FinishAction(void)" (?FinishAction@CCreatureAction_TentacleStrikeLoop@@UAEXXZ) already defined in 008cf7d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ACTION_11\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

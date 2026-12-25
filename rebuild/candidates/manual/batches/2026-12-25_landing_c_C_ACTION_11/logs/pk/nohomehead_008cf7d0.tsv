@@ -1,0 +1,10 @@
+??$GetInterface@VCTCKrakenTentacle@@@CThing@@QAE_NPAPAVCTCKrakenTentacle@@J@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_TentacleStrikeLoop@@UAE@XZ
+??1CCreatureAction_TentacleStrikeOutOf@@UAE@XZ
+??C?$CDefPointer@$$CBVCKrakenTentacleDef@@@@QBEPBVCKrakenTentacleDef@@XZ
+?GetConstantFPS@CMainGameComponent@@SIJXZ
+?GetPItem@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetTentacle@CCreatureAction_TentacleStrikeLoop@@QBEPAVCTCKrakenTentacle@@XZ
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QAEPAU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

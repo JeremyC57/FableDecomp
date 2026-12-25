@@ -1,0 +1,6 @@
+# leaf ??_GCCreatureAction_SummonerDead@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?GetType@CClass@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CSoundPair@@QAE@XZ
+EQ	EQ	008e4b80	b,c	pickany	53	53	n	n	??0CCreatureAction_SummonerDead@@QAE@AAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_SummonerDead@@UAE@XZ
+EQ	EQ	008dfef0	b,c	strong	94	94	n	n	?FrameUpdate@CModeSummonerDie@NCreatureMode@@UAEXXZ
