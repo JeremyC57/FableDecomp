@@ -1,0 +1,6 @@
+address	head_leaf	new_leaf	map_old	map_new
+004df14b	??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z	??0CTCDPhysicalObstruction@@QAE@AAVCThing@@@Z
+004e160c	??1CTCDPhysicalObstruction@@UAE@XZ	??1CTCDPhysicalObstruction@@UAE@XZ	??1CThingPointerVector@@QAE@XZ	??1?$vector@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+00731bf0	?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z	?FrameUpdate@CTCSpotLight@@UAEXXZ	?GetPLocalSeed@CTCBase@@QAEPAKXZ	?GetPLocalSeed@CTCBase@@IBEPAKXZ
+00731d40	??0CTCSpotLight@@QAE@AAVCThing@@@Z	??0CTCSpotLight@@QAE@AAVCThing@@@Z
+00731db0	??1CTCSpotLight@@UAE@XZ	??1CTCSpotLight@@UAE@XZ

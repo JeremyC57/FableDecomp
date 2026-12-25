@@ -1,0 +1,259 @@
+# C_CTCBASE_1: every changed line against e3e2074ed5: 5 source files, 321 lines. X is the class the row declares.
+# lines	files	pattern
+19	5	- };
+10	3	- (empty line)
+6	2	- public:
+5	4	+ (empty line)
+5	3	- }
+4	4	+ #define FABLE_RETAIL_CTHING
+4	4	+ #include "engine/ETCInterfaceType.h"
+4	4	- class CThing;
+3	3	+ #define FABLE_RETAIL_CSPOTLIGHTDEF
+3	3	+ #define FABLE_RETAIL_CTCBASE
+3	3	+ #include "fable_string.h"
+3	2	- {
+2	2	+ #define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+2	2	+ #define FABLE_RETAIL_CTCSPOTLIGHT_BASES // ...
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+2	2	+ #define FABLE_RETAIL_VT_CTCSPOTLIGHT // ...
+2	2	+ #include "engine/CTCSpotLight.h"
+2	2	- #include "engine/CBaseClass.h" // ...
+2	2	- #include "engine/CCountedPointer.h"
+2	2	- #include "engine/CEnginePrimitiveHandle.h"
+2	2	- class CPrimitive;
+2	1	- virtual void OnAppearanceDraw();
+2	2	- virtual void v00();
+2	2	- virtual ~X();
+2	2	- virtual ~X(); // ...
+1	1	+ #define FABLE_RETAIL_CDEFPOINTER_RESET_ADOPT // ...
+1	1	+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+1	1	+ #define FABLE_RETAIL_CTCBASE_LOCALSEED // ...
+1	1	+ #define FABLE_RETAIL_CTCSPOTLIGHT_BASES
+1	1	+ #define FABLE_RETAIL_VT_CTCDPHYSICALOBSTRUCTION
+1	1	+ #define FABLE_RETAIL_VT_CTCDRIVERBASE
+1	1	+ #define FABLE_RETAIL_VT_CTCSPOTLIGHT
+1	1	+ #include "../src/compiled/00/4d/CTCDPhysicalObstruction_CTCDPhysicalObstruction_004df14b.cpp"
+1	1	+ #include "engine/CTCDPhysicalObstruction.h"
+1	1	+ #include "engine/CThing.h"
+1	1	- #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+1	1	- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
+1	1	- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_CLEAR_FORCEINLINE
+1	1	- #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_ORIGINAL_SCOPES_PASS22
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTER
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_FORCEINLINE
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_ADOPT
+1	1	- #define FABLE_RETAIL_CIVCOUNTEDPOINTER_RESET_FORCEINLINE
+1	1	- #define FABLE_RETAIL_DEF_CLASS_BASE
+1	1	- #define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29
+1	1	- #define FABLE_RETAIL_PROJECTILE_COUNTED_DTOR_PASS30
+1	1	- #define FABLE_RETAIL_PROJECTILE_COUNTED_RELEASE_PASS30
+1	1	- #define FABLE_RETAIL_PROJECTILE_HANDLE_SPEED_PASS30
+1	1	- #include "engine/C3DVector.h"
+1	1	- #include "engine/CBaseClassNonCopyable.h"
+1	1	- #include "engine/CDefPointer.h"
+1	1	- #include "engine/CTCBase.h" // ...
+1	1	- #include "fable_compiler.h"
+1	1	- class CAGraphicAppearanceComponent;
+1	1	- class CEnginePrimitivePrepareInfo;
+1	1	- class CGraphicAppearanceDrawInfo;
+1	1	- class CSpotLightDef;
+1	1	- class CSpotLightInfo;
+1	1	- class CTCGraphicAppearance;
+1	1	- namespace NGraphicAppearance {
+1	1	- struct CSpotLightInfo;
+1	1	- struct CThingConst;
+1	1	- virtual bool OnAppearanceDraw(CTCGraphicAppearance& appearance, const CGraphicAppearanceDrawInfo& info) = 0;
+1	1	- virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance& appearance, const NGraphicAppearance::CGraphicAppearanceDrawInfo& info);
+1	1	- virtual void Destroy(); // ...
+1	1	- virtual void OnAppearanceClear() = 0;
+1	1	- virtual void OnAppearanceClear();
+1	1	- virtual void v00(); // ...
+
+# lines that fit no pattern, in full: 186
+004df14b	- // Retry 10: RELOCATION_MATCH -- the vector modelled as STLport _Vector_base (m_pEnd an _STLP_alloc_proxy with its own ctor); three plain pointers put `mov ecx,edi` one store too early.
+004df14b	+ // TU: the compiler writes the implicit destructor 0x004E160C and the deleting destructor 0x004E15F0 beside the class table; both are thin rows of this file or have their own.
+004df14b	+ extern template std::vector<CIntelligentPointer<CThing> >::~vector();     // 0x004406D0
+004df14b	- struct CTCDriverBase {
+004df14b	-     unsigned char _body[0x8];                               // ParentThing +4, ToBeRemoved +8, IsInGlobalUpdateTCs +9
+004df14b	-     CTCDriverBase(CThing& parent);                    // 0x00771200
+004df14b	- template <class P> struct CAllocProxy {      // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
+004df14b	-     P p;
+004df14b	-     CAllocProxy(P v) : p(v) { }
+004df14b	-     operator P() const { return p; }
+004df14b	-     CAllocProxy& operator=(P v) { p = v; return *this; }
+004df14b	- template<class T> struct CRetailVector {                    // retail Dinkumware vector: 3 pointers
+004df14b	-     T* m_pFirst;
+004df14b	-     T* m_pLast;
+004df14b	-     CAllocProxy<T*> m_pEnd;
+004df14b	-     CRetailVector() : m_pFirst(0), m_pLast(0), m_pEnd(0) { }
+004df14b	- struct CIntelligentPointerThing {                           // CIntelligentPointer<CThing>, 8 bytes
+004df14b	-     void* __vftable;
+004df14b	-     void* PData;
+004df14b	- class CTCDPhysicalObstruction : public CTCDriverBase { public:
+004df14b	-     C3DVector                               StartPos;                   // +0x0c
+004df14b	-     C3DVector                               EndPos;                     // +0x18
+004df14b	-     long                                    LifeTimer;                  // +0x24
+004df14b	-     float                                   Radius;                     // +0x28
+004df14b	-     CRetailVector<CIntelligentPointerThing> ThingsToIgnoreObstruction;  // +0x2c
+004df14b	-     CEnginePrimitiveHandle                  line1;                      // +0x38
+004df14b	-     CEnginePrimitiveHandle                  line2;                      // +0x40
+004df14b	-     CEnginePrimitiveHandle                  line3;                      // +0x48
+004df14b	-     CTCDPhysicalObstruction(CThing& parent);
+004df14b	- CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing& parent)
+004df14b	-     : CTCDriverBase(parent)
+004df14b	+ CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing& parent_thing)
+004df14b	+     : CTCDriverBase(parent_thing)
+004e160c	- //   destructor, so it is folded into the CTCBase model here.
+004e160c	- // Pragma: optimize("s", on) -- the 0x4Dxxxx..0x4Exxxx band is a size TU (odd start address, vtable held in ebx).
+004e160c	- // Shape: no vtable store of the class's own (the class declares no destructor; VC7.1 drops the vtable reset in a
+004e160c	- //   compiler-generated destructor, which is emitted out of line here because the scalar deleting destructor calls it);
+004e160c	- //   members die in reverse order, each handle's inline destructor is Clear() (`GetRefCount() == 1` through the null-safe
+004e160c	- //   ternary count -- the size TU keeps `mov eax,[eax+4] / xor eax,eax ; cmp eax,1` -- then `Data = 0` = release + two
+004e160c	- //   zero stores) followed by the counted pointer's own null-tested release, then ~CBaseClass. The empty ctor and the
+004e160c	- //   qualified destructor call only make the TU emit the implicit destructor out of line.
+004e160c	- // The shared handle in place of a local model with an extra virtual: that model left a two-slot copy of the vftable 0x0122F598 (retail has one slot) here.
+004e160c	- #pragma optimize("s", on)
+004e160c	- class CThingPointerVector {                        // vector<CIntelligentPointer<CThing> >, 12 bytes in retail
+004e160c	-     void* _M_start;
+004e160c	-     void* _M_finish;
+004e160c	-     void* _M_end_of_storage;
+004e160c	-     ~CThingPointerVector();                        // 0x004406D0
+004e160c	- class CTCBase {
+004e160c	-     CThing* ParentThing;                           // +0x04
+004e160c	-     bool    ToBeRemoved;                           // +0x08
+004e160c	-     bool    IsInGlobalUpdateTCs;                   // +0x09
+004e160c	- class CTCDPhysicalObstruction : public CTCBase {
+004e160c	-     float                  StartPos[3];            // +0x0c (C3DVector)
+004e160c	-     float                  EndPos[3];              // +0x18 (C3DVector)
+004e160c	-     long                   LifeTimer;              // +0x24
+004e160c	-     float                  Radius;                 // +0x28
+004e160c	-     CThingPointerVector    ThingsToIgnoreObstruction; // +0x2c
+004e160c	-     CEnginePrimitiveHandle line1;                  // +0x38 (PDB +0x3c)
+004e160c	-     CEnginePrimitiveHandle line2;                  // +0x40 (PDB +0x44)
+004e160c	-     CEnginePrimitiveHandle line3;                  // +0x48 (PDB +0x4c)
+004e160c	-     CTCDPhysicalObstruction();
+004e160c	+ //   destructor, so the tail jump goes to ~CTCBase.
+004e160c	+ // Shape: no store of this class's table: the class declares no destructor and VC7.1 drops the store in a destructor of its own making. The members die in
+004e160c	+ //   reverse order, each handle's inline destructor clears it.
+004e160c	+ // TU: the file of the constructor 0x004DF14B stores the class table, and with it the compiler writes the deleting destructor and this implicit destructor; that file is
+004e160c	+ //   included with no code of its own.
+004e160c	- CTCDPhysicalObstruction::CTCDPhysicalObstruction()
+004e160c	- void DestroyPhysicalObstruction(CTCDPhysicalObstruction* p)
+004e160c	-     p->CTCDPhysicalObstruction::~CTCDPhysicalObstruction();
+00731bf0	- // CTCSpotLight::FrameUpdate() -- random-walk the accumulated flicker factor by the (overridden or def) flicker amount, kept between 1 - flicker and 1
+00731bf0	- // Leaf: ?CTCSpotLight_FrameUpdate@@YIXPAVCTCSpotLight@@@Z
+00731bf0	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00731BF0, 169 bytes (plain `ret`); `this` in ecx (written as a __fastcall free
+00731bf0	- // function over the engine header, as the landed CTCSpotLight::SetAngle 0x00731BE0).
+00731bf0	- // Callees: CTCBase::GetPLocalSeed @ 0x00686DB0 (called on the header struct cast to its CTCBase part), GFFloatRandom(float range, unsigned long* seed) @ 0x004978A0
+00731bf0	- // (__fastcall: the range on the stack, the seed in ecx).
+00731bf0	- // Layout: engine/CTCSpotLight.h (PLightInfo_Data +0x10, PLightDef_Object +0x18, Overridden +0x1c, AccumilativeFlickerFactor
+00731bf0	- // +0x24, OldAccumilativeFlickerFactor +0x28); CSpotLightInfo Flicker +0x10; CSpotLightDef (def at Ego_r.pdb offsets) Flicker
+00731bf0	- // +0x38, FlickerSpeed +0x3c.
+00731bf0	- // Shape: the flicker is the selected amount times the double 0.1 stored to a named float (the threshold compare uses the
+00731bf0	- // unrounded product); the speed is a named float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`
+00731bf0	- // with the accumulated value kept on the x87 stack.
+00731bf0	+ // CTCSpotLight::FrameUpdate() -- random walk of the flicker factor by the flicker amount of the light, kept between 1 - flicker and 1
+00731bf0	+ // Leaf: ?FrameUpdate@CTCSpotLight@@UAEXXZ
+00731bf0	+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00731BF0, 169 bytes; slot 9 of the class table 0x01266FBC.
+00731bf0	+ // Name: FableWin.pdb and the class table. Callees: CTCBase::GetPLocalSeed 0x00686DB0, GFFloatRandom(float range, unsigned long* seed) 0x004978A0.
+00731bf0	+ // Shape: the flicker is the chosen amount times the double 0.1, kept in a named float (the compare uses the product before the store); the speed is a named
+00731bf0	+ // float copied before the calls; the clamp is `if (< low) low; else if (> 1) 1`.
+00731bf0	- struct CSpotLightInfo {
+00731bf0	-     unsigned char _pad00[0x10];
+00731bf0	-     float Flicker;                                      // +0x10
+00731bf0	- class CSpotLightDef { public:
+00731bf0	-     unsigned char _pad00[0x38];
+00731bf0	-     float Flicker;                                      // +0x38
+00731bf0	-     float FlickerSpeed;                                 // +0x3c
+00731bf0	- class CTCBase { public:                                        // the engine header flattens the CTCBase part; only this call is modelled
+00731bf0	-     unsigned long* GetPLocalSeed();                     // 0x00686DB0
+00731bf0	- void __fastcall CTCSpotLight_FrameUpdate(CTCSpotLight* light)
+00731bf0	+ void CTCSpotLight::FrameUpdate()
+00731bf0	-     light->OldAccumilativeFlickerFactor = light->AccumilativeFlickerFactor;
+00731bf0	-     CSpotLightDef* def = (CSpotLightDef*)light->PLightDef_Object;
+00731bf0	-     float flicker = (light->Overridden ? light->PLightInfo_Data->Flicker : def->Flicker) * 0.1;
+00731bf0	+     OldAccumilativeFlickerFactor = AccumilativeFlickerFactor;
+00731bf0	+     float flicker = (Overridden ? PLightInfo->Flicker : PLightDef->Flicker) * 0.1;
+00731bf0	-         float speed = ((CSpotLightDef*)light->PLightDef_Object)->FlickerSpeed;
+00731bf0	-         light->AccumilativeFlickerFactor += (GFFloatRandom(1.0f, ((CTCBase*)light)->GetPLocalSeed()) - 0.5f) * speed * flicker;
+00731bf0	+         float speed = PLightDef->FlickerSpeed;
+00731bf0	+         AccumilativeFlickerFactor += (GFFloatRandom(1.0f, GetPLocalSeed()) - 0.5f) * speed * flicker;
+00731bf0	-         if (light->AccumilativeFlickerFactor < low)
+00731bf0	-             light->AccumilativeFlickerFactor = low;
+00731bf0	-         else if (light->AccumilativeFlickerFactor > 1.0f)
+00731bf0	-             light->AccumilativeFlickerFactor = 1.0f;
+00731bf0	+         if (AccumilativeFlickerFactor < low)
+00731bf0	+             AccumilativeFlickerFactor = low;
+00731bf0	+         else if (AccumilativeFlickerFactor > 1.0f)
+00731bf0	+             AccumilativeFlickerFactor = 1.0f;
+00731d40	- // CTCSpotLight::CTCSpotLight(CThing* thing) -- CTCBase(thing) + the graphic-appearance component base, light info/def/primitive cleared, flicker factors 1.0, then register with the owner's graphic appearance
+00731d40	+ // CTCSpotLight::CTCSpotLight(CThing& thing) -- CTCBase(thing) + the graphic-appearance component base, light info/def/primitive cleared, flicker factors 1.0, then register with the owner's graphic appearance
+00731d40	- // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
+00731d40	- //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCSpotLight@@QAE@AAVCThing@@@Z).
+00731d40	- // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+00731d40	- // AccumilativeFlickerFactor +0x24, OldAccumilativeFlickerFactor +0x28. The header's flattened pads cannot carry the two bases, so this
+00731d40	- // is a local model with the same offsets.
+00731d40	- // Shape: PLightInfo/PLightDef in the init list; the rest are body assignments in retail store order (`Accum = Old = 1.0f` stores
+00731d40	- // +0x28 first), then `PLightDef = CDefPointer()` -- the inline operator= releases the old def through a pointer local (null test, `dec [ecx+4] ; jne`, slot 1; the member form re-reads),
+00731d40	- // zeroes it inside the test and stores the new (null) object again.
+00731d40	+ // AccumilativeFlickerFactor +0x24, OldAccumilativeFlickerFactor +0x28.
+00731d40	+ // Shape: the assignments in retail store order (`Accum = Old = 1.0f` stores +0x28 first), then `PLightDef.Reset(0)`: the inline release of the old def
+00731d40	+ // (null test, count down, slot 1, zero) and the new null pointer stored again.
+00731d40	- // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
+00731d40	- //   self rows' Leaf / PDB name sets), through a bodiless declaration (no layout; rulings r2/r3):
+00731d40	- //   0x004BD390 ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAGraphicAppearanceComponent@2@@Z (was ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z)
+00731d40	-     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent&);   // 0x004BD390
+00731d40	- class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
+00731d40	-     CAGraphicAppearanceComponent() { }
+00731d40	+     void RegisterComponent(CAGraphicAppearanceComponent& component);     // 0x004BD390
+00731d40	- class CThing { public:
+00731d40	-     unsigned char _pad00[0x64];
+00731d40	-     NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;   // +0x64
+00731d40	- class CDefPointeeBase { public:
+00731d40	-     long RefCount;                                  // +0x04
+00731d40	- template<class T> class CDefPointer { public:
+00731d40	-     T* Object;
+00731d40	-     CDefPointer() : Object(0) { }
+00731d40	-     CDefPointer& operator=(const CDefPointer& other)
+00731d40	-         if (T* old = Object) {
+00731d40	-             if (--old->RefCount == 0)
+00731d40	-                 old->Destroy();
+00731d40	-             Object = 0;
+00731d40	-         Object = other.Object;
+00731d40	-         return *this;
+00731d40	- class CSpotLightDef : public CDefPointeeBase { public: };
+00731d40	- class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01266FBC / 0x01266FA4
+00731d40	-     CCountedPointer<CSpotLightInfo>  PLightInfo;            // +0x10
+00731d40	-     CDefPointer<CSpotLightDef>       PLightDef;             // +0x18
+00731d40	-     bool  Overridden;                                       // +0x1c
+00731d40	-     NGraphicAppearance::CPrimitive* LightPrimitive;         // +0x20
+00731d40	-     float AccumilativeFlickerFactor;                        // +0x24
+00731d40	-     float OldAccumilativeFlickerFactor;                     // +0x28
+00731d40	-     CTCSpotLight(CThing& thing);
+00731d40	-     PLightDef = CDefPointer<CSpotLightDef>();
+00731d40	-     ParentThing->PTCGraphicAppearance->RegisterComponent(*(this));
+00731d40	+     PLightDef.Reset(0);
+00731d40	+     ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+00731db0	- // Layout: engine/CTCSpotLight.h offsets (flattened header: vptr words, counted pointer split in two words), so the class is a
+00731db0	- //   local model with the PDB member names: PLightInfo +0x10 (CCountedPointer<CTCSpotLight::CSpotLightInfo>), PLightDef +0x18,
+00731db0	+ // Layout: engine/CTCSpotLight.h: PLightInfo +0x10 (CCountedPointer<CTCSpotLight::CSpotLightInfo>), PLightDef +0x18,
+00731db0	- //   CAGraphicAppearanceComponent's slot order (OnAppearanceDraw / OnAppearanceClear, both in CTCSpotLight's PDB set) is unproven.
+00731db0	- class CAGraphicAppearanceComponent {                        // vtable 0x0125A170
+00731db0	-     ~CAGraphicAppearanceComponent() { }
+00731db0	- class CTCBase : public CBaseClassNonCopyable {              // retail 0x0C bytes
+00731db0	-     CTCBase(CThing& parent);                                // 0x00686800
+00731db0	-     CThing* ParentThing;                                    // +0x04
+00731db0	-     bool    ToBeRemoved;                                    // +0x08
+00731db0	-     bool    IsInGlobalUpdateTCs;                            // +0x09
+00731db0	- class CTCSpotLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {   // vtables 0x01266FBC / 0x01266FA4
+00731db0	-     CCountedPointer<CSpotLightInfo>     PLightInfo;                     // +0x10
+00731db0	-     CDefPointer<const CSpotLightDef>    PLightDef;                      // +0x18
+00731db0	-     bool                                Overridden;                     // +0x1C
+00731db0	-     NGraphicAppearance::CPrimitive*     LightPrimitive;                 // +0x20
+00731db0	-     float                               AccumilativeFlickerFactor;      // +0x24
+00731db0	-     float                               OldAccumilativeFlickerFactor;   // +0x28
+CTCBase.h	(header) see README
+CTCDPhysicalObstruction.h	(header) see README
+CTCDriverBase.h	(header) see README
+CTCSpotLight.h	(header) see README
