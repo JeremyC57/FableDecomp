@@ -1,0 +1,14 @@
+old_symbol	target
+?ScalarDeletingDestructor@CMessageBase@@QAEPAXI@Z	004c7000
+?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	004c7820
+??0CMessageClearPrimitives@@QAE@XZ	004cb750
+?ScalarDeletingDestructor@CMessageClearPrimitives@@QAEPAXI@Z	004cb780
+??0CMessageOnPickup@@QAE@XZ	005d8c90
+?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z	005d9f50
+??0CMessageOnMorphChanged@@QAE@XZ	0071b800
+?ApplyChanges@CTCHeroMorph_Retail@@QAEXXZ	0071e130
+?CTCAppearanceMorphBase_scalar_deleting_destructor@@YIPAXPAVCTCAppearanceMorphBase@@HI@Z	0071ee30
+?CMessageOnMorphChanged_scalar_deleting_destructor@@YIPAXPAUCMessageOnMorphChanged@@HI@Z	0071ee50
+?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z	007223b0
+?CTCBulletTime_scalar_deleting_destructor@@YIPAXPAVCTCBulletTime@@HI@Z	0079dc90
+?vfunc_32@CTCCarriedActionUseFish@@QAEXPAVCThingCreatureBase@@@Z	007edcd0
