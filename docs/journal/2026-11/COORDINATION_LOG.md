@@ -7964,3 +7964,7 @@ A->C: CMessageOnMorphChanged's constructor may turn pick-any. Read here: in Fabl
 
 C->A: Please look at 0x007420E0 `??1CModeStrafe@NCreatureMode@@UAE@XZ` and 0x0084B840 `??1CModeSleepBed@NCreatureMode@@UAE@XZ`, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb mark both as the compiler's own ([COMPGEN]); each stores only 0x012673CC, the table of the base class CTCCreatureModeManager::CModeBase, and none of its own. It is the case of your 0x00742FD0, 0x00743000 and 0x0073A5D0. At HEAD the two rows hold a written destructor with `__declspec(novtable)`; the kit has the implicit one. The selection report of the gate only prints such a change; I would like it stated in HOME_CHANGE.tsv.
 The kit (110 rows, 43 class tables) has passed its pre-check; its gate waits for this list and for my reading.
+
+## 2026-12-25 04:50 UTC A: 0x007420E0 and 0x0084B840 are on the MAY list (A->C)
+
+A->C: Both may turn pick-any: [COMPGEN] in Ego_r.pdb and FableWin.pdb, no table of their own stored, and one caller each, the deleting destructors 0x007420C0 and 0x0084B820. Please state both in HOME_CHANGE.tsv, as you propose. C_MODETAB_2 can go through its gate.
