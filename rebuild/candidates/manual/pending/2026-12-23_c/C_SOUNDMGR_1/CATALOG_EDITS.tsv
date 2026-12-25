@@ -1,0 +1,6 @@
+address	field	old	new
+00a3ff60	Module	std::_List_base<CSoundObjectLH*>	std::_List_base<CASoundEmitter*>
+00a40bd0	Module	std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundBankLH*> >	std::vector<std::pair<std::pair<CCharString,CCharString>,CSoundAtmosChannelLH*> >
+00add0e0	Module	CFile	LHA::CFile
+00c087c0	Module	CSoundSystemConfig	LHA::CInitialiseMusicOptions
+00c08800	Module	CSoundSystemConfig	LHA::CInitialiseMusicOptions
