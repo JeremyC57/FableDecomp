@@ -168,6 +168,15 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0084fcf0',   # NCameraModes::CPhysicsTargetModelGoTo(CBase&, const CGameCameraManager&) (C_CAMTAB_1): no reference in Fable.exe, expanded in the constructors 0x00850580 and 0x0085C950 of two classes derived from it (RTTI), which stand in two source files
        '0056e2d0',   # NCameraModes::~CCameraPointModeBase (C_CAMTAB_1): in the class body, as Ego_r.pdb has the deleting destructor that expands it in tc_boast_ui.obj and FableWin.pdb in game_camera_manager.obj, the class's own functions in cm_camera_point_base.obj
        '008caad0',   # CCreatureAction_NymphTeleportOutOfLimbo copy constructor, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); memberwise copy with the compiler's own table store, called by Clone 0x008CAAA0 (kit C_NYMPH_1)
+       # C_ACTION_11, constructors in the class body: the PDBs have the first four in their user's object, the class's own functions in another; 008cf920 is expanded in two source files
+       '00925250',   # CCreatureAction_TentacleRise(CThingCreatureBase&): ai_state_group_kraken_attack.obj; expanded in 0x00925170
+       '009252c0',   # CCreatureAction_TentacleStrikeInto(CThingCreatureBase&): ai_state_group_kraken_attack.obj; expanded in 0x009251E0
+       '008e4b80',   # CCreatureAction_SummonerDead(CThingCreatureBase&): creature_modes.obj; expanded in 0x008DFEF0
+       '008cc370',   # CCreatureAction_SheatheWeapons(CThingCreatureBase&): combat_action_summoner.obj in both PDBs; expanded in 0x008CBF00 (CCreatureAction_SummonerSheatheWeapon)
+       '008cf920',   # CCreatureAction_TentacleIdle(CThingCreatureBase&): expanded in 0x008CF610 and 0x009250F0
+       '008cf990',   # CCreatureAction_TentacleStrikeLoop(CThingCreatureBase&, long): expanded in 0x008CF700; Fable.exe and Ego_r.pdb have it among the functions made on demand, behind the last own function 0x008CF8F0
+       '008cfa10',   # CCreatureAction_TentacleStrikeOutOf(CThingCreatureBase&): no reference in Fable.exe, expanded in 0x008CF7D0; the same place in Fable.exe, between the on-demand functions of two classes
+       '008abaa0',   # ~CCreatureAction_SitDown: compiler-generated in both PDBs, no store of its own table
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
