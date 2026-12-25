@@ -1,0 +1,56 @@
+diff --git a/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp b/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
+index 661d6ba..719ae64 100644
+--- a/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
++++ b/rebuild/tests/00/66/Global_GetterFieldE0FC_00662020_test.cpp
+@@ -1,20 +1,41 @@
++// CThingCreatureBase::GetStunnedParticleIndex (0x00662020): the value is read from the creature def (creature +0xE0, def +0xFC)
+ #include <stdio.h>
+ #include <string.h>
+-#include "candidates/opaque_field_accessor_compiled.h"
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCLASS
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CTCBASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CTHINGCREATUREDEF_MEMBERS
++#define FABLE_RETAIL_CTHINGCREATUREBASE_GETSTUNNEDPARTICLEINDEX
++#include "fable_string.h"
++#include "engine/CDefClassBase.h"
++#include "engine/CThing.h"
++#include "engine/CDefPointer.h"
++#include "stlport/fable_containers.h"
++#include "engine/EMovementType.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThingCreatureDef.h"
+ 
+ int main()
+ {
+-    Getter_FieldE0_FC_InnerOverlay inner;
+-    Getter_FieldE0_FC_OuterOverlay outer;
+-    memset(&inner, 0, sizeof(inner));
+-    memset(&outer, 0, sizeof(outer));
++    static unsigned char creature[0x400];
++    static unsigned char def[0x400];
++    memset(creature, 0, sizeof(creature));
++    memset(def, 0, sizeof(def));
++    *(void**)(creature + 0xE0) = def;
++    const CThingCreatureBase* self = (const CThingCreatureBase*)creature;
+ 
+-    inner.ValueFC = 0x89ABCDEFu;
+-    outer.InnerE0 = &inner;
+-    if (Getter_FieldE0_FC(&outer) != 0x89ABCDEFu) return 1;
++    *(unsigned long*)(def + 0xFC) = 0x89ABCDEFu;
++    if (self->GetStunnedParticleIndex() != (long)0x89ABCDEFu) return 1;
+ 
+-    inner.ValueFC = 0;
+-    if (Getter_FieldE0_FC(&outer) != 0) return 2;
++    *(unsigned long*)(def + 0xFC) = 0;
++    if (self->GetStunnedParticleIndex() != 0) return 2;
+ 
+     printf("GETTER_FIELD_E0_FC_TEST PASS\n");
+     return 0;

@@ -1,0 +1,46 @@
+--- a/rebuild/src/compiled/00/4d/CCameraCollisionDef_Alloc_004d9465.cpp
++++ b/rebuild/src/compiled/00/4d/CCameraCollisionDef_Alloc_004d9465.cpp
+@@ -1,27 +1,18 @@
+-#pragma optimize("s",on)
+-// Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCameraCollisionDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+-// CCameraCollisionDef::Alloc() -- factory: new CCameraCollisionDef with the default constructor inlined over CSubDefClassBase()
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D9465, oracle length 36 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push esi ; push 0x2c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CCameraCollisionDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+-// A no-argument factory: allocates sizeof(CCameraCollisionDef) = 0x2c bytes (operator new @ 0x00BFEA1A,
+-// landed-trusted), null-checks the block and runs the inlined default constructor (base
+-// CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123DFBC from rtti-vtables.tsv).
+-// One of 10 bodies of this shape.
+-class CSubDefClassBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x2c - 4];    // sizeof(CSubDefClassBase) = sizeof(CCameraCollisionDef) = 0x2c
+-    CSubDefClassBase();                           // 0x0044C0C0
+-};
++// CCameraCollisionDef::Alloc() -- factory of the definition class: new CCameraCollisionDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123DFBC)
++// Leaf: ?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x004D9465, 36 bytes.
++// Name: Ego_r.pdb 0x004F422D, FableWin.pdb 0x01BBE90E.
++// Identity: the block has sizeof(CCameraCollisionDef) bytes, and the stored class table 0x0123DFBC is CCameraCollisionDef's by RTTI.
++// Class: engine/CCameraCollisionDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
++//   The default constructor 0x004D6239 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
++// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CCAMERACOLLISIONDEF_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCAMERACOLLISIONDEF_ALLOC
++#include "engine/CCameraCollisionDef.h"
++#pragma optimize("s", on)
+ 
+-class CCameraCollisionDef : public CSubDefClassBase { public:
+-    virtual void v00();
+-    CCameraCollisionDef() : CSubDefClassBase() { }
+-};
+-
+-CCameraCollisionDef* CCameraCollisionDef_Alloc()
++CDefClassBase* FABLE_FASTCALL CCameraCollisionDef::Alloc()
+ {
+     return new CCameraCollisionDef;
+-}
+\ No newline at end of file
++}

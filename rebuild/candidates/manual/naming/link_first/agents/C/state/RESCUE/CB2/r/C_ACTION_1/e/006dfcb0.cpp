@@ -25,6 +25,7 @@
 #define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_USE
 #define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_COPY_CTOR
 #define FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+#define FABLE_RETAIL_SHOWTROPHY_IMPLICIT_DTOR_PASS33
 #define FABLE_RETAIL_VT_CCOMBATACTIONBASE
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
@@ -35,4 +36,8 @@
 CCreatureActionBase* CCreatureAction_ShowToSheatheTrophy::Clone() const
 {
     return new CCreatureAction_ShowToSheatheTrophy(*this);
+}
+
+namespace {
+void ReferenceDestructor(CCreatureAction_ShowToSheatheTrophy& action) { action.CCreatureAction_ShowToSheatheTrophy::~CCreatureAction_ShowToSheatheTrophy(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

@@ -1,0 +1,2 @@
+while kill -0 23957 2>/dev/null; do sleep 5; done
+for k in 3F 3G 5 10 4F; do bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/tl.sh bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/eqt.sh C_DEFTAB_$k > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/eqt$k.log 2>&1; done; bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/tl.sh bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/eqt.sh C_CPERSIST_1 > /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/eqtcp.log 2>&1

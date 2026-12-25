@@ -49,7 +49,8 @@ os.makedirs(A+'handinc/engine',exist_ok=True)
 def optin(h,anchor,add):
     for src,dst in ((W+'include/engine/%s.h'%h,A+'handinc/engine/%s.h'%h),(O+'%s.h'%h if os.path.exists(O+'%s.h'%h) else W+'include/engine/%s.h'%h,A+'inc/engine/%s.h'%h)):
         x=open(src,encoding='latin-1',newline='').read(); assert x.count(anchor)==1,(h,anchor)
-        open(dst,'w',encoding='latin-1',newline='').write(x.replace(anchor,add+anchor))
+        if add not in x: x=x.replace(anchor,add+anchor)   # the tool's header has the switch already after its second run
+        open(dst,'w',encoding='latin-1',newline='').write(x)
 O='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/tt/act1/research/RS2/work/ov/engine/'
 optin('CCreatureAction_NymphGetHit','    CCreatureAction_NymphGetHit() { }\n','''#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_COPY_CTOR
     CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit& other);    // 0x006F8940 (account C, 2026-12-25; off by default)
@@ -65,6 +66,11 @@ optin('CCreatureAction_Tankard','    virtual void PerformAction();\n    virtual 
 ''')
 optin('CCreatureAction_DragonBurninateInto','    CCreatureAction_DragonBurninateInto(CThingCreatureBase& creature, std::vector<C3DVector>& movement_points, C3DVector& previous_point,\n','#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO_COPY_CTOR\n    CCreatureAction_DragonBurninateInto(const CCreatureAction_DragonBurninateInto& other);    // 0x00953DF0 (account C, 2026-12-25; off by default)\n#endif\n')
 optin('CCreatureAction_ReloadMissileWeapon','    CCreatureAction_ReloadMissileWeapon(CThingCreatureBase& creature);\n','#ifdef FABLE_RETAIL_CCREATUREACTION_RELOADMISSILEWEAPON_COPY_CTOR\n    CCreatureAction_ReloadMissileWeapon(const CCreatureAction_ReloadMissileWeapon& other);    // 0x00719DD0 (account C, 2026-12-25; off by default)\n#endif\n')
+optin('CCombatAction_GenericStrikeResponseBase','    void SetMoveOnHitOverride(bool b) { MoveOnHitOverride=b; }\n','''#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_COPYCTOR
+    // Off by default (account C, 2026-12-25): the copy constructor, out of line in Fable.exe (0x006F83C0); the Clone functions of the derived classes call it.
+    CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other);
+#endif
+''')
 optin('CCreatureAction_ProjectileCrouch','private:\n    bool      TurnToFaceTarget;','#ifdef FABLE_RETAIL_CCREATUREACTION_PROJECTILECROUCH_VIRTUALS\n    // Off by default (account C, 2026-12-25). Every virtual function of the class, order of the FableWin.pdb class record; and the two other constructors.\n    virtual CCreatureActionBase* Clone() const;\n    virtual void Initialise();\n    virtual void FrameUpdate();\n    CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, bool turn_to_face_target);    // 0x008B8260\n    CCreatureAction_ProjectileCrouch(const CCreatureAction_ProjectileCrouch& other);    // 0x008B8A10\n#endif\n')
 # hand text
 t=open(glob.glob(W+'src/compiled/00/6f/*_006f5c10.cpp')[0],encoding='latin-1',newline='').read().replace('\r\n','\n')

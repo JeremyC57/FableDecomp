@@ -1,0 +1,12 @@
+0054c420	x	?ProcessEvent@CFrontEndList@NUISystem@@UAEXW4EEvent@2@@Z
+00540120	x	?ProcessEvent@CEditBox@NUISystem@@UAEXW4EEvent@2@@Z
+005402c0	x	?GetTextComponent@CEditBox@NUISystem@@UAEPAVCComponent@2@XZ
+0053fe50	x	?AddCharacter@CEditBox@NUISystem@@UAEXG@Z
+005401b0	x	?SetActive@CEditBox@NUISystem@@UAEX_N@Z
+0059b5c2	x	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z
+0059a238	x	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+005540f0	x	?Initialise@CMorphingSprite@NUISystem@@UAEXXZ
+0041a8d0	x	?Initialise@CSprite@NUISystem@@UAEXXZ
+0055c560	x	?Initialise@CMouseCursor@NUISystem@@UAEXXZ
+0054a5d0	x	?Initialise@CSlider@NUISystem@@UAEXXZ
+0055aef0	x	?OnUnhovered@CClickable@NUISystem@@MAEXXZ

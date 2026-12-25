@@ -1,0 +1,3404 @@
+diff --git a/rebuild/include/engine/CCombatActionBase.h b/rebuild/include/engine/CCombatActionBase.h
+index 9cbee2b..fc34ee1 100644
+--- a/rebuild/include/engine/CCombatActionBase.h
++++ b/rebuild/include/engine/CCombatActionBase.h
+@@ -6,7 +6,60 @@
+ #include "engine/CCountedPointer.h"
+ #include "engine/CIntelligentPointer.h"
+ class CCombatManager;class CMeshDataBank;class CMeleeCombatAbilityDef;class CThingGameObject;
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
++#endif
+ class CCombatActionBase:public CCreatureActionBase {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual void FrameUpdate();
++    virtual void UpdateActionRunningTime();
++    virtual float GetFrameUpdateTime() const;
++    virtual void PerformAction();
++    virtual void Initialise();
++    virtual long GetAnimationIndex() const;
++    virtual float GetTotalTimeSeconds() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual long GetAnimDelayTime() const;
++    virtual bool AllowsCombinationAnims() const;
++    virtual bool IsActionReadyForInterruption() const;
++    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
++    virtual unsigned long GetAnimExtraFlags() const;
++    virtual void OnBlowBlocked(bool);
++    virtual C3DVector GetNextPos() const;
++    virtual bool IsStrikeAction() const;
++    virtual bool IsStrikeEvent(long) const;
++    virtual bool IsStrikeEventActive() const;
++    virtual bool IsStrikeEventFinishedBeingActive() const;
++    virtual bool IsToUseRotationInAnimation() const;
++    virtual bool IsToAlignWithGroundNormal() const;
++    virtual bool IsToFaceTarget() const;
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual C3DVector GetActionMovementVector() const;
++    virtual bool IsToPerformActionOnStrike() const;
++    virtual bool IsToHitProneThings() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual float GetIsToFaceTargetMinDist() const;
++    virtual CCharString GetStrikeEventHelperName() const;
++    virtual float GetDamageMultiplier() const;
++protected:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void UpdateActionMoveToPos();
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockCounter() const;
++    virtual bool IsMeleeFlourish() const;
++    virtual bool IsDecapitatingAttack() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsUsingAnimationMovement() const;
++    virtual bool IsMovementUsingPhysics() const;
++    virtual void InitialiseActionMovement();
++    virtual void FinishAction();
++    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
++    virtual bool IsActionWithStrikeEventHelperName() const;
++    virtual void OnAnimationLoaded();
++#endif
+ public:class CStrikeEvent;
+ #ifdef FABLE_RETAIL_COMBAT_POSSIBLE_STRIKE
+ public:
+@@ -33,45 +86,107 @@ public:
+  CCombatActionBase(CThingCreatureBase & p0, long p1, const CSoundPair & p2);
+  CCombatActionBase(CThingCreatureBase & p0, CThing & p1, long p2, const CSoundPair & p3);
+  static CCountedPointer<CCombatActionBase> FABLE_FASTCALL GetPCombatActionFromEnum(EActionRegisteredType p0, CThingCreatureBase & p1, CThingCreatureBase & p2);
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void FrameUpdate();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void UpdateActionRunningTime();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual float GetFrameUpdateTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void PerformAction();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void Initialise();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual long GetAnimationIndex() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual float GetTotalTimeSeconds() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual long GetAnimationTransitionInTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual long GetAnimDelayTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool AllowsCombinationAnims() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsActionReadyForInterruption() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsActionReadyForInterruptionByMovement(const C3DVector & p0) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual unsigned long GetAnimExtraFlags() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void OnBlowBlocked(bool p0);
++#endif
+  float GetAnimMovementDistance() const;
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual C3DVector GetNextPos() const;
++#endif
+  bool IsThingInStruckThingList(const CThingGameObject & p0) const;
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsStrikeAction() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsStrikeEvent(long p0) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsStrikeEventActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsStrikeEventFinishedBeingActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToUseRotationInAnimation() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToAlignWithGroundNormal() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToFaceTarget() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToFaceTargetAtStart() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual C3DVector GetActionMovementVector() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToPerformActionOnStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsToHitProneThings() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual float GetIsToFaceTargetCone() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual float GetIsToFaceTargetMinDist() const;
++#endif
+  CThing * GetWeaponUsedInStrikeAction() const;
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual CCharString GetStrikeEventHelperName() const;
++#endif
+  void SetCombatAnimation(const std::vector<CAnimationEntry const *,std::allocator<CAnimationEntry const *> > & p0);
+  void SetCombatAnimation(const CCharString & p0);
+  const CThing * GetTarget() const;
+  void SetTarget(CThing & p0);
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual float GetDamageMultiplier() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual CCreatureActionBase * Clone() const;
++#endif
+  const CMeshDataBank * PeekMeshBank() const;
+  void UpdateFacingDirection();
+  void InitialiseActionTimes();
+@@ -86,17 +201,39 @@ protected:
+  void ProcessStrikeEvents();
+  bool IsStrikeActionHitThing() const;
+  bool IsStrikeActionHitCreature() const;
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void UpdateActionMoveToPos();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsVitalStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsKnockdownStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsBlockCounter() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsMeleeFlourish() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsDecapitatingAttack() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsBlockable() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsUsingAnimationMovement() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsMovementUsingPhysics() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void InitialiseActionMovement();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void FinishAction();
++#endif
+  static CSoundPair FABLE_FASTCALL GetSoundPair(const CThingCreatureBase & p0, const CCharString & p1);
+  float GetTimeThroughCurrentAnimation() const;
+  float GetLastTimeThroughCurrentAnimation() const;
+@@ -105,8 +242,12 @@ protected:
+  void SetupCombatStrikeEvents();
+  void SetupCombatInterrupts();
+  void ProcessPlayerControl();
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual CTCWeaponTrail * GetWeaponTrailUsedInStrikeAction(long & p0) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual bool IsActionWithStrikeEventHelperName() const;
++#endif
+  CCombatActionBase::CStrikeEvent * GetPActiveStrikeEvent();
+  const CCombatActionBase::CStrikeEvent * GetPActiveStrikeEvent() const;
+  long GetLastStrikeEventEndTime() const;
+@@ -121,7 +262,9 @@ public:
+ #else
+  CDefPointer<CMeleeCombatAbilityDef const > GetPMeleeAbility() const;
+ #endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+  virtual void OnAnimationLoaded();
++#endif
+  CIntelligentPointer<CThing> PTarget;
+  CIntelligentPointer<CThing const > PCameraPoint;
+  CDefPointer<CMeleeCombatAbilityDef const > PMeleeAbilityDef;
+@@ -173,133 +316,355 @@ class CThingCreatureBase; class CSoundPair; class CCharString;
+ // Needs engine/CIntelligentPointer.h (FABLE_RETAIL_CINTELLIGENTPOINTER), engine/CDefPointer.h, engine/CCountedPointer.h,
+ // stlport/fable_containers.h and engine/C3DVector.h first.
+ class CThing;class CMeleeCombatAbilityDef;class CAnimationEntry;
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
++#endif
+ class CCombatActionBase : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++protected:
++    CCombatActionBase(long);
++public:
++    CCombatActionBase(CThingCreatureBase &, long, const CSoundPair &);
++    CCombatActionBase(CThingCreatureBase &, CThing &, long, const CSoundPair &);
++public:
++    virtual void FrameUpdate();
++    virtual void UpdateActionRunningTime();
++    virtual float GetFrameUpdateTime() const;
++    virtual void PerformAction();
++    virtual void Initialise();
++    virtual long GetAnimationIndex() const;
++    virtual float GetTotalTimeSeconds() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual long GetAnimDelayTime() const;
++    virtual bool AllowsCombinationAnims() const;
++    virtual bool IsActionReadyForInterruption() const;
++    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
++    virtual unsigned long GetAnimExtraFlags() const;
++    virtual void OnBlowBlocked(bool);
++    virtual C3DVector GetNextPos() const;
++    virtual bool IsStrikeAction() const;
++    virtual bool IsStrikeEvent(long) const;
++    virtual bool IsStrikeEventActive() const;
++    virtual bool IsStrikeEventFinishedBeingActive() const;
++    virtual bool IsToUseRotationInAnimation() const;
++    virtual bool IsToAlignWithGroundNormal() const;
++    virtual bool IsToFaceTarget() const;
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual C3DVector GetActionMovementVector() const;
++    virtual bool IsToPerformActionOnStrike() const;
++    virtual bool IsToHitProneThings() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual float GetIsToFaceTargetMinDist() const;
++    virtual CCharString GetStrikeEventHelperName() const;
++    virtual float GetDamageMultiplier() const;
++protected:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void UpdateActionMoveToPos();
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockCounter() const;
++    virtual bool IsMeleeFlourish() const;
++    virtual bool IsDecapitatingAttack() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsUsingAnimationMovement() const;
++    virtual bool IsMovementUsingPhysics() const;
++    virtual void InitialiseActionMovement();
++    virtual void FinishAction();
++    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
++    virtual bool IsActionWithStrikeEventHelperName() const;
++    virtual void OnAnimationLoaded();
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+-public: CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);   // 0x00858030
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);
++#endif
++   // 0x00858030
+ protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+     // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
+     // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
+     // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
+-public: CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);   // 0x00857F30
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);
++#endif
++   // 0x00857F30
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
+     // NF148 opt-in (2026-11-20, q11785, row 0x00956960 CCreatureAction_ThrowShotObject::Clone): Ego_r.pdb 0x00545FD0 + FableWin.pdb
+     // 0x01D919A0 ??0CCombatActionBase@@QAE@ABV0@@Z, out of line in retail at 0x0062F3B0 (the derived classes' implicit copy constructors
+     // call it, then store their own vftable). The first branch above declares it too. Declaration only; no layout change.
+-public: CCombatActionBase(const CCombatActionBase& other);               // 0x0062F3B0
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(const CCombatActionBase& other);
++#endif
++               // 0x0062F3B0
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_PRIORITYCTOR
+     // NF257 opt-in (2026-11-22, q12722, row 0x008B83C0 CCreatureAction_SummonCreatures::CCreatureAction_SummonCreatures()): Ego_r.pdb 0x00838AC0
+     // + FableWin.pdb 0x02823960 ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40 (the third branch's PRIORITYCTOR
+     // declares the same constructor). Declaration only; no layout change.
+-protected: CCombatActionBase(long priority);                             // 0x00857E40
++protected: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(long priority);
++#endif
++                             // 0x00857E40
+ #endif
+ public: virtual ~CCombatActionBase();
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void PerformAction();
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27
+     // 0096DF50: native temporary's vtable retains these base overrides. Both donor
+     // PDBs give the actual access and signatures. These are declarations only.
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimDelayTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationIndex() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationTransitionInTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual unsigned long GetAnimExtraFlags() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEvent(long) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeAction() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventFinishedBeingActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CCharString GetStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruption() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetTotalTimeSeconds() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void OnBlowBlocked(bool);
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionRunningTime();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetFrameUpdateTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool AllowsCombinationAnims() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsVitalStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsKnockdownStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockCounter() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMeleeFlourish() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionWithStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockable() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsDecapitatingAttack() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsUsingAnimationMovement() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMovementUsingPhysics() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionMoveToPos();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void InitialiseActionMovement();
++#endif
+ public:
+ #endif
+ #ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+     // Original virtual overrides, in the native 81-entry action vtable.
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimDelayTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationIndex() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationTransitionInTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual unsigned long GetAnimExtraFlags() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEvent(long) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeAction() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventFinishedBeingActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CCharString GetStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruption() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruptionByMovement(const C3DVector&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetTotalTimeSeconds() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void OnBlowBlocked(bool);
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionRunningTime();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetFrameUpdateTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool AllowsCombinationAnims() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsVitalStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsKnockdownStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockCounter() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMeleeFlourish() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionWithStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockable() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long&) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsDecapitatingAttack() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsUsingAnimationMovement() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMovementUsingPhysics() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionMoveToPos();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void InitialiseActionMovement();
+ #endif
+-protected: virtual CCreatureActionBase* Clone() const;
++#endif
++protected: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++virtual CCreatureActionBase* Clone() const;
++#endif
++
+ public: class CStrikeEvent;
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+     // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
+     // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
+     // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
+-public: virtual void FrameUpdate();                                      // 0x00859D80
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++virtual void FrameUpdate();
++#endif
++                                      // 0x00859D80
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
+     // Chunk 764 (row 0x0096DBC0): Ego_r.pdb ?Initialise@CCombatActionBase@@UAEXXZ (0x00857520, called directly by the derived
+     // Initialise) and ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z (0x008574D0).
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void Initialise();                                           // 0x00857520
++#endif
+     void SetCombatAnimation(const CCharString& name);                    // 0x008574D0
+ #endif
+ protected:
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void FinishAction();
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
+     // NF175 opt-in (q11895 / q11896, rows 0x00956720 / 0x00956730): the eleven virtuals CCombatActionBase adds to CCreatureActionBase's
+     // seventy, in the MELEE branch (the same Ego_r.pdb class-record names and order as the other branch's _OWN_VIRTUALS), declared after
+     // every other virtual of this class so they take slots 70..80 (retail vftable 0x012944D4 of CCreatureAction_ThrowShotObject has 81
+     // slots; NF148 NOTES). Declarations only; no layout change.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual C3DVector GetNextPos() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToUseRotationInAnimation() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToAlignWithGroundNormal() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToFaceTarget() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToFaceTargetAtStart() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual C3DVector GetActionMovementVector() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToPerformActionOnStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToHitProneThings() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetIsToFaceTargetCone() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetIsToFaceTargetMinDist() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetDamageMultiplier() const;
++#endif
+ protected:
+ #endif
+ #if defined(FABLE_RETAIL_CCOMBATACTIONBASE_ALLOWSCOMBINATIONANIMS) && !defined(FABLE_RETAIL_CCOMBATACTIONBASE_SCREAMER_VTABLE_PASS27) && !defined(FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27)
+@@ -309,7 +674,9 @@ protected:
+     // tables of classes that do not override it bind slot 66 to 0x0062EA10, not to CCreatureActionBase's 0x00692890. Both class branches;
+     // the PASS27 blocks above already declare it. Declaration only; no layout change; the access before and after is protected.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool AllowsCombinationAnims() const;                         // 0x0062EA10
++#endif
+ protected:
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
+@@ -323,8 +690,10 @@ protected:
+     void SetUpCombatAnimationNotes();                                    // 0x00859EC0
+     void SetupCombatStrikeEvents();                                      // 0x00859A70
+     void SetupCombatInterrupts();                                        // 0x00858A20
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void OnAnimationLoaded();                                    // 0x00859EF0
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_COMBAT_NEXT_POS_PASS27
+ protected:
+     const CMeshDataBank* PeekMeshBank() const;
+@@ -372,21 +741,91 @@ protected:
+     C3DVector PreferredMovementVector;                                   // +0x108
+ };
+ #else
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail;
++#endif
+ class CCombatActionBase : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++protected:
++    CCombatActionBase(long);
++public:
++    CCombatActionBase(CThingCreatureBase &, long, const CSoundPair &);
++    CCombatActionBase(CThingCreatureBase &, CThing &, long, const CSoundPair &);
++public:
++    virtual void FrameUpdate();
++    virtual void UpdateActionRunningTime();
++    virtual float GetFrameUpdateTime() const;
++    virtual void PerformAction();
++    virtual void Initialise();
++    virtual long GetAnimationIndex() const;
++    virtual float GetTotalTimeSeconds() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual long GetAnimDelayTime() const;
++    virtual bool AllowsCombinationAnims() const;
++    virtual bool IsActionReadyForInterruption() const;
++    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
++    virtual unsigned long GetAnimExtraFlags() const;
++    virtual void OnBlowBlocked(bool);
++    virtual C3DVector GetNextPos() const;
++    virtual bool IsStrikeAction() const;
++    virtual bool IsStrikeEvent(long) const;
++    virtual bool IsStrikeEventActive() const;
++    virtual bool IsStrikeEventFinishedBeingActive() const;
++    virtual bool IsToUseRotationInAnimation() const;
++    virtual bool IsToAlignWithGroundNormal() const;
++    virtual bool IsToFaceTarget() const;
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual C3DVector GetActionMovementVector() const;
++    virtual bool IsToPerformActionOnStrike() const;
++    virtual bool IsToHitProneThings() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual float GetIsToFaceTargetMinDist() const;
++    virtual CCharString GetStrikeEventHelperName() const;
++    virtual float GetDamageMultiplier() const;
++protected:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void UpdateActionMoveToPos();
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockCounter() const;
++    virtual bool IsMeleeFlourish() const;
++    virtual bool IsDecapitatingAttack() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsUsingAnimationMovement() const;
++    virtual bool IsMovementUsingPhysics() const;
++    virtual void InitialiseActionMovement();
++    virtual void FinishAction();
++    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
++    virtual bool IsActionWithStrikeEventHelperName() const;
++    virtual void OnAnimationLoaded();
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_PRIORITYCTOR
+     // Retail opt-in (wfE11, row 0x006F5C10): Ego_r.pdb ??0CCombatActionBase@@IAE@J@Z (protected), out of line in retail at 0x00857E40;
+     // the derived action constructors expanded in CCreatureActionBase::StatRegisterClass call it with 50 / 150 / 250. Declaration only.
+-protected: CCombatActionBase(long priority);                             // 0x00857E40
++protected: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(long priority);
++#endif
++                             // 0x00857E40
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
+-public: CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);   // 0x00858030
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sound);
++#endif
++   // 0x00858030
+ protected: static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);   // 0x008561A0
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
+     // Retail opt-in (NF39, row 0x008C4E20 the CCreatureAction_ScorpionChargeInto constructor): Ego_r.pdb
+     // ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z (creature, target, priority, sound), out of line in
+     // retail at 0x00857F30 (the first branch above declares the same constructor). Declaration only; no layout change.
+-public: CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);   // 0x00857F30
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sound);
++#endif
++   // 0x00857F30
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_STRIKEEVENT
+     // Per-TU opt-in (agentFAM01 2026-11-11, row 0x0062D9A0 ~CCountedPointer<CCombatActionBase::CStrikeEvent>): the PDB nested class
+@@ -395,49 +834,119 @@ public: CCombatActionBase(CThingCreatureBase& creature, CThing& target, long pri
+ public: class CStrikeEvent;
+ #endif
+ public: virtual ~CCombatActionBase();
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void PerformAction();
+-protected: virtual CCreatureActionBase* Clone() const;
++#endif
++protected: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++virtual CCreatureActionBase* Clone() const;
++#endif
++
+ #ifdef FABLE_RETAIL_JACKDRAGON_NATIVE_ACTION_SLOTS_PASS27
+     // Original overrides from the first CCombatActionBase model. They occupy existing slots in the
+     // Forward and HoverOutOf tables at retail 0x012940E4 and 0x01293D0C.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimDelayTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationIndex() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual long GetAnimationTransitionInTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual unsigned long GetAnimExtraFlags() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEvent(long event) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeAction() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsStrikeEventFinishedBeingActive() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CCharString GetStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruption() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionReadyForInterruptionByMovement(const C3DVector& position) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetTotalTimeSeconds() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void OnBlowBlocked(bool blocked);
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionRunningTime();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetFrameUpdateTime() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool AllowsCombinationAnims() const;
++#endif
+ protected:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void FinishAction();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsVitalStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsKnockdownStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockCounter() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMeleeFlourish() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsActionWithStrikeEventHelperName() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsBlockable() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual CTCWeaponTrail* GetWeaponTrailUsedInStrikeAction(long& trail) const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsDecapitatingAttack() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsUsingAnimationMovement() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsMovementUsingPhysics() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void UpdateActionMoveToPos();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void InitialiseActionMovement();
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void OnAnimationLoaded();
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
+     // NF75 opt-in (round 7, land1117fu q10916, rows 0x0085BAD0 / 0x008E6390): Ego_r.pdb 0x0083A360 / FableWin.pdb 0x0282A4B0
+     // ?FrameUpdate@CCombatActionBase@@UAEXXZ (public virtual, over the protected CCreatureActionBase::FrameUpdate, slot 56), out of line in
+     // retail at 0x00859D80; derived FrameUpdate overrides call it directly (tail `jmp`). Declaration only; no layout change.
+-public: virtual void FrameUpdate();                                      // 0x00859D80
++public: 
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++virtual void FrameUpdate();
++#endif
++                                      // 0x00859D80
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_OWN_VIRTUALS
+     // Retail opt-in (wf8, row 0x008C61C0 CCreatureAction_TrollWhackGroundBase::WhackGround): the eleven virtuals CCombatActionBase
+@@ -445,18 +954,40 @@ public: virtual void FrameUpdate();                                      // 0x00
+     // class's own virtuals land on their retail slots (vtable 0x0128E0EC: slot 81 InitAnimation, slot 82 GetEffectName, called as
+     // `call [edx+148h]` at 0x008C6202). Declarations only; no layout change.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual C3DVector GetNextPos() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToUseRotationInAnimation() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToAlignWithGroundNormal() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToFaceTarget() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToFaceTargetAtStart() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual C3DVector GetActionMovementVector() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToPerformActionOnStrike() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool IsToHitProneThings() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetIsToFaceTargetCone() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetIsToFaceTargetMinDist() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual float GetDamageMultiplier() const;
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+     // Nested opt-in (chunk 854, row 0x00924C70: the inline CCreatureAction_KrakenReturnToWater ctor): Ego_r.pdb
+     // ?SetCombatAnimation@CCombatActionBase@@QAEXABVCCharString@@@Z (0x008574D0), the declaration the MELEE branch has under _INITIALISE.
+@@ -464,7 +995,9 @@ public: void SetCombatAnimation(const CCharString& name);              // 0x0085
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual void Initialise();
++#endif
+     void SetCombatAnimation(const CCharString&);
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTIONBASE_GETPCOMBATACTIONFROMENUM
+@@ -484,8 +1017,10 @@ public:
+     // NF264 opt-in (2026-11-22, q12750): the declaration the MELEE branch has under the same macro (FableWin.pdb 0x01D916B0
+     // ?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ + retail vftable 0x01259E44 slot 66 = 0x0062EA10). Declaration only.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
+     virtual bool AllowsCombinationAnims() const;                         // 0x0062EA10
+ #endif
++#endif
+ protected: unsigned char _pad_0xa8[0x6c];
+ };
+ #endif
+diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
+index acecda1..80989cc 100644
+--- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
++++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
+@@ -2,7 +2,31 @@
+ #define FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_H
+ #include "engine/CCombatActionBase.h"
+ // Original TPI0x3bfa3; native setters at134/135 and ctor size148 prove full shape.
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++class C3DVector; class CThing;
++#endif
+ class CCombatAction_GenericStrikeResponseBase : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCombatAction_GenericStrikeResponseBase();
++    CCombatAction_GenericStrikeResponseBase(CThingCreatureBase &, const CThing *, const C3DVector &, const C3DVector &);
++public:
++    virtual void Initialise();
++    virtual bool IsOverrideableByActionOfSamePriority() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual void FrameUpdate();
++    virtual bool IsActionReadyForInterruption() const;
++    virtual void FinishAction();
++    virtual bool IsToCauseRecoil() const;
++    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
++    virtual void SetHitter(const CThing &);
++    virtual void SetHitDirection(C3DVector);
++    virtual void SetHitPosition(C3DVector);
++protected:
++    virtual bool IsUsingAnimationMovement() const;
++private:
++#endif
+ #ifdef FABLE_ONHIT_TEST_ACCESS
+     friend class COnHitFixture;
+ #endif
+@@ -11,7 +35,13 @@ public:
+ #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_DEFAULTCTOR
+     // Retail opt-in (wfE11, row 0x006F5C10): the default constructor, out of line in retail at 0x00867950 (called with no argument by the
+     // derived constructors expanded in CCreatureActionBase::StatRegisterClass and by the landed 0x006F5790). Declaration only.
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     CCombatAction_GenericStrikeResponseBase();                          // 0x00867950
++#endif
++#endif
++#ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_COPYCTOR
++    // Off by default (account C, 2026-12-25): the copy constructor, out of line in Fable.exe (0x006F83C0); the Clone functions of the derived classes call it.
++    CCombatAction_GenericStrikeResponseBase(const CCombatAction_GenericStrikeResponseBase& other);
+ #endif
+     void SetMoveOnHitOverride(bool b) { MoveOnHitOverride=b; }
+     void SetCreateDustEffect(bool b) { CreateDustEffect=b; }
+@@ -22,12 +52,16 @@ public:
+     // (+0x11C / +0x128). Same layout as the opaque default. Needs engine/CIntelligentPointer.h (FABLE_RETAIL_CINTELLIGENTPOINTER),
+     // engine/C3DVector.h and CCombatActionBase's Initialise declaration (FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER) first.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual void Initialise();                                           // 0x00865F40
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_FINISHACTION
+     // NF74 opt-in (row 0x008C2550 CCombatAction_StrikeResponseJackOfBladesIntoRush::FinishAction): Ego_r.pdb / FableWin.pdb
+     // ?FinishAction@CCombatAction_GenericStrikeResponseBase@@UAEXXZ (0x008663D0, called directly by the derived FinishAction).
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual void FinishAction();                                         // 0x008663D0
+ #endif
++#endif
+ protected:
+     CIntelligentPointer<const CThing> PThingThatHit;                     // +0x114
+     C3DVector PointOfHit,DirectionOfHit;                                 // +0x11C, +0x128
+@@ -48,9 +82,13 @@ protected:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F56B0: ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseBase@@UBEJXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual long GetAnimationTransitionInTime() const;
++#endif
+     // 0x00865E00: ?IsToCauseRecoil@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ (Ego_r.pdb + FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual bool IsToCauseRecoil() const;
++#endif
+ protected:
+ #endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISUSINGANIMATIONMOVEMENT
+@@ -58,15 +96,19 @@ protected:
+     // ?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ (protected, const); it overrides CCombatActionBase's
+     // IsUsingAnimationMovement (retail vftable slot; the body tail-calls CCombatActionBase::IsUsingAnimationMovement 0x008562F0): no new slot.
+ protected:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual bool IsUsingAnimationMovement() const;
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISALWAYSPHYSICSPUSHABLE
+     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x0083B850 +
+     // FableWin.pdb 0x0281DCF0 ?IsAlwaysPhysicsPushableBySelfAvoidance@CCombatAction_GenericStrikeResponseBase@@UBE_NXZ (public virtual const;
+     // 0x00865B50), so the derived prototype vftables row 0x006F5C10 emits inherit it at slot 33, as retail.
+ public:
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
+     virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;         // slot 33, 0x00865B50
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(32, sizeof(CCombatAction_GenericStrikeResponseBase)==0x148);
+ #endif
+diff --git a/b/rebuild/include/engine/CCombatAction_StrikeResponseMazeDoForcePush.h b/rebuild/include/engine/CCombatAction_StrikeResponseMazeDoForcePush.h
+new file mode 100644
+index 0000000..8846cce
+--- /dev/null
++++ b/rebuild/include/engine/CCombatAction_StrikeResponseMazeDoForcePush.h
+@@ -0,0 +1,24 @@
++#ifndef FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSEMAZEDOFORCEPUSH_H
++#define FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSEMAZEDOFORCEPUSH_H
++// CCombatAction_StrikeResponseMazeDoForcePush (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012625E4, 81 slots: slot 0 the deleting destructor, FinishAction 4 and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCombatAction_StrikeResponseMazeDoForcePush : CCombatAction_GenericStrikeResponseBase. Layout: no member of its own (Ego_r.pdb).
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCombatAction_GenericStrikeResponseBase.h"
++class CThing;
++class CCombatAction_StrikeResponseMazeDoForcePush : public CCombatAction_GenericStrikeResponseBase {
++public:
++#ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSEMAZEDOFORCEPUSH_INLINE_CTOR
++    CCombatAction_StrikeResponseMazeDoForcePush() { }    // 0x006F5690
++#else
++    CCombatAction_StrikeResponseMazeDoForcePush();    // 0x006F5690
++#endif
++private:
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006F8390
++public:
++    virtual void FinishAction();    // slot 4, 0x008C2810
++};
++FABLE_STATIC_ASSERT(sizeof(CCombatAction_StrikeResponseMazeDoForcePush) == 0x148);
++#endif
+diff --git a/rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h b/rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h
+index 44fc97a..4073330 100644
+--- a/rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h
++++ b/rebuild/include/engine/CCombatAction_StrikeResponseScorpionKing.h
+@@ -1,24 +1,44 @@
+ #ifndef FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSESCORPIONKING_H
+ #define FABLE_ENGINE_CCOMBATACTION_STRIKERESPONSESCORPIONKING_H
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_PROTOTYPE
+ // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
+ // prototype `new CCombatAction_StrikeResponseScorpionKing` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x148 at the call site.
+ #include "engine/CCombatAction_GenericStrikeResponseBase.h"
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
++class CCreatureActionBase;
++#endif
+ class CCombatAction_StrikeResponseScorpionKing : public CCombatAction_GenericStrikeResponseBase {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++private:
++    virtual CCreatureActionBase *Clone() const;
++public:
++    virtual bool AllowsCombinationAnims() const;
++    virtual void Initialise();
++#endif
+ public:
+     CCombatAction_StrikeResponseScorpionKing() { }
+ #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_ALLOWSCOMBINATIONANIMS
+     // NF264 opt-in (2026-11-22, q12750, row 0x006F57B0): FableWin.pdb 0x023F2520
+     // ?AllowsCombinationAnims@CCombatAction_StrikeResponseScorpionKing@@UBE_NXZ (public virtual const) + retail vftable 0x01262874 slot 66
+     // = 0x006F57B0 (body `mov al,1 ; ret`; every other CCombatActionBase table has 0x0062EA10 there). Declaration only.
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+     virtual bool AllowsCombinationAnims() const;                         // 0x006F57B0
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSESCORPIONKING_INITIALISE
+     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x008FBD80 +
+     // FableWin.pdb 0x02A25A30 ?Initialise@CCombatAction_StrikeResponseScorpionKing@@UAEXXZ (public virtual; vftable slot 12 = 0x008C4B80).
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
+     virtual void Initialise();                                           // slot 12, 0x008C4B80
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CCombatAction_StrikeResponseScorpionKing) == 0x148);
+ #else
+@@ -32,7 +52,20 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCombatAction_StrikeResponseScorpionKing) == 0
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
++class CCreatureActionBase;
++#endif
+ class CCombatAction_StrikeResponseScorpionKing {
++#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSESCORPIONKING
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCombatAction_StrikeResponseScorpionKing();
++private:
++    virtual CCreatureActionBase *Clone() const;
++public:
++    virtual bool AllowsCombinationAnims() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_BanditKingGetHit.h b/rebuild/include/engine/CCreatureAction_BanditKingGetHit.h
+index b4d641a..6a356b1 100644
+--- a/rebuild/include/engine/CCreatureAction_BanditKingGetHit.h
++++ b/rebuild/include/engine/CCreatureAction_BanditKingGetHit.h
+@@ -1,11 +1,26 @@
+ #ifndef FABLE_ENGINE_CCREATUREACTION_BANDITKINGGETHIT_H
+ #define FABLE_ENGINE_CCREATUREACTION_BANDITKINGGETHIT_H
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_PROTOTYPE
+ // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
+ // prototype `new CCreatureAction_BanditKingGetHit` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x148 at the call site.
+ #include "engine/CCombatAction_GenericStrikeResponseBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_BanditKingGetHit : public CCombatAction_GenericStrikeResponseBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FinishAction();
++    virtual bool IsToEvadeAllHits() const;
++#endif
+ public:
+     CCreatureAction_BanditKingGetHit() { }
+ #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_RTTI_DECLS
+@@ -14,15 +29,19 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F5A60: ?IsToEvadeAllHits@CCreatureAction_BanditKingGetHit@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+     virtual bool IsToEvadeAllHits() const;
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_BANDITKINGGETHIT_FINISHACTION
+     // Opt-in (agent BEH42, 2026-12-07, row 0x008C92C0): declaration only, no layout change. Ego_r.pdb (0x00900B50) + FableWin.pdb (0x02A09630)
+     // ?FinishAction@CCreatureAction_BanditKingGetHit@@UAEXXZ (public virtual); it overrides CCombatAction_GenericStrikeResponseBase's
+     // FinishAction (that header's _FINISHACTION opt-in): no new slot.
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
+     virtual void FinishAction();                                         // 0x008C92C0
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_BanditKingGetHit) == 0x148);
+ #else
+@@ -36,7 +55,19 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_BanditKingGetHit) == 0x148);
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_BanditKingGetHit {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_BANDITKINGGETHIT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_BanditKingGetHit();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FinishAction();
++    virtual bool IsToEvadeAllHits() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/b/rebuild/include/engine/CCreatureAction_BriarRoseConcentrateOutof.h b/rebuild/include/engine/CCreatureAction_BriarRoseConcentrateOutof.h
+new file mode 100644
+index 0000000..a8eb474
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_BriarRoseConcentrateOutof.h
+@@ -0,0 +1,18 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_BRIARROSECONCENTRATEOUTOF_H
++#define FABLE_ENGINE_CCREATUREACTION_BRIARROSECONCENTRATEOUTOF_H
++// CCreatureAction_BriarRoseConcentrateOutof (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01280BB4, 81 slots: slot 0 the deleting destructor, Clone 11 and Initialise 12; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_BriarRoseConcentrateOutof : CCreatureAction_CastWillDrainLifeSpell. Layout: no member of its own (Ego_r.pdb).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_CASTWILLDRAINLIFESPELL
++#define FABLE_RETAIL_VT_CCREATUREACTION_CASTWILLDRAINLIFESPELL                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCreatureAction_CastWillDrainLifeSpell.h"
++class CThing;
++class CCreatureAction_BriarRoseConcentrateOutof : public CCreatureAction_CastWillDrainLifeSpell {
++public:
++    CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase& owner, CThingCreatureBase& target);    // 0x008C2CB0
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x008C3D60
++    virtual void Initialise();    // slot 12, 0x008C1E00
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_BriarRoseConcentrateOutof) == 0x11c);
++#endif
+diff --git a/b/rebuild/include/engine/CCreatureAction_CastWillDrainLifeSpell.h b/rebuild/include/engine/CCreatureAction_CastWillDrainLifeSpell.h
+new file mode 100644
+index 0000000..10b69df
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_CastWillDrainLifeSpell.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_CASTWILLDRAINLIFESPELL_H
++#define FABLE_ENGINE_CCREATUREACTION_CASTWILLDRAINLIFESPELL_H
++// CCreatureAction_CastWillDrainLifeSpell (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012645EC, 81 slots: slot 0 the deleting destructor, PerformAction 3, Clone 11 and Initialise 12; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_CastWillDrainLifeSpell : CCombatActionBase. Layout: Level and DrainDefIndex of Ego_r.pdb behind the base (0x114).
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCombatActionBase.h"
++class CThing;
++class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase {
++public:
++    CCreatureAction_CastWillDrainLifeSpell();    // 0x008BBB10
++    CCreatureAction_CastWillDrainLifeSpell(CThingCreatureBase& owner, CThingCreatureBase* target, long level, long drainDefIndex);    // 0x008BBBA0
++    virtual void Initialise();    // slot 12, 0x008B9400
++    virtual void PerformAction();    // slot 3, 0x008BA7F0
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006F8280
++    long Level;            // +0x114
++    long DrainDefIndex;    // +0x118
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CastWillDrainLifeSpell) == 0x11c);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_CombatBoast.h b/rebuild/include/engine/CCreatureAction_CombatBoast.h
+index 7c77511..329c433 100644
+--- a/rebuild/include/engine/CCreatureAction_CombatBoast.h
++++ b/rebuild/include/engine/CCreatureAction_CombatBoast.h
+@@ -5,7 +5,17 @@
+ // prototype `new CCreatureAction_CombatBoast` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatBoast : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATBOAST_PROTOTYPE
+     CCreatureAction_CombatBoast() : CCombatActionBase(50) { }
+@@ -35,11 +45,27 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatBoast : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8710 ?Clone@CCreatureAction_CombatBoast@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+     virtual void Initialise();                                            // slot 12 0x008B6E60 ?Initialise@CCreatureAction_CombatBoast@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5970 ?IsToFaceTargetAtStart@CCreatureAction_CombatBoast@@UBE_NXZ
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATBOAST_INLINE_CTOR
+     // Opt-in (agent BEH44, 2026-12-07, rows 0x009069E0 / 0x0090A0B0): no layout change. Ego_r.pdb (0x0092D6C0) + FableWin.pdb (0x02B3F890)
+     // ??0CCreatureAction_CombatBoast@@QAE@AAVCThingCreatureBase@@0@Z (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor
+@@ -52,7 +78,20 @@ public:
+ FABLE_STATIC_ASSERT_AT(46, sizeof(CCreatureAction_CombatBoast) == 0x114);   // pinned at its old line (BEH44)
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatBoast {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATBOAST
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_CombatBoast(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_CombatBoast();
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_CombatIdle.h b/rebuild/include/engine/CCreatureAction_CombatIdle.h
+index a6b6435..1485504 100644
+--- a/rebuild/include/engine/CCreatureAction_CombatIdle.h
++++ b/rebuild/include/engine/CCreatureAction_CombatIdle.h
+@@ -5,7 +5,17 @@
+ // prototype `new CCreatureAction_CombatIdle` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatIdle : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CCREATUREACTION_COMBATIDLE_PROTOTYPE
+     CCreatureAction_CombatIdle() : CCombatActionBase(50) { }
+@@ -17,9 +27,15 @@ public:
+ #ifdef FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
+     CCreatureAction_CombatIdle(CThingCreatureBase& creature, CThingCreatureBase& target)
+         : CCombatActionBase(creature, target, 50, CSoundPair()) { }
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual CCreatureActionBase* Clone() const;                          // 0x006F86E0
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual void Initialise();                                         // 0x008B6650
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual bool IsToFaceTargetAtStart() const;                          // 0x006F5940
++#endif
+ #else
+     CCreatureAction_CombatIdle(CThingCreatureBase& creature, CThingCreatureBase& target); // 0x00906AC0
+ #endif
+@@ -47,18 +63,50 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatIdle : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_CombatIdle(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_CombatIdle();
+ public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F86E0 ?Clone@CCreatureAction_CombatIdle@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual void Initialise();                                            // slot 12 0x008B6650 ?Initialise@CCreatureAction_CombatIdle@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5940 ?IsToFaceTargetAtStart@CCreatureAction_CombatIdle@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_CombatIdle) == 0x114);
++FABLE_STATIC_ASSERT_AT(58, sizeof(CCreatureAction_CombatIdle) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_CombatIdle {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_COMBATIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_CombatIdle(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_CombatIdle();
++public:
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_DragonBurninateInto.h b/rebuild/include/engine/CCreatureAction_DragonBurninateInto.h
+index 545c0e3..a2811fb 100644
+--- a/rebuild/include/engine/CCreatureAction_DragonBurninateInto.h
++++ b/rebuild/include/engine/CCreatureAction_DragonBurninateInto.h
+@@ -13,8 +13,21 @@
+ #include "engine/C3DVector.h"
+ #include "stlport/fable_containers.h"
+ class CThingCreatureBase;
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_DragonBurninateInto : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsUsingAnimationMovement() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO_COPY_CTOR
++    CCreatureAction_DragonBurninateInto(const CCreatureAction_DragonBurninateInto& other);    // 0x00953DF0 (account C, 2026-12-25; off by default)
++#endif
+     CCreatureAction_DragonBurninateInto(CThingCreatureBase& creature, std::vector<C3DVector>& movement_points, C3DVector& previous_point,
+                                         float burn_start, float burn_stop, C3DVector& flame_start_pos, C3DVector& flame_end_pos);   // 0x009537B0
+ private:
+@@ -30,7 +43,9 @@ private:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x00953880: ?IsUsingAnimationMovement@CCreatureAction_DragonBurninateInto@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+     virtual bool IsUsingAnimationMovement() const;
++#endif
+ private:
+ #endif
+ };
+@@ -46,7 +61,19 @@ FABLE_STATIC_ASSERT_AT(28, sizeof(CCreatureAction_DragonBurninateInto) == 0x14c)
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_DragonBurninateInto {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_DragonBurninateInto(CThingCreatureBase &, std::vector<C3DVector,std::allocator<C3DVector> > &, C3DVector &, float, float, C3DVector &, C3DVector &);
++public:
++    virtual bool IsUsingAnimationMovement() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0x4];                            // +0x04
+diff --git a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+index 1b16087..a07dcb0 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericAimProjectileWeapon.h
+@@ -5,11 +5,23 @@
+ // prototype `new CCreatureAction_GenericAimProjectileWeapon` builds it: RTTI base CCombatActionBase; default ctor out of line at 0x008BFB00;
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void OnAnimationLoaded();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     CCreatureAction_GenericAimProjectileWeapon();                                   // 0x008BFB00
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_GenericAimProjectileWeapon = 0x12c.
+@@ -30,20 +42,60 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericAimProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericAimProjectileWeapon();
+ public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void OnAnimationLoaded();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0120 ?Clone@CCreatureAction_GenericAimProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+     virtual void Initialise();                                            // slot 12 0x008BF740 ?Initialise@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+     virtual void OnAnimationLoaded();                                     // slot 68 0x008BEDC0 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5AA0 ?IsToFaceTarget@CCreatureAction_GenericAimProjectileWeapon@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
+     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F5AB0 ?GetIsToFaceTargetCone@CCreatureAction_GenericAimProjectileWeapon@@UBEMXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
++FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_GenericAimProjectileWeapon) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericAimProjectileWeapon {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericAimProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericAimProjectileWeapon();
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void OnAnimationLoaded();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0xc];                            // +0x04
+diff --git a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+index 8eaf96d..2920e78 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_GenericFireProjectileWeapon.h
+@@ -5,15 +5,30 @@
+ // prototype `new CCreatureAction_GenericFireProjectileWeapon` builds it: RTTI base CCombatActionBase; default ctor out of line at 0x008BFA40;
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     CCreatureAction_GenericFireProjectileWeapon();                                   // 0x008BFA40
+ #ifdef FABLE_RETAIL_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON_PROTOTYPE_FINISHACTION
+     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x008F76A0 +
+     // FableWin.pdb 0x02A02040 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ (public virtual; slot 4 = 0x008BF500), so the
+     // vftable of the derived prototype CCreatureAction_HobbeSpellcasterFire (row 0x006F5C10) inherits it at slot 4, as retail.
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void FinishAction();                                         // slot 4, 0x008BF500
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);   // pinned at its old line (BEH50)
+ #else
+@@ -33,12 +48,31 @@ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericFireProjectileWeapon) =
+ // GetIsToFaceTargetCone (UBE). Needs engine/CCombatActionBase.h with FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION.
+ #include "engine/CCombatActionBase.h"
+ class CThingCreatureBase;
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase& creature, CThingCreatureBase& target);
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void Initialise();
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void PerformAction();                                        // slot 3 0x008BF280
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void FinishAction();                                         // slot 4 0x008BF500
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(26, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);
+ #else
+@@ -53,21 +87,65 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericFireProjectileWeapon : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+ public:
++    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericFireProjectileWeapon();
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void PerformAction();                                         // slot 3 0x008BF280 ?PerformAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void FinishAction();                                          // slot 4 0x008BF500 ?FinishAction@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x008C0180 ?Clone@CCreatureAction_GenericFireProjectileWeapon@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual void Initialise();                                            // slot 12 0x008BED40 ?Initialise@CCreatureAction_GenericFireProjectileWeapon@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5AE0 ?IsToFaceTarget@CCreatureAction_GenericFireProjectileWeapon@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
+     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F5AF0 ?GetIsToFaceTargetCone@CCreatureAction_GenericFireProjectileWeapon@@UBEMXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(61, sizeof(CCreatureAction_GenericFireProjectileWeapon) == 0x114);   // pinned at its old line (BEH50)
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericFireProjectileWeapon {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericFireProjectileWeapon(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericFireProjectileWeapon();
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h b/rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h
+index a7e5ff4..d551adb 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h
++++ b/rebuild/include/engine/CCreatureAction_GenericStrafeLeft.h
+@@ -5,11 +5,21 @@
+ // prototype `new CCreatureAction_GenericStrafeLeft` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeLeft : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
+ public:
+     CCreatureAction_GenericStrafeLeft() : CCombatActionBase(50) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericStrafeLeft) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericStrafeLeft) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_GenericStrafeLeft = 0x12c.
+@@ -30,18 +40,50 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeLeft : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericStrafeLeft(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericStrafeLeft();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F87A0 ?Clone@CCreatureAction_GenericStrafeLeft@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
+     virtual void Initialise();                                            // slot 12 0x008B6850 ?Initialise@CCreatureAction_GenericStrafeLeft@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F59E0 ?IsToFaceTarget@CCreatureAction_GenericStrafeLeft@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericStrafeLeft) == 0x114);
++FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_GenericStrafeLeft) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeLeft {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFELEFT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericStrafeLeft(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericStrafeLeft();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_GenericStrafeRight.h b/rebuild/include/engine/CCreatureAction_GenericStrafeRight.h
+index 53f5d9a..b6a183d 100644
+--- a/rebuild/include/engine/CCreatureAction_GenericStrafeRight.h
++++ b/rebuild/include/engine/CCreatureAction_GenericStrafeRight.h
+@@ -5,11 +5,21 @@
+ // prototype `new CCreatureAction_GenericStrafeRight` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeRight : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
+ public:
+     CCreatureAction_GenericStrafeRight() : CCombatActionBase(50) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericStrafeRight) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_GenericStrafeRight) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_GenericStrafeRight = 0x12c.
+@@ -30,18 +40,50 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeRight : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericStrafeRight(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericStrafeRight();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F87D0 ?Clone@CCreatureAction_GenericStrafeRight@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
+     virtual void Initialise();                                            // slot 12 0x008B6890 ?Initialise@CCreatureAction_GenericStrafeRight@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5A10 ?IsToFaceTarget@CCreatureAction_GenericStrafeRight@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_GenericStrafeRight) == 0x114);
++FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_GenericStrafeRight) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_GenericStrafeRight {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_GENERICSTRAFERIGHT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_GenericStrafeRight(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_GenericStrafeRight();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterAim.h b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterAim.h
+new file mode 100644
+index 0000000..0c94896
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterAim.h
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_HOBBESPELLCASTERAIM_H
++#define FABLE_ENGINE_CCREATUREACTION_HOBBESPELLCASTERAIM_H
++// CCreatureAction_HobbeSpellcasterAim (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01263CF4, 81 slots: slot 0 the deleting destructor, FinishAction 4, Clone 11 and Initialise 12; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_HobbeSpellcasterAim : CCreatureAction_GenericAimProjectileWeapon. Layout: PEffect of Ego_r.pdb behind the base (0x114).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON
++#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICAIMPROJECTILEWEAPON                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCreatureAction_GenericAimProjectileWeapon.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CCreatureAction_HobbeSpellcasterAim : public CCreatureAction_GenericAimProjectileWeapon {
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERAIM_INLINE_CTOR
++    CCreatureAction_HobbeSpellcasterAim() { }    // 0x006F5A70
++#else
++    CCreatureAction_HobbeSpellcasterAim();    // 0x006F5A70
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERAIM_COPY_CTOR
++    CCreatureAction_HobbeSpellcasterAim(const CCreatureAction_HobbeSpellcasterAim& other);    // 0x006F8890
++#endif
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006F8860
++    virtual void Initialise();    // slot 12, 0x008C9BA0
++    virtual void FinishAction();    // slot 4, 0x008C99C0
++    CIntelligentPointer<CThing> PEffect;    // +0x114
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_HobbeSpellcasterAim) == 0x11c);
++#endif
+diff --git a/b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterFire.h b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterFire.h
+new file mode 100644
+index 0000000..81e727f
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_HobbeSpellcasterFire.h
+@@ -0,0 +1,22 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_HOBBESPELLCASTERFIRE_H
++#define FABLE_ENGINE_CCREATUREACTION_HOBBESPELLCASTERFIRE_H
++// CCreatureAction_HobbeSpellcasterFire (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x01263E3C, 81 slots: slot 0 the deleting destructor, PerformAction 3 and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_HobbeSpellcasterFire : CCreatureAction_GenericFireProjectileWeapon. Layout: no member of its own (Ego_r.pdb).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON
++#define FABLE_RETAIL_VT_CCREATUREACTION_GENERICFIREPROJECTILEWEAPON                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCreatureAction_GenericFireProjectileWeapon.h"
++class CThing;
++class CCreatureAction_HobbeSpellcasterFire : public CCreatureAction_GenericFireProjectileWeapon {
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_HOBBESPELLCASTERFIRE_INLINE_CTOR
++    CCreatureAction_HobbeSpellcasterFire() { }    // 0x006F5AC0
++#else
++    CCreatureAction_HobbeSpellcasterFire();    // 0x006F5AC0
++#endif
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006F88E0
++    virtual void PerformAction();    // slot 3, 0x008C9C80
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_HobbeSpellcasterFire) == 0x114);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h b/rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h
+index b9473fa..52e7848 100644
+--- a/rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h
++++ b/rebuild/include/engine/CCreatureAction_InterruptableFarAttack.h
+@@ -5,7 +5,19 @@
+ // prototype `new CCreatureAction_InterruptableFarAttack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableFarAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual void Initialise();
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+ public:
+     CCreatureAction_InterruptableFarAttack() : CCombatActionBase(150) { }
+ #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_RTTI_DECLS
+@@ -14,10 +26,14 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F5830: ?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual bool IsVitalStrike() const;
++#endif
+     // 0x006F5840: ?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual bool IsKnockdownStrike() const;
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);
+ #else
+@@ -40,25 +56,67 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableFarAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_InterruptableFarAttack(CThingCreatureBase &, CThing &);
++    CCreatureAction_InterruptableFarAttack();
++public:
++    virtual void Initialise();
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F85E0 ?Clone@CCreatureAction_InterruptableFarAttack@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual void Initialise();                                            // slot 12 0x0087C780 ?Initialise@CCreatureAction_InterruptableFarAttack@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual bool IsVitalStrike() const;                                   // slot 18 0x006F5830 ?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual bool IsKnockdownStrike() const;                               // slot 19 0x006F5840 ?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5850 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_CTOR
+     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
+     // ??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC1).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+     CCreatureAction_InterruptableFarAttack(CThingCreatureBase& creature, CThing& target);   // 0x00906B40
+ #endif
++#endif
+ public:
+ };
+ #pragma pack(pop)
+ FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);   // pinned at its old line (BEH47)
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableFarAttack {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_InterruptableFarAttack(CThingCreatureBase &, CThing &);
++    CCreatureAction_InterruptableFarAttack();
++public:
++    virtual void Initialise();
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsVitalStrike() const;
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h b/rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h
+index fc3dfed..f8f3a7b 100644
+--- a/rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h
++++ b/rebuild/include/engine/CCreatureAction_InterruptableMidAttack.h
+@@ -5,7 +5,19 @@
+ // prototype `new CCreatureAction_InterruptableMidAttack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x118 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableMidAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsPartOfComboChain() const;
++#endif
+ public:
+ #ifdef FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
+     CCreatureAction_InterruptableMidAttack(CThingCreatureBase&,CThing&);
+@@ -20,8 +32,10 @@ private:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F58B0: ?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual bool IsPartOfComboChain() const;
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_InterruptableMidAttack) == 0x118);
+ #else
+@@ -44,13 +58,35 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableMidAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsPartOfComboChain() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8640 ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual void Initialise();                                            // slot 12 0x0087C800 ?Initialise@CCreatureAction_InterruptableMidAttack@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual bool IsPartOfComboChain() const;                              // slot 16 0x006F58B0 ?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual void FrameUpdate();                                           // slot 56 0x0087C840 ?FrameUpdate@CCreatureAction_InterruptableMidAttack@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F58A0 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_INLINE_CTOR
+     // Opt-in (agent BEH44, 2026-12-07, rows 0x009066C0 / 0x00909CB0): no layout change. Ego_r.pdb (0x008EB600) + FableWin.pdb (0x02A9AFF0)
+     // ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). Inline: retail expands it in the OnCreate
+@@ -66,7 +102,22 @@ FABLE_STATIC_ASSERT_AT(58, sizeof(CCreatureAction_InterruptableMidAttack) == 0x1
+ FABLE_STATIC_ASSERT_AT(59, offsetof(CCreatureAction_InterruptableMidAttack, InterruptTime) == 0x114);   // pinned at its old line (BEH44)
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableMidAttack {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_InterruptableMidAttack(CThingCreatureBase &, CThing &);
++    CCreatureAction_InterruptableMidAttack();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsPartOfComboChain() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0x4];                            // +0x04
+diff --git a/rebuild/include/engine/CCreatureAction_InterruptableNearAttack.h b/rebuild/include/engine/CCreatureAction_InterruptableNearAttack.h
+index 8ff8f92..703e6c8 100644
+--- a/rebuild/include/engine/CCreatureAction_InterruptableNearAttack.h
++++ b/rebuild/include/engine/CCreatureAction_InterruptableNearAttack.h
+@@ -10,10 +10,23 @@
+ class CSoundPair;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_InterruptableNearAttack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual void Initialise();
++    virtual CCreatureActionBase *Clone() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8610 ?Clone@CCreatureAction_InterruptableNearAttack@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLENEARATTACK
+     virtual void Initialise();                                            // slot 12 0x0087C7C0 ?Initialise@CCreatureAction_InterruptableNearAttack@@UAEXXZ
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLENEARATTACK_INLINE_CTOR
+     // FableWin.pdb only (one PDB; 0x02B3F570) ??0CCreatureAction_InterruptableNearAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; two
+     // parameters, so user-declared). Inline: retail expands it in the OnCreate callers (base ctor with priority 150 and a zeroed CSoundPair, then the
+diff --git a/rebuild/include/engine/CCreatureAction_LeapBack.h b/rebuild/include/engine/CCreatureAction_LeapBack.h
+index 6663a90..ea9cfd5 100644
+--- a/rebuild/include/engine/CCreatureAction_LeapBack.h
++++ b/rebuild/include/engine/CCreatureAction_LeapBack.h
+@@ -5,22 +5,52 @@
+ // prototype `new CCreatureAction_LeapBack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_LeapBack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     CCreatureAction_LeapBack() : CCombatActionBase(50) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_LeapBack) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_LeapBack) == 0x114);
+ #else
+ #ifdef FABLE_RETAIL_JACK_STAGE1_UPDATE
+ // Original complete type in both PDBs; native action temporaries are 0x114.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_LeapBack:public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+  CCreatureAction_LeapBack(CThingCreatureBase& creature,CThingCreatureBase& target):CCombatActionBase(creature,target,50,CSoundPair(0)){}
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+  virtual CCreatureActionBase* Clone()const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+  virtual bool IsToFaceTarget()const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+  virtual float GetIsToFaceTargetCone()const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+  virtual void Initialise();
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_LeapBack)==0x114);
+ #else
+@@ -43,12 +73,31 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_LeapBack : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8680 ?Clone@CCreatureAction_LeapBack@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+     virtual void Initialise();                                            // slot 12 0x008B6550 ?Initialise@CCreatureAction_LeapBack@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F58E0 ?IsToFaceTarget@CCreatureAction_LeapBack@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F58F0 ?GetIsToFaceTargetCone@CCreatureAction_LeapBack@@UBEMXZ
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_LEAPBACK_INLINE_CTOR
+     // Opt-in (agent BEH44, 2026-12-07, row 0x009068A0): no layout change. FableWin.pdb only (one PDB; 0x02B3EB50) ??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
+     // (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor with priority 50 and a zeroed CSoundPair, then
+@@ -66,7 +115,21 @@ public:
+ FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_LeapBack) == 0x114);   // pinned at its old line (BEH44 uK1)
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_LeapBack {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_LeapBack(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_LeapBack();
++public:
++    virtual bool IsToFaceTarget() const;
++    virtual float GetIsToFaceTargetCone() const;
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_NymphGetHit.h b/rebuild/include/engine/CCreatureAction_NymphGetHit.h
+index 8f921bb..07b07f6 100644
+--- a/rebuild/include/engine/CCreatureAction_NymphGetHit.h
++++ b/rebuild/include/engine/CCreatureAction_NymphGetHit.h
+@@ -1,22 +1,46 @@
+ #ifndef FABLE_ENGINE_CCREATUREACTION_NYMPHGETHIT_H
+ #define FABLE_ENGINE_CCREATUREACTION_NYMPHGETHIT_H
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_PROTOTYPE
+ // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
+ // prototype `new CCreatureAction_NymphGetHit` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x154 at the call site.
+ #include "engine/CCombatAction_GenericStrikeResponseBase.h"
+ #include "engine/C3DVector.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_NymphGetHit : public CCombatAction_GenericStrikeResponseBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void OnAnimationLoaded();
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FrameUpdate();
++#endif
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_COPY_CTOR
++    CCreatureAction_NymphGetHit(const CCreatureAction_NymphGetHit& other);    // 0x006F8940 (account C, 2026-12-25; off by default)
++#endif
+     CCreatureAction_NymphGetHit() { }
+     C3DVector InitDummyPos;
+ #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHIT_OVERRIDES
+     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declarations only, no layout change, no new slot. The two overrides of the
+     // prototype vftable that row 0x006F5C10 emits (public virtual, Ego_r.pdb + FableWin.pdb): ?Initialise@CCreatureAction_NymphGetHit@@UAEXXZ
+     // (0x00901910 / 0x02A2E660; slot 12 = 0x008CA220) and ?FrameUpdate@CCreatureAction_NymphGetHit@@UAEXXZ (0x009014D0 / 0x02A2E820; slot 56 = 0x008C9E60).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+     virtual void Initialise();                                           // slot 12, 0x008CA220
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
+     virtual void FrameUpdate();                                          // slot 56, 0x008C9E60
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_NymphGetHit) == 0x154);   // pinned at its old line (BEH50)
+ #else
+@@ -30,7 +54,21 @@ FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_NymphGetHit) == 0x154);   // p
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_NymphGetHit {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHIT
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_NymphGetHit();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void OnAnimationLoaded();
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FrameUpdate();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0x4];                            // +0x04
+diff --git a/rebuild/include/engine/CCreatureAction_NymphGetHitDie.h b/rebuild/include/engine/CCreatureAction_NymphGetHitDie.h
+index 1e75193..5f3c00a 100644
+--- a/rebuild/include/engine/CCreatureAction_NymphGetHitDie.h
++++ b/rebuild/include/engine/CCreatureAction_NymphGetHitDie.h
+@@ -1,11 +1,28 @@
+ #ifndef FABLE_ENGINE_CCREATUREACTION_NYMPHGETHITDIE_H
+ #define FABLE_ENGINE_CCREATUREACTION_NYMPHGETHITDIE_H
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
++#ifndef FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#define FABLE_RETAIL_VT_CCOMBATACTION_GENERICSTRIKERESPONSEBASE
++#endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_PROTOTYPE
+ // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
+ // prototype `new CCreatureAction_NymphGetHitDie` builds it: RTTI base CCombatAction_GenericStrikeResponseBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x14c at the call site.
+ #include "engine/CCombatAction_GenericStrikeResponseBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_NymphGetHitDie : public CCombatAction_GenericStrikeResponseBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual void FrameUpdate();
++    virtual bool IsUsingAnimationMovement() const;
++#endif
+ public:
+     CCreatureAction_NymphGetHitDie() { }
+     float HeightOnInit;
+@@ -15,20 +32,26 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F5B40: ?IsUsingAnimationMovement@CCreatureAction_NymphGetHitDie@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+     virtual bool IsUsingAnimationMovement() const;
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FINISHACTION
+     // Opt-in (agent BEH50, 2026-12-07, run uDS, rows 0x008C9FC0 / 0x006F5C10): declaration only, no layout change, no new slot. Ego_r.pdb 0x00901650 + FableWin.pdb 0x02A2EFB0
+     // ?FinishAction@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; vftable slot 4 = 0x008C9FC0, the RTTI-port label too).
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+     virtual void FinishAction();                                         // slot 4, 0x008C9FC0
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_NYMPHGETHITDIE_FRAMEUPDATE
+     // Opt-in (agent BEH52, 2026-12-07, run uNG, row 0x008C9F40): declaration only, no layout change, no new slot. Ego_r.pdb 0x009015D0 + FableWin.pdb 0x02A2EF00
+     // ?FrameUpdate@CCreatureAction_NymphGetHitDie@@UAEXXZ (public virtual; overrides CCombatActionBase::FrameUpdate, vftable 0x012640CC).
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
+     virtual void FrameUpdate();                                          // slot 56, 0x008C9F40
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
+ #else
+@@ -42,7 +65,21 @@ FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_NymphGetHitDie) == 0x14c);
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_NymphGetHitDie {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_NYMPHGETHITDIE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_NymphGetHitDie();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual void FrameUpdate();
++    virtual bool IsUsingAnimationMovement() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0x4];                            // +0x04
+diff --git a/b/rebuild/include/engine/CCreatureAction_PickUpJug.h b/rebuild/include/engine/CCreatureAction_PickUpJug.h
+new file mode 100644
+index 0000000..090a209
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_PickUpJug.h
+@@ -0,0 +1,14 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_PICKUPJUG_H
++#define FABLE_ENGINE_CCREATUREACTION_PICKUPJUG_H
++// CCreatureAction_PickUpJug (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012963A4, 70 slots: slot 0 the deleting destructor, PerformAction 3 and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_PickUpJug : CCreatureAction_PickUpThingAtTable. Layout: no member of its own (Ego_r.pdb).
++#include "engine/CCreatureAction_Tankard.h"    // the base class
++class CThing;
++class CCreatureAction_PickUpJug : public CCreatureAction_PickUpThingAtTable {
++public:
++    virtual void PerformAction();    // slot 3, 0x0084A180
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x009680D0
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PickUpJug) == 0xb4);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h b/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
+index 03c9779..0c9a3e5 100644
+--- a/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
++++ b/rebuild/include/engine/CCreatureAction_ProjectileCrouch.h
+@@ -24,6 +24,14 @@ class CThingCreatureBase;
+ class __declspec(align(4)) CCreatureAction_ProjectileCrouch : public CCombatActionBase {
+ public:
+     CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, const C3DVector& face_pos);   // 0x008B8310
++#ifdef FABLE_RETAIL_CCREATUREACTION_PROJECTILECROUCH_VIRTUALS
++    // Off by default (account C, 2026-12-25). Every virtual function of the class, order of the FableWin.pdb class record; and the two other constructors.
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++    virtual void FrameUpdate();
++    CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, bool turn_to_face_target);    // 0x008B8260
++    CCreatureAction_ProjectileCrouch(const CCreatureAction_ProjectileCrouch& other);    // 0x008B8A10
++#endif
+ private:
+     bool      TurnToFaceTarget;                                          // +0x114
+     C3DVector FacePos;                                                   // +0x115
+@@ -31,10 +39,10 @@ private:
+ };
+ #pragma pack(pop)
+ struct CCreatureAction_ProjectileCrouchLayout {
+-    FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ProjectileCrouch, TurnToFaceTarget) == 0x114);
+-    FABLE_STATIC_ASSERT(offsetof(CCreatureAction_ProjectileCrouch, FacePos) == 0x115);
++    FABLE_STATIC_ASSERT_AT(34, offsetof(CCreatureAction_ProjectileCrouch, TurnToFaceTarget) == 0x114);
++    FABLE_STATIC_ASSERT_AT(35, offsetof(CCreatureAction_ProjectileCrouch, FacePos) == 0x115);
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ProjectileCrouch) == 0x124);
++FABLE_STATIC_ASSERT_AT(37, sizeof(CCreatureAction_ProjectileCrouch) == 0x124);
+ #else
+ 
+ #pragma pack(push, 1)
+diff --git a/rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h b/rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h
+index 7d25f66..04f3b74 100644
+--- a/rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h
++++ b/rebuild/include/engine/CCreatureAction_ReloadMissileWeapon.h
+@@ -3,13 +3,30 @@
+ #include "engine/CCreatureActionBase.h"
+ #include "engine/CIntelligentPointer.h"
+ class CThingObject;
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RELOADMISSILEWEAPON
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ReloadMissileWeapon : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RELOADMISSILEWEAPON
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++#endif
+ public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_RELOADMISSILEWEAPON_COPY_CTOR
++    CCreatureAction_ReloadMissileWeapon(const CCreatureAction_ReloadMissileWeapon& other);    // 0x00719DD0 (account C, 2026-12-25; off by default)
++#endif
+     CCreatureAction_ReloadMissileWeapon(CThingCreatureBase& creature);
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RELOADMISSILEWEAPON
+     virtual void PerformAction();
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RELOADMISSILEWEAPON
+     virtual CCreatureActionBase* Clone() const;
++#endif
+ private:
+     CIntelligentPointer<CThingObject> PAmmo;
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ReloadMissileWeapon) == 0xb0);
++FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_ReloadMissileWeapon) == 0xb0);
+ #endif
+diff --git a/rebuild/include/engine/CCreatureAction_RiseUp.h b/rebuild/include/engine/CCreatureAction_RiseUp.h
+index 102f16b..fa2cf1b 100644
+--- a/rebuild/include/engine/CCreatureAction_RiseUp.h
++++ b/rebuild/include/engine/CCreatureAction_RiseUp.h
+@@ -10,7 +10,24 @@
+ #include "engine/CCombatActionBase.h"
+ class CThingCreatureBase;
+ class CThing;
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_RiseUp : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual void PerformAction();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsToEvadeAllHits() const;
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual long GetAnimationTransitionInTime() const;
++    virtual bool IsOverrideableByActionOfSamePriority() const;
++#endif
+ public:
+     CCreatureAction_RiseUp(CThingCreatureBase& creature);                    // 0x008BD880
+     CCreatureAction_RiseUp(CThingCreatureBase& creature, CThing& target);    // (Ego_r; not bound here)
+@@ -26,13 +43,21 @@ private:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x0074DB40: ?IsKnockdownStrike@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual bool IsKnockdownStrike() const;
++#endif
+     // 0x0074DB50: ?IsBlockable@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual bool IsBlockable() const;
++#endif
+     // 0x0074DB60: ?IsToEvadeAllHits@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual bool IsToEvadeAllHits() const;
++#endif
+     // 0x0074DB80: ?GetAnimationTransitionInTime@CCreatureAction_RiseUp@@UBEJXZ (FableWin.pdb)
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual long GetAnimationTransitionInTime() const;
++#endif
+ private:
+ #endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_RISEUP_RTTI_DECLS2
+@@ -41,8 +66,12 @@ private:
+     // 0x0074DB90: ?IsOverrideableByActionOfSamePriority@CCreatureAction_RiseUp@@UBE_NXZ (FableWin.pdb), base CCreatureActionBase
+     // 0x008B76A0: ?PerformAction@CCreatureAction_RiseUp@@UAEXXZ (FableWin.pdb), base CCreatureActionBase::PerformAction (pure) / CCombatActionBase
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual bool IsOverrideableByActionOfSamePriority() const;
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
+     virtual void PerformAction();
++#endif
+ private:
+ #endif
+ };
+diff --git a/rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h b/rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h
+index cc8a3bb..9d81fc9 100644
+--- a/rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h
++++ b/rebuild/include/engine/CCreatureAction_ScorpionKingDeath.h
+@@ -5,11 +5,21 @@
+ // prototype `new CCreatureAction_ScorpionKingDeath` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScorpionKingDeath : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FinishAction();
++    virtual void Initialise();
++#endif
+ public:
+     CCreatureAction_ScorpionKingDeath() : CCombatActionBase(250) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionKingDeath) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScorpionKingDeath) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_ScorpionKingDeath = 0x12c.
+@@ -30,18 +40,50 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScorpionKingDeath : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScorpionKingDeath(CThingCreatureBase &);
++    CCreatureAction_ScorpionKingDeath();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FinishAction();
++    virtual void Initialise();
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
+     virtual void FinishAction();                                          // slot 4 0x008C3F00 ?FinishAction@CCreatureAction_ScorpionKingDeath@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F84D0 ?Clone@CCreatureAction_ScorpionKingDeath@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
+     virtual void Initialise();                                            // slot 12 0x008C4170 ?Initialise@CCreatureAction_ScorpionKingDeath@@UAEXXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScorpionKingDeath) == 0x114);
++FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_ScorpionKingDeath) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScorpionKingDeath {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONKINGDEATH
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScorpionKingDeath(CThingCreatureBase &);
++    CCreatureAction_ScorpionKingDeath();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FinishAction();
++    virtual void Initialise();
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_ScreamerAdvance.h b/rebuild/include/engine/CCreatureAction_ScreamerAdvance.h
+index 8ce818c..aa64166 100644
+--- a/rebuild/include/engine/CCreatureAction_ScreamerAdvance.h
++++ b/rebuild/include/engine/CCreatureAction_ScreamerAdvance.h
+@@ -5,11 +5,22 @@
+ // prototype `new CCreatureAction_ScreamerAdvance` builds it: RTTI base CCreatureAction_StrafeForward; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCreatureAction_StrafeForward.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerAdvance : public CCreatureAction_StrafeForward {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     CCreatureAction_ScreamerAdvance() { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerAdvance) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScreamerAdvance) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_ScreamerAdvance = 0x12c.
+@@ -30,19 +41,55 @@ class CAnimationEntry;
+ #include "engine/CCreatureAction_StrafeForward.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerAdvance : public CCreatureAction_StrafeForward {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerAdvance(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerAdvance();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F5640 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerAdvance@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8330 ?Clone@CCreatureAction_ScreamerAdvance@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
+     virtual void FrameUpdate();                                           // slot 56 0x008B8CB0 ?FrameUpdate@CCreatureAction_ScreamerAdvance@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5630 ?IsToFaceTarget@CCreatureAction_ScreamerAdvance@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerAdvance) == 0x114);
++FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_ScreamerAdvance) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerAdvance {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERADVANCE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerAdvance(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerAdvance();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_ScreamerBackOff.h b/rebuild/include/engine/CCreatureAction_ScreamerBackOff.h
+index e3bf1ba..3218061 100644
+--- a/rebuild/include/engine/CCreatureAction_ScreamerBackOff.h
++++ b/rebuild/include/engine/CCreatureAction_ScreamerBackOff.h
+@@ -5,11 +5,21 @@
+ // prototype `new CCreatureAction_ScreamerBackOff` builds it: RTTI base CCreatureAction_StrafeBackward; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCreatureAction_StrafeBackward.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerBackOff : public CCreatureAction_StrafeBackward {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     CCreatureAction_ScreamerBackOff() { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerBackOff) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScreamerBackOff) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_ScreamerBackOff = 0x12c.
+@@ -30,18 +40,50 @@ class CAnimationEntry;
+ #include "engine/CCreatureAction_StrafeBackward.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerBackOff : public CCreatureAction_StrafeBackward {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerBackOff(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerBackOff();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F5680 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerBackOff@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8360 ?Clone@CCreatureAction_ScreamerBackOff@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F5670 ?IsToFaceTarget@CCreatureAction_ScreamerBackOff@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerBackOff) == 0x114);
++FABLE_STATIC_ASSERT_AT(41, sizeof(CCreatureAction_ScreamerBackOff) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerBackOff {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERBACKOFF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerBackOff(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerBackOff();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h b/rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h
+index 323a218..cfd45cb 100644
+--- a/rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h
++++ b/rebuild/include/engine/CCreatureAction_ScreamerDrainAttack.h
+@@ -4,20 +4,37 @@
+ // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
+ // prototype `new CCreatureAction_ScreamerDrainAttack` builds it: RTTI base CCreatureAction_CastWillDrainLifeSpell; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x11c at the call site. Needs CCreatureAction_CastWillDrainLifeSpell (no shared header) defined first.
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerDrainAttack : public CCreatureAction_CastWillDrainLifeSpell {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     CCreatureAction_ScreamerDrainAttack() { }
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_FINISHACTION
+     // NF93 opt-in (round 8, q11261 / q11262 row 0x008B9010): Ego_r.pdb 0x008F6CA0 / FableWin.pdb 0x029F4B80
+     // ?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ (the CCombatActionBase slot-4 override, 0x008B9010). Declaration only.
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+     virtual void FinishAction();                                         // slot 4, 0x008B9010
+ #endif
++#endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_CLONE
+     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x0071E090 + FableWin.pdb
+     // 0x023F1410 ?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ (public virtual const; vftable slot 11 = 0x006F8210), so the
+     // prototype vftable that row 0x006F5C10 emits binds slot 11 to the class's own Clone, not CCombatActionBase's.
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+     virtual CCreatureActionBase* Clone() const;                          // slot 11, 0x006F8210
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(11, sizeof(CCreatureAction_ScreamerDrainAttack) == 0x11c);
+ #else
+@@ -31,7 +48,23 @@ FABLE_STATIC_ASSERT_AT(11, sizeof(CCreatureAction_ScreamerDrainAttack) == 0x11c)
+ #include "rebuild_abi.h"
+ 
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerDrainAttack {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerDrainAttack(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerDrainAttack();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h b/rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h
+index c0e20f1..e4c07cd 100644
+--- a/rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h
++++ b/rebuild/include/engine/CCreatureAction_ScreamerDrainOutOf.h
+@@ -5,7 +5,19 @@
+ // prototype `new CCreatureAction_ScreamerDrainOutOf` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+ #ifndef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_CTORS
+     CCreatureAction_ScreamerDrainOutOf() : CCombatActionBase(150) { }
+@@ -25,8 +37,10 @@ public:
+     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
+     // 0x006F55C0: ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainOutOf@@UBEJXZ (FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual long GetAnimationTransitionInTime() const;
+ #endif
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
+ #else
+@@ -49,13 +63,35 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F55C0 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainOutOf@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F82D0 ?Clone@CCreatureAction_ScreamerDrainOutOf@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual void Initialise();                                            // slot 12 0x008B8B00 ?Initialise@CCreatureAction_ScreamerDrainOutOf@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F55B0 ?IsToFaceTarget@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F55A0 ?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
++#endif
+ public:
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_INLINE_CTORS
+     // Opt-in (row 0x008B9150): the inline constructor ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z (FableWin.pdb 0x029F4D00); retail
+@@ -71,7 +107,23 @@ public:
+ FABLE_STATIC_ASSERT_AT(62, sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerDrainOutOf {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase &, CThing &);
++    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase &);
++    CCreatureAction_ScreamerDrainOutOf();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTargetAtStart() const;
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_ScreamerIdle.h b/rebuild/include/engine/CCreatureAction_ScreamerIdle.h
+index 6b17db5..0f4b949 100644
+--- a/rebuild/include/engine/CCreatureAction_ScreamerIdle.h
++++ b/rebuild/include/engine/CCreatureAction_ScreamerIdle.h
+@@ -5,11 +5,22 @@
+ // prototype `new CCreatureAction_ScreamerIdle` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerIdle : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     CCreatureAction_ScreamerIdle() : CCombatActionBase(50) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerIdle) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScreamerIdle) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_ScreamerIdle = 0x12c.
+@@ -30,19 +41,55 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerIdle : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerIdle(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerIdle();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
+     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F5600 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerIdle@@UBEJXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8300 ?Clone@CCreatureAction_ScreamerIdle@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
+     virtual void Initialise();                                            // slot 12 0x008B8B40 ?Initialise@CCreatureAction_ScreamerIdle@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
+     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F55F0 ?IsToFaceTarget@CCreatureAction_ScreamerIdle@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ScreamerIdle) == 0x114);
++FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_ScreamerIdle) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ScreamerIdle {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERIDLE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_ScreamerIdle(CThingCreatureBase &, CThingCreatureBase &);
++    CCreatureAction_ScreamerIdle();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsToFaceTarget() const;
++    virtual long GetAnimationTransitionInTime() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h
+new file mode 100644
+index 0000000..6db0309
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_ShowToSheatheTrophy.h
+@@ -0,0 +1,17 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_SHOWTOSHEATHETROPHY_H
++#define FABLE_ENGINE_CCREATUREACTION_SHOWTOSHEATHETROPHY_H
++// CCreatureAction_ShowToSheatheTrophy (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x0125F9F4, 70 slots: slot 0 the deleting destructor, FinishAction 4 and Clone 11; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_ShowToSheatheTrophy : CCreatureAction_ShowTrophy. Layout: no member of its own (Ego_r.pdb).
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
++#define FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCreatureAction_ShowTrophy.h"
++class CThing;
++class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy {
++public:
++    virtual void FinishAction();    // slot 4, 0x006DD980
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006DFCB0
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_ShowToSheatheTrophy) == 0xc0);
++#endif
+diff --git a/rebuild/include/engine/CCreatureAction_ShowTrophy.h b/rebuild/include/engine/CCreatureAction_ShowTrophy.h
+index cf0a65d..6e83ac4 100644
+--- a/rebuild/include/engine/CCreatureAction_ShowTrophy.h
++++ b/rebuild/include/engine/CCreatureAction_ShowTrophy.h
+@@ -7,16 +7,38 @@ class CThing;
+ class CThingCreatureBase;
+ // Ego_d 0x24827 gives the base and four members. At retail 0x006DDFD4 the
+ // caller allocates 0xC0 bytes, with a 0xA8 retail action base.
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_ShowTrophy : public CCreatureActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual CCreatureActionBase *Clone() const;
++#endif
+ public:
+     CCreatureAction_ShowTrophy(CThingCreatureBase&, CThing&, const CCharString&, long);
++#ifdef FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_COPY_CTOR
++    CCreatureAction_ShowTrophy(const CCreatureAction_ShowTrophy& other);    // 0x006DFB90 (account C, 2026-12-25; off by default)
++#endif
+ #ifndef FABLE_RETAIL_SHOWTROPHY_IMPLICIT_DTOR_PASS33
+     virtual ~CCreatureAction_ShowTrophy();
+ #endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+     virtual void Initialise();
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+     virtual void PerformAction();
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+     virtual void FinishAction();
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+     virtual CCreatureActionBase* Clone() const;
++#endif
+ private:
+     CIntelligentPointer<CThing> PTrophyBeingShown;
+     unsigned long ShowingTrophyDeedHandle;
+diff --git a/rebuild/include/engine/CCreatureAction_SummonerDie.h b/rebuild/include/engine/CCreatureAction_SummonerDie.h
+index 453740c..6eb55ff 100644
+--- a/rebuild/include/engine/CCreatureAction_SummonerDie.h
++++ b/rebuild/include/engine/CCreatureAction_SummonerDie.h
+@@ -5,11 +5,22 @@
+ // prototype `new CCreatureAction_SummonerDie` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerDie : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToEvadeAllHits() const;
++#endif
+ public:
+     CCreatureAction_SummonerDie() : CCombatActionBase(250) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerDie) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_SummonerDie) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_SummonerDie = 0x12c.
+@@ -30,19 +41,53 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerDie : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_SummonerDie();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToEvadeAllHits() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
+     virtual void FinishAction();                                          // slot 4 0x008CB8F0 ?FinishAction@CCreatureAction_SummonerDie@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8A70 ?Clone@CCreatureAction_SummonerDie@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
+     virtual void Initialise();                                            // slot 12 0x008CACC0 ?Initialise@CCreatureAction_SummonerDie@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
+     virtual bool IsToEvadeAllHits() const;                                // slot 45 0x006F5C00 ?IsToEvadeAllHits@CCreatureAction_SummonerDie@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerDie) == 0x114);
++FABLE_STATIC_ASSERT_AT(42, sizeof(CCreatureAction_SummonerDie) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerDie {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERDIE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_SummonerDie();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void FinishAction();
++    virtual bool IsToEvadeAllHits() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
+index 67069d8..9dac530 100644
+--- a/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
++++ b/rebuild/include/engine/CCreatureAction_SummonerFlameSlice.h
+@@ -10,6 +10,14 @@ class CThing;
+ class CCreatureAction_SummonerFlameSlice : public CCombatActionBase {
+ public:
+     CCreatureAction_SummonerFlameSlice() : CCombatActionBase(150) { }
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERFLAMESLICE
++    // Off by default (account C, 2026-12-25): the other virtual functions of the class (Ego_r.pdb and FableWin.pdb class record); FinishAction has its own switch below.
++    virtual CCreatureActionBase* Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FrameUpdate();
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+     CIntelligentPointer<CThing> PObstruction;
+ #ifdef FABLE_RETAIL_CCREATUREACTION_SUMMONERFLAMESLICE_FINISHACTION
+     // Opt-in (agent BEH50, 2026-12-07, run uDS): declaration only, no layout change, no new slot. Ego_r.pdb 0x00902430 + FableWin.pdb 0x029F0740
+diff --git a/rebuild/include/engine/CCreatureAction_SummonerStrike.h b/rebuild/include/engine/CCreatureAction_SummonerStrike.h
+index deb4875..eb78c02 100644
+--- a/rebuild/include/engine/CCreatureAction_SummonerStrike.h
++++ b/rebuild/include/engine/CCreatureAction_SummonerStrike.h
+@@ -5,11 +5,23 @@
+ // prototype `new CCreatureAction_SummonerStrike` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
+ // operator new size 0x114 at the call site.
+ #include "engine/CCombatActionBase.h"
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerStrike : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsPartOfComboChain() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+ public:
+     CCreatureAction_SummonerStrike() : CCombatActionBase(150) { }
+ };
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerStrike) == 0x114);
++FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_SummonerStrike) == 0x114);
+ #else
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_SummonerStrike = 0x12c.
+@@ -30,20 +42,58 @@ class CAnimationEntry;
+ #include "engine/CCombatActionBase.h"
+ class CCreatureActionBase;
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerStrike : public CCombatActionBase {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_SummonerStrike();
+ public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsPartOfComboChain() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
++public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8A40 ?Clone@CCreatureAction_SummonerStrike@@UBEPAVCCreatureActionBase@@XZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+     virtual void Initialise();                                            // slot 12 0x008CAC80 ?Initialise@CCreatureAction_SummonerStrike@@UAEXXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+     virtual bool IsPartOfComboChain() const;                              // slot 16 0x006F5BC0 ?IsPartOfComboChain@CCreatureAction_SummonerStrike@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+     virtual bool IsKnockdownStrike() const;                               // slot 19 0x006F5BB0 ?IsKnockdownStrike@CCreatureAction_SummonerStrike@@UBE_NXZ
++#endif
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
+     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5BD0 ?IsToFaceTargetAtStart@CCreatureAction_SummonerStrike@@UBE_NXZ
++#endif
+ public:
+ };
+ #pragma pack(pop)
+-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_SummonerStrike) == 0x114);
++FABLE_STATIC_ASSERT_AT(43, sizeof(CCreatureAction_SummonerStrike) == 0x114);
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_SummonerStrike {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SUMMONERSTRIKE
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_SummonerStrike();
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsPartOfComboChain() const;
++    virtual bool IsToFaceTargetAtStart() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
+diff --git a/rebuild/include/engine/CCreatureAction_Tankard.h b/rebuild/include/engine/CCreatureAction_Tankard.h
+index 44b8722..6a8432a 100644
+--- a/rebuild/include/engine/CCreatureAction_Tankard.h
++++ b/rebuild/include/engine/CCreatureAction_Tankard.h
+@@ -13,6 +13,9 @@ public:
+ #ifdef FABLE_RETAIL_DRINK_FIXTURE_PASS27
+ public:
+     CCreatureAction_PickUpThingAtTable(CThingCreatureBase&, CThing&, const CCharString&, NCreatureMode::EMode);
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPTHINGATTABLE_COPY_CTOR
++    CCreatureAction_PickUpThingAtTable(const CCreatureAction_PickUpThingAtTable& other);    // 0x0084C9A0 (account C, 2026-12-25; off by default)
+ #endif
+     virtual void PerformAction();
+     virtual CCreatureActionBase* Clone() const;
+diff --git a/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h b/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h
+index 150a3d1..635d079 100644
+--- a/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h
++++ b/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h
+@@ -1,5 +1,10 @@
+ #ifndef FABLE_ENGINE_CCREATUREACTION_UNDEADRISEUP_H
+ #define FABLE_ENGINE_CCREATUREACTION_UNDEADRISEUP_H
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
++#define FABLE_RETAIL_VT_CCREATUREACTION_RISEUP
++#endif
++#endif
+ // GENERATED by tools/decomp_pipeline/gen_class_headers.py -- do not edit by hand.
+ // Donor: Ego_r.pdb (ghidra_out/struct_layouts_egor.tsv) sizeof CCreatureAction_UndeadRiseUp = 0x134.
+ // Container layout: retail STLport 4.6 (list 4, vector/map/set/string/CArray 0xc, deque 0x28, CVectorMap 0x10, bases from Fable.exe RTTI): sizeof CCreatureAction_UndeadRiseUp = 0x11c.
+@@ -16,7 +21,25 @@
+ // inline in retail (0x0074AE01..: the RiseUp ctor 0x0074DAC0, "RISE_UP_STRIKE" through SetCombatAnimation 0x008574D0, then the +0x118
+ // store; the name is a named local, `lea ecx,[esp+20h] ; push ecx`). Body descriptive from those bytes (the bool argument selects the strike animation). Needs engine/CCreatureAction_RiseUp.h and
+ // FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE (SetCombatAnimation) first.
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_UndeadRiseUp : public CCreatureAction_RiseUp {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual void FrameUpdate();
++    virtual void OnAnimationLoaded();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsToEvadeAllHits() const;
++protected:
++    virtual bool WaitForMeshToLoad() const;
++#endif
+ public:
+     CCreatureAction_UndeadRiseUp(CThingCreatureBase& creature, CThing& target, bool strike) : CCreatureAction_RiseUp(creature, target)
+     {
+@@ -34,13 +57,36 @@ protected:
+     // its base CCreatureAction_RiseUp chain declares at the same slot (no new slot).
+     // 0x0074DCE0 vtable 0x01268F44 slot 45: ?IsToEvadeAllHits@CCreatureAction_UndeadRiseUp@@UBE_NXZ (Ego_r.pdb + FableWin.pdb)
+ public:
++#ifndef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
+     virtual bool IsToEvadeAllHits() const;                            // 0x0074DCE0
++#endif
+ protected:
+ #endif
+ };
+ #else
+ #pragma pack(push, 1)
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
++class CCreatureActionBase;
++#endif
+ class CCreatureAction_UndeadRiseUp {
++#ifdef FABLE_RETAIL_VT_CCREATUREACTION_UNDEADRISEUP
++// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
++public:
++    CCreatureAction_UndeadRiseUp(CThingCreatureBase &, CThing &, bool);
++    CCreatureAction_UndeadRiseUp(CThingCreatureBase &);
++public:
++    virtual CCreatureActionBase *Clone() const;
++    virtual void Initialise();
++    virtual void PerformAction();
++    virtual void FinishAction();
++    virtual void FrameUpdate();
++    virtual void OnAnimationLoaded();
++    virtual bool IsKnockdownStrike() const;
++    virtual bool IsBlockable() const;
++    virtual bool IsToEvadeAllHits() const;
++protected:
++    virtual bool WaitForMeshToLoad() const;
++#endif
+ public:
+     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
+     unsigned char _pad_0x04[0x4];                            // +0x04
+diff --git a/b/rebuild/include/engine/CCreatureAction_WaspQueenDeath.h b/rebuild/include/engine/CCreatureAction_WaspQueenDeath.h
+new file mode 100644
+index 0000000..a6aeef9
+--- /dev/null
++++ b/rebuild/include/engine/CCreatureAction_WaspQueenDeath.h
+@@ -0,0 +1,28 @@
++#ifndef FABLE_ENGINE_CCREATUREACTION_WASPQUEENDEATH_H
++#define FABLE_ENGINE_CCREATUREACTION_WASPQUEENDEATH_H
++// CCreatureAction_WaspQueenDeath (account C, 2026-12-25): the whole class for the rows that define its functions or emit its table.
++// Table 0x012629BC, 81 slots: slot 0 the deleting destructor, FinishAction 4, Clone 11 and Initialise 12; the other slots are the base's.
++// Names and order: FableWin.pdb class record; the names also in Ego_r.pdb. RTTI: CCreatureAction_WaspQueenDeath : CCombatActionBase. Layout: PEmitter of Ego_r.pdb behind the base (0x114).
++#ifndef FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE                                 // the base with its whole list of virtual functions
++#endif
++#include "engine/CCombatActionBase.h"
++#include "engine/CIntelligentPointer.h"
++class CThing;
++class CCreatureAction_WaspQueenDeath : public CCombatActionBase {
++public:
++#ifdef FABLE_RETAIL_CCREATUREACTION_WASPQUEENDEATH_INLINE_CTOR
++    CCreatureAction_WaspQueenDeath() : CCombatActionBase(250) { }
++#else
++    CCreatureAction_WaspQueenDeath();
++#endif
++#ifdef FABLE_RETAIL_CCREATUREACTION_WASPQUEENDEATH_COPY_CTOR
++    CCreatureAction_WaspQueenDeath(const CCreatureAction_WaspQueenDeath& other);    // 0x006F8560
++#endif
++    virtual CCreatureActionBase* Clone() const;    // slot 11, 0x006F8530
++    virtual void FinishAction();    // slot 4, 0x008C52C0
++    virtual void Initialise();    // slot 12, 0x008C4CB0
++    CIntelligentPointer<CThing> PEmitter;    // +0x114
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_WaspQueenDeath) == 0x11c);
++#endif

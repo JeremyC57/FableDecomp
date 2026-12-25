@@ -10,30 +10,10 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004DACFD; the compiler then stores this class's vtable (0x0123FB3C, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
-#define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CTCCarriedActionUseBase.h"
-class CCharString; class CThing;
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+#include "engine/CTCCarriedActionUseGiveBeer.h"
 #pragma optimize("s",on)
-
-class CTCCarriedActionUseGive : public CTCCarriedActionUseBase {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnActionUse(CThing &);
- public:
-    CTCCarriedActionUseGive(CThing& argument);            // 0x004DACFD
-};
-
-struct CTCCarriedActionUseGiveBeer : CTCCarriedActionUseGive {
-// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
-public:
-    virtual CCharString GetClassTypeName() const;
-    virtual void OnActionUse(CThing &);
-
-    CTCCarriedActionUseGiveBeer(CThing& argument);
-};
 
 CTCCarriedActionUseGiveBeer::CTCCarriedActionUseGiveBeer(CThing& argument)
     : CTCCarriedActionUseGive(argument)

@@ -1,5 +1,4 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
-0041a8d0	NAMES	self	self	hand_port	?Initialise@CSprite@NUISystem@@UAEXXZ	0041a8d0	
 004b8680	NAMES	self	self	hand_port	?TransferOut@?$CPersistContext_TransferableComponent@H@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	004b8680	
 004d538e	NAMES	self	self	hand_port	?GetSizeofClass@CFireballSpellLevelDef@@UAEKXZ	004d538e	
 00545f00	NAMES	self	self	hand_port	?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z	00545f00	
@@ -7,7 +6,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00547160	NAMES	self	self	hand_port	?Initialise@CScrollingComponent@NUISystem@@UAEXXZ	00547160	
 00547360	NAMES	self	self	hand_port	?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ	00547360	
 0054c250	NAMES	self	self	hand_port	?Initialise@CListArrow@NUISystem@@UAEXXZ	0054c250	
-005540f0	NAMES	self	self	hand_port	?Initialise@CMorphingSprite@NUISystem@@UAEXXZ	005540f0	
 0057f95e	NAMES	self	self	hand_port	?TransferOut@?$CPersistContext_TransferableComponent@W4EHeroTrainingStatus@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	0057f95e	
 005db1d0	NAMES	self	self	hand_port	?Clone@CAnimComponentFlags@@UBEPAVCAnimComponentBase@@XZ	005db1d0	
 005db200	NAMES	self	self	hand_port	?Clone@CAnimComponentTransitionInTime@@UBEPAVCAnimComponentBase@@XZ	005db200	

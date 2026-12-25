@@ -1,0 +1,14 @@
+36 NUISystem::CObserver ['#include "engine/NUISystem_CComponent.h"']
+35 NUISystem::CComponent ['#include "engine/NUISystem_CComponent.h"']
+35 NUISystem::CUIInterface ['#include "engine/NUISystem_CComponent.h"']
+35 NUISystem::CActionParam ['#include "engine/NUISystem_CComponent.h"']
+31 NUISystem::CChangingStateComponent ['#include "engine/NUISystem_CChangingStateComponent.h"']
+12 NPlayerGui::CDrawBase ['#include "engine/NPlayerGui_CDrawBase.h"']
+9 NUISystem::CHoverable ['#include "engine/NUISystem_CClickable.h"']
+5 NPlayerGui::CDrawQuestInfo::CQuestInfoElement ('NONE', ['engine/NPlayerGui_CDrawQuestInfo.h', 'engine/_quarantine/CQuestInfoElement.h'])
+4 NUISystem::CList ['#include "engine/NUISystem_CList.h"']
+4 NUISystem::CClickable ['#include "engine/NUISystem_CClickable.h"']
+4 NPlayerGui::CStatBase ('NONE', ['engine/NPlayerGui_CStatBase.h'])
+3 NUISystem::CSprite ['#define FABLE_RETAIL_DEF_CLASS_BASE', '#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE', '#include "engine/NUISystem_CSprite.h"']
+3 NPlayerGui::CStatBar ['#define FABLE_RETAIL_DEF_CLASS_BASE', '#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE', '#define FABLE_RETAIL_CPLAYERGUI', '#define FABLE_RETAIL_CPLAYERGUI_GUIMODE', '#include "engine/NPlayerGui_CStatBar.h"']
+1 NPlayerGui::CDrawAbilityButtons ['#define FABLE_RETAIL_DEF_CLASS_BASE', '#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE', '#define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_HANDLES', '#define FABLE_RETAIL_NPLAYERGUI_CDRAWABILITYBUTTONS_PASS23', '#define FABLE_RETAIL_CENGINEPRIMITIVE2DSPRITE_ENUM_CTORS', '#include "engine/CEnginePrimitive2DSprite.h"', '#include "engine/NPlayerGui_CDrawAbilityButtons.h"']

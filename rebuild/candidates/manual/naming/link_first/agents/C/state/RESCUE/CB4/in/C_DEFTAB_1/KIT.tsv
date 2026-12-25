@@ -1,0 +1,23 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+004554aa	NAMES	self	self	hand_port	??_GCInventoryDef@@UAEPAXI@Z	004554aa	
+00455de3	NAMES	self	self	hand_port	??_GCCombatTypeDef@@UAEPAXI@Z	00455de3	
+00456182	NAMES	self	self	hand_port	??_GCHeroStatsDef@@UAEPAXI@Z	00456182	
+00457116	NAMES	self	self	hand_port	??_GCSpecialAbilitiesBattleChargeDef@@UAEPAXI@Z	00457116	
+004571ee	NAMES	self	self	hand_port	??_GCSpecialAbilitiesMultiStrikeDef@@UAEPAXI@Z	004571ee	
+00457829	NAMES	self	self	hand_port	?GetSizeofClass@CSpecialAbilitiesPhysicalShieldDef@@UAEKXZ	00457829	
+0045782f	NAMES	self	self	hand_port	??_GCSpecialAbilitiesPhysicalShieldDef@@UAEPAXI@Z	0045782f	
+0045791a	NAMES	self	self	hand_port	??_GCSpecialAbilitiesDrainLifeDef@@UAEPAXI@Z	0045791a	
+004579a6	NAMES	self	self	hand_port	??_GCSpecialAbilitiesHealLifeDef@@UAEPAXI@Z	004579a6	
+004580f5	NAMES	self	self	hand_port	??_GCSpecialAbilitiesDivineWrathDef@@UAEPAXI@Z	004580f5	
+0045845a	NAMES	self	self	hand_port	??_GCSoundDef@@UAEPAXI@Z	0045845a	
+004585a1	NAMES	self	self	hand_port	??_GCArmourDef@@UAEPAXI@Z	004585a1	
+004592ec	NAMES	self	self	hand_port	??_GCThingObjectDef@@UAEPAXI@Z	004592ec	
+0045943c	NAMES	self	self	hand_port	??_GCThingHolySiteDef@@UAEPAXI@Z	0045943c	
+00459471	NAMES	self	self	hand_port	??_GCThingMarkerDef@@UAEPAXI@Z	00459471	
+004594e6	NAMES	self	self	hand_port	??_GCThingVillageDef@@UAEPAXI@Z	004594e6	
+0045951b	NAMES	self	self	hand_port	??_GCThingPhysicalSwitchDef@@UAEPAXI@Z	0045951b	
+00459550	NAMES	self	self	hand_port	??_GCThingGroupDef@@UAEPAXI@Z	00459550	
+0045fede	NAMES	self	self	hand_port	?Copy@CSpecialAbilitiesPhysicalShieldDef@@UAEXPBVCDefClassBase@@@Z	0045fede	
+004600c6	NAMES	self	self	hand_port	?Copy@CSpecialAbilitiesDrainLifeDef@@UAEXPBVCDefClassBase@@@Z	004600c6	
+0047200d	NAMES	self	self	hand_port	??_GCOpinionDeedReactionDef@@UAEPAXI@Z	0047200d	
+006710e0	NAMES	self	self	hand_port	??_GCThingCreatureDef@@UAEPAXI@Z	006710e0	

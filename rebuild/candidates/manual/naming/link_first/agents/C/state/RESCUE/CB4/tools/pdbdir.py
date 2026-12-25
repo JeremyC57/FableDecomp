@@ -14,6 +14,10 @@ def secs(o):
     s,y=DC.read(o); return {(k[1],k[2] if isinstance(k[2],str) else str(k[2])):(s[i]['raw'],[(r[0],r[2],y[r[1]]['name']) for r in s[i]['rel']]) for k,i in DC._key(s).items()}
 code=lambda f:re.sub(r'\s+','',re.sub(r'//[^\n]*','',open(f,errors='replace').read()))
 import subprocess,bisect
+def QK(a,K):          # the newest trial objects of the row's present draft text: qk/*/c first, then q
+    d=code(f'{L}/in/{K}/src/{a}.cpp'); c=[x for x in glob.glob(f'{L}/qk/*/c/{a}.n.obj')+[f'{L}/q/{a}.n.obj'] if os.path.exists(x) and os.path.exists(x[:-6]+'.cpp') and code(x[:-6]+'.cpp')==d]
+    n=max(c,key=os.path.getmtime) if c else f'{L}/q/{a}.n.obj'; h=[x for x in (n[:-6]+'.h.obj',f'{L}/q/{a}.h.obj') if os.path.exists(x)]
+    return (h[0] if h else f'{L}/q/{a}.h.obj'),n
 AL=sorted(set().union(*PDB))
 def ok(n): 
     r=subprocess.run(['llvm-undname',n],capture_output=True,text=True); return 'error' not in (r.stdout+r.stderr).lower()
@@ -41,9 +45,9 @@ for K in sys.argv[1:]:
     rows=open(f'{L}/in/{K}/rows.txt').read().split(); O=f'{L}/b/{K}/_work/obj'; blt=os.path.isdir(O); C=set(); KEPT=set(); bad=[]
     nm=dict(l.split('=',1) for l in open(f'{L}/in/{K}/names.txt').read().split('\n') if '=' in l) if os.path.exists(f'{L}/in/{K}/names.txt') else {}
     for a in rows:
-        h,n=(f'{O}/{a}.head.obj',f'{O}/{a}.new.obj') if blt else (f'{L}/q/{a}.h.obj',f'{L}/q/{a}.n.obj')
+        h,n=(f'{O}/{a}.head.obj',f'{O}/{a}.new.obj') if blt else QK(a,K)
         if not os.path.exists(n) or not os.path.exists(h): bad.append(a+' no object'); continue
-        if not blt and code(f'{L}/q/{a}.cpp')!=code(f'{L}/in/{K}/src/{a}.cpp'): bad.append(a+' older draft')
+        if not blt and code(n[:-6]+'.cpp')!=code(f'{L}/in/{K}/src/{a}.cpp'): bad.append(a+' older draft')
         A,B=secs(h),secs(n); old=P.get(a+'#self') or ''; T={N(x):t for x,t in P.get(a) or []}
         m=[(k,v) for k,v in A.items() if k[0].startswith('.text') and (N(k[1])==N(old) or k[1]==old)]
         if not m: bad.append(a+' head self not found'); continue

@@ -1,0 +1,12 @@
+0052d9e0	SAME	GATE2 BAD		U:??_GCObserver@NUISystem@@UAEPAXI@Z	0052d9e0.n.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 BAD notes 1 | 0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_	
+005953e2	SAME	GATE2 BAD			005953e2.n.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 9 BAD notes 0 | 1 BAD 0059b5c2 ?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z want ?Update@CFrontEndManager@@QAEXH@Z | 8 BAD 0059a238 ?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z want ?Action@CFrontEndManager@NUISystem;?Action@CFrontEndMa	
+0064e1be	SAME	GATE2 OK				
+0064e2a6	SAME	GATE2 OK				
+0064e8dc	SAME	GATE2 OK		U:??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ		
+0064e906	SAME	GATE2 OK				
+0064e92c	SAME	GATE2 OK				
+0064e952	SAME	GATE2 OK				
+0064ed06	SAME	GATE2 OK		U:??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ		
+00651904	SAME	GATE2 OK		U:??1?$vector@VCEnginePrimitiveHandle@@V?$allocator@VCEnginePrimitiveHandle@@@std@@@std@@QAE@XZ		
+006542f7	SAME	GATE2 OK				
+00658240	SAME	GATE2 OK				

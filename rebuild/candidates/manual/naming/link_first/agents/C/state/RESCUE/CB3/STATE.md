@@ -325,3 +325,20 @@ Next: UI table drafts again with the fn4 names (uc/ui2.try BAD).
 - A's MAY list has 004e1437, 004e74f8 (head d9339c6689+). HOME_CHANGE lines: COMPGEN in all three PDBs, deleting destructor only caller. They go into the list kit C_CTCLIST_1 (home 004b8920, 7 callers 004dda37 004ddaed 004ded6f 004defa7 004df2d4 004e748a 0065b400; 004b8920 no HOME_CHANGE line), behind C_CTCTAB_5. Drafts tt/h5/, headers tt/t2/hand.
 - Before every sha: `cd $S/wt_coord && python3 $S/research/catmod.py KIT`.
 - 0056ac10 007e2730: wait for main's word (C_SIG_1 landing).
+
+## 25.12. 01:12 UTC (newest)
+- C_CTCTAB_1: 007e2d70 changed (declared ctor, DestroyOne in anonymous namespace), sha ee52f16fbe accepted; full gate runs in wt_cb3_t (gates_t.log).
+- C_CTCTAB_3: sha 31948201bb accepted; full gate runs in wt_cb3 (tools/gates_b.sh, gates_b.log). While it runs no build in wt_cb3 (C_CTCBASE_1 taken out of line2.txt).
+- C_CTCBASE_1: 5 rows (004e15f0 out: clash with ??0/??1CEnginePrimitiveHandle homes; CB1's C_PRIMHANDLE_1 first), VT_GONE.tsv added, NGraphicAppearance header out. Build again from the head with C_CTCTAB_3 landed, then line2.txt.
+- C_CTCTAB_5: hand sources done in tt/t5/handsrc (004e183a, 00771a70 thin rows of C_CTCTAB_1 texts: landing first). Claims, renames, HOME_CHANGE question 004da939 sent to main 01:09. Next: CB2 tells me when its act1 run ends -> new ht (htup.sh) on the head with C_CTCTAB_1 -> r2s/tabtool.sh tt/t5.
+  VT_GONE: 004e1856 ??_7CTCAISummon@@6B@ emitter 004df2d4.
+  ??_G of CIntelligentPointer<CThingCreatureBase>/<CThingAICreature> 30 v 28 bytes: landed switches FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32 / _TRESPASSER_CREATURE_POINTER_OWNER_PASS32 in CIntelligentPointer.h cure it without a pragma at the end.
+- New tools: newdiff.sh KIT (copies, used or not, kit against clean ht; output KIT.nd.txt; run it before EVERY sha), rebase_in.sh KIT OLD NEW, gates_b.sh.
+- Main: a file with explicit specializations gets the words "scaffolding, not retail"; many rows of that kind: ask first.
+- 004e088a given to CB4 (C_DEFTAB_3G); out of C_DEL1_1 (47 rows). Texts of rows given away: nv/given_cb4
+- also given to CB4: 0044fa51 0044fa6d 0045ce06 0045ce22 004e27c4 004e27e0 0044c3aa 0045647d 004e0860 0045645d; C_DEL1_1 has 37 rows; its HOME_CHANGE lines shrink
+- CB1 takes 0041a8d0 0054a5d0 005540f0 0055c560 (C_UITABLES_3): out of C_TABFN_4. Trials: flock lanes/trial.lock nice -n 19 (tabtool.sh takes it itself).
+- 25.12. ~02:15 C_CTCTAB_1 GATES_PASS (c87feafef3), told main. C_CTCTAB_5: t5 ended, 4 tables open (007941d0 007cd810 007e2730 0065b400).
+- 25.12. main: C_CTCTAB_1 LANDED (aa3d71c54f; FullDecomp-C since 17bd819faf). C_CTCTAB_5 to be built on that head (C_CTCUSE_1's six rows are in it). C_CTCBASE_1: sha as soon as stagecheck and ownlink are through. newdiff.sh now uses the header overlay (kit need not be applied).
+- 25.12. 02:50 C_CTCBASE_1 sha 330400c841796d172b5cce89afcae9dea7dd7fc1 sent to main; gate after acceptance (touch ready/C_CTCBASE_1). C_CTCTAB_5: nv/xx5.sh waits for trial.lock; then nv/patch5.py, tokit.
+- 25.12. main accepted C_CTCBASE_1 330400c841; gate started. 0x004E15F0 after C_PRIMHANDLE_1 landed: into C_CTCTAB_5 if still open, else C_CTCTAB_4, with those of the ten rows of short 0x0125A170 whose classes are in those kits.

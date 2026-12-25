@@ -4,11 +4,18 @@
 #ifndef FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
 #define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
 #endif
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCCARRIEDACTIONUSEFISHINGROD_PASS22
 #include "engine/CTCActionUseBase.h"
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEFISHINGROD
+#include "engine/CTCCarriedActionUseBase.h"              // the shared base class
+#else
 class CTCCarriedActionUseBase:public CTCActionUseBase {public:virtual void OnActionUseInHand(CThing&);};
+#endif
 #ifdef FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEFISHINGROD
 class CCharString; class CThing;
 #endif

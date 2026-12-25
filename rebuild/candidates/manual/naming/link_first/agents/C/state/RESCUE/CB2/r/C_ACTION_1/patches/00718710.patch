@@ -1,0 +1,13 @@
+diff --git a/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00718710.cpp b/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00718710.cpp
+index 68cc92d..7853e97 100644
+--- a/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00718710.cpp
++++ b/rebuild/src/compiled/00/71/CCreatureActionReloadMissileWeapon_CCreatureActionReloadMissileWeapon_00718710.cpp
+@@ -57,6 +57,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_BODY
+ #define FABLE_RETAIL_CDEFINITIONMANAGER_GETDEF_NAME_ORIGINAL_PASS26
++// Class table (account C, 2026-12-25): the switches give the class its whole list of virtual functions.
++#define FABLE_RETAIL_VT_CCREATUREACTION_RELOADMISSILEWEAPON
+ #include "fable_string.h"
+ #include "engine/CThing.h"
+ #include "engine/CCountedPointer.h"

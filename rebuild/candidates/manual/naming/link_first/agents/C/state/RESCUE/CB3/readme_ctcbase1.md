@@ -1,6 +1,6 @@
 # C_CTCBASE_1: class tables of CTCSpotLight and CTCDPhysicalObstruction
 
-Account C kit (builder CB3), from the list of wrong class tables `research/sweep/GROUPS2.tsv` (group CTC, orders 1 and 2). 6 rows, 4 headers. No compiler flag changes. It is a kit of its own because it changes `engine/CTCBase.h` and `engine/CTCDriverBase.h`, which about 9,700 and 7,200 rows include. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at BASESHA, gated at GATEDSHA.
+Account C kit (builder CB3), from the list of wrong class tables `research/sweep/GROUPS2.tsv` (group CTC, orders 1 and 2). 5 rows, 4 headers. No compiler flag changes. It is a kit of its own because it changes `engine/CTCBase.h` and `engine/CTCDriverBase.h`, which about 9,700 and 7,200 rows include. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at BASESHA, gated at GATEDSHA.
 
 ## 1. What changes, and why
 
@@ -15,7 +15,6 @@ Account C kit (builder CB3), from the list of wrong class tables `research/sweep
 | 0x00731BF0 | `CTCSpotLight::FrameUpdate()` | its real name, because slot 9 of the table names it; it was a free function with a made-up name over three local models |
 | 0x004DF14B | `CTCDPhysicalObstruction::CTCDPhysicalObstruction(CThing&)` | the class from `engine/CTCDPhysicalObstruction.h`, with its members as `std::vector` and `CEnginePrimitiveHandle` |
 | 0x004E160C | `CTCDPhysicalObstruction::~CTCDPhysicalObstruction()` | thin row of 0x004DF14B: the compiler writes the implicit destructor beside the class table |
-| 0x004E15F0 | the deleting destructor of `CTCDPhysicalObstruction` | thin row of 0x004DF14B, with its real name; it is slot 0 of the table and had a made-up name |
 
 **Headers.** Every switch is off by default; with it off, every including row compiles the text it had (section 2).
 
@@ -49,8 +48,10 @@ TESTTEXT
 ## 4. Not checked, and left out
 
 - The other rows that include the four headers do not set the new switches; their class tables are not looked at here.
+- 0x004E15F0, the deleting destructor of `CTCDPhysicalObstruction`, keeps its landed text and its made-up name. As a thin row of 0x004DF14B its object would bring new pick-any copies of the constructor and destructor of `CEnginePrimitiveHandle`, which clash with the strong homes 0x0041BE50, 0x005BB9E4 and 0x0041C4A0. The slot itself is right: 0x004DF14B writes the function with the bytes of Fable.exe. It can follow when those homes are pick-any (C_PRIMHANDLE_1).
+- 0x004E160C no longer writes the table of `CTCBase`. The right one comes from 0x00686800 (`VT_GONE.tsv`).
 - The order of functions in a linked image.
 
 ## Landing
 - Queue subject: `land: class tables of the spot light and the physical obstruction component (C_CTCBASE_1)`
-- Body: `The class tables in the objects of these constructors and destructors named functions of the base class or were too short. The classes come from their shared headers now, with every virtual function as FableWin.pdb has it, and two functions that the tables name get their real names. No function changes a byte; every table was read against Fable.exe.`
+- Body: `The class tables in the objects of these constructors and destructors named functions of the base class or were too short. The classes come from their shared headers now, with every virtual function as FableWin.pdb has it, and one function that a table names gets its real name. No function changes a byte; every table was read against Fable.exe.`
