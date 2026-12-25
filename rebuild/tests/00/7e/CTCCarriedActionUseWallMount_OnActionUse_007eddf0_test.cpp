@@ -1,41 +1,45 @@
-// behaviour test for 0x007EDDF0 CTCCarriedActionUseWallMount::vfunc_28
+// Behaviour test for 0x007EDDF0 CTCCarriedActionUseWallMount::OnActionUse: runs the row's own function. A live user gets the wall mount action; otherwise the holder's inventory item, if it has one,
+// goes back into the inventory.
 #include <cstdio>
-struct Comp { int notified; void Notify() { ++notified; } };
-struct Entry { long type; Comp* component; };
-struct Creature {
-    unsigned int bits[9]; Entry* first; Entry* last; unsigned char flags91; void* lastArg; int actions;
-    unsigned int HasInterface(long t) const { return bits[t >> 5] & (1u << (t & 31)); }
-    Comp* GetInterface(long type) {
-        Entry* it = first; while (it != last && it->type < type) ++it;
-        if (it == last || type < it->type) it = last;
-        return it->component;
-    }
-    bool SetCurrentAction(void* arg) { lastArg = arg; ++actions; return true; }
-};
-struct WallMount {
-    Creature* ParentThing;
-    void vfunc_28(Creature* user)
-    {
-        if (user && !(user->flags91 & 1)) { Creature* holder = ParentThing; user->SetCurrentAction(holder); }
-        else if (ParentThing->HasInterface(0x1a)) ParentThing->GetInterface(0x1a)->Notify();
-    }
-};
-static Creature mk() { Creature c; for (int i = 0; i < 9; ++i) c.bits[i] = 0; c.first = c.last = 0; c.flags91 = 0; c.lastArg = 0; c.actions = 0; return c; }
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+class CThing; class CThingCreatureBase;
+static int g_order = 0;
+class CCreatureActionBase { public: virtual ~CCreatureActionBase(); unsigned char body[0xa4]; };
+static int g_actionDtors = 0;
+CCreatureActionBase::~CCreatureActionBase() { ++g_actionDtors; }
+class CBaseIntelligentPointer { public: virtual ~CBaseIntelligentPointer(); };
+static int g_pointerDtors = 0;
+CBaseIntelligentPointer::~CBaseIntelligentPointer() { ++g_pointerDtors; }
+class CCreatureAction_UseWallMount { public: CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& object); unsigned char body[0xb0]; };
+static int g_mounts = 0; static void* g_action = 0; static void* g_creature = 0; static void* g_object = 0;
+CCreatureAction_UseWallMount::CCreatureAction_UseWallMount(CThingCreatureBase& creature, CThing& object) { ++g_mounts; g_action = this; g_creature = &creature; g_object = &object; }
+class CThingCreatureBase { public: bool SetCurrentAction(const CCreatureActionBase& action); };
+static int g_set = 0; static void* g_setOn = 0; static const void* g_setAction = 0;
+bool CThingCreatureBase::SetCurrentAction(const CCreatureActionBase& action) { ++g_set; g_setOn = this; g_setAction = &action; return true; }
+static unsigned char g_user[0x98], g_holder[0x98]; static unsigned char g_component[0x20];
+class CTCActionUseBase { public: virtual void OnActionUse(CThing& user); };
+static int g_baseUses = 0; static void* g_baseUser = 0;
+void CTCActionUseBase::OnActionUse(CThing& user) { ++g_baseUses; g_baseUser = &user; }
+class CTCInventoryItem { public: void ReturnToInventory(); };
+static int g_returned = 0; static void* g_item = 0;
+void CTCInventoryItem::ReturnToInventory() { ++g_returned; g_item = this; }
+class CTCCarriedActionUseWallMount { public: virtual void OnActionUse(CThing& user); };
+static void Run(void* user) { ((CTCCarriedActionUseWallMount*)g_component)->CTCCarriedActionUseWallMount::OnActionUse(*(CThing*)user); }
 int main()
 {
-    Creature holder = mk(), user = mk();
-    Comp comp; comp.notified = 0;
-    Entry e[2]; e[0].type = 0x1a; e[0].component = &comp; e[1].component = 0; holder.first = e; holder.last = e + 1;
-    WallMount w; w.ParentThing = &holder;
-    w.vfunc_28(&user);
-    bool ok = user.actions == 1 && user.lastArg == &holder && comp.notified == 0;
-    user.flags91 = 1;
-    w.vfunc_28(&user);
-    ok = ok && user.actions == 1 && comp.notified == 0;
-    holder.bits[0] = 0x4000000;
-    w.vfunc_28(0);
-    ok = ok && comp.notified == 1;
-    if (!ok) { std::printf("007eddf0_TEST FAIL\n"); return 1; }
-    std::printf("007eddf0_TEST PASS\n");
-    return 0;
+    static long item[8]; struct { long type; void* component; } entries[3] = { { 3, 0 }, { 0x1a, item }, { 0x33, 0 } };
+    *(void**)(g_component + 4) = g_holder;
+    Run(g_user);                                                    // a live user
+    CHECK(g_baseUses == 1 && g_baseUser == g_user && g_mounts == 1 && g_creature == g_user && g_object == g_holder);
+    CHECK(g_set == 1 && g_setOn == g_user && g_setAction == g_action && g_pointerDtors == 1 && g_actionDtors == 1 && g_returned == 0);
+    g_user[0x91] = 1; Run(g_user);                                  // a dead user, the holder is no inventory item
+    CHECK(g_baseUses == 2 && g_set == 1 && g_returned == 0);
+    *(unsigned long*)(g_holder + 0x20) = 1UL << 0x1a; *(void**)(g_holder + 0x44) = entries; *(void**)(g_holder + 0x48) = entries + 3;
+    Run(g_user);
+    CHECK(g_set == 1 && g_returned == 1 && g_item == item);
+    Run(0);
+    CHECK(g_baseUses == 4 && g_set == 1 && g_returned == 2);
+    std::printf(g_failed ? "007eddf0_TEST FAIL\n" : "007eddf0_TEST PASS\n");
+    return g_failed;
 }

@@ -1,0 +1,3 @@
+004dacd5.obj ??_7CTCCarriedActionUseDropGenericBox@@6B@ retail 0123fa2c slots 33 OK notes 0
+  0 OK 004dc367 ??_ECTCCarriedActionUseDropGenericBox@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

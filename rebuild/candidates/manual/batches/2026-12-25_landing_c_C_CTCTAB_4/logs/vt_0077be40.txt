@@ -1,0 +1,9 @@
+0077be40.obj ??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ retail 0125a170 slots 5 OK notes 0
+0077be40.obj ??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ retail 0126adec slots 5 OK notes 0
+  BOUND 0126adec from the landed bindings; stored by the instruction at 0077be5f, 0077be90, 0077c2b0
+  NOTE base part of the name not checked (compressed name)
+0077be40.obj ??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCTCBase@@@ retail 0126ae04 slots 28 OK notes 0
+  BOUND 0126ae04 from the landed bindings; stored by the instruction at 0077be59, 0077be8a, 0077c2aa
+  BASE CTCBase@@ at offset 0 by the type descriptor
+  0 OK 0077c2a0 ??_ECTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEPAXI@Z ??_G by name
+GATE2 OK

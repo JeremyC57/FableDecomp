@@ -1,0 +1,36 @@
+addr       parity           behav  name
+004c6fb0   RELOCATION_MATCH PASS   CMessageBase
+004cb780   WARN STANDIN_LEAF ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageClearPrimitives::`scalar_deleting_destructor'; names another function)
+004cb780   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0071b800   RELOCATION_MATCH PASS   CMessageOnMorphChanged
+0079d360   RELOCATION_MATCH PASS   CTCBulletTime
+
+WINS: 4
+  004c6fb0 RELOCATION_MATCH CMessageBase::??0CMessageBase@NTCMessages@@QAE@XZ
+  004cb780 RELOCATION_MATCH NTCMessages::CMessageClearPrimitives::??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+  0071b800 RELOCATION_MATCH NTCMessages::CMessageOnMorphChanged::??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+  0079d360 RELOCATION_MATCH CTCBulletTime::??0CTCBulletTime@@QAE@AAVCThing@@@Z
+addr       parity           behav  name
+004c7000   WARN STANDIN_LEAF ??_GCMessageBase@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageBase::`scalar_deleting_destructor'; names another function)
+004c7000   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005d8c90   RELOCATION_MATCH PASS   CMessageOnPickup
+0071ee50   WARN STANDIN_LEAF ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnMorphChanged::`scalar_deleting_destructor'; names another function)
+0071ee50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f5620   WARN STANDIN_LEAF ??_GCTCSoundAtmosphere@@UAEPAXI@Z (catalog CTCSoundAtmosphere::`scalar_deleting_destructor'; names another function)
+007f5620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 4
+  004c7000 RELOCATION_MATCH NTCMessages::CMessageBase::??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+  005d8c90 RELOCATION_MATCH NTCMessages::CMessageOnPickup::??0CMessageOnPickup@NTCMessages@@QAE@XZ
+  0071ee50 RELOCATION_MATCH NTCMessages::CMessageOnMorphChanged::??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+  007f5620 RELOCATION_MATCH CTCSoundAtmosphere::??_GCTCSoundAtmosphere@@UAEPAXI@Z
+addr       parity           behav  name
+004cb750   RELOCATION_MATCH PASS   CMessageClearPrimitives
+005d9f50   WARN STANDIN_LEAF ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnPickup::`scalar_deleting_destructor'; names another function)
+005d9f50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077be80   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceStaticMeshFadeOutOnProximity
+
+WINS: 3
+  004cb750 RELOCATION_MATCH NTCMessages::CMessageClearPrimitives::??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+  005d9f50 RELOCATION_MATCH NTCMessages::CMessageOnPickup::??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+  0077be80 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::??1CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE@XZ

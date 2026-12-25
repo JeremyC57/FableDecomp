@@ -28,6 +28,7 @@
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CDEFINITIONMANAGER
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_CRESOURCELIST
@@ -45,6 +46,7 @@
 #define FABLE_RETAIL_CRIGHTHANDEDSET
 #define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
 #define FABLE_RETAIL_CTCBULLETTIME
+#define FABLE_RETAIL_VT_CTCBULLETTIME   // every virtual function of the class, in the order of the FableWin.pdb class record
 #define FABLE_RETAIL_CTCBULLETTIME_DTOR_DECL
 #define FABLE_RETAIL_CTCBULLETTIME_ONREMOVE   // P4A_R11B4H: slot 2 names the class's own OnRemove override (0x0079D7D0), as retail
 #define FABLE_RETAIL_CTCBULLETTIME_MEMBERS
@@ -66,9 +68,16 @@
 #define FABLE_RETAIL_CBULLETTIMEMANAGER
 #define FABLE_RETAIL_CBULLETTIMEMANAGER_SETSLOWDOWN
 #include "fable_string.h"
+#include "engine/CIntelligentPointer.h"
+namespace NParticleEngine { class CParticleEmitter; }
+// Fidelity: scaffolding, not retail. The constructor and the deleting destructor of this pointer class compiled for size, as their homes 0x00655318 and 0x006548A5 are.
+// The constructor below still expands them.
+#pragma optimize("s", on)
+template <> inline CIntelligentPointer<NParticleEngine::CParticleEmitter>::CIntelligentPointer(NParticleEngine::CParticleEmitter* pointer) { SetPointer(pointer); }
+FABLE_STATIC_ASSERT(sizeof(CIntelligentPointer<NParticleEngine::CParticleEmitter>) == 8);
+#pragma optimize("", on)
 #include "engine/CThing.h"
 #include "engine/CTCBase.h"
-#include "engine/CIntelligentPointer.h"
 #include "engine/CDefPointer.h"
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"

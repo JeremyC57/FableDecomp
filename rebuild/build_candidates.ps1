@@ -140810,21 +140810,21 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004cb750'
-        Module = 'CMessageClearPrimitives'
+        Module = 'NTCMessages::CMessageClearPrimitives'
         Source = '00/4c/CMessageClearPrimitives_CMessageClearPrimitives_004cb750.cpp'
         TestSource = '00/4c/CMessageClearPrimitives_CMessageClearPrimitives_004cb750_test.cpp'
         PassPattern = '004cb750_TEST PASS'
     }
     [pscustomobject]@{
         Address = '005d8c90'
-        Module = 'CMessageOnPickup'
+        Module = 'NTCMessages::CMessageOnPickup'
         Source = '00/5d/CMessageOnPickup_CMessageOnPickup_005d8c90.cpp'
         TestSource = '00/5d/CMessageOnPickup_CMessageOnPickup_005d8c90_test.cpp'
         PassPattern = '005d8c90_TEST PASS'
     }
     [pscustomobject]@{
         Address = '0071b800'
-        Module = 'CMessageOnMorphChanged'
+        Module = 'NTCMessages::CMessageOnMorphChanged'
         Source = '00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800.cpp'
         TestSource = '00/71/CMessageOnMorphChanged_CMessageOnMorphChanged_0071b800_test.cpp'
         PassPattern = '0071b800_TEST PASS'
