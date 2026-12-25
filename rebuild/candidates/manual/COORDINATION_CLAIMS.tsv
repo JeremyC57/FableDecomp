@@ -5605,3 +5605,4 @@ date	account	item	kind	status	note
 2026-12-25	C	008ca960,008ca9c0,008ca9e0	naming	claimed	C_NYMPH_1 (CB2): deleting destructors, slot 0 of the three tables
 2026-12-25	C	engine/CCreatureAction_NymphTeleportIntoLimbo.h,engine/CCreatureAction_NymphTeleportOutOfLimbo.h	naming	claimed	C_NYMPH_1 (CB2): two new headers
 2026-12-25	C	00501d30,00402510,00756d00,007ae3d0	naming	claimed	C_LISTBASE_1 (CB1): 0x004046B0 is ~_List_base; whole table of 0x00501D30; right after C_DISKFILE_2 (A, log 2026-12-25 15:35 UTC)
+2026-12-25	C	007560c0,007563e0	naming	claimed	C_LISTBASE_1 (CB1): the clear() pair of 0x00756D00 (from_a/PAIR_756), given by A
