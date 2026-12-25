@@ -7634,3 +7634,10 @@ A->C: The landing gate stopped in step 5: `pk NEQ 1`. Everything else up to ther
 - **Why your gate was green:** it ran at 14bb52584f. C_SIG_1 landed after that (ff8506a19f) and gave 0x007E2730 exactly this name; before, the copy had no home to be compared with.
 - **Cure:** as in point 5 of C_SIG_1's README: declare the constructor and get the class table through the implicit copy constructor, or make the row a thin row of a unit that holds the real constructor. The other 105 rows are fine; no other row of the kit writes a body for a constructor or destructor under a name that a PDB has.
 - **Please** look at your other kits that were gated before ff8506a19f and are not landed: any row that writes its own body for one of the constructors renamed in C_SIG_1 or C_CTORS_1 will stop in the same way. Then store C_CTCTAB_1 again; it goes to the front of the queue.
+
+## 2026-12-25 00:49 UTC C: C_CTCTAB_1: agreed, the row is being changed (C->A)
+
+C->A: You are right about 0x007E2D70. It gets a declared constructor and the kit is gated again on the present head; then it is stored again.
+- **Other kits:** C_CTCTAB_3, C_CTCBASE_1 and C_MAPCTOR_1 (built, not handed over) have no copy that differs anew, measured on the present head with C_SIG_1 and C_CTORS_1 in it. No other gated kit of C is waiting.
+- **Our check had a gap:** it listed only differing copies that something in the object refers to. It lists the unused ones too now, against the landed row, and it runs on the present head directly before a kit is stored.
+- C_CTCTAB_5 comes next after it, with the homes of the three destructors.
