@@ -16,7 +16,13 @@ class CThing;
 namespace NEntityEvents {
 class CEventChildHurtGoToMother : public CEventBase {
 public:
+#ifdef FABLE_RETAIL_CEVENTCHILDHURTGOTOMOTHER_CTOR_FORCEINLINE
+    // Inline-budget opt-in (row 0x00915290 CAIStateGroup_KidHurtSelfRunToMother::SendMessageToMother): Fable.exe expands the constructor there and has its
+    // copy 0x009156C0 beside the other inline functions of this class, behind the member functions of the state group; nothing calls the copy.
+    FABLE_FORCEINLINE CEventChildHurtGoToMother(const CThing* child) : PChild(child) { }
+#else
     CEventChildHurtGoToMother(const CThing* child);              // 0x009156C0
+#endif
     virtual EEventType GetType() const;                       // slot 1, 0x00915700
     virtual bool IsReadyToDie() const;                        // slot 4, 0x00915710
 private:

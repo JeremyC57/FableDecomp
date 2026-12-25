@@ -132,3 +132,9 @@ It reads slot 0 of every table in Fable.exe and prints each home whose name (kit
   The header must be included before any optimize pragma of the row, because the switches end with `optimize("", on)`. Checked in 0x007941D0, 0x007A09B0, 0x007C6760, 0x007CA830, 0x0079A6E0, 0x0065B400: only the wrong copies change. (The one for `CThingDeadCreature` I did not try.)
 
 **TEXT_SITE.tsv and the row-wide pair** (CB2, 2026-12-25; first used in C_MODETAB_3). A place listed in TEXT_SITE.tsv must not also stand in the kit's pairs (HAND.tsv: owner, `??_C@...`, the variable, its address). With both, the build maps every use of the text in that row and stops with "leafeq --text-site fails: relocations differ". Keep the TEXT_SITE.tsv line and take the pair out.
+
+## Before every sha: local_models.py must not say STOP (2026-12-25, main)
+Run `python3 tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/local_models.py KIT_DIR` from a checkout. The gate does not look at this, the hand-over does. REVIEW lines can be accepted when I read them. STOP lines cannot: the same new class in two or more row files (helpers in an anonymous namespace too) belongs in a shared header behind a switch that is off by default; so does a local class that has a header. C_DEFTAB_1 had to be built and gated twice because of this.
+
+## trial.lock: take it once, and look when you wait (2026-12-25, main)
+A script that holds lanes/trial.lock must not call another script that takes it (deadlock from 06:24 to 07:06 today). If you wait longer than 10 minutes, look who holds it: `fuser -v lanes/trial.lock`, then `ps -o pid,etime,time,args -p PID`. A holder whose CPU time does not grow is stuck: tell its owner and main; do not kill what is not yours.

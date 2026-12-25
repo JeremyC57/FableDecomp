@@ -67,3 +67,11 @@
 00b320a0=?ResetVisibilityRatios@CEnginePrimitiveRenderer@@AAEXXZ
 00b36c00=??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
 00b900a0=?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z
+00a6a440=??1CTextureManager@@UAE@XZ
+006cc6b0=?OnCreate@CTCCreatureNavigation@@UAEXXZ
+00a14b40=??_GCAsyncLoadingMemoryPool@@UAEPAXI@Z
+00a62e20=??0CMovableResourceMemoryPool@@QAE@XZ
+00a62f90=??_GCMovableResourceMemoryPool@@UAEPAXI@Z
+0044c6c2=??0CGameDefinitionManager@@QAE@XZ
+00450be3=??_GCGameDefinitionManager@@UAEPAXI@Z
+00450bff=??1CGameDefinitionManager@@UAE@XZ

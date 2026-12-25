@@ -33,4 +33,5 @@ for tab,c,slots,rr in tabs:
     i=[i for i,m in enumerate(k) if m.start()>pos][0] if pos>=0 and c not in SW else BR.get(c,0)
     if c not in NOED: K.edit(c,D1,i)
     for a in todo: K.put(a,c,s+('' if c in NOED else ' '+U+'_CONSTRUCTORS'),bod[a],inc=INCL.get(a,()))
+exec(open(K.A+"hand.py").read())
 K.end(); os.system("python3 %stools/pin.py %sinc/engine/*.h | tail -1"%(L,K.A))

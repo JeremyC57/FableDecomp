@@ -12,3 +12,5 @@
 00bddc00=?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
 00bddf30=??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
 00bde390=?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+00bdebf0=?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+00bded90=?Update@CLocalDetailCacheMap@@QAE_NN@Z

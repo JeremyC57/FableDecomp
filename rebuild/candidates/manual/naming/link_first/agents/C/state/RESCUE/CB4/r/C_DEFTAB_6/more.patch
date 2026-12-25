@@ -23,13 +23,18 @@ index 06a59b2..cf2e1fd 100644
 +FABLE_STATIC_ASSERT_AT(16, sizeof(CPersistContext_TransferableVectorOfSubComponentsGenericType)==4);
  #endif
 diff --git a/rebuild/include/engine/CPrizeScoreDef.h b/rebuild/include/engine/CPrizeScoreDef.h
-index 1655080..6a833e2 100644
+index 1655080..ef2e765 100644
 --- a/rebuild/include/engine/CPrizeScoreDef.h
 +++ b/rebuild/include/engine/CPrizeScoreDef.h
-@@ -20,7 +20,17 @@ public:
+@@ -20,7 +20,22 @@ public:
      virtual unsigned long GetSizeofClass();                  // slot 20
      float         Score;                                    // +0x28
      long          Mult;                                     // +0x2C
++#ifdef FABLE_RETAIL_CPRIZESCOREDEF_CTOR_DECL
++    // Opt-in (row 0x004EDA32 std::vector::resize): the default constructor 0x007D10C0 declared; the row gives the compiler's own body, forced inline, after the
++    // first user of the class table. Fable.exe expands it there and calls CSubDefClassBase() 0x0044C0C0.
++    CPrizeScoreDef();
++#endif
 +#ifdef FABLE_RETAIL_CPRIZESCOREDEF_COPY_FORCEINLINE
 +    // Inline-budget opt-in (row 0x004EAC30 std::_Construct): the body of the compiler's own copy constructor, forced; Fable.exe expands it there.
 +public:

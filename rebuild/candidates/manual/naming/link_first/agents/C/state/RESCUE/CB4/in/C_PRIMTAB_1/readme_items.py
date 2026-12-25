@@ -1,14 +1,15 @@
 SW='with switches of the shared headers'
 SOURCE='order 2 of the list of faulty class tables, group OTHER: the primitive managers, the engine components and the local detail cache map'
-HEADERS='Three shared headers get opt-in switches, off by default (add-only, no layout changes): engine/CEnginePrimitiveManagerDecal.h, engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h and engine/CEnginePrimitiveManagerRepeatedZSprites.h. Each switch gives the members, or the rest of the virtual list, with the types and names of Ego_r.pdb.'
+HEADERS='Four shared headers get opt-in switches, off by default (add-only, no layout changes): engine/CEnginePrimitiveManagerDecal.h, engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h, engine/CEnginePrimitiveManagerRepeatedZSprites.h and engine/CLocalDetailCacheMap.h. The last one declares three functions (`Update` of the map and of the tree element, `StaticUpdate` of the collection group). Each of the other three switches gives the members, or the rest of the virtual list, with the types and names of Ego_r.pdb.'
 TITLE='primitive managers, engine components and the local detail cache map write whole class tables, NROWS landed rows'
 PROBLEM='These rows were landed with small local classes. Their class tables had fewer slots than Fable.exe has, or slots that named functions of other classes, and some callees had a made-up name.'
 DIRECTION='No old name is in a PDB; every new name is (raw search of Ego_r.pdb, Ego_d.pdb and FableWin.pdb).'
 SIGS='There are none.'
 SUBJECT='primitive managers, engine components and local detail cache map write whole class tables, NROWS rows'
 BODY='The constructors and destructors of the primitive managers, the engine components and the nested classes of the local detail cache map stand on the shared headers, and the class tables they write have all slots of Fable.exe.'
-OPEN='''0x00BDEBF0 (`CQuadTreeElement::Update`) and its caller 0x00BDED90 still have the class without its outer class; they write no class table, and the change needs new declarations in engine/CLocalDetailCacheMap.h. 0x00BDEBF0 keeps its binding line for 0x00BDE020; its own name `?Update@CQuadTreeElement@@...` lacks the outer class as well. Both go into a later name kit (OPEN_CALLERS.tsv). The manager classes around 0x00BB5040 and 0x00BB6710 (particle context, cloth renderer) come with a later kit. So do the other classes derived from `CEngineComponent`.'''
-ITEMS=['''**Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
+OPEN='''The manager classes around 0x00BB5040 and 0x00BB6710 (particle context, cloth renderer) come with a later kit. So do the other classes derived from `CEngineComponent`.'''
+ITEMS=['''**Two rows that write no class table.** 0x00BDEBF0 (`CQuadTreeElement::Update`) and its caller 0x00BDED90 (`CLocalDetailCacheMap::Update`) called the tree element without its outer class. The first bound the old name of 0x00BDE020, which this kit retires, so both stand on engine/CLocalDetailCacheMap.h now. 0x00BDEBF0 takes its whole name `?Update@CQuadTreeElement@CLocalDetailCacheMap@@...` (both PDBs); it has two callers, itself and 0x00BDED90.''',
+'''**Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
 SHORTTABLES''',
 '''**Not plain renames.** These homes change their signature or their class, each by the PDB line and by the bytes:

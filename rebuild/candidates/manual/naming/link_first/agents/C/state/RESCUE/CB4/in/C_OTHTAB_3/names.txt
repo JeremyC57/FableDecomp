@@ -1,0 +1,7 @@
+008116d0=??1CEventShownItem@NEntityEvents@@UAE@XZ
+0084aee0=??0CEventShownItem@NEntityEvents@@QAE@AAVCThing@@0@Z
+00812130=??_GCEventShownItem@NEntityEvents@@UAEPAXI@Z
+0084b690=??1CEventExpressionPerformedTo@NEntityEvents@@UAE@XZ
+0084b670=??_GCEventExpressionPerformedTo@NEntityEvents@@UAEPAXI@Z
+0084b010=??0CEventExpressionPerformedTo@NEntityEvents@@QAE@PAVCThingCreatureBase@@JABV?$CDefPointer@$$CBVCExpressionDef@@@@JJ@Z
+009041a0=?StopFollowingThing@CScriptGameResourceObjectScriptedThing@@UAEXABVCScriptThing@@@Z

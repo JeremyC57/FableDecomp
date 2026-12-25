@@ -1,6 +1,6 @@
 # C_DEFTAB_1: the definition classes write their whole class tables, 50 landed rows
 
-Account C kit (builder CB4), built from the edits of order 1 of the list of faulty class tables, group DEF. Built at BASESHA. Gated at GATEDSHA. Sixteen shared headers get opt-in switches, off by default; two headers are new (engine/CSpecialAbilitiesBattleChargeDef.h and engine/CThingGroupDef.h).
+Account C kit (builder CB4), built from the edits of order 1 of the list of faulty class tables, group DEF. Built at BASESHA. Gated at GATEDSHA. Seventeen shared headers get opt-in switches, off by default; two headers are new (engine/CSpecialAbilitiesBattleChargeDef.h and engine/CThingGroupDef.h).
 
 **Problem.** The constructors of 24 definition classes were landed with small local classes. Their class tables had a wrong deleting destructor in slot 0, missing overrides in slots 18 to 20 or one slot too many, and most deleting destructors carried made-up names.
 
@@ -175,7 +175,7 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 No line had to be corrected.
 
-**Open, as at HEAD.** **Left out:** the table 0x012361DC of `COpinionDeedReactionDef` with its rows 0x00471F60, 0x0047200D and 0x00479574, and the home 0x00472033. On the shared class 0x0047200D calls `~vector<EOpinionAttitudeType>`, whose home 0x00472033 still has a generated name; the right name would leave thirteen unused differing copies in landed rows outside the kit, and removing nine of them does not break their row. All four go into a later kit. The copies of the vector constructor iterator `??_H` in 0x00457178 and 0x00457776, and so in the thin rows 0x004571EE and 0x0045782F, equal their home 0x004038C0 now (48 bytes; 34 at HEAD). The landed rows that spell `CSpecialAbilitiesBattleChargeDef`, `CThingGroupDef` or `CCutsceneDef` with a class of their own (fourteen for the first, two for the second, five for the third) can move to the headers later.
+**Open, as at HEAD.** **Left out:** the table 0x012361DC of `COpinionDeedReactionDef` with its rows 0x00471F60, 0x0047200D and 0x00479574, and the home 0x00472033. On the shared class 0x0047200D calls `~vector<EOpinionAttitudeType>`, whose home 0x00472033 still has a generated name; the right name would leave thirteen unused differing copies in landed rows outside the kit, and removing nine of them does not break their row. All four go into a later kit. The copies of the vector constructor iterator `??_H` in 0x00457178 and 0x00457776, and so in the thin rows 0x004571EE and 0x0045782F, equal their home 0x004038C0 now (48 bytes; 34 at HEAD): engine/CDefString.h has a scaffold for it behind the new switch FABLE_RETAIL_CDEFSTRING_VECTOR_CTOR_ITERATOR_SPEED, compiled before the size pragma of the row. The landed rows that spell `CSpecialAbilitiesBattleChargeDef`, `CThingGroupDef` or `CCutsceneDef` with a class of their own (fourteen for the first, two for the second, five for the third) can move to the headers later.
 
 **Not checked.** The order of functions in a linked image.
 

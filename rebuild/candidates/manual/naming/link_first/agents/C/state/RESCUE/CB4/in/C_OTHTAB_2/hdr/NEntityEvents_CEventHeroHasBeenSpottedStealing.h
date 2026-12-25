@@ -15,6 +15,7 @@
 #include "engine/NEntityEvents_CEventHitBase.h"
 #endif
 #include "engine/CIntelligentPointer.h"
+class CThing;
 namespace NEntityEvents {
 class CEventHeroHasBeenSpottedPickpocketing;
 // Ego_d TPI 0xa8fb / 0xa8fa. Retail vtable 0x012781e0.

@@ -124,3 +124,43 @@ index 14183e4..afcfd92 100644
  };
  FABLE_STATIC_ASSERT_AT(20, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0xc4);
  #else
+diff --git a/rebuild/include/engine/CLocalDetailCacheMap.h b/rebuild/include/engine/CLocalDetailCacheMap.h
+index f6bec4a..c814f36 100644
+--- a/rebuild/include/engine/CLocalDetailCacheMap.h
++++ b/rebuild/include/engine/CLocalDetailCacheMap.h
+@@ -61,6 +61,11 @@ public:
+     // Declaration only; no layout change.
+     void OpenStaticMap(CEngineStaticMapFileBlockManager* block_manager, class CDataInputStream& stream);   // 0x00BDF010
+ #endif
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_UPDATE
++    // Opt-in (rows 0x00BDED90 / 0x00BDEBF0; add-only, needs FABLE_RETAIL_CLOCALDETAILCACHEMAP_LOADSTATICCONTENTS): Ego_r.pdb 0x00A93D00 / FableWin.pdb
++    // 0x02E3B310 ?Update@CLocalDetailCacheMap@@QAE_NN@Z. This switch also declares CQuadTreeElement::Update and CObjectCacheGroupCollection::StaticUpdate.
++    bool Update(double time);                                            // 0x00BDED90
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_GETCACHEDOBJECTCOUNT
+     // LF5 opt-in (link-first, row 0x00BDDD90): Ego_r.pdb 0x00A8F3A0 + FableWin.pdb 0x02E3B4A0 ?GetCachedObjectCount@CLocalDetailCacheMap@@QAEJXZ
+     // (out of line at 0x00BDDD90, `xor eax,eax ; ret` in retail; called by CEngineLocalDetailGenerator::GetCachedObjectCount 0x00B59B00).
+@@ -120,6 +125,11 @@ public:
+         bool LoadStaticContents(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette);
+         void UnloadStaticContents(CEngineStaticMapFileBlockManager* block_manager);
+         void ClearLoadRequest(CEngineStaticMapFileBlockManager* block_manager);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_UPDATE
++        // Ego_r.pdb 0x00A91AB0 / FableWin.pdb 0x02E399A0 ?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@
++        // ABVCObjectTypeCollectionPalette@2@N@Z.
++        bool Update(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette, double deadline);   // 0x00BDEBF0
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
+         // Opt-in (account C, 2026-12-24, rows 0x00BDD8E0 / 0x00BDDCB0 and their callers): Ego_r.pdb / FableWin.pdb ?OnPostRelocation@CQuadTreeElement@
+         // CLocalDetailCacheMap@@QAEXXZ and the same function of the two collections below. Declarations only, no layout change.
+@@ -281,6 +291,11 @@ public:
+     virtual bool CanRelocateData(long) const;                              // 0x00BDDA10
+     // Ego_r.pdb ?LoadHeader@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAEXAAVCMemoryDataInputStream@@@Z (0x00BDE190).
+     void LoadHeader(CMemoryDataInputStream& stream);
++#ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_UPDATE
++    // Ego_r.pdb 0x00A919E0 / FableWin.pdb 0x02E37D20 ?StaticUpdate@CObjectCacheGroupCollection@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@
++    // ABVCObjectTypeCollectionPalette@2@N@Z.
++    bool StaticUpdate(CEngineStaticMapFileBlockManager* block_manager, const CObjectTypeCollectionPalette& palette, double deadline);   // 0x00BDEB50
++#endif
+ #ifdef FABLE_RETAIL_CLOCALDETAILCACHEMAP_ONPOSTRELOCATION
+     void OnPostRelocation();
+ #endif

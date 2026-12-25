@@ -1,0 +1,27 @@
+--- a/rebuild/src/compiled/00/4e/stdvectorCMultiStaticMeshEntryDef_resize_004edf0a.cpp
++++ b/rebuild/src/compiled/00/4e/stdvectorCMultiStaticMeshEntryDef_resize_004edf0a.cpp
+@@ -9,15 +9,22 @@
+ //   FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY), CResource::~CResource @ 0x009FC550.
+ // Shape: a frame-pointer size TU (ebp frame, `leave`): `#pragma optimize("y", off)` + `("s", on)`; the temporary's inline
+ //   destructor chain leaves the CDefPointeeBase store and the root destructor call; `ret 4`.
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+ #define FABLE_RETAIL_CMULTISTATICMESHENTRYDEF
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
++#include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
++#include "engine/CSubDefClassBase.h"
++#pragma optimize("s", on)
+ #include "engine/CMultiStaticMeshEntryDef.h"
+ 
++namespace {
++// Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
++CMultiStaticMeshEntryDef* FirstUse(const CMultiStaticMeshEntryDef& other) { return new CMultiStaticMeshEntryDef(other); }
++}
++#pragma optimize("y", off)
+ template void std::vector<CMultiStaticMeshEntryDef>::resize(std::vector<CMultiStaticMeshEntryDef>::size_type newSize);

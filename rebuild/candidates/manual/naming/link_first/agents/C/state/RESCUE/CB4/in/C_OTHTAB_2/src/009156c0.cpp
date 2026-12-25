@@ -10,16 +10,4 @@
 // Shape: CEventBase's inline constructor stores WorldFrame = 0; its own vtable store is dead (overwritten by the class
 //   vtable), so WorldFrame lands before the class vptr. The member's inline (T*) constructor runs the out-of-line base
 //   constructor, stores its own vtable, then SetPItem.
-#define FABLE_RETAIL_CCLASS
-#define FABLE_RETAIL_BASE_OBJECT
-#include "engine/CBaseObject.h"
-#include "engine/CThing.h"
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/NEntityEvents_CEventChildHurtGoToMother.h"
-namespace NEntityEvents {
-CEventChildHurtGoToMother::CEventChildHurtGoToMother(const CThing* thing)
-    : PChild(thing)
-{
-}
-}
+#include "../src/compiled/00/91/CAIStateGroupKidHurtSelfRunToMother_SendMessageToMother_00915290.cpp"

@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; D=$L/v12/obs; for a in "$@"; do bash $D/comp.sh $a; llvm-objdump -dr --no-show-raw-insn $D/obj/$a.obj --disassemble-symbols='??_GCObserver@NUISystem@@UAEPAXI@Z' | tail -n +7 | cut -c1-120; done

@@ -33,6 +33,38 @@ index dbea192a7e..26a4b9b454 100644
  #endif
      void ProcessPendingTutorials();                                      // 0x0040BB30
  #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
+diff --git a/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp b/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp
+index 70f1a51298..a3f12af077 100644
+--- a/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp
++++ b/rebuild/src/compiled/00/55/CHoverable_ProcessEvent_0055b9d0.cpp
+@@ -1,12 +1,16 @@
+-typedef void (__fastcall *pfn_t)(void* self);
+-// Leaf: ProcessEvent
++// NUISystem::CHoverable::ProcessEvent(NUISystem::EEvent) -- on a mouse movement look again whether the mouse is over the control
++// Leaf: ?ProcessEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0055B9D0, 22 bytes. Slot 1 of CHoverable's CObserver table 0x0124BF90 (RTTI .?AVCHoverable@NUISystem@@), so the function
++//   gets the CObserver part at +4. Name in Ego_r.pdb and FableWin.pdb.
++// Callees: UpdateHovering, slot 145 (+0x244) of the first table.
++// Naming (kit C_UITABLES_4): the self was ?CHoverable_ProcessEvent@@YIXPAXHH@Z.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#include "fable_string.h"
++#include "engine/NUISystem_CClickable.h"
+ 
+-struct Base { void** vtbl; };
+-
+-void __fastcall CHoverable_ProcessEvent(void* self, int edx, int ev)
++void NUISystem::CHoverable::ProcessEvent(EEvent event)
+ {
+-    if (ev == 0x19) {
+-        Base* b = (Base*)((char*)self - 4);
+-        ((pfn_t)b->vtbl[0x244/4])(b);
+-    }
+-}
+\ No newline at end of file
++    if (event == UI_EVENT_MOUSE_MOVEMENT)
++        UpdateHovering();
++}
 diff --git a/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp b/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp
 index a5e2a4e40a..8758573271 100644
 --- a/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp

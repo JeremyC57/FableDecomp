@@ -28,3 +28,4 @@ symbol	row	use	verdict
 ?Eat@CAIStateGroup_EatAtTable@@IAE_NPAVCThing@@@Z	0096cd70	references	ORPHAN
 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	008bffc0	references	ORPHAN
 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	008c0120	references	ORPHAN
+?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z	00667d30	references	ORPHAN

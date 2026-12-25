@@ -26,7 +26,7 @@ new('BeStunned','0xac','01276e24',['00865940'],'    bool Flip;    // +0xa8\n'); 
 P='CCREATUREACTION_PLAYANIMATION CCREATUREACTION_PLAYANIMATION_IMPLICIT_DTOR'
 row('008424f0',P); row('00842570',P)
 I='{U}_IMPLICIT_DTOR'
-row('00842740',I,[('Stage(0)','Stage(STAGE_INTO)')]); row('008427e0',I,inc=['CWorld','CMainGameComponent'],); row('008428b0',I); row('00842960',I,[('Stage(2)','Stage(STAGE_OUT_OF)')])
+row('00842740',I,[('Stage(0)','Stage(STAGE_INTO)')]); row('008427e0','CMAINGAMECOMPONENT CWORLD '+I,inc=['CMainGameComponent','CWorld']); row('008428b0',I); row('00842960',I,[('Stage(2)','Stage(STAGE_OUT_OF)')])
 row('00842c70',''); row('00945410','')
 K.edit(X+'Drink',[dec('00843510')]); row('00843510','CREATURE_ACTION_COPY_LIFETIME'+C)
 K.edit(X+'DowseFire',[dec('00843790')]); row('00843790','CTHINGAICREATURE {U}_VIRTUAL_MODEL CREATURE_ACTION_COPY_LIFETIME'+C,**AI)

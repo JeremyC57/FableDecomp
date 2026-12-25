@@ -36,3 +36,5 @@
 00923b60	?CCreatureAction_RemoveFoodFromTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_RemoveFoodFromTable@@UAEPAXI@Z	00923b60
 0094b350	?CCreatureAction_PickUpTankard_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_PickUpTankard@@UAEPAXI@Z	0094b350
 0096d480	?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z	0096d480
+0066a4f0	?DestVal_Music_B@@YIXPAUObj@@PAX@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ	0066a4f0
+0066a510	?DestroyMembers@CObject_0066a510@@QAEXXZ	??1CCombatAction_GenericStrikeResponse@@UAE@XZ	0066a510

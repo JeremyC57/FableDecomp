@@ -14,17 +14,25 @@
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+#define FABLE_RETAIL_CPRIZESCOREDEF_CTOR_DECL
+#define FABLE_RETAIL_CDEFCLASSBASE_CTOR_SUBDEF_FRIEND
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
 #define FABLE_RETAIL_STLP_VECTOR_RESIZE_OUTOFLINE
 #include "fable_compiler.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
-#include "engine/CSubDefClassBase.h"
-#pragma optimize("s", on)
 #include "engine/CPrizeScoreDef.h"
 
+#pragma optimize("s", on)
 namespace {
 // Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
 CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
 }
+#pragma optimize("", on)
+// The compiler's own constructor, 0x007D10C0. Written with this setting its copy in this object equals the home; expanded in resize, which is built for size,
+// it calls CSubDefClassBase() 0x0044C0C0, as in Fable.exe.
+FABLE_FORCEINLINE CPrizeScoreDef::CPrizeScoreDef() { }
+#pragma optimize("s", on)
 #pragma optimize("y", off)
 template void std::vector<CPrizeScoreDef>::resize(std::vector<CPrizeScoreDef>::size_type newSize);

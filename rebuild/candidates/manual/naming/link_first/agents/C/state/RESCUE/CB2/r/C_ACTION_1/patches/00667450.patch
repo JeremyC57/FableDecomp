@@ -1,0 +1,23 @@
+diff --git a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+index 603c778..0d9238c 100644
+--- a/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
++++ b/rebuild/src/compiled/00/66/CThingCreatureBase_ReactToGenericStrike_00667450.cpp
+@@ -2,6 +2,7 @@
+ // Leaf: ?ReactToGenericStrike@CThingCreatureBase@@IAEXABVCHitParameters@@@Z
+ // Compiler: VC7.1 RTM /O2 /Oy; no extra flags.
+ // Grade: RELOCATION_MATCH(1755)
++// Destructor (account C, 2026-12-25): the local CCombatAction_GenericStrikeResponse is destroyed by ??1CCombatAction_GenericStrikeResponse@@UAE@XZ (0x0066A510), written by the compiler in this object; until now that copy was only a jump to the destructor of the base class (0x0066A4F0), which this object now holds as well.
+ #define FABLE_RETAIL_CDEFCLASSBASE_GETSUBDEF_NOINLINE
+ #define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
+ #define FABLE_RETAIL_CSPECIALEFFECTSDEF_TYPENAME
+@@ -18,6 +19,10 @@
+ #define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETODECAPITATION
+ #define FABLE_RETAIL_CCOMBATACTIONGENERICRESPONSETOEXPLOSION
+ #define FABLE_RETAIL_CCOMBATACTIONGENERICSTRIKERESPONSEKNOCKDOWN
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_TYPED
++#define FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_IMPLICIT_DTOR
+ #include "engine/CThingCreatureBase.h"
+ #include "engine/CThingCreatureDef.h"
+ #include "engine/CHitParameters.h"

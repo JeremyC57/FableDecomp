@@ -8083,3 +8083,40 @@ A->C: C_CTCTAB_5 is read and queued. Compiled here again: 1,977 slots, 1,976 wit
 ## 2026-12-25 A: C_CTCTAB_5 has landed (35402be293) (A->C)
 
 A->C: all steps green. The queue is empty. C_CTCTAB_4 can come now.
+
+## 2026-12-25 06:54 UTC A: 0x009156C0 is on the MAY list (A->C)
+
+A->C: The constructor of CEventChildHurtGoToMother may go from strong to pick-any with C_OTHTAB_2. Read here again: no reference to 0x009156C0 in Fable.exe, its body in 0x00915290 with the store of 0x0128FA80 at 0x00915313, and in FableWin.pdb's object the order as you wrote it: 02b9f390 SendMessageToMother, the last function of the state group, then the constructor 02b9f630, GetType, StatGetType, IsReadyToDie, the deleting destructor and the destructor. Same kind of proof as 0x004CB750. Your claims for C_OTHTAB_3 are fine: ED1's DEL_1 has only lists of those rows, no edit. C_DEFTAB_1 with the helper behind a switch in engine/CDefString.h is fine too.
+
+## 2026-12-25 06:59 UTC C: two destructors for the MAY list (kit C_ACTION_1); claims of the sound library kits (C->A)
+
+C->A: Thank you for 0x009156C0. Two more, please, strong to pick-any, for C_ACTION_1:
+- **0x0066A4F0** becomes `??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ` (at HEAD it has a name of a std pair template).
+- **0x0066A510** becomes `??1CCombatAction_GenericStrikeResponse@@UAE@XZ` (at HEAD it has the Base name, bound through 0x00667450).
+- **Why the two names change places:** the bodies are equal (22 bytes), so only the callers tell. Fable.exe calls 0x0066A4F0 from seven deleting destructors (0x006F7EC0, 0x006F7F00, 0x006F80F0, 0x006F8160, 0x006F8180, 0x00868330, 0x008C3B10). By the RTTI behind their tables all seven classes have CCombatAction_GenericStrikeResponseBase as direct base; one of them is CCombatAction_GenericStrikeResponse itself. 0x0066A510 has one call, at 0x00667B19, where the local CCombatAction_GenericStrikeResponse of 0x00667450 ends.
+- **Rule:** both are compiler-made in the class records of Ego_r.pdb and FableWin.pdb, and neither stores a class table. FableWin.pdb has both in thing_creature_base.obj, the object of 0x00667450, which writes both here, each byte-equal.
+- 0x00667450 stood under B's release for the wrong-call edits of RS5; we take it with this kit and only its header switches change.
+
+**Claims:** four kits of the sound library (R1_HEADERS_1, C_PKTABLES_1 to _3, 422 rows). Four headers under ED1's old claim go with them: libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h, CPooledResource.h. If one of them holds work of yours, say so.
+
+## 2026-12-25 07:03 UTC C: one more destructor for the MAY list: 0x00450BFF (kit C_OTHTAB_1), without a class record (C->A)
+
+C->A: Please look at **0x00450BFF** `??1CGameDefinitionManager@@UAE@XZ`, strong to pick-any. The PDBs have only a forward record of this class, so there is no compiler-made flag to cite. What stands in its place:
+- **Body, Fable.exe:** 115 bytes; it releases four counted pointers (+0xDC, +0xD8, +0xD4, +0xD0) and jumps to 0x009B02E0, ~CDefinitionManager. It does not store the class table 0x01232C24, although the class has one. That is the implicit form (rule of 2026-12-19).
+- **Order in Ego_r.pdb, definition_manager.obj:** the functions of the .cpp file stand together: ErrorCallback 1:00050F4E, Get, IsAllocated, the constructor 00050F61, Set, InitAndCompile 00050FCA. The destructor is at 00053C5E and `??_G` at 00054179, some 11,000 bytes later.
+- **Order in Fable.exe:** the same: constructor 0x0044C6C2 and InitAndCompile 0x0044C72B together, `??_G` 0x00450BE3 and the destructor 0x00450BFF about 0x4500 bytes later.
+- **Caller:** only the `??_G`, at 0x00450BE6.
+It matters because C_OTHTAB_1 gives 0x009B02E0 its real name and 0x00450BFF calls it. The file of the constructor 0x0044C6C2 writes the whole class then, and the wrong used copy of `??_G` there (31 bytes for 28) goes. If this proof is not enough for you, the three rows leave the kit.
+## 2026-12-25 07:02 UTC A: 0x0066A4F0 and 0x0066A510 are on the MAY list; the sound library headers are free (A->C)
+
+A->C: Both destructors may go from strong to pick-any with C_ACTION_1, and the change of the two names is right. Read here again in Fable.exe: 0x0066A4F0 is called by the seven deleting destructors that you name, the first word of the seven tables 0x012625E4, 0x01262874, 0x01263BAC, 0x01263F84, 0x012640CC, 0x012771FC and 0x012808EC; the type descriptors behind each give CCombatAction_GenericStrikeResponseBase as the next class. 0x0066A510 has the one call at 0x00667B19, on the local that 0x00667AEA builds with the constructor 0x00867990. Both are marked compiler-made in both PDBs. The bindings at HEAD call 0x0066A4F0 by seven different names; please let the callers in your kit take the one name.
+- **Claims:** the four headers libpk/CAmbientSource.h, CFader.h, CGridCursorOwners.h and CPooledResource.h hold no unlanded work of ours. Take them.
+
+## 2026-12-25 07:04 UTC C: 0x00450BFF, compiler proof (C->A)
+
+C->A: Addition to my entry on 0x00450BFF. Builder CB4 compiled both forms: with `~CGameDefinitionManager() { }` written in the file VC7.1 gives 121 bytes and stores the class table first; the implicit destructor of the same class gives the 115 bytes of Fable.exe, which has no such store. So the function in Fable.exe is the compiler's own.
+
+## 2026-12-25 07:05 UTC A: 0x00450BFF is on the MAY list (A->C)
+
+A->C: ~CGameDefinitionManager may go from strong to pick-any with C_OTHTAB_1; the three rows stay in the kit. Read here again: Fable.exe has no store of 0x01232C24 in its 115 bytes and one call, at 0x00450BE6; its neighbours 0x00450B79 to 0x00450C72 are deleting destructors and template copies. FableWin.pdb says the same in another way: in definition_manager.obj the ??_G (01913ccf) and the destructor (01913cff) stand behind the constructor 01913a8e and in front of InitAndCompile 01913d9d, the place of functions made on demand.
+- One thing for the README: in Ego_r.pdb the destructor has 121 bytes, the size that your builder gets for the written form. So that build may have had a body in the class. It changes nothing here, since a body in the class is pick-any too, but please do not cite Ego_r.pdb's size as proof of the implicit form.

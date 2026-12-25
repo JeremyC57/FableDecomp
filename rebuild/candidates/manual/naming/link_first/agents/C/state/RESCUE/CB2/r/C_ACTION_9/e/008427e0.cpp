@@ -28,14 +28,16 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CMAINGAMECOMPONENT
+#define FABLE_RETAIL_CWORLD
 #define FABLE_RETAIL_CCREATUREACTION_PLAYINTOLOOPOUTOFANIMATION_IMPLICIT_DTOR
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"
 #include "engine/CThing.h"
 #include "engine/CCreatureActionBase.h"
-#include "engine/CWorld.h"
 #include "engine/CMainGameComponent.h"
+#include "engine/CWorld.h"
 #include "engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h"
 CCreatureAction_PlayIntoLoopOutOfAnimation::CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner,
         const CCharString& intoAnimName, const CCharString& loopAnimName, const CCharString& outOfAnimName,

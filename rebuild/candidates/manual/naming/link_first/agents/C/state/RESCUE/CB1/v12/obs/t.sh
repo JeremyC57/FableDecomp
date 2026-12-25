@@ -1,0 +1,1 @@
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB1.env >/dev/null 2>&1; cd $W; D=$L/v12/obs; ERR=3 bash $D/comp.sh $1; llvm-objdump -dr --no-show-raw-insn $D/obj/$1.obj --disassemble-symbols='??_GCObserver@NUISystem@@UAEPAXI@Z' | grep "REL32\|pop\|addl" | sed 's/.*REL32//' | cut -c1-60 | tr '\n' ';'; echo; python3 $D/own.py $1 | cut -c1-200

@@ -897,10 +897,10 @@ index 9cbee2b..fc34ee1 100644
  };
  #endif
 diff --git a/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h b/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
-index acecda1..80989cc 100644
+index acecda1..b5dc19e 100644
 --- a/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
 +++ b/rebuild/include/engine/CCombatAction_GenericStrikeResponseBase.h
-@@ -2,7 +2,31 @@
+@@ -2,16 +2,48 @@
  #define FABLE_ENGINE_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_H
  #include "engine/CCombatActionBase.h"
  // Original TPI0x3bfa3; native setters at134/135 and ctor size148 prove full shape.
@@ -932,7 +932,10 @@ index acecda1..80989cc 100644
  #ifdef FABLE_ONHIT_TEST_ACCESS
      friend class COnHitFixture;
  #endif
-@@ -11,7 +35,13 @@ public:
+ public:
++#ifndef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_IMPLICIT_DTOR   // off by default (account C, 2026-12-25): Fable.exe has no destructor of its own here, the compiler writes 0x0066A4F0 (and 0x0066A510 for the derived class)
+     virtual ~CCombatAction_GenericStrikeResponseBase();
++#endif
  #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_DEFAULTCTOR
      // Retail opt-in (wfE11, row 0x006F5C10): the default constructor, out of line in retail at 0x00867950 (called with no argument by the
      // derived constructors expanded in CCreatureActionBase::StatRegisterClass and by the landed 0x006F5790). Declaration only.
@@ -946,7 +949,7 @@ index acecda1..80989cc 100644
  #endif
      void SetMoveOnHitOverride(bool b) { MoveOnHitOverride=b; }
      void SetCreateDustEffect(bool b) { CreateDustEffect=b; }
-@@ -22,12 +52,16 @@ public:
+@@ -22,12 +54,16 @@ public:
      // (+0x11C / +0x128). Same layout as the opaque default. Needs engine/CIntelligentPointer.h (FABLE_RETAIL_CINTELLIGENTPOINTER),
      // engine/C3DVector.h and CCombatActionBase's Initialise declaration (FABLE_RETAIL_CCOMBATACTIONBASE_RECOVER) first.
  public:
@@ -963,7 +966,7 @@ index acecda1..80989cc 100644
  protected:
      CIntelligentPointer<const CThing> PThingThatHit;                     // +0x114
      C3DVector PointOfHit,DirectionOfHit;                                 // +0x11C, +0x128
-@@ -48,9 +82,13 @@ protected:
+@@ -48,9 +84,13 @@ protected:
      // its base chain declares (clang override probe, made-up-name control fails): no new slot.
      // 0x006F56B0: ?GetAnimationTransitionInTime@CCombatAction_GenericStrikeResponseBase@@UBEJXZ (FableWin.pdb)
  public:
@@ -977,7 +980,7 @@ index acecda1..80989cc 100644
  protected:
  #endif
  #ifdef FABLE_RETAIL_CCOMBATACTION_GENERICSTRIKERESPONSEBASE_ISUSINGANIMATIONMOVEMENT
-@@ -58,15 +96,19 @@ protected:
+@@ -58,15 +98,19 @@ protected:
      // ?IsUsingAnimationMovement@CCombatAction_GenericStrikeResponseBase@@MBE_NXZ (protected, const); it overrides CCombatActionBase's
      // IsUsingAnimationMovement (retail vftable slot; the body tail-calls CCombatActionBase::IsUsingAnimationMovement 0x008562F0): no new slot.
  protected:

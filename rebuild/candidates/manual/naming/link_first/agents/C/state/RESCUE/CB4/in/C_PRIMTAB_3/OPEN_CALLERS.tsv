@@ -1,0 +1,4 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00b46890	00bacdd0	NO PAIR	?AddPrimitive@CEnginePrimitiveManager@@QAEXAAVCEngineInternalPrimitiveBase@@K@Z	none yet
+00bfaba0	00b32f70	?AddRepeatedStaticMesh@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@@@Z	?AddRepeatedStaticMesh@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddMeshDesc@NEnginePrimitiveManagerRepeatedStaticMeshes@@@Z	none yet
+00bfacc0	00b32ff0	?AddRepeatedZSprite@CLocalDetailRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@@@Z	?AddRepeatedZSprite@CEnginePrimitiveRenderer@@QAE?AVCEnginePrimitiveHandle@@ABUCAddPrimitiveDesc@NEnginePrimitiveManagerRepeatedZSprites@@@Z	none yet

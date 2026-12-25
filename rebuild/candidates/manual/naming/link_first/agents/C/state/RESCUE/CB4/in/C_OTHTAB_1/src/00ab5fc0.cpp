@@ -8,10 +8,9 @@
 // Unit: the constructor 0x00AB64E0 stands here too, because Fable.exe has this destructor expanded in the deleting destructor 0x00AB6A50 of the class table 0x0129EA60.
 #include <string.h>
 #include "engine/CKeyboardDX.h"
-class CInputManager {};
+#include "engine/CInputManager.h"
 class CInputManagerDX : public CInputManager {
 public:
-    unsigned char   _pad00[0x80];
     IDirectInput8W* DInput;                                  // +0x80
 };
 extern "C" const _GUID GUID_SysKeyboard;                     // 0x012ACA94

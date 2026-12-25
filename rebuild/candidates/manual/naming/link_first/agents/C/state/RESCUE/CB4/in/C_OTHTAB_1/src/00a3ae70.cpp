@@ -1,4 +1,4 @@
-// CACompressor::CACompressor(void* workspace, unsigned long workspaceSize) -- base CBase(), own vtable, empty own-workspace vector, workspace pointer/size
+// CACompressor::CACompressor(void* workspace, long workspaceSize) -- base CBase(), own vtable, empty own-workspace vector, workspace pointer/size
 // Leaf: ??0CACompressor@@QAE@PAXJ@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00A3AE70, length 45 bytes.
 // Callees: CBaseClass::CBaseClass @ 0x0099A2D0 (stores the CBase vtable only). This class's vtable is

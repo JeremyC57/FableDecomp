@@ -30,10 +30,27 @@
 008ab840=??0CEventHeroHasBeenSpottedPickingLock@NEntityEvents@@QAE@PAVCThing@@0@Z
 008ab8a0=??_GCEventHeroHasBeenSpottedPickingLock@NEntityEvents@@UAEPAXI@Z
 008ab8d0=??0CEventHeroHasBeenSpottedStealing@NEntityEvents@@QAE@PAVCThing@@0@Z
-NOSAME 008ab930
-008ab930=
+008ab930=??_GCEventHeroHasBeenSpottedStealing@NEntityEvents@@UAEPAXI@Z
 008bfe20=??0CEventFiredShot@NEntityEvents@@QAE@AAVCThing@@@Z
-NOSAME 008bfe80
-008bfe80=
+008bfe80=??_GCEventFiredShot@NEntityEvents@@UAEPAXI@Z
+00915290=?SendMessageToMother@CAIStateGroup_KidHurtSelfRunToMother@@AAEXXZ
 009156c0=??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z
 00915720=??_GCEventChildHurtGoToMother@NEntityEvents@@UAEPAXI@Z
+00982320=??0CEventVillagerInteraction@NEntityEvents@@QAE@PAVCThingAICreature@@ABV?$CDefPointer@$$CBVCVillagerInteractionsDef@@@@J@Z
+009825a0=??_GCEventVillagerInteraction@NEntityEvents@@UAEPAXI@Z
+009825c0=??1CEventVillagerInteraction@NEntityEvents@@UAE@XZ
+00a3be70=??0C3DAnimationTransitionState@@QAE@ABV?$CIVCountedPointer@VC3DAnimationStateBase@@@@0M@Z
+00a3c260=?SetBaseAnimation@C3DAnimationBlendState@@QAEXABVC3DAnimationState@@@Z
+00a3c3b0=?SetInterpolate@C3DAnimationBlendState@@QAEXABV1@0M@Z
+00a3cb90=??$__uninitialized_copy@PAVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@00ABU__false_type@0@@Z
+00a3cbe0=??$__uninitialized_fill_n@PAVC3DAnimationStateAlpha@@IV1@@std@@YIPAVC3DAnimationStateAlpha@@PAV1@IABV1@ABU__false_type@0@@Z
+00a3cc30=??$__uninitialized_copy@PBVC3DAnimationStateAlpha@@PAV1@@std@@YIPAVC3DAnimationStateAlpha@@PBV1@0PAV1@ABU__false_type@0@@Z
+00a3d060=?_M_insert_overflow@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@IAEXPAVC3DAnimationStateAlpha@@ABV3@ABU__false_type@2@I_N@Z
+00a3d190=?_M_fill_insert@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXPAVC3DAnimationStateAlpha@@IABV3@@Z
+00a3d440=??_GCSharedData@C3DAnimationBlendState@@UAEPAXI@Z
+00a3d460=??1CSharedData@C3DAnimationBlendState@@UAE@XZ
+00a3d570=?resize@?$vector@VC3DAnimationStateAlpha@@V?$allocator@VC3DAnimationStateAlpha@@@std@@@std@@QAEXI@Z
+00a6d550=??1CPhysicsMesh@@UAE@XZ
+00a9f0d0=?AddLipSyncAnimation@C3DAnimationManager@@QAEXAAVC3DAnimationBlendState@@ABVCLipSyncFrameData@@ABVCCharString@@@Z
+00b81e00=??0CEnginePrimitiveSimulationInfo@@QAE@XZ
+00b84070=??_GCEnginePrimitiveSimulationInfo@@UAEPAXI@Z

@@ -1,0 +1,145 @@
+--- a/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
++++ b/rebuild/src/compiled/00/88/CAIBrain_CAIBrain_0088bbe0.cpp
+@@ -20,116 +20,26 @@
+ //   the vptr and the base into data members, so a local polymorphic model is used (NOTES.md Header debt).
+ // Shape: `while (!StateGroupList.empty()) { delete StateGroupList.back().second; StateGroupList.pop_back(); }`; the def
+ //   pointer release reads the pointer once (`dec [ecx+4] ; jne`), the counted pointer re-reads Info after each step.
+-void __cdecl operator delete(void* block);                  // 0x00BFE9BC
+-extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
+-
+-#include "engine/CArray.h"
+-
+-template <class K, class V> class CKeyPairCompareGreater { public:
+-};
+-#include "engine/CVectorMap.h"
+-
+-class CBaseObjectPointer;
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-#include "engine/CCountedPointer.h"
+-
+-class CIVCountedPointeeBase { public:
+-    virtual ~CIVCountedPointeeBase();
+-    virtual void Delete() const;                            // slot 1 (+0x04)
+-    mutable unsigned long IVRefCount;                       // +0x04
+-};
+-class CResource : public CIVCountedPointeeBase { public:
+-};
+-class CDefPointeeBase : public CResource { public:
+-};
+-template <class T> class CDefPointer { public:
+-    CDefPointeeBase* Object;                                // +0x00
+-    void Release()
+-    {
+-        CDefPointeeBase* object = Object;
+-        if (object) {
+-            if (--object->IVRefCount == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    ~CDefPointer() { Release(); }
+-};
+-
+-#include "engine/C3DVector.h"
+-class CThing;
+-class CCreatureActionBase;
+-class CNavigationInput { public:                            // 0x18 bytes
+-    unsigned char _pad_0x00[0x18];
+-};
+-class CBrainOutput { public:                                // 0x48 bytes
+-    unsigned long                       Types;              // +0x00
+-    long                                LookFlags;          // +0x04
+-    CNavigationInput                    NavigationInput;    // +0x08
+-    CCountedPointer<CCreatureActionBase> PAction;           // +0x20
+-    C3DVector                           MoveToPos;          // +0x28
+-    C3DVector                           LookAtPos;          // +0x34
+-    CIntelligentPointer<const CThing>   LookAtThing;        // +0x40
+-};
+-class CBrainUpdateZone { public:
+-    long Distance;                                          // +0x00
+-    long UpdateFrequency;                                   // +0x04
+-    long InterruptionFrequency;                             // +0x08
+-};
+-
+-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
+-class CBaseClassNonCopyable : public CBaseClass { public:
+-protected:
+-    virtual ~CBaseClassNonCopyable();                       // 0x0099A300
+-};
+-class CASuspendableProcess : public CBaseClassNonCopyable { public:
+-    bool  Running;                                          // +0x04
+-    bool  StopRunning;                                      // +0x05
+-    bool  TerminateUsingExceptions;                         // +0x06
+-    float TimeProcessSliceStarted;                          // +0x08
+-    float TimesliceLength;                                  // +0x0c
+-};
+-struct MicroThreadInfo;
+-class CSuspendableProcessMicrothread : public CASuspendableProcess { public:
+-    MicroThreadInfo* PMicrothread;                          // +0x10
+-protected:
+-    virtual ~CSuspendableProcessMicrothread();              // 0x00A44620
+-};
+-
+-class CMainGameComponent;
+-class CThingAICreature;
+-class CThingManager;
+-class CPlayerManager;
+-class CWorld;
+-class CAIStateGroupBase { public:
+-    virtual ~CAIStateGroupBase();                           // slot 0 (scalar deleting dtor)
+-};
+-class CBrainDef;
+-
+-class CAIBrain : public CSuspendableProcessMicrothread { public:   // vtable 0x012780C4
+-    CMainGameComponent*                 Component;              // +0x14
+-    CThingAICreature*                   Creature;               // +0x18
+-    CThingManager*                      ThingManager;           // +0x1c
+-    CPlayerManager*                     PlayerManager;          // +0x20
+-    CWorld*                             World;                  // +0x24
+-    CVectorMap<long, CAIStateGroupBase*, CKeyPairCompareGreater<long, CAIStateGroupBase*> > StateGroupList;   // +0x28
+-    CAIStateGroupBase*                  PActiveStateGroup;      // +0x38
+-    CAIStateGroupBase*                  PLastStateGroup;        // +0x3c
+-    CAIStateGroupBase*                  PPendingStateGroup;     // +0x40
+-    CBrainOutput                        Output;                 // +0x44
+-    bool                                OutputValid;            // +0x8c
+-    bool                                UpdatingStateGroup;     // +0x8d
+-    bool                                StateGroupUpdated;      // +0x8e
+-    bool                                InitialisedCreaturePosition;    // +0x8f
+-    CDefPointer<const CBrainDef>        PBrainDef;              // +0x90
+-    std::vector<CBrainUpdateZone>       UpdateZones;            // +0x94
+-    CBrainUpdateZone*                   PCurrentUpdateZone;     // +0xa0
+-    bool                                OnKillCalled;           // +0xa4
+-    void OnKill();                                              // 0x0088B6F0
+-    virtual ~CAIBrain();
+-};
++#define FABLE_RETAIL_CBRAINOUTPUT_ONLY
++#define FABLE_RETAIL_CBRAINOUTPUT_ACTION_CALLED_PASS24
++#define FABLE_RETAIL_FLIGHT_PASS29
++#define FABLE_RETAIL_MAZE_DEFENSIVE_MELEE_PASS27
++#define FABLE_RETAIL_CAIBRAIN_SUSPENDABLE_BASE
++#define FABLE_RETAIL_CAIBRAIN_INITGROUPS_PASS26
++#define FABLE_RETAIL_CAIBRAIN_STATEGROUPINFO
++#define FABLE_RETAIL_CAIBRAIN_CREATURE_REFERENCE
++#define FABLE_RETAIL_CAIBRAIN_CTOR_PASS23
++#define FABLE_RETAIL_CAIBRAIN_LIFETIME
++#define FABLE_RETAIL_CAISTATEGROUPBASE
++#include "fable_string.h"
++#include "engine/campfire_types.h"
++#include "engine/CBrainUpdateZone.h"
++#include "engine/CAIBrain.h"
++#include "engine/CAIStateGroupBase.h"
+ 
+ CAIBrain::~CAIBrain()
+ {
+@@ -139,4 +49,4 @@
+         delete StateGroupList.back().second;
+         StateGroupList.pop_back();
+     }
+-}
+\ No newline at end of file
++}

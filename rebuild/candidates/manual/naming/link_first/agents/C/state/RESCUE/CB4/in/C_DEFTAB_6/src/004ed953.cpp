@@ -32,5 +32,7 @@ namespace {
 // Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
 CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
 }
+// The one-argument resize is the function 0x004EDA32 of another unit: declared only, so no copy of it or of the constructor 0x007D10C0 is written here.
+template<> void std::vector<CPrizeScoreDef>::resize(std::vector<CPrizeScoreDef>::size_type newSize);
 #pragma optimize("y", off)
 template void CPersistContext::TransferVectorOfSubComponents<CPrizeScoreDef>(std::vector<CPrizeScoreDef>& value);

@@ -1,0 +1,35 @@
+--- a/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp
++++ b/rebuild/src/compiled/00/4e/CPersistContext_TransferVectorOfSubComponentsCPrizeScoreDef_004ed953.cpp
+@@ -11,19 +11,28 @@
+ // Shape: the shared engine/CPersistContext.h body (FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS) instantiated for CPrizeScoreDef
+ //   (engine/CPrizeScoreDef.h retail model); its `count > 0` test ahead of the load loop gives retail's inline-read registers.
+ #define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+ #define FABLE_RETAIL_CPERSISTCONTEXT
+ #define FABLE_RETAIL_CDATAINPUTSTREAM
+ #define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
+ #define FABLE_RETAIL_CDATAOUTPUTSTREAM
+ #define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS
++#include "fable_compiler.h"
+ #include "fable_string.h"
+ #include "stlport/fable_containers.h"
++#include "engine/CSubDefClassBase.h"
++#pragma optimize("s", on)
+ #include "engine/CPrizeScoreDef.h"
+ #include "engine/CPersistContext.h"
+ 
+-template void CPersistContext::TransferVectorOfSubComponents<CPrizeScoreDef>(std::vector<CPrizeScoreDef>& value);
+\ No newline at end of file
++namespace {
++// Scaffolding, not retail: the first user of the class table. It has no frame pointer, so the deleting destructor that VC7.1 writes here is the one of Fable.exe.
++CPrizeScoreDef* FirstUse(const CPrizeScoreDef& other) { return new CPrizeScoreDef(other); }
++}
++// The one-argument resize is the function 0x004EDA32 of another unit: declared only, so no copy of it or of the constructor 0x007D10C0 is written here.
++template<> void std::vector<CPrizeScoreDef>::resize(std::vector<CPrizeScoreDef>::size_type newSize);
++#pragma optimize("y", off)
++template void CPersistContext::TransferVectorOfSubComponents<CPrizeScoreDef>(std::vector<CPrizeScoreDef>& value);

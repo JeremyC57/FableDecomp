@@ -124,15 +124,17 @@ index 2aa2cd7..d8ffe9d 100644
      virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType);                                     // slot 1 0x00BCDF50
      virtual void GetSupportedTypes(CEnginePrimitiveTypeList&) const;                                                         // slot 2 0x00BCE030
 diff --git a/rebuild/include/engine/CEngineSimulationBase.h b/rebuild/include/engine/CEngineSimulationBase.h
-index f3d62b8..13b6350 100644
+index f3d62b8..be7a2fe 100644
 --- a/rebuild/include/engine/CEngineSimulationBase.h
 +++ b/rebuild/include/engine/CEngineSimulationBase.h
-@@ -9,6 +9,9 @@
+@@ -9,6 +9,11 @@
  #include "engine/CParticleContext.h"
  class CEngineSimulationBase : public CParticleContext {
  public:
 +#ifdef FABLE_RETAIL_CENGINESIMULATIONBASE_CTOR
-+    CEngineSimulationBase();                                             // 0x00B80900 (Ego_r.pdb / FableWin.pdb ??0CEngineSimulationBase@@QAE@XZ)
++protected:
++    CEngineSimulationBase();                                             // 0x00B80900 (Ego_r.pdb / FableWin.pdb ??0CEngineSimulationBase@@IAE@XZ)
++public:
 +#endif
      enum ERunState { RUNSTATE_RUNNING = 0, RUNSTATE_STOPPED = 1, RUNSTATE_MAX = 2 };   // Ego_d LF_ENUM 0x65CE7 (field list 0x65CE6)
      virtual long GetMaximumIterations() const;                           // slot 4  0x00B806C0

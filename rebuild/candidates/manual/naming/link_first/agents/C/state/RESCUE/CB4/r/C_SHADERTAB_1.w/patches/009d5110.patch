@@ -17,7 +17,7 @@
 +// Scaffolding, not retail: CMovableResource is abstract, so the unit makes an object of a derived class of its own. The implicit ??_G of that
 +// class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
  namespace {
-+class CAnyResource : public CMovableResource {
++class __declspec(novtable) CAnyResource : public CMovableResource {
 +    virtual void RelocateData(long, void*, void*, long) { }
 +};
  void* MakeOne()

@@ -53,7 +53,7 @@ open(M+'readme.txt','w').write(f'''[title]
 [intro]
 Account C link-first kit, from A's list of wrong and short class tables (group ACTION). No function changes: every row's own bytes are Fable.exe's before and after.
 [more]
-**Not a plain rename.** The rows below wrote class tables that were too short or named functions that no landed row has: the local class, or the shared header, left out functions that Fable.exe has in the table. A call through a missing slot would read the bytes behind the table. The kit has {len(rows)} rows: the constructors, copy functions (`Clone`) and other rows that hold one of the {n} tables, and the homes of functions that stand in them under a wrong name.
+**Not a plain rename.** Two destructor names change places: `??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ` moves from 0x0066A510 to 0x0066A4F0, and 0x0066A510 becomes `??1CCombatAction_GenericStrikeResponse@@UAE@XZ` (reason below); after the kit no binding line has the old pair. The rows below wrote class tables that were too short or named functions that no landed row has: the local class, or the shared header, left out functions that Fable.exe has in the table. A call through a missing slot would read the bytes behind the table. The kit has {len(rows)} rows: the constructors, copy functions (`Clone`) and other rows that hold one of the {n} tables, and the homes of functions that stand in them under a wrong name.
 
 **Tables, slots before and after.** The length was read in Fable.exe, up to the next word that is no code address. An action of CCreatureActionBase has 70 slots, one of CCombatActionBase 81. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe's.
 
@@ -65,11 +65,13 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ren}
 **Seven constructors change from strong to pick-any (HOME_CHANGE.tsv), with the agreement of account A (their MAY list, 4c60e79468):**
 
-{chr(10).join('- %s %s'%(u(a),hn[a]) for a in hc)}
+{chr(10).join('- %s %s'%(u(a),hn[a]) for a in hc if a not in ('0066a4f0','0066a510'))}
 
 In Fable.exe the factory of the creature actions 0x006F5C10 has all seven expanded in place, so their bodies were visible in its file. Ego_d.pdb has all seven in creature_action_register.obj, the object of the factory. Nothing in Fable.exe calls the separate copies. The class in the shared header has the constructor with its body behind a switch; the row and the factory set it. 0x008BBB10 (CCreatureAction_CastWillDrainLifeSpell) is not one of them: it stays a strong function, declared in the header and defined in its own row only.
 
 {pdbset.slot0('C_ACTION_1')}The three Clone rows 0x00923BB0, 0x0094B6A0 and 0x0096D4D0 also write a copy of such a function. At HEAD the copy has other bytes than Fable.exe; on the shared headers it is equal. 0x006F5B50, the constructor of CCreatureAction_SummonerFlameSlice, wrote a table with one function; it stays a strong function: the shared header declares it behind a switch that only this row sets, and the factory goes on expanding the inline form.
+
+**Two destructors were bound the wrong way round.** 0x0066A4F0 and 0x0066A510 stand side by side and have the same 22 bytes. At HEAD the name `??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ` was bound to 0x0066A510, through the call in CThingCreatureBase::ReactToGenericStrike (0x00667450). Fable.exe calls 0x0066A4F0 from seven places, all of them deleting destructors of classes that stand over GenericStrikeResponseBase, five of them in this kit: it is the destructor of that base class. 0x0066A510 has one caller, 0x00667450 (at 0x00667B19), where a local CCombatAction_GenericStrikeResponse ends: it is `??1CCombatAction_GenericStrikeResponse@@UAE@XZ`. FableWin.pdb has both names in the object of that file (thing_creature_base.obj). With the implicit destructor in the header the object of 0x00667450 writes both functions with the bytes of Fable.exe, so both homes are thin rows of it. **Both change from strong to pick-any (HOME_CHANGE.tsv):** compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, no store of a class table (owner rule 2026-12-19). 0x00868330 and 0x008C3B10 call 0x0066A4F0 under its own name now. They keep their own stand-in names: they are slot 0 of the tables 0x012771FC and 0x012808EC, which are not in this kit.
 
 **Local classes replaced by shared headers.** These rows wrote their own copies of classes that have a shared header, or that more than one row needs. A small unused function in some files makes the compiler write a copy of a constructor that is inline in the class.
 

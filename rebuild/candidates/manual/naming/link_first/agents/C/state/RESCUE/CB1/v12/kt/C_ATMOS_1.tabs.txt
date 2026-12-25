@@ -29,19 +29,23 @@ GATE2 OK
   RETAIL_LONGER next dword 00c09110 is a manifest function start
 GATE2 BAD
 ## 00c09380 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c09380.obj ??_7CActionBase_00c09380@@6B@ retail 012b1a64 slots 1 BAD notes 0
+  BOUND 012b1a64 from the landed bindings; stored by the instruction at 00c0948c, 00c09762, 00c09770
+  0 BAD 00bfea08 ??_ECActionBase_00c09380@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.obj ??_7CContainer_00c09380@@6B@ retail 012b1c98 slots 1 BAD notes 0
+  BOUND 012b1c98 from the landed bindings; stored by the instruction at 00c0946e, 00c094e0, 00c0a17d
+  0 BAD 00c0a220 ?v00@CRoot_00c09380@@UAEXXZ want ?PKCTRList_IsEqual_00c0a220@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c0a240 is a manifest function start
+00c09380.obj ??_7CRoot_00c09380@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c09380@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c09380.obj ??_7CSoundSystem@@6B@ retail 012b1e24 slots 1 BAD notes 0
+  BOUND 012b1e24 from the landed bindings; stored by the instruction at 00c093a1, 00c094c9
+  0 BAD 00c09270 ??_ECSoundSystem@@UAEPAXI@Z want ?Process@CSoundSystem@@UAEXXZ
+  RETAIL_LONGER next dword 00c09110 is a manifest function start
+GATE2 BAD
 ## 00c147b0 obj_old
 00c147b0.obj ??_7CVtable_012b2828@@6B@ retail 012b2828 slots 1 BAD notes 0
   BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
@@ -49,19 +53,15 @@ ValueError: invalid literal for int() with base 16: '-'
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 00c147b0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c147b0.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c147b0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
 ## 00c147d0 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c147d0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -99,19 +99,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c147d0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c147d0.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c147d0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c147d0.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c147d0.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c147d0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c147f0 obj_old
 GATE2 OK
 ## 00c147f0 obj
@@ -194,19 +210,10 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c15160 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c15160.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
 ## 00c151e0 obj_old
 GATE2 OK
 ## 00c151e0 obj
@@ -241,19 +248,14 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c15290 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c15290.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15290.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
 ## 00c152b0 obj_old
 GATE2 OK
 ## 00c152b0 obj
@@ -304,19 +306,14 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 OK
 ## 00c15380 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c15380.obj ??_7?$PKCTRList@VCSoundAtmos@@@@6B@ retail 012b2888 slots 16 OK notes 0
+  BOUND 012b2888 from the landed bindings; stored by the instruction at 00c15296
+  4 OK 00c15380 ??_E?$PKCTRList@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28c8 starts here, stored by the instruction at 00c153bc
+00c15380.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
 ## 00c153a0 obj_old
 00c153a0.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
   BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
@@ -328,19 +325,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c153a0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c153a0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153a0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c153f0 obj_old
 00c153f0.obj ??_7?$PKCTRItemAdapter@UCEvent@@@@6B@ retail 012b28c8 slots 2 OK notes 0
   BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
@@ -352,19 +345,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c153f0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c153f0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c153f0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c15400 obj_old
 GATE2 OK
 ## 00c15400 obj
@@ -380,19 +369,15 @@ GATE2 OK
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c15420 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c15420.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+00c15420.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c15450 obj_old
 00c15450.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
   BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
@@ -404,19 +389,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c15450 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c15450.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c15450.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c154a0 obj_old
 00c154a0.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
   BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
@@ -428,19 +409,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c154a0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c154a0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154a0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c154b0 obj_old
 GATE2 OK
 ## 00c154b0 obj
@@ -456,19 +433,15 @@ GATE2 OK
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 00c154d0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c154d0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+00c154d0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 00c15540 obj_old
 GATE2 OK
 ## 00c15540 obj
@@ -496,35 +469,27 @@ GATE2 OK
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 00c2c6b0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c2c6b0.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c2c6b0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
 ## 00c2c6e0 obj_old
 GATE2 OK
 ## 00c2c6e0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c2c6e0.obj ??_7CFlagOverride@@6B@ retail 012b4630 slots 3 OK notes 0
+  BOUND 012b4630 from the landed bindings; stored by the instruction at 00c2c6b4
+  2 OK 00c2c6e0 ??_ECFlagOverride@@UAEPAXI@Z ??_G by name
+  END next table 012b463c starts here, stored by the instruction at 00c2c700
+00c2c6e0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+GATE2 OK
 ## 00c2c700 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c2c700.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -562,19 +527,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2c700 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c700.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c700.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c700.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2c700.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c700.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2c710 obj_old
 00c2c710.obj ??_7CVtable_012b463c@@6B@ retail 012b463c slots 1 BAD notes 0
   BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
@@ -582,19 +563,35 @@ ValueError: invalid literal for int() with base 16: '-'
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 00c2c710 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2c710.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2c710.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2c710.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2c710.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2c710.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2c730 obj_old
 GATE2 OK
 ## 00c2c730 obj
@@ -664,19 +661,35 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2cbd0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cbd0.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cbd0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cbd0.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cbd0.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cbd0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2cc60 obj_old
 00c2cc60.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
@@ -727,19 +740,33 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b465c starts here, stored by the instruction at 00c2cd02
 GATE2 BAD
 ## 00c2cc60 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c2cc60.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cc60.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cc60.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cc60.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cc60.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2cd90 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c2cd90.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -777,19 +804,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2cd90 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cd90.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2cd90.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2cd90.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2cd90.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cd90.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2cdc0 obj_old
 GATE2 OK
 ## 00c2cdc0 obj
@@ -802,19 +845,24 @@ GATE2 OK
 ??_7CVtable_012b46b8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 GATE2 BAD
 ## 00c2cfe0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2cfe0.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2cfe0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2d030 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c2d030.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -852,19 +900,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2d030 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d030.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d030.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d030.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d030.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d030.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2d080 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c2d080.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -902,19 +966,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2d080 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d080.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d080.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d080.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d080.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d080.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c2d0a0 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 00c2d0a0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -952,19 +1032,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 00c2d0a0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2d0a0.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+00c2d0a0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c2d0a0.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+00c2d0a0.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+00c2d0a0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 00c38400 obj_old
 GATE2 OK
 ## 00c38400 obj
@@ -988,19 +1084,19 @@ GATE2 OK
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 00c38470 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c38470.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38470.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+00c38470.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 00c38570 obj_old
 00c38570.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
   BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
@@ -1012,19 +1108,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b53c0 starts here, stored by the instruction at 00c39b52
 GATE2 BAD
 ## 00c38570 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c38570.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38570.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 00c38600 obj_old
 GATE2 OK
 ## 00c38600 obj
@@ -1032,19 +1124,15 @@ GATE2 OK
 ## 00c38680 obj_old
 GATE2 OK
 ## 00c38680 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+00c38680.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+00c38680.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 01210a00 obj_old
 GATE2 OK
 ## 01210a00 obj
@@ -1092,19 +1180,15 @@ GATE2 OK
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 01211ad0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01211ad0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@6B@ retail 012b28c8 slots 2 OK notes 0
+  BOUND 012b28c8 from the landed bindings; stored by the instruction at 00c153bc
+  1 OK 00c15420 ??_E?$PKCTRItemAdapter@VCSoundAtmosChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d0 starts here, stored by the instruction at 00c1546c
+01211ad0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 01211af0 obj_old
 01211af0.obj ??_7?$PKCTRItemAdapter@VCEventScript@@@@6B@ retail 012b28d0 slots 2 OK notes 0
   BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
@@ -1116,19 +1200,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b1c98 starts here, stored by the instruction at 00c0946e
 GATE2 OK
 ## 01211af0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01211af0.obj ??_7?$PKCTRItemAdapter@VCSoundAtmos@@@@6B@ retail 012b28d0 slots 2 OK notes 0
+  BOUND 012b28d0 from the landed bindings; stored by the instruction at 00c1546c
+  1 OK 00c154d0 ??_E?$PKCTRItemAdapter@VCSoundAtmos@@@@UAEPAXI@Z ??_G by name
+  END next table 012b28d8 starts here, stored by the instruction at 00c14ea8
+01211af0.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
+  BOUND 012b1c90 from the landed bindings; stored by the instruction at 00c0a0f0, 00c0a108, 00c0a400
+  1 OK 00c0a100 ??_ECVtable_012b1c90@@UAEPAXI@Z ??_G by name
+  END next table 012b1c98 starts here, stored by the instruction at 00c0946e
+GATE2 OK
 ## 01213910 obj_old
 GATE2 OK
 ## 01213910 obj
@@ -1206,19 +1286,35 @@ GATE2 OK
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 012139db obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139db.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139db.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139db.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+012139db.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139db.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 012139e3 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 012139e3.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -1256,19 +1352,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 012139e3 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139e3.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139e3.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139e3.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+012139e3.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139e3.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 012139eb obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 012139eb.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -1306,19 +1418,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 012139eb obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139eb.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139eb.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139eb.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+012139eb.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139eb.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 012139f6 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 012139f6.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -1356,19 +1484,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 012139f6 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+012139f6.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+012139f6.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+012139f6.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+012139f6.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+012139f6.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213a0b obj_old
 01213a0b.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
@@ -1419,19 +1563,33 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b465c starts here, stored by the instruction at 00c2cd02
 GATE2 BAD
 ## 01213a0b obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01213a0b.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213a0b.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213a0b.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213a0b.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a0b.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213a13 obj_old
 01213a13.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
@@ -1482,19 +1640,33 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b465c starts here, stored by the instruction at 00c2cd02
 GATE2 BAD
 ## 01213a13 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01213a13.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213a13.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213a13.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213a13.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a13.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213a1e obj_old
 01213a1e.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
@@ -1545,19 +1717,33 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b465c starts here, stored by the instruction at 00c2cd02
 GATE2 BAD
 ## 01213a1e obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01213a1e.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213a1e.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213a1e.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213a1e.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a1e.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213a29 obj_old
 01213a29.obj ??_7CContainerRoot@@6B@ retail 012b1ab0 slots 12 BAD notes 0
   BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
@@ -1608,19 +1794,33 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b465c starts here, stored by the instruction at 00c2cd02
 GATE2 BAD
 ## 01213a29 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01213a29.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213a29.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213a29.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213a29.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a29.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213a80 obj_old
 01213a80.obj ??_7CVtable_012b46b8@@6B@ retail 012b46b8 slots 1 BAD notes 0
   BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
@@ -1629,19 +1829,24 @@ ValueError: invalid literal for int() with base 16: '-'
 ??_7CVtable_012b46b8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 GATE2 BAD
 ## 01213a80 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01213a80.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213a80.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01213aa0 obj_old
 ??_7?$PKCTRList@UCEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
 01213aa0.obj ??_7CEventContainer@@6B@ retail 012b46b8 slots 17 BAD notes 0
@@ -1679,19 +1884,35 @@ ValueError: invalid literal for int() with base 16: '-'
   4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
 GATE2 BAD
 ## 01213aa0 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+??_7?$PKCTRList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+01213aa0.obj ??_7CAtmos@LHA@@6B@ retail 012b463c slots 8 OK notes 0
+  BOUND 012b463c from the landed bindings; stored by the instruction at 00c2c700, 00c2c718, 00c2cce7
+  7 OK 00c2c710 ??_ECAtmos@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b465c starts here, stored by the instruction at 00c2cd02
+01213aa0.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01213aa0.obj ??_7CSoundAtmos@@6B@ retail 012b46fc slots 8 OK notes 0
+  BOUND 012b46fc from the landed bindings; stored by the instruction at 00c2cbfa, 00c2cc80
+  7 OK 00c2d0a0 ??_ECSoundAtmos@@UAEPAXI@Z ??_G by name
+01213aa0.obj ??_7CSoundAtmosChannelList@@6B@ retail 012b46b8 slots 17 BAD notes 0
+  BOUND 012b46b8 from the landed bindings; stored by the instruction at 00c2cc16, 00c2ccca, 00c2d010
+  0 BAD 00c2ce30 ?IsEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c2ce30@@YG_NPAX0@Z
+  1 BAD 00c2ce50 ?IsLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c2ce50@@YGHII@Z
+  2 BAD 00c2ce60 ?IsKeyEqual@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2ce60@@YGJPAX0@Z
+  3 BAD 00c2cf10 ?IsKeyLess@?$PKCTRUnkeyedList@VCSoundAtmosChannel@@@@UBEHPBX0@Z want ?PKCTRList_KeyErrorHandler_00c2cf10@@YGJPAX0@Z
+  4 OK 00c2d080 ??_ECSoundAtmosChannelList@@UAEPAXI@Z ??_G by name
+  5 BAD 00c151a0 ?MorphToArray@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToArray_00c151a0@T@@QAEXXZ
+  6 BAD 00c151b0 ?MorphToTree@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXXZ want ?MorphToTree_00c151b0@T@@QAEXXZ
+  7 BAD 00c151c0 ?Find@?$PKCTRList@VCSoundAtmosChannel@@@@UAEPAVCSoundAtmosChannel@@PBV2@@Z want ?Find_00c151c0@T@@QAE_NPAX@Z
+  9 BAD 00c15200 ?Add@?$PKCTRList@VCSoundAtmosChannel@@@@UAEXPAVCSoundAtmosChannel@@@Z want ?Add_00c15200@T@@QAEXH@Z
+  END next table 012b46fc starts here, stored by the instruction at 00c2cbfa
+01213aa0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
 ## 01214750 obj_old
 GATE2 OK
 ## 01214750 obj
@@ -1711,19 +1932,19 @@ GATE2 OK
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 01214762 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01214762.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+01214762.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+01214762.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 0121476a obj_old
 0121476a.obj ??_7CConstraintBase_00c38470@@6B@ retail 012b53a0 slots 1 BAD notes 0
   BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
@@ -1739,19 +1960,19 @@ ValueError: invalid literal for int() with base 16: '-'
   RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
 ## 0121476a obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+0121476a.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+0121476a.obj ??_7CMixerConfiguration@LHA@@6B@ retail 012b2828 slots 3 OK notes 0
+  BOUND 012b2828 from the landed bindings; stored by the instruction at 00c147a0, 00c147b8, 00c147d0
+  2 OK 00c147b0 ??_ECMixerConfiguration@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b2834 starts here, stored by the instruction at 00c150d2
+0121476a.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 0121477f obj_old
 0121477f.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
   BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
@@ -1763,19 +1984,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b53c0 starts here, stored by the instruction at 00c39b52
 GATE2 BAD
 ## 0121477f obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+0121477f.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+0121477f.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 01214787 obj_old
 01214787.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
   BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
@@ -1787,19 +2004,15 @@ ValueError: invalid literal for int() with base 16: '-'
   END next table 012b53c0 starts here, stored by the instruction at 00c39b52
 GATE2 BAD
 ## 01214787 obj
-Traceback (most recent call last):
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 277, in <module>
-    r1,lines,flt=bound_table(vs,mang)
-                 ~~~~~~~~~~~^^^^^^^^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 247, in bound_table
-    now,head=b7(); L=[]; t=now.get(AN(vs),set())
-             ~~^^
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 213, in b7
-    now=bindings7(open(W+'/rebuild/oracles/reloc_bindings.tsv',errors='replace')); head=bindings7(h); assert len(head)>1000,'HEAD class-table bindings not read'
-  File "/tmp/claude-0/s/912842151751/scratchpad/wt_cb1/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py", line 201, in bindings7
-    if len(q)>1 and q[0].startswith('??_7'): d.setdefault(AN(q[0]),set()).add(int(q[1],16))
-                                                                              ~~~^^^^^^^^^
-ValueError: invalid literal for int() with base 16: '-'
+01214787.obj ??_7CChannel@LHA@@6B@ retail 012b53a0 slots 4 OK notes 0
+  BOUND 012b53a0 from the landed bindings; stored by the instruction at 00c383a0, 00c383b8, 00c384c2
+  3 OK 00c383b0 ??_ECChannel@LHA@@UAEPAXI@Z ??_G by name
+  END next table 012b53b0 starts here, stored by the instruction at 00c3848d
+01214787.obj ??_7CSoundAtmosChannel@@6B@ retail 012b53b0 slots 4 OK notes 0
+  BOUND 012b53b0 from the landed bindings; stored by the instruction at 00c3848d, 00c3859b
+  3 OK 00c38680 ??_ECSoundAtmosChannel@@UAEPAXI@Z ??_G by name
+  END next table 012b53c0 starts here, stored by the instruction at 00c39b52
+GATE2 OK
 ## 0121479c obj_old
 GATE2 OK
 ## 0121479c obj

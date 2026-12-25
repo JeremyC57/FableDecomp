@@ -6,6 +6,7 @@
 // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRING
+#define FABLE_RETAIL_CDEFSTRING_VECTOR_CTOR_ITERATOR_SPEED
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_STLP_VECTOR
@@ -18,14 +19,6 @@
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CSpecialAbilitiesPhysicalShieldDef.h"
-// Fidelity: scaffolding, not retail. VC7.1 writes the vector constructor iterator with the setting of the first function that uses it; this one, before the
-// pragma, makes it the 48 bytes of the home 0x004038C0. Never called.
-namespace {
-struct CDefStringArray { CDefString Strings[2]; CDefStringArray(); };
-CDefStringArray::CDefStringArray()
-{
-}
-}
 #pragma optimize("s", on)
 
 CSpecialAbilitiesPhysicalShieldDef::CSpecialAbilitiesPhysicalShieldDef()

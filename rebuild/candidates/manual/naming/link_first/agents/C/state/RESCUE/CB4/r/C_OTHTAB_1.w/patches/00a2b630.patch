@@ -1,0 +1,103 @@
+--- a/rebuild/src/compiled/00/a2/CPhysicsMeshInfoCMeshData_CMeshData_00a2b630.cpp
++++ b/rebuild/src/compiled/00/a2/CPhysicsMeshInfoCMeshData_CMeshData_00a2b630.cpp
+@@ -10,54 +10,58 @@
+ //   CResource::~CResource 0x009FC550 (tail).
+ // Shape: members in reverse order (Owner trivial, Mesh, FileData). The intrusive release is FableWin's ~CIVCountedPointer() -> Release()
+ //   (object copied into a local, zero store inside the null test; chunk 712); the counted release is engine/CCountedPointer.h's dtor
+-//   (zeroes Data then Info). The private PDB ctor (body not reconstructed) emits the vtable; DestroyOne (ungraded harness, chunks 656/657/
++//   (zeroes Data then Info). DestroyOne (ungraded harness, chunks 656/657/
+ //   712) destroys the object by name so VC7.1 emits this out-of-line ??1, which the TU's ??_G then calls exactly as retail 0x00A2B610 does
+ //   (that ??_G grades RELOCATION_MATCH too).
+-// Layout: engine/CResource.h and engine/CIVCountedPointeeBase.h retail opt-ins (FABLE_RETAIL_DEF_CLASS_BASE); CIVCountedPointer has no
+-//   shared header (the chunk 712 local template, Ego_r member Object). Retail sizeof 0x2C (Ego_r 44, no STL member).
+-#include "rebuild_abi.h"
+-#include "engine/CCountedPointer.h"
++// Unit: also the constructor 0x00A2AA80 (a thin row of this file), which stores the class table; class from engine/CPhysicsMeshInfo.h.
++// The option set of the landed row 0x00A26D40, which CMeshDataBank needs before it is a complete type.
++#define FABLE_RETAIL_STLP_VECTOR_ALLOCATE_COPY_ORIGINAL_SCOPE_PASS22
++#define FABLE_RETAIL_STLP_ORIGINAL_COPY_TRIVIAL_BACKWARD_PASS22
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE
++#define FABLE_RETAIL_STLP_VECTOR_C
++#define FABLE_RETAIL_STLP_VECTOR_RESERVE_ALLOCATE_AND_COPY
++#define FABLE_RETAIL_STLP_RANDOM_ACCESS_COPY_BACKWARD
++#define FABLE_RETAIL_CRESOURCE_RESOURCELIST
++#define FABLE_RETAIL_C3DANIMATIONINFO_BUILD
++#define FABLE_RETAIL_CRESOURCELIST
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CIVCountedPointeeBase.h"
+-#include "engine/CResource.h"
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER
++#define FABLE_RETAIL_SCOPED_PTR
++#define FABLE_RETAIL_STATICBLOCKS_TEXTURE_HELPERS
++#define FABLE_RETAIL_CBANKFILE_ENTRYQUERY
++#define FABLE_RETAIL_CMESHDATABANK
++#define FABLE_RETAIL_CMESHDATABANK_BASES
++#define FABLE_RETAIL_CMESHDATABANK_CTOR
++#define FABLE_RETAIL_CMESHDATABANKENTRY
++#define FABLE_RETAIL_CMESHDATABANK_INITIALISEENTRY_PASS27
++#define FABLE_RETAIL_C3DANIMATIONINFO
++#define FABLE_RETAIL_C3DMESHINFO_BOUNDINGBOX
++#define FABLE_RETAIL_LOCAL_DETAIL_MESH_CTOR_PASS29
++#define FABLE_RETAIL_C3DMESHINFO_RESET
++#define FABLE_RETAIL_C3DMESHINFO_RTTI_DECLS
++#define FABLE_RETAIL_MESH_BOOTSTRAP_BOUNDS_PASS28
++#define FABLE_RETAIL_C3DMESHINFO_DETAILLEVEL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTER_RELEASE_ISNULL
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_RELEASE_COUNT
++#define FABLE_RETAIL_CMESHDATABANK_NOTIFY_ENTRY
++#define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA
++#define FABLE_RETAIL_CPHYSICSMESHINFO_MESHDATA_ACCESS
++#define FABLE_RETAIL_STLP_VECTOR
++#define FABLE_RETAIL_CARRAY
++#define FABLE_RETAIL_C3DMESHINFO_DESTRUCTOR
++#include "engine/CMeshDataBank.h"
++#include "engine/C3DMeshInfo.h"
++#include "engine/C3DAnimationInfo.h"
++#include "engine/CPhysicsMeshInfo.h"
++#include "engine/CBankFileDataTypeCount.h"
+ 
+-template <class T> class CIVCountedPointer {                // Ego_r.pdb: one CIVCountedPointeeBase* (4 bytes)
+-public:
+-    ~CIVCountedPointer() { Release(); }                     // FableWin.pdb ??1?$CIVCountedPointer@...@@QAE@XZ (inline here)
+-    void Release()                                          // FableWin.pdb ?Release@?$CIVCountedPointer@...@@QAEXXZ (inline here)
+-    {
+-        CIVCountedPointeeBase* object = Object;
+-        if (object) {
+-            if (object->Release() == 0)
+-                object->Delete();
+-            Object = 0;
+-        }
+-    }
+-    CIVCountedPointeeBase* Object;                          // +0x00
+-};
+-
+-class CBankFileAsyncData;
+-class CPhysicsMesh;
+-class CPhysicsMeshInfo {
+-public:
+-    class CMeshData : public CResource {                    // vtable 0x0129CD78
+-    public:
+-        CMeshData(const CPhysicsMeshInfo* owner);           // ??0CMeshData@CPhysicsMeshInfo@@QAE@PBV1@@Z (FableWin)
+-        virtual bool UnloadResource();                      // slot 2 ?UnloadResource@CMeshData@CPhysicsMeshInfo@@UAE_NXZ
+-        virtual bool IsResourceLoaded() const;              // slot 4 ?IsResourceLoaded@CMeshData@CPhysicsMeshInfo@@UBE_NXZ
+-        virtual void OnResourceLoaded();                    // slot 5 ?OnResourceLoaded@CMeshData@CPhysicsMeshInfo@@UAEXXZ
+-        CCountedPointer<CBankFileAsyncData> FileData;        // +0x1c
+-        CIVCountedPointer<CPhysicsMesh>     Mesh;            // +0x24
+-        CPhysicsMeshInfo*                   Owner;           // +0x28
+-    };
+-};
+-FABLE_STATIC_ASSERT(sizeof(CPhysicsMeshInfo::CMeshData) == 0x2c);
++CPhysicsMeshInfo::CMeshData::CMeshData(const CPhysicsMeshInfo* owner)   // 0x00A2AA80
++{
++    Owner = const_cast<CPhysicsMeshInfo*>(owner);
++}
+ 
+ // Emission harness (not retail code, not graded): destroying the object by name makes VC7.1 emit the out-of-line implicit ??1.
+ void DestroyOne(CPhysicsMeshInfo::CMeshData* data)
+ {
+     data->CPhysicsMeshInfo::CMeshData::~CMeshData();
+ }
+-CPhysicsMeshInfo::CMeshData::CMeshData(const CPhysicsMeshInfo* owner)
+-{
+-}
+\ No newline at end of file

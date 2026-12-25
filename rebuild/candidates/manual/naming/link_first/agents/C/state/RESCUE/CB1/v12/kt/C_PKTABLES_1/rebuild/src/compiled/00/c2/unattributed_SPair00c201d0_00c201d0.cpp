@@ -1,0 +1,6 @@
+// Thin row of 0x00C1FE00: the unit that stores the class table.
+// Leaf: ??1CNamedTableItem@@UAE@XZ
+// Naming (R1, 2026-12-24): the self was ??1SPair_00c201d0@@QAE@XZ.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C201D0, oracle length 83 bytes.
+// TU: VC7.1 emits this function in the unit of the row 0x00C1FE00, included below with no code of its own (Option S).
+#include "../src/compiled/00/c1/unattributed_CIntelligentPointer00c1fe00_00c1fe00.cpp"

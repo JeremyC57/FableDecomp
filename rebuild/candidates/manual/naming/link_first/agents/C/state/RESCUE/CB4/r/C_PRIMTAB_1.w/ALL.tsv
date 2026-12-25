@@ -103,6 +103,15 @@ row	new_names
 0051ce00	?IsMapUsed@CWorldMap@@UBE_NJ@Z
 0051ce20	?GetMap@CWorldMap@@UAEAAVCMap@@J@Z
 0051ce40	?PeekMap@CWorldMap@@UBEABVCMap@@J@Z
+00b28cf0	??_GCEngineStateBlocks@@UAEPAXI@Z
+00b59730	??1CEngineComponent@@UAE@XZ
+00b8cfd0	??_GCEngineEnvironment@@UAEPAXI@Z
+00b99d90	??0CEnginePrimitiveManagerRepeatedStaticMeshes@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z
+00bdda50	?RemoveObjectCollections@CQuadTreeElement@CLocalDetailCacheMap@@QAEXXZ
+00bddd10	?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+00bddfb0	??1CQuadTreeElement@CLocalDetailCacheMap@@UAE@XZ
+00bde020	?UnloadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+00bdfa10	??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z
 00578f1a	?_M_create_node@?$list@VCSliderAnimator@@V?$allocator@VCSliderAnimator@@@std@@@std@@IAEPAU?$_List_node@VCSliderAnimator@@@2@ABVCSliderAnimator@@@Z
 00592ccd	?clear@?$_List_base@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@V?$allocator@U?$pair@PAVCComponent@NUISystem@@PAV12@@std@@@2@@std@@QAEXXZ
 0059aa43	?_M_create_nodes@?$_Deque_base@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@IAEXPAPAPAVCComponent@NUISystem@@0@Z
@@ -244,3 +253,5 @@ row	new_names
 00bddc00	?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
 00bddf30	??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
 00bde390	?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+00bdebf0	?Update@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@N@Z
+00bded90	?Update@CLocalDetailCacheMap@@QAE_NN@Z

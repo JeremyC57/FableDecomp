@@ -1,0 +1,105 @@
+--- a/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc5f0.cpp
++++ b/rebuild/src/compiled/00/9f/CResourceBank_CResourceBank_009fc5f0.cpp
+@@ -11,64 +11,45 @@
+ // to 1), so the head's base ctor runs first and its dead vtable store is dropped; both lists are built by the same inline ctor; the count word of the dummy head is set by an inline
+ // base of CResource (it stores before CResource's vtable store in the second copy); the list ctor body links the
+ // head to itself and sets the counters in retail's store order (count, frames, memory, budget, delay, unloaded).
+-// Model: local polymorphic model (the generated header holds the vptr as a plain word and Head as bytes).
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
++// Model: engine/CResourceBank.h and engine/CResourceList.h.
+ // Leaf: ??0CResourceBank@@QAE@XZ
+-struct CBaseClassNonCopyable {
+-    protected: CBaseClassNonCopyable(); public:                         // 0x0099A2F0
+-    virtual ~CBaseClassNonCopyable();
+-};
+-
+-class CResourceList;
+-
+-class CIVCountedPointeeBase { public:                       // PDB: vptr + IVRefCount (+0x04)
+-    CIVCountedPointeeBase() : IVRefCount(1) {}
+-    virtual ~CIVCountedPointeeBase();
+-    unsigned long IVRefCount;
+-};
+-
+-class CResource : public CIVCountedPointeeBase { public:                  // vtable 0x012354A4, 0x1C bytes
+-    CResource() : ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0) {}
+-    virtual ~CResource();
+-    CResourceList*  ResourceList;                    // +0x08
+-    CResource*      PrevResource;                    // +0x0C
+-    CResource*      NextResource;                    // +0x10
+-    unsigned long   ResourceSize;                    // +0x14
+-    unsigned long   LastUsedFrame;                   // +0x18
+-};
+-
+-class CResourceList { public:                               // vtable 0x0129C808, 0x3C bytes
+-    CResourceList()
+-    {
+-        Head.PrevResource = &Head;
+-        Head.NextResource = &Head;
+-        ResourceCount = 0;
+-        CurrentFrame = 0;
+-        DebugStatsFrame = 0;
+-        AllocatedMemory = 0;
+-        MaximumMemory = 0x7FFFFFFF;
+-        UnloadDelay = 1;
+-        UnloadedThisFrame = 0;
+-    }
+-    virtual ~CResourceList();
+-    CResource     Head;                              // +0x04
+-    unsigned long ResourceCount;                     // +0x20
+-    long          AllocatedMemory;                   // +0x24
+-    long          MaximumMemory;                     // +0x28
+-    unsigned long CurrentFrame;                      // +0x2C
+-    unsigned long DebugStatsFrame;                   // +0x30
+-    unsigned long UnloadDelay;                       // +0x34
+-    unsigned long UnloadedThisFrame;                 // +0x38
+-};
++#define FABLE_RETAIL_CRESOURCELIST
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CIVCOUNTEDPOINTEEBASE_CTOR
++#define FABLE_RETAIL_CRESOURCELIST_CTOR
++#define FABLE_RETAIL_CFAILEDALLOCATIONHANDLER_DTOR_INLINE
++#include "engine/CResourceBank.h"
++
++#pragma optimize("s", on)
++namespace {
++// Scaffolding, not retail: the class table of CResource and its deleting destructor 0x004664FF come from a unit that is built for size.
++void* CopyResource(const CResource& resource)
++{
++    return new CResource(resource);
++}
++}
++#pragma optimize("", on)
++
++// Fable.exe expands it here; out of line it is 0x009FBEC0.
++inline CResource::CResource()
++    : ResourceList(0), PrevResource(0), NextResource(0), ResourceSize(0), LastUsedFrame(0)
++{
++}
+ 
+-class CResourceBank : public CBaseClassNonCopyable { public:      // vtable 0x0129C814, 0x7C bytes
+-    CResourceBank();
+-    virtual ~CResourceBank();
+-    CResourceList ResourceList;                      // +0x04
+-    CResourceList LoadingQueue;                      // +0x40
+-};
++// Fable.exe expands it here, twice; out of line it is 0x009FC570.
++inline CResourceList::CResourceList()
++{
++    Head.PrevResource = &Head;
++    Head.NextResource = &Head;
++    ResourceCount = 0;
++    CurrentFrame = 0;
++    DebugStatsFrame = 0;
++    AllocatedMemory = 0;
++    MaximumMemory = 0x7fffffff;
++    UnloadDelay = 1;
++    UnloadedThisFrame = 0;
++}
+ 
+ CResourceBank::CResourceBank()
+ {
+-}
+\ No newline at end of file
++}

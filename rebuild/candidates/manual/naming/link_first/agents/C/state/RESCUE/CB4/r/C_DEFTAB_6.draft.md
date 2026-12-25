@@ -26,7 +26,7 @@ SHORTTABLES
 
 9. **0x0044C0C0 `CSubDefClassBase::CSubDefClassBase()` becomes pick-any** (`HOME_CHANGE.tsv`). Fable.exe calls it in 219 places and has it expanded in 0x007D10C0, 0x007D10F0 and 0x007D26E0, so it is an inline function; VC7.1 leaves a copy in every unit that expands it. The search for copies compiled all 194 landed rows that have a class `CSubDefClassBase` of their own, switch the inline constructor on, or read the header without an entry in the symbol cache. 0x00749810, 0x007ABB30 and 0x0044F620 hold an equal copy. Two held a wrong one, from local base classes that set no members: 0x004E2DE7 `~CTavernGameCardBaseDef` and 0x004E32C2 `~CRumbleDef`. They stand on engine/CSubDefClassBase.h now and hold no copy and no class table of the bases below CDefPointeeBase any more. Seven objects keep an unused copy of 18 bytes that does the same: 0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30 and 0x00F35430. In these constructors Fable.exe itself calls 0x0042D9E0 and has the rest of the constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place; a cure would break the rows. `DIFFCOPY_OK.txt` has the proof (a) to (e) for each; the order is that of rebuild/oracles/link_order.txt, checked with order_link.py.
 
-10. **Three callers write the right deleting destructor now**: 0x004ED953 `TransferVectorOfSubComponents<CPrizeScoreDef>`, 0x004EDA32 `vector<CPrizeScoreDef>::resize` and 0x004EDF0A `vector<CMultiStaticMeshEntryDef>::resize`. Their class tables held a deleting destructor with a frame pointer (37 bytes instead of 34). A helper before the function fixes the setting; the functions themselves are unchanged. The first two keep an unused copy of the constructor 0x007D10C0, as at HEAD: 18 bytes that call `CSubDefClassBase()`, while 0x007D10C0 has it expanded.
+10. **Three callers write the right deleting destructor now**: 0x004ED953 `TransferVectorOfSubComponents<CPrizeScoreDef>`, 0x004EDA32 `vector<CPrizeScoreDef>::resize` and 0x004EDF0A `vector<CMultiStaticMeshEntryDef>::resize`. Their class tables held a deleting destructor with a frame pointer (37 bytes instead of 34). A helper before the function fixes the setting; the functions themselves are unchanged. The first two also held an unused copy of the constructor 0x007D10C0 with 18 instead of 29 bytes. 0x004ED953 declares `resize` 0x004EDA32 now, so it holds none. 0x004EDA32 gives the compiler's own constructor under the switch FABLE_RETAIL_CPRIZESCOREDEF_CTOR_DECL: expanded in `resize` it calls `CSubDefClassBase()` as in Fable.exe, and its copy has the 29 bytes of 0x007D10C0.
 
 11. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
@@ -61,17 +61,17 @@ SHORTTABLES
 | Headers | Rows |
 |---|---|
 | engine/CShoveHaPennyRegionDef.h, fable_compiler.h | 6: 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 |
-| engine/CSubDefClassBase.h, fable_compiler.h | 3: 0x004ED953 0x004EDA32 0x004EDF0A |
 | engine/NUISystem_CUIIconsDef.h | 2: 0x00431DD0 0x00432E00 |
+| fable_compiler.h | 2: 0x004E069F 0x004EDA32 |
 | engine/CSubDefClassBase.h | 2: 0x004E2DE7 0x004E32C2 |
 | engine/CShopItemDef.h, engine/CSubDefClassBase.h | 2: 0x004E9C39 0x004ED161 |
 | engine/CPrizeScoreDef.h, engine/CSubDefClassBase.h | 2: 0x004EAC30 0x004EDB3E |
+| engine/CSubDefClassBase.h, fable_compiler.h | 2: 0x004ED953 0x004EDF0A |
 | engine/CPrizeScoreDef.h, fable_compiler.h | 2: 0x004EDC9B 0x007D10C0 |
 | engine/NUISystem_CUIIconsDef.h, fable_string.h | 1: 0x00431BE0 |
 | engine/NSpeechGainManager_CDialogueLayerDef.h, fable_compiler.h | 1: 0x004663E7 |
 | engine/NSpeechGainManager_CDialogueLayerDef.h | 1: 0x00466426 |
 | engine/CShopItemDef.h, engine/CSubDefClassBase.h, fable_compiler.h | 1: 0x004D405A |
-| fable_compiler.h | 1: 0x004E069F |
 | engine/CPrizeScoreDef.h | 1: 0x004EAC7B |
 | engine/CShoveHaPennyRegionDef.h, engine/CSubDefClassBase.h | 1: 0x004EAF7E |
 | engine/CMultiStaticMeshEntryDef.h, fable_compiler.h | 1: 0x004EB864 |

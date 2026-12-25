@@ -55,8 +55,8 @@
 -}
 -__declspec(noinline) CDefClassBase::CDefClassBase(const CDefClassBase& other)  // 0x0046644C
 +#pragma optimize("s", on)
-+// The body of the landed home 0x0046644C (the shared header declares it): with it VC7.1 sees that the construction of x_copy leaves the vector alone.
-+inline __declspec(noinline) CDefClassBase::CDefClassBase(const CDefClassBase& other)
++// The body of the landed home 0x0046644C (the shared header declares it): with it VC7.1 sees that the construction of x_copy leaves the vector alone. A second strong definition, as before this kit.
++__declspec(noinline) CDefClassBase::CDefClassBase(const CDefClassBase& other)
      : CDefPointeeBase(other), PDefManager(other.PDefManager), GlobalIndex(other.GlobalIndex),
        Setup(other.Setup), Template(other.Template), DefaultValsApplied(other.DefaultValsApplied)
  {

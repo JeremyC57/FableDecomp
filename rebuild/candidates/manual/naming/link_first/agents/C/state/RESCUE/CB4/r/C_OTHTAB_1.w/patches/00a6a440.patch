@@ -1,0 +1,13 @@
+--- a/rebuild/src/compiled/00/a6/CTextureManager_CTextureManager_00a6a440.cpp
++++ b/rebuild/src/compiled/00/a6/CTextureManager_CTextureManager_00a6a440.cpp
+@@ -47,9 +47,8 @@
+     }
+ };
+ class CResourceList { public:                           // vtable 0x0129C808, 0x3C bytes
+-    virtual void v00();
++    virtual ~CResourceList();                    // 0x009FC5C0
+     unsigned char _pad04[0x38];
+-    ~CResourceList();                            // 0x009FC5C0
+ };
+ struct __declspec(novtable) CPreallocTexturePool : CResourceList {
+     unsigned long Count;                         // +0x3c
