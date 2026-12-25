@@ -1,0 +1,8 @@
+# leaf ??$uninitialized_fill_n@PAVCLensFlareElementDef@@IV1@@std@@YIPAVCLensFlareElementDef@@PAV1@IABV1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	31	-	n	y	??0CRGBColour@@QAE@ABV0@@Z
+NEQ	NEQ	0046f6dc	a,b	pickany	57	71	y	y	??0CLensFlareElementDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Construct@VCLensFlareElementDef@@V1@@std@@YIXPAVCLensFlareElementDef@@ABV1@@Z
+EQ	EQ	0046f760	c	pickany	28	28	n	y	??_GCLensFlareElementDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	38	-	n	n	??$__uninitialized_fill_n@PAVCLensFlareElementDef@@IV1@@std@@YIPAVCLensFlareElementDef@@PAV1@IABV1@ABU__false_type@0@@Z

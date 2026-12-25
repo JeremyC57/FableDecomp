@@ -1,10 +1,16 @@
-// Leaf: ?CInventoryItemDef_GetSizeofClass@@YIKPBVCInventoryItemDef@@@Z
-#pragma optimize("s",on)
+// CInventoryItemDef::GetSizeofClass() -- the size of the class
+// Leaf: ?GetSizeofClass@CInventoryItemDef@@UAEKXZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0044C12F.
+// Name: slot 20 of the class table 0x01231DBC; FableWin.pdb 0x01930AA2 (one PDB).
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CLOTHING_DEFS
+#define FABLE_RETAIL_CINVENTORYITEMDEF_ALLOC
+#define FABLE_RETAIL_CINVENTORYITEMDEF_COPY_DECLS
+#define FABLE_RETAIL_CINVENTORYITEMDEF_DEF_OVERRIDES
+#include "engine/CInventoryItemDef.h"
+#pragma optimize("s", on)
 
-#include "engine/CInventoryItemDef.h"  // retyped onto the PDB layout; byte parity re-verified
-unsigned long __fastcall CInventoryItemDef_GetSizeofClass(const CInventoryItemDef* self)
+unsigned long CInventoryItemDef::GetSizeofClass()
 {
-    (void)self;
-    return 0x70;
+    return sizeof(CInventoryItemDef);
 }
-// Stand-in (owner rule 2026-11-05): CInventoryItemDef_GetSizeofClass for CInventoryItemDef::GetSizeofClass; RTTI vtable slot ?GetSizeofClass@CInventoryItemDef@@UAEKXZ + PDB name set (fablewin).

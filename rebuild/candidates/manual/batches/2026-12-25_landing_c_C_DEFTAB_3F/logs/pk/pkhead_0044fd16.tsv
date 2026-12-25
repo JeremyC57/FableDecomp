@@ -1,0 +1,21 @@
+# leaf ??_GCCombatAbilityBlockCounterAttackDef@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityData@@UAE@XZ
+EQ	EQ	0044c45e	b	pickany	29	29	n	y	??_GCCombatAbilityData@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CCombatAbilityMeleeAttackData@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCombatAbilityData@@QAE@XZ
+NEQ	NEQ	009fbec0	b,c	pickany	9	33	n	n	??0CResource@@QAE@XZ
+EQ	EQ	004664ff	c	pickany	28	28	n	n	??_GCResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??1CCombatAbilityAttackBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CCombatAbilityMeleeAttackData@@QAE@XZ
+EQ	EQ	0044fc80	b,c	pickany	29	29	n	n	??_GCCombatAbilityMeleeAttackData@@UAEPAXI@Z
+NEQ	NEQ	0042d910	c	pickany	9	18	n	n	??0CDefPointeeBase@@QAE@XZ
+NEQ	NEQ	0042d9e0	b	pickany	9	29	n	n	??0CDefClassBase@@QAE@XZ
+NEQ	NEQ	0042dab0	c	pickany	34	36	n	n	??_GCDefClassBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CCombatAbilityAttackBase@@QAE@XZ
+EQ	EQ	0044fcd7	c	pickany	41	41	n	n	??_GCCombatAbilityAttackBase@@UAEPAXI@Z
+NEQ	NEQ	0044c535	b	pickany	16	20	n	n	??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	22	-	n	n	?ConstructCCombatAbilityBlockCounterAttackDef@@YAXPAX@Z

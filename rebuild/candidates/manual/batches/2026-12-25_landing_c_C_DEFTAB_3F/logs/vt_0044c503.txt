@@ -1,0 +1,7 @@
+0044c503.obj ??_7CCombatAbilityAttackBase@@6B@ retail 012324d4 slots 25 OK notes 0
+  0 OK 0044fcd7 ??_ECCombatAbilityAttackBase@@UAEPAXI@Z ??_G bytes EQ (41)
+0044c503.obj ??_7CCombatAbilityData@@6B@ retail 01232484 slots 4 OK notes 0
+  0 OK 0044c45e ??_ECCombatAbilityData@@UAEPAXI@Z ??_G bytes EQ (29)
+0044c503.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

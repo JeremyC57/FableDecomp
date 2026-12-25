@@ -1,0 +1,7 @@
+selection	2	2	same
+size	39	39	same
+value	0	0	same
+bytes	14a2f416f8e247c47ab942a1ab18a3696db4a69f	14a2f416f8e247c47ab942a1ab18a3696db4a69f	same
+relocs	1	1	same
+  reloc	+a	type 20	??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+IDENTICAL

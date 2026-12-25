@@ -1,14 +1,24 @@
+// CCombatAbilityBlockCounterAttackDef::Copy(const CDefClassBase* other) -- copy every member of another CCombatAbilityBlockCounterAttackDef
+// Leaf: ?Copy@CCombatAbilityBlockCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00454AB2.
+// Name: slot 19 of the class table 0x0123253C; Ego_r.pdb 0x00458B93, FableWin.pdb 0x0194D1FB.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CCombatAbilityBlockCounterAttackDef.h"  // retyped onto the PDB layout; byte parity re-verified
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA
+#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE
+#define FABLE_RETAIL_CCOMBATABILITYATTACKBASE_TRANSFER
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_ALLOC
+#define FABLE_RETAIL_CCOMBATABILITYBLOCKCOUNTERATTACKDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CCombatAbilityBlockCounterAttackDef.h"
+#pragma optimize("s", on)
 
-// Base-class and +0x28 sub-object types are not expressed by the generated header
-// (its bytes are flattened into _base_0x04), so they stay as local call-shape models.
-struct CMember { void Copy(const CMember* src); };
-#include "engine/CDefClassBase.h"                       // retail def chain (0x25 packed, vtable 0x01230BCC)
-
-void __fastcall CCombatAbilityBlockCounterAttackDef_Copy(CCombatAbilityBlockCounterAttackDef* self, void* edx, const CCombatAbilityBlockCounterAttackDef* src)
+void CCombatAbilityBlockCounterAttackDef::Copy(const CDefClassBase* other)
 {
-    ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)src);
-    CMember* m = (CMember*)(self->_base_0x04 + 0x24);
-    m->Copy((const CMember*)(src->_base_0x04 + 0x24));
+    const CCombatAbilityBlockCounterAttackDef& source = *(const CCombatAbilityBlockCounterAttackDef*)other;
+    CDefClassBase::operator=(source);
+    CombatAbility = source.CombatAbility;
 }

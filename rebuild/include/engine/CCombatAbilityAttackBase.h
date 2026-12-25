@@ -11,7 +11,12 @@
 // declare it on CCombatAbilityAttackBase, not on the derived defs) is vtable 0x012324D4 slot 18 = 0x00452B14 (rtti-vtables.tsv, labels_rtti_port.tsv).
 // Needed so the derived defs 0x0044FD00 / 0x0044FD3F / 0x0044FD7E are not abstract.
 class CPersistContext;
+#ifdef FABLE_RETAIL_CCOMBATABILITY_INTERFACE_CTORS
+// Opt-in (row 0x0044C503): the constructor of the original class (Ego_r.pdb 0x00451E5C, FableWin.pdb 0x0194CFD0). Declaration only.
+class CCombatAbilityAttackBase:public CSubDefClassBase {public:virtual void Transfer(CPersistContext&);CCombatAbilityMeleeAttackData CombatAbility;CCombatAbilityAttackBase(ECombatAbilityInterfaceType);};
+#else
 class CCombatAbilityAttackBase:public CSubDefClassBase {public:virtual void Transfer(CPersistContext&);CCombatAbilityMeleeAttackData CombatAbility;};
+#endif
 #else
 class CCombatAbilityAttackBase:public CSubDefClassBase {public:CCombatAbilityMeleeAttackData CombatAbility;};
 #endif

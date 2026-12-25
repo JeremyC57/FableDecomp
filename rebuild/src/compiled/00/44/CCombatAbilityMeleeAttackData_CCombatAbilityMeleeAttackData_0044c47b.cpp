@@ -1,34 +1,24 @@
-// CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(long interfaceType) -- CCombatAbilityData(interfaceType), zero damage, then this class's vtable, blockable and no knockdown
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C47B, length 37 bytes.
-// Leaf: ??0CCombatAbilityMeleeAttackData
-// Callees: CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) @ 0x0044C3EE (manifest-named; stores
-// PercentageChance 100, SecondsDuration -1, SecondsToWaitBeforeRepeat 0, Anim -1 and the type). Vtable 0x01232498 =
-// CCombatAbilityMeleeAttackData (rtti-vtables.tsv); the chunk label "CTCAmbientBird::CTCAmbientBird" is propagated and
-// rejected. Ego_r.pdb CCombatAbilityMeleeAttackData (0x20 bytes): bool Blockable +0x18, bool Knockdown +0x19, float Damage +0x1c.
-// Shape: the size-optimised module (`push dword ptr [esp+8]` pass-through): `#pragma optimize("s", on)`. As in the base
-// constructor, the float zero is `fldz ; fstp` and is scheduled ahead of the vtable store, the byte stores after it. The
-// enum argument is a by-value 4-byte `long`. engine/CCombatAbility*.h are flattened PDB PODs, so the polymorphic classes
-// are modelled locally.
+// CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(ECombatAbilityInterfaceType interfaceType) -- the base part with the interface type, then blockable, no knockdown, no damage
+// Leaf: ??0CCombatAbilityMeleeAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0044C47B, 37 bytes.
+// Name: Ego_r.pdb 0x00451E16, FableWin.pdb 0x0194D039. It stores the class table 0x01232498.
+// Class: engine/CCombatAbilityMeleeAttackData.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 4 slots of Fable.exe.
+// Shape: the definition modules are compiled for size. The pragma stands behind engine/CDefString.h and before the combat ability classes: in Fable.exe their small inline functions are compiled for size, the ones of the bases are not.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCOMBATABILITY_INTERFACE_CTORS
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#define FABLE_RETAIL_CCOMBATABILITYMELEEATTACKDATA
+#include "fable_string.h"
+#include "engine/CDefString.h"
 #pragma optimize("s", on)
-class CCombatAbilityData { public:                    // vtable 0x01232484, 0x18 bytes
-    virtual void v00();
-    long  PercentageChance;                    // +0x04
-    float SecondsDuration;                     // +0x08
-    float SecondsToWaitBeforeRepeat;           // +0x0c
-    long  Anim;                                // +0x10 CDefString
-    long  InterfaceType;                       // +0x14 ECombatAbilityInterfaceType
-    CCombatAbilityData(long interfaceType);    // 0x0044C3EE
-};
+#include "engine/CCombatAbilityMeleeAttackData.h"
 
-class CCombatAbilityMeleeAttackData : public CCombatAbilityData { public:   // vtable 0x01232498
-    bool  Blockable;                           // +0x18
-    bool  Knockdown;                           // +0x19
-    float Damage;                              // +0x1c
-    virtual void v00();
-    CCombatAbilityMeleeAttackData(long interfaceType);
-};
-
-CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(long interfaceType)
-    : CCombatAbilityData(interfaceType), Blockable(true), Knockdown(false), Damage(0.0f)
+CCombatAbilityMeleeAttackData::CCombatAbilityMeleeAttackData(ECombatAbilityInterfaceType interfaceType)
+    : CCombatAbilityData(interfaceType)
+    , Blockable(true)
+    , Knockdown(false)
+    , Damage(0.0f)
 {
 }

@@ -1,38 +1,42 @@
-#pragma optimize("gs",on)
-// Leaf: ChangeState
+// CPersistContext::Transfer<CCombatAbilityData>(CCombatAbilityData& value) -- binary-only, unnamed transfer of a combat ability's data: CRC check, a
+//   default traits value, then the value's own virtual TransferBinaryIn / TransferBinaryOut by mode
+// Leaf: ??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00452B4D, `ret 4`, thiscall (ecx = the context: Mode +0x18, PLoadStream +0x24, PSaveStream +0x28).
+// Name: the form of the landed Transfer<CDefIndex> 0x004522F4; the callers are the Transfer functions of the combat ability definitions. The PDBs
+//   have Transfer<T> with the name parameter and CPersistTraits<CCombatAbilityData>, whose two binary functions are expanded here.
+// Callees: CheckCRC 0x00404500, CCombatAbilityData::CCombatAbilityData(ECombatAbilityInterfaceType) 0x0044C3EE.
+#include "fable_compiler.h"
+#pragma optimize("s", on)
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CPERSISTCONTEXT
+#define FABLE_RETAIL_CPERSISTTRAITS
+#define FABLE_RETAIL_CDATAOUTPUTSTREAM
+#define FABLE_RETAIL_CCOMBATABILITYDATA
+#include "fable_string.h"
+#include "engine/CDataOutputStream.h"
+#include "engine/CPersistContext.h"
+#include "engine/CPersistTraits.h"
+#include "engine/CCombatAbilityData.h"
 
-struct IVisitor {
-    virtual void f00();
-    virtual void f01(void* a, void* b);   /* vtbl +0x4 */
-    virtual void f02(void* a, void* b);   /* vtbl +0x8 */
+template <> class CPersistTraits<CCombatAbilityData> {
+public:
+    CCombatAbilityData DefaultVal;
+    CPersistTraits() : DefaultVal((ECombatAbilityInterfaceType)0) { }
+    void TransferBinaryIn(CMemoryDataInputStream& stream, CCombatAbilityData& value) { value.TransferBinaryIn(stream, value); }
+    void TransferBinaryOut(CDataOutputStream& stream, const CCombatAbilityData& value) { value.TransferBinaryOut(stream, value); }
 };
 
-struct CScrollingComponent {
-    char pad[0x18];
-    int  state;    /* +0x18 */
-    char pad2[0x08];
-    void* field24; /* +0x24 */
-    void* field28; /* +0x28 */
-};
-
-struct ScopeGuard { char buf[0x18]; void init(int flag); };
-
-extern void __stdcall SomeGlobalFunc(const void* arg);
-
-void __fastcall CScrollingComponent_ChangeState(CScrollingComponent* component, void* edx, IVisitor* p)
+template <> void CPersistContext::Transfer<CCombatAbilityData>(CCombatAbilityData& value)
 {
-    // Literal (NF414, 2026-11-25): HEAD cast the retail address (const void*)0x0122D70E (no relocation; missed by purity, NF413
-    //   typedef_cast_scan); it is now the literal "", retail's pooled empty string at 0x0122D70E (.rdata, a lone NUL).
-    SomeGlobalFunc("");
-    ScopeGuard g;
-    g.init(0);
-    int s = component->state;
-    switch (s) {
-    case 2:
-        p->f01(component->field24, p);
+    CheckCRC("");
+    CPersistTraits<CCombatAbilityData> traits;
+    switch (Mode) {
+    case MODE_LOAD_BINARY:
+        traits.TransferBinaryIn(*PLoadStream, value);
         break;
-    case 3:
-        p->f02(component->field28, p);
+    case MODE_SAVE_BINARY:
+        traits.TransferBinaryOut(*PSaveStream, value);
         break;
     }
 }

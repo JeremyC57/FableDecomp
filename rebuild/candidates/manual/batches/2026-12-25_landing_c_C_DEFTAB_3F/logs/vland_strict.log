@@ -1,0 +1,41 @@
+addr       parity           behav  name
+0044c12f   MATCH            PASS   GetSizeofClass
+0044c599   MATCH            PASS   GetSizeofClass
+00454ab2   RELOCATION_MATCH PASS   Copy
+004e015e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044f65a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00453f18   MATCH            PASS   operator=
+
+WINS: 6
+  0044c12f MATCH CInventoryItemDef::?GetSizeofClass@CInventoryItemDef@@UAEKXZ
+  0044c599 MATCH CCombatAbilityStrafeDef::?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ
+  00454ab2 RELOCATION_MATCH CCombatAbilityBlockCounterAttackDef::?Copy@CCombatAbilityBlockCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+  004e015e RELOCATION_MATCH CBuyableHouseDef::??_GCBuyableHouseDef@@UAEPAXI@Z
+  0044f65a RELOCATION_MATCH CInventoryItemDef::??_GCInventoryItemDef@@UAEPAXI@Z
+  00453f18 MATCH CCombatAbilityData::??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+addr       parity           behav  name
+0044c549   MATCH            PASS   GetSizeofClass
+0044fa51   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00461bb7   RELOCATION_MATCH PASS   operator=
+004e11dc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f29ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 5
+  0044c549 MATCH CCombatAbilityBlockCounterAttackDef::?GetSizeofClass@CCombatAbilityBlockCounterAttackDef@@UAEKXZ
+  0044fa51 RELOCATION_MATCH CTattooDef::??_GCTattooDef@@UAEPAXI@Z
+  00461bb7 RELOCATION_MATCH CCombatAbilityBlockingData::??4CCombatAbilityBlockingData_Retail@@QAEAAU0@ABU0@@Z
+  004e11dc RELOCATION_MATCH CTavernGameSpotTheAdditionDef::??_GCTavernGameSpotTheAdditionDef@@UAEPAXI@Z
+  00f29ce0 RELOCATION_MATCH CRegionScriptDef::??_GCRegionScriptDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c561   MATCH            PASS   GetSizeofClass
+00453ed2   RELOCATION_MATCH PASS   Copy
+00476d9d   RELOCATION_MATCH PASS   uninitialized_fill_n<CLensFlareElementDef*,unsigned int,CLensFlareElementDef>
+004e2497   MATCH            PASS   GetSizeofClass
+00453ef1   RELOCATION_MATCH PASS   operator=
+
+WINS: 5
+  0044c561 MATCH CCombatAbilityFlourishCounterAttackDef::?GetSizeofClass@CCombatAbilityFlourishCounterAttackDef@@UAEKXZ
+  00453ed2 RELOCATION_MATCH CCombatAbilityFlourishCounterAttackDef::?Copy@CCombatAbilityFlourishCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+  00476d9d RELOCATION_MATCH std::??$uninitialized_fill_n@PAVCLensFlareElementDef@@IV1@@std@@YIPAVCLensFlareElementDef@@PAV1@IABV1@@Z
+  004e2497 MATCH CContainerRewardHeroDef::?GetSizeofClass@CContainerRewardHeroDef@@UAEKXZ
+  00453ef1 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z

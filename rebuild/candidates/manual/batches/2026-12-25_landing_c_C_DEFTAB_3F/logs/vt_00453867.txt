@@ -1,0 +1,5 @@
+00453867.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00453867.obj ??_7CDegradableDef@@6B@ retail 01232d1c slots 25 OK notes 0
+  0 OK 004545ee ??_ECDegradableDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

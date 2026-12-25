@@ -1,0 +1,9 @@
+# leaf ?Transfer@CActivateQuestDef_Transfer@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@VCDefString@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryIn@?$CPersistTraits@VCDefString@@@@QAEXAAVCMemoryDataInputStream@@AAVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	?TransferBinaryOut@?$CPersistTraits@VCDefString@@@@SAXPAVCDataOutputStream@@ABVCDefString@@@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?ScriptName@CActivateQuestDef_Transfer@@QAEAAVCDefString@@XZ
+NEQ	NEQ	007e3aa0	b	pickany	60	32	n	n	??$Transfer@VCDefString@@@CPersistContext@@QAEXPBDAAVCDefString@@@Z
+NEQ	NEQ	004107c0	b	pickany	67	30	n	n	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z

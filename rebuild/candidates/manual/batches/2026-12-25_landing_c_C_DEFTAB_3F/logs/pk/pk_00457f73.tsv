@@ -1,0 +1,5 @@
+# leaf ??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ  source_a=yes  
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CSpecialAbilitiesThunderLightningStormDef@@UAE@XZ
+EQ	EQ	00458017	c	pickany	28	28	n	y	??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	9	-	n	n	?KillOne@?A0x923129c9@@YAXPAVCSpecialAbilitiesThunderLightningStormDef@@@Z

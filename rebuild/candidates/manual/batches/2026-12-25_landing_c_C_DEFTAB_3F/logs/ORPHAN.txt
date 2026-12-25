@@ -1,0 +1,60 @@
+orphan check: 54 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13870 live self addresses added)
+orphan check: 54 symbols lose their last address
+orphan check: 218 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @CTattooDef_dtor@4
+orphan check: preprocessor cache 202 hits, 46 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 217 hits (30 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CCombatAbilityData@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityMeleeAttackData@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityProjectileAttackData_Calls@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityStrafeDef_Retail@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CCombatAbilityStrafingData_Calls@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CDefPointeeBase_Derived_0044fa6d@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDefPointeeBase_Derived_004e017a@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CDefPointeeBase_Derived_004e11f8@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??4CCombatAbilityData_Retail@@QAEAAU0@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CCombatAbilityStrafeDef_Retail@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CBuyableHouseDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBuyableHouseDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockCounterAttackDef_Copy@@YIXPAVCCombatAbilityBlockCounterAttackDef@@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityBlockCounterAttackDef_GetSizeofClass@@YIKPBVCCombatAbilityBlockCounterAttackDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityData_operator_assign@@YIPAVCCombatAbilityData@@PAV1@HPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityFlourishCounterAttackDef_GetSizeofClass@@YIKPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityMeleeAttackData_operator_assign@@YIPAVCCombatAbilityMeleeAttackData@@PAV1@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityStrafeDef_GetSizeofClass@@YIKPBVCCombatAbilityStrafeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAbilityUseProjectileWeaponDef_Transfer@@YIXPAVCCombatAbilityUseProjectileWeaponDef@@PAXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CContainerRewardHeroDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CContainerRewardHeroDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroMarriageDef_scalar_deleting_destructor@CHeroMarriageDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CScrollingComponent_ChangeState@@YIXPAUCScrollingComponent@@PAXPAUIVisitor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBerserkDef_dtor@@YIXPAVCSpecialAbilitiesBerserkDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBerserkDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesBerserkDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBulletTimeDef_dtor@@YIXPAVCSpecialAbilitiesBulletTimeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesBulletTimeDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesBulletTimeDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesLightningSpellDef_dtor@@YIXPAVCSpecialAbilitiesLightningSpellDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesLightningSpellDef_scalar_deleting_destructor@@YIPAXPAVCSpecialAbilitiesLightningSpellDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTattooDef_scalar_deleting_destructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernGameSpotTheAdditionDef_Destruct@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernGameSpotTheAdditionDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTrophyDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CVillageDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CCombatAbilityFlourishCounterAttackDef_Methods@@QAEXPBVCCombatAbilityFlourishCounterAttackDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CMember@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CMemberDef@@QAEXPAU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CMemberDef@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CCarrySlotDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?PersistC_00452b4d@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CCarrySlotDef@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SomeGlobalFunc@@YGXPBX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TSub@CPersistContext@@QAEXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CActivateQuestDef_Transfer@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CCombatAbilityAttackBase_Methods@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CHeroMarriageDef_Transfer@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?TransferB@CPersistContext@@QAEXPAUCFieldB@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?assign@CCombatAbilityBase@@QAEXPBU1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CActivateQuestDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_CBedDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?g_COpinionOfHeroDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  ?init@ScopeGuard@@QAEXH@Z: 0 landed objects define or reference it, 0 not cleared
+  ?real_dtor@CHeroMarriageDef@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  @CTattooDef_dtor@4: 0 landed objects define or reference it, 0 not cleared

@@ -15,7 +15,13 @@
 #include "stlport/fable_containers.h"
 class CAppearanceModifierScalingDef;
 #endif
+#ifdef FABLE_RETAIL_CTATTOODEF_SUBDEF_BASE
+// Opt-in (row 0x0044C3AA): the base is CSubDefClassBase, as the class records of both PDBs and the call of its constructor 0x0044C0C0 show. No layout change.
+#include "engine/CSubDefClassBase.h"
+class CTattooDef : public CSubDefClassBase {
+#else
 class CTattooDef : public CDefClassBase {
+#endif
 public:
 #ifdef FABLE_RETAIL_CTATTOODEF_TYPENAME
     // Nested opt-in (agentNF10, row 0x005D9AA0 CTCInventoryItem::GetTattooCardDef): FableWin.pdb ?StatGetTypeName@CTattooDef@@SI?AVCCharString@@XZ

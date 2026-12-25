@@ -1,0 +1,5 @@
+# leaf ??0CLensFlareElementDef@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	?Initialise@CRGBColour@@QAEXEEEE@Z
+NOADDR	NOADDR	-	-	pickany	41	-	n	n	??0CRGBColour@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	strong	14	-	n	n	?ReferenceConstructor@?A0xf2911ed1@@YAXPAVCLensFlareElementDef@@ABV2@@Z
+EQ	EQ	0046f760	c	pickany	28	28	n	y	??_GCLensFlareElementDef@@UAEPAXI@Z

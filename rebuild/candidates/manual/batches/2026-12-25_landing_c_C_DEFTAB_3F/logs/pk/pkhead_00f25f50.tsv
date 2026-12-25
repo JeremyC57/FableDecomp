@@ -1,0 +1,4 @@
+# leaf ?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z  source_a=yes  
+EQ	EQ	00f25c60	b,c	strong	51	51	n	n	??0CArenaWaveDef@@QAE@ABV0@@Z
+NEQ	NEQ	00431f10	b	pickany	32	77	n	n	??4CDefClassBase@@QAEAAV0@ABV0@@Z
+NEQ	NEQ	00f25f60	a,b,c	pickany	70	45	y	y	??4CArenaWaveDef@@QAEAAV0@ABV0@@Z

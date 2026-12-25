@@ -1,0 +1,21 @@
+# leaf ??0CDegradableDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	n	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCDegradableInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCDegradableInfo@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCDegradableInfo@@V1@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	20	-	n	n	?deallocate@?$allocator@VCDegradableInfo@@@std@@QAEXPAVCDegradableInfo@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCDegradableInfo@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@VCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCDegradableInfo@@V1@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@ABV?$allocator@VCDegradableInfo@@@1@PAVCDegradableInfo@@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy_aux@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@ABV?$allocator@VCDegradableInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$__destroy@PAVCDegradableInfo@@V1@@std@@YAXPAVCDegradableInfo@@00@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@ABV?$allocator@VCDegradableInfo@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCDegradableInfo@@@std@@YAXPAVCDegradableInfo@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@VCDegradableInfo@@V?$allocator@VCDegradableInfo@@@std@@@std@@QAE@XZ
+EQ	EQ	004545ee	b,c	pickany	28	28	n	y	??_GCDegradableDef@@UAEPAXI@Z

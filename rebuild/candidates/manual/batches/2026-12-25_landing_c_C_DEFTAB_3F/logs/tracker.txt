@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	0044c12f	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CInventoryItemDef@@UAEKXZ
+MOVE	0044c3ee	split_fixable	->	agree_pdb	1	??0CCombatAbilityData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+MOVE	0044c47b	agree_unverified	->	agree_pdb	1	??0CCombatAbilityMeleeAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+MOVE	0044c4ab	split_fixable	->	agree_pdb	1	??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+MOVE	0044c4d5	split_fixable	->	agree_pdb	1	??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+MOVE	0044c549	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CCombatAbilityBlockCounterAttackDef@@UAEKXZ
+MOVE	0044c561	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CCombatAbilityFlourishCounterAttackDef@@UAEKXZ
+MOVE	0044c57d	split_fixable	->	agree_pdb	1	??0CCombatAbilityStrafeDef@@QAE@XZ
+MOVE	0044c599	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CCombatAbilityStrafeDef@@UAEKXZ
+MOVE	0044f753	rtti_identified	->	agree_pdb	1	??_GCCarrySlotDef@@UAEPAXI@Z
+MOVE	0044f7fe	rtti_identified	->	agree_pdb	1	??_GCHeroMarriageDef@@UAEPAXI@Z
+MOVE	0044f81a	split_fixable	->	agree_pdb	1	??1CHeroMarriageDef@@UAE@XZ
+MOVE	0044fa51	rtti_identified	->	agree_pdb	1	??_GCTattooDef@@UAEPAXI@Z
+MOVE	0044fa6d	split_unknown	->	agree_pdb	1	??1CTattooDef@@UAE@XZ
+MOVE	00452398	rtti_identified	->	agree_pdb	1	?Transfer@CHeroMarriageDef@@UAEXAAVCPersistContext@@@Z
+MOVE	00452b14	rtti_identified	->	agree_pdb	1	?Transfer@CCombatAbilityAttackBase@@UAEXAAVCPersistContext@@@Z
+MOVE	00452b4d	split_unknown	->	agree_unverified	1	??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
+MOVE	00452bb4	rtti_identified	->	agree_pdb	1	?Transfer@CCombatAbilityUseProjectileWeaponDef@@UAEXAAVCPersistContext@@@Z
+MOVE	00453ed2	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityFlourishCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	00453ef1	split_unknown	->	agree_pdb	1	??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z
+MOVE	00453f18	split_fixable	->	agree_pdb	1	??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+MOVE	00454ab2	rtti_identified	->	agree_pdb	1	?Copy@CCombatAbilityBlockCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004573e1	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesBerserkDef@@UAEPAXI@Z
+MOVE	004573fd	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesBerserkDef@@UAE@XZ
+MOVE	004575e0	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesBulletTimeDef@@UAEPAXI@Z
+MOVE	004575fc	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ
+MOVE	00457c84	rtti_identified	->	agree_pdb	1	??_GCSpecialAbilitiesLightningSpellDef@@UAEPAXI@Z
+MOVE	00457ca0	split_fixable	->	agree_pdb	1	??1CSpecialAbilitiesLightningSpellDef@@UAE@XZ
+MOVE	004d7f91	rtti_identified	->	agree_pdb	1	??_GCTrophyDef@@UAEPAXI@Z
+MOVE	004d83ef	rtti_identified	->	agree_pdb	1	??_GCOpinionOfHeroDef@@UAEPAXI@Z
+MOVE	004d8a48	rtti_identified	->	agree_pdb	1	??_GCActivateQuestDef@@UAEPAXI@Z
+MOVE	004da809	rtti_identified	->	agree_pdb	1	??_GCBedDef@@UAEPAXI@Z
+MOVE	004e015e	rtti_identified	->	agree_pdb	1	??_GCBuyableHouseDef@@UAEPAXI@Z
+MOVE	004e017a	split_unknown	->	agree_pdb	1	??1CBuyableHouseDef@@UAE@XZ
+MOVE	004e0e79	rtti_identified	->	agree_pdb	1	?Copy@CActivateQuestDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004e11dc	rtti_identified	->	agree_pdb	1	??_GCTavernGameSpotTheAdditionDef@@UAEPAXI@Z
+MOVE	004e11f8	split_unknown	->	agree_pdb	1	??1CTavernGameSpotTheAdditionDef@@UAE@XZ
+MOVE	004e2154	rtti_identified	->	agree_pdb	1	??_GCVillageDef@@UAEPAXI@Z
+MOVE	004e2497	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CContainerRewardHeroDef@@UAEKXZ
+MOVE	004e3c97	rtti_identified	->	agree_pdb	1	??_GCContainerRewardHeroDef@@UAEPAXI@Z
+MOVE	007b5740	rtti_identified	->	agree_pdb	1	?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z
+MOVE	01232674	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

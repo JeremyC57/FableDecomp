@@ -4266,7 +4266,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00452b4d'
-        Module = '_global'
+        Module = 'CPersistContext'
         Source = '00/45/CScrollingComponent_ChangeState_00452b4d.cpp'
         TestSource = '00/45/CScrollingComponent_ChangeState_00452b4d_test.cpp'
         PassPattern = 'CScrollingComponent_00452b4d_TEST PASS'
@@ -193284,7 +193284,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0044fa6d'
-        Module = 'CDefPointeeBase_Derived_0044fa6d'
+        Module = 'CTattooDef'
         Source = '00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d.cpp'
         TestSource = '00/44/CDefPointeeBaseDerived0044fa6d_CDefPointeeBaseDerived0044fa6d_0044fa6d_test.cpp'
         PassPattern = '0044fa6d_TEST PASS'
@@ -195712,14 +195712,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e017a'
-        Module = 'CDefPointeeBase_Derived_004e017a'
+        Module = 'CBuyableHouseDef'
         Source = '00/4e/CDefPointeeBaseDerived004e017a_CDefPointeeBaseDerived004e017a_004e017a.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e017a_CDefPointeeBaseDerived004e017a_004e017a_test.cpp'
         PassPattern = '004e017a_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004e11f8'
-        Module = 'CDefPointeeBase_Derived_004e11f8'
+        Module = 'CTavernGameSpotTheAdditionDef'
         Source = '00/4e/CDefPointeeBaseDerived004e11f8_CDefPointeeBaseDerived004e11f8_004e11f8.cpp'
         TestSource = '00/4e/CDefPointeeBaseDerived004e11f8_CDefPointeeBaseDerived004e11f8_004e11f8_test.cpp'
         PassPattern = '004e11f8_TEST PASS'

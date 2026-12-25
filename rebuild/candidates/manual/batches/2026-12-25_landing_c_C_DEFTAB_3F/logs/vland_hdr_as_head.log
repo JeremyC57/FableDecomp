@@ -1,0 +1,170 @@
+addr       parity           behav  name
+0044c108   RELOCATION_MATCH PASS   CInventoryItemDef
+0044c3aa   RELOCATION_MATCH PASS   CTattooDef
+0044c4d5   RELOCATION_MATCH PASS   CCombatAbilityProjectileAttackData
+0044c54d   RELOCATION_MATCH PASS   CCombatAbilityFlourishCounterAttackDef
+0044c59d   RELOCATION_MATCH PASS   CCombatAbilityUseProjectileWeaponDef
+0044f81a   WARN STANDIN_LEAF ??1CHeroMarriageDef@@UAE@XZ (catalog CDefPointeeBase::~CDefPointeeBase; names another function)
+0044f81a   RELOCATION_MATCH PASS   ~CDefPointeeBase
+0044fd16   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fdd3   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00452b14   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452b14   RELOCATION_MATCH PASS   Transfer
+00452bb4   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452bb4   RELOCATION_MATCH PASS   Transfer
+00453f18   MATCH            PASS   operator=
+00457073   RELOCATION_MATCH PASS   CSpecialAbilitiesAssassinRushDef
+004573fd   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBerserkDef
+004575fc   RELOCATION_MATCH PASS   ~CSpecialAbilitiesBulletTimeDef
+00457c84   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00458017   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004787f6   RELOCATION_MATCH PASS   CAbilityTrackLevelDef
+004d5056   RELOCATION_MATCH PASS   CActivateQuestDef
+004d7fad   RELOCATION_MATCH PASS   ~CTrophyDef
+004da809   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004dff04   RELOCATION_MATCH PASS   CVillageDef
+004e11f8   RELOCATION_MATCH PASS   ~CTavernGameSpotTheAdditionDef
+004e3c97   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f25f50   RELOCATION_MATCH PASS   Copy
+0044f65a   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e11dc   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  0044c108 RELOCATION_MATCH CInventoryItemDef::??0CInventoryItemDef@@QAE@XZ
+  0044c3aa RELOCATION_MATCH CTattooDef::??0CTattooDef@@QAE@XZ
+  0044c4d5 RELOCATION_MATCH CCombatAbilityProjectileAttackData::??0CCombatAbilityProjectileAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044c54d RELOCATION_MATCH CCombatAbilityFlourishCounterAttackDef::??0CCombatAbilityFlourishCounterAttackDef@@QAE@XZ
+  0044c59d RELOCATION_MATCH CCombatAbilityUseProjectileWeaponDef::??0CCombatAbilityUseProjectileWeaponDef@@QAE@XZ
+  0044f81a RELOCATION_MATCH CDefPointeeBase::??1CHeroMarriageDef@@UAE@XZ
+  0044fd16 RELOCATION_MATCH CCombatAbilityBlockCounterAttackDef::??_GCCombatAbilityBlockCounterAttackDef@@UAEPAXI@Z
+  0044fdd3 RELOCATION_MATCH CCombatAbilityStrafeDef::??_GCCombatAbilityStrafeDef@@UAEPAXI@Z
+  00452b14 RELOCATION_MATCH CCombatAbilityAttackBase::?Transfer@CCombatAbilityAttackBase@@UAEXAAVCPersistContext@@@Z
+  00452bb4 RELOCATION_MATCH CCombatAbilityUseProjectileWeaponDef::?Transfer@CCombatAbilityUseProjectileWeaponDef@@UAEXAAVCPersistContext@@@Z
+  00453f18 MATCH CCombatAbilityData::??4CCombatAbilityData@@QAEAAV0@ABV0@@Z
+  00457073 RELOCATION_MATCH CSpecialAbilitiesAssassinRushDef::??0CSpecialAbilitiesAssassinRushDef@@QAE@XZ
+  004573fd RELOCATION_MATCH CSpecialAbilitiesBerserkDef::??1CSpecialAbilitiesBerserkDef@@UAE@XZ
+  004575fc RELOCATION_MATCH CSpecialAbilitiesBulletTimeDef::??1CSpecialAbilitiesBulletTimeDef@@UAE@XZ
+  00457c84 RELOCATION_MATCH CSpecialAbilitiesLightningSpellDef::??_GCSpecialAbilitiesLightningSpellDef@@UAEPAXI@Z
+  00458017 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??_GCSpecialAbilitiesThunderLightningStormDef@@UAEPAXI@Z
+  004787f6 RELOCATION_MATCH CAbilityTrackLevelDef::??0CAbilityTrackLevelDef@@QAE@ABV0@@Z
+  004d5056 RELOCATION_MATCH CActivateQuestDef::??0CActivateQuestDef@@QAE@XZ
+  004d7fad RELOCATION_MATCH CTrophyDef::??1CTrophyDef@@UAE@XZ
+  004da809 RELOCATION_MATCH CBedDef::??_GCBedDef@@UAEPAXI@Z
+  004dff04 RELOCATION_MATCH CVillageDef::??0CVillageDef@@QAE@XZ
+  004e11f8 RELOCATION_MATCH CTavernGameSpotTheAdditionDef::??1CTavernGameSpotTheAdditionDef@@UAE@XZ
+  004e3c97 RELOCATION_MATCH CContainerRewardHeroDef::??_GCContainerRewardHeroDef@@UAEPAXI@Z
+  00f25f50 RELOCATION_MATCH CArenaWaveDef::?Copy@CArenaWaveDef@@UAEXPBVCDefClassBase@@@Z
+  0044f65a RELOCATION_MATCH CInventoryItemDef::??_GCInventoryItemDef@@UAEPAXI@Z
+  004e11dc RELOCATION_MATCH CTavernGameSpotTheAdditionDef::??_GCTavernGameSpotTheAdditionDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c1dc   RELOCATION_MATCH PASS   CCarrySlotDef
+0044c47b   RELOCATION_MATCH PASS   CCombatAbilityMeleeAttackData
+0044c503   RELOCATION_MATCH PASS   CCombatAbilityAttackBase
+0044c565   RELOCATION_MATCH PASS   CCombatAbilityGetHitCounterAttackDef
+0044f753   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fa6d   RELOCATION_MATCH PASS   ~CTattooDef
+0044fd55   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fe12   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00452b4d   RELOCATION_MATCH PASS   Transfer<CCombatAbilityData>
+00453867   RELOCATION_MATCH PASS   CDegradableDef
+00453f3f   RELOCATION_MATCH PASS   Copy
+004572ce   RELOCATION_MATCH PASS   CSpecialAbilitiesBerserkDef
+00457537   RELOCATION_MATCH PASS   CSpecialAbilitiesBulletTimeDef
+00457716   RELOCATION_MATCH PASS   CSpecialAbilitiesEnflameDef
+00457ca0   RELOCATION_MATCH PASS   ~CSpecialAbilitiesLightningSpellDef
+0046ee2d   RELOCATION_MATCH PASS   CQuickAccessItemButtonGuiDef
+004d36fe   RELOCATION_MATCH PASS   CTrophyDef
+004d7a25   RELOCATION_MATCH PASS   CBedDef
+004d83ef   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004ddb2c   RELOCATION_MATCH PASS   CBuyableHouseDef
+004e017a   RELOCATION_MATCH PASS   ~CBuyableHouseDef
+004e2154   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e3cb3   RELOCATION_MATCH PASS   ~CContainerRewardHeroDef
+00f29c10   RELOCATION_MATCH PASS   CRegionScriptDef
+0044fa51   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f29ce0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 26
+  0044c1dc RELOCATION_MATCH CCarrySlotDef::??0CCarrySlotDef@@QAE@XZ
+  0044c47b RELOCATION_MATCH CCombatAbilityMeleeAttackData::??0CCombatAbilityMeleeAttackData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044c503 RELOCATION_MATCH CCombatAbilityAttackBase::??0CCombatAbilityAttackBase@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044c565 RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::??0CCombatAbilityGetHitCounterAttackDef@@QAE@XZ
+  0044f753 RELOCATION_MATCH CCarrySlotDef::??_GCCarrySlotDef@@UAEPAXI@Z
+  0044fa6d RELOCATION_MATCH CTattooDef::??1CTattooDef@@UAE@XZ
+  0044fd55 RELOCATION_MATCH CCombatAbilityFlourishCounterAttackDef::??_GCCombatAbilityFlourishCounterAttackDef@@UAEPAXI@Z
+  0044fe12 RELOCATION_MATCH CCombatAbilityUseProjectileWeaponDef::??_GCCombatAbilityUseProjectileWeaponDef@@UAEPAXI@Z
+  00452b4d RELOCATION_MATCH CPersistContext::??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
+  00453867 RELOCATION_MATCH CDegradableDef::??0CDegradableDef@@QAE@XZ
+  00453f3f RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::?Copy@CCombatAbilityGetHitCounterAttackDef@@UAEXPBVCDefClassBase@@@Z
+  004572ce RELOCATION_MATCH CSpecialAbilitiesBerserkDef::??0CSpecialAbilitiesBerserkDef@@QAE@XZ
+  00457537 RELOCATION_MATCH CSpecialAbilitiesBulletTimeDef::??0CSpecialAbilitiesBulletTimeDef@@QAE@XZ
+  00457716 RELOCATION_MATCH CSpecialAbilitiesEnflameDef::??0CSpecialAbilitiesEnflameDef@@QAE@XZ
+  00457ca0 RELOCATION_MATCH CSpecialAbilitiesLightningSpellDef::??1CSpecialAbilitiesLightningSpellDef@@UAE@XZ
+  0046ee2d RELOCATION_MATCH CQuickAccessItemButtonGuiDef::??0CQuickAccessItemButtonGuiDef@@QAE@ABV0@@Z
+  004d36fe RELOCATION_MATCH CTrophyDef::??0CTrophyDef@@QAE@XZ
+  004d7a25 RELOCATION_MATCH CBedDef::??0CBedDef@@QAE@XZ
+  004d83ef RELOCATION_MATCH COpinionOfHeroDef::??_GCOpinionOfHeroDef@@UAEPAXI@Z
+  004ddb2c RELOCATION_MATCH CBuyableHouseDef::??0CBuyableHouseDef@@QAE@XZ
+  004e017a RELOCATION_MATCH CBuyableHouseDef::??1CBuyableHouseDef@@UAE@XZ
+  004e2154 RELOCATION_MATCH CVillageDef::??_GCVillageDef@@UAEPAXI@Z
+  004e3cb3 RELOCATION_MATCH CContainerRewardHeroDef::??1CContainerRewardHeroDef@@UAE@XZ
+  00f29c10 RELOCATION_MATCH CRegionScriptDef::??0CRegionScriptDef@@QAE@XZ
+  0044fa51 RELOCATION_MATCH CTattooDef::??_GCTattooDef@@UAEPAXI@Z
+  00f29ce0 RELOCATION_MATCH CRegionScriptDef::??_GCRegionScriptDef@@UAEPAXI@Z
+addr       parity           behav  name
+0044c29c   RELOCATION_MATCH PASS   CHeroMarriageDef
+0044c4ab   RELOCATION_MATCH PASS   CCombatAbilityStrafingData
+0044c535   RELOCATION_MATCH PASS   CCombatAbilityBlockCounterAttackDef
+0044c57d   RELOCATION_MATCH PASS   CCombatAbilityStrafeDef
+0044f7fe   WARN RELOC_NAME: ??1CHeroMarriageDef@@UAE@XZ -> 0044f81a labelled 'CDefPointeeBase::~CDefPointeeBase'
+0044f7fe   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fcd7   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044fd94   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00452398   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452398   RELOCATION_MATCH PASS   Transfer
+00452b93   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+00452b93   RELOCATION_MATCH PASS   Transfer
+00453ef1   RELOCATION_MATCH PASS   operator=
+0045604d   RELOCATION_MATCH PASS   CHeroAbilityDef
+004573e1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004575e0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00457b8b   RELOCATION_MATCH PASS   CSpecialAbilitiesLightningSpellDef
+00457f73   RELOCATION_MATCH PASS   CSpecialAbilitiesThunderLightningStormDef
+0046f6dc   RELOCATION_MATCH PASS   CLensFlareElementDef
+004d3f83   RELOCATION_MATCH PASS   COpinionOfHeroDef
+004d7f91   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8a48   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004ded22   RELOCATION_MATCH PASS   CTavernGameSpotTheAdditionDef
+004e0e79   RELOCATION_MATCH PASS   Copy
+004e247a   RELOCATION_MATCH PASS   CContainerRewardHeroDef
+007b5740   WARN SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+007b5740   RELOCATION_MATCH PASS   Transfer
+00f29c50   MATCH            PASS   GetSizeofClass
+004e015e   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 25
+  0044c29c RELOCATION_MATCH CHeroMarriageDef::??0CHeroMarriageDef@@QAE@XZ
+  0044c4ab RELOCATION_MATCH CCombatAbilityStrafingData::??0CCombatAbilityStrafingData@@QAE@W4ECombatAbilityInterfaceType@@@Z
+  0044c535 RELOCATION_MATCH CCombatAbilityBlockCounterAttackDef::??0CCombatAbilityBlockCounterAttackDef@@QAE@XZ
+  0044c57d RELOCATION_MATCH CCombatAbilityStrafeDef::??0CCombatAbilityStrafeDef@@QAE@XZ
+  0044f7fe RELOCATION_MATCH CHeroMarriageDef::??_GCHeroMarriageDef@@UAEPAXI@Z
+  0044fcd7 RELOCATION_MATCH CCombatAbilityAttackBase::??_GCCombatAbilityAttackBase@@UAEPAXI@Z
+  0044fd94 RELOCATION_MATCH CCombatAbilityGetHitCounterAttackDef::??_GCCombatAbilityGetHitCounterAttackDef@@UAEPAXI@Z
+  00452398 RELOCATION_MATCH CHeroMarriageDef::?Transfer@CHeroMarriageDef@@UAEXAAVCPersistContext@@@Z
+  00452b93 RELOCATION_MATCH CCombatAbilityStrafeDef::?Transfer@CCombatAbilityStrafeDef@@UAEXAAVCPersistContext@@@Z
+  00453ef1 RELOCATION_MATCH CCombatAbilityMeleeAttackData::??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z
+  0045604d RELOCATION_MATCH CHeroAbilityDef::??0CHeroAbilityDef@@QAE@XZ
+  004573e1 RELOCATION_MATCH CSpecialAbilitiesBerserkDef::??_GCSpecialAbilitiesBerserkDef@@UAEPAXI@Z
+  004575e0 RELOCATION_MATCH CSpecialAbilitiesBulletTimeDef::??_GCSpecialAbilitiesBulletTimeDef@@UAEPAXI@Z
+  00457b8b RELOCATION_MATCH CSpecialAbilitiesLightningSpellDef::??0CSpecialAbilitiesLightningSpellDef@@QAE@XZ
+  00457f73 RELOCATION_MATCH CSpecialAbilitiesThunderLightningStormDef::??0CSpecialAbilitiesThunderLightningStormDef@@QAE@XZ
+  0046f6dc RELOCATION_MATCH CLensFlareElementDef::??0CLensFlareElementDef@@QAE@ABV0@@Z
+  004d3f83 RELOCATION_MATCH COpinionOfHeroDef::??0COpinionOfHeroDef@@QAE@XZ
+  004d7f91 RELOCATION_MATCH CTrophyDef::??_GCTrophyDef@@UAEPAXI@Z
+  004d8a48 RELOCATION_MATCH CActivateQuestDef::??_GCActivateQuestDef@@UAEPAXI@Z
+  004ded22 RELOCATION_MATCH CTavernGameSpotTheAdditionDef::??0CTavernGameSpotTheAdditionDef@@QAE@XZ
+  004e0e79 RELOCATION_MATCH CActivateQuestDef::?Copy@CActivateQuestDef@@UAEXPBVCDefClassBase@@@Z
+  004e247a RELOCATION_MATCH CContainerRewardHeroDef::??0CContainerRewardHeroDef@@QAE@XZ
+  007b5740 RELOCATION_MATCH CActivateQuestDef::?Transfer@CActivateQuestDef@@UAEXAAVCPersistContext@@@Z
+  00f29c50 MATCH CRegionScriptDef::?GetSizeofClass@CRegionScriptDef@@UAEKXZ
+  004e015e RELOCATION_MATCH CBuyableHouseDef::??_GCBuyableHouseDef@@UAEPAXI@Z

@@ -23,8 +23,10 @@ public:
  virtual void Transfer(CPersistContext & p0);
  CSpecialAbilitiesThunderLightningStormDef(const CSpecialAbilitiesThunderLightningStormDef & p0);
  CSpecialAbilitiesThunderLightningStormDef();
+#ifndef FABLE_RETAIL_CSPECIALABILITIESTHUNDERLIGHTNINGSTORMDEF_IMPLICIT_DTOR // the destructor is the compiler's own: 0x00458017 calls ~CParentDefClassBase directly
  virtual ~CSpecialAbilitiesThunderLightningStormDef();
+#endif
  CSpecialAbilitiesThunderLightningStormDef & operator=(const CSpecialAbilitiesThunderLightningStormDef & p0);
 };
-FABLE_STATIC_ASSERT(sizeof(CSpecialAbilitiesThunderLightningStormDef)==104);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CSpecialAbilitiesThunderLightningStormDef)==104);
 #endif

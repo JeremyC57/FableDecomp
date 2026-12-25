@@ -1,0 +1,5 @@
+004d36fe.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d36fe.obj ??_7CTrophyDef@@6B@ retail 0123ac1c slots 25 OK notes 0
+  0 OK 004d7f91 ??_ECTrophyDef@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

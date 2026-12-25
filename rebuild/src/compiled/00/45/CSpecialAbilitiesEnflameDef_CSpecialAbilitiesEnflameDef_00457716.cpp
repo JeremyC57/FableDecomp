@@ -1,44 +1,20 @@
 // CSpecialAbilitiesEnflameDef::CSpecialAbilitiesEnflameDef() -- the definition's default constructor: CParentDefClassBase, the vtable, then the empty member vector
 // Leaf: ??0CSpecialAbilitiesEnflameDef@@QAE@XZ
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00457716, 34 bytes, thiscall, plain `ret` (size-optimised module).
-// Identity (proven): stores vtable 0x01234334 (RTTI .?AVCSpecialAbilitiesEnflameDef@@); the zeroed vector at +0x98 is Ego_r.pdb
-//   CSpecialAbilitiesEnflameDef's vector member RadiusOfEffect (12-byte retail vectors after the 0x39-byte CParentDefClassBase part).
-// Callees: CParentDefClassBase::CParentDefClassBase() 0x00430370.
-// Shape (family M040, representative 0x00457073): `optimize("s", on)` -- the base constructor out of line, the vtable
-//   store, then each STLport vector's inline default constructor (three zero stores through `lea eax,[esi+N]`).
-// Header debt: the base is modelled by its retail size, the scalar members before the first vector as opaque bytes
-//   (Ego_r.pdb: CamDist, CamHeight, CamFOV, CamSwitchTime, LevelUpTimings, Damage).
-#pragma optimize("s", on)
-namespace std {
-template <class _Tp> class allocator { public: allocator() { } };
-template <class _Tp, class _Alloc> class _STLP_alloc_proxy : public _Alloc {
-public:
-    _STLP_alloc_proxy(const _Alloc& __a, _Tp __p) : _Alloc(__a), _M_data(__p) { }
-    _Tp _M_data;
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, 0) { }
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Alloc> _M_end_of_storage;
-};
-template <class _Tp, class _Alloc = allocator<_Tp> > class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
-};
-}
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00457716, 34 bytes.
+// Name: Ego_r.pdb 0x004610B8, FableWin.pdb 0x0194375B. It stores the class table 0x01234334 (RTTI name CSpecialAbilitiesEnflameDef).
+// Class: engine/CSpecialAbilitiesEnflameDef.h with the members and the virtual functions of the PDB class record, on the switches of Alloc 0x0045FEC5, so the table this unit writes has all 25 slots of Fable.exe.
+// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CSpecialAbilitiesEnflameDef : public CParentDefClassBase {
-public:
-    CSpecialAbilitiesEnflameDef();
-    unsigned char _scalars[0x5c];                       // +0x3c .. scalars, not constructed here
-    std::vector<float> RadiusOfEffect;           // +0x98
-};
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_ALLOC
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_COPY_DECLS
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_TRANSFER
+#define FABLE_RETAIL_CSPECIALABILITIESENFLAMEDEF_DEF_OVERRIDES
+#include "fable_string.h"
+#include "engine/CSpecialAbilitiesEnflameDef.h"
+#pragma optimize("s", on)
+
 CSpecialAbilitiesEnflameDef::CSpecialAbilitiesEnflameDef()
 {
 }

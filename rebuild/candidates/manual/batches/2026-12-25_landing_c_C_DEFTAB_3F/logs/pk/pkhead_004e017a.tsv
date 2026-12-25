@@ -1,0 +1,4 @@
+# leaf ??1CDefPointeeBase_Derived_004e017a@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1CFreeableBuffer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z

@@ -1,0 +1,7 @@
+# leaf ??_GCHeroMarriageDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	0044c29c	b,c	strong	70	70	n	n	??0CHeroMarriageDef@@QAE@XZ
+EQ	EQ	0044f81a	a,b,c	pickany	69	69	y	y	??1CHeroMarriageDef@@UAE@XZ
