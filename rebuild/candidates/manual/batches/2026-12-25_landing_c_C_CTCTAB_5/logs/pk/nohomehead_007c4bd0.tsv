@@ -1,0 +1,15 @@
+??$GetInterface@VCTCInventoryAbilities@@@CThing@@QBE_NPAPAVCTCInventoryAbilities@@J@Z
+??0?$CAllocProxy@M@@QAE@ABU?$CAllocator@M@@PAM@Z
+??0?$CAllocProxy@U?$SListNode@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@@@QAE@ABU?$CAllocator@U?$SListNode@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@@@PAU?$SListNode@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@@Z
+??0?$CAllocProxy@V?$CIntelligentPointer@VCThing@@@@@@QAE@ABU?$CAllocator@V?$CIntelligentPointer@VCThing@@@@@@PAV?$CIntelligentPointer@VCThing@@@@@Z
+??0?$CAllocator@M@@QAE@XZ
+??0?$CAllocator@U?$SListNode@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@@@QAE@XZ
+??0?$CAllocator@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCSpecialAbilitiesHealLifeDef@@@@QAE@XZ
+??0?$CRetailList@V?$CIntelligentPointer@VCThingCreatureBase@@@@@@QAE@XZ
+??0?$CRetailVector@M@@QAE@XZ
+??0?$CRetailVector@V?$CIntelligentPointer@VCThing@@@@@@QAE@XZ
+??0?$CVectorBase@M@@QAE@ABU?$CAllocator@M@@@Z
+??0?$CVectorBase@V?$CIntelligentPointer@VCThing@@@@@@QAE@ABU?$CAllocator@V?$CIntelligentPointer@VCThing@@@@@@@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ

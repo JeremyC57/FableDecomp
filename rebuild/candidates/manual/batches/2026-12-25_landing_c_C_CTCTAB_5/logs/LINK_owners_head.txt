@@ -1,0 +1,10 @@
+rc=145 LNK2005/LNK1169 lines=9
+0071a790.obj : error LNK2005: "public: void __thiscall CTCMapwho::RemoveFromMapwho(void)" (?RemoveFromMapwho@CTCMapwho@@QAEXXZ) already defined in 0071a730.obj
+0072a630.obj : error LNK2005: "public: __thiscall CTCActionUseBase::CTCActionUseBase(class CThing &)" (??0CTCActionUseBase@@QAE@AAVCThing@@@Z) already defined in 004da939.obj
+0072a730.obj : error LNK2005: "public: __thiscall CTCActionUseBase::CTCActionUseBase(class CThing &)" (??0CTCActionUseBase@@QAE@AAVCThing@@@Z) already defined in 004da939.obj
+0072a730.obj : error LNK2005: "public: __thiscall CTCActionUseBuyOrSteal::CTCActionUseBuyOrSteal(class CThing &)" (??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z) already defined in 0072a630.obj
+007c77d0.obj : error LNK2005: "public: __thiscall CTCTurncoatSpell::CTCTurncoatSpell(class CThing &)" (??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z) already defined in 007c6760.obj
+007c8560.obj : error LNK2005: "private: __thiscall CTCHitOnCollision::CTCHitOnCollision(class CThing &)" (??0CTCHitOnCollision@@AAE@AAVCThing@@@Z) already defined in 007c8540.obj
+007cd810.obj : error LNK2005: "public: __thiscall CTCMultiStrike::CTCMultiStrike(class CThing &)" (??0CTCMultiStrike@@QAE@AAVCThing@@@Z) already defined in 007cd390.obj
+007e2d70.obj : error LNK2005: "public: virtual __thiscall CTCFineDialogue::~CTCFineDialogue(void)" (??1CTCFineDialogue@@UAE@XZ) already defined in 007e2760.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_CTCTAB_5\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

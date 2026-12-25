@@ -1,0 +1,1 @@
+leaf equality 008d7c20: LEAFEQ_TEXT_SITE 008d7c20 +0x4c: ??_C@_00CNPNBAHC@?$AA@ -> ?NullChar@CCharString@@1DB, Fable.exe 0129aaf4 ; step-4 grade RELOCATION_MATCH = HEAD RELOCATION_MATCH

@@ -19,90 +19,26 @@
 // Shape: the STLport list base zeroes its node then links a malloc'd sentinel to itself; the vector is the real
 // _Vector_base + _STLP_alloc_proxy (its end-of-storage zero after the malloc's `add esp,4`); everything else in declaration
 // order through the initialiser list; the global-update registration is the constructor body.
-#include <stddef.h>
-extern "C" void* __cdecl malloc(size_t size);          // 0x00BFEA0E
-class CThing;
-class CThingObject;
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool ToBeRemoved;                                   // +0x08
-    bool IsInGlobalUpdateTCs;                           // +0x09
-    CTCBase(CThing& thing);                             // 0x00686800
-public:
-    void AddToGlobalTCs();   // 0x00686ED0
-};
-#pragma pack(push, 1)
+// Class: engine/CTCHeroReceiveItems.h, which declares every virtual function: the object now carries the whole class table 0x0126EBFC.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTCBASE_ADDTOGLOBALTCS
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-#pragma pack(pop)
-template <class T> struct CAllocator {                  // STLport allocator<T> (empty)
-    CAllocator() { }
-};
-template <class T> struct CAllocProxy : CAllocator<T> { // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {                 // STLport _Vector_base<T, allocator<T> >
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-};
-template <class T> struct CRetailVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
-    CRetailVector() : CVectorBase<T>(CAllocator<T>()) { }
-};
-struct SItemNode {                                      // _List_node<pair<CIntelligentPointer<CThingObject>, bool> >
-    SItemNode* _M_next;
-    SItemNode* _M_prev;
-    unsigned char _M_data[0xc];
-};
-struct CItemList {                                      // STLport list (retail: the node pointer only)
-    CAllocProxy<SItemNode> _M_node;
-    CItemList() : _M_node(CAllocator<SItemNode>(), 0)
-    {
-        SItemNode* node = (SItemNode*)malloc(sizeof(SItemNode));
-        node->_M_next = node;
-        node->_M_prev = node;
-        _M_node.m_data = node;
-    }
-};
-class C2DBoxF { public: float X0, Y0, X1, Y1; C2DBoxF() { } };
-class CRightHandedSet { public: float M[6]; CRightHandedSet() { } };
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
-// The shared handle in place of a local model without a destructor body: that model left a copy of ~CEnginePrimitiveHandle 0x0041C4A0 here that released nothing.
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33   // the copy of ??_G of CIntelligentPointer<CThingObject> gets the size bytes of its home 0x0065D7BA (scaffolding, not retail)
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
 #define FABLE_RETAIL_CIVCOUNTEDPOINTER
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
-#include "engine/CEnginePrimitiveHandle.h"
-class CTCHeroReceiveItems : public CTCBase { public:
-    CItemList Items;                                    // +0x0c
-    CRetailVector<long> PickedUpItems;                  // +0x10
-    CIntelligentPointer<CThingObject> PCurrentItem;     // +0x1c
-    bool PersistCurrentItem;                            // +0x24
-    bool ReceivingItems;                                // +0x25
-    bool DisplayingItems;                               // +0x26
-    bool ForceClear;                                    // +0x27
-    bool SendMessage;                                   // +0x28 (PDB "SendMessageW": the Win32 macro)
-    CIntelligentPointer<CThing> PContainer;             // +0x29
-    float AmountThroughForAreaResize;                   // +0x34
-    long FullSizeTimer;                                 // +0x38
-    C2DBoxF InitialAreaItemTook;                        // +0x3c
-    C2DBoxF OldAreaItemTaking;                          // +0x4c
-    C2DBoxF CurrentAreaItemTaking;                      // +0x5c
-    CRightHandedSet OldItemRHSet;                       // +0x6c
-    CRightHandedSet CurrentItemRHSet;                   // +0x84
-    CEnginePrimitiveHandle ItemPrimitiveHandle;         // +0x9c
-    CEnginePrimitiveHandle BackgroundPrimitiveHandle;   // +0xa4
-    virtual void v00();
-    CTCHeroReceiveItems(CThing& thing);
-};
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCHERORECEIVEITEMS_PICKEDUPITEMS
+#define FABLE_RETAIL_CTCHERORECEIVEITEMS_GLOBALUPDATE
+#define FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
+#include "engine/CTCHeroReceiveItems.h"
 
 CTCHeroReceiveItems::CTCHeroReceiveItems(CThing& thing)
     : CTCBase(thing), PersistCurrentItem(false), ReceivingItems(false), DisplayingItems(false), ForceClear(false),
-      SendMessage(false), AmountThroughForAreaResize(0), FullSizeTimer(1)
+      SendMessageW(false), AmountThroughForAreaResize(0), FullSizeTimer(1)
 {
     AddToGlobalTCs();
 }

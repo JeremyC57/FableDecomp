@@ -3,7 +3,7 @@
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009680D0, length 47 bytes.
 // Callees: operator new @ 0x00BFEA1A (0xb4 bytes, null-checked), CCreatureAction_PickUpThingAtTable::CCreatureAction_PickUpThingAtTable(const CCreatureAction_PickUpThingAtTable&) @ 0x0084C9A0.
 // Shape: PickUpJug adds no data to PickUpThingAtTable (sizeof 0xb4), so its copy constructor is the base copy plus the vtable replacement.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 81 slots.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE

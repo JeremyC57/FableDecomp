@@ -1,11 +1,5 @@
-#pragma optimize("s", on)
-// Naming (NF423 gen, 2026-11-25): the callee 0x004DA967 now binds its PDB spelling ??1CTCActionUseBase@@UAE@XZ (the T1 tracker target; the self row's
-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CTCActionUseBase_Destruct@@YIXPAX@Z.
-class CTCActionUseBase { public: virtual ~CTCActionUseBase(); };
-void* __fastcall CTCActionUseBase_ScalarDeletingDestructor(void* use, int, unsigned int flags)
-{
-    reinterpret_cast<CTCActionUseBase*>(use)->CTCActionUseBase::~CTCActionUseBase();
-    if (flags & 1)
-        operator delete(use);
-    return use;
-}
+// CTCActionUseBase::`scalar deleting destructor'(unsigned int flags) -- the destructor of the class, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCTCActionUseBase@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x004DBF76, slot 0 of the class table 0x0123F09C of CTCActionUseBase.
+// TU: VC7.1 writes the function beside the class table. The file of the constructor 0x0072A630 stores the table; that file is included with no code of its own.
+#include "../src/compiled/00/72/CTCActionUseBuyOrSteal_CTCActionUseBuyOrSteal_0072a630.cpp"

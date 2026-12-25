@@ -4,19 +4,5 @@
 //   NThingMap::CThingMapManager::RemoveThing 0x00637A10 on [eax+10h] with this.
 // Name: Ego_r.pdb 0x0072D990 + FableWin.pdb 0x0259A2C0 ?RemoveFromMapwho@CTCMapwho@@QAEXXZ (engine/CTCMapwho.h); OnDie is vtable slot 13
 //   0x0071A7C0. Body as the landed ~CTCMapwho 0x0071A790 expands it. NF33 (2026-11-16): was the made-up free CTCMapwho_OnDie stand-in.
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"
-#define FABLE_RETAIL_SCOPED_PTR
-#define FABLE_RETAIL_CWORLDMAP
-#define FABLE_RETAIL_CWORLDMAP_THINGMAPMANAGER
-#include "engine/CWorldMap.h"
-#define FABLE_RETAIL_CTHINGMAPMANAGER
-#include "engine/CThingMapManager.h"
-#define FABLE_RETAIL_CTCMAPWHO
-#include "engine/CTCMapwho.h"
-
-void CTCMapwho::RemoveFromMapwho()
-{
-    if (IsInMap())
-        GetWorldMap().GetThingMapManager().RemoveThing(*this);
-}
+// TU: the function stands in the file of the constructor 0x0071A670, in front of ~CTCMapwho, which expands it. That file is included with no code of its own.
+#include "../src/compiled/00/71/CTCMapwho_CTCMapwho_0071a670.cpp"

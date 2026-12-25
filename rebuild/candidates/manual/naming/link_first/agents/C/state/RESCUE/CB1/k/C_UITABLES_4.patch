@@ -1,0 +1,1653 @@
+diff --git a/rebuild/include/engine/CFrontEndManager.h b/rebuild/include/engine/CFrontEndManager.h
+index 618f539edc..e699e3b249 100644
+--- a/rebuild/include/engine/CFrontEndManager.h
++++ b/rebuild/include/engine/CFrontEndManager.h
+@@ -76,6 +76,14 @@ protected:
+  CWideString GenerateAboutMessage() const;                                                               // 0x00594FDB
+  void LoadProfile(const CWideString&);                                                                   // 0x0059899A
+ #endif
++#ifdef FABLE_RETAIL_CFRONTENDMANAGER_ACTION
++ // Opt-in (kit C_UITABLES_3, row 0x0059A238 Action): Ego_r.pdb / FableWin.pdb ?GotoSpecificPreviousScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@@Z
++ // and ?SetScoreboardOptionsFromProfile@CFrontEndManager@NUISystem@@IAEXXZ (protected), out of line in retail. Declarations only.
++public:
++ void GotoSpecificPreviousScreen(CComponent*);                                                           // 0x0059686D
++protected:
++ void SetScoreboardOptionsFromProfile();                                                                 // 0x005963DB
++#endif
+ #ifdef FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
+  // Opt-in (row 0x00599D5C): Ego_r.pdb / FableWin.pdb ?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
+  // ?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ and ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ (protected). Declarations only.
+diff --git a/rebuild/include/engine/CUserProfileManager.h b/rebuild/include/engine/CUserProfileManager.h
+index dbea192a7e..26a4b9b454 100644
+--- a/rebuild/include/engine/CUserProfileManager.h
++++ b/rebuild/include/engine/CUserProfileManager.h
+@@ -189,6 +189,11 @@ public:
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_SETSAVESLOT
+     // Ego_r / FableWin original public thiscall signature; native SaveGame 0x0047E2CA calls 0x0040BC50.
+     void SetSaveSlotFileName(long slot, const CWideString& name);
++#endif
++#ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEACTIONS
++    // Opt-in (kit C_UITABLES_3, row 0x0059A238): Ego_r.pdb / FableWin.pdb, out of line in retail. Declarations only.
++    void DeleteProfile(const CWideString& profileName);                  // 0x00407040
++    void SetDefaultValuesForNewProfile();                                // 0x00409B70
+ #endif
+     void ProcessPendingTutorials();                                      // 0x0040BB30
+ #ifdef FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
+diff --git a/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp b/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp
+index a5e2a4e40a..8758573271 100644
+--- a/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp
++++ b/rebuild/src/compiled/00/59/CFrontEndManager_GotoPreviousScreen_00597bf2.cpp
+@@ -18,8 +18,8 @@
+ //   - early return: the main-menu branch plays the back sound itself and returns; VC7.1 cross-jumps it into the shared tail, whose
+ //     scheduling then matches retail (`push ecx` before `mov edi,eax`, `add eax,19Ch` before `push 1`). One tail after an if/else gives the
+ //     GotoNextScreen 0x00596763 order instead.
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CCHARSTRING
+@@ -68,6 +68,8 @@ public:
+ //   CNewFrontendGameComponent model with the static public (?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@2PAV1@A).
+ #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RESETATTRACTMODETIMER
+ #include "engine/CNewFrontendGameComponent.h"
++#pragma optimize("s", on)
++#pragma optimize("y", off)
+ class CVirtualKeyboard {
+ public:
+     unsigned char _pad00[0x10];
+@@ -128,3 +130,5 @@ void CFrontEndManager::GotoPreviousScreen(bool force)
+     CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundBack, 1);
+ }
+ }
++
++#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
+index 9928307cdd..b060db399f 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Action_0059a238.cpp
+@@ -1,270 +1,76 @@
+-// NUISystem::CFrontEndManager::Action(const CCountedPointer<CAction>&) -- the front-end action dispatcher
+-// Retail 0x0059A238, 1486 bytes, `ret 4` (Ego_r.pdb ?Action@CFrontEndManager@NUISystem). Every action first stamps
+-// InstallationPauseStartTime (GFGetTime 0x009E1BC0) and, unless already paused / never to pause, pauses a running file
+-// installer (CTBaseSingleton<CFileInstaller> instance 0x013CA818, Get 0x00404440, Pause 0x009C31E0). Then the action
+-// type picks: a screen to go forward to (map::operator[] 0x0059B5D7 + GotoNextScreen 0x00596763); start a new game
+-// (0x0F: unpause the installer 0x009C3250 for good, game component slot 4, m_bCreateGame); the profile menu (0x10,
+-// 0x00597B20); remember the save to load (0x11: top of the screen stack 0x0059B039 to state 0, GameToLoad = the string
+-// parameter, CWideString::operator= 0x0099B7D0); saved games (0x42: 0x00598463 / NumberSaveGames, else start a new game
+-// and save the profile 0x0040A740); back (0x56, GotoPreviousScreen 0x00597BF2); delete the chosen profile (0xD6:
+-// CUserProfileManager 0x0040D2A0 DeleteProfile 0x00407040, RefreshAvailableProfiles 0x00596CCE, then
+-// GotoSpecificPreviousScreen 0x0059686D or the title screen + ResetAttractModeTimer 0x0042DBEE); the delete
+-// confirmation title "TEXT_GUI_MENU_DELETE_PROFILE" + " " + name (0xD7; GetTextBySymbol 0x009C95E0, operator+
+-// 0x0099BF30 / 0x0099BE70, slot 144); the invalid-save message (0xDC, ConstructString 0x009C7980); press start (0xE5,
+-// 0x00599D5C); new profile vs delete list (0xFA, 0x00597006); load the chosen profile (0x124, 0x0059899A); a fresh profile
+-// (0x125, 0x00409B70 + 0x00595845); the virtual keyboard (0x126 Confirm 0x00851920, 0x127 Cancel 0x00851860); the
+-// frontend's slot 4 (0x128); scoreboard options (0x138, 0x005963DB).
+-// Layout (retail CFrontEndManager, Ego_r.pdb minus the debug-only members): PGameComponent +0x1C, m_stackScreens +0x20,
+-// m_mapScreens +0x54, m_pVirtualKeyboard +0x60, m_bStartNewGame +0x64, PScreenToDeactivate +0x98,
+-// PScreenToDeactivateForStartGame/LoadGame +0xA4/+0xA8, GameToLoad +0xAC, ProfileToDelete +0xB0, NumberSaveGames +0xBC,
+-// InstallationPauseStartTime +0xD0, InstallationPaused +0xD8, FinalInstallationNeverPause +0xD9; CUserProfileManager
+-// ProfileName +0x08 / UseNewProfileValues +0x0C; CNewFrontendGameComponent m_bCreateGame +0x29, m_pTextBank +0x60
+-// (Ego_r.pdb 41 / 96); CActionParamString Value +0x08.
+-// Shape: frame-pointer size TU (`optimize("s")` + `("y",off)`, as the other CFrontEndManager rows). A same-TU noinline
+-// map::operator[] stand-in lets every screen-key temporary share the dead parameter word [ebp+8] (declared-only, each
+-// key gets its own slot: frame 0x74). The case holding the merged "go forward" tail is the first in the switch (0x13A);
+-// CWideString::operator== is the forced-inline PData test + Compare_Unsigned16Array (0x0040F0A0, bool); the game
+-// component of 0x0F is a local; the 0xD7 parameter is a CActionParamString* (its &Value is a spilled CSE, as retail).
+-// Leaf: ?Action@CFrontEndManager@NUISystem
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
+-// NF83 (round 7, q11038 binder): the local CTBaseSingleton<T> model (static PInstance) replaced by engine/CTBaseSingleton.h (ISALLOCATED +
+-//   GET_DECL, the NF76 0x00599E3F set): the installer test reads the private static PClass (0x013CA818) through the inline IsAllocated().
+-//   Side effect: engine/CCountedPointer.h is now included at global scope first, so the later include inside namespace NUISystem is a
+-//   no-op and the own leaf spells the global ?$CCountedPointer@VCAction@NUISystem@@@@ (NF81's "second fault" gone). Still open (q11014 /
+-//   q11037): the virtual non-const PDB leaf (needs the CObserver base, engine/CFrontEndManager.h) and the CScreenStack::top stand-in of
+-//   deque::back 0x0059B039 (needs the local std models replaced by stlport).
+-#include "fable_compiler.h"
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+-
+-class CCharString
+-{
+-public:
+-    void* PStringData;
+-    CCharString(const char* text, long length = -1);      // 0x0099EBF0
+-    ~CCharString();                                       // 0x0099EAE0
+-};
+-
+-class CWideString
+-{
+-public:
+-    void* PStringData;
+-    ~CWideString();                                       // 0x0099B510
+-    const CWideString& operator=(const CWideString& other);     // 0x0099B7D0
+-    FABLE_FORCEINLINE bool operator==(const CWideString& other) const
+-    {
+-        if (PStringData == other.PStringData)
+-            return true;
+-        if (PStringData == 0 || other.PStringData == 0)
+-            return false;
+-        return Compare_Unsigned16Array(PStringData, other.PStringData);
+-    }
+-    static bool __cdecl Compare_Unsigned16Array(const void* a, const void* b);   // 0x0040F0A0
+-};
+-CWideString __fastcall operator+(const CWideString& text, const unsigned short* suffix);   // 0x0099BF30
+-CWideString __fastcall operator+(const CWideString& text, const CWideString& suffix);  // 0x0099BE70
+-// NF75 (round 7, land1117fu q10935): Ego_r.pdb 0x00B156F0 / FableWin.pdb 0x02F6E6F0 ?ConstructString@NGameText@@YI_NAAVCWideString@@ABV2@@Z
+-//   (namespace NGameText; engine/NGameText_CDataBank.h FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING); was namespace-less.
+-namespace NGameText {
+-bool __fastcall ConstructString(CWideString& text, const CWideString& parameter);     // 0x009C7980
+-}
+-
+-double __fastcall GFGetTime();                            // 0x009E1BC0
+-
+-namespace std {
+-template <class T> struct less { };                              // NF35: STLport 4.6 map takes four template arguments
+-template <class T1, class T2> struct pair { };                   //   (?$map@..U?$less@..@std@@V?$allocator@U?$pair@$$CB..@std@@@5@@std@@,
+-template <class T> class allocator { };                          //   Ego_r/FableWin + stlport/fable_map.h); declarations only
+-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map
+-{
+-public:
+-    void* _body[3];
+-    V& operator[](const K& key);                          // 0x0059B5D7 for <FRONTEND_SCREEN, CComponent*>
+-};
+-template <class T> struct _List_node {
+-    _List_node* _M_next;
+-    _List_node* _M_prev;
+-    T           _M_data;
+-};
+-template <class T> class list
+-{
+-public:
+-    _List_node<T>* _M_node;
+-    bool empty() const { return _M_node->_M_next == _M_node; }
+-    T& front() { return _M_node->_M_next->_M_data; }
+-    T& back() { return _M_node->_M_prev->_M_data; }
+-};
+-}
+-
+-class CFileInstaller
+-{
+-public:
+-    void Pause();                                         // 0x009C31E0
+-    void Unpause();                                       // 0x009C3250
+-};
+-class CUserProfileManager
+-{
+-public:
+-    unsigned char _pad00[0x08];
+-    CWideString   ProfileName;                            // +0x08
+-    bool          UseNewProfileValues;                    // +0x0C
+-    void DeleteProfile(const CWideString& name);          // 0x00407040
+-    void Save();                                          // 0x0040A740
+-    void SetDefaultValuesForNewProfile();                 // 0x00409B70
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
++// NUISystem::CFrontEndManager::Action(CCountedPointer<CAction>&) -- the front-end action dispatcher Retail 0x0059A238, 1486 bytes, `ret 4` (slot 8 of
++//   the vtable 0x012521A8). Every action first stamps InstallationPauseStartTime (GFGetTime 0x009E1BC0) and, unless already paused / never to pause,
++//   pauses a running file installer (CTBaseSingleton<CFileInstaller> instance 0x013CA818, Get 0x00404440, Pause 0x009C31E0). Then the action type picks: a
++//   screen to go forward to (map::operator[] 0x0059B5D7 + GotoNextScreen 0x00596763); start a new game (0x0F: unpause the installer 0x009C3250 for good,
++//   game component slot 4, m_bCreateGame); the profile menu (0x10, 0x00597B20); remember the save to load (0x11: top of the screen stack 0x0059B039 to
++//   state 0, GameToLoad = the string parameter, CWideString::operator= 0x0099B7D0); saved games (0x42: 0x00598463 / NumberSaveGames, else start a new game
++//   and save the profile 0x0040A740); back (0x56, GotoPreviousScreen 0x00597BF2); delete the chosen profile (0xD6: CUserProfileManager 0x0040D2A0
++//   DeleteProfile 0x00407040, RefreshAvailableProfiles 0x00596CCE, then GotoSpecificPreviousScreen 0x0059686D or the title screen + ResetAttractModeTimer
++//   0x0042DBEE); the delete confirmation title "TEXT_GUI_MENU_DELETE_PROFILE" + " " + name (0xD7; GetTextBySymbol 0x009C95E0, operator+ 0x0099BF30 /
++//   0x0099BE70, slot 144); the invalid-save message (0xDC, ConstructString 0x009C7980); press start (0xE5, 0x00599D5C); new profile vs delete list (0xFA,
++//   0x00597006); load the chosen profile (0x124, 0x0059899A); a fresh profile (0x125, 0x00409B70 + 0x00595845); the virtual keyboard (0x126 Confirm
++//   0x00851920, 0x127 Cancel 0x00851860); the frontend's slot 4 (0x128); scoreboard options (0x138, 0x005963DB).
++// Leaf: ?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
++// Layout (retail CFrontEndManager, Ego_r.pdb minus the debug-only members): PGameComponent +0x1C, m_stackScreens +0x20, m_mapScreens +0x54,
++//   m_pVirtualKeyboard +0x60, m_bStartNewGame +0x64, PScreenToDeactivate +0x98, PScreenToDeactivateForStartGame/LoadGame +0xA4/+0xA8, GameToLoad +0xAC,
++//   ProfileToDelete +0xB0, NumberSaveGames +0xBC, InstallationPauseStartTime +0xD0, InstallationPaused +0xD8, FinalInstallationNeverPause +0xD9;
++//   CUserProfileManager ProfileName +0x08 / UseNewProfileValues +0x0C; CNewFrontendGameComponent m_bCreateGame +0x29, m_pTextBank +0x60 (Ego_r.pdb 41 /
++//   96); CActionParamString Value +0x08.
++// Shape: frame-pointer size TU (`optimize("s")` + `("y",off)`, as the other CFrontEndManager rows). The case holding the merged "go forward" tail is the
++//   first in the switch (0x13A); CWideString::operator== is the forced-inline PData test + Compare_Unsigned16Array (0x0040F0A0, bool); the game component
++//   of 0x0F is a local; the 0xD7 parameter is a CActionParamString* (its &Value is a spilled CSE, as retail).
++#define FABLE_RETAIL_STLP_STACK_TOP_POP
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28
++#define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_CFRONTENDMANAGER_SAVEDGAMES
++#define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
++#define FABLE_RETAIL_CFRONTENDMANAGER_REFRESHAVAILABLEPROFILES
++#define FABLE_RETAIL_CFRONTENDMANAGER_UPDATE
++#define FABLE_RETAIL_CFRONTENDMANAGER_VIRTUALKEYBOARD
++#define FABLE_RETAIL_CMANAGER
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILENAME_MEMBER
++#define FABLE_RETAIL_PROFILE_SAVE_PASS33
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_PROFILEACTIONS
++#define FABLE_RETAIL_CFRONTENDMANAGER_ACTION
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
++#define FABLE_RETAIL_CVIRTUALKEYBOARD
++#define FABLE_RETAIL_CVIRTUALKEYBOARD_INLINE_STATE
+ #define FABLE_RETAIL_CTBASESINGLETON_ISALLOCATED
+ #define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+-#include "engine/CTBaseSingleton.h"          // PClass 0x013CA818 (CFileInstaller); Get 0x00404440 / 0x0040D2A0
+-
+-namespace NGameText {
+-class CDataBank
+-{
+-public:
+-    const CWideString GetTextBySymbol(const CCharString& symbol) const;   // 0x009C95E0
+-};
+-}
+-
+-// NF230 (2026-11-22, q12622): the row-local CNewFrontendGameComponent model (slot 4 `v04`, m_bCreateGame +0x29, m_pTextBank +0x60,
+-//   ResetAttractModeTimer) and the stand-in ?g_pNewFrontendGameComponent@@3PAVCNewFrontendGameComponent@@A -> engine/CNewFrontendGameComponent.h:
+-//   0x013B871C is the private static ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (Ego_d.pdb LF_STMEMBER private; the header's spelling) read through
+-//   the inline Get() (FableWin.pdb ?Get@CNewFrontendGameComponent@@SIPAV1@XZ); the bank through GetTextBank() (FableWin.pdb
+-//   ?GetTextBank@CNewFrontendGameComponent@@QBEABVCDataBank@NGameText@@XZ); 0x0F's slot 4 + `m_bCreateGame = true` is the inline
+-//   StartGame() (Ego_r.pdb ?StartGame@CNewFrontendGameComponent@@QAEXXZ, the NF76 STARTGAME opt-in, as 0x00599E3F); 0x128's slot 4 is the
+-//   public override SetQuit() (FableWin.pdb ?SetQuit@CNewFrontendGameComponent@@UAEXXZ; retail RTTI vtable slot 4 = 0x00430340: opt-in);
+-//   ResetAttractModeTimer from its opt-in (Ego_r + FableWin ?ResetAttractModeTimer@CNewFrontendGameComponent@@QAEXXZ 0x0042DBEE).
+ #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_STARTGAME
++#define FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
++#define FABLE_RETAIL_CFRONTENDMANAGER_GOTOPREVIOUSSCREEN
+ #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_RESETATTRACTMODETIMER
+ #define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_SETQUIT
++#define FABLE_RETAIL_NGAMETEXT_CONSTRUCTSTRING
++#include "stlport/fable_containers.h"
++#include "stlport/fable_map.h"
++#include "stlport/fable_deque.h"
++#include "fable_string.h"
++#include "engine/CFrontEndManager.h"
++#include "engine/NUISystem_CManager.h"
++#include "engine/CUserProfileManager.h"
++#include "engine/CVirtualKeyboard.h"
++#include "engine/CTBaseSingleton.h"
++#include "engine/CFileInstaller.h"
+ #include "engine/CNewFrontendGameComponent.h"
+-
+-class CVirtualKeyboard
+-{
+-public:
+-    void Cancel();                                        // 0x00851860
+-    void Confirm();                                       // 0x00851920
+-};
+-
+-enum FRONTEND_SCREEN { FRONTEND_SCREEN_0 = 0 };
+-
+-namespace NUISystem { class CComponent; }
+-NUISystem::CComponent*& __fastcall ScreenSlotStandIn(void* map, long key);   // stand-in helper (no retail counterpart)
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for map<FRONTEND_SCREEN, CComponent*>::operator[] (0x0059B5D7, a COMDAT of this TU in retail): it
+-// reads the key by value and keeps no pointer to it, so every screen-key temporary can share one frame word.
+-template <> __declspec(noinline) NUISystem::CComponent*& std::map<FRONTEND_SCREEN, NUISystem::CComponent*>::operator[](const FRONTEND_SCREEN& key)
+-{
+-    return ScreenSlotStandIn(this, key);
+-}
+-#pragma auto_inline(on)
+-
++#include "engine/GFGetTime.h"
++#include "engine/NUISystem_CAction.h"
++#include "engine/NUISystem_CActionParamString.h"
++#include "engine/NGameText_CDataBank.h"
++#include "engine/NUISystem_CText.h"
++#pragma optimize("y", off)
++#pragma optimize("s", on)
+ namespace NUISystem {
+-
+-class CActionParam;
+-class CActionParamString
+-{
+-public:
+-    unsigned char _pad00[8];
+-    CWideString   Value;                                  // +0x08
+-};
+-class CAction
+-{
+-public:
+-    long                      ActionType;                 // +0x00
+-    std::list<CActionParam*>  UIActionParams;             // +0x04
+-};
+-#include "engine/CCountedPointer.h"
+-
+-class CComponent
+-{
+-public:
+-    virtual void v00(); virtual void v01(); virtual void v02();
+-    virtual CComponent* FindChild(CCharString name);      // slot 3 (+0x0C)
+-    virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+-    virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21();
+-    virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
+-    virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33();
+-    virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
+-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45();
+-    virtual void v46(); virtual void v47();
+-    virtual void SetCurrentState(long state);             // slot 48 (+0xC0)
+-    virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54();
+-    virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60();
+-    virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66();
+-    virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72();
+-    virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78();
+-    virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84();
+-    virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual void v89(); virtual void v90();
+-    virtual void v91(); virtual void v92(); virtual void v93(); virtual void v94(); virtual void v95(); virtual void v96();
+-    virtual void v97(); virtual void v98(); virtual void v99(); virtual void v100(); virtual void v101(); virtual void v102();
+-    virtual void v103(); virtual void v104(); virtual void v105(); virtual void v106(); virtual void v107(); virtual void v108();
+-    virtual void v109(); virtual void v110(); virtual void v111(); virtual void v112(); virtual void v113(); virtual void v114();
+-    virtual void v115(); virtual void v116(); virtual void v117(); virtual void v118(); virtual void v119(); virtual void v120();
+-    virtual void v121(); virtual void v122(); virtual void v123(); virtual void v124(); virtual void v125(); virtual void v126();
+-    virtual void v127(); virtual void v128(); virtual void v129(); virtual void v130(); virtual void v131(); virtual void v132();
+-    virtual void v133(); virtual void v134(); virtual void v135(); virtual void v136(); virtual void v137(); virtual void v138();
+-    virtual void v139(); virtual void v140(); virtual void v141(); virtual void v142(); virtual void v143();
+-    virtual void SetText(const CWideString& text, bool a, bool b);   // slot 144 (+0x240)
+-};
+-
+-class CScreenStack
+-{
+-public:
+-    CComponent*& top();                                   // 0x0059B039 (std::stack<CComponent*>::top)
+-};
+-
+-class CFrontEndManager
+-{
+-public:
+-    unsigned char                          _pad00[0x1c];
+-    CNewFrontendGameComponent*             PGameComponent;                    // +0x1C
+-    CScreenStack                           m_stackScreens;                    // +0x20
+-    unsigned char                          _pad24[0x54 - 0x24];
+-    std::map<FRONTEND_SCREEN, CComponent*> m_mapScreens;                      // +0x54
+-    CVirtualKeyboard*                      m_pVirtualKeyboard;                // +0x60
+-    bool                                   m_bStartNewGame;                   // +0x64
+-    unsigned char                          _pad65[0x98 - 0x65];
+-    CComponent*                            PScreenToDeactivate;               // +0x98
+-    unsigned char                          _pad9c[0xa4 - 0x9c];
+-    CComponent*                            PScreenToDeactivateForStartGame;   // +0xA4
+-    CComponent*                            PScreenToDeactivateForLoadGame;    // +0xA8
+-    CWideString                            GameToLoad;                        // +0xAC
+-    CWideString                            ProfileToDelete;                   // +0xB0
+-    unsigned char                          _padb4[0xbc - 0xb4];
+-    unsigned long                          NumberSaveGames;                   // +0xBC
+-    unsigned char                          _padc0[0xd0 - 0xc0];
+-    double                                 InstallationPauseStartTime;        // +0xD0
+-    bool                                   InstallationPaused;                // +0xD8
+-    bool                                   FinalInstallationNeverPause;       // +0xD9
+-
+-    protected:
+-    void SetScoreboardOptionsFromProfile();
+-    public:
+-                       // 0x005963DB
+-    void GotoNextScreen(CComponent* screen, bool clearStack);     // 0x00596763
+-    void GotoSpecificPreviousScreen(CComponent* screen);          // 0x0059686D
+-protected:
+-    // NF75 (round 7, land1117fu q10937 / q10938): Ego_r.pdb / FableWin.pdb protected (IAEJXZ; engine/CFrontEndManager.h
+-    //   REFRESHAVAILABLEPROFILES), the spellings the self rows 0x00596CCE / 0x00597006 now define; were public (QAE).
+-    long RefreshAvailableProfiles();                              // 0x00596CCE
+-    long RefreshAvailableProfilesForDelete();                     // 0x00597006
+-    // NF78 (round 7, q10954): GotoProfileMenu and DoPressStart are protected in Ego_r.pdb / FableWin.pdb (IAEXXZ); were public (QAE).
+-    void GotoProfileMenu();                                       // 0x00597B20
+-    void DoPressStart();                                          // 0x00599D5C
+-    // NF81 (round 7, q10982 / q10983): Ego_r.pdb / FableWin.pdb protected (?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ,
+-    //   ?LoadProfile@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z); were public (QAE). Access only.
+-    void GotoNewProfileScreen();                                  // 0x00595845
+-    void LoadProfile(const CWideString& name);                    // 0x0059899A
+-public:
+-    void GotoPreviousScreen(bool all);                            // 0x00597BF2
+-    protected: long RefreshAvailableSavedGamesForProfile(); public:                  // 0x00598463
+-    void Action(const CCountedPointer<CAction>& action);
+-};
+-
+-void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
++void CFrontEndManager::Action(CCountedPointer<CAction>& action)
+ {
+     InstallationPauseStartTime = GFGetTime();
+     if (!InstallationPaused && !FinalInstallationNeverPause && CTBaseSingleton<CFileInstaller>::IsAllocated())
+@@ -272,7 +78,7 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+         CTBaseSingleton<CFileInstaller>::Get().Pause();
+         InstallationPaused = true;
+     }
+-    switch (action->ActionType)
++    switch ((long)action->ActionType)
+     {
+     case 0x13a:
+         GotoNextScreen(m_mapScreens[(FRONTEND_SCREEN)0x1a], false);
+@@ -312,7 +118,7 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+         {
+             CActionParamString* parameter = (CActionParamString*)action->UIActionParams.back();
+             PScreenToDeactivateForLoadGame = m_stackScreens.top();
+-            PScreenToDeactivateForLoadGame->SetCurrentState(0);
++            PScreenToDeactivateForLoadGame->ChangeState(0);
+             GameToLoad = parameter->Value;
+         }
+         break;
+@@ -326,7 +132,7 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+             m_bStartNewGame = true;
+             CUserProfileManager::Get().Save();
+             PScreenToDeactivateForStartGame = m_stackScreens.top();
+-            PScreenToDeactivateForStartGame->SetCurrentState(0);
++            PScreenToDeactivateForStartGame->ChangeState(0);
+         }
+         break;
+     case 0x43:
+@@ -369,7 +175,7 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+             if (title)
+             {
+                 CWideString text = CNewFrontendGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_DELETE_PROFILE");
+-                title->SetText(text + L" " + parameter->Value, true, true);
++                ((CText*)title)->SetValue(text + L" " + parameter->Value, true, true);
+             }
+             GotoNextScreen(m_mapScreens[(FRONTEND_SCREEN)0x0a], false);
+         }
+@@ -386,7 +192,7 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+             {
+                 CWideString text = CNewFrontendGameComponent::Get()->GetTextBank().GetTextBySymbol("TEXT_GUI_MENU_INVALID_SAVE");
+                 NGameText::ConstructString(text, parameter->Value);
+-                message->SetText(text, true, true);
++                ((CText*)message)->SetValue(text, true, true);
+             }
+         }
+         GotoNextScreen(m_mapScreens[(FRONTEND_SCREEN)0x10], false);
+@@ -440,3 +246,5 @@ void CFrontEndManager::Action(const CCountedPointer<CAction>& action)
+ }
+ 
+ }
++
++#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7, insert 0x0059B559) are compiled with the frame pointer omitted
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_BuildComponents_00598a1c.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_BuildComponents_00598a1c.cpp
+index d19c51b119..435005e613 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_BuildComponents_00598a1c.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_BuildComponents_00598a1c.cpp
+@@ -22,10 +22,11 @@
+ //   LoadProfile 0x0059899A, InitScreenStack 0x0059672A, free 0x00BFEA14.
+ #include "fable_compiler.h"
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+-#pragma optimize("s", on)
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+ #define FABLE_RETAIL_CREDEFINERLIST_SETACCEPTBUTTON
+@@ -42,6 +43,7 @@
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+ #define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FORCEINLINE
+ #include "stlport/fable_containers.h"
+ #include "engine/CDisplayManager.h"
+ #include "engine/CUserProfileManager.h"
+@@ -60,6 +62,50 @@
+ #include "stlport/fable_map.h"
+ #include "engine/CFrontEndManager.h"
+ 
++// Fidelity: scaffolding, not retail. vector<CCharString>'s and vector<CWideString>'s members have their homes in other objects: ~vector 0x00414EA0 and 0x00412130, _M_clear
++// 0x00433040, _M_insert_overflow 0x00433530, push_back 0x0044BFF0 (speed code) and erase 0x0043336A (size code with a frame pointer); the range _Destroy is 0x00414E00. A template
++// member takes the setting that holds at the end of its unit, so the shared bodies would give other bytes than the homes. These are the same bodies, compiled
++// at their own point with the home's setting; every copy equals its home.
++#pragma optimize("", on)
++namespace std {
++template<> inline void _Destroy(CCharString* p) { p->CCharString::~CCharString(); }   // named, so that no unused deleting destructor comes with it
++template<> void __fastcall _Destroy<CCharString*>(CCharString* first,CCharString* last);   // 0x00414E00
++inline void DestroyNames(CCharString* first,CCharString* last) { for(;first!=last;++first) _Destroy(&*first); }
++template<> inline vector<CCharString>::~vector() { DestroyNames(this->_M_start,this->_M_finish); }
++template<> inline void vector<CCharString>::_M_clear() { DestroyNames(this->_M_start,this->_M_finish); this->_M_end_of_storage.deallocate(this->_M_start,this->_M_end_of_storage._M_data-this->_M_start); }
++template<> inline void vector<CCharString>::_M_insert_overflow(iterator position,const CCharString& x,const __false_type&,size_type fillLength,bool atEnd)
++{
++    const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
++    CCharString* newStart=this->_M_end_of_storage.allocate(len);
++    CCharString* newFinish=__uninitialized_copy(this->_M_start,position,newStart,__false_type());
++    if(fillLength==1) {_Construct(newFinish,x);++newFinish;}
++    else newFinish=__uninitialized_fill_n(newFinish,fillLength,x,__false_type());
++    if(!atEnd) newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,__false_type());
++    _M_clear();_M_set(newStart,newFinish,newStart+len);
++}
++template<> __declspec(noinline) inline void vector<CCharString>::push_back(const CCharString& x)
++{
++    if(this->_M_finish!=this->_M_end_of_storage._M_data) {
++        _Construct(this->_M_finish,x);
++        ++this->_M_finish;
++    } else _M_insert_overflow(this->_M_finish,x,__false_type(),1,true);
++}
++#pragma optimize("s", on)
++#pragma optimize("y", off)
++template<> __declspec(noinline) inline vector<CCharString>::iterator vector<CCharString>::erase(iterator first,iterator last)
++{
++    iterator source=last;
++    iterator result=first;
++    for(ptrdiff_t count=this->_M_finish-source;count>0;--count) { *result=*source;++source;++result; }
++    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
++}
++#pragma optimize("y", on)
++#pragma optimize("s", off)
++template<> inline void _Destroy(CWideString* p) { p->CWideString::~CWideString(); }
++template<> inline vector<CWideString>::~vector() { _Destroy(this->_M_start,this->_M_finish); }
++}
++#pragma optimize("s", on)
++
+ using NUISystem::CComponent;
+ using NUISystem::CText;
+ using NUISystem::CSlider;
+@@ -267,4 +313,5 @@ void NUISystem::CFrontEndManager::BuildComponents(bool showMediaPlayerError)
+         LoadProfile(CUserProfileManager::Get().GetProfileName());
+         InitScreenStack(m_mapScreens[FRONTEND_SCREEN_MAIN_MENU]);
+     }
+-}
+\ No newline at end of file
++}
++#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+index 5f390fa02a..3770af3db8 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp
+@@ -1,115 +1,40 @@
+-// NUISystem::CFrontEndManager::CFrontEndManager() -- construct the front-end manager: observer base, containers, and cleared screen / profile / installation state
++// NUISystem::CFrontEndManager::CFrontEndManager() -- construct the front-end manager: observer base, containers, and cleared screen / profile /
++//   installation state.
+ // Leaf: ??0CFrontEndManager@NUISystem@@QAE@XZ
+ // Retail: Fable.exe @ 0x005953E2, 203 bytes, returns this.
+-// Body: CObserver() base (0x0052D9E0, 0x14 bytes); vptr 0x012521A8 (RTTI CFrontEndManager : CObserver); member ctors in
+-// declaration order: MediaPlayerErrorString (CWideString() 0x0099AED0), UIActionParams (the _List_base ctor 0x0042AB01 of its std::list, with a
+-// default allocator temporary), m_stackScreens (stack ctor 0x0059B310), m_vComponents (inline zero), m_mapScreens (map ctor
+-// 0x0059B32A), m_pVirtualKeyboard = 0, m_bStartNewGame = false, the four file vectors (inline zero), the screen pointers
+-// and GoToKeyboard cleared, GameToLoad / ProfileToDelete (CWideString()), m_bQuitFromGame = false, Signatures (map ctor
+-// 0x00486055), InstallationPaused = FinalInstallationNeverPause = false. PGameComponent, the three block / save counts and
+-// InstallationPauseStartTime are left uninitialised, as retail.
+-// Layout: Ego_r.pdb CFrontEndManager member order with STLport sizes (list 4, deque 0x28, vector 0xc, map 0xc): the matched
+-// rows' m_stackScreens +0x20, m_bStartNewGame +0x64, PScreenToDeactivate +0x98, GoToKeyboard +0xa0, Signatures +0xc4.
+-// Opt: size TU (unaligned entry); the two upper vectors are zeroed through `lea eax` by the size optimiser. Shape: the
+-// vector ctor is STLport's (allocator argument, _M_end_of_storage an _STLP_alloc_proxy built by its own ctor): with a plain
+-// three-member init list the next lea for m_mapScreens is scheduled one store earlier.
+-// Pick-any: ??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z (unreferenced: its call of the base constructor is expanded here, as in retail) equals the copy of the landed 0x0041E3F6.
++// Body: CObserver() base (0x0052D9E0, 0x14 bytes); vptr 0x012521A8 (RTTI CFrontEndManager : CObserver); member ctors in declaration order:
++//   MediaPlayerErrorString (CWideString() 0x0099AED0), UIActionParams (the _List_base ctor 0x0042AB01 of its std::list, with a default allocator
++//   temporary), m_stackScreens (stack ctor 0x0059B310), m_vComponents (inline zero), m_mapScreens (map ctor 0x0059B32A), m_pVirtualKeyboard = 0,
++//   m_bStartNewGame = false, the four file vectors (inline zero), the screen pointers and GoToKeyboard cleared, GameToLoad / ProfileToDelete
++//   (CWideString()), m_bQuitFromGame = false, Signatures (map ctor 0x00486055), InstallationPaused = FinalInstallationNeverPause = false. PGameComponent,
++//   the three block / save counts and InstallationPauseStartTime are left uninitialised, as retail.
++// Layout: Ego_r.pdb CFrontEndManager member order with STLport sizes (list 4, deque 0x28, vector 0xc, map 0xc): the matched rows' m_stackScreens +0x20,
++//   m_bStartNewGame +0x64, PScreenToDeactivate +0x98, GoToKeyboard +0xa0, Signatures +0xc4.
++// Opt: size TU (unaligned entry); the two upper vectors are zeroed through `lea eax` by the size optimiser. Shape: the vector ctor is STLport's
++//   (allocator argument, _M_end_of_storage an _STLP_alloc_proxy built by its own ctor): with a plain three-member init list the next lea for m_mapScreens
++//   is scheduled one store earlier.
++// Pick-any: ??0?$list@PAVCActionParam@NUISystem@@V?$allocator@PAVCActionParam@NUISystem@@@std@@@std@@QAE@ABV?$allocator@PAVCActionParam@NUISystem@@@1@@Z
++//   (unreferenced: its call of the base constructor is expanded here, as in retail) equals the copy of the landed 0x0041E3F6.
++#define FABLE_RETAIL_STLP_DEQUE_COPY_CTOR
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_FLASH_MAP_CTOR_DECL_PASS30
++#define FABLE_RETAIL_STLP_DEQUE_ALLOCATOR_CTOR
++#define FABLE_RETAIL_STLP_DEQUE_DTOR_DECL_ONLY
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CFrontEndManager.h"
+ #pragma optimize("s", on)
+-class CWideString {
+-public:
+-    void* PStringData;
+-    CWideString();                                       // 0x0099AED0
+-};
+-class CCharString { public: void* PStringData; };
+-class CDateAndTime;
+-class CVirtualKeyboard;
+-class CNewFrontendGameComponent;
+-enum FRONTEND_SCREEN { FRONTEND_SCREEN_NONE };
+-namespace std {
+-template <class T> class allocator {
+-public:
+-    allocator() {}
+-};
+-template <class T, class A> class _List_base {
+-public:
+-    void* _M_node;
+-    _List_base(const A& a);                              // 0x0042AB01 for NUISystem::CActionParam*
+-};
+-template <class T, class A = allocator<T> > class list : public _List_base<T, A> {
+-public:
+-    explicit list(const A& a = A()) : _List_base<T, A>(a) {}
+-};
+-template <class T, class A = allocator<T> > class deque {
+-public:
+-    unsigned char _body[0x28];
+-};
+-template <class T, class C = deque<T> > class stack {
+-public:
+-    C c;
+-    stack();                                             // 0x0059B310 for NUISystem::CComponent*
+-};
+-template <class T, class A> struct _STLP_alloc_proxy {
+-    T _M_data;
+-    _STLP_alloc_proxy(const A&, T p) : _M_data(p) {}
+-};
+-template <class T, class A = allocator<T> > class vector {
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    _STLP_alloc_proxy<T*, A> _M_end_of_storage;
+-    explicit vector(const A& a = A()) : _M_start(0), _M_finish(0), _M_end_of_storage(a, (T*)0) {}
+-};
+-template <class K, class V> class map {
+-public:
+-    void* _body[3];
+-    map();                                               // 0x0059B32A (FRONTEND_SCREEN) / 0x00486055 (CWideString)
+-};
+-}
+ namespace NUISystem {
+-class CActionParam;
+-class CComponent;
+-class CObserver {
+-public:
+-    unsigned char _body[0x10];
+-    CObserver();                                         // 0x0052D9E0
+-    virtual ~CObserver();
+-};
+-class CFrontEndManager : public CObserver {
+-public:
+-    CWideString                                 MediaPlayerErrorString;          // +0x14
+-    std::list<CActionParam*>                    UIActionParams;                  // +0x18
+-    CNewFrontendGameComponent*                  PGameComponent;                  // +0x1c
+-    std::stack<CComponent*>                     m_stackScreens;                  // +0x20
+-    std::vector<CComponent*>                    m_vComponents;                   // +0x48
+-    std::map<FRONTEND_SCREEN, CComponent*>      m_mapScreens;                    // +0x54
+-    CVirtualKeyboard*                           m_pVirtualKeyboard;              // +0x60
+-    bool                                        m_bStartNewGame;                 // +0x64
+-    std::vector<CDateAndTime>                   m_vFileTimes;                    // +0x68
+-    std::vector<CCharString>                    FileRegionNames;                 // +0x74
+-    std::vector<CCharString>                    FileRegionMiniMapNames;          // +0x80
+-    std::vector<long>                           FilePlayTimes;                   // +0x8c
+-    CComponent*                                 PScreenToDeactivate;             // +0x98
+-    CComponent*                                 PScreenToActivate;               // +0x9c
+-    bool                                        GoToKeyboard;                    // +0xa0
+-    CComponent*                                 PScreenToDeactivateForStartGame; // +0xa4
+-    CComponent*                                 PScreenToDeactivateForLoadGame;  // +0xa8
+-    CWideString                                 GameToLoad;                      // +0xac
+-    CWideString                                 ProfileToDelete;                 // +0xb0
+-    unsigned long                               BlocksOnUNeeded;                 // +0xb4
+-    unsigned long                               BlocksOnTNeeded;                 // +0xb8
+-    unsigned long                               NumberSaveGames;                 // +0xbc
+-    bool                                        m_bQuitFromGame;                 // +0xc0
+-    std::map<CWideString, bool>                 Signatures;                      // +0xc4
+-    double                                      InstallationPauseStartTime;      // +0xd0
+-    bool                                        InstallationPaused;              // +0xd8
+-    bool                                        FinalInstallationNeverPause;     // +0xd9
+-    CFrontEndManager();
+-    virtual ~CFrontEndManager();
+-};
+ CFrontEndManager::CFrontEndManager()
+     : m_pVirtualKeyboard(0), m_bStartNewGame(false), PScreenToDeactivate(0), PScreenToActivate(0), GoToKeyboard(false),
+       PScreenToDeactivateForStartGame(0), PScreenToDeactivateForLoadGame(0), m_bQuitFromGame(false),
+       InstallationPaused(false), FinalInstallationNeverPause(false)
+ {
+ }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp
+index 945e6f99fc..3d47efb370 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_DoPressStart_00599d5c.cpp
+@@ -9,156 +9,12 @@
+ // handing the frontend's last active joystick (CNewFrontendGameComponent::Get() 0x013B871C, +0x140) to
+ // CGameJoystickManager::Get() (0x0049BB90).SetMainPlayerJoystickDeviceNumber (0x0049BB30); ~vector<CWideString>
+ // (0x00412130) closes the function.
+-// Shape: frame-pointer size TU (`optimize("s")` + `("y",off)`, as the landed GotoProfileMenu); the single-profile
++// Shape: size TU (`optimize("s")`) with the unwind frame; the single-profile
+ // test is a named bool, so the GetProfileDir temporary's construction flag sits in a frame word ([ebp-8], zeroed at
+ // entry) and the result in a frame byte ([ebp-1]); the screen key temporary reuses the dead string slot.
+ // Layout: m_mapScreens +0x54 as the landed CFrontEndManager rows; CUserProfileManager UseNewProfileValues +0x0C
+ // (Ego_r.pdb); CNewFrontendGameComponent LastActiveJoystickDeviceNumber at retail +0x140 (Ego_r.pdb +0x148).
+ // Leaf: ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+-
+-class CWideString
+-{
+-public:
+-    void* PData;
+-    ~CWideString();                                       // 0x0099B510
+-};
+-
+-namespace std {
+-template <class T> class allocator;                                // NF35: STLport vector<T, allocator<T> > (Ego_r/FableWin ??1?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@QAE@XZ)
+-template <class T, class A = allocator<T> > class vector
+-{
+-public:
+-    T* _M_start;
+-    T* _M_finish;
+-    T* _M_end_of_storage;
+-    vector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+-    ~vector();                                            // 0x00412130 for CWideString (same-TU body below)
+-    T* begin() const { return _M_start; }
+-    bool empty() const { return _M_start == _M_finish; }
+-    unsigned int size() const { return (unsigned int)(_M_finish - _M_start); }
+-    T& operator[](unsigned int n) const { return *(begin() + n); }
+-};
+-template <class T> struct less { };                              // NF35: STLport 4.6 map takes four template arguments
+-template <class T1, class T2> struct pair { };                   //   (?$map@..U?$less@..@std@@V?$allocator@U?$pair@$$CB..@std@@@5@@std@@,
+-template <class T> class allocator { };                          //   Ego_r/FableWin + stlport/fable_map.h); declarations only
+-template <class K, class V, class C = less<K>, class A = allocator<pair<const K, V> > > class map
+-{
+-public:
+-    void* _body[3];
+-    V& operator[](const K& key);                          // 0x0059B5D7 for <FRONTEND_SCREEN, CComponent*>
+-};
+-}
+-
+-extern "C" void __cdecl free(void* block);
+-
+-#pragma auto_inline(off)
+-// Same-TU body of the vector<CWideString> destructor COMDAT (0x00412130): destroy the names, free the block (a
+-// declared-only destructor would also take the vector's address).
+-template <> __declspec(noinline) std::vector<CWideString>::~vector()
+-{
+-    for (CWideString* name = _M_start; name != _M_finish; ++name)
+-        name->~CWideString();
+-    if (_M_start)
+-        free(_M_start);
+-}
+-#pragma auto_inline(on)
+-
+-class CUserProfileManager
+-{
+-public:
+-    unsigned char _pad00[0x0c];
+-    bool UseNewProfileValues;                             // +0x0C
+-    CWideString GetProfileDir(const CWideString& name, bool create);   // 0x004082D0
+-    void Apply();                                         // 0x0040BC80
+-public:
+-    static CUserProfileManager& __fastcall Get();   // 0x0040D2A0
+-};
+-
+-template <class T> class CTBaseSingleton
+-{
+-public:
+-    static T& __fastcall Get();                           // 0x0040D2A0 for CUserProfileManager
+-};
+-
+-class CGameJoystickManager
+-{
+-public:
+-    static CGameJoystickManager& __fastcall Get();        // 0x0049BB90
+-    void SetMainPlayerJoystickDeviceNumber(long device);  // 0x0049BB30
+-};
+-
+-// NF229 (2026-11-22, q12616): 0x013B871C is ?m_pNewFrontendGameComponent@CNewFrontendGameComponent@@0PAV1@A (private static) read
+-//   through the header's inline CNewFrontendGameComponent::Get() (FableWin.pdb ?Get@CNewFrontendGameComponent@@SIPAV1@XZ), the device
+-//   number (+0x140) through the inline GetLastActiveJoystickDeviceNumber() (FableWin.pdb ?GetLastActiveJoystickDeviceNumber@CNewFrontendGameComponent@@QBEJXZ
+-//   + the retail read 0x00599E20; new header opt-in); was the row-local CNewFrontendGameComponent model and the stand-in
+-//   ?g_pNewFrontendGameComponent@@3PAVCNewFrontendGameComponent@@A.
+-#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_GETLASTACTIVEJOYSTICKDEVICENUMBER
+-#include "engine/CNewFrontendGameComponent.h"
+-
+-enum FRONTEND_SCREEN { FRONTEND_SCREEN_0 = 0 };
+-
+-namespace NUISystem {
+-class CComponent;
+-class CFrontEndManager
+-{
+-public:
+-    unsigned char                          _pad00[0x54];
+-    std::map<FRONTEND_SCREEN, CComponent*> m_mapScreens;  // +0x54
+-    void GetProfileNames(std::vector<CWideString>& names);    // 0x005955AB (same-TU stand-in below)
+-    bool VerifySignatureCached(const CWideString& filename);   // 0x005957D9
+-    void GotoNextScreen(CComponent* screen, bool clearStack);  // 0x00596763
+-protected:
+-    // NF81 (round 7, q10982 / q10983): both protected in Ego_r.pdb / FableWin.pdb (?GotoNewProfileScreen@CFrontEndManager@NUISystem@@IAEXXZ
+-    //   0x006030E9 / 0x0201D7DE, ?LoadProfile@CFrontEndManager@NUISystem@@IAEXABVCWideString@@@Z 0x00605197 / 0x02013326); were modelled public.
+-    void GotoNewProfileScreen();                          // 0x00595845
+-    void LoadProfile(const CWideString& name);            // 0x0059899A
+-    // NF78 (round 7, q10954): both protected in Ego_r.pdb / FableWin.pdb (?GotoProfileMenu@CFrontEndManager@NUISystem@@IAEXXZ,
+-    //   ?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ); were modelled public (QAE).
+-    void GotoProfileMenu();                               // 0x00597B20
+-    void DoPressStart();
+-};
+-
+-extern std::vector<CWideString> g_standInProfileScan;   // stand-in data only (no retail counterpart)
+-
+-#pragma auto_inline(off)
+-// Same-TU stand-in for GetProfileNames (0x005955AB, same TU in retail; the real body scans the save directory and
+-// push_backs each profile name): it rewrites the caller's vector words and keeps no pointer to it, so VC7.1 knows the
+-// vector does not escape and keeps its begin pointer in edi across the later calls, as retail does. Declared only,
+-// `profiles` escapes and every use re-reads [ebp-18h] (228 v 227).
+-__declspec(noinline) void CFrontEndManager::GetProfileNames(std::vector<CWideString>& names)
+-{
+-    names._M_start = g_standInProfileScan._M_start;
+-    names._M_finish = g_standInProfileScan._M_finish;
+-    names._M_end_of_storage = g_standInProfileScan._M_end_of_storage;
+-}
+-#pragma auto_inline(on)
+-
+-void CFrontEndManager::DoPressStart()
+-{
+-    std::vector<CWideString> profiles;
+-    GetProfileNames(profiles);
+-    if (profiles.empty())
+-    {
+-        GotoNewProfileScreen();
+-    }
+-    else
+-    {
+-        bool loadDirectly = profiles.size() == 1
+-            && VerifySignatureCached(CUserProfileManager::Get().GetProfileDir(profiles[0], false));
+-        if (loadDirectly)
+-        {
+-            LoadProfile(profiles[0]);
+-            GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_0], true);
+-        }
+-        else
+-        {
+-            GotoProfileMenu();
+-            CUserProfileManager::Get().UseNewProfileValues = true;
+-            CUserProfileManager::Get().Apply();
+-        }
+-    }
+-    CGameJoystickManager::Get().SetMainPlayerJoystickDeviceNumber(CNewFrontendGameComponent::Get()->GetLastActiveJoystickDeviceNumber());
+-}
+-}
++// Flags: /O2 /Oy /W3 /GS
++// Unit: compiled from the source of 0x00596CCE (ui_frontend_manager.obj), which holds this function (Option S).
++#include "../src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp"
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp
+index ecc5891d4f..f2d56f5ac6 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GetProfileNames_005955ab.cpp
+@@ -1,14 +1,11 @@
+ // NUISystem::CFrontEndManager::GetProfileNames(std::vector<CWideString>& names) -- list the profiles: every sub-directory entry of the save directory (skipping "." / ".." and only while the search pattern is not a file) that holds *.bin files contributes its name once per file found
+ // Leaf: ?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z
+-// Naming wave 27 (family pb, DECISIONS_W26 D7): std::vector takes STLport's allocator argument, so push_back names
+-//   0x004128A0's STLport spelling and erase the bound STLport erase 0x00412450; GetProfileNames is protected (Ego_r.pdb /
+-//   FableWin.pdb IAE). Was the allocator-less vector<CWideString> (?push_back@?$vector@VCWideString@@@std@@..) and public.
+ // Flags: /GS
+ // Retail: Fable.exe @ 0x005955AB, 556 bytes, `ret 4`, /GS cookie (0x0139C8A8, __security_check_cookie 0x00BFE9F9) in a
+ // biased frame (`lea ebp,[esp-3D0h]`).
+ // Body: names.erase(begin, end) (0x00412450); pattern = NResourceDirectoryNames::GetSaveDir() (0x0041A540, __fastcall hidden
+ // result) + L"*" (operator+ 0x0099BF30); CAFile::StartFileScan / ScanNextFile (0x00999760 / 0x00999850, __fastcall) over pattern:
+-// fileName(data name) (0x0099B6B0); skip when fileName.ConvertToCharString() (0x0099B2C0) ends with "." (inline length
++// fileName(data name) (0x0099B6B0); skip when fileName.ToCharString() (0x0099B2C0) ends with "." (inline length
+ // difference + inline strcmp) or IsPathFile(pattern) (0x00999A30); else fileName += L"\\" (0x0099B940), SplitPath(fileName,
+ // 0, &dir, 0, 0) (0x00997620), files = CWideString(fileName) (copy 0x0099B720) + L"*.bin" and an inner find loop whose
+ // every hit pushes the OUTER entry's name (SplitPath name part) with the out-of-line push_back (0x004128A0).
+@@ -22,59 +19,7 @@
+ //   (was a free IsPathFile) and the PDB ?ToCharString@CWideString@@QBE?AVCCharString@@XZ (Ego_r 0x00B02850 / FableWin 0x02F67B80; was the
+ //   made-up ConvertToCharString).
+ // Opt: size TU (`#pragma optimize("s", on)`: the biased /GS frame).
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CCHARSTRING_ENDSWITH
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_SCANNEXTFILE
+-#define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+-#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE
+-#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_OUTOFLINE
+-#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+-#define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
+-#define FABLE_RETAIL_STLP_MAP
+-#include "fable_string.h"
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_map.h"
+-#include "engine/CAFile.h"
+-#include "fable_resource_directories.h"
+-#include "engine/CFrontEndManager.h"
+-
+-namespace NUISystem {
+-void CFrontEndManager::GetProfileNames(std::vector<CWideString>& vProfileNames)
+-{
+-    vProfileNames.clear();
+-    CWideString dir_search_path = NResourceDirectoryNames::GetSaveDir() + L"*";
+-    CAFile::CFileScanInfo scan_info;
+-    wchar_t pathname[262];
+-    bool found_one = CAFile::StartFileScan(dir_search_path, scan_info, pathname);
+-    while (found_one) {
+-        CWideString search_path(pathname);
+-        bool dots;
+-        {
+-            CCharString dot(".");
+-            dots = search_path.ToCharString().EndsWith(dot);
+-        }
+-        if (!dots && !CAFile::IsPathFile(dir_search_path)) {
+-            search_path += L"\\";
+-            CWideString search_directory_name;
+-            CAFile::SplitPath(search_path, 0, &search_directory_name, 0, 0);
+-            CWideString profile_search_path = CWideString(search_path) + L"*.bin";
+-            CAFile::CFileScanInfo profile_scan_info;
+-            wchar_t profile_pathname[262];
+-            bool found_one_profile = CAFile::StartFileScan(profile_search_path, profile_scan_info, profile_pathname);
+-            while (found_one_profile) {
+-                CWideString profileName;
+-                {
+-                    CWideString entry(pathname);
+-                    CAFile::SplitPath(entry, 0, 0, &profileName, 0);
+-                }
+-                vProfileNames.push_back(profileName);
+-                found_one_profile = CAFile::ScanNextFile(profile_search_path, profile_scan_info, profile_pathname);
+-            }
+-        }
+-        found_one = CAFile::ScanNextFile(dir_search_path, scan_info, pathname);
+-    }
+-}
+-}
++// Unit: ui_frontend_manager.obj (Ego_r.pdb and FableWin.pdb both list this function and its three callers there). Compiled from the source of 0x00596CCE, which
++//   holds the four in retail's order (0x005955AB, 0x00596CCE, 0x00597006, 0x00599D5C) (Option S). The object is compiled with /GS: only this function has a buffer,
++//   so only it gets a cookie.
++#include "../src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp"
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GotoNextScreen_00596763.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GotoNextScreen_00596763.cpp
+index 13d27c8b45..ed9c8218e0 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GotoNextScreen_00596763.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_GotoNextScreen_00596763.cpp
+@@ -14,8 +14,6 @@
+ //   NUISystem_CManager.h, NUISystem_CUIMiscThingsDef.h, CDefPointer.h, CASoundManager.h); was a local model of the deque / stack / map /
+ //   CManager / CComponent / CFrontEndManager that bound pop_back, back, push_back and the iterator difference under stand-in spellings.
+ // Opt: size TU (unaligned entry) with a frame pointer (`leave`).
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+ #define FABLE_RETAIL_STLP_STACK_TOP_POP
+ #define FABLE_RETAIL_STLP_STACK_SIZE_PUSH
+ #define FABLE_RETAIL_STLP_DEQUE_PUSH_BACK_OUTOFLINE
+@@ -28,6 +26,8 @@
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_STLP_MAP
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+@@ -38,6 +38,8 @@
+ #include "engine/NUISystem_CUIMiscThingsDef.h"
+ #include "engine/CDefPointer.h"
+ #include "engine/CASoundManager.h"
++#pragma optimize("s", on)
++#pragma optimize("y", off)
+ 
+ namespace NUISystem {
+ void CFrontEndManager::GotoNextScreen(CComponent* pNextScreen, bool clearStack)
+@@ -58,3 +60,5 @@ void CFrontEndManager::GotoNextScreen(CComponent* pNextScreen, bool clearStack)
+     CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward, 1);
+ }
+ }
++
++#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp
+index 2159fe0d63..155eec8cbf 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfilesForDelete_00597006.cpp
+@@ -1,6 +1,6 @@
+ // NUISystem::CFrontEndManager::RefreshAvailableProfilesForDelete() -- rebuild the delete-profile screen's list: one button per saved profile, each carrying a "delete this profile" action; returns the profile count
+ // Leaf: ?RefreshAvailableProfilesForDelete@CFrontEndManager@NUISystem@@IAEJXZ
+-// Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
++// Flags: /O2 /Oy /W3 /GS
+ // Retail: Fable.exe @ 0x00597006, 546 bytes, `ret`; frame-pointer size TU (`#pragma optimize("y", off)` + `("s", on)`).
+ // Body: GetProfileNames(names) (0x005955AB, landed); the delete screen (m_mapScreens[21], map operator[] 0x0059B5D7)
+ // drops its old "UI_FRONTEND_LIST_FOR_PROFILES_FOR_DELETE" child (FindChild, slot 3, CCharString by value; the child gets a
+@@ -12,85 +12,17 @@
+ // (0x0054DAE0) pushed on its UIActionParams (0x0042B646), given to the button (slots 66 and 71) and the button added to
+ // the list (slot 60); y advances by 30. Finally the screen's slot 43, the counted pointers' dtors (0x0059A994, 0x00429160,
+ // 0x004291DE) and ~vector<CWideString> (0x00412130).
+-// Layout: engine/CFrontEndManager.h m_mapScreens +0x54 (local model of the retail class).
++// Layout: engine/CFrontEndManager.h m_mapScreens +0x54.
+ // Shape: retail walks the names with a pointer plus a down counter and keeps the list's Data in ebx; VC7.1 does that only when the
+ //   callees taking a local's address are same-TU bodies that never store it. NF73 (2026-11-17): GetProfileNames 0x005955AB is visible
+-//   (engine/CFrontEndManager.h FABLE_RETAIL_CFRONTENDMANAGER_GETPROFILENAMES_BODY) with the STLport push_back / _M_insert_overflow /
++//   (it stands above in the unit's source) with the STLport push_back / _M_insert_overflow /
+ //   erase(first, last) it calls visible but out of line (PUSHBACK_NOINLINE, OVERFLOW_OUTOFLINE, ERASE_RANGE_NOINLINE), and the counted
+ //   pointers' ReleaseData is visible but out of line (engine/CCountedPointer.h FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_NOINLINE): with
+ //   ReleaseData declared only, 542v546 (0 kept in ebx instead of the list's Data). Every local model of NF51's draft replaced by the shared
+ //   headers; protected per Ego_r.pdb / FableWin.pdb (IAEJXZ; the landed row was public QAEKXZ, its caller 0x0059A238 goes to NAME_FIXES.tsv).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+-//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA (engine/CCountedPointer.h).
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+-// NF75 (round 7, land1117fu q10944): the list pointer is CCountedPointer<NUISystem::CScrollableList> (engine/NUISystem_CScrollableList.h), not
+-//   CCountedPointer<CList>: Ego_d.pdb's ui_frontend_manager.obj (this TU) contributes CCountedPointer<NUISystem::CScrollableList>::ReleaseData /
+-//   ShareData / SetStaticCast<CComponent>, FableWin.pdb has both, and the byte-identical CList pair is 0x00429288 / 0x00429486 (retail has no
+-//   identical-code folding). So 0x0059A994 / 0x0059AA86 now bind the CScrollableList spellings: one name per address.
+-#define FABLE_RETAIL_CCHARSTRING_ENDSWITH
+-#define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_SCANNEXTFILE
+-#define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+-#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+-#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE
+-#define FABLE_RETAIL_CFRONTENDMANAGER_GETPROFILENAMES_BODY
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+-#define FABLE_RETAIL_CFRONTENDMANAGER_SAVEDGAMES
+-#define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
+-#define FABLE_RETAIL_CFRONTENDMANAGER_REFRESHAVAILABLEPROFILES
+-#define FABLE_RETAIL_CMANAGER
+-#define FABLE_RETAIL_CDELETION
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_NOINLINE
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_map.h"
+-#include "engine/CCountedPointer.h"
+-#include "fable_string.h"
+-#include "engine/CFrontEndManager.h"
+-#include "engine/NUISystem_CManager.h"
+-#include "engine/NUISystem_CDeletion.h"
+-#include "engine/NUISystem_CAction.h"
+-#include "engine/NUISystem_EActionType.h"
+-#include "engine/NUISystem_CActionParamString.h"
+-#include "engine/NUISystem_CScrollableList.h"
+-
+-namespace NUISystem {
+-long CFrontEndManager::RefreshAvailableProfilesForDelete()
+-{
+-    std::vector<CWideString> names;
+-    GetProfileNames(names);
+-    CManager* manager = CManager::GetInstance();
+-    CComponent* screen = m_mapScreens[FRONTEND_SCREEN_PROFILES_FOR_DELETE_PC];
+-    CComponent* oldList = screen->FindChild("UI_FRONTEND_LIST_FOR_PROFILES_FOR_DELETE");
+-    if (oldList) {
+-        CDeletion deletion;
+-        deletion.Method = CDeletion::UI_DELETE_THIS_INSTANCE;
+-        oldList->SetDeletion(deletion);
+-    }
+-    CCountedPointer<CComponent> listComponent(manager->CreateComponent("UI_FRONTEND_LIST_FOR_PROFILES_FOR_DELETE", false));
+-    CCountedPointer<CScrollableList> list;
+-    list.SetStaticCast(listComponent);
+-    screen->AddChild(listComponent);
+-    float y = 0.0f;
+-    const unsigned long count = names.size();
+-    for (unsigned long i = 0; i < count; ++i) {
+-        CCountedPointer<CComponent> button(CreateFrontEndButtonComponent(names[i], y, "UI_FRONTEND_BUTTON_FOR_PROFILES_LIST", "", false));
+-        CCountedPointer<CAction> action(new CAction);
+-        CActionParam* param = new CActionParamString(names[i]);
+-        action->ActionType = UI_ACTION_TYPE_GO_TO_DELETE_PROFILE_SCREEN;
+-        action->UIActionParams.push_back(param);
+-        button->AddAction(action);
+-        button->AddActionOnLeftClicked(action);
+-        list->AddChildDynamically(button);
+-        y += 30.0f;
+-    }
+-    screen->Initialise();
+-    return count;
+-}
+-}
++//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes): engine/CCountedPointer.h.
++// Names (NF75): the list pointer is CCountedPointer<NUISystem::CScrollableList>, not CCountedPointer<CList>: Ego_d.pdb's ui_frontend_manager.obj contributes its
++//   ReleaseData / ShareData / SetStaticCast<CComponent>, FableWin.pdb has both; the byte-identical CList pair is 0x00429288 / 0x00429486.
++// Unit: compiled from the source of 0x00596CCE (ui_frontend_manager.obj), which holds this function (Option S).
++#include "../src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp"
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp
+index d84b535610..171d20fe20 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp
+@@ -16,54 +16,67 @@
+ // (0x0054DAE0; UIActionParams push_back 0x0042B646). Finally the menu's slot 43 re-initialises it.
+ // Literals: 0x01252428, 0x0125240C, 0x012523E4, "" 0x0122D70E; 30.0f 0x01248018.
+ // Opt: size TU with a frame pointer (`optimize("s")` + `("y",off)`), as the landed CFrontEndManager rows.
+-// Shape: GetProfileNames 0x005955AB is compiled in this TU in retail and called out of line: its body is visible here
+-//   (engine/CFrontEndManager.h FABLE_RETAIL_CFRONTENDMANAGER_GETPROFILENAMES_BODY), with the STLport push_back / _M_insert_overflow /
+-//   erase(first, last) bodies it calls visible but kept out of line (PUSHBACK_NOINLINE, OVERFLOW_OUTOFLINE, ERASE_RANGE_NOINLINE). VC7.1
+-//   then knows the local vector's address does not escape, so the profile loop is strength-reduced onto an element pointer and a down
++// Shape: GetProfileNames 0x005955AB is in the same object in retail and called out of line: its body stands above in the
++//   unit's source, with the STLport push_back / _M_insert_overflow /
++//   erase(first, last) bodies it calls visible but kept out of line. VC7.1 then knows the local vector's address does not escape, so the profile loop is strength-reduced onto an element pointer and a down
+ //   counter and the frame is retail's 0x64 (NF66's declaration-only port: DIFFER 838v824, frame 0x5C). Local names from Ego_d.pdb;
+ //   `fPosition` is declared before `count` for retail's store order.
+ // Leaf: ?RefreshAvailableProfiles@CFrontEndManager@NUISystem@@IAEJXZ
+ // NF73 (2026-11-17): protected per Ego_r.pdb / FableWin.pdb (IAEJXZ; the landed row was public QAEJXZ, its callers 0x00597B20 /
+ //   0x0059A238 go to NAME_FIXES.tsv); the local models replaced by the shared headers (NF51 / NF66 drafts).
+ // Name fix (agentNF 2026-11-10): 0x004291DE is CCountedPointer<NUISystem::CComponent>::ReleaseData (the destructor is the 5-byte
+-//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes; likewise 0x00429160 = ReleaseData<CAction>, dtor jmp 0x00429B72). The local model's destructor is `{ ReleaseData(); }`
+-//   (engine/CCountedPointer.h FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY shape).
+-// NF51 (2026-11-17): the local CCharString / CWideString / vector / map / CCountedPointer / SActionParamPair / CUserProfileManager /
+-//   CTBaseSingleton / NUISystem::CActionParamString / CAction / CComponent / CList / CManager / CFrontEndManager models and the three
+-//   same-TU stand-ins replaced by the shared headers of the landed twin RefreshAvailableSavedGamesForProfile 0x00598463
+-//   (engine/CFrontEndManager.h FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR); the 8-byte "SActionParamPair" passed to slot 62 is
++//   `jmp` COMDAT 0x00429C53; Ego_r.pdb ??1 is 5 bytes; likewise 0x00429160 = ReleaseData<CAction>, dtor jmp 0x00429B72).
++// The 8-byte "SActionParamPair" passed to slot 62 is
+ //   the NUISystem::CDeletion {Method, AssociatedParents} of SetDeletion (ctors 0x0042BED4 / 0x0042CD84, FableWin.pdb).
+-#pragma optimize("s", on)
+-#pragma optimize("y", off)
+-// NF75 (round 7, land1117fu q10944): the list pointer is CCountedPointer<NUISystem::CScrollableList> (engine/NUISystem_CScrollableList.h), not
+-//   CCountedPointer<CList>: Ego_d.pdb's ui_frontend_manager.obj (this TU) contributes CCountedPointer<NUISystem::CScrollableList>::ReleaseData /
+-//   ShareData / SetStaticCast<CComponent>, FableWin.pdb has both, and the byte-identical CList pair is 0x00429288 / 0x00429486 (retail has no
+-//   identical-code folding). So 0x0059A994 / 0x0059AA86 now bind the CScrollableList spellings: one name per address.
++// Names (NF75): the list pointer is CCountedPointer<NUISystem::CScrollableList>, not CCountedPointer<CList>: Ego_d.pdb's ui_frontend_manager.obj contributes its
++//   ReleaseData / ShareData / SetStaticCast<CComponent>, FableWin.pdb has both; the byte-identical CList pair is 0x00429288 / 0x00429486.
++// Unit: ui_frontend_manager.obj (Ego_r.pdb and FableWin.pdb both list GetProfileNames 0x005955AB and its four callers there). This file holds the five in retail's
++//   order (0x005955AB, 0x00596CCE, 0x00597006, 0x00599D5C, 0x00599E3F); the other four files include it (Option S), so the callers see the body, as in retail, and no
++//   header carries a second copy of it.
++// Opt: the two Refresh functions and Update have a frame pointer (`("y", off)`); GetProfileNames and DoPressStart match without that pragma.
++#define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCHARSTRING_ENDSWITH
++#define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_CAFILE_SCANNEXTFILE
+ #define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+-#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+-#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE
+-#define FABLE_RETAIL_CFRONTENDMANAGER_GETPROFILENAMES_BODY
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_MAP
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+ #define FABLE_RETAIL_CFRONTENDMANAGER_SAVEDGAMES
+ #define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
+ #define FABLE_RETAIL_CFRONTENDMANAGER_REFRESHAVAILABLEPROFILES
++#define FABLE_RETAIL_CFRONTENDMANAGER_VIRTUALKEYBOARD
++#define FABLE_RETAIL_CFRONTENDMANAGER_DOPRESSSTART
+ #define FABLE_RETAIL_CMANAGER
+ #define FABLE_RETAIL_CDELETION
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETTERS
++#define FABLE_RETAIL_CUSERPROFILEMANAGER_SETUSENEWPROFILEVALUES
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_NOINLINE
++#define FABLE_RETAIL_CGAMEJOYSTICKMANAGER_MAINPLAYERJOYSTICK
++#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_GETLASTACTIVEJOYSTICKDEVICENUMBER
++#define FABLE_RETAIL_STLP_STACK_TOP_POP
++#define FABLE_RETAIL_CFRONTENDMANAGER_UPDATE
++#define FABLE_RETAIL_CDEFSTRINGTABLE
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CVIRTUALKEYBOARD
++#define FABLE_RETAIL_CVIRTUALKEYBOARD_INLINE_STATE
++#define FABLE_RETAIL_CTBASESINGLETON_ISALLOCATED
++#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
++#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_STARTGAME
++#include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
++#include "engine/CCountedPointer.h"
+ #include "fable_string.h"
++#include "engine/CAFile.h"
++#include "fable_resource_directories.h"
+ #include "engine/CFrontEndManager.h"
+ #include "engine/NUISystem_CManager.h"
+ #include "engine/NUISystem_CDeletion.h"
+@@ -72,9 +85,99 @@
+ #include "engine/NUISystem_CActionParamString.h"
+ #include "engine/NUISystem_CScrollableList.h"
+ #include "engine/CUserProfileManager.h"
++#include "engine/CGameJoystickManager.h"
++#include "engine/CNewFrontendGameComponent.h"
++#include <wchar.h>
++#include "stlport/fable_deque.h"
++#include "engine/NUISystem_CUIMiscThingsDef.h"
++#include "engine/CDefPointer.h"
++#include "engine/CRGBColour.h"
++#include "engine/CVirtualKeyboard.h"
++#include "engine/CTBaseSingleton.h"
++#include "engine/CFileInstaller.h"
++#include "engine/GFGetTime.h"
++#pragma optimize("s", on)
+ 
++// Fidelity: scaffolding, not retail. vector<CWideString>'s members have the homes 0x00412130 0x00412330 0x00412450 0x004128A0, their helpers 0x0040DD60 and
++// 0x0040E290: speed code, while this unit is size code. A template member takes the setting that holds at the end of its unit, so the shared bodies would give
++// other bytes than the homes. These are the same bodies, compiled at their own point with the homes' setting; every copy equals its home.
++#pragma optimize("", on)
++namespace std {
++template<> inline void _Destroy(CWideString* p) { p->CWideString::~CWideString(); }   // named, so that no unused deleting destructor comes with it
++template<> inline CWideString* __fastcall __copy(CWideString* first,CWideString* last,CWideString* result,const random_access_iterator_tag&,int*)
++{
++    for(int n=last-first;n>0;--n) { *result=*first;++first;++result; }
++    return result;
++}
++template<> inline CWideString* __fastcall __uninitialized_copy(CWideString* first,CWideString* last,CWideString* result,const __false_type&)
++{
++    CWideString* cur=result;
++    for(;first!=last;++first,++cur)
++        _Construct(&*cur,*first);
++    return cur;
++}
++template<> inline vector<CWideString>::~vector() { _Destroy(this->_M_start,this->_M_finish); }
++template<> inline void vector<CWideString>::_M_insert_overflow(iterator position,const CWideString& x,const __false_type&,size_type fillLength,bool atEnd)
++{
++    const size_type oldSize=size();const size_type len=oldSize+(max)(oldSize,fillLength);
++    CWideString* newStart=this->_M_end_of_storage.allocate(len);
++    CWideString* newFinish=__uninitialized_copy(this->_M_start,position,newStart,__false_type());
++    if(fillLength==1) {_Construct(newFinish,x);++newFinish;}
++    else newFinish=__uninitialized_fill_n(newFinish,fillLength,x,__false_type());
++    if(!atEnd) newFinish=__uninitialized_copy(position,this->_M_finish,newFinish,__false_type());
++    _M_clear();_M_set(newStart,newFinish,newStart+len);
++}
++template<> __declspec(noinline) inline void vector<CWideString>::push_back(const CWideString& x)
++{
++    if(this->_M_finish!=this->_M_end_of_storage._M_data) {
++        _Construct(this->_M_finish,x);
++        ++this->_M_finish;
++    } else _M_insert_overflow(this->_M_finish,x,__false_type(),1,true);
++}
++template<> __declspec(noinline) inline vector<CWideString>::iterator vector<CWideString>::erase(iterator first,iterator last)
++{
++    iterator result=__copy_ptrs(last,this->_M_finish,first,__false_type());
++    _Destroy(result,this->_M_finish);this->_M_finish=result;return first;
++}
++}
++#pragma optimize("s", on)
+ namespace NUISystem {
+-
++void CFrontEndManager::GetProfileNames(std::vector<CWideString>& vProfileNames)
++{
++    vProfileNames.clear();
++    CWideString dir_search_path = NResourceDirectoryNames::GetSaveDir() + L"*";
++    CAFile::CFileScanInfo scan_info;
++    wchar_t pathname[262];
++    bool found_one = CAFile::StartFileScan(dir_search_path, scan_info, pathname);
++    while (found_one) {
++        CWideString search_path(pathname);
++        bool dots;
++        {
++            CCharString dot(".");
++            dots = search_path.ToCharString().EndsWith(dot);
++        }
++        if (!dots && !CAFile::IsPathFile(dir_search_path)) {
++            search_path += L"\\";
++            CWideString search_directory_name;
++            CAFile::SplitPath(search_path, 0, &search_directory_name, 0, 0);
++            CWideString profile_search_path = CWideString(search_path) + L"*.bin";
++            CAFile::CFileScanInfo profile_scan_info;
++            wchar_t profile_pathname[262];
++            bool found_one_profile = CAFile::StartFileScan(profile_search_path, profile_scan_info, profile_pathname);
++            while (found_one_profile) {
++                CWideString profileName;
++                {
++                    CWideString entry(pathname);
++                    CAFile::SplitPath(entry, 0, 0, &profileName, 0);
++                }
++                vProfileNames.push_back(profileName);
++                found_one_profile = CAFile::ScanNextFile(profile_search_path, profile_scan_info, profile_pathname);
++            }
++        }
++        found_one = CAFile::ScanNextFile(dir_search_path, scan_info, pathname);
++    }
++}
++#pragma optimize("y", off)
+ long CFrontEndManager::RefreshAvailableProfiles()
+ {
+     std::vector<CWideString> vProfileNames;
+@@ -118,4 +221,143 @@ long CFrontEndManager::RefreshAvailableProfiles()
+     pProfileScreen->Initialise();
+     return count;
+ }
++long CFrontEndManager::RefreshAvailableProfilesForDelete()
++{
++    std::vector<CWideString> names;
++    GetProfileNames(names);
++    CManager* manager = CManager::GetInstance();
++    CComponent* screen = m_mapScreens[FRONTEND_SCREEN_PROFILES_FOR_DELETE_PC];
++    CComponent* oldList = screen->FindChild("UI_FRONTEND_LIST_FOR_PROFILES_FOR_DELETE");
++    if (oldList) {
++        CDeletion deletion;
++        deletion.Method = CDeletion::UI_DELETE_THIS_INSTANCE;
++        oldList->SetDeletion(deletion);
++    }
++    CCountedPointer<CComponent> listComponent(manager->CreateComponent("UI_FRONTEND_LIST_FOR_PROFILES_FOR_DELETE", false));
++    CCountedPointer<CScrollableList> list;
++    list.SetStaticCast(listComponent);
++    screen->AddChild(listComponent);
++    float y = 0.0f;
++    const unsigned long count = names.size();
++    for (unsigned long i = 0; i < count; ++i) {
++        CCountedPointer<CComponent> button(CreateFrontEndButtonComponent(names[i], y, "UI_FRONTEND_BUTTON_FOR_PROFILES_LIST", "", false));
++        CCountedPointer<CAction> action(new CAction);
++        CActionParam* param = new CActionParamString(names[i]);
++        action->ActionType = UI_ACTION_TYPE_GO_TO_DELETE_PROFILE_SCREEN;
++        action->UIActionParams.push_back(param);
++        button->AddAction(action);
++        button->AddActionOnLeftClicked(action);
++        list->AddChildDynamically(button);
++        y += 30.0f;
++    }
++    screen->Initialise();
++    return count;
++}
++#pragma optimize("y", on)
++void CFrontEndManager::DoPressStart()
++{
++    std::vector<CWideString> profiles;
++    GetProfileNames(profiles);
++    if (profiles.empty())
++    {
++        GotoNewProfileScreen();
++    }
++    else
++    {
++        bool loadDirectly = profiles.size() == 1
++            && VerifySignatureCached(CUserProfileManager::Get().GetProfileDir(profiles[0], false));
++        if (loadDirectly)
++        {
++            LoadProfile(profiles[0]);
++            GotoNextScreen(m_mapScreens[static_cast<FRONTEND_SCREEN>(0)], true);
++        }
++        else
++        {
++            GotoProfileMenu();
++            CUserProfileManager::Get().SetUseNewProfileValues(true);
++            CUserProfileManager::Get().Apply();
++        }
++    }
++    CGameJoystickManager::Get().SetMainPlayerJoystickDeviceNumber(CNewFrontendGameComponent::Get()->GetLastActiveJoystickDeviceNumber());
++}
++#pragma optimize("y", off)
++void CFrontEndManager::Update(float fTime)
++{
++    double cur_time = GFGetTime();
++    double time_elapsed = cur_time - InstallationPauseStartTime;
++    double time_for_installation = 2.0;
++    std::map<FRONTEND_SCREEN, CComponent*>::iterator iter;
++    if (time_elapsed >= time_for_installation && InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
++        CTBaseSingleton<CFileInstaller>::Get().Unpause();
++        InstallationPaused = false;
++    }
++    if (GoToKeyboard && m_stackScreens.top()) {
++        if (m_stackScreens.top()->ChangedState() || !m_stackScreens.top()->GetColour().A) {
++            GoToKeyboard = false;
++            LaunchVirtualKeyboard();
++            if (m_stackScreens.top() == m_mapScreens[FRONTEND_SCREEN_PROFILE_ALREADY_EXISTS_MENU])
++                m_stackScreens.pop();
++        }
++    }
++    if (m_pVirtualKeyboard && m_pVirtualKeyboard->IsDone()) {
++        if (!m_pVirtualKeyboard->WasCanceled()) {
++            CWideString previousProfile(CUserProfileManager::Get().GetProfileName());
++            CWideString strProfile = m_pVirtualKeyboard->GetProfileName();
++            std::vector<CWideString> profile_names;
++            GetProfileNames(profile_names);
++            std::vector<CWideString>::iterator it;
++            for (it = profile_names.begin(); it != profile_names.end(); ++it)
++                if (_wcsicmp((*it).GetAsCharArray(), strProfile.GetAsCharArray()) == 0)
++                    break;
++            if (it != profile_names.end()) {
++                CloseVirtualKeyboard(false);
++                LoadProfile(previousProfile);
++                GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_PROFILE_ALREADY_EXISTS_MENU], false);
++                CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward, 1);
++            } else {
++                bool profileCreated = CreateNewProfile(strProfile);
++                CloseVirtualKeyboard(false);
++                if (profileCreated)
++                    GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_MAIN_MENU], true);
++                else {
++                    LoadProfile(previousProfile);
++                    GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_PROFILE_ERROR_PC], false);
++                }
++            }
++        } else {
++            CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundBack, 1);
++            CloseVirtualKeyboard(true);
++        }
++    }
++    for (iter = m_mapScreens.begin(); iter != m_mapScreens.end(); ++iter)
++        if ((*iter).second)
++            (*iter).second->Update(fTime);
++    if (PScreenToDeactivate && (PScreenToDeactivate->ChangedState() || !PScreenToDeactivate->GetColour().A)) {
++        PScreenToActivate->ChangeState(5);
++        CManager::GetInstance()->AddObserver(PScreenToActivate);
++        PScreenToActivate->ObserveAllEvents();
++        PScreenToDeactivate = 0;
++        PScreenToActivate = 0;
++    }
++    if (PScreenToDeactivateForStartGame && (PScreenToDeactivateForStartGame->ChangedState() || !PScreenToDeactivateForStartGame->GetColour().A)
++        && m_bStartNewGame) {
++        PScreenToDeactivateForStartGame = 0;
++        if (InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
++            CTBaseSingleton<CFileInstaller>::Get().Unpause();
++            InstallationPaused = false;
++            FinalInstallationNeverPause = true;
++        }
++        PGameComponent->StartGame();
++    }
++    if (PScreenToDeactivateForLoadGame && (PScreenToDeactivateForLoadGame->ChangedState() || !PScreenToDeactivateForLoadGame->GetColour().A)) {
++        PScreenToDeactivateForLoadGame = 0;
++        if (InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
++            CTBaseSingleton<CFileInstaller>::Get().Unpause();
++            InstallationPaused = false;
++            FinalInstallationNeverPause = true;
++        }
++        PGameComponent->LoadGame(GameToLoad);
++    }
++}
++#pragma optimize("y", on)
+ }
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableSavedGamesForProfile_00598463.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableSavedGamesForProfile_00598463.cpp
+index ea8e60e7ea..645c16d8c3 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableSavedGamesForProfile_00598463.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableSavedGamesForProfile_00598463.cpp
+@@ -37,6 +37,8 @@
+ #define FABLE_RETAIL_CTEXT
+ #define FABLE_RETAIL_CDELETION
+ #define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_OUTOFLINE
++#define FABLE_RETAIL_STLP_TREE_BOUNDS_BODY_PASS22
+ #define FABLE_RETAIL_STLP_MAP
+ #define FABLE_RETAIL_CAFILE
+ #define FABLE_RETAIL_CDISKFILEWIN32
+@@ -46,6 +48,10 @@
+ #define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_CALLED_CTOR
+ #define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA_DECL_ONLY
++#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
++#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
++#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28   // the text comparison is called at its home 0x0040F0A0
++#include "rebuild_abi.h"
+ #include "stlport/fable_containers.h"
+ #include "stlport/fable_map.h"
+ #include "fable_string.h"
+@@ -127,4 +133,5 @@ long CFrontEndManager::RefreshAvailableSavedGamesForProfile()
+     menu->Initialise();
+     return 0;
+ }
+-}
+\ No newline at end of file
++}
++#pragma optimize("y", on)   // the TU's template members (map::operator[] 0x0059B5D7) are compiled with the frame pointer omitted
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp
+index 6a03cd9a56..9fa259532f 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_00599e3f.cpp
+@@ -3,8 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00599E3F, 1017 bytes, ebp frame, `ret 4`.
+ // NF76 port (2026-11-17): self is Ego_r.pdb 0x0060680C ?Update@CFrontEndManager@NUISystem@@QAEXM@Z (queue q10441; the landed self was the
+ //   namespace-less ?Update@CFrontEndManager@@QAEXM@Z on a local model). On engine/CFrontEndManager.h's full-layout branch with the
+-//   0x00596CCE / 0x00597006 macro block (GetProfileNames 0x005955AB visible-noinline, the STLport push_back / overflow / erase bodies
+-//   visible-noinline), plus my overlay opt-ins: CFRONTENDMANAGER_UPDATE (also in this branch) and _VIRTUALKEYBOARD (LaunchVirtualKeyboard,
++//   opt-ins CFRONTENDMANAGER_UPDATE and _VIRTUALKEYBOARD (LaunchVirtualKeyboard,
+ //   GotoNextScreen, CreateNewProfile), STLP_STACK_TOP_POP (stack top/pop over the out-of-line deque back 0x0059B039 / pop_back 0x0059AEE5),
+ //   CTBASESINGLETON_ISALLOCATED / _GET_DECL (CTBaseSingleton<CFileInstaller>), CVIRTUALKEYBOARD_INLINE_STATE (IsDone / WasCanceled),
+ //   CNEWFRONTENDGAMECOMPONENT_STARTGAME (StartGame inline, LoadGame). The made-up EnableInput is the header's
+@@ -13,131 +12,5 @@
+ //   AddObserver / GetMiscThingsDef / PlaySoundW (CManager vtable 0x01230134 slots 2 / 42 / 40) with CUIMiscThingsDef SoundForward / SoundBack.
+ //   Locals as Ego_d.pdb names them (fTime, cur_time, time_elapsed, time_for_installation, iter, previousProfile, strProfile,
+ //   profile_names, it, profileCreated).
+-#pragma optimize("y", off)
+-#pragma optimize("s", on)
+-#define FABLE_RETAIL_CCHARSTRING_ENDSWITH
+-#define FABLE_RETAIL_CAFILE
+-#define FABLE_RETAIL_CAFILE_SCANNEXTFILE
+-#define FABLE_RETAIL_CAFILE_SPLITPATH_WIDE
+-#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_NOINLINE
+-#define FABLE_RETAIL_STLP_VECTOR_OVERFLOW_OUTOFLINE
+-#define FABLE_RETAIL_STLP_VECTOR_ERASE_RANGE_NOINLINE
+-#define FABLE_RETAIL_STLP_STACK_TOP_POP
+-#define FABLE_RETAIL_CFRONTENDMANAGER_GETPROFILENAMES_BODY
+-#define FABLE_RETAIL_CCHARSTRING
+-#define FABLE_RETAIL_CWIDESTRING
+-#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
+-#define FABLE_RETAIL_CFRONTENDMANAGER_SAVEDGAMES
+-#define FABLE_RETAIL_CFRONTENDMANAGER_BUILDCOMPONENTS
+-#define FABLE_RETAIL_CFRONTENDMANAGER_REFRESHAVAILABLEPROFILES
+-#define FABLE_RETAIL_CFRONTENDMANAGER_UPDATE
+-#define FABLE_RETAIL_CFRONTENDMANAGER_VIRTUALKEYBOARD
+-#define FABLE_RETAIL_CMANAGER
+-#define FABLE_RETAIL_CDEFSTRINGTABLE
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#define FABLE_RETAIL_STLP_LIST
+-#define FABLE_RETAIL_STLP_MAP
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_SAVENAMES
+-#define FABLE_RETAIL_CUSERPROFILEMANAGER_GETPROFILEDIR
+-#define FABLE_RETAIL_CVIRTUALKEYBOARD
+-#define FABLE_RETAIL_CVIRTUALKEYBOARD_INLINE_STATE
+-#define FABLE_RETAIL_CTBASESINGLETON_ISALLOCATED
+-#define FABLE_RETAIL_CTBASESINGLETON_GET_DECL
+-#define FABLE_RETAIL_CNEWFRONTENDGAMECOMPONENT_STARTGAME
+-#include <wchar.h>
+-#include "stlport/fable_containers.h"
+-#include "stlport/fable_map.h"
+-#include "stlport/fable_deque.h"
+-#include "fable_string.h"
+-#include "engine/CFrontEndManager.h"
+-#include "engine/NUISystem_CManager.h"
+-#include "engine/NUISystem_CUIMiscThingsDef.h"
+-#include "engine/CDefPointer.h"
+-#include "engine/CRGBColour.h"
+-#include "engine/CUserProfileManager.h"
+-#include "engine/CVirtualKeyboard.h"
+-#include "engine/CTBaseSingleton.h"
+-#include "engine/CFileInstaller.h"
+-#include "engine/CNewFrontendGameComponent.h"
+-#include "engine/GFGetTime.h"
+-
+-namespace NUISystem {
+-void CFrontEndManager::Update(float fTime)
+-{
+-    double cur_time = GFGetTime();
+-    double time_elapsed = cur_time - InstallationPauseStartTime;
+-    double time_for_installation = 2.0;
+-    std::map<FRONTEND_SCREEN, CComponent*>::iterator iter;
+-    if (time_elapsed >= time_for_installation && InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
+-        CTBaseSingleton<CFileInstaller>::Get().Unpause();
+-        InstallationPaused = false;
+-    }
+-    if (GoToKeyboard && m_stackScreens.top()) {
+-        if (m_stackScreens.top()->ChangedState() || !m_stackScreens.top()->GetColour().A) {
+-            GoToKeyboard = false;
+-            LaunchVirtualKeyboard();
+-            if (m_stackScreens.top() == m_mapScreens[FRONTEND_SCREEN_PROFILE_ALREADY_EXISTS_MENU])
+-                m_stackScreens.pop();
+-        }
+-    }
+-    if (m_pVirtualKeyboard && m_pVirtualKeyboard->IsDone()) {
+-        if (!m_pVirtualKeyboard->WasCanceled()) {
+-            CWideString previousProfile(CUserProfileManager::Get().GetProfileName());
+-            CWideString strProfile = m_pVirtualKeyboard->GetProfileName();
+-            std::vector<CWideString> profile_names;
+-            GetProfileNames(profile_names);
+-            std::vector<CWideString>::iterator it;
+-            for (it = profile_names.begin(); it != profile_names.end(); ++it)
+-                if (_wcsicmp((*it).GetAsCharArray(), strProfile.GetAsCharArray()) == 0)
+-                    break;
+-            if (it != profile_names.end()) {
+-                CloseVirtualKeyboard(false);
+-                LoadProfile(previousProfile);
+-                GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_PROFILE_ALREADY_EXISTS_MENU], false);
+-                CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundForward, 1);
+-            } else {
+-                bool profileCreated = CreateNewProfile(strProfile);
+-                CloseVirtualKeyboard(false);
+-                if (profileCreated)
+-                    GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_MAIN_MENU], true);
+-                else {
+-                    LoadProfile(previousProfile);
+-                    GotoNextScreen(m_mapScreens[FRONTEND_SCREEN_PROFILE_ERROR_PC], false);
+-                }
+-            }
+-        } else {
+-            CManager::GetInstance()->PlaySoundW(CManager::GetInstance()->GetMiscThingsDef()->SoundBack, 1);
+-            CloseVirtualKeyboard(true);
+-        }
+-    }
+-    for (iter = m_mapScreens.begin(); iter != m_mapScreens.end(); ++iter)
+-        if ((*iter).second)
+-            (*iter).second->Update(fTime);
+-    if (PScreenToDeactivate && (PScreenToDeactivate->ChangedState() || !PScreenToDeactivate->GetColour().A)) {
+-        PScreenToActivate->ChangeState(5);
+-        CManager::GetInstance()->AddObserver(PScreenToActivate);
+-        PScreenToActivate->ObserveAllEvents();
+-        PScreenToDeactivate = 0;
+-        PScreenToActivate = 0;
+-    }
+-    if (PScreenToDeactivateForStartGame && (PScreenToDeactivateForStartGame->ChangedState() || !PScreenToDeactivateForStartGame->GetColour().A)
+-        && m_bStartNewGame) {
+-        PScreenToDeactivateForStartGame = 0;
+-        if (InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
+-            CTBaseSingleton<CFileInstaller>::Get().Unpause();
+-            InstallationPaused = false;
+-            FinalInstallationNeverPause = true;
+-        }
+-        PGameComponent->StartGame();
+-    }
+-    if (PScreenToDeactivateForLoadGame && (PScreenToDeactivateForLoadGame->ChangedState() || !PScreenToDeactivateForLoadGame->GetColour().A)) {
+-        PScreenToDeactivateForLoadGame = 0;
+-        if (InstallationPaused && CTBaseSingleton<CFileInstaller>::IsAllocated()) {
+-            CTBaseSingleton<CFileInstaller>::Get().Unpause();
+-            InstallationPaused = false;
+-            FinalInstallationNeverPause = true;
+-        }
+-        PGameComponent->LoadGame(GameToLoad);
+-    }
+-}
+-}
++// Unit: compiled from the source of 0x00596CCE (ui_frontend_manager.obj), which holds this function (Option S).
++#include "../src/compiled/00/59/NUISystemCFrontEndManager_RefreshAvailableProfiles_00596cce.cpp"
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp
+index 364d0d34a4..38b3ec469f 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_Update_0059b5c2.cpp
+@@ -1,3 +1,15 @@
+-// Empty member hook. __fastcall this=ecx.
+-struct CFrontEndManager { void Update(int a0); };
+-void CFrontEndManager::Update(int a0) {}
+\ No newline at end of file
++// NUISystem::CFrontEndManager::ProcessEvent(EEvent) -- the override of CObserver's event handler does nothing.
++// Leaf: ?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B5C2, 3 bytes (`ret 4`); slot 1 of the CFrontEndManager vtable 0x012521A8 (RTTI
++//   .?AVCFrontEndManager@NUISystem@@ : CObserver).
++// Name: ?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z stands in Ego_r.pdb, FableWin.pdb and Ego_d.pdb.
++#define FABLE_RETAIL_CFRONTENDMANAGER_DESTRUCTOR
++#define FABLE_RETAIL_STLP_LIST
++#define FABLE_RETAIL_CWIDESTRING
++#define FABLE_RETAIL_CCHARSTRING
++#include "fable_string.h"
++#include "stlport/fable_map.h"
++#include "engine/CFrontEndManager.h"
++void NUISystem::CFrontEndManager::ProcessEvent(EEvent)
++{
++}
+diff --git a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_scalardeletingdestructor_0059b641.cpp b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_scalardeletingdestructor_0059b641.cpp
+index 10046f7dae..d791ab30ae 100644
+--- a/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_scalardeletingdestructor_0059b641.cpp
++++ b/rebuild/src/compiled/00/59/NUISystemCFrontEndManager_scalardeletingdestructor_0059b641.cpp
+@@ -1,10 +1,8 @@
+-#pragma optimize("s",on)
+-// vector deleting destructor whose deallocator is the engine free helper (0x00bfe9bc),
+-// cleaned with `pop ecx` (size peephole). __fastcall this=ecx, flags=stack (ret 4).
+-struct CFrontEndManager { void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+-void operator delete(void*);
+-void* CFrontEndManager::ScalarDeletingDestructor(unsigned flags) {
+-    this->Dtor();
+-    if (flags & 1) operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// NUISystem::CFrontEndManager::`scalar deleting destructor'(unsigned int flags) -- run the destructor, free the memory when bit 0 of flags is set
++// Leaf: ??_GCFrontEndManager@NUISystem@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0059B641, 28 bytes, `ret 4`. Compiler-generated.
++// Identity (two sources): slot 0 of the class's table 0x012521A8 in Fable.exe (RTTI .?AVCFrontEndManager@NUISystem@@); it calls the destructor of the
++//   class and operator delete 0x00BFE9BC.
++// TU: VC7.1 writes the deleting destructor beside the class's table into the file whose code stores the table. This function comes from the file of the
++//   constructor 0x005953E2 ??0CFrontEndManager@NUISystem@@QAE@XZ, which is included below with no code of its own here (an Option S thin row).
++#include "../src/compiled/00/59/NUISystemCFrontEndManager_CFrontEndManager_005953e2.cpp"

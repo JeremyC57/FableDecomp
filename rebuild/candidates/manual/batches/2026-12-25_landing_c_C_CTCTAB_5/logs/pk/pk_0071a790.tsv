@@ -1,0 +1,8 @@
+# leaf ??1CTCMapwho@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0CMapwhoNode@NThingMap@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?IsInMap@CTCMapwho@@QBE_NXZ
+EQ	EQ	0071a670	b	strong	94	94	n	n	??0CTCMapwho@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCThingMapManager@NThingMap@@@boost@@QBEAAVCThingMapManager@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThingMapManager@CWorldMap@@QAEAAVCThingMapManager@NThingMap@@XZ
+EQ	EQ	0071a730	b	strong	25	25	n	n	?RemoveFromMapwho@CTCMapwho@@QAEXXZ
+EQ	EQ	0071a810	c	pickany	58	58	n	y	??_GCTCMapwho@@UAEPAXI@Z

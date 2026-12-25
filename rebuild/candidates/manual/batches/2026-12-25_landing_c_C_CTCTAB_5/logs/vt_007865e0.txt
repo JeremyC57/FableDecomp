@@ -1,0 +1,3 @@
+007865e0.obj ??_7CTCSkeletalMorph@@6B@ retail 0126b6f4 slots 28 OK notes 0
+  0 OK 007874c0 ??_ECTCSkeletalMorph@@UAEPAXI@Z ??_G bytes EQ (54)
+GATE2 OK

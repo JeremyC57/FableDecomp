@@ -23,6 +23,25 @@ enum EWhenToActivate { };
 // Opt-in (agent DEF9, 2026-12-06; row 0x0062B5B0 CWorld::EACreatureUseObject): the enum of the slot-29 declaration below (as VSLOTS3 above).
 enum EWhenToActivate { };
 #endif
+#ifdef FABLE_RETAIL_CTCACTIONUSEBASE_INLINE_CTOR
+// Opt-in (rows 0x0072A630 and 0x0072E690, which set FABLE_RETAIL_VT_CTCACTIONUSEBASE too): retail expands the constructor in these two, so its body stands in the class.
+// Fidelity: the two pragmas are scaffolding, not retail. A /O2 file writes pick-any copies of the inline functions it expands; compiled for size they are the
+// bytes of the homes: the constructor 0x004DA939, the destructor 0x004DA967, the deleting destructor 0x004DBF76, and the destructor and Release of
+// CDefPointer<const CActionUseDef>, 0x004D995F and 0x004D696C (the _RELEASE_SIZE_BODY device of engine/CDefPointer.h). No optimize pragma may be active above.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+template<> inline void CDefPointer<const CActionUseDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CActionUseDef>::~CDefPointer() { Release(); }
+#endif
 #pragma pack(push, 1)
 #ifdef FABLE_RETAIL_VT_CTCACTIONUSEBASE
 class CThing; enum ETCInterfaceType; enum EWhenToActivate;
@@ -31,7 +50,11 @@ class CTCActionUseBase : public CTCBase {
 #ifdef FABLE_RETAIL_VT_CTCACTIONUSEBASE
 // Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+#ifdef FABLE_RETAIL_CTCACTIONUSEBASE_INLINE_CTOR
+    FABLE_FORCEINLINE CTCActionUseBase(CThing& thing) : CTCBase(thing), Usable(true) { }   // expanded in 0x0072A630 and 0x0072E690
+#else
     CTCActionUseBase(CThing &);
+#endif
 public:
     virtual ETCInterfaceType GetInterfaceType() const;
     virtual void OnCreate();
@@ -131,6 +154,9 @@ public:
 public:
 #endif // FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3
 };
+#if defined(FABLE_RETAIL_CTCACTIONUSEBASE_INLINE_CTOR) && defined(_MSC_VER)
+#pragma optimize("", on)
+#endif
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(75, sizeof(CTCActionUseBase) == 0x14);
 #ifdef FABLE_RETAIL_CTCACTIONUSEPICKUP_PASS33

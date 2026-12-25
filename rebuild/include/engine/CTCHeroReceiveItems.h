@@ -22,7 +22,26 @@ class CPersistContext;
 class CThing;
 #endif
 class CThingObject;
+#ifdef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+#endif
 class CTCHeroReceiveItems : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCHeroReceiveItems(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#if !((defined(FABLE_RETAIL_CTCHERORECEIVEITEMS_PICKEDUPITEMS) && defined(FABLE_RETAIL_CTCHERORECEIVEITEMS_GLOBALUPDATE) && defined(FABLE_RETAIL_CTCHERORECEIVEITEMS_DRAW_ACCESSORS_PASS23)))
+    virtual ~CTCHeroReceiveItems();
+#endif
+    virtual void OnKill();
+    virtual void GlobalUpdate(bool);
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+#endif
 public:
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_HERO_RECEIVE_ITEMS; }
     void GiveItem(CThingObject& item, bool flag);                        // 0x007CAB30
@@ -39,7 +58,9 @@ public:
     // them) and vtable slot 1, ?OnSerialise@CTCHeroReceiveItems@@MAEXAAVCPersistContext@@_N@Z (vtable 0x0126EBFC slot 1 = 0x007CB8B0).
     // The members after PickedUpItems are not modelled yet (no sizeof).
 protected:
+#ifndef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
     virtual void OnSerialise(CPersistContext& context, bool in_game);   // 0x007CB8B0
+#endif
 public:
     std::list<std::pair<CIntelligentPointer<CThingObject>, bool> > Items;   // +0x0c
     std::vector<long> PickedUpItems;                                     // +0x10
@@ -72,14 +93,18 @@ public:
     //   ?GlobalUpdate@CTCHeroReceiveItems@@UAEX_N@Z (Ego_r 0x007C9230 / FableWin 0x02726CD0; vtable 0x0126EBFC slot 26 = 0x007CACB0),
     //   ?AddItemToInventory@CTCHeroReceiveItems@@AAEXAAVCThing@@_N@Z (private; Ego_r 0x007C8F40 / FableWin 0x02726C20; landed 0x007CABD0).
     // SendMessageW is the PDB spelling (windows.h maps SendMessage to SendMessageW in Lionhead's TU).
+#ifndef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
     virtual void GlobalUpdate(bool paused);                             // 0x007CACB0
+#endif
     // FableWin.pdb inline accessors (no Ego_r.pdb / Fable.exe copy; a member-byte read in retail): ?IsReceivingItems@CTCHeroReceiveItems@@QBE_NXZ
     // (0x027290B0, 17 bytes / 9 instructions: its first COMDAT copy directly follows GlobalUpdate 0x02726CD0, so GlobalUpdate is its first
     // user -- retail 0x007CACB6 `mov al,[esi+25h] ; test al,al`) and ?IsDisplayingItems@CTCHeroReceiveItems@@QBE_NXZ (0x020E152B, first
     // copy in another TU, so whether GlobalUpdate uses it is UNVERIFIED; retail 0x007CB6BF `mov al,[esi+26h]`).
 #ifdef FABLE_RETAIL_CTCHERORECEIVEITEMS_DRAW_ACCESSORS_PASS23
     // Both original PDB methods; FableWin020e4d1d..020e4d82, native0064e978 reads these exact fields.
+#ifndef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
     CTCHeroReceiveItems(CThing&);
+#endif
     virtual ~CTCHeroReceiveItems();
     CThingObject* GetPThingObject()const{return PCurrentItem.Get();}
     const C2DBoxF& GetOldAreaItemTaking()const{return OldAreaItemTaking;}
@@ -114,7 +139,9 @@ public:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCHERORECEIVEITEMS
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x007CBD70
+#endif
 public:
 #endif
 };

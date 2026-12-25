@@ -1,0 +1,8 @@
+# leaf ??1CTCHitOnCollision@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@PAVCThingGameObject@@@std@@QAEXPAPAVCThingGameObject@@I@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??$_Destroy@PAPAVCThingGameObject@@@std@@YAXPAPAVCThingGameObject@@0@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$vector@PAVCThingGameObject@@V?$allocator@PAVCThingGameObject@@@std@@@std@@QAE@XZ
+NEQ	NEQ	007c81b0	b,c	strong	25	56	n	n	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z
+EQ	EQ	007c8540	c	pickany	30	30	n	n	??_GCTCHitOnCollision@@UAEPAXI@Z

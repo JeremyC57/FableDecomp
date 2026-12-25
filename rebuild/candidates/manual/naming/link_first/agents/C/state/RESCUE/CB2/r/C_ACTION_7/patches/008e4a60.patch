@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp b/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
+index a4e2c98..790eea7 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionDragonFireBeamOutOf_CCreatureActionDragonFireBeamOutOf_008e4a60.cpp
+@@ -11,41 +11,27 @@
+ //   (FableWin.pdb), CCharString::~CCharString() 0x0099EAE0.
+ // Shape: the literal converts to a CCharString temporary first and dies after the base call, before the vtable store; no EH
+ //   frame (built without /GX).
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
+-    ~CCharString();                                          // 0x0099EAE0
+-    void* m_pStringData;
+-};
+-class CSoundPair {
+-public:
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-    long FirstSound;
+-    long LastSound;
+-};
+-class CThingCreatureBase {
+-public:
+-    virtual ~CThingCreatureBase();
+-};
+-class CCreatureActionBase {
+-public:
+-    virtual ~CCreatureActionBase();
+-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
+-};
+-class CCombatActionBase : public CCreatureActionBase {
+-public:
+-    CCombatActionBase(CThingCreatureBase& creature, long value, const CSoundPair& sound);   // 0x00858030
+-protected:
+-    static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);  // 0x008561A0
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900, called by the deleting destructor 0x008E4DA0 in slot 0
+-};
+-class CCreatureAction_DragonFireBeamOutOf : public CCombatActionBase {
+-public:
+-    CCreatureAction_DragonFireBeamOutOf(CThingCreatureBase& owner);
+-};
+-
+-CCreatureAction_DragonFireBeamOutOf::CCreatureAction_DragonFireBeamOutOf(CThingCreatureBase& owner)
+-    : CCombatActionBase(owner, 250, GetSoundPair(owner, "SWORD_SWING"))
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_DragonFireBeamOutOf.h"
++CCreatureAction_DragonFireBeamOutOf::CCreatureAction_DragonFireBeamOutOf(CThingCreatureBase& creature)
++    : CCombatActionBase(creature, 250, GetSoundPair(creature, "SWORD_SWING"))
+ {
+-}
+\ No newline at end of file
++}

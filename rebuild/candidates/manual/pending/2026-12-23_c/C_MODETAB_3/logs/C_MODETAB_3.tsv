@@ -1,0 +1,10 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+0073a0a0	CB2	self	self	hand_port	?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a0a0	
+0073e5f0	CB2	self	self	hand_port	??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z	0073e5f0	
+0073ff40	CB2	self	self	hand_port	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	0073ff40	
+00740420	CB2	self	self	hand_port	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ	00740420	
+00743fe0	CB2	self	self	hand_port	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ	00743fe0	
+008d7c20	CB2	self	self	hand_port	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	008d7c20	
+008e35f0	CB2	self	self	hand_port	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ	008e35f0	
+008e3610	CB2	self	self	hand_port	??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z	008e3610	
+008e37c0	CB2	self	self	hand_port	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ	008e37c0	

@@ -1,0 +1,5 @@
+0072e6c0.obj ??_7CTCActionUseBase@@6B@ retail 0123f09c slots 32 OK notes 0
+  0 OK 004dbf76 ??_ECTCActionUseBase@@UAEPAXI@Z ??_G bytes EQ (28)
+0072e6c0.obj ??_7CTCActionUseBuyHouse@@6B@ retail 01266a7c slots 32 OK notes 0
+  0 OK 0072f040 ??_ECTCActionUseBuyHouse@@UAEPAXI@Z ??_G bytes EQ (91)
+GATE2 OK

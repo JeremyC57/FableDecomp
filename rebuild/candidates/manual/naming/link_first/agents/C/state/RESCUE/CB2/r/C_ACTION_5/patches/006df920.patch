@@ -1,0 +1,48 @@
+diff --git a/rebuild/src/compiled/00/6d/CCreatureActionSheatheTrophy_CCreatureActionSheatheTrophy_006df920.cpp b/rebuild/src/compiled/00/6d/CCreatureActionSheatheTrophy_CCreatureActionSheatheTrophy_006df920.cpp
+index c3fc997..837719b 100644
+--- a/rebuild/src/compiled/00/6d/CCreatureActionSheatheTrophy_CCreatureActionSheatheTrophy_006df920.cpp
++++ b/rebuild/src/compiled/00/6d/CCreatureActionSheatheTrophy_CCreatureActionSheatheTrophy_006df920.cpp
+@@ -14,40 +14,5 @@
+ //   `_Dest_val<...CCountedPointer<C3DSkeletalMorphTarget>...>` is propagated.
+ // Callees: the count block's DeleteFunc (`mov ecx,[eax+8] ; call [eax+4]`), operator delete 0x00BFE9BC,
+ //   CCreatureActionBase::~CCreatureActionBase 0x00693EF0 (tail jump).
+-// Layout: Ego_r.pdb CCreatureAction_SheatheItemToInventory (0xBC) : CCreatureActionBase (0xB4) with PFollowUpAction
+-//   (CCountedPointer<CCreatureActionBase>) +0xB4; retail CCreatureActionBase is 0xA8, so PFollowUpAction sits at +0xA8;
+-//   SheatheTrophy adds nothing. engine/CCreatureActionBase.h carries the PDB size and a flattened vptr, so the base is
+-//   modelled locally at its retail size; CCountedPointer is engine/CCountedPointer.h.
+-// Shape: no destructor declared at any sheathe level; the constructor is inline (retail expands it at 0x006DD9A4 and keeps
+-//   a COMDAT at 0x006DF900); the harness below destroys a local action by name, as FinishAction does, which emits the
+-//   implicit ??1. It is not a retail function.
+-#include "engine/CCountedPointer.h"
+-class CThingCreatureBase;
+-
+-class CCreatureActionBase {                                 // retail sizeof 0xA8
+-public:
+-    virtual ~CCreatureActionBase();                         // 0x00693EF0
+-private:
+-    unsigned char _body[0xa8 - 4];
+-};
+-
+-class CCreatureAction_SheatheItemToInventory : public CCreatureActionBase {   // vtable 0x0125C83C
+-public:
+-    CCreatureAction_SheatheItemToInventory(CThingCreatureBase& creature, CCreatureActionBase* parentAction,
+-                                           long priority);  // 0x0069FFD0
+-    CCountedPointer<CCreatureActionBase> PFollowUpAction;   // +0xA8
+-};
+-
+-class CCreatureAction_SheatheTrophy : public CCreatureAction_SheatheItemToInventory {   // vtable 0x0125FB14
+-public:
+-    CCreatureAction_SheatheTrophy(CThingCreatureBase& creature)
+-        : CCreatureAction_SheatheItemToInventory(creature, 0, 0x3ea)
+-    {
+-    }
+-};
+-
+-// TU harness (not a retail function): a local sheathe action destroyed by name, as ShowToSheatheTrophy::FinishAction does.
+-void TUHarness_SheatheTrophy(CThingCreatureBase& creature)
+-{
+-    CCreatureAction_SheatheTrophy action(creature);
+-}
+\ No newline at end of file
++// Unit (account C, 2026-12-25): the file of ShowToSheatheTrophy::FinishAction 0x006DD980, whose object destroys a local action and emits the class table and with them this function (no code of its own).
++#include "../src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_FinishAction_006dd980.cpp"

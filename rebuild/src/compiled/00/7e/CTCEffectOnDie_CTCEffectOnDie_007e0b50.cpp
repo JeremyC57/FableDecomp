@@ -9,25 +9,14 @@
 // FadeOutTimer +0x18, DeathSoundCriteria (CCharString) +0x1c, Pausable +0x20, Paused +0x21.
 // Shape: speed TU; ebx is the shared zero; the four scalars before the string member are init-list
 // initialisers stored after the vtable store; the two bools after the CCharString constructor call.
+// TU: the destructor 0x007E0B90 is in the same file. Only then the deleting destructor 0x007E0DB0 beside the class table takes it in line, as Fable.exe has it.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_VT_CTCEFFECTONDIE
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+#include "engine/CTCEffectOnDie.h"
+class CCharString; enum ETCInterfaceType;
 class CThing;
-
-class CCharString { public:
-    void* m_pData;
-    CCharString();                                          // 0x0099E4B0
-};
-
-class CTCEffectOnDie : public CTCBase { public:
-    bool        StartedNonRecoverableFadeout;               // +0x0c
-    long        Effect;                                     // +0x10
-    long        Timer;                                      // +0x14
-    long        FadeOutTimer;                               // +0x18
-    CCharString DeathSoundCriteria;                         // +0x1c
-    bool        Pausable;                                   // +0x20
-    bool        Paused;                                     // +0x21
-    CTCEffectOnDie(CThing& parent);
-};
 
 CTCEffectOnDie::CTCEffectOnDie(CThing& parent)
     : CTCBase(parent)
@@ -38,5 +27,9 @@ CTCEffectOnDie::CTCEffectOnDie(CThing& parent)
     , DeathSoundCriteria()
     , Pausable(true)
     , Paused(false)
+{
+}
+
+CTCEffectOnDie::~CTCEffectOnDie()
 {
 }

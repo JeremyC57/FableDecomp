@@ -1,4 +1,4 @@
-# C_PRIMTAB_2: particle contexts, cloth simulations and two-base renderers write whole class tables, 30 landed rows
+# C_PRIMTAB_2: particle contexts, cloth simulations and two-base renderers write whole class tables, 31 landed rows
 
 Account C kit (builder CB4), built from the edits of order 2 of the list of faulty class tables, group OTHER: the particle contexts, the cloth simulations and the renderers that derive from two bases. The rows of the resting name kits C_CLOTHSIM_1 (14 rows, whole) and C_BILLBOARD_1 (8 rows, whole) are in it, with 0x00BB5040 of C_NONAME_4, 0x00BC7E90 of C_SHADERNAMES_1 and four rows of C_CALLERNAMES_5. Built at BASESHA. Gated at GATEDSHA. Three shared headers are new: engine/CEngineClothSimulationStaticMesh.h, engine/CEngineClothSimulationAnimatedMesh.h and engine/CEngineClothSimulation2DAnimatedMesh.h (classes of Ego_r.pdb and FableWin.pdb). Five get opt-in switches, off by default (add-only, no layout changes): engine/CEngineClothRenderer.h, engine/CEnginePrimitiveManagerFlareSprites.h, engine/CEngineSimulationBase.h, engine/CEngineSimulationManager.h and engine/CParticleContext.h.
 
@@ -35,7 +35,9 @@ SHORTTABLES
 
 7. **One unit for the cloth simulations.** Both PDBs put these functions into Engine_Simulation_Manager.obj. The file of 0x00B81AD0 holds the unit; the others are thin rows on it. `CEngineSimulationManager::GetNextSimStepOffset` is a public inline member in both PDBs and is expanded in 0x00B81AD0 and 0x00B80900.
 
-8. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+8. **0x00987F10 `CSimpleMemoryPool::~CSimpleMemoryPool()` becomes pick-any** (`HOME_CHANGE.tsv`). It is the inline destructor of engine/CSimpleMemoryPool.h. Fable.exe has no call of it and no table word; its body is expanded in the deleting destructor 0x00987F30. FableWin.pdb has the destructor in Engine.obj, but the constructor in lib_simple_memory_pool.obj, the file of the class. Ten landed objects outside the kit hold a copy; all are equal and unused: 0x00AA4170, 0x00B260B0, 0x00B261D0, 0x00B3B8E0, 0x01224450, 0x01224470, 0x01224490, 0x0122AB10, 0x0122AB30 and 0x0122AB50.
+
+9. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
@@ -63,11 +65,12 @@ SHORTTABLES
 | 0x00BB6730 | 0x00BB5040 |
 | 0x00BC99E0 | 0x00BC7E90 |
 
-9. **6 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+10. **7 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
 | engine/CEngineComponent.h | 2: 0x00B33520 0x00B84390 |
+| engine/CSimpleMemoryPool.h | 1: 0x00987F10 |
 | engine/CEngineClothSimulation2DAnimatedMesh.h, engine/CEngineClothSimulationStaticMesh.h, engine/CEngineInternalPrimitiveAnimatedMesh.h, engine/CEngineInternalPrimitiveStaticMesh.h, engine/CEngineSimulationManager.h | 1: 0x00B81AD0 |
 | engine/CEngineBillboardGenerator.h, engine/CEngineResourceManager.h, engine/CPixelShader.h, engine/CShaderResource.h, engine/CVertexShader.h, fable_string.h | 1: 0x00B8B630 |
 | engine/CEnginePrimitiveManagerLines.h | 1: 0x00BC7E90 |
@@ -77,10 +80,10 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. There are none.
 
-**Rows (30)**
+**Rows (31)**
 
 
-**Own functions.** All 30 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 31 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -95,5 +98,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: particle contexts, cloth simulations and two-base renderers write whole class tables, 30 rows (C_PRIMTAB_2)`
+- Queue subject: `land: particle contexts, cloth simulations and two-base renderers write whole class tables, 31 rows (C_PRIMTAB_2)`
 - Body: `The constructors and destructors of the particle contexts, the cloth simulations, the cloth renderer, the billboard generator and the line and flare sprite managers stand on the shared headers, and the class tables they write have all slots of Fable.exe.`

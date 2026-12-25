@@ -14,32 +14,5 @@
 //   `_Dest_val<...CCountedPointer<C3DSkeletalMorphTarget>...>` is propagated.
 // Callees: the count block's DeleteFunc (`mov ecx,[eax+8] ; call [eax+4]`), operator delete 0x00BFE9BC,
 //   CCreatureActionBase::~CCreatureActionBase 0x00693EF0 (tail jump).
-// Layout: Ego_r.pdb CCreatureAction_SheatheItemToInventory (0xBC) : CCreatureActionBase (0xB4) with PFollowUpAction
-//   (CCountedPointer<CCreatureActionBase>) +0xB4; retail CCreatureActionBase is 0xA8, so PFollowUpAction sits at +0xA8;
-//   SheatheTrophy adds nothing.
-// Shape: no destructor declared at any sheathe level; the constructor is inline (retail expands it at 0x006DD9A4 and keeps
-//   a COMDAT at 0x006DF900); the harness below destroys a local action by name, as FinishAction does, which emits the
-//   implicit ??1. It is not a retail function.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_CCREATUREACTION_SHEATHEITEMTOINVENTORY_IMPLICIT_DTOR
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CThing.h"
-#include "engine/CCreatureActionBase.h"
-#include "engine/CCreatureAction_SheatheTrophy.h"
-namespace {
-void ReferenceDestructor(CCreatureAction_SheatheTrophy& action) { action.CCreatureAction_SheatheTrophy::~CCreatureAction_SheatheTrophy(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
-}
+// Unit (account C, 2026-12-25): the file of ShowToSheatheTrophy::FinishAction 0x006DD980, whose object destroys a local action and emits the class table and with them this function (no code of its own).
+#include "../src/compiled/00/6d/CCreatureActionShowToSheatheTrophy_FinishAction_006dd980.cpp"

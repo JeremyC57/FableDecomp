@@ -10,30 +10,19 @@
 // Shape: every scalar store sits after the vtable store, so the nodes are member objects with inline constructors
 // (`CMapwhoNode() : PMapwho(0), PNext(0), PPrevious(0), PCell(0)`) and SearchID is an initialiser; the bit clear is the
 // `and byte ptr [esi+50h],0FEh` of a one-bit field; the four back-pointer stores are body assignments in source order.
+// Class: engine/CTCMapwho.h, which declares every virtual function: the object now carries the whole class table 0x01265A3C.
+// The destructor 0x0071A790 stands in the same file, as retail expands it in the deleting destructor 0x0071A810.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-struct CThingMapCell;
-class CTCMapwho;
-
-struct CMapwhoNode {
-    CTCMapwho*     PMapwho;                        // +0x00
-    CMapwhoNode*   PNext;                          // +0x04
-    CMapwhoNode*   PPrevious;                      // +0x08
-    CThingMapCell* PCell;                          // +0x0c
-    CMapwhoNode() : PMapwho(0), PNext(0), PPrevious(0), PCell(0) { }
-};
-
-class CTCMapwho : public CTCBase { public:
-    CMapwhoNode   TLNode;                          // +0x0c
-    CMapwhoNode   TRNode;                          // +0x1c
-    CMapwhoNode   BLNode;                          // +0x2c
-    CMapwhoNode   BRNode;                          // +0x3c
-    unsigned long SearchID;                        // +0x4c
-    unsigned char InMapwho : 1;                    // +0x50 bit 0
-    CTCMapwho(CThing& owner);
-    virtual ~CTCMapwho();
-};
+#define FABLE_RETAIL_SCOPED_PTR
+#define FABLE_RETAIL_CWORLDMAP
+#define FABLE_RETAIL_CWORLDMAP_THINGMAPMANAGER
+#define FABLE_RETAIL_CTHINGMAPMANAGER
+#define FABLE_RETAIL_CTCMAPWHO
+#define FABLE_RETAIL_CTCMAPWHO_NODE_CTOR
+#include "engine/CTCBase.h"
+#include "engine/CWorldMap.h"
+#include "engine/CThingMapManager.h"
+#include "engine/CTCMapwho.h"
 
 CTCMapwho::CTCMapwho(CThing& owner)
     : CTCBase(owner), SearchID(0)
@@ -43,4 +32,15 @@ CTCMapwho::CTCMapwho(CThing& owner)
     BRNode.PMapwho = this;
     TRNode.PMapwho = this;
     BLNode.PMapwho = this;
+}
+
+void CTCMapwho::RemoveFromMapwho()
+{
+    if (IsInMap())
+        GetWorldMap().GetThingMapManager().RemoveThing(*this);
+}
+
+CTCMapwho::~CTCMapwho()
+{
+    RemoveFromMapwho();
 }

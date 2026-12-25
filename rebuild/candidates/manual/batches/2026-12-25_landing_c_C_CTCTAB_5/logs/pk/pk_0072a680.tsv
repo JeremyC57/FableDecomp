@@ -1,0 +1,13 @@
+# leaf ??1CTCActionUseBuyOrSteal@@UAE@XZ  source_a=yes  
+EQ	EQ	004d696c	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+EQ	EQ	004d995f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+EQ	EQ	004da967	a2,b	pickany	32	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCActionUseDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+EQ	EQ	004da939	b	pickany	32	32	n	n	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+EQ	EQ	004dbf76	b,c	pickany	28	28	n	n	??_GCTCActionUseBase@@UAEPAXI@Z
+EQ	EQ	0072a730	c	pickany	75	75	n	y	??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+EQ	EQ	0072a630	b,c	strong	74	74	n	n	??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z

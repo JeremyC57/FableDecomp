@@ -27,6 +27,9 @@ public:
     CMapwhoNode*   PNext;                                    // +0x04
     CMapwhoNode*   PPrevious;                                // +0x08
     CThingMapCell* PCell;                                    // +0x0c
+#ifdef FABLE_RETAIL_CTCMAPWHO_NODE_CTOR
+    CMapwhoNode() : PMapwho(0), PNext(0), PPrevious(0), PCell(0) { }   // opt-in: expanded four times in 0x0071A670
+#endif
 };
 }
 #endif

@@ -10,7 +10,7 @@
 // family-44 copy constructor inlined: base CBaseIntelligentPointer() @ 0x00A01B10, its vtable (0x0123E7D8),
 // SetPItem(other.GetPItem()) (@ 0x00A01B90 / 0x00A01B50). Class names from rtti-vtables.tsv.
 // One of 30 bodies of this shape.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 71 slots.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING

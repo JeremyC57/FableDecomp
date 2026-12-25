@@ -40,5 +40,5 @@ void CCreatureAction_UndeadReturnToEarth::FinishAction()
 {
     CCombatActionBase::FinishAction();
     if (FramesRunning >= TotalTime)
-        PCreature->SetCurrentAction(CCreatureAction_UndeadIdleUnderground(*PCreature));
+        PCreature->SetCurrentAction(CCreatureAction_UndeadIdleUnderground(*PCreature.Get()));
 }

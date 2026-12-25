@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	??0CBase_00861e00@@QAE@PAVCThing@@@Z	00861e00	008d7c20	respell_batch C_MODETAB_3: every binder of this spelling is respelt (008d7c20)
+delete	??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	008d7c20	0073a0a0	respell_batch C_MODETAB_3: every binder of this spelling is respelt (0073a0a0,008d7c20)
+delete	??_7CModeCarryingWeaponStand@@6B@	012856e4	008d7c20	respell_batch C_MODETAB_3: every binder of this spelling is respelt (008d7c20)
+delete	?DestructMember_00739db0@@YIXPAX@Z	00739db0	008e3610	respell_batch C_MODETAB_3: every binder of this spelling is respelt (008e3610)
+delete	?DestructMember_00739dd0@@YIXPAX@Z	00739dd0	0073ff40	respell_batch C_MODETAB_3: every binder of this spelling is respelt (0073ff40)
+delete	?Dtor@CModeCarryingStandBase@@QAEXXZ	0073d860	0073e5f0	respell_batch C_MODETAB_3: every binder of this spelling is respelt (0073e5f0)
+add	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	008d7c20	0073a0a0	respell_batch C_MODETAB_3: the PDB spelling, bound by 0073a0a0
+add	??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z	0073e5f0	0073e5f0	respell_batch C_MODETAB_3: the PDB spelling, bound by 0073e5f0
+add	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	0073ff40	0073ff40	respell_batch C_MODETAB_3: the PDB spelling, bound by 0073ff40
+add	??_7CModeCarryingWeaponStand@NCreatureMode@@6B@	012856e4	008d7c20	respell_batch C_MODETAB_3: the PDB spelling, bound by 008d7c20
+add	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ	008e35f0	008e35f0	respell_batch C_MODETAB_3: the PDB spelling, bound by 008e35f0
+add	??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z	008e3610	008e3610	respell_batch C_MODETAB_3: the PDB spelling, bound by 008e3610

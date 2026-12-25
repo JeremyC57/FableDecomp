@@ -1,0 +1,69 @@
+address	head_leaf	new_leaf	map_old	map_new
+004d63fb	??0CTCObstacle@@QAE@AAVCThing@@@Z	??0CTCObstacle@@QAE@AAVCThing@@@Z
+004d95cf	?CTCObstacle_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCObstacle@@UAEPAXI@Z
+004da939	??0CTCActionUseBase@@QAE@AAVCThing@@@Z	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+004dbf76	?CTCActionUseBase_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCActionUseBase@@UAEPAXI@Z
+004e141b	?CTCKraken_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCKraken@@UAEPAXI@Z	?CTCKraken_Destruct@@YIXPAX@Z	??1CTCKraken@@UAE@XZ
+004e1437	??1CTCKraken@@QAE@XZ	??1CTCKraken@@UAE@XZ	??1CTCBase@@QAE@XZ	??1CTCBase@@UAE@XZ
+004e15f0	?CTCDPhysicalObstruction_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCDPhysicalObstruction@@UAEPAXI@Z
+004e183a	?CTCAISummon_ScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCTCAISummon@@UAEPAXI@Z
+004e1856	??1CTCAISummon@@UAE@XZ	??1CTCAISummon@@UAE@XZ
+0056ac10	??0CTCBoastUI@@QAE@AAVCThing@@@Z	??0CTCBoastUI@@QAE@AAVCThing@@@Z
+0056e410	?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z	??_GCTCBoastUI@@UAEPAXI@Z	?Dtor@CTCBoastUI@@QAEXXZ	??1CTCBoastUI@@UAE@XZ
+0065b400	??0CTCVillage@@QAE@AAVCThing@@@Z	??0CTCVillage@@QAE@AAVCThing@@@Z
+0071a670	??0CTCMapwho@@QAE@AAVCThing@@@Z	??0CTCMapwho@@QAE@AAVCThing@@@Z
+0071a730	?RemoveFromMapwho@CTCMapwho@@QAEXXZ	?RemoveFromMapwho@CTCMapwho@@QAEXXZ
+0071a790	??1CTCMapwho@@UAE@XZ	??1CTCMapwho@@UAE@XZ
+0072a630	??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z	??0CTCActionUseBuyOrSteal@@QAE@AAVCThing@@@Z
+0072a680	??1CTCActionUseBuyOrSteal@@UAE@XZ	??1CTCActionUseBuyOrSteal@@UAE@XZ
+0072a730	??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z	??_GCTCActionUseBuyOrSteal@@UAEPAXI@Z
+0072e690	??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z	??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z
+0072e6c0	??1CTCActionUseBuyHouse@@UAE@XZ	??1CTCActionUseBuyHouse@@UAE@XZ
+0073af00	??0CTCCreatureModeManager@@QAE@AAVCThing@@@Z	??0CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+007442b0	?CTCCreatureModeManager_scalar_deleting_destructor@@YIPAXPAVCTCCreatureModeManager@@HI@Z	??_GCTCCreatureModeManager@@UAEPAXI@Z	?CTCCreatureModeManager_dtor@@YIXPAVCTCCreatureModeManager@@@Z	??1CTCCreatureModeManager@@UAE@XZ
+0074ab00	?CTCCreatureGenerator_Destroy@@YIXPAVCTCCreatureGenerator@@@Z	??1CTCCreatureGenerator@@UAE@XZ	?GeneratorVtable_01268c24@@3PAIA	??_7CTCCreatureGenerator@@6B@
+0074ab00	?CTCCreatureGenerator_Destroy@@YIXPAVCTCCreatureGenerator@@@Z	??1CTCCreatureGenerator@@UAE@XZ	?CreatureCount_013bad54@@3HA	?RegionCreationCount@CTCCreatureGenerator@@1JA
+0074dd90	?CTCCreatureGenerator_scalar_deleting_destructor@@YIPAXPAVCTCCreatureGenerator@@HI@Z	??_GCTCCreatureGenerator@@UAEPAXI@Z	?CTCCreatureGenerator_dtor@@YIXPAVCTCCreatureGenerator@@@Z	??1CTCCreatureGenerator@@UAE@XZ
+00771a70	??_GCTCOpinionSource@@UAEPAXI@Z	??_GCTCOpinionSource@@UAEPAXI@Z
+0077f5c0	??1CTCHeroCentreDoorMarker@@UAE@XZ	??1CTCHeroCentreDoorMarker@@UAE@XZ
+0077fed0	?ScalarDeletingDestructor@CTCHeroCentreDoorMarker@@QAEPAXI@Z	??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z	?Dtor@CTCHeroCentreDoorMarker@@QAEXXZ	??1CTCHeroCentreDoorMarker@@UAE@XZ
+00781df0	??1CTCBoastingPosition@@UAE@XZ	??1CTCBoastingPosition@@UAE@XZ
+00782700	?ScalarDeletingDestructor@CTCBoastingPosition@@QAEPAXI@Z	??_GCTCBoastingPosition@@UAEPAXI@Z	?Dtor@CTCBoastingPosition@@QAEXXZ	??1CTCBoastingPosition@@UAE@XZ
+007865e0	??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z	??0CTCSkeletalMorph@@QAE@AAVCThing@@@Z
+0078c210	??0CTCBerserk@@QAE@AAVCThing@@@Z	??0CTCBerserk@@QAE@AAVCThing@@@Z
+0078db00	?CTCBerserk_scalar_deleting_destructor@@YIPAXPAVCTCBerserk@@HI@Z	??_GCTCBerserk@@UAEPAXI@Z	?CTCBerserk_dtor@@YIXPAVCTCBerserk@@@Z	??1CTCBerserk@@UAE@XZ
+007941d0	??0CTCUnholyPower@@QAE@AAVCThing@@@Z	??0CTCUnholyPower@@QAE@AAVCThing@@@Z
+00798310	?CTCUnholyPower_scalar_deleting_destructor@@YIPAXPAVCTCUnholyPower@@HI@Z	??_GCTCUnholyPower@@UAEPAXI@Z
+0079a620	??1CTCSummonSpell@@UAE@XZ	??1CTCSummonSpell@@UAE@XZ
+0079a6e0	??0CTCSummonSpell@@QAE@AAVCThing@@@Z	??0CTCSummonSpell@@QAE@AAVCThing@@@Z
+007a09b0	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??_7CIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+007a09b0	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??_7CCreaturePointer@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+007a09b0	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??0CTCWillLightning@@QAE@AAVCThing@@@Z	?g_LightningBeamLargeEffect@@3JA	?g_nLargeLightningEffect@CLightningBeam@CTCWillLightning@@2JA
+007a09b0	??0CTCWillLightning@@QAE@AAVCThing@@@Z	??0CTCWillLightning@@QAE@AAVCThing@@@Z	?g_LightningBeamEffect@@3JA	?g_nLightningEffect@CLightningBeam@CTCWillLightning@@2JA
+007a4090	?CTCWillLightning_scalar_deleting_destructor@@YIPAXPAVCTCWillLightning@@HI@Z	??_GCTCWillLightning@@UAEPAXI@Z	?CTCWillLightning_dtor@@YIXPAVCTCWillLightning@@@Z	??1CTCWillLightning@@UAE@XZ
+007a4310	??1CTCWillEnflame@@UAE@XZ	??1CTCWillEnflame@@UAE@XZ
+007a43a0	??0CTCWillEnflame@@QAE@AAVCThing@@@Z	??0CTCWillEnflame@@QAE@AAVCThing@@@Z
+007b5ba0	??1CTCWaterWader@@UAE@XZ	??1CTCWaterWader@@UAE@XZ
+007b62e0	?CTCWaterWader_scalar_deleting_destructor@@YIPAXPAUCTCWaterWader@@HI@Z	??_GCTCWaterWader@@UAEPAXI@Z	?CTCWaterWader_dtor@@YIXPAUCTCWaterWader@@@Z	??1CTCWaterWader@@UAE@XZ
+007c4bd0	??0CTCHealLife@@QAE@AAVCThing@@@Z	??0CTCHealLife@@QAE@AAVCThing@@@Z
+007c53d0	?CTCHealLife_scalar_deleting_destructor@@YIPAXPAVCTCHealLife@@HI@Z	??_GCTCHealLife@@UAEPAXI@Z	?CTCHealLife_dtor@@YIXPAVCTCHealLife@@@Z	??1CTCHealLife@@UAE@XZ
+007c5560	??0CTCGhostSword@@QAE@AAVCThing@@@Z	??0CTCGhostSword@@QAE@AAVCThing@@@Z
+007c66b0	?ScalarDeletingDestructor@CTCGhostSword@@QAEPAXI@Z	??_GCTCGhostSword@@UAEPAXI@Z	?Dtor@CTCGhostSword@@QAEXXZ	??1CTCGhostSword@@UAE@XZ
+007c6760	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	??_7CThingIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThingCreatureBase@@@@6B@
+007c6760	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	??_7CCreatureIntelligentPointer@@6B@	??_7?$CIntelligentPointer@VCThing@@@@6B@
+007c6760	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	??0CTCTurncoatSpell@@QAE@AAVCThing@@@Z	?GetDef@CDefinitionManager@@QAE_NJPAV?$CDefPointer@UCTurncoatSpellDef@@@@@Z	??$GetDef@VCSpecialAbilitiesTurncoatSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesTurncoatSpellDef@@@@@Z
+007c77d0	??_GCTCTurncoatSpell@@UAEPAXI@Z	??_GCTCTurncoatSpell@@UAEPAXI@Z
+007c81b0	??0CTCHitOnCollision@@QAE@PAVCThing@@@Z	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	??0CTCBase_Calls@@QAE@PAVCThing@@@Z	??0CTCBase@@QAE@AAVCThing@@@Z
+007c8540	??_GCTCHitOnCollision@@UAEPAXI@Z	??_GCTCHitOnCollision@@UAEPAXI@Z
+007c8560	??1CTCHitOnCollision@@UAE@XZ	??1CTCHitOnCollision@@UAE@XZ
+007c87f0	??0CTCFireballSpell@@QAE@AAVCThing@@@Z	??0CTCFireballSpell@@QAE@AAVCThing@@@Z
+007c95c0	?ScalarDeletingDestructor@CTCFireballSpell@@QAEPAXI@Z	??_GCTCFireballSpell@@UAEPAXI@Z	?Dtor@CTCFireballSpell@@QAEXXZ	??1CTCFireballSpell@@UAE@XZ
+007ca830	??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z	??0CTCHeroReceiveItems@@QAE@AAVCThing@@@Z
+007cbd80	?CTCHeroReceiveItems_scalar_deleting_destructor@@YIPAXPAVCTCHeroReceiveItems@@HI@Z	??_GCTCHeroReceiveItems@@UAEPAXI@Z	?CTCHeroReceiveItems_dtor@@YIXPAVCTCHeroReceiveItems@@@Z	??1CTCHeroReceiveItems@@UAE@XZ
+007cd390	??0CTCMultiStrike@@QAE@AAVCThing@@@Z	??0CTCMultiStrike@@QAE@AAVCThing@@@Z
+007cd810	??_GCTCMultiStrike@@UAEPAXI@Z	??_GCTCMultiStrike@@UAEPAXI@Z
+007e0b50	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z	??0CTCEffectOnDie@@QAE@AAVCThing@@@Z
+007e0b90	??1CTCEffectOnDie@@UAE@XZ	??1CTCEffectOnDie@@UAE@XZ
+007e2730	??0CTCFineDialogue@@QAE@AAVCThing@@@Z	??0CTCFineDialogue@@QAE@AAVCThing@@@Z
+007e2760	??1CTCFineDialogue@@UAE@XZ	??1CTCFineDialogue@@UAE@XZ
+007e2d70	??_GCTCFineDialogue@@UAEPAXI@Z	??_GCTCFineDialogue@@UAEPAXI@Z

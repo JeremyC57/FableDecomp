@@ -1,0 +1,4 @@
+# leaf ??_GCTCAISummon@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CRetailAllocator@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	??0CDefPointer@@QAE@XZ
+EQ	EQ	004df2d4	b	strong	47	47	n	n	??0CTCAISummon@@QAE@AAVCThing@@@Z

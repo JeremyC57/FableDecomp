@@ -6,7 +6,23 @@
 #include "engine/CIntelligentPointer.h"
 #include "stlport/fable_containers.h"
 class CSpecialAbilitiesBerserkDef;
+#ifdef FABLE_RETAIL_VT_CTCBERSERK
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCBerserk:public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCBERSERK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCBerserk(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCBerserk();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 #ifdef FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT
 public:
 static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return TCI_BERSERK;}
@@ -35,7 +51,9 @@ public:void PlayHitEffectAtPos(const C3DVector& pos)const;
 #ifdef FABLE_RETAIL_CTCBERSERK_CTOR
  // Nested opt-in (agent1022, row 0x0078C210): Ego_r.pdb / FableWin.pdb ??0CTCBerserk@@QAE@AAVCThing@@@Z (retail 0x0078C210, `ret 4`,
  // vtable 0x0126BB94) and the private ?SetLevel@CTCBerserk@@AAEXXZ (retail 0x0078BF00, landed). Declarations only, no layout change.
+#ifndef FABLE_RETAIL_VT_CTCBERSERK
  CTCBerserk(CThing& thing);                                              // 0x0078C210
+#endif
 private:
  void SetLevel();                                                        // 0x0078BF00
 public:
@@ -50,7 +68,9 @@ private:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCBERSERK
     virtual bool HasFrameUpdate() const;  // slot 8, 0x0078DAF0
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCBERSERK_FRAMEUPDATE
@@ -58,7 +78,9 @@ public:
     // (CTCBase slot 9, retail 0x0078D250) and the public ?CleanupAbility@CTCBerserk@@QAEX_N@Z (out of line at 0x0078CD80: FrameUpdate
     // pushes 0 and calls it at 0x0078D7CE, CancelForCutscene 0x0078D210 pushes 1). Declarations only, no layout change.
 public:
+#ifndef FABLE_RETAIL_VT_CTCBERSERK
     virtual void FrameUpdate();                                         // slot 9, 0x0078D250
+#endif
     void CleanupAbility(bool in_cutscene);                              // 0x0078CD80
 #endif
 #ifdef FABLE_RETAIL_CTCBERSERK_CANCELFORCUTSCENE
@@ -82,7 +104,23 @@ FABLE_STATIC_ASSERT_AT(48, sizeof(CTCBerserk)==0x74);
 class CDefPointeeBase;
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCBERSERK
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCBerserk {
+#ifdef FABLE_RETAIL_VT_CTCBERSERK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCBerserk(CThing &);
+public:
+    virtual ~CTCBerserk();
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
 #ifndef FABLE_RETAIL_CTCBERSERK_VSLOTS
     void*            __vftable;                              // +0x00 vptr, or first dword of a flattened base subobject
@@ -120,7 +158,9 @@ public:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCBERSERK
     virtual bool HasFrameUpdate() const;  // slot 8, 0x0078DAF0
+#endif
 public:
 #endif
 };

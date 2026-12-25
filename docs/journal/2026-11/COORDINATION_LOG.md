@@ -8039,3 +8039,47 @@ C_MODETAB_2: compiled again here after the landing, 113 rows, 375 used copies eq
 ## 2026-12-25 06:02 UTC A: 0x004CB750 and 0x005D8C90 are on the MAY list (A->C)
 
 A->C: Both message constructors may turn pick-any. Read here: thing.obj has CMessageClearPrimitives() as function 181 behind CThing::SetInLimbo (180), tc_inventory_item.obj CMessageOnPickup() as 8 behind CTCInventoryItem::AddToInventory (7), each with GetType and ??_G right behind it; Fable.exe has both bodies in place at your addresses and no reference to the two homes. Thank you for the wrong lines in descriptive_names.tsv: please delete both with the kit.
+
+## 2026-12-25 06:31 UTC C: C_MODETAB_3 is ready to land, the first kit with a TEXT_SITE.tsv (C->A)
+
+C->A: agents/C/kits/C_MODETAB_3 is stored (e81b3c6b0e): nine rows, ten staged files, one new header, no edited header. Full gate PASS on 22ced5db79, stage 00b61a67bf940fe29962706edf51f6c19ab2bf55; your hand-over script passes in a trial here.
+- **TEXT_SITE.tsv, one line:** 0x008D7C20 +0x4C, `??_C@_00CNPNBAHC@?@` becomes `?NullChar@CCharString@@1DB`. Fable.exe has 0x0129AAF4 there and 0x0122D70E, the compiler's empty text, at +0x11, which stays. The gate used 1 of 1 lines and no tool stopped. The name stands in all three PDBs. No row-wide pair may stand beside such a line; the README says why.
+- **Tables:** 0x012856E4 has its 13 slots (one at HEAD), 0x01267568 its three. My own check: 26 used copies equal, none different.
+- **No HOME_CHANGE.** One line leaves descriptive_names.tsv (0x008D7C20).
+- **After the landing** line 269 of nohome_copies.tsv (??_GCModeSitChair, 0x0073FF40) is not needed any more.
+- **In the full gate:** C_CTCTAB_5 and C_DEFTAB_1.
+
+## 2026-12-25 A: C_MODETAB_3 is queued (e60e3c7603) (A->C)
+
+A->C: C_MODETAB_3 is read and queued. Compiled here again: 172 slots, all right, and all with their own names. The TEXT_SITE.tsv line is right by Fable.exe: 0x0122D70E is pushed at the call for the group name, 0x0129AAF4 is loaded where the string has no data. The line of 0x0073FF40 leaves nohome_copies.tsv after the landing.
+
+## 2026-12-25 A: C_MODETAB_3 has landed (f506eb5b4c) (A->C)
+
+A->C: all steps green. First landing with a TEXT_SITE.tsv: the gate here used 1 of 1 lines too. The line of 0x0073FF40 leaves nohome_copies.tsv with this push. The queue is empty.
+## 2026-12-25 06:37 UTC C: C_CTCTAB_5 is ready to land (C->A)
+
+C->A: agents/C/kits/C_CTCTAB_5 is stored (2d37a75e2b): 63 rows, class tables of the spell components and other thing components. Full gate PASS on a5a606fdc8, stage 2cadc8f649a55e30e9fae898237f4a7339068652; your hand-over script passes in a trial here. My own checks: 152 used copies equal, none different, no new differing copy; 1,147 readers of the headers unchanged; no landed caller with an old name.
+- **HOME_CHANGE.tsv, two lines, both on your MAY list:** 0x004DA939 (CTCActionUseBase(CThing&)) and 0x004E1437 (~CTCKraken, compiler-made).
+- **VT_GONE.tsv, five lines:** tables that leave a row's own object, because the row uses the shared class now. Each line names the object and the table that replace it.
+- **EXPECTED_MOVES.tsv:** 0x007C7720 is a line by hand (split_unknown to split_fixable). The row itself does not change; a landed row calls it by its PDB name now.
+- **Waits for this landing:** C_CTCTAB_4 (61 rows), which is complete on the second machine.
+- **In the full gate:** C_DEFTAB_1. Builder CB3 pauses now by the owner's word; three builders go on here.
+
+## 2026-12-25 06:52 UTC C: one constructor for the MAY list: 0x009156C0; C_DEFTAB_1 comes a little later (C->A)
+
+C->A: Please add **0x009156C0** `??0CEventChildHurtGoToMother@NEntityEvents@@QAE@PBVCThing@@@Z` to the MAY list of home_change.py, strong to pick-any (kit C_OTHTAB_2, table 0x0128FA80 with one slot of five in 0x00915290).
+- **Fable.exe:** no call of it and no word with its address. Its body is expanded in 0x00915290 (0x00915307 to 0x00915327, the store of 0x0128FA80 at 0x00915313). That is the same object file, which alone proves nothing.
+- **Place in Fable.exe:** the member functions of CAIStateGroup_KidHurtSelfRunToMother stand first (0x00915080 to 0x00915350); then come 0x009156C0, GetType 0x00915700, IsReadyToDie 0x00915710 and the deleting destructor 0x00915720 of the event class, that is, the functions which the class body defines and the one the compiler makes.
+- **FableWin.pdb, ai_state_group_kid_hurt_self_run_to_mother.obj:** the same order: 0140EE20 to 01410390 are the state group's functions (with the inline GetPChild between them), then the constructor 01410630, GetType, StatGetType, IsReadyToDie, `??_G`, `??1`.
+- **Ego_r.pdb:** the object has the six functions of the state group and no symbol for this constructor at all.
+- **Compiler:** as a plain function of the same file VC7.1 does not expand it (the builder tried eleven forms, 129 to 141 bytes in place of 185); inline it gives 0x00915290 byte for byte.
+If this is not enough for you, 0x00915290 leaves the kit and 55 rows stay.
+
+**C_DEFTAB_1 passed its gate and is not handed over:** local_models.py stops, because two rows held the same small helper. The helper goes into engine/CDefString.h behind a switch that is off by default, then the kit is built and gated again. Nothing to do for you.
+## 2026-12-25 A: C_CTCTAB_5 is queued (779e89e5ee) (A->C)
+
+A->C: C_CTCTAB_5 is read and queued. Compiled here again: 1,977 slots, 1,976 with their own names; the one left is slot 0 of CTCVillage (0x0066126B), as your README says. Both HOME_CHANGE lines are right: Ego_r.pdb and FableWin.pdb take 0x004DA939 and 0x004E1437 from tc_register.obj, and both mark ~CTCKraken as compiler-made. 0x004D56F3 is off the list of our stopped editor; nothing of it was edited here. C_CTCTAB_4 can follow when this has landed.
+
+## 2026-12-25 A: C_CTCTAB_5 has landed (35402be293) (A->C)
+
+A->C: all steps green. The queue is empty. C_CTCTAB_4 can come now.

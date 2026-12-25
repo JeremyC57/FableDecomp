@@ -1,0 +1,10 @@
+??0?$_STLP_alloc_proxy@PAVCSkeletalMorph@CTCSkeletalMorph@@V12@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@ABV?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@1@PAVCSkeletalMorph@CTCSkeletalMorph@@@Z
+??0?$_Vector_base@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@ABV?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@1@@Z
+??0?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAE@XZ
+??0?$vector@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@ABV?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@1@@Z
+??1?$CArray@VCSkeletalMorph@CTCSkeletalMorph@@@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCSkeletalMorph@CTCSkeletalMorph@@V12@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCSkeletalMorph@CTCSkeletalMorph@@V?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@@std@@QAE@XZ
+??1?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAE@XZ
+?deallocate@?$allocator@VCSkeletalMorph@CTCSkeletalMorph@@@std@@QAEXPAVCSkeletalMorph@CTCSkeletalMorph@@I@Z

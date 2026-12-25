@@ -16,7 +16,7 @@
 // Scaffolding, not retail: CFailedAllocationHandler is abstract, so the unit makes an object of a derived class of its own. The implicit ??_G of
 // that class names the base's class table, and with it VC7.1 writes the base's deleting destructor.
 namespace {
-class CAnyHandler : public CFailedAllocationHandler {
+class __declspec(novtable) CAnyHandler : public CFailedAllocationHandler {
     virtual bool HandleFailedAllocation(unsigned long) { return false; }
 };
 void* MakeOne()

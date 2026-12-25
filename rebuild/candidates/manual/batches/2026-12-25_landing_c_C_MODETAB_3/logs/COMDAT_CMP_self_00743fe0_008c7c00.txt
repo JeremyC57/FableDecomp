@@ -1,0 +1,12 @@
+selection	2	2	same
+size	94	94	same
+value	0	0	same
+bytes	e02c6acf24b49d1fd27a29247627ebbd2ff42478	e02c6acf24b49d1fd27a29247627ebbd2ff42478	same
+relocs	6	6	same
+  reloc	+f	type 20	_free
+  reloc	+1d	type 20	??1?$vector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@V?$allocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@std@@@std@@QAE@XZ
+  reloc	+43	type 20	??1CCharString@@QAE@XZ
+  reloc	+4d	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+52	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+5a	type 20	??1CModeStandBase@@UAE@XZ
+IDENTICAL

@@ -1,0 +1,46 @@
+// Leaf: ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z
+// CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase*, const C3DVector&, float, long) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), own vtable (0x0128439C), Override set, Dir copied from the vector, Distance and Level from the arguments, IsZTargetting cleared
+// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE340, length 123 bytes (+ int3 padding).
+// Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030.
+// Shape: the sound pair is zeroed with immediates in the frame and passed by reference (arguments right to left: the pair,
+// 0x96, the owner); then the init-list members in declaration order: Override = 1 (sinks below the vtable store), the three
+// direction words copied through registers from the reference (C3DVector's memberwise user copy constructor), Distance and Level from their
+// argument slots, IsZTargetting = 0. `ret 10h`: four arguments.
+// Layout: byte-packed as the PDB header (CCreatureAction_CastBattleCharge.h: Override +0x12c, Dir +0x12d, Distance +0x13c,
+// Level +0x140, IsZTargetting +0x144 -- 24 bytes high, the retail CCombatActionBase being 0x114 bytes), so `this` is modelled
+// locally under #pragma pack(1) at +0x114 / +0x115 / +0x124 / +0x128 / +0x12c, as the landed sibling constructors @ 0x008CE2F0 / 0x008CE290.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_PROTOTYPE
+#define FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CTOR
+#define FABLE_RETAIL_VT_CCREATUREACTION_CASTBATTLECHARGE
+#define FABLE_RETAIL_CCREATUREACTION_CASTBATTLECHARGE_CONSTRUCTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_CastBattleCharge.h"
+CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level)
+    : CCombatActionBase(owner, 150, CSoundPair())
+    , Override(true)
+    , Dir(dir)
+    , Distance(distance)
+    , Level(level)
+    , IsZTargetting(false)
+{
+}

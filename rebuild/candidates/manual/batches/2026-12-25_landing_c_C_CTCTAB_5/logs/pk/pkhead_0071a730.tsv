@@ -1,0 +1,4 @@
+# leaf ?RemoveFromMapwho@CTCMapwho@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?IsInMap@CTCMapwho@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$scoped_ptr@VCThingMapManager@NThingMap@@@boost@@QBEAAVCThingMapManager@NThingMap@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetThingMapManager@CWorldMap@@QAEAAVCThingMapManager@NThingMap@@XZ

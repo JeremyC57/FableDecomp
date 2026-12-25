@@ -33,11 +33,29 @@ class CWorldMap;
 #endif
 class CSpecialAbilitiesSummonSpellDef; class CThingAICreature;
 #endif
+#ifdef FABLE_RETAIL_VT_CTCSUMMONSPELL
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCSummonSpell : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCSUMMONSPELL
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCSummonSpell(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCSummonSpell();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void OnKill();
+    virtual void OnRemove();
+#endif
 public:
 #ifdef FABLE_RETAIL_CTCSUMMONSPELL_TEST_CTOR_PASS27
     // Both original PDBs ??0CTCSummonSpell@@QAE@AAVCThing@@@Z and retail 0x0079A6E0.
+#ifndef FABLE_RETAIL_VT_CTCSUMMONSPELL
     CTCSummonSpell(CThing& thing);
+#endif
 #endif
     static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType() { return TCI_SUMMON_SPELL; }
     long GetResetCreatureManaCost() const;                               // 0x0079A610
@@ -70,15 +88,29 @@ private:
     CDefPointer<const CSpecialAbilitiesSummonSpellDef> PDef;             // +0x0c
     bool                                               JustReleased;     // +0x10
     CIntelligentPointer<CThingAICreature>              Minion;           // +0x11
+#ifdef FABLE_RETAIL_VT_CTCSUMMONSPELL
+    // The other members (Ego_r.pdb), which the constructor 0x0079A6E0 and the destructor 0x0079A620 need.
+    long                                               FadeInTimer;      // +0x1c
+    long                                               CurFadeInTimer;   // +0x20
+    long                                               SpellLevel;       // +0x24
+    long                                               CurTimer;         // +0x28
+    CIntelligentPointer<CThing>                        PItemRemoved;     // +0x2c
+    bool                                               CutSceneCancelled;   // +0x34
+    static long                                        CurrentCreatureGlobalDefNum;   // 0x0138306C
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCSUMMONSPELL_VSLOTS
     // agentFAM03 (2026-11-11): retail virtuals the declarations above lack, declaration only (no layout change; the
     // vtable already exists). Slots from the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots;
     // spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCSUMMONSPELL
     virtual bool HasFrameUpdate() const;  // slot 8, 0x0079BD00
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCSUMMONSPELL
     virtual void OnKill();  // slot 14, 0x0079A5F0
+#endif
 public:
 #endif
 };

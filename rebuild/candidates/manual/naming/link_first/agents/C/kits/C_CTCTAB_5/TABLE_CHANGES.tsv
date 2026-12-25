@@ -1,0 +1,55 @@
+action	symbol	target	witness	note
+delete	??0CTCHitOnCollision@@QAE@PAVCThing@@@Z	007c81b0	004d56f3	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (004d56f3,007c81b0)
+rewitness	??1CTCBase@@QAE@XZ	00686830	004dcd2b	respell_batch C_CTCTAB_5: the witness is respelt; 5 binders remain
+delete	??_7CCreatureIntelligentPointer@@6B@	01238c6c	007c6760	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007c6760)
+delete	??_7CThingIntelligentPointer@@6B@	0123e7d8	007c6760	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007c6760)
+delete	?CTCBerserk_dtor@@YIXPAVCTCBerserk@@@Z	0078c080	0078db00	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0078db00)
+delete	?CTCCreatureGenerator_dtor@@YIXPAVCTCCreatureGenerator@@@Z	0074ab00	0074dd90	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0074dd90)
+delete	?CTCCreatureModeManager_dtor@@YIXPAVCTCCreatureModeManager@@@Z	0073aea0	007442b0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007442b0)
+delete	?CTCHealLife_dtor@@YIXPAVCTCHealLife@@@Z	007c3f10	007c53d0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007c53d0)
+delete	?CTCHeroReceiveItems_dtor@@YIXPAVCTCHeroReceiveItems@@@Z	007ca8e0	007cbd80	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007cbd80)
+delete	?CTCKraken_Destruct@@YIXPAX@Z	004e1437	004e141b	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (004e141b)
+delete	?CTCWaterWader_dtor@@YIXPAUCTCWaterWader@@@Z	007b5ba0	007b62e0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007b62e0)
+delete	?CTCWillLightning_dtor@@YIXPAVCTCWillLightning@@@Z	007a07f0	007a4090	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007a4090)
+delete	?CreatureCount_013bad54@@3HA	013bad54	0074ab00	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0074ab00)
+delete	?Dtor@CTCBoastUI@@QAEXXZ	0056ac80	0056e410	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0056e410)
+delete	?Dtor@CTCBoastingPosition@@QAEXXZ	00781df0	00782700	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (00782700)
+delete	?Dtor@CTCFireballSpell@@QAEXXZ	007c8760	007c95c0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007c95c0)
+delete	?Dtor@CTCGhostSword@@QAEXXZ	007c5660	007c66b0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007c66b0)
+delete	?Dtor@CTCHeroCentreDoorMarker@@QAEXXZ	0077f5c0	0077fed0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0077fed0)
+delete	?GeneratorVtable_01268c24@@3PAIA	01268c24	0074ab00	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (0074ab00)
+delete	?g_LightningBeamEffect@@3JA	013bae10	007a09b0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007a09b0)
+delete	?g_LightningBeamLargeEffect@@3JA	013bae14	007a09b0	respell_batch C_CTCTAB_5: every binder of this spelling is respelt (007a09b0)
+add	??0CTCHitOnCollision@@AAE@AAVCThing@@@Z	007c81b0	004d56f3	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004d56f3
+add	??_GCTCObstacle@@UAEPAXI@Z	004d95cf	004d95cf	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004d95cf
+add	??_GCTCActionUseBase@@UAEPAXI@Z	004dbf76	004dbf76	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004dbf76
+add	??_GCTCKraken@@UAEPAXI@Z	004e141b	004e141b	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004e141b
+add	??1CTCKraken@@UAE@XZ	004e1437	004e141b	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004e141b
+add	??_GCTCDPhysicalObstruction@@UAEPAXI@Z	004e15f0	004e15f0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004e15f0
+add	??_GCTCAISummon@@UAEPAXI@Z	004e183a	004e183a	respell_batch C_CTCTAB_5: the PDB spelling, bound by 004e183a
+add	??_GCTCBoastUI@@UAEPAXI@Z	0056e410	0056e410	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0056e410
+add	??1CTCBoastUI@@UAE@XZ	0056ac80	0056e410	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0056e410
+add	??_GCTCCreatureModeManager@@UAEPAXI@Z	007442b0	007442b0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007442b0
+add	??1CTCCreatureModeManager@@UAE@XZ	0073aea0	007442b0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007442b0
+add	??1CTCCreatureGenerator@@UAE@XZ	0074ab00	0074ab00	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0074ab00
+add	??_GCTCCreatureGenerator@@UAEPAXI@Z	0074dd90	0074dd90	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0074dd90
+add	??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z	0077fed0	0077fed0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0077fed0
+add	??1CTCHeroCentreDoorMarker@@UAE@XZ	0077f5c0	0077fed0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0077fed0
+add	??_GCTCBoastingPosition@@UAEPAXI@Z	00782700	00782700	respell_batch C_CTCTAB_5: the PDB spelling, bound by 00782700
+add	??1CTCBoastingPosition@@UAE@XZ	00781df0	00782700	respell_batch C_CTCTAB_5: the PDB spelling, bound by 00782700
+add	??_GCTCBerserk@@UAEPAXI@Z	0078db00	0078db00	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0078db00
+add	??1CTCBerserk@@UAE@XZ	0078c080	0078db00	respell_batch C_CTCTAB_5: the PDB spelling, bound by 0078db00
+add	??_GCTCUnholyPower@@UAEPAXI@Z	00798310	00798310	respell_batch C_CTCTAB_5: the PDB spelling, bound by 00798310
+add	??_GCTCWillLightning@@UAEPAXI@Z	007a4090	007a4090	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007a4090
+add	??1CTCWillLightning@@UAE@XZ	007a07f0	007a4090	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007a4090
+add	??_GCTCWaterWader@@UAEPAXI@Z	007b62e0	007b62e0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007b62e0
+add	??1CTCWaterWader@@UAE@XZ	007b5ba0	007b62e0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007b62e0
+add	??_GCTCHealLife@@UAEPAXI@Z	007c53d0	007c53d0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c53d0
+add	??1CTCHealLife@@UAE@XZ	007c3f10	007c53d0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c53d0
+add	??_GCTCGhostSword@@UAEPAXI@Z	007c66b0	007c66b0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c66b0
+add	??1CTCGhostSword@@UAE@XZ	007c5660	007c66b0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c66b0
+add	??$GetDef@VCSpecialAbilitiesTurncoatSpellDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCSpecialAbilitiesTurncoatSpellDef@@@@@Z	007c7720	007c6760	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c6760
+add	??_GCTCFireballSpell@@UAEPAXI@Z	007c95c0	007c95c0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c95c0
+add	??1CTCFireballSpell@@UAE@XZ	007c8760	007c95c0	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007c95c0
+add	??_GCTCHeroReceiveItems@@UAEPAXI@Z	007cbd80	007cbd80	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007cbd80
+add	??1CTCHeroReceiveItems@@UAE@XZ	007ca8e0	007cbd80	respell_batch C_CTCTAB_5: the PDB spelling, bound by 007cbd80

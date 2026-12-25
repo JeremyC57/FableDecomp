@@ -1,0 +1,27 @@
+orphan check: 23 symbols to census (--symbols)
+orphan check: 34105 landed candidate objects
+orphan check: preprocessor cache 34424 hits, 841 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 34045 hits (1160 of them thin rows read from their unit), 60 compiled ($S/orphan_cache)
+  ??0CTCActionUseBase@@QAE@AAVCThing@@@Z: 36 landed objects define or reference it, 36 not cleared
+  ??0CTCHitOnCollision@@AAE@AAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CTCCreatureGenerator@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??1CTCKraken@@UAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCAISummon@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCActionUseBase@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCBerserk@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBoastUI@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBoastingPosition@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCCreatureGenerator@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCCreatureModeManager@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCDPhysicalObstruction@@UAEPAXI@Z: 2 landed objects define or reference it, 2 not cleared
+  ??_GCTCFireballSpell@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCGhostSword@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCHealLife@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCHeroCentreDoorMarker@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCHeroReceiveItems@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCKraken@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCObstacle@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCUnholyPower@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCWaterWader@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCWillLightning@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Alloc@CTCHitOnCollision@@SIPAVCTCBase@@AAVCThing@@@Z: 1 landed objects define or reference it, 1 not cleared

@@ -1,0 +1,13 @@
+old	new	address	note
+?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z	?Alloc@CModeCarryingWeaponStand@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z	0073a0a0	the self (respell_batch)
+??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	0073a0a0	the call / reference to 0x008D7C20 (respell_batch)
+?ScalarDeletingDestructor@CModeCarryingStandBase@@QAEPAXI@Z	??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z	0073e5f0	the self (respell_batch)
+?Dtor@CModeCarryingStandBase@@QAEXXZ	??1CModeStandBase@@UAE@XZ	0073e5f0	the call / reference to 0x0073D860 (respell_batch)
+?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z	0073ff40	the self (respell_batch)
+?DestructMember_00739dd0@@YIXPAX@Z	??1CAnimFilterOf2Groups@@UAE@XZ	0073ff40	the call / reference to 0x00739DD0 (respell_batch)
+??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z	??0CModeCarryingWeaponStand@NCreatureMode@@QAE@AAVCThing@@@Z	008d7c20	the self (respell_batch)
+??0CBase_00861e00@@QAE@PAVCThing@@@Z	??0CModeStandBase@@QAE@AAVCThing@@@Z	008d7c20	the call / reference to 0x00861E00 (respell_batch)
+??_7CModeCarryingWeaponStand@@6B@	??_7CModeCarryingWeaponStand@NCreatureMode@@6B@	008d7c20	the call / reference to 0x012856E4 (respell_batch)
+?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@@QAE_NXZ	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@NCreatureMode@@UBE_NXZ	008e35f0	the self (respell_batch)
+?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z	008e3610	the self (respell_batch)
+?DestructMember_00739db0@@YIXPAX@Z	??1CAnimFilterOfGroup@@UAE@XZ	008e3610	the call / reference to 0x00739DB0 (respell_batch)

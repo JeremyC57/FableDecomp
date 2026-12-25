@@ -1,4 +1,3 @@
 0053fe50	NUISystem::CEditBox	AddCharacter	slot 145 of the CEditBox table 0x01246B8C (RTTI); all three PDBs
 00542330	NUISystem::CIconText	CIconText	the constructor stores the CIconText tables (RTTI); all three PDBs
 0055aef0	NUISystem::CClickable	OnUnhovered	slot 144 of the CClickable table 0x0124BD2C (RTTI); all three PDBs
-0059b5c2	NUISystem::CFrontEndManager	ProcessEvent	slot 1 of the CFrontEndManager table 0x012521A8 (RTTI); all three PDBs

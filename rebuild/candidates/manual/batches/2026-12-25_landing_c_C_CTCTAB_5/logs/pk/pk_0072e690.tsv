@@ -1,0 +1,12 @@
+# leaf ??0CTCActionUseBuyHouse@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	004d696c	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+EQ	EQ	004d995f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+EQ	EQ	004da967	a2,b	pickany	32	32	n	n	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCActionUseDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCBuyHouseDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCBuyHouseDef@@@@QAEXXZ
+EQ	EQ	004da939	b	pickany	32	32	n	n	??0CTCActionUseBase@@QAE@AAVCThing@@@Z
+EQ	EQ	004dbf76	b,c	pickany	28	28	n	n	??_GCTCActionUseBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCBuyHouseDef@@@@QAE@XZ
+EQ	EQ	0072e6c0	c	strong	70	70	n	n	??1CTCActionUseBuyHouse@@UAE@XZ
+EQ	EQ	0072f040	c	pickany	91	91	n	y	??_GCTCActionUseBuyHouse@@UAEPAXI@Z

@@ -1,4 +1,4 @@
-# C_DEFTAB_10: eight definition classes: constructor, deleting destructor and whole class table, 21 landed rows
+# C_DEFTAB_10: eight definition classes: constructor, deleting destructor and whole class table, 22 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list of faulty class tables, group DEF: the classes whose constructors C_MAPCTOR_1 respelled, and three classes left over from the other kits of the group. Built at BASESHA. Gated at GATEDSHA. engine/CClockDef.h is new. engine/CChestDef.h gets one opt-in switch, `FABLE_RETAIL_CCHESTDEF_MEMBER_TYPES`, off by default. The other rows use switches that are there.
 
@@ -18,11 +18,14 @@ SHORTTABLES
 
 5. **0x004D3826 `CChestDef`**: the member at +0x30 is a `CCharString` in Ego_r.pdb; the header had a stand-in of the same size. With its type the compiler writes the constructor and the deleting destructor of Fable.exe by itself; one function in an unnamed namespace, never called and marked "scaffolding, not retail", makes it do so.
 
-6. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+6. **0x00432C40 `NUISystem::CUIMiscThingsDef::Alloc` is a thin row on the unit of 0x004304E0.** That unit defines the factory already, because its `new` is what makes VC7.1 write the constructor and the class table. With a file of its own the function would be defined twice. Name and bytes stay.
+
+7. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
 | 0x004317B0 | 0x004304E0 |
+| 0x00432C40 | 0x004304E0 |
 | 0x0045470E | 0x004538CB |
 | 0x004D8072 | 0x004D3826 |
 | 0x004E2869 | 0x004E284B |
@@ -31,7 +34,7 @@ SHORTTABLES
 | 0x004E4552 | 0x004E4477 |
 | 0x004E5EEC | 0x004E3E2A |
 
-7. **13 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+8. **13 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
@@ -48,10 +51,10 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. 
 
-**Rows (21)**
+**Rows (22)**
 
 
-**Own functions.** All 21 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 22 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -66,5 +69,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: eight definition classes: constructor, deleting destructor and whole class table, 21 rows (C_DEFTAB_10)`
+- Queue subject: `land: eight definition classes: constructor, deleting destructor and whole class table, 22 rows (C_DEFTAB_10)`
 - Body: `The constructors of CTargetingDef, CMaterialDef, CTrapDef, CClockDef, CChestDef, CFlammableDef and CTavernGameCardBaseDef stand on the shared headers now and write the class table with all 25 slots of Fable.exe. Their deleting destructors and the one of NUISystem::CUIMiscThingsDef have the name the compiler gives them. CClockDef gets a shared header.`

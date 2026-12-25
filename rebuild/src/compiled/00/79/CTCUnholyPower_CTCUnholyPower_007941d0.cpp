@@ -34,6 +34,8 @@
 // Name fix (agentNF26, 2026-11-12, FAM09 follow-up): the object binders below now use the PDB object names (Ego_r.pdb + FableWin.pdb
 //   `dynamic initializer for '...'`, defining rows named by agentFAM09):
 //   0x013BAC34 SECONDARY_HOLDABLE_WEAPON_DUMMY_OBJECT_NAME (global, const; initializer 0x0121E620), was g_LeftHandAttachmentName.
+#define FABLE_RETAIL_CTCUNHOLYPOWER_CANCELFORCUTSCENE
+#define FABLE_RETAIL_CTCUNHOLYPOWER_IMPLICIT_INFO_DTORS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCLASS
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -42,6 +44,10 @@
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+// The next two: the copies of ??_G of CIntelligentPointer<CThingCreatureBase> and of ~CDefPointer / Release of CDefPointer<CDefClassBase> get the
+// size bytes of their homes 0x004D6915, 0x0048550C and 0x00485033 (scaffolding, not retail).
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CDEFPOINTER_CDEFCLASSBASE_RELEASE_SIZE_BODY
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
@@ -82,6 +88,8 @@
 #include "engine/CSpecialEffectsDef.h"
 #include "engine/CDefString.h"
 #include "engine/CSpecialAbilitiesUnholyPowerDef.h"
+#include "engine/CTCUnholyPower.h"
+class CCharString; enum ETCInterfaceType;
 
 template <class T> bool CDefClassBase::GetSubDef(CDefPointer<const T>* out) const
 {
@@ -119,52 +127,6 @@ template <class T> inline bool IS_THING_ALIVE(const CIntelligentPointer<T>& p)
     }
     return false;
 }
-
-class CTCUnholyPower : public CTCBase {                    // vtable 0x0126BFDC
-public:
-    struct PerCreatureInfo {
-        CIntelligentPointer<CThingCreatureBase>     ActualCreature;     // +0x00
-        long                                        FramesToGetHit;     // +0x08
-        CIntelligentPointer<CThing>                 Effect;             // +0x0C
-        CEnginePrimitiveThemeChannelDesc            DefaultChannel;     // +0x14
-    };
-    struct PerEffectInfo {
-        C3DVector                                   Position;           // +0x00
-        CIntelligentPointer<CThing>                 Effect;             // +0x0C
-    };
-    CTCUnholyPower(CThing& thing);
-    virtual ~CTCUnholyPower();
-private:
-    unsigned long PlaySoundW(const CCharString& sound, bool looping);   // 0x007940F0
-    CDefPointer<const CSpecialAbilitiesUnholyPowerDef>          PDef;                           // +0x0C
-    CIntelligentPointer<CThing>                                 PItemRemoved;                   // +0x10
-    bool                                                        UnholyPowerActionInitialised;   // +0x18
-    CWillButtonHelperTimer                                      Timer;                          // +0x1C
-    long                                                        SpellLevel;                     // +0x50
-    long                                                        NumFramesBetweenDamageHit;      // +0x54
-    long                                                        DurationOfSpellFrames;          // +0x58
-    long                                                        NumFramesForEnvChange;          // +0x5C
-    long                                                        CurFramesForEnvChange;          // +0x60
-    bool                                                        Finished;                       // +0x64
-    long                                                        NumFramesToWaitForFadeOut;      // +0x68
-    bool                                                        CutSceneCancel;                 // +0x6C
-    CIntelligentPointer<CThingCreatureBase>                     PTarget;                        // +0x6D
-    bool                                                        IsZTargetting;                  // +0x75
-    bool                                                        PerformedReleaseAction;         // +0x76
-    std::map<CThingCreatureBase*, PerCreatureInfo>              LastFrameCreaturesHit;          // +0x78
-    std::vector<PerEffectInfo>                                  HitEffects;                     // +0x84
-    float                                                       PerFrameStaminaModify;          // +0x90
-    float                                                       AccModifyStamina;               // +0x94
-    long                                                        StaminaModify;                  // +0x98
-    CIntelligentPointer<CThing>                                 BuildUpEffect;                  // +0x9C
-    CIntelligentPointer<CThing>                                 DarkFacesEffect;                // +0xA4
-    CEnginePrimitiveThemeChannelDesc                            HeroDefaultChannel;             // +0xAC
-    CEnginePrimitiveThemeChannelDesc                            SpellExclusionChannel;          // +0xB0
-    CIntelligentPointer<CThing>                                 HandEffect1;                    // +0xB4
-    CIntelligentPointer<CThing>                                 HandEffect2;                    // +0xBC
-    unsigned long                                               LoopingSound;                   // +0xC4
-    CIntelligentPointer<CThing>                                 PObstruction;                   // +0xC8
-};
 
 CTCUnholyPower::CTCUnholyPower(CThing& thing)
     : CTCBase(thing)

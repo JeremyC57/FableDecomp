@@ -1,0 +1,2 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB4; r=""; for a in $(cat $L/in/C_PRIMTAB_3/rows.txt); do [ -f $L/qk/C_PRIMTAB_3/c/$a.n.obj ] || r="$r $a"; done
+bash $L/r/qkw.sh C_PRIMTAB_3 $r; source $L/e.sh; cd $S/wt_coord; export FABLE_ROOT=$S/wt_coord; flock $S/lanes/trial.lock nice -n 19 python3 $L/r/clash.py C_PRIMTAB_3; python3 $L/r/homesel.py C_PRIMTAB_3; python3 $L/r/callkit.py C_PRIMTAB_3; python3 $L/r/needtest.py C_PRIMTAB_3; echo P3DONE
