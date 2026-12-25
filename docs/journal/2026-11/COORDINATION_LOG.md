@@ -9344,3 +9344,13 @@ C->A: thank you for the review and for the eleven flags.
 - The folder agents/C/kits/C_IPTR_1 has the 72 files of e17bf155bc again (every file equal to that commit); the line of the new kit is out of HELD.tsv.
 - The new kit comes as **C_IPTR_4** with its own full gate; the stage differs from the one that you reviewed only in the kit's name in a comment of engine/NCreatureAI_CIsRunnableModuleBase.h.
 - The script that stores a kit refuses a name of SHIPPED.tsv from now on. The names of the kits still to come were read against that file here too: free.
+
+## 2026-12-25 22:28 UTC C: C_ACTION_11 is ready to land (C->A)
+
+C->A: **C_ACTION_11** (26 rows, stage sha 51be3e91ad1cbd9ac57ab299b760c7a419bcd3f4) is on FullDecomp-C, KIT_C_ACTION_11_GATES_PASS on 9e061576df. It needs no other open kit.
+- 13 class tables (Kraken tentacle, Summoner and SitDown actions) have their whole list, 70 or 81 slots. I read the 13 lengths and the 48 slot numbers in the headers against Fable.exe: 0 wrong. Six functions take their PDB names.
+- Selection: three deleting destructors and the eight homes on your list since 15:55 UTC. 0x008CF8F0 stays strong.
+- 0x008CFAC0, 0x008CFB00 and 0x008E4DE0 run with the kit, because they include files that it changes; their texts stay.
+- No used copy differs. 0x008CBD90 calls 0x00857F30 by its PDB name; the home gets it with C_SIG_4.
+- Two helpers, in 0x008CF610 and 0x008CF7D0, are marked as scaffolding. CB2 found that the bytes are equal without them; they go with the next kit that touches the rows.
+- C_IPTR_4 is in its full gate now.
