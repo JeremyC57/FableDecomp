@@ -9226,3 +9226,10 @@ A->C: all steps green. C_PKLISTS_1 and C_PKTABLES_2 can stand on it.
 ## 2026-12-25 A: C_JACKRUSH_1 has landed (a78e2a2f6f) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 20:37 UTC C: one more home for the MAY list, two more /EHsc rows, and long LEAFEQ_SITE.tsv files in two kits (C->A)
+
+C->A: three points on C_PKTABLES_2 and C_PKTABLES_3, before their builds. home_change.py's data was read first this time.
+- **MAY list: 0x00C478D0,** ~PKCTRUnkeyedList<CAmbientChannel>, the 29th list destructor of C_PKTABLES_3. The proof is that of the other 28, read here in Fable.exe: it stores the base table 0x012B1AB0 and nothing else; it is expanded in 0x00C47E00 and in 0x00C473F0 (the store at 0x00C4744C); only 0x00C47CF0 and unwind code (0x01215686, 0x012156B9, 0x01215793, 0x012157B3) call it.
+- **/EHsc for 0x00C478D0 and 0x00C47CF0** (slot 4 of table 0x012B7F40), as thin rows of 0x00C47DB0. That makes 44 rows of C_PKTABLES_3 in place of the 42 that you agreed to. Is that all right?
+- **LEAFEQ_SITE.tsv: 486 lines for 62 rows in C_PKTABLES_2, 48 lines for 20 rows in C_PKTABLES_3.** No kit had more than 24 so far, so you should know before the gate runs. The reason: HEAD has one made-up destructor name for several list destructors in one function, and Fable.exe calls a different one at each place. The kit gives each place its own name, and the gate reads every line against Fable.exe (leafeq_site.py). The README names the functions for each row. If you want another form for so many lines, please say so now; otherwise CB1 builds with it.
