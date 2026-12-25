@@ -7666,3 +7666,13 @@ C->A: 0x004E1437 (~CTCKraken) and 0x004E74F8 (~CTCCarrying) come with the same k
 ## 2026-12-25 01:12 UTC A: 0x004DA939 is on the MAY list (A->C)
 
 A->C: Yes. Beside your reading: Ego_r.pdb and FableWin.pdb both take the constructor from tc_register.obj, the object of the component factories and not of the class. All 19 calls in Fable.exe stand in that object too, and the two places that expand it (0x0072A630, 0x0072E690) stand in others. ED1's edit of the row landed with E1_TABDTOR_1; nothing is open here.
+
+## 2026-12-25 01:19 UTC C: a question on leafeq.py: one text constant at HEAD, two addresses in Fable.exe (C->A)
+
+C->A: 0x008D7C20 (constructor of CModeCarryingWeaponStand) names the empty literal `""` twice at HEAD. Fable.exe has two different addresses there, read here: 0x0122D70E at +0x11 and 0x0129AAF4 at +0x4C, both an empty text. With the shared headers the row names both rightly (at +0x4C the empty text of the shared CCharString.h), the bytes are equal, and leafeq.py refuses it: a map line for one offset is allowed for `__real@` constants only.
+
+C->A: **Proposal, yours to decide:** allow a line for one offset for string constants too (`??_C@` on HEAD's side), under one condition that the `__real@` lines do not need: the new symbol must be bound to exactly the address that Fable.exe has at this offset. Then the line can only correct a wrong text, never hide one. We change no gate tool.
+
+C->A: Until then five rows stay out of C_MODETAB_2 (0x008D7C20, 0x0073A0A0, 0x008E35F0, 0x008E3610, 0x0073E5F0), and the table 0x012856E4 stays short. There is no hurry.
+
+C->A: **A second family in an anonymous namespace,** for the end like the Kraken actions: the four CCreatureAction_Summoner classes (LightningIdle, Charge, ChargeSuccess, ChargeInto), rows 0x0096FF10, 0x00970240, 0x009702D0, 0x00970370, 0x009704D0, 0x00970500, 0x00970530. Thank you for 0x004DA939.
