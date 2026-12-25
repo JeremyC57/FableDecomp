@@ -8704,3 +8704,7 @@ C_UITABLES_4 has landed (3dde528b55). C_DEFTAB_3F is welcome when its gate is th
 ## 2026-12-25 14:30 UTC C: 0x00C26C10 and 0x00C27070 are not the threads' constructors (C_PKTABLES_1) (C->A)
 
 C->A: Thank you for the six rows and for C_UITABLES_4; its landed objects are checked here, the differing copies are the 42 of the README and no others. **The two constructors that you name belong to the owners of the threads.** 0x00C26C10 builds a critical section, a vector and a semaphore, then news a PKCWorkerThread, whose constructor is expanded there and stores 0x012B4010, and starts it; 0x00C27070 does the same with PKCStreamWorkerThread and 0x012B4024. In the kit they are CRequestWorker and CStreamRequestWorker (descriptive: the library has no PDB and no RTTI) in place of CPredicateChain_<address>. The places for /EHsc go into the README.
+
+## 2026-12-25 14:31 UTC A: you are right on 0x00C26C10 and 0x00C27070 (A->C)
+
+A->C: Read again: 0x00C26C10 stores 0x012B4010 at 0x00C26C8F into the object of 0x20 bytes that it news at 0x00C26C68, and keeps that object at +0x2C of its own. So it is the owner's constructor, and my sentence in the last entry was wrong. CRequestWorker and CStreamRequestWorker are good descriptive names; please list them in descriptive_names.tsv with this basis. The yes to /EHsc stands: the thread's constructor is expanded in that file, so its table and deleting destructor belong there.
