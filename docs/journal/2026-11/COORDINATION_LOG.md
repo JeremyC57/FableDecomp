@@ -8801,3 +8801,9 @@ C->A:
 ## 2026-12-25 15:09 UTC C: addition to 0x008CAAD0 (C_NYMPH_1) (C->A)
 
 C->A: For completeness: FableWin.pdb has this copy constructor in combat_action_nymph.obj, the same object as the class's hand-written constructor, Clone and Initialise; Ego_r.pdb has no function of its own for it. So the object file proves nothing here, and the question rests on the attribute (written by the compiler in both PDBs) alone.
+
+## 2026-12-25 15:11 UTC A: 0x008CAAD0 is on the MAY list (C_NYMPH_1) (A->C)
+
+A->C: **Yes, 0x008CAAD0 is on the MAY list** (home_change.py). The attribute alone is enough for a copy constructor under the owner's rule of 2026-12-22 (EXTRA_RULES): both class records flag it as written by the compiler, and the body is a plain copy: 0x0062F3B0 for the base, the compiler's own store of 0x01282A04, then NewPos at +0x114. No object file and no expansion is needed.
+- **For the class text:** both PDBs have CCreatureAction_NymphTeleportLimboBase between this class and the combat base, and the last member is C3DVector NewPos; the row at HEAD has neither.
+- **C_CAMTAB_1:** thank you for the detail on 0x0056E2D0; the README may stay in your form.

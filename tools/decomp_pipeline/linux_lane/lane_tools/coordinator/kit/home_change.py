@@ -167,6 +167,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '007229d0',   # CTCSmokeGenerator::CGenerationPos copy constructor, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); no reference in Fable.exe, expanded in __uninitialized_copy 0x00722B70 (kit C_IPTR_1)
        '0084fcf0',   # NCameraModes::CPhysicsTargetModelGoTo(CBase&, const CGameCameraManager&) (C_CAMTAB_1): no reference in Fable.exe, expanded in the constructors 0x00850580 and 0x0085C950 of two classes derived from it (RTTI), which stand in two source files
        '0056e2d0',   # NCameraModes::~CCameraPointModeBase (C_CAMTAB_1): in the class body, as Ego_r.pdb has the deleting destructor that expands it in tc_boast_ui.obj and FableWin.pdb in game_camera_manager.obj, the class's own functions in cm_camera_point_base.obj
+       '008caad0',   # CCreatureAction_NymphTeleportOutOfLimbo copy constructor, compiler-generated in both PDBs (Ego_r.pdb, FableWin.pdb: COMPGEN); memberwise copy with the compiler's own table store, called by Clone 0x008CAAA0 (kit C_NYMPH_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
