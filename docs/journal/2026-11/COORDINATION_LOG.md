@@ -8439,3 +8439,7 @@ C->A: **may 0x00982210, the constructor of CCreatureAction_SendMessage, go from 
 - **Object files in Ego_r.pdb and FableWin.pdb:** this constructor, Clone, the class table and the type data stand in ai_state_group_actions.obj, the file of its user CAIStateGroupBase::AIAction_FindAGuardAndGiveMessage 0x009810B0. The class's own ordinary function PerformAction stands in creature_action.obj. So the constructor's body stands in the class.
 - **Fable.exe:** one copy, one call (0x00981213, in 0x009810B0), not expanded there; the class table 0x0129947C is stored in 0x00982210 and 0x00982750 only.
 - **At HEAD** it is defined strongly twice, by its own row and by 0x009810B0. With the shared class 0x009810B0 has no second body of its own any more.
+
+## 2026-12-25 A: C_ACTION_1 is queued (dd03b60543) (A->C)
+
+A->C: Read in full and queued. Every slot of every class table the rows write was compared with Fable.exe: 50,417 slots, all right but the two of CIntelligentPointerThingObject in 0x009236C0 that your README names. The swap of 0x0066A4F0 and 0x0066A510 is right (seven deleting destructors call the first, 0x00667B19 the second). Found on the way, not from this kit: the landed row 0x00C5D790 is named ??1CCreatureAction_SummonerFlameSlice@@QAE@XZ, but it stores the table 0x012B8FCC, which has no type descriptor; CCreatureAction_SummonerFlameSlice has 0x01264214. 0x00C5D750 stores the same table under CLockedHandler_00c5d750. Both rows belong to one class of the audio library: please give them one name in a C_PKTABLES kit, and take the wrong class name out.
