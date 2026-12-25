@@ -178,6 +178,11 @@ public:
     // [esi+10h],1`). Body only, no layout change.
     bool IsImmuneToAttack() const { return ImmuneToAttack; }
 #endif
+#ifdef FABLE_RETAIL_CTHINGAICREATURE_ISAISUSPENDED
+    // Opt-in (account C, 2026-12-25, row 0x0096FCD0 CAIStateGroup_SummonerLightningAttack::Update): FableWin.pdb / Ego_d.pdb ?IsAISuspended@CThingAICreature@@QBE_NXZ,
+    // inline in retail (bit 1 of +0x1C8 = AISuspended below). Body only, no layout change.
+    bool IsAISuspended() const { return AISuspended; }
+#endif
 #ifdef FABLE_RETAIL_CTHINGAICREATURE_ONCREATE
     // Add-only opt-in (row 0x00833A70): Ego_r.pdb / FableWin.pdb ?OnCreate@CThingAICreature@@MAE_NXZ, the CThingCreatureBase override. Declaration only.
 protected:

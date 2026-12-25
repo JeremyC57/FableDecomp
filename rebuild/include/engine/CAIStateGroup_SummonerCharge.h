@@ -15,6 +15,12 @@ class CDefPointeeBase;
 // 0x0128D2DC (RTTI .?AVCAIStateGroup_SummonerCharge@@ : CAIStateGroupBase), 14 slots; the declared slots are this class's overrides (RTTI-port labels name CAIStateGroup_SummonerCharge); every other slot stays the base's.
 // Members: the flat model's lines below, same offsets (asserts). Slot order checked against retail by an emitted-vftable probe (NF322 NOTES).
 #include "engine/CAIStateGroupBase.h"
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
+#include "engine/CIntelligentPointer.h"
+#include "engine/CDefPointer.h"
+#include "engine/CSummonerDef.h"
+class CThing;
+#endif
 class CThingAICreature;
 class CWorld;
 enum EAIStateGroupType;
@@ -34,8 +40,14 @@ public:
     virtual void Update();                                                // slot 12 0x0096FF10 ?Update@CAIStateGroup_SummonerCharge@@UAEXXZ
     virtual void InitStateGroup(const CWorld&, CThingAICreature&);        // slot 13 0x0096F730 ?InitStateGroup@CAIStateGroup_SummonerCharge@@UAEXABVCWorld@@AAVCThingAICreature@@@Z
 public:
+#ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
+    // Opt-in (account C, 2026-12-25), off by default: the two members with their type of Ego_r.pdb.
+    CIntelligentPointer<CThing>     PTarget;                 // +0x14
+    CDefPointer<const CSummonerDef> PDef;                    // +0x1c
+#else
     unsigned char    PTarget[0x8];                           // +0x14 CIntelligentPointer<CThing>
     CDefPointeeBase* PDef_Object;                            // +0x1c CDefPointer<CSummonerDef_const_>::Object
+#endif
     long             NextFrameToCharge;                      // +0x20
 #ifdef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_ALLOC_DECLS
     // Opt-in (agent BEH, 2026-12-06, row 0x00902F17 CAIStateGroup_SummonerCharge::Alloc, which tail-jumps to it): the out-of-line default
@@ -48,7 +60,9 @@ public:
 #pragma pack(pop)
 FABLE_STATIC_ASSERT_AT(42, sizeof(CAIStateGroup_SummonerCharge) == 0x24);
 FABLE_STATIC_ASSERT_AT(43, offsetof(CAIStateGroup_SummonerCharge, PTarget) == 0x14);
+#ifndef FABLE_RETAIL_CAISTATEGROUP_SUMMONERCHARGE_TYPED_MEMBERS
 FABLE_STATIC_ASSERT_AT(44, offsetof(CAIStateGroup_SummonerCharge, PDef_Object) == 0x1c);
+#endif
 FABLE_STATIC_ASSERT_AT(45, offsetof(CAIStateGroup_SummonerCharge, NextFrameToCharge) == 0x20);
 #else
 #pragma pack(push, 1)

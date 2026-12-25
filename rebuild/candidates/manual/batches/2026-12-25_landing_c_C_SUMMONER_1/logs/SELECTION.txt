@@ -1,0 +1,4 @@
+SELECTION_CHANGE 00970470 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerLightningIdle@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE 00970490 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerCharge@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE 009704b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@UAEPAXI@Z
+SELECTION_CHANGE summary: 19 rows measured, 16 unchanged, 3 changed, 0 not measured

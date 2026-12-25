@@ -1,0 +1,150 @@
+0096fcd0	??$GetTC@VCTCStealth@@@CThing@@QAE_NPAPAVCTCStealth@@@Z	listed: unbooked, unreached
+0096fcd0	??0CCreatureAction_SummonerCharge@?A0x06be825c@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096fcd0	??0CCreatureAction_SummonerChargeSuccess@?A0x06be825c@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096fcd0	??0CCreatureAction_SummonerLightningIdle@?A0x06be825c@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096fcd0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+0096fcd0	??1CCreatureAction_SheatheWeapons@@UAE@XZ	listed: unbooked, unreached
+0096fcd0	??1CCreatureAction_SummonerLightningIdle@?A0x06be825c@@UAE@XZ	listed: unbooked, unreached
+0096fcd0	??C?$CDefPointer@$$CBVCSummonerDef@@@@QBEPBVCSummonerDef@@XZ	listed: unbooked, unreached
+0096fcd0	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ	listed: unbooked, unreached
+0096fcd0	??_GCCreatureAction_SummonerCharge@?A0x06be825c@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+0096fcd0	??_GCCreatureAction_SummonerChargeSuccess@?A0x06be825c@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+0096fcd0	??_GCCreatureAction_SummonerLightningIdle@?A0x06be825c@@UAEPAXI@Z	booked addr EQ (00970470, reached)
+0096fcd0	?Get@?$CDefPointer@$$CBVCSummonerDef@@@@QBEPBVCSummonerDef@@XZ	listed: unbooked, unreached
+0096fcd0	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	listed: unbooked, unreached
+0096fcd0	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	listed: unbooked, unreached
+0096fcd0	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	listed: unbooked, unreached
+0096fcd0	?IsAISuspended@CThingAICreature@@QBE_NXZ	listed: unbooked, unreached
+0096fcd0	?StatGetInterfaceType@CTCStealth@@SI?AW4ETCInterfaceType@@XZ	listed: unbooked, unreached
+0096ff10	??$GetTC@VCTCStealth@@@CThing@@QAE_NPAPAVCTCStealth@@@Z	listed: unbooked, unreached
+0096ff10	??0CCreatureAction_SummonerCharge@?A0x791db3d6@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096ff10	??0CCreatureAction_SummonerChargeSuccess@?A0x791db3d6@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096ff10	??0CCreatureAction_SummonerLightningIdle@?A0x791db3d6@@QAE@ABV01@@Z	listed: unbooked, unreached
+0096ff10	??1CCreatureAction_SummonerCharge@?A0x791db3d6@@UAE@XZ	listed: unbooked, unreached
+0096ff10	??1CCreatureAction_SummonerChargeSuccess@?A0x791db3d6@@UAE@XZ	listed: unbooked, unreached
+0096ff10	??C?$CDefPointer@$$CBVCSummonerDef@@@@QBEPBVCSummonerDef@@XZ	listed: unbooked, unreached
+0096ff10	??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ	listed: unbooked, unreached
+0096ff10	??_GCCreatureAction_SummonerCharge@?A0x791db3d6@@UAEPAXI@Z	booked addr EQ (00970490, reached)
+0096ff10	??_GCCreatureAction_SummonerChargeSuccess@?A0x791db3d6@@UAEPAXI@Z	booked addr EQ (009704b0, reached)
+0096ff10	??_GCCreatureAction_SummonerLightningIdle@?A0x791db3d6@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+0096ff10	?Get@?$CCountedPointer@VCCreatureActionBase@@@@QBEPAVCCreatureActionBase@@XZ	listed: unbooked, unreached
+0096ff10	?Get@?$CDefPointer@$$CBVCSummonerDef@@@@QBEPBVCSummonerDef@@XZ	listed: unbooked, unreached
+0096ff10	?GetCreature@CAIBrain@@QBEAAVCThingAICreature@@XZ	listed: unbooked, unreached
+0096ff10	?GetCreature@CAIStateGroupBase@@IBEAAVCThingAICreature@@XZ	listed: unbooked, unreached
+0096ff10	?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ	listed: unbooked, unreached
+0096ff10	?GetSquaredMagnitude@C2DVector@@QBEMXZ	listed: unbooked, unreached
+0096ff10	?IsFinished@CCreatureActionBase@@QBE_NXZ	listed: unbooked, unreached
+0096ff10	?PeekPCurrentAction@CThingCreatureBase@@QBEPBVCCreatureActionBase@@XZ	listed: unbooked, unreached
+0096ff10	?StatGetInterfaceType@CTCStealth@@SI?AW4ETCInterfaceType@@XZ	listed: unbooked, unreached
+00970240	??0CCreatureAction_SummonerCharge@?A0x9b10415d@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970240	??0CCreatureAction_SummonerChargeSuccess@?A0x9b10415d@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970240	??0CCreatureAction_SummonerLightningIdle@?A0x9b10415d@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970240	??_GCCreatureAction_SummonerCharge@?A0x9b10415d@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970240	??_GCCreatureAction_SummonerChargeSuccess@?A0x9b10415d@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970240	??_GCCreatureAction_SummonerLightningIdle@?A0x9b10415d@@UAEPAXI@Z	booked addr EQ (00970470, reached)
+00970280	??0CCreatureAction_SummonerCharge@?A0xfb92f8e1@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970280	??0CCreatureAction_SummonerChargeSuccess@?A0xfb92f8e1@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970280	??0CCreatureAction_SummonerLightningIdle@?A0xfb92f8e1@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970280	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970280	??_GCCreatureAction_SummonerCharge@?A0xfb92f8e1@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970280	??_GCCreatureAction_SummonerChargeSuccess@?A0xfb92f8e1@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970280	??_GCCreatureAction_SummonerLightningIdle@?A0xfb92f8e1@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009702d0	??0CCreatureAction_SummonerCharge@?A0x709c608e@@QAE@ABV01@@Z	listed: unbooked, unreached
+009702d0	??0CCreatureAction_SummonerChargeSuccess@?A0x709c608e@@QAE@ABV01@@Z	listed: unbooked, unreached
+009702d0	??0CCreatureAction_SummonerLightningIdle@?A0x709c608e@@QAE@ABV01@@Z	listed: unbooked, unreached
+009702d0	??_GCCreatureAction_SummonerCharge@?A0x709c608e@@UAEPAXI@Z	booked addr EQ (00970490, reached)
+009702d0	??_GCCreatureAction_SummonerChargeSuccess@?A0x709c608e@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+009702d0	??_GCCreatureAction_SummonerLightningIdle@?A0x709c608e@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970310	??0CCreatureAction_SummonerCharge@?A0xf87d7831@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970310	??0CCreatureAction_SummonerChargeSuccess@?A0xf87d7831@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970310	??0CCreatureAction_SummonerLightningIdle@?A0xf87d7831@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970310	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970310	??_GCCreatureAction_SummonerCharge@?A0xf87d7831@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970310	??_GCCreatureAction_SummonerChargeSuccess@?A0xf87d7831@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970310	??_GCCreatureAction_SummonerLightningIdle@?A0xf87d7831@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970320	??0CCreatureAction_SummonerCharge@?A0xe05dd65e@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970320	??0CCreatureAction_SummonerChargeSuccess@?A0xe05dd65e@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970320	??0CCreatureAction_SummonerLightningIdle@?A0xe05dd65e@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970320	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970320	??_GCCreatureAction_SummonerCharge@?A0xe05dd65e@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970320	??_GCCreatureAction_SummonerChargeSuccess@?A0xe05dd65e@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970320	??_GCCreatureAction_SummonerLightningIdle@?A0xe05dd65e@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970370	??0CCreatureAction_SummonerCharge@?A0xc83c24ef@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970370	??0CCreatureAction_SummonerChargeSuccess@?A0xc83c24ef@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970370	??0CCreatureAction_SummonerLightningIdle@?A0xc83c24ef@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970370	??_GCCreatureAction_SummonerCharge@?A0xc83c24ef@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970370	??_GCCreatureAction_SummonerChargeSuccess@?A0xc83c24ef@@UAEPAXI@Z	booked addr EQ (009704b0, reached)
+00970370	??_GCCreatureAction_SummonerLightningIdle@?A0xc83c24ef@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009703b0	??0CCreatureAction_SummonerCharge@?A0x0bd1f78d@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703b0	??0CCreatureAction_SummonerChargeSuccess@?A0x0bd1f78d@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703b0	??0CCreatureAction_SummonerLightningIdle@?A0x0bd1f78d@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703b0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+009703b0	??_GCCreatureAction_SummonerCharge@?A0x0bd1f78d@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+009703b0	??_GCCreatureAction_SummonerChargeSuccess@?A0x0bd1f78d@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+009703b0	??_GCCreatureAction_SummonerLightningIdle@?A0x0bd1f78d@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009703c0	??0CCreatureAction_SummonerCharge@?A0x03ce6da8@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703c0	??0CCreatureAction_SummonerChargeSuccess@?A0x03ce6da8@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703c0	??0CCreatureAction_SummonerLightningIdle@?A0x03ce6da8@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703c0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+009703c0	??_GCCreatureAction_SummonerCharge@?A0x03ce6da8@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+009703c0	??_GCCreatureAction_SummonerChargeSuccess@?A0x03ce6da8@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+009703c0	??_GCCreatureAction_SummonerLightningIdle@?A0x03ce6da8@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009703d0	??0CCreatureAction_SummonerCharge@?A0x3b90ab53@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703d0	??0CCreatureAction_SummonerChargeSuccess@?A0x3b90ab53@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703d0	??0CCreatureAction_SummonerLightningIdle@?A0x3b90ab53@@QAE@ABV01@@Z	listed: unbooked, unreached
+009703d0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+009703d0	??_GCCreatureAction_SummonerCharge@?A0x3b90ab53@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+009703d0	??_GCCreatureAction_SummonerChargeSuccess@?A0x3b90ab53@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+009703d0	??_GCCreatureAction_SummonerLightningIdle@?A0x3b90ab53@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970410	??0CCreatureAction_SummonerCharge@?A0xd22a0d63@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970410	??0CCreatureAction_SummonerChargeSuccess@?A0xd22a0d63@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970410	??0CCreatureAction_SummonerLightningIdle@?A0xd22a0d63@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970410	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970410	??_GCCreatureAction_SummonerCharge@?A0xd22a0d63@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970410	??_GCCreatureAction_SummonerChargeSuccess@?A0xd22a0d63@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970410	??_GCCreatureAction_SummonerLightningIdle@?A0xd22a0d63@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970420	??0CCreatureAction_SummonerCharge@?A0xca0aa30c@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970420	??0CCreatureAction_SummonerChargeSuccess@?A0xca0aa30c@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970420	??0CCreatureAction_SummonerLightningIdle@?A0xca0aa30c@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970420	??_GCCreatureAction_SummonerCharge@?A0xca0aa30c@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970420	??_GCCreatureAction_SummonerChargeSuccess@?A0xca0aa30c@@UAEPAXI@Z	booked addr EQ (009704b0, reached)
+00970420	??_GCCreatureAction_SummonerLightningIdle@?A0xca0aa30c@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970470	??0CCreatureAction_SummonerCharge@?A0xe26b51bd@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970470	??0CCreatureAction_SummonerChargeSuccess@?A0xe26b51bd@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970470	??0CCreatureAction_SummonerLightningIdle@?A0xe26b51bd@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970470	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970470	??_GCCreatureAction_SummonerCharge@?A0xe26b51bd@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970470	??_GCCreatureAction_SummonerChargeSuccess@?A0xe26b51bd@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970490	??0CCreatureAction_SummonerCharge@?A0x92d6dc4b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970490	??0CCreatureAction_SummonerChargeSuccess@?A0x92d6dc4b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970490	??0CCreatureAction_SummonerLightningIdle@?A0x92d6dc4b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970490	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970490	??_GCCreatureAction_SummonerChargeSuccess@?A0x92d6dc4b@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970490	??_GCCreatureAction_SummonerLightningIdle@?A0x92d6dc4b@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009704b0	??0CCreatureAction_SummonerCharge@?A0x218682df@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704b0	??0CCreatureAction_SummonerChargeSuccess@?A0x218682df@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704b0	??0CCreatureAction_SummonerLightningIdle@?A0x218682df@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704b0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+009704b0	??_GCCreatureAction_SummonerCharge@?A0x218682df@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+009704b0	??_GCCreatureAction_SummonerLightningIdle@?A0x218682df@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+009704d0	??0CCreatureAction_SummonerCharge@?A0x11c7de01@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704d0	??0CCreatureAction_SummonerChargeSuccess@?A0x11c7de01@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704d0	??0CCreatureAction_SummonerLightningIdle@?A0x11c7de01@@QAE@ABV01@@Z	listed: unbooked, unreached
+009704d0	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+009704d0	??_GCCreatureAction_SummonerCharge@?A0x11c7de01@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+009704d0	??_GCCreatureAction_SummonerChargeSuccess@?A0x11c7de01@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+009704d0	??_GCCreatureAction_SummonerLightningIdle@?A0x11c7de01@@UAEPAXI@Z	booked addr EQ (00970470, reached)
+00970500	??0CCreatureAction_SummonerCharge@?A0x91395c9b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970500	??0CCreatureAction_SummonerChargeSuccess@?A0x91395c9b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970500	??0CCreatureAction_SummonerLightningIdle@?A0x91395c9b@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970500	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970500	??_GCCreatureAction_SummonerCharge@?A0x91395c9b@@UAEPAXI@Z	booked addr EQ (00970490, reached)
+00970500	??_GCCreatureAction_SummonerChargeSuccess@?A0x91395c9b@@UAEPAXI@Z	booked addr EQ (009704b0, unreached)
+00970500	??_GCCreatureAction_SummonerLightningIdle@?A0x91395c9b@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
+00970530	??0CCreatureAction_SummonerCharge@?A0x8919f2f4@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970530	??0CCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970530	??0CCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@QAE@ABV01@@Z	listed: unbooked, unreached
+00970530	??0CSoundPair@@QAE@XZ	listed: unbooked, unreached
+00970530	??_GCCreatureAction_SummonerCharge@?A0x8919f2f4@@UAEPAXI@Z	booked addr EQ (00970490, unreached)
+00970530	??_GCCreatureAction_SummonerChargeSuccess@?A0x8919f2f4@@UAEPAXI@Z	booked addr EQ (009704b0, reached)
+00970530	??_GCCreatureAction_SummonerLightningIdle@?A0x8919f2f4@@UAEPAXI@Z	booked addr EQ (00970470, unreached)
