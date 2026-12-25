@@ -1,28 +1,14 @@
-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
-// Leaf: ?ForwardToMemberVirtual_00c2b730@T@@QAEXH@Z
-// Name: ForwardToMemberVirtual_00c2b730 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
-// `this` and the stack argument. __fastcall this=ecx (ret 4).
-#pragma pack(push,1)
-struct T;
-struct Sub {
-    virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
-    virtual void slot6();
-    virtual void slot7();
-    virtual void Do(T* p, int a);
-};
-struct T {
-    char pad_0[0x4];
-    Sub* sub;
-    void ForwardToMemberVirtual_00c2b730(int a);
-};
-#pragma pack(pop)
-void T::ForwardToMemberVirtual_00c2b730(int a) { this->sub->Do(this, a); }
+// PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::FindByKey -- asks the container (+4, its slot 8) for the first grid cursor with this cell size
+// Leaf: ?FindByKey@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEPAUCGridCursor@@ABM@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B730, 21 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B4460 (CGridCursorList) and 0x012B4340, the keyed list below it. Classes: libpk/CGridCursorList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?ForwardToMemberVirtual_00c2b730@T@@QAEXH@Z.
+#include "libpk/CGridCursorList.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
+{
+    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
+}
+
+template CGridCursor* PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::FindByKey(const float& key);

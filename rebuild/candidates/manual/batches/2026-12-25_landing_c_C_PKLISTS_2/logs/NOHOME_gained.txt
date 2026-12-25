@@ -1,0 +1,11 @@
+00c2b300,00c2b320,00c2b340,00c2b360	?GetNumber@CSoundResource@@QBEABKXZ	listed: unbooked, unreached
+00c2b460,00c2b480,00c2b4a0,00c2b4c0	?GetHandle@CResourceWorld@@QBEABKXZ	listed: unbooked, unreached
+00c2b5e0,00c2b600,00c2b620	?GetOwner@CResourceWorld@@QBEABQAXXZ	listed: unbooked, unreached
+00c2b750,00c2b780,00c2b7b0,00c2b7e0	?GetCellSize@CGridCursor@@QBEABMXZ	listed: unbooked, unreached
+00c2c250,00c2c270,00c2c290,00c2c2b0	?GetEmitterKey@CSoundEmitter@@QBEABVCEmitterKey@@XZ	listed: unbooked, unreached
+00c2c3c0,00c2c3e0,00c2c400	?GetSource@CSoundEmitter@@QBEABQAUCEmitterSource@@XZ	listed: unbooked, unreached
+00c2ff70,00c2ff90,00c2ffb0,00c2ffd0	?GetNumber@SSampleHeader@@QBEABKXZ	listed: unbooked, unreached
+00c30d50,00c30d70,00c30d90	?GetSequence@CLoadMessage@@QBEABKXZ	listed: unbooked, unreached
+00c36a10,00c36a30,00c36a50,00c36a70	?GetDefinition@CAmbientEmitter@@QBEABQAUCAmbientDef@@XZ	listed: unbooked, unreached
+00c37560,00c37610,00c454e0,00c45590,00c47b90,00c47c40,01214600,01214620,01215420,01215440,01215710,01215730	?Init@CString@@QAEXXZ	listed: unbooked, unreached
+00c381c0,00c381e0,00c38200,00c38220	?GetDefinition@CAmbientSource@@QBEABQAXXZ	listed: unbooked, unreached

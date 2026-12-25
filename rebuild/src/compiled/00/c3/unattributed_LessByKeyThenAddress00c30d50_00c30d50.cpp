@@ -1,18 +1,18 @@
-// Leaf: ?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z
-// Retail 0x00C30D50. Slot 1 at 012b4c78 and 012b4cc0 compares unsigned keys and breaks ties by address. CScriptHost.h places Sequence at +8 in CLoadMessage. The log constructor 00c308f0 and message insertion 00c307e0 use this list.
-struct SKeyed {
-    unsigned char _pad[0x8];
-    unsigned long m_key;                   // +0x8
-};
+// PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::IsLess -- the order of two of the load messages: by sequence number, then by their own addresses
+// Leaf: ?IsLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C30D50, 29 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B4CC0 (CLoadMessageList) and 0x012B4C78, the keyed list below it. Classes: libpk/CLoadMessageList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z.
+#include "libpk/CLoadMessageList.h"
 
-class CLoadMessageComparator {
-public:
-    static bool __stdcall LessBySequenceThenAddress(const SKeyed* a, const SKeyed* b);
-};
-
-bool __stdcall CLoadMessageComparator::LessBySequenceThenAddress(const SKeyed* a, const SKeyed* b)
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
 {
-    if (a->m_key != b->m_key)
-        return a->m_key < b->m_key;
-    return a < b;
+    const T* x = static_cast<const T*>(a);
+    const T* y = static_cast<const T*>(b);
+    if ((x->*Getter)() == (y->*Getter)())
+        return x < y;
+    return (x->*Getter)() < (y->*Getter)();
 }
+
+template int PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::IsLess(const void* a, const void* b) const;

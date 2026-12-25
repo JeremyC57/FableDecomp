@@ -13,6 +13,9 @@ public:
     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0
+#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIST_KEY
+    const unsigned long& GetTime() const { return m_time; }     // opt-in: the key of CAmbientTriggerList (libpk/CAmbientTriggerLists.h)
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_TRIGGER_SCHEDULE
     // NE3 opt-in (kit NE3_SOUND_PARAMS_1). `this` is not used by GetContext, the twin of CPKVoiceHandle::GetContext 0x00C61CE0.
     struct CGridListenerLink* GetContext(CAmbientSource* source);   // 0x00C623F0

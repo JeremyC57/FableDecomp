@@ -1,0 +1,55 @@
+addr       parity           behav  name
+00c2ad40   MATCH            PASS   Find
+00c2c250   WARN RELOC_NAME: ??8@YI_NABVCEmitterKey@@0@Z -> 00c38360 labelled 'NInventory::CTCInventoryBase::GetSelectedCategory'
+00c2c250   RELOCATION_MATCH PASS   IsEqual
+00c2c2b0   WARN RELOC_NAME: ??M@YI_NABVCEmitterKey@@0@Z -> 00c38380 labelled 'CUserProfileManager::GetAssignedInputsPassive'
+00c2c2b0   RELOCATION_MATCH PASS   IsKeyLess
+00c38130   MATCH            PASS   TransferAllFrom
+00c45590   RELOCATION_MATCH PASS   IsKeyLess
+01214600   RELOCATION_MATCH PASS   Unwind@01214600
+01215440   RELOCATION_MATCH PASS   Unwind@01215440
+
+WINS: 7
+  00c2ad40 MATCH PKCTRList<CSoundResource>::?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z
+  00c2c250 RELOCATION_MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?IsEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c2c2b0 RELOCATION_MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?IsKeyLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c38130 MATCH PKCTRKeyedList<CAmbientSource, void*, &CAmbientSource::GetDefinition>::?TransferAllFrom@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UAEXPAV?$PKCTRList@VCAmbientSource@@@@@Z
+  00c45590 RELOCATION_MATCH PKCTRUnkeyedList<CSoundResource>::?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+  01214600 RELOCATION_MATCH _global::Unwind@01214600
+  01215440 RELOCATION_MATCH _global::Unwind@01215440
+addr       parity           behav  name
+00c2ae50   MATCH            PASS   Find
+00c2c270   WARN RELOC_NAME: ??M@YI_NABVCEmitterKey@@0@Z -> 00c38380 labelled 'CUserProfileManager::GetAssignedInputsPassive'
+00c2c270   RELOCATION_MATCH PASS   IsLess
+00c37560   RELOCATION_MATCH PASS   IsKeyEqual
+00c45440   MATCH            PASS   TransferAllFrom
+00c47b90   RELOCATION_MATCH PASS   IsKeyEqual
+01214620   RELOCATION_MATCH PASS   Unwind@01214620
+01215710   RELOCATION_MATCH PASS   Unwind@01215710
+
+WINS: 7
+  00c2ae50 MATCH PKCTRList<CResourceWorld>::?Find@?$PKCTRList@UCResourceWorld@@@@UAEPAUCResourceWorld@@PBU2@@Z
+  00c2c270 RELOCATION_MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?IsLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c37560 RELOCATION_MATCH PKCTRUnkeyedList<CResourceWorld>::?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+  00c45440 MATCH PKCTRUnkeyedList<CSoundResource>::?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+  00c47b90 RELOCATION_MATCH PKCTRUnkeyedList<CAmbientChannel>::?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+  01214620 RELOCATION_MATCH _global::Unwind@01214620
+  01215710 RELOCATION_MATCH _global::Unwind@01215710
+addr       parity           behav  name
+00c2b6c0   MATCH            PASS   TransferAllFrom
+00c2c290   WARN RELOC_NAME: ??8@YI_NABVCEmitterKey@@0@Z -> 00c38360 labelled 'NInventory::CTCInventoryBase::GetSelectedCategory'
+00c2c290   RELOCATION_MATCH PASS   IsKeyEqual
+00c37610   RELOCATION_MATCH PASS   IsKeyLess
+00c454e0   RELOCATION_MATCH PASS   IsKeyEqual
+00c47c40   RELOCATION_MATCH PASS   IsKeyLess
+01215420   RELOCATION_MATCH PASS   Unwind@01215420
+01215730   RELOCATION_MATCH PASS   Unwind@01215730
+
+WINS: 7
+  00c2b6c0 MATCH PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::?TransferAllFrom@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UAEXPAV?$PKCTRList@UCGridCursor@@@@@Z
+  00c2c290 RELOCATION_MATCH PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::?IsKeyEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+  00c37610 RELOCATION_MATCH PKCTRUnkeyedList<CResourceWorld>::?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+  00c454e0 RELOCATION_MATCH PKCTRUnkeyedList<CSoundResource>::?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+  00c47c40 RELOCATION_MATCH PKCTRUnkeyedList<CAmbientChannel>::?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+  01215420 RELOCATION_MATCH _global::Unwind@01215420
+  01215730 RELOCATION_MATCH _global::Unwind@01215730

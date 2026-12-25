@@ -130,6 +130,9 @@ class CAmbientEmitter {
 public:
     CAmbientZone* Zone;
     CAmbientDef* Definition;
+#ifdef FABLE_RETAIL_CAMBIENTEMITTER_LIST_KEY
+    CAmbientDef* const& GetDefinition() const { return Definition; }   // opt-in: the key of CAllocationRegistry (libpk/CAmbientEmitterList.h)
+#endif
 #ifdef FABLE_RETAIL_AMBIENT_VOLUME_PASS33
     unsigned char Unrecovered08[0x50-8];
     CAmbientVolumeList Channels;

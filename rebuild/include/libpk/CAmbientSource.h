@@ -18,5 +18,8 @@ public:
     void*              m_pDefinition;                   // +0x04
     CDueListView       m_triggers;                      // +0x08 waiting triggers (CAmbientTrigger)
     float GetVolume();                                  // 0x00C46F40
+#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIST_KEY
+    void* const& GetDefinition() const { return m_pDefinition; }        // opt-in: the key of CAmbientSourceList (libpk/CAmbientSourceList.h)
+#endif
 };
 #endif // FABLE_LIBPK_CAMBIENTSOURCE_H

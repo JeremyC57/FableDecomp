@@ -1,0 +1,4 @@
+# leaf ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0CString@@QAE@PAD@Z
+NOADDR	NOADDR	-	-	static	8	-	n	n	$L483
+NOADDR	NOADDR	-	-	static	10	-	y	y	__ehhandler$?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z

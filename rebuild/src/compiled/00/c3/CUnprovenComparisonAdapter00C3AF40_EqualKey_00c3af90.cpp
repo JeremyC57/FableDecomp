@@ -1,6 +1,7 @@
-// CDriverIndexList::IsKeyEqual(const void* key, const void* item) const -- is the probe key the node's driver index
-// Leaf: ?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z
-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF90, slot 2 of the vtable 0x012B5530; `this` unused, `ret 8`.
-// Names (descriptive): libpk is in no PDB name set and has no RTTI; trace strings "d:\dev\audio\ver_fable_1.5_b\libpk\PKCTRList.h". The class is the shared one of libpk/CBankProcessor.h.
-// Option S thin row: the function is defined in the unit owner 0x00C3AB20, included below; no code of its own.
+// PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::IsKeyEqual -- whether the driver index node has the index given as the key
+// Leaf: ?IsKeyEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C3AF90, 27 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B5578 (CDriverIndexList) and 0x012B5530, the keyed list below it. Classes: libpk/CIndexNodeLists.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z.
+// Option S thin row: the unit of 0x00C3AB20 emits this function; the getter must be compiled before it.
 #include "../src/compiled/00/c3/GetAnimFilter_GetAnimFilter_00c3ab20.cpp"

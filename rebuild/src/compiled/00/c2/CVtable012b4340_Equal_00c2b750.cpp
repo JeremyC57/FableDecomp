@@ -1,21 +1,14 @@
-// CGridCursorComparator::Equal(const CGridCursor* a, const CGridCursor* b) const -- whether items a and b have the same float key
-// Leaf: ?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2B750, thiscall (this unused), `ret 8`, int result (`mov eax,1` / `xor eax,eax`).
-// Descriptive. Slot 0 at 012b4340 and 012b4460 tests two values for equality. Constructor 00c2a8c0 installs 012b4460 at +8. The visitor 012b4178 calls CGridCursor::Update through 00c2a470. CGridCursor.h gives CellSize at +4, read by 00c2b780.
-// Shape: the x87 compare of the two floats (`fucompp` for ==, `fcomp` for <) and the two return blocks.
-#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
-#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
-#include "libpk/CGridCursor.h"
+// PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::IsEqual -- whether two of the grid cursors have the same cell size
+// Leaf: ?IsEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C2B750, 36 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B4460 (CGridCursorList) and 0x012B4340, the keyed list below it. Classes: libpk/CGridCursorList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z.
+#include "libpk/CGridCursorList.h"
 
-class CGridCursorComparator {                        // comparator; this unused (vtables 0x012B4340 / 0x012B4460)
-public:
-    virtual int Equal(const CGridCursor* a, const CGridCursor* b) const;   // slot 0
-    virtual int Less(const CGridCursor* a, const CGridCursor* b) const;    // slot 1
-    virtual int EqualToKey(const float& key, const CGridCursor* b) const;            // slot 2
-    virtual int LessThanKey(const float& key, const CGridCursor* b) const;           // slot 3
-};
-
-int CGridCursorComparator::Equal(const CGridCursor* a, const CGridCursor* b) const
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
 {
-    return a->CellSize == b->CellSize;
+    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
 }
+
+template int PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::IsEqual(const void* a, const void* b) const;

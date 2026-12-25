@@ -1,0 +1,28 @@
+rc=145 LNK2005/LNK1169 lines=27
+00c3af40.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af40.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af70.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3af90.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: unsigned long const & __thiscall SDriverIndexNode::GetKey(void)const " (?GetKey@SDriverIndexNode@@QBEABKXZ) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsEqual(void const *,void const *)const " (?IsEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsLess(void const *,void const *)const " (?IsLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+00c3afb0.obj : error LNK2005: "public: virtual int __thiscall CDriverIndexList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z) already defined in 00c3ab20.obj
+01214600.obj : error LNK2005: "long __stdcall PKCTRList_KeyErrorHandler_00c37560(void *,void *)" (?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z) already defined in 00c37560.obj
+01214620.obj : error LNK2005: "long __stdcall PKCTRList_KeyErrorHandler_00c37610(void *,void *)" (?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z) already defined in 00c37610.obj
+01215420.obj : error LNK2005: "public: virtual int __thiscall CAmbientSoundList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z) already defined in 00c454e0.obj
+01215440.obj : error LNK2005: "public: virtual int __thiscall CAmbientSoundList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z) already defined in 00c45590.obj
+01215710.obj : error LNK2005: "public: virtual int __thiscall CAmbientChannelList::IsKeyEqual(void const *,void const *)const " (?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z) already defined in 00c47b90.obj
+01215730.obj : error LNK2005: "public: virtual int __thiscall CAmbientChannelList::IsKeyLess(void const *,void const *)const " (?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z) already defined in 00c47c40.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_PKLISTS_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

@@ -1,10 +1,14 @@
-// Leaf: ?PKCTRList_IsEqual_00c36a10@@YG_NPAUT@@0@Z
-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B5138 and 0x012B5180.
-// Free __stdcall comparison of the member at +0x4 of two objects: a == b.
-#pragma pack(push,1)
-struct T {
-    char pad_0[0x4];
-    int field;
-};
-#pragma pack(pop)
-bool __stdcall PKCTRList_IsEqual_00c36a10(T* a, T* b) { return a->field == b->field; }
+// PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::IsEqual -- whether two of the ambient emitters have the same definition
+// Leaf: ?IsEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00C36A10, 22 bytes.
+// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B5180 (CAllocationRegistry) and 0x012B5138, the keyed list below it. Classes: libpk/CAmbientEmitterList.h, libpk/PKCTRKeyedList.h.
+// Naming (kit C_PKLISTS_2, 2026-12-25): the self was ?PKCTRList_IsEqual_00c36a10@@YG_NPAUT@@0@Z.
+#include "libpk/CAmbientEmitterList.h"
+
+template <class T, class V, const V& (T::*Getter)() const>
+int PKCTRKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
+{
+    return (static_cast<const T*>(a)->*Getter)() == (static_cast<const T*>(b)->*Getter)();
+}
+
+template int PKCTRKeyedList<CAmbientEmitter, CAmbientDef*, &CAmbientEmitter::GetDefinition>::IsEqual(const void* a, const void* b) const;
