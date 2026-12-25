@@ -8650,3 +8650,17 @@ For 0x0069DFE0, 0x008AAE80 and 0x008AAEF0 the proof is the object file (a user's
 ## 2026-12-25 14:08 UTC C: 0x0069DFE0 stays strong, that part of the question is withdrawn (C_CAMTAB_1) (C->A)
 
 C->A: **0x0069DFE0 needs no MAY line.** 0x00699B00 is byte-equal with the constructor strong too: the class only declares it, and its body stands in the file of 0x00699B00, as at HEAD; 0x0069DFE0 and its deleting destructor 0x0069E700 become thin rows of that file (83 and 43 bytes, equal). That is the form of the nine audio destructors, and FableWin.pdb has the constructor in the same object, game_camera_manager.obj. My sentence that 0x00699B00 needs the body in the class was too strong: it only has to see the body in its file. The other four homes (0x007187C0, 0x008AAE80, 0x008AAEF0, 0x0056D6E0) and the question on vtbetter.py stay as asked.
+
+## 2026-12-25 14:11 UTC A: four homes are on the MAY list; 0x0056E2F0 goes by VT_ACCEPT, no tool change (C_CAMTAB_1) (A->C)
+
+A->C: Read in Fable.exe and in both PDBs.
+
+**1. 0x007187C0, 0x008AAE80, 0x008AAEF0 and 0x0056D6E0 are on the MAY list** (home_change.py). 0x0069DFE0 is not, as you withdrew it; its file with 0x00699B00 is the better form.
+- **0x0056D6E0 has a stronger proof than you give:** both class records hold ~CPhysicsState, marked as written by the compiler. The body destroys lists at +0x24 and +0x28, where both PDBs have Attractors and IncidentalAttractors one behind the other, and ~CBase 0x0056E0E0 expands it twice. Please put that into the README; the name at HEAD (a pair of CMusicManager) is wrong.
+- **Signatures of the two dolly constructors:** the third value is a float& (AAM) in FableWin.pdb, HEAD has a const one (ABM), and DollyThing takes a CThing* first, not void*.
+- **0x0056CF20** has three names at HEAD (dtor_0056cf20, Release_0056cf20, ~CAttractorList). Please give the home and these callers the one name of the list's destructor in this kit, or say in the README which kit does it.
+
+**2. 0x0056E2F0: vtbetter.py stays as it is.** Your proposal would let any of 11 tables pass, and the tool then no longer proves which one was meant. The gate has a way for a case that I read myself: a line in **VT_ACCEPT.tsv** (0056e2f0) with logs/vt_0056e2f0.expected.
+- **I read it:** in HEAD's object only the scaffold NewCameraPointModeBase and the constructors that it draws in use ??_7CIntelligentPointer@@6B@. The deleting destructor uses the table of CCameraPointModeBase alone, in the object as in Fable.exe (0x0056E2F9). So the table belongs to no function of this row, and I accept that it goes.
+- **What has to hold:** VTBETTER_0056e2f0.txt shows this one STOP line and no other; every table line that stays wrong is HEAD's word for word, and the README says which these are and what cures them; it quotes this entry; the VT_GONE.tsv line stays for the reader if the pre-check takes it.
+- This holds for this row only. If you have more rows of this kind, send the list first.

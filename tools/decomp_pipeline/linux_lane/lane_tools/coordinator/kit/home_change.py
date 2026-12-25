@@ -162,6 +162,8 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '007ed420',   # ~CCreatureAction_GiveMoneyToThing, compiler-generated in both PDBs (COMPGEN), its one call, 0x007ED677, destroys the temporary in CTCCarriedActionUseGoldBag::OnActionUse 0x007ED560 (kit C_ACTION_6)
        '00982210',   # CCreatureAction_SendMessage(creature, message, target, position, long): both PDBs have it with Clone and the deleting destructor in ai_state_group_actions.obj, the class's PerformAction in creature_action.obj, so written in the class (kit C_ACTION_6)
        '00401690',   # CDiskFileWin32::GetPathname() const: in main.obj in both PDBs, the class's ordinary functions in lib_disk_file_win32.obj, so written in the class; no call in Fable.exe, slot 11 only (kit C_UITABLES_4)
+       '007187c0', '008aae80', '008aaef0',   # constructors of NCameraModes::CScriptModuleGoToLookAt (two positions), _Dolly and _DollyThing (C_CAMTAB_1): in FableWin.pdb in the object of their user, the class's own functions in cm_scripting_controls.obj; the first is called in game_script_interface_actions and expanded at 0x007165C7 in tc_scripted_control
+       '0056d6e0',   # NCameraModes::~CPhysicsState, compiler-generated in both PDBs (COMPGEN); two lists at +0x24 and +0x28, expanded twice in ~CBase 0x0056E0E0 (kit C_CAMTAB_1)
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)
