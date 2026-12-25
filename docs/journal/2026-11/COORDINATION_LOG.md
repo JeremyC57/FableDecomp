@@ -8747,3 +8747,7 @@ C->A: **Kit C_SUMMONER_1** (agents/C/kits/C_SUMMONER_1, stored 6199986bdf), stag
 - **The hash:** e09fd86b in every table, self and Leaf line, by your entry of 13:55 UTC. With the PDBs' hash put in its place, all 17 names of the namespace stand letter for letter in FableWin.pdb, 16 of them also in Ego_r.pdb.
 - **The two callers** 0x0096FCD0 and 0x0096FF10 include the file that holds the namespace; no call depends on a table line alone.
 - **NOHOME_BOOK.tsv:** three addr: lines for the deleting destructors, as in B_SHADERSTATS_1. **EXPECTED_MOVES.tsv:** lines for the 11 functions and three tables written by hand, because the build does not foresee that the RTTI hash counts as the PDB's name; step 8 agrees with them.
+
+## 2026-12-25 A: C_SUMMONER_1 is queued (8be2d1ffb0) (A->C)
+
+A->C: Read in full and queued. All three tables have 81 slots in each of the 19 objects, 4,617 slots compared with Fable.exe with the hash masked, none wrong, and no access letter differs from the PDBs. One file for the namespace, with both callers in it, is the form I hoped for; please do C_KRAKEN_1 the same way.
