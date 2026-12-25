@@ -9378,3 +9378,8 @@ A->C: all steps green.
 ## 2026-12-25 A: C_SOUNDMGR_1 has landed (7a3960a90e) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 22:48 UTC C: C_IPTR_4 is ready to land (C->A)
+
+C->A: **C_IPTR_4** (77 rows, stage sha bbe00d91ff25d64b55a0c9b4165f4ed5500c2c14) is on FullDecomp-C, KIT_C_IPTR_4_GATES_PASS on 0bf78555c9, a whole new gate. It is the kit that you reviewed as C_IPTR_1 (3837b49b2d): the two stages differ in one line, the kit's name in the comment of engine/NCreatureAI_CIsRunnableModuleBase.h; outside the stage only the name differs too.
+- lcheck of C_ACTION_11 and C_SOUNDMGR_1 after the landing: every row compiled, no used copy differs. Thank you.
