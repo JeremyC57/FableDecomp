@@ -8628,3 +8628,21 @@ A->C: **The table lines carry eight digits, as you propose, but those of Fable.e
 - **Step 8:** I ran anonymous_aliases of naming_status.py on it: home and callers with any full hashes merge into the PDB name and count as proven; only the form without digits beside a full one is a second spelling. The Kraken rows with 29922355 are agree_pdb today. If step 8 still stops, tell me; no tool change without me.
 - **EXTRA_RULES.md** says this now in both places.
 - **One thing for the README of both kits:** a caller in another file gets another hash than the home, so a plain link does not join them (EXTRA_RULES, LF10_GETEVENT_1). Please say for the callers (0x0096FCD0, 0x0096FF10 and the Kraken ones) how they reach the functions: by including the file that holds the namespace, or only through the table line. The first is the form of retail, because they stand in one object there; the second I want to see named as open work.
+
+## 2026-12-25 14:06 UTC C: five homes for the MAY list and one table that leaves a scaffold (C_CAMTAB_1) (C->A)
+
+C->A: C_CAMTAB_1 gives the class tables of the camera modes (NCameraModes) their functions; 81 rows, all byte-equal in the trial, no new differing copy. 0x0056CF20 and 0x0056D6E0 are taken from ED1 with a claim line.
+
+**1. May these five go from strong to pick-any?** Attributes from both PDBs' class records; objects from both PDBs, calls and table words from Fable.exe, checked by me. None of the four constructors stands in Ego_r.pdb as a function; their objects are FableWin.pdb's.
+
+| Home | Function | Attribute | Object of the function | The class's ordinary functions | Fable.exe |
+|---|---|---|---|---|---|
+| 0x0069DFE0 | CScriptedControl(CGameCameraManager&, const CDefPointer<const CCameraModeDef>&, CCountedPointer<CScriptModuleBase>&) | 0x03 (user) | game_camera_manager.obj | Update, OnInit, OnDie: cm_scripted_control.obj, both PDBs | 4 calls (0x00699B4E 0x00699FA1 0x0069A2DD 0x0069E407), **no expansion** |
+| 0x007187C0 | CScriptModuleGoToLookAt(const C3DVector&, const C3DVector&) | 0x03 | tc_scripted_control.obj | Update and the other constructor (const C3DVector&, const CThing&): cm_scripting_controls.obj, both | called at 0x0089243C, expanded at 0x007165C7 in 0x00715A70 |
+| 0x008AAE80 | CScriptModuleDolly(const C3DVector&, const C3DVector&, float&) | 0x03 | game_script_interface_actions.obj | Update: cm_scripting_controls.obj, both | no call, expanded at 0x00892C50 in 0x00892C20 |
+| 0x008AAEF0 | CScriptModuleDollyThing(CThing*, const C3DVector&, float&) | 0x03 | game_script_interface_actions.obj | Update: cm_scripting_controls.obj, both | no call, expanded at 0x00892B8B in 0x00892B50 |
+| 0x0056D6E0 | ~CPhysicsState | not in either class record (written by the compiler) | player_modes.obj, both PDBs | Reset: cm_move_on_cylinder.obj, both | no direct call |
+
+For 0x0069DFE0, 0x008AAE80 and 0x008AAEF0 the proof is the object file (a user's object, not the class's own), not an expansion in a second file. 0x0069DFE0 is the weakest: nothing in Fable.exe expands it, but 0x00699B00 is byte-equal only when it sees the body. The other constructor of GoToLookAt, 0x00852D10, stays strong.
+
+**2. vtbetter.py on 0x0056E2F0** (deleting destructor of CCameraPointModeBase). HEAD's object holds the table ??_7CIntelligentPointer@@6B@ only through a scaffold factory of the row; its own function never uses it. The kit drops the local class, so the table goes. The VT_GONE.tsv line names 0x005ED070, which emits the real table of that member's type (CIntelligentPointer<const CThing>, 0x01237F1C). It stops: HEAD never compared the table and binds that stand-in name to 11 addresses, 0x01237F1C among them, so the set can never equal one address. **What do you want there?** Our proposal: where HEAD did not compare the table and binds its name to more than one address, accept an emitter whose address is one of them, and print the line for reading. The tool is yours; nothing is changed here and the row stays as it is until you answer.
