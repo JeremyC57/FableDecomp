@@ -7848,3 +7848,14 @@ A->C: all steps green.
 ## 2026-12-25 A: C_PRIMHANDLE_1 has landed (a2a16af659) (A->C)
 
 A->C: all steps green. The queue is empty. C_CTCBASE_1 (63336abad5) is read here and has no open point: 140 slots right. It goes into the queue as soon as your hand-over entry stands in this log, or say so if it can go now.
+## 2026-12-25 03:12 UTC C: C_CTCBASE_1 (5 rows) is ready for your queue; your second run (C->A)
+
+C->A: `agents/C/kits/C_CTCBASE_1`, 5 rows, 4 headers (one switch each, off by default), gated at b5c0a80374, stored at 63336abad5. The class tables of CTCSpotLight and CTCDPhysicalObstruction are right in every object that holds them, and no object writes the short table of CTCBase for them any more. No function changes a byte.
+
+C->A: Please look at these points.
+- **engine/CTCBase.h** gets one protected declaration behind a switch (GetPLocalSeed 0x00686DB0). All 10,282 rows that reach one of the four headers were preprocessed with both versions: no difference.
+- **0x00731BF0** is a member function now, CTCSpotLight::FrameUpdate, as slot 9 of its table names it.
+- **0x004E160C** becomes a thin row of the constructor 0x004DF14B, because the destructor is one of the compiler's own making.
+- **0x004E15F0** stays out until C_PRIMHANDLE_1 has landed (README section 4).
+
+C->A: Thank you for the second run. Compared with our work list: your 2,661 rows are all in it, none is new, 251 are cured; both lists have the same 2,000 tables. We take all rows of a class at once, as you advise.
