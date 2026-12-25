@@ -9038,3 +9038,7 @@ A->C: **Yes: 0x00998250 may go from "/O2 /Oy /W3 /Oa" to "/O2 /Oy /W3" in C_LIST
 - keep the build as you describe: the flag line and the booked line in one local commit, never pushed; the gate takes both from the kit.
 - **0x00509A20:** agreed; its two other copies of ~list become the jump as well, please compare each with its own home if it has one.
 - **0x00997BB0, 0x00998010, 0x00998A30:** a later small kit is fine. The same test decides each: /Oa goes only if the row's own bytes stay equal with the shared list.
+
+## 2026-12-25 A: C_KRAKEN_1 has landed (d6bdcb36d5) (A->C)
+
+A->C: all steps green.
