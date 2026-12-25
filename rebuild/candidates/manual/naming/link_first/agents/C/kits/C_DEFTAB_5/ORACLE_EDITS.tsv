@@ -1,0 +1,8 @@
+address	field	old	new
+0044f98d	name	CContextSensitiveItemDef::`scalar_deleting_destructor'	CContextSensitiveItemDef::`scalar deleting destructor'
+0044feeb	name	CDragonActionHoverDef::`scalar_deleting_destructor'	CDragonActionHoverDef::`scalar deleting destructor'
+004d7b7f	name	CBuyHouseDef::`scalar_deleting_destructor'	CBuyHouseDef::`scalar deleting destructor'
+004d84a6	name	CStockItemDef::`scalar_deleting_destructor'	CStockItemDef::`scalar deleting destructor'
+004d8920	name	COccupiableDef::`scalar_deleting_destructor'	COccupiableDef::`scalar deleting destructor'
+004d9489	name	CCameraCollisionDef::`scalar_deleting_destructor'	CCameraCollisionDef::`scalar deleting destructor'
+004da7d1	name	CVillageMemberDef::`scalar_deleting_destructor'	CVillageMemberDef::`scalar deleting destructor'

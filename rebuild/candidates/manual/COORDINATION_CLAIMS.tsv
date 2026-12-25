@@ -5583,3 +5583,4 @@ date	account	item	kind	status	note
 2026-12-25	C	004340b0,00434340	naming	claimed	kit C_DEFTAB_5 (builder CB1): thin rows that come along unedited
 2026-12-25	C	00c31eb0,00c31f00,00c31f60,00c32040,01214190,012141a2	naming	claimed	kit C_PKTABLES_2 (builder CB1): IDataStream and CMemoryStream, tables 012b4e00 and 012b4e08
 2026-12-25	C	00c5d750,00c5d790	naming	claimed	kit C_PKTABLES_2 (builder CB1): table 012b8fcc, one class of the audio library (A 2026-12-25)
+2026-12-25	C	engine/CDiskFileWin32.h	naming	claimed	kit C_UITABLES_4 (builder CB1): one add-only switch, GetPathname in the class (C_DISKFILE_1 has landed)
