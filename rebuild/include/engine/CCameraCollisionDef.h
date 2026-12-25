@@ -21,14 +21,19 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DF31C ?Transfer@CCameraCollisionDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E187E ?Copy@CCameraCollisionDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D624B ?GetSizeofClass@CCameraCollisionDef@@UAEKXZ
+#ifdef FABLE_RETAIL_CCAMERACOLLISIONDEF_ALLOC
+    // Opt-in (row 0x004D9465): the static allocator ?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F422D, FableWin.pdb 0x01BBE90E). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 public:
     unsigned char _pad_0x25[0x3];                    // +0x25 (tail of the flat member that straddles the base end)
     long          CameraCollisionMesh;                       // +0x28
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCameraCollisionDef) == 0x2c);
-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
-FABLE_STATIC_ASSERT(offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCameraCollisionDef) == 0x2c);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CCameraCollisionDef, _pad_0x25) == 0x25);
+FABLE_STATIC_ASSERT_AT(31, offsetof(CCameraCollisionDef, CameraCollisionMesh) == 0x28);
 #else
 #pragma pack(push, 1)
 class CCameraCollisionDef {

@@ -1,0 +1,51 @@
+addr       parity           behav  name
+00431dd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00466426   MATCH            PASS   GetSizeofClass
+004dd583   RELOCATION_MATCH PASS   less<EQuakeStrength>>
+004dfae3   RELOCATION_MATCH PASS   less<EQuakeLength>>
+004edf0a   RELOCATION_MATCH PASS   resize
+00f28610   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CHeroSoulsWaveDef>
+00f351f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CHeroSoulsRoundDef>
+
+WINS: 7
+  00431dd0 RELOCATION_MATCH NUISystem::CUIIconsDef::??_GCUIIconsDef@NUISystem@@UAEPAXI@Z
+  00466426 MATCH NSpeechGainManager::CDialogueLayerDef::?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ
+  004dd583 RELOCATION_MATCH std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>>::??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+  004dfae3 RELOCATION_MATCH std::map<EQuakeLength, float, std::less<EQuakeLength>>::??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
+  004edf0a RELOCATION_MATCH std::vector<CMultiStaticMeshEntryDef>::?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXI@Z
+  00f28610 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsWaveDef@@V?$allocator@VCHeroSoulsWaveDef@@@std@@@std@@@Z
+  00f351f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z
+addr       parity           behav  name
+00432e00   RELOCATION_MATCH PASS   Alloc
+004dbcb0   RELOCATION_MATCH PASS   pair<EQuakeStrength const, float>>
+004dd5c4   RELOCATION_MATCH PASS   less<EQuakeLength>>
+004ed953   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CPrizeScoreDef>
+00625160   WARN STANDIN_LEAF ??_GCUIStateDef@NUISystem@@UAEPAXI@Z (catalog NUISystem::CUIStateDef::`scalar_deleting_destructor'; names another function)
+00625160   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00f2d6e0   RELOCATION_MATCH PASS   Transfer
+0044f620   WARN STANDIN_LEAF ??_GCSubDefClassBase@@UAEPAXI@Z (catalog CSubDefClassBase::`scalar_deleting_destructor'; names another function)
+0044f620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 7
+  00432e00 RELOCATION_MATCH NUISystemCUIIconsDef::?Alloc@CUIIconsDef@NUISystem@@SIPAVCDefClassBase@@XZ
+  004dbcb0 RELOCATION_MATCH std::_Rb_tree_base<std::pair<EQuakeStrength const, float>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+  004dd5c4 RELOCATION_MATCH std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>>::??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+  004ed953 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCPrizeScoreDef@@@CPersistContext@@QAEXAAV?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@@Z
+  00625160 RELOCATION_MATCH NUISystem::CUIStateDef::??_GCUIStateDef@NUISystem@@UAEPAXI@Z
+  00f2d6e0 RELOCATION_MATCH CScriptDef::?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
+  0044f620 RELOCATION_MATCH CSubDefClassBase::??_GCSubDefClassBase@@UAEPAXI@Z
+addr       parity           behav  name
+0044c0c0   RELOCATION_MATCH PASS   CSubDefClassBase
+004dbcfd   RELOCATION_MATCH PASS   pair<EQuakeLength const, float>>
+004dfac5   RELOCATION_MATCH PASS   less<EQuakeStrength>>
+004eda32   RELOCATION_MATCH PASS   resize
+00f27ea0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaWaveDef>
+00f349f0   RELOCATION_MATCH PASS   TransferVectorOfSubComponents<CArenaRoundDef>
+
+WINS: 6
+  0044c0c0 RELOCATION_MATCH CSubDefClassBase::??0CSubDefClassBase@@QAE@XZ
+  004dbcfd RELOCATION_MATCH std::_Rb_tree_base<std::pair<EQuakeLength const, float>>::??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+  004dfac5 RELOCATION_MATCH std::map<EQuakeStrength, float, std::less<EQuakeStrength>>::??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
+  004eda32 RELOCATION_MATCH std::vector<CPrizeScoreDef>::?resize@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXI@Z
+  00f27ea0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaWaveDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@std@@@Z
+  00f349f0 RELOCATION_MATCH CPersistContext::??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z

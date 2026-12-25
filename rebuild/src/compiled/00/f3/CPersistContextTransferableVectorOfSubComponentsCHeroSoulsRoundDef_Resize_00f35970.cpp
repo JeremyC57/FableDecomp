@@ -9,72 +9,36 @@
 //   allocator proxy, whose (declared, out-of-line) constructor retail calls; the vector pointer is read before the
 //   temporary is built (a named local); the temporary's implicit destructor is inline as in family L148 (no user
 //   destructor: a declared one stores the derived vtable first).
-class CResource {                                   // RTTI base of CDefPointeeBase
-public:
-    virtual ~CResource();                            // 0x009FC550
-    unsigned char _res[0x18];
-};
-class CDefPointeeBase : public CResource {           // vtable 0x01230BA0
-public:
-    virtual ~CDefPointeeBase() { }
-};
-class CDefinitionManager;
-class CDefClassBase : public CDefPointeeBase {       // Ego_r.pdb 0x25 bytes
-public:
-    CDefClassBase();                                 // 0x0042D9E0
-    CDefinitionManager* PDefManager;                 // +0x1c
-    unsigned long       GlobalIndex;                 // +0x20
-    unsigned char       Flags;                       // +0x24
-};
-class CHeroSoulsWaveDef;
+#define FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERABLEVECTOROFSUBCOMPONENTSGENERICTYPE_NOVTABLE
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_STLP_VECTOR_RESIZE_VALUE_DECL_ONLY
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE_CTOR_DECL
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_CTOR_INLINE
+#define FABLE_RETAIL_CHEROSOULSROUNDDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CHEROSOULSWAVEDEF_IMPLICIT_DTOR
+#define FABLE_RETAIL_CHEROSOULSWAVEDEF_DEF_VIRTUALS
+#include "fable_compiler.h"
+#include "engine/CHeroSoulsWaveDef.h"
+#include "engine/CHeroSoulsRoundDef.h"
+#include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
+
 namespace std {
-template <class _Tp> class allocator {
-public:
-    allocator() { }
-    allocator(const allocator&) { }
-};
-template <class _Value, class _Tp, class _MaybeReboundAlloc>
-class _STLP_alloc_proxy : public _MaybeReboundAlloc {
-public:
-    _Value _M_data;
-    _STLP_alloc_proxy(const _MaybeReboundAlloc& __a, _Value __p);   // out of line (0x00F359E0)
-};
-template <class _Tp, class _Alloc> class _Vector_base {
-public:
-    _Tp* _M_start;
-    _Tp* _M_finish;
-    _STLP_alloc_proxy<_Tp*, _Tp, _Alloc> _M_end_of_storage;
-    _Vector_base(const _Alloc& __a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp*)0) { }
-};
-template <class _Tp, class _Alloc = allocator<_Tp> >
-class vector : public _Vector_base<_Tp, _Alloc> {
-public:
-    typedef unsigned int size_type;
-    explicit vector(const _Alloc& __a = _Alloc()) : _Vector_base<_Tp, _Alloc>(__a) { }
-    ~vector();                                        // out of line
-    void resize(size_type __new_size, const _Tp& __x);   // out of line
-};
+template <> _STLP_alloc_proxy<CHeroSoulsWaveDef*, CHeroSoulsWaveDef, allocator<CHeroSoulsWaveDef> >::_STLP_alloc_proxy(const allocator<CHeroSoulsWaveDef>&, CHeroSoulsWaveDef*);
 }
-class CHeroSoulsRoundDef : public CDefClassBase {                 // retail 0x38 bytes, vtable 0x012FB430
-public:
-    long  NumWaves;                                   // +0x28
-    std::vector<CHeroSoulsWaveDef> Waves;                     // +0x2c
-};
-class CPersistContext;
-class CPersistContext_TransferableVectorBase {
-public:
-    virtual long Size() = 0;                         // slot 0
-};
-template <class T> class CPersistContext_TransferableVectorOfSubComponents : public CPersistContext_TransferableVectorBase {
-public:
-    std::vector<T>* PVector;                         // +0x04
-private:
-    virtual long Size();
-    virtual void Resize(long n);                     // slot 1
-};
-template <class T> void CPersistContext_TransferableVectorOfSubComponents<T>::Resize(long n)
+
+// Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+FABLE_FORCEINLINE CHeroSoulsRoundDef::CHeroSoulsRoundDef() { }
+
+template <> inline void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long size)
 {
-    std::vector<T>* vec = PVector;
-    vec->resize(n, T());
+    std::vector<CHeroSoulsRoundDef>* vector = TransVector;
+    vector->resize(size, CHeroSoulsRoundDef());
 }
-template void CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Resize(long);
+
+namespace {
+// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+void* ReferenceConstructor(std::vector<CHeroSoulsRoundDef>& value) { return new CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>(value); }
+}

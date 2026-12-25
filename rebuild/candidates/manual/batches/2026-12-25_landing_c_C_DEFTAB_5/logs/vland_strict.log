@@ -1,0 +1,17 @@
+addr       parity           behav  name
+004d4110   MATCH            PASS   GetSizeofClass
+00434340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  004d4110 MATCH CStockItemDef::?GetSizeofClass@CStockItemDef@@UAEKXZ
+  00434340 RELOCATION_MATCH CConfigOptionsDefaultsDef::??_GCConfigOptionsDefaultsDef@@UAEPAXI@Z
+addr       parity           behav  name
+004e0d33   RELOCATION_MATCH PASS   Copy
+
+WINS: 1
+  004e0d33 RELOCATION_MATCH COccupiableDef::?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+addr       parity           behav  name
+004340b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 1
+  004340b0 RELOCATION_MATCH CEngineDef::??_GCEngineDef@@UAEPAXI@Z

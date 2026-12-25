@@ -1,0 +1,13 @@
+orphan check: 8 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13852 live self addresses added)
+orphan check: 8 symbols lose their last address
+orphan check: 913 landed candidate objects
+orphan check: preprocessor cache 858 hits, 57 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 913 hits (2 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1CScriptThingParam@@UAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ??_7CScriptThingParam@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CHobbeLarder@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Main@CInitialScreamerPoint@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z: 0 landed objects define or reference it, 0 not cleared

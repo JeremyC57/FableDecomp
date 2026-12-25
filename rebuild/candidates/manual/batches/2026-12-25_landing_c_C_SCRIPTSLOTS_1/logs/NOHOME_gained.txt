@@ -1,0 +1,16 @@
+00cdeb40	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00cded90	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z	listed: unbooked, unreached
+00d8f6d0	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d8f6d0	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00d8f6d0	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00d8f6d0	??C?$CCountedPointer@VCScriptThing@@@@QBEPAVCScriptThing@@XZ	listed: unbooked, unreached
+00d8f6d0	?IsNull@?$CCountedPointer@VCScriptThing@@@@QBE_NXZ	listed: unbooked, unreached
+00e0d590	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00e0d680	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00e1bc70	??0?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e1bc70	??1?$CCountedPointer@VCScriptGameResourceObjectScriptedThingBase@@@@QAE@XZ	listed: unbooked, unreached
+00e1bc70	??1CScriptGameResourceObjectBase@@UAE@XZ	listed: unbooked, unreached
+00ebfb00	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00ebfcf0	??0C3DVector@@QAE@XZ	listed: unbooked, unreached
+00f081e0	??0?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@QAE@ABVCCharString@@KPAVCQ_AmbushTradersScript@NScript@@P823@AEXVCScriptThing@@@Z2@Z	listed: unbooked, unreached
+00f081e0	??1?$CCountedPointer@VCScriptThing@@@@QAE@XZ	listed: unbooked, unreached

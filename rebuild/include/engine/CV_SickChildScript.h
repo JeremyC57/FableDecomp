@@ -199,6 +199,10 @@ public:
         long TimesHit;
     };
     class CWitch : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_SICKCHILDSCRIPT_CWITCH_CTOR
+    // Opt-in (row 0x00EC7FF0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CWitch@CV_SickChildScript@NScript@@.
+public:
+#endif
     public:
         typedef CV_SickChildScript TParentClass;
         CWitch(CV_SickChildScript&,CScriptDataBase*,const CScriptThing&);
@@ -244,5 +248,8 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_SickChildScript) == 0x74);
+FABLE_STATIC_ASSERT_AT(247, sizeof(NScript::CV_SickChildScript) == 0x74);
+#ifdef FABLE_RETAIL_CV_SICKCHILDSCRIPT_CWITCH_CTOR
+inline NScript::CV_SickChildScript::CWitch::CWitch(CV_SickChildScript& parent, CScriptDataBase* data, const CScriptThing& me) : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 #endif

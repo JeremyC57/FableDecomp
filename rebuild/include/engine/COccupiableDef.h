@@ -21,6 +21,11 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DE8B2 ?Transfer@COccupiableDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004E0D33 ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D4E78 ?GetSizeofClass@COccupiableDef@@UAEKXZ
+#ifdef FABLE_RETAIL_COCCUPIABLEDEF_ALLOC
+    // Opt-in (row 0x004D88FC): the static allocator ?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F3B80, FableWin.pdb 0x01BAFA51). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 #ifdef FABLE_RETAIL_COCCUPIABLEDEF_STATGETTYPENAME
     // Opt-in (requested by agent BEH27, 2026-12-06, row 0x0087C420 CTCSinglePersonOccupiable::IsOfType): FableWin.pdb (one PDB set; 0x0280E440)
     // ?StatGetTypeName@COccupiableDef@@SI?AVCCharString@@XZ (inline: the class-name key the same-TU GetSubDef<COccupiableDef> 0x0087C490

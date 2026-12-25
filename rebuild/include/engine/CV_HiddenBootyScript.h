@@ -14,6 +14,10 @@ public:
     virtual void OnPersist(CPersistContext&);
     bool QuestActivated,QuestComplete,FakeBootyAddedToDiggingSpot,RealBootyAddedToDiggingSpot;
     class CM_HiddenBooty:public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_HIDDENBOOTYSCRIPT_CM_HIDDENBOOTY_CTOR
+    // Opt-in (row 0x00E92F70): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CM_HiddenBooty@CV_HiddenBootyScript@NScript@@.
+public:
+#endif
     protected:
         CV_HiddenBootyScript& ParentClass;
         CQ_SunnyvaleMasterData* PMasterData;
@@ -44,4 +48,7 @@ public:
 }
 FABLE_STATIC_ASSERT_AT(33, sizeof(NScript::CV_HiddenBootyScript)==0x4c);
 FABLE_STATIC_ASSERT_AT(34, sizeof(NScript::CV_HiddenBootyScript::CM_HiddenBooty)==0x24);
+#ifdef FABLE_RETAIL_CV_HIDDENBOOTYSCRIPT_CM_HIDDENBOOTY_CTOR
+inline NScript::CV_HiddenBootyScript::CM_HiddenBooty::CM_HiddenBooty(CV_HiddenBootyScript& parent, CScriptDataBase* data, const CScriptThing& me) : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 #endif

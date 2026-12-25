@@ -11,54 +11,19 @@
 // Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CRingFighter 0x012EB0DC.
 // Layout: Ego_r.pdb CV_FisticuffsClubScript::CRingFighter (32 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, FirstRingFighterFought +0x1C.
 //   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
-// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body;
-//   STLport-free counted pointer ctor: Data first, the null test on the argument, the 12-byte {1, deleter, Data} block
-//   read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER
+#define FABLE_RETAIL_CV_FISTICUFFSCLUBSCRIPT_CRINGFIGHTER_CTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#include "stlport/fable_containers.h"
 #include "engine/CEntityScriptBase.h"
+#include "engine/CV_FisticuffsClubScript.h"
 
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CV_FisticuffsClubScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CRingFighter : public CEntityScriptBase {
-    public:
-        CV_FisticuffsClubScript* ParentClass;           // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-        bool FirstRingFighterFought;                    // +0x1C
-        CRingFighter(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CRingFighter();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CV_FisticuffsClubScript::CRingFighter::Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
+CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CV_FisticuffsClubScript::CRingFighter::Alloc(CV_FisticuffsClubScript& parent, CScriptDataBase* data, const CScriptThing& me)
 {
     return CCountedPointer<CEntityScriptBase>(new CRingFighter(parent, data, me));
-}
 }

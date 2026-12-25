@@ -1,27 +1,20 @@
-#pragma optimize("s",on)
-// Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CStockItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
-// CStockItemDef::Alloc() -- factory: new CStockItemDef with the default constructor inlined over CSubDefClassBase()
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8482, oracle length 36 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push 0x40 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CStockItemDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
-// A no-argument factory: allocates sizeof(CStockItemDef) = 0x40 bytes (operator new @ 0x00BFEA1A,
-// landed-trusted), null-checks the block and runs the inlined default constructor (base
-// CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123B74C from rtti-vtables.tsv).
-// One of 10 bodies of this shape.
-class CSubDefClassBase { public:
-    virtual void v00();
-    unsigned char _body[0x40 - 4];    // sizeof(CSubDefClassBase) = sizeof(CStockItemDef) = 0x40
-    CSubDefClassBase();                           // 0x0044C0C0
-};
+// CStockItemDef::Alloc() -- factory of the definition class: new CStockItemDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123B74C)
+// Leaf: ?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004D8482, 36 bytes.
+// Name: Ego_r.pdb 0x004F38B6, FableWin.pdb 0x01BA82C5.
+// Identity: the block has sizeof(CStockItemDef) bytes, and the stored class table 0x0123B74C is CStockItemDef's by RTTI.
+// Class: engine/CStockItemDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+//   The default constructor 0x004D40FE (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+// Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSTOCKITEMDEF
+#define FABLE_RETAIL_CSTOCKITEMDEF_DEF_OVERRIDES
+#define FABLE_RETAIL_CSTOCKITEMDEF_ALLOC
+#include "engine/CStockItemDef.h"
+#pragma optimize("s", on)
 
-class CStockItemDef : public CSubDefClassBase { public:
-    virtual void v00();
-    CStockItemDef() : CSubDefClassBase() { }
-};
-
-CStockItemDef* CStockItemDef_Alloc()
+CDefClassBase* FABLE_FASTCALL CStockItemDef::Alloc()
 {
     return new CStockItemDef;
 }

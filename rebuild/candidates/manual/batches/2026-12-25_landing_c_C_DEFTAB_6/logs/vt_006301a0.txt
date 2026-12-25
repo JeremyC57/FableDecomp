@@ -1,0 +1,5 @@
+006301a0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+006301a0.obj ??_7CUIDef@NUISystem@@6B@ retail 01259f8c slots 25 OK notes 0
+  0 OK 00631510 ??_ECUIDef@NUISystem@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

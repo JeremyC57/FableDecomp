@@ -1,0 +1,5 @@
+NOTE	rebuild/tests/00/45/CDragonActionHoverDef_Copy_0045406a_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CDragonActionHoverDef_Copy_0045406a_test.cpp: gains SHARED_HEADER_AVAILABLE CDragonActionHoverDef (engine/CDragonActionHoverDef.h)
+NOTE	rebuild/tests/00/45/CDragonActionHoverDef_Copy_0045406a_test.cpp: 1 declarations added to the local model of CDragonActionHoverDef, which has a shared header
+NOTE	rebuild/tests/00/4e/COccupiableDef_Copy_004e0d33_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/COccupiableDef_Copy_004e0d33_test.cpp: gains SHARED_HEADER_AVAILABLE COccupiableDef (engine/COccupiableDef.h)

@@ -13,55 +13,18 @@
 // Data: vtables CEntityScriptBase 0x012C3224 (stored before the Me copy) and CHS_Screamer 0x012D477C.
 // Layout: Ego_r.pdb CQ_HeroSoulsMotherScript::CHS_Screamer (44 bytes = the retail new size): ParentClass +0x14, PMasterData +0x18, SuperScreamer +0x1C, SuperScreamerEffect +0x20.
 //   CEntityScriptBase: vptr, Game +0x04, Me +0x08 (Ego_r 20 bytes). The parent's Game is CLevelScriptBase's +0x40.
-// Shape: the PDB ctor (parent, data, me) inlined: base and ParentClass in the init list, PMasterData assigned in the body
-//   (its store follows the member constructor call); STLport-free counted pointer ctor: Data first, the null test on the
-//   argument, the 12-byte {1, deleter, Data} block read back from Data, three exits (block, failed new, null object).
-class CGameScriptInterfaceBase;
-class CScriptDataBase;
-
-// 0x00CDEE00 is CCountedPointer<T>::DeleteData (engine/CCountedPointer.h; reloc_bindings binds both spellings)
-
+#define FABLE_RETAIL_NSCRIPT
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_HEROSOULSMOTHERSCRIPT_CHS_SCREAMER_CTOR
+#include "fable_string.h"
+#include "engine/C3DVector.h"
 #include "engine/CCountedPointer.h"
-
-
-// CScriptThing: the retail model from engine/CScriptThing.h (: CBaseClass, vtable 0x01238C8C, 79 slots, 0xc).
-#define FABLE_RETAIL_NSCRIPT
 #include "engine/CScriptThing.h"
-
-// CEntityScriptBase: the retail model from engine/CEntityScriptBase.h (vtable 0x012C3224, 7 slots, 0x14: Game +0x04, Me +0x08).
+#include "stlport/fable_containers.h"
 #include "engine/CEntityScriptBase.h"
+#include "engine/CQ_HeroSoulsMotherScript.h"
 
-// CScriptBase / CLevelScriptBase<T>: the retail NScript model from the shared headers (FABLE_RETAIL_NSCRIPT: CScriptBase :
-//   CBaseClassNonCopyable : CBaseClass, vtable 0x012C1648, 5 slots, 0x40; CLevelScriptBase<T> Game +0x40, MasterScriptData +0x44).
-#define FABLE_RETAIL_NSCRIPT
-#include "engine/CLevelScriptBase.h"
-
-namespace NScript {
-class CQ_SunnyvaleMasterData;
-class CQ_HeroSoulsMotherScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
-public:
-    class CHS_Screamer : public CEntityScriptBase {
-    public:
-        CQ_HeroSoulsMotherScript* ParentClass;          // +0x14
-        CQ_SunnyvaleMasterData* PMasterData;            // +0x18
-        bool SuperScreamer;                             // +0x1C
-        CScriptThing SuperScreamerEffect;               // +0x20 CScriptThing (Ego_r)
-        CHS_Screamer(CQ_HeroSoulsMotherScript& parent, CScriptDataBase* data, const CScriptThing& me)
-            : CEntityScriptBase(*parent.Game, me), ParentClass(&parent)
-        {
-            PMasterData = (CQ_SunnyvaleMasterData*)data;
-        }
-        virtual ~CHS_Screamer();
-        static CCountedPointer<CEntityScriptBase> __fastcall Alloc(CQ_HeroSoulsMotherScript& parent, CScriptDataBase* data, const CScriptThing& me);
-    private:
-    virtual void Main();                                 // PDB ?Main@<entity>@..@@EAEXXZ (slot 1)
-public:
-    virtual CScriptBase* GetParentScript() const;        // PDB ?GetParentScript@<entity>@..@@UBEPAVCScriptBase@@XZ (slot 3)
-};
-};
-
-CCountedPointer<CEntityScriptBase> __fastcall CQ_HeroSoulsMotherScript::CHS_Screamer::Alloc(CQ_HeroSoulsMotherScript& parent, CScriptDataBase* data, const CScriptThing& me)
+CCountedPointer<CEntityScriptBase> FABLE_FASTCALL NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::Alloc(CQ_HeroSoulsMotherScript& parent, CScriptDataBase* data, const CScriptThing& me)
 {
     return CCountedPointer<CEntityScriptBase>(new CHS_Screamer(parent, data, me));
-}
 }

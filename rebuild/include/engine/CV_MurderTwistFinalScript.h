@@ -414,6 +414,12 @@ public:
 // Ego_r.pdb / FableWin.pdb name sets (Do* / AttackHero / IsFeelingThreatened private AAE, Init / Main / OnPredicateFail /
 // OnPersist private virtual EAE).
 class CV_MurderTwistFinalScript::CMurderTwistAssassin : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_MURDERTWISTFINALSCRIPT_ASSASSIN_CTOR
+    // Opt-in (row 0x00EB3C60): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@.
+public:
+    CMurderTwistAssassin(CV_MurderTwistFinalScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(&parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MurderTwistFinalScript&,CScriptDataBase*,const CScriptThing&);   // 0x00EB3C60
     virtual CScriptBase* GetParentScript() const;                    // 0x00EB3D00

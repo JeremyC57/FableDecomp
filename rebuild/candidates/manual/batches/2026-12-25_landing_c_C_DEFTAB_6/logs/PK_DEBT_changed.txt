@@ -1,0 +1,11 @@
+004ed161 no-home debt copy changed: ??0CShopItemDef@@QAE@ABV0@@Z
+004ed161 no-home debt copy changed: ??4CShopItemDef@@QAEAAV0@ABV0@@Z
+004ed953 no-home debt copy changed: ?Read@CDataInputStream@@QAEXPAXJ@Z
+004edb3e no-home debt copy changed: ??4CPrizeScoreDef@@QAEAAV0@ABV0@@Z
+007d10c0 no-home debt copy changed: ??1CDefClassBase@@UAE@XZ
+007d10f0 no-home debt copy changed: ??1CDefClassBase@@UAE@XZ
+007d22f0 no-home debt copy changed: ??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+007d2370 no-home debt copy changed: ??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+007d23b0 no-home debt copy changed: ??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+007d24f0 no-home debt copy changed: ??0CDefPointeeBase@@QAE@ABV0@@Z
+007d24f0 no-home debt copy changed: ??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z

@@ -19,6 +19,9 @@ namespace NScript {
 class CQ_SunnyvaleMasterData;
 class CQ_WizardBattleScript : public CLevelScriptBase<CQ_SunnyvaleMasterData> {
 public:
+#ifdef FABLE_RETAIL_CQ_WIZARDBATTLESCRIPT_CINITIALSCREAMERPOINT
+    class CInitialScreamerPoint;                              // defined below
+#endif
     void WatchForLeaving();                                              // 0x00E1C4D0
     void MonitorMazePhases(CScriptThing& maze);                          // 0x00E1CAE0
     void PhaseTwo();                                                     // 0x00E1C580
@@ -57,5 +60,29 @@ public:
 };
 }
 FABLE_STATIC_ASSERT_AT(43, sizeof(NScript::CQ_WizardBattleScript) == 0x80);
+
+#ifdef FABLE_RETAIL_CQ_WIZARDBATTLESCRIPT_CINITIALSCREAMERPOINT
+// Opt-in (rows 0x00E1BB80, 0x00E1BC20, 0x00E1BC40, 0x00E1BC50): the nested entity script CInitialScreamerPoint, class table 0x012E10CC. Members from Ego_r.pdb at the offsets of Fable.exe; names and access from
+// FableWin.pdb and Ego_r.pdb. The destructor is the compiler's own.
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_WizardBattleScript::CInitialScreamerPoint : public CEntityScriptBase {
+public:
+    CInitialScreamerPoint(CQ_WizardBattleScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(&parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_WizardBattleScript&, CScriptDataBase*, const CScriptThing&);   // 0x00E1BB80
+    virtual CScriptBase* GetParentScript() const;                        // slot 3, 0x00E1BC20
+private:
+    virtual void Main();                                                 // slot 1, 0x00E1BC70
+    virtual void Init();                                                 // slot 2, 0x00E1BC30
+    virtual void OnPredicateFail();                                      // slot 5, 0x00E1BC40
+public:
+    CQ_WizardBattleScript* ParentClass;             // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+    long CurrentAlpha;                              // +0x1C
+};
+}
+#endif // FABLE_RETAIL_CQ_WIZARDBATTLESCRIPT_CINITIALSCREAMERPOINT
 #endif // FABLE_RETAIL_NSCRIPT
 #endif

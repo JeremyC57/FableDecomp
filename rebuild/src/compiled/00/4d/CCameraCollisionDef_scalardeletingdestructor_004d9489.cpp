@@ -1,20 +1,5 @@
-// Leaf: ?CCameraCollisionDef_scalar_deleting_destructor@@YIPAXPAVCCameraCollisionDef@@HI@Z
-#pragma optimize("s", on)
-class CResource {
-public:
-    virtual ~CResource();   // 0x009FC550
-};
-class CCameraCollisionDef
-{ public:
-    void* vftable;
-};
-extern void* const g_CCameraCollisionDef_vftable;
-void operator delete(void*);
-void* __fastcall CCameraCollisionDef_scalar_deleting_destructor(CCameraCollisionDef* def, int, unsigned int flags)
-{
-    def->vftable = (void*)&g_CCameraCollisionDef_vftable;
-    ((CResource*)(def))->CResource::~CResource();
-    if (flags & 1)
-        operator delete(def);
-    return def;
-}
+// CCameraCollisionDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123DFBC: run the destructors of the bases, then free the object when flag bit 0 is set
+// Leaf: ??_GCCameraCollisionDef@@UAEPAXI@Z
+// Name: written by the compiler; FableWin.pdb 0x01BBEA20 (one PDB) has it.
+// TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D9465, included below with no code of its own (Option S).
+#include "../src/compiled/00/4d/CCameraCollisionDef_Alloc_004d9465.cpp"

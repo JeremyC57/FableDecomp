@@ -1,0 +1,17 @@
+old_symbol	target
+?CContextSensitiveItemDef_Alloc@@YAPAVCContextSensitiveItemDef@@XZ	0044f969
+?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z	0044f98d
+?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z	0044feeb
+?CDragonActionHoverDef_Copy@@YIXPAVCDragonActionHoverDef@@PAXPBV1@@Z	0045406a
+?CStockItemDef_GetSizeofClass@@YIHXZ	004d4110
+?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ	004d7b5b
+?CBuyHouseDef_scalar_deleting_destructor@@YIPAXPAVCBuyHouseDef@@HI@Z	004d7b7f
+?CStockItemDef_Alloc@@YAPAVCStockItemDef@@XZ	004d8482
+?CStockItemDef_scalar_deleting_destructor@@YIPAXPAVCStockItemDef@@HI@Z	004d84a6
+?COccupiableDef_Alloc@@YAPAVCOccupiableDef@@XZ	004d88fc
+?COccupiableDef_scalar_deleting_destructor@@YIPAXPAVCOccupiableDef@@HI@Z	004d8920
+?CCameraCollisionDef_Alloc@@YAPAVCCameraCollisionDef@@XZ	004d9465
+?CCameraCollisionDef_scalar_deleting_destructor@@YIPAXPAVCCameraCollisionDef@@HI@Z	004d9489
+?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ	004da7ad
+?CVillageMemberDef_scalar_deleting_destructor@@YIPAXPAVCVillageMemberDef@@HI@Z	004da7d1
+?COccupiableDef_Copy@@YIXPAVCOccupiableDef@@HPBV1@@Z	004e0d33

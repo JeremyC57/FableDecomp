@@ -1,0 +1,9 @@
+007d26e0.obj ??_7CDefClassBase@@6B@ retail 01230bcc slots 25 OK notes 0
+  0 OK 0042dab0 ??_ECDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+007d26e0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+007d26e0.obj ??_7CShoveHaPennyRegionDef@@6B@ retail 0124383c slots 25 OK notes 0
+  0 OK 004eafa7 ??_ECShoveHaPennyRegionDef@@UAEPAXI@Z ??_G bytes EQ (34)
+007d26e0.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

@@ -1,0 +1,7 @@
+00e82870.obj ??_7CEntityScriptBase@@6B@ retail 012c3224 slots 7 OK notes 0
+  BOUND 012c3224 from the landed bindings; stored by the instruction at 00cdeb65, 00cdee35, 00cdefd5
+  0 OK 00cdebf0 ??_ECEntityScriptBase@@UAEPAXI@Z ??_G by name
+00e82870.obj ??_7CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@6B@ retail 012eb02c slots 7 OK notes 0
+  BOUND 012eb02c from the landed bindings; stored by the instruction at 00e828a4
+  0 OK 00e82920 ??_ECFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z ??_G by name
+GATE2 OK

@@ -1,0 +1,4 @@
+# leaf ??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YIXPAVCShoveHaPennyRegionDef@@ABV1@@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+NEQ	NEQ	004eafa7	b,c	pickany	28	34	n	y	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z

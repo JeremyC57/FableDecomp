@@ -1,5 +1,5 @@
 // std::vector<CShopItemDef>::_M_fill_insert(CShopItemDef* pos, unsigned int n, const CShopItemDef& x) -- STLport vector insert(pos, n, x) for the 72-byte shop item defs: shift the tail in place when capacity allows, else grow through _M_insert_overflow
-// Leaf: ?_M_fill_insert@
+// Leaf: ?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x004ED161, 400 bytes, thiscall `ret 0Ch`, ebp frame (the size-optimised /Gr defs TU).
 //   The catalog label "Vector_InsertRange_Pair_StringPair" is wrong: x_copy is built with CShopItemDef's copy constructor
 //   (vtable 0x0123B644) and the copies go through _Construct<CShopItemDef> 0x004E9C39 (landed).
@@ -8,61 +8,25 @@
 //   the base destructor @ 0x009FC550 (after the inline CDefPointeeBase destructor's vtable store 0x01230BA0),
 //   _M_insert_overflow @ 0x004ED353.
 // Layout: CShopItemDef (Ego_r.pdb, 0x48 = `push 48h ; pop ecx ; idiv`): CDefClassBase (0x25 bytes, byte-packed) +
-//   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7) -- the landed 0x004E9C39 / 0x004E9BDA model, local
-//   because engine/CShopItemDef.h is a flat POD that cannot express the base class.
+//   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7): engine/CShopItemDef.h with its whole class table.
 // Shape: STLport 4.6 `_M_fill_insert` verbatim under `optimize("y", off)` + `("s", on)`. The memberwise copy constructor /
 //   assignment and the helpers retail inlined (__uninitialized_copy, fill) are `__forceinline`; the out-of-line helpers
 //   are declarations only, so the `_TrivialAss()` / `_IsPODType()` empty-POD tags keep their `xor eax,eax ; stosb` zero
 //   fill. x_copy's destructor: the compiler-generated CShopItemDef / CDefClassBase destructors store no vtable, the
 //   user-declared inline ~CDefPointeeBase() {} stores 0x01230BA0, then the out-of-line base destructor.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSHOPITEMDEF_ASSIGN_FORCEINLINE
+#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+#define FABLE_RETAIL_CSHOPITEMDEF_COPY_FORCEINLINE
+#define FABLE_RETAIL_CSHOPITEMDEF
 #include "fable_compiler.h"
+#include "engine/CSubDefClassBase.h"
+#pragma optimize("s", on)
+#include "engine/CShopItemDef.h"
 #pragma optimize("y", off)
 #pragma optimize("s", on)
 
 inline void* operator new(unsigned int, void* p) { return p; }
-
-class CResource {
-public:
-    virtual void v00();
-    virtual ~CResource();                               // 0x009FC550 (labelled "~CMemoryBlock")
-};
-class CDefPointeeBase : public CResource {      // vtable 0x01230BA0
-public:
-    virtual void v00();
-    ~CDefPointeeBase() { }
-};
-#pragma pack(push, 1)
-class CDefClassBase : public CDefPointeeBase {       // 0x25 bytes, byte-packed (landed 0x004E9C39 / 0x004E9BDA model)
-public:
-    unsigned char _body[0x21];                       // +0x04..+0x25
-    virtual void v00();
-    CDefClassBase(const CDefClassBase& other);       // 0x0046644C
-    CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
-};
-#pragma pack(pop)
-class CShopItem { public:                                   // 28 bytes, POD
-    float Quantity;                                  // +0x00
-    float PriceMultiplier;                           // +0x04
-    float MaxStock;                                  // +0x08
-    long  RestockPeriod;                             // +0x0c
-    float RestockPeriodRandomness;                   // +0x10
-    float SalesPerDay;                               // +0x14
-    float SalesPerDayRandomness;                     // +0x18
-};
-class CShopItemDef : public CDefClassBase {          // vtable 0x0123B644, 0x48 bytes
-public:
-    long      Type;                                  // +0x28
-    CShopItem Item;                                  // +0x2c
-    virtual void v00();
-    FABLE_FORCEINLINE CShopItemDef(const CShopItemDef& o) : CDefClassBase(o), Type(o.Type), Item(o.Item) { }
-    FABLE_FORCEINLINE CShopItemDef& operator=(const CShopItemDef& o)
-    {
-        CDefClassBase::operator=(o);
-        Type = o.Type;
-        Item = o.Item;
-        return *this;
-    }
-};
 
 namespace std {
 struct __false_type { };

@@ -1,0 +1,13 @@
+# leaf ?_M_fill_insert@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@QAEXPAVCShopItemDef@@IABV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CShopItemDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??4CShopItemDef@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CShopItemDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@PAVCShopItemDef@@PAV1@@std@@YAPAVCShopItemDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	67	-	n	n	??$fill@PAVCShopItemDef@@V1@@std@@YAXPAVCShopItemDef@@0ABV1@@Z
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+EQ	EQ	004d8427	b,c	pickany	34	34	n	y	??_GCShopItemDef@@UAEPAXI@Z

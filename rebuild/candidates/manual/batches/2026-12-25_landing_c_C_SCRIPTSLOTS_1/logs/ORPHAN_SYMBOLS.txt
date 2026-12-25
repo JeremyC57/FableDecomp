@@ -1,0 +1,8 @@
+??0CScriptThingStored@@QAE@ABUCScriptThingParam@@@Z	004abe90
+??1CScriptThingParam@@UAE@XZ	004aa840
+??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	012f7ebc
+??_7CScriptThingParam@@6B@	01238c8c
+?Main@CHobbeLarder@@QAEXXZ	00d8f6d0
+?Main@CInitialScreamerPoint@@QAEXXZ	00e1bc70
+?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ	00e0d6a0
+?WatchForBanditSpeechMarkers@CQ_AmbushTradersScript@NScript@@QAEXUCScriptThingParam@@@Z	00f07b80

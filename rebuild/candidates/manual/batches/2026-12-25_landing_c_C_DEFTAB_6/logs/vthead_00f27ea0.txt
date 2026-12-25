@@ -1,0 +1,5 @@
+00f27ea0.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@ retail 012fb598 slots 5 OK notes 0
+  BOUND 012fb598 from the landed bindings; stored by the instruction at 00f27fda
+  END next table 012fb5ac starts here, stored by the instruction at 00f2874a
+??_7CPersistContext_TransferableVectorOfSubComponentsGenericType@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD

@@ -70,3 +70,5 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 69	C_DEFTAB_6	74	5d84260fc6	f4ea345abd	KIT_C_DEFTAB_6_GATES_PASS	agents/C/kits/C_DEFTAB_6	nothing
 70	C_SCRIPTSLOTS_1	87	72174b3bd4	77ca3dab43	KIT_C_SCRIPTSLOTS_1_GATES_PASS	agents/C/kits/C_SCRIPTSLOTS_1	nothing
 71	C_CTCTAB_6	77	cfe748b4e3	77ca3dab43	KIT_C_CTCTAB_6_GATES_PASS	agents/C/kits/C_CTCTAB_6	nothing
+72	C_DEFTAB_5	30	8066a11c98	b7c697be8c	KIT_C_DEFTAB_5_GATES_PASS	agents/C/kits/C_DEFTAB_5	nothing
+73	C_DSHOWTAB_1	88	a2b671ad58	52567dff2d	KIT_C_DSHOWTAB_1_GATES_PASS	agents/C/kits/C_DSHOWTAB_1	nothing

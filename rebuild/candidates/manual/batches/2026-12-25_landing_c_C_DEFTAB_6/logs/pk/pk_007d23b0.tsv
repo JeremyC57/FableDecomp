@@ -1,0 +1,23 @@
+# leaf ?_M_insert_overflow@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@ABV3@ABU__false_type@2@I_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CShoveHaPennyRegionDef@@QAE@ABV0@@Z
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0__false_type@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	?size@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QBEIXZ
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?_M_set@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXPAVCShoveHaPennyRegionDef@@00@Z
+NOADDR	NOADDR	-	-	pickany	31	-	n	n	?allocate@?$allocator@VCShoveHaPennyRegionDef@@@std@@QAEPAVCShoveHaPennyRegionDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCShoveHaPennyRegionDef@@@std@@QAEXPAVCShoveHaPennyRegionDef@@I@Z
+NOADDR	NOADDR	-	-	pickany	17	-	n	n	??$max@I@std@@YAABIABI0@Z
+NOADDR	NOADDR	-	-	pickany	43	-	n	n	??$_Construct@VCShoveHaPennyRegionDef@@V1@@std@@YAXPAVCShoveHaPennyRegionDef@@ABV1@@Z
+EQ	EQ	007d2370	a,b,c	pickany	60	60	y	y	??$__uninitialized_fill_n@PAVCShoveHaPennyRegionDef@@IV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@IABV1@ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??$_Destroy@VCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@@Z
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?FirstUse@?A0x0e10ca18@@YAPAVCShoveHaPennyRegionDef@@ABV2@@Z
+EQ	EQ	004eafa7	b,c	pickany	34	34	n	y	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+EQ	EQ	007d22f0	a,b	pickany	64	64	y	y	??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCShoveHaPennyRegionDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	34	-	n	n	??$_Destroy@PAVCShoveHaPennyRegionDef@@@std@@YAXPAVCShoveHaPennyRegionDef@@0@Z
+NEQ	NEQ	004eaf10	c	pickany	50	35	n	n	?_M_clear@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@IAEXXZ

@@ -1,0 +1,5 @@
+# leaf ??0CPrizeScoreDef@@QAE@XZ  source_a=yes  
+NEQ	NEQ	0042d9e0	b	pickany	23	29	n	n	??0CDefClassBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?ReferenceConstructor@?A0x113ab809@@YAPAXXZ
+NEQ	NEQ	004eac59	b,c	pickany	30	34	n	y	??_GCPrizeScoreDef@@UAEPAXI@Z

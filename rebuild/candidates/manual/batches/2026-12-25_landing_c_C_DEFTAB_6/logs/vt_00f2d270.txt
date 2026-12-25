@@ -1,0 +1,8 @@
+00f2d270.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+00f2d270.obj ??_7CFeatDef@@6B@ retail 012fb778 slots 25 OK notes 0
+  BOUND 012fb778 from the landed bindings; stored by the instruction at 00f2d27e, 00f344cb
+  0 OK 00f2d300 ??_ECFeatDef@@UAEPAXI@Z ??_G by name
+00f2d270.obj ??_7CSubDefClassBase@@6B@ retail 01231d54 slots 25 OK notes 0
+  0 OK 0044f620 ??_ECSubDefClassBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

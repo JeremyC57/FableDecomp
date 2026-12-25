@@ -1,0 +1,3 @@
+NOTE	rebuild/tests/00/46/NSpeechGainManagerCDialogueLayerDef_GetSizeofClass_00466426_test.cpp: new local class CDialogueLayerDef (no shared header)
+NOTE	rebuild/tests/00/4e/CPrizeScoreDef_Transfer_004eac7b_test.cpp: gains SHARED_HEADER_AVAILABLE CPrizeScoreDef (engine/CPrizeScoreDef.h)
+NOTE	rebuild/tests/00/4e/CPrizeScoreDef_Transfer_004eac7b_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header

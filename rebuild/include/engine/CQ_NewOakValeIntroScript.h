@@ -631,6 +631,12 @@ protected:
     bool DoneIntro;                                                      // +0x1c
 };
 class CQ_NewOakValeIntroScript::CNOVI_Barrel : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_NEWOAKVALEINTROSCRIPT_ENTITIES3_CTOR
+    // Opt-in (row 0x00DB7D00): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@.
+public:
+    CNOVI_Barrel(CQ_NewOakValeIntroScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_NewOakValeIntroScript&, CScriptDataBase*, const CScriptThing&); // 0x00DB7D00
     virtual CScriptBase* GetParentScript() const;                        // 0x00DB7DA0

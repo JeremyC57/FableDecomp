@@ -1,0 +1,5 @@
+004d7a0f.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+004d7a0f.obj ??_7CVillageMemberDef@@6B@ retail 0123e854 slots 25 OK notes 0
+  0 OK 004da7d1 ??_ECVillageMemberDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

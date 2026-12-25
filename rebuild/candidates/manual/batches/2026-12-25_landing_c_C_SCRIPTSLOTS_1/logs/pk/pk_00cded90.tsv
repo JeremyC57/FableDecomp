@@ -1,0 +1,6 @@
+# leaf ??_GCArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??0CEntityScriptBase@@QAE@AAVCGameScriptInterfaceBase@@ABVCScriptThing@@@Z
+EQ	EQ	00cdebf0	c	pickany	30	30	n	n	??_GCEntityScriptBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	56	-	n	n	??0CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@QAE@AAV12@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+EQ	EQ	00ce1000	b	pickany	53	53	n	n	??1?$CCountedPointer@VCEntityScriptBase@@@@QAE@XZ
+EQ	EQ	00cdeb40	b	strong	98	98	n	n	?Alloc@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z

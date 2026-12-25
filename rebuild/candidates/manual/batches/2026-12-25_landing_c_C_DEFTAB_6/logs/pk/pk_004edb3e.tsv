@@ -1,0 +1,14 @@
+# leaf ?_M_fill_insert@?$vector@VCPrizeScoreDef@@V?$allocator@VCPrizeScoreDef@@@std@@@std@@QAEXPAVCPrizeScoreDef@@IABV3@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	33	-	n	n	??4CPrizeScoreDef@@QAEAAV0@ABV0@@Z
+EQ	EQ	004edc9b	a,b,c	pickany	39	39	y	y	??0CPrizeScoreDef@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CPrizeScoreDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??$__uninitialized_copy@PAVCPrizeScoreDef@@PAV1@@std@@YAPAVCPrizeScoreDef@@PAV1@00ABU__false_type@0@@Z
+NOADDR	NOADDR	-	-	pickany	48	-	n	n	??$fill@PAVCPrizeScoreDef@@V1@@std@@YAXPAVCPrizeScoreDef@@0ABV1@@Z
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	14	-	n	n	?FirstUse@?A0x795acd59@@YAXPAVCPrizeScoreDef@@ABV2@@Z
+EQ	EQ	004eac59	b,c	pickany	34	34	n	y	??_GCPrizeScoreDef@@UAEPAXI@Z

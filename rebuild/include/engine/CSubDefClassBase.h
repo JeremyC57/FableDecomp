@@ -23,6 +23,11 @@ public:
 #else
     CSubDefClassBase();                                                  // 0x0044C0C0
 #endif
+#ifdef FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
+    // Inline-budget opt-in (rows 0x004EB864, 0x004EDC9B, 0x004663E7 and the _Construct rows 0x004EAC30, 0x004EAF7E, 0x004E9C39): the body of the compiler's own
+    // copy constructor, forced. In a unit compiled for size VC7.1 calls it, where Fable.exe calls ??0CDefClassBase@@QAE@ABV0@@Z 0x0046644C in place.
+    FABLE_FORCEINLINE CSubDefClassBase(const CSubDefClassBase& other) : CDefClassBase(other) { }
+#endif
 #if defined(FABLE_RETAIL_CSUBDEFCLASSBASE_DECLARED_DTOR) && !defined(FABLE_RETAIL_CSUBDEFCLASSBASE_IMPLICIT_DTOR)
     // Keep-declared opt-out (Q50-1): the old user-declared inline dtor. NOT the retail model (both PDBs: compiler-generated); listed debt.
     // Defined only in rows that match only with it (with the implicit dtor VC7.1 swaps two independent loads in their leaf), each to be

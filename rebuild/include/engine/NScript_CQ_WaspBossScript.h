@@ -64,6 +64,12 @@ FABLE_STATIC_ASSERT_AT(48, sizeof(NScript::CQ_WaspBossScript)==0x5c);
 class CScriptDataBase;
 namespace NScript {
 class CQ_WaspBossScript::CHornetDrone : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE_CTOR
+    // Opt-in (row 0x00E11CD0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CHornetDrone@CQ_WaspBossScript@NScript@@.
+public:
+    CHornetDrone(CQ_WaspBossScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_WaspBossScript&, CScriptDataBase*, const CScriptThing&);
     virtual CScriptBase* GetParentScript() const;
@@ -76,6 +82,6 @@ private:
     virtual void Init();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_WaspBossScript::CHornetDrone) == 0x20);
+FABLE_STATIC_ASSERT_AT(79, sizeof(NScript::CQ_WaspBossScript::CHornetDrone) == 0x20);
 #endif // FABLE_RETAIL_CQ_WASPBOSSSCRIPT_HORNETDRONE
 #endif

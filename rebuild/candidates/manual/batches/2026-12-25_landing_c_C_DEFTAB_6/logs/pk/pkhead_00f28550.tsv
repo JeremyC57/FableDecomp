@@ -1,0 +1,10 @@
+# leaf ?Resize@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCArenaCreatureDef@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$_Vector_base@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??1CArenaWaveDef@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??0?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@ABV?$allocator@VCArenaCreatureDef@@@1@@Z
+NEQ	NEQ	00f280e0	b	pickany	42	29	n	n	??0CArenaWaveDef@@QAE@XZ
+EQ	EQ	00f25cb0	b,c	pickany	46	46	n	y	??_GCArenaWaveDef@@UAEPAXI@Z

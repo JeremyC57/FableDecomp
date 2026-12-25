@@ -1,0 +1,17 @@
+stand-in 004d405a -> 004d4033 ??0CShopItem@@QAE@XZ | home self ??0CFloatRecord_004d4033@@QAE@XZ
+stand-in 004e32c2 -> 004dd5ee ??1?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U | home self ??1list_T_004dd5ee@std@@QAE@XZ
+stand-in 004e32c2 -> 004dd5ad ??1?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocat | home self ??1list_T_004dd5ad@std@@QAE@XZ
+stand-in 004ed161 -> 004ed2f1 ??$__copy_backward_ptrs@PAVCShopItemDef@@PAV1@@std@@YIPAVCShopItemDef@ | home self ?CopyBackwardPtrs_Element48_004ed2f1@@YIPAUSElement48@@PAU1@00ABU__fal
+stand-in 004ed161 -> 004ed353 ?_M_insert_overflow@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef | home self ?_M_insert_overflow@?$vector@VCShopItemDef@@@std@@QAEXPAVCShopItemDef@
+stand-in 004edb3e -> 004edcc2 ??$__copy_backward_ptrs@PAVCPrizeScoreDef@@PAV1@@std@@YIPAVCPrizeScore | home self ??$__copy_backward_ptrs@VCPrizeScoreDef@@@std@@YIPAVCPrizeScoreDef@@PB
+stand-in 007d23b0 -> 007d22f0 ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh | home self ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh
+stand-in 007d23b0 -> 007d22f0 ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh | home self ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh
+stand-in 007d24f0 -> 007d22f0 ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh | home self ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh
+stand-in 007d24f0 -> 007d22f0 ??$__uninitialized_copy@PAVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh | home self ??$__uninitialized_copy@PBVCShoveHaPennyRegionDef@@PAV1@@std@@YIPAVCSh
+stand-in 00f28550 -> 00f28100 ?resize@?$vector@VCArenaWaveDef@@V?$allocator@VCArenaWaveDef@@@std@@@s | home self ?resize@CRetailVector_elem60@@QAEXKABUSElement60@@@Z
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f2d6e0 -> 0040e1e0 ??$GetDefaultVal@VCCharString@@@CPersistContext@@KI?AVCCharString@@XZ | home self ??$GetDefaultVal@VCCharString@@@@YI?AVCCharString@@XZ
+stand-in 00f35170 -> 00f34c50 ?resize@?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@ | home self ?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z
+stand-in 00f35970 -> 00f35450 ?resize@?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef | home self ?resize@CRetailVector_elem56@@QAEXKABUSElement56@@@Z
+CALLTARGETS C_DEFTAB_6: 2558 references, 0 BAD, 0 BAD VALUE, 16 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

@@ -1,0 +1,5 @@
+004d9465.obj ??_7CCameraCollisionDef@@6B@ retail 0123dfbc slots 25 OK notes 0
+  0 OK 004d9489 ??_ECCameraCollisionDef@@UAEPAXI@Z ??_G bytes EQ (34)
+004d9465.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

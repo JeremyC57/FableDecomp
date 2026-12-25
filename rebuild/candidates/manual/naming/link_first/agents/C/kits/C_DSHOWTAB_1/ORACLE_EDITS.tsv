@@ -1,0 +1,3 @@
+address	field	old	new
+00cab6d0	name	CBufferedReader_00cab6d0::`scalar deleting destructor'	CMediaSample::`scalar deleting destructor'
+00cb1f20	name	_unattributed::FreeComRecord_00cb1f20	global::DeleteMediaType

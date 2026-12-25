@@ -1,0 +1,8 @@
+# leaf ?resize@?$vector@VCMultiStaticMeshEntryDef@@V?$allocator@VCMultiStaticMeshEntryDef@@@std@@@std@@QAEXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	37	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CMultiStaticMeshEntryDef@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CMultiStaticMeshEntryDef@@UAE@XZ
+NEQ	NEQ	004eb8a1	b,c	pickany	37	34	n	y	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z

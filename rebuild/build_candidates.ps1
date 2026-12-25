@@ -94330,14 +94330,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dfac5'
-        Module = 'std::map<T_004dfac5>'
+        Module = 'std::map<EQuakeStrength, float, std::less<EQuakeStrength>>'
         Source = '00/4d/std_map_T_004dfac5_map_004dfac5.cpp'
         TestSource = '00/4d/std_map_T_004dfac5_map_004dfac5_test.cpp'
         PassPattern = '004dfac5_TEST PASS'
     }
     [pscustomobject]@{
         Address = '004dfae3'
-        Module = 'std::map<T_004dfae3>'
+        Module = 'std::map<EQuakeLength, float, std::less<EQuakeLength>>'
         Source = '00/4d/std_map_T_004dfae3_map_004dfae3.cpp'
         TestSource = '00/4d/std_map_T_004dfae3_map_004dfae3_test.cpp'
         PassPattern = '004dfae3_TEST PASS'
@@ -124949,14 +124949,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dbcb0'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EQuakeStrength const, float>>'
         Source = '00/4d/global_Alloc24ByteStruct14_004dbcb0.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct14_004dbcb0_test.cpp'
         PassPattern = 'ALLOC22_004dbcb0_PASS'
     }
     [pscustomobject]@{
         Address = '004dbcfd'
-        Module = '_global'
+        Module = 'std::_Rb_tree_base<std::pair<EQuakeLength const, float>>'
         Source = '00/4d/global_Alloc24ByteStruct15_004dbcfd.cpp'
         TestSource = '00/4d/global_Alloc24ByteStruct15_004dbcfd_test.cpp'
         PassPattern = 'ALLOC22_004dbcfd_PASS'
@@ -125446,14 +125446,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004dd583'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EQuakeStrength, std::pair<EQuakeStrength const, float>, std::_Select1st<std::pair<EQuakeStrength const, float>>, std::less<EQuakeStrength>>'
         Source = '00/4d/global_TextureFormatHandler18_004dd583.cpp'
         TestSource = '00/4d/global_TextureFormatHandler18_004dd583_test.cpp'
         PassPattern = 'LISTINIT_004dd583_PASS'
     }
     [pscustomobject]@{
         Address = '004dd5c4'
-        Module = '_global'
+        Module = 'std::_Rb_tree<EQuakeLength, std::pair<EQuakeLength const, float>, std::_Select1st<std::pair<EQuakeLength const, float>>, std::less<EQuakeLength>>'
         Source = '00/4d/global_TextureFormatHandler19_004dd5c4.cpp'
         TestSource = '00/4d/global_TextureFormatHandler19_004dd5c4_test.cpp'
         PassPattern = 'LISTINIT_004dd5c4_PASS'
@@ -245894,7 +245894,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00e0d6a0'
-        Module = 'CUndeadRisingZombieAttackerBoss'
+        Module = 'NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss'
         Source = '00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0.cpp'
         TestSource = '00/e0/CUndeadRisingZombieAttackerBoss_OnPredicateFail_00e0d6a0_test.cpp'
         PassPattern = '00e0d6a0_TEST PASS'
@@ -282548,7 +282548,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e9c39'
-        Module = '_global'
+        Module = 'std'
         Source = '00/4e/global_ConstructShopItemDef004e9c39_004e9c39.cpp'
         TestSource = '00/4e/global_ConstructShopItemDef004e9c39_004e9c39_test.cpp'
         PassPattern = '004e9c39_TEST PASS'
@@ -338877,7 +338877,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00f25cb0'
-        Module = 'CUnprovenDef_00f25cb0'
+        Module = 'CArenaWaveDef'
         Source = '00/f2/CUnprovenDef00f25cb0_scalardeletingdestructor_00f25cb0.cpp'
         TestSource = '00/f2/CUnprovenDef00f25cb0_scalardeletingdestructor_00f25cb0_test.cpp'
         PassPattern = '00f25cb0_TEST PASS'

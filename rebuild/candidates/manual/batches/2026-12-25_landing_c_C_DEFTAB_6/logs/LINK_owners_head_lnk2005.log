@@ -1,0 +1,6 @@
+004e2de7.obj : error LNK2005: "public: __thiscall CSubDefClassBase::CSubDefClassBase(void)" (??0CSubDefClassBase@@QAE@XZ) already defined in 0044c0c0.obj
+004e2de7.obj : error LNK2005: "public: __thiscall CTavernGameCardBaseDef::CTavernGameCardBaseDef(void)" (??0CTavernGameCardBaseDef@@QAE@XZ) already defined in 004e1195.obj
+004e32a6.obj : error LNK2005: "public: __thiscall CRumbleDef::CRumbleDef(void)" (??0CRumbleDef@@QAE@XZ) already defined in 004e1722.obj
+004e32c2.obj : error LNK2005: "public: __thiscall CSubDefClassBase::CSubDefClassBase(void)" (??0CSubDefClassBase@@QAE@XZ) already defined in 0044c0c0.obj
+004e32c2.obj : error LNK2005: "public: __thiscall CRumbleDef::CRumbleDef(void)" (??0CRumbleDef@@QAE@XZ) already defined in 004e1722.obj
+0044f620.obj : error LNK2005: "public: __thiscall CSubDefClassBase::CSubDefClassBase(void)" (??0CSubDefClassBase@@QAE@XZ) already defined in 0044c0c0.obj

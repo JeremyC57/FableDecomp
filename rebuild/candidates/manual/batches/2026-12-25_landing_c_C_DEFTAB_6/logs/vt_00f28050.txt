@@ -1,0 +1,9 @@
+00f28050.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@6B@ retail 012fb598 slots 5 OK notes 0
+  BOUND 012fb598 from the landed bindings; stored by the instruction at 00f27fda
+  END next table 012fb5ac starts here, stored by the instruction at 00f2874a
+00f28050.obj ??_7CArenaWaveDef@@6B@ retail 012fb2f0 slots 25 OK notes 0
+  BOUND 012fb2f0 from the landed bindings; stored by the instruction at 00f25c71, 00f280ea, 00f28233
+  0 OK 00f25cb0 ??_ECArenaWaveDef@@UAEPAXI@Z ??_G by name
+00f28050.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

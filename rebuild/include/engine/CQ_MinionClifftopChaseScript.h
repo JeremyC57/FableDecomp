@@ -253,6 +253,12 @@ FABLE_STATIC_ASSERT_AT(90, sizeof(NScript::CQ_MinionClifftopChaseScript::CMapKee
 class CScriptDataBase;
 namespace NScript {
 class CQ_MinionClifftopChaseScript::CMinionFieldGenerator : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_CMINIONFIELDGENERATOR_CTOR
+    // Opt-in (row 0x00DA5B40): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@.
+public:
+    CMinionFieldGenerator(CQ_MinionClifftopChaseScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_MinionClifftopChaseScript&, CScriptDataBase*, const CScriptThing&);   // 0x00DA5B40
     virtual CScriptBase* GetParentScript() const;
@@ -266,7 +272,7 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator) == 0x20);
+FABLE_STATIC_ASSERT_AT(269, sizeof(NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator) == 0x20);
 #endif // FABLE_RETAIL_CQ_MINIONCLIFFTOPCHASESCRIPT_CMINIONFIELDGENERATOR
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_MINIONCLIFFTOPCHASESCRIPT_H

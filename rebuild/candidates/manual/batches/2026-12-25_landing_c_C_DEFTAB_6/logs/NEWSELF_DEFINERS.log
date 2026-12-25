@@ -1,0 +1,42 @@
+orphan check: 38 symbols to census (--symbols)
+orphan check: 43713 landed candidate objects
+orphan check: preprocessor cache 45802 hits, 142 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 43713 hits (2231 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z: 5 landed objects define or reference it, 5 not cleared
+  ??0CResource@@QAE@ABV0@@Z: 4 landed objects define or reference it, 4 not cleared
+  ??0CRumbleDef@@QAE@XZ: 1 landed objects define or reference it, 1 not cleared
+  ??0CSubDefClassBase@@QAE@XZ: 334 landed objects define or reference it, 334 not cleared
+  ??0CUIStateDef@NUISystem@@QAE@XZ: 6 landed objects define or reference it, 6 not cleared
+  ??_GCArenaWaveDef@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCPrizeScoreDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShopItemDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCShoveHaPennyRegionDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z: 0 landed objects define or reference it, 0 not cleared

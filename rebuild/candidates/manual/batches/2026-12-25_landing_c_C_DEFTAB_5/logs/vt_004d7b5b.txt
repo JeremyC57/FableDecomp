@@ -1,0 +1,5 @@
+004d7b5b.obj ??_7CBuyHouseDef@@6B@ retail 0123a61c slots 25 OK notes 0
+  0 OK 004d7b7f ??_ECBuyHouseDef@@UAEPAXI@Z ??_G bytes EQ (34)
+004d7b5b.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

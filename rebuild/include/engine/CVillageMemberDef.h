@@ -21,12 +21,17 @@ public:
     virtual void Transfer(CPersistContext&);                              // slot 18 0x004DD989 ?Transfer@CVillageMemberDef@@UAEXAAVCPersistContext@@@Z
     virtual void Copy(const CDefClassBase*);                              // slot 19 0x004DFFA5 ?Copy@CVillageMemberDef@@UAEXPBVCDefClassBase@@@Z
     virtual unsigned long GetSizeofClass();                               // slot 20 0x004D7A21 ?GetSizeofClass@CVillageMemberDef@@UAEKXZ
+#ifdef FABLE_RETAIL_CVILLAGEMEMBERDEF_ALLOC
+    // Opt-in (row 0x004DA7AD): the static allocator ?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004F4854, FableWin.pdb 0x01B96400). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 public:
     bool          NeedsVillageToFunctionCorrectly;           // +0x25
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CVillageMemberDef) == 0x26);
-FABLE_STATIC_ASSERT(offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
+FABLE_STATIC_ASSERT_AT(28, sizeof(CVillageMemberDef) == 0x26);
+FABLE_STATIC_ASSERT_AT(29, offsetof(CVillageMemberDef, NeedsVillageToFunctionCorrectly) == 0x25);
 #else
 #pragma pack(push, 1)
 class CVillageMemberDef {

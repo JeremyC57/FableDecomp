@@ -1,0 +1,19 @@
+moves 16 expected 16
+
+MOVE	0044f969	split_fixable	->	agree_pdb	1	?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+MOVE	0044f98d	rtti_identified	->	agree_pdb	1	??_GCContextSensitiveItemDef@@UAEPAXI@Z
+MOVE	0044feeb	rtti_identified	->	agree_pdb	1	??_GCDragonActionHoverDef@@UAEPAXI@Z
+MOVE	0045406a	rtti_identified	->	agree_pdb	1	?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004d4110	rtti_identified	->	agree_pdb	1	?GetSizeofClass@CStockItemDef@@UAEKXZ
+MOVE	004d7b5b	split_fixable	->	agree_pdb	1	?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d7b7f	rtti_identified	->	agree_pdb	1	??_GCBuyHouseDef@@UAEPAXI@Z
+MOVE	004d8482	split_fixable	->	agree_pdb	1	?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d84a6	rtti_identified	->	agree_pdb	1	??_GCStockItemDef@@UAEPAXI@Z
+MOVE	004d88fc	split_fixable	->	agree_pdb	1	?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d8920	rtti_identified	->	agree_pdb	1	??_GCOccupiableDef@@UAEPAXI@Z
+MOVE	004d9465	split_fixable	->	agree_pdb	1	?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+MOVE	004d9489	rtti_identified	->	agree_pdb	1	??_GCCameraCollisionDef@@UAEPAXI@Z
+MOVE	004da7ad	split_fixable	->	agree_pdb	1	?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ
+MOVE	004da7d1	rtti_identified	->	agree_pdb	1	??_GCVillageMemberDef@@UAEPAXI@Z
+MOVE	004e0d33	rtti_identified	->	agree_pdb	1	?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

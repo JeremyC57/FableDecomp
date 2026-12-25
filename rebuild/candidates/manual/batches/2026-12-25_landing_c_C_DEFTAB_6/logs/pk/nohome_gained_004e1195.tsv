@@ -1,0 +1,13 @@
+??0?$allocator@VCCardDef@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCCardPositionsDef@@@std@@QAE@ABV01@@Z
+??1?$_STLP_alloc_proxy@PAVCCardDef@@V1@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAVCCardPositionsDef@@V1@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAE@XZ
+??1?$allocator@VCCardDef@@@std@@QAE@XZ
+??1?$allocator@VCCardPositionsDef@@@std@@QAE@XZ
+??1CDefClassBase@@UAE@XZ
+??1CDefPointeeBase@@UAE@XZ
+??1CSubDefClassBase@@UAE@XZ
+?deallocate@?$allocator@VCCardDef@@@std@@QAEXPAVCCardDef@@I@Z
+?deallocate@?$allocator@VCCardPositionsDef@@@std@@QAEXPAVCCardPositionsDef@@I@Z

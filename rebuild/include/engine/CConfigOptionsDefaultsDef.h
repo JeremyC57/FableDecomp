@@ -18,6 +18,18 @@ public:
     float         MaxMeshDetail;                                     // +0x68
     float         EffectsDetail;                                     // +0x6c
     float         MaxEffectsDetail;                                  // +0x70
+#ifdef FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_DEF_OVERRIDES
+    // Opt-in (row 0x00434660): the class's own functions in the class table 0x0123125C of Fable.exe, as the PDB class record declares them. Declarations only.
+public:
+    virtual void Transfer(class CPersistContext&);            // slot 18, Ego_r.pdb 0x00442750, FableWin.pdb 0x0194B9F9
+    virtual void Copy(const class CDefClassBase*);            // slot 19, Ego_r.pdb 0x00442C00, FableWin.pdb 0x0194B9CF
+    virtual unsigned long GetSizeofClass();                   // slot 20, Ego_r.pdb 0x00442740, FableWin.pdb 0x0194B9EA
+#endif
+#ifdef FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_ALLOC
+    // Opt-in (row 0x00434660): the static allocator ?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x004429A0, FableWin.pdb 0x0194B93B). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 
 #else

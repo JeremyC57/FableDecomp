@@ -1,0 +1,18 @@
+action	symbol	target	witness	note
+delete	?Dtor@CContextSensitiveItemDef@@QAEXXZ	009fc550	0044f98d	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (0044f98d)
+delete	?Dtor@CDragonActionHoverDef@@QAEXXZ	009fc550	0044feeb	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (0044feeb)
+delete	?g_CBuyHouseDef_vftable@@3QAXA	01230ba0	004d7b7f	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (004d7b7f)
+delete	?g_CCameraCollisionDef_vftable@@3QAXA	01230ba0	004d9489	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (004d9489)
+delete	?g_COccupiableDef_vftable@@3QAXA	01230ba0	004d8920	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (004d8920)
+delete	?g_CStockItemDef_vftable@@3QAXA	01230ba0	004d84a6	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (004d84a6)
+delete	?g_CVillageMemberDef_vftable@@3QAXA	01230ba0	004da7d1	respell_batch C_DEFTAB_5: every binder of this spelling is respelt (004da7d1)
+add	??_GCContextSensitiveItemDef@@UAEPAXI@Z	0044f98d	0044f98d	respell_batch C_DEFTAB_5: the PDB spelling, bound by 0044f98d
+add	??_GCDragonActionHoverDef@@UAEPAXI@Z	0044feeb	0044feeb	respell_batch C_DEFTAB_5: the PDB spelling, bound by 0044feeb
+add	?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z	0045406a	0045406a	respell_batch C_DEFTAB_5: the PDB spelling, bound by 0045406a
+add	?GetSizeofClass@CStockItemDef@@UAEKXZ	004d4110	004d4110	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004d4110
+add	??_GCBuyHouseDef@@UAEPAXI@Z	004d7b7f	004d7b7f	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004d7b7f
+add	??_GCStockItemDef@@UAEPAXI@Z	004d84a6	004d84a6	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004d84a6
+add	??_GCOccupiableDef@@UAEPAXI@Z	004d8920	004d8920	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004d8920
+add	??_GCCameraCollisionDef@@UAEPAXI@Z	004d9489	004d9489	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004d9489
+add	??_GCVillageMemberDef@@UAEPAXI@Z	004da7d1	004da7d1	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004da7d1
+add	?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z	004e0d33	004e0d33	respell_batch C_DEFTAB_5: the PDB spelling, bound by 004e0d33

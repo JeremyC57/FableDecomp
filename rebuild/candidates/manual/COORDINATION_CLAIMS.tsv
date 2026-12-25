@@ -5580,3 +5580,16 @@ date	account	item	kind	status	note
 2026-12-25	C	engine/CTCDParticleEmitter.h	naming	released	back to A (taken from ED1 for C_CTCTAB_6, not changed there)
 2026-12-25	C	004df14b,004e160c,00731d40,00731db0	naming	done	landed with C_CTCBASE_1
 2026-12-25	C	004e0122,engine/CTCThingOwner.h,engine/CTCParticleAttachmentTracker.h	naming	claimed	stays with C: C_CTCLIST_1 is built on the first machine (draft in HANDOVER_TABLES/B2/closing/D2)
+2026-12-25	C	004340b0,00434340	naming	claimed	kit C_DEFTAB_5 (builder CB1): thin rows that come along unedited
+2026-12-25	C	00c31eb0,00c31f00,00c31f60,00c32040,01214190,012141a2	naming	claimed	kit C_PKTABLES_2 (builder CB1): IDataStream and CMemoryStream, tables 012b4e00 and 012b4e08
+2026-12-25	C	00c5d750,00c5d790	naming	claimed	kit C_PKTABLES_2 (builder CB1): table 012b8fcc, one class of the audio library (A 2026-12-25)
+2026-12-25	C	engine/CDiskFileWin32.h	naming	claimed	kit C_UITABLES_4 (builder CB1): one add-only switch, GetPathname in the class (C_DISKFILE_1 has landed)
+2026-12-25	C	00401690	naming	claimed	kit C_UITABLES_4 (builder CB1): CDiskFileWin32::GetPathname, inline member, home to pick-any
+2026-12-25	C	00922fc0,009236c0	naming	claimed	kit C_IPTR_1 (builder CB2): WalkTo gets its PDB name (protected, CRightHandedSet) in home and caller; 009236c0 also takes the shared CIntelligentPointer<CThingObject> (A 2026-12-25)
+2026-12-25	C	00401f30,0040d350,00446be0,004fe030,00501d30,006f9be0,0071b840,0071c360,00885f50,009a7720,009cbc50,009cc9f0,009cdf50,009d4ce0,009e9330,009e94a0,009ec890,009f5c80,009f5e10,00a382e0,00a39010,00a5b260,00a60aa0,00ae8680,00aeac90,00b2c8e0	naming	claimed	kit C_DISKFILE_2 (builder CB1): whole class table 0122d06c of CDiskFileWin32; 009e9330 009e94a0 with engine/CMemoryFile.h; 00a5b260 mentioned in ED1's DTOR_1, taken from ED1
+2026-12-25	C	0056e0e0,0056e2d0,0056e2f0,0056e3e0,005ed120,005ed150,005ed190,005ed210,005ed3e0,00699b00,0069de00,0069de30,0069df50,0069dfe0,00715a70,007187c0,0084fc20,00850580,00850670,00852490,00852560,008525f0,00852710,00852d90,00854310,00854380,00854410,00854480,00854500,00854540,0085c950,0085ca40,00873200,008733d0,008738f0,00873a10,00874e00,00879620,0087b660,00892b50,00892c20,008aae80,008aaef0	naming	claimed	kit C_CAMTAB_1 (builder CB2): class tables of NCameraModes, after the C_ACTION kits
+2026-12-25	C	005ed070,005ed240,00636e90,007ab450,008524c0,00852510,00852d10,008530b0,00853120,00853190	naming	claimed	kit C_CAMTAB_1 (builder CB2): class tables of NCameraModes; taken from ED1/ED2 (their drafts stay hints)
+2026-12-25	C	00843f50	naming	claimed	kit C_ACTION_5 (builder CB2), taken from ED1
+2026-12-25	C	007ed0a0	naming	claimed	kit C_ACTION_6 (builder CB2): caller of a renamed constructor; given by A (2026-12-24 20:13 UTC, points 3 and 4), taken from ED1
+2026-12-25	C	00933bb0,00967b40	naming	claimed	kit C_ACTION_6 (builder CB2): callers of renamed constructors
+2026-12-25	C	006df7c0,006c7c30,006c9b30,007a74a0	naming	claimed	kit C_IPTR_1 (builder CB2)

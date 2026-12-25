@@ -1,20 +1,15 @@
-// Leaf: ?CPrizeScoreDef_Transfer@@YIXPAVCGuildMasterDef@@PAXPAVCPersistContext@@@Z
-#pragma optimize("s",on)
-struct CMember { int x; };
-
-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
-    template <class T> void Transfer(T& value);             // 0x00431061 Transfer(float&)
+// CPrizeScoreDef::Transfer(CPersistContext&) -- persist the two members: Score, then Mult
+// Leaf: ?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004EAC7B, thiscall, `ret 4`; slot 18 of the class table 0x012437D4. Name: Ego_r.pdb 0x004FBEFE, FableWin.pdb 0x01C2E8AD.
+// Callees: CPersistContext::Transfer<float> 0x00431061, CPersistContext::Transfer<long> 0x00431102.
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#pragma optimize("s", on)
+#include "engine/CPrizeScoreDef.h"
+class CPersistContext { public:
+    template <class T> void Transfer(T& value);
 };
-
-class CGuildMasterDef { public:
-    unsigned char pad0[0x28];
-    CMember m28;
-    CMember m2c;
-};
-
-void __fastcall CPrizeScoreDef_Transfer(CGuildMasterDef* def, void* edx, CPersistContext* ctx)
+void CPrizeScoreDef::Transfer(CPersistContext& context)
 {
-    ctx->Transfer(*(float*)(&def->m28));
-    ctx->Transfer(*(long*)(&def->m2c));
+    context.Transfer(Score);
+    context.Transfer(Mult);
 }
-// Stand-in (owner rule 2026-11-05): CPrizeScoreDef_Transfer for CPrizeScoreDef::Transfer; RTTI vtable slot ?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

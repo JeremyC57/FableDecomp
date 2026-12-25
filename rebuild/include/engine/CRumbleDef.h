@@ -22,6 +22,14 @@ public:
     unsigned char QuakeIntensities[0xc];                                // +0x28 std::map<EQuakeStrength, float>
     unsigned char QuakeDurations[0xc];                                  // +0x34 std::map<EQuakeLength, float>
 #endif
+#ifdef FABLE_RETAIL_CRUMBLEDEF_VIRTUALS
+    // Opt-in (row 0x004E1722): the methods of Ego_r.pdb and FableWin.pdb; the three virtual ones fill slots 18 to 20 of the class table 0x0124273C. In both
+    // PDBs the constructors, the destructor and operator= are the compiler's own, so none is declared.
+    virtual void Copy(const CDefClassBase*);                             // 0x004E64EE
+    virtual unsigned long GetSizeofClass();                              // 0x004E1744
+    static CDefClassBase* FABLE_FASTCALL Alloc();                        // 0x004E3290
+    virtual void Transfer(CPersistContext&);                             // 0x004E676A
+#endif
 #ifdef FABLE_RETAIL_CRUMBLEDEF_TYPENAME_INLINE
 // Opt-in (PLAN3 N2 S2_SPLIT26H): FableWin.pdb ?StatGetTypeName@CRumbleDef@@SI?AVCCharString@@XZ (public static fastcall; its 47-byte body is
 // emitted in the user object debug\tcd_rumble.obj, no Ego_r.pdb or Fable.exe copy: inline). Declaration here, the inline body at the end.

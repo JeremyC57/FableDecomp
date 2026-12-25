@@ -1,0 +1,7 @@
+# leaf ??0CDragonActionHoverDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	0044feeb	b,c	pickany	34	34	n	y	??_GCDragonActionHoverDef@@UAEPAXI@Z
+EQ	EQ	0044fec7	b,c	strong	36	36	n	n	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ

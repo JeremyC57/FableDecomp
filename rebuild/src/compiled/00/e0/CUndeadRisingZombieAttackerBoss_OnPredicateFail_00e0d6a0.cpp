@@ -1,5 +1,5 @@
 // CUndeadRisingZombieAttackerBoss::OnPredicateFail() -- when the boss's predicate fails (its death), play the ZOMBIE_BOSS1_DEATH effect at its position
-// Leaf: ?OnPredicateFail@CUndeadRisingZombieAttackerBoss@@QAEXXZ
+// Leaf: ?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00E0D6A0, length 179 bytes (192 with padding); slot 5 of the vtable at
 // 0x012DFFDC (no RTTI locator: the entity-script module).
@@ -11,38 +11,18 @@
 // Shape: the landed CPermanentBarrier::Main (0x00D2D830) CreateEffect call: both literals are implicit conversions built
 // first (the empty bone name before the name), the zero pushes and the bone name's address precede Me.GetPos(); the
 // effect handle is a named local destroyed (inline) after the two string temporaries.
-#include "engine/C3DVector.h"
-class CCharString { public:
-    void* PStringData;
-    CCharString(const char* text, long length = -1);        // 0x0099EBF0
-    ~CCharString();                                         // 0x0099EAE0
-};
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
-#include "engine/CCountedPointer.h"
-#include "engine/fable_slot_types.h"
-class CScriptThing : public CBaseClass { public:                               // vtable 0x01238C8C, 12 bytes
-#define FABLE_SLOT_FIRST 1
-#define FABLE_SLOT_LAST 78
-#include "engine/CScriptThingSlots.h"
-    CCountedPointer<CScriptThing> PImp;               // +0x04
-    CScriptThing(const CScriptThing& other);
-    virtual ~CScriptThing();                            // 0x004AA840, expanded in the deleting destructor 0x004AB170
-};
-inline CScriptThing::~CScriptThing() { }
-// CGameScriptInterface is the retail game-script interface from the shared headers (FABLE_RETAIL_NSCRIPT opt-in:
-//   CGameScriptInterface : CGameScriptInterfaceBase : CBaseClassNonCopyable : CBaseClass, vtable 0x01260F0C, 918 slots).
 #define FABLE_RETAIL_NSCRIPT
-#include "engine/CGameScriptInterface.h"
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKERBOSS
+#include "fable_string.h"
+#include "engine/C3DVector.h"
+#include "engine/CCountedPointer.h"
+#include "engine/CScriptThing.h"
+#include "engine/CQ_UndeadRisingScript.h"
+#include "engine/CGameScriptInterfaceBase.h"
+inline CScriptThing::~CScriptThing() { }
 
-class CUndeadRisingZombieAttackerBoss {
-public:
-    void*                 __vftable;                        // +0x00
-    CGameScriptInterface* Game;                             // +0x04
-    CScriptThing          Me;                               // +0x08
-    void OnPredicateFail();
-};
-
-void CUndeadRisingZombieAttackerBoss::OnPredicateFail()
+void NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::OnPredicateFail()
 {
     CScriptThing effect = Game->CreateEffect("ZOMBIE_BOSS1_DEATH", Me.GetPos(), "", 0.0f, false, false);
 }

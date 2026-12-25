@@ -1,0 +1,10 @@
+# leaf ??0CPrizeScoreDef@@QAE@ABV0@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CSubDefClassBase@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NOADDR	NOADDR	-	-	strong	25	-	n	n	?FirstUse@?A0xe491dc44@@YAXPAVCSubDefClassBase@@ABV2@@Z
+EQ	EQ	0044f620	c	pickany	36	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0xe491dc44@@YAPAXABVCPrizeScoreDef@@@Z
+EQ	EQ	004eac59	b,c	pickany	34	34	n	y	??_GCPrizeScoreDef@@UAEPAXI@Z

@@ -1,0 +1,9 @@
+00f34ba0.obj ??_7?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@6B@ retail 01301c68 slots 5 OK notes 0
+  BOUND 01301c68 from the landed bindings; stored by the instruction at 00f34b2a
+  END next table 01301c7c starts here, stored by the instruction at 00f3532a
+00f34ba0.obj ??_7CArenaRoundDef@@6B@ retail 012fb288 slots 25 OK notes 0
+  BOUND 012fb288 from the landed bindings; stored by the instruction at 00f25b10, 00f34c3a, 00f34f8e
+  0 OK 00f25b40 ??_ECArenaRoundDef@@UAEPAXI@Z ??_G by name
+00f34ba0.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK

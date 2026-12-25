@@ -47,6 +47,17 @@ public:
 public:
     virtual unsigned long GetSizeofClass();
 #endif
+#ifdef FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_DEF_OVERRIDES
+    // Opt-in (row 0x0044F969): the class's own functions in the class table 0x0123227C of Fable.exe, as the PDB class record declares them. Declarations only.
+public:
+    virtual void Transfer(class CPersistContext&);            // slot 18, Ego_r.pdb 0x00457403, FableWin.pdb 0x0194B0A7
+    virtual void Copy(const class CDefClassBase*);            // slot 19, Ego_r.pdb 0x00458B7F, FableWin.pdb 0x0194B07D
+#endif
+#ifdef FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_ALLOC
+    // Opt-in (row 0x0044F969): the static allocator ?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ (Ego_r.pdb 0x0045482E, FableWin.pdb 0x0194AFE9). Declaration only.
+public:
+    static class CDefClassBase* FABLE_FASTCALL Alloc();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(1032, sizeof(CContextSensitiveItemDef) == 0x3c);
 FABLE_STATIC_ASSERT_AT(1034, offsetof(CContextSensitiveItemDef, Type) == 0x28);

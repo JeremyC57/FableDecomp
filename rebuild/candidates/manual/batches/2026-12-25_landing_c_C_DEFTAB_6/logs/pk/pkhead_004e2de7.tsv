@@ -1,0 +1,15 @@
+# leaf ??1CTavernGameCardBaseDef@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+NEQ	NEQ	0042d9a0	c	pickany	34	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+NEQ	NEQ	009fbec0	b,c	pickany	9	33	n	n	??0CResource@@QAE@XZ
+EQ	EQ	004664ff	c	pickany	28	28	n	n	??_GCResource@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+NEQ	NEQ	0042d910	c	pickany	9	18	n	n	??0CDefPointeeBase@@QAE@XZ
+NEQ	NEQ	0042d9e0	b	pickany	9	29	n	n	??0CDefClassBase@@QAE@XZ
+NEQ	NEQ	0042dab0	c	pickany	34	36	n	n	??_GCDefClassBase@@UAEPAXI@Z
+NEQ	NEQ	0044c0c0	b,c	pickany	9	29	n	n	??0CSubDefClassBase@@QAE@XZ
+NEQ	NEQ	0044f620	c	pickany	34	36	n	n	??_GCSubDefClassBase@@UAEPAXI@Z
+NEQ	NEQ	004e1195	b	pickany	29	40	n	n	??0CTavernGameCardBaseDef@@QAE@XZ
+EQ	EQ	004e2dcb	c	pickany	28	28	n	n	??_GCTavernGameCardBaseDef@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	25	-	n	n	?MakeOne@?A0xe662a8d7@@YAPAXXZ

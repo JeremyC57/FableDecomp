@@ -76,6 +76,12 @@ FABLE_STATIC_ASSERT(sizeof(NScript::CV_MayorsInvitationScript::CMI_InfoKeeper) =
 // Defined out of the class body so the default path keeps its forward declaration unchanged.
 namespace NScript {
 class CV_MayorsInvitationScript::CLadyGrey : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CV_MAYORSINVITATIONSCRIPT_LADYGREY_CTOR
+    // Opt-in (row 0x00EB78B0): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CLadyGrey@CV_MayorsInvitationScript@NScript@@.
+public:
+    CLadyGrey(CV_MayorsInvitationScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CV_MayorsInvitationScript&, CScriptDataBase*, const CScriptThing&); // 0x00EB78B0
     virtual CScriptBase* GetParentScript() const;                        // 0x00EB7950
@@ -89,7 +95,7 @@ private:
     virtual void Main();                                                 // 0x00EB9980
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MayorsInvitationScript::CLadyGrey) == 0x20);
+FABLE_STATIC_ASSERT_AT(92, sizeof(NScript::CV_MayorsInvitationScript::CLadyGrey) == 0x20);
 #endif
 #ifdef FABLE_RETAIL_CV_MAYORSINVITATIONSCRIPT_WISEVILLAGER
 // Retail opt-in (chunk 838): the nested entity script CWiseVillager (Ego_r.pdb, 32 bytes = the landed Alloc 0x00EB79F0's new size:
@@ -111,7 +117,7 @@ private:
     virtual void Main();                                                 // 0x00EB7B00
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CV_MayorsInvitationScript::CWiseVillager) == 0x20);
+FABLE_STATIC_ASSERT_AT(114, sizeof(NScript::CV_MayorsInvitationScript::CWiseVillager) == 0x20);
 #endif
 
 #endif // FABLE_RETAIL_NSCRIPT

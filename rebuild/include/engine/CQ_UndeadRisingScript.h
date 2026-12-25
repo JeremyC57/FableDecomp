@@ -102,6 +102,12 @@ protected:
 class CScriptDataBase;
 namespace NScript {
 class CQ_UndeadRisingScript::CUndeadRisingZombieAttacker : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKER_CTOR
+    // Opt-in (row 0x00E0CF20): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@.
+public:
+    CUndeadRisingZombieAttacker(CQ_UndeadRisingScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
 public:
     static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_UndeadRisingScript&, CScriptDataBase*, const CScriptThing&);   // 0x00E0CF20
     virtual CScriptBase* GetParentScript() const;
@@ -114,7 +120,32 @@ private:
     virtual void OnPredicateFail();
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker) == 0x1c);
+FABLE_STATIC_ASSERT_AT(117, sizeof(NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker) == 0x1c);
 #endif // FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKER
+
+#ifdef FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKERBOSS
+// Opt-in (rows 0x00E0D590, 0x00E0D630, 0x00E0D680): the nested entity script CUndeadRisingZombieAttackerBoss, class table 0x012DFFDC. Members from Ego_r.pdb at the offsets of Fable.exe; names and access from
+// FableWin.pdb and Ego_r.pdb. The destructor is the compiler's own.
+#include "engine/CEntityScriptBase.h"
+class CScriptDataBase;
+namespace NScript {
+class CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss : public CEntityScriptBase {
+public:
+    CUndeadRisingZombieAttackerBoss(CQ_UndeadRisingScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(&parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+    static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_UndeadRisingScript&, CScriptDataBase*, const CScriptThing&);   // 0x00E0D590
+    virtual CScriptBase* GetParentScript() const;                        // slot 3, 0x00E0D630
+private:
+    virtual void Main();                                                 // slot 1, 0x00E0E2E0
+    virtual void Init();                                                 // slot 2, 0x00E0D640
+    virtual void OnPredicateFail();                                      // slot 5, 0x00E0D6A0
+public:
+    CQ_UndeadRisingScript* ParentClass;             // +0x14
+    CQ_SunnyvaleMasterData* PMasterData;            // +0x18
+    C3DVector initial_position;             // +0x1C C3DVector (Ego_r, 12 bytes, 1-aligned in retail)
+    float initial_health;                           // +0x28
+};
+}
+#endif // FABLE_RETAIL_CQ_UNDEADRISINGSCRIPT_CUNDEADRISINGZOMBIEATTACKERBOSS
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_UNDEADRISINGSCRIPT_H

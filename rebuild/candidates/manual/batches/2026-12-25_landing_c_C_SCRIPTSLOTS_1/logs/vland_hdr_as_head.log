@@ -1,0 +1,183 @@
+addr       parity           behav  name
+00cdeb40   RELOCATION_MATCH PASS   Alloc
+00cfca60   RELOCATION_MATCH PASS   Alloc
+00d83e60   RELOCATION_MATCH PASS   Alloc
+00d8f4f0   RELOCATION_MATCH PASS   Alloc
+00d8f5e0   RELOCATION_MATCH PASS   Alloc
+00d8f6d0   RELOCATION_MATCH PASS   Main
+00d9ee00   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9f250   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00da5c70   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00db7df0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dd68a0   RELOCATION_MATCH PASS   Alloc
+00dd94f0   RELOCATION_MATCH PASS   OnPersist
+00dfb190   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0cf20   RELOCATION_MATCH PASS   Alloc
+00e0d590   RELOCATION_MATCH PASS   Alloc
+00e0d6a0   RELOCATION_MATCH PASS   OnPredicateFail
+00e11da0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e1bc40   MATCH            PASS   OnPredicateFail
+00e335b0   RELOCATION_MATCH PASS   Alloc
+00e4a040   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e4a890   RELOCATION_MATCH PASS   Alloc
+00e7bae0   MATCH            PASS   GetParentScript
+00e82910   MATCH            PASS   GetParentScript
+00e83820   MATCH            PASS   GetParentScript
+00e93050   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea0af0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eb6310   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00eb79d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ec7ff0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 29
+  00cdeb40 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::?Alloc@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00cfca60 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisEnemy::?Alloc@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d83e60 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::?Alloc@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8f4f0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeRoaming::?Alloc@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8f5e0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeLarder::?Alloc@CHobbeLarder@CQ_HobbeCaveScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d8f6d0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeLarder::?Main@CHobbeLarder@CQ_HobbeCaveScript@NScript@@EAEXXZ
+  00d9ee00 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_SpawnPoint::??_GCMC_SpawnPoint@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+  00d9f250 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_Minion::??_GCMC_Minion@CQ_MinionCampScript@NScript@@UAEPAXI@Z
+  00da5c70 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator::??_GCMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@UAEPAXI@Z
+  00db7df0 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::??_GCNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@UAEPAXI@Z
+  00dd68a0 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture::?Alloc@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dd94f0 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture::?OnPersist@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00dfb190 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTraderToRescue::??_GCTraderToRescue@CQ_TraderConflictGoodScript@NScript@@UAEPAXI@Z
+  00e0cf20 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::?Alloc@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e0d590 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::?Alloc@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e0d6a0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::?OnPredicateFail@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@EAEXXZ
+  00e11da0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CHornetDrone::??_GCHornetDrone@CQ_WaspBossScript@NScript@@UAEPAXI@Z
+  00e1bc40 MATCH NScript::CQ_WizardBattleScript::CInitialScreamerPoint::?OnPredicateFail@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
+  00e335b0 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CAC_Owner::?Alloc@CAC_Owner@CV_ArcheryCompetitionScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e4a040 RELOCATION_MATCH NScript::CV_BanditTollScript::CReluctantTrader::??_GCReluctantTrader@CV_BanditTollScript@NScript@@UAEPAXI@Z
+  00e4a890 RELOCATION_MATCH NScript::CV_BanditTollScript::CBanditLeader::?Alloc@CBanditLeader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e7bae0 MATCH NScript::CV_FishermanScript::CFishermanWasp::?GetParentScript@CFishermanWasp@CV_FishermanScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e82910 MATCH NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::?GetParentScript@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e83820 MATCH NScript::CV_FisticuffsClubScript::CRingFighter::?GetParentScript@CRingFighter@CV_FisticuffsClubScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e93050 RELOCATION_MATCH NScript::CV_HiddenBootyScript::CM_HiddenBooty::??_GCM_HiddenBooty@CV_HiddenBootyScript@NScript@@UAEPAXI@Z
+  00ea0af0 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::??_GCKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@UAEPAXI@Z
+  00eb6310 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::??_GCMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@UAEPAXI@Z
+  00eb79d0 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CLadyGrey::??_GCLadyGrey@CV_MayorsInvitationScript@NScript@@UAEPAXI@Z
+  00ec7ff0 RELOCATION_MATCH NScript::CV_SickChildScript::CWitch::?Alloc@CWitch@CV_SickChildScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+addr       parity           behav  name
+00cdec30   MATCH            PASS   OnPersist
+00cfcb00   MATCH            PASS   GetParentScript
+00d83f00   MATCH            PASS   GetParentScript
+00d8f590   MATCH            PASS   GetParentScript
+00d8f680   MATCH            PASS   GetParentScript
+00d9ed50   RELOCATION_MATCH PASS   Alloc
+00d9f0b0   RELOCATION_MATCH PASS   Alloc
+00da5b40   RELOCATION_MATCH PASS   Alloc
+00db7d00   RELOCATION_MATCH PASS   Alloc
+00dbfdd0   RELOCATION_MATCH PASS   Alloc
+00dd6940   MATCH            PASS   GetParentScript
+00dfb050   RELOCATION_MATCH PASS   Alloc
+00e03a50   RELOCATION_MATCH PASS   Alloc
+00e0cfc0   MATCH            PASS   GetParentScript
+00e0d630   MATCH            PASS   GetParentScript
+00e11cd0   RELOCATION_MATCH PASS   Alloc
+00e1bb80   RELOCATION_MATCH PASS   Alloc
+00e1bc50   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e33700   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e4a190   RELOCATION_MATCH PASS   Alloc
+00e4a9d0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7bb10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e82920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e83880   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00ea09f0   RELOCATION_MATCH PASS   Alloc
+00eb3c60   RELOCATION_MATCH PASS   Alloc
+00eb78b0   RELOCATION_MATCH PASS   Alloc
+00ebfb00   RELOCATION_MATCH PASS   Alloc
+00ec80a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 29
+  00cdec30 MATCH NScript::CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::?OnPersist@CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@EAEXAAVCPersistContext@@@Z
+  00cfcb00 MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisEnemy::?GetParentScript@CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d83f00 MATCH NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::?GetParentScript@CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8f590 MATCH NScript::CQ_HobbeCaveScript::CHobbeRoaming::?GetParentScript@CHobbeRoaming@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d8f680 MATCH NScript::CQ_HobbeCaveScript::CHobbeLarder::?GetParentScript@CHobbeLarder@CQ_HobbeCaveScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d9ed50 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_SpawnPoint::?Alloc@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00d9f0b0 RELOCATION_MATCH NScript::CQ_MinionCampScript::CMC_Minion::?Alloc@CMC_Minion@CQ_MinionCampScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00da5b40 RELOCATION_MATCH NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator::?Alloc@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00db7d00 RELOCATION_MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::?Alloc@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dbfdd0 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::?Alloc@COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00dd6940 MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture::?GetParentScript@CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@UBEPAVCScriptBase@@XZ
+  00dfb050 RELOCATION_MATCH NScript::CQ_TraderConflictGoodScript::CTraderToRescue::?Alloc@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e03a50 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodRockTroll::?Alloc@CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e0cfc0 MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::?GetParentScript@CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e0d630 MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::?GetParentScript@CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e11cd0 RELOCATION_MATCH NScript::CQ_WaspBossScript::CHornetDrone::?Alloc@CHornetDrone@CQ_WaspBossScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e1bb80 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CInitialScreamerPoint::?Alloc@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e1bc50 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CInitialScreamerPoint::??_GCInitialScreamerPoint@CQ_WizardBattleScript@NScript@@UAEPAXI@Z
+  00e33700 RELOCATION_MATCH NScript::CV_ArcheryCompetitionScript::CAC_Owner::??_GCAC_Owner@CV_ArcheryCompetitionScript@NScript@@UAEPAXI@Z
+  00e4a190 RELOCATION_MATCH NScript::CV_BanditTollScript::CSafeTrader::?Alloc@CSafeTrader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e4a9d0 RELOCATION_MATCH NScript::CV_BanditTollScript::CBanditLeader::??_GCBanditLeader@CV_BanditTollScript@NScript@@UAEPAXI@Z
+  00e7bb10 RELOCATION_MATCH NScript::CV_FishermanScript::CFishermanWasp::??_GCFishermanWasp@CV_FishermanScript@NScript@@UAEPAXI@Z
+  00e82920 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::??_GCFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+  00e83880 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CRingFighter::??_GCRingFighter@CV_FisticuffsClubScript@NScript@@UAEPAXI@Z
+  00ea09f0 RELOCATION_MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::?Alloc@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00eb3c60 RELOCATION_MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::?Alloc@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00eb78b0 RELOCATION_MATCH NScript::CV_MayorsInvitationScript::CLadyGrey::?Alloc@CLadyGrey@CV_MayorsInvitationScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ebfb00 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::?Alloc@CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ec80a0 RELOCATION_MATCH NScript::CV_SickChildScript::CWitch::??_GCWitch@CV_SickChildScript@NScript@@UAEPAXI@Z
+addr       parity           behav  name
+00cded90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00cfcb30   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d84470   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8f5c0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d8f6b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00d9edf0   MATCH            PASS   GetParentScript
+00d9f150   MATCH            PASS   GetParentScript
+00da5be0   MATCH            PASS   GetParentScript
+00db7da0   MATCH            PASS   GetParentScript
+00dbfe80   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dd6a40   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00dfb0f0   MATCH            PASS   GetParentScript
+00e03d10   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0cfd0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e0d680   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e11d70   MATCH            PASS   GetParentScript
+00e1bc20   MATCH            PASS   GetParentScript
+00e1bc70   RELOCATION_MATCH PASS   Main
+00e49f10   RELOCATION_MATCH PASS   Alloc
+00e4a260   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00e7ba40   RELOCATION_MATCH PASS   Alloc
+00e82870   RELOCATION_MATCH PASS   Alloc
+00e83780   RELOCATION_MATCH PASS   Alloc
+00e92f70   RELOCATION_MATCH PASS   Alloc
+00ea0a90   MATCH            PASS   GetParentScript
+00eb3d00   MATCH            PASS   GetParentScript
+00eb7950   MATCH            PASS   GetParentScript
+00ebfcf0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00f081e0   RELOCATION_MATCH PASS   BanditHireSetup
+
+WINS: 29
+  00cded90 RELOCATION_MATCH NScript::CPersonalScript_GlobalThingsScript::CArcheryCompetitionSignpost::??_GCArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@UAEPAXI@Z
+  00cfcb30 RELOCATION_MATCH NScript::CQ_AwakeningTheOracleScript::CNecropolisEnemy::??_GCNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@UAEPAXI@Z
+  00d84470 RELOCATION_MATCH NScript::CQ_HeroSoulsMotherScript::CHS_Screamer::??_GCHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@UAEPAXI@Z
+  00d8f5c0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeRoaming::??_GCHobbeRoaming@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d8f6b0 RELOCATION_MATCH NScript::CQ_HobbeCaveScript::CHobbeLarder::??_GCHobbeLarder@CQ_HobbeCaveScript@NScript@@UAEPAXI@Z
+  00d9edf0 MATCH NScript::CQ_MinionCampScript::CMC_SpawnPoint::?GetParentScript@CMC_SpawnPoint@CQ_MinionCampScript@NScript@@UBEPAVCScriptBase@@XZ
+  00d9f150 MATCH NScript::CQ_MinionCampScript::CMC_Minion::?GetParentScript@CMC_Minion@CQ_MinionCampScript@NScript@@UBEPAVCScriptBase@@XZ
+  00da5be0 MATCH NScript::CQ_MinionClifftopChaseScript::CMinionFieldGenerator::?GetParentScript@CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@UBEPAVCScriptBase@@XZ
+  00db7da0 MATCH NScript::CQ_NewOakValeIntroScript::CNOVI_Barrel::?GetParentScript@CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@UBEPAVCScriptBase@@XZ
+  00dbfe80 RELOCATION_MATCH NScript::CQ_OakValeBanditRaidScript::COakValeBanditRaidBandit::??_GCOakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@UAEPAXI@Z
+  00dd6a40 RELOCATION_MATCH NScript::CQ_PrisonEscapeRescueMotherScript::CMotherTorture::??_GCMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@UAEPAXI@Z
+  00dfb0f0 MATCH NScript::CQ_TraderConflictGoodScript::CTraderToRescue::?GetParentScript@CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e03d10 RELOCATION_MATCH NScript::CQ_TraderEscortScript::CDarkwoodRockTroll::??_GCDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@UAEPAXI@Z
+  00e0cfd0 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttacker::??_GCUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+  00e0d680 RELOCATION_MATCH NScript::CQ_UndeadRisingScript::CUndeadRisingZombieAttackerBoss::??_GCUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@UAEPAXI@Z
+  00e11d70 MATCH NScript::CQ_WaspBossScript::CHornetDrone::?GetParentScript@CHornetDrone@CQ_WaspBossScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e1bc20 MATCH NScript::CQ_WizardBattleScript::CInitialScreamerPoint::?GetParentScript@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@UBEPAVCScriptBase@@XZ
+  00e1bc70 RELOCATION_MATCH NScript::CQ_WizardBattleScript::CInitialScreamerPoint::?Main@CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@EAEXXZ
+  00e49f10 RELOCATION_MATCH NScript::CV_BanditTollScript::CReluctantTrader::?Alloc@CReluctantTrader@CV_BanditTollScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e4a260 RELOCATION_MATCH NScript::CV_BanditTollScript::CSafeTrader::??_GCSafeTrader@CV_BanditTollScript@NScript@@UAEPAXI@Z
+  00e7ba40 RELOCATION_MATCH NScript::CV_FishermanScript::CFishermanWasp::?Alloc@CFishermanWasp@CV_FishermanScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e82870 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CFisticuffsClubRing::?Alloc@CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e83780 RELOCATION_MATCH NScript::CV_FisticuffsClubScript::CRingFighter::?Alloc@CRingFighter@CV_FisticuffsClubScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00e92f70 RELOCATION_MATCH NScript::CV_HiddenBootyScript::CM_HiddenBooty::?Alloc@CM_HiddenBooty@CV_HiddenBootyScript@NScript@@SI?AV?$CCountedPointer@VCEntityScriptBase@@@@AAV23@PAVCScriptDataBase@@ABVCScriptThing@@@Z
+  00ea0a90 MATCH NScript::CV_KnotholeGladeGatesScript::CKGG_SurpriseBalverine::?GetParentScript@CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@UBEPAVCScriptBase@@XZ
+  00eb3d00 MATCH NScript::CV_MurderTwistFinalScript::CMurderTwistAssassin::?GetParentScript@CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@UBEPAVCScriptBase@@XZ
+  00eb7950 MATCH NScript::CV_MayorsInvitationScript::CLadyGrey::?GetParentScript@CLadyGrey@CV_MayorsInvitationScript@NScript@@UBEPAVCScriptBase@@XZ
+  00ebfcf0 RELOCATION_MATCH NScript::CV_ParanoidWhispersScript::CSecretWhisperingMan::??_GCSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@UAEPAXI@Z
+  00f081e0 RELOCATION_MATCH NScript::CQ_AmbushTradersScript::?BanditHireSetup@CQ_AmbushTradersScript@NScript@@QAEJABVCScriptThing@@AAVCScriptGameResourceObjectScriptedThingBase@@@Z

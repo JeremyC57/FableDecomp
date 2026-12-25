@@ -1,0 +1,14 @@
+# leaf ?Main@CInitialScreamerPoint@@QAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Thing@CScriptThingLocal@@QBEABVCScriptThing@@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Destroy@CScriptThingLocal@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CPredicateBase@NScript@@QAE@XZ
+NOHOME_BOOKED	NOHOME_BOOKED	-	emitter:00e799f0,00d04ae0	pickany	7	-	n	n	??1CPredicateBase@NScript@@UAE@XZ
+EQ	EQ	00cddb40	b	pickany	31	31	n	y	??_GCPredicateBase@NScript@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	??0CIsThingAlive@NScript@@QAE@ABVCScriptThing@@@Z
+NEQ	NEQ	00e241b0	b,c	pickany	25	84	n	n	??1CIsThingAlive@NScript@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CScriptGameResourceObjectBaseDtor@@UAE@XZ
+EQ	EQ	006e70a0	t	pickany	36	36	n	y	??_GCScriptGameResourceObjectBaseDtor@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?Release@Words@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+NEQ	NEQ	007e72a0	b	pickany	26	26	n	n	??0CScriptGameResourceObjectScriptedThingBase@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	?DestroyInline@CScriptGameResourceObjectScriptedThingBase@@QAEXXZ
+EQ	EQ	00cdf160	b	pickany	45	45	n	y	??_GCIsThingAlive@NScript@@UAEPAXI@Z

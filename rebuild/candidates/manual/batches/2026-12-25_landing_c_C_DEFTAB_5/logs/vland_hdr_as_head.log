@@ -1,0 +1,65 @@
+addr       parity           behav  name
+00433f90   RELOCATION_MATCH PASS   CEngineDef
+00434660   RELOCATION_MATCH PASS   Alloc
+0044f969   RELOCATION_MATCH PASS   Alloc
+0044feeb   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d40fe   RELOCATION_MATCH PASS   CStockItemDef
+004d7a0f   RELOCATION_MATCH PASS   CVillageMemberDef
+004d8482   RELOCATION_MATCH PASS   Alloc
+004d8920   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da7ad   RELOCATION_MATCH PASS   Alloc
+00434340   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 10
+  00433f90 RELOCATION_MATCH CEngineDef::??0CEngineDef@@QAE@XZ
+  00434660 RELOCATION_MATCH CConfigOptionsDefaultsDef::?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ
+  0044f969 RELOCATION_MATCH CContextSensitiveItemDef::?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+  0044feeb RELOCATION_MATCH CDragonActionHoverDef::??_GCDragonActionHoverDef@@UAEPAXI@Z
+  004d40fe RELOCATION_MATCH CStockItemDef::??0CStockItemDef@@QAE@XZ
+  004d7a0f RELOCATION_MATCH CVillageMemberDef::??0CVillageMemberDef@@QAE@XZ
+  004d8482 RELOCATION_MATCH CStockItemDef::?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+  004d8920 RELOCATION_MATCH COccupiableDef::??_GCOccupiableDef@@UAEPAXI@Z
+  004da7ad RELOCATION_MATCH CVillageMemberDef::?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ
+  00434340 RELOCATION_MATCH CConfigOptionsDefaultsDef::??_GCConfigOptionsDefaultsDef@@UAEPAXI@Z
+addr       parity           behav  name
+00434240   RELOCATION_MATCH PASS   CConfigOptionsDefaultsDef
+0044c368   RELOCATION_MATCH PASS   CContextSensitiveItemDef
+0044f98d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0045406a   RELOCATION_MATCH PASS   Copy
+004d4e66   RELOCATION_MATCH PASS   COccupiableDef
+004d7b5b   RELOCATION_MATCH PASS   Alloc
+004d84a6   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9465   RELOCATION_MATCH PASS   Alloc
+004da7d1   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  00434240 RELOCATION_MATCH CConfigOptionsDefaultsDef::??0CConfigOptionsDefaultsDef@@QAE@XZ
+  0044c368 RELOCATION_MATCH CContextSensitiveItemDef::??0CContextSensitiveItemDef@@QAE@XZ
+  0044f98d RELOCATION_MATCH CContextSensitiveItemDef::??_GCContextSensitiveItemDef@@UAEPAXI@Z
+  0045406a RELOCATION_MATCH CDragonActionHoverDef::?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
+  004d4e66 RELOCATION_MATCH COccupiableDef::??0COccupiableDef@@QAE@XZ
+  004d7b5b RELOCATION_MATCH CBuyHouseDef::?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+  004d84a6 RELOCATION_MATCH CStockItemDef::??_GCStockItemDef@@UAEPAXI@Z
+  004d9465 RELOCATION_MATCH CCameraCollisionDef::?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+  004da7d1 RELOCATION_MATCH CVillageMemberDef::??_GCVillageMemberDef@@UAEPAXI@Z
+addr       parity           behav  name
+004343f0   RELOCATION_MATCH PASS   Alloc
+0044c5e9   RELOCATION_MATCH PASS   CDragonActionHoverDef
+0044fec7   RELOCATION_MATCH PASS   Alloc
+004d324b   RELOCATION_MATCH PASS   CBuyHouseDef
+004d6239   RELOCATION_MATCH PASS   CCameraCollisionDef
+004d7b7f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d88fc   RELOCATION_MATCH PASS   Alloc
+004d9489   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004340b0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 9
+  004343f0 RELOCATION_MATCH CEngineDef::?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ
+  0044c5e9 RELOCATION_MATCH CDragonActionHoverDef::??0CDragonActionHoverDef@@QAE@XZ
+  0044fec7 RELOCATION_MATCH CDragonActionHoverDef::?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ
+  004d324b RELOCATION_MATCH CBuyHouseDef::??0CBuyHouseDef@@QAE@XZ
+  004d6239 RELOCATION_MATCH CCameraCollisionDef::??0CCameraCollisionDef@@QAE@XZ
+  004d7b7f RELOCATION_MATCH CBuyHouseDef::??_GCBuyHouseDef@@UAEPAXI@Z
+  004d88fc RELOCATION_MATCH COccupiableDef::?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ
+  004d9489 RELOCATION_MATCH CCameraCollisionDef::??_GCCameraCollisionDef@@UAEPAXI@Z
+  004340b0 RELOCATION_MATCH CEngineDef::??_GCEngineDef@@UAEPAXI@Z

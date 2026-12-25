@@ -42,6 +42,12 @@ public:
     CTimer NewSuperScreamerTimer;                                        // +0x68
     class CSummonerToKill;
     class CHS_Screamer : public CEntityScriptBase {
+#ifdef FABLE_RETAIL_CQ_HEROSOULSMOTHERSCRIPT_CHS_SCREAMER_CTOR
+    // Opt-in (row 0x00D83E60): the constructor that Alloc has in line; Ego_r.pdb and FableWin.pdb ??0CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@.
+public:
+    CHS_Screamer(CQ_HeroSoulsMotherScript& parent, CScriptDataBase* data, const CScriptThing& me)
+        : CEntityScriptBase(*parent.Game, me), ParentClass(parent) { PMasterData = (CQ_SunnyvaleMasterData*)data; }
+#endif
     public:
         static CCountedPointer<CEntityScriptBase> FABLE_FASTCALL Alloc(CQ_HeroSoulsMotherScript&, CScriptDataBase*, const CScriptThing&);   // 0x00D83E60
         virtual CScriptBase* GetParentScript() const;                    // 0x00D83F00
@@ -58,8 +64,8 @@ public:
     };
 };
 }
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsMotherScript) == 0x6c);
-FABLE_STATIC_ASSERT(sizeof(NScript::CQ_HeroSoulsMotherScript::CHS_Screamer) == 0x2c);
+FABLE_STATIC_ASSERT_AT(61, sizeof(NScript::CQ_HeroSoulsMotherScript) == 0x6c);
+FABLE_STATIC_ASSERT_AT(62, sizeof(NScript::CQ_HeroSoulsMotherScript::CHS_Screamer) == 0x2c);
 
 #endif // FABLE_RETAIL_NSCRIPT
 #endif // FABLE_ENGINE_CQ_HEROSOULSMOTHERSCRIPT_H

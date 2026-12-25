@@ -1,0 +1,40 @@
+moves 37 expected 37
+
+MOVE	00466426	agree_unverified	->	agree_pdb	1	?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ
+MOVE	0046642a	agree_unverified	->	agree_pdb	1	??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z
+MOVE	004d8427	rtti_identified	->	agree_pdb	1	??_GCShopItemDef@@UAEPAXI@Z
+MOVE	004dbcb0	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+MOVE	004dbcfd	split_unknown	->	agree_std	1	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+MOVE	004dd583	split_unknown	->	agree_std	1	??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+MOVE	004dd5c4	split_unknown	->	agree_std	1	??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+MOVE	004dfac5	split_unknown	->	agree_pdb	1	??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
+MOVE	004dfae3	split_unknown	->	agree_pdb	1	??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
+MOVE	004e069f	rtti_identified	->	agree_pdb	1	?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z
+MOVE	004eac59	rtti_identified	->	agree_pdb	1	??_GCPrizeScoreDef@@UAEPAXI@Z
+MOVE	004eac7b	rtti_identified	->	agree_pdb	1	?Transfer@CPrizeScoreDef@@UAEXAAVCPersistContext@@@Z
+MOVE	004eafa7	rtti_identified	->	agree_pdb	1	??_GCShoveHaPennyRegionDef@@UAEPAXI@Z
+MOVE	004eb8a1	rtti_identified	->	agree_pdb	1	??_GCMultiStaticMeshEntryDef@@UAEPAXI@Z
+MOVE	00630350	split_fixable	->	agree_pdb	1	??0CUIStateDef@NUISystem@@QAE@XZ
+MOVE	00630a10	split_unknown	->	agree_std	1	?_M_erase@?$_Rb_tree@W4ETableSprites@NUISystem@@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@U?$_Select1st@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@U?$less@W4ETableSprites@NUISystem@@@4@V?$allocator@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@4@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBW4ETableSprites@NUISystem@@J@std@@@2@@Z
+MOVE	007d2670	split_unknown	->	agree_std	1	?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXIABVCShoveHaPennyRegionDef@@@Z
+MOVE	007d26e0	split_unknown	->	split_fixable	2	?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z
+MOVE	00f25cb0	standin	->	agree_pdb	1	??_GCArenaWaveDef@@UAEPAXI@Z
+MOVE	00f25ce0	split_fixable	->	agree_pdb	1	??1?$vector@VCArenaCreatureDef@@V?$allocator@VCArenaCreatureDef@@@std@@@std@@QAE@XZ
+MOVE	00f28010	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEJXZ
+MOVE	00f28030	agree_unverified	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAE_NJ@Z
+MOVE	00f28050	agree_unverified	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXJ_N@Z
+MOVE	00f28080	agree_unverified	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+MOVE	00f28780	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEJXZ
+MOVE	00f287a0	agree_unverified	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAE_NJ@Z
+MOVE	00f287c0	agree_unverified	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXJ_N@Z
+MOVE	00f287f0	agree_unverified	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsWaveDef@@@@EAEXAAVCPersistContext@@J@Z
+MOVE	00f34b60	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEJXZ
+MOVE	00f34b80	agree_unverified	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAE_NJ@Z
+MOVE	00f34ba0	agree_unverified	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXJ_N@Z
+MOVE	00f34bd0	agree_unverified	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCArenaRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+MOVE	00f35360	agree_unverified	->	agree_pdb	1	?Size@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEJXZ
+MOVE	00f35380	agree_unverified	->	agree_pdb	1	?AreDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAE_NJ@Z
+MOVE	00f353a0	agree_unverified	->	agree_pdb	1	?SetDefaultValsApplied@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXJ_N@Z
+MOVE	00f353d0	agree_unverified	->	agree_pdb	1	?Transfer@?$CPersistContext_TransferableVectorOfSubComponents@VCHeroSoulsRoundDef@@@@EAEXAAVCPersistContext@@J@Z
+MOVE	0125871c	split_fixable	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0
