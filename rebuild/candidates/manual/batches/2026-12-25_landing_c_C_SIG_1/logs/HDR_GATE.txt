@@ -1,0 +1,5 @@
+NOTE	rebuild/src/compiled/00/4d/CTCPhysicsNavigator_Alloc_004d29e1.cpp: 1 declarations added to the local model of CTCPhysicsNavigator, which has a shared header
+NOTE	rebuild/src/compiled/00/4d/CTCQuestCard_Alloc_004d2e44.cpp: 1 declarations added to the local model of CTCQuestCard, which has a shared header
+NOTE	rebuild/src/compiled/00/4d/CTCTrophy_Alloc_004d36ce.cpp: 1 declarations added to the local model of CTCTrophy, which has a shared header
+NOTE	rebuild/src/compiled/00/4d/CTCBoastUI_Alloc_004d5fab.cpp: 1 declarations added to the local model of CTCBoastUI, which has a shared header
+NOTE	rebuild/src/compiled/00/89/CGameScriptInterface_StartMovieSequence_0089b110.cpp: new local class CScriptGameResourceObjectMovie (no shared header)

@@ -41,7 +41,7 @@ class CThingCreatureBase : public CThing { public:
 #include "engine/CCombatActionBase.h"                     // ~CCombatActionBase 0x0062E900 (virtual, Ego_r.pdb UAE)
 class CCreatureAction_DragonFlight : public CCombatActionBase { public:
     unsigned char _pad_0x114[0x11c - 0x114];               // the temporary is 0x11c bytes
-    CCreatureAction_DragonFlight(CThingCreatureBase* creature, const CCharString& animation);   // 0x008F4CB0
+    CCreatureAction_DragonFlight(CThingCreatureBase& creature, const CCharString& animation);   // 0x008F4CB0
 };
 
 class CPlayer { public:
@@ -108,7 +108,7 @@ void CTCCreatureFlyInCircles::PlayLoopAnim()
     }
     CWorld* world = (&GetWorld());
     world->Environment->OverrideWindDirection(direction, windSpeed);
-    bool started = Creature->SetCurrentAction(CCreatureAction_DragonFlight(Creature, animation));
+    bool started = Creature->SetCurrentAction(CCreatureAction_DragonFlight(*Creature, animation));
     if (started && Transitioning)
         Transitioning = false;
 }

@@ -1,0 +1,5 @@
+008bbe40.obj ??_7CCreatureAction_BuildHealLifeSpell@@6B@ retail 0127cbc4 slots 1 BAD notes 0
+  0 BAD 008bdf00 ?v00@CCreatureAction_BuildHealLifeSpell@@UAEXXZ want ??_GCCreatureAction_BuildHealLifeSpell@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD

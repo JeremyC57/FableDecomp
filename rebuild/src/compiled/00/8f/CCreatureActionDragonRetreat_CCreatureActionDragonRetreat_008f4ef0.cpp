@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_DragonRetreat@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
 // CCreatureAction_DragonRetreat::CCreatureAction_DragonRetreat(CThingCreatureBase*, const CCharString&) -- base CCombatActionBase(owner, 250, zeroed CSoundPair), own vtable, then the animation name handed to the base setter; the class adds no data
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4EF0, length 80 bytes.
 // Callees: CCombatActionBase::CCombatActionBase @ 0x00858030, CCombatActionBase::SetCombatAnimation @ 0x008574D0 (propagated
@@ -28,11 +29,11 @@ public:
 
 class CCreatureAction_DragonRetreat : public CCombatActionBase { public:   // vtable 0x0128868C
     virtual void v00();
-    CCreatureAction_DragonRetreat(CThingCreatureBase* owner, const CCharString& animName);
+    CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName);
 };
 
-CCreatureAction_DragonRetreat::CCreatureAction_DragonRetreat(CThingCreatureBase* owner, const CCharString& animName)
-    : CCombatActionBase(*owner, 250, CSoundPair())
+CCreatureAction_DragonRetreat::CCreatureAction_DragonRetreat(CThingCreatureBase& owner, const CCharString& animName)
+    : CCombatActionBase(owner, 250, CSoundPair())
 {
     SetCombatAnimation(animName);
 }

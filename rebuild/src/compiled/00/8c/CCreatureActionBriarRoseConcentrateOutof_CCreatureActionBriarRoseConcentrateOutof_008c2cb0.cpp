@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z
 // CCreatureAction_BriarRoseConcentrateOutof::CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase*, CThingCreatureBase*) -- base CCreatureAction_CastWillDrainLifeSpell(owner, target, 0, global def index of "BRIAR_ROSE_DRAIN_LIFE_DEF"), own vtable (0x01280BB4)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008C2CB0, length 79 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (implicit conversion of the literal @ 0x01280CF8),
@@ -33,10 +34,10 @@ class CCreatureAction_CastWillDrainLifeSpell { public:                 // retail
 
 class CCreatureAction_BriarRoseConcentrateOutof : public CCreatureAction_CastWillDrainLifeSpell { public:   // vtable 0x01280BB4; adds no data
     virtual void v00();
-    CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase* owner, CThingCreatureBase* target);
+    CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase& owner, CThingCreatureBase& target);
 };
 
-CCreatureAction_BriarRoseConcentrateOutof::CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase* owner, CThingCreatureBase* target)
-    : CCreatureAction_CastWillDrainLifeSpell(owner, target, 0, CGameDefinitionManager::Get().GetDefGlobalIndexFromName("BRIAR_ROSE_DRAIN_LIFE_DEF"))
+CCreatureAction_BriarRoseConcentrateOutof::CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase& owner, CThingCreatureBase& target)
+    : CCreatureAction_CastWillDrainLifeSpell(&owner, &target, 0, CGameDefinitionManager::Get().GetDefGlobalIndexFromName("BRIAR_ROSE_DRAIN_LIFE_DEF"))
 {
 }

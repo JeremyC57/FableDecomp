@@ -1,0 +1,6 @@
+# leaf ??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointer_CThingConst@@QAE@PBVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer_CThingConst@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+EQ	EQ	00852490	c	pickany	38	38	n	n	??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z
+EQ	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointer_CThingConst@@UAEPAXI@Z

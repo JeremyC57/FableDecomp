@@ -1,0 +1,5 @@
+# leaf ??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDegradableDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDegradableDef@@@@QAE@XZ
+EQ	EQ	007710a0	a2,b	pickany	35	35	n	y	??1CTCDegradableBase@@UAE@XZ
+EQ	EQ	00771120	b,c	pickany	30	30	n	y	??_GCTCDegradableBarrier@@UAEPAXI@Z

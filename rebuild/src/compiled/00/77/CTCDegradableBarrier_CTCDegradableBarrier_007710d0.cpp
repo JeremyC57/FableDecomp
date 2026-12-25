@@ -1,25 +1,32 @@
-// CTCDegradableBarrier::CTCDegradableBarrier(CThing*) -- base CTCCameraCollision(argument) then this class's vtable
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x007710D0, oracle length 25 bytes.
-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-//
-// Retail bytes:  push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CTCCameraCollision::CTCCameraCollision ; mov dword ptr [esi],offset CTCDegradableBarrier::`vftable' ; mov eax,esi ; pop esi ; ret 4
-// One-argument constructor of a polymorphic class that only forwards the argument to its base
-// constructor @ 0x008EC850; the compiler then stores this class's vtable (0x0126A6A4, named
-// through rtti-vtables.tsv) and returns `this`. One of 12 bodies of this shape.
-class CThing;
+// CTCDegradableBarrier::CTCDegradableBarrier(CThing& thing) -- construct the base CTCDegradableBase with the parent thing, then store this class's table
+// Leaf: ??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x007710D0, 25 bytes, thiscall, `ret 4`, returns this.
+// Retail bytes: push esi ; push dword ptr [esp+8] ; mov esi,ecx ; call CTCDegradableBase::CTCDegradableBase ; mov dword ptr [esi],offset CTCDegradableBarrier::`vftable' ; mov eax,esi ; pop esi ; ret 4
+// Name: Ego_r.pdb 0x0077EB60 and FableWin.pdb 0x026176F0.
+// Callee: CTCDegradableBase::CTCDegradableBase(CThing&) 0x008EC850 (protected).
+// Class: no engine header defines CTCDegradableBarrier; it is a class over its direct RTTI base engine/CTCDegradableBase.h, as in the landed 0x00771100. The base's own
+//   virtual functions and GetClassTypeName fill the 31 slots of the class table 0x0126A6A4. The destructor is the compiler's own: the deleting destructor 0x00771120
+//   calls CTCDegradableBase::~CTCDegradableBase 0x007710A0 directly.
+#define FABLE_RETAIL_CCHARSTRING
+#include "fable_string.h"
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "rebuild_abi.h"
+#include "engine/ETCInterfaceType.h"
+class C3DVector;
+#define FABLE_RETAIL_CTHINGGAMEOBJECT_ONHIT                 // the three hit handlers of the base
+#define FABLE_RETAIL_CTCDEGRADABLEBASE_GETINTERFACETYPE_DECL
+#define FABLE_RETAIL_CTCDEGRADABLEBASE_CTOR
+#include "engine/CTCDegradableBase.h"
 
-namespace N_008ec850 { struct CTCCameraCollision {
-    virtual void v00();
-    CTCCameraCollision(CThing* argument);            // 0x008EC850
-}; } using N_008ec850::CTCCameraCollision;
-
-struct CTCDegradableBarrier : CTCCameraCollision {
-    virtual void v00();
-    CTCDegradableBarrier(CThing* argument);
+class CTCDegradableBarrier : public CTCDegradableBase
+{
+public:
+    CTCDegradableBarrier(CThing& thing);
+    virtual CCharString GetClassTypeName() const;                        // slot 22 0x00771100
 };
 
-CTCDegradableBarrier::CTCDegradableBarrier(CThing* argument)
-    : CTCCameraCollision(argument)
+CTCDegradableBarrier::CTCDegradableBarrier(CThing& thing)
+    : CTCDegradableBase(thing)
 {
 }

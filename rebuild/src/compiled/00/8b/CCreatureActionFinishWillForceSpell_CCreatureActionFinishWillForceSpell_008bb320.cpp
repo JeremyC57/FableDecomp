@@ -1,5 +1,5 @@
 // CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase*, long) -- combat action 145 with the creature's FORCE_PUSH sound pair; the deliver animation follows the spell level (0..3)
-// Leaf: ??0CCreatureAction_FinishWillForceSpell
+// Leaf: ??0CCreatureAction_FinishWillForceSpell@@QAE@AAVCThingCreatureBase@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x008BB320, 284 bytes + its 16-byte jump table (0x008BB43C, inside the catalog row),
 //   `ret 8`; vtable 0x0127B87C.
 // Callees: CCharString(const char*, long) 0x0099EBF0 ("FORCE_PUSH" 0x01268358, "WILL_CAST_FORCE_SPELL_DELIVER_LEVEL_1..4"
@@ -41,11 +41,11 @@ public:
 };
 class CCreatureAction_FinishWillForceSpell : public CCombatActionBase { public:   // vtable 0x0127B87C
     virtual void v00();
-    CCreatureAction_FinishWillForceSpell(CThingCreatureBase* owner, long level);
+    CCreatureAction_FinishWillForceSpell(CThingCreatureBase& owner, long level);
 };
 
-CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase* owner, long level)
-    : CCombatActionBase(*owner, 145, owner->GetCombatSoundPair("FORCE_PUSH"))
+CCreatureAction_FinishWillForceSpell::CCreatureAction_FinishWillForceSpell(CThingCreatureBase& owner, long level)
+    : CCombatActionBase(owner, 145, owner.GetCombatSoundPair("FORCE_PUSH"))
 {
     switch (level) {
     case 0:

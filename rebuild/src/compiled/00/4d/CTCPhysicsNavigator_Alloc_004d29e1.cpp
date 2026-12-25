@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CTCPhysicsNavigator@@SIPAVCTCBase@@AAVCThing@@@Z
 #pragma optimize("s",on)
 // CTCPhysicsNavigator::Alloc(CThing&) -- factory: new CTCPhysicsNavigator(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D29E1, oracle length 32 bytes.
@@ -10,13 +11,16 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
+class CTCBase;
 
-struct CTCPhysicsNavigator {
+class CTCPhysicsNavigator { public:
+    static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0xb0];       // sizeof(CTCPhysicsNavigator) = 0xb0
-    CTCPhysicsNavigator(CThing* owner);                   // 0x007266C0
+    CTCPhysicsNavigator(CThing& owner);                   // 0x007266C0
 };
 
-CTCPhysicsNavigator* __fastcall CTCPhysicsNavigator_Alloc(CThing* owner)
+// Naming: ?Alloc@CTCPhysicsNavigator@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
+CTCBase* __fastcall CTCPhysicsNavigator::Alloc(CThing& thing)
 {
-    return new CTCPhysicsNavigator(owner);
+    return (CTCBase*)new CTCPhysicsNavigator(thing);
 }

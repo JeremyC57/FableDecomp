@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00702a30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCQuestCard@@UAEPAXI@Z
+SELECTION_CHANGE 00771120 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCDegradableBarrier@@UAEPAXI@Z
+SELECTION_CHANGE summary: 55 rows measured, 53 unchanged, 2 changed, 0 not measured

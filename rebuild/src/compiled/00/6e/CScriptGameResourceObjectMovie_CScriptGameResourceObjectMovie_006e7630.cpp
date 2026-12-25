@@ -1,6 +1,6 @@
 // CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess) -- empty PImp, own vtable, the two arguments kept; when asked, the current player is initialised and switched from mode 2 to mode 0x1b
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006E7630, length 95 bytes.
-// Leaf: ??0CScriptGameResourceObjectMovie
+// Leaf: ??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
 // Retail bytes: push esi ; mov esi,ecx ; call CBaseIntelligentPointer::CBaseIntelligentPointer ; mov cl,[esp+0Ch] ; test cl,cl ; mov eax,[esp+8] ;
 //               mov dword ptr [esi+8],0 ; mov dword ptr [esi+0Ch],0 ; mov dword ptr [esi],offset vftable(0x01260F00) ; mov [esi+10h],eax ; mov [esi+14h],cl ; je E ;
 //               mov ecx,[eax+1Ch] ; push edi ; push ecx ; mov ecx,[eax+14h] ; call GetPlayer ; mov edi,eax ; mov ecx,edi ; call InitialiseIfUninitialised ;
@@ -46,14 +46,15 @@ struct CScriptGameResourceObjectMovie : CScriptGameResourceObjectMovieBase {   /
     virtual void v00();
     CGameScriptInterface* ScriptInterface;     // +0x10
     bool                  SetConversationInputProcess;   // +0x14
-    CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess);
+    CScriptGameResourceObjectMovie(CGameScriptInterface& scriptInterface, bool setConversationInputProcess);
+    public: virtual ~CScriptGameResourceObjectMovie();   // its own function in retail
 };
 
-CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface* scriptInterface, bool setConversationInputProcess)
-    : ScriptInterface(scriptInterface), SetConversationInputProcess(setConversationInputProcess)
+CScriptGameResourceObjectMovie::CScriptGameResourceObjectMovie(CGameScriptInterface& scriptInterface, bool setConversationInputProcess)
+    : ScriptInterface(&scriptInterface), SetConversationInputProcess(setConversationInputProcess)
 {
     if (setConversationInputProcess) {
-        CPlayer& player = scriptInterface->PlayerManager->GetPlayer(scriptInterface->CurrentPlayer);
+        CPlayer& player = scriptInterface.PlayerManager->GetPlayer(scriptInterface.CurrentPlayer);
         player.InitialiseIfUninitialised();
         player.RemoveMode(PLAYER_MODE_Z_TARGET);
         player.AddMode(PLAYER_MODE_CUT_SCENE, false);

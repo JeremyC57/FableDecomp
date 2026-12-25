@@ -1,0 +1,54 @@
+orphan check: 49 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13768 live self addresses added)
+orphan check: 49 symbols lose their last address
+orphan check: 25659 landed candidate objects
+orphan check: preprocessor cache 26422 hits, 78 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 25607 hits (841 of them thin rows read from their unit), 52 compiled ($S/orphan_cache)
+  ??0CCreatureActionHero180RunningTurn@@QAE@PAVCThingCreatureBase@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BattleChargeImpact@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BattleChargeMiss@@QAE@PAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@PAVCThingCreatureBase@@0@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_BuildHealLifeSpell@@QAE@PAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastBattleCharge@@QAE@PAVCThingCreatureBase@@ABVC3DVector@@MJ@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastSkillMultiArrow@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastTimeSpell@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastTimeSpell@@QAE@PAVCThingCreatureBase@@_NABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@PAVCThingCreatureBase@@PAVCThingGameObject@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonRetreat@@QAE@PAVCThingCreatureBase@@ABVCCharString@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_DragonSwoop@@QAE@PAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FinishHealLifeSpell@@QAE@PAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CCreatureAction_FinishWillForceSpell@@QAE@PAVCThingCreatureBase@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonFireBeam@NCreatureMode@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonHover@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeDragonHover@NCreatureMode@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptGameResourceObjectMovie@@QAE@PAVCGameScriptInterface@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptModuleOpenChest@NCameraModes@@QAE@PBVCThing@@0J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CScriptModuleOpenGate@NCameraModes@@QAE@PBVCThing@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCBoastUI@@QAE@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCBoastUI@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCCameraCollision@N_008ec850@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCDegradableBarrier@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCDegradableBarrier@@QAE@PAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCFineDialogue@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceReplaceableMesh@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceSprite@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCPhysicsNavigator@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCQuestCard@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CTCTrophy@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0MovieResource@@QAE@PAVCGameScriptInterface@@_N@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Alloc@CModeDragonHover@@QAEPAUundefined@@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBoastUI_Alloc@@YIPAVCTCBoastUI@@J@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDegradableBarrier_dtor@@YIXPAUCTCDegradableBarrier@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDegradableBarrier_scalar_deleting_destructor@@YIPAXPAUCTCDegradableBarrier@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceReplaceableMesh_Alloc@@YIPAUCTCGraphicAppearanceReplaceableMesh@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCGraphicAppearanceSprite_Alloc@@YIPAUCTCGraphicAppearanceSprite@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPhysicsNavigator_Alloc@@YIPAUCTCPhysicsNavigator@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCQuestCard_Alloc@@YIPAVCTCQuestCard@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCQuestCard_dtor@@YIXPAVCTCQuestCard@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCQuestCard_scalar_deleting_destructor@@YIPAXPAVCTCQuestCard@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTrophy_Alloc@@YIPAVCTCTrophy@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FinishMove@CTCBattleCharge@@QAEXPAVCThingCreatureBase@@_N@Z: 0 landed objects define or reference it, 0 not cleared

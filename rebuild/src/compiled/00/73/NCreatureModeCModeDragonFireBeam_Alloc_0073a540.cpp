@@ -18,7 +18,7 @@ namespace NCreatureMode {
 struct CModeDragonFireBeam {
     static CTCCreatureModeManager::CModeBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x94];       // sizeof(CModeDragonFireBeam) = 0x94
-    CModeDragonFireBeam(CThing* owner);                   // 0x008D8620
+    CModeDragonFireBeam(CThing& owner);                   // 0x008D8620
 };
 }
 
@@ -27,5 +27,5 @@ struct CModeDragonFireBeam {
 // mode is returned as its CTCCreatureModeManager::CModeBase (offset 0); the constructor takes the owner pointer it already took.
 CTCCreatureModeManager::CModeBase* __fastcall NCreatureMode::CModeDragonFireBeam::Alloc(CThing& thing)
 {
-    return (CTCCreatureModeManager::CModeBase*)new CModeDragonFireBeam(&thing);
+    return (CTCCreatureModeManager::CModeBase*)new CModeDragonFireBeam(thing);
 }

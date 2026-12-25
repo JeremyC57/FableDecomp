@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	004d29e1	split_fixable	->	agree_pdb	1	?Alloc@CTCPhysicsNavigator@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d2e44	split_fixable	->	agree_pdb	1	?Alloc@CTCQuestCard@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d36ce	split_fixable	->	agree_pdb	1	?Alloc@CTCTrophy@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d4488	split_fixable	->	agree_pdb	1	?Alloc@CTCGraphicAppearanceSprite@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d4d71	split_fixable	->	agree_pdb	1	?Alloc@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	004d5fab	split_fixable	->	agree_pdb	1	?Alloc@CTCBoastUI@@SIPAVCTCBase@@AAVCThing@@@Z
+MOVE	0056ac10	split_unknown	->	agree_pdb	1	??0CTCBoastUI@@QAE@AAVCThing@@@Z
+MOVE	006ddae0	agree_unverified	->	agree_pdb	1	??0CTCTrophy@@QAE@AAVCThing@@@Z
+MOVE	006e7630	split_unknown	->	agree_pdb	1	??0CScriptGameResourceObjectMovie@@QAE@AAVCGameScriptInterface@@_N@Z
+MOVE	007026a0	agree_unverified	->	agree_pdb	1	??0CTCQuestCard@@QAE@AAVCThing@@@Z
+MOVE	00702a30	agree_unverified	->	agree_pdb	1	??_GCTCQuestCard@@UAEPAXI@Z
+MOVE	00702a50	split_fixable	->	agree_pdb	1	??1CTCQuestCard@@UAE@XZ
+MOVE	007266c0	agree_unverified	->	agree_pdb	1	??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
+MOVE	00741b60	split_unknown	->	agree_pdb	1	??0CModeDragonHover@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	00742fa0	split_fixable	->	agree_pdb	1	?Alloc@CModeDragonHover@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+MOVE	007710d0	split_unknown	->	agree_pdb	1	??0CTCDegradableBarrier@@QAE@AAVCThing@@@Z
+MOVE	00771120	agree_unverified	->	agree_pdb	1	??_GCTCDegradableBarrier@@UAEPAXI@Z
+MOVE	0077c3e0	split_unknown	->	agree_pdb	1	??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@AAVCThing@@@Z
+MOVE	007a66a0	split_unknown	->	agree_pdb	1	??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
+MOVE	007a7bf0	split_fixable	->	agree_pdb	1	?FinishMove@CTCBattleCharge@@AAEXAAVCThingCreatureBase@@_N@Z
+MOVE	007e14c0	agree_unverified	->	agree_pdb	1	??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z
+MOVE	007e2730	agree_unverified	->	agree_pdb	1	??0CTCFineDialogue@@QAE@AAVCThing@@@Z
+MOVE	008530b0	agree_unverified	->	agree_pdb	1	??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z
+MOVE	00853190	agree_unverified	->	agree_pdb	1	??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z
+MOVE	0085bb10	agree_unverified	->	agree_pdb	1	??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
+MOVE	008bb320	agree_unverified	->	agree_pdb	1	??0CCreatureAction_FinishWillForceSpell@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	008bbe40	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BuildHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z
+MOVE	008bbeb0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z
+MOVE	008bc5e0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@AAVCThingCreatureBase@@AAVCThingGameObject@@@Z
+MOVE	008c2cb0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@AAVCThingCreatureBase@@0@Z
+MOVE	008cdef0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@_NABVCCharString@@@Z
+MOVE	008cdf40	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+MOVE	008ce340	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z
+MOVE	008ce4b0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BattleChargeImpact@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+MOVE	008ce570	agree_unverified	->	agree_pdb	1	??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
+MOVE	008ce900	agree_unverified	->	agree_pdb	1	??0CCreatureAction_CastSkillMultiArrow@@QAE@AAVCThingCreatureBase@@J@Z
+MOVE	008d8620	agree_unverified	->	agree_pdb	1	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	008ec850	split_fixable	->	agree_pdb	1	??0CTCDegradableBase@@IAE@AAVCThing@@@Z
+MOVE	008f4cb0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+MOVE	008f4d60	agree_unverified	->	agree_pdb	1	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z
+MOVE	008f4ef0	agree_unverified	->	agree_pdb	1	??0CCreatureAction_DragonRetreat@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
+MOVE	008f4f40	agree_unverified	->	agree_pdb	1	??0CCreatureAction_DragonSwoop@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

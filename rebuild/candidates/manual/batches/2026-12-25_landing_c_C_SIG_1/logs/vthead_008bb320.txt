@@ -1,0 +1,5 @@
+008bb320.obj ??_7CCreatureAction_FinishWillForceSpell@@6B@ retail 0127b87c slots 1 BAD notes 0
+  0 BAD 008bdd40 ?v00@CCreatureAction_FinishWillForceSpell@@UAEXXZ want ??_ECCreatureAction_FinishWillForceSpell@@UAEPAXI@Z;??_GCCreatureAction_FinishWillForceSpell@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD

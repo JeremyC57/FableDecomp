@@ -1,0 +1,9 @@
+??0C3DVector@@QAE@MMM@Z
+??0C3DVector@@QAE@XZ
+??1CCreatureAction_DragonFlight@@UAE@XZ
+??GC3DVector@@QBE?BV0@ABV0@@Z
+?GFFastOneOverSqrt@@YIMM@Z
+?GetPhysicsTC@CThing@@QAEPAUCTCPhysicsBase@@XZ
+?GetSquaredMagnitude@C3DVector@@QBEMXZ
+?IsDead@CThing@@QBE_NXZ
+?Normalise@C3DVector@@QAEAAV1@XZ

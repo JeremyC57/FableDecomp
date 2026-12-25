@@ -23,12 +23,13 @@ class CTCGraphicAppearance { public:
 
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
+namespace { enum EEmit { EMIT }; }
 
 class CTCBase { public:
     CThing* ParentThing;                                    // +0x04
     bool ToBeRemoved;                                       // +0x08
     bool IsInGlobalUpdateTCs;                               // +0x09
-    CTCBase(CThing* thing);                                 // 0x00686800
+    CTCBase(CThing& thing);                                 // 0x00686800
     virtual ~CTCBase();                                     // 0x00686830
 };
 
@@ -47,7 +48,7 @@ class CTCGraphicAppearanceSprite : public CTCBase, public CAGraphicAppearanceCom
     float AnimSpeed;                                        // +0x24
     bool FadeOutWithAnim;                                   // +0x28
     CPrimitive* PrimHandle;                                 // +0x2c
-    CTCGraphicAppearanceSprite(CThing* thing) : CTCBase(thing), PrimHandle(0) { }
+    CTCGraphicAppearanceSprite(EEmit, CThing& thing) : CTCBase(thing), PrimHandle(0) { }
     FABLE_FORCEINLINE virtual ~CTCGraphicAppearanceSprite()
     {
         if (!ParentThing->IsDead())
@@ -57,8 +58,11 @@ class CTCGraphicAppearanceSprite : public CTCBase, public CAGraphicAppearanceCom
 };
 }
 
-// The factory only exists to instantiate the class (and with it the deleting destructor) in this TU.
-CTCBase* MakeSprite(CThing* thing)
+// A new object needs both class tables, and with them the compiler writes the deleting destructor. The constructor for it takes a marker of this
+// file, so that this file writes no copy of the constructor 0x0077C3E0.
+namespace {
+CTCBase* MakeSprite(CThing& thing)
 {
-    return new NGraphicAppearance::CTCGraphicAppearanceSprite(thing);
+    return new NGraphicAppearance::CTCGraphicAppearanceSprite(EMIT, thing);
+}
 }

@@ -1,0 +1,31 @@
+addr       parity           behav  name
+004d3e99   RELOCATION_MATCH PASS   Alloc
+004d5e44   RELOCATION_MATCH PASS   Alloc
+00702a50   RELOCATION_MATCH PASS   ~CTCQuestCard
+00771120   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 4
+  004d3e99 RELOCATION_MATCH CTCDegradableBarrier::?Alloc@CTCDegradableBarrier@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d5e44 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes::?Alloc@CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+  00702a50 RELOCATION_MATCH CTCQuestCard::??1CTCQuestCard@@UAE@XZ
+  00771120 RELOCATION_MATCH CTCDegradableBarrier::??_GCTCDegradableBarrier@@UAEPAXI@Z
+addr       parity           behav  name
+004d4488   RELOCATION_MATCH PASS   Alloc
+004d60a2   RELOCATION_MATCH PASS   Alloc
+0073a540   RELOCATION_MATCH PASS   Alloc
+008e31a0   RELOCATION_MATCH PASS   ~CModeDragonHover
+
+WINS: 4
+  004d4488 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceSprite::?Alloc@CTCGraphicAppearanceSprite@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+  004d60a2 RELOCATION_MATCH CTCFineDialogue::?Alloc@CTCFineDialogue@@SIPAVCTCBase@@AAVCThing@@@Z
+  0073a540 RELOCATION_MATCH NCreatureMode::CModeDragonFireBeam::?Alloc@CModeDragonFireBeam@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+  008e31a0 RELOCATION_MATCH NCreatureMode::CModeDragonHover::??1CModeDragonHover@NCreatureMode@@UAE@XZ
+addr       parity           behav  name
+004d4d71   RELOCATION_MATCH PASS   Alloc
+006e7c90   RELOCATION_MATCH PASS   `scalar deleting destructor'
+00742fa0   RELOCATION_MATCH PASS   Alloc
+
+WINS: 3
+  004d4d71 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::?Alloc@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
+  006e7c90 RELOCATION_MATCH CScriptGameResourceObjectMovie::??_GCScriptGameResourceObjectMovie@@UAEPAXI@Z
+  00742fa0 RELOCATION_MATCH NCreatureMode::CModeDragonHover::?Alloc@CModeDragonHover@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z

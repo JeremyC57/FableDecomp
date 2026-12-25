@@ -1,0 +1,4 @@
+# leaf ?StartMovieSequence@CGameScriptInterfaceMethods@@QAEXABVCCharString@@AAVCScriptGameResourceObjectMovieBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	63	-	n	n	?GetBoast@@YAPAUBoastMethods@@PAUCThingNative@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?NewScriptFrame@CGameScriptInterfaceMethods@@QBEXXZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	?CancelAbilitiesForCutscene@CGameScriptInterfaceMethods@@QBEXXZ

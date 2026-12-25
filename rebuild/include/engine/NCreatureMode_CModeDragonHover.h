@@ -23,7 +23,12 @@ public:
     virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00741C00
     virtual void OnActivate();                                           // slot 5, 0x008D6A30
 #endif
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODEDRAGONHOVER_FILTER_PROTECTED
+    // Opt-in (account C, 2026-12-24, the constructors 0x008D8620 / 0x008D86E0 of CModeDragonFireBeam): the derived class assigns Filter (the filter store at +0x68 stands in both). Access only.
+protected:
+#else
 private:
+#endif
     CAnimFilterOfGroup Filter;
     CIntelligentPointer<CThing> PTarget;
     bool UseHeadTurning;

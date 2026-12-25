@@ -1,0 +1,4 @@
+# leaf ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@PAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CDefPointer_CReplaceableMeshDef@@QAE@XZ
+NEQ	NEQ	007a6760	t	pickany	8	645	n	y	?v00@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@WM@AEXXZ

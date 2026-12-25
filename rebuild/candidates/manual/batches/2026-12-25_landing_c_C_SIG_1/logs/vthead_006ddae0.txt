@@ -1,0 +1,5 @@
+006ddae0.obj ??_7CTCTrophy@@6B@ retail 0125fc54 slots 1 BAD notes 0
+  0 BAD 006dfb40 ?v00@CTCTrophy@@UAEXXZ want ??_GCTCTrophy@@UAEPAXI@Z
+  RETAIL_LONGER next dword 006ddbf0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 26, 1 emitted (our table is short)
+GATE2 BAD

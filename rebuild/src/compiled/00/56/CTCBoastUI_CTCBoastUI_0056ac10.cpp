@@ -1,6 +1,6 @@
 // CTCBoastUI::CTCBoastUI(CThing*) -- boast-UI thing component ctor: empty boast-group map and component vector, flags (allowed to open), registered for updates
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0056AC10, 112 bytes (padding included).
-// Leaf: CTCBoastUI
+// Leaf: ??0CTCBoastUI@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -75,11 +75,11 @@ class CTCBoastUI : public CTCBase { public:                       // vtable 0x01
     bool             ActivationRequested;           // +0x2a
     bool             ActivateLater;                 // +0x2b
     virtual void v00();
-    CTCBoastUI(CThing* parent);
+    CTCBoastUI(CThing& parent);
 };
 
-CTCBoastUI::CTCBoastUI(CThing* parent)
-    : CTCBase(*parent)
+CTCBoastUI::CTCBoastUI(CThing& parent)
+    : CTCBase(parent)
     , Active(false)
     , Quitting(false)
     , AllowedToOpen(true)

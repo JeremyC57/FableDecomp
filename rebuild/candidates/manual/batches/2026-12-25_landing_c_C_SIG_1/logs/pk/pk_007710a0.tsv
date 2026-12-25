@@ -1,0 +1,4 @@
+# leaf ??1CTCDegradableBase@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	?Release@?$CDefPointer@$$CBVCDegradableDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCDegradableDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	37	-	n	n	?EmitDegradableBaseDestructor@?A0xfd22c90b@@YAXPAVCTCDegradableBase@@@Z

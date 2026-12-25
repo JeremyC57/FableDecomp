@@ -1,0 +1,5 @@
+008ce340.obj ??_7CCreatureAction_CastBattleCharge@@6B@ retail 0128439c slots 1 BAD notes 0
+  0 BAD 008ced50 ?v00@CCreatureAction_CastBattleCharge@@UAEXXZ want ??_GCCreatureAction_CastBattleCharge@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 12, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_CastTimeSpell@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
 // CCreatureAction_CastTimeSpell::CCreatureAction_CastTimeSpell(CThingCreatureBase*, const CCharString&) -- base CCombatActionBase(owner, 140, zeroed CSoundPair), Activate set, own vtable, then the animation name handed to the base setter
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CDF40, length 80 bytes.
 // Callees: CCombatActionBase::CCombatActionBase @ 0x00858030, CCombatActionBase::SetCombatAnimation @ 0x008574D0 (propagated
@@ -29,11 +30,11 @@ public:
 class CCreatureAction_CastTimeSpell : public CCombatActionBase { public:   // vtable 0x01283E4C
     unsigned char Activate;                 // +0x114 (PDB +0x12c, bool)
     virtual void v00();
-    CCreatureAction_CastTimeSpell(CThingCreatureBase* owner, const CCharString& animName);
+    CCreatureAction_CastTimeSpell(CThingCreatureBase& owner, const CCharString& animName);
 };
 
-CCreatureAction_CastTimeSpell::CCreatureAction_CastTimeSpell(CThingCreatureBase* owner, const CCharString& animName)
-    : CCombatActionBase(*owner, 140, CSoundPair())
+CCreatureAction_CastTimeSpell::CCreatureAction_CastTimeSpell(CThingCreatureBase& owner, const CCharString& animName)
+    : CCombatActionBase(owner, 140, CSoundPair())
     , Activate(1)
 {
     SetCombatAnimation(animName);

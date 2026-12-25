@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_DragonSwoop@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@22@Z
 // CCreatureAction_DragonSwoop::CCreatureAction_DragonSwoop(CThingCreatureBase*, const CCharString&, const C3DVector&, const C3DVector&, const C3DVector&) -- combat action (action code 150, silent sound pair) with the given animation and three swoop points
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4F40, length 143 bytes, `ret 14h` (five arguments). Vtable 0x012887D4.
@@ -32,13 +33,13 @@ public:
 class CCreatureAction_DragonSwoop : public CCombatActionBase { public:   // vtable 0x012887D4
     C3DVector SwoopPoints[3];               // +0x114 (PDB +0x12c)
     virtual void v00();
-    CCreatureAction_DragonSwoop(CThingCreatureBase* owner, const CCharString& animation,
+    CCreatureAction_DragonSwoop(CThingCreatureBase& owner, const CCharString& animation,
                                 const C3DVector& point0, const C3DVector& point1, const C3DVector& point2);
 };
 
-CCreatureAction_DragonSwoop::CCreatureAction_DragonSwoop(CThingCreatureBase* owner, const CCharString& animation,
+CCreatureAction_DragonSwoop::CCreatureAction_DragonSwoop(CThingCreatureBase& owner, const CCharString& animation,
                                                          const C3DVector& point0, const C3DVector& point1, const C3DVector& point2)
-    : CCombatActionBase(*owner, 150, CSoundPair())
+    : CCombatActionBase(owner, 150, CSoundPair())
 {
     SetCombatAnimation(animation);
     SwoopPoints[0] = point0;

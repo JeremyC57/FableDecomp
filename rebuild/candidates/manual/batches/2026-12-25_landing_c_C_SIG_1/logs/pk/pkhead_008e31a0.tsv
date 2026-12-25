@@ -1,0 +1,10 @@
+# leaf ??1CModeDragonHover@NCreatureMode@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAnimFilterBase@@UAE@XZ
+NEQ	NEQ	0041cce4	c	pickany	31	29	n	y	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	00739db0	b,c	pickany	19	19	n	n	??1CAnimFilterOfGroup@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+EQ_AMBIG	EQ	004b6830	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ_AMBIG	EQ	006c4ce0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@XZ
+EQ	EQ	004a9710	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	008d8620	b,c	strong	46	191	n	n	??0CModeDragonFireBeam@NCreatureMode@@QAE@AAVCThing@@@Z
+EQ	EQ	008e3860	t	pickany	43	43	n	n	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z

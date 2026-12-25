@@ -1,0 +1,5 @@
+007266c0.obj ??_7CTCPhysicsNavigator@@6B@ retail 01266314 slots 1 BAD notes 0
+  0 BAD 00727200 ?v000@CTCPhysicsNavigator@@UAEXXZ want ?CTCPhysicsNavigator_scalar_deleting_destructor@@YIPAXPAUCTCPhysicsNavigator@@HI@Z
+  RETAIL_LONGER next dword 00724290 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 89, 1 emitted (our table is short)
+GATE2 BAD

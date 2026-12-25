@@ -1,3 +1,4 @@
+// Leaf: ?Alloc@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z
 #pragma optimize("s",on)
 // NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::Alloc(CThing&) -- factory: new CTCGraphicAppearanceReplaceableMesh(owner)
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4D71, oracle length 29 bytes.
@@ -10,13 +11,18 @@
 // argument, returning the new object (or null). One of 338 bodies of this shape; the class
 // is taken from the constructor's manifest label. sizeof is modelled by an opaque body.
 class CThing;
+class CTCBase;
 
-struct CTCGraphicAppearanceReplaceableMesh {
+namespace NGraphicAppearance {
+class CTCGraphicAppearanceReplaceableMesh { public:
+    static CTCBase* __fastcall Alloc(CThing& thing);
     unsigned char _body[0x20];       // sizeof(CTCGraphicAppearanceReplaceableMesh) = 0x20
-    CTCGraphicAppearanceReplaceableMesh(CThing* owner);                   // 0x007A66A0
+    CTCGraphicAppearanceReplaceableMesh(CThing& owner);                   // 0x007A66A0
 };
+}
 
-CTCGraphicAppearanceReplaceableMesh* __fastcall CTCGraphicAppearanceReplaceableMesh_Alloc(CThing* owner)
+// Naming: ?Alloc@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@SIPAVCTCBase@@AAVCThing@@@Z is the name of this factory in the PDBs (Ego_r and FableWin); the registry at 0x004EE23F calls it by that name.
+CTCBase* __fastcall NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh::Alloc(CThing& thing)
 {
-    return new CTCGraphicAppearanceReplaceableMesh(owner);
+    return (CTCBase*)new NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh(thing);
 }

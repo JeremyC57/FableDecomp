@@ -1,0 +1,4 @@
+# leaf ??1CTCQuestCard@@UAE@XZ  source_a=yes  
+EQ	EQ	004b6b30	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ
+EQ	EQ	004b7d40	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	77	-	n	n	?EmitQuestCardDestructor@?A0x281c023c@@YAXPAVCTCQuestCard@@@Z

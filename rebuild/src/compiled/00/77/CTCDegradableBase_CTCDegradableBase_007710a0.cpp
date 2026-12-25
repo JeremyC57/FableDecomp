@@ -14,8 +14,8 @@
 // Callees: the def's virtual Delete (CIVCountedPointeeBase slot 1, `call [eax+4]`), CTCBase::~CTCBase 0x00686830.
 // Shape: the PDefinition member's inline CDefPointer<T>::~CDefPointer -> Release() from engine/CDefPointer.h (null test,
 //   `--IVRefCount`, Delete at zero, Object = 0).
-// Emission: as in retail's CTCDegradableBarrier TU (0x007710A0 sits before the barrier constructor 0x007710D0 and its deleting
-//   destructor 0x00771120): the barrier constructor emits the vftable, whose deleting destructor calls this one.
+// Emission: a function of this file calls the implicit destructor, so the compiler writes it here. In Fable.exe the deleting destructor 0x00771120
+//   of CTCDegradableBarrier calls it.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"                 // CDefPointer<T> over CDefPointeeBase : CResource : CIVCountedPointeeBase
 #include "engine/CBaseClassNonCopyable.h"       // CBaseClass (polymorphic root) -> CBaseClassNonCopyable
@@ -44,12 +44,9 @@ public:
     CThingPhysical*                   PParentThingPhysical;   // +0x18
 };
 
-class CTCDegradableBarrier : public CTCDegradableBase {     // vtable 0x0126A6A4
-public:
-    CTCDegradableBarrier(CThing& thing);                    // 0x007710D0
-};
-
-CTCDegradableBarrier::CTCDegradableBarrier(CThing& thing)
-    : CTCDegradableBase(thing)
+namespace {
+void EmitDegradableBaseDestructor(CTCDegradableBase* p)
 {
+    p->CTCDegradableBase::~CTCDegradableBase();
+}
 }

@@ -1,0 +1,7 @@
+008bc5e0.obj ??_7?$CIntelligentPointer@VCThingGameObject@@@@6B@ retail 0127b4d8 slots 1 BAD notes 0
+  0 BAD 008bd570 ?v00@?$CIntelligentPointer@VCThingGameObject@@@@UAEXXZ want ??_E?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z;??_G?$CIntelligentPointer@VCThingGameObject@@@@UAEPAXI@Z
+008bc5e0.obj ??_7CCreatureAction_CastWillReclaimUndeadFollower@@6B@ retail 0127d5bc slots 1 BAD notes 0
+  0 BAD 008bdfe0 ?v00@CCreatureAction_CastWillReclaimUndeadFollower@@UAEXXZ want ?CCreatureAction_CastWillReclaimUndeadFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 11, 1 emitted (our table is short)
+GATE2 BAD

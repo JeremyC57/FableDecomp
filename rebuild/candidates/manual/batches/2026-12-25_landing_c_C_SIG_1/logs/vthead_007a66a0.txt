@@ -1,0 +1,17 @@
+007a66a0.obj ??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ retail 0125a170 slots 1 BAD notes 0
+  0 BAD 00bfea08 ?v00@CAGraphicAppearanceComponent@NGraphicAppearance@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+007a66a0.obj ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ retail 0126cb60 slots 1 BAD notes 0
+  BOUND 0126cb60 from the landed bindings; stored by the instruction at 007a66c8, 007a6700
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 007a6760 ?v00@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@WM@AEXXZ want ?OnAppearanceDraw@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAE_NAAVCTCGraphicAppearance@2@ABVCGraphicAppearanceDrawInfo@2@@Z
+  RETAIL_LONGER next dword 007a6690 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+007a66a0.obj ??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@ retail 0126cb7c slots 1 BAD notes 0
+  BOUND 0126cb7c from the landed bindings; stored by the instruction at 007a66c2, 007a66fa
+  BASE CTCBase@@ at offset 0 by the type descriptor
+  0 BAD 007a6df0 ?v00@CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@UAEXXZ want ?ScalarDeletingDestructor@CTCGraphicAppearanceReplaceableMesh@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 22, 1 emitted (our table is short)
+GATE2 BAD

@@ -1,0 +1,6 @@
+# leaf ??1CTCQuestCard@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004b6b30	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ
+EQ	EQ	004b7d40	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+NEQ	NEQ	007026a0	b,c	strong	72	114	n	n	??0CTCQuestCard@@QAE@AAVCThing@@@Z
+EQ	EQ	00702a30	b,c	pickany	30	30	n	n	??_GCTCQuestCard@@UAEPAXI@Z

@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_CastBattleCharge@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@MJ@Z
 // CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase*, const C3DVector&, float, long) -- base CCombatActionBase(owner, 150, zeroed CSoundPair), own vtable (0x0128439C), Override set, Dir copied from the vector, Distance and Level from the arguments, IsZTargetting cleared
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE340, length 123 bytes (+ int3 padding).
@@ -36,12 +37,12 @@ class CCreatureAction_CastBattleCharge : public CCombatActionBase { public:   //
     bool          IsZTargetting;            // +0x12c (PDB +0x144)
     unsigned char _pad12d[3];               // +0x12d
     virtual void v00();
-    CCreatureAction_CastBattleCharge(CThingCreatureBase* owner, const C3DVector& dir, float distance, long level);
+    CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level);
 };
 #pragma pack(pop)
 
-CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase* owner, const C3DVector& dir, float distance, long level)
-    : CCombatActionBase(*owner, 150, CSoundPair())
+CCreatureAction_CastBattleCharge::CCreatureAction_CastBattleCharge(CThingCreatureBase& owner, const C3DVector& dir, float distance, long level)
+    : CCombatActionBase(owner, 150, CSoundPair())
     , Override(true)
     , Dir(dir)
     , Distance(distance)

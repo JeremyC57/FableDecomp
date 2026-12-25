@@ -8,7 +8,7 @@
 //   ForcedMoveToPos +0xa1, {ForcedMoveToPosSet:1, ForcedMoveToPosUsePhysics:1} +0xad.
 // Shape: Navigating (a plain initialiser) is stored before the vtable; AdditionalImpulse is a C3DVector member built by its inline
 //   value constructor (after the vtable, from the shared zero register); the two bits are body assignments (one `and 0FCh`).
-// Leaf: ??0CTCPhysicsNavigator
+// Leaf: ??0CTCPhysicsNavigator@@QAE@AAVCThing@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 class CThing;
 
@@ -29,12 +29,12 @@ struct CTCPhysicsNavigator : CTCPhysicsStandard {
     bool      ForcedMoveToPosSet : 1;       // +0xad bit 0
     bool      ForcedMoveToPosUsePhysics : 1;// +0xad bit 1
     virtual void v000();
-    CTCPhysicsNavigator(CThing* thing);
+    CTCPhysicsNavigator(CThing& thing);
 };
 #pragma pack(pop)
 
-CTCPhysicsNavigator::CTCPhysicsNavigator(CThing* thing)
-    : CTCPhysicsStandard(*thing), Navigating(false), AdditionalImpulse(0.0f, 0.0f, 0.0f)
+CTCPhysicsNavigator::CTCPhysicsNavigator(CThing& thing)
+    : CTCPhysicsStandard(thing), Navigating(false), AdditionalImpulse(0.0f, 0.0f, 0.0f)
 {
     ForcedMoveToPosSet = false;
     ForcedMoveToPosUsePhysics = false;

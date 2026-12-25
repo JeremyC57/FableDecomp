@@ -1,0 +1,12 @@
+006e7630.obj ??_7CScriptGameResourceObjectBase@@6B@ retail 0126008c slots 3 BAD notes 1
+  0 BAD 006e70a0 ??_ECScriptGameResourceObjectBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD retail slot 00000000 is not a code address in .text (our vftable longer than retail?)
+006e7630.obj ??_7CScriptGameResourceObjectMovie@@6B@ retail 01260f00 slots 3 BAD notes 0
+  0 OK 006e7c90 ??_ECScriptGameResourceObjectMovie@@UAEPAXI@Z ??_G bytes EQ (30)
+  2 BAD retail slot 0133fc08 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 006e7d50 is a manifest function start
+006e7630.obj ??_7CScriptGameResourceObjectMovieBase@@6B@ retail 01260ef4 slots 3 BAD notes 1
+  0 BAD 006e7bd0 ??_ECScriptGameResourceObjectMovieBase@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  2 BAD retail slot 0133fbb8 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 006e7c90 is a manifest function start
+GATE2 BAD

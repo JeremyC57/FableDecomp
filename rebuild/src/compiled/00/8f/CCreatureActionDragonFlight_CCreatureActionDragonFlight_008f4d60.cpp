@@ -1,6 +1,6 @@
 // 008f4d60 CCreatureAction_DragonFlight::CCreatureAction_DragonFlight
 // Flags: /O2 /Oy /W3
-// Leaf: ??0CCreatureAction_DragonFlight
+// Leaf: ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVC3DVector@@@Z
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // The dragon-flight action towards a point: base CCombatActionBase(owner, 50, zeroed CSoundPair), FaceTarget off,
 // own vtable, the animation name handed to the base setter. The turn it needs is the bearing to the point minus
@@ -62,16 +62,16 @@ class CCreatureAction_DragonFlight : public CCombatActionBase { public:   // vta
     bool  FaceTarget;                                   // +0x114
     float TurnRate;                                     // +0x118
     virtual void v00();
-    CCreatureAction_DragonFlight(CThingCreatureBase* owner, const CCharString& animName, const C3DVector& target);
+    CCreatureAction_DragonFlight(CThingCreatureBase& owner, const CCharString& animName, const C3DVector& target);
 };
-CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase* owner, const CCharString& animName,
+CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase& owner, const CCharString& animName,
                                                            const C3DVector& target)
-    : CCombatActionBase(*owner, 50, CSoundPair())
+    : CCombatActionBase(owner, 50, CSoundPair())
     , FaceTarget(false)
 {
     SetCombatAnimation(animName);
-    C3DVector facing = owner->GetPhysicsTC()->GetFacing();
-    const C3DVector& position = owner->GetPos();
+    C3DVector facing = owner.GetPhysicsTC()->GetFacing();
+    const C3DVector& position = owner.GetPos();
     float targetBearing = GetBearingInTurns(target.X - position.X, target.Y - position.Y);
     float facingBearing = GetBearingInTurns(facing.X, facing.Y);
     TurnRate = WrapTurnDifference(targetBearing - facingBearing);

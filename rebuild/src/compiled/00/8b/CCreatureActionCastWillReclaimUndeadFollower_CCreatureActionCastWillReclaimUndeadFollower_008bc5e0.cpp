@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_CastWillReclaimUndeadFollower@@QAE@AAVCThingCreatureBase@@AAVCThingGameObject@@@Z
 // CCreatureAction_CastWillReclaimUndeadFollower::CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase*, CThingGameObject*) -- will-spell combat action (action code 150, silent sound pair) holding the undead follower to reclaim, animation "WILL_CAST_FORCE_SPELL_DELIVER"
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BC5E0, length 123 bytes, `ret 8`. Vtable 0x0127D5BC.
 // Callees: CCombatActionBase::CCombatActionBase(owner, actionCode, const CSoundPair&) @ 0x00858030,
@@ -50,12 +51,12 @@ public:
 class CCreatureAction_CastWillReclaimUndeadFollower : public CCombatActionBase { public:   // vtable 0x0127D5BC
     CIntelligentPointer<CThingGameObject> PUndeadFollower;   // +0x114 (PDB +0x12c)
     virtual void v00();
-    CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase* owner, CThingGameObject* follower);
+    CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase& owner, CThingGameObject& follower);
 };
 
-CCreatureAction_CastWillReclaimUndeadFollower::CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase* owner, CThingGameObject* follower)
-    : CCombatActionBase(*owner, 150, CSoundPair())
-    , PUndeadFollower(follower)
+CCreatureAction_CastWillReclaimUndeadFollower::CCreatureAction_CastWillReclaimUndeadFollower(CThingCreatureBase& owner, CThingGameObject& follower)
+    : CCombatActionBase(owner, 150, CSoundPair())
+    , PUndeadFollower(&follower)
 {
     {
         CCharString name("WILL_CAST_FORCE_SPELL_DELIVER", -1);

@@ -1,0 +1,5 @@
+008f4cb0.obj ??_7CCreatureAction_DragonFlight@@6B@ retail 01288544 slots 1 BAD notes 0
+  0 BAD 008f56a0 ?v00@CCreatureAction_DragonFlight@@UAEXXZ want ?CCreatureAction_DragonFlight_scalar_deleting_destructor@@YIPAXPAVCCreatureAction_DragonFlight@@HI@Z
+  RETAIL_LONGER next dword 0099a400 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 73, 1 emitted (our table is short)
+GATE2 BAD

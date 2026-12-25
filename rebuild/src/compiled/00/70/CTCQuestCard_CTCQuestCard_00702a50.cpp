@@ -11,16 +11,17 @@
 // Callees: ??1CCharString@@QAE@XZ 0x0099EAE0 (x5), the def's virtual slot 1 Delete() (CDefPointeeBase, through the vtable),
 //   ??1CTCBase@@UAE@XZ 0x00686830 (tail).
 // Shape: engine/CDefPointer.h's inline ~CDefPointer = Release(): `if (Object) { if (--count == 0) Delete(); Object = 0; }` -- the
-//   `dec dword ptr [ecx+4] ; jne` form with the clearing store inside the non-null arm (as chunk 710's 0x007E0B20). The PDB
-//   constructor ??0CTCQuestCard@@QAE@AAVCThing@@@Z is defined (body not reconstructed) so the TU emits the vtable, ??_G and this
-//   ??1, as retail's TU does.
+//   `dec dword ptr [ecx+4] ; jne` form with the clearing store inside the non-null arm (as chunk 710's 0x007E0B20). A
+//   function of this file calls the implicit destructor, so the compiler writes it here.
 // Layout: engine/CTCQuestCard.h retail opt-in FABLE_RETAIL_CTCQUESTCARD (hdr/ overlay, chunk 713: : CTCBase, real CDefPointer and
 //   CCharString members); engine/CTCBase.h (FABLE_RETAIL_CTCBASE) and engine/CDefPointer.h (FABLE_RETAIL_DEF_CLASS_BASE).
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTCQUESTCARD
 #include "engine/CTCQuestCard.h"
 
-CTCQuestCard::CTCQuestCard(CThing& thing)                  // 0x007026A0 (emission only: body not reconstructed here)
-    : CTCBase(thing)
+namespace {
+void EmitQuestCardDestructor(CTCQuestCard* p)
 {
+    p->CTCQuestCard::~CTCQuestCard();
+}
 }

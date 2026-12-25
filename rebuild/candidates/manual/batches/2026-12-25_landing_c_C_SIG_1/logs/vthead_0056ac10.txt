@@ -1,0 +1,5 @@
+0056ac10.obj ??_7CTCBoastUI@@6B@ retail 0124dcfc slots 1 BAD notes 0
+  0 BAD 0056e410 ?v00@CTCBoastUI@@UAEXXZ want ?ScalarDeletingDestructor@CTCBoastUI@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00686960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 26, 1 emitted (our table is short)
+GATE2 BAD

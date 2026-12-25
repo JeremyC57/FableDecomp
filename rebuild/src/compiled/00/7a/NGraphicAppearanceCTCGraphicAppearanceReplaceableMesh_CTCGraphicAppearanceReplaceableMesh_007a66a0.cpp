@@ -10,7 +10,7 @@
 // Shape: the three plain initialisers are scheduled BEFORE the derived vtable stores, the def pointer (a member
 // object with an inline constructor) after them; the zeroes share one register (`xor ecx,ecx`).
 // The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model.
-// Leaf: ??0CTCGraphicAppearanceReplaceableMesh
+// Leaf: ??0CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -64,11 +64,11 @@ class CTCGraphicAppearanceReplaceableMesh : public CTCBase, public CAGraphicAppe
     CPrimitive*                     PrimHandle;         // +0x18
     CDefPointer_CReplaceableMeshDef PDef;               // +0x1c
     virtual void v00();
-    CTCGraphicAppearanceReplaceableMesh(CThing* owner);
+    CTCGraphicAppearanceReplaceableMesh(CThing& owner);
 };
 
-CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing* owner)
-    : CTCBase(*owner), CAGraphicAppearanceComponent(), Replaced(false), MeshIndex(0), PrimHandle(0), PDef()
+CTCGraphicAppearanceReplaceableMesh::CTCGraphicAppearanceReplaceableMesh(CThing& owner)
+    : CTCBase(owner), CAGraphicAppearanceComponent(), Replaced(false), MeshIndex(0), PrimHandle(0), PDef()
 {
     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
 }

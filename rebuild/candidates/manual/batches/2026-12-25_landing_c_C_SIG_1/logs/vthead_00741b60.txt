@@ -1,0 +1,11 @@
+00741b60.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00741b60.obj ??_7CAnimFilterOfGroup@@6B@ retail 01267568 slots 1 BAD notes 0
+  0 BAD 0073e940 ?v00@CAnimFilterOfGroup@@UAEXXZ want ??RCAnimFilterOfGroup@@UBE_NABVCAnimationEntry@@@Z
+  RETAIL_LONGER next dword 0073e9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+00741b60.obj ??_7CModeDragonHover@NCreatureMode@@6B@ retail 0126845c slots 1 BAD notes 0
+  0 BAD 00741c10 ?v00@CModeDragonHover@NCreatureMode@@UAEXXZ want ?CModeDragonHover_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z
+  RETAIL_LONGER next dword 00741bf0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 5, 1 emitted (our table is short)
+GATE2 BAD

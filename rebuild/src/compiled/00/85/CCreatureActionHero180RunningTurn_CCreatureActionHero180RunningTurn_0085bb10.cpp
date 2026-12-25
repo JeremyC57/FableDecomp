@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureActionHero180RunningTurn@@QAE@AAVCThingCreatureBase@@ABVC3DVector@@@Z
 // CCreatureActionHero180RunningTurn::CCreatureActionHero180RunningTurn(CThingCreatureBase*, const C3DVector&) -- base CCombatActionBase(owner, 1, zeroed CSoundPair), own vtable (0x0127655C), RequiredFacing copied from the argument
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0085BB10, length 80 bytes.
@@ -28,11 +29,11 @@ class CCombatActionBase { public:                  // retail sizeof 0x114 (the P
 class CCreatureActionHero180RunningTurn : public CCombatActionBase { public:   // vtable 0x0127655C
     C3DVector RequiredFacing;               // +0x114
     virtual void v00();
-    CCreatureActionHero180RunningTurn(CThingCreatureBase* owner, const C3DVector& requiredFacing);
+    CCreatureActionHero180RunningTurn(CThingCreatureBase& owner, const C3DVector& requiredFacing);
 };
 
-CCreatureActionHero180RunningTurn::CCreatureActionHero180RunningTurn(CThingCreatureBase* owner, const C3DVector& requiredFacing)
-    : CCombatActionBase(*owner, 1, CSoundPair())
+CCreatureActionHero180RunningTurn::CCreatureActionHero180RunningTurn(CThingCreatureBase& owner, const C3DVector& requiredFacing)
+    : CCombatActionBase(owner, 1, CSoundPair())
     , RequiredFacing(requiredFacing)
 {
 }

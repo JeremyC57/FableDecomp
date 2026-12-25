@@ -1,5 +1,5 @@
 // CTCFineDialogue::CTCFineDialogue(CThing* thing) -- CTCBase(thing), own vtable, give the player the chance to pay, not waiting for confirmation, then join the global update list
-// Leaf: ??0CTCFineDialogue
+// Leaf: ??0CTCFineDialogue@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -32,11 +32,11 @@ class CTCFineDialogue : public CTCBase { public:                    // vtable 0x
     bool        WaitingForConfirmation;                     // +0x15
     CTCVillage* Village;                                    // +0x18
     virtual void v00();
-    CTCFineDialogue(CThing* thing);
+    CTCFineDialogue(CThing& thing);
 };
 
-CTCFineDialogue::CTCFineDialogue(CThing* thing)
-    : CTCBase(*thing)
+CTCFineDialogue::CTCFineDialogue(CThing& thing)
+    : CTCBase(thing)
     , GivePlayerChanceToPayFine(true)
     , WaitingForConfirmation(false)
 {

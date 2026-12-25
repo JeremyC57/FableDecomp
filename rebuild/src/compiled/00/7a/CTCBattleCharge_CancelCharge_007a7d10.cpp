@@ -6,15 +6,14 @@
 // is CTCSpecialAbilities::CancelCurrentMutexAbility 0x0072B693 (the name CancelCharge is descriptive).
 class CThing;
 class CThingCreatureBase;
-class CTCBattleCharge {
+class CTCBattleCharge { private: void FinishMove(CThingCreatureBase& creature, bool hitSomething);   // 0x007A7BF0
 public:
     void*   __vftable;                                   // +0x00
     CThing* Thing;                                       // +0x04 CTCBase owner
-    void FinishMove(CThingCreatureBase* creature, bool hitSomething);   // 0x007A7BF0
     void CancelMove();
 };
 
 void CTCBattleCharge::CancelMove()
 {
-    FinishMove((CThingCreatureBase*)Thing, false);
+    FinishMove(*(CThingCreatureBase*)Thing, false);
 }

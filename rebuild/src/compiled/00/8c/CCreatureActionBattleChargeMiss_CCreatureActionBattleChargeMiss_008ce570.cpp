@@ -1,5 +1,5 @@
 // CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase*, CIntelligentPointer<CThing>, CIntelligentPointer<CThing>) -- base CCombatActionBase(owner, 145, zeroed sound), copy the two by-value thing pointers into the members, animation "ST_BATTLE_CHARGE_MISS"
-// Leaf: ??0CCreatureAction_BattleChargeMiss
+// Leaf: ??0CCreatureAction_BattleChargeMiss@@QAE@AAVCThingCreatureBase@@V?$CIntelligentPointer@VCThing@@@@1@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CE570, length 182 bytes (+ int3 padding), `ret 14h` (owner + two 8-byte by-value pointers).
 // Vtable 0x012847c4 (own class); CIntelligentPointer<CThing> vtable 0x01238C6C.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CBaseIntelligentPointer
@@ -56,11 +56,11 @@ class CCreatureAction_BattleChargeMiss : public CCombatActionBase { public:   //
     CIntelligentPointer<CThing> Left;    // +0x114 (PDB +0x12c)
     CIntelligentPointer<CThing> Right;   // +0x11c (PDB +0x134)
     virtual void v00();
-    CCreatureAction_BattleChargeMiss(CThingCreatureBase* owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);
+    CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right);
 };
 
-CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase* owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right)
-    : CCombatActionBase(*owner, 145, CSoundPair())
+CCreatureAction_BattleChargeMiss::CCreatureAction_BattleChargeMiss(CThingCreatureBase& owner, CIntelligentPointer<CThing> left, CIntelligentPointer<CThing> right)
+    : CCombatActionBase(owner, 145, CSoundPair())
     , Left(left)
     , Right(right)
 {

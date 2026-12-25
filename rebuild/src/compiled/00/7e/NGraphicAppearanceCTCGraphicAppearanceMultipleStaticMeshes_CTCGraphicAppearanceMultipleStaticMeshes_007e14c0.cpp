@@ -13,7 +13,7 @@
 // because they belong to member objects with inline constructors (the vector and the def pointer); the
 // register call passes the component base pointer kept from the vtable store (`lea eax,[esi+0Ch]`).
 // The engine header CTCBase.h is a flattened POD (`void* __vftable`), unusable as a polymorphic base: local model.
-// Leaf: ??0CTCGraphicAppearanceMultipleStaticMeshes
+// Leaf: ??0CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -72,11 +72,11 @@ struct CTCGraphicAppearanceMultipleStaticMeshes : CTCBase, CAGraphicAppearanceCo
     CRetailVector_CPrimitivePtr     PrimHandles;        // +0x10
     CDefPointer_CMultiStaticMeshDef PDef;               // +0x1c
     virtual void v00();
-    CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner);
+    CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner);
 };
 
-CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing* owner)
-    : CTCBase(*owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
+CTCGraphicAppearanceMultipleStaticMeshes::CTCGraphicAppearanceMultipleStaticMeshes(CThing& owner)
+    : CTCBase(owner), CAGraphicAppearanceComponent(), PrimHandles(), PDef()
 {
     ParentThing->PTCGraphicAppearance->RegisterComponent(this);
 }

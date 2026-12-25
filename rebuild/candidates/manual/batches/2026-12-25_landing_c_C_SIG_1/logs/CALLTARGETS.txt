@@ -1,0 +1,6 @@
+stand-in 0077c3e0 -> 004bd390 ?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceCom | home self ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAG
+stand-in 007a66a0 -> 004bd390 ?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceCom | home self ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAG
+stand-in 007e14c0 -> 004bd390 ?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceCom | home self ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAG
+stand-in 008c2cb0 -> 008bbba0 ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@ | home self ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@PAVCThingCreatureBase@@
+stand-in 008e8760 -> 0073ac50 ?FrameUpdate@CModeBase@@QAEXXZ | home self ?FrameUpdate@CModeBase@CTCCreatureModeManager@@UAEXXZ
+CALLTARGETS C_SIG_1: 378 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

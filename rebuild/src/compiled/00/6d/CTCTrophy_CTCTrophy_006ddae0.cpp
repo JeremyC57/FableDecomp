@@ -1,5 +1,5 @@
 // CTCTrophy::CTCTrophy(CThing*) -- trophy thing component: CTCBase(parent), null def pointer, no deed handle, zeroed minigame counters, two empty witness lists, cleared wait flags, Mountable = true; then force a frame update on a parent that is not yet flagged
-// Leaf: ??0CTCTrophy
+// Leaf: ??0CTCTrophy@@QAE@AAVCThing@@@Z
 // Naming (NF449 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z (was ??0CTCBase@@QAE@PAVCThing@@@Z)
@@ -72,11 +72,11 @@ class CTCTrophy : public CTCBase { public:
     long                   CurrentInstructionsPage;         // +0x44
     bool                   Mountable;              // +0x48
     virtual void v00();                            // own vtable 0x0125FC54
-    CTCTrophy(CThing* parent);
+    CTCTrophy(CThing& parent);
 };
 
-CTCTrophy::CTCTrophy(CThing* parent)
-    : CTCBase(*parent)
+CTCTrophy::CTCTrophy(CThing& parent)
+    : CTCBase(parent)
     , NonMinigameDeedHandle(-1)
     , MinigameInProgress(false)
     , BestWitnessesAheadToDate(0)
@@ -94,6 +94,6 @@ CTCTrophy::CTCTrophy(CThing* parent)
     , CurrentInstructionsPage(0)
     , Mountable(true)
 {
-    if (parent->m_pState && !(parent->m_pState->m_flags & 2))
-        parent->SetForceFrameUpdate(true);
+    if (parent.m_pState && !(parent.m_pState->m_flags & 2))
+        parent.SetForceFrameUpdate(true);
 }

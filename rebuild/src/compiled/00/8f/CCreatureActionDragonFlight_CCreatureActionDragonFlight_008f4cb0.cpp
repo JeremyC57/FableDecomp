@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@ABVCCharString@@@Z
 // CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase*, const CCharString&) -- base CCombatActionBase(owner, 50, zeroed CSoundPair), FaceTarget and TurnRate cleared (shared zero register ebx), own vtable, then the animation name handed to the base setter
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008F4CB0, length 80 bytes.
 // Callees: CCombatActionBase::CCombatActionBase @ 0x00858030, CCombatActionBase::SetCombatAnimation @ 0x008574D0 (propagated
@@ -30,11 +31,11 @@ class CCreatureAction_DragonFlight : public CCombatActionBase { public:   // vta
     unsigned char FaceTarget;               // +0x114 (PDB +0x12c, bool)
     float         TurnRate;                 // +0x118 (PDB +0x130)
     virtual void v00();
-    CCreatureAction_DragonFlight(CThingCreatureBase* owner, const CCharString& animName);
+    CCreatureAction_DragonFlight(CThingCreatureBase& owner, const CCharString& animName);
 };
 
-CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase* owner, const CCharString& animName)
-    : CCombatActionBase(*owner, 50, CSoundPair())
+CCreatureAction_DragonFlight::CCreatureAction_DragonFlight(CThingCreatureBase& owner, const CCharString& animName)
+    : CCombatActionBase(owner, 50, CSoundPair())
     , FaceTarget(0)
     , TurnRate(0)
 {

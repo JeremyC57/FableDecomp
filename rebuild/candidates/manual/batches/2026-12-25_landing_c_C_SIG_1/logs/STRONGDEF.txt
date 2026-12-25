@@ -1,0 +1,2 @@
+HEAD	008530b0 (pickany) v 0x00852490 (strong): ??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z
+HEAD	00853190 (pickany) v 0x00852490 (strong): ??0CScriptModuleSelfTerminateBase@NCameraModes@@QAE@J@Z

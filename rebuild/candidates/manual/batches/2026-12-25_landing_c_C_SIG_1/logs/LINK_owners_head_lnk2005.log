@@ -1,0 +1,1 @@
+0077c7e0.obj : error LNK2005: "public: __thiscall NGraphicAppearance::CTCGraphicAppearanceSprite::CTCGraphicAppearanceSprite(class CThing *)" (??0CTCGraphicAppearanceSprite@NGraphicAppearance@@QAE@PAVCThing@@@Z) already defined in 0077c3e0.obj

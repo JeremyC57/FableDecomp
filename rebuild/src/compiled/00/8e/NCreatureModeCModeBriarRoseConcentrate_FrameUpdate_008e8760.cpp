@@ -49,7 +49,7 @@ class CCreatureAction_CastWillDrainLifeSpell : public CCombatActionBase { public
     unsigned char _spell[0x08];
 };
 class CCreatureAction_BriarRoseConcentrateOutof : public CCreatureAction_CastWillDrainLifeSpell { public:
-    CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase* owner, CThingCreatureBase* target);   // 0x008C2CB0
+    CCreatureAction_BriarRoseConcentrateOutof(CThingCreatureBase& owner, CThingCreatureBase& target);   // 0x008C2CB0
 };
 
 struct CModeBase {                         // CTCCreatureModeManager::CModeBase, retail 0x1c
@@ -87,7 +87,7 @@ void NCreatureMode::CModeBriarRoseConcentrate::FrameUpdate()
             return;
         if (PTarget.Get() != 0 && !PTarget.Get()->IsDead()) {
             CThingCreatureBase* owner = ParentThing;
-            bool started = owner->SetCurrentAction(CCreatureAction_BriarRoseConcentrateOutof(owner, PTarget.Get()));
+            bool started = owner->SetCurrentAction(CCreatureAction_BriarRoseConcentrateOutof(*owner, *PTarget.Get()));
             if (started)
                 return;
         }

@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleOpenChest::CScriptModuleOpenChest(const CThing* creature, const CThing* chest, long duration) -- constructor: the self-terminating base for `duration` frames, then PCreature and PChest pointed at the two things
-// Leaf: ??0CScriptModuleOpenChest
+// Leaf: ??0CScriptModuleOpenChest@NCameraModes@@QAE@ABVCThing@@0J@Z
 // Naming (NF450 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration; the ctor is reached by implicit base initialisation (no call-site edit); r449a
@@ -63,11 +63,11 @@ struct CScriptModuleOpenChest : CScriptModuleSelfTerminateBase {   // vtable 0x0
     C3DVector AxisX;                                 // +0x88
     C3DVector AxisY;                                 // +0x94
     virtual void v00();
-    CScriptModuleOpenChest(const CThing* creature, const CThing* chest, long duration);
+    CScriptModuleOpenChest(const CThing& creature, const CThing& chest, long duration);
 };
 
-CScriptModuleOpenChest::CScriptModuleOpenChest(const CThing* creature, const CThing* chest, long duration)
-    : CScriptModuleSelfTerminateBase(duration), PCreature(creature), PChest(chest)
+CScriptModuleOpenChest::CScriptModuleOpenChest(const CThing& creature, const CThing& chest, long duration)
+    : CScriptModuleSelfTerminateBase(duration), PCreature(&creature), PChest(&chest)
 {
 }
 

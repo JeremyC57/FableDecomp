@@ -1,0 +1,11 @@
+# leaf ??_GCTCQuestCard@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCThingBaseDef@@@@QBEPBVCThingBaseDef@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	?Get@?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+EQ	EQ	004b6b30	b,c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCQuestCardDef@@@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??D?$CDefPointer@$$CBVCThingBaseDef@@@@QBEABVCThingBaseDef@@XZ
+EQ	EQ	004b7d40	b,c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCQuestCardDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@$$CBVCQuestCardDef@@@@QBEPBVCQuestCardDef@@XZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?PeekBaseDef@CThing@@QBEABVCThingBaseDef@@XZ
+EQ	EQ	007026a0	b,c	strong	114	114	n	n	??0CTCQuestCard@@QAE@AAVCThing@@@Z
+EQ	EQ	00702a50	a,b	pickany	75	75	y	y	??1CTCQuestCard@@UAE@XZ

@@ -1,6 +1,6 @@
 // CCreatureAction_FinishHealLifeSpell::CCreatureAction_FinishHealLifeSpell(CThingCreatureBase*, bool) -- base CCombatActionBase(owner, 145, zeroed CSoundPair), own vtable (0x0127CD34), then SetAnimationName("ST_RELEASE_HEAL_SELF" when healing self, else "ST_RELEASE_HEAL")
 // Label: the manifest row says CCreatureAction_BuildHealLifeSpell (propagated); the stored vtable 0x0127CD34 is CCreatureAction_FinishHealLifeSpell (rtti-vtables.tsv).
-// Leaf: ??0CCreatureAction_FinishHealLifeSpell
+// Leaf: ??0CCreatureAction_FinishHealLifeSpell@@QAE@AAVCThingCreatureBase@@_N@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008BBEB0, length 110 bytes (+ int3 padding).
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) @ 0x00858030,
 // CCharString::CCharString(const char*, long) @ 0x0099EBF0, CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0,
@@ -34,11 +34,11 @@ public:
 
 class CCreatureAction_FinishHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CD34; sizeof 0x114 (no members of its own)
     virtual void v00();
-    CCreatureAction_FinishHealLifeSpell(CThingCreatureBase* owner, bool healSelf);
+    CCreatureAction_FinishHealLifeSpell(CThingCreatureBase& owner, bool healSelf);
 };
 
-CCreatureAction_FinishHealLifeSpell::CCreatureAction_FinishHealLifeSpell(CThingCreatureBase* owner, bool healSelf)
-    : CCombatActionBase(*owner, 145, CSoundPair())
+CCreatureAction_FinishHealLifeSpell::CCreatureAction_FinishHealLifeSpell(CThingCreatureBase& owner, bool healSelf)
+    : CCombatActionBase(owner, 145, CSoundPair())
 {
     SetCombatAnimation(healSelf ? "ST_RELEASE_HEAL_SELF" : "ST_RELEASE_HEAL");
 }

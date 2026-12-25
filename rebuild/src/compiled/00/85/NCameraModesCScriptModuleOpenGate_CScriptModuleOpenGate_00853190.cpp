@@ -1,5 +1,5 @@
 // NCameraModes::CScriptModuleOpenGate::CScriptModuleOpenGate(const CThing* gate, long duration) -- constructor: the self-terminating base for `duration` frames, then PGate pointed at the gate
-// Leaf: ??0CScriptModuleOpenGate
+// Leaf: ??0CScriptModuleOpenGate@NCameraModes@@QAE@ABVCThing@@J@Z
 // Naming (NF450 gen, 2026-11-25): callee-only respell of this row's base / member construct calls to the PDB constructor spelling
 //   (T1 tracker; target self rows' Leaf): the row's own bodiless model ctor takes the PDB parameter types, call sites pass *x:
 //   0x005ED070 ??0CScriptModuleBase@NCameraModes@@QAE@XZ (was ??0CScriptModuleBase@@QAE@XZ); the model class is wrapped in namespace NCameraModes (PDB scope) with a using-declaration; the ctor is reached by implicit base initialisation (no call-site edit); r449a
@@ -54,11 +54,11 @@ struct CScriptModuleOpenGate : CScriptModuleSelfTerminateBase {   // vtable 0x01
     C3DVector                       Pos;             // +0x5c
     C3DVector                       DeltaPos;        // +0x68
     virtual void v00();
-    CScriptModuleOpenGate(const CThing* gate, long duration);
+    CScriptModuleOpenGate(const CThing& gate, long duration);
 };
 
-CScriptModuleOpenGate::CScriptModuleOpenGate(const CThing* gate, long duration)
-    : CScriptModuleSelfTerminateBase(duration), PGate(gate)
+CScriptModuleOpenGate::CScriptModuleOpenGate(const CThing& gate, long duration)
+    : CScriptModuleSelfTerminateBase(duration), PGate(&gate)
 {
 }
 
