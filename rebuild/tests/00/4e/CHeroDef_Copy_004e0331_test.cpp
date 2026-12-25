@@ -1,45 +1,41 @@
-#include <stdio.h>
-
-struct Base {
-    int pad[10];
-    int m28;
-    int m2c;
-    int baseMarker;
+// behaviour test for 0x004E0331: CHeroDef::Copy assigns the base part once, then each of the 2 members, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
+// The pass text is the PassPattern of the catalog entry.
+#include <cstdio>
+enum EHeroTrainingStatus { EHeroTrainingStatus_Low = 0, EHeroTrainingStatus_High = 0x7fffffff };
+static int g_baseCopies = 0;
+class CDefClassBase { public:
+    unsigned char bytes[0x28];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x28; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-
-struct HeroDef {
-    int pad[10];
-    int m28;
-    int m2c;
-    int baseMarker;
+class CHeroDef : public CDefClassBase { public:
+    long DefaultTitle;
+    EHeroTrainingStatus DefaultHeroTrainingStatus;
+    void Copy(const CDefClassBase* other);
 };
-
-static void BaseCopy(HeroDef* self, HeroDef const* src)
+void CHeroDef::Copy(const CDefClassBase* other)
 {
-    self->baseMarker = src->baseMarker;
-}
-
-static void HeroCopy(HeroDef* self, HeroDef const* src)
-{
-    BaseCopy(self, src);
-    self->m28 = src->m28;
-    self->m2c = src->m2c;
+    const CHeroDef& source = *(const CHeroDef*)other;
+    CDefClassBase::operator=(source);
+    DefaultTitle = source.DefaultTitle;
+    DefaultHeroTrainingStatus = source.DefaultHeroTrainingStatus;
 }
 
 int main()
 {
-    HeroDef s, d;
-    for (int i = 0; i < 10; i++) { s.pad[i] = 0; d.pad[i] = -1; }
-    s.m28 = 0x11112222;
-    s.m2c = 0x33334444;
-    s.baseMarker = 0x55556666;
-    d.m28 = d.m2c = d.baseMarker = 0;
-
-    HeroCopy(&d, &s);
-
-    if (d.m28 == 0x11112222 && d.m2c == 0x33334444 && d.baseMarker == 0x55556666)
-        printf("COPY_OK\n");
-    else
-        printf("COPY_FAIL\n");
+    CHeroDef a, b;
+    int i;
+    for (i = 0; i < 0x28; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.DefaultTitle = 4660; a.DefaultHeroTrainingStatus = (EHeroTrainingStatus)4;
+    b.DefaultTitle = 0; b.DefaultHeroTrainingStatus = (EHeroTrainingStatus)0;
+    CHeroDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x28; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.DefaultTitle != a.DefaultTitle || b.DefaultHeroTrainingStatus != a.DefaultHeroTrainingStatus) ok = 0;
+    if (before.DefaultTitle != a.DefaultTitle || before.DefaultHeroTrainingStatus != a.DefaultHeroTrainingStatus) ok = 0;
+    if (!ok) { std::printf("004e0331_TEST FAIL\n"); return 1; }
+    std::printf("COPY_OK\n");
     return 0;
 }

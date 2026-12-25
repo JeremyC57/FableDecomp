@@ -1,0 +1,8 @@
+# leaf ??0CLightDef@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	004048e0	b	pickany	3	3	n	n	??0CRGBColour@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004d7c97	b,c	pickany	34	34	n	y	??_GCLightDef@@UAEPAXI@Z
+EQ	EQ	004d7c73	b	strong	36	36	n	n	?Alloc@CLightDef@@SIPAVCDefClassBase@@XZ

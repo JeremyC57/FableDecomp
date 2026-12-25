@@ -1,0 +1,8 @@
+# leaf ??_GCSummonableCreatureDef@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefPointeeBase@@UAE@XZ
+EQ	EQ	0042d9a0	c	pickany	36	36	n	y	??_GCDefPointeeBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CDefClassBase@@UAE@XZ
+EQ	EQ	0042d9d0	b,c	pickany	9	9	n	n	??0CDefString@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??1CSubDefClassBase@@UAE@XZ
+EQ	EQ	004d4c3e	a2,b	pickany	22	22	n	n	??0CSummonableCreatureDef@@QAE@XZ
+EQ	EQ	004d885e	b,c	strong	22	22	n	n	?Alloc@CSummonableCreatureDef@@SIPAVCDefClassBase@@XZ

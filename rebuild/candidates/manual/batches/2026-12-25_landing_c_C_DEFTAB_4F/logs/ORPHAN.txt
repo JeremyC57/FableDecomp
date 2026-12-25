@@ -1,0 +1,40 @@
+orphan check: 34 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13876 live self addresses added)
+orphan check: 34 symbols lose their last address
+orphan check: 35 landed candidate objects
+orphan check: 1 names no text rule can read, candidates from the symbol cache only: @BaseCopy@12
+orphan check: preprocessor cache 35 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 35 hits (0 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ?CAbilityDef_Copy@@YIXPAVCAbilityDef@@PAXPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CAreaOfEffectAttackDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CBalverineBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCameraModeDef_GetSizeofClass@@YIKPAVCCameraModeDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCameraModeDef_scalar_deleting_destructor@@YIPAXPAVCCameraModeDef@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCoinGameObstacleDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CDrunkennessDef_Copy@@YIXPAVCDrunkennessDef@@HPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CEnemyDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CExplosiveTrailDef_GetSizeofClass@@YIKPBVCExplosiveTrailDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CExpressionSubDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CFireballSpellLevelDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CGoldDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CHairCardDef_Copy@@YIXPAVCHairCardDef@@H0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHairCardDef_Transfer@@YIXPAVCHairCardDef@@HAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CHeroDef_Copy@@YIXPAVCHeroDef@@HPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CLightDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CNymphDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CReadableDef_Copy@@YIXPAVCReadableDef@@HPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CReadableDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CSimBuildingDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSpecialAbilitiesDrainLifeDataDef_Copy@@YIXPAVCSpecialAbilitiesDrainLifeDataDef@@HPBV1@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CSummonableCreatureDef_Copy@@YIXPAVCSummonableCreatureDef@@PAXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernDef_Copy@@YIXPAVCTavernDef@@HPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CTavernGameCoinBaseDef_GetSizeofClass@@YIHXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CThunderBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CWhisperBattleDef_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CBoastingPodiumDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CGiftDef@@QAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CExplosiveTrailDefPersist@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CTavernDef_Methods@@QAEXPAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?g_CSummonableCreatureDef_vftable@@3QAXA: 0 landed objects define or reference it, 0 not cleared
+  @BaseCopy@12: 0 landed objects define or reference it, 0 not cleared

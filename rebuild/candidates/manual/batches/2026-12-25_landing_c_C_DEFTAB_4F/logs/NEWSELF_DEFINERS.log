@@ -1,0 +1,55 @@
+orphan check: 51 symbols to census (--symbols)
+orphan check: 3858 landed candidate objects
+orphan check: preprocessor cache 3957 hits, 173 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 3854 hits (272 of them thin rows read from their unit), 4 compiled ($S/orphan_cache)
+  ??0CFireballSpellLevelDef@@QAE@XZ: 2 landed objects define or reference it, 2 not cleared
+  ??0CSummonableCreatureDef@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCAreaOfEffectAttackDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCBalverineBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCCameraModeDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSimBuildingDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCSummonableCreatureDef@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCThunderBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCWhisperBattleDef@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Copy@CAbilityDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CBoastingPodiumDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CDrunkennessDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CGiftDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CHairCardDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CHeroDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CReadableDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CResurrectionItemDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CSpecialAbilitiesDrainLifeDataDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CSpecialAbilitiesForcePushDataDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CSummonableCreatureDef@@UAEXPBVCDefClassBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Copy@CTavernDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CTavernTableDef@@UAEXPBVCDefClassBase@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Copy@CWhisperBattleDef@@UAEXPBVCDefClassBase@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CCameraModeDef@@UAEKXZ: 1 landed objects define or reference it, 1 not cleared
+  ?GetSizeofClass@CCoinGameObstacleDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CEnemyDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CExplosiveTrailDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CExpressionSubDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CFireballSpellLevelDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CGoldDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CLightDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CNymphDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CReadableDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CTavernDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?GetSizeofClass@CTavernGameCoinBaseDef@@UAEKXZ: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CAreaOfEffectAttackDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CBalverineBattleDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CCreatureNavigationDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CExplosiveTrailDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CGiftDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CHairCardDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CHeroDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CHeroSpecialMovementDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CReadableDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CSmokeGeneratorDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CSummonableCreatureDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CTavernDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared
+  ?Transfer@CTeleporterDef@@UAEXAAVCPersistContext@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Transfer@CThunderBattleDef@@UAEXAAVCPersistContext@@@Z: 1 landed objects define or reference it, 1 not cleared
+  ?Transfer@CTimeAppearanceFadeDef@@UAEXAAVCPersistContext@@@Z: 2 landed objects define or reference it, 2 not cleared

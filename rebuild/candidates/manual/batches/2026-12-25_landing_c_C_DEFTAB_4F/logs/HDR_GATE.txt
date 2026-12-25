@@ -1,0 +1,49 @@
+NOTE	rebuild/tests/00/45/CHairCardDef_Transfer_00452b04_test.cpp: gains SHARED_HEADER_AVAILABLE CHairCardDef (engine/CHairCardDef.h)
+NOTE	rebuild/tests/00/45/CHairCardDef_Transfer_00452b04_test.cpp: 2 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/45/CSpecialAbilitiesDrainLifeDataDef_Copy_00453aae_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CSpecialAbilitiesForcePushDataDef_Copy_00453ac7_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CSpecialAbilitiesForcePushDataDef_Copy_00453ac7_test.cpp: gains SHARED_HEADER_AVAILABLE CSpecialAbilitiesForcePushDataDef (engine/CSpecialAbilitiesForcePushDataDef.h)
+NOTE	rebuild/tests/00/45/CHairCardDef_Copy_00453dc7_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CHairCardDef_Copy_00453dc7_test.cpp: gains SHARED_HEADER_AVAILABLE CHairCardDef (engine/CHairCardDef.h)
+NOTE	rebuild/tests/00/45/CAbilityDef_Copy_004540d3_test.cpp: gains SHARED_HEADER_AVAILABLE CAbilityDef (engine/CAbilityDef.h)
+NOTE	rebuild/tests/00/45/CAbilityDef_Copy_004540d3_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/45/CSimBuildingDef_Transfer_00459704_test.cpp: gains SHARED_HEADER_AVAILABLE CSimBuildingDef (engine/CSimBuildingDef.h)
+NOTE	rebuild/tests/00/4d/CSmokeGeneratorDef_Transfer_004dd9dd_test.cpp: gains SHARED_HEADER_AVAILABLE CSmokeGeneratorDef (engine/CSmokeGeneratorDef.h)
+NOTE	rebuild/tests/00/4d/CSmokeGeneratorDef_Transfer_004dd9dd_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CCreatureNavigationDef_Transfer_004dd9fe_test.cpp: gains SHARED_HEADER_AVAILABLE CCreatureNavigationDef (engine/CCreatureNavigationDef.h)
+NOTE	rebuild/tests/00/4d/CCreatureNavigationDef_Transfer_004dd9fe_test.cpp: 3 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CHeroDef_Transfer_004ddeaa_test.cpp: gains SHARED_HEADER_AVAILABLE CHeroDef (engine/CHeroDef.h)
+NOTE	rebuild/tests/00/4d/CHeroDef_Transfer_004ddeaa_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CTimeAppearanceFadeDef_Transfer_004de50c_test.cpp: gains SHARED_HEADER_AVAILABLE CTimeAppearanceFadeDef (engine/CTimeAppearanceFadeDef.h)
+NOTE	rebuild/tests/00/4d/CTimeAppearanceFadeDef_Transfer_004de50c_test.cpp: 3 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CGiftDef_Transfer_004de545_test.cpp: gains SHARED_HEADER_AVAILABLE CGiftDef (engine/CGiftDef.h)
+NOTE	rebuild/tests/00/4d/CGiftDef_Transfer_004de545_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CSummonableCreatureDef_Transfer_004de891_test.cpp: gains SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+NOTE	rebuild/tests/00/4d/CSummonableCreatureDef_Transfer_004de891_test.cpp: gains SHARED_HEADER_AVAILABLE CSummonableCreatureDef (engine/CSummonableCreatureDef.h)
+NOTE	rebuild/tests/00/4d/CSummonableCreatureDef_Transfer_004de891_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CTavernDef_Transfer_004de9f3_test.cpp: gains SHARED_HEADER_AVAILABLE CTavernDef (engine/CTavernDef.h)
+NOTE	rebuild/tests/00/4d/CTavernDef_Transfer_004de9f3_test.cpp: 2 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4d/CTeleporterDef_Transfer_004def0f_test.cpp: gains SHARED_HEADER_AVAILABLE CPersistContext (engine/CPersistContext.h)
+NOTE	rebuild/tests/00/4d/CTeleporterDef_Transfer_004def0f_test.cpp: gains SHARED_HEADER_AVAILABLE CTeleporterDef (engine/CTeleporterDef.h)
+NOTE	rebuild/tests/00/4d/CHeroSpecialMovementDef_Transfer_004def3d_test.cpp: gains SHARED_HEADER_AVAILABLE CHeroSpecialMovementDef (engine/CHeroSpecialMovementDef.h)
+NOTE	rebuild/tests/00/4d/CHeroSpecialMovementDef_Transfer_004def3d_test.cpp: 3 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4e/CHeroDef_Copy_004e0331_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CHeroDef_Copy_004e0331_test.cpp: gains SHARED_HEADER_AVAILABLE CHeroDef (engine/CHeroDef.h)
+NOTE	rebuild/tests/00/4e/CGiftDef_Copy_004e077d_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CGiftDef_Copy_004e077d_test.cpp: gains SHARED_HEADER_AVAILABLE CGiftDef (engine/CGiftDef.h)
+NOTE	rebuild/tests/00/4e/CBoastingPodiumDef_Copy_004e0a4e_test.cpp: 1 declarations added to the local model of CBoastingPodiumDef, which has a shared header
+NOTE	rebuild/tests/00/4e/CSummonableCreatureDef_Copy_004e0cc0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CSummonableCreatureDef_Copy_004e0cc0_test.cpp: gains SHARED_HEADER_AVAILABLE CDefString (engine/CDefString.h)
+NOTE	rebuild/tests/00/4e/CSummonableCreatureDef_Copy_004e0cc0_test.cpp: gains SHARED_HEADER_AVAILABLE CSummonableCreatureDef (engine/CSummonableCreatureDef.h)
+NOTE	rebuild/tests/00/4e/CTavernTableDef_Copy_004e0ee3_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CTavernDef_Copy_004e0f02_test.cpp: gains SHARED_HEADER_AVAILABLE CTavernDef (engine/CTavernDef.h)
+NOTE	rebuild/tests/00/4e/CDrunkennessDef_Copy_004e0f1b_test.cpp: 2 declarations added to the local model of CDrunkennessDef, which has a shared header
+NOTE	rebuild/tests/00/4e/CResurrectionItemDef_Copy_004e1394_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CResurrectionItemDef_Copy_004e1394_test.cpp: gains SHARED_HEADER_AVAILABLE CResurrectionItemDef (engine/CResurrectionItemDef.h)
+NOTE	rebuild/tests/00/4e/CThunderBattleDef_Transfer_004e38e4_test.cpp: gains SHARED_HEADER_AVAILABLE CThunderBattleDef (engine/CThunderBattleDef.h)
+NOTE	rebuild/tests/00/4e/CThunderBattleDef_Transfer_004e38e4_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4e/CBalverineBattleDef_Transfer_004e3c24_test.cpp: gains SHARED_HEADER_AVAILABLE CBalverineBattleDef (engine/CBalverineBattleDef.h)
+NOTE	rebuild/tests/00/4e/CAreaOfEffectAttackDef_Transfer_004e3f7b_test.cpp: gains SHARED_HEADER_AVAILABLE CAreaOfEffectAttackDef (engine/CAreaOfEffectAttackDef.h)
+NOTE	rebuild/tests/00/4e/CAreaOfEffectAttackDef_Transfer_004e3f7b_test.cpp: 1 declarations added to the local model of CPersistContext, which has a shared header
+NOTE	rebuild/tests/00/4e/CWhisperBattleDef_Copy_004e4648_test.cpp: gains SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+NOTE	rebuild/tests/00/4e/CWhisperBattleDef_Copy_004e4648_test.cpp: gains SHARED_HEADER_AVAILABLE CWhisperBattleDef (engine/CWhisperBattleDef.h)

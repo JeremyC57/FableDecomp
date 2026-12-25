@@ -1,0 +1,7 @@
+rc=145 LNK2005/LNK1169 lines=6
+0044f8c9.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CSpecialAbilitiesForcePushDataDef::Alloc(void)" (?Alloc@CSpecialAbilitiesForcePushDataDef@@SIPAVCDefClassBase@@XZ) already defined in 0044f8a5.obj
+0044ff77.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CAbilityDef::Alloc(void)" (?Alloc@CAbilityDef@@SIPAVCDefClassBase@@XZ) already defined in 0044ff53.obj
+004d8cb5.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CDrunkennessDef::Alloc(void)" (?Alloc@CDrunkennessDef@@SIPAVCDefClassBase@@XZ) already defined in 004d8c91.obj
+004d9176.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CTeleporterDef::Alloc(void)" (?Alloc@CTeleporterDef@@SIPAVCDefClassBase@@XZ) already defined in 004d9152.obj
+004da84f.obj : error LNK2005: "public: static class CDefClassBase * __fastcall CSmokeGeneratorDef::Alloc(void)" (?Alloc@CSmokeGeneratorDef@@SIPAVCDefClassBase@@XZ) already defined in 004da82b.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_DEFTAB_4F\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

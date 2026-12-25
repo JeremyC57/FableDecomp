@@ -1,38 +1,37 @@
-#include <stdio.h>
-
+// behaviour test for 0x004E0F1B: CDrunkennessDef::Copy assigns the base part once, then the one member, and leaves the source alone
+// The classes are models without a class table; the assignment of the base is a stub here.
+#include <cstdio>
+static int g_baseCopies = 0;
 class CDefClassBase { public:
-    char pad[0x28];
-    unsigned long field28;
+    unsigned char bytes[0x28];
+    CDefClassBase& operator=(const CDefClassBase& other) { ++g_baseCopies; for (int i = 0; i < 0x28; ++i) bytes[i] = other.bytes[i]; return *this; }
 };
-
 class CDrunkennessDef : public CDefClassBase { public:
+    float DrunkennessThresholdMult;
+    void Copy(const CDefClassBase* other);
 };
-
-static int g_baseCalled = 0;
-
-void __fastcall BaseClassCopyImpl(CDefClassBase* self, int /*edx*/, CDefClassBase const* src)
+void CDrunkennessDef::Copy(const CDefClassBase* other)
 {
-    g_baseCalled = 1;
-    (void)self; (void)src;
-}
-
-void __fastcall CDrunkennessDef_Copy(CDrunkennessDef* self, int /*edx*/, CDefClassBase const* src)
-{
-    BaseClassCopyImpl(self, 0, src);
-    self->field28 = src->field28;
+    const CDrunkennessDef& source = *(const CDrunkennessDef*)other;
+    CDefClassBase::operator=(source);
+    DrunkennessThresholdMult = source.DrunkennessThresholdMult;
 }
 
 int main()
 {
-    CDrunkennessDef dst;
-    CDefClassBase src;
-    dst.field28 = 0;
-    src.field28 = 0xDEADBEEF;
-    CDrunkennessDef_Copy(&dst, 0, &src);
-    if (g_baseCalled == 1 && dst.field28 == 0xDEADBEEF) {
-        printf("004e0f1b_TEST PASS\n");
-    } else {
-        printf("FAIL base=%d f28=%08lx\n", g_baseCalled, dst.field28);
-    }
+    CDrunkennessDef a, b;
+    int i;
+    for (i = 0; i < 0x28; ++i) { a.bytes[i] = (unsigned char)(i + 1); b.bytes[i] = 0; }
+    a.DrunkennessThresholdMult = 1.5f;
+    b.DrunkennessThresholdMult = 0.0f;
+    CDrunkennessDef before = a;
+    g_baseCopies = 0;
+    b.Copy(&a);
+    int ok = g_baseCopies == 1;
+    for (i = 0; i < 0x28; ++i) if (b.bytes[i] != i + 1 || a.bytes[i] != i + 1) ok = 0;
+    if (b.DrunkennessThresholdMult != a.DrunkennessThresholdMult) ok = 0;
+    if (before.DrunkennessThresholdMult != a.DrunkennessThresholdMult) ok = 0;
+    if (!ok) { std::printf("004e0f1b_TEST FAIL\n"); return 1; }
+    std::printf("004e0f1b_TEST PASS\n");
     return 0;
 }

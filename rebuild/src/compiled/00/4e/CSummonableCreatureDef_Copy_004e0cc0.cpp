@@ -1,19 +1,17 @@
-#pragma optimize("s",on)
+// CSummonableCreatureDef::Copy(const CDefClassBase* other) -- copy every member of another CSummonableCreatureDef
+// Leaf: ?Copy@CSummonableCreatureDef@@UAEXPBVCDefClassBase@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004E0CC0.
+// Name: slot 19 of the class table 0x0123C3A4; FableWin.pdb 0x01BAEB1C (one PDB).
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CSummonableCreatureDef.h"
+#pragma optimize("s", on)
 
-class CDefClassBase { public:
-    char pad[0x28];
-    CDefClassBase& operator=(const CDefClassBase& other);  // __fastcall -> ecx=this, [esp]=src
-};
-
-class CSummonableCreatureDef : public CDefClassBase { public:
-    unsigned int f28;  // at offset 0x28
-    unsigned int f2c;  // at offset 0x2c
-};
-
-void __fastcall CSummonableCreatureDef_Copy(CSummonableCreatureDef* self, void* /*edx*/, const CDefClassBase* src)
+void CSummonableCreatureDef::Copy(const CDefClassBase* other)
 {
-    self->CDefClassBase::operator=(*(const CDefClassBase*)(src));
-    const CSummonableCreatureDef* s = (const CSummonableCreatureDef*)src;
-    self->f28 = s->f28;
-    self->f2c = s->f2c;
+    const CSummonableCreatureDef& source = *(const CSummonableCreatureDef*)other;
+    CDefClassBase::operator=(source);
+    Rank = source.Rank;
+    SummonedBrain = source.SummonedBrain;
 }

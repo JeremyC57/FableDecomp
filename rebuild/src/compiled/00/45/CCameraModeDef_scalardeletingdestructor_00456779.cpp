@@ -1,17 +1,5 @@
-#pragma optimize("s",on)
-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
-//   operator= 0x00431ED0).
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#include "engine/CParentDefClassBase.h"
-class CCameraModeDef { public:
-    int f0;
-    void* vf;
-};
-void* __fastcall CCameraModeDef_scalar_deleting_destructor(CCameraModeDef* mode, int edx_unused, unsigned int flags)
-{
-    ((CParentDefClassBase*)(mode))->CParentDefClassBase::~CParentDefClassBase();
-    if (flags & 1)
-        operator delete(mode);
-    return mode;
-}
+// CCameraModeDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01233B7C: run the destructor 0x00430300, then free the object when flag bit 0 is set
+// Leaf: ??_GCCameraModeDef@@UAEPAXI@Z
+// Name: written by the compiler; Ego_d.pdb has it, FableWin.pdb 0x019394EC has the ??_E form.
+// TU: VC7.1 writes it beside the class table, in the unit of 0x0045D4D9, included below with no code of its own (Option S).
+#include "../src/compiled/00/45/CCameraModeDef_Alloc_0045d4d9.cpp"

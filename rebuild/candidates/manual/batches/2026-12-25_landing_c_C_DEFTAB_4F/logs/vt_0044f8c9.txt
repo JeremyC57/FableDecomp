@@ -1,0 +1,5 @@
+0044f8c9.obj ??_7CDefPointeeBase@@6B@ retail 01230ba0 slots 10 OK notes 0
+  0 OK 0042d9a0 ??_ECDefPointeeBase@@UAEPAXI@Z ??_G bytes EQ (36)
+0044f8c9.obj ??_7CSpecialAbilitiesForcePushDataDef@@6B@ retail 01232144 slots 25 OK notes 0
+  0 OK 0044f8c9 ??_ECSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z ??_G bytes EQ (34)
+GATE2 OK

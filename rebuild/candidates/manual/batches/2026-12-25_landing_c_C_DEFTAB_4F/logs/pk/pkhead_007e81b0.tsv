@@ -1,0 +1,4 @@
+# leaf ?Transfer@CReadableDef_Transfer@@QAEXAAVCPersistContext@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CPersistTraits@_N@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	19	-	n	n	?TransferBinaryOut@?$CPersistTraits@_N@@SAXPAVCDataOutputStream@@AB_N@Z
+NEQ	NEQ	004107c0	b	pickany	67	30	n	n	??$Transfer@_N@CPersistContext@@QAEXPBDAA_N@Z

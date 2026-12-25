@@ -1,20 +1,22 @@
-// Leaf: ?CSimBuildingDef_Transfer@@YIXPAVCVillagerInteractionsDef@@PAXPAVCPersistContext@@@Z
-#pragma optimize("s",on)
-class CPersistContext { public:                       // typed transfer helpers: each starts `push 0x122d70e ; call 0x404500` (CheckCRC)
-    template <class T> void Transfer(T& value);                  // 0x00431102 Transfer(long&)
+// CSimBuildingDef::Transfer(CPersistContext& context) -- persist Property, WorkSpaces and LiveSpaces
+// Leaf: ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00459704.
+// Name: slot 18 of the class table 0x012350C4; Ego_r.pdb 0x0046916F, FableWin.pdb 0x0191E0DF.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSIMBUILDINGDEF_IMPLICIT_MEMBERS
+#define FABLE_RETAIL_CSIMBUILDINGDEF
+#include "fable_string.h"
+#include "engine/CSimBuildingDef.h"
+#pragma optimize("s", on)
+class CPersistContext { public:
+    template <class T> void Transfer(T& value);
 };
 
-class CVillagerInteractionsDef { public:
-    char pad[0x3c];
-    int fieldA;   // +0x3c
-    int fieldB;   // +0x40
-    int fieldC;   // +0x44
-};
-
-void __fastcall CSimBuildingDef_Transfer(CVillagerInteractionsDef* def, void* /*edx*/, CPersistContext* ctx)
+void CSimBuildingDef::Transfer(CPersistContext& context)
 {
-    ctx->Transfer(*(long*)&(def->fieldA));
-    ctx->Transfer(*(long*)&(def->fieldB));
-    ctx->Transfer(*(long*)&(def->fieldC));
+    context.Transfer(Property);
+    context.Transfer(WorkSpaces);
+    context.Transfer(LiveSpaces);
 }
-// Stand-in (owner rule 2026-11-05): CSimBuildingDef_Transfer for CSimBuildingDef::Transfer; RTTI vtable slot ?Transfer@CSimBuildingDef@@UAEXAAVCPersistContext@@@Z + PDB name set (egor/fablewin).

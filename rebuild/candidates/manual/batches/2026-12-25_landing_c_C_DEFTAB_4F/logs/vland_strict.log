@@ -1,0 +1,57 @@
+addr       parity           behav  name
+0044c6ab   MATCH            PASS   GetSizeofClass
+00459732   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d4b97   MATCH            PASS   GetSizeofClass
+004d584f   MATCH            PASS   GetSizeofClass
+004d6177   MATCH            PASS   GetSizeofClass
+004e391d   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004e3fb4   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d8cb5   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  0044c6ab MATCH CExplosiveTrailDef::?GetSizeofClass@CExplosiveTrailDef@@UAEKXZ
+  00459732 RELOCATION_MATCH CSimBuildingDef::??_GCSimBuildingDef@@UAEPAXI@Z
+  004d4b97 MATCH CExpressionSubDef::?GetSizeofClass@CExpressionSubDef@@UAEKXZ
+  004d584f MATCH CGoldDef::?GetSizeofClass@CGoldDef@@UAEKXZ
+  004d6177 MATCH CNymphDef::?GetSizeofClass@CNymphDef@@UAEKXZ
+  004e391d RELOCATION_MATCH CThunderBattleDef::??_GCThunderBattleDef@@UAEPAXI@Z
+  004e3fb4 RELOCATION_MATCH CAreaOfEffectAttackDef::??_GCAreaOfEffectAttackDef@@UAEPAXI@Z
+  004d8cb5 RELOCATION_MATCH CDrunkennessDef::??_GCDrunkennessDef@@UAEPAXI@Z
+addr       parity           behav  name
+00453dc7   RELOCATION_MATCH PASS   Copy
+004d33d8   MATCH            PASS   GetSizeofClass
+004d5211   MATCH            PASS   GetSizeofClass
+004d597b   MATCH            PASS   GetSizeofClass
+004d7ae5   MATCH            PASS   GetSizeofClass
+004e3970   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044f8c9   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004d9176   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  00453dc7 RELOCATION_MATCH CHairCardDef::?Copy@CHairCardDef@@UAEXPBVCDefClassBase@@@Z
+  004d33d8 MATCH CLightDef::?GetSizeofClass@CLightDef@@UAEKXZ
+  004d5211 MATCH CTavernDef::?GetSizeofClass@CTavernDef@@UAEKXZ
+  004d597b MATCH CCoinGameObstacleDef::?GetSizeofClass@CCoinGameObstacleDef@@UAEKXZ
+  004d7ae5 MATCH CReadableDef::?GetSizeofClass@CReadableDef@@UAEKXZ
+  004e3970 RELOCATION_MATCH CWhisperBattleDef::??_GCWhisperBattleDef@@UAEPAXI@Z
+  0044f8c9 RELOCATION_MATCH CSpecialAbilitiesForcePushDataDef::??_GCSpecialAbilitiesForcePushDataDef@@UAEPAXI@Z
+  004d9176 RELOCATION_MATCH CTeleporterDef::??_GCTeleporterDef@@UAEPAXI@Z
+addr       parity           behav  name
+0045655e   MATCH            PASS   GetSizeofClass
+004d3ddb   MATCH            PASS   GetSizeofClass
+004d538e   MATCH            PASS   GetSizeofClass
+004d5991   MATCH            PASS   GetSizeofClass
+004e1394   RELOCATION_MATCH PASS   Copy
+004e3c52   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0044ff77   RELOCATION_MATCH PASS   `scalar deleting destructor'
+004da84f   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 8
+  0045655e MATCH CCameraModeDef::?GetSizeofClass@CCameraModeDef@@UAEKXZ
+  004d3ddb MATCH CEnemyDef::?GetSizeofClass@CEnemyDef@@UAEKXZ
+  004d538e MATCH CFireballSpellLevelDef::?GetSizeofClass@CFireballSpellLevelDef@@UAEKXZ
+  004d5991 MATCH CTavernGameCoinBaseDef::?GetSizeofClass@CTavernGameCoinBaseDef@@UAEKXZ
+  004e1394 RELOCATION_MATCH CResurrectionItemDef::?Copy@CResurrectionItemDef@@UAEXPBVCDefClassBase@@@Z
+  004e3c52 RELOCATION_MATCH CBalverineBattleDef::??_GCBalverineBattleDef@@UAEPAXI@Z
+  0044ff77 RELOCATION_MATCH CAbilityDef::??_GCAbilityDef@@UAEPAXI@Z
+  004da84f RELOCATION_MATCH CSmokeGeneratorDef::??_GCSmokeGeneratorDef@@UAEPAXI@Z

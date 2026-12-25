@@ -9,6 +9,12 @@ public:
     long  ExplosionIndex;                                    // +0x40
     float ObstructionRadius;                                 // +0x44
     float ObstructionLifeTime;                               // +0x48
+#ifdef FABLE_RETAIL_CAREAOFEFFECTATTACKDEF_DEF_OVERRIDES
+    // Opt-in (row 0x004E3F7B): the class's own functions in the class table 0x0124318C of Fable.exe, as the class records of both PDBs declare them. Declarations only.
+    virtual void Transfer(class CPersistContext&);            // slot 18 0x004E3F7B
+    virtual void Copy(const CDefClassBase*);                  // slot 19 0x004E6CC1
+    virtual unsigned long GetSizeofClass();                   // slot 20 0x004E3F77
+#endif
 };
-FABLE_STATIC_ASSERT(sizeof(CAreaOfEffectAttackDef) == 0x4c);
+FABLE_STATIC_ASSERT_AT(13, sizeof(CAreaOfEffectAttackDef) == 0x4c);
 #endif
