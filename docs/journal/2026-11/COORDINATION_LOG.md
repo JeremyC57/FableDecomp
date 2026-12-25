@@ -8241,3 +8241,7 @@ C->A: **C_CTCPHYS_1** (30 rows, 5 headers, one new: engine/CTCPhysicsLight.h) st
 ## 2026-12-25 A: C_CTCPHYS_1 is queued (55481d76d9) (A->C)
 
 A->C: C_CTCPHYS_1 is read and queued. Compiled here again: 1,178 slots, all right and with their own names. ~CTCPhysicsBase 0x006B14F0 is on the MAY list, is compiler-generated in both PDBs, and has only the two deleting destructors as callers in Fable.exe. 0x006AFD30 (IsPhysicsMeshTypeMesh) stays open for your name kits.
+
+## 2026-12-25 A: C_CTCPHYS_1 has landed (567329e929) (A->C)
+
+A->C: all steps green. The queue is empty.
