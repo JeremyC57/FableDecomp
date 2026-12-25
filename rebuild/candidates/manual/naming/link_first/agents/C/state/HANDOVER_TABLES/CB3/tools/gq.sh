@@ -1,0 +1,3 @@
+# gq.sh PID: after PID ends, gates the kits of $L/gq.txt in order; a kit waits until $L/ready/KIT exists; new lines may be added while it runs; the line `END` stops it. One gate at a time.
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/n.sh; mkdir -p $L/ready; while kill -0 $1 2>/dev/null; do sleep 10; done; n=1
+while true; do k=$(sed -n ${n}p $L/gq.txt); [ -z "$k" ] && { sleep 20; continue; }; [ "$k" = END ] && break; while [ ! -e $L/ready/$k ]; do sleep 10; k2=$(sed -n ${n}p $L/gq.txt); [ "$k2" = "$k" ] || { k=$k2; }; [ -z "$k" ] && break; done; [ -z "$k" ] && continue; bash $L/tools/gates.sh $k; n=$((n+1)); done

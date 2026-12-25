@@ -1,0 +1,55 @@
+TABLE 0123b35c ??_7CTCCarryable@@6B@ OK
+TABLE 0123c65c ??_7CTCStealableItemLocation@@6B@ OK
+TABLE 012412a4 ??_7CTCThingOwner@@6B@ OPEN
+TABLE 012417e4 ??_7CTCAnimatingObject@@6B@ OPEN
+TABLE 01241ab4 ??_7CTCParticleAttachmentTracker@@6B@ OPEN
+TABLE 01242fdc ??_7CTCEntityEvents@@6B@ OPEN
+TABLE 0124f70c ??_7CTCHeroStats@@6B@ OPEN
+TABLE 0125bc3c ??_7CTCCreatureOpinionOfHero@@6B@ OPEN
+TABLE 0125d234 ??_7CTCRegionFollower@@6B@ OK
+TABLE 0125d2c4 ??_7CTCPhysicsBase@@6B@ OK
+TABLE 0125f644 ??_7CTCFollowed@@6B@ OK
+TABLE 01264fac ??_7CTCTextureDecal@@6B@ OK
+TABLE 012658e4 ??_7CTCScriptedControl@@6B@ OPEN
+TABLE 01265d74 ??_7CTCSmokeGenerator@@6B@ OK
+TABLE 01266de4 ??_7CTCDoor@@6B@ OK
+TABLE 01266efc ??_7CTCJackShield@@6B@ OK
+TABLE 012688cc ??_7CTCPerceiveThing@@6B@ OK
+TABLE 0126a94c ??_7CTCShop@@6B@ OPEN
+TABLE 0126b0f4 ??_7CTCHeroGuide@@6B@ OPEN
+TABLE 0126da94 ??_7CTCOverheadDisplay@@6B@ OK
+TABLE 0126de14 ??_7CTCTrespasser@@6B@ OK
+TABLE 0126f9f4 ??_7CTCCreatureFlyOnSpline@@6B@ OK
+TABLE 0127040c ??_7CTCDeadShotInThingTracker@@6B@ OK
+TABLE 01270624 ??_7CTCBetting@@6B@ OPEN
+TABLE 01271e74 ??_7CTCTargetingBase@@6B@ OPEN
+004d3d0e OK hand
+004d4f94 OK header
+004ddaed NO new copy that differs: ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+004de839 NO table: 0 BAD 004e0c3b ??_ECTCAnimatingObject@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G | header: cl own: call target: BAD ??0CRetailList_CAnimInit@@QAE@ABUCRetailAllocator@@@Z -> ??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@
+004ded6f NO new copy that differs: ??1?$list@V?$CIntelligentPointer@VCThing@@@@V?$allocator@V?$CIntelligentPointer@VCThing@@@@@std@@@std@@QAE@XZ
+004e3cd7 NO table: 0 BAD 004e4913 ??_ECTCEntityEvents@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G na | header: cl own: call target: BAD ??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z -> ??0?$_List_base@V?$CCountedPointer@VCEventBase@N
+0057cdb5 NO table: 0 BAD 005814c9 ??_ECTCHeroStats@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names | header: compile: no member named 'MirroredCriminalStatus' in 'CTCHeroStats'
+00684420 NO table: 0 BAD 006866d0 ??_ECTCCreatureOpinionOfHero@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (43; NOTE for template helpers only, BAD otherwise; ruling 9 allow | header: compile: initializer 'AttitudeMask' does not name a non-static data member or base class; did you mean the member 'AttitudeMask_'?
+006aed80 OK hand
+006b0730 OK own class (with the PDB name of 006afbf0 006b0150 006b1450) | header: compile: out-of-line definition of 'CTCPhysicsBase' does not match any declaration in 'CTCPhysicsBase'
+006d4e10 OK hand
+0070a520 OK header
+007156b0 NO table: 0 BAD 00719c50 ??_ECTCScriptedControl@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (40; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G | header: compile: array initializer must be an initializer list or string literal
+00722540 OK hand
+00730630 OK hand
+00731610 OK hand
+007445e0 OK own class | header: compile: no member named 'm_uidLow' in 'CThing'
+007744a0 NO cl own: bytes differ at +0x126 (4)
+00780070 NO table: 0 BAD 00780310 ??_ECTCHeroGuide@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names | header: compile: no template named 'CRetailList' (header)
+007b7bc0 OK own class | header: compile: no member named 'NotifyReleased' in 'CEnginePersistentPrimitiveBase' (header)
+007bae00 OK hand
+007dcf90 OK hand
+007e3450 OK hand (names of callees change)
+007e57c0 NO table: 007e57c0.n.obj ??_7CTCBetting@@6B@ retail 01270624 slots 28 BAD notes 0
+007f58e0 NO new copy that differs: ??1?$CDefPointer@$$CBVCTargetingDef@@@@QAE@XZ ?Release@?$CDefPointer@$$CBVCTargetingDef@@@@QAEXXZ
+TABLES {'right, header or thin row': 11, 'open': 11, 'right after a rename, a row keeps its own class': 1, 'right, a row keeps its own class': 2}
+ROWS {'right': 13, 'OPEN': 11, 'right after a rename': 1} {'hand': 9, 'header': 2, 'open': 11, 'own': 3}
+RENAME 006b0150	?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ	?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ	FableWin+Ego_r	0	6	006b0730
+RENAME 006b1450	?GetRHSet@CTCPhysicsBase_Methods@@QBE?AVCRightHandedSet@@M@Z	?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z	FableWin+Ego_r	0	2	006b0730
+RENAME 006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	FableWin+Ego_r	0	6	006b0730

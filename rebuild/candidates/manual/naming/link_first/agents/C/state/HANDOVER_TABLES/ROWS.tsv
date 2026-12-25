@@ -1,0 +1,309 @@
+group	order	drafted_in	class	fault	table	name	slots	wrong_rows
+CTC	1	C_CTCTAB_2	A	slots	0123b35c	??_7CTCCarryable@@6B@		004d3d0e
+CTC	1	C_CTCTAB_2	A	slots	0123c65c	??_7CTCStealableItemLocation@@6B@		004d4f94
+CTC	1	C_CTCTAB_4	A	slots+length	0123f2bc	??_7CTCActionUsePickUp@@6B@	32	004daa54,004dc082
+CTC	1	C_CTCTAB_4	A	slots+length	0123f3cc	??_7CTCActionUsePutInInventory@@6B@	32	004daaa4,004dc0f4
+CTC	1	C_CTCTAB_4	A	slots+length	0123f4dc	??_7CTCActionUseSearch@@6B@	32	004daaf4,004dc166
+CTC	1	C_CTCTAB_4	A	slots+length	0123f5ec	??_7CTCActionUseWindow@@6B@	32	004dab44,004dc1d8
+CTC	1	C_CTCTAB_4	A	slots+length	0123f6fc	??_7CTCActionUseStartExtrapolationMorph@@6B@	32	004dab94,004dc24a
+CTC	1	C_CTCTAB_4	A	slots+length	0123f91c	??_7CTCCarriedActionUseLamp@@6B@	33	004dac82,004dc2f5
+CTC	1	C_CTCTAB_4	A	slots+length	0123fa2c	??_7CTCCarriedActionUseDropGenericBox@@6B@	33	004dacd5,004dc367
+CTC	1	C_CTCTAB_4	A	slots+length	0123fb3c	??_7CTCCarriedActionUseGiveBeer@@6B@	33	004dad2a,004dc3d9
+CTC	1	C_CTCTAB_4	A	slots+length	0123fc4c	??_7CTCCarriedActionUseShow@@6B@	33	004dad7a,004dc44b
+CTC	1	C_CTCTAB_4	A	slots+length	0123fd5c	??_7CTCCarriedActionUseFish@@6B@	33	004dadcd,004dc4bd
+CTC	1	C_CTCTAB_4	A	slots+length	0123ff7c	??_7CTCActionUseSwitch@@6B@	32	004dae81,004dc5ab
+CTC	1	C_CTCTAB_4	A	slots+length	0124026c	??_7CTCCarriedActionUseExpression@@6B@	33	004db085,004dc805
+CTC	1	C_CTCTAB_4	A	slots+length	012404ac	??_7CTCActionUseActivateQuest@@6B@	32	004db1c2,004dcb79
+CTC	1	C_CTCTAB_4	A	slots+length	01240634	??_7CTCCarriedActionUseFishingRod@@6B@	33	004db265,004dcc44
+CTC	1	C_CTCTAB_4	A	slots+length	01240834	??_7CTCCarriedActionUseRead@@6B@	33	004db366,004dcd88
+CTC	1	C_CTCTAB_2	A	slots	012412a4	??_7CTCThingOwner@@6B@		004ddaed
+CTC	1	C_CTCTAB_2	A	slots	012417e4	??_7CTCAnimatingObject@@6B@		004de839
+CTC	1	C_CTCTAB_2	A	slots	01241ab4	??_7CTCParticleAttachmentTracker@@6B@		004ded6f
+CTC	1	C_CTCTAB_2	A	slots	012423cc	??_7CTCHaste@@6B@		004e0c61
+CTC	1	C_CTCTAB_2	A	slots	01242fdc	??_7CTCEntityEvents@@6B@		004e3cd7
+CTC	1	C_CTCTAB_2	A	slots	0124f70c	??_7CTCHeroStats@@6B@		0057cdb5
+CTC	1	C_CTCTAB_2	A	slots	0125bc3c	??_7CTCCreatureOpinionOfHero@@6B@		00684420
+CTC	1	C_CTCTAB_2	A	slots	0125d234	??_7CTCRegionFollower@@6B@		006aed80
+CTC	1	C_CTCTAB_2	A	slots+length	0125d2c4	??_7CTCPhysicsBase@@6B@	97	006b0730
+CTC	1	C_CTCTAB_2	A	slots	0125f644	??_7CTCFollowed@@6B@		006d4e10
+CTC	1	C_CTCTAB_4	A	slots+length	0125ffec	??_7CTCTalk@@6B@	28	006e27e0,006e4690
+CTC	1	C_CTCTAB_2	A	slots	01264fac	??_7CTCTextureDecal@@6B@		0070a520
+CTC	1	C_CTCTAB_2	A	slots	012658e4	??_7CTCScriptedControl@@6B@		007156b0
+CTC	1	C_CTCTAB_4	A	slots+length	01265cf4	??_7CTCHeroMorph@@6B@	30	0071e180,007223d0
+CTC	1	C_CTCTAB_2	A	slots+length	01265d74	??_7CTCSmokeGenerator@@6B@	29	00722540
+CTC	1	C_CTCTAB_2	A	slots	01266de4	??_7CTCDoor@@6B@		00730630
+CTC	1	C_CTCTAB_2	A	slots	01266efc	??_7CTCJackShield@@6B@		00731610
+CTC	1	C_CTCTAB_2	A	slots	012688cc	??_7CTCPerceiveThing@@6B@		007445e0
+CTC	1	C_CTCTAB_2	A	slots	0126a94c	??_7CTCShop@@6B@		007744a0
+CTC	1	C_CTCTAB_4	A	slots+length	0126abfc	??_7CTCDExperienceOrb@@6B@	30	00779ca0,00779cd0,0077ace0
+CTC	1	C_CTCTAB_4	A	slots+length	0126adec	??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	5	0077be40,0077be80,0077c2a0
+CTC	1	C_CTCTAB_2	A	slots	0126b0f4	??_7CTCHeroGuide@@6B@		00780070
+CTC	1	C_CTCTAB_4	A	slots+length	0126c49c	??_7CTCBulletTime@@6B@	28	0079d110,0079d360
+CTC	1	C_CTCTAB_2	A	slots+length	0126da94	??_7CTCOverheadDisplay@@6B@	28	007b7bc0
+CTC	1	C_CTCTAB_2	A	slots+length	0126de14	??_7CTCTrespasser@@6B@	29	007bae00
+CTC	1	C_CTCTAB_2	A	slots	0126f9f4	??_7CTCCreatureFlyOnSpline@@6B@		007dcf90
+CTC	1	C_CTCTAB_2	A	slots	0127040c	??_7CTCDeadShotInThingTracker@@6B@		007e3450
+CTC	1	C_CTCTAB_2	A	slots+length	01270624	??_7CTCBetting@@6B@	29	007e57c0
+CTC	1	C_CTCTAB_4	A	slots+length	01271dfc	??_7CTCSoundAtmosphere@@6B@	29	007f5370,007f5620
+CTC	1	C_CTCTAB_2	A	slots+length	01271e74	??_7CTCTargetingBase@@6B@	40	007f58e0
+CTC	3	C_CTCTAB_4	B	short	0126ae04	??_7CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@6BCTCBase@@@	28	0077be40,0077c2a0
+CTC	1		A	slots+length	0124326c	??_7CTCCreatureGroup@@6B@	32	004e5c2f,00784b30
+CTC	1		B	short	0125be0c	??_7CTCBase@@6B@	28	004e160c
+CTC	1		A	slots+length	01266fbc	??_7CTCSpotLight@@6BCTCBase@@@	29	00731d40,00731db0
+CTC	1		A	slots+length	0126ae78	??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	5	0077c3e0,0077c440,0077c7e0
+CTC	1		A	slots+length	0126ae94	??_7CTCGraphicAppearanceSprite@NGraphicAppearance@@6BCTCBase@@@	28	0077c3e0,0077c440,0077c7e0
+CTC	2		A	short	01236804	??_7CTCInGameMenu@@6B@	28	0047df8a,0047e07f
+CTC	2		A	short	0123aedc	??_7CTCCameraPointShapeActivationBase@@6B@	36	004d3a03
+CTC	2		A	short	0123af8c	??_7CTCCameraPointFixedPoint@@6B@	36	004d3a73
+CTC	2		A	short	0123b03c	??_7CTCCameraPointFixedDolly@@6B@	36	004d3ab5
+CTC	2		A	short	0123b0e4	??_7CTCCameraPointTrack@@6B@	36	004d3af4
+CTC	2		A	short	0123b194	??_7CTCCameraPointGeneralCase@@6B@	36	004d3b41
+CTC	2		A	short	0123b23c	??_7CTCCameraPointDead@@6B@	36	004d3b9f
+CTC	2		A	short	0123b504	??_7CTCDNone@@6B@	30	004d3f10
+CTC	2		A	short	0123b944	??_7CTCDNavigationSeed@@6B@	30	004d41f6
+CTC	2		A	short	0123b9e4	??_7CTCDInternalMarker@@6B@	30	004d4260
+CTC	2		A	short	0123ba74	??_7CTCDRegionEntrance@@6B@	30	004d42b2
+CTC	2		A	short	0123cdc4	??_7CTCShotDefinitionThrow@@6B@	44	004d545a
+CTC	2		A	short	0123ce9c	??_7CTCShotDefinitionThrowPredictive@@6B@	44	004d54b2
+CTC	2		A	short	0123cf9c	??_7CTCShotDefinitionTearInGround@@6B@	44	004d5500
+CTC	2		A	short	0123d0cc	??_7CTCShotDefinitionDragonFireball@@6B@	44	004d5575
+CTC	2		A	short	0123ec3c	??_7CTCDCameraPoint@@6B@	30	004d812a
+CTC	2		A	short	0123ecbc	??_7CTCCameraPointBuilding@@6B@	36	004d8193
+CTC	2		A	short	0123f234	??_7CTCActionUseReadable@@6B@	32	004da9d7,004dc03d
+CTC	2		A	short	0123f784	??_7CTCActionUseBed@@6B@	32	004dabbc,007ebdd0
+CTC	2		A	short	01240004	??_7CTCInventoryItem@@6B@	28	004daea9
+CTC	2		A	short	0124017c	??_7CTCSmashableBarrier@@6B@	29	004db024
+CTC	2		A	short	012403f4	??_7CTCShotDefinitionDrainLife@NThingShot@@6B@	44	004db15e,007bd80a
+CTC	2		A	short	012409b4	??_7CTCPlot@@6B@	28	004db433
+CTC	2		A	short	01240ba4	??_7CTCSmashableWindow@@6B@	29	004dc6ba
+CTC	2		A	short	01240ccc	??_7CTCShotDefinitionProjectile@NThingShot@@6B@	44	004dc991
+CTC	2		A	short	01240d84	??_7CTCShotDefinitionSpreadShotProjectile@@6B@	44	004dca3a
+CTC	2		A	short	01240e3c	??_7CTCShotDefinitionNymphFun@NThingShot@@6B@	44	004dca62
+CTC	2		A	short	01240ef4	??_7CTCShotDefinitionProjectilePredictive@@6B@	44	004dca91
+CTC	2		A	short	01240fac	??_7CTCShotDefinitionForcePushBall@NThingShot@@6B@	44	004dcab9
+CTC	2		A	short	01241064	??_7CTCShotDefinitionFireballSpell@@6B@	44	004dcae9
+CTC	2		A	short	01241064	??_7CTCShotDefinitionFireballSpell@NThingShot@@6B@	44	007bd7ca
+CTC	2		A	short	012411fc	??_7CTCTargetingAI@@6B@	40	004dda37
+CTC	2		A	short	0124167c	??_7CTCCreatureItemLevitationHero@@6B@	32	004de742
+CTC	2		A	short	012419a4	??_7CTCTargetingSpirit@@6B@	40	004debd4
+CTC	2		A	short	01241c0c	??_7CTCDPhysicalObstruction@@6B@	30	004df14b,004e160c
+CTC	2		A	short	01241eac	??_7CTCSingleUserActionPoints@@6B@	29	004e0350
+CTC	2		A	short	01241f24	??_7CTCNamedUserActionPoints@@6B@	29	004e0398
+CTC	2		A	short	01242004	??_7CTCDHeroSuit@@6B@	30	004e079c
+CTC	2		A	short	01242264	??_7CTCGatherPointBuilding@@6B@	31	004e0afb
+CTC	2		A	short	012422e4	??_7CTCGatherPointRadialArea@@6B@	31	004e0b23
+CTC	2		A	short	0124280c	??_7CTCTargetingPlayer@@6B@	40	004e2250
+CTC	2		A	short	01242a54	??_7CTCDExplosion@@6B@	30	004e30e7
+CTC	2		A	short	01242b4c	??_7CTCDExplosiveTrail@@6B@	30	004e3401
+CTC	2		A	short	012431f4	??_7CTCSearchableContainer@@6B@	28	004e48a7
+CTC	2		A	short	012432f4	??_7CTCCreatureGroupTag@@6B@	32	004e5f18
+CTC	2		A	short	0124356c	??_7CTCInventoryClothing@@6BCTCInventoryBase@@@	87	004e7cc3
+CTC	2		A	short	0124f11c	??_7CTCInventoryExperience@@6BCTCInventoryBase@@@	91	0057832d
+CTC	2		A	short	0124f11c	??_7CTCInventoryExperience@@6BCTCInventoryBase@NInventory@@@	91	0057846f
+CTC	2		A	short	012554fc	??_7CTCWeapon@@6B@	28	005da6a0
+CTC	2		A	short	0125589c	??_7CTCQuestCompletionUI@@6B@	28	005e4030,005e41e0
+CTC	2		A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@@@	86	00606d20
+CTC	2		A	short	01257a9c	??_7CTCInventoryMap@@6BCTCInventoryBase@NInventory@@@	86	00606f80
+CTC	2		A	short	012585a0	??_7CTCInventoryQuests@@6BCBase@NHeroInformationScreens@@@	4	0061a420,0061a500
+CTC	2		A	short	012585b4	??_7CTCInventoryQuests@@6BCTCInventoryBase@NInventory@@@	88	0061a420,0061a500
+CTC	2		B	short	0125fc54	??_7CTCTrophy@@6B@	28	006ddae0,006dfb40
+CTC	2		A	short	0125feec	??_7CTCDParticleEmitter@@6B@	30	006dff30
+CTC	2		A	short	01264d3c	??_7CTCDayOrNightOnlySupport@@6B@	28	00702aa0
+CTC	2		A	short	01265abc	??_7CTCEmoteIcon@@6B@	28	0071afe0
+CTC	2		A	short	01265dfc	??_7CTCPhysicsLight@@6B@	97	00723400
+CTC	2		A	short	01265f84	??_7CTCPhysicsStandard@@6B@	99	00723f90,00723fd0,00724de0
+CTC	2		A	short	0126616c	??_7CTCPhysicsControlled@@6B@	99	00724f50
+CTC	2		A	short	01266314	??_7CTCPhysicsNavigator@@6B@	99	007266c0
+CTC	2		A	short	012664a4	??_7CTCSimpleAppearanceMorph@@6B@	30	00727580
+CTC	2		A	short	01266520	??_7CTCRandomAppearanceMorph@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	5	00727b40,00728000
+CTC	2		A	short	0126653c	??_7CTCRandomAppearanceMorph@@6BCTCAppearanceMorphBase@@@	30	00727b40
+CTC	2		A	short	0126653c	??_7CTCRandomAppearanceMorph@@6BCTCBase@@@	30	00728000
+CTC	2		A	short	01266fa4	??_7CTCSpotLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	5	00731d40,00731db0
+CTC	2		A	short	01267044	??_7CTCClock@@6B@	28	00732780
+CTC	2		A	short	01269424	??_7CTCContainerRewardHero@@6B@	28	0074e6b0
+CTC	2		A	short	0126957c	??_7CTCChest@@6B@	28	00750850,007508d0
+CTC	2		A	short	01269674	??_7CTCExplodingObject@@6B@	28	00750be0,00750cd0
+CTC	2		A	short	01269744	??_7CTCLook@@6BCTCBase@@@	28	00753170,00753290
+CTC	2		A	short	012697b8	??_7CTCLook@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	5	00753170,00753290
+CTC	2		A	short	0126996c	??_7CTCPhysicsRigidBody@@6B@	98	0075a480,0075aa80
+CTC	2		A	short	01269c84	??_7CTCCameraPointScripted@@6B@	36	0075cc60
+CTC	2		A	short	0126a0bc	??_7CTCCameraPointScriptedSpline@@6B@	36	0075dd10
+CTC	2		A	short	0126a2a4	??_7CTCShapeManager@@6B@	29	00762090,00762110
+CTC	2		A	short	0126a5b4	??_7CTCWeaponTrail@@6B@	28	0076e620
+CTC	2		A	short	0126a62c	??_7CTCSolidToThing@@6B@	28	00770e50
+CTC	2		A	short	0126ab54	??_7CTCDRegionExit@@6B@	30	00778fa0,007795a0
+CTC	2		A	short	0126b5dc	??_7CTCCreatureGroupBoastingCrowd@@6B@	32	00784b30,00784bd0
+CTC	2		A	short	0126b90c	??_7CTCProjectileTrap@@6B@	32	00787ddc
+CTC	2		A	short	0126deb4	??_7CTCDrunkenness@@6B@	28	007bb800
+CTC	2		A	short	0126df34	??_7CTCShotDefinitionMultiArrow@NThingShot@@6B@	44	007bbc65
+CTC	2		A	short	0126dfec	??_7CTCShotDefinitionQueenHornetShot@@6B@	44	007bcf67
+CTC	2		A	short	0126e1a4	??_7CTCShotDefinitionBase@NThingShot@@6B@	44	007bf2b0,007bf460
+CTC	2		A	short	0126f5b4	??_7CTCTavernGameCardSorting@@6B@	62	007d5ad0
+CTC	2		A	short	0126f6fc	??_7CTCTavernGameCardPairs@@6B@	62	007d7520
+CTC	2		A	short	0126f8f4	??_7CTCTavernGameCardBlackjack@@6B@	62	007db280
+CTC	2		A	short	0126fd2c	??_7CTCFish@@6B@	28	007dfb20
+CTC	2		A	short	012706a4	??_7CTCLifeTimer@@6B@	28	007e5970
+CTC	2		A	short	0127185c	??_7CTCSmashableBase@@6B@	29	007eebe0
+CTC	2		A	short	01287f2c	??_7CTCDegradableBase@@6B@	31	008ec850
+CTC	3		B	short	0123c02c	??_7CTCSwitchableNavigation@@6B@	28	007876d0
+CTC	3		B	short	0123e0c4	??_7CTCVolumeContainmentTrackerDef@@6B@	25	004d6320
+CTC	3		B	short	0124007c	??_7CTCVillageMember@@6B@	28	004dc659
+CTC	3		B	short	0124176c	??_7CTCParticleAttacher@@6B@	28	004e0bf6
+CTC	3		B	short	01242ad4	??_7CTCNymph@@6B@	28	004e33bb
+CTC	3		B	short	0124c4b4	??_7CTCPhotojournalCapture@@6B@	29	0055d520,0055de40
+CTC	3		B	short	0124f108	??_7CTCInventoryExperience@@6BCBase@NHeroInformationScreens@@@	4	0057846f
+CTC	3		B	short	0125301c	??_7CTCInventoryTrade@@6BCBase@NHeroInformationScreens@@@	4	0059eb0c
+CTC	3		B	short	01253034	??_7CTCInventoryTrade@@6BCTCInventoryBase@NInventory@@@	88	0059eb0c
+CTC	3		B	short	01253dbc	??_7CTCInventoryBase@NInventory@@6B@	86	005bff07
+CTC	3		B	short	01253fe0	??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@	4	005c39f0
+CTC	3		B	short	01253ff4	??_7CTCInventoryWeapons@@6BCTCInventoryBase@NInventory@@@	88	005c39f0
+CTC	3		B	short	01257a84	??_7CTCInventoryMap@@6BCBase@NHeroInformationScreens@@@	4	00606f80
+CTC	3		B	short	0125a0ec	??_7CTCRegionDisplay@@6B@	28	006398b0,0063a230
+CTC	3		B	long	0125c818	??_7CTCParamsPhysicsBase@@6B@	1	007158f0,00778d60,00779d20,0080c250,0082d920,00833800
+CTC	3		B	short	0125ea44	??_7CTCHeroOpinionDeedLog@@6B@	28	006c5d70,006c9c30
+CTC	3		B	short	012698b4	??_7CTCWound@@6B@	28	00757680
+CTC	3		B	short	0126aadc	??_7CTCFamilyMember@@6B@	28	00778ae0
+CTC	3		B	slots+length	0126af14	??_7CTCHighlightItem@@6B@	28	0077c920,0077d140
+CTC	3		B	short	0126be84	??_7CTCDivineWrath@@6B@	28	0078f5a0
+CTC	3		B	slots+length	0126c41c	??_7CTCSummonableCreature@@6B@	28	0079c240,0079c570
+CTC	3		B	short	0126c53c	??_7CTCPhysicalShieldSpell@@6B@	29	0079e990
+CTC	3		B	short	0126c9bc	??_7CTCForcePushPower@@6B@	28	007a54a0,007a62d0
+CTC	3		B	short	0126cb60	??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	5	007a66a0
+CTC	3		B	short	0126cb7c	??_7CTCGraphicAppearanceReplaceableMesh@NGraphicAppearance@@6BCTCBase@@@	28	007a66a0
+CTC	3		B	slots	0126d51c	??_7CTCFishingSpot@@6B@		007b0150
+CTC	3		B	slots	0126da14	??_7CTCCrateStack@@6B@		007b6610
+CTC	3		B	short	0126e284	??_7CTCDrainLife@@6B@	28	007c30e0
+CTC	3		B	short	0126ffb4	??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@	5	007e14c0
+CTC	3		B	short	0126ffcc	??_7CTCGraphicAppearanceMultipleStaticMeshes@NGraphicAppearance@@6BCTCBase@@@	28	007e14c0
+CTC	4		A	short	01265b34	??_7CTCAppearanceMorphBase@@6B@	30	00727580
+CTC	4		A	short	012693ac	??_7CTCContainer@@6B@	28	0074e6b0
+SCRIPT	1		A	slots+length	012c3208	??_7CArcheryCompetitionSignpost@CPersonalScript_GlobalThingsScript@NScript@@6B@	7	00cdeb40,00cdec30,00cded90
+SCRIPT	1		A	slots	012c7c94	??_7CNecropolisEnemy@CQ_AwakeningTheOracleScript@NScript@@6B@		00cfca60,00cfcb00,00cfcb30
+SCRIPT	1		A	slots	012d477c	??_7CHS_Screamer@CQ_HeroSoulsMotherScript@NScript@@6B@		00d83e60,00d83f00,00d84470
+SCRIPT	1		A	slots	012d597c	??_7CHobbeRoaming@CQ_HobbeCaveScript@NScript@@6B@		00d8f4f0,00d8f590,00d8f5c0
+SCRIPT	1		A	slots	012d5998	??_7CHobbeLarder@CQ_HobbeCaveScript@NScript@@6B@		00d8f5e0,00d8f680,00d8f6b0
+SCRIPT	1		A	slots	012d6d44	??_7CMC_SpawnPoint@CQ_MinionCampScript@NScript@@6B@		00d9ed50,00d9edf0,00d9ee00
+SCRIPT	1		A	slots	012d6dac	??_7CMC_Minion@CQ_MinionCampScript@NScript@@6B@		00d9f0b0,00d9f150,00d9f250
+SCRIPT	1		A	slots	012d7564	??_7CMinionFieldGenerator@CQ_MinionClifftopChaseScript@NScript@@6B@		00da5b40,00da5be0,00da5c70
+SCRIPT	1		A	slots	012d94f0	??_7CNOVI_Barrel@CQ_NewOakValeIntroScript@NScript@@6B@		00db7d00,00db7da0,00db7df0
+SCRIPT	1		A	slots	012d9f64	??_7COakValeBanditRaidBandit@CQ_OakValeBanditRaidScript@NScript@@6B@		00dbfdd0,00dbfe80
+SCRIPT	1		A	slots	012dc108	??_7CMotherTorture@CQ_PrisonEscapeRescueMotherScript@NScript@@6B@		00dd68a0,00dd6940,00dd6a40,00dd94f0
+SCRIPT	1		A	slots	012dec68	??_7CTraderToRescue@CQ_TraderConflictGoodScript@NScript@@6B@		00dfb050,00dfb0f0,00dfb190
+SCRIPT	1		A	slots	012df650	??_7CDarkwoodRockTroll@CQ_TraderEscortScript@NScript@@6B@		00e03a50,00e03d10
+SCRIPT	1		A	slots	012dff64	??_7CUndeadRisingZombieAttacker@CQ_UndeadRisingScript@NScript@@6B@		00e0cf20,00e0cfc0,00e0cfd0
+SCRIPT	1		A	slots	012dffdc	??_7CUndeadRisingZombieAttackerBoss@CQ_UndeadRisingScript@NScript@@6B@		00e0d590,00e0d630,00e0d680
+SCRIPT	1		A	slots	012e0518	??_7CHornetDrone@CQ_WaspBossScript@NScript@@6B@		00e11cd0,00e11d70,00e11da0
+SCRIPT	1		A	slots	012e10cc	??_7CInitialScreamerPoint@CQ_WizardBattleScript@NScript@@6B@		00e1bb80,00e1bc20,00e1bc40,00e1bc50
+SCRIPT	1		A	slots	012e30f8	??_7CAC_Owner@CV_ArcheryCompetitionScript@NScript@@6B@		00e335b0,00e33700
+SCRIPT	1		A	slots	012e4ef8	??_7CReluctantTrader@CV_BanditTollScript@NScript@@6B@		00e49f10,00e4a040
+SCRIPT	1		A	slots	012e4f14	??_7CSafeTrader@CV_BanditTollScript@NScript@@6B@		00e4a190,00e4a260
+SCRIPT	1		A	slots	012e4fc4	??_7CBanditLeader@CV_BanditTollScript@NScript@@6B@		00e4a890,00e4a9d0
+SCRIPT	1		A	slots	012ea0ec	??_7CFishermanWasp@CV_FishermanScript@NScript@@6B@		00e7ba40,00e7bae0,00e7bb10
+SCRIPT	1		A	slots	012eb02c	??_7CFisticuffsClubRing@CV_FisticuffsClubScript@NScript@@6B@		00e82870,00e82910,00e82920
+SCRIPT	1		A	slots	012eb0dc	??_7CRingFighter@CV_FisticuffsClubScript@NScript@@6B@		00e83780,00e83820,00e83880
+SCRIPT	1		A	slots	012ecae8	??_7CM_HiddenBooty@CV_HiddenBootyScript@NScript@@6B@		00e92f70,00e93050
+SCRIPT	1		A	slots	012edb5c	??_7CKGG_SurpriseBalverine@CV_KnotholeGladeGatesScript@NScript@@6B@		00ea09f0,00ea0a90,00ea0af0
+SCRIPT	1		A	slots	012f00bc	??_7CMurderTwistAssassin@CV_MurderTwistFinalScript@NScript@@6B@		00eb3c60,00eb3d00,00eb6310
+SCRIPT	1		A	slots	012f05f4	??_7CLadyGrey@CV_MayorsInvitationScript@NScript@@6B@		00eb78b0,00eb7950,00eb79d0
+SCRIPT	1		A	slots	012f1010	??_7CSecretWhisperingMan@CV_ParanoidWhispersScript@NScript@@6B@		00ebfb00,00ebfcf0
+SCRIPT	1		A	slots	012f1a78	??_7CWitch@CV_SickChildScript@NScript@@6B@		00ec7ff0,00ec80a0
+SCRIPT	1		A	slots+length	012f7ebc	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@UCScriptThingParam@@@@6B@	7	00f081e0
+SCRIPT	2		A	short	012f3494	??_7CTB_Bard@CV_TalentlessBardScript@NScript@@6B@	7	00ed7d50,00ed7db0
+SCRIPT	3		B	short	012c2fe8	??_7CIsThingConscious@NScript@@6B@	3	00d1e3e0,00d68810,00dc7100,00dc72a0,00df4610,00df4be0,00e0cff0,00e16a80,00e16c40,00e386e0
+SCRIPT	3		B	slots+length	012c2ff4	??_7CPredicateBase@NScript@@6B@	3	00ce15e0,00d1e3e0,00d22880,00d68810,00d71b30,00da4e30,00da6d50,00da7830,00da9c70,00dc7100,00dc72a0,00df4610,00df4be0,00e0cff0,00e0f4e0,00e16a80,00e16c40,00e86e60,00ef5cb0,00ef87d0,00efeb60
+SCRIPT	3		B	slots+length	012c32f0	??_7CIsThingAlive@NScript@@6B@	3	00ce15e0,00d22880,00d71b30,00da6d50,00da7830,00da9c70,00df80b0,00dfb320,00e0f4e0,00e86e60,00ef5cb0,00ef6fe0,00ef87d0,00efeb60
+SCRIPT	3		B	short	012c3434	??_7CEndGameBarrier@CPersonalScript_GlobalThingsScript@NScript@@6B@	7	00cdfeb0
+SCRIPT	3		B	slots+length	012c3fa4	??_7CGameflowScript@NScript@@6B@	5	00ce6cb0,00cef950
+SCRIPT	3		B	short	012c6130	??_7?$CEntityScriptBinding@VCQ_ArenaHoldingScriptScript@NScript@@@@6B@	2	00cf0790
+SCRIPT	3		B	short	012c6c10	??_7CLadyGreyWifeManagerScript@NScript@@6B@	5	00cf91f0
+SCRIPT	3		B	short	012c7798	??_7CQ_ArenaScript@NScript@@6B@	5	00cfac20
+SCRIPT	3		B	short	012c78b0	??_7CQ_AwakeningTheOracleScript@NScript@@6B@	5	00cfad30
+SCRIPT	3		B	short	012c850c	??_7?$CEntityScriptBinding@VCQ_BanditCampScript@NScript@@@@6B@	2	00d00af0
+SCRIPT	3		B	short	012cb760	??_7?$CEntityScriptBinding@VCQ_DragonBossFightScript@NScript@@@@6B@	2	00d255e0
+SCRIPT	3		B	short	012cc48c	??_7CPermanentBarrier@CQ_EndGameFocalSitesScript@NScript@@6B@	7	00d2d7b0
+SCRIPT	3		B	short	012cc6a0	??_7?$CEntityScriptBinding@VCQ_EndGameBossBattleScript@NScript@@@@6B@	2	00d2f7f0
+SCRIPT	3		B	short	012ccb90	??_7CQ_FireHeartScript@NScript@@6B@	5	00d3aff0
+SCRIPT	3		B	short	012d0304	??_7?$CEntityScriptBinding@VCQ_GuildTrainingMeleeScript@NScript@@@@6B@	2	00d55e90
+SCRIPT	3		B	short	012d16a8	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsDepartureScript@NScript@@@@6B@	2	00d61d20
+SCRIPT	3		B	short	012d1d4c	??_7?$CEntityScriptBinding@VCQ_GuildTrainingWoodsMeleeScript@NScript@@@@6B@	2	00d66620
+SCRIPT	3		B	short	012d260c	??_7CQ_HangingTreeGoodScript@NScript@@6B@	5	00d782c0
+SCRIPT	3		B	slots	012d29b8	??_7CHTG_Executioner@CQ_HangingTreeGoodScript@NScript@@6B@		00d73220
+SCRIPT	3		B	short	012d42e4	??_7?$CEntityScriptBinding@VCQ_HeroSoulsBriarScript@NScript@@@@6B@	2	00d80e40
+SCRIPT	3		B	short	012d4758	??_7?$CEntityScriptBinding@VCQ_HeroSoulsMotherScript@NScript@@@@6B@	2	00d835d0
+SCRIPT	3		B	short	012d4804	??_7CQ_HeroSoulsGuildmasterScript@NScript@@6B@	5	00d84b50
+SCRIPT	3		B	short	012d4e68	??_7?$CEntityScriptBinding@VCQ_HeroSoulsNostroScript@NScript@@@@6B@	2	00d87cb0
+SCRIPT	3		B	short	012d5074	??_7?$CEntityScriptBinding@VCQ_HerosOldHouseScript@NScript@@@@6B@	2	00d89e60
+SCRIPT	3		B	short	012d6c60	??_7CQ_MinionCampScript@NScript@@6B@	5	00da2f70
+SCRIPT	3		B	short	012d6d04	??_7?$CEntityScriptBinding@VCQ_MinionCampScript@NScript@@@@6B@	2	00d9e5e0
+SCRIPT	3		B	short	012d6d0c	??_7CBriarRose@CQ_MinionCampScript@NScript@@6B@	7	00d9feb0
+SCRIPT	3		B	short	012d7a28	??_7CQ_NewOakValeIntroScript@NScript@@6B@	5	00dbefa0
+SCRIPT	3		B	short	012d9e18	??_7CQ_OakValeBanditRaidScript@NScript@@6B@	5	00dbf190,00dc24e0
+SCRIPT	3		B	short	012d9ec0	??_7?$CEntityScriptBinding@VCQ_OakValeBanditRaidScript@NScript@@@@6B@	2	00dbf2d0
+SCRIPT	3		B	short	012da494	??_7CSecretPassageSkeleton@CQ_OpeningGraveyardSecretPassageScript@NScript@@6B@	7	00dc3df0
+SCRIPT	3		B	short	012db2bc	??_7?$CEntityScriptBinding@VCQ_OrchardFarmRaidScript@NScript@@@@6B@	2	00dcc770
+SCRIPT	3		B	short	012dcbc4	??_7?$CEntityScriptBinding@VCQ_PrisonWardenGameScript@NScript@@@@6B@	2	00ddde20
+SCRIPT	3		B	short	012dce70	??_7CQ_RansomVictimScript@NScript@@6B@	5	00debc90
+SCRIPT	3		B	short	012ddf3c	??_7CSP_UndeadTrigger@CQ_SecretPassageScript@NScript@@6B@	7	00def6a0
+SCRIPT	3		B	short	012de194	??_7?$CEntityScriptBinding@VCQ_SummoningTheShipScript@NScript@@@@6B@	2	00df13a0
+SCRIPT	3		B	short	012de578	??_7?$CEntityScriptBinding@VCQ_TentacleKrakenBossFightScript@NScript@@@@6B@	2	00df4240
+SCRIPT	3		B	short	012df424	??_7CDarkwoodTrader@CQ_TraderEscortScript@NScript@@6B@	7	00e01670
+SCRIPT	3		B	slots+length	012df764	??_7?$CSpawnedFunc1@VCQ_TraderEscortScript@NScript@@VCScriptThing@@@@6B@	7	00e04bd0
+SCRIPT	3		B	slots+length	012dfd3c	??_7CQ_UndeadRisingScript@NScript@@6B@	5	00e0afe0
+SCRIPT	3		B	short	012e01f8	??_7?$CEntityScriptBinding@VCQ_WaspBossScript@NScript@@@@6B@	2	00e0ea40
+SCRIPT	3		B	short	012e0f54	??_7CQ_WizardBattleScript@NScript@@6B@	5	00e1da20
+SCRIPT	3		B	short	012e0fcc	??_7?$CEntityScriptBinding@VCQ_WizardBattleScript@NScript@@@@6B@	2	00e1a990
+SCRIPT	3		B	short	012e1504	??_7?$CEntityScriptBinding@VCQR_EscortTraderScript@NScript@@@@6B@	2	00e1e110
+SCRIPT	3		B	slots+length	012e1b70	??_7?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@6B@	3	00e86e60,00ef5c00,00ef5cb0,00ef6f40,00ef87d0
+SCRIPT	3		B	short	012e2090	??_7?$CEntityScriptBinding@VCQS_GuardianTrophyDealerInfoScript@NScript@@@@6B@	2	00e27920
+SCRIPT	3		B	short	012e2214	??_7?$CEntityScriptBinding@VCQS_MeetSisterScript@NScript@@@@6B@	2	00e28de0
+SCRIPT	3		B	short	012e22c8	??_7CQS_ScytheInfoScript@NScript@@6B@	5	00e299f0
+SCRIPT	3		B	slots	012e2ee4	??_7CV_ArcheryCompetitionScript@NScript@@6B@		00e32350
+SCRIPT	3		B	short	012e38b0	??_7CV_BordelloScript@NScript@@6B@	5	00e46a30
+SCRIPT	3		B	short	012e4a9c	??_7CV_BanditCampPathScript@NScript@@6B@	5	00e477d0
+SCRIPT	3		B	slots	012e5efc	??_7CV_BookCollectingScript@NScript@@6B@		00e57aa0
+SCRIPT	3		B	short	012e5f2c	??_7?$CEntityScriptBinding@VCV_BookCollectingScript@NScript@@@@6B@	2	00e54450
+SCRIPT	3		B	short	012e6e4c	??_7CV_BodyGuardScript@NScript@@6B@	5	00e62760
+SCRIPT	3		B	short	012e7004	??_7?$CEntityScriptBinding@VCV_BodyGuardScript@NScript@@@@6B@	2	00e5d4f0
+SCRIPT	3		B	short	012e701c	??_7CBodyGuard@CV_BodyGuardScript@NScript@@6B@	7	00e5dde0
+SCRIPT	3		B	slots	012e70c8	??_7CHenchmanComment@CV_BodyGuardScript@NScript@@6B@		00e5f240
+SCRIPT	3		B	slots	012e70e4	??_7CHenchmanRegionEntranceComment@CV_BodyGuardScript@NScript@@6B@		00e5f640
+SCRIPT	3		B	slots	012e7100	??_7CHenchmanRegionExitComment@CV_BodyGuardScript@NScript@@6B@		00e5f880
+SCRIPT	3		B	short	012e7318	??_7CV_ChickenKickingScript@NScript@@6B@	5	00e68e90
+SCRIPT	3		B	short	012e73c8	??_7?$CEntityScriptBinding@VCV_ChickenKickingScript@NScript@@@@6B@	2	00e62a00
+SCRIPT	3		B	short	012e96cc	??_7CV_ExposeMayorScript@NScript@@6B@	5	00e7b2c0
+SCRIPT	3		B	short	012e97dc	??_7?$CEntityScriptBinding@VCV_ExposeMayorScript@NScript@@@@6B@	2	00e75ba0
+SCRIPT	3		B	short	012ea57c	??_7?$CEntityScriptBinding@VCV_FishingCompetitionScript@NScript@@@@6B@	2	00e7e370
+SCRIPT	3		B	short	012ea620	??_7CFishCompOrganiser@CV_FishingCompetitionScript@NScript@@6B@	7	00e7f1f0
+SCRIPT	3		B	short	012eaf14	??_7CV_FisticuffsClubScript@NScript@@6B@	5	00e8b730
+SCRIPT	3		B	short	012eafec	??_7?$CEntityScriptBinding@VCV_FisticuffsClubScript@NScript@@@@6B@	2	00e82220
+SCRIPT	3		B	short	012eb0f8	??_7CFisticuffsMember@CV_FisticuffsClubScript@NScript@@6B@	7	00e83920
+SCRIPT	3		B	short	012ebaf8	??_7?$CEntityScriptBinding@VCV_GhostGrannyNecklaceScript@NScript@@@@6B@	2	00e8b9c0
+SCRIPT	3		B	short	012eceac	??_7?$CEntityScriptBinding@VCV_HeroDollsScript@NScript@@@@6B@	2	00e96f10
+SCRIPT	3		B	short	012ed5f4	??_7?$CEntityScriptBinding@VCV_IntroductionToTrophiesScript@NScript@@@@6B@	2	00e9c4b0
+SCRIPT	3		B	short	012eda1c	??_7?$CEntityScriptBinding@VCV_KnotholeGladeGatesScript@NScript@@@@6B@	2	00e9fcd0
+SCRIPT	3		B	short	012ee4ac	??_7?$CEntityScriptBinding@VCV_MazeResearchScript@NScript@@@@6B@	2	00ea7800
+SCRIPT	3		B	short	012ee73c	??_7?$CEntityScriptBinding@VCV_MurderTwistScript@NScript@@@@6B@	2	00ea8830
+SCRIPT	3		B	short	012ef978	??_7CV_MurderTwistFinalScript@NScript@@6B@	5	00eb6a90
+SCRIPT	3		B	short	012ef9f0	??_7?$CEntityScriptBinding@VCV_MurderTwistFinalScript@NScript@@@@6B@	2	00eaea20
+SCRIPT	3		B	short	012efee8	??_7CMurderTwistSheriffGuard@CV_MurderTwistFinalScript@NScript@@6B@	7	00eb2000
+SCRIPT	3		B	short	012f0590	??_7?$CEntityScriptBinding@VCV_MayorsInvitationScript@NScript@@@@6B@	2	00eb6d70
+SCRIPT	3		B	short	012f136c	??_7?$CEntityScriptBinding@VCV_RandomPopulationSimScript@NScript@@@@6B@	2	00ec1910
+SCRIPT	3		B	short	012f1654	??_7?$CEntityScriptBinding@VCV_RockTrollFirstEncounterScript@NScript@@@@6B@	2	00ec3d40
+SCRIPT	3		B	short	012f2be8	??_7?$CEntityScriptBinding@VCV_SingingStonesScript@NScript@@@@6B@	2	00ed10a0
+SCRIPT	3		B	short	012f301c	??_7CV_SwordInTheStoneScript@NScript@@6B@	5	00ed7620
+SCRIPT	3		B	short	012f3140	??_7?$CEntityScriptBinding@VCV_SwordInTheStoneScript@NScript@@@@6B@	2	00ed4d20
+SCRIPT	3		B	short	012f3428	??_7CV_TalentlessBardScript@NScript@@6B@	5	00ed76e0,00edacf0
+SCRIPT	3		B	short	012f3478	??_7?$CEntityScriptBinding@VCV_TalentlessBardScript@NScript@@@@6B@	2	00ed7830
+SCRIPT	3		B	short	012f407c	??_7CV_TravellingHeroesScript@NScript@@6B@	5	00ee40d0
+SCRIPT	3		B	short	012f42b0	??_7CTH_SnowTroll@CV_TravellingHeroesScript@NScript@@6B@	7	00ee02c0
+SCRIPT	3		B	short	012f46b8	??_7CV_TourGuideScript@NScript@@6B@	5	00ee41f0,00ee6c30
+SCRIPT	3		B	short	012f53c0	??_7CCS_OakValeRevisitedScript@NScript@@6B@	5	00ee8c10
+SCRIPT	3		B	slots+length	012f6628	??_7?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3	00ef6f40,00ef87d0
+SCRIPT	3		B	short	012f6780	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3	00ef6fe0,00ef7060
+SCRIPT	3		B	short	012f678c	??_7?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@V?$CPredicate_And@VCIsThingAlive@NScript@@V12@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@VCIsThingAlive@2@@NScript@@6B@	3	00ef7060
+SCRIPT	3		B	short	012f699c	??_7?$CEntityScriptBinding@VCguy_scriptScript@NScript@@@@6B@	2	00efa010
+SCRIPT	3		B	short	012f6b08	??_7?$CEntityScriptBinding@VCProximityPodiumTestScript@NScript@@@@6B@	2	00efb1e0
+SCRIPT	3		B	short	012f6b88	??_7?$CEntityScriptBinding@VCHitSwitchTestScript@NScript@@@@6B@	2	00efb740
+SCRIPT	3		B	short	012f6c04	??_7?$CEntityScriptBinding@VCGuildSealTriggerTestScript@NScript@@@@6B@	2	00efbca0
+SCRIPT	3		B	short	012f7330	??_7?$CEntityScriptBinding@VCQ_CinemaTestScript@NScript@@@@6B@	2	00f018b0
+SCRIPT	3		B	slots+length	012f7ebc	??_7?$CSpawnedFunc1@VCQ_AmbushTradersScript@NScript@@VCScriptThing@@@@6B@	7	00f08e90

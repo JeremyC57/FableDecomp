@@ -1,0 +1,25 @@
+0123b35c	??_7CTCCarryable@@6B@		004d3d0e
+0123c65c	??_7CTCStealableItemLocation@@6B@		004d4f94
+012412a4	??_7CTCThingOwner@@6B@		004ddaed
+012417e4	??_7CTCAnimatingObject@@6B@		004de839
+01241ab4	??_7CTCParticleAttachmentTracker@@6B@		004ded6f
+01242fdc	??_7CTCEntityEvents@@6B@		004e3cd7
+0124f70c	??_7CTCHeroStats@@6B@		0057cdb5
+0125bc3c	??_7CTCCreatureOpinionOfHero@@6B@		00684420
+0125d234	??_7CTCRegionFollower@@6B@		006aed80
+0125d2c4	??_7CTCPhysicsBase@@6B@	97	006b0730
+0125f644	??_7CTCFollowed@@6B@		006d4e10
+01264fac	??_7CTCTextureDecal@@6B@		0070a520
+012658e4	??_7CTCScriptedControl@@6B@		007156b0
+01265d74	??_7CTCSmokeGenerator@@6B@	29	00722540
+01266de4	??_7CTCDoor@@6B@		00730630
+01266efc	??_7CTCJackShield@@6B@		00731610
+012688cc	??_7CTCPerceiveThing@@6B@		007445e0
+0126a94c	??_7CTCShop@@6B@		007744a0
+0126b0f4	??_7CTCHeroGuide@@6B@		00780070
+0126da94	??_7CTCOverheadDisplay@@6B@	28	007b7bc0
+0126de14	??_7CTCTrespasser@@6B@	29	007bae00
+0126f9f4	??_7CTCCreatureFlyOnSpline@@6B@		007dcf90
+0127040c	??_7CTCDeadShotInThingTracker@@6B@		007e3450
+01270624	??_7CTCBetting@@6B@	29	007e57c0
+01271e74	??_7CTCTargetingBase@@6B@	40	007f58e0

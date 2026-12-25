@@ -1,0 +1,10 @@
+# srch.py KIT [TEXTFILE]: README section on the search for reached copies without an address (pk5.py), from $L/KIT.pk5.txt; replaces an older section of the same title
+import sys,os,re
+K=sys.argv[1]; L=os.environ['L']; p=f"{os.environ['KITS']}/{K}/README.md"; T='## Search for reached copies without an address'
+o=open(f'{L}/{K}.pk5.txt').read().splitlines(); b=[l.split(' ') for l in o if ' booked EQ ' in l]; f=[l for l in o if ' reached ' in l or 'JUDGE' in l or 'GAINED' in l]
+e=[l.split(' ') for l in f if ' NOHOME_BOOKED reached ' in l]; f=[l for l in f if ' NOHOME_BOOKED reached ' not in l]   # reached only through a harmless copy: cleared by the booked emitter (gate step 5, debt-only)
+assert re.match(K+r' \d+ rows',o[-1]),o[-1]
+n=re.match(K+r' (\d+) rows',o[-1]).group(1); syms={}
+for q in b: syms.setdefault((q[4],q[3]),[]).append('0x'+q[0].upper())
+s=T+'\n\n'+(open(sys.argv[2]).read().strip()+'\n\n' if len(sys.argv)>2 else '')+f'A copy that the row itself reaches (mostly the deleting destructor in slot 0 of the class table it stores) has an address in Fable.exe. When an edit changes such a copy, gate step 5 wants that address. The rows were searched for this by script before the gate, with the gate\'s own comparison (`kit/debt_changed.py`: bytes and called names): {n} rows, '+(f'{len(syms)} such cop'+('y' if len(syms)==1 else 'ies')+', each booked in `NOHOME_BOOK.tsv` at the landed row and equal to Fable.exe there: '+'; '.join(f"`{a}` at 0x{h.upper()} (rows {' '.join(r)})" for (a,h),r in syms.items())+'.' if syms else 'none found.')+(f' Still open: {len(f)}.' if f else ' Nothing else.' if syms else '')+(f" {len(e)} copies of `{e[0][5]}` ({' '.join('0x'+q[0].upper() for q in e)}) have no address: Fable.exe has that function nowhere on its own. They are reached only through the harmless copies above, and `nohome_copies.tsv` books the landed rows that they must equal." if e else '')+'\n\n'
+t=open(p).read(); t=re.sub(re.escape(T)+r'\n.*?(?=^## )','',t,flags=re.S|re.M); i=t.index('## Landing'); open(p,'w').write(t[:i]+s+t[i:]); print(s)

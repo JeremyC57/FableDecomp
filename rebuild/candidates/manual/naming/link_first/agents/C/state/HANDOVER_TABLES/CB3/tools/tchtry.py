@@ -1,0 +1,23 @@
+import os,sys,subprocess
+T=os.environ['L']+'/nv/tch/'; I='rebuild/include/engine/'
+m="#ifdef FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS\n// Opt-in (rows 0x0073B110 and 0x0073B120): slots 4 and 5 of the class table 0x01268854, and the two functions they jump to. Ego_r.pdb and FableWin.pdb. Declarations only.\nprotected:\n    virtual void OnCreate();                                             // slot 4, 0x0073B110\n    virtual void InitialActivate();                                      // slot 5, 0x0073B120\nprivate:\n    void SetupDefaultMode();                                             // 0x0073AF60\n    void SetupInitialMode();                                             // 0x0073AFC0\n#endif\n"
+t=open(I+'CTCCreatureModeManager.h',newline='').read(); assert '\r' not in t
+a="#endif // FABLE_RETAIL_CTCCREATUREMODEMANAGER_FRAMEUPDATE\n"; assert t.count(a)==1; t=t.replace(a,a+m)
+a="    unsigned char AvailableIdleModes[12]; // std::vector<NCreatureMode::EMode>.\n};\n"; assert t.count(a)==1; t=t.replace(a,a[:-3]+m+"};\n")
+open(T+'ov/engine/CTCCreatureModeManager.h','w',newline='').write(t)
+R={
+'004db03c':('#define FABLE_RETAIL_BASE_OBJECT\n#define FABLE_RETAIL_DEF_CLASS_BASE\n#pragma optimize("s", on)\n#include "engine/CTCSmashableBase.h"\nETCInterfaceType CTCSmashableBase::GetInterfaceType() const\n{\n    return TCI_SMASHABLE;\n}\n'),
+'007710f0':('#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_DEF_CLASS_BASE\n#define FABLE_RETAIL_CTCDEGRADABLEBASE_GETINTERFACETYPE_DECL\n#include "engine/ETCInterfaceType.h"\n#include "engine/CTCDegradableBase.h"\nETCInterfaceType CTCDegradableBase::GetInterfaceType() const\n{\n    return TCI_DEGRADABLE;\n}\n'),
+'0073b110':('#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS\n#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS\n#include "engine/CTCCreatureModeManager.h"\nvoid CTCCreatureModeManager::OnCreate()\n{\n    SetupDefaultMode();\n}\n'),
+'0073b120':('#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS\n#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_CREATE_SLOTS\n#include "engine/CTCCreatureModeManager.h"\nvoid CTCCreatureModeManager::InitialActivate()\n{\n    SetupInitialMode();\n}\n'),
+'004d959d':('#pragma optimize("s", on)\n#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_STLP_LIST\n#define FABLE_RETAIL_STLP_VECTOR\n#define FABLE_RETAIL_CSTEERINGAGENT_DTOR_DECL\n#include "engine/CTCObstacle.h"\n#include "engine/CSteeringAgent.h"\n#include "engine/CObstacleNavigatorExternalInterface.h"\nvoid CTCObstacle::OnKill()\n{\n    if (SteeringAgent) {\n        delete SteeringAgent;\n        delete PInterface;\n        SteeringAgent = 0;\n        PInterface = 0;\n    }\n}\n'),
+'007b7a70':('#define FABLE_RETAIL_BASE_OBJECT\n#define FABLE_RETAIL_DEF_CLASS_BASE\n#define FABLE_RETAIL_CTCBASE\n#define FABLE_RETAIL_STLP_LIST\n#define FABLE_RETAIL_STLP_VECTOR\n#include "engine/CTCOverheadDisplay.h"\nextern float g_OverheadValueExpiryFrames;               // 0x013BAE68\ntypedef std::list<std::pair<long, float> > CValueList;\nvoid CTCOverheadDisplay::FrameUpdate()\n{\n'+''.join(f'    {"CValueList::iterator " if k=="Damage" else ""}value = {k}Values.begin();\n    while (value != {k}Values.end()) {{\n        --value->first;\n        if ((float)value->first <= -g_OverheadValueExpiryFrames)\n            value = {k}Values.erase(value);\n        else\n            ++value;\n    }}\n' for k in('Damage','Repair','Renown'))+'}\n'),
+'008b8900':('#define FABLE_RETAIL_BASE_OBJECT\n#define FABLE_RETAIL_DEF_CLASS_BASE\n#define FABLE_RETAIL_CCREATUREACTIONBASE\n#define FABLE_RETAIL_KRAKEN_ROAR\n#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR\n#define FABLE_RETAIL_CCOMBATACTIONBASE_COPYCTOR\n#define FABLE_RETAIL_CCREATUREACTION_LEAPLONG_VIRTUAL_MODEL\n#define FABLE_RETAIL_CCREATUREACTION_LEAPLONG_NATURAL_TAIL\n#include "engine/CCreatureAction_LeapLong.h"\nCCreatureActionBase* CCreatureAction_LeapLong::Clone() const\n{\n    return new CCreatureAction_LeapLong(*this);\n}\n'),
+}
+for r in sys.argv[1:] or R:
+    p=T+r+'.cpp'; open(p,'w').write(R[r]); o=T+r+'.obj'
+    if os.path.exists(o): os.remove(o)
+    x=subprocess.run(['python3','-I',os.environ['LT']+'/c32x/fx/cc.py',p,o],capture_output=True,text=True,env={**os.environ,'FABLE_HDR_OVERLAY':T+'ov'})
+    print('==',r,'compiled' if os.path.exists(o) else x.stdout[-900:])
+    if os.path.exists(o):
+        y=subprocess.run(['python3','-I','-B',os.environ['LT']+'/pk_all/pk_all.py',o,r,'--leaf=x','--tsv','--nohome=rebuild/oracles/nohome_copies.tsv','--reach-vtables'],capture_output=True,text=True).stdout; print('\n'.join(l[:200] for l in y.splitlines()[:30]))

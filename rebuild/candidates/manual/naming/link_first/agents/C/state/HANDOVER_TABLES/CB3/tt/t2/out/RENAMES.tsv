@@ -1,0 +1,4 @@
+home	old_name	pdb_name	pdb_sets	calls_in_exe	table_slots_in_exe	rows_of_this_run
+006b0150	?ClearGraphicPersistenceFlags@CTCPhysicsBase_Methods@@QAEXXZ	?OnDroppedFromUpdateList@CTCPhysicsBase@@UAEXXZ	FableWin+Ego_r	0	6	006b0730
+006b1450	?GetRHSet@CTCPhysicsBase_Methods@@QBE?AVCRightHandedSet@@M@Z	?GetRHSet@CTCPhysicsBase@@UBE?AVCRightHandedSet@@M@Z	FableWin+Ego_r	0	2	006b0730
+006afbf0	?GetPhysicsStateFlags@CTCPhysicsBase@@UAE_NPAUSPhysicsStateFlags@@@Z	?DrawGetPhysicsDebugInfo@CTCPhysicsBase@@UBE_NAAVCThingPhysicalDebugInfo@@@Z	FableWin+Ego_r	0	6	006b0730

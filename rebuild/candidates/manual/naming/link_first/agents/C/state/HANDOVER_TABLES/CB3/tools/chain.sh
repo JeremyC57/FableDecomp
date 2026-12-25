@@ -1,0 +1,6 @@
+# chain.sh KIT GROUPTEXT [NOTES]: in wt_cb3_t: base to origin/FullDecomp-C, build + step6 (bg.sh), record sentences (vtsay.py), clean tree, post.sh (books, tests, README), search for reached copies without address (pk5.py) with its README section
+[ "$1" = C_SCRIPTNAMES_1 ] && { source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/t.sh; cd $W; git checkout -q -- .; for k in $(cat $L/sdq.txt 2>/dev/null); do bash $L/tools/sd.sh $k; done > $L/sdq.log 2>&1; : > $L/sdq.txt; exec bash $L/tools/chain_nm.sh; }
+source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/t.sh; cd $W; for k in $(cat $L/sdq.txt 2>/dev/null); do bash $L/tools/sd.sh $k; done > $L/sdq.log 2>&1; : > $L/sdq.txt; cd $W; K=$1; git checkout -q -- .; git checkout -q --detach origin/FullDecomp-C; B=$(git rev-parse --short=10 HEAD); echo "$K base $B" 
+bash $L/tools/bg.sh $K; tail -3 $L/$K.build.log; tail -5 $L/$K.step6.txt; [ -s $L/b/$K/VT_ACCEPT.tsv ] && python3 $L/tools/vtsay.py $K
+cd $W; git checkout -q -- rebuild; for d in $L/b/$K $KITS/$K; do for f in CATALOG_EDITS ORACLE_EDITS DESCRIPTIVE LABELS MANIFEST_RELABEL; do [ -s $L/in/$K/$f.tsv ] && [ -d $d ] && cp $L/in/$K/$f.tsv $d/; done; done; bash $L/tools/post.sh $K $B "$2" $3 > $L/$K.post.log 2>&1; tail -4 $L/$K.post.log
+tail -2 $L/$K.pk5.txt; cd $W; bash $L/tools/sd.sh $K | tail -1; echo "CHAINDONE $K $B"

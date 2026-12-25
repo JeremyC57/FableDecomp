@@ -1,0 +1,12 @@
+FOUND  control: 0074ace0 right with the real overlay | same
+FOUND  two new virtual functions swapped in CCombatActionBase | ['slot 70: ?IsToUseRotationInAnimation@CCombatActionBase@@UBE_NXZ want ?GetNextPos@CCombatActionBase@@UBE?
+FOUND  override GetTotalTimeSeconds dropped | ['slot 44: ?GetTotalTimeSeconds@CCreatureActionBase@@UBEMXZ want ?GetTotalTimeSeconds@CCombatActionBase@@UBEMXZ (1)']
+FOUND  real slot declared pure | Z:\tmp\claude-0\-home-user-FableDecomp\5221bbec-fb18-575f-8649-a32d96bb1c2d\scratchpad\research\RS2\work\cl\0074ace0.neg.cpp(91) : error 
+FOUND  const lost | ['length 82/81']
+FOUND  own function changed by one statement in 007e2730 | 
+FOUND  override misspelled in 007e2730 | ['length 29/28']
+FOUND  deleting destructor of another class put at 0084b300 | length 30, landed 43
+FOUND  wrong new name | own function missing
+FOUND  table of another base stored in 00559040 | call target: BAD ??_7CDraggableInto@NUISystem@@6BCHoverableBase@1@@ -> ??_7CDraggableInto@NUISystem@@6BCObserver@1@@ @01
+FOUND  row name against slot name (ren.BL) | 
+missed 0
