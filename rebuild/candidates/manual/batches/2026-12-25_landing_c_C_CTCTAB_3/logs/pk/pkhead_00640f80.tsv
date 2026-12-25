@@ -1,0 +1,6 @@
+# leaf ??1CTCLight@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCLightInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1?$CDefPointer@$$CBVCLightDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPtrVector@VCPrimitive@NGraphicAppearance@@@@QAE@XZ
+EQ	EQ	00642670	b,c	pickany	30	30	n	y	??_GCTCLight@@UAEPAXI@Z

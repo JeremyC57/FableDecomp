@@ -1,0 +1,16 @@
+addr       parity           behav  name
+0077b290   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceAnimatedMesh
+
+WINS: 1
+  0077b290 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::??1CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAE@XZ
+addr       parity           behav  name
+0077b9f0   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceStaticMesh
+
+WINS: 1
+  0077b9f0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMesh::??1CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAE@XZ
+addr       parity           behav  name
+00687050   WARN STANDIN_LEAF ??_GCTCBase@@UAEPAXI@Z (catalog CTCBase::ScalarDeletingDestructor; names another function)
+00687050   RELOCATION_MATCH PASS   ScalarDeletingDestructor
+
+WINS: 1
+  00687050 RELOCATION_MATCH CTCBase::??_GCTCBase@@UAEPAXI@Z

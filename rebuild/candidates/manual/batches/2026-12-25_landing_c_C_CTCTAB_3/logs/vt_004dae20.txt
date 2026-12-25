@@ -1,0 +1,3 @@
+004dae20.obj ??_7CTCCarriedActionUseWallMount@@6B@ retail 0123fe6c slots 33 OK notes 0
+  0 OK 004dc52f ??_ECTCCarriedActionUseWallMount@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

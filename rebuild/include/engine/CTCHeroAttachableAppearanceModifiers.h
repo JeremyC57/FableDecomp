@@ -33,7 +33,33 @@ enum EHeroAttachableAppearanceModifierType {
 #include "engine/CTCBase.h"
 #include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
+#include "stlport/fable_containers.h"
+class CCharString; class CPersistContext; class CTCBase; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+namespace NTCMessages { class CMessageBase; }
+#endif
 class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+#ifdef FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCHeroAttachableAppearanceModifiers(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroAttachableAppearanceModifiers();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void Copy(const CTCBase &);
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnAppearanceClear();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo> > &) const;
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+private:
+#endif
 #else
 #pragma pack(push, 1)
 class CTCHeroAttachableAppearanceModifiers {
@@ -57,7 +83,9 @@ private:
 #endif
 #ifdef FABLE_RETAIL_HERO_MODIFIER_DRAW_PASS29
 public:
+#ifndef FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
     virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance&,const NGraphicAppearance::CGraphicAppearanceDrawInfo&);
+#endif
 private:
 #endif
 public:
@@ -151,9 +179,13 @@ public:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
     virtual bool HasFrameUpdate() const;  // slot 8, 0x007097E0
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x007097F0
+#endif
 public:
 #endif
 };

@@ -1,0 +1,7 @@
+# leaf ??_GCTCCarriedActionUseTrophy@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseWallMount@@UAE@XZ
+EQ	EQ	004dae20	a2,b	pickany	24	24	n	n	??0CTCCarriedActionUseWallMount@@QAE@AAVCThing@@@Z
+EQ	EQ	004dc52f	c	pickany	28	28	n	n	??_GCTCCarriedActionUseWallMount@@UAEPAXI@Z
+EQ	EQ	004dae4d	b	pickany	36	36	n	n	??0CTCCarriedActionUseTrophy@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0xed2e0665@@YAPAXAAVCThing@@@Z

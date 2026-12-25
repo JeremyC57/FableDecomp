@@ -1,0 +1,4 @@
+# leaf ??_GCTCCarriedActionUseAbility@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+EQ	EQ	004db575	b	pickany	24	24	n	n	??0CTCCarriedActionUseAbility@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x70278beb@@YAPAXAAVCThing@@@Z

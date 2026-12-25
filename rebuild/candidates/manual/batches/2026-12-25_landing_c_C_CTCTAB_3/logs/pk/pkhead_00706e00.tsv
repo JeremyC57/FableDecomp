@@ -1,0 +1,18 @@
+# leaf ??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0CNonTrivialDestructorTag@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	37	-	n	n	??1CModifierGraphicVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$CPtrVector@VCPrimitive@NGraphicAppearance@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z
+EQ	EQ	004133a0	c	pickany	30	30	n	n	??_GCCharString@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+EQ	EQ	004aba70	a,a2,b,c	pickany	59	59	y	y	?_M_erase@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@AAEXPAU?$_Rb_tree_node@VCCharString@@@2@@Z
+EQ	EQ	004ac190	b,c	pickany	51	51	n	n	?clear@?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAEXXZ
+EQ	EQ	004ac8f0	b,c	pickany	66	66	n	n	??1?$_Rb_tree@VCCharString@@V1@U?$_Identity@VCCharString@@@std@@U?$less@VCCharString@@@3@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+EQ	EQ	004ad4a0	b,c	pickany	66	66	n	n	??1?$set@VCCharString@@U?$less@VCCharString@@@std@@V?$allocator@VCCharString@@@3@@std@@QAE@XZ
+EQ	EQ	00709970	b,c	pickany	30	30	n	y	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z

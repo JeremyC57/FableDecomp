@@ -1,5 +1,5 @@
 // CTCLight::~CTCLight() -- unregister the light from the owner's graphic appearance (unless the owner is dead), free the two primitive vectors, release the light def and the shared light info, then ~CTCBase
-// Leaf: ??1CTCLight
+// Leaf: ??1CTCLight@@UAE@XZ
 // Plan phase 5 (2026-11-05), CCountedPointer wave: the local CCountedPointer / count-block stand-ins replaced by the shared engine/CCountedPointer.h (Ego_r.pdb: CCountedPointer<T> Data +0x0 / Info +0x4; CCPPointerInfo RefCount +0x0 / DeleteFunc +0x4 / Data +0x8).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00640F80, length 160 bytes (tail `jmp` into ~CTCBase).
 // Label correction: the catalog row says "~CTCGraphicAppearanceMultipleStaticMeshes", but the two vtable stores are CTCLight's
@@ -15,6 +15,12 @@
 // Shape: members destroyed in reverse order: the vectors free `_M_start` when non-null, the CDefPointer releases through slot 1
 // and clears itself inside its null test, the CCountedPointer re-reads Info after the decrement, calls the block's __fastcall
 // DeleteFunc on Data, deletes the block and then zeroes Data and Info.
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CTCGraphicAppearance; }
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 
@@ -25,10 +31,6 @@ class CAGraphicAppearanceComponent;
 class CTCGraphicAppearance { public:
     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
 };
-class CAGraphicAppearanceComponent { public:                       // vtable 0x0125A170
-    virtual void OnAppearanceDraw();
-    ~CAGraphicAppearanceComponent() { }
-};
 }
 
 class CThing { public:
@@ -36,13 +38,6 @@ class CThing { public:
     NGraphicAppearance::CTCGraphicAppearance* PTCGraphicAppearance;      // +0x64
     unsigned char _pad68[0x29];
     unsigned char Dead : 1;                                 // +0x91 bit 0
-};
-
-class CTCBase { public:
-    CThing* ParentThing;                                    // +0x04
-    bool ToBeRemoved;                                       // +0x08
-    bool IsInGlobalUpdateTCs;                               // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
 };
 
 #include "engine/CCountedPointer.h"
@@ -73,7 +68,20 @@ template<class T> struct CPtrVector {                       // STLport vector<T*
 struct CLightInfo;
 class CLightDef;
 
-class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x0125A194 / 0x0125A208
+class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCLight();
+    virtual void OnAppearanceClear();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:   // vtables 0x0125A194 / 0x0125A208
     CCountedPointer<CLightInfo>     PLightInfo;             // +0x10
     CDefPointer<const CLightDef>    PLightDef;              // +0x18
     bool  Active;                                           // +0x1c
@@ -83,8 +91,6 @@ class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceC
     bool  Initialised;                                      // +0x28
     CPtrVector<NGraphicAppearance::CPrimitive> FlareSprites;   // +0x2c
     CPtrVector<NGraphicAppearance::CPrimitive> Lights;         // +0x38
-    virtual ~CTCLight();
-    virtual void OnAppearanceDraw();
 };
 
 CTCLight::~CTCLight()

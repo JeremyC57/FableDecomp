@@ -1,15 +1,32 @@
 // NGraphicAppearance::CTCGraphicAppearanceAnimatedMesh::CTCGraphicAppearanceAnimatedMesh(CThing& thing) -- initialize and register the appearance component.
 // Leaf: ??0CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
 // Identity: proven; RTTI primary vtable0x0126ACDC/secondary0x0126ACC0, PDB own CThing& constructor and PrimHandle+16; CAGraphicAppearanceComponent secondary+12/RegisterComponent0x4BD390.
-// Layout: engine/CTCBase.h flattens the vptr into void* and supplies no constructor/destructor/accessor API. The local actual polymorphic chain is needed for target constructor/vtable/MI behavior; ParentThing+4 and flags+8 agree with that header and PDB. For nonvirtual queries only these inherited data offsets are used.
-// Layout: no target header. Real RTTI multiple inheritance supplies secondary vptr+12 and PrimHandle+16; CThing is quarantined, local named PTCGraphicAppearance view preserves+0x64.
-namespace NGraphicAppearance { class CAGraphicAppearanceComponent { public: CAGraphicAppearanceComponent() {} virtual ~CAGraphicAppearanceComponent() {} virtual void OnAppearanceClear() {} }; class CTCGraphicAppearance { public: void RegisterComponent(CAGraphicAppearanceComponent*); void RemoveTintColour(void*); void ClearHighlighted(void*); }; class CPrimitive; }
+// TU: the destructor 0x0077B290 stands behind this constructor in Fable.exe. With both in one file the deleting destructor 0x0077B6B0 beside the class
+//   table 0x0126ACDC takes the destructor in line (80 bytes), as Fable.exe has it.
+#define FABLE_RETAIL_VT_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCEANIMATEDMESH
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
-class CThing;
-#include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0 (slot 0), implicit copy
- class CBaseClassNonCopyable:public CBaseClass { protected: virtual ~CBaseClassNonCopyable();   // 0x0099A300 ??1CBaseClassNonCopyable@@MAE@XZ (Ego_r / FableWin protected virtual; naming wave 25)
+#include "engine/NGraphicAppearance_CTCGraphicAppearanceAnimatedMesh.h"
+
+namespace NGraphicAppearance {
+
+class CTCGraphicAppearance { public:
+    void RegisterComponent(CAGraphicAppearanceComponent& component);     // 0x004BD390
+    void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
 };
-class CTCBase:public CBaseClassNonCopyable { public: CTCBase(CThing&); CThing* ParentThing; bool ToBeRemoved,IsInGlobalUpdateTCs; };
-namespace NGraphicAppearance { class CTCGraphicAppearanceAnimatedMesh:public CTCBase,public CAGraphicAppearanceComponent { public: CPrimitive* PrimHandle; CTCGraphicAppearanceAnimatedMesh(CThing&); };
-CTCGraphicAppearanceAnimatedMesh::CTCGraphicAppearanceAnimatedMesh(CThing& thing):CTCBase(thing),PrimHandle(0) { ParentThing->GetTCGraphicAppearance()->RegisterComponent(this); } }
+
+CTCGraphicAppearanceAnimatedMesh::CTCGraphicAppearanceAnimatedMesh(CThing& thing)
+    : CTCBase(thing), PrimHandle(0)
+{
+    ParentThing->GetTCGraphicAppearance()->RegisterComponent(*this);
+}
+
+CTCGraphicAppearanceAnimatedMesh::~CTCGraphicAppearanceAnimatedMesh()
+{
+    if (!ParentThing->IsDead())
+        ParentThing->GetTCGraphicAppearance()->UnregisterComponent(*this);
+}
+
+}

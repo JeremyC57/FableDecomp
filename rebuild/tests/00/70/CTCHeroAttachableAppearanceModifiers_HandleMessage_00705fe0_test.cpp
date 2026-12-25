@@ -1,42 +1,41 @@
 #include <cstdio>
 
-struct Msg;
-struct MsgVtbl {
-    int (__fastcall *slot0)(Msg* self);
-    int (__fastcall *slot1)(Msg* self);
+namespace NTCMessages {
+class CMessageBase {
+public:
+    virtual ~CMessageBase() { }
+    virtual unsigned long GetType() const = 0;
 };
-struct Msg { MsgVtbl* vtbl; };
+}
 class CTCHeroAttachableAppearanceModifiers { public:
-    char pad[0x14];
-    unsigned char f14;
+    virtual void HandleMessage(const NTCMessages::CMessageBase& message);
+    char pad[0x10];
+    unsigned char f14;                                       // +0x14
 };
 
-void __fastcall CTCHeroAttachableAppearanceModifiers_HandleMessage(CTCHeroAttachableAppearanceModifiers* self, int, Msg* msg);
-
-static int g_ret;
-static int __fastcall retFn(Msg*) { return g_ret; }
+static unsigned long g_ret;
+class CTestMessage : public NTCMessages::CMessageBase { public: virtual unsigned long GetType() const { return g_ret; } };
 
 int main()
 {
-    MsgVtbl vt; vt.slot0 = 0; vt.slot1 = retFn;
-    Msg m; m.vtbl = &vt;
+    CTestMessage m;
 
     CTCHeroAttachableAppearanceModifiers o1;
     o1.f14 = 0;
     g_ret = 3;
-    CTCHeroAttachableAppearanceModifiers_HandleMessage(&o1, 0, &m);
+    o1.CTCHeroAttachableAppearanceModifiers::HandleMessage(m);
     if (o1.f14 != 1) { printf("FAIL set\n"); return 1; }
 
     CTCHeroAttachableAppearanceModifiers o2;
     o2.f14 = 0;
     g_ret = 5;
-    CTCHeroAttachableAppearanceModifiers_HandleMessage(&o2, 0, &m);
+    o2.CTCHeroAttachableAppearanceModifiers::HandleMessage(m);
     if (o2.f14 != 0) { printf("FAIL noset\n"); return 1; }
 
     CTCHeroAttachableAppearanceModifiers o3;
     o3.f14 = 0x80;
     g_ret = 3;
-    CTCHeroAttachableAppearanceModifiers_HandleMessage(&o3, 0, &m);
+    o3.CTCHeroAttachableAppearanceModifiers::HandleMessage(m);
     if (o3.f14 != 0x81) { printf("FAIL or\n"); return 1; }
 
     printf("00705fe0_TEST PASS\n");

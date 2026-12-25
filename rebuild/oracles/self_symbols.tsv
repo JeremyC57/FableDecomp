@@ -6650,7 +6650,7 @@ address	symbol	status	leaf_given
 00640500	?OnRender@CEngineManager@@QAEXXZ	RELOCATION_MATCH	OnRender
 006405b0	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z	RELOCATION_MATCH	?remove@?$list@PAVCIEngine@@V?$allocator@PAVCIEngine@@@std@@@std@@QAEXABQAVCIEngine@@@Z
 006409a0	?FreeSelf_006409a0@CClass_006409a0@@QAEXXZ	RELOCATION_MATCH	FreeSelf_006409a0
-00640d00	?RequestAppearanceUpdate@CTCLight@@QAEXXZ	RELOCATION_MATCH	RequestAppearanceUpdate
+00640d00	?FrameUpdate@CTCLight@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCLight@@UAEXXZ
 00640df0	?SetOverridden@CTCLight@@QAEX_N@Z	RELOCATION_MATCH	SetOverridden
 00640e60	?SetLightDef@CTCLight@@QAEXABV?$CDefPointer@$$CBVCLightDef@@@@@Z	RELOCATION_MATCH	SetLightDef
 00640f80	??1CTCLight@@UAE@XZ	RELOCATION_MATCH	??1CTCLight
@@ -6664,7 +6664,7 @@ address	symbol	status	leaf_given
 006421c0	?TransferIn@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCStringParser@@@Z	RELOCATION_MATCH	?TransferIn@?$CPersistContext_TransferableComponent
 006421f0	?TransferOut@?$CPersistContext_TransferableComponent@VCRGBColour@@@@EAEXAAVCPersistContext@@AAVCCharString@@@Z	RELOCATION_MATCH	?TransferOut@?$CPersistContext_TransferableComponent
 006423d0	?GetClassTypeName@CTCLight@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCLight@@UBE?AVCCharString@@XZ
-00642670	?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00642670	??_GCTCLight@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCLight@@UAEPAXI@Z
 006426a0	?resize@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXIABQAVCPrimitive@NGraphicAppearance@@@Z	RELOCATION_MATCH	?resize@?$vector@PAVCPrimitive@NGraphicAppearance@@V?$allocator@PAVCPrimitive@NGraphicAppearance@@@std@@@std@@QAEXIABQAVCPrimitive@NGraphicAppearance@@@Z
 00642970	?BuildMinimapTGA@CMinimapData@@QAEXABVCWideString@@@Z	RELOCATION_MATCH	BuildMinimapTGA
 00642aa0	?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z	RELOCATION_MATCH	?PopulateMinimapThemeList@CMinimapData@@QAEXABVCWorldMap@@J@Z
@@ -9011,7 +9011,7 @@ address	symbol	status	leaf_given
 00709660	??4?$vector@V?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@QAEAAV01@ABV01@@Z	RELOCATION_MATCH	??4?$vector@V?$vector@
 007097c0	?GetClassTypeName@CTCHeroAttachableAppearanceModifiers@@UBE?AVCCharString@@XZ	RELOCATION_MATCH	?GetClassTypeName@CTCHeroAttachableAppearanceModifiers@@UBE?AVCCharString@@XZ
 00709840	?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z	RELOCATION_MATCH	?_M_insert_overflow@?$vector@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@V?$allocator@VCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@@std@@@std@@IAEXPAVCModifierGraphic@CTCHeroAttachableAppearanceModifiers@@ABV34@ABU__false_type@2@I_N@Z
-00709970	?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
+00709970	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
 007099e0	?Destroy_CRetailVector_007099e0@CRetailVector_007099e0@@QAEXXZ	RELOCATION_MATCH	Destroy_CRetailVector_007099e0
 00709b10	??1CEnginePrimitiveMorphedAnimatingMesh@@QAE@XZ	RELOCATION_MATCH	??1CEnginePrimitiveMorphedAnimatingMesh
 00709ce0	??$__uninitialized_fill_n@PAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@std@@IU12@@std@@YIPAU?$pair@VCMeshInfo@NGraphicAppearance@@VCEngineTextureMorphSet@@@0@PAU10@IABU10@ABU__false_type@0@@Z	RELOCATION_MATCH	??$__uninitialized_fill_n@
@@ -11377,7 +11377,7 @@ address	symbol	status	leaf_given
 007ebb30	?Clone@CCreatureAction_LookThroughWindow@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_LookThroughWindow@@UBEPAVCCreatureActionBase@@XZ
 007ebbc0	?OnActionUse@CTCActionUseAcceptBoast@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007ebdd0	??1CTCActionUseBed@@UAE@XZ	RELOCATION_MATCH	??1CTCActionUseBed
-007ece60	?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	RELOCATION_MATCH	?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z
+007ece60	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
 007ecee0	?OnActionUse@CTCCarriedActionUseLamp@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007ed040	??_GCCreatureAction_DropWeapon@@UAEPAXI@Z	RELOCATION_MATCH	??_GCCreatureAction_DropWeapon@@UAEPAXI@Z
 007ed140	?Clone@CCreatureAction_DropWeapon@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	?Clone@CCreatureAction_DropWeapon@@UBEPAVCCreatureActionBase@@XZ
@@ -11397,7 +11397,7 @@ address	symbol	status	leaf_given
 007edd60	?OnActionUse@CTCCarriedActionUsePotion@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007eddf0	?OnActionUse@CTCCarriedActionUseWallMount@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
 007edfb0	?OnActionUse@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	OnActionUse
-007edfd0	?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	RELOCATION_MATCH	vfunc_32
+007edfd0	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z
 007edff0	?DestroyMembers@CCreatureAction_007edff0@@QAEXXZ	RELOCATION_MATCH	DestroyMembers
 007ee0a0	?CCreatureAction_UseSwitch_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	RELOCATION_MATCH	`scalar_deleting_destructor'
 007ee130	?Clone@CCreatureAction_UseSwitch@@UBEPAVCCreatureActionBase@@XZ	RELOCATION_MATCH	Clone
@@ -34269,3 +34269,4 @@ address	symbol	status	leaf_given
 00bd9ae0	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z	RELOCATION_MATCH	?SetAlignedVirtualBlockMovableResource@CEngineLandscapeMemoryManager@@QAEXPAXPAVCMovableResource@@@Z
 00bd9b50	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ	RELOCATION_MATCH	?Defragment@CEngineLandscapeMemoryManager@@QAEXXZ
 00bfdd70	?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ	RELOCATION_MATCH	?OnPostRelocation@CLandscapeLayerMesh@@QAEXXZ
+00705fe0	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z	RELOCATION_MATCH	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z

@@ -37,12 +37,34 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
+// Scaffolding, not retail: the two functions of engine/CDefPointer.h once more, with the same bodies. They stand here so that the pragma at the end of the file does not reach them (homes 0x007DF950 and 0x007DF980, compiled for speed).
+template<> inline void CDefPointer<const CWallMountEffectsDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CWallMountEffectsDef>::~CDefPointer() { Release(); }
 class CThingCreatureBase;
 
 enum EWallMountEffectsConfirmationType { WALL_MOUNT_CONFIRMATION_NONE = 0 };
 
-class CTCWallMountEffects : public CTCBase { public:                // vtable 0x0126FC84
+class CTCWallMountEffects : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+ public:                // vtable 0x0126FC84
     CDefPointer<const CWallMountEffectsDef> PDef;                       // +0x0c
     EWallMountEffectsConfirmationType       WaitingForConfirmation;     // +0x10
     CIntelligentPointer<CThingCreatureBase>  CreaturePerformingAction;   // +0x14
@@ -59,3 +81,5 @@ CTCWallMountEffects::CTCWallMountEffects(CThing& thing)
 {
     ParentThing->PeekBaseDef().GetSubDef(&PDef);
 }
+
+#pragma optimize("s", on)   // the copies of CIntelligentPointer<T>'s deleting destructor are compiled for size, as Fable.exe has them (0x004D6915); the function above is not affected

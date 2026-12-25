@@ -1,0 +1,5 @@
+0070bb80.obj ??_7CTCAnimationBase@@6B@ retail 01265024 slots 31 OK notes 0
+  0 OK 0070b680 ??_ECTCAnimationBase@@UAEPAXI@Z ??_G bytes EQ (30)
+0070bb80.obj ??_7CTCAnimationComplex@@6B@ retail 012650a4 slots 32 OK notes 0
+  0 OK 0070bb80 ??_ECTCAnimationComplex@@UAEPAXI@Z ??_G bytes EQ (63)
+GATE2 OK

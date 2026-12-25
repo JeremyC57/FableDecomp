@@ -1,4 +1,3 @@
-#pragma optimize("s",on)
 // CTCCarriedActionUseSpade::CTCCarriedActionUseSpade(CThing&) -- base CTCCarriedActionUseBase(argument) then this class's vtable
 // Leaf: ??0CTCCarriedActionUseSpade@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: CTCCarriedActionUseBase(CThing&) (0x004DAC61, as FableWin.pdb spells it); this constructor too (FableWin.pdb).
@@ -10,17 +9,17 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004DAC61; the compiler then stores this class's vtable (0x012406BC, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-
-class CThing;
-class CTCCarriedActionUseBase { public:
-    virtual void v00();
-    CTCCarriedActionUseBase(CThing& argument);            // 0x004DAC61
-};
-
-struct CTCCarriedActionUseSpade : CTCCarriedActionUseBase {
-    virtual void v00();
-    CTCCarriedActionUseSpade(CThing& argument);
-};
+#define FABLE_RETAIL_CONTEXTSENSITIVEITEM_QUERY_PASS28
+#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSESPADE
+#define FABLE_RETAIL_CTCCARRIEDACTIONUSESPADE
+#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCCarriedActionUseBase.h"
+class CThingCreatureBase;
+#include "engine/CTCCarriedActionUseSpade.h"
+class CCharString; class CThing;
+#pragma optimize("s",on)
 
 CTCCarriedActionUseSpade::CTCCarriedActionUseSpade(CThing& argument)
     : CTCCarriedActionUseBase(argument)

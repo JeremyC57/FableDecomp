@@ -1,0 +1,3 @@
+004dc12d.obj ??_7CTCActionUseMapTable@@6B@ retail 0123f454 slots 32 OK notes 0
+  0 OK 004dc12d ??_ECTCActionUseMapTable@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

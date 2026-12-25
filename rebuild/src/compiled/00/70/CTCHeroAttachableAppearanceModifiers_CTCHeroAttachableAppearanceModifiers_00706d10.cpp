@@ -18,11 +18,14 @@
 //   `explicit vector(n)` (allocate 3, then uninitialized_fill_n of a T() temporary built after the allocation, through the
 //   element copy ctor with a count-down in the dead `owner` slot; the empty temporary has no destructor call in retail, so
 //   the 12-byte element is modelled without one).
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 #include "fable_compiler.h"
 extern "C" void* __cdecl malloc(unsigned int size);   // 0x00BFEA0E
-inline void* operator new(unsigned int, void* where) { return where; }
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"   // class table 0x0125A170
+#include "stlport/fable_containers.h"
 
 class CThing;
 namespace NGraphicAppearance {
@@ -36,12 +39,9 @@ class CThing { public:
     unsigned char         _pad_0x00[0x64];
     CTCGraphicAppearance* PTCGraphicAppearance;        // +0x64 (retail)
 };
-namespace NGraphicAppearance {
-class CAGraphicAppearanceComponent { public:                  // vtable 0x0125A170
-    virtual void v00();
-    CAGraphicAppearanceComponent() { }
-};
-}
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+namespace NTCMessages { class CMessageBase; }
 
 template <class T> struct CRetailVector {              // STLport vector (12 bytes)
     T* _M_start;
@@ -122,7 +122,19 @@ class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppe
     CRetailVector<CModifierGraphic>              Graphics;                 // +0x3c
     CTCHeroAttachableAppearanceModifiers(CThing& owner);
 public:
-    virtual ~CTCHeroAttachableAppearanceModifiers();   // 0x00706E00, called by the deleting destructor 0x00709970 in slot 0
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroAttachableAppearanceModifiers();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void Copy(const CTCBase &);
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnAppearanceClear();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo> > &) const;
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
 };
 
 CTCHeroAttachableAppearanceModifiers::CTCHeroAttachableAppearanceModifiers(CThing& owner)

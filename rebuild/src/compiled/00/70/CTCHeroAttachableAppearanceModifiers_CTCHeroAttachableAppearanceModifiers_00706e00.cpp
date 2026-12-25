@@ -1,5 +1,5 @@
 // CTCHeroAttachableAppearanceModifiers::~CTCHeroAttachableAppearanceModifiers() -- unregister from the owner's graphic appearance (unless the owner is dead), destroy the modifier graphics, modifier lists, hidden material names and primitive handles in reverse order, then the appearance-component base and ~CTCBase
-// Leaf: ??1CTCHeroAttachableAppearanceModifiers
+// Leaf: ??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00706E00, length 192 bytes. Called only by the deleting destructor 0x00709970
 // (slot 0 of CTCHeroAttachableAppearanceModifiers's vtable 0x01264F0C); the catalog label
 // "CPatchTesselationEdgeStrip::~CPatchTesselationEdgeStrip" is propagated.
@@ -12,6 +12,14 @@
 // PrimHandles +0x18, HiddenMaterialNames +0x24, Modifiers +0x30, Graphics +0x3c (12-byte STLport containers).
 // Shape: the Graphics vector's inline destructor destroys its range out of line (the tag temporary in the `push ecx`
 // slot) then frees the storage; the set's destructor is the inline erase/reset/free.
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+#include "stlport/fable_containers.h"
+class CCharString; class CPersistContext; class CTCBase; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CMeshInfo; class CTCGraphicAppearance; }
+namespace NTCMessages { class CMessageBase; }
 extern "C" void __cdecl free(void* block);                  // 0x00BFEA14
 void __cdecl operator delete(void* block);                  // 0x00BFE9BC
 
@@ -22,21 +30,10 @@ class CAGraphicAppearanceComponent;
 class CTCGraphicAppearance { public:
     void UnregisterComponent(CAGraphicAppearanceComponent& component);   // 0x004C0000
 };
-class CAGraphicAppearanceComponent { public:                       // vtable 0x0125A170
-    virtual void OnAppearanceDraw();
-    ~CAGraphicAppearanceComponent() { }
-};
 }
 
 #define FABLE_RETAIL_CTHING
 #include "engine/CThing.h"
-
-class CTCBase { public:
-    CThing* ParentThing;                                    // +0x04
-    bool ToBeRemoved;                                       // +0x08
-    bool IsInGlobalUpdateTCs;                               // +0x09
-    virtual ~CTCBase();                                     // 0x00686830
-};
 
 template<class T> struct CPtrVector {                       // STLport vector<T*> (12 bytes, malloc allocator)
     T** _M_start;
@@ -74,7 +71,23 @@ struct CModifierEntryVectorVector {                         // vector<vector<CMo
 #define FABLE_RETAIL_STLP_SET
 #include "fable_string.h"
 #include "stlport/fable_map.h"
-class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x01264F0C / 0x01264EF4
+class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCHeroAttachableAppearanceModifiers();
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual void Copy(const CTCBase &);
+    virtual void OnCreate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void OnAppearanceClear();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void GetMeshesUsed(std::vector<NGraphicAppearance::CMeshInfo,std::allocator<NGraphicAppearance::CMeshInfo> > &) const;
+    virtual void HandleMessage(const NTCMessages::CMessageBase &);
+ public:   // vtables 0x01264F0C / 0x01264EF4
     unsigned long FrameLastChanged;                         // +0x10
     bool  Changed : 1;                                      // +0x14
     bool  RecreatePrimitives : 1;
@@ -83,8 +96,6 @@ class CTCHeroAttachableAppearanceModifiers : public CTCBase, public NGraphicAppe
     std::set<CCharString> HiddenMaterialNames;         // +0x24
     CModifierEntryVectorVector Modifiers;                   // +0x30
     CModifierGraphicVector     Graphics;                    // +0x3c
-    virtual ~CTCHeroAttachableAppearanceModifiers();
-    virtual void OnAppearanceDraw();
 };
 
 CTCHeroAttachableAppearanceModifiers::~CTCHeroAttachableAppearanceModifiers()

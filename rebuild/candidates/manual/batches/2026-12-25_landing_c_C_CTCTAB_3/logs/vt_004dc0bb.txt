@@ -1,0 +1,3 @@
+004dc0bb.obj ??_7CTCActionUsePickUpGenericBox@@6B@ retail 0123f344 slots 32 OK notes 0
+  0 OK 004dc0bb ??_ECTCActionUsePickUpGenericBox@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

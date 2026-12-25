@@ -1,0 +1,7 @@
+# leaf ??_GCTCCarriedActionUseTrophy@@UAEPAXI@Z  source_a=yes  
+EQ	EQ	004d696c	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+EQ	EQ	004d995f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+EQ	EQ	004da967	a,b	pickany	32	32	y	y	??1CTCActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseWallMount@@UAE@XZ
+EQ	EQ	004dae4d	b	strong	36	36	n	n	??0CTCCarriedActionUseTrophy@@QAE@AAVCThing@@@Z

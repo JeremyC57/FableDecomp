@@ -1,0 +1,3 @@
+# leaf ?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1CCountedPointer_CCreatureActionBase@@QAE@XZ
+EQ	EQ	0048c950	b	pickany	75	75	n	n	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ

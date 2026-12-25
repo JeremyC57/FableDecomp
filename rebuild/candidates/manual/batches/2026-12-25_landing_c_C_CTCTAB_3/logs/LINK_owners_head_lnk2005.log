@@ -1,0 +1,25 @@
+004dbfaf.obj : error LNK2005: "public: __thiscall CTCActionUseTorch::CTCActionUseTorch(class CThing &)" (??0CTCActionUseTorch@@QAE@AAVCThing@@@Z) already defined in 004da987.obj
+004dbfe8.obj : error LNK2005: "public: __thiscall CTCActionUseSign::CTCActionUseSign(class CThing &)" (??0CTCActionUseSign@@QAE@AAVCThing@@@Z) already defined in 004da9af.obj
+004dc0bb.obj : error LNK2005: "public: __thiscall CTCActionUsePickUpGenericBox::CTCActionUsePickUpGenericBox(class CThing &)" (??0CTCActionUsePickUpGenericBox@@QAE@AAVCThing@@@Z) already defined in 004daa7c.obj
+004dc12d.obj : error LNK2005: "public: __thiscall CTCActionUseMapTable::CTCActionUseMapTable(class CThing &)" (??0CTCActionUseMapTable@@QAE@AAVCThing@@@Z) already defined in 004daacc.obj
+004dc19f.obj : error LNK2005: "public: __thiscall CTCActionUseBlowHorn::CTCActionUseBlowHorn(class CThing &)" (??0CTCActionUseBlowHorn@@QAE@AAVCThing@@@Z) already defined in 004dab1c.obj
+004dc211.obj : error LNK2005: "public: __thiscall CTCActionUseAcceptBoast::CTCActionUseAcceptBoast(class CThing &)" (??0CTCActionUseAcceptBoast@@QAE@AAVCThing@@@Z) already defined in 004dab6c.obj
+004dc2a0.obj : error LNK2005: "public: __thiscall CTCActionUseKickChicken::CTCActionUseKickChicken(class CThing &)" (??0CTCActionUseKickChicken@@QAE@AAVCThing@@@Z) already defined in 004dac36.obj
+004dc2bc.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseBase::CTCCarriedActionUseBase(class CThing &)" (??0CTCCarriedActionUseBase@@QAE@AAVCThing@@@Z) already defined in 004dac61.obj
+004dc32e.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseDrop::CTCCarriedActionUseDrop(class CThing &)" (??0CTCCarriedActionUseDrop@@QAE@AAVCThing@@@Z) already defined in 004dacad.obj
+004dc3a0.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseGive::CTCCarriedActionUseGive(class CThing &)" (??0CTCCarriedActionUseGive@@QAE@AAVCThing@@@Z) already defined in 004dacfd.obj
+004dc412.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseGoldBag::CTCCarriedActionUseGoldBag(class CThing &)" (??0CTCCarriedActionUseGoldBag@@QAE@AAVCThing@@@Z) already defined in 004dad52.obj
+004dc484.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseFood::CTCCarriedActionUseFood(class CThing &)" (??0CTCCarriedActionUseFood@@QAE@AAVCThing@@@Z) already defined in 004dada2.obj
+004dc4f6.obj : error LNK2005: "public: __thiscall CTCCarriedActionUsePotion::CTCCarriedActionUsePotion(class CThing &)" (??0CTCCarriedActionUsePotion@@QAE@AAVCThing@@@Z) already defined in 004dadf5.obj
+004dc52f.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseWallMount::CTCCarriedActionUseWallMount(class CThing &)" (??0CTCCarriedActionUseWallMount@@QAE@AAVCThing@@@Z) already defined in 004dae20.obj
+004dc568.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseWallMount::CTCCarriedActionUseWallMount(class CThing &)" (??0CTCCarriedActionUseWallMount@@QAE@AAVCThing@@@Z) already defined in 004dae20.obj
+004dc568.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseTrophy::CTCCarriedActionUseTrophy(class CThing &)" (??0CTCCarriedActionUseTrophy@@QAE@AAVCThing@@@Z) already defined in 004dae4d.obj
+004dc69e.obj : error LNK2005: "public: __thiscall CTCActionUseChest::CTCActionUseChest(class CThing &)" (??0CTCActionUseChest@@QAE@AAVCThing@@@Z) already defined in 004dafa2.obj
+004dc953.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseActivateQuest::CTCCarriedActionUseActivateQuest(class CThing &)" (??0CTCCarriedActionUseActivateQuest@@QAE@AAVCThing@@@Z) already defined in 004db0fc.obj
+004dcc0b.obj : error LNK2005: "public: __thiscall CTCActionUseWallMount::CTCActionUseWallMount(class CThing &)" (??0CTCActionUseWallMount@@QAE@AAVCThing@@@Z) already defined in 004db23d.obj
+004dcc7d.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseSpade::CTCCarriedActionUseSpade(class CThing &)" (??0CTCCarriedActionUseSpade@@QAE@AAVCThing@@@Z) already defined in 004db28d.obj
+004dcf8b.obj : error LNK2005: "public: __thiscall CTCCarriedActionUseAbility::CTCCarriedActionUseAbility(class CThing &)" (??0CTCCarriedActionUseAbility@@QAE@AAVCThing@@@Z) already defined in 004db575.obj
+0077b250.obj : error LNK2005: "public: virtual __thiscall CTCBase::~CTCBase(void)" (??1CTCBase@@UAE@XZ) already defined in 00686830.obj
+0077b9b0.obj : error LNK2005: "public: virtual __thiscall CTCBase::~CTCBase(void)" (??1CTCBase@@UAE@XZ) already defined in 00686830.obj
+007dfaf0.obj : error LNK2005: "public: __thiscall CTCWallMountEffects::CTCWallMountEffects(class CThing &)" (??0CTCWallMountEffects@@QAE@AAVCThing@@@Z) already defined in 007df610.obj
+00687050.obj : error LNK2005: "public: virtual __thiscall CTCBase::~CTCBase(void)" (??1CTCBase@@UAE@XZ) already defined in 00686830.obj

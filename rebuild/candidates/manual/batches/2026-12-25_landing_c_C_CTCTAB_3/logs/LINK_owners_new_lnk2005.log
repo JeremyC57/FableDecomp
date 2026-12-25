@@ -1,0 +1,1 @@
+007dfaf0.obj : error LNK2005: "public: __thiscall CTCWallMountEffects::CTCWallMountEffects(class CThing &)" (??0CTCWallMountEffects@@QAE@AAVCThing@@@Z) already defined in 007df610.obj

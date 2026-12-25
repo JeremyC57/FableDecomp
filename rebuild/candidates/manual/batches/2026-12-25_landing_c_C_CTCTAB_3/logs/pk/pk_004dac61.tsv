@@ -1,0 +1,5 @@
+# leaf ??0CTCCarriedActionUseBase@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	004d696c	b,c	pickany	24	24	n	n	?Release@?$CDefPointer@$$CBVCActionUseDef@@@@QAEXXZ
+EQ	EQ	004d995f	b,c	pickany	24	24	n	n	??1?$CDefPointer@$$CBVCActionUseDef@@@@QAE@XZ
+EQ	EQ	004da967	a2,b	pickany	32	32	n	y	??1CTCActionUseBase@@UAE@XZ
+EQ	EQ	004dc2bc	c	pickany	28	28	n	y	??_GCTCCarriedActionUseBase@@UAEPAXI@Z

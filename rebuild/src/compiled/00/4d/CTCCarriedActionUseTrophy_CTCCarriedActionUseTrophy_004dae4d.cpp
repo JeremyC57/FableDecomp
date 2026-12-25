@@ -10,26 +10,14 @@
 // at +0x14 (it is an embedded object, not a pointer, despite its P prefix: its constructor runs on
 // `this + 0x14`). The argument is pushed straight from its stack slot twice (`push dword ptr [esp+8]`)
 // and the body has no frame: a size-optimised TU (#pragma optimize("s", on)).
+#define FABLE_RETAIL_VT_CTCCARRIEDACTIONUSEBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCCarriedActionUseBase.h"
+#include "engine/CTCCarriedActionUseWallMount.h"
+#include "engine/CTCCarriedActionUseTrophy.h"
+class CCharString; class CThing;
 #pragma optimize("s", on)
-class CThing;
-
-class CTCCarriedActionUseBase { public:
-    virtual void v00();
-    unsigned char _body[0x10];                                  // +0x04..+0x13
-    CTCCarriedActionUseBase(CThing& thing);                     // 0x004DAC61
-};
-
-struct CTCCarriedActionUseWallMount {
-    virtual void v00();
-    unsigned char _body[0x10];                                  // +0x04..+0x13 (same base layout)
-    CTCCarriedActionUseWallMount(CThing& thing);                // 0x004DAE20
-};
-
-struct CTCCarriedActionUseTrophy : CTCCarriedActionUseBase {
-    CTCCarriedActionUseWallMount PTCCarriedActionUseWallMount;  // +0x14 (embedded)
-    virtual void v00();                                         // own vtable 0x0123FEF4
-    CTCCarriedActionUseTrophy(CThing& thing);
-};
 
 CTCCarriedActionUseTrophy::CTCCarriedActionUseTrophy(CThing& thing)
     : CTCCarriedActionUseBase(thing)

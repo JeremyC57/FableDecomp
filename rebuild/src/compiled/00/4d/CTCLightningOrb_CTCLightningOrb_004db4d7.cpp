@@ -11,6 +11,7 @@
 // No engine header exists; local model. Shape: as the CTCLightningNode constructor (0x004E6D17): a size-optimised TU
 // (pass-through argument push, `or dword ptr [..],0FFFFFFFFh` for -1, the vtable constant in ebx), inline CIntelligentPointer
 // constructors, and initialisers in declaration order sharing the `xor eax,eax` zero.
+#define FABLE_RETAIL_VT_CTCLIGHTNINGORB
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
@@ -20,7 +21,24 @@ struct CLinearSpline;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
-
+#include "engine/CThing.h"
+#ifndef FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#endif
+#include "engine/CDefPointer.h"
+// Scaffolding, not retail: the two functions of engine/CDefPointer.h once more, with the same bodies. They stand here so that the pragma at the end of the file does not reach them (homes 0x004D6BD8 and 0x004D9B6F, compiled for size).
+template<> inline void CDefPointer<const CLightningOrbDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CLightningOrbDef>::~CDefPointer() { Release(); }
+#include "engine/CTCLightningOrb.h"
+class CCharString; enum ETCInterfaceType;
 
 struct CLightningOrbDefPointer {                   // CDefPointer<CLightningOrbDef const>
     const CLightningOrbDef* m_pDef;
@@ -33,19 +51,9 @@ struct CSplinePointer {                            // CCountedPointer<NBBBMaths:
     CSplinePointer() : m_pObject(0), m_pBlock(0) { }
 };
 
-class CTCLightningOrb : public CTCBase { public:
-    CIntelligentPointer<CThing> PParent;                       // +0x0c
-    CIntelligentPointer<CThing> PTarget;                       // +0x14
-    CLightningOrbDefPointer     PDef;                          // +0x1c
-    long                        Timer;                         // +0x20
-    long                        LifeTime;                      // +0x24
-    long                        NumFramesForSplineTraversal;   // +0x28
-    CSplinePointer              PSpline;                       // +0x2c
-    CTCLightningOrb(CThing& owner);
-    virtual void v01();
-};
-
 CTCLightningOrb::CTCLightningOrb(CThing& owner)
     : CTCBase(owner), Timer(-1), LifeTime(-1), NumFramesForSplineTraversal(1)
 {
 }
+
+#pragma optimize("", on)   // the copies of CIntelligentPointer<T>'s deleting destructor get the project's setting, as Fable.exe has them; the function above is not affected

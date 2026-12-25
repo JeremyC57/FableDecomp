@@ -1,0 +1,10 @@
+# leaf ??0CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@UAE@XZ
+NEQ_AMBIG	NEQ	0077b9a0	t	pickany	1	8	n	y	?OnAppearanceClear@CAGraphicAppearanceComponent@NGraphicAppearance@@UAEXXZ
+NEQ_AMBIG	NEQ	00bfea08	t	pickany	1	6	n	y	?OnAppearanceClear@CAGraphicAppearanceComponent@NGraphicAppearance@@UAEXXZ
+NEQ	NEQ	00bfea08	t	pickany	31	6	n	y	??_GCAGraphicAppearanceComponent@NGraphicAppearance@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NEQ	NEQ	00686830	b	pickany	5	11	n	n	??1CTCBase@@UAE@XZ
+NEQ	NEQ	0077ba40	t	pickany	8	563	n	y	??_ECTCGraphicAppearanceStaticMesh@NGraphicAppearance@@WM@AEPAXI@Z
+NEQ	NEQ	0077bd20	c	pickany	49	76	n	y	??_GCTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEPAXI@Z

@@ -1,0 +1,4 @@
+# leaf ??_GCTCCarriedActionUseWallMount@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+EQ	EQ	004dae20	b	pickany	24	24	n	n	??0CTCCarriedActionUseWallMount@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x8de498f3@@YAPAXAAVCThing@@@Z

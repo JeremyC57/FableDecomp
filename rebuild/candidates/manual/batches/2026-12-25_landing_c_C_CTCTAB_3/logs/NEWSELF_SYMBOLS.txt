@@ -1,0 +1,6 @@
+??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
+??_GCTCLight@@UAEPAXI@Z
+?FrameUpdate@CTCLight@@UAEXXZ
+?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z
+?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
+?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z

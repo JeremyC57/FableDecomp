@@ -1,0 +1,6 @@
+stand-in 004dcedd -> 004d76b8 ??1CSplinePointer@@QAE@XZ | home self ??1?$CCountedPointer@VCUnprovenPointee_004d76b8@@@@QAE@XZ
+stand-in 00706d10 -> 00708830 ??0CModifierEntryList@@QAE@ABU0@@Z | home self ??0?$vector@VCModifierEntry@CTCHeroAttachableAppearanceModifiers@@V?$a
+stand-in 00706d10 -> 004bd390 ?RegisterComponent@CTCGraphicAppearance@@QAEXPAVCAGraphicAppearanceCom | home self ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXAAVCAG
+stand-in 00706e00 -> 00709350 ?DestroyModifierGraphics_00709350@@YIXPAUCModifierGraphic@@0ABUCNonTri | home self ??$__destroy_aux@PAVCModifierGraphic@CTCHeroAttachableAppearanceModifi
+stand-in 00706e00 -> 00709580 ??1CModifierEntryVectorVector@@QAE@XZ | home self ?Destroy_CRetailVector_00709580@CRetailVector_00709580@@QAEXXZ
+CALLTARGETS C_CTCTAB_3: 220 references, 0 BAD, 0 BAD VALUE, 5 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

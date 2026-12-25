@@ -1,0 +1,5 @@
+00729a50.obj ??_7?$CIntelligentPointer@VCThing@@@@6B@ retail 01238c6c slots 1 OK notes 0
+  0 OK 004a9710 ??_E?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+00729a50.obj ??_7CTCActionUseScriptedHook@@6B@ retail 0126664c slots 28 OK notes 0
+  0 OK 0072a450 ??_ECTCActionUseScriptedHook@@UAEPAXI@Z ??_G bytes EQ (75)
+GATE2 OK

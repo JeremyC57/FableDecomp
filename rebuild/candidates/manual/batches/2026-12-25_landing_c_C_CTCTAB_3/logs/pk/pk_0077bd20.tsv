@@ -1,0 +1,7 @@
+# leaf ??_GCTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	4	-	n	n	?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+EQ	EQ	0077b9b0	c	strong	59	59	n	n	??0CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@QAE@AAVCThing@@@Z
+EQ	EQ	0077b9f0	c	strong	55	55	n	n	??1CTCGraphicAppearanceStaticMesh@NGraphicAppearance@@UAE@XZ

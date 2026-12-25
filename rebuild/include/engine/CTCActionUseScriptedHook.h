@@ -11,7 +11,24 @@
 #include "engine/CIntelligentPointer.h"
 #include "fable_string.h"
 class CThing;
+#ifdef FABLE_RETAIL_VT_CTCACTIONUSESCRIPTEDHOOK
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+#endif
 class CTCActionUseScriptedHook : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCACTIONUSESCRIPTEDHOOK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCActionUseScriptedHook(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCActionUseScriptedHook();
+    virtual bool IsSerialiseCreatable() const;
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual void GlobalUpdate(bool);
+#endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ACTION_USE_SCRIPTED_HOOK; }
 #ifdef FABLE_RETAIL_MINIMAP_REGION_EXIT_MARKERS_PASS30
@@ -58,9 +75,13 @@ private:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSESCRIPTEDHOOK
     virtual bool IsSerialiseCreatable() const;  // slot 19, 0x0072A410
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSESCRIPTEDHOOK
     virtual bool IsComponentSerialisable() const;  // slot 23, 0x0072A420
+#endif
 public:
 #endif
 };

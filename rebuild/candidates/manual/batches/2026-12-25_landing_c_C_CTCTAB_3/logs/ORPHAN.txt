@@ -1,0 +1,14 @@
+orphan check: 9 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13769 live self addresses added)
+orphan check: 9 symbols lose their last address
+orphan check: 381 landed candidate objects
+orphan check: preprocessor cache 334 hits, 66 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 378 hits (19 of them thin rows read from their unit), 3 compiled ($S/orphan_cache)
+  ?Dtor@CTCHeroAttachableAppearanceModifiers@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CTCLight@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?RequestAppearanceUpdate@CTCLight@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

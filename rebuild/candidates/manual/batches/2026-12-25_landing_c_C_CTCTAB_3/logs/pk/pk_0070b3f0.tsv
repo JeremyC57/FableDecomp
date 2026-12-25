@@ -1,0 +1,7 @@
+# leaf ??0CTCAnimationComplex@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CTCAnimationBase@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCAnimationBase@@UAE@XZ
+EQ	EQ	0070bb60	b,c	pickany	30	30	n	n	??_GCAnimateThing@@QAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??_GCTCAnimationBase@@UAEPAXI@Z
+EQ	EQ	0070b5b0	c	strong	42	42	n	n	??1CTCAnimationComplex@@UAE@XZ
+EQ	EQ	0070bb80	c	pickany	63	63	n	y	??_GCTCAnimationComplex@@UAEPAXI@Z

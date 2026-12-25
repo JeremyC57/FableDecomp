@@ -1,0 +1,7 @@
+# leaf ??0CTCActionUseScriptedHook@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+EQ	EQ	00729a50	c	strong	54	54	n	n	??1CTCActionUseScriptedHook@@UAE@XZ
+EQ	EQ	0072a450	c	pickany	75	75	n	y	??_GCTCActionUseScriptedHook@@UAEPAXI@Z
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z

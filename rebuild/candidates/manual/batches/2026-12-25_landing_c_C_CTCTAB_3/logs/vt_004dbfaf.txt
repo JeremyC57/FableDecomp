@@ -1,0 +1,3 @@
+004dbfaf.obj ??_7CTCActionUseTorch@@6B@ retail 0123f124 slots 32 OK notes 0
+  0 OK 004dbfaf ??_ECTCActionUseTorch@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

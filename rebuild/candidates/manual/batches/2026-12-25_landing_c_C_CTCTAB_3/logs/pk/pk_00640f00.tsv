@@ -1,0 +1,11 @@
+# leaf ??0CTCLight@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@UCLightInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	53	-	n	n	??1?$CCountedPointer@UCLightInfo@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCLightDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@PAVCPrimitive@NGraphicAppearance@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@PAVCPrimitive@NGraphicAppearance@@@@QAE@ABU?$CAllocator@PAVCPrimitive@NGraphicAppearance@@@@PAPAVCPrimitive@NGraphicAppearance@@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@PAVCPrimitive@NGraphicAppearance@@@@QAE@ABU?$CAllocator@PAVCPrimitive@NGraphicAppearance@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CPtrVector@VCPrimitive@NGraphicAppearance@@@@QAE@XZ
+EQ	EQ	00642670	b,c	pickany	30	30	n	y	??_GCTCLight@@UAEPAXI@Z

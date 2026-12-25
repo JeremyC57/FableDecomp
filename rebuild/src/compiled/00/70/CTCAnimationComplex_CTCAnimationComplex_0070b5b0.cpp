@@ -10,32 +10,5 @@
 //   operator delete 0x00BFE9BC, CTCBase::~CTCBase 0x00686830.
 // Shape: `if (PAnimation) delete PAnimation;` -- the pointer is loaded before the vtable store (scheduling); no zero store.
 // Layout: CTCBase (vptr +0, ParentThing +4, ToBeRemoved +8, IsInGlobalUpdateTCs +9), PAnimation +0x0C (Ego_r.pdb, sizeof 0x10).
-//   Local CTCBase model: engine/CTCBase.h flattens the vptr into a data member, so it cannot carry the virtual destructor.
-void __cdecl operator delete(void* block);     // 0x00BFE9BC
-
-class CThing;
-
-class CAnimateThing {
-public:
-    ~CAnimateThing();                           // 0x0070BA90
-};
-
-class CTCBase {
-public:
-    virtual ~CTCBase();                         // 0x00686830
-    CThing* ParentThing;                        // +0x04
-    bool    ToBeRemoved;                        // +0x08
-    bool    IsInGlobalUpdateTCs;                // +0x09
-};
-
-class CTCAnimationComplex : public CTCBase {   // vtable 0x012650A4
-public:
-    CAnimateThing* PAnimation;                  // +0x0C
-    virtual ~CTCAnimationComplex();
-};
-
-CTCAnimationComplex::~CTCAnimationComplex()
-{
-    if (PAnimation)
-        delete PAnimation;
-}
+// TU: the file of the constructor 0x0070B3F0 defines the destructor too; that file is included with no code of its own.
+#include "../src/compiled/00/70/CTCAnimationComplex_CTCAnimationComplex_0070b3f0.cpp"
