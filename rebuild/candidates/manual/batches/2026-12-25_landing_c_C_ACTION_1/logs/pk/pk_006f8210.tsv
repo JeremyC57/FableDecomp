@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_CastWillDrainLifeSpell@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@ABV0@@Z
+EQ	EQ	006f8260	b,c	pickany	30	30	n	y	??_GCCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CCreatureAction_ScreamerDrainAttack@@QAE@ABV0@@Z
+EQ	EQ	006f7e20	c	pickany	30	30	n	y	??_GCCreatureAction_ScreamerDrainAttack@@UAEPAXI@Z

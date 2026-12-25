@@ -54,6 +54,7 @@ extern "C" void nf425_unused_slot(void) { }
 #pragma comment(linker, "/alternatename:??1CCombatActionBase@@UAE@XZ=_nf425_unused_slot")
 #pragma comment(linker, "/alternatename:??3@YAXPAX@Z=_nf425_unused_slot")
 #pragma comment(linker, "/alternatename:??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z=_nf425_unused_slot")
+#pragma comment(linker, "/alternatename:?IsUsingAnimationMovement@CCreatureAction_BeingForcePushed@@UBE_NXZ=_nf425_unused_slot")
 #pragma comment(linker, "/alternatename:?AllowsCombinationAnims@CCombatActionBase@@UBE_NXZ=_nf425_unused_slot")
 #pragma comment(linker, "/alternatename:?CanAnimationTransitionOut@CCreatureActionBase@@MBE_NXZ=_nf425_unused_slot")
 #pragma comment(linker, "/alternatename:?EditUpdate@CCreatureActionBase@@UAEXM@Z=_nf425_unused_slot")

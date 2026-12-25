@@ -1,4 +1,5 @@
 // CCreatureAction_ShowToSheatheTrophy::Clone() -- new CCreatureAction_ShowToSheatheTrophy(*this) with the implicit copy constructor inlined
+// Leaf: ?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DFCB0, oracle length 47 bytes.
 // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -7,18 +8,36 @@
 // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
 // inlined as the base copy constructor @ 0x006DFB90 plus this class's vtable store
 // (0x0125F9F4, named through rtti-vtables.tsv). sizeof = 0xc0. One of 196 bodies of this shape.
-class CCreatureAction_ShowTrophy { public:
-    virtual void v00();
-    unsigned char _body[0xc0 - 4];    // sizeof(CCreatureAction_ShowTrophy) = sizeof(CCreatureAction_ShowToSheatheTrophy) = 0xc0
-    CCreatureAction_ShowTrophy(const CCreatureAction_ShowTrophy& other);     // 0x006DFB90
-};
-
-class CCreatureAction_ShowToSheatheTrophy : public CCreatureAction_ShowTrophy { public:
-    virtual void v00();                    // own vtable; copy constructor implicit
-    CCreatureAction_ShowTrophy* Clone();
-};
-
-CCreatureAction_ShowTrophy* CCreatureAction_ShowToSheatheTrophy::Clone()
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's 70 slots.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_KRAKEN_ROAR
+#define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_USE
+#define FABLE_RETAIL_CCREATUREACTION_SHOWTROPHY_COPY_CTOR
+#define FABLE_RETAIL_VT_CCREATUREACTION_SHOWTROPHY
+#define FABLE_RETAIL_SHOWTROPHY_IMPLICIT_DTOR_PASS33
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingCreatureBase.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCombatActionBase.h"
+#include "engine/CCreatureAction_ShowToSheatheTrophy.h"
+CCreatureActionBase* CCreatureAction_ShowToSheatheTrophy::Clone() const
 {
     return new CCreatureAction_ShowToSheatheTrophy(*this);
+}
+
+namespace {
+void ReferenceDestructor(CCreatureAction_ShowToSheatheTrophy& action) { action.CCreatureAction_ShowToSheatheTrophy::~CCreatureAction_ShowToSheatheTrophy(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 }

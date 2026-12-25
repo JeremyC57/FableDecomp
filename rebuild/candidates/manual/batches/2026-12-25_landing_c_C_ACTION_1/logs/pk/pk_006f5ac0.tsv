@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_HobbeSpellcasterFire@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_GenericFireProjectileWeapon@@UAE@XZ
+EQ	EQ	006f8140	c	pickany	30	30	n	y	??_GCCreatureAction_HobbeSpellcasterFire@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0x7f9ed56e@@YAPAXXZ

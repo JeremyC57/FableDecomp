@@ -1,0 +1,4 @@
+# leaf ??0CCreatureAction_NymphGetHit@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?ReferenceConstructor@?A0x512706b5@@YAPAXXZ
+EQ	EQ	006f8160	b,c	pickany	30	30	n	y	??_GCCreatureAction_NymphGetHit@@UAEPAXI@Z

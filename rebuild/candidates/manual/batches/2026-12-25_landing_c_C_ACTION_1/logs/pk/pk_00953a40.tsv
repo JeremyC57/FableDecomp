@@ -1,0 +1,10 @@
+# leaf ??_GCCreatureAction_DragonBurninateInto@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0C3DVectorVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1C3DVectorVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CCreatureActionBase@@QAE@XZ
+EQ	EQ	0062ed20	b,c	pickany	30	30	n	n	??_GCCreatureActionBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CCombatActionBase@@QAE@XZ
+EQ	EQ	0062f6f0	b,c	pickany	30	30	n	n	??_GCCombatActionBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	50	-	n	n	??0CCreatureAction_DragonBurninateInto@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	76	-	n	n	?NewDragonBurninateInto@@YAPAVCCreatureAction_DragonBurninateInto@@XZ

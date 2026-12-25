@@ -5,7 +5,19 @@
 // prototype `new CCreatureAction_ScreamerDrainOutOf` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsToFaceTarget() const;
+    virtual long GetAnimationTransitionInTime() const;
+#endif
 public:
 #ifndef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_CTORS
     CCreatureAction_ScreamerDrainOutOf() : CCombatActionBase(150) { }
@@ -25,7 +37,9 @@ public:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x006F55C0: ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainOutOf@@UBEJXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual long GetAnimationTransitionInTime() const;
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
@@ -49,13 +63,35 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScreamerDrainOutOf : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsToFaceTarget() const;
+    virtual long GetAnimationTransitionInTime() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual long GetAnimationTransitionInTime() const;                    // slot 8 0x006F55C0 ?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainOutOf@@UBEJXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F82D0 ?Clone@CCreatureAction_ScreamerDrainOutOf@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual void Initialise();                                            // slot 12 0x008B8B00 ?Initialise@CCreatureAction_ScreamerDrainOutOf@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F55B0 ?IsToFaceTarget@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F55A0 ?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainOutOf@@UBE_NXZ
+#endif
 public:
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINOUTOF_INLINE_CTORS
     // Opt-in (row 0x008B9150): the inline constructor ??0CCreatureAction_ScreamerDrainOutOf@@QAE@AAVCThingCreatureBase@@@Z (FableWin.pdb 0x029F4D00); retail
@@ -71,7 +107,23 @@ public:
 FABLE_STATIC_ASSERT_AT(62, sizeof(CCreatureAction_ScreamerDrainOutOf) == 0x114);
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScreamerDrainOutOf {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINOUTOF
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase &, CThing &);
+    CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase &);
+    CCreatureAction_ScreamerDrainOutOf();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsToFaceTarget() const;
+    virtual long GetAnimationTransitionInTime() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

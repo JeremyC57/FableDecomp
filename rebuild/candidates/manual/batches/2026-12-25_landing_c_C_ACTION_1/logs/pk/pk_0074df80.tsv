@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_UndeadRiseUp@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_RiseUp@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	39	-	n	n	??0CCreatureAction_RiseUp@@QAE@ABV0@@Z
+EQ	EQ	0074ddd0	b,c	pickany	30	30	n	y	??_GCCreatureAction_RiseUp@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CCreatureAction_UndeadRiseUp@@QAE@ABV0@@Z
+EQ	EQ	0074de10	c	pickany	30	30	n	y	??_GCCreatureAction_UndeadRiseUp@@UAEPAXI@Z

@@ -5,7 +5,19 @@
 // prototype `new CCreatureAction_InterruptableMidAttack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x118 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableMidAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FrameUpdate();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsPartOfComboChain() const;
+#endif
 public:
 #ifdef FABLE_RETAIL_VERSUS_ENEMY_ACTIONS_PASS29
     CCreatureAction_InterruptableMidAttack(CThingCreatureBase&,CThing&);
@@ -20,7 +32,9 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x006F58B0: ?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual bool IsPartOfComboChain() const;
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(13, sizeof(CCreatureAction_InterruptableMidAttack) == 0x118);
@@ -44,13 +58,35 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableMidAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FrameUpdate();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsPartOfComboChain() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8640 ?Clone@CCreatureAction_InterruptableMidAttack@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual void Initialise();                                            // slot 12 0x0087C800 ?Initialise@CCreatureAction_InterruptableMidAttack@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual bool IsPartOfComboChain() const;                              // slot 16 0x006F58B0 ?IsPartOfComboChain@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual void FrameUpdate();                                           // slot 56 0x0087C840 ?FrameUpdate@CCreatureAction_InterruptableMidAttack@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F58A0 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableMidAttack@@UBE_NXZ
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEMIDATTACK_INLINE_CTOR
     // Opt-in (agent BEH44, 2026-12-07, rows 0x009066C0 / 0x00909CB0): no layout change. Ego_r.pdb (0x008EB600) + FableWin.pdb (0x02A9AFF0)
     // ??0CCreatureAction_InterruptableMidAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). Inline: retail expands it in the OnCreate
@@ -66,7 +102,22 @@ FABLE_STATIC_ASSERT_AT(58, sizeof(CCreatureAction_InterruptableMidAttack) == 0x1
 FABLE_STATIC_ASSERT_AT(59, offsetof(CCreatureAction_InterruptableMidAttack, InterruptTime) == 0x114);   // pinned at its old line (BEH44)
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableMidAttack {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEMIDATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_InterruptableMidAttack(CThingCreatureBase &, CThing &);
+    CCreatureAction_InterruptableMidAttack();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FrameUpdate();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsPartOfComboChain() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

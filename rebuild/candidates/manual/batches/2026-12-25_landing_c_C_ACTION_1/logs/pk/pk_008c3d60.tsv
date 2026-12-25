@@ -1,0 +1,6 @@
+# leaf ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	??0CCreatureAction_CastWillDrainLifeSpell@@QAE@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_CastWillDrainLifeSpell@@UAE@XZ
+EQ	EQ	006f8260	b,c	pickany	30	30	n	y	??_GCCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??0CCreatureAction_BriarRoseConcentrateOutof@@QAE@ABV0@@Z
+EQ	EQ	008c3bc0	b,c	pickany	30	30	n	y	??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z

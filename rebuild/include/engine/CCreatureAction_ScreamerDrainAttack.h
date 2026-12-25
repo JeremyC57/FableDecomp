@@ -4,19 +4,36 @@
 // Overlay opt-in (wfE11, row 0x006F5C10 CCreatureActionBase::StatRegisterClass): the polymorphic class as the registration
 // prototype `new CCreatureAction_ScreamerDrainAttack` builds it: RTTI base CCreatureAction_CastWillDrainLifeSpell; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x11c at the call site. Needs CCreatureAction_CastWillDrainLifeSpell (no shared header) defined first.
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScreamerDrainAttack : public CCreatureAction_CastWillDrainLifeSpell {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsToFaceTarget() const;
+    virtual long GetAnimationTransitionInTime() const;
+#endif
 public:
     CCreatureAction_ScreamerDrainAttack() { }
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_FINISHACTION
     // NF93 opt-in (round 8, q11261 / q11262 row 0x008B9010): Ego_r.pdb 0x008F6CA0 / FableWin.pdb 0x029F4B80
     // ?FinishAction@CCreatureAction_ScreamerDrainAttack@@UAEXXZ (the CCombatActionBase slot-4 override, 0x008B9010). Declaration only.
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
     virtual void FinishAction();                                         // slot 4, 0x008B9010
+#endif
 #endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_SCREAMERDRAINATTACK_CLONE
     // Opt-in (agent BEH50, 2026-12-07, run uDS; landing beh48 DERIVED_skipped_multitarget): declaration only, no layout change, no new slot. Ego_r.pdb 0x0071E090 + FableWin.pdb
     // 0x023F1410 ?Clone@CCreatureAction_ScreamerDrainAttack@@UBEPAVCCreatureActionBase@@XZ (public virtual const; vftable slot 11 = 0x006F8210), so the
     // prototype vftable that row 0x006F5C10 emits binds slot 11 to the class's own Clone, not CCombatActionBase's.
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
     virtual CCreatureActionBase* Clone() const;                          // slot 11, 0x006F8210
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(11, sizeof(CCreatureAction_ScreamerDrainAttack) == 0x11c);
@@ -31,7 +48,23 @@ FABLE_STATIC_ASSERT_AT(11, sizeof(CCreatureAction_ScreamerDrainAttack) == 0x11c)
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_ScreamerDrainAttack {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCREAMERDRAINATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_ScreamerDrainAttack(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_ScreamerDrainAttack();
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FinishAction();
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual bool IsToFaceTarget() const;
+    virtual long GetAnimationTransitionInTime() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

@@ -5,22 +5,52 @@
 // prototype `new CCreatureAction_LeapBack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_LeapBack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     CCreatureAction_LeapBack() : CCombatActionBase(50) { }
 };
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_LeapBack) == 0x114);
+FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_LeapBack) == 0x114);
 #else
 #ifdef FABLE_RETAIL_JACK_STAGE1_UPDATE
 // Original complete type in both PDBs; native action temporaries are 0x114.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_LeapBack:public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
  CCreatureAction_LeapBack(CThingCreatureBase& creature,CThingCreatureBase& target):CCombatActionBase(creature,target,50,CSoundPair(0)){}
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
  virtual CCreatureActionBase* Clone()const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
  virtual bool IsToFaceTarget()const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
  virtual float GetIsToFaceTargetCone()const;
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
  virtual void Initialise();
+#endif
 };
 FABLE_STATIC_ASSERT_AT(14, sizeof(CCreatureAction_LeapBack)==0x114);
 #else
@@ -43,12 +73,31 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_LeapBack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F8680 ?Clone@CCreatureAction_LeapBack@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
     virtual void Initialise();                                            // slot 12 0x008B6550 ?Initialise@CCreatureAction_LeapBack@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
     virtual bool IsToFaceTarget() const;                                  // slot 73 0x006F58E0 ?IsToFaceTarget@CCreatureAction_LeapBack@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
     virtual float GetIsToFaceTargetCone() const;                          // slot 78 0x006F58F0 ?GetIsToFaceTargetCone@CCreatureAction_LeapBack@@UBEMXZ
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_LEAPBACK_INLINE_CTOR
     // Opt-in (agent BEH44, 2026-12-07, row 0x009068A0): no layout change. FableWin.pdb only (one PDB; 0x02B3EB50) ??0CCreatureAction_LeapBack@@QAE@AAVCThingCreatureBase@@0@Z
     // (public; user-declared). Inline: retail expands it in the OnCreate callers (base ctor with priority 50 and a zeroed CSoundPair, then
@@ -66,7 +115,21 @@ public:
 FABLE_STATIC_ASSERT_AT(55, sizeof(CCreatureAction_LeapBack) == 0x114);   // pinned at its old line (BEH44 uK1)
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_LeapBack {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_LEAPBACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_LeapBack(CThingCreatureBase &, CThingCreatureBase &);
+    CCreatureAction_LeapBack();
+public:
+    virtual bool IsToFaceTarget() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

@@ -1,0 +1,12 @@
+??$?9VCThing@@@@YI_NABV?$CIntelligentPointer@VCThing@@@@H@Z
+??0CSoundPair@@QAE@XZ
+??1CCreatureAction_ScreamerDrainOutOf@@UAE@XZ
+??C?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+??C?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+??D?$CIntelligentPointer@VCThing@@@@QBEAAVCThing@@XZ
+??D?$CIntelligentPointer@VCThingCreatureBase@@@@QBEAAVCThingCreatureBase@@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?Get@?$CIntelligentPointer@VCThingCreatureBase@@@@QBEPAVCThingCreatureBase@@XZ
+?GetPointer@?$CIntelligentPointer@VCThing@@@@ABEPAVCThing@@XZ
+?GetPointer@?$CIntelligentPointer@VCThingCreatureBase@@@@ABEPAVCThingCreatureBase@@XZ
+?IsDead@CThing@@QBE_NXZ

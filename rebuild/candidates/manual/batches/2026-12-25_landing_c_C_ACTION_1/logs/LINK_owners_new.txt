@@ -1,0 +1,3 @@
+rc=145 LNK2005/LNK1169 lines=2
+006f5c10.obj : error LNK2005: "public: __thiscall CCreatureAction_SummonerFlameSlice::CCreatureAction_SummonerFlameSlice(void)" (??0CCreatureAction_SummonerFlameSlice@@QAE@XZ) already defined in 006f5b50.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_ACTION_1\lnk_on\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

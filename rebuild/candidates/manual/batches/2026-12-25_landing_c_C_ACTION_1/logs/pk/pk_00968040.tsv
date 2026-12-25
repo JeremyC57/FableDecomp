@@ -1,0 +1,9 @@
+# leaf ??_GCCreatureAction_PickUpJug@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?IsDead@CThing@@QBE_NXZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	22	-	n	n	??1CCreatureAction_PickUpJug@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??0CCreatureAction_PickUpJug@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+EQ	EQ	00967930	b,c	strong	232	232	n	n	?PickUpJug@CAIStateGroup_TavernServer@@QAE_NXZ

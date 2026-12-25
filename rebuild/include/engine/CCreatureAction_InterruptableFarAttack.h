@@ -5,7 +5,19 @@
 // prototype `new CCreatureAction_InterruptableFarAttack` builds it: RTTI base CCombatActionBase; default ctor inline (base ctor call + vtable store expanded in the caller);
 // operator new size 0x114 at the call site.
 #include "engine/CCombatActionBase.h"
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableFarAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    virtual void Initialise();
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
 public:
     CCreatureAction_InterruptableFarAttack() : CCombatActionBase(150) { }
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_RTTI_DECLS
@@ -14,9 +26,13 @@ public:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x006F5830: ?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual bool IsVitalStrike() const;
+#endif
     // 0x006F5840: ?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ (FableWin.pdb)
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual bool IsKnockdownStrike() const;
+#endif
 #endif
 };
 FABLE_STATIC_ASSERT_AT(12, sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);
@@ -40,17 +56,44 @@ class CAnimationEntry;
 #include "engine/CCombatActionBase.h"
 class CCreatureActionBase;
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableFarAttack : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CCreatureAction_InterruptableFarAttack(CThingCreatureBase &, CThing &);
+    CCreatureAction_InterruptableFarAttack();
+public:
+    virtual void Initialise();
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x006F85E0 ?Clone@CCreatureAction_InterruptableFarAttack@@UBEPAVCCreatureActionBase@@XZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual void Initialise();                                            // slot 12 0x0087C780 ?Initialise@CCreatureAction_InterruptableFarAttack@@UAEXXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual bool IsVitalStrike() const;                                   // slot 18 0x006F5830 ?IsVitalStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual bool IsKnockdownStrike() const;                               // slot 19 0x006F5840 ?IsKnockdownStrike@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+#endif
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     virtual bool IsToFaceTargetAtStart() const;                           // slot 74 0x006F5850 ?IsToFaceTargetAtStart@CCreatureAction_InterruptableFarAttack@@UBE_NXZ
+#endif
 #ifdef FABLE_RETAIL_CCREATUREACTION_INTERRUPTABLEFARATTACK_CTOR
     // Opt-in (agent BEH47, 2026-12-07, run uON4): declaration only, no layout change. FableWin.pdb only (one PDB, used as proven)
     // ??0CCreatureAction_InterruptableFarAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (public; user-declared). The ctor row is ported to this form (agent BEH48, run uAC1).
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
     CCreatureAction_InterruptableFarAttack(CThingCreatureBase& creature, CThing& target);   // 0x00906B40
+#endif
 #endif
 public:
 };
@@ -58,7 +101,22 @@ public:
 FABLE_STATIC_ASSERT_AT(53, sizeof(CCreatureAction_InterruptableFarAttack) == 0x114);   // pinned at its old line (BEH47)
 #else
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+class CCreatureActionBase;
+#endif
 class CCreatureAction_InterruptableFarAttack {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_INTERRUPTABLEFARATTACK
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_InterruptableFarAttack(CThingCreatureBase &, CThing &);
+    CCreatureAction_InterruptableFarAttack();
+public:
+    virtual void Initialise();
+    virtual CCreatureActionBase *Clone() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsToFaceTargetAtStart() const;
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)

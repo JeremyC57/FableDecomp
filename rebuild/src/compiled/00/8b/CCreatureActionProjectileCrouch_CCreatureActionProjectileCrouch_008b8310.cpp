@@ -14,6 +14,12 @@
 // Strings: 0x0127AC80 "SWORD_SWING", 0x01267B28 "CROUCH" (read from the retail image).
 // Layout: Ego_r TurnToFaceTarget +300 / FacePos +301 of 316 -> retail +0x114 / +0x115 (C3DVector has alignment 1).
 // ---- Shared model (retail layouts; names from Ego_r.pdb / FableWin.pdb) ----
+#define FABLE_RETAIL_CRESOURCE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_VT_CBASEOBJECT
+#include "engine/CThing.h"
+class C3DVector; class CCharString; class CCreatureActionBase; class CTCWeaponTrail; class CThing;
 #include "fable_compiler.h"
 class CBaseObject;
 class CBaseObjectPointer;
@@ -22,7 +28,7 @@ class CTCPhysicsBase;
 #pragma pack(push, 1)   // C3DVector has alignment 1: Ego_r puts CCreatureAction_ProjectileCrouch::FacePos at +301, size 316
 #include "engine/C3DVector.h"
 #pragma pack(pop)
-enum ETCInterfaceType { ETCInterfaceType_Force32 = 0x7fffffff };
+
 
 #include "engine/CArray.h"
 
@@ -43,58 +49,6 @@ public:
     CCharString GetString() const;                               // inline over g_DefStringTable (where used)
     long TablePos;                                               // +0x00
 };
-class CIVCountedPointeeBase {
-public:
-    virtual ~CIVCountedPointeeBase();                            // 0
-    virtual void Delete() const;                                 // 1
-    void AddRef() const { ++IVRefCount; }
-    long Release() const
-    {
-        long count = --IVRefCount;
-        if (count == 0)
-            Delete();
-        return count;
-    }
-    mutable long IVRefCount;                                     // +0x04
-};
-template <class T> class CDefPointer {
-public:
-    T* Object;
-    CDefPointer() : Object(0) { }
-    CDefPointer(const CDefPointer& other) : Object(other.Object) { if (Object) Object->AddRef(); }
-    ~CDefPointer() { if (Object) Object->Release(); }
-    void Release()
-    {
-        if (Object) {
-            Object->Release();
-            Object = 0;
-        }
-    }
-    CDefPointer& operator=(const CDefPointer& other)
-    {
-        if (Object != other.Object) {
-            Release();
-            Object = other.Object;
-            if (Object)
-                Object->AddRef();
-        }
-        return *this;
-    }
-    T* operator->() const { return Object; }
-    T& operator*() const { return *Object; }
-};
-class CResource : public CIVCountedPointeeBase {
-public:
-    virtual bool UnloadResource();                               // 2
-    virtual unsigned long GetUnloadableMemory() const;           // 3
-    virtual bool IsResourceLoaded() const;                       // 4
-    virtual void OnResourceLoaded();                             // 5
-    virtual bool CanAbortResourceLoad(long reason) const;        // 6
-    virtual void OnResourceLoadAborted();                        // 7
-    virtual unsigned long GetDebugMemoryInUse() const;           // 8
-    virtual void ResetDebugMemoryInUse();                        // 9
-    unsigned char _pad08[0x1C - 0x08];
-};
 class CDefClassBase : public CResource {
 public:
     class CSubDefInfo {
@@ -112,77 +66,6 @@ public:
     CDefinitionManager* PDefManager;                             // +0x1C
 };
 class CThingBaseDef : public CDefClassBase { };
-class CThing {                                                   // partial view, retail offsets
-public:
-    typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > TCMap;
-    // CThing vtable: slot 0 is the virtual destructor; slots 1-76 are placeholders (not called here, names not modelled);
-    // CThingCreatureBase::IsPlayerCharacter is slot 77.
-    virtual ~CThing();
-    virtual void ThingVSlot01(); virtual void ThingVSlot02(); virtual void ThingVSlot03(); virtual void ThingVSlot04(); virtual void ThingVSlot05(); virtual void ThingVSlot06();
-    virtual void ThingVSlot07(); virtual void ThingVSlot08(); virtual void ThingVSlot09(); virtual void ThingVSlot10(); virtual void ThingVSlot11(); virtual void ThingVSlot12();
-    virtual void ThingVSlot13(); virtual void ThingVSlot14(); virtual void ThingVSlot15(); virtual void ThingVSlot16(); virtual void ThingVSlot17(); virtual void ThingVSlot18();
-    virtual void ThingVSlot19(); virtual void ThingVSlot20(); virtual void ThingVSlot21(); virtual void ThingVSlot22(); virtual void ThingVSlot23(); virtual void ThingVSlot24();
-    virtual void ThingVSlot25(); virtual void ThingVSlot26(); virtual void ThingVSlot27(); virtual void ThingVSlot28(); virtual void ThingVSlot29(); virtual void ThingVSlot30();
-    virtual void ThingVSlot31(); virtual void ThingVSlot32(); virtual void ThingVSlot33(); virtual void ThingVSlot34(); virtual void ThingVSlot35(); virtual void ThingVSlot36();
-    virtual void ThingVSlot37(); virtual void ThingVSlot38(); virtual void ThingVSlot39(); virtual void ThingVSlot40(); virtual void ThingVSlot41(); virtual void ThingVSlot42();
-    virtual void ThingVSlot43(); virtual void ThingVSlot44(); virtual void ThingVSlot45(); virtual void ThingVSlot46(); virtual void ThingVSlot47(); virtual void ThingVSlot48();
-    virtual void ThingVSlot49(); virtual void ThingVSlot50(); virtual void ThingVSlot51(); virtual void ThingVSlot52(); virtual void ThingVSlot53(); virtual void ThingVSlot54();
-    virtual void ThingVSlot55(); virtual void ThingVSlot56(); virtual void ThingVSlot57(); virtual void ThingVSlot58(); virtual void ThingVSlot59(); virtual void ThingVSlot60();
-    virtual void ThingVSlot61(); virtual void ThingVSlot62(); virtual void ThingVSlot63(); virtual void ThingVSlot64(); virtual void ThingVSlot65(); virtual void ThingVSlot66();
-    virtual void ThingVSlot67(); virtual void ThingVSlot68(); virtual void ThingVSlot69(); virtual void ThingVSlot70(); virtual void ThingVSlot71(); virtual void ThingVSlot72();
-    virtual void ThingVSlot73(); virtual void ThingVSlot74(); virtual void ThingVSlot75(); virtual void ThingVSlot76();
-    unsigned char      _pad04[0x20 - 0x04];
-    unsigned long      UsingComponents[9];                       // +0x20 std::bitset<274>
-    TCMap              Components;                               // +0x44
-    unsigned char      UpdateComponentsList[4];                  // +0x54 std::list<CTCBase*>
-    unsigned char      SerialisationSectionName[4];              // +0x58 CCharString
-    void*              PTCDriver;                                // +0x5C CTCDriverBase*
-    CTCPhysicsBase*    PhysicsTC;                                // +0x60
-    void*              PTCGraphicAppearance;                     // +0x64
-    long               WorldFrameCreatedAt;                      // +0x68
-    unsigned long      ThingTypeFlags;                           // +0x6C
-    CDefPointer<const CThingBaseDef> PBaseDef;                   // +0x70
-    unsigned char      _pad74[0x90 - 0x74];
-    signed char        PlayerNumber;                             // +0x90
-    unsigned char      Dead : 1;                                 // +0x91 bit 0
-    bool IsDead() const { return Dead; }
-    const CThingBaseDef& PeekBaseDef() const { return *PBaseDef; }
-    unsigned long GetPlayerNumber() const { return PlayerNumber; }
-    const C3DVector& GetPos() const;                             // 0x004C73D0
-    long GetJoystickDeviceNumber() const;                        // 0x004C7CA0
-    CTCPhysicsBase* GetPhysicsTC() { return PhysicsTC; }         // inline (Ego_r ?GetPhysicsTC@CThing@@QAEPAVCTCPhysicsBase@@XZ)
-    const CTCPhysicsBase* GetPhysicsTC() const { return PhysicsTC; }
-    bool HasTC(ETCInterfaceType type) const
-    {
-        if (UsingComponents[type >> 5] & (1UL << (type & 31)))
-            return true;
-        return false;
-    }
-    template <class T> FABLE_FORCEINLINE bool GetTC(T** out)
-    {
-        if (!HasTC(T::StatGetInterfaceType()))
-            return false;
-        ETCInterfaceType key = T::StatGetInterfaceType();
-        TCMap* map = &Components;
-        TCMap::value_type* it = map->LowerBound(key);
-        if (it == map->end() || T::StatGetInterfaceType() < it->first)
-            it = map->end();
-        *out = (T*)it->second;
-        return true;
-    }
-    template <class T> FABLE_FORCEINLINE bool PeekTC(const T** out) const
-    {
-        if (!HasTC(T::StatGetInterfaceType()))
-            return false;
-        ETCInterfaceType key = T::StatGetInterfaceType();
-        const TCMap* map = &Components;
-        const TCMap::value_type* it = map->LowerBound(key);
-        if (it == map->end() || T::StatGetInterfaceType() < it->first)
-            it = map->end();
-        *out = (const T*)it->second;
-        return true;
-    }
-};
 class CThingPhysical : public CThing { };
 class CThingGameObject : public CThingPhysical { };
 class CCreatureActionBase;
@@ -197,10 +80,82 @@ public:
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
 
-class CCreatureActionBase {                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+class CCreatureActionBase : public CBaseObject {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
 public:
     virtual ~CCreatureActionBase();
-    unsigned char                           _pad04[4];
+    virtual void EditUpdate(float);
+    virtual void PerformAction() = 0;
+    virtual void FinishAction();
+    virtual bool IsPlayingAnimation() const;
+    virtual long GetAnimDelayTime() const;
+    virtual long GetAnimationIndex() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimationTransitionOutTime() const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual CCreatureActionBase *Clone() const = 0;
+    virtual void Initialise();
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsPartOfComboChain() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual bool IsOverrideableByActionOfSamePriority() const;
+    virtual void OnFrameUpdate(float);
+    virtual bool IsQueuable() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual bool IsBlockable() const;
+    virtual bool IsAffectedByHaste() const;
+    virtual bool IsAffectedByHeroStats() const;
+    virtual bool IsPhysicsPushableByHero() const;
+    virtual bool IsAlwaysPhysicsPushableBySelfAvoidance() const;
+    virtual bool IsAlwaysUseAnimationMovement() const;
+    virtual bool IsClearingMovementVector() const;
+    virtual bool IsToHaveEmptyHands() const;
+    virtual bool IsToReplaceItemIfRemoved() const;
+    virtual bool IsAllowingAnimationMovementToMoveSpeakAndWaitCameras() const;
+    virtual bool IsPreventingQuickAccessItemUsage() const;
+    virtual void SetHitter(const CThing &);
+    virtual void SetHitDirection(C3DVector);
+    virtual void SetHitPosition(C3DVector);
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual bool IsToEvadeAllHits() const;
+    virtual bool IsToCauseRecoil() const;
+    virtual bool IsAbleToBeAttacked() const;
+    virtual bool IsPlayHitResponse() const;
+    virtual bool IsPreventingNormalMovement() const;
+    virtual bool IsPreventingLookTurning() const;
+    virtual void OnBlowBlocked(bool);
+    virtual void OnFollowUpActionFailedToAdd();
+    virtual void UpdateActionRunningTime();
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool PreventSneaking() const;
+protected:
+    virtual void FrameUpdate();
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsUsingForcedMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void UpdateActionMoveToPos();
+    virtual void InitialiseActionMovement();
+    virtual float GetFrameUpdateTime() const;
+    virtual float GetActionSpeedParameter() const;
+    virtual float GetActionStartRunningTimeSeconds() const;
+    virtual bool OverrideFaceWithDefault() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool CanAnimationTransitionOut() const;
+    virtual void OnAnimationLoaded();
+    virtual bool WaitForMeshToLoad() const;
+                                      // retail sizeof 0xA8 (Ego_r 0xB4: three STL containers)
+public:
+    
     CIntelligentPointer<CThingCreatureBase> PCreature;           // +0x08
     long             TotalTime;                                  // +0x10
     long             ActionTime;                                 // +0x14
@@ -227,12 +182,6 @@ public:
 };
 // ---- end shared model ----
 class CCharStringData;
-class CCharString {
-public:
-    CCharString(const char* text, long length = -1);             // 0x0099EBF0
-    ~CCharString();                                              // 0x0099EAE0
-    CCharStringData* PStringData;
-};
 class CSoundPair {
 public:
     CSoundPair() : FirstSound(0), LastSound(0) { }
@@ -240,16 +189,64 @@ public:
     long LastSound;                                              // +0x04
 };
 class CMeleeCombatAbilityDef : public CDefClassBase { };
-class CCombatActionBase : public CCreatureActionBase {           // retail sizeof 0x114 (Ego_r 0x12C)
+class CCombatActionBase : public CCreatureActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CCombatActionBase();                                // 0x0062E900
+    virtual void FrameUpdate();
+    virtual void UpdateActionRunningTime();
+    virtual float GetFrameUpdateTime() const;
+    virtual void PerformAction();
+    virtual void Initialise();
+    virtual long GetAnimationIndex() const;
+    virtual float GetTotalTimeSeconds() const;
+    virtual long GetAnimationTransitionInTime() const;
+    virtual long GetAnimDelayTime() const;
+    virtual bool AllowsCombinationAnims() const;
+    virtual bool IsActionReadyForInterruption() const;
+    virtual bool IsActionReadyForInterruptionByMovement(const C3DVector &) const;
+    virtual unsigned long GetAnimExtraFlags() const;
+    virtual void OnBlowBlocked(bool);
+    virtual C3DVector GetNextPos() const;
+    virtual bool IsStrikeAction() const;
+    virtual bool IsStrikeEvent(long) const;
+    virtual bool IsStrikeEventActive() const;
+    virtual bool IsStrikeEventFinishedBeingActive() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToAlignWithGroundNormal() const;
+    virtual bool IsToFaceTarget() const;
+    virtual bool IsToFaceTargetAtStart() const;
+    virtual C3DVector GetActionMovementVector() const;
+    virtual bool IsToPerformActionOnStrike() const;
+    virtual bool IsToHitProneThings() const;
+    virtual float GetIsToFaceTargetCone() const;
+    virtual float GetIsToFaceTargetMinDist() const;
+    virtual CCharString GetStrikeEventHelperName() const;
+    virtual float GetDamageMultiplier() const;
+protected:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void UpdateActionMoveToPos();
+    virtual bool IsVitalStrike() const;
+    virtual bool IsKnockdownStrike() const;
+    virtual bool IsBlockCounter() const;
+    virtual bool IsMeleeFlourish() const;
+    virtual bool IsDecapitatingAttack() const;
+    virtual bool IsBlockable() const;
+    virtual bool IsUsingAnimationMovement() const;
+    virtual bool IsMovementUsingPhysics() const;
+    virtual void InitialiseActionMovement();
+    virtual void FinishAction();
+    virtual CTCWeaponTrail *GetWeaponTrailUsedInStrikeAction(long &) const;
+    virtual bool IsActionWithStrikeEventHelperName() const;
+    virtual void OnAnimationLoaded();
+           // retail sizeof 0x114 (Ego_r 0x12C)
 public:
     CCombatActionBase(CThingCreatureBase& creature, CThing& target, long priority, const CSoundPair& sounds);   // 0x00857F30
     CCombatActionBase(CThingCreatureBase& creature, long priority, const CSoundPair& sounds);                  // 0x00858030
 protected:
     static CSoundPair __fastcall GetSoundPair(const CThingCreatureBase& creature, const CCharString& name);    // 0x008561A0
 public:
-    virtual void Initialise();                                   // slot 12, 0x00857520
 protected:
-    virtual void FinishAction();                                 // slot 4, 0x00859A20
     void SetPMeleeAbility(CDefPointer<const CMeleeCombatAbilityDef> def) { PMeleeAbilityDef = def; }
 public:
     void SetCombatAnimation(const CCharString& animName);        // 0x008574D0
@@ -259,6 +256,12 @@ public:
     unsigned char _padBC[0x114 - 0xBC];
 };
 class CCreatureAction_ProjectileCrouch : public CCombatActionBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+    virtual void FrameUpdate();
+
 public:
     CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, bool turnToFaceTarget);
     CCreatureAction_ProjectileCrouch(CThingCreatureBase& creature, CThingCreatureBase& target, const C3DVector& facePos);

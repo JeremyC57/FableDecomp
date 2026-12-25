@@ -13,8 +13,21 @@
 #include "engine/C3DVector.h"
 #include "stlport/fable_containers.h"
 class CThingCreatureBase;
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+class CCreatureActionBase;
+#endif
 class CCreatureAction_DragonBurninateInto : public CCombatActionBase {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    virtual bool IsUsingAnimationMovement() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
+public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_DRAGONBURNINATEINTO_COPY_CTOR
+    CCreatureAction_DragonBurninateInto(const CCreatureAction_DragonBurninateInto& other);    // 0x00953DF0 (account C, 2026-12-25; off by default)
+#endif
     CCreatureAction_DragonBurninateInto(CThingCreatureBase& creature, std::vector<C3DVector>& movement_points, C3DVector& previous_point,
                                         float burn_start, float burn_stop, C3DVector& flame_start_pos, C3DVector& flame_end_pos);   // 0x009537B0
 private:
@@ -30,7 +43,9 @@ private:
     // its base chain declares (clang override probe, made-up-name control fails): no new slot.
     // 0x00953880: ?IsUsingAnimationMovement@CCreatureAction_DragonBurninateInto@@UBE_NXZ (FableWin.pdb)
 public:
+#ifndef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
     virtual bool IsUsingAnimationMovement() const;
+#endif
 private:
 #endif
 };
@@ -46,7 +61,19 @@ FABLE_STATIC_ASSERT_AT(28, sizeof(CCreatureAction_DragonBurninateInto) == 0x14c)
 #include "rebuild_abi.h"
 
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+class CCreatureActionBase;
+#endif
 class CCreatureAction_DragonBurninateInto {
+#ifdef FABLE_RETAIL_VT_CCREATUREACTION_DRAGONBURNINATEINTO
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CCreatureAction_DragonBurninateInto(CThingCreatureBase &, std::vector<C3DVector,std::allocator<C3DVector> > &, C3DVector &, float, float, C3DVector &, C3DVector &);
+public:
+    virtual bool IsUsingAnimationMovement() const;
+    virtual CCreatureActionBase *Clone() const;
+    virtual void Initialise();
+#endif
 public:
     void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
     unsigned char _pad_0x04[0x4];                            // +0x04

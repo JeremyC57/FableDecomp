@@ -1,0 +1,3 @@
+# leaf ??_GCCreatureAction_BeingForcePushed@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_BeingForcePushed@@QAE@ABV0@@Z
+EQ	EQ	008beb40	b,c	strong	47	47	n	n	?Clone@CCreatureAction_BeingForcePushed@@UBEPAVCCreatureActionBase@@XZ

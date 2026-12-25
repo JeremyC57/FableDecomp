@@ -1,0 +1,5 @@
+008c3d60.obj ??_7CCreatureAction_BriarRoseConcentrateOutof@@6B@ retail 01280bb4 slots 81 OK notes 0
+  0 OK 008c3bc0 ??_ECCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z ??_G bytes EQ (30)
+008c3d60.obj ??_7CCreatureAction_CastWillDrainLifeSpell@@6B@ retail 012645ec slots 81 OK notes 0
+  0 OK 006f8260 ??_ECCreatureAction_CastWillDrainLifeSpell@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

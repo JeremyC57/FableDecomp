@@ -1,0 +1,7 @@
+??0CCreatureAction_PickUpJug@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CCreatureAction_PickUpJug@@UAE@XZ
+??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+?Get@?$CIntelligentPointer@VCThing@@@@QBEPAVCThing@@XZ
+?IS_THING_ALIVE@@YA_NABV?$CIntelligentPointer@VCThing@@@@@Z
+?IsDead@CThing@@QBE_NXZ

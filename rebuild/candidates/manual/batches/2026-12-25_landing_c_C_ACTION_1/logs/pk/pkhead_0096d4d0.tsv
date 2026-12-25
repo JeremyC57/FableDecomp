@@ -1,0 +1,4 @@
+# leaf ?Clone@CCreatureAction_StartEatingAtTable@@UBEPAVCCreatureActionBase@@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CCreatureAction_PickUpThingAtTable@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	25	-	n	n	??0CCreatureAction_StartEatingAtTable@@QAE@ABV0@@Z
+NEQ	NEQ	0096d480	b,c	pickany	30	43	n	y	??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z
