@@ -1,0 +1,24 @@
+--- a/rebuild/src/compiled/00/4e/CCardPositionsDef_scalardeletingdestructor_004ebe96.cpp
++++ b/rebuild/src/compiled/00/4e/CCardPositionsDef_scalardeletingdestructor_004ebe96.cpp
+@@ -1,15 +1,5 @@
+-#pragma optimize("s", on)
+-// Layout: CParentDefClassBase is the retail def chain from the shared headers (FABLE_RETAIL_DEF_CLASS_BASE opt-in:
+-//   vtable 0x01230CBC, 0x39 bytes packed; ctor 0x00430370, ~CParentDefClassBase 0x00430300, copy 0x0046EE98,
+-//   operator= 0x00431ED0).
+-#define FABLE_RETAIL_DEF_CLASS_BASE
+-#include "engine/CParentDefClassBase.h"
+-extern void __fastcall DestructMember_00440d60(void* member);
+-void* __fastcall CCardPositionsDef_CompositeScalarDeletingDestructor(void* def, int, unsigned int flags)
+-{
+-    DestructMember_00440d60(static_cast<unsigned char*>(def) + 60);
+-    ((CParentDefClassBase*)(def))->CParentDefClassBase::~CParentDefClassBase();
+-    if (flags & 1)
+-        operator delete(def);
+-    return def;
+-}
+\ No newline at end of file
++// CCardPositionsDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table of CCardPositionsDef: end the object, then free it when flag bit 0 is set
++// Leaf: ??_GCCardPositionsDef@@UAEPAXI@Z
++// Name: written by the compiler; FableWin.pdb 0x01C2EAE6 has it.
++// TU: VC7.1 writes it beside the class table, in the unit of 0x004EBDF1, included below with no code of its own (Option S).
++#include "../src/compiled/00/4e/std_Construct_004ebdf1.cpp"

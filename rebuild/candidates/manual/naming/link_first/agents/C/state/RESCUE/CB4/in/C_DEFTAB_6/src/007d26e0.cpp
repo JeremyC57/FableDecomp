@@ -1,5 +1,5 @@
 // std::vector<CShoveHaPennyRegionDef>::resize(unsigned int newSize) -- STLport one-argument resize: resize(newSize, value_type()) with a default shove-ha'penny region def built and destroyed in the frame
-// Leaf: resize
+// Leaf: ?resize@?$vector@VCShoveHaPennyRegionDef@@V?$allocator@VCShoveHaPennyRegionDef@@@std@@@std@@QAEXI@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x007D26E0, length 83 bytes (+ int3 padding), `ret 4`. Caller: 0x007D2801 in
 // the persist helper 0x007D2740 (manifest "CPersistContext::TransferVectorOfSubComponents<CEngineLocalDetailObjectDef>"). The
 // frame element's vtable 0x0124383C is CShoveHaPennyRegionDef (rtti-vtables.tsv) and Ego_r.pdb CShoveHaPennyRegionDef is
@@ -30,7 +30,8 @@ CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return n
 #pragma optimize("", on)
 
 namespace std {
-template<class T> struct vector {                            // STLport vector: start/finish/end
+template <class T> class allocator;
+template <class T, class A = allocator<T> > class vector { public:                            // STLport vector: start/finish/end
     T* _M_start;
     T* _M_finish;
     T* _M_end_of_storage;
@@ -39,4 +40,4 @@ template<class T> struct vector {                            // STLport vector: 
 };
 }
 
-template struct std::vector<CShoveHaPennyRegionDef>;
+template class std::vector<CShoveHaPennyRegionDef>;

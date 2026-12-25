@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CHERODEF_TYPENAME
 #define FABLE_RETAIL_CHERODEF_ALLOC
 #define FABLE_RETAIL_CHERODEF_VIRTUAL_MODEL
 #include "fable_string.h"
@@ -13,5 +14,8 @@
 
 void CHeroDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CHeroDef*)other;
+    const CHeroDef& source = *(const CHeroDef*)other;
+    CDefClassBase::operator=(source);
+    DefaultTitle = source.DefaultTitle;
+    DefaultHeroTrainingStatus = source.DefaultHeroTrainingStatus;
 }

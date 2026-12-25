@@ -47,6 +47,6 @@ public:
     FABLE_FORCEINLINE CCardPositionsDef& operator=(const CCardPositionsDef& other) { CParentDefClassBase::operator=(other); Offset = other.Offset; return *this; }
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CCardPositionsDef) == 0x48);
+FABLE_STATIC_ASSERT_AT(36, sizeof(CCardPositionsDef) == 0x48);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CCARDPOSITIONSDEF_H

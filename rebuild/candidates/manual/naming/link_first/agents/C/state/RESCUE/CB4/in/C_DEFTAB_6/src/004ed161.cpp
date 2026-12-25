@@ -8,8 +8,7 @@
 //   the base destructor @ 0x009FC550 (after the inline CDefPointeeBase destructor's vtable store 0x01230BA0),
 //   _M_insert_overflow @ 0x004ED353.
 // Layout: CShopItemDef (Ego_r.pdb, 0x48 = `push 48h ; pop ecx ; idiv`): CDefClassBase (0x25 bytes, byte-packed) +
-//   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7) -- the landed 0x004E9C39 / 0x004E9BDA model, local
-//   because engine/CShopItemDef.h is a flat POD that cannot express the base class.
+//   Type +0x28 + the POD CShopItem +0x2C (28 bytes, `rep movsd` x7): engine/CShopItemDef.h with its whole class table.
 // Shape: STLport 4.6 `_M_fill_insert` verbatim under `optimize("y", off)` + `("s", on)`. The memberwise copy constructor /
 //   assignment and the helpers retail inlined (__uninitialized_copy, fill) are `__forceinline`; the out-of-line helpers
 //   are declarations only, so the `_TrivialAss()` / `_IsPODType()` empty-POD tags keep their `xor eax,eax ; stosb` zero

@@ -6,8 +6,7 @@
 //   GlobalIndex +0x20, the DefaultValsApplied bitfield +0x24; 0x28 bytes with padding) then float Start +0x28, float Score
 //   +0x2C. Its implicit copy constructor calls CDefClassBase's out-of-line copy constructor 0x0046644C, stores the
 //   CShoveHaPennyRegionDef vtable (0x0124383C) and copies the two floats as dwords.
-// Model: local -- the generated engine/CDefClassBase.h is pack(1) at 0x25 bytes, which would put Start at +0x25; retail
-//   has it at +0x28.
+// Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
 // Label: catalog "vector<unsigned __int64>::_Ufill" is propagated across the byte-identical-shaped STLport helpers.
 // Shape: STLport 4.6 __uninitialized_fill_n verbatim (`for (; __n > 0; --__n, ++__cur) _Construct(&*__cur, __x);`, unsigned
 //   n so `jbe`), the placement new keeping its null test (`test esi,esi ; je`).

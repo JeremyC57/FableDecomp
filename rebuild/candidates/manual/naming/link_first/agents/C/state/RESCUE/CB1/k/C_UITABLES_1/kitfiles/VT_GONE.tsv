@@ -1,7 +1,0 @@
-address	head_table	emitter	emitter_table
-0054f5c0	??_7CText@NUISystem@@6BCComponentInterface@1@@	0054f5c0	??_7CText@NUISystem@@6BCUIInterface@1@@
-0054f5c0	??_7CText@NUISystem@@6BCDrawableInterface@1@@	0054f5c0	??_7CText@NUISystem@@6BCObserver@1@@
-0054f5c0	??_7CText@NUISystem@@6BCDraggableInterface@1@@	0054f5c0	??_7CText@NUISystem@@6BCActionParam@1@@
-0054e0b0	??_7CFrontEndButton@NUISystem@@6BCComponentInterface@1@@	0054e0b0	??_7CFrontEndButton@NUISystem@@6BCUIInterface@1@@
-0054e0b0	??_7CFrontEndButton@NUISystem@@6BCObserver_Retail@1@@	0054e0b0	??_7CFrontEndButton@NUISystem@@6BCObserver@1@@
-0054e0b0	??_7CFrontEndButton@NUISystem@@6BCEventSinkInterface@1@@	0054e0b0	??_7CFrontEndButton@NUISystem@@6BCActionParam@1@@

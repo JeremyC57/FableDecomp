@@ -1,0 +1,10 @@
+EQ	0055c510	strong	63	63	n	n	??1CMouseCursor@NUISystem@@UAE@XZ
+EQ	0041c680	pickany	13	13	n	n	?SetAngle@CSprite@NUISystem@@UAEXM@Z
+EQ	0041c690	pickany	13	13	n	n	?SetWidth@CSprite@NUISystem@@UAEXK@Z
+EQ	0041c6a0	pickany	13	13	n	n	?SetHeight@CSprite@NUISystem@@UAEXK@Z
+EQ	0041c6b0	pickany	7	7	n	n	?GetGraphicIndex@CSprite@NUISystem@@UAEKXZ
+EQ	0041c6c0	pickany	11	11	n	n	?GetWidth@CSprite@NUISystem@@UAEKXZ
+EQ	0041c6d0	pickany	11	11	n	n	?GetHeight@CSprite@NUISystem@@UAEKXZ
+EQ	0055c8d0	pickany	84	84	n	n	??_GCMouseCursor@NUISystem@@UAEPAXI@Z
+EQ	0055c8b0	pickany	8	8	n	n	??_ECMouseCursor@NUISystem@@W3AEPAXI@Z
+EQ	0055c8c0	pickany	8	8	n	n	??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z

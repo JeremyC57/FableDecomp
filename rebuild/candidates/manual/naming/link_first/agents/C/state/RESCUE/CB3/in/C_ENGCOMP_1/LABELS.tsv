@@ -1,2 +1,0 @@
-address	name	evidence
-00b38cc0	CEnginePrimitiveRenderer::`vector deleting destructor'	slot 0 of the class table 0x012A1348 (sub-object at 616), calls the destructor function 0x00B38D10 of the class

@@ -1,0 +1,4 @@
+EQ	00546660	strong	48	48	n	n	??1CZoomingComponent@NUISystem@@UAE@XZ
+EQ	00546c20	pickany	69	69	n	n	??_GCZoomingComponent@NUISystem@@UAEPAXI@Z
+EQ	00546c00	pickany	8	8	n	n	??_ECZoomingComponent@NUISystem@@W3AEPAXI@Z
+EQ	00546c10	pickany	8	8	n	n	??_ECZoomingComponent@NUISystem@@WBI@AEPAXI@Z

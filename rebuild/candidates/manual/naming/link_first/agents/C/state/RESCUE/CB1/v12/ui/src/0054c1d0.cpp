@@ -13,6 +13,11 @@
 #define FABLE_RETAIL_CLISTARROW_OVERRIDES
 #include "engine/NUISystem_CListArrow.h"
 namespace NUISystem {
+// its own body is nowhere in Fable.exe: the deleting destructor 0x0054C360 expands it
+inline CListArrow::~CListArrow()
+{
+}
+
 CListArrow::CListArrow(long def)
     : CSprite(def)
 {

@@ -5,6 +5,7 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_FIND_INTERESTING
 #include "fable_string.h"
 #include "engine/CInterestingToVillagersDef.h"
 #pragma optimize("s", on)

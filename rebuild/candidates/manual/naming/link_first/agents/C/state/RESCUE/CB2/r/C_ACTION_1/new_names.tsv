@@ -1,0 +1,16 @@
+006f5720	?SetHitter@CCombatAction_GenericStrikeResponseBase@@UAEXABVCThing@@@Z
+008f55f0	?IsToFaceTarget@CCreatureAction_DragonFlight@@UBE_NXZ
+008c98e0	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ
+008c9610	?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
+006dfcb0	?Clone@CCreatureAction_ShowToSheatheTrophy@@UBEPAVCCreatureActionBase@@XZ
+006f5570	?GetAnimationTransitionInTime@CCreatureAction_ScreamerDrainAttack@@UBEJXZ
+006f5560	?IsToFaceTarget@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ
+006f5550	?IsToFaceTargetAtStart@CCreatureAction_ScreamerDrainAttack@@UBE_NXZ
+008c9dd0	?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ
+008b6520	?Initialise@CCreatureAction_ProjectileCrouch@@UAEXXZ
+006f8830	?Clone@CCreatureAction_BanditKingGetHit@@UBEPAVCCreatureActionBase@@XZ
+006f8980	?Clone@CCreatureAction_NymphGetHitDie@@UBEPAVCCreatureActionBase@@XZ
+009680d0	?Clone@CCreatureAction_PickUpJug@@UBEPAVCCreatureActionBase@@XZ
+006f8390	?Clone@CCombatAction_StrikeResponseMazeDoForcePush@@EBEPAVCCreatureActionBase@@XZ
+006f8500	?Clone@CCombatAction_StrikeResponseScorpionKing@@EBEPAVCCreatureActionBase@@XZ
+008c3d60	?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ

@@ -13,5 +13,8 @@
 
 void CTavernTableDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CTavernTableDef*)other;
+    const CTavernTableDef& source = *(const CTavernTableDef*)other;
+    CDefClassBase::operator=(source);
+    AddTankards = source.AddTankards;
+    HighQualityTankards = source.HighQualityTankards;
 }

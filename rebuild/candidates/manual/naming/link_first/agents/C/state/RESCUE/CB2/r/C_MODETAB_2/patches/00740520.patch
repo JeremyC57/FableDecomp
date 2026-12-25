@@ -1,0 +1,25 @@
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_scalardeletingdestructor_00740520.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_scalardeletingdestructor_00740520.cpp
+index 430f42f..48564a7 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_scalardeletingdestructor_00740520.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_scalardeletingdestructor_00740520.cpp
+@@ -1,14 +1,5 @@
+-struct CModeJackOfBladesScream {
+-    void* vftable;
+-};
+-
+-void __fastcall CModeJackOfBladesScream_dtor(CModeJackOfBladesScream* mode);
+-void operator delete(void*);
+-
+-void* __fastcall CModeJackOfBladesScream_scalar_deleting_destructor(CModeJackOfBladesScream* mode, int edx_unused, unsigned int flags)
+-{
+-    CModeJackOfBladesScream_dtor(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeJackOfBladesScream::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740520, slot 0 of the class table 0x01267D5C (RTTI .?AVCModeJackOfBladesScream@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740450, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeJackOfBladesScream_CModeJackOfBladesScream_00740450.cpp"

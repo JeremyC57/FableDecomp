@@ -7,9 +7,12 @@
 // the item and operator delete 0x00BFE9BC on the block; Data = Info = 0).
 // Layout: retail CFrontEndScreen PLeftClickAction +0x160 (Ego_r.pdb +0x190; engine/CFrontEndScreen.h carries the PDB
 // Shape: /O2 (16-aligned entry); empty destructor body.
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
 #define FABLE_RETAIL_CFRONTENDSCREEN_MEMBERS
 #define FABLE_RETAIL_CFRONTENDSCREEN_OVERRIDES
 #include "engine/NUISystem_CFrontEndScreen.h"
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
 namespace NUISystem {
 CFrontEndScreen::~CFrontEndScreen()
 {

@@ -31,6 +31,6 @@ public:
     FABLE_FORCEINLINE CPrizeScoreDef& operator=(const CPrizeScoreDef& other) { CDefClassBase::operator=(other); Score = other.Score; Mult = other.Mult; return *this; }
 #endif
 };
-FABLE_STATIC_ASSERT(sizeof(CPrizeScoreDef) == 0x30);
+FABLE_STATIC_ASSERT_AT(24, sizeof(CPrizeScoreDef) == 0x30);
 #endif // FABLE_RETAIL_DEF_CLASS_BASE
 #endif // FABLE_ENGINE_CPRIZESCOREDEF_H

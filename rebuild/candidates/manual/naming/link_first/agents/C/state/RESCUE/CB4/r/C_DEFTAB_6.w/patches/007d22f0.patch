@@ -1,0 +1,41 @@
+--- a/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp
++++ b/rebuild/src/compiled/00/7d/STL_uninitializedcopy_007d22f0.cpp
+@@ -7,25 +7,24 @@
+ //   the vector<CShoveHaPennyRegionDef> growth paths 0x007D23B0 / 0x007D24F0. The catalog label
+ //   "_Copy_backward<CBrainUpdateZone*,CBrainUpdateZone*>" (and the callers' "CBrainUpdateZone" labels) are propagated.
+ // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C.
+-// Layout: local model (engine/CDefClassBase.h is the flattened POD view; the copy needs the polymorphic class).
++// Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
+ // Shape: STLport `for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first); return __cur;` (no EH:
+ //   the try/unwind is compiled out) -- placement-new null test, the implicit copy constructor (base copy call, vptr,
+ //   the two floats moved as dwords).
+-inline void* operator new(unsigned int, void* p) { return p; }
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
++#include "fable_compiler.h"
++#include "engine/CShoveHaPennyRegionDef.h"
+ 
+-class CDefClassBase {
+-public:
+-    virtual ~CDefClassBase();
+-    unsigned char _pad04[0x24];                         // +0x04 .. +0x27 (PDefManager +0x1c, GlobalIndex +0x20, flags +0x24)
+-    CDefClassBase(const CDefClassBase& other);          // 0x0046644C
+-};
++#pragma optimize("s", on)
++namespace {
++// Fidelity: scaffolding, not retail. Never called. VC7.1 writes the deleting destructor with the setting of the first function that uses the class table;
++// the one of Fable.exe is written for size.
++CShoveHaPennyRegionDef* FirstUse(const CShoveHaPennyRegionDef& other) { return new CShoveHaPennyRegionDef(other); }
++}
++#pragma optimize("", on)
+ 
+-class CShoveHaPennyRegionDef : public CDefClassBase {   // 48 bytes, vtable 0x0124383C
+-public:
+-    virtual ~CShoveHaPennyRegionDef();
+-    float Start;                                        // +0x28
+-    float Score;                                        // +0x2c
+-};
++inline void* operator new(unsigned int, void* p) { return p; }
+ 
+ namespace std {
+ struct __false_type { __false_type() { } };

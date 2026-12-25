@@ -13,5 +13,7 @@
 
 void CResurrectionItemDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CResurrectionItemDef*)other;
+    const CResurrectionItemDef& source = *(const CResurrectionItemDef*)other;
+    CDefClassBase::operator=(source);
+    OnUseParticleEffect = source.OnUseParticleEffect;
 }

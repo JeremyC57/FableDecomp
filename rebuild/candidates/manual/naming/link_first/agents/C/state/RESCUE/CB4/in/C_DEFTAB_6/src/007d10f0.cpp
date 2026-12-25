@@ -5,7 +5,6 @@
 // Callees: CResource::CResource() 0x009FBEC0.
 // Shape (family M030, representative 0x0044C0C0): the inline `__declspec(novtable)` CDefClassBase constructor (flag bits
 //   cleared in place, PDefManager zeroed; pack(1)), then this class's vtable store.
-// Header debt: engine/CDefClassBase.h is a flat layout without the base chain / constructor.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
 #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS

@@ -7,7 +7,7 @@
 //   the vector<CShoveHaPennyRegionDef> growth paths 0x007D23B0 / 0x007D24F0. The catalog label
 //   "_Copy_backward<CBrainUpdateZone*,CBrainUpdateZone*>" (and the callers' "CBrainUpdateZone" labels) are propagated.
 // Callees: CDefClassBase::CDefClassBase(const CDefClassBase&) @ 0x0046644C.
-// Layout: local model (engine/CDefClassBase.h is the flattened POD view; the copy needs the polymorphic class).
+// Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
 // Shape: STLport `for (; __first != __last; ++__first, ++__cur) _Construct(&*__cur, *__first); return __cur;` (no EH:
 //   the try/unwind is compiled out) -- placement-new null test, the implicit copy constructor (base copy call, vptr,
 //   the two floats moved as dwords).

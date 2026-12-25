@@ -4,6 +4,8 @@ import sys,glob,os,re,collections
 sys.argv,K,D=[sys.argv[0]],sys.argv[1],sys.argv[2] if len(sys.argv)>2 else None
 L='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB3/'; sys.path.insert(0,'/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r'); sys.dont_write_bytecode=True
 import vt
+LEN={int(c[0],16):int(c[3]) for c in (l.split('\t') for l in list(open('/tmp/claude-0/s/912842151751/scratchpad/research/VT_LENGTHS.tsv'))[1:])}      # lengths read again: words behind the table that are no function
+_z=vt.size; vt.size=lambda A:LEN.get(A) or _z(A)
 names={c[3]:c[2] for c in (l.rstrip('\n').split('\t') for l in open(L+f'in/{K}/HAND.tsv')) if len(c)>3 and c[0]==c[3]}      # new names of the kit's homes
 def grade(ob,new):
     r={}

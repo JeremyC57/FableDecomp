@@ -1,6 +1,6 @@
 # C_SIG_1: constructors of components and actions take the references of the PDBs, 55 landed rows
 
-Account C kit (builder CB4), built from the edits of the draft kit SIG_1 of account A (agent ED1), cut again on today's text. Built at BASESHA. Gated at GATEDSHA. One shared header changes, by addition only: engine/CTCDegradableBase.h gets the switch `FABLE_RETAIL_CTCDEGRADABLEBASE_CTOR` (off by default) with the declarations of the constructor 0x008EC850 (FableWin.pdb: protected, `CThing&`) and of the override `OnInitialActivate` 0x008ECBE0 (both PDBs, slot 6). Only 0x007710D0 sets it. C_DEL1_1 has the same text and takes it from the landed header.
+Account C kit (builder CB4), built from the edits of the draft kit SIG_1 of account A (agent ED1), cut again on today's text. Built at BASESHA. Gated at GATEDSHA. Two shared headers change, by addition only, and one is new. New: engine/NCreatureMode_CModeDragonFireBeam.h, the whole class (Ego_r.pdb and FableWin.pdb; table 0x01285900), used by 0x008D8620. engine/NCreatureMode_CModeDragonHover.h gets the switch `FABLE_RETAIL_NCREATUREMODE_CMODEDRAGONHOVER_FILTER_PROTECTED` (off by default): the constructors 0x008D8620 and 0x008D86E0 of the derived class assign `Filter`, so it cannot be private; access only. Both texts were written by builder CB2 for C_MODETAB_2, which takes them from HEAD after this kit. The other one: engine/CTCDegradableBase.h gets the switch `FABLE_RETAIL_CTCDEGRADABLEBASE_CTOR` (off by default) with the declarations of the constructor 0x008EC850 (FableWin.pdb: protected, `CThing&`) and of the override `OnInitialActivate` 0x008ECBE0 (both PDBs, slot 6). Only 0x007710D0 sets it. C_DEL1_1 has the same text and takes it from the landed header.
 
 **Problem.** These constructors had landed with pointer parameters (`CThing*`, `CThingCreatureBase*`). Ego_r.pdb and FableWin.pdb have references. The bytes are the same, so no byte check saw it, but every correct caller missed them.
 
@@ -65,14 +65,63 @@ Account C kit (builder CB4), built from the edits of the draft kit SIG_1 of acco
 |---|---|---|---|
 | `CAnimFilterBase` 0x0122FFCC (3 slots) | 0x008D8620 | 3 (slot 0 a function where Fable.exe has __purecall, slots 1 and 2 missing) | 0 |
 | `CAnimFilterOfGroup` 0x01267568 (3 slots) | 0x008D8620, 0x00741B60 | 3 (slot 0 an invented name, slots 1 and 2 missing) | 0 |
+| `NCreatureMode::CModeDragonFireBeam` 0x01285900 (12 slots) | 0x008D8620 | 12 (one slot with an invented name, the others missing) | 0; slot 0 is the compiler's deleting destructor, whose home 0x008E3860 still has a descriptive name |
 
 With the size setting that the shared header has for it, the copy of the deleting destructor of CAnimFilterBase is byte-equal to its home 0x0041CCE4 in these two rows and in 0x008E31A0, where it had 31 bytes instead of 29 at HEAD.
 
 **Class tables of CTCDegradableBarrier** 0x0126A6A4 **and CTCQuestCard** 0x01264C44. The constructors 0x007710D0 and 0x007026A0 modelled the class with one slot (0x007710D0 with a base under the wrong name `CTCCameraCollision`). They use engine/CTCDegradableBase.h and engine/CTCQuestCard.h now and write all 31 and 28 slots of Fable.exe. The deleting destructors in slot 0, 0x00771120 and 0x00702A30, take their real names `??_GCTCDegradableBarrier` (Ego_r.pdb 0x0077EBB0) and `??_GCTCQuestCard` (Ego_r.pdb 0x007245F0, FableWin.pdb 0x02553480) and are Option S thin rows on these units.
 
-**Four tables leave a row**, each with its line in VT_GONE.tsv: 0x007710A0 and 0x00702A50 no longer write the two tables above (0x007710D0 and 0x007026A0 write them), 0x008E31A0 no longer writes `CIntelligentPointer<CThing>` 0x01238C6C (0x008D8620 writes it, right), and 0x008D8620 writes `CAnimFilterBase` in place of the invented `CAnimFilter`.
+**0x00741B60 keeps a class of its own** for `CModeDragonHover` (one slot of 12, as at HEAD). Its whole table 0x0126845C names 0x008D6A30 in slot 5, and that home still has a made-up name. C_MODETAB_2 takes it out again: that kit renames 0x008D6A30 and puts 0x00741B60 on engine/NCreatureMode_CModeDragonHover.h.
 
-SHORTTABLES
+**Five tables leave a row**, each with its line in VT_GONE.tsv: 0x007710A0 and 0x00702A50 no longer write the two tables above (0x007710D0 and 0x007026A0 write them), 0x008E31A0 no longer writes `CIntelligentPointer<CThing>` 0x01238C6C (0x008D8620 writes it, right) and `CModeDragonFireBeam` 0x01285900, which a class of its own wrote there (0x008D8620, its constructor, writes it now with the shared class), and 0x008D8620 writes `CAnimFilterBase` in place of the invented `CAnimFilter`.
+
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x0122FFCC `CAnimFilterBase` | 3 | 1 slot, 1 wrong | right | 0x00741B60 0x008D8620 0x008E31A0 |
+| 0x01264C44 `CTCQuestCard` | 28 | 1 slot, 1 unnamed | right | 0x007026A0 0x00702A30 0x00702A50 |
+| 0x01267568 `CAnimFilterOfGroup` | 3 | 1 slot, 1 unnamed | right | 0x00741B60 0x008D8620 |
+| 0x0126A6A4 `CTCDegradableBarrier` | 31 | 1 slot, 1 unnamed | right | 0x007710A0 0x007710D0 0x00771120 |
+| 0x01285900 `NCreatureMode::CModeDragonFireBeam` | 12 | 1 slot, 1 unnamed | 12 slots, 1 unnamed | 0x008D8620 0x008E31A0 |
+
+These 35 tables stay as they are at HEAD: the rows model the class with fewer virtual functions than it has (or with one more), so the table in the object is not the one of Fable.exe. No table is worse than at HEAD, and none is new. "Unnamed" is a slot whose name leads to no landed function. They are open work of the kits that give each class its whole virtual list:
+
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01237F1C `CIntelligentPointer_CThingConst` | 1 | 2 slots, 1 wrong, 1 unnamed | 2 slots, 1 wrong, 1 unnamed | 0x008530B0 0x00853190 |
+| 0x01238C6C `CIntelligentPointer<class CThing>` | 1 | 2 slots, 1 wrong, 1 unnamed | 2 slots, 1 wrong, 1 unnamed | 0x00741B60 0x007A7BF0 0x008CE4B0 0x008CE570 0x008D8620 0x008E31A0 |
+| 0x0124DCFC `CTCBoastUI` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x0056AC10 |
+| 0x0125A170 `NGraphicAppearance::CAGraphicAppearanceComponent` | 5 | 1 slot, 1 wrong | 1 slot, 1 wrong | 0x0077C3E0 0x0077C7E0 0x007A66A0 0x007E14C0 |
+| 0x0125FC54 `CTCTrophy` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x006DDAE0 0x006DFB40 |
+| 0x0126008C `CScriptGameResourceObjectBase` | 2 | 3 slots, 1 wrong | 3 slots, 1 wrong | 0x006E7630 |
+| 0x01260EF4 `CScriptGameResourceObjectMovieBase` | 2 | 3 slots, 1 wrong | 3 slots, 1 wrong | 0x006E7630 |
+| 0x01260F00 `CScriptGameResourceObjectMovie` | 2 | 3 slots, 1 wrong | 3 slots, 1 wrong | 0x006E7630 0x006E7C90 |
+| 0x01266314 `CTCPhysicsNavigator` | 99 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007266C0 |
+| 0x0126845C `NCreatureMode::CModeDragonHover` | 12 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x00741B60 |
+| 0x0126AE78 `NGraphicAppearance::CTCGraphicAppearanceSprite{for `NGraphicAppearance::CAGraphicAppearanceComponent'}` | 5 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x0077C3E0 0x0077C7E0 |
+| 0x0126AE94 `NGraphicAppearance::CTCGraphicAppearanceSprite{for `CTCBase'}` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x0077C3E0 0x0077C7E0 |
+| 0x0126CB60 `NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh{for `NGraphicAppearance::CAGraphicAppearanceComponent'}` | 5 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007A66A0 |
+| 0x0126CB7C `NGraphicAppearance::CTCGraphicAppearanceReplaceableMesh{for `CTCBase'}` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007A66A0 |
+| 0x0126FFB4 `NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes{for `NGraphicAppearance::CAGraphicAppearanceComponent'}` | 5 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007E14C0 |
+| 0x0126FFCC `NGraphicAppearance::CTCGraphicAppearanceMultipleStaticMeshes{for `CTCBase'}` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007E14C0 |
+| 0x01270274 `CTCFineDialogue` | 28 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x007E2730 |
+| 0x012759CC `NCameraModes::CScriptModuleSelfTerminateBase` | 9 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008530B0 0x00853190 |
+| 0x01275ABC `NCameraModes::CScriptModuleOpenChest` | 9 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008530B0 |
+| 0x01275B0C `NCameraModes::CScriptModuleOpenGate` | 9 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x00853190 |
+| 0x0127655C `CCreatureActionHero180RunningTurn` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x0085BB10 |
+| 0x0127B4D8 `CIntelligentPointer<class CThingGameObject>` | 1 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008BC5E0 |
+| 0x0127B87C `CCreatureAction_FinishWillForceSpell` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008BB320 |
+| 0x0127CBC4 `CCreatureAction_BuildHealLifeSpell` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008BBE40 |
+| 0x0127CD34 `CCreatureAction_FinishHealLifeSpell` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008BBEB0 |
+| 0x0127D5BC `CCreatureAction_CastWillReclaimUndeadFollower` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008BC5E0 |
+| 0x01280BB4 `CCreatureAction_BriarRoseConcentrateOutof` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008C2CB0 |
+| 0x01283E4C `CCreatureAction_CastTimeSpell` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008CDEF0 0x008CDF40 |
+| 0x0128439C `CCreatureAction_CastBattleCharge` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008CE340 |
+| 0x01284664 `CCreatureAction_BattleChargeImpact` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008CE4B0 |
+| 0x012847C4 `CCreatureAction_BattleChargeMiss` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008CE570 |
+| 0x01284BDC `CCreatureAction_CastSkillMultiArrow` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008CE900 |
+| 0x01288544 `CCreatureAction_DragonFlight` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008F4CB0 0x008F4D60 |
+| 0x0128868C `CCreatureAction_DragonRetreat` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008F4EF0 |
+| 0x012887D4 `CCreatureAction_DragonSwoop` | 81 | 1 slot, 1 unnamed | 1 slot, 1 unnamed | 0x008F4F40 |
 
 8. **Three constructors of the draft are not in this kit:** 0x008B9150 `CCreatureAction_ScreamerDrainOutOf`, 0x008C5B30 `CCreatureAction_WaspQueenDie` and 0x0090A760 `CCreatureAction_ForcePushInto`. Retail has them inline as well (at 0x008B9010, 0x008C52C0, 0x008C5370 and 0x0090A550), so the home has to become a pick-any copy with the name. They follow in a kit of their own.
 
@@ -83,14 +132,15 @@ SHORTTABLES
 | 0x00702A30 | 0x007026A0 |
 | 0x00771120 | 0x007710D0 |
 
-10. **5 rows use more shared headers**, with one new switch in engine/CTCDegradableBase.h, in place of declarations of their own:
+10. **5 rows use more shared headers**, with one new header and one new switch each in two others, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
-| engine/CAnimFilterOfGroup.h, fable_string.h | 2: 0x00741B60 0x008D8620 |
 | engine/CQuestCardDef.h, engine/CTCQuestCard.h, engine/CThing.h, engine/CThingBaseDef.h, fable_string.h | 1: 0x007026A0 |
+| engine/CAnimFilterOfGroup.h, fable_string.h | 1: 0x00741B60 |
 | engine/CTCCreatureModeManager.h, engine/ETCInterfaceType.h | 1: 0x00742FA0 |
 | engine/CTCDegradableBase.h, engine/ETCInterfaceType.h, fable_string.h, rebuild_abi.h | 1: 0x007710D0 |
+| engine/NCreatureMode_CModeDragonFireBeam.h | 1: 0x008D8620 |
 
 **Direction of the names.** Every changed own name, callee and data name was compared with the name sets of Ego_r.pdb, FableWin.pdb and Ego_d.pdb. No old name is in a PDB where the new one is not.
 
@@ -161,11 +211,13 @@ SHORTTABLES
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
 
+**Used copies.** The tool `usedcopies.py` prints two NONAME lines. Both name the home's own landed name, which has no line in `reloc_bindings.tsv` yet: 0x007026A0 (copy of 0x00702A30) calls `??1CTCQuestCard@@UAE@XZ`, the name of 0x00702A50, and 0x007710D0 (copy of 0x00771120) calls `??1CTCDegradableBase@@UAE@XZ`, the name of 0x007710A0. Eleven copies differ from their homes, all unchanged from HEAD; five of them are used, in the rows named under "Open". No outside copy of a new name differs. Step 6b also lists two pairs that HEAD has: 0x008530B0 and 0x00853190 hold a copy of the constructor 0x00852490 `CScriptModuleSelfTerminateBase`, a strong function.
+
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+No line had to be corrected.
 
-**Open, as at HEAD.** The two callee names of the section on signatures. Five rows write a deleting destructor or an adjuster function for a class table that differs from its home, as at HEAD; the row models the class with too little of it, and the kits that give each class its whole virtual list cure them: 0x006E7630 (homes 0x006E70A0, 0x006E7BD0), 0x0077C3E0 (0x0077C4D0), 0x007A66A0 (0x007A6760), 0x007A7BF0 (`CIntelligentPointer<CThing>`), 0x007E14C0 (0x007E15C0).
+**Open, as at HEAD.** Two constructors write their class tables with a class of their own, slot 0 under an invented name and the other slots missing, as at HEAD: 0x006DDAE0 (`CTCTrophy`, table 0x0125FC54, 28 slots) and 0x0077C3E0 (`CTCGraphicAppearanceSprite`, tables 0x0126AE94 with 28 and 0x0126AE78 with 5 slots). The tables of 0x0077C3E0 are cured in the kit that follows C_CTCTAB_3, that of 0x006DDAE0 in a later table kit of the same builder (CB3), whose list has all three. The two callee names of the section on signatures. Five rows write a deleting destructor or an adjuster function for a class table that differs from its home, as at HEAD; the row models the class with too little of it, and the kits that give each class its whole virtual list cure them: 0x006E7630 (homes 0x006E70A0, 0x006E7BD0), 0x0077C3E0 (0x0077C4D0), 0x007A66A0 (0x007A6760), 0x007A7BF0 (`CIntelligentPointer<CThing>`), 0x007E14C0 (0x007E15C0).
 
 **Not checked.** The order of functions in a linked image.
 

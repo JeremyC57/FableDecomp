@@ -1,0 +1,57 @@
+diff --git a/rebuild/src/compiled/00/84/NCreatureModeCModeSleepBed_CModeSleepBed_0084b7c0.cpp b/rebuild/src/compiled/00/84/NCreatureModeCModeSleepBed_CModeSleepBed_0084b7c0.cpp
+index 0280ec0..d80257f 100644
+--- a/rebuild/src/compiled/00/84/NCreatureModeCModeSleepBed_CModeSleepBed_0084b7c0.cpp
++++ b/rebuild/src/compiled/00/84/NCreatureModeCModeSleepBed_CModeSleepBed_0084b7c0.cpp
+@@ -21,10 +21,16 @@
+ //   objects define this symbol, so the constructor is now the class's inline (pick-any COMDAT, identical in both objects: comdat_cmp) on the
+ //   shared CTCCreatureModeManager::CModeBase (FABLE_RETAIL_CMODEBASE_CTOR, the PDB spelling ??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z;
+ //   was a local CModeBase(CThing*) stand-in), and a placement-new helper references it so this object still emits it.
++// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeSleepBed.h in place of the local copies; the class table 0x01275760 has retail's 12 slots.
+ #define FABLE_RETAIL_CMODEBASE_CTOR
++#define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
++#define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_CTOR
++#define FABLE_RETAIL_CANIMFILTEROFGROUP_IMPLICIT_DTOR
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CCOUNTEDPOINTER
+ class CTCBase;
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #include "rebuild_abi.h"
+ #include "fable_string.h"
+ #include "engine/ETCInterfaceType.h"
+@@ -33,34 +39,9 @@ class CTCBase;
+ #include "engine/CCountedPointer.h"
+ class CCreatureActionBase;
+ 
+-class CAnimFilterOfGroup { public:                         // vtable 0x01267568
+-    virtual void v00();
+-    CCharString   Group;                            // +4
+-    unsigned long GroupCRC;                         // +8
+-    CAnimFilterOfGroup(const CCharString& group);   // 0x0073E8F0
+-};
+-
+-#include "engine/CTCCreatureModeManager.h"
++#include "engine/NCreatureMode_CModeSleepBed.h"
+ #include <new>
+ 
+-namespace NCreatureMode {
+-
+-class CModeSleepBed : public CTCCreatureModeManager::CModeBase { public:   // vtable 0x01275760
+-    CAnimFilterOfGroup                    Filter;          // +0x1c
+-    CCharString                           SleepAnimName;   // +0x28
+-    CCountedPointer<CCreatureActionBase>  PRemoveAction;   // +0x2c
+-    virtual ~CModeSleepBed();                              // 0x0084B840 (landed row; declared so this object does not emit an implicit copy)
+-    virtual unsigned long GetType() const;
+-    CModeSleepBed(CThing& thing, const CCharString& sleepAnimName, const CCharString& group)
+-        : CTCCreatureModeManager::CModeBase(thing)
+-        , Filter(group)
+-        , SleepAnimName(sleepAnimName)
+-    {
+-    }
+-};
+-
+-}
+-
+ namespace {
+ // Fidelity: scaffolding, not retail (nf86 / nf88, as kit r25's 0x00A78680 and kit o03's 0x00550A20): references the class's inline
+ //   constructor so this object emits its pick-any COMDAT, the graded leaf; the helper itself is not a retail function.

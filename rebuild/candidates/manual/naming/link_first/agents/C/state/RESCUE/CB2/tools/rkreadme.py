@@ -15,6 +15,14 @@ _P=pickle.load(open(sorted(glob.glob(L+'/r/pairs_*.pkl'),key=os.path.getmtime)[-
 for a in rows:
     if _P.get(a+'#self'): slf[a]=_P[a+'#self']
 pdb=[{y for q in tsv(G+f) for y in q[:2]} for f in ('egor_pdb_names.tsv','fablewin_pdb_names.tsv','egod_carved_names.tsv')]
+# the lists leave out public symbols that share an address with others: names missing in a list are looked up in the PDB file itself
+import mmap
+for _i,_f in enumerate(('Ego_r.pdb','FableWin.pdb','Ego_d.pdb')):
+    with open(S+'/pdb/debug tlc/'+_f,'rb') as _h2:
+        _m=mmap.mmap(_h2.fileno(),0,access=mmap.ACCESS_READ)
+        for _n in set(ren.values()):
+            if _n.startswith('?') and _n not in pdb[_i] and _m.find(_n.encode('latin-1')+b'\0')>=0: pdb[_i].add(_n)
+        _m.close()
 PN=('Ego_r.pdb','FableWin.pdb','Ego_d.pdb'); desc={q[1]:q for q in tsv(X+'DESCRIPTIVE.tsv') if q[0]=='add'}
 def und(ns):
     ns=list(ns); o=subprocess.run(['llvm-undname','--no-access-specifier','--no-calling-convention','--no-member-type']+ns,capture_output=True,text=True).stdout.split('\n'); d={}
@@ -35,7 +43,9 @@ def src(n):
     return ', '.join(s) if s else ''
 o=[]; w=o.append
 w(f"# {K}: {hand['title'].strip()}\n"); w(hand['intro'].strip()+'\n')
-w(f"## 1. What changes\n"); w(f"{len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. No shared header is edited.\n")
+_h=[x[6:] for x in open(R+'more.patch',errors='replace').read().split('\n') if x.startswith('+++ b/rebuild/include/')] if os.path.exists(R+'more.patch') else []; _n=open(R+'more.patch',errors='replace').read().count('\nnew file mode')+(open(R+'more.patch',errors='replace').read()[:400].count('\nnew file mode')*0) if _h else 0
+HE='No shared header is edited.' if not _h else f'Shared headers: {len(_h)-_n} edited, {_n} new; see below.'
+w(f"## 1. What changes\n"); w(f"{len(rows)} rows. {len(ren)} functions take another name; the others keep theirs and only call by better names. {HE}\n")
 w("**Own names.** The names are shortened (no `class`, no allocator); the exact spellings are in KIT.tsv.\n"); w('| Row | At HEAD | Kit | Source |\n|---|---|---|---|')
 for a,n in sorted(ren.items()):
     s=src(n) or ('descriptive: '+desc[a][3] if a in desc else 'SOURCE?'); w(f"| {ax(a)} | {('`'+sh(slf.get(a,'?'),90)+'`')} | `{sh(n)}` | {s} |")

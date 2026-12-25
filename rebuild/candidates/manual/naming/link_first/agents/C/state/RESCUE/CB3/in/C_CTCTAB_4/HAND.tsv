@@ -1,0 +1,7 @@
+owner	old	new	target
+0071e130	?ApplyChanges@CTCHeroMorph_Retail@@QAEXXZ	?DoMorphUpdate@CTCHeroMorph@@MAEXXZ	0071e130
+0071e130	??_7CMessageOnMorphChanged@@6B@	??_7CMessageOnMorphChanged@NTCMessages@@6B@	01265bb0
+0071e130	?SendMessage@CThing@@QAEXPAVCBaseClass@@@Z	?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z	004c7820
+0071e180	?Reset@CCountedPointerMeshMorphSet@@QAEXPAUCMeshMorphSet@@@Z	?Reset@?$CCountedPointer@VCMeshMorphSet@CTCAppearanceMorphBase@@@@QAEXPAVCMeshMorphSet@CTCAppearanceMorphBase@@@Z	007222f0
+007223b0	?CTCHeroMorph_scalar_deleting_destructor@@YIPAXPAVCTCHeroMorph@@HI@Z	??_GCTCHeroMorph@@UAEPAXI@Z	007223b0
+007223b0	?CTCHeroMorph_dtor@@YIXPAVCTCHeroMorph@@@Z	??1CTCHeroMorph@@UAE@XZ	007223d0

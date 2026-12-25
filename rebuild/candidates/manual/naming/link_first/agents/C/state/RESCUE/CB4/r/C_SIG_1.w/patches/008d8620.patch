@@ -1,9 +1,23 @@
 --- a/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d8620.cpp
 +++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeDragonFireBeam_CModeDragonFireBeam_008d8620.cpp
-@@ -16,42 +16,11 @@
- class CThing;
- class CBaseObject;
- 
+@@ -1,8 +1,8 @@
+-// NCreatureMode::CModeDragonFireBeam::CModeDragonFireBeam(CThing*) -- CModeDragonHover(thing), Timer 0, empty beam-effect pointer, then the hover filter re-assigned to "FIRE_BEAM"
++// NCreatureMode::CModeDragonFireBeam::CModeDragonFireBeam(CThing&) -- CModeDragonHover(thing), Timer 0, empty beam-effect pointer, then the hover filter re-assigned to "FIRE_BEAM"
+ // Leaf: ??0CModeDragonFireBeam
+ // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008D8620, 191 bytes (`ret 4`). Vtable 0x01285900 (NCreatureMode::CModeDragonFireBeam).
+-// Callees: NCreatureMode::CModeDragonHover::CModeDragonHover(CThing*) 0x00741B60 (landed);
++// Callees: NCreatureMode::CModeDragonHover::CModeDragonHover(CThing&) 0x00741B60 (landed);
+ // CBaseIntelligentPointer::CBaseIntelligentPointer 0x00A01B10; CCharString(const char*, long) 0x0099EBF0,
+ // CCharString() 0x0099E4B0, operator= 0x0099EFB0, ~CCharString 0x0099EAE0; CRC 0x004014A0.
+ // Layout (PDB CModeDragonFireBeam 0x94): CModeDragonHover 0x80 (Filter +0x68: CAnimFilterOfGroup), Timer +0x80,
+@@ -13,79 +13,18 @@
+ // (CCharString operator= + the CRC word, no vptr copy), then destroyed: the implicit CAnimFilterOfGroup
+ // dtor runs ~Group and the inline user ~CAnimFilter() stores the base vtable 0x0122FFCC; the literal's
+ // implicit CCharString conversion temporary dies last.
+-class CThing;
+-class CBaseObject;
+-
 -class CCharStringData { public:
 -    const char*   m_pData;                 // +0
 -    unsigned long m_length;                // +4
@@ -40,33 +54,52 @@
 -        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
 -    }
 -};
-+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+-
+-class CBaseObjectPointer;
++// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeDragonFireBeam.h in place of the local copies; the class table 0x01285900 has retail's 12 slots.
++#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
 +#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 +#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
-+#include "fable_string.h"
-+#include "engine/CAnimFilterOfGroup.h"
- 
- class CBaseObjectPointer;
  #define FABLE_RETAIL_CINTELLIGENTPOINTER
-@@ -69,7 +38,7 @@
-     CAnimFilterOfGroup       Filter;       // +0x68
-     CIntelligentPointer<CThing> PTarget;      // +0x74
-     bool                     UseHeadTurning;   // +0x7c
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-struct CModeStandBase {                    // retail sizeof 0x68
+-    virtual void v00();
+-    unsigned char _body[0x64];
+-};
+-
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
++#include "engine/NCreatureMode_CModeDragonFireBeam.h"
+ namespace NCreatureMode {
+-
+-class CModeDragonHover : public CModeStandBase { public: // vtable 0x0126845C, 0x80 bytes
+-    CAnimFilterOfGroup       Filter;       // +0x68
+-    CIntelligentPointer<CThing> PTarget;      // +0x74
+-    bool                     UseHeadTurning;   // +0x7c
 -    CModeDragonHover(CThing* thing);       // 0x00741B60
-+    CModeDragonHover(CThing& thing);       // 0x00741B60
- };
- 
- struct CModeDragonFireBeam : CModeDragonHover {   // vtable 0x01285900
-@@ -78,10 +47,10 @@
-     long                     LastExplodeFrame;   // +0x8c
-     bool                     BeamActive;         // +0x90
-     virtual void v00();
+-};
+-
+-struct CModeDragonFireBeam : CModeDragonHover {   // vtable 0x01285900
+-    long                     Timer;              // +0x80
+-    CIntelligentPointer<CThing> PBeamWeaponEffect;  // +0x84
+-    long                     LastExplodeFrame;   // +0x8c
+-    bool                     BeamActive;         // +0x90
+-    virtual void v00();
 -    CModeDragonFireBeam(CThing* thing);
-+    CModeDragonFireBeam(CThing& thing);
- };
- 
+-};
+-
 -CModeDragonFireBeam::CModeDragonFireBeam(CThing* thing)
+-    : CModeDragonHover(thing)
+-    , Timer(0)
 +CModeDragonFireBeam::CModeDragonFireBeam(CThing& thing)
-     : CModeDragonHover(thing)
-     , Timer(0)
++    : CModeDragonHover(thing), Timer(0)
  {
+-    Filter = CAnimFilterOfGroup("FIRE_BEAM");   // literal @ 0x012858F0 (masked)
++    Filter = CAnimFilterOfGroup("FIRE_BEAM");   // literal @ 0x012858F0
++}
+ }
+-
+-}
+\ No newline at end of file

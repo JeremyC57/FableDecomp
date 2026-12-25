@@ -18,11 +18,18 @@
 #define FABLE_RETAIL_CMODEBASE_VIRTUALS
 #define FABLE_RETAIL_DRAGONBASE_LIFETIME_PASS29
 #define FABLE_RETAIL_CMODEBASE_INLINE_DTOR
-#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
 #define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
 #define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
 #include "engine/NCreatureMode_CModeSleepBed.h"
 namespace {
 // Not part of the function: this use makes VC7.1 emit the implicit destructor (as in 0x0073EAC0).

@@ -15,5 +15,8 @@
 
 void CActivateQuestDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CActivateQuestDef*)other;
+    const CActivateQuestDef& source = *(const CActivateQuestDef*)other;
+    CDefClassBase::operator=(source);
+    ScriptName = source.ScriptName;
+    LoadResources = source.LoadResources;
 }

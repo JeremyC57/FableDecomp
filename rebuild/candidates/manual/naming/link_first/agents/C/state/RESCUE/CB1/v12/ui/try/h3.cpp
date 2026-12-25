@@ -1,22 +1,33 @@
-// NUISystem::CFrontEndButton::`vector deleting destructor'(unsigned int) `adjustor{4}' -- CObserver-subobject (+4) vtable entry: this -= 4, jump to the deleting destructor 0x0054E1C0
-// Leaf: ??_ECFrontEndButton@NUISystem@@W3AEPAXI@Z
-// Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0054E1A0, 8 bytes: `sub ecx,4 ; jmp 0x0054E1C0`. Compiler-generated adjustor thunk.
-// Identity (two sources): slot 0 of CFrontEndButton's CObserver vtable 0x01249530 at +4 (rtti-vtables.tsv, RTTI .?AVCFrontEndButton@NUISystem@@;
-//   the catalog's "vfunc_0"), and its jump target 0x0054E1C0 is slot 0 of the primary vtable 0x01249554, the class's ??_G. VC7.1 names
-//   the slot-0 entry ??_E (a weak alias of ??_G when the TU has no array new) and spells the thunk with the adjustor (W3 = 4,
-//   WBI@ = 24); objdump -t of this object shows the leaf.
-// TU: the thunks, the vtables and the ??_G are emitted where the vtable is first needed; this source is the destructor's TU: ~CFrontEndButton (0x0054DED0) has an empty user body (vptrs, the UIActionParams list and two action vectors, ~CClickable).
-//   That function is not graded here (it is its own row); the class's code precedes the thunks and the ??_G in retail.
-// Callees: ??_GCFrontEndButton@NUISystem@@UAEPAXI@Z 0x0054E1C0 (bound as its ??_E alias).
-// Header: engine/NUISystem_CFrontEndButton.h.
-// Twin: 0x0054E1B0 is the other adjustor thunk of the same vtable set (same TU).
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CFRONTENDBUTTON_MEMBERS
-#define FABLE_RETAIL_CFRONTENDBUTTON_OVERRIDES
-#include "engine/NUISystem_CFrontEndButton.h"
-namespace NUISystem {
-CFrontEndButton::~CFrontEndButton()
-{
-}
+// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: wrong callee: ::operator new where retail calls the malloc import 0xBFEA0E)
+// NUISystem::CScrollableList::~CScrollableList() -- mark both scroll arrows for deletion using method 2 and an empty associated-parent list
+// Leaf: ??1CScrollableList
+// Retail00555390,174 bytes through ret0055543d; two following int3 bytes excluded.
+// RTTI COL0133AC88/CHD0133AC78 confirms CUIInterface/CObserver/CActionParam bases.
+// Secondary slot0 adjustors005562D0/E0 target deleting destructor005562F0.
+// PDB CDeletion: Method+0,AssociatedParents+4; method2 value retained without inferred enum name.
+// No shared CScrollableList/CChangingStateComponent header exists. Retail MI bases are +0,+4,+18;
+// PDB arrow pointers +1a0/+1a4 shift to +170/+174 in shipped layout.
+// Deletion value copy0042CD84, list destructor0042ABCA, changing-state destructor0052CCF0.
+// The STLport list header node comes from the CRT malloc import thunk 0x00BFEA0E (not ::operator new).
+// Local CObserver: engine/CObserver.h is the Ego_r donor (16-byte set, 0x18 bytes); the retail STLport set is 12 bytes,
+// so the native CObserver is 0x14 bytes and the header does not fit.
+// NF156 (2026-11-20, q4776): the local CDeletionParents / CDeletion / CUIInterface / CObserver / CActionParam / CComponent /
+//   CChangingStateComponent / CScrollableList models replaced by the shared headers: engine/NUISystem_CScrollableList.h (PUpArrow
+//   +0x170 / PDownArrow +0x174) and engine/NUISystem_CDeletion.h with its in-class constructors (FABLE_RETAIL_CDELETION_INLINE: retail
+//   expands the default constructor here -- the head node malloc'd in place -- and calls the copy constructor 0x0042CD84) over the
+//   STLport list<CComponent*> (~list 0x0042ABCA out of line with its body visible, FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE). The deletion
+//   method 2 is CDeletion::UI_DELETE_ALL_INSTANCES. Was ??1CDeletionParents@NUISystem@@QAE@XZ.
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY
+#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+#include "engine/NUISystem_CScrollableList.h"
+#include "engine/NUISystem_CDeletion.h"
+#pragma optimize("s", on)
+inline NUISystem::CDeletion::CDeletion() { }                      // 0x0042BED4: expanded by the destructor below; the copy constructor 0x0042CD84 is only declared
+#pragma optimize("", on)
+NUISystem::CScrollableList::~CScrollableList() {
+    CDeletion deletion;
+    deletion.Method = CDeletion::UI_DELETE_ALL_INSTANCES;
+    if (PUpArrow) { PUpArrow->SetDeletion(deletion); PUpArrow=0; }
+    if (PDownArrow) { PDownArrow->SetDeletion(deletion); PDownArrow=0; }
 }

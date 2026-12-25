@@ -8,8 +8,6 @@
 008c27b0=??0CCreatureAction_JackOfBladesUnblockableMidAttackNoBlend@@QAE@AAVCThingCreatureBase@@0@Z
 008c39a0=??0CCreatureAction_BriarRoseShotFarOutof@@QAE@AAVCThingCreatureBase@@0@Z
 008c7390=??0CCreatureAction_TrollThrowProjectile@@QAE@AAVCThingCreatureBase@@0ABVC3DVector@@@Z
-008c94d0=??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z
-008c95b0=??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 008c9cc0=??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
 008ca7c0=??0CCreatureAction_NymphTeleportLimboBase@@QAE@AAVCThingCreatureBase@@0@Z
 008cbca0=??0CCreatureAction_SummonerFlameSlice@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
@@ -35,4 +33,3 @@
 0097c830=??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
 0097c920=??0CCreatureAction_ScorpionPrepareTailPlunge@@QAE@AAVCThingCreatureBase@@0@Z
 00693dc0=??0CCreatureActionBase@@IAE@JJ@Z
-008c9620=??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z

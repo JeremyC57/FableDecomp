@@ -1,0 +1,28 @@
+// Leaf: ??0CDraggableInto@NUISystem@@QAE@J@Z
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_C2DVECTOR
+#define FABLE_RETAIL_C2DBOXF
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CENGINEPERSISTENTPRIMITIVEBASE
+#define FABLE_RETAIL_NUISYSTEM_CDRAGGABLEINTO_GETDATAFROMDEF
+#define FABLE_RETAIL_CDRAGGABLEINTO_OVERRIDES
+#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
+#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
+#include "engine/NUISystem_CDraggableInto.h"
+#include "engine/NUISystem_CountedPointerSizeBodies.h"
+namespace NUISystem {
+CDraggableInto::CDraggableInto(long id)
+    : CHoverable(id), PActions(0)
+{
+    GetDataFromDef();
+}
+
+CDraggableInto::~CDraggableInto()
+{
+    delete PActions;
+}
+}

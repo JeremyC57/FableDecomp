@@ -1,33 +1,27 @@
-// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: wrong callee: ::operator new where retail calls the malloc import 0xBFEA0E)
+// Grade: RELOCATION_MATCH
 // NUISystem::CScrollableList::~CScrollableList() -- mark both scroll arrows for deletion using method 2 and an empty associated-parent list
-// Leaf: ??1CScrollableList
-// Retail00555390,174 bytes through ret0055543d; two following int3 bytes excluded.
-// RTTI COL0133AC88/CHD0133AC78 confirms CUIInterface/CObserver/CActionParam bases.
-// Secondary slot0 adjustors005562D0/E0 target deleting destructor005562F0.
-// PDB CDeletion: Method+0,AssociatedParents+4; method2 value retained without inferred enum name.
-// No shared CScrollableList/CChangingStateComponent header exists. Retail MI bases are +0,+4,+18;
-// PDB arrow pointers +1a0/+1a4 shift to +170/+174 in shipped layout.
-// Deletion value copy0042CD84, list destructor0042ABCA, changing-state destructor0052CCF0.
-// The STLport list header node comes from the CRT malloc import thunk 0x00BFEA0E (not ::operator new).
-// Local CObserver: engine/CObserver.h is the Ego_r donor (16-byte set, 0x18 bytes); the retail STLport set is 12 bytes,
-// so the native CObserver is 0x14 bytes and the header does not fit.
-// NF156 (2026-11-20, q4776): the local CDeletionParents / CDeletion / CUIInterface / CObserver / CActionParam / CComponent /
-//   CChangingStateComponent / CScrollableList models replaced by the shared headers: engine/NUISystem_CScrollableList.h (PUpArrow
-//   +0x170 / PDownArrow +0x174) and engine/NUISystem_CDeletion.h with its in-class constructors (FABLE_RETAIL_CDELETION_INLINE: retail
-//   expands the default constructor here -- the head node malloc'd in place -- and calls the copy constructor 0x0042CD84) over the
-//   STLport list<CComponent*> (~list 0x0042ABCA out of line with its body visible, FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE). The deletion
-//   method 2 is CDeletion::UI_DELETE_ALL_INSTANCES. Was ??1CDeletionParents@NUISystem@@QAE@XZ.
-#define FABLE_RETAIL_CDELETION_INLINE
-// NF241 (2026-11-22, the list<CComponent*> family pass): the out-of-line list destructor call binds _List_base<CComponent*>'s
-//   destructor 0x0042ABCA (was FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, binding list's own name there; retail 0x0042B6D2 is list's
-//   size-optimised `~list() {}`, a 5-byte `jmp 0x0042ABCA`). Same bytes.
+// Leaf: ??1CScrollableList@NUISystem@@UAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x00555390, 174 bytes through the ret at 0x0055543D; the two int3 bytes behind it are alignment.
+// Identity: RTTI COL 0x0133AC88 / CHD 0x0133AC78 give the bases CUIInterface, CObserver and CActionParam (+0, +4, +0x18); the adjustor thunks 0x005562D0 and
+//   0x005562E0 jump to the deleting destructor 0x005562F0, which calls this function.
+// Members: PUpArrow +0x170 and PDownArrow +0x174 (Ego_r.pdb has them at +0x1A0 / +0x1A4), CDeletion::Method +0 and AssociatedParents +4 (Ego_r.pdb).
+// Callees: CDeletion's copy constructor 0x0042CD84, ~_List_base<CComponent*> 0x0042ABCA, ~CChangingStateComponent 0x0052CCF0; the list's head node comes from
+//   the CRT malloc import thunk 0x00BFEA0E. The default constructor of CDeletion is expanded here.
+#define FABLE_RETAIL_CDELETION
 #define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
 #define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
 #include "engine/NUISystem_CScrollableList.h"
 #include "engine/NUISystem_CDeletion.h"
+// Scaffolding: CDeletion's two constructors with the shared texts, in the size shape they have in Fable.exe (0x0042BED4, 0x0042CD84). The destructor below expands
+// the first and calls the second. The pragma at the end of the file gives the list<CComponent*> templates (0x0042ABCA ...) their size shape.
+#pragma optimize("s", on)
+inline NUISystem::CDeletion::CDeletion() { }
+__declspec(noinline) inline NUISystem::CDeletion::CDeletion(const CDeletion& other) : Method(other.Method), AssociatedParents(other.AssociatedParents) { }
+#pragma optimize("", on)
 NUISystem::CScrollableList::~CScrollableList() {
     CDeletion deletion;
     deletion.Method = CDeletion::UI_DELETE_ALL_INSTANCES;
     if (PUpArrow) { PUpArrow->SetDeletion(deletion); PUpArrow=0; }
     if (PDownArrow) { PDownArrow->SetDeletion(deletion); PDownArrow=0; }
 }
+#pragma optimize("s", on)

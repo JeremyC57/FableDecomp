@@ -17,8 +17,6 @@ D={'004ebedb': ('layout:stlport', 'the PDB builds use another STL, so no PDB lis
 '005e9630': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CQuestManager::CBoast'),
 '0066ece6': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; STLport vector::erase takes and returns plain pointers; element const NHeroInformationScreens::CBase*, called by GetAllRegisteredScreens 0x0066E941'),
 '00515250': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CMapInfo (0x48 bytes, four members destroyed); called by ~CWorldMap 0x00506940 and the CArray<CMapInfo> rows 0x0051A350, 0x0051B560'),
-'004ebdf1': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CCardPositionsDef (class table 0x012439DC); called by 0x004EBCA9, 0x004EBEDB, 0x004F9FA3 and 0x004FA087'),
-'004e9c39': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CShopItemDef (class table 0x0123B644); called by 0x004E9AD3, 0x004E9C63, 0x004ED353 and 0x004ED437'),
 '004e9bda': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CShopItemDef; called by vector::operator= 0x004E9AD3'),
 '004ec03f': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CCardDef; called by vector::operator= 0x004EBF32'),
 '004ebdb0': ('layout:stlport', 'the PDB builds use another STL, so no PDB lists this STLport member; element CCardPositionsDef; called by vector::operator= 0x004EBCA9'),

@@ -1,5 +1,0 @@
-008d6860	?OnActivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
-008d6890	?OnDeactivate@CModeJackOfBladesDeath@NCreatureMode@@UAEXXZ
-008d6a80	?OnActivate@CModeHitByEpicSpell@NCreatureMode@@UAEXXZ
-0073fbd0	?IsAllowingPlayerSpecialMovementMoves@CModeCarryingGenericBox@NCreatureMode@@UBE_NXZ
-00741480	?IsAllowingPlayerSpecialMovementMoves@CModeDrained@NCreatureMode@@UBE_NXZ

@@ -11,29 +11,6 @@
 // Shape: `??_G` with the destructor inlined: the member
 // load is hoisted above the three vtable stores, the kill + null store sit under one null test,
 // the base destructor is out of line.
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_CPARTICLEEMITTER
-#define FABLE_RETAIL_CPARTICLEEMITTER_KILL
-#define FABLE_RETAIL_CPARTICLEEFFECT_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CParticleEffect.h"
-#include "engine/CParticleEmitter.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CParticleEffect::~CParticleEffect()
-{
-    if (PHandle) {
-        PHandle->Kill();
-        PHandle = 0;
-    }
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CParticleEffect* component)
-{
-    component->CParticleEffect::~CParticleEffect();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00544010 ??0CParticleEffect@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCParticleEffect_CParticleEffect_00544010.cpp"

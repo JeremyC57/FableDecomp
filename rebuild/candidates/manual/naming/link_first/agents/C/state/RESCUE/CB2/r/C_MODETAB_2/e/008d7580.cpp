@@ -25,6 +25,7 @@
 #include "engine/ETCInterfaceType.h"
 #include "engine/CThing.h"
 #include "engine/NCreatureMode_CModeOutOfActionBase.h"
+#pragma auto_inline(off)   // the deleting destructor 0x0073DA30 calls it
 namespace NCreatureMode {
 CModeOutOfActionBase::~CModeOutOfActionBase()
 {
@@ -32,3 +33,4 @@ CModeOutOfActionBase::~CModeOutOfActionBase()
         PEmitter.Get()->Kill(true);
 }
 }
+#pragma auto_inline(on)

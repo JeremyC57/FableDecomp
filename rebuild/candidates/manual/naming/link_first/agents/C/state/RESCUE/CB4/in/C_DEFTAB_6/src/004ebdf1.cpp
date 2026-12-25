@@ -6,8 +6,8 @@
 //   (rtti-vtables.tsv: slot 20 GetSizeofClass 0x004EBE16, slot 19 Copy 0x004EBEBC). The catalog label pair<CCharString const,
 //   CArray<unsigned long>> is propagated.
 // Layout: CParentDefClassBase is 0x3C bytes in retail (the landed CCardPositionsDef ctor 0x004F9D15 puts the first own member at
-//   +0x3C); Ego_r.pdb CCardPositionsDef: vector<C2DVector> Offset after the base. engine/CParentDefClassBase.h flattens the vptr
-//   into a packed 0x3D-byte body, so the polymorphic base is modelled locally.
+//   +0x3C); Ego_r.pdb CCardPositionsDef: vector<C2DVector> Offset after the base. Class: engine/CCardPositionsDef.h with its
+//   whole class table.
 // Shape: the implicit copy constructor -- base copy (ecx = slot, push source), vtable store, member copy at +0x3C.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR

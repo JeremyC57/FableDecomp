@@ -200,24 +200,198 @@ open(q,'w').write(h[:i]+"""#ifdef FABLE_RETAIL_CCARDPOSITIONSDEF_IMPLICIT_DTOR
 
 def headof(r): m=re.match(r'((?://[^\n]*\n)*)',open(glob.glob(f'rebuild/src/compiled/*/*/*_{r}.cpp')[0]).read()); return m.group(1)
 def full(r,body,h=None): open(O+'src/'+r+'.cpp','w').write((h or headof(r))+body)
-for r,c,e in (('00f28d90','CHeroSoulsWaveDef','CHeroSoulsCreatureDef'),('00f35170','CArenaRoundDef','CArenaWaveDef'),('00f35970','CHeroSoulsRoundDef','CHeroSoulsWaveDef'),('00f342b0','CFireHeartPatternDef','bool')):
-    sw=['STLP_VECTOR_DTOR_OUTOFLINE','PALETTE_BUILD_PASS30','STLP_VECTOR_RESIZE_VALUE_DECL_ONLY','DEF_CLASS_BASE','CCHARSTRING','CDEFSTRINGTABLE','DEF_CLASS_BASE_CTOR_DECL','CSUBDEFCLASSBASE_CTOR_INLINE',c.upper()+'_IMPLICIT_DTOR']
+for r,c,e in (('00f28550','CArenaWaveDef','CArenaCreatureDef'),('00f28d90','CHeroSoulsWaveDef','CHeroSoulsCreatureDef'),('00f35170','CArenaRoundDef','CArenaWaveDef'),('00f35970','CHeroSoulsRoundDef','CHeroSoulsWaveDef'),('00f342b0','CFireHeartPatternDef','bool')):
+    sw=['STLP_VECTOR_DTOR_OUTOFLINE','STLP_VECTOR_RESIZE_VALUE_DECL_ONLY','DEF_CLASS_BASE','CCHARSTRING','CDEFSTRINGTABLE','DEF_CLASS_BASE_CTOR_DECL','CSUBDEFCLASSBASE_CTOR_INLINE',c.upper()+'_IMPLICIT_DTOR']
     if e!='bool': sw.append(e.upper()+'_IMPLICIT_DTOR')
-    else: sw.remove('STLP_VECTOR_DTOR_OUTOFLINE')
+    else: sw[0]='PALETTE_BUILD_PASS30'
     if 'CHeroSoulsWaveDef' in (c,e): sw.append('CHEROSOULSWAVEDEF_DEF_VIRTUALS')
-    full(r,''.join(f'#define FABLE_RETAIL_{x}\n' for x in sw)+(f'#include "engine/{e}.h"\n' if e!='bool' else '')+f"""#include "engine/{c}.h"
+    full(r,''.join(f'#define FABLE_RETAIL_{x}\n' for x in sw)+'#include "fable_compiler.h"\n'+(f'#include "engine/{e}.h"\n' if e!='bool' else '')+f"""#include "engine/{c}.h"
 #include "engine/CPersistContext_TransferableVectorOfSubComponents.h"
 
 namespace std {{
 template <> _STLP_alloc_proxy<{e}*, {e}, allocator<{e}> >::_STLP_alloc_proxy(const allocator<{e}>&, {e}*);
 }}
 
-inline {c}::{c}() {{ }}
+// Inline-budget: the constructor of the class record (both PDBs), forced; Fable.exe expands it down to the constructor of the allocator proxy.
+FABLE_FORCEINLINE {c}::{c}() {{ }}
 
-template void CPersistContext_TransferableVectorOfSubComponents<{c}>::Resize(long);
+template <> inline void CPersistContext_TransferableVectorOfSubComponents<{c}>::Resize(long size)
+{{
+    std::vector<{c}>* vector = TransVector;
+    vector->resize(size, {c}());
+}}
+
+namespace {{
+// Fidelity: scaffolding, not retail. Never called: makes this object write the wrapper's class table and with it the function above as the pick-any copy.
+void* ReferenceConstructor(std::vector<{c}>& value) {{ return new CPersistContext_TransferableVectorOfSubComponents<{c}>(value); }}
+}}
 """)
 q=O+'hdr/CFireHeartPatternDef.h'
 open(q,'w').write(sub(open(H+'CFireHeartPatternDef.h').read(),'    virtual ~CFireHeartPatternDef();\n',"""#ifndef FABLE_RETAIL_CFIREHEARTPATTERNDEF_IMPLICIT_DTOR
     virtual ~CFireHeartPatternDef();
 #endif  // Opt-in (row 0x00F342B0): the compiler's own destructor, which that row expands without a store of the class table.
 """))
+import os
+os.remove(O+'src/00f342b0.cpp'); os.remove(O+'hdr/CFireHeartPatternDef.h')   # R3_BACK.tsv
+
+open(O+'hdr/CPersistContext_TransferableSubComponentGenericType.h','w').write("""#ifndef FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENTGENERICTYPE_H
+#define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENTGENERICTYPE_H
+// CPersistContext_TransferableSubComponentGenericType: the interface that CPersistContext::TransferSubComponentLoadText and TransferSubComponentSaveText
+// take (Ego_r.pdb, FableWin.pdb and Ego_d.pdb name the class). Three pure virtuals in the order of the class table 0x012338FC of its one derived class in
+// Fable.exe; the names are those of the overrides in Ego_r.pdb and FableWin.pdb (SetDefaulValsApplied without the t: the PDB spelling).
+#include "rebuild_abi.h"
+class CPersistContext;
+class CPersistContext_TransferableSubComponentGenericType {
+public:
+    virtual void Transfer(CPersistContext&) = 0;
+    virtual bool AreDefaultValsApplied() = 0;
+    virtual void SetDefaulValsApplied(bool) = 0;
+};
+FABLE_STATIC_ASSERT(sizeof(CPersistContext_TransferableSubComponentGenericType) == 4);
+#endif
+""")
+open(O+'hdr/CPersistContext_TransferableSubComponent.h','w').write("""#ifndef FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENT_H
+#define FABLE_ENGINE_CPERSISTCONTEXT_TRANSFERABLESUBCOMPONENT_H
+// CPersistContext_TransferableSubComponent<T>: the wrapper that CPersistContext::TransferSubComponent<T> hands to the text loader and the text writer.
+// Ego_r.pdb and FableWin.pdb name the three private overrides for T = CTCNoiseDef (class table 0x012338FC: 0x00455FA0, 0x00455FA8, 0x00455FB4), FableWin.pdb
+// also the constructor. Ego_r.pdb: member at +4. Needs FABLE_RETAIL_DEF_CLASS_BASE (T is a CDefClassBase).
+#include "engine/CPersistContext_TransferableSubComponentGenericType.h"
+template <class T> class CPersistContext_TransferableSubComponent : public CPersistContext_TransferableSubComponentGenericType {
+public:
+    CPersistContext_TransferableSubComponent(T& value) : TransSubComponent(&value) { }
+private:
+    virtual void Transfer(CPersistContext& context) { TransSubComponent->Transfer(context); }
+    virtual bool AreDefaultValsApplied() { return TransSubComponent->AreDefaultValsApplied(); }
+    virtual void SetDefaulValsApplied(bool value) { TransSubComponent->SetDefaultValsApplied(value); }
+    T* TransSubComponent;                                     // +0x04
+};
+#endif
+""")
+h=open(H+'CPersistContext.h').read()
+h=sub(h,"""#ifdef FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+""","""#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+    // Retail opt-in (row 0x00455F3C): the named overload, Ego_r.pdb / FableWin.pdb ??$TransferSubComponent@VCTCNoiseDef@@@CPersistContext@@QAEXPBDAAVCTCNoiseDef@@@Z
+    // (body below the class).
+    template<class T> void TransferSubComponent(const char*,T&);
+#endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_NAMED_DEFAULTS
+""")
+h=sub(h,"""    void TransferSubComponentLoadText(const char*,CPersistContext_TransferableSubComponentGenericType&);
+""","""    void TransferSubComponentLoadText(const char*,CPersistContext_TransferableSubComponentGenericType&);
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+    void TransferSubComponentSaveText(const char*,CPersistContext_TransferableSubComponentGenericType&);   // 0x009BADA0, protected in both PDBs
+#endif
+""")
+h=sub(h,"""#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
+// Retail opt-in (chunk 1018): the shared body""","""#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED
+// Retail opt-in (row 0x00455F3C): the body of the named TransferSubComponent<T>: the binary modes and MODE_CLEAR go to the component's own Transfer, the two
+// text modes hand the wrapper to the text writer 0x009BADA0 and the text loader 0x009BBCC0.
+#include "engine/CPersistContext_TransferableSubComponent.h"
+template<class T> void CPersistContext::TransferSubComponent(const char* name,T& value)
+{
+    CheckCRC(name);
+    long mode=Mode;
+    if (mode!=MODE_LOAD_TEXT && mode!=MODE_SAVE_TEXT) {
+        value.Transfer(*this);
+    } else if (mode==MODE_SAVE_TEXT) {
+        CPersistContext_TransferableSubComponent<T> item(value);
+        TransferSubComponentSaveText(name,item);
+    } else {
+        CPersistContext_TransferableSubComponent<T> item(value);
+        TransferSubComponentLoadText(name,item);
+    }
+}
+#endif
+#ifdef FABLE_RETAIL_CPERSISTCONTEXT_TRANSFERVECTOROFSUBCOMPONENTS_NAMED
+// Retail opt-in (chunk 1018): the shared body""")
+open(O+'hdr/CPersistContext.h','w').write(h)
+def D(*x): return ''.join(f'#define FABLE_RETAIL_{i}\n' for i in x)
+SC=D('DEF_CLASS_BASE','CCHARSTRING','CTCNOISEDEF_IMPLICIT_DTOR')
+full('00455f3c',D('DEF_CLASS_BASE','CCHARSTRING','CTCNOISEDEF_IMPLICIT_DTOR','CPERSISTCONTEXT','CPERSISTCONTEXT_TRANSFERSUBCOMPONENT_NAMED')+"""#include "fable_string.h"
+#include "engine/CTCNoiseDef.h"
+#pragma optimize("s", on)
+#pragma optimize("y", off)
+#include "engine/CPersistContext.h"
+
+template void CPersistContext::TransferSubComponent<CTCNoiseDef>(const char* name, CTCNoiseDef& value);
+#pragma optimize("y", on)      // the wrapper's virtual functions, which VC7.1 writes at the end of the unit, have no frame (0x00455FA0, 0x00455FA8, 0x00455FB4)
+""")
+for r,m,a,w in (('00455fa0','Transfer','CPersistContext&','?Transfer@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEXAAVCPersistContext@@@Z'),('00455fa8','AreDefaultValsApplied','','?AreDefaultValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAE_NXZ'),('00455fb4','SetDefaulValsApplied','bool','?SetDefaulValsApplied@?$CPersistContext_TransferableSubComponent@VCTCNoiseDef@@@@EAEX_N@Z')):
+    ty={'Transfer':'void','AreDefaultValsApplied':'bool','SetDefaulValsApplied':'void'}[m]
+    sl={'Transfer':(0,8,'hands the call to the wrapped component (its slot 18)'),'AreDefaultValsApplied':(1,12,"reads the component's flag DefaultValsApplied (bit 2 of +0x24)"),'SetDefaulValsApplied':(2,22,"writes the component's flag DefaultValsApplied (bit 2 of +0x24)")}[m]
+    full(r,('#pragma optimize("s", on)\n' if r=='00455fb4' else '')+SC+f"""#include "fable_string.h"
+#include "engine/CTCNoiseDef.h"
+#include "engine/CPersistContext_TransferableSubComponent.h"
+
+template {ty} CPersistContext_TransferableSubComponent<CTCNoiseDef>::{m}({a});
+""",f"""// CPersistContext_TransferableSubComponent<CTCNoiseDef>::{m}({a}) -- {sl[2]}
+// Leaf: {w}
+// Retail: Fable.exe (TLC, VC7.1) @ 0x{r.upper()}, {sl[1]} bytes; slot {sl[0]} of the class table 0x012338FC, which CPersistContext::TransferSubComponent<CTCNoiseDef>
+//   (0x00455F3C) stores into its wrapper. The three slots lie one behind the other (0x00455FA0, 0x00455FA8, 0x00455FB4).
+// Name: Ego_r.pdb and FableWin.pdb.
+""")
+
+full('00630350',D('STLP_VECTOR','STLP_VECTOR_COPY_DECL_ONLY','CCHARSTRING','CDEFSTRINGTABLE','C2DVECTOR','DEF_CLASS_BASE','DEF_CLASS_BASE_CTORS','CPARENTDEFCLASSBASE','CVECTORMAP_CTOR','CUISTATEDEF_IMPLICIT_DTOR')+"""#define FABLE_PDCB_TYPED_MEMBERS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CDefString.h"
+#include "engine/CVectorMap.h"
+#include "engine/NUISystem_CUIStateDef.h"
+namespace NUISystem {
+CUIStateDef::CUIStateDef()
+{
+    GraphicIndex = 0;
+    Position.X = 0.0f;
+    Position.Y = 0.0f;
+    StateChangeType = STATE_CHANGE_SIMULTANEOUS;
+    Zoom.X = 1.0f;
+    Zoom.Y = 1.0f;
+    Colour.R = 1.0f;
+    Colour.G = 1.0f;
+    Colour.B = 1.0f;
+    Colour.A = 1.0f;
+    UpdateTime = -1.0f;
+    StateChangeFlag = 7;
+    LinearChange = false;
+}
+}
+""",re.sub(r'// Leaf: .*','// Leaf: ??0CUIStateDef@NUISystem@@QAE@XZ',headof('00630350')))
+open(O+'hdr/NSpeechGainManager_CDialogueLayerDef.h','w').write("""#ifndef FABLE_ENGINE_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_H
+#define FABLE_ENGINE_NSPEECHGAINMANAGER_CDIALOGUELAYERDEF_H
+// NSpeechGainManager::CDialogueLayerDef : CSubDefClassBase (RTTI of Fable.exe, class table 0x0123543C): one gain layer of CGlobalDef::DialogueLayers. Members and
+// functions from the class records of Ego_r.pdb and FableWin.pdb; sizeof 0x40 (GetSizeofClass 0x00466426).
+// Needs FABLE_RETAIL_DEF_CLASS_BASE (engine/CSubDefClassBase.h).
+#include "rebuild_abi.h"
+#include "engine/CSubDefClassBase.h"
+class CPersistContext;
+namespace NSpeechGainManager {
+class CDialogueLayerDef : public CSubDefClassBase {
+public:
+    virtual void Transfer(CPersistContext&);                  // slot 18 0x0046651B
+    virtual void Copy(const CDefClassBase*);                  // slot 19 0x0046656A
+    virtual unsigned long GetSizeofClass();                   // slot 20 0x00466426
+    float ResponseTimeSecsAttack;                             // +0x28
+    float ResponseTimeSecsRelease;                            // +0x2c
+    float GainLevelHigh;                                      // +0x30
+    float GainLevelMid;                                       // +0x34
+    float GainLevelLow;                                       // +0x38
+    float FocusShiftDistanceThreshold;                        // +0x3c
+};
+FABLE_STATIC_ASSERT(sizeof(CDialogueLayerDef) == 0x40);
+}
+#endif
+""")
+full('004663e7',D('DEF_CLASS_BASE','CSUBDEFCLASSBASE_COPY_FORCEINLINE')+"""#include "fable_compiler.h"
+#include "engine/NSpeechGainManager_CDialogueLayerDef.h"
+
+namespace {
+// Fidelity: scaffolding, not retail. Never called; it stands before the pragma, so that VC7.1 writes the copy constructor and the deleting destructor of the
+// base with the setting of their homes.
+void FirstUse(CSubDefClassBase* object, const CSubDefClassBase& other) { object->CSubDefClassBase::CSubDefClassBase(other); }
+}
+#pragma optimize("s", on)
+
+namespace {
+void* ReferenceConstructor(const NSpeechGainManager::CDialogueLayerDef& other) { return new NSpeechGainManager::CDialogueLayerDef(other); }
+}
+""")

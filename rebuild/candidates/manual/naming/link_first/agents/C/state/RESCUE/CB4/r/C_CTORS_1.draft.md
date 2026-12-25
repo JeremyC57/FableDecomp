@@ -1,6 +1,6 @@
-# C_CTORS_1: three inline constructors of creature actions take their PDB names, with one deleting destructor, 4 landed rows
+# C_CTORS_1: three inline constructors of creature actions take their PDB names, with one deleting destructor, 5 landed rows
 
-Account C kit (builder CB4), built from the edits of the draft kit SIG_1 of account A (agent ED1), taken out of C_SIG_1 because the homes change their kind. Built at BASESHA. Gated at GATEDSHA. One shared header gets a switch, off by default: engine/CCreatureAction_ScreamerDrainOutOf.h.
+Account C kit (builder CB4), built from the edits of the draft kit SIG_1 of account A (agent ED1), taken out of C_SIG_1 because the homes change their kind. Built at BASESHA. Gated at GATEDSHA. One shared header gets two switches, off by default: engine/CCreatureAction_ScreamerDrainOutOf.h.
 
 **Problem.** These constructors had landed with a pointer parameter (`CThingCreatureBase*`) and as ordinary functions. FableWin.pdb has a reference, and its object files show that retail had them inline.
 
@@ -20,23 +20,29 @@ All three bodies and the four expanded places call the same base constructor wit
 
 3. **Each row holds the constructor inline in the class now**, with a small helper in the unnamed namespace that creates an object, so that the compiler writes the constructor out. The helpers are internal and have no address in Fable.exe. No landed row calls one of the three constructors by name; the four rows that expand them (0x008B9010, 0x008C52C0, 0x008C5370, 0x0090A550) and 0x008AE260 spell the class with a reference already.
 
-4. **The three class tables have every slot of Fable.exe.** At HEAD each row modelled its class with one virtual function of an invented name.
+4. **The three class tables of the four constructors have every slot of Fable.exe in the rows of this kit.** Four other rows are open, see below. At HEAD each row modelled its class with one virtual function of an invented name.
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x012620C4 `CCreatureAction_ScreamerDrainOutOf` | 81 | 1 slot, 1 unnamed | right | 0x006F7E40 0x008B9150 0x008B9190 |
+| 0x012783D4 `CCreatureAction_ForcePushInto` | 81 | 1 slot, 1 unnamed | right | 0x0090A760 |
+| 0x01280D84 `CCreatureAction_WaspQueenDie` | 82 | 1 slot, 1 unnamed | right | 0x008C5B30 |
 
-For `CCreatureAction_ScreamerDrainOutOf` the header has the whole virtual list already (`_VIRTUAL_MODEL`); a new switch `_INLINE_CTORS` adds the constructor to it. Slot 0 of its table, 0x006F7E40, had a made-up name. It takes the name that FableWin.pdb has (0x023F17F0, one PDB) and becomes a thin row on 0x008B9150.
+For `CCreatureAction_ScreamerDrainOutOf` the header has the whole virtual list already (`_VIRTUAL_MODEL`); a new switch `_INLINE_CTORS` adds the constructor to it. The size check behind the new lines keeps its old number (62), so no other row reads another text (23 rows can reach the header, 0 differ in the preprocessor output with the switches off). Slot 0 of its table, 0x006F7E40, had a made-up name. It takes the name that FableWin.pdb has (0x023F17F0, one PDB) and becomes a thin row on 0x008B9150.
 
-5. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+5. **0x008B9190, the constructor with a target, keeps its name and its kind** and is in the kit for its class table. It had a class of its own (one slot of 81) and with it a copy of the deleting destructor that differed from 0x006F7E40 at HEAD already: it called `~CCreatureAction_ScreamerDrainOutOf` where Fable.exe calls `~CCombatActionBase` 0x0062E900. The home had another name there, so nothing tied the two together; the rename does. It uses the shared header now, with the switch `_TARGET_CTOR` that declares it. The table has all slots, and the copy equals the home in bytes and callees.
+
+6. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
 | 0x006F7E40 | 0x008B9150 |
 
-6. **3 rows use more shared headers**, with switches that exist already, in place of declarations of their own:
+7. **4 rows use more shared headers**, with switches that exist already, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
-| engine/C3DVector.h, engine/CCombatActionBase.h, engine/CCountedPointer.h, engine/CCreatureActionBase.h, engine/CCreatureAction_ScreamerDrainOutOf.h, engine/CIntelligentPointer.h, engine/CSoundPair.h, engine/CTCPhysicsBase.h, engine/CThingCreatureBase.h, engine/fable_ai_action_enums.h, fable_string.h, stlport/fable_containers.h | 1: 0x008B9150 |
+| engine/C3DVector.h, engine/CCombatActionBase.h, engine/CCountedPointer.h, engine/CCreatureActionBase.h, engine/CCreatureAction_ScreamerDrainOutOf.h, engine/CIntelligentPointer.h, engine/CSoundPair.h, engine/CTCPhysicsBase.h, engine/CThingCreatureBase.h, engine/fable_ai_action_enums.h, fable_string.h, stlport/fable_containers.h | 2: 0x008B9150 0x008B9190 |
 | engine/C3DVector.h, engine/CCombatActionBase.h, engine/CCountedPointer.h, engine/CCreatureActionBase.h, engine/CIntelligentPointer.h, engine/CSoundPair.h, engine/CTCDParticleEmitter.h, engine/CTCPhysicsBase.h, engine/CThing.h, engine/CThingCreatureBase.h, engine/ThingAlive.h, engine/fable_ai_action_enums.h, fable_string.h, stlport/fable_containers.h | 1: 0x008C5B30 |
 | engine/C3DVector.h, engine/CCombatActionBase.h, engine/CCountedPointer.h, engine/CCreatureActionBase.h, engine/CCreatureAction_ForcePushInto.h, engine/CIntelligentPointer.h, engine/CSoundPair.h, engine/CTCPhysicsBase.h, engine/CThingCreatureBase.h, engine/fable_ai_action_enums.h, fable_string.h, stlport/fable_containers.h | 1: 0x0090A760 |
 
@@ -44,29 +50,30 @@ For `CCreatureAction_ScreamerDrainOutOf` the header has the whole virtual list a
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. None.
 
-**Rows (4)**
+**Rows (5)**
 
 | Row | Name at HEAD | Name now | Source |
 |---|---|---|---|
 | 0x006F7E40 | `CCreatureAction_ScreamerDrainOutOf_scalar_deleting_destructor(CCreatureAction_ScreamerDrainOutOf *, int, unsig` | `CCreatureAction_ScreamerDrainOutOf::deleting destructor(unsigned int)` | FableWin.pdb |
 | 0x008B9150 | `CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase *)` | `CCreatureAction_ScreamerDrainOutOf::CCreatureAction_ScreamerDrainOutOf(CThingCreatureBase &)` | FableWin.pdb |
+| 0x008B9190 | (caller) | own name unchanged; new callee names: none | |
 | 0x008C5B30 | `CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueenDie(CThingCreatureBase *, long)` | `CCreatureAction_WaspQueenDie::CCreatureAction_WaspQueenDie(CThingCreatureBase &, long)` | FableWin.pdb |
 | 0x0090A760 | `CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto(CThingCreatureBase *, bool)` | `CCreatureAction_ForcePushInto::CCreatureAction_ForcePushInto(CThingCreatureBase &, bool)` | FableWin.pdb |
 
-**Own functions.** All 4 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 5 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+No line had to be corrected.
 
-**Open, as at HEAD.** 0x008C5B70 `HasFrameUpdate` of `CCreatureAction_WaspQueenDie` gets its name in C_R4NAMES_08.
+**Open, as at HEAD.** Four rows outside this kit still write one of the three tables with a class of their own: 0x006F5C10 and 0x008B9010 (table 0x012620C4), 0x008ADFE0 (table 0x012783D4) and 0x008C5370 (table 0x01280D84). They are on the action list of builder CB2. 0x008C5B70 `HasFrameUpdate` of `CCreatureAction_WaspQueenDie` gets its name in C_R4NAMES_08.
 
 **Not checked.** The order of functions in a linked image.
 
 ## Landing
 
-- Queue subject: `land: three inline creature action constructors take their PDB names, with whole class tables, 4 rows (C_CTORS_1)`
+- Queue subject: `land: three inline creature action constructors take their PDB names, with whole class tables, 5 rows (C_CTORS_1)`
 - Body: `The constructors of CCreatureAction_ScreamerDrainOutOf, CCreatureAction_WaspQueenDie and CCreatureAction_ForcePushInto take a reference as in FableWin.pdb. They are inline functions in retail (object files of FableWin.pdb), so the homes become pick-any.`

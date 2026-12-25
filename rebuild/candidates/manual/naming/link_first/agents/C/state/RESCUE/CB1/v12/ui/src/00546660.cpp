@@ -10,12 +10,6 @@
 // Layout: CChangingStateComponent is 0x15C bytes in retail (CComponent 0x134; see 0x0052CCA0); CObserver at +4.
 // Shape: the observer subobject is formed once (`lea edi,[esi+4]`) before the vtable stores; the base destructor is a
 //   tail `jmp` after the register pops.
-#define FABLE_RETAIL_CZOOMINGCOMPONENT_OVERRIDES
-#include "engine/NUISystem_CZoomingComponent.h"
-#include "engine/NUISystem_CManager.h"
-namespace NUISystem {
-CZoomingComponent::~CZoomingComponent()
-{
-    CManager::GetInstance()->RemoveObserver(this);
-}
-}
+// TU: the destructor stands beside the constructor 0x00546B00 in one translation unit: the class's deleting destructor expands it, so each unit that writes the
+//   class's tables needs its body, and the body may be defined once only. That unit is included below; this row has no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCZoomingComponent_CZoomingComponent_00546b00.cpp"

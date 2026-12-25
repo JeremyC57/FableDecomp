@@ -1,53 +1,35 @@
-// NUISystem::CMenuEntry::~CMenuEntry() -- unregister from the UI manager, hand every UI action parameter and thing action parameter back to
-//   the manager, delete the owned UI action parameters and both parameter lists, delete the six action lists, then the CClickable base
-// Leaf: ??1CMenuEntry@NUISystem@@UAE@XZ
-// Flags: none
-// Retail: Fable.exe (TLC, VC7.1) @ 0x0053E4E0, 606 bytes; ends in a tail jump to ~CClickable 0x0055B760. Callees: CManager::GetInstance
-//   0x0041E5F2 and its virtual slots 5 RemoveObserver (+0x14), 25 RemoveThingActionParam (+0x64) and 28 RemoveUIActionParam (+0x70);
-//   free 0x00BFEA14, operator delete 0x00BFE9BC, list<CCountedPointer<CAction> >::clear 0x005356A0, ~CClickable 0x0055B760.
-// Identity (two sources): Ego_r.pdb / FableWin.pdb ??1CMenuEntry@NUISystem@@UAE@XZ (virtual; its only caller is the ??_G 0x0053E8E0, slot 0
-//   of CMenuEntry's vtable 0x0124662C); the body stores the three CMenuEntry vptrs 0x0124662C / 0x01246604 / 0x012465FC and walks the
-//   engine/NUISystem_CMenuEntry.h members (PUIActionParams +0x19C ... PActionsOnVisible +0x1B8).
-// Was: the same body on local CPodList / CRetailList / CActionParam_ / CManager / CClickable (with local bases) models, whose non-virtual
-//   declarations gave ??1CMenuEntry@NUISystem@@QAE@XZ and bound ~CClickable as ??1CClickable@NUISystem@@QAE@XZ
-//   (rebuild/src/compiled/00/53/NUISystemCMenuEntry_CMenuEntry_0053e4e0.cpp).
-// Now: on the shared headers (CManager's PDB slots RemoveObserver / RemoveThingActionParam / RemoveUIActionParam; CActionParam's
-//   ActionParamType, UI_ACTION_PARAM_TYPE_COMPONENT = 1 is the not-owned kind; STLport list<T>* members, their destructors inline).
-// Header: engine/NUISystem_CMenuEntry.h, engine/NUISystem_CManager.h, stlport/fable_containers.h (FABLE_RETAIL_STLP_LIST).
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CMENUENTRY_OVERRIDES
-#include "engine/NUISystem_CMenuEntry.h"
-#include "engine/NUISystem_CManager.h"
-namespace NUISystem {
-CMenuEntry::~CMenuEntry()
-{
-    CManager::GetInstance()->RemoveObserver(this);
-    if (PUIActionParams) {
-        for (std::list<CActionParam*>::iterator it = PUIActionParams->begin(); it != PUIActionParams->end(); ++it)
-            CManager::GetInstance()->RemoveUIActionParam(*it);
-    }
-    if (PThingActionParams) {
-        for (std::list<long>::iterator it = PThingActionParams->begin(); it != PThingActionParams->end(); ++it)
-            CManager::GetInstance()->RemoveThingActionParam(*it);
-    }
-    if (PUIActionParams) {
-        for (std::list<CActionParam*>::iterator it = PUIActionParams->begin(); it != PUIActionParams->end(); ++it) {
-            if ((*it)->ActionParamType != UI_ACTION_PARAM_TYPE_COMPONENT)
-                delete *it;
-        }
-        delete PUIActionParams;
-    }
-    if (PThingActionParams) {
-        delete PThingActionParams;
-        PThingActionParams = 0;
-    }
-    delete PActions;
-    delete PActionsOnBack;
-    delete PPreActions;
-    delete PActionsOnSelected;
-    delete PActionsOnUnselected;
-    delete PActionsOnVisible;
+// Grade: RELOCATION_MATCH (Fable landing 2026-10-19 after the Codex review hold: wrong callee: ::operator new where retail calls the malloc import 0xBFEA0E)
+// NUISystem::CScrollableList::~CScrollableList() -- mark both scroll arrows for deletion using method 2 and an empty associated-parent list
+// Leaf: ??1CScrollableList
+// Retail00555390,174 bytes through ret0055543d; two following int3 bytes excluded.
+// RTTI COL0133AC88/CHD0133AC78 confirms CUIInterface/CObserver/CActionParam bases.
+// Secondary slot0 adjustors005562D0/E0 target deleting destructor005562F0.
+// PDB CDeletion: Method+0,AssociatedParents+4; method2 value retained without inferred enum name.
+// No shared CScrollableList/CChangingStateComponent header exists. Retail MI bases are +0,+4,+18;
+// PDB arrow pointers +1a0/+1a4 shift to +170/+174 in shipped layout.
+// Deletion value copy0042CD84, list destructor0042ABCA, changing-state destructor0052CCF0.
+// The STLport list header node comes from the CRT malloc import thunk 0x00BFEA0E (not ::operator new).
+// Local CObserver: engine/CObserver.h is the Ego_r donor (16-byte set, 0x18 bytes); the retail STLport set is 12 bytes,
+// so the native CObserver is 0x14 bytes and the header does not fit.
+// NF156 (2026-11-20, q4776): the local CDeletionParents / CDeletion / CUIInterface / CObserver / CActionParam / CComponent /
+//   CChangingStateComponent / CScrollableList models replaced by the shared headers: engine/NUISystem_CScrollableList.h (PUpArrow
+//   +0x170 / PDownArrow +0x174) and engine/NUISystem_CDeletion.h with its in-class constructors (FABLE_RETAIL_CDELETION_INLINE: retail
+//   expands the default constructor here -- the head node malloc'd in place -- and calls the copy constructor 0x0042CD84) over the
+//   STLport list<CComponent*> (~list 0x0042ABCA out of line with its body visible, FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE). The deletion
+//   method 2 is CDeletion::UI_DELETE_ALL_INSTANCES. Was ??1CDeletionParents@NUISystem@@QAE@XZ.
+#define FABLE_RETAIL_CDELETION
+#define FABLE_RETAIL_CDELETION_SIZE_BODIES
+// NF241 (2026-11-22, the list<CComponent*> family pass): the out-of-line list destructor call binds _List_base<CComponent*>'s
+//   destructor 0x0042ABCA (was FABLE_RETAIL_STLP_LIST_DTOR_OUTOFLINE, binding list's own name there; retail 0x0042B6D2 is list's
+//   size-optimised `~list() {}`, a 5-byte `jmp 0x0042ABCA`). Same bytes.
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_VISIBLE_NOINLINE
+#define FABLE_RETAIL_CSCROLLABLELIST_OVERRIDES
+#include "engine/NUISystem_CScrollableList.h"
+#include "engine/NUISystem_CDeletion.h"
+NUISystem::CScrollableList::~CScrollableList() {
+    CDeletion deletion;
+    deletion.Method = CDeletion::UI_DELETE_ALL_INSTANCES;
+    if (PUpArrow) { PUpArrow->SetDeletion(deletion); PUpArrow=0; }
+    if (PDownArrow) { PDownArrow->SetDeletion(deletion); PDownArrow=0; }
 }
-}
-
 #pragma optimize("s", on)

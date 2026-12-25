@@ -6,25 +6,6 @@
 //   destructor of the base whose vptr sits at +4, so that base's vtable gets a thunk that rebases `this' to the full object and
 //   tail-jumps to NUISystem::CDraggableInto::`scalar deleting destructor' 0x00559040 (landed, slot 0 of the primary vtable 0x0124B2D4).
 //   Thunks are not in the PDB name sets (no symbol records); the spelling is VC7.1's own: the vtable entry is the weak ??_E alias of the ??_G, so the thunk is ??_E...W<adj>AE and jumps to ??_E (resolved to ??_G 0x00559040; no delete[] of the class exists, so no vector form).
-#define FABLE_RETAIL_CCOUNTEDPOINTER_RELEASEDATA
-#define FABLE_RETAIL_CCOUNTEDPOINTER_NUISYSTEM_CACTION_SIZE_BODIES
-#define FABLE_RETAIL_STLP_LIST
-#define FABLE_RETAIL_CDRAGGABLEINTO_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CDraggableInto.h"
-#include "engine/NUISystem_CountedPointerSizeBodies.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CDraggableInto::~CDraggableInto()
-{
-    delete PActions;
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CDraggableInto* component)
-{
-    component->CDraggableInto::~CDraggableInto();
-}
-}
-}
+// TU: VC7.1 emits the thunks and the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00558EC0 ??0CDraggableInto@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/55/NUISystemCDraggableInto_CDraggableInto_00558ec0.cpp"

@@ -13,7 +13,6 @@
 0081bad0=??$__make_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@U12@H@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@0PAH@Z
 0081c670=??$sort_heap@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@0V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
 0081d450=??$__partial_sort@PAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@std@@U12@V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@std@@YIXPAU?$pair@W4EHeroMorphType@@VCTextureMorphEntry@@@0@000V?$CKeyPairCompareLess@W4EHeroMorphType@@VCTextureMorphEntry@@@@@Z
-004e069f=?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z
 00686aa0=?Serialise@CTCBase@@QAEXAAVCPersistContext@@_N@Z
 006af790=?ResetInterpolation@CTCPhysicsBase@@UAEXXZ
 00bddd10=?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
@@ -28,7 +27,6 @@
 0044c6ab=?GetSizeofClass@CExplosiveTrailDef@@UAEKXZ
 0059b5c2=?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z
 0069e870=?UpdateCameraMovementInfo@CView3DBase@NDisplayView@@IAEXABVCCamera@@@Z
-007ece60=?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
 007f76e0=?Activate@CTCActivationReceptorBase@@UAEXXZ
 00827870=?DrawGetSeaLevel@CMap@@UBEMM@Z
 00a3e330=?SetHeadroomBits@CSoundManagerLH@@UAEXK@Z

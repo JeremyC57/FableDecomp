@@ -14,5 +14,7 @@
 
 void CReadableDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CReadableDef*)other;
+    const CReadableDef& source = *(const CReadableDef*)other;
+    CDefClassBase::operator=(source);
+    UseInfoDisplay = source.UseInfoDisplay;
 }

@@ -32,7 +32,7 @@
 3	CB2	MODE	B	short	012681ec	??_7CModeScreamerAggressive@NCreatureMode@@6B@	12	1,12	007412b0,0096dd10
 3	CB2	MODE	B	short	01268774	??_7CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@6B@	12	1,12	00743be0,008c7c00
 3	CB2	MODE	B	short	01275760	??_7CModeSleepBed@NCreatureMode@@6B@	12	2,12	00848db0,0084b7c0
-3	CB2	MODE	B	short	01285900	??_7CModeDragonFireBeam@NCreatureMode@@6B@	12	1,12	008d8620,008d86e0
+3	CB2	MODE	B	short	01285900	??_7CModeDragonFireBeam@NCreatureMode@@6B@	12	1,12	008d86e0
 3	CB2	MODE	B	short	01267d10	??_7CModeJackOfBladesFloat@NCreatureMode@@6B@	12	1,12	00740340
 3	CB2	MODE	B	short	012685bc	??_7CModeGuildmasterPowerUpHeal@NCreatureMode@@6B@	12	1,12	00742ce0
 3	CB2	MODE	B	short	012685f0	??_7CModeGuildmasterPowerUpShield@NCreatureMode@@6B@	12	1,12	00742da0
@@ -40,3 +40,5 @@
 3	CB2	MODE	B	short	01285698	??_7CModeSitBase@NCreatureMode@@6B@	12	1,12	008d71d0
 3	CB2	MODE	B	short	0128582c	??_7CModeScorpionKingVulnerable@NCreatureMode@@6B@	12	1,12	008d8120
 3	CB2	MODE	B	short	01285860	??_7CModeScorpionKingTailPlunge@NCreatureMode@@6B@	12	1,12	008d81f0
+2	CB2	MODE	A	short	01267f00	??_7CModeBerserk@NCreatureMode@@6B@	12	1	007409c0
+2	CB2	MODE	A	short	012856e4	??_7CModeCarryingWeaponStand@NCreatureMode@@6B@	13	1	008d7c20

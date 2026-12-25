@@ -11,21 +11,6 @@
 // Shape: `??_G` with the destructor inlined; the
 // vtable stores come first, the vector member's inline destructor frees its block under a null test,
 // the base destructor runs out of line.
-#define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_MEMBERS
-#define FABLE_RETAIL_CSWAPPINGSTATECOMPONENT_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CSwappingStateComponent.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CSwappingStateComponent::~CSwappingStateComponent()
-{
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CSwappingStateComponent* component)
-{
-    component->CSwappingStateComponent::~CSwappingStateComponent();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00547600 ??0CSwappingStateComponent@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCSwappingStateComponent_CSwappingStateComponent_00547600.cpp"

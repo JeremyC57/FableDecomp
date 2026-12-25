@@ -1,0 +1,4 @@
+EQ	00547980	pickany	8	8	n	n	??_ECSwappingStateComponent@NUISystem@@W3AEPAXI@Z
+EQ	00547990	pickany	8	8	n	n	??_ECSwappingStateComponent@NUISystem@@WBI@AEPAXI@Z
+EQ	005474c0	strong	50	50	n	n	??1CSwappingStateComponent@NUISystem@@UAE@XZ
+EQ	00547ab0	pickany	71	71	n	n	??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z

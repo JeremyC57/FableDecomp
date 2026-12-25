@@ -7,20 +7,6 @@
 // Callees: NUISystem::CChangingStateComponent::~CChangingStateComponent() 0x0052CCF0, operator delete 0x00BFE9BC.
 // Shape (family M126, representative 0x00546F00): the compiler-generated virtual `??_G` with CTextContainer's empty inline destructor
 //   (the three vptr stores, then the base destructor).
-#define FABLE_RETAIL_CTEXTCONTAINER_OVERRIDES
-#include "fable_compiler.h"
-#include "engine/NUISystem_CTextContainer.h"
-namespace NUISystem {
-FABLE_FORCEINLINE CTextContainer::~CTextContainer()
-{
-}
-
-// Scaffolding: DestroyOne destroys one object by name, so that this unit writes the class's tables and with them the deleting destructor and its thunks. The destructor is
-// inline here and gives no strong copy.
-namespace {
-void DestroyOne(CTextContainer* component)
-{
-    component->CTextContainer::~CTextContainer();
-}
-}
-}
+// TU: VC7.1 emits the deleting destructor beside the class's tables, in a TU whose code stores them. The constructor 0x00546D30 ??0CTextContainer@NUISystem@@QAE@J@Z
+//   stores them, so this function comes from that translation unit, included below with no code of its own (an Option S thin row).
+#include "../src/compiled/00/54/NUISystemCTextContainer_CTextContainer_00546d30.cpp"

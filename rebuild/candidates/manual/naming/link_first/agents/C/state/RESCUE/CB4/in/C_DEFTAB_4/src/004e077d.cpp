@@ -14,5 +14,8 @@
 
 void CGiftDef::Copy(const CDefClassBase* other)
 {
-    *this = *(const CGiftDef*)other;
+    const CGiftDef& source = *(const CGiftDef*)other;
+    CDefClassBase::operator=(source);
+    Type = source.Type;
+    IsWeddingRing = source.IsWeddingRing;
 }

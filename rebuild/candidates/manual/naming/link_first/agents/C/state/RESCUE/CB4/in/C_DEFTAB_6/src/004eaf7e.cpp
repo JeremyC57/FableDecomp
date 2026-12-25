@@ -6,7 +6,7 @@
 // Shape (family M101, representative 0x004EAC30): STLport `new (__p) _T1(__val);` with CShoveHaPennyRegionDef's implicit copy constructor
 //   inline: the base copy, the vtable store, then the members through eax -- a size-optimised module, so the member-wise
 //   copy constructor is spelled out and `__forceinline` (VC7.1 /Os does not inline it otherwise).
-// Header debt: the def base is modelled by its retail size (0x25 bytes, packed) with its out-of-line copy constructor.
+// Layout: engine/CShoveHaPennyRegionDef.h with its whole class table.
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CSUBDEFCLASSBASE_COPY_FORCEINLINE
 #define FABLE_RETAIL_CSHOVEHAPENNYREGIONDEF_COPY_FORCEINLINE

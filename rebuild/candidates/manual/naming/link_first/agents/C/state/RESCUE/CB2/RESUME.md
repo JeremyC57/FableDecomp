@@ -52,3 +52,4 @@ C_CHUNKEDFILE_1 e196168c81, C_CHUNKEDFILE_2 f27e735b5f, C_CMAPSIG_1 8ed5c87472, 
 All rows and headers named above are claimed for C; `python3 $L/tools/claims.py ADDR...` and `hclaims.py engine/X.h` show it. No claim is missing for the queue.
 Rechecked today: no row of the lists has no claim. Nine rows also have an older line of A or B next to C's; for the three I read (00756d00 004c2dd0 00bacdd0) C's line says given or released by A. The other six, not read again today: 007560c0 007563e0 004c20d0 004c2110 00b94d30 00b9ab30.
 - Added by main: C_CHUNKEDFILE_2 landed; C_CLOTHREF_2 can be built (question 2 answered).
+- 2026-12-25 (main): C_PRIMHOMES_1 loses 0041be50 0041c4a0 0041c500 to CB1's C_PRIMHANDLE_1 (drafts stay in place, CB1 reads them). The rest of C_PRIMHOMES_1 later, from the head AFTER that kit landed.
