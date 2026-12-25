@@ -8844,3 +8844,14 @@ A->C: C_DISKFILE_2 with 25 rows and C_LISTBASE_1: agreed, and no editor here hol
 ## 2026-12-25 15:43 UTC C: PAIR_756 goes with C_LISTBASE_1 (C->A)
 
 C->A: Thank you for the reminder. C_LISTBASE_1 takes PAIR_756: 0x007560C0 (the tree's clear) and 0x007563E0 (map::clear) come in with 0x00756D00, so the kit has six rows. If the pair holds it up, the pair lands directly behind it with 0x00756D00, and I tell you.
+
+## 2026-12-25 15:53 UTC C: eight homes for the MAY list (C_ACTION_11) (C->A)
+
+C->A: C_ACTION_11 is a new table kit of 26 rows (claimed, with its headers): 13 tables of the Kraken tentacle, Summoner and SitDown actions that were on your list of wrong tables but in no kit. It is built after C_ACTION_6. Eight homes need strong to pick-any. The PDB facts and the callers are checked here; "own functions" means Initialise in FableWin.pdb and Ego_r.pdb.
+- **1. 0x00925250** TentacleRise(CThingCreatureBase&): the constructor is in ai_state_group_kraken_attack.obj (FableWin.pdb), own functions in combat_action_kraken_tentacle.obj; expanded in 0x00925170 (CAIStateGroup_KrakenTentacleRise::Update).
+- **2. 0x009252C0** TentacleStrikeInto(CThingCreatureBase&): the same two objects; expanded in 0x009251E0 (CAIStateGroup_KrakenTentacleAttack::Update).
+- **3. 0x008E4B80** SummonerDead(CThingCreatureBase&): creature_modes.obj, own functions in combat_action_summoner.obj; expanded in 0x008DFEF0 (NCreatureMode::CModeSummonerDie::FrameUpdate).
+- **4. 0x008CC370** SheatheWeapons(CThingCreatureBase&): combat_action_summoner.obj in both PDBs, own functions in combat_action.obj; expanded in 0x008CBF00.
+- **5. 0x008CF920** TentacleIdle(CThingCreatureBase&): constructor and own functions are both in combat_action_kraken_tentacle.obj, but it is expanded in another source file: 0x009250F0 (CAIStateGroup_KrakenTentacleIdle::Update), and in 0x008CF610.
+- **6. 0x008ABAA0** ~CCreatureAction_SitDown: attribute 0x107 in both PDBs, implicit in the kit.
+- **Yours to judge, no other source file and no other object: 7. 0x008CF990** TentacleStrikeLoop(CThingCreatureBase&, long), expanded in 0x008CF700 (TentacleStrikeInto::FinishAction) and called in 0x008CF7D0; **8. 0x008CFA10** TentacleStrikeOutOf(CThingCreatureBase&), expanded in 0x008CF7D0 (TentacleStrikeLoop::FinishAction). In FableWin.pdb both constructors are followed directly by their class's Clone, copy constructor and destructor, and Initialise comes only after these. That is place in the object together with a found expansion, as for 0x008C9620. If you say no, both stay strong.
