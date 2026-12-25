@@ -20,11 +20,13 @@
 //   AmountThroughForAreaResize +0x34, three C2DBoxF +0x3c/+0x4c/+0x5c, two CRightHandedSet +0x6c/+0x84).
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGOBJECT
+#define FABLE_RETAIL_CTCBASE
+#include "stlport/fable_containers.h"
+#include "engine/CTCBase.h"
 #include <stddef.h>
 class CThing;
 class CThingObject;
@@ -44,12 +46,6 @@ class CRightHandedSet { public:
     void Set(const C3DVector& up, const C3DVector& forward) { Up = up; Forward = forward; }
 };
 
-class CTCBase { public:
-    virtual void v00();
-    CThing* ParentThing;                                // +0x04
-    bool ToBeRemoved;                                   // +0x08
-    bool IsInGlobalUpdateTCs;                           // +0x09
-};
 #pragma pack(push, 1)
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN

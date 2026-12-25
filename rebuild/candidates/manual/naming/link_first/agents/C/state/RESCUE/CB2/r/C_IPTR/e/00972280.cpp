@@ -13,14 +13,17 @@
 // into the JackOfBlades base pointer at +0x24; `mov al,1` / shared `xor al,al`. The three stage bodies differ
 // only in the phase constant (0 / 1 / 4).
 // ---- shared AI state-group model (same shapes as the landed CAIStateGroup_* sources) ----
+#define FABLE_RETAIL_CDEFPOINTER
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_CTHING
 #define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGPLAYERCREATURE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_CDEFPOINTER
+#include "stlport/fable_containers.h"
+#include "engine/CThingPlayerCreature.h"
 class CTCBase;
 class CThing;
 class CWorld;
@@ -34,7 +37,6 @@ class CThingAICreature;
 #include "engine/CVectorMap.h"
 typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
 
-class CThingPlayerCreature : public CThing { };
 
 class CBaseObject;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER

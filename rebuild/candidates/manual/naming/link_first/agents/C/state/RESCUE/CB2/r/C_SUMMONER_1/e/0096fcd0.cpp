@@ -64,7 +64,7 @@ void CAIStateGroup_SummonerLightningAttack::Update()
         if (PTarget->GetTC(&stealth))
             stealth->SetAsInDanger(GetCreature(), NStealth::DANGER_STATUS_RANGED_COMBAT);
         const CTCCarrying* carrying;
-        if (GetCreature().PeekTC(&carrying)) {
+        if (GetCreature().PeekTC(TCI_CARRYING, &carrying)) {
             for (;;) {
                 CThing* weapon = carrying->GetThingInPrimarySlot();
                 if (!weapon)

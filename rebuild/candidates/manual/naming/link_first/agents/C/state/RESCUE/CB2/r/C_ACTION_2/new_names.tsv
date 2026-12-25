@@ -1,3 +1,6 @@
 008c94d0	??0CCreatureAction_BanditKingStuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@JPAV2@2@Z
 008c95b0	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008c9610	?IsKnockdownStrike@CCreatureAction_BanditKingUnstuck@@UBE_NXZ
 008c9620	??0CCreatureAction_BanditKingUnstuck@@QAE@AAVCThingCreatureBase@@@Z
+008c96d0	??_GCCreatureAction_BanditKingUnstuck@@UAEPAXI@Z
+008c98e0	?Clone@CCreatureAction_BanditKingUnstuck@@UBEPAVCCreatureActionBase@@XZ

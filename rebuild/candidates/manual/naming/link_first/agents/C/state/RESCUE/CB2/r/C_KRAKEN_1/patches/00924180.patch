@@ -1,0 +1,103 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FrameUpdate_00924180.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FrameUpdate_00924180.cpp
+index 1fc8c87..2a0a98e 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FrameUpdate_00924180.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowChargeLoop_FrameUpdate_00924180.cpp
+@@ -1,6 +1,5 @@
+ // CCreatureAction_KrakenLowChargeLoop::FrameUpdate() -- when the owner lost health since the charge started while the kraken is in boss phase 2, flag the kraken's head as hit and finish the action (virtual FinishAction); then the base FrameUpdate
+-// Leaf: ?FrameUpdate@
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
++// Leaf: ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0x@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924180, length 126 bytes (+ int3 padding), vtable slot 56 of 0x012909C4
+ // (RTTI `?A0x29922355::CCreatureAction_KrakenLowChargeLoop`; FableWin.pdb ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ).
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice: its address is CSE'd in ebx),
+@@ -10,85 +9,7 @@
+ // `health < StartHealth` loads the owner's health first (`fcomp ; test ah,5 ; jp` = ordered less), then the phase test.
+ // Layout: Ego_r.pdb LoopNum / StartHealth +0x12c / +0x130, retail +0x114 / +0x118 (the landed ctor 0x009254C0 copies the owner's
+ // +0xb4 health into +0x118); CTCKraken HeadHasBeenHit +0x52 and Phase +0x60 (PDB +0x62 / +0x70).
+-#include "fable_compiler.h"
+-class CTCBase;
+-enum ETCInterfaceType { };                                   // CTCBase interface type (values unused here)
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-class CThing { public:
+-    unsigned char _pad0[0x20];
+-    unsigned long m_presentBits[9];             // +0x20 std::bitset of interface types
+-    CInterfaceMap m_interfaces;                 // +0x44
+-    unsigned char _pad54[0x3d];
+-    unsigned char m_flags91;                    // +0x91 bit 0: dead
+-    unsigned char _pad92[0xb4 - 0x92];
+-    float         m_health;                     // +0xb4
+-    template<class T> FABLE_FORCEINLINE bool GetInterface(T** ppOut, long interfaceType)
+-    {
+-        if (m_presentBits[interfaceType >> 5] & (1UL << (interfaceType & 31))) {
+-            ETCInterfaceType type = (ETCInterfaceType)(interfaceType);
+-            CInterfaceMap* map = &m_interfaces;   // named pointer: retail advances esi to the map once
+-            CInterfaceMap::value_type* it = map->LowerBound(type);
+-            if (it == map->end() || interfaceType < it->first)
+-                it = map->end();
+-            *ppOut = (T*)it->second;
+-            return true;
+-        }
+-        return false;
+-    }
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {
+-public:
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-class CTCKraken { public:                              // interface type 0xe2 component
+-    unsigned char _pad00[0x52];
+-    bool          HeadHasBeenHit;               // +0x52 (PDB +0x62)
+-    unsigned char _pad53[0x60 - 0x53];
+-    long          Phase;                        // +0x60 EKrakenBossPhase (PDB +0x70)
+-};
+-
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void FinishAction();                // slot 4 (+0x10)
+-    virtual void FrameUpdate();                 // 0x00859D80 (slot 56)
+-    unsigned char           _pad04[4];          // +0x04
+-    CIntelligentPointer<CThing> PCreature;          // +0x08 CIntelligentPointer<CThingCreatureBase>
+-    unsigned char           _pad10[0x114 - 0x10];
+-    FABLE_FORCEINLINE CTCKraken* GetKraken() const
+-    {
+-        CTCKraken* kraken;
+-        PCreature.GetPItem()->GetInterface(&kraken, 0xe2);
+-        return kraken;
+-    }
+-};
+-struct CCreatureAction_KrakenLowChargeLoop : CCombatActionBase {   // vtable 0x012909C4
+-    long  LoopNum;                              // +0x114 (PDB +0x12c)
+-    float StartHealth;                          // +0x118 (PDB +0x130)
+-    virtual void FrameUpdate();
+-};
+-
+-void CCreatureAction_KrakenLowChargeLoop::FrameUpdate()
+-{
+-    CTCKraken* kraken = GetKraken();
+-    if (PCreature.GetPItem()->m_health < StartHealth && kraken->Phase == 2) {
+-        kraken->HeadHasBeenHit = true;
+-        FinishAction();
+-    }
+-    CCombatActionBase::FrameUpdate();
+-}
+\ No newline at end of file
++// File: the class is private to one source file: the anonymous namespace of ai_state_group_kraken_attack.obj (Ego_r.pdb; ?A0xe2035276 in Ego_r, FableWin and Ego_d.pdb,
++//   ?A0x29922355 in the RTTI of Fable.exe).
++// TU: thin row of 0x00923CD0, which holds the functions of the namespace. No code of its own.
++#include "../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp"

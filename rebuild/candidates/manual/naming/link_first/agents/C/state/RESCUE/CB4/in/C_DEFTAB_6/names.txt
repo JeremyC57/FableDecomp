@@ -55,3 +55,12 @@
 00f2d6e0=?Transfer@CScriptDef@@UAEXAAVCPersistContext@@@Z
 00f349f0=??$TransferVectorOfSubComponents@VCArenaRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCArenaRoundDef@@V?$allocator@VCArenaRoundDef@@@std@@@std@@@Z
 00f351f0=??$TransferVectorOfSubComponents@VCHeroSoulsRoundDef@@@CPersistContext@@QAEXPBDAAV?$vector@VCHeroSoulsRoundDef@@V?$allocator@VCHeroSoulsRoundDef@@@std@@@std@@@Z
+004e1195=??0CTavernGameCardBaseDef@@QAE@XZ
+004dfac5=??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ
+004dfae3=??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ
+004dd583=??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+004dd5c4=??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+004dbcb0=??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z
+004dbcfd=??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z
+004e1722=??0CRumbleDef@@QAE@XZ
+004e32a6=??_GCRumbleDef@@UAEPAXI@Z

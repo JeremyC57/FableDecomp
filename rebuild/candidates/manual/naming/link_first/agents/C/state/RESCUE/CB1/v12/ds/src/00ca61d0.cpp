@@ -16,6 +16,7 @@
 #define FABLE_RETAIL_CBASEVIDEORENDERER
 #define FABLE_RETAIL_STRMBASE_TABLES
 #define FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
+#define FABLE_RETAIL_CBASEFILTER_QUERYINTERFACE_INLINE   // the class tables below refer to it: the thin row 0x00CA62D0 reads its copy from this file
 #include "engine/CBaseVideoRenderer.h"
 
 CBaseRenderer::CBaseRenderer(const GUID& RenderClass, const unsigned short* pName, IUnknown* pUnk, long* phr)

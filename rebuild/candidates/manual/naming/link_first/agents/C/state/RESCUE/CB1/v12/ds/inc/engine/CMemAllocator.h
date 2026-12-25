@@ -33,8 +33,14 @@ struct FABLE_AM_NOVTABLE IMemAllocatorCallbackTemp : IMemAllocator { // strmif.h
 };
 class FABLE_AM_NOVTABLE CBaseAllocator : public CUnknown, public IMemAllocatorCallbackTemp, public CCritSec {
 protected:
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_ALLOC            // for CMemAllocator::Alloc, which expands CSampleList::Add; include engine/CMediaSample.h first
+    static CMediaSample*& NextSample(CMediaSample* sample) { return sample->m_pNext; }
+#endif
     class CSampleList {
     public:
+#ifdef FABLE_RETAIL_CMEMALLOCATOR_ALLOC
+        void Add(CMediaSample* sample) { CBaseAllocator::NextSample(sample) = m_List; m_List = sample; m_nOnList++; }
+#endif
 #ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS
         CSampleList() : m_List(0), m_nOnList(0) { }
 #endif

@@ -66,3 +66,10 @@ address	head_table	emitter	emitter_table
 01214437	??_7CParam_012b50d4@@6B@	01214437	??_7CAmbientEmitterUpdateVisitor@@6B@
 01214675	??_7CSliderVisitor_00c37bf0@@6B@	01214675	??_7CAmbientSourceUpdateVisitor@@6B@
 01214ec0	??_7CAIStateGroupBase_00c3c660@@6B@	01214ec0	??_7CSalBuffer@@6B@
+00c2bcf0	??_7CVtable_012b44b8@@6B@	00c2bcf0	??_7CEmitterCreateEntryVisitor@@6B@
+00c2bd40	??_7CVtable_012b44c0@@6B@	00c2bd40	??_7CEmitterDestroyEntryVisitor@@6B@
+00c34710	??_7CBase_00c426e0@@6B@	00c34710	??_7StreamReader@@6B@
+00c363e0	??_7CVtable_012b50e4@@6B@	00c363e0	??_7CEmitterAddCellVisitor@@6B@
+012137ff	??_7CVtable_012b44b8@@6B@	012137ff	??_7CEmitterCreateEntryVisitor@@6B@
+01213811	??_7CVtable_012b44c0@@6B@	01213811	??_7CEmitterDestroyEntryVisitor@@6B@
+0121445b	??_7CVtable_012b50e4@@6B@	0121445b	??_7CEmitterAddCellVisitor@@6B@

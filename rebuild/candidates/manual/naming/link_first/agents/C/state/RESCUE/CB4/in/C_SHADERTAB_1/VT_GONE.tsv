@@ -1,0 +1,4 @@
+address	head_table	emitter	emitter_table
+00a63020	??_7CVertexShaderConstructorView@@6B@	00a63020	??_7CVertexShader@@6B@
+00be8e60	??_7CBaseClassNonCopyable@@6B@	0099a2f0	??_7CBaseClassNonCopyable@@6B@
+00be8e60	??_7CPatchTesselationEdgeStrip@@6B@	00bfc2e0	??_7CPatchTesselationEdgeStrip@@6B@

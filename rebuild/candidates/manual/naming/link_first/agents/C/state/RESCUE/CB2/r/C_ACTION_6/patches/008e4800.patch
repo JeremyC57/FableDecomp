@@ -1,34 +1,13 @@
 diff --git a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
-index d820253..eb9c4fb 100644
+index d820253..d650fbe 100644
 --- a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
 +++ b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp
-@@ -1,12 +1,30 @@
+@@ -1,12 +1,6 @@
  // CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& thing) -- Initialise the combat action and its flag.
  // Leaf: ??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z
  // Identity: own full RTTI 01286874 and original PDB constructor; base00858030 takes CThingCreatureBase&,long,const CSoundPair&.
 -#define CCreatureAction_ForcePushOutOf CCreatureAction_ForcePushOutOf_HeaderLayout
-+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-+#define FABLE_RETAIL_CCHARSTRING
-+#define FABLE_RETAIL_BASE_OBJECT
-+#define FABLE_RETAIL_DEF_CLASS_BASE
-+#define FABLE_RETAIL_CTHING
-+#define FABLE_RETAIL_CTHINGPHYSICAL
-+#define FABLE_RETAIL_CTHINGGAMEOBJECT
-+#define FABLE_RETAIL_CTHINGCREATUREBASE
-+#define FABLE_RETAIL_CINTELLIGENTPOINTER
-+#define FABLE_RETAIL_CCOUNTEDPOINTER
-+#define FABLE_RETAIL_C3DVECTOR
-+#define FABLE_RETAIL_CCREATUREACTIONBASE
-+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_KRAKEN_ROAR
-+#define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHOUTOF_VIRTUAL_MODEL
-+#define FABLE_RETAIL_CCREATUREACTION_FORCEPUSHOUTOF_CONSTRUCTORS
-+#include "fable_string.h"
-+#include "stlport/fable_containers.h"
-+#include "engine/CThingCreatureBase.h"
-+#include "engine/CCreatureActionBase.h"
-+#include "engine/CCombatActionBase.h"
- #include "engine/CCreatureAction_ForcePushOutOf.h"
+-#include "engine/CCreatureAction_ForcePushOutOf.h"
 -#undef CCreatureAction_ForcePushOutOf
 -// Layout: CCombatActionBase header is quarantined. Retail base is0x114 bytes; derived bool+0x114, consistent with donor0x12c after container correction. Opaque base data is not accessed here. The genuine polymorphic model is required for constructor vtable stores; the available derived header is flattened.
 -class CThingCreatureBase;
@@ -37,8 +16,6 @@ index d820253..eb9c4fb 100644
 -class CCreatureAction_ForcePushOutOf:public CCombatActionBase {public:bool OnlyHitEnemies;virtual ~CCreatureAction_ForcePushOutOf();CCreatureAction_ForcePushOutOf(CThingCreatureBase&);};
 -CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& thing):CCombatActionBase(thing,150,CSoundPair()),OnlyHitEnemies(false){}
 \ No newline at end of file
-+CCreatureAction_ForcePushOutOf::CCreatureAction_ForcePushOutOf(CThingCreatureBase& creature)
-+    : CCombatActionBase(creature, 150, CSoundPair())
-+    , OnlyHitEnemies(false)
-+{
-+}
++// Body: written in the class: FableWin.pdb has it in creature_modes.obj, straight behind its first user CModeChargeForcePush::FrameUpdate, and the ordinary functions of the class in creature_action_will.obj; no call reaches this copy.
++// Unit (account C, 2026-12-25): CModeChargeForcePush::FrameUpdate, its user, which has the body expanded in place (no code of its own).
++#include "../src/compiled/00/8d/NCreatureModeCModeChargeForcePush_FrameUpdate_008dff50.cpp"

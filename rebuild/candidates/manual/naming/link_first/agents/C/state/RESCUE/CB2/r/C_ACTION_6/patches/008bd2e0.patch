@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
-index d2d8c29..655f7cc 100644
+index d2d8c29..857a313 100644
 --- a/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
 +++ b/rebuild/src/compiled/00/8b/CCreatureActionBuildUpUnholyPowerSpell_CCreatureActionBuildUpUnholyPowerSpell_008bd2e0.cpp
-@@ -6,35 +6,29 @@
+@@ -6,35 +6,37 @@
  // Shape: the second argument is a CCharString passed BY VALUE (one dword in the argument area: retail passes its
  // address, `lea edx,[esp+14h]`, to the setter and destroys it in place before returning -- __fastcall callee-destroyed
  // by-value parameter, hence `ret 8` with a destructor call on the argument slot). No local string is built.
@@ -32,10 +32,9 @@ index d2d8c29..655f7cc 100644
 -    virtual void v00();
 -    CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName);   // Ego_r / FableWin signature (reference; plan 3 kit S2_07)
 -};
--
--CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName)
--    : CCombatActionBase(owner, 150, CSoundPair())
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++// 0x008BD390, the constructor of the derived class, stands in this file too (its row is a thin row of it): Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj,
++// and Fable.exe has this constructor expanded in place there.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
 +#define FABLE_RETAIL_DEF_CLASS_BASE
@@ -56,11 +55,19 @@ index d2d8c29..655f7cc 100644
 +#include "engine/CCreatureActionBase.h"
 +#include "engine/CCombatActionBase.h"
 +#include "engine/CCreatureAction_BuildUpUnholyPowerSpell.h"
++#include "engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h"
 +CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& creature, CCharString animation)
 +    : CCombatActionBase(creature, 150, CSoundPair())
++{
++    SetCombatAnimation(animation);
++}
+ 
+-CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& owner, CCharString animName)
+-    : CCombatActionBase(owner, 150, CSoundPair())
++CCreatureAction_ReleaseAndLoopUnholyPowerSpell::CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& creature)
++    : CCreatureAction_BuildUpUnholyPowerSpell(creature, CCharString("ST_RELEASE_LOOP_UNHOLY_POWER", -1))
  {
 -    SetCombatAnimation(animName);             // 0x008574D0
 -}
 \ No newline at end of file
-+    SetCombatAnimation(animation);
 +}

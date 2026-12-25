@@ -31,7 +31,6 @@
 #include "engine/CGameDefinitionManager.h"
 #include <stddef.h>
 extern "C" void* __cdecl malloc(size_t size);    // 0x00BFEA0E
-inline void* __cdecl operator new(size_t, void* place) { return place; }
 
 class CMainGameComponent;
 class CWorld;

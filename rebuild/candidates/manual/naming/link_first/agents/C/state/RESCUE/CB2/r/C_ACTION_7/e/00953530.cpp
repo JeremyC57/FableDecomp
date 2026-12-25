@@ -11,5 +11,5 @@
 //   owner-only base constructor: the literal converts to a CCharString temporary first, the CSoundPair comes back through
 //   the hidden pointer, the string dies after the base call, then the vtable store.
 // Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj, straight behind its first user CAIStateGroup_JackDragon::UpdateHover, and the ordinary functions of the class in combat_action_dragon.obj; no call reaches this copy.
-// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackDragon::UpdateHover 0x00951FB0, its user, which has the body expanded in place (no code of its own).
-#include "../src/compiled/00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp"
+// Unit (account C, 2026-12-25): the deleting destructor of the class, whose object makes this function too (no code of its own).
+#include "../src/compiled/00/95/CCreatureActionDragonHoverOutOf_scalardeletingdestructor_009539a0.cpp"

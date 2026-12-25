@@ -79,7 +79,11 @@ void CCreatureAction_KrakenRiseUp::Initialise()    // 0x00923CF0
 {
     CCombatActionBase::Initialise();
     CTCCreatureModeManager* modes;
-    PCreature->GetTC(&modes);
+    CThing& thing = *PCreature;   // the body of GetTC(&modes) written out: its unused copy would not be the one of 0x005CC447, which Fable.exe compiled for size
+    if (thing.HasTC(TCI_ENTITY_MODE_MANAGER)) {
+        CTCBase& component = thing.GetTC(TCI_ENTITY_MODE_MANAGER);
+        modes = GFDebugPDynamicCast(&component, (CTCCreatureModeManager*)0);
+    }
     modes->RemoveMode(0x54);
     CTCKraken* kraken;
     PCreature->GetTC(&kraken);
@@ -100,7 +104,11 @@ void CCreatureAction_KrakenReturnToWater::Initialise()    // 0x00923E10
 {
     CCombatActionBase::Initialise();
     CTCCreatureModeManager* modes;
-    PCreature->GetTC(&modes);
+    CThing& thing = *PCreature;   // the body of GetTC(&modes) written out: its unused copy would not be the one of 0x005CC447, which Fable.exe compiled for size
+    if (thing.HasTC(TCI_ENTITY_MODE_MANAGER)) {
+        CTCBase& component = thing.GetTC(TCI_ENTITY_MODE_MANAGER);
+        modes = GFDebugPDynamicCast(&component, (CTCCreatureModeManager*)0);
+    }
     modes->AddMode(0x54);
     CTCTargeted* targeted;
     PCreature->GetTC(&targeted);

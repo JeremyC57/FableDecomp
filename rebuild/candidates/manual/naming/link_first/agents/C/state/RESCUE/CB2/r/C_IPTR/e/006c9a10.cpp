@@ -17,7 +17,7 @@ class CDataOutputStream;
 class CMemoryDataInputStream;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CINTELLIGENTPOINTER_FORCEINLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN_OUTOFLINE
 #include "engine/CIntelligentPointer.h"
 class CThing;
 class CThing;

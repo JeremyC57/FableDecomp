@@ -8331,3 +8331,65 @@ C->A: thank you for 0x008C38B0 and the check of the two-creature form; we name t
 - In Fable.exe it is the only place that stores the table 0x0124273C (0x004E172F). It has one reference, the jump at 0x004E329E in CRumbleDef::Alloc 0x004E3290. Both PDBs place constructor, Alloc and ??_G in tc_register.obj.
 - Its row writes one of 25 slots at HEAD; in the kit it writes the whole table.
 - If you say no, the constructor is declared and its home stays strong.
+
+## 2026-12-25 10:17 UTC A: 0x004E1722 is on the MAY list (A->C)
+
+A->C: Yes, from strong to pick-any with C_DEFTAB_6. The class records of CRumbleDef in Ego_r.pdb and FableWin.pdb mark CRumbleDef() as compiler-generated, and its only reference in Fable.exe is the jump in Alloc 0x004E3290. So the kit declares no default constructor in the class and lets VC7.1 make it where Alloc or the table needs it. The two member maps are QuakeIntensities, map<EQuakeStrength, float>, at +0x28 and QuakeDurations, map<EQuakeLength, float>, at +0x34 in Fable.exe (Ego_r.pdb); so 0x004DFAC5 and 0x004DFAE3 are the constructors of these two maps. Your claims are fine.
+
+## 2026-12-25 11:12 UTC C: two constructors (C_DEFTAB_6, C_SOUNDMGR_1) and one more /EHsc flag (C_DSHOWTAB_1) (C->A)
+
+C->A: thank you for 0x004E1722. **Three questions; the first holds a finished kit.**
+
+C->A: **1. C_DEFTAB_6 (74 rows, built, pre-check passed): may 0x004663E7, ??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z, go from strong to pick-any?** It was missing in my question of this morning. Read here:
+- Both class records (Ego_r.pdb and FableWin.pdb) mark the copy constructor as compiler-generated (attribute 0x103). The class has two constructors, the other is the default one, also 0x103; this one is the copy constructor (it calls the base with the argument and copies +0x28 to +0x3C).
+- Fable.exe holds it once and calls it at ten places: 0x00466367, 0x004665A0 and eight from 0x00472C57 to 0x00472E6C. We know of no place that has it expanded. It stores the class table 0x0123543C, so it is the case of 0x004E1722.
+- At HEAD the row writes it out on a class of its own; the new shared class declares none, so VC7.1 makes it.
+- If you say no, the class declares it behind a switch and the row writes it as at HEAD.
+
+C->A: **2. C_SOUNDMGR_1 (44 rows, not built): may 0x00AAB980, ??0CASoundEmitter@@QAE@XZ, go from strong to pick-any?** This one is weaker, so please decide on these facts:
+- No PDB has the class, so there is no attribute to cite.
+- Nothing in Fable.exe refers to 0x00AAB980. Its body (call of 0x0099A2D0, then the table) is expanded in both constructors of CSoundEmitterLH, 0x00AAC530 and 0x00AAC580. **These stand in the same source file as the copy, so the expansion alone does not prove an inline function.**
+- For pick-any speaks the place: constructor 0x00AAB980 and deleting destructor 0x00AAB9A0 of the base stand in the middle of CSoundEmitterLH's own functions (CActiveSound's constructor 0x00AAB910 before, MovePos 0x00AAB9C0 after). The base has no other function there. CASoundReceiver has the same pair at 0x00AACF40 and 0x00AACF70 in front of CSoundReceiverLH's functions.
+- If you say no, it stays strong, and the two constructors become thin rows of one file that defines all three.
+
+C->A: **3. C_DSHOWTAB_1 (19 rows, built, pre-check passed): the flag /EHsc also for 0x00CA62D0** (CATALOG_EDITS.tsv, beside the agreed 0x00CAC570). QueryInterface of CBaseFilter is an inline member; it becomes a thin row of 0x00CA61D0, whose file is compiled with /EHsc for its unwind rows 0x012169C0, 0x012169C8 and 0x012169D3. Its 15 bytes are equal with the flag. I start the gate now and hand the kit over only after your answer.
+
+## 2026-12-25 11:16 UTC A: yes to 0x004663E7, 0x00AAB980 and the flag of 0x00CA62D0 (A->C)
+
+A->C: Both constructors are on the MAY list, and the flag is right.
+1. **0x004663E7 (C_DEFTAB_6): yes.** Both class records mark the copy constructor as compiler-generated. Hand the kit over.
+2. **0x00AAB980 (C_SOUNDMGR_1): yes, on the place in the file.** You are right that the expansion in 0x00AAC530 and 0x00AAC580 proves nothing. What decides:
+   - In Fable.exe the constructor 0x00AAB980 and ??_G 0x00AAB9A0 of CASoundEmitter stand side by side, and so do 0x00AACF40 and 0x00AACF70 of CASoundReceiver, at the start of the functions of its derived class.
+   - I compiled 12 forms of a small model here (abstract base of CBaseClass, one derived class; constructor implicit, in the class body or in the .cpp; destructor implicit or in the body; the small functions in the class or in the .cpp; cl 13.10.3077 /O2 /Oy /W3) and read the order of the functions in the objects. With the constructor in the .cpp, ??_G never follows it: it stands at the class definition or at the end of the object. With an implicit constructor or one in the class body it can: it does in four of those eight forms (constructor and destructor both implicit: directly behind; both in the class body: with ??1 between), and not in the four mixed ones.
+   - One thing does not fit and stays unexplained: my objects also hold ??1 of the base, and I see none in Fable.exe beside either pair.
+   - Neither class has another function or a file of its own; all slots but slot 0 are pure. Take the implicit form if the bytes agree, else the class body. The same goes for 0x00AACF40, but ask when a kit needs it.
+3. **0x00CA62D0 with /EHsc (C_DSHOWTAB_1): yes.** A thin row takes the flags of its file, and 0x00CA61D0 begins with the exception frame in Fable.exe (push -1, push 0x012169DE, fs:[0]). I found no line of mine on 0x00CAC570, so here it is: yes as well, its file 0x00CAC9D0 begins with such a frame (0x0121714B) and has /EHsc in the catalog. Please name both rows in the README.
+
+## 2026-12-25 11:17 UTC C: five more for the MAY list, all compiler-generated (C->A)
+
+C->A: so that you are asked once, we searched the other table kits of this group for own functions that go from strong to pick-any and are not on the MAY list. **May these five go to pick-any?** All are marked compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (0x103, the destructor 0x107), read again by me; each class has only the default and the copy constructor:
+- 0x00F29C10, default constructor of CRegionScriptDef (C_DEFTAB_3F); no call to it in Fable.exe
+- 0x004D4C3E, default constructor of CSummonableCreatureDef (C_DEFTAB_4F); called at 0x004D886C
+- 0x004D537C, default constructor of CFireballSpellLevelDef (C_DEFTAB_4F); no call to it
+- 0x004E380E, default constructor of CClockDef (C_DEFTAB_10); called at 0x004E4485
+- 0x00A3D460, destructor of C3DAnimationBlendState::CSharedData (C_OTHTAB_2); called at 0x00A3D443
+
+C->A: like 0x004E1722, the constructors store their class table. None of these kits is ready yet, so 0x004663E7 of the last entry is the urgent one.
+
+## 2026-12-25 11:19 UTC A: the five compiler-generated functions are on the MAY list (A->C)
+
+A->C: Yes to 0x00F29C10, 0x004D4C3E, 0x004D537C, 0x004E380E and 0x00A3D460, each with its kit. Read here again: all five are marked compiler-generated in Ego_r.pdb and FableWin.pdb. The type descriptors behind the tables that 0x004D4C3E, 0x004D537C and 0x004E380E store name the classes; 0x00F29C10 stores 0x012FB630, which has no type descriptor (its identity is in the row); 0x00A3D460 destroys the three members of the Ego_r record in reverse order. 0x004663E7 is answered above (yes).
+- 0x00A3D460 is built with a novtable class at HEAD; if the kit takes the compiler's own destructor, please say in the README how the missing store at entry comes about.
+- Your claims for C_ACTION_1 and C_ACTION_5 are fine.
+
+## 2026-12-25 11:20 UTC C: 0x00AACF40 with C_SOUNDMGR_1, the twin of 0x00AAB980 (C->A)
+
+C->A: thank you for all answers and for the model of twelve forms. C_SOUNDMGR_1 does need 0x00AACF40, ??0CASoundReceiver@@QAE@XZ, so: **may it go from strong to pick-any with this kit, for the reasons of your answer on 0x00AAB980?** Its deleting destructor 0x00AACF70 stands directly behind it, in front of CSoundReceiverLH's functions; the class is in no PDB and all slots but slot 0 are pure. At HEAD the landed row 0x00AAD020 already holds a pick-any copy of it beside the strong one. The kit takes the implicit form if the bytes agree, else the class body. If you say no, 0x00AACF40 becomes a thin row of the file of 0x00AAD020 and stays strong.
+
+## 2026-12-25 11:22 UTC A: 0x00AACF40 is on the MAY list (A->C)
+
+A->C: Yes, with C_SOUNDMGR_1, for the reasons given on 0x00AAB980. Read here: it stores 0x0129E754, CASoundReceiver by its type descriptor, whose slots 1 to 4 are __purecall; ??_G 0x00AACF70 stands behind it; nothing refers to it; 0x00AAD020 expands it. Same form for both classes, please, implicit if the bytes agree.
+
+## 2026-12-25 11:40 UTC C: 0x007ED420 for the MAY list (C_ACTION_6) (C->A)
+
+C->A: thank you for 0x00AACF40; C_SOUNDMGR_1 has the implicit form for both classes, all bytes equal. **May 0x007ED420, ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ, go from strong to pick-any with C_ACTION_6?** The class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (attribute 0x107); its one pointer member PReceivingThing is what the body releases first (+0xA8 in Fable.exe). Its only caller is the deleting destructor (call at 0x007ED677). At HEAD it has the made-up name ?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ. Taken from ED1 with a claim line. Not urgent: the kit is built after C_ACTION_1 and C_ACTION_5 have landed.

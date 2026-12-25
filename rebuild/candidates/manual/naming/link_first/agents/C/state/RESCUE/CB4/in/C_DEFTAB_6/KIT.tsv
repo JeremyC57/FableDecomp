@@ -2,6 +2,12 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00466426	NAMES	self	self	hand_port	?GetSizeofClass@CDialogueLayerDef@NSpeechGainManager@@UAEKXZ	00466426	
 0046642a	NAMES	self	self	hand_port	??_GCDialogueLayerDef@NSpeechGainManager@@UAEPAXI@Z	0046642a	
 004d8427	NAMES	self	self	hand_port	??_GCShopItemDef@@UAEPAXI@Z	004d8427	
+004dbcb0	NAMES	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeStrength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z	004dbcb0	
+004dbcfd	NAMES	self	self	hand_port	??0?$_Rb_tree_base@U?$pair@$$CBW4EQuakeLength@@M@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@2@@std@@QAE@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z	004dbcfd	
+004dd583	NAMES	self	self	hand_port	??0?$_Rb_tree@W4EQuakeStrength@@U?$pair@$$CBW4EQuakeStrength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@U?$less@W4EQuakeStrength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeStrength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@1@@Z	004dd583	
+004dd5c4	NAMES	self	self	hand_port	??0?$_Rb_tree@W4EQuakeLength@@U?$pair@$$CBW4EQuakeLength@@M@std@@U?$_Select1st@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@U?$less@W4EQuakeLength@@@3@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@ABU?$less@W4EQuakeLength@@@1@ABV?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@1@@Z	004dd5c4	
+004dfac5	NAMES	self	self	hand_port	??0?$map@W4EQuakeStrength@@MU?$less@W4EQuakeStrength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeStrength@@M@std@@@3@@std@@QAE@XZ	004dfac5	
+004dfae3	NAMES	self	self	hand_port	??0?$map@W4EQuakeLength@@MU?$less@W4EQuakeLength@@@std@@V?$allocator@U?$pair@$$CBW4EQuakeLength@@M@std@@@3@@std@@QAE@XZ	004dfae3	
 004e069f	NAMES	self	self	hand_port	?Copy@CShopItemDef@@UAEXPBVCDefClassBase@@@Z	004e069f	
 004e9c39	NAMES	self	self	hand_port	??$_Construct@VCShopItemDef@@V1@@std@@YIXPAVCShopItemDef@@ABV1@@Z	004e9c39	
 004eac59	NAMES	self	self	hand_port	??_GCPrizeScoreDef@@UAEPAXI@Z	004eac59	

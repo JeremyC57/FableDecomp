@@ -1,4 +1,7 @@
 address	family	kind	side	route	target_spelling	owner_rows	flags
+00cac640	C_DSHOWTAB_1	self	self	hand_port	?Alloc@CMemAllocator@@MAEJXZ	00cac640	
+00cac170	C_DSHOWTAB_1	self	self	hand_port	?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	00cac170	
+00cabf70	C_DSHOWTAB_1	self	self	hand_port	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	00cabf70	
 00ca61d0	C_DSHOWTAB_1	self	self	hand_port	??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	00ca61d0	
 00ca62d0	C_DSHOWTAB_1	self	self	hand_port	?QueryInterface@CBaseFilter@@UAGJABU_GUID@@PAPAX@Z	00ca62d0	
 00ca7360	C_DSHOWTAB_1	self	self	hand_port	??0CBaseVideoRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	00ca7360	

@@ -1,0 +1,63 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Initialise_00923fd0.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Initialise_00923fd0.cpp
+index 5aca868..323421f 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Initialise_00923fd0.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Initialise_00923fd0.cpp
+@@ -1,6 +1,5 @@
+ // CCreatureAction_KrakenLowAttackLoop::Initialise() -- on the first loop (LoopNum 0) switch off the kraken's head tracking; then the base Initialise
+-// Leaf: ?Initialise@
+-// Plan phase 3 (2026-11-04), CVectorMap wave: the local CVectorMap / CKeyPairCompareLess / CArray / STLport stand-ins replaced by the shared engine/CVectorMap.h (Ego_r: CVectorMap<K,V,CompareType> derives CArray<pair<K,V> >, Compare +0x0C, Dirty +0x0D); map ends read through the inherited end(). Also: re-padded by-value maps +8.
++// Leaf: ?Initialise@CCreatureAction_KrakenLowAttackLoop@?A0x@@UAEXXZ
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923FD0, length 105 bytes (+ int3 padding), vtable slot 12 of 0x01290C64
+ // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackLoop`; FableWin.pdb ?Initialise@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UAEXXZ).
+ // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (inlined
+@@ -9,45 +8,7 @@
+ // base call; the present arm duplicates the tail).
+ // Layout: Ego_r.pdb Interrupt / LoopNum +0x12c / +0x130, retail +0x114 / +0x118 (landed ctor 0x009255E0); CTCKraken
+ // HeadTrackTarget +0x51 (PDB +0x61).
+-#include "fable_compiler.h"
+-class CTCBase;
+-#define FABLE_RETAIL_CTHING_GETTC_EXPANDED
+-#include "engine/CThing.h"
+-#include "engine/CVectorMap.h"
+-typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceType, CTCBase*> > CInterfaceMap;
+-
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-
+-class CTCKraken { public:                              // interface type 0xe2 component
+-    unsigned char _pad00[0x51];
+-    bool          HeadTrackTarget;              // +0x51 (PDB +0x61)
+-};
+-
+-class CCombatActionBase { public:                      // retail sizeof 0x114
+-    virtual void v00();
+-    virtual void Initialise();                  // 0x00857520 (slot 12)
+-    unsigned char           _pad04[4];          // +0x04
+-    CIntelligentPointer<CThing> PCreature;          // +0x08 CIntelligentPointer<CThingCreatureBase>
+-    unsigned char           _pad10[0x114 - 0x10];
+-    FABLE_FORCEINLINE CTCKraken* GetKraken() const
+-    {
+-        CTCKraken* kraken;
+-        PCreature.Get()->GetTC(TCI_KRAKEN, &kraken);
+-        return kraken;
+-    }
+-};
+-struct CCreatureAction_KrakenLowAttackLoop : CCombatActionBase {   // vtable 0x01290C64
+-    bool Interrupt;                             // +0x114 (PDB +0x12c)
+-    long LoopNum;                               // +0x118 (PDB +0x130)
+-    virtual void Initialise();
+-};
+-
+-void CCreatureAction_KrakenLowAttackLoop::Initialise()
+-{
+-    if (LoopNum == 0)
+-        GetKraken()->HeadTrackTarget = false;
+-    CCombatActionBase::Initialise();
+-}
+\ No newline at end of file
++// File: the class is private to one source file: the anonymous namespace of ai_state_group_kraken_attack.obj (Ego_r.pdb; ?A0xe2035276 in Ego_r, FableWin and Ego_d.pdb,
++//   ?A0x29922355 in the RTTI of Fable.exe).
++// TU: thin row of 0x00923CD0, which holds the functions of the namespace. No code of its own.
++#include "../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp"

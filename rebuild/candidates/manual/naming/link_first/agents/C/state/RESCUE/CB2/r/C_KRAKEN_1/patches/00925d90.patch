@@ -1,0 +1,53 @@
+diff --git a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
+index af6d7f3..83a75bf 100644
+--- a/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
++++ b/rebuild/src/compiled/00/92/CCreatureActionKrakenLowAttackLoop_Clone_00925d90.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_KrakenLowAttackLoop::Clone() const -- new CCreatureAction_KrakenLowAttackLoop(*this): the implicit copy constructor inline (CCombatActionBase copy, vtable, Interrupt, LoopNum)
+-// Leaf: ?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x
++// Leaf: ?Clone@CCreatureAction_KrakenLowAttackLoop@?A0x@@UBEPAVCCreatureActionBase@@XZ
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00925D90, 71 bytes, thiscall, plain `ret`.
+ // Identity (proven): vtable 0x01290C64 slot 11 (the Clone slot; 0x01290C90 is this function's only reference), RTTI
+ //   .?AVCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@ (rtti-vtables.tsv; anonymous namespace of the kraken TU), and the
+@@ -12,35 +12,10 @@
+ // Callees: operator new 0x00BFEA1A, CCombatActionBase::CCombatActionBase(const CCombatActionBase&) 0x0062F3B0.
+ // Layout: Ego_r.pdb members Interrupt (bool, retail +0x114: `mov al` byte copy) and LoopNum (long, retail +0x118); the
+ //   landed constructor 0x009255E0 (`(CThingCreatureBase&, CThing&, long, bool)`, Ego_r ??0..@@QAE@AAVCThingCreatureBase@@AAVCThing@@J_N@Z)
+-//   stores the long argument at +0x118 and the bool at +0x114, i.e. LoopNum and Interrupt. No engine header exists for the
+-//   anonymous-namespace class, and engine/CCreatureActionBase.h flattens the vptr into a data member, so the base chain
+-//   is the landed CCreatureAction_TentacleStrikeLoop::Clone model (0x008CFB70) over the same offsets.
++//   stores the long argument at +0x118 and the bool at +0x114, i.e. LoopNum and Interrupt.
+ // Shape (family K037): `return new X(*this);` with X's implicit copy constructor inlined; null-tested allocation. The class
+ //   is defined in `namespace { }` (the vftable store references Clone, so the virtual body is emitted; leaf by prefix).
+-class CCreatureActionBase {                                  // retail sizeof 0xA8 (Ego_r.pdb 0xB4)
+-public:
+-    virtual ~CCreatureActionBase();
+-    virtual CCreatureActionBase* Clone() const = 0;          // slot 11
+-};
+-class CCombatActionBase : public CCreatureActionBase {       // retail sizeof 0x114 (Ego_r.pdb 0x12C)
+-public:
+-    CCombatActionBase(const CCombatActionBase& other);      // 0x0062F3B0
+-private:
+-    unsigned char _body[0x114 - 4];
+-};
+-
+-namespace {
+-
+-class CCreatureAction_KrakenLowAttackLoop : public CCombatActionBase {   // vtable 0x01290C64
+-public:
+-    virtual CCreatureActionBase* Clone() const;
+-    bool Interrupt;                                          // +0x114
+-    long LoopNum;                                            // +0x118
+-};
+-
+-CCreatureActionBase* CCreatureAction_KrakenLowAttackLoop::Clone() const
+-{
+-    return new CCreatureAction_KrakenLowAttackLoop(*this);
+-}
+-
+-}   // namespace
+\ No newline at end of file
++// File: the class is private to one source file: the anonymous namespace of ai_state_group_kraken_attack.obj (Ego_r.pdb; ?A0xe2035276 in Ego_r, FableWin and Ego_d.pdb,
++//   ?A0x29922355 in the RTTI of Fable.exe).
++// TU: thin row of 0x00923CD0, which holds the functions of the namespace. No code of its own.
++#include "../src/compiled/00/92/CCreatureActionKrakenLowAttackInto_OnAnimationLoaded_00923cd0.cpp"

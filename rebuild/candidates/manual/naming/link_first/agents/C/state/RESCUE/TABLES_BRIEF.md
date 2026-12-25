@@ -141,3 +141,5 @@ A script that holds lanes/trial.lock must not call another script that takes it 
 
 ## Before every build: no landed row outside the kit may use a name the kit retires (2026-12-25, main; script by CB2)
 `bash /tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/prekit.sh FOLDER` (absolute folder with in.txt = the rows, and HAND0.tsv = address, old name, new name, tab-separated). It has to say "other names 0" and "groups to look at 0"; each row it names joins the kit, or main accepts it. It takes about a minute and changes nothing.
+
+**gone_scan.py: tables that a row stops writing** (CB1, 2026-12-25; before each table build, with newhdr.py). When a destructor or a caller no longer writes a table that it wrote at HEAD, gate step 6 wants a VT_GONE.tsv line with a row, in the kit or landed, that writes the table WHOLE; a constructor that still writes one slot does not count. `python3 /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/r/gone_scan.py KIT...` (kits of CB4's lane; reads in/KIT/rows.txt, in/KIT/VT_GONE.tsv and qk/KIT/c/ROW.n.obj) prints LINE = add this VT_GONE.tsv line, NONE = no whole writer: that writer comes into the kit, or its kit lands first.

@@ -1,0 +1,340 @@
+## 00a3e330 obj_old
+GATE2 OK
+## 00a3e330 obj
+GATE2 OK
+## 00a3e350 obj_old
+GATE2 OK
+## 00a3e350 obj
+GATE2 OK
+## 00a3e380 obj_old
+GATE2 OK
+## 00a3e380 obj
+GATE2 OK
+## 00a3e3c0 obj_old
+GATE2 OK
+## 00a3e3c0 obj
+GATE2 OK
+## 00a3e480 obj_old
+GATE2 OK
+## 00a3e480 obj
+GATE2 OK
+## 00a3e4b0 obj_old
+GATE2 OK
+## 00a3e4b0 obj
+GATE2 OK
+## 00a3e800 obj_old
+GATE2 OK
+## 00a3e800 obj
+GATE2 OK
+## 00a3eb60 obj_old
+GATE2 OK
+## 00a3eb60 obj
+GATE2 OK
+## 00a3ebf0 obj_old
+GATE2 OK
+## 00a3ebf0 obj
+GATE2 OK
+## 00a3ec30 obj_old
+GATE2 OK
+## 00a3ec30 obj
+GATE2 OK
+## 00a3ec90 obj_old
+GATE2 OK
+## 00a3ec90 obj
+GATE2 OK
+## 00a3ecb0 obj_old
+GATE2 OK
+## 00a3ecb0 obj
+GATE2 OK
+## 00a3ede0 obj_old
+00a3ede0.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 1 BAD notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a3e430 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 53, 1 emitted (our table is short)
+GATE2 BAD
+## 00a3ede0 obj
+00a3ede0.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 54 OK notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00a3ef00 obj_old
+00a3ef00.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 BAD notes 1
+  0 BAD 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00a3f960 ?v01@CAllocator@LHA@@UAEXXZ want ?vfunc_1@CBBBSoundAllocator@@QAEPAXPAX@Z
+  2 BAD 00a3f970 ?v02@CAllocator@LHA@@UAEXXZ want ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
+00a3ef00.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 BAD notes 1
+  0 BAD 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00a3f990 ?v01@CAllocator@LHA@@UAEXXZ want ?vfunc_1@CBBBSoundPhysicalAllocator@@QAEPAXPAX@Z
+  2 BAD 00a3f9a0 ?v02@CAllocator@LHA@@UAEXXZ want ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z
+00a3ef00.obj ??_7CLHFileManager@@6B@ retail 0129d2b4 slots 2 BAD notes 1
+  0 BAD 00aab7d0 ??_ECLHFileManager@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00aab7a0 ?v01@CFileManager@LHA@@UAEXXZ want ?CreateFile1@CLHFileManager@@UAEPAVCLHFile@@PBD@Z
+00a3ef00.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 1 BAD notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a3e430 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 53, 1 emitted (our table is short)
+GATE2 BAD
+## 00a3ef00 obj
+00a3ef00.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3ef00.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 BAD notes 0
+  0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00a3f960 ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z want ?vfunc_1@CBBBSoundAllocator@@QAEPAXPAX@Z
+  2 BAD 00a3f970 ?Free@CBBBSoundAllocator@@UAEXPAX@Z want ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
+00a3ef00.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 BAD notes 0
+  0 OK 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+  1 BAD 00a3f990 ?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z want ?vfunc_1@CBBBSoundPhysicalAllocator@@QAEPAXPAX@Z
+  2 BAD 00a3f9a0 ?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z want ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z
+00a3ef00.obj ??_7CLHFileManager@@6B@ retail 0129d2b4 slots 2 OK notes 0
+00a3ef00.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 54 OK notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 BAD
+## 00a3ff60 obj_old
+GATE2 OK
+## 00a3ff60 obj
+GATE2 OK
+## 00a40bd0 obj_old
+GATE2 OK
+## 00a40bd0 obj
+GATE2 OK
+## 00a41a50 obj_old
+00a41a50.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 1 BAD notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00a3e430 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 53, 1 emitted (our table is short)
+GATE2 BAD
+## 00a41a50 obj
+00a41a50.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 54 OK notes 0
+  0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aab7a0 obj_old
+GATE2 OK
+## 00aab7a0 obj
+GATE2 OK
+## 00aab7d0 obj_old
+GATE2 OK
+## 00aab7d0 obj
+GATE2 OK
+## 00aab980 obj_old
+00aab980.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 2 BAD notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00bfea08 ?v00@CASoundEmitter@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00aab980 obj
+00aab980.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aab980.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00aab9a0 obj_old
+GATE2 OK
+## 00aab9a0 obj
+00aab9a0.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aab9a0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00aac4f0 obj_old
+00aac4f0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+  1 BAD 00aaba00 ?StopAllSamples@CSoundEmitterLH@@UAEXXZ want ?Activate@CSoundEmitterLH@@UAEXXZ
+  RETAIL_LONGER next dword 00aaba10 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
+GATE2 BAD
+## 00aac4f0 obj
+00aac4f0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aac530 obj_old
+00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 1 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00aaba00 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 1 emitted (our table is short)
+GATE2 BAD
+## 00aac530 obj
+00aac530.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00aac580 obj_old
+00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  1 BAD 00aaba00 ?v00@CSoundEmitterLH@@UAEXXZ want ?Activate@CSoundEmitterLH@@UAEXXZ
+  RETAIL_LONGER next dword 00aaba10 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
+GATE2 BAD
+## 00aac580 obj
+00aac580.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
+00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
+  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00aacea0 obj_old
+00aacea0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+  1 BAD 00aaba00 ?StopAllSamples@CSoundEmitterLH@@UAEXXZ want ?Activate@CSoundEmitterLH@@UAEXXZ
+  RETAIL_LONGER next dword 00aaba10 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
+GATE2 BAD
+## 00aacea0 obj
+00aacea0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
+## 00aacf40 obj_old
+00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 2 BAD notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00bfea08 ?v00@CASoundReceiver@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00aacf40 obj
+00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aacf70 obj_old
+GATE2 OK
+## 00aacf70 obj
+00aacf70.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aacf90 obj_old
+GATE2 OK
+## 00aacf90 obj
+GATE2 OK
+## 00aacfa0 obj_old
+GATE2 OK
+## 00aacfa0 obj
+GATE2 OK
+## 00aad020 obj_old
+00aad020.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 2 BAD notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+  1 BAD 00aad060 ?v00@CSoundReceiverLH@@UAEXXZ want ?vfunc_1@CSoundReceiverLH@@UAEXABVC3DVector@@@Z
+  RETAIL_LONGER next dword 00aacf90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 2 emitted (our table is short)
+GATE2 BAD
+## 00aad020 obj
+00aad020.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aad020.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00aad060 obj_old
+GATE2 OK
+## 00aad060 obj
+GATE2 OK
+## 00aad090 obj_old
+GATE2 OK
+## 00aad090 obj
+GATE2 OK
+## 00aad0d0 obj_old
+GATE2 OK
+## 00aad0d0 obj
+00aad0d0.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
+  0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aad0d0.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00add0e0 obj_old
+00add0e0.obj ??_7CFile@@6B@ retail 0129f06c slots 1 BAD notes 0
+  BOUND 0129f06c from the landed bindings; stored by the instruction at 00add0d0, 00add0e8, 00add122
+  BAD the type descriptor in front of 0129f06c names CFile@LHA@@
+  0 BAD 00bfea08 ??_ECFile@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD
+## 00add0e0 obj
+00add0e0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add0e0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK
+## 00add160 obj_old
+GATE2 OK
+## 00add160 obj
+GATE2 OK
+## 00add190 obj_old
+GATE2 OK
+## 00add190 obj
+GATE2 OK
+## 00add1f0 obj_old
+00add1f0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 1 BAD notes 0
+  0 BAD 00bfea08 ?v00@CFile@LHA@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+00add1f0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 1 BAD notes 0
+  0 BAD 00add160 ?v00@CFile@LHA@@UAEXXZ want ?GetSize@CLHFile@@UAE_NPAK@Z
+  RETAIL_LONGER next dword 00add240 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD
+## 00add1f0 obj
+00add1f0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add1f0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK
+## 00add240 obj_old
+00add240.obj ??_7CLHFileCompletionCallback@@6B@ retail 0129f084 slots 3 OK notes 0
+  0 OK 00add5d0 ??_ECLHFileCompletionCallback@@UAEPAXI@Z ??_G bytes EQ (30)
+00add240.obj ??_7CThreadedFileCallback@@6B@ retail 0129b388 slots 3 OK notes 0
+  0 OK 009bdc30 ??_ECThreadedFileCallback@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 00564d58 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00add240 obj
+00add240.obj ??_7CLHFileCompletionCallback@@6B@ retail 0129f084 slots 3 OK notes 0
+  0 OK 00add5d0 ??_ECLHFileCompletionCallback@@UAEPAXI@Z ??_G bytes EQ (30)
+00add240.obj ??_7CThreadedFileCallback@@6B@ retail 0129b388 slots 3 OK notes 0
+  0 OK 009bdc30 ??_ECThreadedFileCallback@@UAEPAXI@Z ??_G bytes EQ (30)
+  END next dword 00564d58 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00add330 obj_old
+GATE2 OK
+## 00add330 obj
+GATE2 OK
+## 00add380 obj_old
+00add380.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add380.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
+  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00add380 obj
+00add380.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add380.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
+  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00add4a0 obj_old
+00add4a0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add4a0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
+  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00add4a0 obj
+00add4a0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add4a0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
+  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+GATE2 BAD
+## 00add5f0 obj_old
+00add5f0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 1 BAD notes 1
+  0 BAD 00bfea08 ??_ECFile@LHA@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+00add5f0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 1 BAD notes 1
+  0 BAD 00add160 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (86; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00add240 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 4, 1 emitted (our table is short)
+GATE2 BAD
+## 00add5f0 obj
+00add5f0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
+  4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00add5f0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK
+## 00c087c0 obj_old
+GATE2 OK
+## 00c087c0 obj
+GATE2 OK
+## 00c08800 obj_old
+GATE2 OK
+## 00c08800 obj
+GATE2 OK

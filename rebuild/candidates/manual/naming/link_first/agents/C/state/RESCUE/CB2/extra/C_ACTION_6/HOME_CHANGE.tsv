@@ -2,3 +2,4 @@ address	from	to	rule
 008e4800	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in creature_modes.obj, the object of its user CModeChargeForcePush::FrameUpdate, and Initialise in creature_action_will.obj (home_change.py MAY list)
 00953750	NODUPLICATES	ANY	constructor written in the class: FableWin.pdb has it in ai_state_group_dragon.obj, the object of its user UpdateHover, and Initialise in combat_action_dragon.obj (home_change.py MAY list)
 0074dd20	NODUPLICATES	ANY	constructor written in the class: expanded in place in 0x008EC700 (combat_action_undead.obj), its own copy in tc_creature_generator.obj (two PDBs) (home_change.py MAY list)
+008c38b0	NODUPLICATES	ANY	constructor written in the class: expanded in place in 0x00974110 (ai_state_group_jack_of_blades_stage1.obj), its own copy in combat_action_rival_heroes.obj (two PDBs) (home_change.py MAY list)

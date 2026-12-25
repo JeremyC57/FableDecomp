@@ -12,3 +12,6 @@ owner	old	new	target
 00cad300	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300
 00cb1f20	?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	00cb1f20
 00cac570	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	??0CBaseAllocator@@QAE@PAGPAUIUnknown@@PAJHH@Z	00cac570
+00cabf70	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	??0CEnumMediaTypes@@QAE@PAVCBasePin@@PAV0@@Z	00cabf70
+00cac170	?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	00cac170
+00cac640	?Alloc@CMemAllocator@@MAEJXZ	?Alloc@CMemAllocator@@MAEJXZ	00cac640

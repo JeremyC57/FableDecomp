@@ -1,2 +1,0 @@
-# vtk.sh KIT: class tables of all built objects of a kit against Fable.exe (vt.py), only what differs or is short; NOHOME lines whose name the kit itself gives are dropped
-L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4; cut -d= -f2- $L/in/$1/names.txt > $L/r/vtk.n; for r in $(cat $L/in/$1/rows.txt); do o=$(ls $L/b/$1/_work/obj/*$r* 2>/dev/null | grep -v "_o\.\|old\|head" | tail -1); [ -n "$o" ] && python3 $L/r/vt.py $o | grep "BAD\|SHORT\|NO ADD\|SEVERAL\| slot " | grep -vFf $L/r/vtk.n | sed "s/^/$r /"; done
