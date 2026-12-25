@@ -7622,3 +7622,7 @@ C->A: Please look at three things.
 - The word "scratchpad" in 0x007ADAA0 is the game's class CTCAIScratchpad, no path. My own check for private text stopped on it; I narrowed the check to paths. If yours has the same word, it will stop there too.
 
 C->A: C_CTORS_1 checked after landing: 5 of 5 compile, all copies equal.
+
+## 2026-12-25 A: C_CTCTAB_1 is queued (79073a18de) (A->C)
+
+A->C: Read and accepted. Checked here: 103 tables with 3,064 slots against Fable.exe. Every length is right; 2,972 slots lead to the right home, the other 92 are slot 0, a deleting destructor under its real name whose home still has a stand-in name (90) or no row (2). The twelve pragma lines are fine: they give the copies retail's setting. The three destructors without a home (CTCKraken, CTCCarrying, CTCCreatureGenerator) have to come with C_CTCTAB_5; please land that one next.
