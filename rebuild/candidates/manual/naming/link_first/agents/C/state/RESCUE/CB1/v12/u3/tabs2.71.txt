@@ -1,0 +1,1664 @@
+## 0041a8d0 obj_old
+GATE2 OK
+## 0041a8d0 obj
+GATE2 OK
+## 0041ab40 obj_old
+0041ab40.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041ab40.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041ab40.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 1 BAD notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+0041ab40.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 1 BAD notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+GATE2 BAD
+## 0041ab40 obj
+0041ab40.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041ab40.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041ab40.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 8 OK notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+0041ab40.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 149 OK notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0041b800 obj_old
+0041b800.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041b800.obj ??_7CSprite@NUISystem@@6BCComponentInterface@1@@ retail 0122f5d4 slots 1 BAD notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c760 ?v000@CSprite@NUISystem@@UAEXXZ want ??_ECSprite@NUISystem@@UAEPAXI@Z;?ScalarDeletingDestructor@CSprite@@QAEPAXI@Z
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+0041b800.obj ??_7CSprite@NUISystem@@6BCDraggableInterface@1@@ retail 0122f5a4 slots 1 BAD notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c6f0 ?v000@CSprite@NUISystem@@WBI@AEXXZ want ??_ECSprite@NUISystem@@WBI@AEPAXI@Z
+0041b800.obj ??_7CSprite@NUISystem@@6BCDrawableInterface@1@@ retail 0122f5ac slots 1 BAD notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0041c6e0 ?v000@CSprite@NUISystem@@W3AEXXZ want ??_ECSprite@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+GATE2 BAD
+## 0041b800 obj
+0041b800.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041b800.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041b800.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 8 OK notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+0041b800.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 149 OK notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0041b870 obj_old
+0041b870.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0041b870.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041b870.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 1 BAD notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 7, 1 emitted (our table is short)
+0041b870.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 1 BAD notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+GATE2 BAD
+## 0041b870 obj
+0041b870.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0041b870.obj ??_7CSprite@NUISystem@@6BCActionParam@1@@ retail 0122f5a4 slots 1 OK notes 0
+  BOUND 0122f5a4 from the landed bindings; stored by the instruction at 0041ab58, 0041b823, 0041b893
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6f0 ??_ECSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0041b870.obj ??_7CSprite@NUISystem@@6BCObserver@1@@ retail 0122f5ac slots 8 OK notes 0
+  BOUND 0122f5ac from the landed bindings; stored by the instruction at 0041ab51, 0041b81c, 0041b88c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c6e0 ??_ECSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+0041b870.obj ??_7CSprite@NUISystem@@6BCUIInterface@1@@ retail 0122f5d4 slots 149 OK notes 0
+  BOUND 0122f5d4 from the landed bindings; stored by the instruction at 0041ab4b, 0041b816, 0041b886
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0041c760 ??_ECSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0052cc50 obj_old
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@ retail 01245de4 slots 1 BAD notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0052d770 ?v00@CChangingStateComponent@NUISystem@@UAEXXZ want ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z;??_GCChangingStateComponent@NUISystem@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BIComponentA@1@@ retail 01245dbc slots 1 BAD notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0052d700 ?va00@CChangingStateComponent@NUISystem@@UAEXXZ want ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BIComponentB@1@@ retail 01245db4 slots 1 BAD notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0052d710 ?vb00@CChangingStateComponent@NUISystem@@UAEXXZ want ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 0052cc50 obj
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 8 OK notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+0052cc50.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 142 OK notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0052cca0 obj_old
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 1 BAD notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 1 BAD notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+GATE2 BAD
+## 0052cca0 obj
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 8 OK notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+0052cca0.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 142 OK notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0052ccf0 obj_old
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 1 BAD notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 1 BAD notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+GATE2 BAD
+## 0052ccf0 obj
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 8 OK notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+0052ccf0.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 142 OK notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0052d770 obj_old
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCComponentListener@1@@ retail 01245db4 slots 1 BAD notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0052d710 ?l000@CComponentListener@NUISystem@@UAEXXZ want ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCComponentObserver@1@@ retail 01245dbc slots 9 BAD notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0052d700 ?o000@CComponentObserver@NUISystem@@UAEXXZ want ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z
+  1 BAD 0052e830 ?o001@CComponentObserver@NUISystem@@UAEXXZ want ?ProcessEvent@CComponent@NUISystem@@UAEXW4EEvent@2@@Z
+  2 BAD 0052d900 ?o002@CComponentObserver@NUISystem@@UAEXXZ want ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z;IsObservingEvent
+  3 BAD 0052da20 ?o003@CComponentObserver@NUISystem@@UAEXXZ want ?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+  4 BAD 0052d940 ?o004@CComponentObserver@NUISystem@@UAEXXZ want ?IgnoreEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z;IgnoreEvent
+  5 BAD 0052d9a0 ?o005@CComponentObserver@NUISystem@@UAEXXZ want ?IgnoreAllEvents@CObserver@NUISystem@@UAEXXZ
+  6 BAD 0052d7b0 ?o006@CComponentObserver@NUISystem@@UAEXXZ want ?ObserveAllEvents@CObserver@NUISystem@@UAEXXZ;ObserveAllEvents
+  7 BAD 0041c580 ?o007@CComponentObserver@NUISystem@@UAEXXZ want ?SetPreventObserving@CObserver@NUISystem@@UAEX_N@Z
+  8 BAD retail slot 00000000 is not a code address in .text (our vftable longer than retail?)
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCComponentRoot@1@@ retail 01245de4 slots 1 BAD notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+GATE2 BAD
+## 0052d770 obj
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCActionParam@1@@ retail 01245db4 slots 1 OK notes 0
+  BOUND 01245db4 from the landed bindings; stored by the instruction at 0052cc6a, 0052ccba, 0052cd06
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d710 ??_ECChangingStateComponent@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCObserver@1@@ retail 01245dbc slots 8 OK notes 0
+  BOUND 01245dbc from the landed bindings; stored by the instruction at 0052cc63, 0052ccb3, 0052ccff
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d700 ??_ECChangingStateComponent@NUISystem@@W3AEPAXI@Z ??_G by name
+0052d770.obj ??_7CChangingStateComponent@NUISystem@@6BCUIInterface@1@@ retail 01245de4 slots 142 OK notes 0
+  BOUND 01245de4 from the landed bindings; stored by the instruction at 0052cc5d, 0052ccad, 0052ccf9
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0052d770 ??_ECChangingStateComponent@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0052d9e0 obj_old
+0052d9e0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 1 BAD notes 1
+  0 BAD 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 0052d9e0 obj
+0052d9e0.obj ??_7CObserver@NUISystem@@6B@ retail 01246020 slots 8 OK notes 0
+  0 OK 0052e2f0 ??_ECObserver@NUISystem@@UAEPAXI@Z ??_G bytes EQ (39)
+GATE2 OK
+## 0053e950 obj_old
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@ retail 012468a4 slots 1 OK notes 0
+  BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc20 ??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCObserver@1@@ retail 012468ac slots 8 OK notes 0
+  BOUND 012468ac from the landed bindings; stored by the instruction at 0053e95d, 0053f137, 0053f187
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc10 ??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ retail 012468d4 slots 145 OK notes 0
+  BOUND 012468d4 from the landed bindings; stored by the instruction at 0053e957, 0053f131, 0053f181
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc30 ??_ECScrollingViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0053e950 obj
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@ retail 012468a4 slots 1 OK notes 0
+  BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc20 ??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCObserver@1@@ retail 012468ac slots 8 OK notes 0
+  BOUND 012468ac from the landed bindings; stored by the instruction at 0053e95d, 0053f137, 0053f187
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc10 ??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0053e950.obj ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ retail 012468d4 slots 145 OK notes 0
+  BOUND 012468d4 from the landed bindings; stored by the instruction at 0053e957, 0053f131, 0053f181
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc30 ??_ECScrollingViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0053f120 obj_old
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BIViewportPrimary_0053f120@@@ retail 012468d4 slots 1 BAD notes 0
+  BOUND 012468d4 from the landed bindings; stored by the instruction at 0053e957, 0053f131, 0053f181
+  BAD no base IViewportPrimary_0053f120@@ at offset 0, there: CScrollingViewport@NUISystem@@, CViewport@NUISystem@@, CChangingStateComponent@NUISystem@@, CComponent@NUISystem@@, CUIInterface@NUISystem@@
+  0 BAD 0053fc30 ?v00@CScrollingViewport@NUISystem@@UAEXXZ want ??_ECScrollingViewport@NUISystem@@UAEPAXI@Z;??_GCScrollingViewport@NUISystem@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0053f1c0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 144, 1 emitted (our table is short)
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryA_0053f120@@@ retail 012468ac slots 1 BAD notes 0
+  BOUND 012468ac from the landed bindings; stored by the instruction at 0053e95d, 0053f137, 0053f187
+  BAD no base IViewportSecondaryA_0053f120@@ at offset 4, there: CObserver@NUISystem@@
+  0 BAD 0053fc10 ?a00@CScrollingViewport@NUISystem@@UAEXXZ want ??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0053e9a0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BIViewportSecondaryB_0053f120@@@ retail 012468a4 slots 1 BAD notes 0
+  BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e
+  BAD no base IViewportSecondaryB_0053f120@@ at offset 24, there: CActionParam@NUISystem@@
+  0 BAD 0053fc20 ?b00@CScrollingViewport@NUISystem@@UAEXXZ want ??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 0053f120 obj
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BCActionParam@1@@ retail 012468a4 slots 1 OK notes 0
+  BOUND 012468a4 from the landed bindings; stored by the instruction at 0053e963, 0053f13e, 0053f18e
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc20 ??_ECScrollingViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BCObserver@1@@ retail 012468ac slots 8 OK notes 0
+  BOUND 012468ac from the landed bindings; stored by the instruction at 0053e95d, 0053f137, 0053f187
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc10 ??_ECScrollingViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0053f120.obj ??_7CScrollingViewport@NUISystem@@6BCUIInterface@1@@ retail 012468d4 slots 145 OK notes 0
+  BOUND 012468d4 from the landed bindings; stored by the instruction at 0053e957, 0053f131, 0053f181
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0053fc30 ??_ECScrollingViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0053fe50 obj_old
+GATE2 OK
+## 0053fe50 obj
+GATE2 OK
+## 00540120 obj_old
+GATE2 OK
+## 00540120 obj
+GATE2 OK
+## 005401b0 obj_old
+GATE2 OK
+## 005401b0 obj
+GATE2 OK
+## 005402c0 obj_old
+GATE2 OK
+## 005402c0 obj
+GATE2 OK
+## 005408f0 obj_old
+005408f0.obj ??_7CEditBox@NUISystem@@6BCActionParam@1@@ retail 01246b5c slots 1 OK notes 0
+  BOUND 01246b5c from the landed bindings; stored by the instruction at 005407ce, 00540903
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d60 ??_ECEditBox@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005408f0.obj ??_7CEditBox@NUISystem@@6BCObserver@1@@ retail 01246b64 slots 1 BAD notes 0
+  BOUND 01246b64 from the landed bindings; stored by the instruction at 005407c8, 005408fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d50 ??_ECEditBox@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00540120 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+005408f0.obj ??_7CEditBox@NUISystem@@6BCUIInterface@1@@ retail 01246b8c slots 1 BAD notes 0
+  BOUND 01246b8c from the landed bindings; stored by the instruction at 005407c2, 005408f7
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540dd0 ??_ECEditBox@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 155, 1 emitted (our table is short)
+GATE2 BAD
+## 005408f0 obj
+005408f0.obj ??_7CEditBox@NUISystem@@6BCActionParam@1@@ retail 01246b5c slots 1 OK notes 0
+  BOUND 01246b5c from the landed bindings; stored by the instruction at 005407ce, 00540903
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d60 ??_ECEditBox@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005408f0.obj ??_7CEditBox@NUISystem@@6BCObserver@1@@ retail 01246b64 slots 8 OK notes 0
+  BOUND 01246b64 from the landed bindings; stored by the instruction at 005407c8, 005408fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540d50 ??_ECEditBox@NUISystem@@W3AEPAXI@Z ??_G by name
+005408f0.obj ??_7CEditBox@NUISystem@@6BCUIInterface@1@@ retail 01246b8c slots 156 OK notes 0
+  BOUND 01246b8c from the landed bindings; stored by the instruction at 005407c2, 005408f7
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00540dd0 ??_ECEditBox@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00542330 obj_old
+00542330.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00542330.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00542330.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 1 BAD notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+00542330.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 1 BAD notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 005419d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 151, 1 emitted (our table is short)
+GATE2 BAD
+## 00542330 obj
+00542330.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00542330.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00542330.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 8 OK notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+00542330.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 OK notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00543b30 obj_old
+00543b30.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+00543b30.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00543b30.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 1 BAD notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+00543b30.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 1 BAD notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 005419d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 151, 1 emitted (our table is short)
+GATE2 BAD
+## 00543b30 obj
+00543b30.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00543b30.obj ??_7CIconText@NUISystem@@6BCActionParam@1@@ retail 012470a0 slots 1 OK notes 0
+  BOUND 012470a0 from the landed bindings; stored by the instruction at 00542352, 00542413, 005424cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b40 ??_ECIconText@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00543b30.obj ??_7CIconText@NUISystem@@6BCObserver@1@@ retail 012470a8 slots 8 OK notes 0
+  BOUND 012470a8 from the landed bindings; stored by the instruction at 0054234b, 0054240c, 005424c4
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543b30 ??_ECIconText@NUISystem@@W3AEPAXI@Z ??_G by name
+00543b30.obj ??_7CIconText@NUISystem@@6BCUIInterface@1@@ retail 012470cc slots 152 OK notes 0
+  BOUND 012470cc from the landed bindings; stored by the instruction at 00542345, 00542406, 005424be
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00543c70 ??_ECIconText@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00544c10 obj_old
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BCComponentRoot@1@@ retail 012475c4 slots 1 BAD notes 0
+  BOUND 012475c4 from the landed bindings; stored by the instruction at 00544b7f, 00544bcf, 00544c1b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005455f0 ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 152, 1 emitted (our table is short)
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BCObserver@1@@ retail 012475a0 slots 1 BAD notes 0
+  BOUND 012475a0 from the landed bindings; stored by the instruction at 00544b85, 00544bd5, 00544c21
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 005455d0 ?ProcessEvent@CSpellContainerList@NUISystem@@UAEXXZ want ??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 00544d20 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BIEventSink@1@@ retail 01247598 slots 1 BAD notes 0
+  BOUND 01247598 from the landed bindings; stored by the instruction at 00544b8c, 00544bdc, 00544c27
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 005455e0 ?v00@CSpellContainerList@NUISystem@@UAEXXZ want ??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 00544c10 obj
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BCActionParam@1@@ retail 01247598 slots 1 OK notes 0
+  BOUND 01247598 from the landed bindings; stored by the instruction at 00544b8c, 00544bdc, 00544c27
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005455e0 ??_ECSpellContainerList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BCObserver@1@@ retail 012475a0 slots 8 OK notes 0
+  BOUND 012475a0 from the landed bindings; stored by the instruction at 00544b85, 00544bd5, 00544c21
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005455d0 ??_ECSpellContainerList@NUISystem@@W3AEPAXI@Z ??_G by name
+00544c10.obj ??_7CSpellContainerList@NUISystem@@6BCUIInterface@1@@ retail 012475c4 slots 153 OK notes 0
+  BOUND 012475c4 from the landed bindings; stored by the instruction at 00544b7f, 00544bcf, 00544c1b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 005455f0 ??_ECSpellContainerList@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00548350 obj_old
+00548350.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00548350.obj ??_7CMovie@NUISystem@@6BCComponentInterface@1@@ retail 0124881c slots 1 BAD notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548550 ?v000@CMovie@NUISystem@@UAEXXZ want ??_ECMovie@NUISystem@@UAEPAXI@Z;?CMovie_scalar_deleting_destructor@@YIPAXPAUCMovie@@HI@Z
+  RETAIL_LONGER next dword 00547e40 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 143, 1 emitted (our table is short)
+00548350.obj ??_7CMovie@NUISystem@@6BCDraggableInterface@1@@ retail 012487ec slots 1 BAD notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548540 ?v000@CMovie@NUISystem@@WBI@AEXXZ want ??_ECMovie@NUISystem@@WBI@AEPAXI@Z
+00548350.obj ??_7CMovie@NUISystem@@6BCDrawableInterface@1@@ retail 012487f4 slots 1 BAD notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00548530 ?v000@CMovie@NUISystem@@W3AEXXZ want ??_ECMovie@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+GATE2 BAD
+## 00548350 obj
+00548350.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00548350.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00548350.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 8 OK notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+00548350.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 144 OK notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 005483c0 obj_old
+005483c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+005483c0.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005483c0.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 1 BAD notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+005483c0.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 92 BAD notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+  1 BAD 00547e40 ?Update@CComponent@NUISystem@@UAEXM@Z want ?Update@CMovie@NUISystem@@UAEXM@Z;Update
+  2 BAD 00547f60 ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z want ?Draw@CMovie@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAVCComponent@2@@Z
+  4 BAD 00530830 ?CUnprovenSlot4_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindChildForward@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  5 BAD 00530f30 ?CUnprovenSlot5_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  6 BAD 00531000 ?CUnprovenSlot6_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  7 BAD 0041c590 ?CUnprovenSlot7_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetPAcceptButton@CComponent@NUISystem@@UAEXPAV12@@Z
+  8 BAD 005308f0 ?CUnprovenSlot8_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindChildNonRecursive@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  9 BAD 00530460 ?CUnprovenSlot9_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindFirstChildOfType@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  10 BAD 005309e0 ?CUnprovenSlot10_0124608c@CComponent@NUISystem@@UAEXXZ want ?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
+  11 BAD 0052e750 ?CUnprovenSlot11_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  12 BAD 0052e780 ?CUnprovenSlot12_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  13 BAD 0052e7a0 ?CUnprovenSlot13_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+  14 BAD 0052f500 ?CUnprovenSlot14_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  15 BAD 0052e860 ?CUnprovenSlot15_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  16 BAD 0052e890 ?CUnprovenSlot16_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  17 BAD 0052e8b0 ?CUnprovenSlot17_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetParentPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  18 BAD 0052e8d0 ?CUnprovenSlot18_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  19 BAD 0052e8f0 ?CUnprovenSlot19_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetParentZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  20 BAD 0052e910 ?CUnprovenSlot20_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  21 BAD 0052f580 ?CUnprovenSlot21_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetParentColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  22 BAD 0052e930 ?CUnprovenSlot22_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetParentColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  23 BAD 00547be0 ?CUnprovenSlot23_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetSize@CMovie@NUISystem@@UBE?AVC2DVector@@XZ
+  24 BAD 00531090 ?CUnprovenSlot24_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetBoundingBox@CComponent@NUISystem@@UBE?AVC2DBoxF@@XZ
+  25 BAD 0052e940 ?CUnprovenSlot25_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetRenderPosition@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  26 BAD 0052e950 ?CUnprovenSlot26_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetRenderZoom@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  27 BAD 0052e960 ?CUnprovenSlot27_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetRenderColour@CComponent@NUISystem@@UBEABVCRGBColour@@XZ
+  28 BAD 0052e970 ?CUnprovenSlot28_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetRenderPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  29 BAD 0052e990 ?CUnprovenSlot29_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  30 BAD 0052e9b0 ?CUnprovenSlot30_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetRenderColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  31 BAD 0052e9c0 ?CUnprovenSlot31_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangePosition@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  32 BAD 0052ea30 ?CUnprovenSlot32_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangePositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  33 BAD 0052eaf0 ?CUnprovenSlot33_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeTargetPositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  34 BAD 0052ffd0 ?CUnprovenSlot34_0124608c@CComponent@NUISystem@@UAEXXZ want ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+  35 BAD 0052ebb0 ?CUnprovenSlot35_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  36 BAD 0052ec20 ?CUnprovenSlot36_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  37 BAD 0052f5c0 ?CUnprovenSlot37_0124608c@CComponent@NUISystem@@UAEXXZ want ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+  38 BAD 0052ec60 ?CUnprovenSlot38_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  39 BAD 005305a0 ?CUnprovenSlot39_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeColourDelta@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  40 BAD 0052f900 ?CUnprovenSlot40_0124608c@CComponent@NUISystem@@UAEXXZ want ?UpdateColour@CComponent@NUISystem@@UAEXM@Z
+  41 BAD 0052e6b0 ?CUnprovenSlot41_0124608c@CComponent@NUISystem@@UAEXXZ want ?ResetState@CComponent@NUISystem@@UAEXXZ
+  42 BAD 0052caf0 ?CUnprovenSlot42_0124608c@CComponent@NUISystem@@UAEXXZ want ?ForceState@CChangingStateComponent@NUISystem@@UAEXK_N@Z
+  43 BAD 00547bd0 ?CUnprovenSlot43_0124608c@CComponent@NUISystem@@UAEXXZ want ?Initialise@CMovie@NUISystem@@UAEXXZ
+  44 BAD 0041c5c0 ?CUnprovenSlot44_0124608c@CComponent@NUISystem@@UAEXXZ want ?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z;HasState
+  45 BAD 00530530 ?CUnprovenSlot45_0124608c@CComponent@NUISystem@@UAEXXZ want ?HasStateInChildren@CComponent@NUISystem@@UAE_NK@Z
+  46 BAD 0052e740 ?CUnprovenSlot46_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeState@CComponent@NUISystem@@UAEXAAVCUIState@2@@Z
+  47 BAD 0041c5a0 ?CUnprovenSlot47_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeState@CChangingStateComponent@NUISystem@@UAEXKM@Z
+  48 BAD 00547c90 ?CUnprovenSlot48_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangeState@CMovie@NUISystem@@UAEXK@Z
+  49 BAD 0052c8f0 ?CUnprovenSlot49_0124608c@CComponent@NUISystem@@UAEXXZ want ?ChangedState@CChangingStateComponent@NUISystem@@UAE_NXZ;ChangedState
+  50 BAD 0052cf10 ?CUnprovenSlot50_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+  51 BAD 0052f330 ?CUnprovenSlot51_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z
+  52 BAD 0052e7c0 ?CUnprovenSlot52_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetParent@CComponent@NUISystem@@UBEPAV12@XZ
+  53 BAD 0052e7d0 ?CUnprovenSlot53_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetChildren@CComponent@NUISystem@@UAEAAV?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@XZ
+  54 BAD 0041c630 ?CUnprovenSlot54_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetUpdateTime@CChangingStateComponent@NUISystem@@UBEMXZ
+  55 BAD 0052e7f0 ?CUnprovenSlot55_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetTargetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  56 BAD 0052f540 ?CUnprovenSlot56_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetTargetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  57 BAD 0052e810 ?CUnprovenSlot57_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetTargetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  58 BAD 0052c920 ?CUnprovenSlot58_0124608c@CComponent@NUISystem@@UAEXXZ want ?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ
+  59 BAD 00533b50 ?CUnprovenSlot59_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  60 BAD 0052cab0 ?CUnprovenSlot60_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  61 BAD 00533ba0 ?CUnprovenSlot61_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddChildFront@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  62 BAD 00531e90 ?CUnprovenSlot62_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetDeletion@CComponent@NUISystem@@UAEXVCDeletion@2@@Z
+  63 BAD 0052e850 ?CUnprovenSlot63_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetDeletion@CComponent@NUISystem@@UAEAAVCDeletion@2@XZ
+  64 BAD 00533bc0 ?CUnprovenSlot64_0124608c@CComponent@NUISystem@@UAEXXZ want ?RemoveChild@CComponent@NUISystem@@UAEXK@Z
+  65 BAD 0052efe0 ?CUnprovenSlot65_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetType@CComponent@NUISystem@@UBE?AW4EType@2@XZ
+  66 BAD 0052eff0 ?CUnprovenSlot66_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  67 BAD 0052f000 ?CUnprovenSlot67_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  68 BAD 0052f010 ?CUnprovenSlot68_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  69 BAD 0052f020 ?CUnprovenSlot69_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddPreAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  70 BAD 0052f030 ?CUnprovenSlot70_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnInactive@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  71 BAD 0052f040 ?CUnprovenSlot71_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnLeftClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  72 BAD 0052f060 ?CUnprovenSlot72_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnLeftHeld@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  73 BAD 0052f070 ?CUnprovenSlot73_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnRightClicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  74 BAD 0052f080 ?CUnprovenSlot74_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  75 BAD 0052f090 ?CUnprovenSlot75_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  76 BAD 0052f0a0 ?CUnprovenSlot76_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  77 BAD 0052f0b0 ?CUnprovenSlot77_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  78 BAD 0052f0c0 ?CUnprovenSlot78_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnHovered@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  79 BAD 0052f0d0 ?CUnprovenSlot79_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnUnhovered@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  80 BAD 0052f050 ?CUnprovenSlot80_0124608c@CComponent@NUISystem@@UAEXXZ want ?AddActionOnLeftUnclicked@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  81 BAD 00530720 ?CUnprovenSlot81_0124608c@CComponent@NUISystem@@UAEXXZ want ?Die@CComponent@NUISystem@@UAEXXZ;Die@CComponent
+  82 BAD 0052f0e0 ?CUnprovenSlot82_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetStates@CComponent@NUISystem@@UAEAAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@XZ
+  83 BAD 0052f0f0 ?CUnprovenSlot83_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetName@CComponent@NUISystem@@UAEXABVCCharString@@@Z
+  84 BAD 0052f100 ?CUnprovenSlot84_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetName@CComponent@NUISystem@@UAE?AVCCharString@@XZ
+  85 BAD 005304c0 ?CUnprovenSlot85_0124608c@CComponent@NUISystem@@UAEXXZ want ?FindComponent@CComponent@NUISystem@@UAEPAV12@PAV12@@Z
+  86 BAD 0041c610 ?CUnprovenSlot86_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetCurrentStateIndex@CChangingStateComponent@NUISystem@@UAEKXZ
+  87 BAD 0041c620 ?CUnprovenSlot87_0124608c@CComponent@NUISystem@@UAEXXZ want ?GetTargetStateIndex@CChangingStateComponent@NUISystem@@UBEKXZ
+  88 BAD 00530690 ?CUnprovenSlot88_0124608c@CComponent@NUISystem@@UAEXXZ want ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z
+  89 BAD 0052f140 ?CUnprovenSlot89_0124608c@CComponent@NUISystem@@UAEXXZ want ?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z
+  90 BAD 0052f160 ?CUnprovenSlot90_0124608c@CComponent@NUISystem@@UAEXXZ want ?SetParentViewport@CComponent@NUISystem@@UAEXPAV12@@Z
+  RETAIL_LONGER next dword 00530a40 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 143, 92 emitted (our table is short)
+GATE2 BAD
+## 005483c0 obj
+005483c0.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+005483c0.obj ??_7CMovie@NUISystem@@6BCActionParam@1@@ retail 012487ec slots 1 OK notes 0
+  BOUND 012487ec from the landed bindings; stored by the instruction at 005482f3, 00548373, 005483d8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548540 ??_ECMovie@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005483c0.obj ??_7CMovie@NUISystem@@6BCObserver@1@@ retail 012487f4 slots 8 OK notes 0
+  BOUND 012487f4 from the landed bindings; stored by the instruction at 005482ec, 0054836c, 005483d1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548530 ??_ECMovie@NUISystem@@W3AEPAXI@Z ??_G by name
+005483c0.obj ??_7CMovie@NUISystem@@6BCUIInterface@1@@ retail 0124881c slots 144 OK notes 0
+  BOUND 0124881c from the landed bindings; stored by the instruction at 005482e6, 00548366, 005483cb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00548550 ??_ECMovie@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0054a5d0 obj_old
+GATE2 OK
+## 0054a5d0 obj
+GATE2 OK
+## 0054c3a0 obj_old
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ retail 012491f4 slots 1 OK notes 0
+  BOUND 012491f4 from the landed bindings; stored by the instruction at 0054c3ba, 0054c3ea, 0054c40d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da60 ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ retail 012491fc slots 1 BAD notes 0
+  BOUND 012491fc from the landed bindings; stored by the instruction at 0054c3b3, 0054c3e3, 0054c406
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da50 ??_ECFrontEndList@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0054c420 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ retail 01249224 slots 1 BAD notes 0
+  BOUND 01249224 from the landed bindings; stored by the instruction at 0054c3ad, 0054c3dd, 0054c400
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0054c430 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 189, 1 emitted (our table is short)
+GATE2 BAD
+## 0054c3a0 obj
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ retail 012491f4 slots 1 OK notes 0
+  BOUND 012491f4 from the landed bindings; stored by the instruction at 0054c3ba, 0054c3ea, 0054c40d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da60 ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ retail 012491fc slots 8 OK notes 0
+  BOUND 012491fc from the landed bindings; stored by the instruction at 0054c3b3, 0054c3e3, 0054c406
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da50 ??_ECFrontEndList@NUISystem@@W3AEPAXI@Z ??_G by name
+0054c3a0.obj ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ retail 01249224 slots 190 OK notes 0
+  BOUND 01249224 from the landed bindings; stored by the instruction at 0054c3ad, 0054c3dd, 0054c400
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0054c420 obj_old
+GATE2 OK
+## 0054c420 obj
+GATE2 OK
+## 0054da70 obj_old
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ retail 012491f4 slots 1 OK notes 0
+  BOUND 012491f4 from the landed bindings; stored by the instruction at 0054c3ba, 0054c3ea, 0054c40d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da60 ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ retail 012491fc slots 1 BAD notes 0
+  BOUND 012491fc from the landed bindings; stored by the instruction at 0054c3b3, 0054c3e3, 0054c406
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da50 ??_ECFrontEndList@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0054c420 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ retail 01249224 slots 1 BAD notes 0
+  BOUND 01249224 from the landed bindings; stored by the instruction at 0054c3ad, 0054c3dd, 0054c400
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0054c430 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 189, 1 emitted (our table is short)
+GATE2 BAD
+## 0054da70 obj
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCActionParam@1@@ retail 012491f4 slots 1 OK notes 0
+  BOUND 012491f4 from the landed bindings; stored by the instruction at 0054c3ba, 0054c3ea, 0054c40d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da60 ??_ECFrontEndList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCObserver@1@@ retail 012491fc slots 8 OK notes 0
+  BOUND 012491fc from the landed bindings; stored by the instruction at 0054c3b3, 0054c3e3, 0054c406
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da50 ??_ECFrontEndList@NUISystem@@W3AEPAXI@Z ??_G by name
+0054da70.obj ??_7CFrontEndList@NUISystem@@6BCUIInterface@1@@ retail 01249224 slots 190 OK notes 0
+  BOUND 01249224 from the landed bindings; stored by the instruction at 0054c3ad, 0054c3dd, 0054c400
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054da70 ??_ECFrontEndList@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0054ea00 obj_old
+0054ea00.obj ??_7CEnginePrimitiveHandle@NUISystem@@6B@ retail 0122f598 slots 1 BAD notes 0
+  BOUND 0122f598 from the landed bindings; stored by the instruction at 0041abc4, 0041b82f, 0041b89f
+  BAD the type descriptor in front of 0122f598 names CEnginePrimitiveHandle@@
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@NUISystem@@UAEPAXI@Z want ??_ECEnginePrimitiveHandle@@UAEPAXI@Z;??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+0054ea00.obj ??_7CViewport@NUISystem@@6BCComponentRoot@1@@ retail 01249a5c slots 1 BAD notes 0
+  BOUND 01249a5c from the landed bindings; stored by the instruction at 0054ea16, 0054ea76, 0054eacb
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0054ec70 ?v00@CViewport@NUISystem@@UAEXXZ want ??_ECViewport@NUISystem@@UAEPAXI@Z;??_GCViewport@NUISystem@@UAEPAXI@Z
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+0054ea00.obj ??_7CViewport@NUISystem@@6BIComponentA@1@@ retail 01249a38 slots 1 BAD notes 0
+  BOUND 01249a38 from the landed bindings; stored by the instruction at 0054ea1c, 0054ea7c, 0054ead1
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0054ec50 ?va00@CViewport@NUISystem@@UAEXXZ want ??_ECViewport@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+0054ea00.obj ??_7CViewport@NUISystem@@6BIComponentB@1@@ retail 01249a30 slots 1 BAD notes 0
+  BOUND 01249a30 from the landed bindings; stored by the instruction at 0054ea23, 0054ea83, 0054ead8
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0054ec60 ?vb00@CViewport@NUISystem@@UAEXXZ want ??_ECViewport@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 0054ea00 obj
+0054ea00.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0054ea00.obj ??_7CViewport@NUISystem@@6BCActionParam@1@@ retail 01249a30 slots 1 OK notes 0
+  BOUND 01249a30 from the landed bindings; stored by the instruction at 0054ea23, 0054ea83, 0054ead8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec60 ??_ECViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054ea00.obj ??_7CViewport@NUISystem@@6BCObserver@1@@ retail 01249a38 slots 8 OK notes 0
+  BOUND 01249a38 from the landed bindings; stored by the instruction at 0054ea1c, 0054ea7c, 0054ead1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec50 ??_ECViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0054ea00.obj ??_7CViewport@NUISystem@@6BCUIInterface@1@@ retail 01249a5c slots 143 OK notes 0
+  BOUND 01249a5c from the landed bindings; stored by the instruction at 0054ea16, 0054ea76, 0054eacb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec70 ??_ECViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0054ea60 obj_old
+0054ea60.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 BAD notes 1
+  0 BAD 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+0054ea60.obj ??_7CViewport@NUISystem@@6BCActionParam@1@@ retail 01249a30 slots 1 OK notes 0
+  BOUND 01249a30 from the landed bindings; stored by the instruction at 0054ea23, 0054ea83, 0054ead8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec60 ??_ECViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054ea60.obj ??_7CViewport@NUISystem@@6BCObserver@1@@ retail 01249a38 slots 1 BAD notes 0
+  BOUND 01249a38 from the landed bindings; stored by the instruction at 0054ea1c, 0054ea7c, 0054ead1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec50 ??_ECViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+0054ea60.obj ??_7CViewport@NUISystem@@6BCUIInterface@1@@ retail 01249a5c slots 1 BAD notes 0
+  BOUND 01249a5c from the landed bindings; stored by the instruction at 0054ea16, 0054ea76, 0054eacb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec70 ??_ECViewport@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052c7e0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+GATE2 BAD
+## 0054ea60 obj
+0054ea60.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+0054ea60.obj ??_7CViewport@NUISystem@@6BCActionParam@1@@ retail 01249a30 slots 1 OK notes 0
+  BOUND 01249a30 from the landed bindings; stored by the instruction at 0054ea23, 0054ea83, 0054ead8
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec60 ??_ECViewport@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0054ea60.obj ??_7CViewport@NUISystem@@6BCObserver@1@@ retail 01249a38 slots 8 OK notes 0
+  BOUND 01249a38 from the landed bindings; stored by the instruction at 0054ea1c, 0054ea7c, 0054ead1
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec50 ??_ECViewport@NUISystem@@W3AEPAXI@Z ??_G by name
+0054ea60.obj ??_7CViewport@NUISystem@@6BCUIInterface@1@@ retail 01249a5c slots 143 OK notes 0
+  BOUND 01249a5c from the landed bindings; stored by the instruction at 0054ea16, 0054ea76, 0054eacb
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0054ec70 ??_ECViewport@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00550190 obj_old
+00550190.obj ??_7CBatchRecord_0122f598@@6B@ retail 0122f598 slots 2 BAD notes 0
+  BOUND 0122f598 from the landed bindings; stored by the instruction at 0041abc4, 0041b82f, 0041b89f
+  BAD the type descriptor in front of 0122f598 names CEnginePrimitiveHandle@@
+  0 BAD 0041c500 ??_ECBatchRecord_0122f598@@UAEPAXI@Z want ??_ECEnginePrimitiveHandle@@UAEPAXI@Z;??_GCEnginePrimitiveHandle@@UAEPAXI@Z
+  1 BAD retail slot 3f000000 is not a code address in .text (our vftable longer than retail?)
+00550190.obj ??_7CMesh@NUISystem@@6BIViewportPrimary_00550190@@@ retail 01249f9c slots 1 BAD notes 0
+  BOUND 01249f9c from the landed bindings; stored by the instruction at 005501a6, 005501f6, 0055023b
+  BAD no base IViewportPrimary_00550190@@ at offset 0, there: CMesh@NUISystem@@, CChangingStateComponent@NUISystem@@, CComponent@NUISystem@@, CUIInterface@NUISystem@@
+  0 BAD 00550c30 ?v00@CMesh@NUISystem@@UAEXXZ want ??_ECMesh@NUISystem@@UAEPAXI@Z;?ScalarDeletingDestructor@CMesh@@QAEPAXI@Z
+  RETAIL_LONGER next dword 00550070 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+00550190.obj ??_7CMesh@NUISystem@@6BIViewportSecondaryA_00550190@@@ retail 01249f74 slots 1 BAD notes 0
+  BOUND 01249f74 from the landed bindings; stored by the instruction at 005501ac, 005501fc, 00550241
+  BAD no base IViewportSecondaryA_00550190@@ at offset 4, there: CObserver@NUISystem@@
+  0 BAD 00550c10 ?a00@CMesh@NUISystem@@UAEXXZ want ??_ECMesh@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+00550190.obj ??_7CMesh@NUISystem@@6BIViewportSecondaryB_00550190@@@ retail 01249f6c slots 1 BAD notes 0
+  BOUND 01249f6c from the landed bindings; stored by the instruction at 005501b3, 00550203, 00550248
+  BAD no base IViewportSecondaryB_00550190@@ at offset 24, there: CActionParam@NUISystem@@
+  0 BAD 00550c20 ?b00@CMesh@NUISystem@@UAEXXZ want ??_ECMesh@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 00550190 obj
+00550190.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00550190.obj ??_7CMesh@NUISystem@@6BCActionParam@1@@ retail 01249f6c slots 1 OK notes 0
+  BOUND 01249f6c from the landed bindings; stored by the instruction at 005501b3, 00550203, 00550248
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c20 ??_ECMesh@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00550190.obj ??_7CMesh@NUISystem@@6BCObserver@1@@ retail 01249f74 slots 8 OK notes 0
+  BOUND 01249f74 from the landed bindings; stored by the instruction at 005501ac, 005501fc, 00550241
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c10 ??_ECMesh@NUISystem@@W3AEPAXI@Z ??_G by name
+00550190.obj ??_7CMesh@NUISystem@@6BCUIInterface@1@@ retail 01249f9c slots 149 OK notes 0
+  BOUND 01249f9c from the landed bindings; stored by the instruction at 005501a6, 005501f6, 0055023b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00550230 obj_old
+00550230.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00550230.obj ??_7CMesh@NUISystem@@6BCActionParam@1@@ retail 01249f6c slots 1 OK notes 0
+  BOUND 01249f6c from the landed bindings; stored by the instruction at 005501b3, 00550203, 00550248
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c20 ??_ECMesh@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00550230.obj ??_7CMesh@NUISystem@@6BCObserver@1@@ retail 01249f74 slots 1 BAD notes 0
+  BOUND 01249f74 from the landed bindings; stored by the instruction at 005501ac, 005501fc, 00550241
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c10 ??_ECMesh@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+00550230.obj ??_7CMesh@NUISystem@@6BCUIInterface@1@@ retail 01249f9c slots 1 BAD notes 0
+  BOUND 01249f9c from the landed bindings; stored by the instruction at 005501a6, 005501f6, 0055023b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00550070 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 148, 1 emitted (our table is short)
+GATE2 BAD
+## 00550230 obj
+00550230.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+00550230.obj ??_7CMesh@NUISystem@@6BCActionParam@1@@ retail 01249f6c slots 1 OK notes 0
+  BOUND 01249f6c from the landed bindings; stored by the instruction at 005501b3, 00550203, 00550248
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c20 ??_ECMesh@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00550230.obj ??_7CMesh@NUISystem@@6BCObserver@1@@ retail 01249f74 slots 8 OK notes 0
+  BOUND 01249f74 from the landed bindings; stored by the instruction at 005501ac, 005501fc, 00550241
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c10 ??_ECMesh@NUISystem@@W3AEPAXI@Z ??_G by name
+00550230.obj ??_7CMesh@NUISystem@@6BCUIInterface@1@@ retail 01249f9c slots 149 OK notes 0
+  BOUND 01249f9c from the landed bindings; stored by the instruction at 005501a6, 005501f6, 0055023b
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00550c30 ??_ECMesh@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 005540f0 obj_old
+GATE2 OK
+## 005540f0 obj
+GATE2 OK
+## 005541e0 obj_old
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@ retail 0124a46c slots 1 OK notes 0
+  BOUND 0124a46c from the landed bindings; stored by the instruction at 005541f7, 005545ed, 0055467d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555130 ??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCObserver@1@@ retail 0124a474 slots 1 BAD notes 0
+  BOUND 0124a474 from the landed bindings; stored by the instruction at 005541f0, 005545e6, 00554676
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555120 ??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@ retail 0124a49c slots 1 BAD notes 0
+  BOUND 0124a49c from the landed bindings; stored by the instruction at 005541ea, 005545e0, 00554670
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00554150 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 151, 1 emitted (our table is short)
+GATE2 BAD
+## 005541e0 obj
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@ retail 0124a46c slots 1 OK notes 0
+  BOUND 0124a46c from the landed bindings; stored by the instruction at 005541f7, 005545ed, 0055467d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555130 ??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCObserver@1@@ retail 0124a474 slots 8 OK notes 0
+  BOUND 0124a474 from the landed bindings; stored by the instruction at 005541f0, 005545e6, 00554676
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555120 ??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+005541e0.obj ??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@ retail 0124a49c slots 152 OK notes 0
+  BOUND 0124a49c from the landed bindings; stored by the instruction at 005541ea, 005545e0, 00554670
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 005545d0 obj_old
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BCObserver@@@ retail 0124a474 slots 1 BAD notes 0
+  BOUND 0124a474 from the landed bindings; stored by the instruction at 005541f0, 005545e6, 00554676
+  BAD no base CObserver@@ at offset 4, there: CObserver@NUISystem@@
+  0 BAD 00555120 ?a00@CMorphingSprite@NUISystem@@UAEXXZ want ??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0052e830 is a manifest function start
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BIPrimary_005545d0@@@ retail 0124a49c slots 1 BAD notes 0
+  BOUND 0124a49c from the landed bindings; stored by the instruction at 005541ea, 005545e0, 00554670
+  BAD no base IPrimary_005545d0@@ at offset 0, there: CMorphingSprite@NUISystem@@, CSprite@NUISystem@@, CChangingStateComponent@NUISystem@@, CComponent@NUISystem@@, CUIInterface@NUISystem@@
+  0 BAD 00555140 ?v00@CMorphingSprite@NUISystem@@UAEXXZ want ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z;??_GCMorphingSprite@NUISystem@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00554150 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 151, 1 emitted (our table is short)
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BISecondaryB_005545d0@@@ retail 0124a46c slots 1 BAD notes 0
+  BOUND 0124a46c from the landed bindings; stored by the instruction at 005541f7, 005545ed, 0055467d
+  BAD no base ISecondaryB_005545d0@@ at offset 24, there: CActionParam@NUISystem@@
+  0 BAD 00555130 ?b00@CMorphingSprite@NUISystem@@UAEXXZ want ??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 005545d0 obj
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BCActionParam@1@@ retail 0124a46c slots 1 OK notes 0
+  BOUND 0124a46c from the landed bindings; stored by the instruction at 005541f7, 005545ed, 0055467d
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555130 ??_ECMorphingSprite@NUISystem@@WBI@AEPAXI@Z ??_G by name
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BCObserver@1@@ retail 0124a474 slots 8 OK notes 0
+  BOUND 0124a474 from the landed bindings; stored by the instruction at 005541f0, 005545e6, 00554676
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555120 ??_ECMorphingSprite@NUISystem@@W3AEPAXI@Z ??_G by name
+005545d0.obj ??_7CMorphingSprite@NUISystem@@6BCUIInterface@1@@ retail 0124a49c slots 152 OK notes 0
+  BOUND 0124a49c from the landed bindings; stored by the instruction at 005541ea, 005545e0, 00554670
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00555140 ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00556350 obj_old
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@ retail 0124a994 slots 1 BAD notes 0
+  BOUND 0124a994 from the landed bindings; stored by the instruction at 00556383, 005563d3, 005563f0
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00557360 ?p00@CRedefinerList@NUISystem@@UAEXXZ want ??_ECRedefinerList@NUISystem@@UAEPAXI@Z;??_GCRedefinerList@NUISystem@@UAEPAXI@Z
+  RETAIL_LONGER next dword 00557080 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 141, 1 emitted (our table is short)
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@ retail 0124a970 slots 1 BAD notes 0
+  BOUND 0124a970 from the landed bindings; stored by the instruction at 00556389, 005563d9, 005563f6
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00557340 ?a00@CRedefinerList@NUISystem@@UAEXXZ want ??_ECRedefinerList@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 00555cf0 is a manifest function start
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@ retail 0124a968 slots 1 BAD notes 0
+  BOUND 0124a968 from the landed bindings; stored by the instruction at 00556390, 005563e0, 005563fd
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 00557350 ?b00@CRedefinerList@NUISystem@@UAEXXZ want ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 00556350 obj
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCActionParam@1@@ retail 0124a968 slots 1 OK notes 0
+  BINDING_BY_KIT 0124a968: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@
+  BOUND 0124a968 from the landed bindings; stored by the instruction at 00556390, 005563e0, 005563fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557350 ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCObserver@1@@ retail 0124a970 slots 8 OK notes 0
+  BINDING_BY_KIT 0124a970: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@
+  BOUND 0124a970 from the landed bindings; stored by the instruction at 00556389, 005563d9, 005563f6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557340 ??_ECRedefinerList@NUISystem@@W3AEPAXI@Z ??_G by name
+00556350.obj ??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@ retail 0124a994 slots 142 OK notes 0
+  BINDING_BY_KIT 0124a994: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@
+  BOUND 0124a994 from the landed bindings; stored by the instruction at 00556383, 005563d3, 005563f0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z ??_G by name
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00557360 obj_old
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@ retail 0124a970 slots 1 BAD notes 0
+  BOUND 0124a970 from the landed bindings; stored by the instruction at 00556389, 005563d9, 005563f6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557340 ??_ECRedefinerList@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00555cf0 is a manifest function start
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@ retail 0124a968 slots 1 OK notes 0
+  BOUND 0124a968 from the landed bindings; stored by the instruction at 00556390, 005563e0, 005563fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557350 ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@ retail 0124a994 slots 1 BAD notes 0
+  BOUND 0124a994 from the landed bindings; stored by the instruction at 00556383, 005563d3, 005563f0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00557080 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 141, 1 emitted (our table is short)
+GATE2 BAD
+## 00557360 obj
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCActionParam@1@@ retail 0124a968 slots 1 OK notes 0
+  BINDING_BY_KIT 0124a968: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCHoverable_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseB@1@@
+  BOUND 0124a968 from the landed bindings; stored by the instruction at 00556390, 005563e0, 005563fd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557350 ??_ECRedefinerList@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCObserver@1@@ retail 0124a970 slots 8 OK notes 0
+  BINDING_BY_KIT 0124a970: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCGuiControl_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUISecondaryBaseA@1@@
+  BOUND 0124a970 from the landed bindings; stored by the instruction at 00556389, 005563d9, 005563f6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557340 ??_ECRedefinerList@NUISystem@@W3AEPAXI@Z ??_G by name
+00557360.obj ??_7CRedefinerList@NUISystem@@6BCUIInterface@1@@ retail 0124a994 slots 142 OK notes 0
+  BINDING_BY_KIT 0124a994: HEAD binds no such name; HEAD's names of this address: ??_7CRedefinerList@NUISystem@@6BCListRoot_00557360@1@@, ??_7CRedefinerList@NUISystem@@6BCUIPrimaryBase@1@@
+  BOUND 0124a994 from the landed bindings; stored by the instruction at 00556383, 005563d3, 005563f0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00557360 ??_ECRedefinerList@NUISystem@@UAEPAXI@Z ??_G by name
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00558bc0 obj_old
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCActionParam@1@@ retail 0124b01c slots 1 OK notes 0
+  BOUND 0124b01c from the landed bindings; stored by the instruction at 00558baa, 00558bda, 00558bfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d20 ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCObserver@1@@ retail 0124b024 slots 1 BAD notes 0
+  BOUND 0124b024 from the landed bindings; stored by the instruction at 00558ba3, 00558bd3, 00558bf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d10 ??_ECNavButton@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055ad60 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ retail 0124b04c slots 1 BAD notes 0
+  BOUND 0124b04c from the landed bindings; stored by the instruction at 00558b9d, 00558bcd, 00558bf0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d30 ??_ECNavButton@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055acb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 147, 1 emitted (our table is short)
+GATE2 BAD
+## 00558bc0 obj
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCActionParam@1@@ retail 0124b01c slots 1 OK notes 0
+  BOUND 0124b01c from the landed bindings; stored by the instruction at 00558baa, 00558bda, 00558bfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d20 ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCObserver@1@@ retail 0124b024 slots 8 OK notes 0
+  BOUND 0124b024 from the landed bindings; stored by the instruction at 00558ba3, 00558bd3, 00558bf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d10 ??_ECNavButton@NUISystem@@W3AEPAXI@Z ??_G by name
+00558bc0.obj ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ retail 0124b04c slots 150 OK notes 0
+  BOUND 0124b04c from the landed bindings; stored by the instruction at 00558b9d, 00558bcd, 00558bf0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d30 ??_ECNavButton@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00558d30 obj_old
+00558d30.obj ??_7CNavButton@NUISystem@@6BCActionParam@1@@ retail 0124b01c slots 1 OK notes 0
+  BOUND 0124b01c from the landed bindings; stored by the instruction at 00558baa, 00558bda, 00558bfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d20 ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00558d30.obj ??_7CNavButton@NUISystem@@6BCObserver@1@@ retail 0124b024 slots 1 BAD notes 0
+  BOUND 0124b024 from the landed bindings; stored by the instruction at 00558ba3, 00558bd3, 00558bf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d10 ??_ECNavButton@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055ad60 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+00558d30.obj ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ retail 0124b04c slots 1 BAD notes 0
+  BOUND 0124b04c from the landed bindings; stored by the instruction at 00558b9d, 00558bcd, 00558bf0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d30 ??_ECNavButton@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055acb0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 147, 1 emitted (our table is short)
+GATE2 BAD
+## 00558d30 obj
+00558d30.obj ??_7CNavButton@NUISystem@@6BCActionParam@1@@ retail 0124b01c slots 1 OK notes 0
+  BOUND 0124b01c from the landed bindings; stored by the instruction at 00558baa, 00558bda, 00558bfd
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d20 ??_ECNavButton@NUISystem@@WBI@AEPAXI@Z ??_G by name
+00558d30.obj ??_7CNavButton@NUISystem@@6BCObserver@1@@ retail 0124b024 slots 8 OK notes 0
+  BOUND 0124b024 from the landed bindings; stored by the instruction at 00558ba3, 00558bd3, 00558bf6
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d10 ??_ECNavButton@NUISystem@@W3AEPAXI@Z ??_G by name
+00558d30.obj ??_7CNavButton@NUISystem@@6BCUIInterface@1@@ retail 0124b04c slots 150 OK notes 0
+  BOUND 0124b04c from the landed bindings; stored by the instruction at 00558b9d, 00558bcd, 00558bf0
+  NOTE base part of the name not checked (compressed name)
+  0 OK 00558d30 ??_ECNavButton@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055aef0 obj_old
+GATE2 OK
+## 0055aef0 obj
+GATE2 OK
+## 0055b460 obj_old
+0055b460.obj ??_7CClickable@NUISystem@@6BCComponentInterface@1@@ retail 0124bd2c slots 134 BAD notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055b850 ?v000@CComponentInterface@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@UAEPAXI@Z;??_GCClickable@NUISystem@@UAEPAXI@Z
+  1 BAD 0055acb0 ?v001@CComponentInterface@NUISystem@@UAEXXZ want ?Update@CClickable@NUISystem@@UAEXM@Z
+  2 BAD 00530260 ?v002@CComponentInterface@NUISystem@@UAEXXZ want ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z
+  3 BAD 00530780 ?v003@CComponentInterface@NUISystem@@UAEXXZ want ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  4 BAD 00530830 ?v004@CComponentInterface@NUISystem@@UAEXXZ want ?FindChildForward@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  5 BAD 00530f30 ?v005@CComponentInterface@NUISystem@@UAEXXZ want ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  6 BAD 00531000 ?v006@CComponentInterface@NUISystem@@UAEXXZ want ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  7 BAD 0041c590 ?v007@CComponentInterface@NUISystem@@UAEXXZ want ?SetPAcceptButton@CComponent@NUISystem@@UAEXPAV12@@Z
+  8 BAD 005308f0 ?v008@CComponentInterface@NUISystem@@UAEXXZ want ?FindChildNonRecursive@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  9 BAD 00530460 ?v009@CComponentInterface@NUISystem@@UAEXXZ want ?FindFirstChildOfType@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  10 BAD 005309e0 ?v010@CComponentInterface@NUISystem@@UAEXXZ want ?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
+  11 BAD 0052e750 ?v011@CComponentInterface@NUISystem@@UAEXXZ want ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  12 BAD 0052e780 ?v012@CComponentInterface@NUISystem@@UAEXXZ want ?GetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  13 BAD 0052e7a0 ?v013@CComponentInterface@NUISystem@@UAEXXZ want ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+  14 BAD 0052f500 ?v014@CComponentInterface@NUISystem@@UAEXXZ want ?GetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  15 BAD 0052e860 ?v015@CComponentInterface@NUISystem@@UAEXXZ want ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  16 BAD 0052e890 ?v016@CComponentInterface@NUISystem@@UAEXXZ want ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  17 BAD 0052e8b0 ?v017@CComponentInterface@NUISystem@@UAEXXZ want ?GetParentPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  18 BAD 0052e8d0 ?v018@CComponentInterface@NUISystem@@UAEXXZ want ?SetParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  19 BAD 0052e8f0 ?v019@CComponentInterface@NUISystem@@UAEXXZ want ?GetParentZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  20 BAD 0052e910 ?v020@CComponentInterface@NUISystem@@UAEXXZ want ?SetParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  21 BAD 0052f580 ?v021@CComponentInterface@NUISystem@@UAEXXZ want ?GetParentColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  22 BAD 0052e930 ?v022@CComponentInterface@NUISystem@@UAEXXZ want ?SetParentColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  23 BAD 00533d30 ?v023@CComponentInterface@NUISystem@@UAEXXZ want ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  24 BAD 00531090 ?v024@CComponentInterface@NUISystem@@UAEXXZ want ?GetBoundingBox@CComponent@NUISystem@@UBE?AVC2DBoxF@@XZ
+  25 BAD 0052e940 ?v025@CComponentInterface@NUISystem@@UAEXXZ want ?GetRenderPosition@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  26 BAD 0052e950 ?v026@CComponentInterface@NUISystem@@UAEXXZ want ?GetRenderZoom@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  27 BAD 0052e960 ?v027@CComponentInterface@NUISystem@@UAEXXZ want ?GetRenderColour@CComponent@NUISystem@@UBEABVCRGBColour@@XZ
+  28 BAD 0052e970 ?v028@CComponentInterface@NUISystem@@UAEXXZ want ?SetRenderPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  29 BAD 0052e990 ?v029@CComponentInterface@NUISystem@@UAEXXZ want ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  30 BAD 0052e9b0 ?v030@CComponentInterface@NUISystem@@UAEXXZ want ?SetRenderColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  31 BAD 0055b9f0 ?v031@CComponentInterface@NUISystem@@UAEXXZ want ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  32 BAD 0052ea30 ?v032@CComponentInterface@NUISystem@@UAEXXZ want ?ChangePositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  33 BAD 0052eaf0 ?v033@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeTargetPositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  34 BAD 0052ffd0 ?v034@CComponentInterface@NUISystem@@UAEXXZ want ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+  35 BAD 0052ebb0 ?v035@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  36 BAD 0052ec20 ?v036@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  37 BAD 0052f5c0 ?v037@CComponentInterface@NUISystem@@UAEXXZ want ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+  38 BAD 0052ec60 ?v038@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  39 BAD 005305a0 ?v039@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeColourDelta@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  40 BAD 0052f900 ?v040@CComponentInterface@NUISystem@@UAEXXZ want ?UpdateColour@CComponent@NUISystem@@UAEXM@Z
+  41 BAD 0052e6b0 ?v041@CComponentInterface@NUISystem@@UAEXXZ want ?ResetState@CComponent@NUISystem@@UAEXXZ
+  42 BAD 0052caf0 ?v042@CComponentInterface@NUISystem@@UAEXXZ want ?ForceState@CChangingStateComponent@NUISystem@@UAEXK_N@Z
+  43 BAD 0055ac90 ?v043@CComponentInterface@NUISystem@@UAEXXZ want ?Initialise@CClickable@NUISystem@@UAEXXZ
+  44 BAD 0041c5c0 ?v044@CComponentInterface@NUISystem@@UAEXXZ want ?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z;HasState
+  45 BAD 00530530 ?v045@CComponentInterface@NUISystem@@UAEXXZ want ?HasStateInChildren@CComponent@NUISystem@@UAE_NK@Z
+  46 BAD 0052e740 ?v046@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeState@CComponent@NUISystem@@UAEXAAVCUIState@2@@Z
+  47 BAD 0041c5a0 ?v047@CComponentInterface@NUISystem@@UAEXXZ want ?ChangeState@CChangingStateComponent@NUISystem@@UAEXKM@Z
+  48 BAD 0052cf40 ?ChangeState@CComponentInterface@NUISystem@@UAEXJ@Z want ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z
+  49 BAD 0052c8f0 ?v049@CComponentInterface@NUISystem@@UAEXXZ want ?ChangedState@CChangingStateComponent@NUISystem@@UAE_NXZ;ChangedState
+  50 BAD 0052cf10 ?v050@CComponentInterface@NUISystem@@UAEXXZ want ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+  51 BAD 0052f330 ?v051@CComponentInterface@NUISystem@@UAEXXZ want ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z
+  52 BAD 0052e7c0 ?v052@CComponentInterface@NUISystem@@UAEXXZ want ?GetParent@CComponent@NUISystem@@UBEPAV12@XZ
+  53 BAD 0052e7d0 ?v053@CComponentInterface@NUISystem@@UAEXXZ want ?GetChildren@CComponent@NUISystem@@UAEAAV?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@XZ
+  54 BAD 0041c630 ?v054@CComponentInterface@NUISystem@@UAEXXZ want ?GetUpdateTime@CChangingStateComponent@NUISystem@@UBEMXZ
+  55 BAD 0052e7f0 ?v055@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  56 BAD 0052f540 ?v056@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  57 BAD 0052e810 ?v057@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  58 BAD 0052c920 ?v058@CComponentInterface@NUISystem@@UAEXXZ want ?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ
+  59 BAD 00533b50 ?v059@CComponentInterface@NUISystem@@UAEXXZ want ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  60 BAD 0052cab0 ?v060@CComponentInterface@NUISystem@@UAEXXZ want ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  61 BAD 00533ba0 ?v061@CComponentInterface@NUISystem@@UAEXXZ want ?AddChildFront@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  62 BAD 00531e90 ?v062@CComponentInterface@NUISystem@@UAEXXZ want ?SetDeletion@CComponent@NUISystem@@UAEXVCDeletion@2@@Z
+  63 BAD 0052e850 ?v063@CComponentInterface@NUISystem@@UAEXXZ want ?GetDeletion@CComponent@NUISystem@@UAEAAVCDeletion@2@XZ
+  64 BAD 00533bc0 ?v064@CComponentInterface@NUISystem@@UAEXXZ want ?RemoveChild@CComponent@NUISystem@@UAEXK@Z
+  65 BAD 0052efe0 ?v065@CComponentInterface@NUISystem@@UAEXXZ want ?GetType@CComponent@NUISystem@@UBE?AW4EType@2@XZ
+  66 BAD 0052eff0 ?v066@CComponentInterface@NUISystem@@UAEXXZ want ?AddAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  67 BAD 0052f000 ?v067@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnSelected@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  68 BAD 0052f010 ?v068@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnBack@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  69 BAD 0052f020 ?v069@CComponentInterface@NUISystem@@UAEXXZ want ?AddPreAction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  70 BAD 0052f030 ?v070@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnInactive@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  71 BAD 0055b520 ?v071@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnLeftClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  72 BAD 0055b640 ?v072@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnLeftHeld@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  73 BAD 0055b6d0 ?v073@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnRightClicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  74 BAD 0052f080 ?v074@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnDropped@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  75 BAD 0052f090 ?v075@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnDroppedNowhere@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  76 BAD 0052f0a0 ?v076@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnDraggedUp@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  77 BAD 0052f0b0 ?v077@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnDraggedDown@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  78 BAD 0055bdf0 ?v078@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnHovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  79 BAD 0055be80 ?v079@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnUnhovered@CHoverable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  80 BAD 0055b5b0 ?v080@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnLeftUnclicked@CClickable@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  81 BAD 00530720 ?v081@CComponentInterface@NUISystem@@UAEXXZ want ?Die@CComponent@NUISystem@@UAEXXZ;Die@CComponent
+  82 BAD 0052f0e0 ?v082@CComponentInterface@NUISystem@@UAEXXZ want ?GetStates@CComponent@NUISystem@@UAEAAV?$map@KVCUIState@NUISystem@@U?$less@K@std@@V?$allocator@U?$pair@$$CBKVCUIState@NUISystem@@@std@@@4@@std@@XZ
+  83 BAD 0052f0f0 ?v083@CComponentInterface@NUISystem@@UAEXXZ want ?SetName@CComponent@NUISystem@@UAEXABVCCharString@@@Z
+  84 BAD 0052f100 ?v084@CComponentInterface@NUISystem@@UAEXXZ want ?GetName@CComponent@NUISystem@@UAE?AVCCharString@@XZ
+  85 BAD 005304c0 ?v085@CComponentInterface@NUISystem@@UAEXXZ want ?FindComponent@CComponent@NUISystem@@UAEPAV12@PAV12@@Z
+  86 BAD 0041c610 ?v086@CComponentInterface@NUISystem@@UAEXXZ want ?GetCurrentStateIndex@CChangingStateComponent@NUISystem@@UAEKXZ
+  87 BAD 0041c620 ?v087@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetStateIndex@CChangingStateComponent@NUISystem@@UBEKXZ
+  88 BAD 00530690 ?v088@CComponentInterface@NUISystem@@UAEXXZ want ?CanScroll@CComponent@NUISystem@@UAEM_NAAVC2DBoxF@@@Z
+  89 BAD 0052f140 ?v089@CComponentInterface@NUISystem@@UAEXXZ want ?FakeChildDying@CComponent@NUISystem@@UAEXPAV12@@Z
+  90 BAD 0052f160 ?v090@CComponentInterface@NUISystem@@UAEXXZ want ?SetParentViewport@CComponent@NUISystem@@UAEXPAV12@@Z
+  91 BAD 0052f150 ?v091@CComponentInterface@NUISystem@@UAEXXZ want ?ClearHandle@CComponent@NUISystem@@UAEXXZ
+  92 BAD 00530a40 ?v092@CComponentInterface@NUISystem@@UAEXXZ want ?MakeUnavailable@CComponent@NUISystem@@UAEXXZ
+  93 BAD 00530b00 ?v093@CComponentInterface@NUISystem@@UAEXXZ want ?MakeUnavailableDynamically@CComponent@NUISystem@@UAEXXZ
+  94 BAD 00530ce0 ?v094@CComponentInterface@NUISystem@@UAEXXZ want ?MakeAvailable@CComponent@NUISystem@@UAEXXZ
+  95 BAD 00530da0 ?v095@CComponentInterface@NUISystem@@UAEXXZ want ?MakeAvailableDynamically@CComponent@NUISystem@@UAEXXZ
+  96 BAD 00531e50 ?v096@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionIAmParamOf@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  97 BAD 00530610 ?v097@CComponentInterface@NUISystem@@UAEXXZ want ?FindFirstChildOfTypeNonRecursive@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  98 BAD 0052f350 ?v098@CComponentInterface@NUISystem@@UAEXXZ want ?IsAllowedToScroll@CComponent@NUISystem@@UBE_NXZ
+  99 BAD 0052f170 ?v099@CComponentInterface@NUISystem@@UAEXXZ want ?GetParentViewport@CComponent@NUISystem@@UAEPAV12@XZ
+  100 BAD 0052f180 ?v100@CComponentInterface@NUISystem@@UAEXXZ want ?IsBastardChild@CComponent@NUISystem@@UBE_NXZ
+  101 BAD 0052f190 ?v101@CComponentInterface@NUISystem@@UAEXXZ want ?IsIndependent@CComponent@NUISystem@@UBE_NXZ
+  102 BAD 0052c870 ?v102@CComponentInterface@NUISystem@@UAEXXZ want ?IsPositionIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ
+  103 BAD 0052c8b0 ?v103@CComponentInterface@NUISystem@@UAEXXZ want ?IsZoomIndependent@CChangingStateComponent@NUISystem@@UBE_NXZ
+  104 BAD 0052f1c0 ?v104@CComponentInterface@NUISystem@@UAEXXZ want ?IsLayerIndependent@CComponent@NUISystem@@UBE_NXZ
+  105 BAD 0052f1d0 ?v105@CComponentInterface@NUISystem@@UAEXXZ want ?IsDrawFromViewport@CComponent@NUISystem@@UBE_NXZ
+  106 BAD 0052f1e0 ?v106@CComponentInterface@NUISystem@@UAEXXZ want ?IsPositionIsCenter@CComponent@NUISystem@@UBE_NXZ
+  107 BAD 0052f1f0 ?v107@CComponentInterface@NUISystem@@UAEXXZ want ?GetDefIndex@CComponent@NUISystem@@UBEJXZ
+  108 BAD 00530ec0 ?v108@CComponentInterface@NUISystem@@UAEXXZ want ?LoadAndReturnDef@CComponent@NUISystem@@UBE?AV?$CDefPointer@$$CBVCUIDef@NUISystem@@@@XZ
+  109 BAD 0052f200 ?v109@CComponentInterface@NUISystem@@UAEXXZ want ?OnObserverRemove@CComponent@NUISystem@@UAEXXZ
+  110 BAD 0052f210 ?v110@CComponentInterface@NUISystem@@UAEXXZ want ?CanMove@CComponent@NUISystem@@UAE?AVC2DVector@@ABV3@@Z
+  111 BAD 00531560 ?v111@CComponentInterface@NUISystem@@UAEXXZ want ?GetDynamicSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  112 BAD 0052ee00 ?v112@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  113 BAD 00530740 ?v113@CComponentInterface@NUISystem@@UAEXXZ want ?IsPCStyle@CComponent@NUISystem@@UBE_NXZ
+  114 BAD 0052f230 ?v114@CComponentInterface@NUISystem@@UAEXXZ want ?SetRelativeParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  115 BAD 0052f250 ?v115@CComponentInterface@NUISystem@@UAEXXZ want ?SetRelativeParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  116 BAD 0052f3a0 ?v116@CComponentInterface@NUISystem@@UAEXXZ want ?IsUsingRelativeZoom@CComponent@NUISystem@@UBE_NXZ
+  117 BAD 0052f3b0 ?v117@CComponentInterface@NUISystem@@UAEXXZ want ?IsUsingRelativePosition@CComponent@NUISystem@@UBE_NXZ
+  118 BAD 0052f270 ?v118@CComponentInterface@NUISystem@@UAEXXZ want ?GetRelativeRenderPosition@CComponent@NUISystem@@UAE?AVC2DVector@@XZ
+  119 BAD 0052f290 ?v119@CComponentInterface@NUISystem@@UAEXXZ want ?GetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@XZ
+  120 BAD 0052f2b0 ?v120@CComponentInterface@NUISystem@@UAEXXZ want ?SetRelativeRenderPosition@CComponent@NUISystem@@UAEXVC2DVector@@@Z
+  121 BAD 0052f2d0 ?v121@CComponentInterface@NUISystem@@UAEXXZ want ?SetRelativeRenderZoom@CComponent@NUISystem@@UAE?AVC2DVector@@V3@@Z
+  122 BAD 0052eec0 ?v122@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetRelativeRenderPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  123 BAD 0052ecc0 ?v123@CComponentInterface@NUISystem@@UAEXXZ want ?GetTargetRelativeRenderZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  124 BAD 00531ba0 ?v124@CComponentInterface@NUISystem@@UAEXXZ want ?AddPositionChild@CComponent@NUISystem@@UAEXPAV12@@Z
+  125 BAD 0052f300 ?v125@CComponentInterface@NUISystem@@UAEXXZ want ?SetPositionParent@CComponent@NUISystem@@UAEXPAV12@@Z
+  126 BAD 0052f310 ?v126@CComponentInterface@NUISystem@@UAEXXZ want ?GetPositionParent@CComponent@NUISystem@@UAEPAV12@XZ
+  127 BAD 00531b40 ?v127@CComponentInterface@NUISystem@@UAEXXZ want ?PositionChildDying@CComponent@NUISystem@@UAEXPAV12@@Z
+  128 BAD 0052f3c0 ?v128@CComponentInterface@NUISystem@@UAEXXZ want ?PositionParentDying@CComponent@NUISystem@@UAEXPAV12@@Z
+  129 BAD 0052f3e0 ?v129@CComponentInterface@NUISystem@@UAEXXZ want ?GetRenderLayer@CComponent@NUISystem@@UBEJXZ
+  130 BAD 00532d00 ?v130@CComponentInterface@NUISystem@@UAEXXZ want ?AddActionOnDesctruction@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
+  131 BAD 005309b0 ?ExecuteActions@CComponentInterface@NUISystem@@UAEXPAX@Z want ?ExecuteActions@CComponent@NUISystem@@UAEXPAV?$list@V?$CCountedPointer@VCAction@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCAction@NUISystem@@@@@std@@@std@@@Z
+  132 BAD 0054e190 ?v132@CComponentInterface@NUISystem@@UAEXXZ want ?IsClickable@CClickable@NUISystem@@UBE_NXZ
+  133 BAD 0055bbf0 ?v133@CComponentInterface@NUISystem@@UAEXXZ want ?RemoveFromHoveredList@CHoverable@NUISystem@@UAEXXZ
+  RETAIL_LONGER next dword 0052cee0 is a manifest function start
+0055b460.obj ??_7CClickable@NUISystem@@6BCEventSinkInterface@1@@ retail 0124bd00 slots 4 BAD notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  BAD another table starts at slot 2 (0124bd08): ours is longer than retail
+  0 BAD 0055b840 ?v0@CEventSinkInterface@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@WBI@AEPAXI@Z
+  1 BAD retail slot 0133b064 is not a code address in .text (our vftable longer than retail?)
+  2 BAD 0055b830 ?v2@CEventSinkInterface@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@W3AEPAXI@Z
+  3 BAD 0055ad60 ?v3@CEventSinkInterface@NUISystem@@UAEXXZ want ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z
+  RETAIL_LONGER next dword 0052d900 is a manifest function start
+0055b460.obj ??_7CClickable@NUISystem@@6BCObserver_Retail@1@@ retail 0124bd08 slots 6 BAD notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055b830 ?v0@CObserver_Retail@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@W3AEPAXI@Z
+  1 BAD 0055ad60 ?ProcessEvent@CObserver_Retail@NUISystem@@UAEXXZ want ?ProcessEvent@CClickable@NUISystem@@UAEXW4EEvent@2@@Z
+  2 BAD 0052d900 ?v2@CObserver_Retail@NUISystem@@UAEXXZ want ?IsObservingEvent@CObserver@NUISystem@@UAE_NW4EEvent@2@@Z;IsObservingEvent
+  3 BAD 0052da20 ?ObserveEvent@CObserver_Retail@NUISystem@@UAEXJ@Z want ?ObserveEvent@CObserver@NUISystem@@UAEXW4EEvent@2@@Z
+  4 BAD 0055bd50 ?StopObservingEvent@CObserver_Retail@NUISystem@@UAEXJ@Z want ?IgnoreEvent@CHoverable@NUISystem@@UAEXW4EEvent@2@@Z;IgnoreEvent
+  5 BAD 0052d9a0 ?v5@CObserver_Retail@NUISystem@@UAEXXZ want ?IgnoreAllEvents@CObserver@NUISystem@@UAEXXZ
+  RETAIL_LONGER next dword 0052d7b0 is a manifest function start
+GATE2 BAD
+## 0055b460 obj
+0055b460.obj ??_7CClickable@NUISystem@@6BCActionParam@1@@ retail 0124bd00 slots 1 OK notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b840 ??_ECClickable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055b460.obj ??_7CClickable@NUISystem@@6BCObserver@1@@ retail 0124bd08 slots 8 OK notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b830 ??_ECClickable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055b460.obj ??_7CClickable@NUISystem@@6BCUIInterface@1@@ retail 0124bd2c slots 150 OK notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b850 ??_ECClickable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055b4c0 obj_old
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCActionParam@1@@ retail 0124bd00 slots 1 OK notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b840 ??_ECClickable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCObserver@1@@ retail 0124bd08 slots 1 BAD notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b830 ??_ECClickable@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055ad60 is a manifest function start
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCUIInterface@1@@ retail 0124bd2c slots 1 BAD notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b850 ??_ECClickable@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055acb0 is a manifest function start
+GATE2 BAD
+## 0055b4c0 obj
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCActionParam@1@@ retail 0124bd00 slots 1 OK notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b840 ??_ECClickable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCObserver@1@@ retail 0124bd08 slots 8 OK notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b830 ??_ECClickable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055b4c0.obj ??_7CClickable@NUISystem@@6BCUIInterface@1@@ retail 0124bd2c slots 150 OK notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b850 ??_ECClickable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055b760 obj_old
+0055b760.obj ??_7CClickable@NUISystem@@6BCActionParam@1@@ retail 0124bd00 slots 1 BAD notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055b840 ?ActionParamSlot0@CActionParam@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@WBI@AEPAXI@Z
+0055b760.obj ??_7CClickable@NUISystem@@6BCObserver@1@@ retail 0124bd08 slots 1 BAD notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055b830 ?Notify@CObserver@NUISystem@@UAEXXZ want ??_ECClickable@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0055ad60 is a manifest function start
+0055b760.obj ??_7CClickable@NUISystem@@6BCUIInterface@1@@ retail 0124bd2c slots 1 BAD notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b850 ??_ECClickable@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055acb0 is a manifest function start
+GATE2 BAD
+## 0055b760 obj
+0055b760.obj ??_7CClickable@NUISystem@@6BCActionParam@1@@ retail 0124bd00 slots 1 OK notes 0
+  BOUND 0124bd00 from the landed bindings; stored by the instruction at 0055b47e, 0055b4de, 0055b779
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b840 ??_ECClickable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055b760.obj ??_7CClickable@NUISystem@@6BCObserver@1@@ retail 0124bd08 slots 8 OK notes 0
+  BOUND 0124bd08 from the landed bindings; stored by the instruction at 0055b477, 0055b4d7, 0055b772
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b830 ??_ECClickable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055b760.obj ??_7CClickable@NUISystem@@6BCUIInterface@1@@ retail 0124bd2c slots 150 OK notes 0
+  BOUND 0124bd2c from the landed bindings; stored by the instruction at 0055b471, 0055b4d1, 0055b76c
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055b850 ??_ECClickable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055ba20 obj_old
+0055ba20.obj ??_7CHoverable@NUISystem@@6BCComponentRoot@1@@ retail 0124bfb4 slots 1 BAD notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055c4a0 ?v00@CHoverable@NUISystem@@UAEXXZ want ??_ECHoverable@NUISystem@@UAEPAXI@Z;?CHoverable_scalar_deleting_destructor@@YIPAXPAUCHoverable@@HI@Z
+  RETAIL_LONGER next dword 0055b890 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+0055ba20.obj ??_7CHoverable@NUISystem@@6BIComponentA@1@@ retail 0124bf90 slots 1 BAD notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055c1f0 ?va00@CHoverable@NUISystem@@UAEXXZ want ??_ECHoverable@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0055b9d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0055ba20.obj ??_7CHoverable@NUISystem@@6BIComponentB@1@@ retail 0124bf88 slots 1 BAD notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055c200 ?vb00@CHoverable@NUISystem@@UAEXXZ want ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 0055ba20 obj
+0055ba20.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055ba20.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 8 OK notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055ba20.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 146 OK notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055ba80 obj_old
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 1 BAD notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055b9d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 1 BAD notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 0055b890 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 43, 1 emitted (our table is short)
+GATE2 BAD
+## 0055ba80 obj
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 8 OK notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055ba80.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 146 OK notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055bc30 obj_old
+0055bc30.obj ??_7CHoverable@NUISystem@@6BCComponentRoot@1@@ retail 0124bfb4 slots 66 BAD notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+  1 BAD 0055b890 ?v001@CChangingStateComponent@NUISystem@@UAEXXZ want ?Update@CHoverable@NUISystem@@UAEXM@Z
+  2 BAD 00530260 ?v002@CChangingStateComponent@NUISystem@@UAEXXZ want ?Draw@CComponent@NUISystem@@UAEXAAVCIEngine@@PAVCEnginePrimitiveHandle@@JPAJPAV12@@Z
+  3 BAD 00530780 ?v003@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindChild@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  4 BAD 00530830 ?v004@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindChildForward@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  5 BAD 00530f30 ?v005@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindAllChildren@CComponent@NUISystem@@UAEXVCCharString@@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  6 BAD 00531000 ?v006@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindAllChildrenOfType@CComponent@NUISystem@@UAEXW4EType@2@AAV?$list@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@@Z
+  7 BAD 0041c590 ?v007@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetPAcceptButton@CComponent@NUISystem@@UAEXPAV12@@Z
+  8 BAD 005308f0 ?v008@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindChildNonRecursive@CComponent@NUISystem@@UAEPAV12@VCCharString@@@Z
+  9 BAD 00530460 ?v009@CChangingStateComponent@NUISystem@@UAEXXZ want ?FindFirstChildOfType@CComponent@NUISystem@@UAEPAV12@W4EType@2@@Z
+  10 BAD 005309e0 ?v010@CChangingStateComponent@NUISystem@@UAEXXZ want ?HasChild@CComponent@NUISystem@@UBE_NPAV12@@Z
+  11 BAD 0052e750 ?v011@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetZoom@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  12 BAD 0052e780 ?v012@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  13 BAD 0052e7a0 ?v013@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetColour@CComponent@NUISystem@@UAEXABVCRGBColour@@@Z
+  14 BAD 0052f500 ?v014@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  15 BAD 0052e860 ?v015@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetPosition@CComponent@NUISystem@@UAEXABVC2DVector@@@Z
+  16 BAD 0052e890 ?v016@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  17 BAD 0052e8b0 ?v017@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetParentPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  18 BAD 0052e8d0 ?v018@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetParentPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  19 BAD 0052e8f0 ?v019@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetParentZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  20 BAD 0052e910 ?v020@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetParentZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  21 BAD 0052f580 ?v021@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetParentColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  22 BAD 0052e930 ?v022@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetParentColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  23 BAD 00533d30 ?v023@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetSize@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  24 BAD 00531090 ?v024@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetBoundingBox@CComponent@NUISystem@@UBE?AVC2DBoxF@@XZ
+  25 BAD 0052e940 ?v025@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetRenderPosition@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  26 BAD 0052e950 ?v026@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetRenderZoom@CComponent@NUISystem@@UBEABVC2DVector@@XZ
+  27 BAD 0052e960 ?v027@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetRenderColour@CComponent@NUISystem@@UBEABVCRGBColour@@XZ
+  28 BAD 0052e970 ?v028@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetRenderPosition@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  29 BAD 0052e990 ?v029@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetRenderZoom@CComponent@NUISystem@@UAEXAAVC2DVector@@@Z
+  30 BAD 0052e9b0 ?v030@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetRenderColour@CComponent@NUISystem@@UAEXAAVCRGBColour@@@Z
+  31 BAD 0055b9f0 ?v031@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangePosition@CHoverable@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  32 BAD 0052ea30 ?v032@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangePositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  33 BAD 0052eaf0 ?v033@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeTargetPositionDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  34 BAD 0052ffd0 ?v034@CChangingStateComponent@NUISystem@@UAEXXZ want ?UpdatePosition@CComponent@NUISystem@@UAEXM@Z
+  35 BAD 0052ebb0 ?v035@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeZoom@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  36 BAD 0052ec20 ?v036@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeZoomDelta@CComponent@NUISystem@@UAEXABVC2DVector@@M_N@Z
+  37 BAD 0052f5c0 ?v037@CChangingStateComponent@NUISystem@@UAEXXZ want ?UpdateZoom@CComponent@NUISystem@@UAEXM@Z
+  38 BAD 0052ec60 ?v038@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeColour@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  39 BAD 005305a0 ?v039@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeColourDelta@CComponent@NUISystem@@UAEXABVCRGBColour@@M_N@Z
+  40 BAD 0052f900 ?v040@CChangingStateComponent@NUISystem@@UAEXXZ want ?UpdateColour@CComponent@NUISystem@@UAEXM@Z
+  41 BAD 0052e6b0 ?v041@CChangingStateComponent@NUISystem@@UAEXXZ want ?ResetState@CComponent@NUISystem@@UAEXXZ
+  42 BAD 0052caf0 ?v042@CChangingStateComponent@NUISystem@@UAEXXZ want ?ForceState@CChangingStateComponent@NUISystem@@UAEXK_N@Z
+  43 BAD 0055b880 ?v043@CChangingStateComponent@NUISystem@@UAEXXZ want ?Initialise@CHoverable@NUISystem@@UAEXXZ
+  44 BAD 0041c5c0 ?v044@CChangingStateComponent@NUISystem@@UAEXXZ want ?HasState@CChangingStateComponent@NUISystem@@UAE_NK@Z;HasState
+  45 BAD 00530530 ?v045@CChangingStateComponent@NUISystem@@UAEXXZ want ?HasStateInChildren@CComponent@NUISystem@@UAE_NK@Z
+  46 BAD 0052e740 ?v046@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeState@CComponent@NUISystem@@UAEXAAVCUIState@2@@Z
+  47 BAD 0041c5a0 ?v047@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeState@CChangingStateComponent@NUISystem@@UAEXKM@Z
+  48 BAD 0052cf40 ?v048@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangeState@CChangingStateComponent@NUISystem@@UAEXK@Z
+  49 BAD 0052c8f0 ?v049@CChangingStateComponent@NUISystem@@UAEXXZ want ?ChangedState@CChangingStateComponent@NUISystem@@UAE_NXZ;ChangedState
+  50 BAD 0052cf10 ?v050@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetCurrentState@CChangingStateComponent@NUISystem@@UAEPAVCUIState@2@XZ
+  51 BAD 0052f330 ?v051@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetParent@CComponent@NUISystem@@UAEXPAV12@@Z
+  52 BAD 0052e7c0 ?v052@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetParent@CComponent@NUISystem@@UBEPAV12@XZ
+  53 BAD 0052e7d0 ?v053@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetChildren@CComponent@NUISystem@@UAEAAV?$vector@V?$CCountedPointer@VCComponent@NUISystem@@@@V?$allocator@V?$CCountedPointer@VCComponent@NUISystem@@@@@std@@@std@@XZ
+  54 BAD 0041c630 ?v054@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetUpdateTime@CChangingStateComponent@NUISystem@@UBEMXZ
+  55 BAD 0052e7f0 ?v055@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetTargetPosition@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  56 BAD 0052f540 ?v056@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetTargetColour@CComponent@NUISystem@@UBE?AVCRGBColour@@XZ
+  57 BAD 0052e810 ?v057@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetTargetZoom@CComponent@NUISystem@@UBE?AVC2DVector@@XZ
+  58 BAD 0052c920 ?v058@CChangingStateComponent@NUISystem@@UAEXXZ want ?ProcessChangeState@CChangingStateComponent@NUISystem@@MAEXXZ
+  59 BAD 00533b50 ?v059@CChangingStateComponent@NUISystem@@UAEXXZ want ?AddChild@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  60 BAD 0052cab0 ?v060@CChangingStateComponent@NUISystem@@UAEXXZ want ?AddChildDynamically@CChangingStateComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  61 BAD 00533ba0 ?v061@CChangingStateComponent@NUISystem@@UAEXXZ want ?AddChildFront@CComponent@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z
+  62 BAD 00531e90 ?v062@CChangingStateComponent@NUISystem@@UAEXXZ want ?SetDeletion@CComponent@NUISystem@@UAEXVCDeletion@2@@Z
+  63 BAD 0052e850 ?v063@CChangingStateComponent@NUISystem@@UAEXXZ want ?GetDeletion@CComponent@NUISystem@@UAEAAVCDeletion@2@XZ
+  64 BAD 00533bc0 ?v064@CChangingStateComponent@NUISystem@@UAEXXZ want ?RemoveChild@CComponent@NUISystem@@UAEXK@Z
+  65 BAD 0052efe0 ?GetComponentType@CChangingStateComponent@NUISystem@@UBEJXZ want ?GetType@CComponent@NUISystem@@UBE?AW4EType@2@XZ
+  RETAIL_LONGER next dword 0052eff0 is a manifest function start
+0055bc30.obj ??_7CHoverable@NUISystem@@6BIComponentA@1@@ retail 0124bf90 slots 1 BAD notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055c1f0 ?va00@IComponentA@NUISystem@@UAEXXZ want ??_ECHoverable@NUISystem@@W3AEPAXI@Z
+  RETAIL_LONGER next dword 0055b9d0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+0055bc30.obj ??_7CHoverable@NUISystem@@6BIComponentB@1@@ retail 0124bf88 slots 1 BAD notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 BAD 0055c200 ?vb00@IComponentB@NUISystem@@UAEXXZ want ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z
+GATE2 BAD
+## 0055bc30 obj
+0055bc30.obj ??_7CHoverable@NUISystem@@6BCActionParam@1@@ retail 0124bf88 slots 1 OK notes 0
+  BOUND 0124bf88 from the landed bindings; stored by the instruction at 0055ba3f, 0055ba9f, 0055bc47
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c200 ??_ECHoverable@NUISystem@@WBI@AEPAXI@Z ??_G by name
+0055bc30.obj ??_7CHoverable@NUISystem@@6BCObserver@1@@ retail 0124bf90 slots 8 OK notes 0
+  BOUND 0124bf90 from the landed bindings; stored by the instruction at 0055ba39, 0055ba99, 0055bc41
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c1f0 ??_ECHoverable@NUISystem@@W3AEPAXI@Z ??_G by name
+0055bc30.obj ??_7CHoverable@NUISystem@@6BCUIInterface@1@@ retail 0124bfb4 slots 146 OK notes 0
+  BOUND 0124bfb4 from the landed bindings; stored by the instruction at 0055ba33, 0055ba93, 0055bc3a
+  NOTE base part of the name not checked (compressed name)
+  0 OK 0055c4a0 ??_ECHoverable@NUISystem@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 0055c560 obj_old
+GATE2 OK
+## 0055c560 obj
+GATE2 OK
+## 005953e2 obj_old
+005953e2.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 1 BAD notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+  RETAIL_LONGER next dword 0059b5c2 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+GATE2 BAD
+## 005953e2 obj
+005953e2.obj ??_7CFrontEndManager@NUISystem@@6B@ retail 012521a8 slots 9 OK notes 0
+  0 OK 0059b641 ??_ECFrontEndManager@NUISystem@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK
+## 0059a238 obj_old
+GATE2 OK
+## 0059a238 obj
+GATE2 OK
+## 0059b5c2 obj_old
+GATE2 OK
+## 0059b5c2 obj
+GATE2 OK
+## 0064a4e9 obj_old
+0064a4e9.obj ??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a458 slots 1 BAD notes 0
+  0 BAD 006507d5 ?v00@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UAEXXZ want ?DrawAt@CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 006567b8 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 0064a4e9 obj
+0064a4e9.obj ??_7CQuestInfoElementTimer@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a458 slots 4 OK notes 0
+GATE2 OK
+## 0064a515 obj_old
+0064a515.obj ??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@ retail 0125a46c slots 1 BAD notes 0
+  BOUND 0125a46c from the landed bindings; stored by the instruction at 0064a518, 00656cc8
+  BAD the type descriptor in front of 0125a46c names CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@
+  0 BAD 00651273 ??_ECQuestInfoElementMiniGameBar@NPlayerGui@@UAEPAXI@Z want ?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 0064a568 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 0064a515 obj
+0064a515.obj ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a46c slots 4 OK notes 0
+GATE2 OK
+## 0064cc11 obj_old
+0064cc11.obj ??_7CStatBase@NPlayerGui@@6B@ retail 0125a4e4 slots 1 BAD notes 1
+  0 BAD 00bfea08 ??_ECStatBase@NPlayerGui@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 0064cc11 obj
+0064cc11.obj ??_7CStatBar@NPlayerGui@@6B@ retail 0125a738 slots 3 OK notes 0
+0064cc11.obj ??_7CStatBase@NPlayerGui@@6B@ retail 0125a4e4 slots 2 OK notes 0
+GATE2 OK
+## 0064e1be obj_old
+0064e1be.obj ??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@ retail 0125a600 slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawProjectileTargetingCentre@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e1be obj
+0064e1be.obj ??_7CDrawProjectileTargetingCentre@NPlayerGui@@6B@ retail 0125a600 slots 2 OK notes 0
+GATE2 OK
+## 0064e2a6 obj_old
+0064e2a6.obj ??_7CDrawCombatMultiplier@NPlayerGui@@6B@ retail 0125a624 slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawCombatMultiplier@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e2a6 obj
+0064e2a6.obj ??_7CDrawCombatMultiplier@NPlayerGui@@6B@ retail 0125a624 slots 2 OK notes 0
+GATE2 OK
+## 0064e8dc obj_old
+0064e8dc.obj ??_7CDrawScreenFade@NPlayerGui@@6B@ retail 0125a640 slots 1 BAD notes 0
+  0 BAD 00644627 ?v00@CDrawScreenFade@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e8dc obj
+0064e8dc.obj ??_7CDrawScreenFade@NPlayerGui@@6B@ retail 0125a640 slots 2 OK notes 0
+GATE2 OK
+## 0064e906 obj_old
+0064e906.obj ??_7CDrawLetterBoxBlackBars@NPlayerGui@@6B@ retail 0125a64c slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawLetterBoxBlackBars@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e906 obj
+0064e906.obj ??_7CDrawLetterBoxBlackBars@NPlayerGui@@6B@ retail 0125a64c slots 2 OK notes 0
+GATE2 OK
+## 0064e92c obj_old
+0064e92c.obj ??_7CDrawBettingHUD@NPlayerGui@@6B@ retail 0125a658 slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawBettingHUD@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e92c obj
+0064e92c.obj ??_7CDrawBettingHUD@NPlayerGui@@6B@ retail 0125a658 slots 2 OK notes 0
+GATE2 OK
+## 0064e952 obj_old
+0064e952.obj ??_7CDrawExperience@NPlayerGui@@6B@ retail 0125a664 slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawExperience@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064e952 obj
+0064e952.obj ??_7CDrawExperience@NPlayerGui@@6B@ retail 0125a664 slots 2 OK notes 0
+GATE2 OK
+## 0064ed06 obj_old
+0064ed06.obj ??_7CDrawPerceivers@NPlayerGui@@6B@ retail 0125a670 slots 1 BAD notes 0
+  0 BAD 00644627 ?v00@CDrawPerceivers@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 0064ed06 obj
+0064ed06.obj ??_7CDrawPerceivers@NPlayerGui@@6B@ retail 0125a670 slots 2 OK notes 0
+GATE2 OK
+## 00651904 obj_old
+00651904.obj ??_7CDrawGuildSeal@NPlayerGui@@6B@ retail 0125a6bc slots 1 BAD notes 0
+  0 BAD 00644627 ?v00@CDrawGuildSeal@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 00651904 obj
+00651904.obj ??_7CDrawGuildSeal@NPlayerGui@@6B@ retail 0125a6bc slots 2 OK notes 0
+GATE2 OK
+## 00651a7e obj_old
+00651a7e.obj ??_7CDrawAbilityButtons@NPlayerGui@@6B@ retail 0125a6c8 slots 1 BAD notes 0
+  0 BAD 00644ffc ?v00@CDrawAbilityButtons@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawAbilityButtons@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 8, 1 emitted (our table is short)
+00651a7e.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 BAD
+## 00651a7e obj
+00651a7e.obj ??_7CDrawAbilityButtons@NPlayerGui@@6B@ retail 0125a6c8 slots 9 OK notes 0
+00651a7e.obj ??_7CEnginePrimitiveHandle@@6B@ retail 0122f598 slots 1 OK notes 0
+  0 OK 0041c500 ??_ECEnginePrimitiveHandle@@UAEPAXI@Z ??_G bytes EQ (114)
+GATE2 OK
+## 006542f7 obj_old
+006542f7.obj ??_7CDrawWorldTime@NPlayerGui@@6B@ retail 0125a72c slots 1 BAD notes 0
+  0 BAD 00644627 ?Draw@CDrawWorldTime@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 006542f7 obj
+006542f7.obj ??_7CDrawWorldTime@NPlayerGui@@6B@ retail 0125a72c slots 2 OK notes 0
+GATE2 OK
+## 0065431d obj_old
+0065431d.obj ??_7CStatBar@NPlayerGui@@6B@ retail 0125a738 slots 2 BAD notes 1
+  0 BAD 00646762 ??_ECStatBar@NPlayerGui@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00645ce9 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 2 emitted (our table is short)
+0065431d.obj ??_7CStatBase@NPlayerGui@@6B@ retail 0125a4e4 slots 1 BAD notes 1
+  0 BAD 00bfea08 ??_ECStatBase@NPlayerGui@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (28; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 0065431d obj
+0065431d.obj ??_7CStatBar@NPlayerGui@@6B@ retail 0125a738 slots 3 OK notes 0
+0065431d.obj ??_7CStatBase@NPlayerGui@@6B@ retail 0125a4e4 slots 2 OK notes 0
+GATE2 OK
+## 00654392 obj_old
+00654392.obj ??_7CCrimeStatBar@NPlayerGui@@6B@ retail 0125a748 slots 1 BAD notes 0
+  0 BAD 00646010 ?v00@CCrimeStatBar@NPlayerGui@@UAEXXZ want ?DrawStatBarOnLeft@CCrimeStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  RETAIL_LONGER next dword 00645f8d is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+GATE2 BAD
+## 00654392 obj
+00654392.obj ??_7CCrimeStatBar@NPlayerGui@@6B@ retail 0125a748 slots 3 OK notes 0
+GATE2 OK
+## 006543af obj_old
+006543af.obj ??_7CMultiStatBar@NPlayerGui@@6B@ retail 0125a758 slots 1 BAD notes 0
+  0 BAD 00646c44 ?v00@CMultiStatBar@NPlayerGui@@UAEXXZ want ?DrawStatBarOnLeft@CMultiStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  RETAIL_LONGER next dword 00645f8d is a manifest function start
+GATE2 BAD
+## 006543af obj
+006543af.obj ??_7CMultiStatBar@NPlayerGui@@6B@ retail 0125a758 slots 3 OK notes 0
+GATE2 OK
+## 006543ff obj_old
+006543ff.obj ??_7CAutoPickupBar@NPlayerGui@@6B@ retail 0125a768 slots 1 BAD notes 0
+  0 BAD 00646dbd ?v00@CAutoPickupBar@NPlayerGui@@UAEXXZ want ?DrawStatBarOnLeft@CAutoPickupBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z
+  RETAIL_LONGER next dword 00645f8d is a manifest function start
+GATE2 BAD
+## 006543ff obj
+006543ff.obj ??_7CAutoPickupBar@NPlayerGui@@6B@ retail 0125a768 slots 3 OK notes 0
+  END next dword 00450054 is in .text but no manifest function start (A4.1)
+GATE2 OK
+## 00656795 obj_old
+00656795.obj ??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a2b4 slots 3 BAD notes 0
+  0 BAD 00bfea08 ?v00@CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00656795 obj
+00656795.obj ??_7CQuestInfoElement@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a2b4 slots 4 OK notes 0
+GATE2 OK
+## 00656c3c obj_old
+00656c3c.obj ??_7CQuestInfoElementTick@NPlayerGui@@6B@ retail 0125a518 slots 1 BAD notes 0
+  BOUND 0125a518 from the landed bindings; stored by the instruction at 00656c58, 00656c92
+  BAD the type descriptor in front of 0125a518 names CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@
+  0 BAD 00650e98 ?v00@CQuestInfoElementTick@NPlayerGui@@UAEXXZ want ?DrawAt@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 006567b8 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 00656c3c obj
+00656c3c.obj ??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a518 slots 4 OK notes 0
+GATE2 OK
+## 00656c77 obj_old
+00656c77.obj ??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a518 slots 1 BAD notes 0
+  0 BAD 00650e98 ?v00@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEXXZ want ?DrawAt@CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 006567b8 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 00656c77 obj
+00656c77.obj ??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a518 slots 4 OK notes 0
+GATE2 OK
+## 00656caa obj_old
+00656caa.obj ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a46c slots 1 BAD notes 0
+  0 BAD 00651273 ?v00@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEXXZ want ?DrawAt@CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@UAEMABVC2DVector@@ABVCEnginePrimitivePrepareInfo@@@Z
+  RETAIL_LONGER next dword 0064a568 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 3, 1 emitted (our table is short)
+GATE2 BAD
+## 00656caa obj
+00656caa.obj ??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@ retail 0125a46c slots 4 OK notes 0
+GATE2 OK
+## 006579b0 obj_old
+006579b0.obj ??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@ retail 0125a7d8 slots 1 BAD notes 0
+  0 BAD 00644ffc ?v00@CDrawAbilityButtonsPC@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawAbilityButtons@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 9, 1 emitted (our table is short)
+GATE2 BAD
+## 006579b0 obj
+006579b0.obj ??_7CDrawAbilityButtonsPC@NPlayerGui@@6B@ retail 0125a7d8 slots 10 OK notes 0
+GATE2 OK
+## 00658020 obj_old
+GATE2 OK
+## 00658020 obj
+GATE2 OK
+## 00658240 obj_old
+00658240.obj ??_7CDrawMouseCursor@NPlayerGui@@6B@ retail 0125a814 slots 1 BAD notes 0
+  0 BAD 00644627 ?v00@CDrawMouseCursor@NPlayerGui@@UAEXXZ want ?ClearPrimitivesIfNecessary@CDrawBase@NPlayerGui@@UAEXXZ
+  RETAIL_LONGER next dword 00442760 is a manifest function start
+GATE2 BAD
+## 00658240 obj
+00658240.obj ??_7CDrawMouseCursor@NPlayerGui@@6B@ retail 0125a814 slots 2 OK notes 0
+GATE2 OK

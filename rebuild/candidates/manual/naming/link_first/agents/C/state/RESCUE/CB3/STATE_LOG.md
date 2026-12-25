@@ -346,3 +346,18 @@ Next: UI table drafts again with the fn4 names (uc/ui2.try BAD).
 - 25.12. main: C_CTCBASE_1 stored 63336abad5, with A; build C_CTCTAB_5 only on a head that has it (main tells). Until then sources, tokit, tests. 0x0065B400: if not cured after two tries leave the class out with a README line.
 - 25.12. main: C_PRIMHANDLE_1 landed a2a16af659: 0x004E15F0 as thin row of 0x004DF14B into C_CTCTAB_5 (parent text = C_CTCBASE_1's).
 - 25.12. main (OWNER decision: three builders): FINISH C_CTCTAB_5 through full gate, then PAUSE. Nothing else: no trials, no table tool runs, no drafts for _4/_2/SCRIPT. STATE.md must be a hand-over (what is left of CTC and SCRIPT, drafts, tools with one line, findings, resting name kits). Then sha, gate, PASS message, end turn.
+
+## C_CTCTAB_5, 25.12. 03:30-06:30
+- C_CTCBASE_1 LANDED 817d65951a; build on e638f4e6d3 or later. CB2: step 6b counts copies in thin rows INSIDE the kit against strong homes too: look before the build.
+- main: 0x0071A730 claimed; build on 16b4b83b53 or newer (vtgate2.py changed). Second machine owns the CTC/SCRIPT groups and has STATE.md + drafts of 03:32 UTC: send main only what changes in them after that.
+- 0x004E74F8 (~CTCCarrying) and 0x004E74DC OUT; two tries on its unused copies (measured on tt/t5/handsrc/004e74f8.cpp). (1) size setting to the end of the file: ~vector<pair<long,CIntelligentPointer<CThing>>> has 30 bytes and ~CVectorMap<...> is a 5-byte jump, Fable.exe 0x004E34EC has 35. (2) `#pragma optimize("", on)` as last line: ~vector right, ~CVectorMap still 5, and ??_G of the pair (0x004DA6A9) gets 33 instead of 31. Not tried: the two switches of the home's own file 0x004E34EC (FABLE_RETAIL_STLP_DESTROY_DISPATCH_FORCEINLINE, FABLE_RETAIL_STLP_DESTROY_AUX_FASTCALL_DECL).
+- C_CTCTAB_5 has 61 rows and 23 headers. 0x007C8560, 0x007E0B90 and 0x0071A730 came in as thin rows (step 6b clashes that CB2's newdef.py found before the build). 0x0066126B left out: as a thin row of 0x0065B400 it brings a new unused differing copy of ~set<long> (source nv/keep_t5/0066126b.cpp).
+- kit_tests.py / pretest_ht.sh with single rows: name the PARENT of a thin row too, else the thin row is compiled with HEAD's text of the parent (looks like LINK_FAIL).
+- Build line now in nv/line4.sh; build held by nv/slot.sh while two other full builds run.
+- 04:01 container restarted during the build; build started again (line4.sh, gqt.sh started new; trialctl not)
+- 04:46 first build: 6b 0 clashes but 1 outside copy (0x0072A730, claimed C): thin row of 0x0072A630 now, 62 rows + 007e2d70 joined; EXPECTED_ADD.tsv 007c7720; rebuild started
+- 05:19 C_CTCTAB_5 second build: PREBDONE, 6b 0/0, 7b OK, tests 63 PASS; now nv/pre6.sh (newdiff, ownlink, hdreq, catmod, stagecheck), then README, finkit, sha
+- 05:40 C_CTCTAB_5 sha 21ecee33948ed45efc56f2228e97211ba58c9625 (base f9bb42fc5a pre-check, built 28fa606c0d) to main; after acceptance touch ready/C_CTCTAB_5. README hand-edited after finkit: do NOT run finkit again (draft has the same edits).
+- 05:55 main asked for the two used copies: 007941d0 (+TARGET PASS32, +CDEFCLASSBASE_RELEASE_SIZE_BODY) and 007ca830 (+TAVERN_TABLE PASS33) cured with stagesub.py; b/_work/obj of the two compiled again, all checks again, new sha
+- 06:0x new sha 2cadc8f649a55e30e9fae898237f4a7339068652 to main (two sources changed). finkit may be run again (draft = README).
+- main ACCEPTED 2cadc8f649; gate through gate_slot.sh

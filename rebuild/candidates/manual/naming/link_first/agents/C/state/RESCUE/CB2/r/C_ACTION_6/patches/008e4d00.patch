@@ -1,0 +1,28 @@
+diff --git a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
+index 5596623..8f80576 100644
+--- a/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
++++ b/rebuild/src/compiled/00/8e/CCreatureActionForcePushOutOf_scalardeletingdestructor_008e4d00.cpp
+@@ -1,17 +1,5 @@
+-class CCombatActionBase {
+-public:
+-    virtual ~CCombatActionBase();   // 0x0062E900
+-};
+-class CCreatureAction_ForcePushOutOf { public:
+-    void* vftable;
+-};
+-
+-void operator delete(void*);
+-
+-void* __fastcall CCreatureAction_ForcePushOutOf_scalar_deleting_destructor(CCreatureAction_ForcePushOutOf* action, int edx_unused, unsigned int flags)
+-{
+-    ((CCombatActionBase*)(action))->CCombatActionBase::~CCombatActionBase();
+-    if (flags & 1)
+-        operator delete(action);
+-    return action;
+-}
+\ No newline at end of file
++// CCreatureAction_ForcePushOutOf::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the destructor, then operator delete when bit 0 of flags is set; returns this
++// Leaf: ??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x008E4D00, 30 bytes, thiscall, `ret 4`; slot 0 of the class table 0x01286874 (RTTI .?AVCCreatureAction_ForcePushOutOf@@). Name: the class name of the RTTI.
++// Unit (account C, 2026-12-25): the file of the constructor 0x008E4800, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/8e/CCreatureActionForcePushOutOf_CCreatureActionForcePushOutOf_008e4800.cpp"

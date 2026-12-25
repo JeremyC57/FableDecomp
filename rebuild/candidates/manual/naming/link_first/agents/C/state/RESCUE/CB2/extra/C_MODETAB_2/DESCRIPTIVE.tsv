@@ -1,5 +1,0 @@
-action	address	symbol	basis	note
-delete	008d6650	?GetOutOfActionRecoveryFrames@CModeDazed@NCreatureMode@@UAEJXZ		was:?GetOutOfActionRecoveryFrames@CModeDazed@NCreatureMode@@UAEJXZ C_MODETAB_2: now ?GetParticleEffectIndex@CModeDazed@NCreatureMode@@EBEJXZ (Ego_r.pdb, FableWin.pdb)
-delete	008d6660	?GetOutOfActionTimeSeconds@CModeDazed@NCreatureMode@@UAEMXZ		was:?GetOutOfActionTimeSeconds@CModeDazed@NCreatureMode@@UAEMXZ C_MODETAB_2: now ?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ (Ego_r.pdb, FableWin.pdb)
-delete	008d6670	?GetOutOfActionRecoveryFrames@CModeStunned@NCreatureMode@@UAEJXZ		was:?GetOutOfActionRecoveryFrames@CModeStunned@NCreatureMode@@UAEJXZ C_MODETAB_2: now ?GetParticleEffectIndex@CModeStunned@NCreatureMode@@EBEJXZ (Ego_r.pdb, FableWin.pdb)
-delete	008d6680	?GetOutOfActionTimeSeconds@CModeStunned@NCreatureMode@@UAEMXZ		was:?GetOutOfActionTimeSeconds@CModeStunned@NCreatureMode@@UAEMXZ C_MODETAB_2: now ?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ (Ego_r.pdb, FableWin.pdb)

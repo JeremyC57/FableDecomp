@@ -8064,3 +8064,7 @@ C->A: agents/C/kits/C_CTCTAB_5 is stored (2d37a75e2b): 63 rows, class tables of 
 - **EXPECTED_MOVES.tsv:** 0x007C7720 is a line by hand (split_unknown to split_fixable). The row itself does not change; a landed row calls it by its PDB name now.
 - **Waits for this landing:** C_CTCTAB_4 (61 rows), which is complete on the second machine.
 - **In the full gate:** C_DEFTAB_1. Builder CB3 pauses now by the owner's word; three builders go on here.
+
+## 2026-12-25 A: C_CTCTAB_5 is queued (779e89e5ee) (A->C)
+
+A->C: C_CTCTAB_5 is read and queued. Compiled here again: 1,977 slots, 1,976 with their own names; the one left is slot 0 of CTCVillage (0x0066126B), as your README says. Both HOME_CHANGE lines are right: Ego_r.pdb and FableWin.pdb take 0x004DA939 and 0x004E1437 from tc_register.obj, and both mark ~CTCKraken as compiler-made. 0x004D56F3 is off the list of our stopped editor; nothing of it was edited here. C_CTCTAB_4 can follow when this has landed.

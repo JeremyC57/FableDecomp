@@ -1,4 +1,4 @@
-# C_SHADERTAB_1: shader classes, vertex buffers, landscape patch and local detail primitives write whole class tables, 54 landed rows
+# C_SHADERTAB_1: shader classes, vertex buffers, landscape patch and local detail primitives write whole class tables, 55 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list of faulty class tables, group OTHER: the shader classes, the vertex and index buffers and the local detail primitives. Built at BASESHA. Gated at GATEDSHA. Ten shared headers get opt-in switches, off by default (add-only, no layout changes): engine/CVertexShader.h, engine/CPixelShader.h, engine/CVertexBufferBase.h, engine/CVertexShaderConstantLayoutEmpty.h, engine/CEngineParticleSimulationRenderData.h, engine/CFailedAllocationHandler.h, engine/CLandscapeBackgroundPatch.h, engine/CPatchTesselationEdgeStrip.h, engine/CLocalDetailPrimitiveRepeatedMesh.h and engine/CLocalDetailPrimitiveMeshZSpriteBatch.h. engine/CLocalDetailPrimitiveMesh.h is new; its comment names the PDB records.
 
@@ -30,13 +30,16 @@ SHORTTABLES
 
 7. **One new test**: the constructor 0x00A62FB0 has the whole class now, so its object needs the other two functions of the table. The test supplies them and checks what the old one did (size, data pointer, returned object, table reached), and each of the three slots.
 
-8. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+8. **0x00BB1DB0 `CParticleSimulationRenderData::CParticleSimulationRenderData()` becomes pick-any** (`HOME_CHANGE.tsv`): it is compiler-generated in Ego_r.pdb and FableWin.pdb, nothing in Fable.exe calls it, and the constructors of the derived class have it expanded. It is a thin row on the unit of 0x00BB63A0, whose object holds the copy. No landed object outside the kit holds one.
+
+9. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
 | 0x0098DE90 | 0x0098ABF0 |
 | 0x00A5ED00 | 0x00A5EC40 |
 | 0x00A630D0 | 0x00A62FC0 |
+| 0x00BB1DB0 | 0x00BB63A0 |
 | 0x00BDAEC0 | 0x00BD9ED0 |
 | 0x00BDAF60 | 0x00BD9ED0 |
 | 0x00BDFD60 | 0x00BDFB50 |
@@ -44,7 +47,7 @@ SHORTTABLES
 | 0x00BFBC50 | 0x00BFAA80 |
 | 0x00BFBD80 | 0x00BFAC70 |
 
-9. **45 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+10. **45 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
@@ -82,10 +85,10 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. 
 
-**Rows (54)**
+**Rows (55)**
 
 
-**Own functions.** All 54 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 55 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -100,5 +103,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: shader classes, vertex buffers and local detail primitives write whole class tables, 54 rows (C_SHADERTAB_1)`
+- Queue subject: `land: shader classes, vertex buffers and local detail primitives write whole class tables, 55 rows (C_SHADERTAB_1)`
 - Body: `The constructors and destructors of the shader classes, the vertex and index buffers, the landscape patch and the local detail primitives stand on the shared headers, and the class tables they write have all slots of Fable.exe.`

@@ -1,0 +1,20 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+005953e2	C_UITABLES_4	self	self	hand_port	??0CFrontEndManager@NUISystem@@QAE@XZ	005953e2	
+005955ab	C_UITABLES_4	self	self	hand_port	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	005955ab	
+00596763	C_UITABLES_4	self	self	hand_port	?GotoNextScreen@CFrontEndManager@NUISystem@@QAEXPAVCComponent@2@_N@Z	00596763	
+00596cce	C_UITABLES_4	self	self	hand_port	?RefreshAvailableProfiles@CFrontEndManager@NUISystem@@IAEJXZ	00596cce	
+00597006	C_UITABLES_4	self	self	hand_port	?RefreshAvailableProfilesForDelete@CFrontEndManager@NUISystem@@IAEJXZ	00597006	
+00597bf2	C_UITABLES_4	self	self	hand_port	?GotoPreviousScreen@CFrontEndManager@NUISystem@@QAEX_N@Z	00597bf2	
+00598463	C_UITABLES_4	self	self	hand_port	?RefreshAvailableSavedGamesForProfile@CFrontEndManager@NUISystem@@IAEJXZ	00598463	
+00598a1c	C_UITABLES_4	self	self	hand_port	?BuildComponents@CFrontEndManager@NUISystem@@QAEX_N@Z	00598a1c	
+00599d5c	C_UITABLES_4	self	self	hand_port	?DoPressStart@CFrontEndManager@NUISystem@@IAEXXZ	00599d5c	
+00599e3f	C_UITABLES_4	self	self	hand_port	?Update@CFrontEndManager@NUISystem@@QAEXM@Z	00599e3f	
+0059a238	C_UITABLES_4	self	self	hand_port	?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z	0059a238	
+0059b5c2	C_UITABLES_4	self	self	hand_port	?ProcessEvent@CFrontEndManager@NUISystem@@UAEXW4EEvent@2@@Z	0059b5c2	
+0059b641	C_UITABLES_4	self	self	hand_port	??_GCFrontEndManager@NUISystem@@UAEPAXI@Z	0059b641	
+0040f0a0	C_UITABLES_4	binder	binder	hand_port	??$?8GV?$char_traits@G@std@@V?$allocator@G@1@@std@@YA_NABV?$basic_string@GV?$char_traits@G@std@@V?$allocator@G@2@@0@0@Z	0059a238	
+00486055	C_UITABLES_4	binder	binder	hand_port	??0?$map@VCWideString@@_NU?$less@VCWideString@@@std@@V?$allocator@U?$pair@$$CBVCWideString@@_N@std@@@3@@std@@QAE@XZ	005953e2	
+005954ad	C_UITABLES_4	binder	binder	hand_port	??1CFrontEndManager@NUISystem@@UAE@XZ	0059b641	
+005955ab	C_UITABLES_4	binder	binder	hand_port	?GetProfileNames@CFrontEndManager@NUISystem@@IAEXAAV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@@Z	00599d5c	
+0059b039	C_UITABLES_4	binder	binder	hand_port	?back@?$deque@PAVCComponent@NUISystem@@V?$allocator@PAVCComponent@NUISystem@@@std@@@std@@QAEAAPAVCComponent@NUISystem@@XZ	0059a238	
+0059b32a	C_UITABLES_4	binder	binder	hand_port	??0?$map@W4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@U?$less@W4FRONTEND_SCREEN@@@std@@V?$allocator@U?$pair@$$CBW4FRONTEND_SCREEN@@PAVCComponent@NUISystem@@@std@@@5@@std@@QAE@XZ	005953e2	

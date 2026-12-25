@@ -1,0 +1,88 @@
+diff --git a/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_CCreatureActionUnsheatheToShowToSheatheTrophy_006dfc50.cpp b/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_CCreatureActionUnsheatheToShowToSheatheTrophy_006dfc50.cpp
+index f8f8547..65ec17f 100644
+--- a/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_CCreatureActionUnsheatheToShowToSheatheTrophy_006dfc50.cpp
++++ b/rebuild/src/compiled/00/6d/CCreatureActionUnsheatheToShowToSheatheTrophy_CCreatureActionUnsheatheToShowToSheatheTrophy_006dfc50.cpp
+@@ -1,51 +1,41 @@
+ // CCreatureAction_UnsheatheToShowToSheatheTrophy::CCreatureAction_UnsheatheToShowToSheatheTrophy(const CCreatureAction_UnsheatheToShowToSheatheTrophy&) -- copy constructor: base CCreatureAction_UnsheatheItemFromInventory(other), own vtable (0x0125F8D4), the animation name at +0xb8 copied, the CIntelligentPointer at +0xbc copied through GetPItem/SetPItem
++// Leaf: ??0CCreatureAction_UnsheatheToShowToSheatheTrophy@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x006DFC50, length 85 bytes.
+ // Callees: CCreatureAction_UnsheatheItemFromInventory::CCreatureAction_UnsheatheItemFromInventory(const CCreatureAction_UnsheatheItemFromInventory&) @ 0x006A0E80,
+ // CCharString::CCharString(const CCharString&) @ 0x0099EC30, CBaseIntelligentPointer::CBaseIntelligentPointer @ 0x00A01B10 (then the
+ // CIntelligentPointer vtable 0x01238C6C), CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90.
+ // Shape: the landed 30-body copy-constructor family (0x008C9790): the source rides in ebx, the pointer member's user copy
+ // constructor (`CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }`) is inlined after the string copy. `ret 4`.
+-class CBaseObject;
+-
+-class CCharString { public:                        // one pointer; the copy constructor runs out of line
+-    void* m_pStringData;
+-    CCharString(const CCharString& other);   // 0x0099EC30
+-};
+-class CBaseObjectPointer;
+-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
+-public:
+-    CBaseIntelligentPointer();                           // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
+-    CBaseObject* GetPItem() const;                       // 0x00A01B50
+-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
+-private:
+-    CBaseObjectPointer* PData;                           // +0x04
+-};
+-class CThing;
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // vtable 0x01238C6C
+-public:
+-    CIntelligentPointer(const CIntelligentPointer& other) : CBaseIntelligentPointer() { SetPItem(other.GetPItem()); }
+-
+-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
+-    void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
+-};
+-
+-class CCreatureAction_UnsheatheItemFromInventory { public:   // retail sizeof 0xb8
+-    virtual void v00();
+-    unsigned char _body[0xb8 - 4];
+-    CCreatureAction_UnsheatheItemFromInventory(const CCreatureAction_UnsheatheItemFromInventory& other);   // 0x006A0E80
+-};
+-
+-class CCreatureAction_UnsheatheToShowToSheatheTrophy : public CCreatureAction_UnsheatheItemFromInventory { public:   // vtable 0x0125F8D4
+-    CCharString m_animationName;            // +0xb8
+-    CIntelligentPointer<CThing> PTrophy;            // +0xbc
+-    virtual void v00();
+-    CCreatureAction_UnsheatheToShowToSheatheTrophy(const CCreatureAction_UnsheatheToShowToSheatheTrophy& other);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHE_COPYCTOR
++#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHETOSHOWTOSHEATHETROPHY_IMPLICIT_DTOR
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_UnsheatheToShowToSheatheTrophy.h"
+ CCreatureAction_UnsheatheToShowToSheatheTrophy::CCreatureAction_UnsheatheToShowToSheatheTrophy(const CCreatureAction_UnsheatheToShowToSheatheTrophy& other)
+     : CCreatureAction_UnsheatheItemFromInventory(other)
+-    , m_animationName(other.m_animationName)
+-    , PTrophy(other.PTrophy)
++    , ShowAnimName(other.ShowAnimName)
++    , Trophy(other.Trophy)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++void ReferenceDestructor(CCreatureAction_UnsheatheToShowToSheatheTrophy& action) { action.CCreatureAction_UnsheatheToShowToSheatheTrophy::~CCreatureAction_UnsheatheToShowToSheatheTrophy(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

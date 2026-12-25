@@ -1,0 +1,28 @@
+--- a/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadStaticContents_00bde390.cpp
++++ b/rebuild/src/compiled/00/bd/CLocalDetailCacheMapCQuadTreeElement_LoadStaticContents_00bde390.cpp
+@@ -40,9 +40,11 @@
+ {
+     return NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(size, owner);
+ }
+-inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void*, CMovableResource*)
++inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p, CMovableResource*)
+ {
++    NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p);
+ }
++inline void __fastcall CLocalDetailCacheMap::CObjectCacheGroupCollection::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // expanded in the deleting destructor 0x00BDF9E0
+ inline CLocalDetailCacheMap::CObjectCacheGroupCollection::CObjectCacheGroupCollection(CLocalDetailCacheMap* map, long cache_group_index)
+     : Next(0), PrimitiveTypeMask(0), ObjectTypeCollections(0), Map(map), FileBlockPos(0), FileBlockSize(0), OffsetIntoFileBlock(0),
+       CacheGroupIndex((unsigned short)cache_group_index)
+@@ -54,9 +56,11 @@
+ {
+     return NEngineInternal::GPLandscapeRenderer->MemoryManager->AllocVirtual(size, owner);
+ }
+-inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void*, CMovableResource*)
++inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p, CMovableResource*)
+ {
++    NEngineInternal::GPLandscapeRenderer->MemoryManager->FreeVirtual(p);
+ }
++inline void __fastcall CLocalDetailCacheMap::CQuadTreeElement::operator delete(void* p) { operator delete(p, (CMovableResource*)0); }   // expanded in the deleting destructor 0x00BDFA10
+ inline void CLocalDetailCacheMap::CQuadTreeElement::ClearLoadRequest(CEngineStaticMapFileBlockManager* block_manager)
+ {
+     if (Loading) {

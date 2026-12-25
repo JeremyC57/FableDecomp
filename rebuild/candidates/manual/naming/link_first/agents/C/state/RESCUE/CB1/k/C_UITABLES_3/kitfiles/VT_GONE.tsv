@@ -44,3 +44,5 @@ address	head_table	emitter	emitter_table
 0055bc30	??_7CHoverable@NUISystem@@6BIComponentB@1@@	0055bc30	??_7CHoverable@NUISystem@@6BCActionParam@1@@
 0064a515	??_7CQuestInfoElementMiniGameBar@NPlayerGui@@6B@	0064a515	??_7CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@6B@
 00656c3c	??_7CQuestInfoElementTick@NPlayerGui@@6B@	00656c3c	??_7CQuestInfoElementTick@CDrawQuestInfo@NPlayerGui@@6B@
+0064a450	??_7CQuestInfoElementBar@@6B@	0064a450	??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@
+00656b1b	??_7CQuestInfoElementBar@@6B@	00656b1b	??_7CQuestInfoElementBar@CDrawQuestInfo@NPlayerGui@@6B@

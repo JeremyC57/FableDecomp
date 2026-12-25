@@ -1,6 +1,6 @@
 import re,sys,collections,glob,os
 S='/tmp/claude-0/s/912842151751/scratchpad/'; L=S+'lanes/CB2/'; M=L+'r/C_ACTION_6/'
-sys.path.insert(0,L+'tools'); import swlist
+sys.path.insert(0,L+'tools'); import swlist,pdbset
 rows=open(M+'in.txt').read().split(); u=lambda a:'0x'+a.upper()
 def tabs(k):
     D={}
@@ -58,10 +58,10 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 **Tables, slots before and after.** The length was read in Fable.exe, up to the next word that is no code address. An action of CCreatureActionBase has 70 slots, one of CCombatActionBase 81 or more. "Wrong slots" are the ones whose function has no home under the name in the table, or another home than Fable.exe's.
 
 {out}
-**Renamed homes.** {len(HN)} functions stand in these tables, or are called from the rows, under a wrong or made-up name. All new names are in the PDBs.
+**Renamed homes.** {len(HN)} functions stand in these tables, or are called from the rows, under a wrong or made-up name. {pdbset.sentence(HN)}
 
 {ren}
-**Local classes replaced by shared headers.** These rows wrote their own copies of classes that have a shared header, or that more than one row needs. A small unused function in some files makes the compiler write a copy of a constructor that is inline in the class.
+{pdbset.slot0('C_ACTION_6')}**Local classes replaced by shared headers.** These rows wrote their own copies of classes that have a shared header, or that more than one row needs. A small unused function in some files makes the compiler write a copy of a constructor that is inline in the class.
 
 {npl}
 **New headers** (one class each, used by more than one row):
@@ -81,7 +81,7 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 [subject]
 land: {n} creature-action class tables have their whole list of functions
 [body]
-The constructors and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables take their names from the PDBs. No function changes.
+The constructors and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables get their real names. No function changes.
 [checks]
 CHECKS?
 ''')

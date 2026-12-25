@@ -1,0 +1,94 @@
+diff --git a/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp b/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp
+index 31c09e2..3c22e59 100644
+--- a/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp
++++ b/rebuild/src/compiled/00/7e/CCreatureActionShowItemToThing_CCreatureActionShowItemToThing_007ed780.cpp
+@@ -16,62 +16,31 @@
+ //   retail CCreatureActionBase is 0xA8 bytes, so they sit at +0xA8 / +0xB0 (the landed copy ctor 0x007EDA20 agrees).
+ // Shape: the landed YellOverHere ctor 0x008421E0 (literal temporary first, one eax zero for the two longs and the sound
+ //   pair) followed by the landed GiveMoneyToThing pointer member (base ctor, vtable, SetPItem).
+-#define CCreatureActionBase CCreatureActionBasePdb
+-#include "engine/CCreatureActionBase.h"
+-#undef CCreatureActionBase
+-#define CThingCreatureBase CThingCreatureBasePdb
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
++#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
++#define FABLE_RETAIL_CCREATUREACTION_SHOWITEMTOTHING_CTOR
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
+ #include "engine/CThingCreatureBase.h"
+-#undef CThingCreatureBase
+-class CBaseObject;
+-class CThing;
+-class CAnimationEntry;
+-class CCharString {
+-public:
+-    CCharString(const char* text, long length = -1);         // 0x0099EBF0
+-    ~CCharString();                                          // 0x0099EAE0
+-    void* m_pStringData;
+-};
+-class CSoundPair {
+-public:
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-    long FirstSound;
+-    long LastSound;
+-};
+-class CThingCreatureBase {
+-public:
+-    virtual ~CThingCreatureBase();
+-};
+-class CBaseIntelligentPointer {
+-public:
+-    CBaseIntelligentPointer();                               // 0x00A01B10
+-    virtual ~CBaseIntelligentPointer();
+-    void SetPItem(CBaseObject* item);                        // 0x00A01B90
+-    void* PRecord;
+-};
+-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing>: 0x01238C6C
+-public:
+-    CIntelligentPointer(T& item) { SetPItem((CBaseObject*)&item); }
+-};
+-class CCreatureActionBase {
+-public:
+-    CCreatureActionBase(CThingCreatureBase& creature, float a, float b, const CAnimationEntry& anim, const CSoundPair& sound,
+-                        long c, long d);                     // 0x00693B30
+-    virtual ~CCreatureActionBase();
+-    unsigned char _body[0xa8 - 4];                           // retail sizeof(CCreatureActionBase) 0xA8
+-protected:
+-    static const CAnimationEntry& __fastcall GetRandomAnimFromName(const CThingCreatureBase& creature,
+-                                                                const CCharString& name);   // 0x006924B0
+-};
+-class CCreatureAction_ShowItemToThing : public CCreatureActionBase {
+-public:
+-    CCreatureAction_ShowItemToThing(CThingCreatureBase& owner, CThing& receiver, CThing& item);
+-    CIntelligentPointer<CThing> PReceivingThing;             // +0xA8
+-    CIntelligentPointer<CThing> PItemBeingShown;             // +0xB0
+-};
+-
+-CCreatureAction_ShowItemToThing::CCreatureAction_ShowItemToThing(CThingCreatureBase& owner, CThing& receiver, CThing& item)
+-    : CCreatureActionBase(owner, -1.0f, 0.75f, GetRandomAnimFromName(owner, "STANDARD_SHOW_OBJECT"), CSoundPair(), 0, 0)
+-    , PReceivingThing(receiver)
+-    , PItemBeingShown(item)
++#include "engine/CThing.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCreatureAction_ShowItemToThing.h"
++CCreatureAction_ShowItemToThing::CCreatureAction_ShowItemToThing(CThingCreatureBase& creature, CThing& receiving_thing, CThing& item)
++    : CCreatureActionBase(creature, -1.0f, 0.75f, GetRandomAnimFromName(creature, "STANDARD_SHOW_OBJECT"), CSoundPair(), 0, 0)
++    , PReceivingThing(&receiving_thing)
++    , PItemBeingShown(&item)
+ {
+-}
+\ No newline at end of file
++}

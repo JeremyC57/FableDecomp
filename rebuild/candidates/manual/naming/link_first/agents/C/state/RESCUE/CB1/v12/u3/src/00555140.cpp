@@ -7,6 +7,6 @@
 //   it. VC7.1 emits the function as ??_G and the vtable / thunk entry ??_ECMorphingSprite@NUISystem@@UAEPAXI@Z (Ego_r.pdb's slot-0 name,
 //   0x005CE2B0) as a weak alias of it (objdump -t: scl 105; no array new in the TU).
 // TU: VC7.1 writes the class's tables, the deleting destructor, its thunks and the inline virtual functions into the file whose code stores the tables.
-//   This function comes from the file of the destructor 0x005541E0 ??1CMorphingSprite@NUISystem@@UAE@XZ, which stores them; it is included below with no
+//   This function comes from the file of the constructor 0x005545D0 ??0CMorphingSprite@NUISystem@@QAE@ABV01@@Z, which stores them; it is included below with no
 //   code of its own here (an Option S thin row).
-#include "../src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005541e0.cpp"
+#include "../src/compiled/00/55/NUISystemCMorphingSprite_CMorphingSprite_005545d0.cpp"

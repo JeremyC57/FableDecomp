@@ -1,4 +1,4 @@
-# C_DEFTAB_3G: definition classes with maps, vectors and typed members: constructors with whole class tables, and the functions of those tables under their PDB names, 56 landed rows
+# C_DEFTAB_3G: definition classes with maps, vectors and typed members: constructors with whole class tables, and the functions of those tables under their PDB names, 60 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list of faulty class tables, group DEF. Built at BASESHA. Gated at GATEDSHA. Five shared headers get opt-in switches, off by default: engine/CActionUseDef.h and engine/CSmashableDef.h (`FABLE_RETAIL_<CLASS>_MEMBER_TYPES`), engine/CWeaponDef.h (`FABLE_RETAIL_CWEAPONDEF_RELOADSPEEDRANGE`), engine/CObjectAugmentationParticleSet.h (`FABLE_RETAIL_COBJECTAUGMENTATIONPARTICLESET_INLINE_CTOR`) and engine/CAnimationSet.h (`FABLE_RETAIL_CANIMATIONSET_CTOR_DECL`, `FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYOUT`, `FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL`).
 
@@ -26,30 +26,36 @@ SHORTTABLES
 
 9. **Three compiler-generated destructors change from a strong function to a pick-any copy** (HOME_CHANGE.tsv): 0x0045CE22 `CEntitySoundDef::~CEntitySoundDef`, landed with the name of a `CAIStateGroup_HoverHornetQueen`; 0x004E27E0 `CExperienceDef::~CExperienceDef`, landed as `CDefPointeeBase_Derived_004e27e0`; and 0x0045645D `CSoundMap::~CSoundMap`, landed as `CSystemRegistry_dtor`. The class records of Ego_r.pdb and FableWin.pdb flag all three as compiler-generated, and none stores a class table of its own (EXTRA_RULES, 2026-12-19). The name of 0x0045645D stands in FableWin.pdb only (one PDB). They are thin rows on the constructor units 0x0045647D and 0x004E0860, which write them beside the class table.
 
-10. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+10. **Four more compiler-generated functions become pick-any** (`HOME_CHANGE.tsv`), because objects of this kit hold a copy of them: the destructors 0x0045641A `~CAppearanceModifierDef`, 0x004E2365 `~CQuestCardDef` and 0x004E3D4A `~CWeaponDef`, each called by its deleting destructor only, and the constructor 0x0046FECE `CAppearanceModifierGraphics`, called by 0x0046FE40 only. Ego_r.pdb and FableWin.pdb flag all four as compiler-generated. They keep their names and are thin rows. No landed object outside the kit holds a copy of one.
+
+11. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
 | 0x0044F78B | 0x0044C213 |
 | 0x0044F7C3 | 0x0044C253 |
 | 0x004563FE | 0x004546AF |
+| 0x0045641A | 0x004546AF |
 | 0x0045645D | 0x0045647D |
 | 0x00459321 | 0x00454B5F |
 | 0x0045CE06 | 0x0045647D |
 | 0x0045CE22 | 0x0045647D |
+| 0x0046FECE | 0x004546AF |
 | 0x00477460 | 0x004799A0 |
 | 0x00478706 | 0x0047A3EA |
 | 0x004E2349 | 0x004E00BC |
+| 0x004E2365 | 0x004E00BC |
 | 0x004E27C4 | 0x004E0860 |
 | 0x004E27E0 | 0x004E0860 |
 | 0x004E281F | 0x004E0900 |
 | 0x004E2D54 | 0x004E1049 |
 | 0x004E3D2E | 0x004E9627 |
+| 0x004E3D4A | 0x004E2612 |
 | 0x004E9627 | 0x004E2612 |
 | 0x004EBA84 | 0x004EA1F0 |
 | 0x004EBB00 | 0x004EB9E8 |
 
-11. **35 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+12. **35 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
@@ -82,10 +88,10 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. 
 
-**Rows (56)**
+**Rows (60)**
 
 
-**Own functions.** All 56 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 60 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -100,5 +106,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: definition constructors with maps and typed members write whole class tables, 56 rows (C_DEFTAB_3G)`
+- Queue subject: `land: definition constructors with maps and typed members write whole class tables, 60 rows (C_DEFTAB_3G)`
 - Body: `The constructors of these definition classes stand on the shared headers, and every class table they write has all 25 slots of Fable.exe. The functions in those tables that had landed as free functions with made-up names are members of the class again.`

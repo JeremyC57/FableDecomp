@@ -1,4 +1,4 @@
-# C_DEFTAB_3F: definition classes and the combat ability data: constructors with whole class tables, and the functions of those tables under their PDB names, 75 landed rows
+# C_DEFTAB_3F: definition classes and the combat ability data: constructors with whole class tables, and the functions of those tables under their PDB names, 81 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list of faulty class tables, groups DEF and OTHER. Built at BASESHA. Gated at GATEDSHA. Six shared headers get one opt-in switch each, off by default: engine/CCarrySlotDef.h, engine/CTattooDef.h, engine/CCombatAbilityAttackBase.h, engine/CCombatAbilityMeleeAttackData.h, engine/CCombatAbilityProjectileAttackData.h and engine/CCombatAbilityStrafingData.h.
 
@@ -20,12 +20,15 @@ SHORTTABLES
 
 6. **Three compiler-generated destructors change from a strong function to a pick-any copy** (HOME_CHANGE.tsv): 0x0044FA6D `CTattooDef::~CTattooDef` (Ego_r.pdb and FableWin.pdb), 0x004E017A `CBuyableHouseDef::~CBuyableHouseDef` (0x004F824B, 0x01B9D6E1) and 0x004E11F8 `CTavernGameSpotTheAdditionDef::~CTavernGameSpotTheAdditionDef` (0x004F941C, 0x01BB7D55). They had landed as `CDefPointeeBase_Derived_<address>`. The class records of both PDBs flag them as compiler-generated, and none stores a class table of its own (EXTRA_RULES, 2026-12-19). The release and the debug build of the PDBs both have the destructors 0x004E017A and 0x004E11F8 in tc_register.obj; account A put the two on the MAY list of home_change.py (4c60e79468). They are thin rows on the constructor units 0x0044C3AA, 0x004DDB2C and 0x004DED22, which write them beside the class table.
 
-7. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+7. **Six more compiler-generated destructors become pick-any** (`HOME_CHANGE.tsv`), because the deleting destructor of each is a row of this kit and its object holds a copy of the destructor: 0x004E3CB3 `~CContainerRewardHeroDef`, 0x0044F81A `~CHeroMarriageDef`, 0x004573FD `~CSpecialAbilitiesBerserkDef`, 0x004575FC `~CSpecialAbilitiesBulletTimeDef`, 0x00457CA0 `~CSpecialAbilitiesLightningSpellDef` and 0x004D7FAD `~CTrophyDef`. Ego_r.pdb and FableWin.pdb flag all six as compiler-generated; the only caller of each is its deleting destructor. They keep their names and are thin rows on the unit of the constructor. No landed object outside the kit holds a copy of one.
+
+8. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
 | 0x0044F753 | 0x0044C1DC |
 | 0x0044F7FE | 0x0044C29C |
+| 0x0044F81A | 0x0044C29C |
 | 0x0044FA51 | 0x0044C3AA |
 | 0x0044FA6D | 0x0044C3AA |
 | 0x0044FCD7 | 0x0044C503 |
@@ -37,9 +40,13 @@ SHORTTABLES
 | 0x00453EF1 | 0x00453ED2 |
 | 0x00453F18 | 0x00453ED2 |
 | 0x004573E1 | 0x004572CE |
+| 0x004573FD | 0x004572CE |
 | 0x004575E0 | 0x00457537 |
+| 0x004575FC | 0x00457537 |
 | 0x00457C84 | 0x00457B8B |
+| 0x00457CA0 | 0x00457B8B |
 | 0x004D7F91 | 0x004D36FE |
+| 0x004D7FAD | 0x004D36FE |
 | 0x004D83EF | 0x004D3F83 |
 | 0x004D8A48 | 0x004D5056 |
 | 0x004DA809 | 0x004D7A25 |
@@ -49,8 +56,9 @@ SHORTTABLES
 | 0x004E11F8 | 0x004DED22 |
 | 0x004E2154 | 0x004DFF04 |
 | 0x004E3C97 | 0x004E247A |
+| 0x004E3CB3 | 0x004E247A |
 
-8. **48 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+9. **48 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
@@ -99,10 +107,10 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. 0x0044C47B (`CCombatAbilityMeleeAttackData`) takes an `ECombatAbilityInterfaceType`, not a `long` (Ego_r.pdb 0x00451E16, FableWin.pdb 0x0194D039); the calls of 0x0044C3EE, 0x0044C4AB and 0x0044C4D5 get the same type.
 
-**Rows (75)**
+**Rows (81)**
 
 
-**Own functions.** All 75 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 81 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -117,5 +125,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: definition and combat ability constructors write whole class tables whose functions have their PDB names, 75 rows (C_DEFTAB_3F)`
+- Queue subject: `land: definition and combat ability constructors write whole class tables whose functions have their PDB names, 81 rows (C_DEFTAB_3F)`
 - Body: `The constructors of these definition classes stand on the shared headers, and every class table they write has all slots of Fable.exe. The functions in those tables that had landed as free functions with made-up names are members of the class again.`

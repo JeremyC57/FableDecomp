@@ -1,0 +1,1289 @@
+diff --git a/rebuild/include/engine/CBaseVideoRenderer.h b/rebuild/include/engine/CBaseVideoRenderer.h
+index 6d650b5043..9797b9e750 100644
+--- a/rebuild/include/engine/CBaseVideoRenderer.h
++++ b/rebuild/include/engine/CBaseVideoRenderer.h
+@@ -172,7 +172,7 @@ struct IEnumPins;
+ struct IFilterGraph;
+ struct IMediaEventSink;
+ struct _AMMediaType;
+-struct IMediaSample : IUnknown {
++struct FABLE_AM_NOVTABLE IMediaSample : IUnknown {
+  virtual long __stdcall GetPointer(unsigned char**) = 0;
+  virtual long __stdcall GetSize() = 0;
+  virtual long __stdcall GetTime(REFERENCE_TIME*,REFERENCE_TIME*) = 0;
+@@ -375,11 +375,11 @@ public:
+ enum QualityMessageType { Famine, Flood };
+ struct tagQuality { QualityMessageType Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };
+ typedef tagQuality Quality;
+-struct IQualityControl : IUnknown {
++struct FABLE_AM_NOVTABLE IQualityControl : IUnknown {
+     virtual long __stdcall Notify(IBaseFilter* pSelf, Quality q) = 0;          // 3
+     virtual long __stdcall SetSink(IQualityControl* piqc) = 0;                 // 4
+ };
+-struct IQualProp : IUnknown {
++struct FABLE_AM_NOVTABLE IQualProp : IUnknown {
+     virtual long __stdcall get_FramesDroppedInRenderer(int* pcFrames) = 0;   // 3
+     virtual long __stdcall get_FramesDrawn(int* pcFramesDrawn) = 0;          // 4
+     virtual long __stdcall get_AvgFrameRate(int* piAvgFrameRate) = 0;        // 5
+diff --git a/rebuild/include/engine/CMemAllocator.h b/rebuild/include/engine/CMemAllocator.h
+index 5e089e7a04..8f8b0a576c 100644
+--- a/rebuild/include/engine/CMemAllocator.h
++++ b/rebuild/include/engine/CMemAllocator.h
+@@ -10,11 +10,15 @@
+ #ifndef FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
+ #define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
+ #endif
++#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS            // for the constructors of the two classes and CreateInstance: CCritSec's and CSampleList's constructors
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
++extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreW(void* attributes, long initial, long maximum, const unsigned short* name);   // IAT 0x0143FE54
++#endif
+ #include "rebuild_abi.h"
+ #include "engine/CBaseOutputPin.h"                 // CUnknown, CCritSec, IMediaSample, _AllocatorProperties
+ class CMediaSample;
+ struct IMemAllocatorNotifyCallbackTemp;
+-struct IMemAllocator : IUnknown {                  // strmif.h
++struct FABLE_AM_NOVTABLE IMemAllocator : IUnknown {                  // strmif.h
+     virtual long __stdcall SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual) = 0;          // 3
+     virtual long __stdcall GetProperties(_AllocatorProperties* pProps) = 0;                                          // 4
+     virtual long __stdcall Commit() = 0;                                                                             // 5
+@@ -23,7 +27,7 @@ struct IMemAllocator : IUnknown {                  // strmif.h
+                                      unsigned long dwFlags) = 0;                                                     // 7
+     virtual long __stdcall ReleaseBuffer(IMediaSample* pBuffer) = 0;                                                 // 8
+ };
+-struct IMemAllocatorCallbackTemp : IMemAllocator { // strmif.h
++struct FABLE_AM_NOVTABLE IMemAllocatorCallbackTemp : IMemAllocator { // strmif.h
+     virtual long __stdcall SetNotify(IMemAllocatorNotifyCallbackTemp* pNotify) = 0;                                  // 9
+     virtual long __stdcall GetFreeCount(long* plBuffersFree) = 0;                                                    // 10
+ };
+@@ -31,6 +35,9 @@ class FABLE_AM_NOVTABLE CBaseAllocator : public CUnknown, public IMemAllocatorCa
+ protected:
+     class CSampleList {
+     public:
++#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS
++        CSampleList() : m_List(0), m_nOnList(0) { }
++#endif
+         CMediaSample* m_List;
+         int           m_nOnList;
+     };
+@@ -73,6 +80,9 @@ protected:
+     long Alloc();                                  // 0x00CAC640
+ public:
+     CMemAllocator(unsigned short*, IUnknown*, long*);
++#ifdef FABLE_RETAIL_CMEMALLOCATOR_CTORS
++    static CUnknown* __stdcall CreateInstance(IUnknown* pUnk, long* phr);                                            // 0x00CAC9D0
++#endif
+     ~CMemAllocator();                              // 0x00CAA410
+     long __stdcall SetProperties(_AllocatorProperties* pRequest, _AllocatorProperties* pActual);                     // 0x00CAA290
+ };
+diff --git a/rebuild/src/compiled/00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp b/rebuild/src/compiled/00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp
+index 12bd90f965..b606b6d8ea 100644
+--- a/rebuild/src/compiled/00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseFilter_QueryInterface_00ca62d0.cpp
+@@ -15,394 +15,13 @@
+ //   declares no DECLARE_IUNKNOWN, so CBaseFilter's inline member is the final overrider in CBaseRenderer's vtables. The COMDAT
+ //   sits in renbase.obj (0x00CA4780..0x00CA7340), the first TU that emits CBaseRenderer's vtable; the compiled TU emits retail's
+ //   thunk ?QueryInterface@CBaseFilter@@W3AGJABU_GUID@@PAPAX@Z (-4) next to it. The catalog row was a gap-scan placeholder.
+-// Shape: the inline member is emitted through the vtable of the TU's class: the CBaseRenderer constructor (renbase.cpp
+-//   CBaseRenderer(REFCLSID, TCHAR*, LPUNKNOWN, HRESULT*)) is defined with an empty body only to emit the vtables (not graded;
+-//   retail's body at 0x00CA61D0 is not reconstructed here).
+-// Library: DirectShow BaseClasses (strmbase, DX9 SDK era, UNICODE release build); model copied from the landed
+-//   CRendererInputPin::CompleteConnect 0x00CA5190.
+-// ---- DirectShow BaseClasses model (strmbase, DX9 SDK era, UNICODE build; combase.h / wxutil.h) ----
+-typedef long HRESULT;
+-typedef unsigned long ULONG;
+-typedef unsigned long DWORD;
+-typedef int BOOL;
+-typedef long LONG;
+-typedef void* HANDLE;
+-typedef unsigned short WCHAR;
+-typedef unsigned char BYTE;
+-typedef __int64 LONGLONG;
+-typedef LONGLONG REFERENCE_TIME;
+-typedef struct _GUID { unsigned long Data1; unsigned short Data2; unsigned short Data3; unsigned char Data4[8]; } GUID;   // guiddef.h
+-typedef GUID IID;
+-typedef GUID CLSID;
+-extern "C" int __cdecl memcmp(const void* a, const void* b, unsigned int n);
+-#pragma intrinsic(memcmp)
+-inline int operator==(const GUID& a, const GUID& b) { return !memcmp(&a, &b, sizeof(GUID)); }   // guiddef.h IsEqualGUID
+-inline int operator!=(const GUID& a, const GUID& b) { return !(a == b); }
+-struct __declspec(novtable) IUnknown {
+-    virtual HRESULT __stdcall QueryInterface(const IID& riid, void** ppv) = 0;   // 0
+-    virtual ULONG __stdcall AddRef() = 0;                                        // 1
+-    virtual ULONG __stdcall Release() = 0;                                       // 2
+-};
+-struct __declspec(novtable) INonDelegatingUnknown {
+-    virtual HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv) = 0;
+-    virtual ULONG __stdcall NonDelegatingAddRef() = 0;
+-    virtual ULONG __stdcall NonDelegatingRelease() = 0;
+-};
+-class CBaseObject {                               // release build: only the static live-object count
+-    CBaseObject(const CBaseObject&);
+-    void operator=(const CBaseObject&);
+-    static LONG m_cObjects;
+-public:
+-    CBaseObject(const WCHAR* pName);
+-    CBaseObject(const char* pName);
+-    ~CBaseObject();
+-};
+-class __declspec(novtable) CUnknown : public INonDelegatingUnknown, public CBaseObject {
+-    IUnknown* const m_pUnknown;                   // +0x04
+-protected:
+-    LONG m_cRef;                                  // +0x08
+-public:
+-    CUnknown(const WCHAR* pName, IUnknown* pUnk);
+-    virtual ~CUnknown() {}                        // slot 3
+-    IUnknown* GetOwner() const { return m_pUnknown; }
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+-    ULONG __stdcall NonDelegatingAddRef();
+-    ULONG __stdcall NonDelegatingRelease();
+-};
+-#define DECLARE_IUNKNOWN \
+-    HRESULT __stdcall QueryInterface(const IID& riid, void** ppv) { return GetOwner()->QueryInterface(riid, ppv); } \
+-    ULONG __stdcall AddRef() { return GetOwner()->AddRef(); } \
+-    ULONG __stdcall Release() { return GetOwner()->Release(); }
+-extern "C" HRESULT __stdcall GetInterface(IUnknown* pUnk, void** ppv);   // 0x00CACBE0 (STDAPI)
+-struct CRITICAL_SECTION { void* DebugInfo; LONG LockCount; LONG RecursionCount; HANDLE OwningThread; HANDLE LockSemaphore; ULONG SpinCount; };
+-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CRITICAL_SECTION* section);   // IAT 0x0143FE0C
+-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION* section);   // IAT 0x0143FE10
+-class CCritSec {                                  // wxutil.h, release build
+-    CCritSec(const CCritSec&);
+-    CCritSec& operator=(const CCritSec&);
+-    CRITICAL_SECTION m_CritSec;
+-public:
+-    CCritSec();
+-    ~CCritSec();
+-    void Lock() { EnterCriticalSection(&m_CritSec); }
+-    void Unlock() { LeaveCriticalSection(&m_CritSec); }
+-};
+-class CAutoLock {                                 // wxutil.h
+-    CAutoLock(const CAutoLock&);
+-    CAutoLock& operator=(const CAutoLock&);
+-protected:
+-    CCritSec* m_pLock;
+-public:
+-    CAutoLock(CCritSec* plock) { m_pLock = plock; m_pLock->Lock(); }
+-    ~CAutoLock() { m_pLock->Unlock(); }
+-};
+-class CRefTime {                                  // reftime.h
+-public:
+-    REFERENCE_TIME m_time;
+-    CRefTime() { m_time = 0; }
+-    CRefTime(REFERENCE_TIME rt) { m_time = rt; }
+-    operator REFERENCE_TIME() const { return m_time; }
+-    CRefTime& operator=(const CRefTime& rt) { m_time = rt.m_time; return *this; }
+-    CRefTime& operator=(const LONGLONG ll) { m_time = ll; return *this; }
+-    CRefTime& operator+=(const CRefTime& rt) { return (*this = *this + rt); }
+-};
+-// ---- strmbase amfilter.h / mtype.h model (only the members and vtable slots these bodies use are named) ----
+-typedef struct _AMMediaType {
+-    GUID majortype; GUID subtype; BOOL bFixedSizeSamples; BOOL bTemporalCompression; ULONG lSampleSize;
+-    GUID formattype; IUnknown* pUnk; ULONG cbFormat; BYTE* pbFormat;      // 0x48 bytes
+-} AM_MEDIA_TYPE;
+-class CMediaType : public _AMMediaType {          // mtype.h (no virtuals)
+-public:
+-    ~CMediaType();                                // 0x00CB1CC0
+-    CMediaType();                                 // 0x00CB1D00
+-    BOOL IsPartiallySpecified() const;            // 0x00CB1AE0
+-    BOOL MatchesPartial(const CMediaType* ppartial) const;   // 0x00CB1B20
+-};
+-void __stdcall DeleteMediaType(AM_MEDIA_TYPE* pmt);           // 0x00CB1F20 (WINAPI)
+-AM_MEDIA_TYPE* __stdcall CreateMediaType(const AM_MEDIA_TYPE* pSrc);   // 0x00CB1F70 (WINAPI)
+-typedef enum _PinDirection { PINDIR_INPUT = 0, PINDIR_OUTPUT = 1 } PIN_DIRECTION;   // strmif.h
+-enum FILTER_STATE { State_Stopped = 0, State_Paused = 1, State_Running = 2 };
+-struct IBaseFilter;
+-struct IReferenceClock;
+-struct IEnumPins;
+-struct IFilterGraph;
+-struct IMediaEventSink;
+-struct IMediaSample;
+-struct IEnumMediaTypes;
+-struct FILTER_INFO;
+-struct AMOVIESETUP_FILTER;
+-struct PIN_INFO { IBaseFilter* pFilter; PIN_DIRECTION dir; WCHAR achName[128]; };
+-struct ALLOCATOR_PROPERTIES { long cBuffers; long cbBuffer; long cbAlign; long cbPrefix; };
+-struct Quality { int Type; long Proportion; REFERENCE_TIME Late; REFERENCE_TIME TimeStamp; };
+-struct __declspec(novtable) IPin : IUnknown {
+-    virtual HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt) = 0;            // 3
+-    virtual HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt) = 0;   // 4
+-    virtual HRESULT __stdcall Disconnect() = 0;                                                    // 5
+-    virtual HRESULT __stdcall ConnectedTo(IPin** pPin) = 0;                                        // 6
+-    virtual HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt) = 0;                         // 7
+-    virtual HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo) = 0;                                   // 8
+-    virtual HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir) = 0;                          // 9
+-    virtual HRESULT __stdcall QueryId(WCHAR** Id) = 0;                                             // 10
+-    virtual HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt) = 0;                           // 11
+-    virtual HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum) = 0;                        // 12
+-    virtual HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) = 0;             // 13
+-    virtual HRESULT __stdcall EndOfStream() = 0;                                                   // 14
+-    virtual HRESULT __stdcall BeginFlush() = 0;                                                    // 15
+-    virtual HRESULT __stdcall EndFlush() = 0;                                                      // 16
+-    virtual HRESULT __stdcall NewSegment(REFERENCE_TIME tStart, REFERENCE_TIME tStop, double dRate) = 0;   // 17
+-};
+-struct __declspec(novtable) IQualityControl : IUnknown {
+-    virtual HRESULT __stdcall Notify(IBaseFilter* pSelf, Quality q) = 0;   // 3
+-    virtual HRESULT __stdcall SetSink(IQualityControl* piqc) = 0;          // 4
+-};
+-struct __declspec(novtable) IEnumMediaTypes : IUnknown {
+-    virtual HRESULT __stdcall Next(ULONG cMediaTypes, AM_MEDIA_TYPE** ppMediaTypes, ULONG* pcFetched) = 0;   // 3
+-    virtual HRESULT __stdcall Skip(ULONG cMediaTypes) = 0;                                                  // 4
+-    virtual HRESULT __stdcall Reset() = 0;                                                                  // 5
+-    virtual HRESULT __stdcall Clone(IEnumMediaTypes** ppEnum) = 0;                                          // 6
+-};
+-struct __declspec(novtable) IEnumPins : IUnknown {
+-    virtual HRESULT __stdcall Next(ULONG cPins, IPin** ppPins, ULONG* pcFetched) = 0;   // 3
+-    virtual HRESULT __stdcall Skip(ULONG cPins) = 0;                                   // 4
+-    virtual HRESULT __stdcall Reset() = 0;                                             // 5
+-    virtual HRESULT __stdcall Clone(IEnumPins** ppEnum) = 0;                           // 6
+-};
+-struct __declspec(novtable) IMemAllocator : IUnknown {
+-    virtual HRESULT __stdcall SetProperties(ALLOCATOR_PROPERTIES* pRequest, ALLOCATOR_PROPERTIES* pActual) = 0;   // 3
+-    virtual HRESULT __stdcall GetProperties(ALLOCATOR_PROPERTIES* pProps) = 0;                                    // 4
+-    virtual HRESULT __stdcall Commit() = 0;                                                                       // 5
+-    virtual HRESULT __stdcall Decommit() = 0;                                                                     // 6
+-    virtual HRESULT __stdcall GetBuffer(IMediaSample** ppBuffer, REFERENCE_TIME* pStartTime, REFERENCE_TIME* pEndTime, DWORD dwFlags) = 0;   // 7
+-    virtual HRESULT __stdcall ReleaseBuffer(IMediaSample* pBuffer) = 0;                                           // 8
+-};
+-struct IMemAllocatorNotifyCallbackTemp;
+-struct __declspec(novtable) IMemAllocatorCallbackTemp : IMemAllocator {
+-    virtual HRESULT __stdcall SetNotify(IMemAllocatorNotifyCallbackTemp* pNotify) = 0;   // 9
+-    virtual HRESULT __stdcall GetFreeCount(LONG* plBuffersFree) = 0;                     // 10
+-};
+-struct __declspec(novtable) IMemInputPin : IUnknown {
+-    virtual HRESULT __stdcall GetAllocator(IMemAllocator** ppAllocator) = 0;                          // 3
+-    virtual HRESULT __stdcall NotifyAllocator(IMemAllocator* pAllocator, BOOL bReadOnly) = 0;         // 4
+-    virtual HRESULT __stdcall GetAllocatorRequirements(ALLOCATOR_PROPERTIES* pProps) = 0;             // 5
+-    virtual HRESULT __stdcall Receive(IMediaSample* pSample) = 0;                                     // 6
+-    virtual HRESULT __stdcall ReceiveMultiple(IMediaSample** pSamples, long nSamples, long* nSamplesProcessed) = 0;   // 7
+-    virtual HRESULT __stdcall ReceiveCanBlock() = 0;                                                  // 8
+-};
+-struct __declspec(novtable) IPersist : IUnknown {
+-    virtual HRESULT __stdcall GetClassID(CLSID* pClassID) = 0;   // 3
+-};
+-struct __declspec(novtable) IMediaFilter : IPersist {
+-    virtual HRESULT __stdcall Stop() = 0;                                      // 4
+-    virtual HRESULT __stdcall Pause() = 0;                                     // 5
+-    virtual HRESULT __stdcall Run(REFERENCE_TIME tStart) = 0;                  // 6
+-    virtual HRESULT __stdcall GetState(DWORD dwMilliSecsTimeout, FILTER_STATE* State) = 0;   // 7
+-    virtual HRESULT __stdcall SetSyncSource(IReferenceClock* pClock) = 0;      // 8
+-    virtual HRESULT __stdcall GetSyncSource(IReferenceClock** pClock) = 0;     // 9
+-};
+-struct __declspec(novtable) IBaseFilter : IMediaFilter {
+-    virtual HRESULT __stdcall EnumPins(IEnumPins** ppEnum) = 0;                // 10
+-    virtual HRESULT __stdcall FindPin(const WCHAR* Id, IPin** ppPin) = 0;      // 11
+-    virtual HRESULT __stdcall QueryFilterInfo(FILTER_INFO* pInfo) = 0;         // 12
+-    virtual HRESULT __stdcall JoinFilterGraph(IFilterGraph* pGraph, const WCHAR* pName) = 0;   // 13
+-    virtual HRESULT __stdcall QueryVendorInfo(WCHAR** pVendorInfo) = 0;        // 14
+-};
+-struct __declspec(novtable) IAMovieSetup : IUnknown {
+-    virtual HRESULT __stdcall Register() = 0;     // 3
+-    virtual HRESULT __stdcall Unregister() = 0;   // 4
+-};
+-class CBasePin;
+-class __declspec(novtable) CBaseFilter : public CUnknown, public IBaseFilter, public IAMovieSetup {   // IBaseFilter +0x0C, IAMovieSetup +0x10
+-    friend class CBasePin;
+-protected:
+-    FILTER_STATE m_State;                         // +0x14
+-    IReferenceClock* m_pClock;                    // +0x18
+-    CRefTime m_tStart;                            // +0x20
+-    CLSID m_clsid;                                // +0x28
+-    CCritSec* m_pLock;                            // +0x38
+-    WCHAR* m_pName;                               // +0x3C
+-    IFilterGraph* m_pGraph;                       // +0x40
+-    IMediaEventSink* m_pSink;                     // +0x44
+-    LONG m_PinVersion;                            // +0x48
+-public:
+-    CBaseFilter(const WCHAR* pName, IUnknown* pUnk, CCritSec* pLock, const CLSID& clsid);
+-    ~CBaseFilter();
+-    DECLARE_IUNKNOWN
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+-    HRESULT __stdcall GetClassID(CLSID* pClsID);
+-    HRESULT __stdcall GetState(DWORD dwMSecs, FILTER_STATE* State);
+-    HRESULT __stdcall SetSyncSource(IReferenceClock* pClock);
+-    HRESULT __stdcall GetSyncSource(IReferenceClock** pClock);
+-    HRESULT __stdcall Stop();
+-    HRESULT __stdcall Pause();
+-    HRESULT __stdcall Run(REFERENCE_TIME tStart);
+-    virtual HRESULT StreamTime(CRefTime& rtStream);                    // primary slot 4
+-    BOOL IsStopped() { return (m_State == State_Stopped); }
+-    HRESULT __stdcall EnumPins(IEnumPins** ppEnum);
+-    HRESULT __stdcall FindPin(const WCHAR* Id, IPin** ppPin);
+-    HRESULT __stdcall QueryFilterInfo(FILTER_INFO* pInfo);
+-    HRESULT __stdcall JoinFilterGraph(IFilterGraph* pGraph, const WCHAR* pName);
+-    HRESULT __stdcall QueryVendorInfo(WCHAR** pVendorInfo);
+-    virtual LONG GetPinVersion();                                      // primary slot 5
+-    virtual int GetPinCount() = 0;                                     // primary slot 6
+-    virtual CBasePin* GetPin(int n) = 0;                               // primary slot 7
+-    HRESULT __stdcall Register();
+-    HRESULT __stdcall Unregister();
+-    virtual AMOVIESETUP_FILTER* GetSetupData() { return 0; }           // primary slot 8
+-};
+-class __declspec(novtable) CBasePin : public CUnknown, public IPin, public IQualityControl {   // IPin +0x0C, IQualityControl +0x10
+-protected:
+-    WCHAR* m_pName;                               // +0x14
+-    IPin* m_Connected;                            // +0x18
+-    PIN_DIRECTION m_dir;                          // +0x1C
+-    CCritSec* m_pLock;                            // +0x20
+-    bool m_bRunTimeError;                         // +0x24
+-    bool m_bCanReconnectWhenActive;               // +0x25
+-    bool m_bTryMyTypesFirst;                      // +0x26
+-    CBaseFilter* m_pFilter;                       // +0x28
+-    IQualityControl* m_pQSink;                    // +0x2C
+-    LONG m_TypeVersion;                           // +0x30
+-    CMediaType m_mt;                              // +0x34
+-    CRefTime m_tStart;                            // +0x80
+-    CRefTime m_tStop;                             // +0x88
+-    double m_dRate;                               // +0x90
+-    void DisplayPinInfo(IPin* pReceivePin) {}
+-    void DisplayTypeInfo(IPin* pPin, const CMediaType* pmt) {}
+-    HRESULT AttemptConnection(IPin* pReceivePin, const CMediaType* pmt);                      // 0x00CA7DC0
+-    HRESULT TryMediaTypes(IPin* pReceivePin, const CMediaType* pmt, IEnumMediaTypes* pEnum);   // 0x00CA7E90
+-    HRESULT AgreeMediaType(IPin* pReceivePin, const CMediaType* pmt);                         // 0x00CA7FB0
+-public:
+-    virtual ~CBasePin();
+-    DECLARE_IUNKNOWN
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);
+-    ULONG __stdcall NonDelegatingRelease();
+-    ULONG __stdcall NonDelegatingAddRef();
+-    HRESULT __stdcall Connect(IPin* pReceivePin, const AM_MEDIA_TYPE* pmt);
+-    HRESULT __stdcall ReceiveConnection(IPin* pConnector, const AM_MEDIA_TYPE* pmt);
+-    HRESULT __stdcall Disconnect();
+-    HRESULT __stdcall ConnectedTo(IPin** pPin);
+-    HRESULT __stdcall ConnectionMediaType(AM_MEDIA_TYPE* pmt);
+-    HRESULT __stdcall QueryPinInfo(PIN_INFO* pInfo);
+-    HRESULT __stdcall QueryDirection(PIN_DIRECTION* pPinDir);
+-    HRESULT __stdcall QueryId(WCHAR** Id);
+-    HRESULT __stdcall QueryAccept(const AM_MEDIA_TYPE* pmt);
+-    HRESULT __stdcall EnumMediaTypes(IEnumMediaTypes** ppEnum);
+-    HRESULT __stdcall QueryInternalConnections(IPin** apPin, ULONG* nPin) { return 0x80004001L; }
+-    HRESULT __stdcall EndOfStream();
+-    HRESULT __stdcall NewSegment(REFERENCE_TIME tStart, REFERENCE_TIME tStop, double dRate);
+-    HRESULT __stdcall Notify(IBaseFilter* pSender, Quality q);
+-    HRESULT __stdcall SetSink(IQualityControl* piqc);
+-    BOOL IsConnected() { return (m_Connected != 0); }
+-    IPin* GetConnected() { return m_Connected; }
+-    BOOL IsStopped() { return (m_pFilter->m_State == State_Stopped); }
+-    virtual LONG GetMediaTypeVersion();                              // primary slot 4
+-    virtual HRESULT Active();                                        // 5
+-    virtual HRESULT Inactive();                                      // 6
+-    virtual HRESULT Run(REFERENCE_TIME tStart);                      // 7
+-    virtual HRESULT CheckMediaType(const CMediaType*) = 0;           // 8
+-    virtual HRESULT SetMediaType(const CMediaType*);                 // 9
+-    virtual HRESULT CheckConnect(IPin*);                             // 10
+-    virtual HRESULT BreakConnect();                                  // 11
+-    virtual HRESULT CompleteConnect(IPin* pReceivePin);              // 12
+-    virtual HRESULT GetMediaType(int iPosition, CMediaType* pMediaType);   // 13
+-    WCHAR* Name() { return m_pName; }
+-};
+-extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE event);     // IAT 0x0143FDE0
+-extern "C" __declspec(dllimport) int __stdcall ResetEvent(HANDLE event);   // IAT 0x0143FED4
+-class CAMEvent {                                  // wxutil.h (holds only the HANDLE)
+-    HANDLE m_hEvent;
+-public:
+-    operator HANDLE() const { return m_hEvent; }
+-    void Set() { SetEvent(m_hEvent); }
+-    void Reset() { ResetEvent(m_hEvent); }
+-};
+-struct AM_SAMPLE2_PROPERTIES {                    // strmif.h, 0x30 bytes
+-    DWORD cbData; DWORD dwTypeSpecificFlags; DWORD dwSampleFlags; LONG lActual;
+-    REFERENCE_TIME tStart; REFERENCE_TIME tStop; DWORD dwStreamId; AM_MEDIA_TYPE* pMediaType; BYTE* pbBuffer; LONG cbBuffer;
+-};
+-class __declspec(novtable) CBaseInputPin : public CBasePin, public IMemInputPin {   // amfilter.h: IMemInputPin +0x98
+-protected:
+-    IMemAllocator* m_pAllocator;                  // +0x9C
+-    BYTE m_bReadOnly;                             // +0xA0
+-    BYTE m_bFlushing;                             // +0xA1
+-    AM_SAMPLE2_PROPERTIES m_SampleProps;          // +0xA8
+-public:
+-    virtual HRESULT CheckStreaming();             // primary slot 14
+-};
+-class CBaseRenderer;
+-class CRendererInputPin : public CBaseInputPin {  // renbase.h, 0xDC bytes
+-protected:
+-    CBaseRenderer* m_pRenderer;                   // +0xD8
+-public:
+-    HRESULT CompleteConnect(IPin* pReceivePin);
+-    HRESULT CheckMediaType(const CMediaType* pmt);
+-};
+-class CBaseRenderer : public CBaseFilter {        // renbase.h; 0xE0 bytes
+-public:
+-    void* m_pPosition;                            // +0x4C CRendererPosPassThru*
+-    CAMEvent m_RenderEvent;                       // +0x50
+-    CAMEvent m_ThreadSignal;                      // +0x54
+-    CAMEvent m_evComplete;                        // +0x58
+-    BOOL m_bAbort;                                // +0x5C
+-    BOOL m_bStreaming;                            // +0x60
+-    DWORD m_dwAdvise;                             // +0x64 DWORD_PTR
+-    IMediaSample* m_pMediaSample;                 // +0x68
+-    BOOL m_bEOS;                                  // +0x6C
+-    BOOL m_bEOSDelivered;                         // +0x70
+-    CRendererInputPin* m_pInputPin;               // +0x74
+-    CCritSec m_InterfaceLock;                     // +0x78
+-    CCritSec m_RendererLock;                      // +0x90
+-    IQualityControl* m_pQSink;                    // +0xA8
+-    BOOL m_bRepaintStatus;                        // +0xAC
+-    BOOL m_bInReceive;                            // +0xB0
+-    REFERENCE_TIME m_SignalTime;                  // +0xB8
+-    unsigned int m_EndOfStreamTimer;              // +0xC0
+-    CCritSec m_ObjectCreationLock;                // +0xC4
+-    CBaseRenderer(const CLSID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr);
+-    ~CBaseRenderer();
+-    HRESULT __stdcall NonDelegatingQueryInterface(const IID& riid, void** ppv);   // 0x00CA4780 (landed)
++// Shape: the member is written out here once, with the shared class; no class table is needed for it, so this object holds none.
++// Layout: engine/CBaseVideoRenderer.h (vendor: DirectShow BaseClasses, DX9 SDK, UNICODE build).
++#define FABLE_RETAIL_CBASEVIDEORENDERER
++#define FABLE_RETAIL_STRMBASE_TABLES
++#include "engine/CBaseVideoRenderer.h"
+ 
+-    // primary-vtable virtuals in renbase.h declaration order (slots 9..44)
+-    virtual HRESULT GetMediaPositionInterface(const IID& riid, void** ppv);   // 9 (+0x24)
+-    virtual HRESULT SourceThreadCanWait(BOOL bCanWait);                       // 10
+-    virtual HRESULT WaitForRenderTime();                                      // 11
+-    virtual HRESULT CompleteStateChange(FILTER_STATE OldState);               // 12
+-    virtual void OnReceiveFirstSample(IMediaSample* pMediaSample);            // 13
+-    virtual void OnRenderStart(IMediaSample* pMediaSample);                   // 14
+-    virtual void OnRenderEnd(IMediaSample* pMediaSample);                     // 15
+-    virtual HRESULT OnStartStreaming();                                       // 16 (+0x40)
+-    virtual HRESULT OnStopStreaming();                                        // 17 (+0x44)
+-    virtual void OnWaitStart();                                               // 18
+-    virtual void OnWaitEnd();                                                 // 19
+-    virtual void PrepareRender();                                             // 20
+-    virtual BOOL ScheduleSample(IMediaSample* pMediaSample);                  // 21
+-    virtual HRESULT GetSampleTimes(IMediaSample* pMediaSample, REFERENCE_TIME* pStartTime,
+-                                   REFERENCE_TIME* pEndTime);                 // 22
+-    virtual HRESULT ShouldDrawSampleNow(IMediaSample* pMediaSample, REFERENCE_TIME* ptrStart,
+-                                        REFERENCE_TIME* ptrEnd);              // 23
+-    virtual HRESULT SendEndOfStream();                                        // 24
+-    virtual HRESULT ResetEndOfStream();                                       // 25
+-    virtual HRESULT EndOfStream();                                            // 26
+-    virtual HRESULT CancelNotification();                                     // 27
+-    virtual HRESULT ClearPendingSample();                                     // 28
+-    virtual HRESULT Active();                                                 // 29
+-    virtual HRESULT Inactive();                                               // 30
+-    virtual HRESULT StartStreaming();                                         // 31
+-    virtual HRESULT StopStreaming();                                          // 32
+-    virtual HRESULT BeginFlush();                                             // 33
+-    virtual HRESULT EndFlush();                                               // 34
+-    virtual HRESULT BreakConnect();                                           // 35 (+0x8C)
+-    virtual HRESULT SetMediaType(const CMediaType* pmt);                      // 36 (+0x90)
+-    virtual HRESULT CompleteConnect(IPin* pReceivePin);                       // 37 (+0x94)
+-    virtual HRESULT PrepareReceive(IMediaSample* pMediaSample);               // 38
+-    virtual HRESULT Receive(IMediaSample* pMediaSample);                      // 39
+-    virtual BOOL HaveCurrentSample();                                         // 40
+-    virtual IMediaSample* GetCurrentSample();                                 // 41
+-    virtual HRESULT Render(IMediaSample* pMediaSample);                       // 42
+-    virtual HRESULT DoRenderSample(IMediaSample* pMediaSample) = 0;           // 43
+-    virtual HRESULT CheckMediaType(const CMediaType* pmt) = 0;                // 44 (+0xB0)
+-};
+-
+-CBaseRenderer::CBaseRenderer(const CLSID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr)
+-    : CBaseFilter(pName, pUnk, &m_InterfaceLock, RenderClass)
++long __stdcall CBaseFilter::QueryInterface(const GUID& riid, void** ppv)
+ {
+-}
+\ No newline at end of file
++    return GetOwner()->QueryInterface(riid, ppv);
++}
+diff --git a/rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp b/rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp
+index 2ac4c0b6ac..d03bf0ccf7 100644
+--- a/rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseRenderer_CBaseRenderer_00ca61d0.cpp
+@@ -10,169 +10,30 @@
+ //   RenderClass), m_RenderEvent / m_ThreadSignal(TRUE) / m_evComplete(TRUE), the zeroed state, m_bRepaintStatus(TRUE) +0xB0, the three
+ //   CCritSec members (InitializeCriticalSection, the import cached in a register) and Ready() (SetEvent on m_evComplete +0x5C).
+ // Callees: CBaseFilter::CBaseFilter 0x00CAC830, CAMEvent::CAMEvent 0x00CB0190, InitializeCriticalSection / SetEvent (imports).
+-// Layout: the chunk 704 ~CBaseVideoRenderer model of CUnknown / CBaseFilter / CBaseRenderer (AM_NOVTABLE bases, novtable interfaces).
++// Layout: engine/CBaseVideoRenderer.h, opt-in FABLE_RETAIL_STRMBASE_TABLES (the overrides that fill the three class tables); _CTORS declares CCritSec's constructor.
+ // History: landed as CVolume_00ca61d0 (classes named by address, Leaf ??0CHeroExperienceDef@); re-authored on the strmbase hierarchy in
+ //   naming wave 32 (family dshow).
+-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void* section);
+-extern "C" __declspec(dllimport) void __stdcall DeleteCriticalSection(void* section);
+-extern "C" __declspec(dllimport) int __stdcall SetEvent(void* event);
+-#define TRUE 1
+-#define AM_NOVTABLE __declspec(novtable)
+-typedef struct _GUID {                                      // guiddef.h: REFCLSID = const IID& = const _GUID&
+-    unsigned long  Data1;
+-    unsigned short Data2;
+-    unsigned short Data3;
+-    unsigned char  Data4[8];
+-} GUID;
+-#define FALSE 0                                             // windef.h
+-typedef unsigned short WCHAR;                               // VC7.1 wchar_t (no /Zc:wchar_t); UNICODE strmbase: LPCTSTR = const WCHAR*
+-typedef long HRESULT;
+-typedef int BOOL;                                           // windef.h
+-typedef __int64 REFERENCE_TIME;
+-struct IPin;
+-struct IEnumPins;
+-struct IFilterGraph;
+-struct IReferenceClock;
+-struct IMediaEventSink;
+-struct IMediaSample;
+-struct IQualityControlSink;
+-class CCritSec;
+-class CRendererPosPassThru;
+-class CRendererInputPin;
++#define FABLE_RETAIL_CBASEVIDEORENDERER
++#define FABLE_RETAIL_STRMBASE_TABLES
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_CTORS
++#include "engine/CBaseVideoRenderer.h"
+ 
+-struct AM_NOVTABLE IUnknown {
+-    virtual HRESULT __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;
+-    virtual unsigned long __stdcall AddRef() = 0;
+-    virtual unsigned long __stdcall Release() = 0;
+-};
+-struct AM_NOVTABLE IPersist : public IUnknown {
+-    virtual HRESULT __stdcall GetClassID(GUID* pClassID) = 0;
+-};
+-struct AM_NOVTABLE IMediaFilter : public IPersist {
+-    virtual HRESULT __stdcall Stop() = 0;
+-    virtual HRESULT __stdcall Pause() = 0;
+-    virtual HRESULT __stdcall Run(REFERENCE_TIME tStart) = 0;
+-    virtual HRESULT __stdcall GetState(unsigned long dwMilliSecsTimeout, int* State) = 0;
+-    virtual HRESULT __stdcall SetSyncSource(IReferenceClock* pClock) = 0;
+-    virtual HRESULT __stdcall GetSyncSource(IReferenceClock** pClock) = 0;
+-};
+-struct AM_NOVTABLE IBaseFilter : public IMediaFilter {
+-    virtual HRESULT __stdcall EnumPins(IEnumPins** ppEnum) = 0;
+-    virtual HRESULT __stdcall FindPin(const unsigned short* Id, IPin** ppPin) = 0;
+-    virtual HRESULT __stdcall QueryFilterInfo(void* pInfo) = 0;
+-    virtual HRESULT __stdcall JoinFilterGraph(IFilterGraph* pGraph, const unsigned short* pName) = 0;
+-    virtual HRESULT __stdcall QueryVendorInfo(unsigned short** pVendorInfo) = 0;
+-};
+-struct AM_NOVTABLE IAMovieSetup : public IUnknown {
+-    virtual HRESULT __stdcall Register() = 0;
+-    virtual HRESULT __stdcall Unregister() = 0;
+-};
+-struct AM_NOVTABLE IQualProp : public IUnknown {
+-    virtual HRESULT __stdcall get_FramesDroppedInRenderer(int* pcFrames) = 0;
+-    virtual HRESULT __stdcall get_FramesDrawn(int* pcFramesDrawn) = 0;
+-    virtual HRESULT __stdcall get_AvgFrameRate(int* piAvgFrameRate) = 0;
+-    virtual HRESULT __stdcall get_Jitter(int* iJitter) = 0;
+-    virtual HRESULT __stdcall get_AvgSyncOffset(int* piAvg) = 0;
+-    virtual HRESULT __stdcall get_DevSyncOffset(int* piDev) = 0;
+-};
+-struct AM_NOVTABLE IQualityControl : public IUnknown {
+-    virtual HRESULT __stdcall Notify(void* pSelf, int q) = 0;
+-    virtual HRESULT __stdcall SetSink(IQualityControl* piqc) = 0;
+-};
+-struct AM_NOVTABLE INonDelegatingUnknown {
+-    virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv) = 0;
+-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
+-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
+-};
+-
+-class CBaseObject {                                         // release build: no members
+-public:
+-    ~CBaseObject();
+-};
+-class AM_NOVTABLE CUnknown : public INonDelegatingUnknown, public CBaseObject {
+-private:
+-    IUnknown* const m_pUnknown;                             // +0x04
+-protected:
+-    long m_cRef;                                            // +0x08
+-public:
+-    virtual ~CUnknown() { }
+-};
+-class CRefTime {
+-public:
+-    REFERENCE_TIME m_time;
+-};
+-class AM_NOVTABLE CBaseFilter : public CUnknown, public IBaseFilter, public IAMovieSetup {
+-protected:
+-    int              m_State;                               // +0x14 FILTER_STATE
+-    IReferenceClock* m_pClock;                              // +0x18
+-    CRefTime         m_tStart;                              // +0x20
+-    GUID             m_clsid;                               // +0x28
+-    CCritSec*        m_pLock;                               // +0x38
+-    unsigned short*  m_pName;                               // +0x3C
+-    IFilterGraph*    m_pGraph;                              // +0x40
+-    IMediaEventSink* m_pSink;                               // +0x44
+-    long             m_PinVersion;                          // +0x48
+-public:
+-    CBaseFilter(const WCHAR* pName, IUnknown* pUnk, CCritSec* pLock, const GUID& clsid);   // 0x00CAC830
+-    ~CBaseFilter();
+-};
+-class CAMEvent {                                            // wxutil.h (DX9: one-argument ctor)
+-protected:
+-    void* m_hEvent;                                         // HANDLE
+-public:
+-    CAMEvent(BOOL fManualReset = FALSE);                    // 0x00CB0190
+-    ~CAMEvent();                                            // 0x00CB01B0
+-    void Set() { SetEvent(m_hEvent); }                      // EXECUTE_ASSERT(SetEvent(m_hEvent)) in a release build
+-};
+-class CCritSec {                                            // wxutil.h
+-    unsigned char m_CritSec[0x18];                          // CRITICAL_SECTION
+-public:
+-    CCritSec() { InitializeCriticalSection(m_CritSec); }
+-    ~CCritSec() { DeleteCriticalSection(m_CritSec); }
+-};
+-class CBaseRenderer : public CBaseFilter {
+-protected:
+-    CRendererPosPassThru* m_pPosition;                      // +0x50
+-    CAMEvent              m_RenderEvent;                    // +0x54
+-    CAMEvent              m_ThreadSignal;                   // +0x58
+-    CAMEvent              m_evComplete;                     // +0x5C
+-    BOOL                  m_bAbort;                         // +0x60
+-    BOOL                  m_bStreaming;                     // +0x64
+-    unsigned long         m_dwAdvise;                       // +0x68
+-    IMediaSample*         m_pMediaSample;                   // +0x6C
+-    BOOL                  m_bEOS;                           // +0x70
+-    BOOL                  m_bEOSDelivered;                  // +0x74
+-    CRendererInputPin*    m_pInputPin;                      // +0x78
+-    CCritSec              m_InterfaceLock;                  // +0x7C
+-    CCritSec              m_RendererLock;                   // +0x94
+-    IQualityControl*      m_pQSink;                         // +0xAC
+-    BOOL                  m_bRepaintStatus;                 // +0xB0
+-    BOOL                  m_bInReceive;                     // +0xB4
+-    REFERENCE_TIME        m_SignalTime;                     // +0xB8
+-    unsigned int          m_EndOfStreamTimer;               // +0xC0
+-    CCritSec              m_ObjectCreationLock;             // +0xC4
+-    void Ready() { m_evComplete.Set(); }
+-public:
+-    CBaseRenderer(const GUID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr);   // 0x00CA61D0
+-    virtual ~CBaseRenderer();                               // 0x00CA6370
+-};
+-
+-CBaseRenderer::CBaseRenderer(const GUID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr)
++CBaseRenderer::CBaseRenderer(const GUID& RenderClass, const unsigned short* pName, IUnknown* pUnk, long* phr)
+     : CBaseFilter(pName, pUnk, &m_InterfaceLock, RenderClass),
+-      m_evComplete(TRUE),
+-      m_bAbort(FALSE),
++      m_evComplete(1),
++      m_bAbort(0),
+       m_pPosition(0),
+-      m_ThreadSignal(TRUE),
+-      m_bStreaming(FALSE),
+-      m_bEOS(FALSE),
+-      m_bEOSDelivered(FALSE),
++      m_ThreadSignal(1),
++      m_bStreaming(0),
++      m_bEOS(0),
++      m_bEOSDelivered(0),
+       m_pMediaSample(0),
+       m_dwAdvise(0),
+       m_pQSink(0),
+       m_pInputPin(0),
+-      m_bRepaintStatus(TRUE),
++      m_bRepaintStatus(1),
+       m_SignalTime(0),
+-      m_bInReceive(FALSE),
++      m_bInReceive(0),
+       m_EndOfStreamTimer(0)
+ {
+     Ready();
+diff --git a/rebuild/src/compiled/00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7360.cpp b/rebuild/src/compiled/00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7360.cpp
+index 0588fca317..4b6a0774fa 100644
+--- a/rebuild/src/compiled/00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7360.cpp
++++ b/rebuild/src/compiled/00/ca/CBaseVideoRenderer_CBaseVideoRenderer_00ca7360.cpp
+@@ -11,179 +11,17 @@
+ //   (CLSID 0x0129D150, name L"Texture Renderer": UNICODE strmbase, LPCTSTR = const WCHAR*). The catalog label "CSpellContainerList::
+ //   CSpellContainerList" and the CVolumeDerived_00ca7360 model were wrong.
+ // Callees: CBaseRenderer::CBaseRenderer 0x00CA61D0, CBaseVideoRenderer::ResetStreamingTimes 0x00CA52A0.
+-// Layout: the chunk 704 ~CBaseVideoRenderer model (CBaseRenderer to +0xE0, IQualProp +0xE0, IQualityControl +0xE4); the CBaseVideoRenderer
+-//   members are renbase.h's (DX9, no PERF): m_nNormal +0xE8 .. m_tStreamingStart +0x158, sizeof 0x160 (CTextureRenderer's members start at
+-//   +0x160, Ego_r.pdb).
++// Layout: engine/CBaseVideoRenderer.h, opt-in FABLE_RETAIL_STRMBASE_TABLES (the overrides that fill the five class tables).
+ // History: landed as CVolumeDerived_00ca7360 (classes named by address); re-authored on the strmbase hierarchy in naming wave 32 (dshow).
+-#define AM_NOVTABLE __declspec(novtable)
+-typedef struct _GUID {                                      // guiddef.h: REFCLSID = const IID& = const _GUID&
+-    unsigned long  Data1;
+-    unsigned short Data2;
+-    unsigned short Data3;
+-    unsigned char  Data4[8];
+-} GUID;
+-#define FALSE 0                                             // windef.h
+-typedef unsigned short WCHAR;                               // VC7.1 wchar_t (no /Zc:wchar_t); UNICODE strmbase: LPCTSTR = const WCHAR*
+-typedef long HRESULT;
+-typedef int BOOL;                                           // windef.h
+-typedef __int64 REFERENCE_TIME;
+-struct IPin;
+-struct IEnumPins;
+-struct IFilterGraph;
+-struct IReferenceClock;
+-struct IMediaEventSink;
+-struct IMediaSample;
+-struct IQualityControlSink;
+-class CCritSec;
+-class CRendererPosPassThru;
+-class CRendererInputPin;
++#define FABLE_RETAIL_CBASEVIDEORENDERER
++#define FABLE_RETAIL_STRMBASE_TABLES
++#include "engine/CBaseVideoRenderer.h"
+ 
+-struct AM_NOVTABLE IUnknown {
+-    virtual HRESULT __stdcall QueryInterface(const GUID& riid, void** ppv) = 0;
+-    virtual unsigned long __stdcall AddRef() = 0;
+-    virtual unsigned long __stdcall Release() = 0;
+-};
+-struct AM_NOVTABLE IPersist : public IUnknown {
+-    virtual HRESULT __stdcall GetClassID(GUID* pClassID) = 0;
+-};
+-struct AM_NOVTABLE IMediaFilter : public IPersist {
+-    virtual HRESULT __stdcall Stop() = 0;
+-    virtual HRESULT __stdcall Pause() = 0;
+-    virtual HRESULT __stdcall Run(REFERENCE_TIME tStart) = 0;
+-    virtual HRESULT __stdcall GetState(unsigned long dwMilliSecsTimeout, int* State) = 0;
+-    virtual HRESULT __stdcall SetSyncSource(IReferenceClock* pClock) = 0;
+-    virtual HRESULT __stdcall GetSyncSource(IReferenceClock** pClock) = 0;
+-};
+-struct AM_NOVTABLE IBaseFilter : public IMediaFilter {
+-    virtual HRESULT __stdcall EnumPins(IEnumPins** ppEnum) = 0;
+-    virtual HRESULT __stdcall FindPin(const unsigned short* Id, IPin** ppPin) = 0;
+-    virtual HRESULT __stdcall QueryFilterInfo(void* pInfo) = 0;
+-    virtual HRESULT __stdcall JoinFilterGraph(IFilterGraph* pGraph, const unsigned short* pName) = 0;
+-    virtual HRESULT __stdcall QueryVendorInfo(unsigned short** pVendorInfo) = 0;
+-};
+-struct AM_NOVTABLE IAMovieSetup : public IUnknown {
+-    virtual HRESULT __stdcall Register() = 0;
+-    virtual HRESULT __stdcall Unregister() = 0;
+-};
+-struct AM_NOVTABLE IQualProp : public IUnknown {
+-    virtual HRESULT __stdcall get_FramesDroppedInRenderer(int* pcFrames) = 0;
+-    virtual HRESULT __stdcall get_FramesDrawn(int* pcFramesDrawn) = 0;
+-    virtual HRESULT __stdcall get_AvgFrameRate(int* piAvgFrameRate) = 0;
+-    virtual HRESULT __stdcall get_Jitter(int* iJitter) = 0;
+-    virtual HRESULT __stdcall get_AvgSyncOffset(int* piAvg) = 0;
+-    virtual HRESULT __stdcall get_DevSyncOffset(int* piDev) = 0;
+-};
+-struct AM_NOVTABLE IQualityControl : public IUnknown {
+-    virtual HRESULT __stdcall Notify(void* pSelf, int q) = 0;
+-    virtual HRESULT __stdcall SetSink(IQualityControl* piqc) = 0;
+-};
+-struct AM_NOVTABLE INonDelegatingUnknown {
+-    virtual HRESULT __stdcall NonDelegatingQueryInterface(const GUID& riid, void** ppv) = 0;
+-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
+-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
+-};
+-
+-class CBaseObject {                                         // release build: no members
+-public:
+-    ~CBaseObject();
+-};
+-class AM_NOVTABLE CUnknown : public INonDelegatingUnknown, public CBaseObject {
+-private:
+-    IUnknown* const m_pUnknown;                             // +0x04
+-protected:
+-    long m_cRef;                                            // +0x08
+-public:
+-    virtual ~CUnknown() { }
+-};
+-class CRefTime {
+-public:
+-    REFERENCE_TIME m_time;
+-};
+-class AM_NOVTABLE CBaseFilter : public CUnknown, public IBaseFilter, public IAMovieSetup {
+-protected:
+-    int              m_State;                               // +0x14 FILTER_STATE
+-    IReferenceClock* m_pClock;                              // +0x18
+-    CRefTime         m_tStart;                              // +0x20
+-    GUID             m_clsid;                               // +0x28
+-    CCritSec*        m_pLock;                               // +0x38
+-    unsigned short*  m_pName;                               // +0x3C
+-    IFilterGraph*    m_pGraph;                              // +0x40
+-    IMediaEventSink* m_pSink;                               // +0x44
+-    long             m_PinVersion;                          // +0x48
+-public:
+-    ~CBaseFilter();
+-};
+-class CAMEvent {
+-protected:
+-    void* m_hEvent;                                         // HANDLE
+-public:
+-    ~CAMEvent();
+-};
+-class CCritSec {
+-    unsigned char m_CritSec[0x18];                          // CRITICAL_SECTION
+-public:
+-    ~CCritSec();
+-};
+-class CBaseRenderer : public CBaseFilter {
+-protected:
+-    CRendererPosPassThru* m_pPosition;                      // +0x50
+-    CAMEvent              m_RenderEvent;                    // +0x54
+-    CAMEvent              m_ThreadSignal;                   // +0x58
+-    CAMEvent              m_evComplete;                     // +0x5C
+-    BOOL                  m_bAbort;                         // +0x60
+-    BOOL                  m_bStreaming;                     // +0x64
+-    unsigned long         m_dwAdvise;                       // +0x68
+-    IMediaSample*         m_pMediaSample;                   // +0x6C
+-    BOOL                  m_bEOS;                           // +0x70
+-    BOOL                  m_bEOSDelivered;                  // +0x74
+-    CRendererInputPin*    m_pInputPin;                      // +0x78
+-    CCritSec              m_InterfaceLock;                  // +0x7C
+-    CCritSec              m_RendererLock;                   // +0x94
+-    IQualityControl*      m_pQSink;                         // +0xAC
+-    BOOL                  m_bRepaintStatus;                 // +0xB0
+-    BOOL                  m_bInReceive;                     // +0xB4
+-    REFERENCE_TIME        m_SignalTime;                     // +0xB8
+-    unsigned int          m_EndOfStreamTimer;               // +0xC0
+-    CCritSec              m_ObjectCreationLock;             // +0xC4
+-public:
+-    CBaseRenderer(const GUID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr);   // 0x00CA61D0
+-    virtual ~CBaseRenderer();                               // 0x00CA6370
+-};
+-class CBaseVideoRenderer : public CBaseRenderer, public IQualProp, public IQualityControl {
+-protected:
+-    int            m_nNormal;                               // +0xE8
+-    BOOL           m_bSupplierHandlingQuality;              // +0xEC
+-    int            m_trThrottle;                            // +0xF0
+-    int            m_trRenderAvg;                           // +0xF4
+-    int            m_trRenderLast;                          // +0xF8
+-    int            m_tRenderStart;                          // +0xFC
+-    int            m_trEarliness;                           // +0x100
+-    int            m_trTarget;                              // +0x104
+-    int            m_trWaitAvg;                             // +0x108
+-    int            m_trFrameAvg;                            // +0x10C
+-    int            m_trDuration;                            // +0x110
+-    REFERENCE_TIME m_trRememberStampForPerf;                // +0x118
+-    int            m_cFramesDropped;                        // +0x120
+-    int            m_cFramesDrawn;                          // +0x124
+-    __int64        m_iTotAcc;                               // +0x128
+-    __int64        m_iSumSqAcc;                             // +0x130
+-    REFERENCE_TIME m_trLastDraw;                            // +0x138
+-    __int64        m_iSumSqFrameTime;                       // +0x140
+-    __int64        m_iSumFrameTime;                         // +0x148
+-    int            m_trLate;                                // +0x150
+-    int            m_trFrame;                               // +0x154
+-    int            m_tStreamingStart;                       // +0x158
+-public:
+-    CBaseVideoRenderer(const GUID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr);
+-    virtual ~CBaseVideoRenderer();                          // 0x00CA7310
+-    virtual HRESULT ResetStreamingTimes();                  // 0x00CA52A0 (slot 47)
+-};
+-
+-CBaseVideoRenderer::CBaseVideoRenderer(const GUID& RenderClass, const WCHAR* pName, IUnknown* pUnk, HRESULT* phr)
++CBaseVideoRenderer::CBaseVideoRenderer(const GUID& RenderClass, const unsigned short* pName, IUnknown* pUnk, long* phr)
+     : CBaseRenderer(RenderClass, pName, pUnk, phr),
+       m_cFramesDropped(0),
+       m_cFramesDrawn(0),
+-      m_bSupplierHandlingQuality(FALSE)
++      m_bSupplierHandlingQuality(0)
+ {
+     ResetStreamingTimes();
+ }
+diff --git a/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp b/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+index 31e75b216a..11c38ae1ca 100644
+--- a/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
++++ b/rebuild/src/compiled/00/ca/CBufferedReader00cab6d0_scalardeletingdestructor_00cab6d0.cpp
+@@ -1,32 +1,23 @@
+-// Leaf: ??_GCBufferedReader_00cab6d0@@UAEPAXI@Z
+-// CBufferedReader_00cab6d0::`scalar deleting destructor'(unsigned int) -- return the buffer at +0x3c when one is held, restore the vtable, optional delete
++// CMediaSample::`scalar deleting destructor'(unsigned int flags) -- delete the media type when one is held, restore the class table, optional delete
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??_GCMediaSample@@UAEPAXI@Z -- 44 bytes verified against Fable.exe 0x00CAB6D0
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB6D0, length 41 bytes.
+-// Callees: FreeBuffer(void*) @ 0x00CB1F20 (on `this`; manifest "CBankFileAsyncData::FreeBuffer"), operator delete @ 0x00BFE9BC when bit 0 of the flag is set.
+-// Vtable 0x012BF6E0 is not in rtti-vtables.tsv; the chunk label "CEngineComponent::`scalar_deleting_destructor'" is propagated. Shape: the buffer pointer is
+-// loaded and tested around the vtable store; the destructor is `__forceinline` so its body lands inside the `??_G`.
+-#include "fable_compiler.h"
++// Leaf: ??_GCMediaSample@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB6D0, length 41 bytes; slot 21 of the class table 0x012BF6E0 (no RTTI).
++// Callees: DeleteMediaType(_AMMediaType*) 0x00CB1F20, operator delete 0x00BFE9BC when bit 0 of the flag is set.
++// Naming (kit C_DSHOWTAB_1): the self was ??_GCBufferedReader_00cab6d0@@UAEPAXI@Z; the class is engine/CMediaSample.h's.
++#include "engine/CMediaSample.h"
+ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ 
+-struct CBufferedReader_00cab6d0 {                  // vtable 0x012BF6E0
+-    virtual void v00();
+-    unsigned char _pad04[0x38];
+-    void*         m_pBuffer;                       // +0x3c
+-    void FreeBuffer(void* buffer);                 // 0x00CB1F20
+-    FABLE_FORCEINLINE virtual ~CBufferedReader_00cab6d0()
+-    {
+-        if (m_pBuffer != 0)
+-            FreeBuffer(m_pBuffer);
++inline CMediaSample::~CMediaSample()               // amfilter.cpp; its own copy stands at 0x00CA8FE0
++{
++    if (m_pMediaType) {
++        DeleteMediaType(m_pMediaType);
+     }
+-};
++}
+ 
+-// VC7.1 emits a class's vtable (and the deleting destructor it references) in every translation
+-// unit that constructs the object; this helper is that construction, nothing more.
+-// LF5 (link-first, LF5_MAKEONE_1): MakeOne is file-local (anonymous namespace). It was an external ?MakeOne@@YAPAXXZ that 204 landed rows
+-//   defined strongly (group-1 collision, LNK2005); the object is unchanged but for that helper's name (objeq under the ?A0x rename).
++// VC7.1 emits the class table (and the deleting destructor in it) with a constructor call; this helper is that call, nothing more.
+ namespace {
+-void* MakeOne()
++void* MakeOne(CMediaSample* from)
+ {
+-    return new CBufferedReader_00cab6d0;
++    return new CMediaSample(*from);
++}
+ }
+-}
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/ca/CMediaPosition_Invoke_00cad300.cpp b/rebuild/src/compiled/00/ca/CMediaPosition_Invoke_00cad300.cpp
+index 654cdbe11e..35571b91bd 100644
+--- a/rebuild/src/compiled/00/ca/CMediaPosition_Invoke_00cad300.cpp
++++ b/rebuild/src/compiled/00/ca/CMediaPosition_Invoke_00cad300.cpp
+@@ -1,6 +1,7 @@
+ // CMediaPosition::Invoke(DISPID dispidMember, const IID& riid, LCID lcid, WORD wFlags, DISPPARAMS* pdispparams, VARIANT* pvarResult, EXCEPINFO* pexcepinfo, UINT* puArgErr) -- DirectShow ctlutil.cpp: IDispatch: DISP_E_UNKNOWNINTERFACE unless riid is IID_NULL; otherwise invoke through our type info and release it
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/ctlutil.cpp) ?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z -- 118 bytes verified against Fable.exe 0x00CAD300
+-// Leaf: ?Invoke@CMediaPosition
++// Leaf: ?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z
++// Naming (kit C_DSHOWTAB_1): the three automation structs carry their tags of oaidl.h, as in the vendor object.
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00CAD300, 118 bytes, STDMETHODIMP (__stdcall) on IMediaPosition, `ret 24h`.
+ //   Callees: this->GetTypeInfo (IDispatch slot 4, +0x10), ITypeInfo::Invoke (slot 11, +0x2C), ITypeInfo::Release; GUID_NULL
+ //   0x012C0694.
+@@ -303,7 +304,7 @@ typedef long DISPID;
+ typedef double REFTIME;
+ struct IDispatch;
+ enum VARENUM { VT_EMPTY = 0, VT_I4 = 3, VT_BSTR = 8, VT_DISPATCH = 9, VT_UNKNOWN = 13 };
+-struct VARIANT {                                  // oaidl.h, 16 bytes
++typedef struct tagVARIANT {                       // oaidl.h, 16 bytes
+     unsigned short vt;                            // +0x00
+     WORD wReserved1, wReserved2, wReserved3;
+     union {                                       // +0x08
+@@ -313,14 +314,14 @@ struct VARIANT {                                  // oaidl.h, 16 bytes
+         IUnknown* punkVal;
+         IDispatch* pdispVal;
+     };
+-};
+-struct DISPPARAMS {                               // oaidl.h
++} VARIANT;
++typedef struct tagDISPPARAMS {                    // oaidl.h
+     VARIANT* rgvarg;                              // +0x00
+     DISPID* rgdispidNamedArgs;                    // +0x04
+     UINT cArgs;                                   // +0x08
+     UINT cNamedArgs;                              // +0x0C
+-};
+-struct EXCEPINFO;
++} DISPPARAMS;
++typedef struct tagEXCEPINFO EXCEPINFO;
+ struct __declspec(novtable) ITypeInfo : IUnknown {                                             // oaidl.h
+     virtual HRESULT __stdcall GetTypeAttr(void** ppTypeAttr) = 0;                               // 3
+     virtual void GetTypeComp_() = 0;                                                            // 4  (not used here)
+diff --git a/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp b/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
+index ae724179c1..69774b9498 100644
+--- a/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
++++ b/rebuild/src/compiled/00/ca/CMemAllocator_CreateInstance_00cac9d0.cpp
+@@ -7,65 +7,41 @@
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z -- 212 bytes verified against Fable.exe 0x00CAC9D0
+ // Flags: /EHsc
+ // B_SH_DSHOW_CTORS (2026-12-22): the CUnknown constructor it calls is the wide overload, CUnknown(LPCWSTR, IUnknown*) 0x00CACC80. Bytes unchanged.
+-#include "fable_compiler.h"
+-#ifdef _MSC_VER
+-#else
+-#define __declspec(x)
+-#define __stdcall
+-#define __forceinline inline
+-#define __cdecl
+-#endif
+-#include <stddef.h>
+-void* __cdecl operator new(size_t);
+-struct IUnknown;
+-struct CRITICAL_SECTION_ {void* DebugInfo;long LockCount,RecursionCount;void* OwningThread;void* LockSemaphore;unsigned long SpinCount;};
+-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION_*); // import0143fee4
+-extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreW(void*,long,long,const unsigned short*); // import 0143fe54 = KERNEL32 CreateSemaphoreW (Fable.exe import table)
+-struct __declspec(novtable) INonDelegatingUnknown {
+- virtual long __stdcall NonDelegatingQueryInterface(const void*,void**)=0;
+- virtual unsigned long __stdcall NonDelegatingAddRef()=0;
+- virtual unsigned long __stdcall NonDelegatingRelease()=0;
+-};
+-class __declspec(novtable) CUnknown:public INonDelegatingUnknown { public:
+- IUnknown* m_pUnknown;volatile long m_cRef;
+- CUnknown(const unsigned short*,IUnknown*); //00cacc80 (??0CUnknown@@QAE@PBGPAUIUnknown@@@Z, NAME("CMemAllocator") is a NULL LPCTSTR)
+- virtual ~CUnknown();
+-};
+-struct __declspec(novtable) IMemAllocatorCallbackTemp {
+- virtual long __stdcall QueryInterface(const void*,void**)=0;
+- virtual unsigned long __stdcall AddRef()=0;
+- virtual unsigned long __stdcall Release()=0;
+- virtual long __stdcall SetProperties(void*,void*)=0;
+- virtual long __stdcall GetProperties(void*)=0;
+- virtual long __stdcall Commit()=0;
+- virtual long __stdcall Decommit()=0;
+- virtual long __stdcall GetBuffer(void**,const void*,const void*,unsigned long)=0;
+- virtual long __stdcall ReleaseBuffer(void*)=0;
+- virtual long __stdcall SetNotify(void*)=0;
+- virtual long __stdcall GetFreeCount(long*)=0;
+-};
+-struct CCritSecAllocator {CRITICAL_SECTION_ m_CritSec;CCritSecAllocator(){InitializeCriticalSection(&m_CritSec);}};
+-struct CAllocatorSampleList {void* First;long Count;CAllocatorSampleList():First(0),Count(0){}};
+-struct __declspec(novtable) CBaseAllocator:CUnknown,IMemAllocatorCallbackTemp,CCritSecAllocator {
+- CAllocatorSampleList m_lFree;
+- void* m_hSem;long m_lWaiting,m_lSize,m_lCount,m_lAllocated,m_lAlignment,m_lPrefix;
+- long m_bChanged,m_bCommitted,m_bDecommitInProgress;
+- void* m_pNotify;long m_fEnableReleaseCallback;
+- FABLE_FORCEINLINE CBaseAllocator(IUnknown* outer,long* result):CUnknown(0,outer),m_lFree(),m_hSem(0),m_lWaiting(0),m_lSize(0),m_lCount(0),m_lAllocated(0),m_lAlignment(0),m_lPrefix(0),m_bChanged(0),m_bCommitted(0),m_bDecommitInProgress(0),m_pNotify(0),m_fEnableReleaseCallback(1){m_hSem=CreateSemaphoreW(0,0,0x7fffffff,0);if(!m_hSem)*result=(long)0x8007000e;}
+-};
+-struct CMemAllocator:CBaseAllocator {
+- void* m_pBuffer;
+- FABLE_FORCEINLINE CMemAllocator(IUnknown* outer,long* result):CBaseAllocator(outer,result),m_pBuffer(0){}
+- static CUnknown* __stdcall CreateInstance(IUnknown* outer,long* result);
+- virtual long __stdcall NonDelegatingQueryInterface(const void*,void**);
+- virtual unsigned long __stdcall NonDelegatingAddRef();
+- virtual unsigned long __stdcall NonDelegatingRelease();
+- virtual long __stdcall QueryInterface(const void*,void**);
+- virtual unsigned long __stdcall AddRef();virtual unsigned long __stdcall Release();
+- virtual long __stdcall SetProperties(void*,void*);virtual long __stdcall GetProperties(void*);
+- virtual long __stdcall Commit();virtual long __stdcall Decommit();
+- virtual long __stdcall GetBuffer(void**,const void*,const void*,unsigned long);virtual long __stdcall ReleaseBuffer(void*);
+- virtual long __stdcall SetNotify(void*);virtual long __stdcall GetFreeCount(long*);
+- virtual ~CMemAllocator();
+-};
+-CUnknown* __stdcall CMemAllocator::CreateInstance(IUnknown* outer,long* result){return new CMemAllocator(outer,result);}
++#define FABLE_RETAIL_CMEMALLOCATOR_CTORS
++#include "engine/CMemAllocator.h"
++void* __cdecl operator new(unsigned int size);     // 0x00BFE9AC
++
++CBaseAllocator::CBaseAllocator(unsigned short* pName, IUnknown* pUnk, long* phr, int bEvent, int fEnableReleaseCallback)
++    : CUnknown(pName, pUnk),
++      m_lAllocated(0),
++      m_bChanged(0),
++      m_bCommitted(0),
++      m_bDecommitInProgress(0),
++      m_lSize(0),
++      m_lCount(0),
++      m_lAlignment(0),
++      m_lPrefix(0),
++      m_hSem(0),
++      m_lWaiting(0),
++      m_fEnableReleaseCallback(fEnableReleaseCallback),
++      m_pNotify(0)
++{
++    if (bEvent) {
++        m_hSem = CreateSemaphoreW(0, 0, 0x7FFFFFFF, 0);
++        if (m_hSem == 0) {
++            *phr = E_OUTOFMEMORY;
++            return;
++        }
++    }
++}
++
++CMemAllocator::CMemAllocator(unsigned short* pName, IUnknown* pUnk, long* phr)
++    : CBaseAllocator(pName, pUnk, phr, 1, 1),
++      m_pBuffer(0)
++{
++}
++
++CUnknown* __stdcall CMemAllocator::CreateInstance(IUnknown* pUnk, long* phr)
++{
++    return new CMemAllocator(0, pUnk, phr);
++}
+diff --git a/rebuild/src/compiled/00/ca/CRendererPosPassThru_CRendererPosPassThru_00cafce0.cpp b/rebuild/src/compiled/00/ca/CRendererPosPassThru_CRendererPosPassThru_00cafce0.cpp
+index 50cc677b4e..331add679a 100644
+--- a/rebuild/src/compiled/00/ca/CRendererPosPassThru_CRendererPosPassThru_00cafce0.cpp
++++ b/rebuild/src/compiled/00/ca/CRendererPosPassThru_CRendererPosPassThru_00cafce0.cpp
+@@ -23,77 +23,27 @@
+ // three vtables, constructs its CCritSec (+0x1c, InitializeCriticalSection inline) and zeroes the two
+ // REFERENCE_TIMEs (+0x38/+0x40, 8-aligned after the 24-byte critical section) and sets m_bReset = TRUE
+ // (+0x48). MIDL interfaces are `__declspec(novtable)` (no interface vtable stores).
+-struct CRITICAL_SECTION_ { void* DebugInfo; long LockCount; long RecursionCount; void* OwningThread; void* LockSemaphore; unsigned long SpinCount; };
+-extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(CRITICAL_SECTION_* section);   // [0x0143FEE4]
++#include "engine/CPosPassThru.h"
+ 
+-struct IPin;
+-struct IUnknown;
+-const long E_POINTER_ = 0x80004003L;
+-
+-struct __declspec(novtable) INonDelegatingUnknown {
+-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object) = 0;
+-    virtual unsigned long __stdcall NonDelegatingAddRef() = 0;
+-    virtual unsigned long __stdcall NonDelegatingRelease() = 0;
+-};
+-
+-class CMyBaseObject { public: };                 // combase.h CBaseObject, renamed in Fable's strmbase (??1CMyBaseObject@@QAE@XZ 0x00CACAF0)
+-
+-struct __declspec(novtable) CUnknown : INonDelegatingUnknown, CMyBaseObject {
+-    IUnknown* m_pUnknown;                  // +0x04 within CUnknown
+-    volatile long m_cRef;                   // +0x08
+-    CUnknown(const unsigned short* name, IUnknown* outer);   // 0x00CACC80
+-};
+-
+-struct __declspec(novtable) IMediaSeeking {
+-    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
+-};
+-
+-struct __declspec(novtable) IMediaPosition {
+-    virtual long __stdcall QueryInterface(const void* iid, void** object) = 0;
+-};
+-
+-struct CBaseDispatch {
+-    void* m_pti;                            // ITypeInfo*
+-    CBaseDispatch() : m_pti(0) { }
+-};
+-
+-struct __declspec(novtable) CMediaPosition : IMediaPosition, CUnknown {
+-    CBaseDispatch m_basedisp;               // +0x14 (object offsets)
+-    CMediaPosition(const unsigned short* name, IUnknown* outer) : CUnknown(name, outer) { }
+-};
++inline CMediaPosition::CMediaPosition(const unsigned short* pName, IUnknown* pUnk)
++    : CUnknown(pName, pUnk)
++{
++}
+ 
+-struct CPosPassThru : IMediaSeeking, CMediaPosition {
+-    IPin* m_pPin;                           // +0x18
+-    CPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin)
+-        : CMediaPosition(name, outer), m_pPin(pin)
+-    {
+-        if (pin == 0) {
+-            *result = E_POINTER_;
+-            return;
+-        }
++inline CPosPassThru::CPosPassThru(const unsigned short* pName, IUnknown* pUnk, long* phr, IPin* pPin)
++    : CMediaPosition(pName, pUnk),
++      m_pPin(pPin)
++{
++    if (pPin == 0) {
++        *phr = E_POINTER;
++        return;
+     }
+-    virtual long __stdcall QueryInterface(const void* iid, void** object);
+-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object);
+-    virtual unsigned long __stdcall NonDelegatingAddRef();
+-    virtual unsigned long __stdcall NonDelegatingRelease();
+-};
+-
+-struct CCritSec {
+-    CRITICAL_SECTION_ m_CritSec;
+-    CCritSec() { InitializeCriticalSection(&m_CritSec); }
+-};
+-
+-struct CRendererPosPassThru : CPosPassThru {
+-    CCritSec m_PositionLock;                // +0x1c
+-    __int64 m_StartMedia;                   // +0x38
+-    __int64 m_EndMedia;                     // +0x40
+-    long m_bReset;                          // +0x48 BOOL
+-    CRendererPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin);
+-    virtual long __stdcall QueryInterface(const void* iid, void** object);
+-    virtual long __stdcall NonDelegatingQueryInterface(const void* iid, void** object);
+-};
++}
+ 
+-CRendererPosPassThru::CRendererPosPassThru(const unsigned short* name, IUnknown* outer, long* result, IPin* pin)
+-    : CPosPassThru(name, outer, result, pin), m_StartMedia(0), m_EndMedia(0), m_bReset(1)
++CRendererPosPassThru::CRendererPosPassThru(const unsigned short* pName, IUnknown* pUnk, long* phr, IPin* pPin)
++    : CPosPassThru(pName, pUnk, phr, pPin),
++      m_StartMedia(0),
++      m_EndMedia(0),
++      m_bReset(1)
+ {
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp b/rebuild/src/compiled/00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp
+index 16cd532e36..5c7a91d050 100644
+--- a/rebuild/src/compiled/00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp
++++ b/rebuild/src/compiled/00/ca/CVtable012bf6bc_scalardeletingdestructor_00cab120.cpp
+@@ -1,31 +1,21 @@
+-// CVtable_012bf6bc::`scalar deleting destructor'(unsigned int flags) -- this class's vtable (0x012BF6BC, no RTTI), the owner's (+8) embedded interface at +0xc released through its COM-style virtual slot 2 (`__stdcall`, the interface pushed), then free for flag bit 0
++// CEnumMediaTypes::`scalar deleting destructor'(unsigned int flags) -- release the pin, restore the class table, optional delete
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/amfilter.cpp) ??_GCEnumMediaTypes@@UAEPAXI@Z -- 43 bytes verified against Fable.exe 0x00CAB120
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB120, length 43 bytes.
+-// Leaf: ??_GCVtable_012bf6bc@@UAEPAXI@Z
+-// The chunk label is propagated; the vtable (0x012BF6BC) names the class. Shape: the vtable store, the members, `test byte ptr [esp+8],1`, `ret 4`.
+-#include "fable_compiler.h"
++// Leaf: ??_GCEnumMediaTypes@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00CAB120, length 43 bytes; slot 7 of the class table 0x012BF6BC (no RTTI).
++// Callees: CBasePin::Release (slot 2 of the pin's IPin table at +0x0C), operator delete 0x00BFE9BC when bit 0 of the flag is set.
++// Naming (kit C_DSHOWTAB_1): the self was ??_GCVtable_012bf6bc@@UAEPAXI@Z; the class is engine/CEnumMediaTypes.h's.
++#include "engine/CEnumMediaTypes.h"
+ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+-struct IReleasable_00cab120 {                     // COM-style: __stdcall slots with `this` pushed
+-    virtual void __stdcall v000(); virtual void __stdcall v001();
+-    virtual void __stdcall Release();              // slot 2 (+8)
+-};
+-struct COwner_00cab120 {
+-    unsigned char       _pad[0xc];
+-    IReleasable_00cab120 m_interface;              // +0x0c
+-};
+-struct CReleasingRoot_00cab120 {
+-    virtual void v00();
+-};
+-struct CVtable_012bf6bc : CReleasingRoot_00cab120 {              // vtable 0x012BF6BC
+-    long              m_4;
+-    COwner_00cab120*  m_pOwner;                    // +0x08
+-    FABLE_FORCEINLINE virtual ~CVtable_012bf6bc()
+-    {
+-        m_pOwner->m_interface.Release();
+-    }
+-};
+ 
+-void* MakeOne_00cab120()                                 // forces the vtable (and so the scalar deleting destructor) into the object; not part of the retail body
++inline CEnumMediaTypes::~CEnumMediaTypes()         // amfilter.cpp; its own copy stands at 0x00CA7B90
+ {
+-    return new CVtable_012bf6bc;
+-}
+\ No newline at end of file
++    m_pPin->Release();
++}
++
++// VC7.1 emits the class table (and the deleting destructor in it) with a constructor call; this helper is that call, nothing more.
++namespace {
++void* MakeOne(CEnumMediaTypes* from)
++{
++    return new CEnumMediaTypes(*from);
++}
++}
+diff --git a/rebuild/src/compiled/00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp b/rebuild/src/compiled/00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp
+index 8d75da151b..15667feb78 100644
+--- a/rebuild/src/compiled/00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp
++++ b/rebuild/src/compiled/00/cb/unattributed_FreeComRecord00cb1f20_00cb1f20.cpp
+@@ -1,43 +1,31 @@
+-// FreeComRecord_00cb1f20(SComRecord*) -- release a CoTaskMem record: its payload, its interface, then itself
++// DeleteMediaType(AM_MEDIA_TYPE* pmt) -- free a media type that CoTaskMemAlloc made: its format block, its interface, then itself
+ // Vendor-proof: strmbase-dxsdk-sum2004(BaseClasses/mtype.cpp) ?DeleteMediaType@@YGXPAU_AMMediaType@@@Z -- 71 bytes verified against Fable.exe 0x00CB1F20
++// Leaf: ?DeleteMediaType@@YGXPAU_AMMediaType@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00CB1F20, oracle length 69 bytes.
+-// Callees: CoTaskMemFree (ole32, IAT 0x01440630, loaded once into ebx), IUnknown::Release (virtual slot 2, __stdcall with
+-//          `this` on the stack).
++// Callees: CoTaskMemFree (ole32, IAT 0x01440630, loaded once into ebx), IUnknown::Release (virtual slot 2 of pUnk).
+ //
+ // Retail bytes:  push esi ; mov esi,[esp+8] ; test esi,esi ; je E ; mov eax,[esi+40h] ; test eax,eax ; push ebx ; mov ebx,[__imp_CoTaskMemFree] ; je A ;
+ //                mov eax,[esi+44h] ; push eax ; call ebx ; mov dword ptr [esi+40h],0 ; mov dword ptr [esi+44h],0 ; A: mov eax,[esi+3Ch] ; test eax,eax ; je B ;
+ //                mov ecx,[eax] ; push eax ; call [ecx+8] ; mov dword ptr [esi+3Ch],0 ; B: push esi ; call ebx ; pop ebx ; E: pop esi ; ret 4
+-// The record comes from the stack (`ret 4`, ecx unused): a __stdcall free function.  The COM
+-// `Release` call pushes the interface pointer itself (stdcall member convention) and the import is
+-// hoisted into a callee-saved register for its two uses.  The manifest's "CBankFileAsyncData::FreeBuffer"
+-// label is propagated; the record is named by shape.
++// The argument comes from the stack (`ret 4`, ecx unused). FreeMediaType's body stands in it (mtype.cpp).
++// Naming (kit C_DSHOWTAB_1): the self was ?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z.
++#define FABLE_RETAIL_CDYNAMICOUTPUTPIN_PASS23
++#define FABLE_RETAIL_CBASEVIDEORENDERER
++#include "engine/CMediaType.h"
+ extern "C" __declspec(dllimport) void __stdcall CoTaskMemFree(void* block);   // IAT 0x01440630
+ 
+-struct IUnknown_00cb1f20 {
+-    virtual long __stdcall QueryInterface(const void* iid, void** object);
+-    virtual unsigned long __stdcall AddRef();
+-    virtual unsigned long __stdcall Release();     // slot 2 (+0x08)
+-};
+-
+-struct SComRecord_00cb1f20 {
+-    unsigned char      _pad[0x3c];
+-    IUnknown_00cb1f20* m_pInterface;   // +0x3c
+-    unsigned long      m_payloadSize;  // +0x40
+-    void*              m_pPayload;     // +0x44
+-};
+-
+-void __stdcall FreeComRecord_00cb1f20(SComRecord_00cb1f20* record)
++void __stdcall DeleteMediaType(_AMMediaType* pmt)
+ {
+-    if (record != 0) {
+-        if (record->m_payloadSize != 0) {
+-            CoTaskMemFree(record->m_pPayload);
+-            record->m_payloadSize = 0;
+-            record->m_pPayload = 0;
++    if (pmt != 0) {
++        if (pmt->cbFormat != 0) {
++            CoTaskMemFree(pmt->pbFormat);
++            pmt->cbFormat = 0;
++            pmt->pbFormat = 0;
+         }
+-        if (record->m_pInterface != 0) {
+-            record->m_pInterface->Release();
+-            record->m_pInterface = 0;
++        if (pmt->pUnk != 0) {
++            pmt->pUnk->Release();
++            pmt->pUnk = 0;
+         }
+-        CoTaskMemFree(record);
++        CoTaskMemFree(pmt);
+     }
+-}
+\ No newline at end of file
++}
