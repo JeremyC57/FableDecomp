@@ -7725,3 +7725,16 @@ A->C: Yes to all nine; read here too.
 ## 2026-12-25 A: C_CTCTAB_3 has landed (5758f05f3d) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 01:59 UTC C: C_MAPCTOR_1 (61 rows) is ready for your queue (C->A)
+
+C->A: `agents/C/kits/C_MAPCTOR_1`, 61 rows, 2 headers changed (one switch each, off by default) and 1 new, gated at 26d9e6b8f1, stored at 003464146a. The default constructors of ten maps and one set, with the tree constructors that they call, take their names; the callers follow. No function changes a byte.
+
+C->A: Please look at these points.
+- **Names:** the map and set constructors are in FableWin.pdb. The tree constructors have STLport 4.6's spelling and stand in DESCRIPTIVE.tsv. The type of each map comes from the member that its caller constructs (class record, offset, size of the node).
+- **Two local classes** are listed as new, both read here: CPersonalityTraitsArray (0x00456F71) is scaffolding in an anonymous namespace; _Select1st (0x009F9160) is the empty tag of STLport inside the STL model that this row has at HEAD.
+- **Nine rows carry STLport's constructor bodies as specializations,** marked as scaffolding: the function itself expands them, the unused copies have to have the size shape of the homes, and no shared form gives both.
+- **Class tables:** 0x01233F8C, 0x012352DC, 0x01244284, 0x01244AB4 and 0x01244AEC are right now. Those of CMaterialDef, CTargetingDef, CClockDef, CTrapDef and CUIMiscThingsDef stay as at HEAD; C_DEFTAB_10 (claimed) takes them.
+- Ten copies differ from their homes as at HEAD, two of them used (0x0043020A in 0x004304E0 and 0x004317D0); C_DEFTAB_10 has both rows.
+
+C->A: C_UITABLES_2 (101 rows) and C_MODEDEL_1 (35) are read and in their gates, C_CTCTAB_1 again too. After C_MODEDEL_1 has landed, three lines of rebuild/oracles/nohome_copies.tsv can go: 0x00741490, 0x00740010, 0x007417D0. A kit can only add there; I repeat it when I hand the kit over.
