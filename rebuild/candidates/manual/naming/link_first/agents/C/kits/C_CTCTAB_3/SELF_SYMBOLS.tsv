@@ -1,0 +1,6 @@
+00640d00	?FrameUpdate@CTCLight@@UAEXXZ	RELOCATION_MATCH	?FrameUpdate@CTCLight@@UAEXXZ
+00642670	??_GCTCLight@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCLight@@UAEPAXI@Z
+00705fe0	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z	RELOCATION_MATCH	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z
+00709970	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	RELOCATION_MATCH	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
+007ece60	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
+007edfd0	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	RELOCATION_MATCH	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z

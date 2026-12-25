@@ -1,0 +1,13 @@
+action	symbol	target	witness	note
+delete	?Dtor@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	00706e00	00709970	respell_batch C_CTCTAB_3: every binder of this spelling is respelt (00709970)
+delete	?Dtor@CTCLight@@QAEXXZ	00640f80	00642670	respell_batch C_CTCTAB_3: every binder of this spelling is respelt (00642670)
+delete	?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90	007edfd0	respell_batch C_CTCTAB_3: every binder of this spelling is respelt (007edfd0)
+delete	?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z	004bd390	0077b250	respell_batch C_CTCTAB_3: every binder of this spelling is respelt (0077b250)
+add	?FrameUpdate@CTCLight@@UAEXXZ	00640d00	00640d00	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00640d00
+add	??_GCTCLight@@UAEPAXI@Z	00642670	00642670	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00642670
+add	??1CTCLight@@UAE@XZ	00640f80	00642670	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00642670
+add	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z	00705fe0	00705fe0	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00705fe0
+add	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	00709970	00709970	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00709970
+add	??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ	00706e00	00709970	respell_batch C_CTCTAB_3: the PDB spelling, bound by 00709970
+add	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z	007ece60	007ece60	respell_batch C_CTCTAB_3: the PDB spelling, bound by 007ece60
+add	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	007edfd0	007edfd0	respell_batch C_CTCTAB_3: the PDB spelling, bound by 007edfd0
