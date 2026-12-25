@@ -1,0 +1,40 @@
+action	symbol	target	witness	note
+delete	??0CCreatureAction_AlertToPlayer@@QAE@PAVCThingAICreature@@@Z	007ecfd0	007ed0a0	respell_batch C_ACTION_6: every binder of this spelling is respelt (007ed0a0)
+delete	??0CCreatureAction_AlertToPlayer@N_00933cc0@@QAE@PAVCThingAICreature@@@Z	00933cc0	00933bb0	respell_batch C_ACTION_6: every binder of this spelling is respelt (00933bb0)
+delete	??0CCreatureAction_FillTankardFromJug@@QAE@PAVCThingAICreature@@@Z	00842a80	00967b40	respell_batch C_ACTION_6: every binder of this spelling is respelt (00967b40)
+delete	??0CCreatureAction_PutDownJug@@QAE@PAVCThingAICreature@@@Z	00842af0	00967b40	respell_batch C_ACTION_6: every binder of this spelling is respelt (00967b40)
+delete	_ForwardTarget	00859a20	008ec210	respell_batch C_ACTION_6: every binder of this spelling is respelt (008ec210)
+add	??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	0074ddf0	0074ddf0	respell_batch C_ACTION_6: the PDB spelling, bound by 0074ddf0
+add	?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z	007ed0a0	007ed0a0	respell_batch C_ACTION_6: the PDB spelling, bound by 007ed0a0
+add	??_GCCreatureAction_BlockCounter@@UAEPAXI@Z	00855db0	00855db0	respell_batch C_ACTION_6: the PDB spelling, bound by 00855db0
+add	?IsPreventingNormalMovement@CCreatureActionHeroJump@@UBE_NXZ	0085b8a0	0085b8a0	respell_batch C_ACTION_6: the PDB spelling, bound by 0085b8a0
+add	?FinishAction@CCreatureActionHeroJump@@UAEXXZ	0085baf0	0085baf0	respell_batch C_ACTION_6: the PDB spelling, bound by 0085baf0
+add	??0CCreatureActionHeroRunningStop@@QAE@AAVCThingCreatureBase@@@Z	0085bba0	0085bba0	respell_batch C_ACTION_6: the PDB spelling, bound by 0085bba0
+add	?CreateCreature@CGameScriptInterface@@UBE?AVCScriptThing@@ABVCCharString@@ABVC3DVector@@0_N@Z	008a9100	008a9100	respell_batch C_ACTION_6: the PDB spelling, bound by 008a9100
+add	??0CCreatureAction_BuildWillForceSpell@@QAE@AAVCThingCreatureBase@@@Z	008bb2c0	008bb2c0	respell_batch C_ACTION_6: the PDB spelling, bound by 008bb2c0
+add	??0CCreatureAction_BuildUpWillEnflameSpell@@QAE@AAVCThingCreatureBase@@@Z	008bb5b0	008bb5b0	respell_batch C_ACTION_6: the PDB spelling, bound by 008bb5b0
+add	??0CCreatureAction_BuildUpPhysicalShieldSpell@@QAE@AAVCThingCreatureBase@@@Z	008bb7d0	008bb7d0	respell_batch C_ACTION_6: the PDB spelling, bound by 008bb7d0
+add	??0CCreatureAction_BuildWillTurncoatSpell@@QAE@AAVCThingCreatureBase@@@Z	008bba50	008bba50	respell_batch C_ACTION_6: the PDB spelling, bound by 008bba50
+add	??0CCreatureAction_BuildDrainLifeSpell@@QAE@AAVCThingCreatureBase@@@Z	008bbc00	008bbc00	respell_batch C_ACTION_6: the PDB spelling, bound by 008bbc00
+add	??0CCreatureAction_BuildGhostSwordSpell@@QAE@AAVCThingCreatureBase@@@Z	008bc000	008bc000	respell_batch C_ACTION_6: the PDB spelling, bound by 008bc000
+add	??0CCreatureAction_BuildUpWillSummonSpell@@QAE@AAVCThingCreatureBase@@@Z	008bc6d0	008bc6d0	respell_batch C_ACTION_6: the PDB spelling, bound by 008bc6d0
+add	??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@J_NABVCCharString@@@Z	008bcd60	008bcd60	respell_batch C_ACTION_6: the PDB spelling, bound by 008bcd60
+add	??0CCreatureAction_BuildFireballSpell@@QAE@AAVCThingCreatureBase@@@Z	008bcdb0	008bcdb0	respell_batch C_ACTION_6: the PDB spelling, bound by 008bcdb0
+add	??_GCCreatureAction_CastWillFireballSpell@@UAEPAXI@Z	008be0d0	008be0d0	respell_batch C_ACTION_6: the PDB spelling, bound by 008be0d0
+add	??_GCCombatAction_WillForcePushInto@@UAEPAXI@Z	008c3b50	008c3b50	respell_batch C_ACTION_6: the PDB spelling, bound by 008c3b50
+add	??0CCreatureAction_BuildUpTimeSpell@@QAE@AAVCThingCreatureBase@@@Z	008cdf90	008cdf90	respell_batch C_ACTION_6: the PDB spelling, bound by 008cdf90
+add	??0CCreatureAction_BuildUpBattleCharge@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	008ce3f0	008ce3f0	respell_batch C_ACTION_6: the PDB spelling, bound by 008ce3f0
+add	??0CCreatureAction_BattleChargeTurnLeft@@QAE@AAVCThingCreatureBase@@@Z	008ce630	008ce630	respell_batch C_ACTION_6: the PDB spelling, bound by 008ce630
+add	??0CCreatureAction_BattleChargeTurnRight@@QAE@AAVCThingCreatureBase@@@Z	008ce690	008ce690	respell_batch C_ACTION_6: the PDB spelling, bound by 008ce690
+add	??_GCCreatureAction_BuildUpBattleCharge@@UAEPAXI@Z	008ced70	008ced70	respell_batch C_ACTION_6: the PDB spelling, bound by 008ced70
+add	?FrameUpdate@CModeChargeForcePush@NCreatureMode@@UAEXXZ	008dff50	008dff50	respell_batch C_ACTION_6: the PDB spelling, bound by 008dff50
+add	??0CCreatureAction_ForcePushOutOf@@QAE@AAVCThingCreatureBase@@@Z	008e4800	008e4800	respell_batch C_ACTION_6: the PDB spelling, bound by 008e4800
+add	??_GCCreatureAction_ForcePushOutOf@@UAEPAXI@Z	008e4d00	008e4d00	respell_batch C_ACTION_6: the PDB spelling, bound by 008e4d00
+add	??_GCCreatureAction_BriarRoseInvulnerableTeleport@@UAEPAXI@Z	008e8d00	008e8d00	respell_batch C_ACTION_6: the PDB spelling, bound by 008e8d00
+add	?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ	008ec210	008ec210	respell_batch C_ACTION_6: the PDB spelling, bound by 008ec210
+add	?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ	008ec700	008ec700	respell_batch C_ACTION_6: the PDB spelling, bound by 008ec700
+add	?Update@CAIStateGroup_MinionMotherProtectFamily@@UAEXXZ	00933bb0	00933bb0	respell_batch C_ACTION_6: the PDB spelling, bound by 00933bb0
+add	?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00953eb0	00953eb0	respell_batch C_ACTION_6: the PDB spelling, bound by 00953eb0
+add	??_GCCreatureAction_BriarRoseIntoInvulnerable@@UAEPAXI@Z	00957340	00957340	respell_batch C_ACTION_6: the PDB spelling, bound by 00957340
+add	??_GCCreatureAction_BriarRoseForcePush@@UAEPAXI@Z	00957370	00957370	respell_batch C_ACTION_6: the PDB spelling, bound by 00957370
+add	??_GCCreatureAction_SendMessage@@UAEPAXI@Z	00982550	00982550	respell_batch C_ACTION_6: the PDB spelling, bound by 00982550
