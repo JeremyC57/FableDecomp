@@ -1,4 +1,18 @@
+// NPlayerGui::CDrawWorldTime::CDrawWorldTime(CPlayerGui& gui, std::vector<NPlayerGui::CDrawBase*>& drawList) -- CDrawBase(gui, drawList), own vtable,
+//   then 7 primitive handles reserved.
 // Leaf: ??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x006542F7, 38 bytes (unaligned: a size-optimised TU), thiscall `ret 8`.
+// Identity (proven): NPlayerGui::CDrawWorldTime::CDrawWorldTime; evidence: after the NPlayerGui::CDrawBase constructor 0x0064CC65 it stores vptr
+//   0x0125A72C, RTTI .?AVCDrawWorldTime@NPlayerGui@@ (so it is that class's constructor); the PDB name sets hold
+//   ??0CDrawWorldTime@NPlayerGui@@QAE@AAVCPlayerGui@@AAV?$vector@PAVCDrawBase@NPlayerGui@@V?$allocator@PAVCDrawBase@NPlayerGui@@@std@@@std@@@Z; its only
+//   caller is the CPlayerGui constructor 0x0043B570, which builds every draw element of the HUD list; it resizes the PrimitiveHandles vector (+0x1C) to 7.
+// Label: the manifest's "CDrawBettingHUD" is propagated (family H090: six NPlayerGui draw-element constructors that only resize the handle vector, each
+//   its own function).
+// Callees: NPlayerGui::CDrawBase::CDrawBase(CPlayerGui&, vector<CDrawBase*>&) 0x0064CC65 (the pass-through argument pushes of a size TU),
+//   std::vector<CEnginePrimitiveHandle>::resize(size_type) 0x00443F90 (STLport `resize(n, CEnginePrimitiveHandle())` out of line).
+// Layout: Ego_r.pdb NPlayerGui::CDrawBase: PlayerGui +4, PlayerManager +8, World +0xC, Component +0x10, Bank +0x14, Drawing +0x18, PrimitiveHandles
+//   +0x1C (12 bytes in retail); CDrawWorldTime adds no member the constructor touches.
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_CTOR
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_IMPLICIT_DTOR
 #define FABLE_RETAIL_NPLAYERGUI_CDRAWBASE_VSLOTS

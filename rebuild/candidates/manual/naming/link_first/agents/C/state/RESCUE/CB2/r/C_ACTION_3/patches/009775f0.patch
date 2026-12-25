@@ -1,0 +1,84 @@
+diff --git a/rebuild/src/compiled/00/97/CCreatureActionJackScream_CCreatureActionJackScream_009775f0.cpp b/rebuild/src/compiled/00/97/CCreatureActionJackScream_CCreatureActionJackScream_009775f0.cpp
+index ce5f2d2..fbba1ec 100644
+--- a/rebuild/src/compiled/00/97/CCreatureActionJackScream_CCreatureActionJackScream_009775f0.cpp
++++ b/rebuild/src/compiled/00/97/CCreatureActionJackScream_CCreatureActionJackScream_009775f0.cpp
+@@ -1,5 +1,5 @@
+ // CCreatureAction_JackScream::CCreatureAction_JackScream(const CCreatureAction_JackScream& other) -- copy constructor: CCombatActionBase copy, own vtable, add-ref copy of PModeCountedPointer
+-// Leaf: ??0CCreatureAction_JackScream
++// Leaf: ??0CCreatureAction_JackScream@@QAE@ABV0@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x009775F0, length 57 bytes.
+ // Callees: CCombatActionBase::CCombatActionBase(const CCombatActionBase&) @ 0x0062F3B0.
+ // Vtable: 0x01297CB4 (CCreatureAction_JackScream, rtti-vtables.tsv). Called from the landed Clone
+@@ -8,38 +8,39 @@
+ // derived member, PModeCountedPointer (CCountedPointer<NCreatureMode::CModeJackOfBladesScream>, PDB
+ // name), is copied by its inline copy constructor with the count block add-ref'd in place.
+ // Layout: retail places the counted pointer at +0x114 (engine/CCreatureAction_JackScream.h, from the
+-// PDB, has it at +0x12c with sizeof 0x134: the retail CCombatActionBase is 0x114 bytes), so the header
+-// disagrees with the bytes and a local model with the retail offsets is used.
++// PDB, has it at +0x12c with sizeof 0x134: the retail CCombatActionBase is 0x114 bytes), which
++// the shared header follows under its constructors switch.
+ // The manifest label "CScriptGameResourceObjectScriptedThingBase" is propagated (the vtable names the class).
+-class CCPPointerInfo { public:
+-    long m_count;                                     // +0x00 shared reference count
+-};
+-
+-struct CModeJackOfBladesScream;
+-
+-struct CCountedPointer_CModeJackOfBladesScream {
+-    CModeJackOfBladesScream* Data;
+-    CCPPointerInfo*          Info;
+-    CCountedPointer_CModeJackOfBladesScream(const CCountedPointer_CModeJackOfBladesScream& other) : Data(other.Data), Info(other.Info)
+-    {
+-        if (Info)
+-            ++Info->m_count;
+-    }
+-};
+-
+-class CCombatActionBase { public:
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];                   // retail sizeof(CCombatActionBase) = 0x114
+-    CCombatActionBase(const CCombatActionBase& other);         // 0x0062F3B0
+-};
+-
+-class CCreatureAction_JackScream : public CCombatActionBase { public:
+-    CCountedPointer_CModeJackOfBladesScream PModeCountedPointer;   // +0x114
+-    virtual void v00();
+-    CCreatureAction_JackScream(const CCreatureAction_JackScream& other);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_VT_CCREATUREACTION_JACKSCREAM
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_JACK_STAGE3_ACTIONS_PASS26
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CCREATUREACTION_JACKSCREAM_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_JackScream.h"
+ CCreatureAction_JackScream::CCreatureAction_JackScream(const CCreatureAction_JackScream& other)
+-    : CCombatActionBase(other), PModeCountedPointer(other.PModeCountedPointer)
++    : CCombatActionBase(other)
++    , PModeCountedPointer(other.PModeCountedPointer)
+ {
+-}
+\ No newline at end of file
++}
++
++namespace {
++void ReferenceDestructor(CCreatureAction_JackScream& action) { action.CCreatureAction_JackScream::~CCreatureAction_JackScream(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++}

@@ -1,0 +1,183 @@
+<?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCEnginePrimitiveP
+      	sub	esp, 0x1c
+      	push	ebx
+      	push	ebp
+      	mov	ebp, ecx
+      	mov	ecx, dword ptr [ebp + 0x8]
+      	push	esi
+      	mov	dword ptr [esp + 0xc], ebp
+      	call	0x14 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+10:  IMAGE_REL_I386_REL32	?GetMainPlayer@CPlayerManager@@QAEAAVCPlayer@@XZ
+      	mov	ecx, eax
+      	call	0x1b <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+17:  IMAGE_REL_I386_REL32	?PeekPControlledCreature@CPlayer@@QBEPBVCThingPlayerCre
+      	mov	esi, eax
+      	xor	ebx, ebx
+      	cmp	esi, ebx
+      	je	0x216 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	test	byte ptr [esi + 0x91], 0x1
+      	jne	0x216 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	lea	eax, [esp + 0x1c]
+      	push	eax
+      	mov	ecx, ebp
+      	mov	dword ptr [esp + 0x20], ebx
+      	mov	dword ptr [esp + 0x24], ebx
+      	mov	dword ptr [esp + 0x28], ebx
+      	call	0x4c <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+48:  IMAGE_REL_I386_REL32	?GetExpressionButtonMapping@CDrawAbilityButtonsPC@NPlay
+      	mov	eax, dword ptr [esi + 0x2c]
+      	test	ah, ah
+      	jns	0x205 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	lea	ecx, [esp + 0x10]
+      	add	esi, 0x44
+      	push	ecx
+      	mov	ecx, esi
+      	mov	dword ptr [esp + 0x14], 0x6f
+      	call	0x6e <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+6a:  IMAGE_REL_I386_REL32	?LowerBound@?$CVectorMap@W4ETCInterfaceType@@PAVCTCBase
+      	mov	esi, dword ptr [esi + 0x4]
+      	cmp	eax, esi
+      	je	0x7a <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVCE
+      	cmp	dword ptr [eax], 0x6f
+      	jle	0x7c <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	mov	eax, esi
+      	cmp	dword ptr [eax + 0x4], ebx
+      	je	0x205 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	push	edi
+      	mov	edi, dword ptr [esp + 0x3c]
+      	cmp	edi, ebx
+      	jl	0x204 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	mov	ebx, dword ptr [esp + 0x34]
+      	mov	eax, dword ptr [ebx]
+      	mov	ecx, dword ptr [ebx + 0x4]
+      	mov	esi, dword ptr [ebp + 0x28]
+      	sub	ecx, eax
+      	sar	ecx, 0x2
+      	lea	eax, [ecx + 0x2]
+      	cdq
+      	idiv	esi
+      	imul	eax, esi
+      	cmp	edi, eax
+      	jge	0x204 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	cmp	edi, ecx
+      	jae	0x204 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	call	0xc1 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+bd:  IMAGE_REL_I386_REL32	?PeekGuiDef@CPlayerGui@@SIABVCPlayerGuiDef@@XZ
+      	mov	esi, eax
+      	lea	ecx, [esi + 0x7fc]
+      	call	0xce <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+ca:  IMAGE_REL_I386_REL32	?size@?$vector@VCAbilityButtonGuiDef@@V?$allocator@VCAb
+      	lea	edx, [eax + edi + 0x7]
+      	mov	dword ptr [esp + 0x14], edx
+      	lea	edx, [esi + 0x214]
+      	lea	ecx, [esp + 0x18]
+      	call	0xe5 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+e1:  IMAGE_REL_I386_REL32	?GFAnchorToBottomRight@NPlayerGui@@YI?AVC2DVector@@ABV2
+      	fld	dword ptr [esp + 0x18]
+      	mov	eax, dword ptr [esp + 0x20]
+      	mov	ecx, dword ptr [esp + 0x38]
+      	mov	edx, dword ptr [eax + 4*ecx]
+      	mov	ecx, dword ptr [esi + 0x808]
+      	imul	edx, edx, 0x5c
+      	xor	ebp, ebp
+      	fadd	dword ptr [edx + ecx + 0x54]
+      	mov	ecx, dword ptr [ebx + 0x4]
+      	fstp	dword ptr [esp + 0x18]
+      	mov	edx, dword ptr [eax]
+      	mov	eax, dword ptr [esi + 0x808]
+      	fld	dword ptr [esp + 0x1c]
+      	imul	edx, edx, 0x5c
+      	fadd	dword ptr [edx + eax + 0x58]
+      	mov	eax, dword ptr [ebx]
+      	sub	ecx, eax
+      	sar	ecx, 0x2
+      	cmp	edi, ecx
+      	fstp	dword ptr [esp + 0x1c]
+      	fild	dword ptr [esp + 0x40]
+      	fmul	dword ptr [esi + 0x7ac]
+      	fadd	dword ptr [esp + 0x1c]
+      	fst	dword ptr [esp + 0x1c]
+      	fadd	dword ptr [esi + 0x7a4]
+      	fstp	dword ptr [esp + 0x1c]
+      	jae	0x195 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	mov	edx, dword ptr [esp + 0x10]
+      	mov	ecx, dword ptr [edx + 0xc]
+      	mov	edx, dword ptr [eax + 4*edi]
+      	mov	ecx, dword ptr [ecx + 0x10]
+      	push	edx
+      	lea	eax, [esp + 0x40]
+      	push	eax
+      	call	0x160 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAB
+5c:  IMAGE_REL_I386_REL32	?GetPDefFromGlobalIndex@CDefinitionManager@@QBE?AV?$CDe
+      	mov	eax, dword ptr [eax]
+      	test	eax, eax
+      	je	0x16f <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	mov	ecx, dword ptr [eax + 0x4]
+      	inc	ecx
+      	mov	ebp, eax
+      	mov	dword ptr [eax + 0x4], ecx
+      	mov	eax, dword ptr [esp + 0x3c]
+      	test	eax, eax
+      	je	0x195 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	mov	edi, dword ptr [eax + 0x4]
+      	mov	ecx, eax
+      	add	eax, 0x4
+      	dec	edi
+      	mov	edx, edi
+      	test	edx, edx
+      	mov	dword ptr [eax], edi
+      	jne	0x18d <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	mov	edx, dword ptr [ecx]
+      	call	dword ptr [edx + 0x4]
+      	mov	dword ptr [esp + 0x3c], 0x0
+      	test	ebp, ebp
+      	mov	eax, dword ptr [esp + 0x44]
+      	mov	esi, dword ptr [esi + 0x7b0]
+      	mov	dword ptr [esp + 0x34], eax
+      	je	0x1ac <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	mov	esi, dword ptr [ebp + 0x60]
+      	jmp	0x1ba <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	fld	dword ptr [esp + 0x44]
+      	fmul	dword ptr [0x0]
+b2:  IMAGE_REL_I386_DIR32	__real@3eaaaaab
+      	fstp	dword ptr [esp + 0x34]
+      	mov	ecx, dword ptr [esp + 0x20]
+      	mov	edx, dword ptr [esp + 0x38]
+      	cmp	dword ptr [ecx + 4*edx], 0x1
+      	mov	eax, 0x44
+      	jne	0x1d2 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	mov	eax, 0x45
+      	mov	ecx, dword ptr [esp + 0x34]
+      	push	eax
+      	mov	eax, dword ptr [esp + 0x18]
+      	push	0x0
+      	push	esi
+      	push	eax
+      	mov	eax, dword ptr [esp + 0x40]
+      	push	ecx
+      	mov	ecx, dword ptr [esp + 0x24]
+      	lea	edx, [esp + 0x2c]
+      	push	edx
+      	push	eax
+      	call	0x1f3 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAB
+ef:  IMAGE_REL_I386_REL32	?DrawButton@CDrawAbilityButtons@NPlayerGui@@IAEXABVCEng
+      	test	ebp, ebp
+      	je	0x204 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	dec	dword ptr [ebp + 0x4]
+      	jne	0x204 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABV
+      	mov	edx, dword ptr [ebp]
+      	mov	ecx, ebp
+      	call	dword ptr [edx + 0x4]
+      	pop	edi
+      	mov	eax, dword ptr [esp + 0x1c]
+      	test	eax, eax
+      	je	0x216 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXABVC
+      	push	eax
+      	call	0x213 <?DrawExpressionButton@CDrawAbilityButtonsPC@NPlayerGui@@MAEXAB
+0f:  IMAGE_REL_I386_REL32	_free
+      	add	esp, 0x4
+      	pop	esi
+      	pop	ebp
+      	pop	ebx
+      	add	esp, 0x1c
+      	ret	0x18

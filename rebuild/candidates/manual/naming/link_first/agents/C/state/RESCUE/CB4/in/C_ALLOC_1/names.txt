@@ -24,7 +24,6 @@
 007b4f20=??4?$back_insert_iterator@V?$vector@VCCrimeWaitingForBribe@@V?$allocator@VCCrimeWaitingForBribe@@@std@@@std@@@std@@QAEAAV01@ABVCCrimeWaitingForBribe@@@Z
 004e9bb7=?_M_clear@?$vector@VCShopItemDef@@V?$allocator@VCShopItemDef@@@std@@@std@@IAEXXZ
 005f847f=??$__copy@PBV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PAV1@H@std@@YIPAV?$CDefPointer@$$CBVCHeroAbilityDef@@@@PBV1@0PAV1@ABUrandom_access_iterator_tag@0@PAH@Z
-004ebe1a=??0?$vector@VC2DVector@@V?$allocator@VC2DVector@@@std@@@std@@QAE@ABV01@@Z
 004f9fa3=?_M_insert_overflow@?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@IAEXPAVCCardPositionsDef@@ABV3@ABU__false_type@2@I_N@Z
 004fa434=?_M_insert_overflow@?$vector@VCCardDef@@V?$allocator@VCCardDef@@@std@@@std@@IAEXPAVCCardDef@@ABV3@ABU__false_type@2@I_N@Z
 004ebca9=??4?$vector@VCCardPositionsDef@@V?$allocator@VCCardPositionsDef@@@std@@@std@@QAEAAV01@ABV01@@Z

@@ -26,24 +26,27 @@
 +#define FABLE_RETAIL_CACTIVATEQUESTDEF_RTTI_DECLS
 +#define FABLE_RETAIL_CACTIVATEQUESTDEF_ALLOC
 +#define FABLE_RETAIL_CACTIVATEQUESTDEF_CTOR_DECL
++#define FABLE_RETAIL_CDATAINPUTSTREAM
++#define FABLE_RETAIL_CDATAOUTPUTSTREAM
 +#define FABLE_RETAIL_CMEMORYDATAINPUTSTREAM
 +#include "fable_string.h"
  #include "engine/CActivateQuestDef.h"
-+#include "engine/CDefString.h"
-+#include "engine/CMemoryDataInputStream.h"
- 
+-
 -class CMemoryDataInputStream;
- 
+-
 -class CDataOutputStream { public:
 -public:
 -    void WriteEBOOL(bool);   // 0x00993E30
 -    void WriteSLONG(long);   // 0x00993EB0
 -};
- 
+-
 -class CDefString { public:                                     // a name stored as its def-string table position
 -    long TablePos;
 -    void TransferBinaryIn(CMemoryDataInputStream* stream);   // 0x0044FC00
 -};
++#include "engine/CDefString.h"
++#include "engine/CDataOutputStream.h"
++#include "engine/CMemoryDataInputStream.h"
  
  template<class T> struct CPersistTraits;
  template<> struct CPersistTraits<bool> {

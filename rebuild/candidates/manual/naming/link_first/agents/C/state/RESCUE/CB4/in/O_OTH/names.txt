@@ -1,0 +1,3 @@
+00a17590=?AddNewClassType@CNavigatorManager@@UAEXABVCClassTypeInit@@@Z
+00b36c00=??0CEngineSceneEnumeratorResetVisibilityRatio@@QAE@W4EEngineOcclusionLayer@@@Z
+00b900a0=?ProcessPrimitive@CEngineSceneEnumeratorResetVisibilityRatio@@UAEXAAVCEngineInternalPrimitiveBase@@@Z

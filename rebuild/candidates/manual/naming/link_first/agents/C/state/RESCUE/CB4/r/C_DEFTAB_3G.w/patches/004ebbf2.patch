@@ -1,6 +1,6 @@
 --- a/rebuild/src/compiled/00/4e/CAnimatingObjectDef_Copy_004ebbf2.cpp
 +++ b/rebuild/src/compiled/00/4e/CAnimatingObjectDef_Copy_004ebbf2.cpp
-@@ -1,23 +1,18 @@
+@@ -1,23 +1,21 @@
 -// CAnimatingObjectDef::Copy 0x004ebbf2 reconstruction
 -class CDefClassBase;
 +// CAnimatingObjectDef::Copy(const CDefClassBase* other) -- copy every member of another CAnimatingObjectDef
@@ -10,6 +10,7 @@
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CDEFSTRINGTABLE
 +#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
 +#define FABLE_RETAIL_CANIMATINGOBJECTDEF_RTTI_DECLS
 +#define FABLE_RETAIL_CANIMATINGOBJECTDEF_ALLOC
 +#define FABLE_RETAIL_CANIMATINGOBJECTDEF_DEF_OVERRIDES
@@ -39,5 +40,7 @@
 -    this->member.Copy(&src->member);
 -}
 \ No newline at end of file
-+    *this = *(const CAnimatingObjectDef*)other;
++    const CAnimatingObjectDef& source = *(const CAnimatingObjectDef*)other;
++    CDefClassBase::operator=(source);
++    Animation = source.Animation;
 +}

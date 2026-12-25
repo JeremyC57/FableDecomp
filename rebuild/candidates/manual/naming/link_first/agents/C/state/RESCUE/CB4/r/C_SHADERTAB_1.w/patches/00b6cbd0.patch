@@ -1,0 +1,57 @@
+--- a/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp
++++ b/rebuild/src/compiled/00/b6/stdvectorCVertexShader_resize_00b6cbd0.cpp
+@@ -4,42 +4,17 @@
+ // Identity: the manifest's "std::vector::erase" is propagated; the labels already carry the chunk-316 correction
+ //   (std::vector<CVertexShader>::resize) and the landed particle-group constructors 0x00BBEAF0 / 0x00BC34D0 declare
+ //   `void resize(unsigned int)` @ 0x00B6CBD0 on their vector<CVertexShader>. CVertexShader (Ego_r.pdb, 8 bytes) =
+-//   { vptr (CShaderBase); CVertexShaderData* Data; }, vtable 0x0129B3D0 -- engine/CVertexShader.h is data-only, so the
+-//   virtual class is modelled locally as in the landed 0x00BBA480.
++//   { vptr (CShaderBase); CVertexShaderData* Data; }, vtable 0x0129B3D0, on engine/CVertexShader.h.
+ // Callees: CVertexShader::CVertexShader() 0x00A62FB0 (the `_Tp()` temporary, returning this), vector::erase(first, last)
+ //   0x00B6C050, vector::_M_fill_insert(pos, n, const _Tp&) 0x00B6C5D0, the data's virtual deleting destructor (slot 0).
+ // Shape: STLport 4.6 `resize(n) { resize(n, _Tp()); }` over `resize(n, const _Tp& x) { if (n < size())
+ //   erase(begin() + n, end()); else insert(end(), n - size(), x); }` with insert the inline _M_fill_insert forwarder;
+ //   the temporary's address comes back in eax from its constructor (pushed as &x), and its inline ~CVertexShader runs
+ //   on both paths (the own-vtable store, then the reference drop with the virtual delete at zero).
+-class CVertexShaderData {
+-public:
+-    virtual ~CVertexShaderData();                           // slot 0
+-    void*       VertexDeclaration;                          // +0x04
+-    void*       VertexShader;                               // +0x08
+-    const void* FormatDecl;                                 // +0x0C
+-    long        ReferenceCount;                             // +0x10
+-    long RemoveReference() { return --ReferenceCount; }
+-};
+-
+-class CShaderBase {                                         // vtable 0x0129A030
+-public:
+-    virtual ~CShaderBase() { }
+-};
+-
+-class CVertexShader : public CShaderBase {                  // vtable 0x0129B3D0, 8 bytes
+-public:
+-    CVertexShaderData* Data;                                // +0x04
+-    CVertexShader();                                        // 0x00A62FB0
+-    virtual ~CVertexShader()
+-    {
+-        if (Data) {
+-            CVertexShaderData* current = Data;
+-            if (!current->RemoveReference())
+-                delete current;
+-        }
+-    }
+-};
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#include "engine/CShaderBase.h"
++#include "engine/CVertexShader.h"
+ 
+ namespace std {
+ 
+@@ -84,4 +59,4 @@
+ 
+ template void vector<CVertexShader>::resize(unsigned int);
+ 
+-} // namespace std
+\ No newline at end of file
++} // namespace std

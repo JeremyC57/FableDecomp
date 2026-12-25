@@ -1,0 +1,4 @@
+address	from	to	rule
+00b80660	NODUPLICATES	ANY	default constructor, compiler-generated (compgen=1) in Ego_r.pdb and FableWin.pdb (home_change.py MAY list)
+00b8b5e0	NODUPLICATES	ANY	inline function of a shared header; Fable.exe has it inline at 0x00B8B630 and 0x00BB5040 (home_change.py MAY list)
+00b84030	NODUPLICATES	ANY	compiler-generated in Ego_r.pdb and FableWin.pdb (tpi_flags.py), implicit form, stores the class table of its base CEngineClothSimulationMeshBase and none of its own (EXTRA_RULES 2026-12-19); on the MAY list at 474ecc3918

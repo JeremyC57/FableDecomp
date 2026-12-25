@@ -1,0 +1,70 @@
+diff --git a/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855e80.cpp b/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855e80.cpp
+index a8b35b3..8149a26 100644
+--- a/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855e80.cpp
++++ b/rebuild/src/compiled/00/85/CCreatureActionBlockRespond_CCreatureActionBlockRespond_00855e80.cpp
+@@ -1,4 +1,5 @@
+ // CCreatureAction_BlockRespond::CCreatureAction_BlockRespond(const CCreatureAction_BlockRespond&) -- copy constructor: base CCreatureAction_BlockBase(other), own vtable (0x01276084), UseHitPos, HitPos and FaceTargetAtStart copied
++// Leaf: ??0CCreatureAction_BlockRespond@@QAE@ABV0@@Z
+ // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00855E80, length 96 bytes.
+ // Callees: CCreatureAction_BlockBase::CCreatureAction_BlockBase(const CCreatureAction_BlockBase&) @ 0x00855EE0 (stores vtable
+@@ -10,30 +11,37 @@
+ // the vtable stored is CCreatureAction_BlockRespond's (rtti-vtables.tsv).
+ // The retail layout is byte-packed (bool members followed by unaligned dwords/vectors: +0x115, +0x125...), as the
+ // PDB-derived engine headers also declare (#pragma pack(push, 1)); the pragma here reproduces that real layout.
+-#include "engine/C3DVector.h"
+-
+-// engine/CCreatureAction_BlockBase.h exists but is not used: its PDB layout is 0x13c bytes (retail 0x124: the base's
+-// containers are 4 bytes wider there) and carries no copy constructor; the base is modelled locally.
+-class CCreatureAction_BlockBase { public:         // retail sizeof 0x124 (CCombatActionBase 0x114 + BlowStrength + MovementDirection)
+-    virtual void v00();
+-    unsigned char _body[0x124 - 4];
+-    CCreatureAction_BlockBase(const CCreatureAction_BlockBase& other);   // 0x00855EE0
+-};
+-
+-#pragma pack(push, 1)
+-class CCreatureAction_BlockRespond : public CCreatureAction_BlockBase { public:   // vtable 0x01276084; retail sizeof 0x132
+-    unsigned char UseHitPos;                // +0x124
+-    C3DVector     HitPos;                   // +0x125
+-    unsigned char FaceTargetAtStart;        // +0x131
+-    virtual void v00();
+-    CCreatureAction_BlockRespond(const CCreatureAction_BlockRespond& other);
+-};
+-#pragma pack(pop)
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_VT_CCREATUREACTION_BLOCKRESPOND
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_VIRTUAL_MODEL
++#define FABLE_RETAIL_COMBAT_SETSTRUCK_PASS29
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKBASE_CONSTRUCTORS
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_CCREATUREACTION_BLOCKRESPOND_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_BlockRespond.h"
+ CCreatureAction_BlockRespond::CCreatureAction_BlockRespond(const CCreatureAction_BlockRespond& other)
+     : CCreatureAction_BlockBase(other)
+     , UseHitPos(other.UseHitPos)
+     , HitPos(other.HitPos)
+     , FaceTargetAtStart(other.FaceTargetAtStart)
+ {
+-}
+\ No newline at end of file
++}

@@ -1,0 +1,93 @@
+--- a/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
++++ b/rebuild/src/compiled/00/a6/CVertexShader_CVertexShader_00a63020.cpp
+@@ -1,59 +1,34 @@
+-// CVertexShader::CVertexShader(CArray<unsigned long>*, D3DVERTEXELEMENT9*, const void*, const void*) -- create D3D shader and declaration, then shared data
+-// Retail 0x00A63020, 167 bytes. Canonical engine/CVertexShader.h establishes {vptr,Data};
+-// it is a flattened data-only record, so the native virtual constructor uses this equivalent view.
+-// PDB CVertexShaderData fields: VertexDeclaration+4, VertexShader+8, FormatDecl+c, ReferenceCount+10.
+-// GFGetSystemManager009A4EC0 -> PDisplayManager+60 -> D3DDevice+58; CBaseClassNonCopyable ctor0099A2F0 (RTTI vtable0129A7C4, deleting destructor0099A470).
+-// NF181 (2026-11-20, q11902): the local CBaseClassNonCopyable default ctor is protected (Ego_r.pdb / FableWin.pdb
+-//   ??0CBaseClassNonCopyable@@IAE@XZ, engine/CBaseClassNonCopyable.h); access only, was public (QAE).
++// CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout) -- create the D3D vertex shader and its declaration, then the shared data
++// Leaf: ??0CVertexShader@@AAE@ABV?$CArray@K@@PBU_D3DVERTEXELEMENT9@@ABVCCharString@@2@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00A63020, 167 bytes.
++// Name: Ego_r.pdb 0x00BCEE30, FableWin.pdb. The constructor is private there; the landed row defined a class of its own (CVertexShaderConstructorView).
++// Class tables written: CVertexShader 0x0129B3D0, CShaderBase 0x0129A030, CVertexShaderData 0x0129DA50, all through engine/CVertexShader.h.
++// Callees: GFGetSystemManager 0x009A4EC0 (PDisplayManager +0x60, D3DDevice +0x58), IDirect3DDevice9::CreateVertexShader (slot 91) and
++// CreateVertexDeclaration (slot 86), operator new 0x00BFEA1A, CBaseClassNonCopyable::CBaseClassNonCopyable 0x0099A2F0.
++// The name and the constant layout reach only the constructor of CVertexShaderData, which does not use them.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADERDATA
++#define FABLE_RETAIL_CVERTEXSHADERDATA_DTOR_BODY
++#define FABLE_RETAIL_CVERTEXSHADER_CREATE_CTOR
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
++#include "fable_compiler.h"
++#include "fable_string.h"
++#include "engine/CArray.h"
++#include "engine/IDirect3DDevice9.h"
+ #include "engine/CVertexShader.h"
+-struct D3DVertexElement;
+-struct D3DVertexShader;
+-struct D3DVertexDeclaration;
+-struct D3DShaderDevice;
+-struct D3DShaderDeviceMethods {
+-    void* Slots0[86];
+-    long (__stdcall *CreateVertexDeclaration)(D3DShaderDevice*, const D3DVertexElement*, D3DVertexDeclaration**);
+-    void* Slots87[4];
+-    long (__stdcall *CreateVertexShader)(D3DShaderDevice*, const unsigned long*, D3DVertexShader**);
+-};
+-struct D3DShaderDevice { D3DShaderDeviceMethods* Methods; };
+-struct CShaderDisplayView { unsigned char BeforeDevice[0x58]; D3DShaderDevice* D3DDevice; };
++
++struct CShaderDisplayView { unsigned char BeforeDevice[0x58]; IDirect3DDevice9* D3DDevice; };
+ class CSystemManager { public: unsigned char BeforeDisplay[0x60]; CShaderDisplayView* PDisplayManager; };
+ CSystemManager* __fastcall GFGetSystemManager(); // 0x009A4EC0
+-struct CShaderBytecodeArray {
+-    unsigned long* Start; unsigned long* Finish; unsigned long* End;
+-    const unsigned long* DataOrSelf() const {
+-        unsigned long count = (unsigned long)(Finish-Start);
+-        if (count > 0) return Start;
+-        return (const unsigned long*)this;
+-    }
+-};
+-struct CBaseClassNonCopyable {
+-    virtual ~CBaseClassNonCopyable(); // vtable0129A7C4 slot0, deleting destructor0099A470
+-    protected: CBaseClassNonCopyable(); public: // 0x0099A2F0
+-};
+-struct CVertexShaderData : CBaseClassNonCopyable {
+-    D3DVertexDeclaration* VertexDeclaration;
+-    D3DVertexShader* VertexShader;
+-    const D3DVertexElement* FormatDecl;
+-    unsigned long ReferenceCount;
+-    virtual ~CVertexShaderData(); // vtable0129DA50 slot0, deleting destructor00A630D0
+-    CVertexShaderData(D3DVertexDeclaration* declaration, D3DVertexShader* shader, const D3DVertexElement* format)
+-        : CBaseClassNonCopyable(), VertexDeclaration(declaration), VertexShader(shader), FormatDecl(format), ReferenceCount(1) {}
+-};
+-class CShaderBase { public: virtual ~CShaderBase() {} };
+-struct CVertexShaderConstructorView : CShaderBase {
+-    CVertexShaderData* Data;
+-    virtual ~CVertexShaderConstructorView();
+-    CVertexShaderConstructorView(const CShaderBytecodeArray*, const D3DVertexElement*, const void*, const void*);
+-};
+-CVertexShaderConstructorView::CVertexShaderConstructorView(const CShaderBytecodeArray* bytecode,
+-    const D3DVertexElement* format, const void*, const void*)
++
++CVertexShader::CVertexShader(const CArray<unsigned long>& code, const _D3DVERTEXELEMENT9* declaration, const CCharString& name, const CCharString& constantLayout)
+ {
+-    D3DShaderDevice* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
+-    D3DVertexShader* shader;
+-    device->Methods->CreateVertexShader(device, bytecode->DataOrSelf(), &shader);
+-    D3DVertexDeclaration* declaration;
+-    device->Methods->CreateVertexDeclaration(device, format, &declaration);
+-    Data = new CVertexShaderData(declaration, shader, format);
+-}
+\ No newline at end of file
++    IDirect3DDevice9* device = GFGetSystemManager()->PDisplayManager->D3DDevice;
++    IDirect3DVertexShader9* shader;
++    device->CreateVertexShader(code.GetAsCArray(), &shader);
++    IDirect3DVertexDeclaration9* vertexDeclaration;
++    device->CreateVertexDeclaration(declaration, &vertexDeclaration);
++    Data = new CVertexShaderData(vertexDeclaration, shader, declaration, name, constantLayout);
++}

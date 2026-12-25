@@ -1,0 +1,51 @@
+--- a/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp
++++ b/rebuild/src/compiled/00/b3/CEnginePrimitiveManagerOcclusionBase_CEnginePrimitiveManagerOcclusionBase_00b38590.cpp
+@@ -5,6 +5,9 @@
+ // flag 1), CBaseClassNonCopyable::~CBaseClassNonCopyable @ 0x0099A300 (a tail jump). Vtables 0x0129B3D0 = CVertexShader, 0x0129A030 = CShaderBase. Shape: members are destroyed in reverse
+ // order (the counted pointer first: `dec [eax] ; cmp [eax],0 ; jne ; call [eax+4] ; delete`, both words cleared), then the vertex shader's inlined destructor;
+ // no vtable store of this class's own (abstract: `__declspec(novtable)`).
++#define FABLE_RETAIL_CVERTEXSHADER
++#define FABLE_RETAIL_CVERTEXSHADER_DTOR_LOCAL_COPY
++#define FABLE_RETAIL_SHADER_GETDEBUGNAME_BASE
+ void __cdecl operator delete(void* block);         // 0x00BFE9BC
+ 
+ struct SCountBlock_00b38590 {
+@@ -30,28 +33,9 @@
+     }
+ };
+ 
+-struct CRefCountedShader_00bc9a00 {              // the shared shader object: an intrusive count at +0x10 and a virtual deleting destructor in slot 0
+-    virtual ~CRefCountedShader_00bc9a00();
+-    unsigned char _pad[0xc];
+-    long          m_refCount;                      // +0x10
+-};
+-
+-class CShaderBase { public:                               // vtable 0x0129A030
+-    virtual void v00();
+-    ~CShaderBase() { }
+-};
+-
+-class CVertexShader : public CShaderBase { public:               // vtable 0x0129B3D0: 8 bytes
+-    CRefCountedShader_00bc9a00* m_pShader;         // +0x04
+-    ~CVertexShader()
+-    {
+-        CRefCountedShader_00bc9a00* shader = m_pShader;   // a local: the decrement's flags feed the test directly (no re-read of the member)
+-        if (shader) {
+-            if (--shader->m_refCount == 0)
+-                delete shader;
+-        }
+-    }
+-};
++#include "fable_compiler.h"
++#include "engine/CShaderBase.h"
++#include "engine/CVertexShader.h"
+ 
+ class CBaseClassNonCopyable {
+ protected:
+@@ -68,4 +52,4 @@
+ 
+ CEnginePrimitiveManagerOcclusionBase::~CEnginePrimitiveManagerOcclusionBase()
+ {
+-}
+\ No newline at end of file
++}

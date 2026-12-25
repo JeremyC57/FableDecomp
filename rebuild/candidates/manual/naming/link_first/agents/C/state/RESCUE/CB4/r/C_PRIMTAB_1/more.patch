@@ -1,0 +1,126 @@
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerDecal.h b/rebuild/include/engine/CEnginePrimitiveManagerDecal.h
+index b6839e9..64c1cab 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerDecal.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerDecal.h
+@@ -3,10 +3,18 @@
+ // CEnginePrimitiveManagerDecal : CEnginePrimitiveManager (Fable.exe RTTI, ghidra_out/rtti_bases.tsv), 0x124 bytes (the size CEnginePrimitiveRenderer's constructor 0x00B33B50 allocates), vftable
+ // 0x012A5B6C. Method names: Ego_r.pdb and FableWin.pdb (the destructor: FableWin.pdb only); addresses: rebuild/manifest/rtti-vtables.tsv. Declarations only.
+ #include "engine/CEnginePrimitiveManager.h"
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERDECAL_MEMBERS
++#include "engine/CVertexBufferWin32.h"
++#include "engine/CIndexBuffer.h"
++#include "engine/CVertexShader.h"
++#include "engine/CPixelShader.h"
++#endif
+ class CEnginePrimitiveManagerDecal : public CEnginePrimitiveManager {
+ public:
+     CEnginePrimitiveManagerDecal(CArray<CEngineScene*>& scenes);   // 0x00BBA480
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERDECAL_MEMBERS   // implicit in retail: 0x00BBBBC0 stores no class table of its own
+     virtual ~CEnginePrimitiveManagerDecal();
++#endif
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);   // slot 1, 0x00BBA440
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;   // slot 2, 0x00BBAC20
+     virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub_primitive, ERenderPassType pass);   // slot 5, 0x00BBBB00
+@@ -15,7 +23,26 @@ protected:
+     void RenderLandscapeDecal(class CEngineInternalPrimitiveDecal& decal);   // 0x00BBAC60
+     void RenderMeshDecal(class CEngineInternalPrimitiveDecal& decal);
+ private:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERDECAL_MEMBERS
++    // Opt-in (rows 0x00BBA480 and 0x00BBBBC0): the members with their types, names and offsets of Ego_r.pdb.
++    CVertexBufferWin32 MeshDecalVertexBuffer;                   // +0x0c
++    CIndexBuffer       MeshDecalIndexBuffer;                    // +0x40
++    unsigned long      PointLightShaderIndex[6];                // +0x54
++    CVertexShader      LandscapeDecalVertexShader[3];           // +0x6c
++    CVertexShader      MeshDecalVertexShader[3];                // +0x84
++    CVertexShader      MeshDecalTwoPassStencilVertexShader;     // +0x9c
++    CVertexShader      MeshDecalOnePassStencilVertexShader;     // +0xa4
++    CVertexShader      MeshDecalStencilClearVertexShader;       // +0xac
++    CPixelShader       LandscapeDecalPixelShader;               // +0xb4
++    CPixelShader       MeshDecalPixelShader;                    // +0xbc
++    CPixelShader       MeshDecalTwoPassStencilPixelShader;      // +0xc4
++    CPixelShader       MeshDecalOnePassStencilPixelShader;      // +0xcc
++    CPixelShader       MeshDecalStencilClearPixelShader;        // +0xd4
++    CVertexBufferWin32 LandscapeDecalVertexBuffer;              // +0xdc
++    CIndexBuffer       LandscapeDecalIndexBuffer;               // +0x110
++#else
+     unsigned char Unmodeled_0xc[0x124 - 0xc];                          // Ego_r.pdb: MeshDecalVertexBuffer +0x0c ... LandscapeDecalIndexBuffer +0x110
++#endif
+ };
+-FABLE_STATIC_ASSERT(sizeof(CEnginePrimitiveManagerDecal) == 0x124);
++FABLE_STATIC_ASSERT_AT(20, sizeof(CEnginePrimitiveManagerDecal) == 0x124);
+ #endif
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+index 243aefb..44610eb 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h
+@@ -51,6 +51,14 @@ class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManag
+ public:
+     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);   // 0x00B99D90
+     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_TABLE
++    // Opt-in (rows 0x00B99D90 / 0x00B999F0 / 0x00B9C6D0): the other overrides in the class table 0x012A3E9C, spellings of Ego_r.pdb and FableWin.pdb.
++    virtual void FrameStart();                                                                                // slot 3  0x00B99B50
++#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB
++    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub_primitive, ERenderPassType pass);            // slot 5  0x00B9AC30
++#endif
++    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& pos, unsigned long flags);   // slot 9  0x00B9BCC0
++#endif
+ #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
+     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the two other CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
+     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);
+diff --git a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+index 14183e4..afcfd92 100644
+--- a/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
++++ b/rebuild/include/engine/CEnginePrimitiveManagerRepeatedZSprites.h
+@@ -80,6 +80,23 @@ FABLE_STATIC_ASSERT_AT(43, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0x
+ #include "engine/CEnginePrimitiveManagerOcclusionBase.h"
+ #include "engine/CArray.h"
+ class CEngineScene;
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
++#include "engine/CPixelShader.h"
++#include "engine/CVertexBufferWin32.h"
++#include "engine/CIndexBuffer.h"
++#include "engine/C3DVector.h"
++class C3DMeshInfo;
++class CSurface;
++class CTexture;
++class CEngineInternalPrimitiveRepeatedZSprite;
++class CEngineBillboard {                                     // as in the TYPED_PASS26 branch above
++public:
++    CTexture*     Texture;                                   // +0x00
++    CSurface*     ZBuffer;                                   // +0x04
++    C3DVector     Offset;                                    // +0x08
++    float         Scale;                                     // +0x14
++};
++#endif
+ #ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
+ class CEngineInternalPrimitiveBase;
+ class CEnginePrimitiveTypeList;
+@@ -106,7 +123,27 @@ public:
+     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
+     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
+ private:
++#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
++    // Opt-in (row 0x00BABB50): the members of the generated layout below with their types of Ego_r.pdb, and the private BuildBuffers (both PDBs).
++    void BuildBuffers();                                     // 0x00BAA6A0
++    CVertexShader      VertexShader;                         // +0x20
++    CPixelShader       PixelShader;                          // +0x28
++    CPixelShader       PixelShaderNoStipple;                 // +0x30
++    CVertexBufferWin32 VertexBuffer;                         // +0x38
++    CIndexBuffer       IndexBuffer;                          // +0x6c
++    CArray<CEngineInternalPrimitiveRepeatedZSprite*> PrimitiveSortList; // +0x80
++    CEngineBillboard   BillboardTexture;                     // +0x8c
++    long               BillboardTextureHandle;               // +0xa4
++    long               ZBufferTextureHandle;                 // +0xa8
++    long               DynamicTexturePageHandle;             // +0xac
++    float              NonStippleAlphaFactor;                // +0xb0
++    bool               EnableZSpriteAlpha;                   // +0xb4
++    float              VerticalControlPointWeightingFactor;  // +0xb8
++    float              ControlPointWeightingPower;           // +0xbc
++    C3DMeshInfo*       CurrentRenderedMesh;                  // +0xc0
++#else
+     unsigned char Unmodeled_0x20[0xc4 - 0x20];
++#endif
+ };
+ FABLE_STATIC_ASSERT_AT(20, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0xc4);
+ #else

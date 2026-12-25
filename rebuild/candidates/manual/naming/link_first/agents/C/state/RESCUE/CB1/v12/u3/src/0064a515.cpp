@@ -1,4 +1,13 @@
+// NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar::~CQuestInfoElementMiniGameBar() -- remove every extra element this mini-game bar added to
+//   the quest-info display, free the extra-element vector, then destroy the base element's primitive-handle vector.
 // Leaf: ??1CQuestInfoElementMiniGameBar@CDrawQuestInfo@NPlayerGui@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x0064A515, length 83 bytes.
+// Callees: NPlayerGui::CDrawQuestInfo::RemoveElement(long) @ 0x00647357 on the player GUI's quest-info display (global @ 0x013B8790, +0x1c8), free @
+//   0x00BFEA14 (null-checked, `pop ecx`), the out-of-line vector<CEnginePrimitiveHandle> destructor @ 0x00440C40 (tail jump on +0x10). Vtable 0x0125A46C =
+//   NPlayerGui::CDrawQuestInfo::CQuestInfoElementMiniGameBar (rtti-vtables.tsv).
+// Shape: a size-optimised TU (unaligned entry, `pop ecx`); the loop compares an unsigned index against `(last - first) >> 2` re-read after every call;
+//   the retail vector destructor frees the block when non-null (no clearing stores); the base destructor is inline and its only work is the member
+//   vector's destructor -- retail stores no base vtable there.
 #define FABLE_RETAIL_QUEST_BAR_DTOR_PASS33
 #define FABLE_RETAIL_QUEST_HANDLE_DTOR_PASS33
 #define FABLE_RETAIL_CPLAYERGUI

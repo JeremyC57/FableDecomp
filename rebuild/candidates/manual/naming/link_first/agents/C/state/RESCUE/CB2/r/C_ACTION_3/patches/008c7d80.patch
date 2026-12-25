@@ -1,0 +1,75 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionTrollThrowProjectile_CCreatureActionTrollThrowProjectile_008c7d80.cpp b/rebuild/src/compiled/00/8c/CCreatureActionTrollThrowProjectile_CCreatureActionTrollThrowProjectile_008c7d80.cpp
+index 185bd6f..ca4aecf 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionTrollThrowProjectile_CCreatureActionTrollThrowProjectile_008c7d80.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionTrollThrowProjectile_CCreatureActionTrollThrowProjectile_008c7d80.cpp
+@@ -7,42 +7,36 @@
+ // landed 0x008C5D40 shape, vtable 0x01238C6C). Own vtable 0x01281694.
+ // Shape: `ret 4`; memberwise copy in declaration order: the pointer (its address in ebx), TargetPos through C3DVector's memberwise copy constructor
+ // (three fixed-offset word moves through eax/ecx/edx), the flag byte through al, the last word.
+-// The PDB header (CCreatureAction_TrollThrowProjectile.h) flattens the base; modelled locally (CCombatActionBase is 0x114 bytes in retail).
+-class CThingCreatureBase;
+-#include "engine/C3DVector.h"
+-#include "engine/CThing.h"
+-class CSoundPair { public:
+-    long m_first;
+-    long m_second;
+-    CSoundPair() : m_first(0), m_second(0) { }
+-};
+-class CBaseObject;
+-class CBaseObjectPointer;
++// The PDB header (CCreatureAction_TrollThrowProjectile.h) flattens the base unless the row asks for the constructors (CCombatActionBase is 0x114 bytes in retail).
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_VT_CCREATUREACTION_TROLLTHROWPROJECTILE
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_CCREATUREACTION_TROLLTHROWPROJECTILE
+ #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+-#include "engine/CIntelligentPointer.h"
+-
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    CCombatActionBase(CThingCreatureBase* owner, CThing* thing, long actionCode, const CSoundPair& sound);  // 0x00857F30
+-    CCombatActionBase(const CCombatActionBase& other);                                                    // 0x0062F3B0
+-};
+-class CCreatureAction_TrollThrowProjectile : public CCombatActionBase { public:   // vtable 0x01281694; retail sizeof 0x130
+-    CIntelligentPointer<CThing> PProjectile;        // +0x114 CIntelligentPointer<CThing>
+-    C3DVector TargetPos;                    // +0x11c
+-    bool TargetIsPosition;                  // +0x128
+-    long ThrowFrame;                        // +0x12c
+-    virtual void v00();
+-    CCreatureAction_TrollThrowProjectile(const CCreatureAction_TrollThrowProjectile& other);
+-};
+-
++#define FABLE_RETAIL_CCREATUREACTION_TROLLTHROWPROJECTILE_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_TrollThrowProjectile.h"
+ CCreatureAction_TrollThrowProjectile::CCreatureAction_TrollThrowProjectile(const CCreatureAction_TrollThrowProjectile& other)
+     : CCombatActionBase(other)
+-    , PProjectile(other.PProjectile)
++    , PShot(other.PShot)
+     , TargetPos(other.TargetPos)
+-    , TargetIsPosition(other.TargetIsPosition)
+-    , ThrowFrame(other.ThrowFrame)
++    , UseTargetPos(other.UseTargetPos)
++    , ShotAlpha(other.ShotAlpha)
+ {
+-}
+\ No newline at end of file
++}

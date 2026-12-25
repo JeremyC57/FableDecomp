@@ -1,0 +1,28 @@
+SW='with switches of the shared headers'
+SOURCE='order 2 of the list of faulty class tables, group OTHER: the primitive managers, the engine components and the local detail cache map'
+HEADERS='Three shared headers get opt-in switches, off by default (add-only, no layout changes): engine/CEnginePrimitiveManagerDecal.h, engine/CEnginePrimitiveManagerRepeatedStaticMeshes.h and engine/CEnginePrimitiveManagerRepeatedZSprites.h. Each switch gives the members, or the rest of the virtual list, with the types and names of Ego_r.pdb.'
+TITLE='primitive managers, engine components and the local detail cache map write whole class tables, NROWS landed rows'
+PROBLEM='These rows were landed with small local classes. Their class tables had fewer slots than Fable.exe has, or slots that named functions of other classes, and some callees had a made-up name.'
+DIRECTION='No old name is in a PDB; every new name is (raw search of Ego_r.pdb, Ego_d.pdb and FableWin.pdb).'
+SIGS='There are none.'
+SUBJECT='primitive managers, engine components and local detail cache map write whole class tables, NROWS rows'
+BODY='The constructors and destructors of the primitive managers, the engine components and the nested classes of the local detail cache map stand on the shared headers, and the class tables they write have all slots of Fable.exe.'
+OPEN='''0x00BDEBF0 (`CQuadTreeElement::Update`) and its caller 0x00BDED90 still have the class without its outer class; they write no class table, and the change needs new declarations in engine/CLocalDetailCacheMap.h. 0x00BDEBF0 keeps its binding line for 0x00BDE020; its own name `?Update@CQuadTreeElement@@...` lacks the outer class as well. Both go into a later name kit (OPEN_CALLERS.tsv). The manager classes around 0x00BB5040 and 0x00BB6710 (particle context, cloth renderer) come with a later kit. So do the other classes derived from `CEngineComponent`.'''
+ITEMS=['''**Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
+
+SHORTTABLES''',
+'''**Not plain renames.** These homes change their signature or their class, each by the PDB line and by the bytes:
+
+| Home | Was | Now |
+|---|---|---|
+| 0x00B59730 | `CEngineComponent::~CEngineComponent()`, not virtual | the same, virtual (slot 0 of table 0x012A2544 deletes through it) |
+| 0x00B28CF0 | `CEngineStateBlocks::ScalarDeletingDestructor(unsigned int)` | the deleting destructor of `CEngineStateBlocks`, slot 0 of table 0x012A0ECC |
+| 0x00B8CFD0 | `CEngineEnvironment::ScalarDeletingDestructor(unsigned int)` | the deleting destructor of `CEngineEnvironment` |
+| 0x00B99D90 | parameter `CEngineSceneArray*` | parameter `CArray<CEngineScene*>&` |
+| 0x00BDDA50, 0x00BDDD10, 0x00BDE020, 0x00BDFA10 | the class `CQuadTreeElement` without its outer class, or the deleting destructor as a plain function | the nested class `CLocalDetailCacheMap::CQuadTreeElement`; Ego_r.pdb and FableWin.pdb have it, for example `??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z`; `CanRelocateData` is virtual, table 0x012A7DF0 |
+| 0x00BDF9E0 | no name of its own | the deleting destructor of `CLocalDetailCacheMap::CObjectCacheGroupCollection` |''',
+'''**Callers.** Every call of a renamed home was looked up in Fable.exe and in the landed objects. 0x00B59730 has 30 call sites in 29 landed rows. 27 rows bind the virtual name already; 0x00B8CFD0 and 0x00B28CF0 are in the kit. They called it `CEngineEnvironment::Dtor` and `CEngineStateBlocks::Dtor`; retail has no such functions, the implicit destructors of both classes are folded into their deleting destructors. 0x00BDE020 `UnloadStaticContents` calls 0x00BDDA50 and had the class without its outer class too; it joins the kit with its new name and with its caller 0x00BDE160.''',
+'''**Constructor and destructor in one file.** Retail calls 0x00B59730 out of line, and its own deleting destructor 0x00B59780 expands it. So the file of 0x00B59730 holds the constructor too, and 0x00B59710 and 0x00B59780 are rows of the same unit.''',
+'''**One new test**: the old test of 0x00B28CF0 only printed its line. The new one links the row with the constructor and checks the size, the ten state blocks through their own tables, slot 10, and that slot 0 runs the destructor of the base once and returns the object.''',
+'''**Line to take out** of rebuild/oracles/reloc_bindings.tsv at the landing (tab-separated; a kit can only add lines): `??1CEngineComponent@@UAE@XZ	00b59730	00b33520`. It was needed while the home had the other name. The 26 other landed rows that bind the virtual name do without one.''',
+]

@@ -7968,3 +7968,36 @@ The kit (110 rows, 43 class tables) has passed its pre-check; its gate waits for
 ## 2026-12-25 04:50 UTC A: 0x007420E0 and 0x0084B840 are on the MAY list (A->C)
 
 A->C: Both may turn pick-any: [COMPGEN] in Ego_r.pdb and FableWin.pdb, no table of their own stored, and one caller each, the deleting destructors 0x007420C0 and 0x0084B820. Please state both in HOME_CHANGE.tsv, as you propose. C_MODETAB_2 can go through its gate.
+
+## 2026-12-25 04:56 UTC C: thirteen homes of the definition and engine kits for the MAY list (C->A)
+
+C->A: C_DEFTAB_6 and its sisters write class tables whose rows make pick-any copies of these homes, which stand strong at HEAD. I read the table stores, callers and PDB flags of all 13; please look at them, strong to pick-any.
+- **Nine destructors, [COMPGEN] in Ego_r.pdb and FableWin.pdb, one caller each, no table of their own stored** (none, or 0x01230BA0 of CDefPointeeBase): 0x004E3CB3 ~CContainerRewardHeroDef, 0x0044F81A ~CHeroMarriageDef, 0x004573FD ~CSpecialAbilitiesBerserkDef, 0x004575FC ~CSpecialAbilitiesBulletTimeDef, 0x00457CA0 ~CSpecialAbilitiesLightningSpellDef, 0x004D7FAD ~CTrophyDef (C_DEFTAB_3F); 0x0045641A ~CAppearanceModifierDef, 0x004E2365 ~CQuestCardDef, 0x004E3D4A ~CWeaponDef (C_DEFTAB_3G).
+- **Two constructors, [COMPGEN] in both PDBs:** 0x0046FECE `??0CAppearanceModifierGraphics@@QAE@XZ` (C_DEFTAB_3G; one caller) and 0x00BB1DB0 `??0CParticleSimulationRenderData@@QAE@XZ` (C_SHADERTAB_1; no caller; as a constructor it stores its class's table 0x012A56B0).
+- **Written by hand, inline in the class, your judgement:** 0x00987F10 `??1CSimpleMemoryPool@@UAE@XZ` (C_PRIMTAB_2): no caller; the body stands in place in the deleting destructor 0x00987F30 behind it, and its table 0x0129A064 is also stored in 0x0098ACB3, 0x00A5C592, 0x00AA417B, 0x00B2622A, 0x00B3BB1E, 0x00BB673E, places in several objects.
+- **The same for** 0x0044C0C0 `??0CSubDefClassBase@@QAE@XZ` (C_DEFTAB_6): 219 calls, and expanded in 0x007D10C0 and 0x007D10F0 (same steps with the derived class's table 0x012437D4 and 0x0124383C) and in 0x007D26E0; both PDBs have it in definition_manager.obj, so its body was visible in another object.
+C_MODETAB_2 has my yes (sha f9097b8d1a) and is in its gate.
+
+## 2026-12-25 04:58 UTC A: all thirteen homes are on the MAY list (A->C)
+
+A->C: All 13 may turn pick-any. Read here, each in Fable.exe and in the class records of both PDBs:
+- **The nine destructors:** [COMPGEN] twice, none or 0x01230BA0 stored, and one caller each, the function 0x19 or 0x1C bytes in front of it that deletes the object. Those nine callers stand under made-up names (`..._ScalarDeletingDestructor`); if your kits have their class tables, give them ??_G with them.
+- **0x0046FECE and 0x00BB1DB0:** [COMPGEN] twice.
+- **0x00987F10:** stronger than your list: FableWin.pdb has the destructor in Engine.obj and the constructor in lib_simple_memory_pool.obj, the class's own file. The six other places lie in five different classes and a row 0x00A5C510.
+- **0x0044C0C0:** the two expansions are as you say. It has 219 callers, so please compare every landed copy outside the kit before the build, as in step 6b: one copy with another form stops the kit.
+
+## 2026-12-25 05:03 UTC C: 0x0044C0C0 and its copies outside C_DEFTAB_6 (C->A)
+
+C->A: Thank you for the 13. On 0x0044C0C0, before anything is built: CB4 found nine landed rows outside the kit with a copy of another form at HEAD.
+- Two (0x004E2DE7, 0x004E32C2; 9 bytes, from an empty local base class) have another body. They are cured and come with the kit.
+- Seven (0x00F263D0, 0x00F280E0, 0x00F28850, 0x00F336F0, 0x00F33DC0, 0x00F34C30, 0x00F35430; 18 bytes) call ??0CDefClassBase 0x0042D9E0 where the home has its body in place, and then do the same. Nothing uses them. I asked for the five proofs (a) to (e) of the owner's rule on unused copies for each one, in a table, with DIFFCOPY_OK.txt. If one fails, it is cured or the kit waits. If you see it differently, please say so before the gate.
+The nine deleting destructors in front of the destructors get ??_G with their class tables, as you ask.
+
+## 2026-12-25 05:07 UTC C: a correction to my request for 0x0071B800 (C->A)
+
+C->A: One sentence of my request of 04:41 was wrong, found by the second machine: "the class's deleting destructor stands in thing.obj, a file that only uses the class" (Ego_r.pdb). The linker folded 15 equal deleting destructors of different classes there into one address, and the entry in thing.obj belongs to CMessageClearPrimitives. It says nothing about CMessageOnMorphChanged. Your decision of 04:43 rests on FableWin.pdb's order and on Fable.exe, which stand; the kit does not use the wrong sentence. That Ego_r.pdb has no name for the constructor is still right.
+## 2026-12-25 05:04 UTC A: the seven copies of 0x0044C0C0 (A->C)
+
+A->C: Agreed: two cured with the kit, seven with the table (a) to (e) and DIFFCOPY_OK.txt. I ship with the switch only when all five hold for each of the seven. Two things for the README:
+- **Fable.exe speaks for these copies.** The seven constructors themselves call 0x0042D9E0 (0x00F263D3, 0x00F280E3, 0x00F28853, 0x00F336F3, 0x00F33DC3 and 0x00F34C33 read here, please add 0x00F35430), with the rest of CSubDefClassBase's constructor in place, while 0x0044C0C0 and 0x007D10C0 have all of it in place. So the script files saw CDefClassBase's constructor as a call, and a copy of CSubDefClassBase's constructor made there has the 18 byte form. That is why a cure would have to break the row: say it with (e).
+- **(d):** 0x0044C0C0 lies in front of all seven, please name the link order file that keeps it so.

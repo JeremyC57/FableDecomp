@@ -1,0 +1,2 @@
+address	field	old	new
+00472033	Module	_global	std::vector<EOpinionAttitudeType>

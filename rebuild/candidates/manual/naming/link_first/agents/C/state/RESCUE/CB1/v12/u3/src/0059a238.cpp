@@ -1,6 +1,24 @@
+// NUISystem::CFrontEndManager::Action(CCountedPointer<CAction>&) -- the front-end action dispatcher Retail 0x0059A238, 1486 bytes, `ret 4` (slot 8 of
+//   the vtable 0x012521A8). Every action first stamps InstallationPauseStartTime (GFGetTime 0x009E1BC0) and, unless already paused / never to pause,
+//   pauses a running file installer (CTBaseSingleton<CFileInstaller> instance 0x013CA818, Get 0x00404440, Pause 0x009C31E0). Then the action type picks: a
+//   screen to go forward to (map::operator[] 0x0059B5D7 + GotoNextScreen 0x00596763); start a new game (0x0F: unpause the installer 0x009C3250 for good,
+//   game component slot 4, m_bCreateGame); the profile menu (0x10, 0x00597B20); remember the save to load (0x11: top of the screen stack 0x0059B039 to
+//   state 0, GameToLoad = the string parameter, CWideString::operator= 0x0099B7D0); saved games (0x42: 0x00598463 / NumberSaveGames, else start a new game
+//   and save the profile 0x0040A740); back (0x56, GotoPreviousScreen 0x00597BF2); delete the chosen profile (0xD6: CUserProfileManager 0x0040D2A0
+//   DeleteProfile 0x00407040, RefreshAvailableProfiles 0x00596CCE, then GotoSpecificPreviousScreen 0x0059686D or the title screen + ResetAttractModeTimer
+//   0x0042DBEE); the delete confirmation title "TEXT_GUI_MENU_DELETE_PROFILE" + " " + name (0xD7; GetTextBySymbol 0x009C95E0, operator+ 0x0099BF30 /
+//   0x0099BE70, slot 144); the invalid-save message (0xDC, ConstructString 0x009C7980); press start (0xE5, 0x00599D5C); new profile vs delete list (0xFA,
+//   0x00597006); load the chosen profile (0x124, 0x0059899A); a fresh profile (0x125, 0x00409B70 + 0x00595845); the virtual keyboard (0x126 Confirm
+//   0x00851920, 0x127 Cancel 0x00851860); the frontend's slot 4 (0x128); scoreboard options (0x138, 0x005963DB).
 // Leaf: ?Action@CFrontEndManager@NUISystem@@UAEXAAV?$CCountedPointer@VCAction@NUISystem@@@@@Z
-#pragma optimize("y", off)
-#pragma optimize("s", on)
+// Layout (retail CFrontEndManager, Ego_r.pdb minus the debug-only members): PGameComponent +0x1C, m_stackScreens +0x20, m_mapScreens +0x54,
+//   m_pVirtualKeyboard +0x60, m_bStartNewGame +0x64, PScreenToDeactivate +0x98, PScreenToDeactivateForStartGame/LoadGame +0xA4/+0xA8, GameToLoad +0xAC,
+//   ProfileToDelete +0xB0, NumberSaveGames +0xBC, InstallationPauseStartTime +0xD0, InstallationPaused +0xD8, FinalInstallationNeverPause +0xD9;
+//   CUserProfileManager ProfileName +0x08 / UseNewProfileValues +0x0C; CNewFrontendGameComponent m_bCreateGame +0x29, m_pTextBank +0x60 (Ego_r.pdb 41 /
+//   96); CActionParamString Value +0x08.
+// Shape: frame-pointer size TU (`optimize("s")` + `("y",off)`, as the other CFrontEndManager rows). The case holding the merged "go forward" tail is the
+//   first in the switch (0x13A); CWideString::operator== is the forced-inline PData test + Compare_Unsigned16Array (0x0040F0A0, bool); the game component
+//   of 0x0F is a local; the 0xD7 parameter is a CActionParamString* (its &Value is a spilled CSE, as retail).
 #define FABLE_RETAIL_STLP_STACK_TOP_POP
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
@@ -49,6 +67,8 @@
 #include "engine/NUISystem_CActionParamString.h"
 #include "engine/NGameText_CDataBank.h"
 #include "engine/NUISystem_CText.h"
+#pragma optimize("y", off)
+#pragma optimize("s", on)
 namespace NUISystem {
 void CFrontEndManager::Action(CCountedPointer<CAction>& action)
 {

@@ -52,3 +52,6 @@
 0044fa6d=??1CTattooDef@@UAE@XZ
 004e017a=??1CBuyableHouseDef@@UAE@XZ
 004e11f8=??1CTavernGameSpotTheAdditionDef@@UAE@XZ
+00452b4d=??$Transfer@VCCombatAbilityData@@@CPersistContext@@QAEXAAVCCombatAbilityData@@@Z
+00453ef1=??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z
+00453f18=??4CCombatAbilityData@@QAEAAV0@ABV0@@Z

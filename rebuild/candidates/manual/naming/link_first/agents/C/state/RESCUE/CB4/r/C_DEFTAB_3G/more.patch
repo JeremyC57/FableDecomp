@@ -37,16 +37,20 @@ index b9c64d9..2ab76a6 100644
  FABLE_STATIC_ASSERT_AT(44, offsetof(CActionUseDef, IgnoreActionPoints) == 0x2d);
  FABLE_STATIC_ASSERT_AT(45, offsetof(CActionUseDef, _pad_0x2e) == 0x2e);
 diff --git a/rebuild/include/engine/CAnimationSet.h b/rebuild/include/engine/CAnimationSet.h
-index 013980e..ed69616 100644
+index 013980e..e3f8e50 100644
 --- a/rebuild/include/engine/CAnimationSet.h
 +++ b/rebuild/include/engine/CAnimationSet.h
-@@ -23,11 +23,19 @@ class CMemoryDataInputStream;
+@@ -23,11 +23,23 @@ class CMemoryDataInputStream;
  #endif
  class CAnimationSet {
  public:
 +#ifdef FABLE_RETAIL_CANIMATIONSET_CTOR_DECL
 +    // Opt-in (row 0x0046A130): the default constructor. Declaration only.
 +    CAnimationSet();                                         // 0x005DD2E0
++#endif
++#ifdef FABLE_RETAIL_CANIMATIONSET_ASSIGN_DECL
++    // Opt-in (row 0x004EBBF2): Ego_r.pdb / FableWin.pdb ??4CAnimationSet@@QAEAAV0@ABV0@@Z, called out of line. Declaration only.
++    CAnimationSet& operator=(const CAnimationSet&);          // 0x00471832
 +#endif
  #ifdef FABLE_RETAIL_CANIMATIONSET_TRANSFERBINARYIN
      // Opt-in (row 0x005DD440): Ego_r.pdb / FableWin.pdb ?TransferBinaryIn@CAnimationSet@@QAEXAAVCMemoryDataInputStream@@@Z. With it

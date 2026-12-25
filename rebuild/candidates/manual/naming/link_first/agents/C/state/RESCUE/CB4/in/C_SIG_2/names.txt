@@ -19,9 +19,6 @@
 0081e7b0=?GetMemoryFootprint@CMap@@QBEJXZ
 0081e960=?GetScriptedMapBrush@CMap@@QAEAAVCScriptedMapBrush@@ABVCCharString@@@Z
 008203a0=?ApplyScriptedMapBrushUpdate@CMap@@IAEXMABVCScriptedMapBrush@@@Z
-008803e0=?HasSphereSphereCollidedAt@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
-00880510=?HasSphereSphereCollidedFromTo@CTCPhysicsBase@@IBE_NABV1@ABVC3DVector@@1AAVCPhysicsCollideResponse@@@Z
-00880800=?HasCollidedWithThingAt@CTCPhysicsBase@@UBE_NABV1@ABVC3DVector@@AAVCPhysicsCollideResponse@@@Z
 0088ba40=?ForceReset@CAIBrain@@QAE_NAAVCBrainOutput@@@Z
 0088bb60=?ForceReset@CAIBrain@@QAEXXZ
 008f63c0=??0CHeightMap@@QAE@AAVCWorld@@AAVCMap@@ABVCHeightMapInit@@@Z

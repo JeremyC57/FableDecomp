@@ -1,0 +1,30 @@
+--- a/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp
++++ b/rebuild/src/compiled/00/45/CCombatAbilityMeleeAttackData_operator_00453ef1.cpp
+@@ -1,22 +1,4 @@
+-#pragma optimize("s",on)
+-struct CCombatAbilityBase {
+-    char pad[0x18];
+-    void assign(const CCombatAbilityBase* other);
+-};
+-
+-class CCombatAbilityMeleeAttackData : public CCombatAbilityBase { public:
+-    unsigned char Blockable;
+-    unsigned char Knockdown;
+-    char pad2[2];
+-    int d1c;
+-};
+-
+-CCombatAbilityMeleeAttackData* __fastcall CCombatAbilityMeleeAttackData_operator_assign(
+-    CCombatAbilityMeleeAttackData* attack, void* dummy, const CCombatAbilityMeleeAttackData* other)
+-{
+-    attack->assign(other);
+-    attack->Blockable = other->Blockable;
+-    attack->Knockdown = other->Knockdown;
+-    attack->d1c = other->d1c;
+-    return attack;
+-}
+\ No newline at end of file
++// CCombatAbilityMeleeAttackData::operator=(const CCombatAbilityMeleeAttackData&) -- compiler-made: the base's assignment, then Blockable, Knockdown, Damage
++// Leaf: ??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00453EF1. The unit of 0x00453ED2 calls it and has VC7.1 write it.
++#include "../src/compiled/00/45/CCombatAbilityFlourishCounterAttackDef_Copy_00453ed2.cpp"
