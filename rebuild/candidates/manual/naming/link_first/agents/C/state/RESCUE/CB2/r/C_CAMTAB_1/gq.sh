@@ -1,0 +1,5 @@
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; C=$L/r/C_CAMTAB_1; . $L/e.sh; export FABLE_EXE; cd $S/wt_cb2_h
+q(){ python3 $L/tools/eqretail.py $C/e/$1.obj $2 "$3" 2>&1 | grep -v "^ " | head -3 | cut -c1-130; }
+q 005ed070 005ed150 '_GCScriptModuleBase'; q 005ed190 005ed150 '_GCScriptModuleBase'; q 005ed190 005ed3e0 '_GCScriptModuleGoToLookIn'; q 00852d10 00718810 '_GCScriptModuleGoToLookAt'; q 00852d90 00854450 '_GCScriptModuleTrans'; q 008530b0 00854500 '_GCScriptModuleOpenChest'; q 00853120 00854540 '_GCScriptModuleUseLamp'; q 00853190 00854580 '_GCScriptModuleOpenGate'; q 008530b0 00854410 '_GCScriptModuleSelf'; q 008530b0 00854310 '1CScriptModuleSelf'; q 008530b0 00852490 '0CScriptModuleSelf'
+q 005ed070 005ed120 "1CScriptModuleBase"; q 005ed190 005ed210 "1CScriptModuleGoTo"; q 00852560 00854380 "1CScriptModuleFOVZoom"
+for a in 005ed240:005ed420:TavernGame 008525f0:008545b0:FullTr 00852710:008545d0:Spline 007ab450:007ab4b0:CameraOnA 008aae80:008aaed0:Dolly@ 008aaef0:008aaf30:DollyThing 00852560:00854480:FOVZoom; do IFS=: read x y z <<< $a; q $x $y "_GCScriptModule$z"; done

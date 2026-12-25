@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenReturnToWater::FinishAction() -- base FinishAction, advance the owner's boss phase, then clear the kraken's ReturnHeadToWater flag
-// Leaf: ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0x@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923EC0, length 160 bytes, vtable slot 4 of 0x012906F4
 // (RTTI `?A0x29922355::CCreatureAction_KrakenReturnToWater`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ).
 // Callees: CCombatActionBase::FinishAction @ 0x00859A20 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,

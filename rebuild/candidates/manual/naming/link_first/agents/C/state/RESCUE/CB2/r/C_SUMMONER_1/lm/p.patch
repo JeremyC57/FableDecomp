@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
-index 873359c..68dedfe 100644
+index 873359c..95248cb 100644
 --- a/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
 +++ b/rebuild/src/compiled/00/96/CAIStateGroupSummonerLightningAttack_Update_0096fcd0.cpp
 @@ -1,170 +1,102 @@
@@ -174,7 +174,7 @@ index 873359c..68dedfe 100644
 +            stealth->SetAsInDanger(GetCreature(), NStealth::DANGER_STATUS_RANGED_COMBAT);
          const CTCCarrying* carrying;
 -        if (((const CThing*)GetCreature())->PeekTC(TCI_CARRYING, &carrying)) {
-+        if (GetCreature().PeekTC(&carrying)) {
++        if (GetCreature().PeekTC(TCI_CARRYING, &carrying)) {
              for (;;) {
                  CThing* weapon = carrying->GetThingInPrimarySlot();
                  if (!weapon)
@@ -488,13 +488,13 @@ index 30438e1..26eda54 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
-index 835d9e2..ef1e886 100644
+index 835d9e2..5c5078c 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
-@@ -1,35 +1,155 @@
+@@ -1,35 +1,149 @@
 -// CCreatureAction_SummonerLightningIdle::CCreatureAction_SummonerLightningIdle(CThingCreatureBase*) -- base CCombatActionBase(owner, 50, zeroed CSoundPair)
 +// CCreatureAction_SummonerLightningIdle::CCreatureAction_SummonerLightningIdle(CThingCreatureBase& creature) -- the base CCombatActionBase(creature, 50, an empty CSoundPair), then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x@@QAE@AAVCThingCreatureBase@@@Z
++// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970240, oracle length 50 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -523,21 +523,15 @@ index 835d9e2..ef1e886 100644
 +#define FABLE_RETAIL_CTHINGCREATUREBASE
 +#define FABLE_RETAIL_CTHINGAICREATURE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
 +#define FABLE_RETAIL_CCOUNTEDPOINTER
 +#define FABLE_RETAIL_C3DVECTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_KRAKEN_ROAR
 +#define FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS
@@ -672,13 +666,13 @@ index 835d9e2..ef1e886 100644
 +}
 +}
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Initialise_00970280.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Initialise_00970280.cpp
-index 621ac6f..abc4d0e 100644
+index 621ac6f..cc47271 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Initialise_00970280.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Initialise_00970280.cpp
 @@ -1,29 +1,11 @@
  // CCreatureAction_SummonerLightningIdle::Initialise() -- set the combat animation LIGHTNING_FOLLOWUP_IDLE, then the base CCombatActionBase::Initialise()
 -// Leaf: ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x
-+// Leaf: ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970280, 51 bytes, thiscall, plain `ret` (virtual).
  // Identity (proven): vtable 0x0129708C (RTTI ?A0xe09fd86b::CCreatureAction_SummonerLightningIdle) slot 12 (CCombatActionBase::Initialise 0x00857520 holds slot 12 of CCombatActionBase's vtable 0x01259E44); Ego_r.pdb ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UAEXXZ (anonymous namespace; retail RTTI ?A0xe09fd86b); RTTI base CCombatActionBase; animation literal 0x012971D0 "LIGHTNING_FOLLOWUP_IDLE".
  // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CCombatActionBase::SetCombatAnimation(
@@ -712,13 +706,13 @@ index 621ac6f..abc4d0e 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
-index 1b6b730..b76d318 100644
+index 1b6b730..c76fa22 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
 @@ -1,34 +1,12 @@
 -// CCreatureAction_SummonerCharge::CCreatureAction_SummonerCharge(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
 +// CCreatureAction_SummonerCharge::CCreatureAction_SummonerCharge(CThingCreatureBase& creature, CThing& target) -- the base CCombatActionBase(creature, target, 150, an empty CSoundPair), then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerCharge@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
++// Leaf: ??0CCreatureAction_SummonerCharge@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009702D0, oracle length 58 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -759,13 +753,13 @@ index 1b6b730..b76d318 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/gapscan_sub00970310_00970310.cpp b/rebuild/src/compiled/00/97/gapscan_sub00970310_00970310.cpp
-index b9256b6..c9bd5aa 100644
+index b9256b6..7e0ace6 100644
 --- a/rebuild/src/compiled/00/97/gapscan_sub00970310_00970310.cpp
 +++ b/rebuild/src/compiled/00/97/gapscan_sub00970310_00970310.cpp
 @@ -1,18 +1,9 @@
  // `anonymous namespace'::CCreatureAction_SummonerCharge::IsToFaceTargetAtStart() const -- returns true.
 -// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0xab5c28fc@@UBE_NXZ
-+// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0x@@UBE_NXZ
++// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UBE_NXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970310, 3 bytes (mov al,1 ; ret). Identity: slot 74 of the primary vftable 0x012971EC (RTTI .?AVCCreatureAction_SummonerCharge@?A0xe09fd86b@@).
  // Name: FableWin.pdb ?IsToFaceTargetAtStart@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UBE_NXZ, and the donor vftable of the class holds it at the same slot; the PDB-named landed rows of the related action
 -//   classes hold IsToFaceTargetAtStart at slot 74. The namespace hash differs per build, so the Leaf line stops at ?A0x. Was the gap-scan stand-in ?Get@T@@QAE_NXZ.
@@ -788,13 +782,13 @@ index b9256b6..c9bd5aa 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
-index 34fd4f1..eed705b 100644
+index 34fd4f1..6affd3d 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
 @@ -1,29 +1,11 @@
  // CCreatureAction_SummonerCharge::Initialise() -- set the combat animation CHARGE, then the base CCombatActionBase::Initialise()
 -// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x
-+// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970320, 51 bytes, thiscall, plain `ret` (virtual).
  // Identity (proven): vtable 0x012971EC (RTTI ?A0xe09fd86b::CCreatureAction_SummonerCharge) slot 12 (CCombatActionBase::Initialise 0x00857520 holds slot 12 of CCombatActionBase's vtable 0x01259E44); Ego_r.pdb ?Initialise@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UAEXXZ (anonymous namespace; retail RTTI ?A0xe09fd86b); RTTI base CCombatActionBase; animation literal 0x01297330 "CHARGE".
  // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CCombatActionBase::SetCombatAnimation(
@@ -828,13 +822,13 @@ index 34fd4f1..eed705b 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp
-index e6337b9..56d02e6 100644
+index e6337b9..26f0a58 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970370.cpp
 @@ -1,35 +1,13 @@
 -// CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase*) -- base CCombatActionBase(owner, 150, zeroed CSoundPair)
 +// CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& creature) -- the base CCombatActionBase(creature, 150, an empty CSoundPair), then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x@@QAE@AAVCThingCreatureBase@@@Z
++// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970370, oracle length 53 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -876,13 +870,13 @@ index e6337b9..56d02e6 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/gapscan_sub009703b0_009703b0.cpp b/rebuild/src/compiled/00/97/gapscan_sub009703b0_009703b0.cpp
-index a5f9476..c86a637 100644
+index a5f9476..f481739 100644
 --- a/rebuild/src/compiled/00/97/gapscan_sub009703b0_009703b0.cpp
 +++ b/rebuild/src/compiled/00/97/gapscan_sub009703b0_009703b0.cpp
 @@ -1,18 +1,9 @@
  // `anonymous namespace'::CCreatureAction_SummonerChargeSuccess::IsKnockdownStrike() const -- returns true.
 -// Leaf: ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x58f0a740@@UBE_NXZ
-+// Leaf: ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ
++// Leaf: ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x009703B0, 3 bytes (mov al,1 ; ret). Identity: slot 19 of the primary vftable 0x0129733C (RTTI .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@).
  // Name: FableWin.pdb ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ, and the donor vftable of the class holds it at the same slot; the PDB-named landed rows of the related action
 -//   classes hold IsKnockdownStrike at slot 19. The namespace hash differs per build, so the Leaf line stops at ?A0x. Was the gap-scan stand-in ?Get@T@@QAE_NXZ.
@@ -905,13 +899,13 @@ index a5f9476..c86a637 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/gapscan_sub009703c0_009703c0.cpp b/rebuild/src/compiled/00/97/gapscan_sub009703c0_009703c0.cpp
-index 1b6921e..204530c 100644
+index 1b6921e..86ef49c 100644
 --- a/rebuild/src/compiled/00/97/gapscan_sub009703c0_009703c0.cpp
 +++ b/rebuild/src/compiled/00/97/gapscan_sub009703c0_009703c0.cpp
 @@ -1,18 +1,9 @@
  // `anonymous namespace'::CCreatureAction_SummonerChargeSuccess::IsBlockable() const -- returns false.
 -// Leaf: ?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x50ef3d65@@UBE_NXZ
-+// Leaf: ?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ
++// Leaf: ?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x009703C0, 3 bytes (xor al,al ; ret). Identity: slot 29 of the primary vftable 0x0129733C (RTTI .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@).
  // Name: FableWin.pdb ?IsBlockable@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ, and the donor vftable of the class holds it at the same slot; the PDB-named landed rows of the related action
 -//   classes hold IsBlockable at slot 29. The namespace hash differs per build, so the Leaf line stops at ?A0x. Was the gap-scan stand-in ?Get@T@@QAE_NXZ.
@@ -934,13 +928,13 @@ index 1b6921e..204530c 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0.cpp
-index db26f0a..dcea915 100644
+index db26f0a..69759bf 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Initialise_009703d0.cpp
 @@ -1,28 +1,12 @@
  // CCreatureAction_SummonerChargeSuccess::Initialise() -- set the combat animation "CHARGE_SUCCESS", then the base Initialise
 -// Leaf: ?Initialise@
-+// Leaf: ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009703D0, length 51 bytes (+ int3 padding), vtable slot 12 of 0x0129733C
  // (RTTI `?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess`; FableWin.pdb ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEXXZ).
  // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literal 0x01297480 "CHARGE_SUCCESS"),
@@ -973,13 +967,13 @@ index db26f0a..dcea915 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/gapscan_sub00970410_00970410.cpp b/rebuild/src/compiled/00/97/gapscan_sub00970410_00970410.cpp
-index b4c52cf..1803119 100644
+index b4c52cf..7f1c3f8 100644
 --- a/rebuild/src/compiled/00/97/gapscan_sub00970410_00970410.cpp
 +++ b/rebuild/src/compiled/00/97/gapscan_sub00970410_00970410.cpp
 @@ -1,18 +1,9 @@
  // `anonymous namespace'::CCreatureAction_SummonerChargeSuccess::IsToFaceTargetAtStart() const -- returns true.
 -// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x810b5dae@@UBE_NXZ
-+// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ
++// Leaf: ?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970410, 3 bytes (mov al,1 ; ret). Identity: slot 74 of the primary vftable 0x0129733C (RTTI .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@).
  // Name: FableWin.pdb ?IsToFaceTargetAtStart@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ, and the donor vftable of the class holds it at the same slot; the PDB-named landed rows of the related action
 -//   classes hold IsToFaceTargetAtStart at slot 74. The namespace hash differs per build, so the Leaf line stops at ?A0x. Was the gap-scan stand-in ?Get@T@@QAE_NXZ.
@@ -1002,14 +996,14 @@ index b4c52cf..1803119 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
-index 76e14b5..b9e4f7b 100644
+index 76e14b5..690b62f 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_CCreatureActionSummonerChargeSuccess_00970420.cpp
 @@ -1,5 +1,5 @@
 -// CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner, CThing& target) [in the anonymous namespace] -- the combat-action base for owner and target with action code 150 and an empty sound pair, then this class's vtable
 -// Leaf: ??0CCreatureAction_SummonerChargeSuccess@
 +// CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner, CThing& target) -- the combat-action base for owner and target with action code 150 and an empty sound pair, then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
++// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970420, 58 bytes, thiscall, `ret 8`, returns this. Vtable 0x0129733C.
  // Identity (proven): it stores vtable 0x0129733C whose RTTI is .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@ (bases CCombatActionBase : CCreatureActionBase :
  //   CBaseObject : CBaseClass, ghidra_out/rtti_bases.tsv); FableWin.pdb ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (donor 0x00995290);
@@ -1048,7 +1042,7 @@ index 76e14b5..b9e4f7b 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerLightningIdle_scalardeletingdestructor_00970470.cpp b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerLightningIdle_scalardeletingdestructor_00970470.cpp
-index 0700a57..a3709b1 100644
+index 0700a57..6572937 100644
 --- a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerLightningIdle_scalardeletingdestructor_00970470.cpp
 +++ b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerLightningIdle_scalardeletingdestructor_00970470.cpp
 @@ -1,17 +1,7 @@
@@ -1071,14 +1065,14 @@ index 0700a57..a3709b1 100644
 -}
 \ No newline at end of file
 +// CCreatureAction_SummonerLightningIdle, the scalar deleting destructor -- the compiler makes it: ~CCombatActionBase 0x0062E900 is called in place of the implicit destructor, then operator delete when bit 0 is set
-+// Leaf: ??_GCCreatureAction_SummonerLightningIdle@?A0x@@UAEPAXI@Z
++// Leaf: ??_GCCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00970470, 30 bytes, slot 0 of the class table 0x0129708C.
 +// File: the class is private to one source file: the anonymous namespace of ai_state_group_summoner_lightning_attack.obj (Ego_r.pdb; ?A0x0ef6cb01 in Ego_r, FableWin and
 +//   Ego_d.pdb, ?A0xe09fd86b in the RTTI of Fable.exe).
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerCharge_scalardeletingdestructor_00970490.cpp b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerCharge_scalardeletingdestructor_00970490.cpp
-index 029b0e4..886776b 100644
+index 029b0e4..789c96e 100644
 --- a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerCharge_scalardeletingdestructor_00970490.cpp
 +++ b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerCharge_scalardeletingdestructor_00970490.cpp
 @@ -1,17 +1,7 @@
@@ -1101,14 +1095,14 @@ index 029b0e4..886776b 100644
 -}
 \ No newline at end of file
 +// CCreatureAction_SummonerCharge, the scalar deleting destructor -- the compiler makes it: ~CCombatActionBase 0x0062E900 is called in place of the implicit destructor, then operator delete when bit 0 is set
-+// Leaf: ??_GCCreatureAction_SummonerCharge@?A0x@@UAEPAXI@Z
++// Leaf: ??_GCCreatureAction_SummonerCharge@?A0x0ef6cb01@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x00970490, 30 bytes, slot 0 of the class table 0x012971EC.
 +// File: the class is private to one source file: the anonymous namespace of ai_state_group_summoner_lightning_attack.obj (Ego_r.pdb; ?A0x0ef6cb01 in Ego_r, FableWin and
 +//   Ego_d.pdb, ?A0xe09fd86b in the RTTI of Fable.exe).
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
-index 5a78ba6..5da18b8 100644
+index 5a78ba6..de93bad 100644
 --- a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
 +++ b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
 @@ -1,40 +1,7 @@
@@ -1153,19 +1147,19 @@ index 5a78ba6..5da18b8 100644
 -    return this;
 -}
 +// CCreatureAction_SummonerChargeSuccess, the scalar deleting destructor -- the compiler makes it: ~CCombatActionBase 0x0062E900 is called in place of the implicit destructor, then operator delete when bit 0 is set
-+// Leaf: ??_GCCreatureAction_SummonerChargeSuccess@?A0x@@UAEPAXI@Z
++// Leaf: ??_GCCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x009704B0, 30 bytes, slot 0 of the class table 0x0129733C.
 +// File: the class is private to one source file: the anonymous namespace of ai_state_group_summoner_lightning_attack.obj (Ego_r.pdb; ?A0x0ef6cb01 in Ego_r, FableWin and
 +//   Ego_d.pdb, ?A0xe09fd86b in the RTTI of Fable.exe).
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Clone_009704d0.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Clone_009704d0.cpp
-index 55665e3..21e2c88 100644
+index 55665e3..558aa9f 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Clone_009704d0.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_Clone_009704d0.cpp
 @@ -1,24 +1,11 @@
  // CCreatureAction_SummonerLightningIdle::Clone() -- new CCreatureAction_SummonerLightningIdle(*this) with the implicit copy constructor inlined
-+// Leaf: ?Clone@CCreatureAction_SummonerLightningIdle@?A0x@@UBEPAVCCreatureActionBase@@XZ
++// Leaf: ?Clone@CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UBEPAVCCreatureActionBase@@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009704D0, oracle length 47 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -1195,12 +1189,12 @@ index 55665e3..21e2c88 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
-index 592616d..81a47fd 100644
+index 592616d..2483910 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
 @@ -1,24 +1,11 @@
  // CCreatureAction_SummonerCharge::Clone() -- new CCreatureAction_SummonerCharge(*this) with the implicit copy constructor inlined
-+// Leaf: ?Clone@CCreatureAction_SummonerCharge@?A0x@@EBEPAVCCreatureActionBase@@XZ
++// Leaf: ?Clone@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@EBEPAVCCreatureActionBase@@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970500, oracle length 47 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -1230,12 +1224,12 @@ index 592616d..81a47fd 100644
 +// TU: thin row of 0x00970240, which holds the functions of the namespace. No code of its own.
 +#include "../src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp"
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530.cpp
-index c282854..cd7a370 100644
+index c282854..eedb447 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerChargeSuccess_Clone_00970530.cpp
 @@ -1,24 +1,11 @@
  // CCreatureAction_SummonerChargeSuccess::Clone() -- new CCreatureAction_SummonerChargeSuccess(*this) with the implicit copy constructor inlined
-+// Leaf: ?Clone@CCreatureAction_SummonerChargeSuccess@?A0x@@EBEPAVCCreatureActionBase@@XZ
++// Leaf: ?Clone@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@EBEPAVCCreatureActionBase@@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970530, oracle length 47 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

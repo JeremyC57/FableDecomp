@@ -4,5 +4,5 @@
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C36760, 7 bytes.
 // Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C36770, slot 1 of the table 0x012B50E4. Class: libpk/CAmbientEmitterVisitors.h.
 // Naming (kit R1_VISITORS, 2026-12-24): the self was ??1T@@QAE@XZ.
-// Option S thin row: the unit of 0x00C362D0 emits this function.
-#include "../src/compiled/00/c3/CVtable012b50e4_CVtable012b50e4_00c362d0.cpp"
+// Thin row: the destructor is defined in the file of 0x00C363E0, included below; no code of its own.
+#include "../src/compiled/00/c3/CUnprovenPKAgent00c363e0_Post_00c363e0.cpp"

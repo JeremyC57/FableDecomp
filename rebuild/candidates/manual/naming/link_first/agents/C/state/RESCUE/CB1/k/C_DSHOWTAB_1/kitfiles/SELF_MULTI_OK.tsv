@@ -1,5 +1,0 @@
-symbol	address	reason
-??0CBaseRenderer@@QAE@ABU_GUID@@PBGPAUIUnknown@@PAJ@Z	00ca61d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind rows 0x012169C0, 0x012169C8 and 0x012169D3 have this line at HEAD; their parent 0x00CA61D0 gets its own with this kit.
-?Alloc@CMemAllocator@@MAEJXZ	00cac640	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x01217100 has this line at HEAD; its parent 0x00CAC640 gets its own with this kit.
-?CreateInstance@CMemAllocator@@SGPAVCUnknown@@PAUIUnknown@@PAJ@Z	00cac9d0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x01217140 has this line at HEAD; its parent 0x00CAC9D0 gets its own with this kit.
-?EnumMediaTypes@CBasePin@@UAGJPAPAUIEnumMediaTypes@@@Z	00cac170	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. The unwind row 0x012170A0 has this line at HEAD; its parent 0x00CAC170 gets its own with this kit.

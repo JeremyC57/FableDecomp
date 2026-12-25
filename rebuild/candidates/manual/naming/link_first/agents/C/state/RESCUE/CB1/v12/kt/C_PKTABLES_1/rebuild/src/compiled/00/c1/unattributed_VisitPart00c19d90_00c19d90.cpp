@@ -36,6 +36,14 @@ class PKCEventTriggers { public:   // LHA::CEventTriggers of the PDB; this table
     virtual int GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback);
 };
 
+CTextEventTriggerVisitor::~CTextEventTriggerVisitor()  // 0x00C19F00
+{
+}
+
+CNumericEventTriggerVisitor::~CNumericEventTriggerVisitor()  // 0x00C19F10
+{
+}
+
 int PKCEventTriggers::GetEventTriggers(LHA::CBank* bank, LHA::CEventTriggers::CCallback& callback)
 {
     PKCProtectionInstance lock(&g_lock_0143bb14);

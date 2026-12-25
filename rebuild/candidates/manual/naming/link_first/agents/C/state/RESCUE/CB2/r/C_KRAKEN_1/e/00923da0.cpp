@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRiseUp::FinishAction() -- set the flag byte +0x10 of the owner's interface-9 component, clear the owner's ImmuneToAttack bit, then the base FinishAction
-// Leaf: ?FinishAction@CCreatureAction_KrakenRiseUp@?A0x@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923DA0, length 100 bytes (+ int3 padding), vtable slot 4 of 0x01290594
 // (RTTI `?A0x29922355::CCreatureAction_KrakenRiseUp`; FableWin.pdb ?FinishAction@CCreatureAction_KrakenRiseUp@?A0xe2035276@@UAEXXZ).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, address CSE'd in ebx), CVectorMap::LowerBound

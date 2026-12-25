@@ -1,3 +1,0 @@
-# vtcmp2.sh KIT ROW...: step 6 words of HEAD's and the kit's built objects side by side (vtgate2.py, the kit's selves as extra names for the new object), only lines that differ or say BAD
-source /tmp/claude-0/s/912842151751/scratchpad/lanes/CB4/cb.sh; cd $S/wt_cb4_t; K=$1; shift; X=$L/r/vtcmp2.extra; tail -n +2 $L/in/$K/HAND.tsv | awk -F'\t' '$1==$4{print $1"\t"$3}' > $X
-for r in "$@"; do O=$L/b/$K/_work/obj; echo "== $r"; for x in head new; do e=; [ $x = new ] && e=$X; W=$PWD FABLE_ROOT=$PWD VTG_EXTRA=$e python3 -B $LT/coordinator/vtgate2.py $O/$r.$x.obj > $L/r/vtc.$x; done; echo HEAD; cut -c1-260 $L/r/vtc.head | head -12; echo NEW; cut -c1-260 $L/r/vtc.new | head -12; done

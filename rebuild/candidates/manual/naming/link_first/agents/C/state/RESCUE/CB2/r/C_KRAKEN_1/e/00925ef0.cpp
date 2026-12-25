@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRoarLoop::Clone() -- new CCreatureAction_KrakenRoarLoop(*this) with the implicit copy constructor inlined (base copy + one member at +0x114)
-// Leaf: ?Clone@CCreatureAction_KrakenRoarLoop@?A0x@@UBEPAVCCreatureActionBase@@XZ
+// Leaf: ?Clone@CCreatureAction_KrakenRoarLoop@?A0xe2035276@@UBEPAVCCreatureActionBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925EF0, oracle length 59 bytes.
 // Retail bytes:  push esi ; push edi ; push 0x118 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; mov dword ptr [esi],offset CCreatureAction_KrakenRoarLoop::`vftable' ; mov eax,[edi+0x114] ; mov [esi+0x114],eax ; pop edi ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
 // Virtual clone of a class that adds one dword member at +0x114 to its base: the implicit

@@ -1,0 +1,326 @@
+## 00401f30 obj_old
+00401f30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 2 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  1 BAD 0099a6a0 ?Close@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  RETAIL_LONGER next dword 0099a920 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 2 emitted (our table is short)
+GATE2 BAD
+## 00401f30 obj
+00401f30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 0040d350 obj_old
+0040d350.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 2 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  1 BAD 0099a6a0 ?Close@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  RETAIL_LONGER next dword 0099a920 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 2 emitted (our table is short)
+GATE2 BAD
+## 0040d350 obj
+0040d350.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00446be0 obj_old
+00446be0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 BAD 004016b0 ?v00@CDiskFileWin32@@UAEXXZ want ??_GCDiskFileWin32@@UAEPAXI@Z
+  1 BAD 0099a6a0 ?Open@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+00446be0.obj ??_7CGamePlayerInterface@@6B@ retail 01231bdc slots 1 BAD notes 0
+  0 OK 00449420 ??_ECGamePlayerInterface@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00446a30 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 1, 1 emitted (our table is short)
+GATE2 BAD
+## 00446be0 obj
+00446be0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00446be0.obj ??_7CGamePlayerInterface@@6B@ retail 01231bdc slots 2 OK notes 0
+  0 OK 00449420 ??_ECGamePlayerInterface@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 004fe030 obj_old
+004fe030.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 004fe030 obj
+004fe030.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00501d30 obj_old
+00501d30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+00501d30.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+GATE2 BAD
+## 00501d30 obj
+00501d30.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00501d30.obj ??_7CStringParser@@6B@ retail 0122d874 slots 1 OK notes 0
+  0 OK 004047d0 ??_ECStringParser@@UAEPAXI@Z ??_G bytes EQ (56)
+GATE2 OK
+## 006f9be0 obj_old
+006f9be0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 006f9be0 obj
+006f9be0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 0071b840 obj_old
+0071b840.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 0071b840 obj
+0071b840.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 0071c360 obj_old
+0071c360.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 0071c360 obj
+0071c360.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00885f50 obj_old
+00885f50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  2 BAD 0099a920 ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z want ?Close@CDiskFileWin32@@UAEXXZ
+  3 BAD 0099a960 ?Close@CDiskFileWin32@@UAEXXZ want ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+00885f50.obj ??_7CSurface@@6B@ retail 0122f84c slots 2 BAD notes 0
+  0 BAD 0041c9c0 ?v00@CSurface@@UAEXXZ want ??_ECSurface@@UAEPAXI@Z;??_GCSurface@@UAEPAXI@Z
+  1 BAD retail slot 0132d484 is not a code address in .text (our vftable longer than retail?)
+  RETAIL_LONGER next dword 00429847 is a manifest function start
+GATE2 BAD
+## 00885f50 obj
+00885f50.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00885f50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+00885f50.obj ??_7CSurface@@6B@ retail 0122f84c slots 1 OK notes 0
+  0 OK 0041c9c0 ??_ECSurface@@UAEPAXI@Z ??_G bytes EQ (36)
+GATE2 OK
+## 009a7720 obj_old
+009a7720.obj ??_7CAFile@@6B@ retail 0122eccc slots 1 BAD notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+009a7720.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 009a7720 obj
+009a7720.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009a7720.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009cbc50 obj_old
+009cbc50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  2 BAD 0099a920 ?GetFileInformation@CDiskFileWin32@@UAE?AVCFileInformation@@XZ want ?Close@CDiskFileWin32@@UAEXXZ
+  3 BAD 0099a960 ?Close@CDiskFileWin32@@UAEXXZ want ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 009cbc50 obj
+009cbc50.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009cbc50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009cc9f0 obj_old
+009cc9f0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  2 BAD 0099a920 ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z want ?Close@CDiskFileWin32@@UAEXXZ
+  3 BAD 0099a960 ?Close@CDiskFileWin32@@UAEXXZ want ?Read@CDiskFileWin32@@UAEXPAXJPAVCASuspendableProcess@@@Z
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 009cc9f0 obj
+009cc9f0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009cc9f0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009cdf50 obj_old
+009cdf50.obj ??_7CAFile@@6B@ retail 0122eccc slots 3 BAD notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+009cdf50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 009cdf50 obj
+009cdf50.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009cdf50.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009d4ce0 obj_old
+009d4ce0.obj ??_7CAFile@@6B@ retail 0122eccc slots 1 BAD notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+009d4ce0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 009d4ce0 obj
+009d4ce0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009d4ce0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009e9330 obj_old
+009e9330.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 5 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099abf0 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 5 emitted (our table is short)
+GATE2 BAD
+## 009e9330 obj
+009e9330.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009e94a0 obj_old
+009e94a0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 009e94a0 obj
+009e94a0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009ec890 obj_old
+009ec890.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 009ec890 obj
+009ec890.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+009ec890.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 009f5c80 obj_old
+009f5c80.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 2 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  1 BAD 0099a6a0 ?Close@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  RETAIL_LONGER next dword 0099a920 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 2 emitted (our table is short)
+009f5c80.obj ??_7CInputManager@@6B@ retail 0129c79c slots 1 BAD notes 0
+  0 OK 009f6fc0 ??_ECInputManager@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 009f4e70 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 2, 1 emitted (our table is short)
+GATE2 BAD
+## 009f5c80 obj
+009f5c80.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+009f5c80.obj ??_7CInputManager@@6B@ retail 0129c79c slots 3 OK notes 0
+  0 OK 009f6fc0 ??_ECInputManager@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 009f5e10 obj_old
+009f5e10.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 009f5e10 obj
+009f5e10.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00a382e0 obj_old
+00a382e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  1 BAD 0099a6a0 ?Close@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  2 BAD 0099a920 ?Write@CDiskFileWin32@@UAEXPBXJPAVCASuspendableProcess@@@Z want ?Close@CDiskFileWin32@@UAEXXZ
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 00a382e0 obj
+00a382e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00a39010 obj_old
+00a39010.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 00a39010 obj
+00a39010.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00a39010.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00a5b260 obj_old
+00a5b260.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  1 BAD 0099a6a0 ?Close@CDiskFileWin32@@UAEXXZ want ?Open@CDiskFileWin32@@UAEXABVCWideString@@JK@Z;?Open@CDiskFileWin32@@UAEXABVCWideString@@W4FileAccessType@@K@Z
+  2 BAD 0099a920 ?Clone@CDiskFileWin32@@UBEPAVCAFile@@XZ want ?Close@CDiskFileWin32@@UAEXXZ
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 00a5b260 obj
+00a5b260.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00a60aa0 obj_old
+00a60aa0.obj ??_7CAFile@@6B@ retail 0122eccc slots 1 BAD notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00a60aa0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 00a60aa0 obj
+00a60aa0.obj ??_7CAFile@@6B@ retail 0122eccc slots 16 OK notes 0
+  0 OK 004192b0 ??_ECAFile@@UAEPAXI@Z ??_G bytes EQ (30)
+00a60aa0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00ae8680 obj_old
+00ae8680.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 00ae8680 obj
+00ae8680.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00aeac90 obj_old
+00aeac90.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 3 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099a960 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 3 emitted (our table is short)
+GATE2 BAD
+## 00aeac90 obj
+00aeac90.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK
+## 00b2c8e0 obj_old
+00b2c8e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 4 BAD notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+  RETAIL_LONGER next dword 0099aa90 is a manifest function start
+  RTTI_SLOTS the RTTI manifest lists a code slot 15, 4 emitted (our table is short)
+GATE2 BAD
+## 00b2c8e0 obj
+00b2c8e0.obj ??_7CDiskFileWin32@@6B@ retail 0122d06c slots 16 OK notes 0
+  0 OK 004016b0 ??_ECDiskFileWin32@@UAEPAXI@Z ??_G bytes EQ (51)
+GATE2 OK

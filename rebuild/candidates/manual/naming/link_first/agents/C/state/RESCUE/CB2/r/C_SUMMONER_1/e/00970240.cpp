@@ -1,5 +1,5 @@
 // CCreatureAction_SummonerLightningIdle::CCreatureAction_SummonerLightningIdle(CThingCreatureBase& creature) -- the base CCombatActionBase(creature, 50, an empty CSoundPair), then this class's vtable
-// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x@@QAE@AAVCThingCreatureBase@@@Z
+// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970240, oracle length 50 bytes.
 // Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0x32 ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset vftable ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
 // Combat-action constructor: the base @ 0x00858030 takes the creature, the action code 50 (0x32)
@@ -24,21 +24,15 @@
 #define FABLE_RETAIL_CTHINGCREATUREBASE
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
-#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
-#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
-#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
-#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
+#define FABLE_RETAIL_KRAKEN_ROAR
 #define FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL
 #define FABLE_RETAIL_CAISTATEGROUPBASE
 #define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

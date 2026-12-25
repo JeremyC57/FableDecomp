@@ -1,5 +1,7 @@
 0074dd20	CCombatActionBase CCreatureAction_UndeadIdleUnderground CSoundPair	-	-	../src/compiled/00/8e/CCreatureActionUndeadReturnToEarth_FinishAction_008ec700.cpp
 0074ddf0	CCombatActionBase CCreatureAction_OnGenerate	-	-	../src/compiled/00/8a/CGameScriptInterface_CreateCreature_008a9100.cpp
+007ed0a0	CCreatureActionBase CCreatureAction_AlertToPlayer	CTCActionUseBase CTCCarriedActionUseBase CTCCarriedActionUseDrop CTCCarrying CThingAICreature	-	engine/CCreatureActionBase.h engine/CCreatureAction_DropWeapon.h
+007ed420	CCreatureActionBase CCreatureAction_007ed420	-	-	../src/compiled/00/7e/CTCCarriedActionUseGoldBag_OnActionUse_007ed560.cpp
 00855c40	CCombatActionBase CCreatureAction_BlockCounter CSoundPair CThingCreatureBase	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BlockCounter.h engine/CThingCreatureBase.h stlport/fable_containers.h
 00855db0	CCombatActionBase CCreatureAction_BlockCounter	-	-	../src/compiled/00/85/CCreatureActionBlockCounter_CCreatureActionBlockCounter_00855c40.cpp
 0085b8a0	C	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureActionHeroJump.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
@@ -39,6 +41,7 @@
 008e8de0	CBaseIntelligentPointer CBase_0062f3b0 CCreatureAction_BriarRoseInvulnerableTeleport CIntelligentPointer	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BriarRoseInvulnerableTeleport.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ec210	-	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_UndeadIdleUnderground.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 008ec700	CBaseIntelligentPointer CCombatActionBase CCreatureAction_UndeadIdleUnderground CCreatureAction_UndeadReturnToEarth CIntelligentPointer CSoundPair CThingCreatureBase	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_UndeadIdleUnderground.h engine/CCreatureAction_UndeadReturnToEarth.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
+00933bb0	CCreatureActionBase CCreatureAction_AlertToPlayer	CAIBrain CAIStateGroupBase CAIStateGroup_MinionMotherProtectFamily	-	engine/CCreatureActionBase.h engine/CCreatureAction_CallSpouseHome.h
 00953750	CCombatActionBase CCreatureActionBase CCreatureAction_DragonFireBlastBase CCreatureAction_DragonFireBlastForward	-	-	../src/compiled/00/95/CCreatureActionDragonFireBlastForward_scalardeletingdestructor_00953a00.cpp
 00953eb0	CCreatureAction_DragonFireBlastBase CCreatureAction_DragonFireBlastForward	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_DragonFireBlastForward.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 00957170	-	-	-	-
@@ -47,6 +50,11 @@
 00957400	CBaseIntelligentPointer CBase_0062f3b0 CCreatureAction_BriarRoseIntoInvulnerable CIntelligentPointer	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BriarRoseIntoInvulnerable.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 00957480	CBaseIntelligentPointer CBase_0062f3b0 CCreatureAction_BriarRoseForcePush CIntelligentPointer	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BriarRoseForcePush.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 009619c0	-	-	-	engine/CCreatureActionBase.h fable_string.h stlport/fable_containers.h
+00967b40	CCreatureActionBase CCreatureAction_FillTankardFromJug CCreatureAction_PutDownJug	CAIBrain CAIStateGroupBase CAIStateGroup_TavernServer CMainGameComponent CTCJug CTCTavernTankard CWorld	-	engine/CCreatureActionBase.h engine/CCreatureAction_StartFillingTankard.h engine/CCreatureAction_StopFillingTankard.h
 00974110	-	-	-	-
+009810b0	CCreatureAction_SendMessage	CAIFilter_NoOtherYellForHelp	-	engine/CCreatureAction_SendMessage.h engine/CMessageEventDef.h
+00982210	CCreatureAction_SendMessage	-	-	engine/CCreatureAction_SendMessage.h engine/CMessageEventDef.h
+00982550	CCreatureActionBase CCreatureAction_SendMessage CSharedPointer SSharedBlock	-	-	../src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
+00982750	CBaseIntelligentPointer CCreatureActionBase CCreatureAction_SendMessage CDefPointer CIntelligentPointer CMessageEventDef	-	-	engine/CCreatureActionBase.h engine/CCreatureAction_SendMessage.h engine/CMessageEventDef.h engine/CThing.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 00982c10	CCharString CCombatActionBase CCreatureAction_BeetleTakeOff CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BeetleTakeOff.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h
 00982c70	CCharString CCombatActionBase CCreatureAction_BeetleLand CSoundPair	-	-	engine/CCombatActionBase.h engine/CCreatureActionBase.h engine/CCreatureAction_BeetleLand.h engine/CThingCreatureBase.h fable_string.h stlport/fable_containers.h

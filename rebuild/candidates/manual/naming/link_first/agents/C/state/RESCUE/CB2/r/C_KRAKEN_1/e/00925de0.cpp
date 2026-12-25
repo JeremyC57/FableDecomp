@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackOutOf::Clone() -- new CCreatureAction_KrakenLowAttackOutOf(*this) with the implicit copy constructor inlined
-// Leaf: ?Clone@CCreatureAction_KrakenLowAttackOutOf@?A0x@@UBEPAVCCreatureActionBase@@XZ
+// Leaf: ?Clone@CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@UBEPAVCCreatureActionBase@@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925DE0, oracle length 47 bytes.
 // Retail bytes:  push esi ; push edi ; push 0x114 ; mov edi,ecx ; call operator new ; mov esi,eax ; add esp,4 ; test esi,esi ; je N ; push edi ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase(const CCombatActionBase&) ; pop edi ; mov dword ptr [esi],offset CCreatureAction_KrakenLowAttackOutOf::`vftable' ; mov eax,esi ; pop esi ; ret ; N: pop edi ; xor eax,eax ; pop esi ; ret
 // Virtual clone of a class that adds no data to its base: the implicit copy constructor is

@@ -32,6 +32,7 @@ sw,new=swlist.swl('C_ACTION_6'); g=collections.OrderedDict()
 def what(h,s):
     if '_VT_' in s: return 'the whole list of virtual functions, in the order of the FableWin.pdb class record; declarations only'
     if s.endswith('COPYCTOR') or s.endswith('COPY_CTOR'): return 'declares the copy constructor'
+    if s.endswith('_CTOR_BODY'): return 'the constructor with its body in the class'
     if s.endswith('INLINE_CTOR'): return 'the constructor with its body in the class'
     if s.endswith('_CTOR'): return 'declares the constructor'
     if s.endswith('_CONSTRUCTORS'): return 'declares the constructors of the class (and Clone where the class had none)'
@@ -90,6 +91,8 @@ The constructor, the copy constructor, the deleting destructor and Clone of the 
 **Two constructors become thin rows.** 0x008BD220 (CCreatureAction_ReleaseAndLoopDivineWrathSpell) and 0x008BD390 (CCreatureAction_ReleaseAndLoopUnholyPowerSpell) hold the constructor of their base class expanded in place. Ego_r.pdb and FableWin.pdb have base and derived constructor in one object, creature_action_will.obj. So the files of the base constructors 0x008BD170 and 0x008BD2E0 hold both functions now, in the order of Fable.exe, and the two rows include them. No constructor is inline in a header, and no home changes its kind.
 
 **Right name against the old home name.** The rows call two constructors of CCombatActionBase by their PDB names: 0x00857F30 `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z` and 0x00857E40 `??0CCombatActionBase@@IAE@J@Z`. The homes still have old names; C_SIG_4 gives them these.
+
+**Three callers join because they used the name of another class.** 0x007ED0A0 (CTCCarriedActionUseDrop::OnActionUse) calls 0x007ECFD0 and 0x00933BB0 (CAIStateGroup_MinionMotherProtectFamily::Update) calls 0x00933CC0; both named it the constructor of CCreatureAction_AlertToPlayer. 0x00967B40 (CAIStateGroup_TavernServer::FillTankard) calls 0x00842A80 and 0x00842AF0 as FillTankardFromJug and PutDownJug. C_ACTION_5 has the class tables that these constructors store; they belong to CCreatureAction_DropWeapon, CCreatureAction_CallSpouseHome, CCreatureAction_StartFillingTankard and CCreatureAction_StopFillingTankard. The three rows take the classes from the shared headers now.
 
 **Tests.** Two tests change, because each called the stand-in that its row had before. The test of 0x0085BAF0 calls CCreatureActionHeroJump::FinishAction now and checks the same: one call of GetPItem, then one of the base's FinishAction. The test of 0x0085B8A0 had a copy of the function in itself; it calls the row's IsPreventingNormalMovement now and checks the same two cases. The other tests are unchanged. Every row's test was run with the new text and passes.
 

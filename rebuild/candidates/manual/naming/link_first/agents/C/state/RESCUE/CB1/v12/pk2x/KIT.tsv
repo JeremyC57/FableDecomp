@@ -1,0 +1,3 @@
+address	family	kind	side	route	target_spelling	owner_rows	flags
+00c31e80	C_PKTABLES_1	self	self	hand_port	??1IDataStream@@UAE@XZ	00c31e80	
+00c31e90	C_PKTABLES_1	self	self	hand_port	??_GIDataStream@@UAEPAXI@Z	00c31e90	

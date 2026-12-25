@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenHighAttackOutOf::CCreatureAction_KrakenHighAttackOutOf(CThingCreatureBase&) -- base CCombatActionBase(creature, 150, zeroed CSoundPair), then animation "OUT_OF_ATTACK_HIGH"
-// Leaf: ??0CCreatureAction_KrakenHighAttackOutOf@?A0x@@QAE@AAVCThingCreatureBase@@@Z
+// Leaf: ??0CCreatureAction_KrakenHighAttackOutOf@?A0xe2035276@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925820, oracle length 90 bytes.
 // Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0x96 ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; push -1 ; push offset lit ; lea ecx,[esp+18h] ; mov dword ptr [esi],offset vftable ; call CCharString::CCharString ; lea edx,[esp+10h] ; push edx ; mov ecx,esi ; call SetAnimationName ; lea ecx,[esp+10h] ; call CCharString::~CCharString ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
 // Combat-action constructor: the base @ 0x00858030 takes the creature, the action code 150 (0x96)

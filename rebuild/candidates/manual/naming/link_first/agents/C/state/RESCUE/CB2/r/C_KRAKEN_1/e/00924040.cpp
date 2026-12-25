@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackLoop::FrameUpdate() -- unless already interrupted, finish the action (virtual FinishAction) once the kraken reports its target hit; then the base FrameUpdate
-// Leaf: ?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@?A0x@@UAEXXZ
+// Leaf: ?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924040, length 117 bytes (+ int3 padding), vtable slot 56 of 0x01290C64
 // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackLoop`; FableWin.pdb ?FrameUpdate@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UAEXXZ).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (inlined

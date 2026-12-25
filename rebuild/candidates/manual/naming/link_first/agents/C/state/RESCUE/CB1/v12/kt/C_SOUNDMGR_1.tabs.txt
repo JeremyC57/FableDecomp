@@ -76,18 +76,56 @@ GATE2 BAD
 ## 00a3ef00 obj
 00a3ef00.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
   0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
-00a3ef00.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 BAD notes 0
+00a3ef00.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
   0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
-  1 BAD 00a3f960 ?Malloc@CBBBSoundAllocator@@UAEPAXI@Z want ?vfunc_1@CBBBSoundAllocator@@QAEPAXPAX@Z
-  2 BAD 00a3f970 ?Free@CBBBSoundAllocator@@UAEXPAX@Z want ?CBBBSoundAllocator_FreeArgument_00a3f970@@YGXPAX@Z
-00a3ef00.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 BAD notes 0
+00a3ef00.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 OK notes 0
   0 OK 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
-  1 BAD 00a3f990 ?Malloc@CBBBSoundPhysicalAllocator@@UAEPAXI@Z want ?vfunc_1@CBBBSoundPhysicalAllocator@@QAEPAXPAX@Z
-  2 BAD 00a3f9a0 ?Free@CBBBSoundPhysicalAllocator@@UAEXPAX@Z want ?CBBBSoundPhysicalAllocator_FreeArgument_00a3f9a0@@YGXPAX@Z
 00a3ef00.obj ??_7CLHFileManager@@6B@ retail 0129d2b4 slots 2 OK notes 0
 00a3ef00.obj ??_7CSoundManagerLH@@6B@ retail 0129d2c4 slots 54 OK notes 0
   0 OK 00a41a50 ??_ECSoundManagerLH@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK
+## 00a3f960 obj_old
+GATE2 OK
+## 00a3f960 obj
+GATE2 OK
+## 00a3f970 obj_old
+GATE2 OK
+## 00a3f970 obj
+GATE2 OK
+## 00a3f990 obj_old
+GATE2 OK
+## 00a3f990 obj
+GATE2 OK
+## 00a3f9a0 obj_old
+GATE2 OK
+## 00a3f9a0 obj
+GATE2 OK
+## 00a3f9c0 obj_old
+00a3f9c0.obj ??_7CAllocator@@6B@ retail 0129d264 slots 1 BAD notes 0
+  BOUND 0129d264 from the landed bindings; stored by the instruction at 00a3e280, 00a3e298, 00a3e312
+  BAD the type descriptor in front of 0129d264 names CAllocator@LHA@@
+  0 OK 00a3e290 ??_ECAllocator@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
 GATE2 BAD
+## 00a3f9c0 obj
+00a3f9c0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3f9c0.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
+  0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
+## 00a3f9e0 obj_old
+00a3f9e0.obj ??_7CAllocator@@6B@ retail 0129d264 slots 1 BAD notes 0
+  BOUND 0129d264 from the landed bindings; stored by the instruction at 00a3e280, 00a3e298, 00a3e312
+  BAD the type descriptor in front of 0129d264 names CAllocator@LHA@@
+  0 OK 00a3e290 ??_ECAllocator@@UAEPAXI@Z ??_G by name
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00a3f9e0 obj
+00a3f9e0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
+  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
+00a3f9e0.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 OK notes 0
+  0 OK 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
+GATE2 OK
 ## 00a3ff60 obj_old
 GATE2 OK
 ## 00a3ff60 obj
@@ -123,17 +161,17 @@ GATE2 BAD
 ## 00aab980 obj
 00aab980.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
   0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
-00aab980.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
-  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00aab980.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
 ## 00aab9a0 obj_old
 GATE2 OK
 ## 00aab9a0 obj
 00aab9a0.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
   0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
-00aab9a0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
-  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00aab9a0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
 ## 00aac4f0 obj_old
 00aac4f0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 0
   0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
@@ -142,6 +180,8 @@ GATE2 BAD
   RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
 GATE2 BAD
 ## 00aac4f0 obj
+00aac4f0.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
 00aac4f0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
   0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
 GATE2 OK
@@ -154,9 +194,9 @@ GATE2 BAD
 ## 00aac530 obj
 00aac530.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
   0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
-00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
-  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00aac530.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
 ## 00aac580 obj_old
 00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 1
   0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
@@ -167,9 +207,9 @@ GATE2 BAD
 ## 00aac580 obj
 00aac580.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
   0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
-00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 BAD notes 1
-  0 BAD 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00aac580.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
+  0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
+GATE2 OK
 ## 00aacea0 obj_old
 00aacea0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 2 BAD notes 0
   0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
@@ -178,6 +218,8 @@ GATE2 BAD
   RTTI_SLOTS the RTTI manifest lists a code slot 24, 2 emitted (our table is short)
 GATE2 BAD
 ## 00aacea0 obj
+00aacea0.obj ??_7CASoundEmitter@@6B@ retail 0129e684 slots 25 OK notes 0
+  0 OK 00aab9a0 ??_ECASoundEmitter@@UAEPAXI@Z ??_G bytes EQ (30)
 00aacea0.obj ??_7CSoundEmitterLH@@6B@ retail 0129e6ec slots 25 OK notes 0
   0 OK 00aacea0 ??_ECSoundEmitterLH@@UAEPAXI@Z ??_G bytes EQ (70)
 GATE2 OK
@@ -190,12 +232,16 @@ GATE2 BAD
 ## 00aacf40 obj
 00aacf40.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
   0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aacf40.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
 GATE2 OK
 ## 00aacf70 obj_old
 GATE2 OK
 ## 00aacf70 obj
 00aacf70.obj ??_7CASoundReceiver@@6B@ retail 0129e754 slots 5 OK notes 0
   0 OK 00aacf70 ??_ECASoundReceiver@@UAEPAXI@Z ??_G bytes EQ (30)
+00aacf70.obj ??_7CSoundReceiverLH@@6B@ retail 0129e76c slots 5 OK notes 0
+  0 OK 00aad0d0 ??_ECSoundReceiverLH@@UAEPAXI@Z ??_G bytes EQ (30)
 GATE2 OK
 ## 00aacf90 obj_old
 GATE2 OK
@@ -299,9 +345,9 @@ GATE2 BAD
 ## 00add380 obj
 00add380.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
   4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
-00add380.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
-  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00add380.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK
 ## 00add4a0 obj_old
 00add4a0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
   4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
@@ -311,9 +357,9 @@ GATE2 BAD
 ## 00add4a0 obj
 00add4a0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 5 OK notes 0
   4 OK 00add0e0 ??_ECFile@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
-00add4a0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 BAD notes 1
-  4 BAD 00add5f0 ??_ECLHFile@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (30; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)
-GATE2 BAD
+00add4a0.obj ??_7CLHFile@@6B@ retail 0129f094 slots 5 OK notes 0
+  4 OK 00add5f0 ??_ECLHFile@@UAEPAXI@Z ??_G bytes EQ (86)
+GATE2 OK
 ## 00add5f0 obj_old
 00add5f0.obj ??_7CFile@LHA@@6B@ retail 0129f06c slots 1 BAD notes 1
   0 BAD 00bfea08 ??_ECFile@LHA@@UAEPAXI@Z NOTE ??_G bytes NEQ vs the retail slot (31; NOTE for template helpers only, BAD otherwise; ruling 9 allows ??_G names; the copy is pk_all's to judge)

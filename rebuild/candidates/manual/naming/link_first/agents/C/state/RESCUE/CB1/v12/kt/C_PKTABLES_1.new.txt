@@ -1,8 +1,4 @@
 00a3e290.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
-00a3f9c0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
-00a3f9c0.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
-00a3f9e0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
-00a3f9e0.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 OK notes 0
 00c09b40.obj ??_7CVtable_012b1aa8@@6B@ retail 012b1aa8 slots 2 OK notes 0
 00c0a100.obj ??_7CVtable_012b1c90@@6B@ retail 012b1c90 slots 2 OK notes 0
 00c16620.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
@@ -14,7 +10,11 @@
 00c19d90.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
 00c19d90.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
 00c19f00.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+00c19f00.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
+00c19f00.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
 00c19f10.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
+00c19f10.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
+00c19f10.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
 00c19f20.obj ??_7CItemVisitor@@6B@ retail 012b260c slots 2 OK notes 0
 00c19f20.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
 00c19f20.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
@@ -61,8 +61,6 @@
 00c2bf70.obj ??_7CVtable_012b44a8@@6B@ retail 012b44a8 slots 2 OK notes 0
 00c2cd70.obj ??_7CVtable_012b465c@@6B@ retail 012b465c slots 2 OK notes 0
 00c30a70.obj ??_7CVtable_012b4c20@@6B@ retail 012b4c20 slots 2 OK notes 0
-00c31e80.obj ??_7IDataStream@@6B@ retail 012b4e00 slots 2 OK notes 0
-00c31e90.obj ??_7IDataStream@@6B@ retail 012b4e00 slots 2 OK notes 0
 00c32fc0.obj ??_7CAudioFile@@6B@ retail 012b4f38 slots 5 OK notes 0
 00c32fc0.obj ??_7CDefaultAudioFile@@6B@ retail 012b4f4c slots 5 OK notes 0
 00c33000.obj ??_7CAudioFile@@6B@ retail 012b4f38 slots 5 OK notes 0
@@ -78,6 +76,7 @@
 00c33170.obj ??_7CSalBufferBase@@6B@ retail 012b4f74 slots 4 OK notes 0
 00c331a0.obj ??_7CSalBuffer@@6B@ retail 012b4f84 slots 4 OK notes 0
 00c34710.obj ??_7StreamReader@@6B@ retail 012b4f9c slots 4 OK notes 0
+00c34780.obj ??_7CPKRiffReader@@6B@ retail 012b4fac slots 4 OK notes 0
 00c34780.obj ??_7StreamReader@@6B@ retail 012b4f9c slots 4 OK notes 0
 00c34790.obj ??_7CPKRiffReader@@6B@ retail 012b4fac slots 4 OK notes 0
 00c34790.obj ??_7StreamReader@@6B@ retail 012b4f9c slots 4 OK notes 0

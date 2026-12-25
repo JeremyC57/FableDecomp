@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenReturnToWater::Initialise() -- base Initialise, add creature mode 0x54 through the owner's mode manager, clear the flag byte +0x10 of the owner's interface-9 component and set the owner's ImmuneToAttack bit
-// Leaf: ?Initialise@CCreatureAction_KrakenReturnToWater@?A0x@@UAEXXZ
+// Leaf: ?Initialise@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923E10, length 175 bytes (+ int3 padding), vtable slot 12 of 0x012906F4
 // (RTTI `?A0x29922355::CCreatureAction_KrakenReturnToWater`; FableWin.pdb ?Initialise@CCreatureAction_KrakenReturnToWater@?A0xe2035276@@UAEXXZ).
 // Callees: CCombatActionBase::Initialise @ 0x00857520 (first), CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8,

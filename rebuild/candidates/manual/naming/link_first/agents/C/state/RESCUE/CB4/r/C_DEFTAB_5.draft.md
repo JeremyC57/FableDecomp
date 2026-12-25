@@ -8,7 +8,20 @@ Account C kit (builder CB4), built from the edits of orders 2 and 3 of the list 
 
 1. **Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01230BA0 `CDefPointeeBase` | 10 | 1 slot | right | 0x00433F90 0x00434240 0x004343F0 0x00434660 0x0044C368 0x0044C5E9 0x0044F969 0x0044F98D 0x0044FEC7 0x0044FEEB 0x004D324B 0x004D40FE 0x004D4E66 0x004D6239 0x004D7A0F 0x004D7B5B 0x004D7B7F 0x004D8482 0x004D84A6 0x004D88FC 0x004D8920 0x004D9465 0x004D9489 0x004DA7AD 0x004DA7D1 |
+| 0x01230BCC `CDefClassBase` | 25 | 1 slot | right | 0x00433F90 0x00434240 0x004343F0 0x00434660 |
+| 0x01230CBC `CParentDefClassBase` | 25 | 1 slot | right | 0x00433F90 0x00434240 0x004343F0 0x00434660 |
+| 0x0123118C `CEngineDef` | 25 | 1 slot | right | 0x00433F90 0x004343F0 |
+| 0x0123125C `CConfigOptionsDefaultsDef` | 25 | 1 slot | right | 0x00434240 0x00434660 |
+| 0x0123227C `CContextSensitiveItemDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C368 0x0044F969 0x0044F98D |
+| 0x01232814 `CDragonActionHoverDef` | 25 | 1 slot, 1 unnamed | right | 0x0044C5E9 0x0044FEC7 0x0044FEEB |
+| 0x0123A61C `CBuyHouseDef` | 25 | 1 slot, 1 unnamed | right | 0x004D324B 0x004D7B5B 0x004D7B7F |
+| 0x0123B74C `CStockItemDef` | 25 | 1 slot, 1 unnamed | right | 0x004D40FE 0x004D8482 0x004D84A6 |
+| 0x0123C514 `COccupiableDef` | 25 | 1 slot, 1 unnamed | right | 0x004D4E66 0x004D88FC 0x004D8920 |
+| 0x0123DFBC `CCameraCollisionDef` | 25 | 1 slot, 1 unnamed | right | 0x004D6239 0x004D9465 0x004D9489 |
+| 0x0123E854 `CVillageMemberDef` | 25 | 1 slot, 1 unnamed | right | 0x004D7A0F 0x004DA7AD 0x004DA7D1 |
 
 2. **Constructor and deleting destructor are thin rows on the unit of `Alloc`** (Option S, owner ruling of 2026-11-24): they have no code of their own. Both PDBs mark the default constructor of each class as compiler-generated in the type records (rule R1, owner, 2026-12-06).
 
@@ -95,7 +108,7 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+No line had to be corrected.
 
 **Open, as at HEAD.** The definition classes without a shared header follow later.
 

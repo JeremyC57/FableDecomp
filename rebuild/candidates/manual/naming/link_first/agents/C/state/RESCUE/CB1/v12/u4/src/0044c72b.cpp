@@ -22,6 +22,7 @@
 #pragma optimize("s", on)
 #pragma optimize("y", off)
 #define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CRESOURCELIST

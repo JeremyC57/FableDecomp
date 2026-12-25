@@ -7,6 +7,10 @@
 // a description; the open callee's label (CCompressorZlib::ParseWaveHeader) is propagated.
 #include "libpk/CPKRiffReader.h"
 
+CPKRiffReader::~CPKRiffReader()  // 0x00C34780
+{
+}
+
 long __fastcall ReadChunkExtent_00c347b0(void* first, void* second, long* outStart, long* outEnd)
 {
     CPKRiffReader chunk;

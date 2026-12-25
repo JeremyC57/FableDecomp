@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackInto::OnAnimationLoaded() -- base OnAnimationLoaded, then ActionTime = three quarters of TotalTime
-// Leaf: ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0x@@UAEXXZ
+// Leaf: ?OnAnimationLoaded@CCreatureAction_KrakenLowAttackInto@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923CD0, length 32 bytes. OnAnimationLoaded is vtable slot 68 (protected `MAE`); the base is called directly here.
 // Callees: CCombatActionBase::OnAnimationLoaded @ 0x00859EF0 (direct base call).
 // Shape: `lea eax,[eax+eax*2]` then the signed divide-by-4 sequence (`cdq ; and edx,3 ; add ; sar 2`): a long `* 3 / 4`.
@@ -22,6 +22,7 @@
 #define FABLE_RETAIL_CTHINGAICREATURE
 #define FABLE_RETAIL_CTHINGAICREATURE_IMMUNETOATTACK
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
 #define FABLE_RETAIL_IS_THING_ALIVE
@@ -30,6 +31,7 @@
 #define FABLE_RETAIL_CCREATUREACTIONBASE
 #define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 #define FABLE_RETAIL_CCREATUREACTIONBASE_ACCESSORS
+#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
 #define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
 #define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE

@@ -9,48 +9,6 @@ GATE2 BAD
 00a3e290.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
   0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
 GATE2 OK
-## 00a3f960 obj_old
-GATE2 OK
-## 00a3f960 obj
-GATE2 OK
-## 00a3f970 obj_old
-GATE2 OK
-## 00a3f970 obj
-GATE2 OK
-## 00a3f990 obj_old
-GATE2 OK
-## 00a3f990 obj
-GATE2 OK
-## 00a3f9a0 obj_old
-GATE2 OK
-## 00a3f9a0 obj
-GATE2 OK
-## 00a3f9c0 obj_old
-00a3f9c0.obj ??_7CAllocator@@6B@ retail 0129d264 slots 1 BAD notes 0
-  BOUND 0129d264 from the landed bindings; stored by the instruction at 00a3e280, 00a3e298, 00a3e312
-  BAD the type descriptor in front of 0129d264 names CAllocator@LHA@@
-  0 OK 00a3e290 ??_ECAllocator@@UAEPAXI@Z ??_G by name
-  RETAIL_LONGER next dword 00bfea08 is a manifest function start
-GATE2 BAD
-## 00a3f9c0 obj
-00a3f9c0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
-  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
-00a3f9c0.obj ??_7CBBBSoundAllocator@@6B@ retail 0129d294 slots 3 OK notes 0
-  0 OK 00a3f9c0 ??_ECBBBSoundAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
-GATE2 OK
-## 00a3f9e0 obj_old
-00a3f9e0.obj ??_7CAllocator@@6B@ retail 0129d264 slots 1 BAD notes 0
-  BOUND 0129d264 from the landed bindings; stored by the instruction at 00a3e280, 00a3e298, 00a3e312
-  BAD the type descriptor in front of 0129d264 names CAllocator@LHA@@
-  0 OK 00a3e290 ??_ECAllocator@@UAEPAXI@Z ??_G by name
-  RETAIL_LONGER next dword 00bfea08 is a manifest function start
-GATE2 BAD
-## 00a3f9e0 obj
-00a3f9e0.obj ??_7CAllocator@LHA@@6B@ retail 0129d264 slots 3 OK notes 0
-  0 OK 00a3e290 ??_ECAllocator@LHA@@UAEPAXI@Z ??_G bytes EQ (31)
-00a3f9e0.obj ??_7CBBBSoundPhysicalAllocator@@6B@ retail 0129d2a4 slots 3 OK notes 0
-  0 OK 00a3f9e0 ??_ECBBBSoundPhysicalAllocator@@UAEPAXI@Z ??_G bytes EQ (31)
-GATE2 OK
 ## 00c09b40 obj_old
 00c09b40.obj ??_7CVtable_012b1aa8@@6B@ retail 012b1aa8 slots 1 BAD notes 0
   BOUND 012b1aa8 from the landed bindings; stored by the instruction at 00c097e2, 00c09ab0, 00c09b10
@@ -168,6 +126,14 @@ GATE2 BAD
   BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
   1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b2614 starts here, stored by the instruction at 00c1053f
+00c19f00.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
+  BOUND 012b2f90 from the landed bindings; stored by the instruction at 00c19ddf, 00c19ec6
+  1 OK 00c19f40 ??_ECNumericEventTriggerVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2f98 starts here, stored by the instruction at 00c19e46
+00c19f00.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
+  BOUND 012b2f88 from the landed bindings; stored by the instruction at 00c19dd3, 00c19e76
+  1 OK 00c19f20 ??_ECTextEventTriggerVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2f90 starts here, stored by the instruction at 00c19ddf
 GATE2 OK
 ## 00c19f10 obj_old
 ??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
@@ -177,6 +143,14 @@ GATE2 BAD
   BOUND 012b260c from the landed bindings; stored by the instruction at 00c100e2, 00c104b2, 00c105af
   1 OK 00c10740 ??_ECItemVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b2614 starts here, stored by the instruction at 00c1053f
+00c19f10.obj ??_7CNumericEventTriggerVisitor@@6B@ retail 012b2f90 slots 2 OK notes 0
+  BOUND 012b2f90 from the landed bindings; stored by the instruction at 00c19ddf, 00c19ec6
+  1 OK 00c19f40 ??_ECNumericEventTriggerVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2f98 starts here, stored by the instruction at 00c19e46
+00c19f10.obj ??_7CTextEventTriggerVisitor@@6B@ retail 012b2f88 slots 2 OK notes 0
+  BOUND 012b2f88 from the landed bindings; stored by the instruction at 00c19dd3, 00c19e76
+  1 OK 00c19f20 ??_ECTextEventTriggerVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b2f90 starts here, stored by the instruction at 00c19ddf
 GATE2 OK
 ## 00c19f20 obj_old
 GATE2 OK
@@ -570,27 +544,6 @@ GATE2 BAD
   1 OK 00c30a70 ??_ECVtable_012b4c20@@UAEPAXI@Z ??_G by name
   END next table 012b4c28 starts here, stored by the instruction at 00c308c2
 GATE2 OK
-## 00c31e80 obj_old
-??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
-GATE2 BAD
-## 00c31e80 obj
-00c31e80.obj ??_7IDataStream@@6B@ retail 012b4e00 slots 2 OK notes 0
-  BOUND 012b4e00 from the landed bindings; stored by the instruction at 00c31e72, 00c31e80, 00c31e98
-  1 OK 00c31e90 ??_EIDataStream@@UAEPAXI@Z ??_G by name
-  END next table 012b4e08 starts here, stored by the instruction at 00c31f1d
-GATE2 OK
-## 00c31e90 obj_old
-00c31e90.obj ??_7CVtable_012b4e00@@6B@ retail 012b4e00 slots 1 BAD notes 0
-  BOUND 012b4e00 from the landed bindings; stored by the instruction at 00c31e72, 00c31e80, 00c31e98
-  0 BAD 00bfea08 ??_ECVtable_012b4e00@@UAEPAXI@Z want ;__purecall
-  RETAIL_LONGER next dword 00c31e90 is a manifest function start
-GATE2 BAD
-## 00c31e90 obj
-00c31e90.obj ??_7IDataStream@@6B@ retail 012b4e00 slots 2 OK notes 0
-  BOUND 012b4e00 from the landed bindings; stored by the instruction at 00c31e72, 00c31e80, 00c31e98
-  1 OK 00c31e90 ??_EIDataStream@@UAEPAXI@Z ??_G by name
-  END next table 012b4e08 starts here, stored by the instruction at 00c31f1d
-GATE2 OK
 ## 00c32f30 obj_old
 GATE2 OK
 ## 00c32f30 obj
@@ -764,6 +717,10 @@ GATE2 OK
   END next table 012b4fac starts here, stored by the instruction at 00c3476a
 GATE2 BAD
 ## 00c34780 obj
+00c34780.obj ??_7CPKRiffReader@@6B@ retail 012b4fac slots 4 OK notes 0
+  BOUND 012b4fac from the landed bindings; stored by the instruction at 00c3476a, 00c347d5
+  0 OK 00c34790 ??_ECPKRiffReader@@UAEPAXI@Z ??_G by name
+  END next table 012b4fbc starts here, stored by the instruction at 00c349dd
 00c34780.obj ??_7StreamReader@@6B@ retail 012b4f9c slots 4 OK notes 0
   BOUND 012b4f9c from the landed bindings; stored by the instruction at 00c346c4, 00c346e0, 00c34713
   0 OK 00c34710 ??_EStreamReader@@UAEPAXI@Z ??_G by name

@@ -1,5 +1,5 @@
 // CCreatureAction_SummonerChargeSuccess::Initialise() -- set the combat animation "CHARGE_SUCCESS", then the base Initialise
-// Leaf: ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x@@UAEXXZ
+// Leaf: ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009703D0, length 51 bytes (+ int3 padding), vtable slot 12 of 0x0129733C
 // (RTTI `?A0xe09fd86b::CCreatureAction_SummonerChargeSuccess`; FableWin.pdb ?Initialise@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEXXZ).
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0 (literal 0x01297480 "CHARGE_SUCCESS"),

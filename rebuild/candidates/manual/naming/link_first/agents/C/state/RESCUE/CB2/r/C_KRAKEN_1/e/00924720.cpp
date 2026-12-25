@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowChargeLoop::FinishAction() -- base FinishAction; while the target is alive and the kraken has not been hurt during boss phase 2, run the next low charge loop (or the low attack once the def's loop count is reached), otherwise the low attack "out of" action
-// Leaf: ?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0x@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924720, 347 bytes (+ int3 padding), vtable slot 4 of 0x012909C4 (RTTI
 //   `?A0x29922355::CCreatureAction_KrakenLowChargeLoop`; FableWin.pdb
 //   ?FinishAction@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ). Catalog "vfunc_4".

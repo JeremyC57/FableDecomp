@@ -3,6 +3,7 @@
 // Naming (R1, 2026-12-24): the self was ?GetSize@CVtable_012b4f4c@@UAE_NPAK@Z.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C32F40, 20 bytes, thiscall, `ret 4`, bool result.
 #include "libpk/CDefaultAudioFile.h"
+#define FABLE_RETAIL_PKCDEFAULTFILEMANAGER_FILE_METHODS
 #include "libpk/PKCDefaultFileManager.h"
 bool CDefaultAudioFile::GetSize(unsigned long* size)
 {

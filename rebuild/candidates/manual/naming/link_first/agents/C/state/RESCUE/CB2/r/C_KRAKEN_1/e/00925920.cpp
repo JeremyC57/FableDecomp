@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRoarLoop::CCreatureAction_KrakenRoarLoop(CThingCreatureBase& creature, long loopNum) -- CCombatActionBase(creature, 150, zeroed CSoundPair), LoopNum, then the combat animation "ROAR_LOOP"
-// Leaf: ??0CCreatureAction_KrakenRoarLoop@?A0x@@QAE@AAVCThingCreatureBase@@J@Z
+// Leaf: ??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00925920, 100 bytes, thiscall, `ret 8`.
 // Identity (proven): it stores vtable 0x01291494 (RTTI .?AVCCreatureAction_KrakenRoarLoop@?A0x29922355@@) after the CCombatActionBase constructor 0x00858030; Ego_r.pdb ??0CCreatureAction_KrakenRoarLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@J@Z; Ego_r.pdb member LoopNum (the last field; retail +0x114); animation literal 0x012915D8 "ROAR_LOOP".
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, long, const CSoundPair&) 0x00858030, CCharString::CCharString(

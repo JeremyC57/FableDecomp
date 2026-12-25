@@ -1,10 +1,10 @@
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
-index 592616d..81a47fd 100644
+index 592616d..2483910 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Clone_00970500.cpp
 @@ -1,24 +1,11 @@
  // CCreatureAction_SummonerCharge::Clone() -- new CCreatureAction_SummonerCharge(*this) with the implicit copy constructor inlined
-+// Leaf: ?Clone@CCreatureAction_SummonerCharge@?A0x@@EBEPAVCCreatureActionBase@@XZ
++// Leaf: ?Clone@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@EBEPAVCCreatureActionBase@@XZ
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970500, oracle length 47 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

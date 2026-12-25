@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowChargeLoop::FrameUpdate() -- when the owner lost health since the charge started while the kraken is in boss phase 2, flag the kraken's head as hit and finish the action (virtual FinishAction); then the base FrameUpdate
-// Leaf: ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0x@@UAEXXZ
+// Leaf: ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924180, length 126 bytes (+ int3 padding), vtable slot 56 of 0x012909C4
 // (RTTI `?A0x29922355::CCreatureAction_KrakenLowChargeLoop`; FableWin.pdb ?FrameUpdate@CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@UAEXXZ).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8, twice: its address is CSE'd in ebx),

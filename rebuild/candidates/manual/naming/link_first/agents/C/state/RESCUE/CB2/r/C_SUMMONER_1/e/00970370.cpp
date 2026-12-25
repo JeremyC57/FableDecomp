@@ -1,5 +1,5 @@
 // CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& creature) -- the base CCombatActionBase(creature, 150, an empty CSoundPair), then this class's vtable
-// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x@@QAE@AAVCThingCreatureBase@@@Z
+// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970370, oracle length 53 bytes.
 // Retail bytes:  sub esp,8 ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[esp+14h] ; push 0x96 ; push ecx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; mov dword ptr [esi],offset vftable ; mov eax,esi ; pop esi ; add esp,8 ; ret 4
 // Combat-action constructor: the base @ 0x00858030 takes the creature, the action code 150 (0x96)

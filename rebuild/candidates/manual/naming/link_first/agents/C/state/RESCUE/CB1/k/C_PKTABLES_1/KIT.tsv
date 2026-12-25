@@ -48,8 +48,6 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c2bf70	C_PKTABLES_1	self	self	hand_port	??_GCEmitterDestroyEntryVisitor@@UAEPAXI@Z	00c2bf70	
 00c2cd70	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b465c@@UAEPAXI@Z	00c2cd70	
 00c30a70	C_PKTABLES_1	self	self	hand_port	??_GCVtable_012b4c20@@UAEPAXI@Z	00c30a70	
-00c31e80	C_PKTABLES_1	self	self	hand_port	??1IDataStream@@UAE@XZ	00c31e80	
-00c31e90	C_PKTABLES_1	self	self	hand_port	??_GIDataStream@@UAEPAXI@Z	00c31e90	
 00c32f30	C_PKTABLES_1	self	self	hand_port	?GetUnitSize@CDefaultAudioFile@@UAEKXZ	00c32f30	
 00c32f40	C_PKTABLES_1	self	self	hand_port	?GetSize@CDefaultAudioFile@@UAE_NPAK@Z	00c32f40	
 00c32f60	C_PKTABLES_1	self	self	hand_port	?Read@CDefaultAudioFile@@UAE_NKJPAX000@Z	00c32f60	

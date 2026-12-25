@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackOutOf::Initialise() -- end the kraken's attack beam, then the base Initialise
-// Leaf: ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0x@@UAEXXZ
+// Leaf: ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00923F60, length 101 bytes (+ int3 padding), vtable slot 12 of 0x01290DBC
 // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackOutOf`; FableWin.pdb ?Initialise@CCreatureAction_KrakenLowAttackOutOf@?A0xe2035276@@UAEXXZ).
 // Callees: CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CVectorMap::LowerBound @ 0x0040F020 (inlined

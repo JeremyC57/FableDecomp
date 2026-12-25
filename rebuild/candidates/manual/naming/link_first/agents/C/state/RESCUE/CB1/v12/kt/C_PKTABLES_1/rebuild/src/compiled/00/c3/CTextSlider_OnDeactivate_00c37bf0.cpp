@@ -28,6 +28,10 @@ struct CTextSlider {
     void OnDeactivate();
 };
 
+CAmbientSourceUpdateVisitor::~CAmbientSourceUpdateVisitor()  // 0x00C37EC0
+{
+}
+
 void CTextSlider::OnDeactivate()
 {
     // The registered receiver has the 012B5370 emitter layout. No this adjustment.

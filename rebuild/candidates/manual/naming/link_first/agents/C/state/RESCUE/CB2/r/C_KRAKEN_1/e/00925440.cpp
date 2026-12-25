@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowPoseInto::CCreatureAction_KrakenLowPoseInto(CThingCreatureBase& creature, CThing& target) -- base CCombatActionBase(creature, target, 150, zeroed CSoundPair), then the name "INTO_LOW_POSE" through the setter @ 0x008574D0
-// Leaf: ??0CCreatureAction_KrakenLowPoseInto@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// Leaf: ??0CCreatureAction_KrakenLowPoseInto@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925440, oracle length 95 bytes.
 // Retail bytes:  sub esp,8 ; mov edx,[thing] ; xor eax,eax ; push esi ; mov [esp+4],eax ; mov [esp+8],eax ; lea eax,[esp+4] ; push eax ; mov esi,ecx ; mov ecx,[owner] ; push 0x96 ; push ecx ; push edx ; mov ecx,esi ; call CCombatActionBase::CCombatActionBase ; push -1 ; push offset lit ; lea ecx,[esp+1Ch] ; mov dword ptr [esi],offset vftable ; call CCharString::CCharString ; lea eax,[esp+14h] ; push eax ; mov ecx,esi ; call setter ; lea ecx,[esp+14h] ; call CCharString::~CCharString ; mov eax,esi ; pop esi ; add esp,8 ; ret 8
 // Two-argument combat-action constructor: the base @ 0x00857F30 takes the creature, the target,

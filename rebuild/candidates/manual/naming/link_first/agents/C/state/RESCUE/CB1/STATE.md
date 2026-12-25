@@ -1,7 +1,11 @@
 # CB1 state (2026-12-23 14:55 UTC)
 - Byte check of a row's own function: `t/bytes.py ROW:LEAF`. `t/eqkit.sh KIT` (apply k/KIT.patch in headtree, compile, bytes, revert), `t/mkkit.sh KIT` (KIT.tsv / HAND.tsv), `t/restage.sh KIT` + kit_tests with S=$L/sroot (tests before the build), `t/desc.py KIT OUT` (DESCRIPTIVE.tsv).
 - C_ENGNAMES_1: build 3 done but for its orphan check (pid 32283, build3.log). Then kit folder, kit_tests, pre-check, full gate AT ONCE (B waits). README draft k/C_ENGNAMES_1.README.md.
-- Ready to build, in this order: C_SORTFAM_1 (59), C_STRINGS_1 (53), C_ATEXIT_1 (35), C_STRINGS_2 (15), C_STRINGS_3 (15), C_STRINGS_4 (15). Patches, README drafts (without ## Landing), DESCRIPTIVE.tsv, KIT + HAND in k/; copies in keep/CB1. All byte-equal, all behaviour tests pass from the patches.
+- Ready to build, in this order: C_SORTFAM_1 (59), C_STRINGS_1 (53), C_ATEXIT_1 (35), C_STRINGS_2 (15), C_STRINGS_3 (15), C_STRINGS_4 (15). Patches, README drafts (without ## 25 Dec 13:36 UTC
+- C_DSHOWTAB_1 passed its gate, stored by main. C_UITABLES_4: second build in W (switches against the copies of 0x0040F0A0), checks run (ac log). C_DEFTAB_3F: build in wt_cb4_t (queue8.sh).
+- C_DISKFILE_2 ($L/v12/df2): all 26 rows EQUAL, all tables whole (also 0x01231BDC in 00446be0, 0x0122F84C in 00885f50, 0x0129C79C in 009f5c80). HAND/KIT/patch made; waits for C_UITABLES_4 to land (then remake the patch without CDiskFileWin32.h), tests and README still to do. Open used copies as at HEAD: 004fe030 ~CThingList, 00b2c8e0 resize(n,value) (declared only: own function differs at 0xDA).
+
+## Landing), DESCRIPTIVE.tsv, KIT + HAND in k/; copies in keep/CB1. All byte-equal, all behaviour tests pass from the patches.
 - Then: C_BASEDTOR (without 00820e20), PBG/PB_W (row list with callers to main first), C7 CRESOURCE_DTOR, C4 A3, C7 USE_NAMES, C3 G03 (on CB2's C_COMP_1).
 - A's rules for later kits (main 15:21): no new leaf class in a row (new shared header, declared only); anon-namespace classes wait; `virtual ~X();` declared only allowed where retail calls it out of line, with comment; virtual declarations unconditional when all includers proven unchanged, opt-in above ~5000 includers; no _tail_of_base padding. Run name_risk/research/overlap.py C at FullDecomp 3a6547bf2f before each ungated build. Keep a log for every test run reported.
 - 00af5380 is B's now. C_STRINGS_4 = 22 rows (c4.py + c4b.py + c4bt.py), C_STRINGS_1 = 49.
@@ -471,3 +475,10 @@ When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, ha
 - Order: C_DSHOWTAB_1 (building in W since 09:45), C_UITABLES_4, C_PKTABLES_1 (closed, ~146 rows), C_SOUNDMGR_1 (0129d2c4 CSoundManagerLH 54 slots, 0129d2b4 CLHFileManager; rows 00a3ede0 00a3ef00 00a41a50; 00a3ef00 with CBBBSoundAllocator.h done in v12/pkb/src).
 - C_PKTABLES_4 draft in v12/pk4 (own.py EQUAL: queue rows + CInstance 00c39130 + channels + mailbox ctors 00c39290.. ; writer stream 00c08d20 00c088b0 00c09110 00c09860 00c09ad0 00c09ae0; request handlers 00c26a30 00c26e90; CSoundPlayer 00c16050 00c16130 00c162c0, still to do 00c161a0 (Play, needs PKCWideString.h of R1_HEADERS_1), 00c15a70 GetGain, 00c15b90 UpdateGain, 00c15e30, 00c0af20, 00c2d1e0 CInstanceManager::SetGain; homes 00c2d2f0 00c2d3b0 00c38b20 00c16280 00c2d1a0). Builds after R1_HEADERS_1.
 - comp.sh of a row without src file hangs 170 s.
+
+## 25 Dec 12:35 UTC
+- C_DEFTAB_5: sha 8066a11c accepted, full gate since 12:25 (CB4 lane, r/gate_d5.out). Then C_DSHOWTAB_1 (a2b671ad accepted): `gatew.sh C_DSHOWTAB_1` in W.
+- C_UITABLES_4: 009aef60/009af480 take engine/CDiskFileWin32.h (new switch GETPATHNAME_INLINE), whole table 0122d06c; pm/u4b.out = trial checks; then rebuild in W (header + flag commit).
+- C_PKTABLES_1: 115 rows, strong destructors; 00c31e80/90 moved to pk2x. pk2x = draft for C_PKTABLES_2 (IDataStream/CMemoryStream, 7 rows EQUAL: 00c31e80 e90 eb0 f00 f60 2040 + 00c17940; unwind 01214190 012141a2).
+- C_SOUNDMGR_1: v12/sm/readme.tpl + readme_sm.py; trial checks pm/sm2.out.
+- New check before every sha: research/access.py KIT OBJDIR; t/afterpre.sh KIT runs the rest.

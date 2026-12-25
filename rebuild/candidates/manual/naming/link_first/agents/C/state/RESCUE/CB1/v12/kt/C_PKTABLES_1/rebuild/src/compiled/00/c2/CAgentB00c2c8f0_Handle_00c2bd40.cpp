@@ -21,14 +21,17 @@ struct CAgentB_00c2c8f0 {
     CUnprovenPKReceiver_00c2bd40 m_receiver;               // +0x4 (embedded)
     void Handle(CEvent_00c2c8f0* argument);
 };
-// Same-TU body of the message constructor (retail 0x00C2BC80, landed separately): kept out of line so that the caller
-// sees its register use. Only Handle is graded from this file.
+// The message constructor 0x00C2BC80 stands in this file, as in Fable.exe: kept out of line so that the caller sees its register use.
 #pragma auto_inline(off)
 CEmitterDestroyEntryVisitor::CEmitterDestroyEntryVisitor(void* first)
     : m_pItem(static_cast<SEmitterSourceItem*>(first))
 {
 }
 #pragma auto_inline(on)
+CEmitterDestroyEntryVisitor::~CEmitterDestroyEntryVisitor()  // 0x00C2BF60
+{
+}
+
 void CAgentB_00c2c8f0::Handle(CEvent_00c2c8f0* argument)
 {
     CEmitterDestroyEntryVisitor message(argument);

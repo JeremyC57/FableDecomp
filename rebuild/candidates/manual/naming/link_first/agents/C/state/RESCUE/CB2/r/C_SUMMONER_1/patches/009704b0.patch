@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
-index 5a78ba6..5da18b8 100644
+index 5a78ba6..de93bad 100644
 --- a/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
 +++ b/rebuild/src/compiled/00/97/A0xe09fd86bCCreatureActionSummonerChargeSuccess_scalardeletingdestructor_009704b0.cpp
 @@ -1,40 +1,7 @@
@@ -44,7 +44,7 @@ index 5a78ba6..5da18b8 100644
 -    return this;
 -}
 +// CCreatureAction_SummonerChargeSuccess, the scalar deleting destructor -- the compiler makes it: ~CCombatActionBase 0x0062E900 is called in place of the implicit destructor, then operator delete when bit 0 is set
-+// Leaf: ??_GCCreatureAction_SummonerChargeSuccess@?A0x@@UAEPAXI@Z
++// Leaf: ??_GCCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UAEPAXI@Z
 +// Retail: Fable.exe (TLC, VC7.1) @ 0x009704B0, 30 bytes, slot 0 of the class table 0x0129733C.
 +// File: the class is private to one source file: the anonymous namespace of ai_state_group_summoner_lightning_attack.obj (Ego_r.pdb; ?A0x0ef6cb01 in Ego_r, FableWin and
 +//   Ego_d.pdb, ?A0xe09fd86b in the RTTI of Fable.exe).

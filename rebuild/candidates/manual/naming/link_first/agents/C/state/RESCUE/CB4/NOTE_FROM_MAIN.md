@@ -12,3 +12,6 @@ main, 09:42 UTC 25 Dec: CB1 takes the tables 0x0129D264 (LHA::CAllocator: 00a3e2
 main, 10:07 UTC 25 Dec: table 0x012804FC (008c38b0, 00974110) goes to CB2, C_ACTION_6. Leave it out.
 
 main, 10:16 UTC 25 Dec: C_DEFTAB_6 (CB1 builds it, 73 rows) has taken 004e1195 out of C_DEFTAB_10 and 004e1722 004dfac5 004dfae3 004dd583 004dd5c4 004dbcb0 004dbcfd out of C_MAPCTOR_2.
+- main 25.12.: (A) ??1CShaderBase and ??_GCShaderBase are protected (M) in the PDBs; 28 landed shader objects write them public (U), e.g. 00b33ae0 00b898d0 00bc34d0 00bca770. Cure in C_SHADERTAB_1 or a kit of its own; list with research/access.py KIT OBJDIR.
+- main 25.12.: 009e94a0 leaves C_R2PLAIN_2 and goes with CB1's C_DISKFILE_2 (corrects table 0122d06c).
+- main 25.12.: the 53 rows of the NCameraModes tables (GROUPS2.tsv, group OTHER) go to CB2 as C_CAMTAB_1.

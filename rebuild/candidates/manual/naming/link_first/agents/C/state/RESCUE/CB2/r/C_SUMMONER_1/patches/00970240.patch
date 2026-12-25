@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
-index 835d9e2..ef1e886 100644
+index 835d9e2..5c5078c 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerLightningIdle_CCreatureActionSummonerLightningIdle_00970240.cpp
-@@ -1,35 +1,155 @@
+@@ -1,35 +1,149 @@
 -// CCreatureAction_SummonerLightningIdle::CCreatureAction_SummonerLightningIdle(CThingCreatureBase*) -- base CCombatActionBase(owner, 50, zeroed CSoundPair)
 +// CCreatureAction_SummonerLightningIdle::CCreatureAction_SummonerLightningIdle(CThingCreatureBase& creature) -- the base CCombatActionBase(creature, 50, an empty CSoundPair), then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x@@QAE@AAVCThingCreatureBase@@@Z
++// Leaf: ??0CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00970240, oracle length 50 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
@@ -34,21 +34,15 @@ index 835d9e2..ef1e886 100644
 +#define FABLE_RETAIL_CTHINGCREATUREBASE
 +#define FABLE_RETAIL_CTHINGAICREATURE
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
 +#define FABLE_RETAIL_CCOUNTEDPOINTER
 +#define FABLE_RETAIL_C3DVECTOR
 +#define FABLE_RETAIL_CCREATUREACTIONBASE
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_COPYCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_FRAMEUPDATE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_INITIALISE
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_FINISHACTION
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_ONANIMATIONLOADED
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_MELEE_OWN_VIRTUALS
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_SOUNDCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_TARGETCTOR
-+#define FABLE_RETAIL_CCOMBATACTIONBASE_SETCOMBATANIMATION
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_KRAKEN_ROAR
 +#define FABLE_RETAIL_CSUMMONERDEF_VIRTUAL_MODEL
 +#define FABLE_RETAIL_CAISTATEGROUPBASE
 +#define FABLE_RETAIL_CAISTATEGROUPBASE_MEMBERS

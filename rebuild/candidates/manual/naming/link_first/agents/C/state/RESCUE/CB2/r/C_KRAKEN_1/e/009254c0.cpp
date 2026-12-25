@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowChargeLoop::CCreatureAction_KrakenLowChargeLoop(CThingCreatureBase&, CThing&, long) -- base CCombatActionBase(creature, target, 150, CSoundPair()), the argument and a word copied from the owner, animation "ATTACK_LOW_CHARGE_LOOP"
-// Leaf: ??0CCreatureAction_KrakenLowChargeLoop@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
+// Leaf: ??0CCreatureAction_KrakenLowChargeLoop@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@J@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x009254C0, length 119 bytes (+ int3 padding). Vtable 0x012909C4 (RTTI
 // `?A0x29922355::CCreatureAction_KrakenLowChargeLoop`, anonymous namespace of the kraken TU).
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) @ 0x00857F30,

@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenRiseUp::CCreatureAction_KrakenRiseUp(CThingCreatureBase& creature, CThing& target) -- base CCombatActionBase(creature, target, 0, zeroed CSoundPair) then SetAnimationName("RISE_FROM_SURFACE")
-// Leaf: ??0CCreatureAction_KrakenRiseUp@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// Leaf: ??0CCreatureAction_KrakenRiseUp@?A0xe2035276@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00925330, length 89 bytes (+ int3 padding).
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) @ 0x00857F30
 // (the five-parameter base constructor), CCharString::CCharString(const char*, long) @ 0x0099EBF0 ("RISE_FROM_SURFACE"

@@ -21,14 +21,17 @@ struct CDispatcherB_00c2c7e0 {
     CUnprovenPKReceiver_00c2bcf0 m_receiver;               // +0x4 (embedded)
     void Register(CEvent_00c2c7e0* argument);
 };
-// Same-TU body of the message constructor (retail 0x00C2BC60, landed separately): kept out of line so that the caller
-// sees its register use. Only Register is graded from this file.
+// The message constructor 0x00C2BC60 stands in this file, as in Fable.exe: kept out of line so that the caller sees its register use.
 #pragma auto_inline(off)
 CEmitterCreateEntryVisitor::CEmitterCreateEntryVisitor(void* first)
     : m_pItem(static_cast<SEmitterSourceItem*>(first))
 {
 }
 #pragma auto_inline(on)
+CEmitterCreateEntryVisitor::~CEmitterCreateEntryVisitor()  // 0x00C2BF30
+{
+}
+
 void CDispatcherB_00c2c7e0::Register(CEvent_00c2c7e0* argument)
 {
     CEmitterCreateEntryVisitor message(argument);

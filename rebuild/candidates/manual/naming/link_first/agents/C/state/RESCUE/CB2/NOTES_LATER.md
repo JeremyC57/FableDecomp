@@ -1,0 +1,3 @@
+- main 25.12.: engine/CTCShapeManager.h gets one opt-in more with C_CTCTAB_6 (FABLE_RETAIL_CTCSHAPEMANAGER_ISACTIVATED); build C_SHAPES_1 again on top of the landed header.
+- main 25.12.: A: do not write in C_ACTION_2's README that the two constructors of BanditKingUnstuck stand apart; 0x008C95B0 stays strong unless an expansion of it is found (then ask).
+- main 25.12.: lcheck of landed C_ACTION_1: 819 used copies equal, 4 used and different, all as before the kit: 006df7c0 (??_GCBaseIntelligentPointer home 00a01c50; ??0CCreatureAction_ShowTrophy copy ctor home 006dfb90) and 009236c0 (??_G of the pointer, home 0065d7ba, twice). C_IPTR_1 cures both rows; check these four with it.

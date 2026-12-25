@@ -7,5 +7,6 @@ run pdbacc bash -c "(. $L/e_g.sh; export L; cd $S/wt_cb2_g; python3 $L/tools/pdb
 run retire bash $L/r/prekit.sh $K
 run newhdr bash -c "(. $L/e_g.sh; cd $S/wt_cb2_g; python3 $L/tools/newhdr.py $K)"
 run lm bash -c "(. $L/e_g.sh; cd $S/wt_cb2_g; python3 $S/wt_cb2_g/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/kit/local_models.py $S/codex_review/kits/$K)"
+run access bash $L/r/acc.sh $K
 n=$(find $S/codex_review/kits/$K/stage/rebuild/src/compiled -name '*.cpp' | wc -l); S=$S run stagecheck bash $S/research/stagecheck.sh $K $n
 echo "AFTER DONE $K $(date +%T)"

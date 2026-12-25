@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackLoop::FinishAction() -- base FinishAction; while the target lives and loops remain (CKrakenDef::LowStrikeAttackLoops), queue the next low-attack loop (jumping to the last two loops when the action was cut short, ending the attack beam on the second-last), else queue the low-attack out-of animation
-// Leaf: ?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0x@@UAEXXZ
+// Leaf: ?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00924520, 334 bytes, thiscall, plain `ret` (virtual).
 // Identity (proven): RTTI vtable 0x01290C64 (.?AVCCreatureAction_KrakenLowAttackLoop@?A0x29922355@@) slot 4 = FinishAction
 //   (slot 4 of every CCreatureActionBase vtable); Ego_r.pdb ?FinishAction@CCreatureAction_KrakenLowAttackLoop@?A0xe2035276@@UAEXXZ

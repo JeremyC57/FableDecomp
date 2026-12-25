@@ -1,5 +1,5 @@
 // CCreatureAction_SummonerLightningIdle::Initialise() -- set the combat animation LIGHTNING_FOLLOWUP_IDLE, then the base CCombatActionBase::Initialise()
-// Leaf: ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x@@UAEXXZ
+// Leaf: ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00970280, 51 bytes, thiscall, plain `ret` (virtual).
 // Identity (proven): vtable 0x0129708C (RTTI ?A0xe09fd86b::CCreatureAction_SummonerLightningIdle) slot 12 (CCombatActionBase::Initialise 0x00857520 holds slot 12 of CCombatActionBase's vtable 0x01259E44); Ego_r.pdb ?Initialise@CCreatureAction_SummonerLightningIdle@?A0x0ef6cb01@@UAEXXZ (anonymous namespace; retail RTTI ?A0xe09fd86b); RTTI base CCombatActionBase; animation literal 0x012971D0 "LIGHTNING_FOLLOWUP_IDLE".
 // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CCombatActionBase::SetCombatAnimation(

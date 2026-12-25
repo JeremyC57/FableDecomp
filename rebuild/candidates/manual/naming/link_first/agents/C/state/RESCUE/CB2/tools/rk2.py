@@ -13,8 +13,10 @@ else:
             left.append(a)
             if a in ss: P[a]=[]; P[a+'#self']=ss[a]
     miss=left; pickle.dump((P,miss),open(pk,'wb'))
-N=lambda s:s.replace('?A0x','?A0x') if s else s
-rows=open(KD+'/all.txt').read().split(); ren=dict(l.rstrip('\n').split('=',1) for l in open(KD+'/ren.txt'))
+import re
+N=lambda s:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',s) if s else s   # one spelling whatever the hash
+P={k:(N(v) if k.endswith('#self') else [(N(q[0]),)+tuple(q[1:]) for q in v]) for k,v in P.items()}
+rows=open(KD+'/all.txt').read().split(); ren={k:N(v) for k,v in (l.rstrip('\n').split('=',1) for l in open(KD+'/ren.txt'))}
 slf={k[:8]:v for k,v in P.items() if k.endswith('#self')}; new=dict(slf); new.update(ren)
 U=defaultdict(lambda:defaultdict(set))
 for k,v in P.items():
@@ -23,7 +25,7 @@ for k,v in P.items():
 pr=defaultdict(list)
 for f in ('pairs.tsv','data.tsv'):
     for l in open(KD+'/'+f):
-        a,o,n,t=l.rstrip('\n').split('\t')[:4]; pr[t].append((a,o,n))
+        a,o,n,t=l.rstrip('\n').split('\t')[:4]; pr[t].append((a,N(o),N(n)))
 print('rows',len(rows),'renamed',len(ren),'targets',len(pr),'census missing',len(miss))
 for t,v in sorted(pr.items()):
     ns={n for _,_,n in v}

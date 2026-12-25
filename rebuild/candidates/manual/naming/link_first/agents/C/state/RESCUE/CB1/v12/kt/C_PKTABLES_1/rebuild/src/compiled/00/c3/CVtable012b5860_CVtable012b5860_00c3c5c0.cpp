@@ -1,5 +1,6 @@
 // CCodaRefCounter::~CCodaRefCounter() -- empty virtual destructor of the GameCODA class with vtable 0x012B5860: own vtable, then the base CCodaObject destructor (tail jump)
 // Leaf: ??1CCodaRefCounter@@UAE@XZ
+// Flags: /EHsc
 // Naming (R1, 2026-12-24): the self was ??1CVtable_012b5860@@UAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00C3C5C0, 11 bytes: `mov dword ptr [ecx],offset vtable 0x012B5860 ; jmp 0x00C4CF40`.
 // Identity: a destructor is named by the vtable it stores first. 0x012B5860 has no complete-object locator (no-RTTI

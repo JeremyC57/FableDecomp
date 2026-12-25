@@ -1,5 +1,5 @@
 // CCreatureAction_SummonerChargeSuccess::CCreatureAction_SummonerChargeSuccess(CThingCreatureBase& owner, CThing& target) -- the combat-action base for owner and target with action code 150 and an empty sound pair, then this class's vtable
-// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+// Leaf: ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 // Retail: Fable.exe (TLC, VC7.1) @ 0x00970420, 58 bytes, thiscall, `ret 8`, returns this. Vtable 0x0129733C.
 // Identity (proven): it stores vtable 0x0129733C whose RTTI is .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@ (bases CCombatActionBase : CCreatureActionBase :
 //   CBaseObject : CBaseClass, ghidra_out/rtti_bases.tsv); FableWin.pdb ??0CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z (donor 0x00995290);

@@ -32,12 +32,14 @@ fi
 python3 - $D $K $3 $4 $5 <<'PY'
 import sys,os
 sys.path.insert(0,os.environ['LT']+'/naming_batch'); import census_pairs as CP
+import re; NA=lambda q:re.sub(r'\?A0x[0-9a-f]{8}','?A0x',q)
 D,K,rf,ren,pf=sys.argv[1:]; rows=open(rf).read().split(); N=dict(l.strip().split('=',1) for l in open(ren) if l.strip())
 ent=CP.catalog('.'); P,m=CP.pairs('.',os.environ['CENSUS_CACHE'],addrs=set(rows),ent=ent); assert not m,m
 with open(D+'/%s.tsv'%K,'w') as f, open(D+'/HAND.tsv','w') as h:
     f.write('address\tfamily\tkind\tside\troute\ttarget_spelling\towner_rows\tflags\n'); h.write('owner\told\tnew\ttarget\n')
     for a in rows:
         s=P[a+'#self']; assert s,a; n=N.get(a,s)
+        if s!=n and NA(s)==NA(n): s=n   # only the ?A0x hash differs: one name (respell_batch's identity line), no rename; the gate's step 3b would find the row's own table line (C_SUMMONER_1, 2026-12-25)
         f.write('\t'.join((a,'CB2','self','self','hand_port',n,a,''))+'\n'); h.write('\t'.join((a,s,n,a))+'\n')
     ts={(q[0],q[2],q[3]) for q in (l.rstrip('\n').split('\t') for l in open(D+'/TEXT_SITE.tsv')) if len(q)==4} if os.path.exists(D+'/TEXT_SITE.tsv') else set()   # a place of TEXT_SITE.tsv is no row-wide pair
     for l in open(pf):

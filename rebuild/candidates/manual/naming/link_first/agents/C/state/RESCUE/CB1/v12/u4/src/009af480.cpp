@@ -5,7 +5,7 @@
 // Callees: as CreateSymbolsFromPathList 0x009AEF60 (strings, file scan, _M_insert_overflow 0x00412330, std::sort 0x009B8440,
 //   CDiskFileWin32 0x0099AD80 / Read 0x0099A960 / Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300, GFRemoveComments 0x00A60410, CRT free 0x00BFEA14),
 //   CompileString 0x009AF1E0.
-// Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4. Modelled locally.
+// Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4.
 // Shape: as CreateSymbolsFromPathList, except that the (unused) function-name string is built inside the per-path loop after the
 //   scan locals, and there is no symbol-table finalise tail.
 // Leaf: ?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@ABVCCharString@@@Z
@@ -16,7 +16,8 @@
 //   is the protected ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
 //   (size_type unsigned int; c691 queue). Was CWideStringVector::_M_insert_overflow(..., const __false_type&, unsigned int, bool).
 // Kit C_UITABLES_4 (2026-12-25): the strings and std::vector come from fable_string.h and stlport/fable_containers.h; every copy of a vector member in this
-//   object now equals its home (0x00412130, 0x00412330). They were local classes with their own bodies.
+//   object now equals its home (0x00412130, 0x00412330). CDiskFileWin32 comes from engine/CDiskFileWin32.h and its table 0x0122D06C is whole.
+//   All of them were local classes with their own bodies.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CWIDESTRING
 #define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
@@ -24,28 +25,12 @@
 #include "rebuild_abi.h"
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
+#define FABLE_RETAIL_CDISKFILEWIN32
+#define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
+#define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
+#include "engine/CDiskFileWin32.h"
 void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
 void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
-class CBaseClassNonCopyable {
-protected:
-    virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
-};
-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
-class CASuspendableProcess;
-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                         // vtable 0x0122D06C, 0x1c bytes
-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
-    virtual void Close();                               // 0x0099A920 (slot 2)
-    virtual void Read(void* data, long size, CASuspendableProcess* process);   // 0x0099A960 (slot 3)
-    long        AccessType;                             // +0x04
-    long        Position;                               // +0x08
-    long        Length;                                 // +0x0c
-    void*       WinFileHandle;                          // +0x10
-    bool        Opened;                                 // +0x14
-    CWideString Pathname;                               // +0x18
-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
-    ~CDiskFileWin32() { Close(); }
-    CWideString GetPathname() const { return Pathname; }
-};
 struct CFileScanState { long _body[2]; };
 bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
 bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
@@ -82,9 +67,9 @@ void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths
         SortWideStrings(files.begin(), files.end());
         for (long i = 0; i < count; ++i) {
             CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
-            char* buffer = new char[file.Length + 1];
-            file.CDiskFileWin32::Read(buffer, file.Length, 0);
-            buffer[file.Length] = 0;
+            char* buffer = new char[file.GetLength() + 1];
+            file.CDiskFileWin32::Read(buffer, file.GetLength(), 0);
+            buffer[file.GetLength()] = 0;
             GFRemoveComments(buffer, "//", "\n");
             GFRemoveComments(buffer, "//", "\r");
             GFRemoveComments(buffer, "/*", "*/");

@@ -86,10 +86,6 @@ owner	old	new	target
 00c2bf70	?CLandscapeBackgroundPatch_dtor_00c2bf60@@YIXPAVCLandscapeBackgroundPatch@@@Z	??1CEmitterDestroyEntryVisitor@@UAE@XZ	00c2bf60
 00c2cd70	??_GCVtable_012b465c@@UAEPAXI@Z	??_GCVtable_012b465c@@UAEPAXI@Z	00c2cd70
 00c30a70	??_GCVtable_012b4c20@@UAEPAXI@Z	??_GCVtable_012b4c20@@UAEPAXI@Z	00c30a70
-00c31e80	??1T@@QAE@XZ	??1IDataStream@@UAE@XZ	00c31e80
-00c31e80	??_7T@@6B@	??_7IDataStream@@6B@	012b4e00
-00c31e90	??_GCVtable_012b4e00@@UAEPAXI@Z	??_GIDataStream@@UAEPAXI@Z	00c31e90
-00c31e90	??_7CVtable_012b4e00@@6B@	??_7IDataStream@@6B@	012b4e00
 00c32f30	?ForwardToMember_00c32f30@T@@QAEXXZ	?GetUnitSize@CDefaultAudioFile@@UAEKXZ	00c32f30
 00c32f30	?Run_00c19f90@Sub@@QAEXXZ	?GetUnitSize@PKCDefaultFileManager@@QAEKXZ	00c19f90
 00c32f40	?GetSize@CVtable_012b4f4c@@UAE_NPAK@Z	?GetSize@CDefaultAudioFile@@UAE_NPAK@Z	00c32f40

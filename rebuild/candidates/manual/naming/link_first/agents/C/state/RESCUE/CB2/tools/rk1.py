@@ -1,5 +1,5 @@
 """rk1.py CMPDIR KITDIR RDIR : for every row of KITDIR/all.txt: own function by bytes in the new object, new name, pairs (owner old new retail-target), new/gone/changed symbols"""
-import sys,os,struct,csv,concurrent.futures as cf
+import sys,os,re,struct,csv,concurrent.futures as cf
 D,KD,RD=sys.argv[1:4]; sys.argv=[sys.argv[0],D]; sys.path.insert(0,os.environ['L']+'/tools')
 import cmpcopies as C
 rows=open(KD+'/all.txt').read().split(); csv.field_size_limit(10**8)
@@ -41,7 +41,8 @@ for a in rows:
     if len(pick)!=1: print(a,'NO NEW SELF','old',old,'candidates',[q[0] for q in c],'plan',sorted(pl)); bad.append(a); continue
     nn,w_=pick[0]; full=R.get(nn,nn)
     print(a,'SAME',o[0],'NAME '+(full if nn!=C.N(old) else '=' )+('' if nn==C.N(old) or nn in pl else ' NOT IN PLAN'))
-    if nn!=C.N(old): ren.write('%s=%s\n'%(a,full))
+    hn=[q for q in NN.get(a,()) if C.N(q)==nn and re.search(r'\?A0x[0-9a-f]{8}@',q)]   # own names keep the ?A0x hash of the PDB (EXTRA_RULES 449-458; main 2026-12-25); pairs.tsv stays without it
+    if nn!=C.N(old) or (hn and hn[0]!=old): ren.write('%s=%s\n'%(a,hn[0] if hn else full))
     HR=raw(h)
     for p,q in zip(o[4],w_[4]):
         if p[2]==q[2]: continue

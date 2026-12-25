@@ -1,0 +1,2 @@
+004fe030	004ab490	49	bytes	USED by ?CompileLoadableGlobalThingsToSingleFile@CWorldMap@@IAEXABVC	DIFF at 0 CALL _free not 35b59cf8 CALL _free not 048b3dc3	??1CThingList@@QAE@XZ
+00b2c8e0	00486189	85	bytes	USED by ?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXI@Z	DIFF at 1 CALL _memmove not 604861b7 CALL ?_M_fill_insert@?$vector@EV?$allocator@E@std@@@std not 5948d960	?resize@?$vector@EV?$allocator@E@std@@@std@@QAEXIABE@Z

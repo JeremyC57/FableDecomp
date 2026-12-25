@@ -1,5 +1,5 @@
 // CCreatureAction_KrakenLowAttackInto::PerformAction() -- start the kraken's low attack beam and switch on its head tracking
-// Leaf: ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0x@@UAEXXZ
+// Leaf: ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0xe2035276@@UAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00924120, length 91 bytes (+ int3 padding), vtable slot 3 of 0x01290B0C
 // (RTTI `?A0x29922355::CCreatureAction_KrakenLowAttackInto`, anonymous namespace of the kraken TU; FableWin.pdb names
 // ?PerformAction@CCreatureAction_KrakenLowAttackInto@?A0xe2035276@@UAEXXZ).

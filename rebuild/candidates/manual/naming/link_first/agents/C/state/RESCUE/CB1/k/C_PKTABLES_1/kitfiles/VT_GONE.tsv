@@ -16,8 +16,6 @@ address	head_table	emitter	emitter_table
 00c2bc80	??_7CVtable_012b44c0@@6B@	00c2bc80	??_7CEmitterDestroyEntryVisitor@@6B@
 00c2bf30	??_7T@@6B@	00c2bf30	??_7CVtable_012b44a8@@6B@
 00c2bf60	??_7T@@6B@	00c2bf60	??_7CVtable_012b44a8@@6B@
-00c31e80	??_7T@@6B@	00c31e80	??_7IDataStream@@6B@
-00c31e90	??_7CVtable_012b4e00@@6B@	00c31e90	??_7IDataStream@@6B@
 00c32fc0	??_7CVtable_012b4f4c@@6B@	00c32fc0	??_7CDefaultAudioFile@@6B@
 00c33000	??_7CVtable_012b4f38@@6B@	00c33000	??_7CAudioFile@@6B@
 00c33040	??_7T@@6B@	00c33040	??_7CAudioFile@@6B@

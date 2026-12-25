@@ -1,3 +1,21 @@
+diff --git a/rebuild/include/engine/CDiskFileWin32.h b/rebuild/include/engine/CDiskFileWin32.h
+index 0bd9cd799d..041b15a8d8 100644
+--- a/rebuild/include/engine/CDiskFileWin32.h
++++ b/rebuild/include/engine/CDiskFileWin32.h
+@@ -53,7 +53,13 @@ public:
+ #else
+     virtual bool IsOpen() const;
+ #endif
++#ifdef FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
++    // Nested opt-in (C_UITABLES_4, rows 0x009AEF60, 0x009AF480): ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ (Ego_r.pdb / FableWin.pdb) is
++    // defined in the class: slot 11 (0x0122D06C + 0x2C) is the COMDAT 0x00401690, and the calls on a local object are expanded in place.
++    virtual CWideString GetPathname() const { return Pathname; }
++#else
+     virtual CWideString GetPathname() const;
++#endif
+     virtual CFileInformation GetFileInformation();
+     virtual CAFile* Clone() const;
+ private:
 diff --git a/rebuild/include/engine/CFrontEndManager.h b/rebuild/include/engine/CFrontEndManager.h
 index 618f539edc..93bec96a56 100644
 --- a/rebuild/include/engine/CFrontEndManager.h
@@ -52,11 +70,45 @@ index 94c7d81cbf..c30f2c8f0f 100644
  FABLE_STATIC_ASSERT_AT(60, sizeof(NUISystem::CEditBox) == 0x18c);
  #endif
 +#endif
+diff --git a/rebuild/src/compiled/00/40/CDiskFileWin32_GetPathname_00401690.cpp b/rebuild/src/compiled/00/40/CDiskFileWin32_GetPathname_00401690.cpp
+index 95c726b768..c7ba5d1c9d 100644
+--- a/rebuild/src/compiled/00/40/CDiskFileWin32_GetPathname_00401690.cpp
++++ b/rebuild/src/compiled/00/40/CDiskFileWin32_GetPathname_00401690.cpp
+@@ -7,10 +7,19 @@
+ //   Ego_r.pdb 0x00403660 / FableWin.pdb 0x01871440 ?GetPathname@CDiskFileWin32@@UBE?AVCWideString@@XZ. Second check (NF542-2): Ego_r's 22-byte
+ //   twin is the same body (one ??0CWideString@@QAE@ABV0@@Z call, `ret 4`); Ego_r's vftable 0x010208A4 has retail's slot order (slots 1, 2, 6, 8
+ //   by name, every slot the same ret N). Was the row-local stand-in ?GetPathname@CDiskFileWin32@@QBE?AUCWideString@N_0099b720@@XZ.
++// Kit C_UITABLES_4 (2026-12-25): defined in the class behind FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE, as its neighbours GetLength 0x00401670 and IsOpen
++//   0x00401680. Fable.exe has it expanded in CreateSymbolsFromPathList (0x009AF0DD to 0x009AF0E6) and DoCompilePathList (0x009AF5FD to 0x009AF606).
++// Fidelity: scaffolding, not retail (nf86 pattern): the anonymous-namespace helper below makes a qualified (non-virtual) call with inline
++//   expansion off, so this object emits the header's inline body as its pick-any COMDAT. Internal to this TU; never called.
+ #define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
+ #include "engine/CDiskFileWin32.h"
+ 
+-CWideString CDiskFileWin32::GetPathname() const
++namespace {
++#pragma inline_depth(0)
++CWideString ReferenceDiskFileWin32GetPathname(const CDiskFileWin32& file)
+ {
+-    return Pathname;
++    return file.CDiskFileWin32::GetPathname();
++}
++#pragma inline_depth()
+ }
 diff --git a/rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp b/rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp
-index 6e8f72f9ed..24cd43d06d 100644
+index 6e8f72f9ed..0f1b919f53 100644
 --- a/rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp
 +++ b/rebuild/src/compiled/00/44/CGameDefinitionManager_InitAndCompile_0044c72b.cpp
-@@ -209,6 +209,7 @@
+@@ -22,6 +22,7 @@
+ #pragma optimize("s", on)
+ #pragma optimize("y", off)
+ #define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_DEF_CLASS_BASE
+ #define FABLE_RETAIL_CRESOURCELIST
+@@ -209,6 +210,7 @@
  #include "engine/NUISystem_CUILocaleGraphicsDef.h"
  #include "engine/NUISystem_CUIMiscThingsDef.h"
  #include "engine/CCombatSequenceDef.h"                  // HP15 (RHP13-1): CCombatSequenceDef (Alloc 0x00461EBD), the retail class
@@ -1751,10 +1803,19 @@ index 23aa479e37..60a1300a8a 100644
  CWideString FABLE_FASTCALL GFIntToWideString(long value);                       // 0x00405F00
  
 diff --git a/rebuild/src/compiled/00/5c/CTCInventoryStats_ConstructPersonalityList_005ce0e6.cpp b/rebuild/src/compiled/00/5c/CTCInventoryStats_ConstructPersonalityList_005ce0e6.cpp
-index f3f5e5ff42..d854ced5d9 100644
+index f3f5e5ff42..86109eeef2 100644
 --- a/rebuild/src/compiled/00/5c/CTCInventoryStats_ConstructPersonalityList_005ce0e6.cpp
 +++ b/rebuild/src/compiled/00/5c/CTCInventoryStats_ConstructPersonalityList_005ce0e6.cpp
-@@ -111,6 +111,7 @@ enum EOpinion { OPINION_MORALITY, OPINION_RENOWN, OPINION_SCARINESS, OPINION_AGR
+@@ -47,6 +47,8 @@
+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28   // operator== 0x0040F0A0 is called, not copied here (kit C_UITABLES_4)
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
+ #define FABLE_RETAIL_CWIDESTRING_NULLSTRING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYBASE
+@@ -111,6 +113,7 @@ enum EOpinion { OPINION_MORALITY, OPINION_RENOWN, OPINION_SCARINESS, OPINION_AGR
  #include "engine/GFFloatToLongNear.h"
  #include "engine/GFFloatToLongFloor.h"
  #include "engine/GFPackFloat.h"
@@ -1763,10 +1824,19 @@ index f3f5e5ff42..d854ced5d9 100644
  using NUISystem::CComponent;
  using NUISystem::CAction;
 diff --git a/rebuild/src/compiled/00/5d/CTCInventoryStats_ConstructPersonalityListPC_005d1f0c.cpp b/rebuild/src/compiled/00/5d/CTCInventoryStats_ConstructPersonalityListPC_005d1f0c.cpp
-index 051c21a242..91b13715c0 100644
+index 051c21a242..8a6cb77c99 100644
 --- a/rebuild/src/compiled/00/5d/CTCInventoryStats_ConstructPersonalityListPC_005d1f0c.cpp
 +++ b/rebuild/src/compiled/00/5d/CTCInventoryStats_ConstructPersonalityListPC_005d1f0c.cpp
-@@ -108,6 +108,7 @@ enum EOpinion { OPINION_MORALITY, OPINION_RENOWN, OPINION_SCARINESS, OPINION_AGR
+@@ -42,6 +42,8 @@
+ #define FABLE_RETAIL_CCHARSTRING_CONCAT_STRING
+ #define FABLE_RETAIL_CWIDESTRING
+ #define FABLE_RETAIL_CWIDESTRING_FORCEINLINE_EQ
++#define FABLE_RETAIL_CSUBTITLERENDERER_WIDESTRING_EQ_DECL_PASS28   // operator== 0x0040F0A0 is called, not copied here (kit C_UITABLES_4)
++#define FABLE_RETAIL_STLP_VECTOR_PUSHBACK_OUTOFLINE   // push_back of vector<CWideString> 0x004128A0 is called, not copied here (kit C_UITABLES_4)
+ #define FABLE_RETAIL_CWIDESTRING_NULLSTRING
+ #define FABLE_RETAIL_CTCBASE
+ #define FABLE_RETAIL_CTCINVENTORYBASE
+@@ -108,6 +110,7 @@ enum EOpinion { OPINION_MORALITY, OPINION_RENOWN, OPINION_SCARINESS, OPINION_AGR
  #include "engine/GFFloatToLongNear.h"
  #include "engine/GFFloatToLongFloor.h"
  #include "engine/GFPackFloat.h"
@@ -1807,7 +1877,7 @@ index b3904a8d44..37fa63d19a 100644
              processed.SetAsPerformedEvent();
          } else if (IsEventGameAction((EGameAction)0x58, event)) {
 diff --git a/rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp b/rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp
-index f4885e28be..cc3735f7aa 100644
+index f4885e28be..cecc1ffdd1 100644
 --- a/rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp
 +++ b/rebuild/src/compiled/00/9a/CDefinitionManager_CreateSymbolsFromPathList_009aef60.cpp
 @@ -4,15 +4,14 @@
@@ -1820,16 +1890,17 @@ index f4885e28be..cc3735f7aa 100644
  //   ~CBaseClassNonCopyable 0x0099A300, operator new[] / delete[], GFRemoveComments 0x00A60410 (__fastcall), ParseStringForSymbols 0x009ADE90, symbol-table
  //   finalise 0x009E5C30, CRT free 0x00BFEA14.
  // Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): symbol tables +0x58 / +0x60, CurrentFilename +0xb4.
- //   CDiskFileWin32 0x1c bytes (vtable 0x0122D06C, Length +0x0c, Pathname +0x18). Modelled locally.
+-//   CDiskFileWin32 0x1c bytes (vtable 0x0122D06C, Length +0x0c, Pathname +0x18). Modelled locally.
 -// Shape: CWideStringVector is a non-template STLport vector (12 bytes) with an inline dtor (destroy loop, then free) and an inline
 -//   placement-new push_back; _M_insert_overflow is a same-TU noinline stand-in that reads Start/Finish before writing, so the vector stops
 -//   escaping and _M_start/_M_finish stay in edi/esi as in retail. The chained ConvertToCharString().ToLower().ToWideString() pre-pushes
++//   CDiskFileWin32 0x1c bytes (vtable 0x0122D06C, Length +0x0c, Pathname +0x18).
 +// Shape: std::vector<CWideString> of the shared STLport header; its grow-insert is called out of line, so the vector stays in edi/esi as in
 +//   Fable.exe. The chained ToCharString().GetAsLowerCase().ToWideString() pre-pushes
  //   every hidden-return slot; Read is called qualified to get the direct call.
  // Leaf: ?CreateSymbolsFromPathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@_N@Z
  // Naming wave 27 (family dm, DECISIONS_W26 D5): CreateSymbolsFromPathList is protected with a bool flag, passed on to
-@@ -22,27 +21,17 @@
+@@ -22,115 +21,27 @@
  // Naming wave 26 (family vws): the vector is STLport 4.6 std::vector<CWideString, allocator<CWideString> >; its grow-insert 0x00412330
  //   is the protected ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
  //   (size_type unsigned int; c691 queue). Was CWideStringVector::_M_insert_overflow(..., const __false_type&, unsigned int, bool).
@@ -1854,8 +1925,29 @@ index f4885e28be..cc3735f7aa 100644
 -    CWideString(const CWideString& other);              // 0x0099B720
 -    ~CWideString();                                     // 0x0099B510
 -};
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
+-};
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+-class CASuspendableProcess;
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                         // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                               // 0x0099A920 (slot 2)
+-    virtual void Read(void* data, long size, CASuspendableProcess* process);   // 0x0099A960 (slot 3)
+-    long        AccessType;                             // +0x04
+-    long        Position;                               // +0x08
+-    long        Length;                                 // +0x0c
+-    void*       WinFileHandle;                          // +0x10
+-    bool        Opened;                                 // +0x14
+-    CWideString Pathname;                               // +0x18
+-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+-    CWideString GetPathname() const { return Pathname; }
+-};
 +// Kit C_UITABLES_4 (2026-12-25): the strings and std::vector come from fable_string.h and stlport/fable_containers.h; every copy of a vector member in this
-+//   object now equals its home (0x00412130, 0x00412330). They were local classes with their own bodies.
++//   object now equals its home (0x00412130, 0x00412330). CDiskFileWin32 comes from engine/CDiskFileWin32.h and its table 0x0122D06C is whole.
++//   All of them were local classes with their own bodies.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
 +#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
@@ -1863,12 +1955,14 @@ index f4885e28be..cc3735f7aa 100644
 +#include "rebuild_abi.h"
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
++#define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
++#include "engine/CDiskFileWin32.h"
 +void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
 +void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
- class CBaseClassNonCopyable {
- protected:
-     virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
-@@ -68,69 +57,6 @@ bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& stat
+ struct CFileScanState { long _body[2]; };
+ bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
  bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
  void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
  void __fastcall SortWideStrings(CWideString* first, CWideString* last);   // 0x009B8440 (std::sort<CWideString*>)
@@ -1938,7 +2032,7 @@ index f4885e28be..cc3735f7aa 100644
  class CSymbolMap { public: void UpdateDirty() const; };   // 0x009E5C30 (Ego_r.pdb / FableWin.pdb ?UpdateDirty@CSymbolMap@@QBEXXZ)
  
  class CDefinitionManager {
-@@ -155,7 +81,7 @@ void CDefinitionManager::CreateSymbolsFromPathList(const std::vector<CWideString
+@@ -155,20 +66,20 @@ void CDefinitionManager::CreateSymbolsFromPathList(const std::vector<CWideString
          std::vector<CWideString> files;
          if (ScanFirstFile(*path, scan, fileName)) {
              do {
@@ -1947,7 +2041,15 @@ index f4885e28be..cc3735f7aa 100644
              } while (ScanNextFile(*path, scan, fileName));
          }
          long count = files.size();
-@@ -168,7 +94,7 @@ void CDefinitionManager::CreateSymbolsFromPathList(const std::vector<CWideString
+         SortWideStrings(files.begin(), files.end());
+         for (long i = 0; i < count; ++i) {
+             CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
+-            char* buffer = new char[file.Length + 1];
+-            file.CDiskFileWin32::Read(buffer, file.Length, 0);
+-            buffer[file.Length] = 0;
++            char* buffer = new char[file.GetLength() + 1];
++            file.CDiskFileWin32::Read(buffer, file.GetLength(), 0);
++            buffer[file.GetLength()] = 0;
              GFRemoveComments(buffer, "//", "\n");
              GFRemoveComments(buffer, "//", "\r");
              GFRemoveComments(buffer, "/*", "*/");
@@ -1957,10 +2059,10 @@ index f4885e28be..cc3735f7aa 100644
              delete[] buffer;
          }
 diff --git a/rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp b/rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp
-index f3296bd292..46b016f108 100644
+index f3296bd292..07a11525a2 100644
 --- a/rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp
 +++ b/rebuild/src/compiled/00/9a/CDefinitionManager_DoCompilePathList_009af480.cpp
-@@ -2,7 +2,7 @@
+@@ -2,10 +2,10 @@
  // Naming (agentNF31, 2026-11-12): CCharString::ToLower (0x0099ED10) respelled GetAsLowerCase: Ego_r.pdb 0x00AFA690 + FableWin.pdb
  //   0x02F61580 ?GetAsLowerCase@CCharString@@QBE?AV1@XZ (fable_string.h declares it at 0x0099ED10).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009AF480, length 605 bytes (`ret 8`).
@@ -1968,8 +2070,12 @@ index f3296bd292..46b016f108 100644
 +// Callees: as CreateSymbolsFromPathList 0x009AEF60 (strings, file scan, _M_insert_overflow 0x00412330, std::sort 0x009B8440,
  //   CDiskFileWin32 0x0099AD80 / Read 0x0099A960 / Close 0x0099A920, ~CBaseClassNonCopyable 0x0099A300, GFRemoveComments 0x00A60410, CRT free 0x00BFEA14),
  //   CompileString 0x009AF1E0.
- // Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4. Modelled locally.
-@@ -15,27 +15,17 @@
+-// Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4. Modelled locally.
++// Layout: retail CDefinitionManager (PDB minus 0x10 from the 12-byte vectors ahead): CurrentFilename +0xb4.
+ // Shape: as CreateSymbolsFromPathList, except that the (unused) function-name string is built inside the per-path loop after the
+ //   scan locals, and there is no symbol-table finalise tail.
+ // Leaf: ?DoCompilePathList@CDefinitionManager@@IAEXABV?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@ABVCCharString@@@Z
+@@ -15,115 +15,27 @@
  // Naming wave 26 (family vws): the vector is STLport 4.6 std::vector<CWideString, allocator<CWideString> >; its grow-insert 0x00412330
  //   is the protected ?_M_insert_overflow@?$vector@VCWideString@@V?$allocator@VCWideString@@@std@@@std@@IAEXPAVCWideString@@ABV3@ABU__false_type@2@I_N@Z
  //   (size_type unsigned int; c691 queue). Was CWideStringVector::_M_insert_overflow(..., const __false_type&, unsigned int, bool).
@@ -1994,8 +2100,29 @@ index f3296bd292..46b016f108 100644
 -    CWideString(const CWideString& other);              // 0x0099B720
 -    ~CWideString();                                     // 0x0099B510
 -};
+-class CBaseClassNonCopyable {
+-protected:
+-    virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
+-};
+-enum FileAccessType { FILE_ACCESS_READ = 1, FILE_ACCESS_WRITE = 4 };
+-class CASuspendableProcess;
+-class CDiskFileWin32 : public CBaseClassNonCopyable { public:                         // vtable 0x0122D06C, 0x1c bytes
+-    virtual void Open(const CWideString& pathname, FileAccessType access, unsigned long flags);   // slot 1
+-    virtual void Close();                               // 0x0099A920 (slot 2)
+-    virtual void Read(void* data, long size, CASuspendableProcess* process);   // 0x0099A960 (slot 3)
+-    long        AccessType;                             // +0x04
+-    long        Position;                               // +0x08
+-    long        Length;                                 // +0x0c
+-    void*       WinFileHandle;                          // +0x10
+-    bool        Opened;                                 // +0x14
+-    CWideString Pathname;                               // +0x18
+-    CDiskFileWin32(const CWideString& pathname, FileAccessType access, unsigned long flags);   // 0x0099AD80
+-    ~CDiskFileWin32() { Close(); }
+-    CWideString GetPathname() const { return Pathname; }
+-};
 +// Kit C_UITABLES_4 (2026-12-25): the strings and std::vector come from fable_string.h and stlport/fable_containers.h; every copy of a vector member in this
-+//   object now equals its home (0x00412130, 0x00412330). They were local classes with their own bodies.
++//   object now equals its home (0x00412130, 0x00412330). CDiskFileWin32 comes from engine/CDiskFileWin32.h and its table 0x0122D06C is whole.
++//   All of them were local classes with their own bodies.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_CWIDESTRING
 +#define FABLE_RETAIL_STLP_UNINIT_COPY_FALSE_FASTCALL_PASS26
@@ -2003,12 +2130,14 @@ index f3296bd292..46b016f108 100644
 +#include "rebuild_abi.h"
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
++#define FABLE_RETAIL_CDISKFILEWIN32
++#define FABLE_RETAIL_CDISKFILEWIN32_ISOPEN_INLINE
++#define FABLE_RETAIL_CDISKFILEWIN32_GETPATHNAME_INLINE
++#include "engine/CDiskFileWin32.h"
 +void* __cdecl operator new[](unsigned int size);           // 0x00BFEB22
 +void __cdecl operator delete[](void* p);                   // 0x00BFEB1C
- class CBaseClassNonCopyable {
- protected:
-     virtual ~CBaseClassNonCopyable();                                           // 0x0099A300
-@@ -61,69 +51,6 @@ bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& stat
+ struct CFileScanState { long _body[2]; };
+ bool __fastcall ScanFirstFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);   // 0x00999C50
  bool __fastcall ScanNextFile(const CWideString& directory, CFileScanState& state, CWideString& fileName);    // 0x00999CB0
  void __fastcall GFRemoveComments(char* text, const char* start, const char* end);   // 0x00A60410
  void __fastcall SortWideStrings(CWideString* first, CWideString* last);   // 0x009B8440 (std::sort<CWideString*>)
@@ -2078,7 +2207,7 @@ index f3296bd292..46b016f108 100644
  struct CSymbolTable { void Finalise(); };              // 0x009E5C30
  
  class CDefinitionManager {
-@@ -148,7 +75,7 @@ void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths
+@@ -148,20 +60,20 @@ void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths
          std::vector<CWideString> files;
          if (ScanFirstFile(*path, scan, fileName)) {
              do {
@@ -2087,7 +2216,15 @@ index f3296bd292..46b016f108 100644
              } while (ScanNextFile(*path, scan, fileName));
          }
          long count = files.size();
-@@ -161,7 +88,7 @@ void CDefinitionManager::DoCompilePathList(const std::vector<CWideString>& paths
+         SortWideStrings(files.begin(), files.end());
+         for (long i = 0; i < count; ++i) {
+             CDiskFileWin32 file(files[i], FILE_ACCESS_READ, 2);
+-            char* buffer = new char[file.Length + 1];
+-            file.CDiskFileWin32::Read(buffer, file.Length, 0);
+-            buffer[file.Length] = 0;
++            char* buffer = new char[file.GetLength() + 1];
++            file.CDiskFileWin32::Read(buffer, file.GetLength(), 0);
++            buffer[file.GetLength()] = 0;
              GFRemoveComments(buffer, "//", "\n");
              GFRemoveComments(buffer, "//", "\r");
              GFRemoveComments(buffer, "/*", "*/");

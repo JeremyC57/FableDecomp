@@ -1,5 +1,6 @@
 0074dd20	??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z
 0074ddf0	??_GCCreatureAction_OnGenerate@@UAEPAXI@Z
+007ed0a0	?OnActionUse@CTCCarriedActionUseDrop@@UAEXAAVCThing@@@Z
 007ed420	??1CCreatureAction_GiveMoneyToThing@@UAE@XZ
 00855c40	??0CCreatureAction_BlockCounter@@QAE@AAVCThingCreatureBase@@0@Z
 00855db0	??_GCCreatureAction_BlockCounter@@UAEPAXI@Z
@@ -40,6 +41,7 @@
 008e8de0	??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@ABV0@@Z
 008ec210	?FinishAction@CCreatureAction_UndeadIdleUnderground@@UAEXXZ
 008ec700	?FinishAction@CCreatureAction_UndeadReturnToEarth@@UAEXXZ
+00933bb0	?Update@CAIStateGroup_MinionMotherProtectFamily@@UAEXXZ
 00953750	??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
 00953eb0	?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ
 00957170	??0CCreatureAction_BriarRoseShotFarInto@@QAE@AAVCThingCreatureBase@@0@Z

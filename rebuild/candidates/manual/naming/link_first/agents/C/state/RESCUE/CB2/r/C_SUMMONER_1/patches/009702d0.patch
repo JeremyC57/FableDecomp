@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
-index 1b6b730..b76d318 100644
+index 1b6b730..c76fa22 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_CCreatureActionSummonerCharge_009702d0.cpp
 @@ -1,34 +1,12 @@
 -// CCreatureAction_SummonerCharge::CCreatureAction_SummonerCharge(CThingCreatureBase*, CThing*) -- base CCombatActionBase(owner, thing, 150, zeroed CSoundPair)
 +// CCreatureAction_SummonerCharge::CCreatureAction_SummonerCharge(CThingCreatureBase& creature, CThing& target) -- the base CCombatActionBase(creature, target, 150, an empty CSoundPair), then this class's vtable
-+// Leaf: ??0CCreatureAction_SummonerCharge@?A0x@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
++// Leaf: ??0CCreatureAction_SummonerCharge@?A0x0ef6cb01@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x009702D0, oracle length 58 bytes.
 -// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
 -//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.

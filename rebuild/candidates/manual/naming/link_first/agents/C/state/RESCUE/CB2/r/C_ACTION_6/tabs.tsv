@@ -30,5 +30,6 @@
 01294b8c	??_7CCreatureAction_BriarRoseIntoInvulnerable@@6B@	81	00957400
 01294cd4	??_7CCreatureAction_BriarRoseForcePush@@6B@	81	00957480
 01295f64	??_7CCreatureAction_BanditKingLunge@@6B@	81	009619c0
+0129947c	??_7CCreatureAction_SendMessage@@6B@	70	009810b0,00982210,00982550,00982750
 012995ec	??_7CCreatureAction_BeetleTakeOff@@6B@	81	00982c10
 01299734	??_7CCreatureAction_BeetleLand@@6B@	81	00982c70

@@ -17,14 +17,17 @@ struct CUnprovenPKReceiver_00c363e0 {
 };
 #define FABLE_RETAIL_CSEQUENCETRACK_POSTFINISH
 #include "libpk/CGridCursorOwners.h"
-// Same-TU body of the message constructor (retail 0x00C362D0, landed separately): kept out of line so that the caller
-// sees its register use. Only Post is graded from this file.
+// The message constructor 0x00C362D0 stands in this file, as in Fable.exe: kept out of line so that the caller sees its register use.
 #pragma auto_inline(off)
 CEmitterAddCellVisitor::CEmitterAddCellVisitor(void* first)
     : Index(reinterpret_cast<unsigned long>(first))
 {
 }
 #pragma auto_inline(on)
+CEmitterAddCellVisitor::~CEmitterAddCellVisitor()  // 0x00C36760
+{
+}
+
 void CSequenceTrack::PostFinish(void* argument)
 {
     CEmitterAddCellVisitor message(argument);

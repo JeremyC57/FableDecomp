@@ -10,9 +10,5 @@
 // One-argument constructor of a root polymorphic class (no base constructor call): installs the
 // vtable (0x0X12B44C0, rtti-vtables.tsv), stores the first argument at +0x4.
 // Argument types are not recoverable; `void*` models them. One of 19 bodies.
-#include "libpk/CEmitterVisitors.h"
-
-CEmitterDestroyEntryVisitor::CEmitterDestroyEntryVisitor(void* item)
-    : m_pItem(static_cast<SEmitterSourceItem*>(item))
-{
-}
+// Thin row: the constructor stands in the file of its caller 0x00C2BD40, included below, as in Fable.exe; the class table and the destructors come with it. No code of its own.
+#include "../src/compiled/00/c2/CAgentB00c2c8f0_Handle_00c2bd40.cpp"

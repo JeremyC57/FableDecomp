@@ -1,11 +1,11 @@
 diff --git a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
-index 34fd4f1..eed705b 100644
+index 34fd4f1..6affd3d 100644
 --- a/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
 +++ b/rebuild/src/compiled/00/97/CCreatureActionSummonerCharge_Initialise_00970320.cpp
 @@ -1,29 +1,11 @@
  // CCreatureAction_SummonerCharge::Initialise() -- set the combat animation CHARGE, then the base CCombatActionBase::Initialise()
 -// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x
-+// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x@@UAEXXZ
++// Leaf: ?Initialise@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UAEXXZ
  // Retail: Fable.exe (TLC, VC7.1) @ 0x00970320, 51 bytes, thiscall, plain `ret` (virtual).
  // Identity (proven): vtable 0x012971EC (RTTI ?A0xe09fd86b::CCreatureAction_SummonerCharge) slot 12 (CCombatActionBase::Initialise 0x00857520 holds slot 12 of CCombatActionBase's vtable 0x01259E44); Ego_r.pdb ?Initialise@CCreatureAction_SummonerCharge@?A0x0ef6cb01@@UAEXXZ (anonymous namespace; retail RTTI ?A0xe09fd86b); RTTI base CCombatActionBase; animation literal 0x01297330 "CHARGE".
  // Callees: CCharString::CCharString(const char*, long) 0x0099EBF0 / ~CCharString 0x0099EAE0, CCombatActionBase::SetCombatAnimation(

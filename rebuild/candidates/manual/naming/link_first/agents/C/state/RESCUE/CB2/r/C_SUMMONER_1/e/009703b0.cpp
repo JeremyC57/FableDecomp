@@ -1,5 +1,5 @@
 // `anonymous namespace'::CCreatureAction_SummonerChargeSuccess::IsKnockdownStrike() const -- returns true.
-// Leaf: ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x@@UBE_NXZ
+// Leaf: ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ
 // Retail: Fable.exe (TLC, VC7.1) @ 0x009703B0, 3 bytes (mov al,1 ; ret). Identity: slot 19 of the primary vftable 0x0129733C (RTTI .?AVCCreatureAction_SummonerChargeSuccess@?A0xe09fd86b@@).
 // Name: FableWin.pdb ?IsKnockdownStrike@CCreatureAction_SummonerChargeSuccess@?A0x0ef6cb01@@UBE_NXZ, and the donor vftable of the class holds it at the same slot; the PDB-named landed rows of the related action
 //   classes hold IsKnockdownStrike at slot 19. The namespace hash differs per build, so the Leaf line leaves its digits out. Was the gap-scan stand-in ?Get@T@@QAE_NXZ.

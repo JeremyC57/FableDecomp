@@ -1,0 +1,2 @@
+# nd2.sh KIT [OUT] : rows of a trial that are not EQUAL and are no thin row of a row of the kit
+S=/tmp/claude-0/s/912842151751/scratchpad; L=$S/lanes/CB2; R=$L/r/$1; n=0; t=0; for a in $(grep "^[0-9a-f]\{8\} " $R/${2:-try.out} | grep -v " EQUAL" | cut -c1-8); do p=$(python3 $L/r/thinp.py $1 $a); if [ -n "$p" ] && grep -q "^$p" $R/in.txt; then t=$((t+1)); else echo "$1 $a NOT EQUAL (parent ${p:-none})"; n=$((n+1)); fi; done; echo "$1 not equal $n, thin rows of kit rows $t"

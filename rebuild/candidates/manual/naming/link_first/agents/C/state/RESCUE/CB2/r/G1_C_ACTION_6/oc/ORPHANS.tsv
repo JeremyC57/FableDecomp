@@ -10,7 +10,6 @@ symbol	row	use	verdict
 ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	0094fdf0	defines	ORPHAN
 ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00951fb0	defines	ORPHAN
 ??0CCreatureAction_DragonFireBlastForward@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z	00953a00	defines	ORPHAN
-??0CCreatureAction_SendMessage@@QAE@AAVCThingCreatureBase@@ABV?$CDefPointer@$$CBVCMessageEventDef@@@@PAV1@ABVC3DVector@@J@Z	009810b0	defines	ORPHAN
 ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z	0074a190	references	ORPHAN
 ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z	0074af50	references	ORPHAN
 ??0CCreatureAction_UndeadIdleUnderground@@QAE@AAVCThingCreatureBase@@@Z	0074b2b0	references	ORPHAN
@@ -62,7 +61,8 @@ symbol	row	use	verdict
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	0074dbb0	defines	ORPHAN
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	0074df50	defines	ORPHAN
 ??_GCCreatureAction_OnGenerate@@UAEPAXI@Z	007fe040	defines	ORPHAN
-??_GCCreatureAction_SendMessage@@UAEPAXI@Z	009810b0	defines	ORPHAN
+?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z	00936c70	references	ORPHAN
+?AIAction_FindAGuardAndGiveMessage@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CDefPointer@$$CBVCMessageEventDef@@@@VC3DVector@@J@Z	009378f0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fbb0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fdf0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00951fb0	references	ORPHAN
