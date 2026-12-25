@@ -74,3 +74,4 @@ order	kit	rows	stage	gated_at	gate	folder	needs
 73	C_DSHOWTAB_1	88	a2b671ad58	52567dff2d	KIT_C_DSHOWTAB_1_GATES_PASS	agents/C/kits/C_DSHOWTAB_1	nothing
 74	C_ACTION_5	75	ef304b95cc	9eb3228fe4	KIT_C_ACTION_5_GATES_PASS	agents/C/kits/C_ACTION_5	nothing
 75	C_CTCTAB_6	77	09f423b6e3	83963d8103	KIT_C_CTCTAB_6_GATES_PASS	agents/C/kits/C_CTCTAB_6	nothing
+76	C_UITABLES_4	25	28376ca787	067b0d8a45	KIT_C_UITABLES_4_GATES_PASS	agents/C/kits/C_UITABLES_4	nothing

@@ -1,0 +1,2 @@
+address	field	old	new
+0059b5c2	name	NUISystem::CFrontEndManager::Update	NUISystem::CFrontEndManager::ProcessEvent
