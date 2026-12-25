@@ -1,0 +1,929 @@
+# C_DEFTAB_5: every changed line against 6efdb3cd16: 28 source files, 1198 lines. X is the class the row declares.
+# lines	files	pattern
+72	24	- };
+33	9	- public:
+30	19	- }
+29	15	- (empty line)
+21	14	- virtual void v00();
+19	17	+ (empty line)
+19	17	- {
+11	11	+ #define FABLE_RETAIL_DEF_CLASS_BASE
+9	9	- virtual ~X(); // ...
+7	7	- virtual void v00(); // ...
+6	6	+ #define FABLE_RETAIL_CCHARSTRING
+4	4	+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+4	4	+ #include "fable_string.h"
+4	4	- #include "engine/CArray.h"
+4	4	- class CDefinitionManager;
+4	4	- class CResourceList;
+4	4	- virtual ~X() { }
+2	2	+ #define FABLE_PDCB_TYPED_MEMBERS
+2	2	+ #define FABLE_RETAIL_COCCUPIABLEDEF_VIRTUAL_MODEL
+2	2	+ #define FABLE_RETAIL_CPARENTDEFCLASSBASE
+2	2	+ #define FABLE_RETAIL_CSTOCKITEMDEF
+2	2	+ #define FABLE_RETAIL_CSTOCKITEMDEF_DEF_OVERRIDES
+2	2	+ #define FABLE_RETAIL_CVECTORMAP_CTOR
+2	2	+ #define FABLE_RETAIL_DEF_CLASS_BASE_CTORS
+2	2	+ #include "../src/compiled/00/44/CContextSensitiveItemDef_Alloc_0044f969.cpp"
+2	2	+ #include "../src/compiled/00/44/CDragonActionHoverDef_Alloc_0044fec7.cpp"
+2	2	+ #include "../src/compiled/00/4d/CBuyHouseDef_Alloc_004d7b5b.cpp"
+2	2	+ #include "../src/compiled/00/4d/CCameraCollisionDef_Alloc_004d9465.cpp"
+2	2	+ #include "../src/compiled/00/4d/COccupiableDef_Alloc_004d88fc.cpp"
+2	2	+ #include "../src/compiled/00/4d/CStockItemDef_Alloc_004d8482.cpp"
+2	2	+ #include "../src/compiled/00/4d/CVillageMemberDef_Alloc_004da7ad.cpp"
+2	2	+ #include "engine/CDefString.h"
+2	2	+ #include "engine/CDragonActionHoverDef.h"
+2	2	+ #include "engine/COccupiableDef.h"
+2	2	+ #include "engine/CStockItemDef.h"
+2	2	+ #include "engine/CVectorMap.h"
+1	1	+ #define FABLE_RETAIL_CBUYHOUSEDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CBUYHOUSEDEF_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CCAMERACOLLISIONDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CCAMERACOLLISIONDEF_VIRTUAL_MODEL
+1	1	+ #define FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CCONFIGOPTIONSDEFAULTSDEF_PASS22
+1	1	+ #define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_CLASS
+1	1	+ #define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_DEF_OVERRIDES
+1	1	+ #define FABLE_RETAIL_CCONTEXTSENSITIVEITEMDEF_RTTI_DECLS
+1	1	+ #define FABLE_RETAIL_CENGINEDEF_CLASS
+1	1	+ #define FABLE_RETAIL_COCCUPIABLEDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CSTOCKITEMDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CVILLAGEMEMBERDEF_ALLOC
+1	1	+ #define FABLE_RETAIL_CVILLAGEMEMBERDEF_VIRTUAL_MODEL
+1	1	+ #include "../src/compiled/00/43/CConfigOptionsDefaultsDef_Alloc_00434660.cpp"
+1	1	+ #include "../src/compiled/00/43/CEngineDef_Alloc_004343f0.cpp"
+1	1	+ #include "engine/CBuyHouseDef.h"
+1	1	+ #include "engine/CCameraCollisionDef.h"
+1	1	+ #include "engine/CConfigOptionsDefaultsDef.h"
+1	1	+ #include "engine/CContextSensitiveItemDef.h"
+1	1	+ #include "engine/CEngineDef.h"
+1	1	+ #include "engine/CVillageMemberDef.h"
+1	1	+ {
+1	1	+ }
+1	1	- #include "engine/CDefClassBase.h" // ...
+1	1	- #include "engine/COccupiableDef.h" // ...
+1	1	- class CDefClassBase;
+
+# lines that fit no pattern, in full: 860
+00433f90	- // CEngineDef::CEngineDef() -- default constructor of a CParentDefClassBase-derived def: CResource base out of line, then the inlined def bases (PDefManager 0, the three flag bits cleared, InstantiationName -1, an empty SubDefInfoMap), then this class's vtable
+00433f90	+ // CEngineDef::CEngineDef() -- the implicit default constructor: the base, then the class table 0x0123118C
+00433f90	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00433f90	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00433F90, 51 bytes (+ int3 padding to 64), thiscall, plain `ret`, returns this.
+00433f90	- // Identity (proven): CEngineDef::CEngineDef() (FableWin.pdb name set: ??0CEngineDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x0123118C is .?AVCEngineDef@@ (bases CParentDefClassBase, CDefClassBase, CDefPointeeBase, CResource, CIVCountedPointeeBase); its size slot 20 (0x00433FD0) returns 0x80 = Ego_r.pdb CEngineDef 0x84 less 4
+00433f90	- // Label: the manifest's "CBlurredAttitudesDef" is propagated (family J048: five byte-similar def constructors; the stored vtable names each class; CBlurredAttitudesDef's own constructor would also build its Attitudes vector).
+00433f90	- // Callees: CResource::CResource() 0x009FBEC0 (??0CResource@@QAE@XZ, catalog; it stores the CResource vtable and IVRefCount 1).
+00433f90	- // Layout: Ego_r.pdb CDefClassBase (0x25, packed: PDefManager +0x1C, GlobalIndex +0x20, Setup/Template/DefaultValsApplied bits +0x24) and
+00433f90	- //   CParentDefClassBase (InstantiationName +0x25, SubDefInfoMap +0x29: retail CVectorMap 0x10 = CArray Data, Compare +0xC, Dirty +0xD);
+00433f90	- //   the derived def at natural alignment, so its first member lands at 0x3C (Ego_r +0x40 less the 4 bytes of the larger debug STLport vector).
+00433f90	- //   Members per Ego_r.pdb CEngineDef (retail offset = Ego_r offset - 4); retail sizeof 0x80 (vtable slot 20).
+00433f90	- // Shape: no intermediate vtable stores survive (each inlined base constructor's store is dead before the next); the members are zeroed from
+00433f90	- //   one register and the most-derived vtable is stored last.
+00433f90	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only), so the polymorphic bases are written out here.
+00433f90	- class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+00433f90	-     CResource();                                         // 0x009FBEC0
+00433f90	-     unsigned long  IVRefCount;                           // +0x04
+00433f90	-     CResourceList* ResourceList;                         // +0x08
+00433f90	-     CResource*     PrevResource;                         // +0x0C
+00433f90	-     CResource*     NextResource;                         // +0x10
+00433f90	-     unsigned long  ResourceSize;                         // +0x14
+00433f90	-     unsigned long  LastUsedFrame;                        // +0x18
+00433f90	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+00433f90	- #pragma pack(push, 1)
+00433f90	- class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
+00433f90	-     class CSubDefInfo { public:
+00433f90	-         long DefIndex;
+00433f90	-         long OriginalParentDefIndex;
+00433f90	-     CDefClassBase() : PDefManager(0)
+00433f90	-         Setup = false;
+00433f90	-         Template = false;
+00433f90	-         DefaultValsApplied = false;
+00433f90	-     CDefinitionManager* PDefManager;                     // +0x1C
+00433f90	-     unsigned long       GlobalIndex;                     // +0x20
+00433f90	-     unsigned char       Setup : 1;                       // +0x24
+00433f90	-     unsigned char       Template : 1;
+00433f90	-     unsigned char       DefaultValsApplied : 1;
+00433f90	- #pragma pack(pop)
+00433f90	- class CDefString {
+00433f90	-     CDefString() : TablePos(-1) { }
+00433f90	-     long TablePos;
+00433f90	- template <class K, class V> class CKeyPairCompareLess { };
+00433f90	- template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
+00433f90	-     CVectorMap() : Dirty(false) { }
+00433f90	-     CArray<std::pair<K, V> > Data;                       // +0x00
+00433f90	-     TCompare                 Compare;                    // +0x0C
+00433f90	-     bool                     Dirty;                      // +0x0D
+00433f90	- #pragma pack(push, 1)
+00433f90	- class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+00433f90	-     CDefString InstantiationName;                        // +0x25
+00433f90	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+00433f90	- #pragma pack(pop)
+00433f90	- class CEngineDef : public CParentDefClassBase {               // vtable 0x0123118C
+00433f90	-     CEngineDef();
+00433f90	-     float          LODErrorTolerance;                       // +0x3C (Ego_r +0x40)
+00433f90	-     float          CharacterLODErrorTolerance;              // +0x40 (Ego_r +0x44)
+00433f90	-     float          LODErrorFactor;                          // +0x44 (Ego_r +0x48)
+00433f90	-     float          SeaHeight;                               // +0x48 (Ego_r +0x4C)
+00433f90	-     float          GamePrimitiveDefaultFadeStart;           // +0x4C (Ego_r +0x50)
+00433f90	-     float          GamePrimitiveDefaultFadeRangeRatio;      // +0x50 (Ego_r +0x54)
+00433f90	-     float          LocalDetailDefaultFadeStart;             // +0x54 (Ego_r +0x58)
+00433f90	-     float          LocalDetailDefaultFadeRangeRatio;        // +0x58 (Ego_r +0x5C)
+00433f90	-     float          FOV_2D;                                  // +0x5C (Ego_r +0x60)
+00433f90	-     long           LocalDetailBooleanAlphaDefaultAlphaRef;  // +0x60 (Ego_r +0x64)
+00433f90	-     long           DefaultPrimitiveAlphaRef;                // +0x64 (Ego_r +0x68)
+00433f90	-     long           TestStaticMesh;                          // +0x68 (Ego_r +0x6C)
+00433f90	-     long           TestAnimatedMesh;                        // +0x6C (Ego_r +0x70)
+00433f90	-     long           TestAnim;                                // +0x70 (Ego_r +0x74)
+00433f90	-     long           TestGraphic;                             // +0x74 (Ego_r +0x78)
+00433f90	-     long           InvalidTextureStandin;                   // +0x78 (Ego_r +0x7C)
+00433f90	-     long           InvalidThemeStandin;                     // +0x7C (Ego_r +0x80)
+00433f90	- inline CEngineDef::CEngineDef()
+00433f90	+ // Name: FableWin.pdb 0x019335FC (one PDB); both type records mark it compiler-generated.
+00433f90	+ // TU: VC7.1 writes it in the unit of Alloc 0x004343F0, which expands it; included below with no code of its own (Option S).
+00433f90	- namespace {
+00433f90	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+00433f90	- #pragma inline_depth(0)
+00433f90	- void* ReferenceConstructor() { return new CEngineDef(); }
+00433f90	- #pragma inline_depth()
+00434240	- // CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef() -- default constructor of a CParentDefClassBase-derived def: CResource base out of line, then the inlined def bases (PDefManager 0, the three flag bits cleared, InstantiationName -1, an empty SubDefInfoMap), then this class's vtable
+00434240	+ // CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef() -- the implicit default constructor: the base, then the class table 0x0123125C
+00434240	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00434240	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x00434240, 51 bytes (+ int3 padding to 64), thiscall, plain `ret`, returns this.
+00434240	- // Identity (proven): CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef() (FableWin.pdb name set: ??0CConfigOptionsDefaultsDef@@QAE@XZ); evidence: RTTI of the stored vtable 0x0123125C is .?AVCConfigOptionsDefaultsDef@@ (same def base chain); its size slot 20 (0x00434280) returns 0x74 = Ego_r.pdb CConfigOptionsDefaultsDef 0x78 less 4
+00434240	- // Label: the manifest's "CBlurredAttitudesDef" is propagated (family J048: five byte-similar def constructors; the stored vtable names each class; CBlurredAttitudesDef's own constructor would also build its Attitudes vector).
+00434240	- // Callees: CResource::CResource() 0x009FBEC0 (??0CResource@@QAE@XZ, catalog; it stores the CResource vtable and IVRefCount 1).
+00434240	- // Layout: Ego_r.pdb CDefClassBase (0x25, packed: PDefManager +0x1C, GlobalIndex +0x20, Setup/Template/DefaultValsApplied bits +0x24) and
+00434240	- //   CParentDefClassBase (InstantiationName +0x25, SubDefInfoMap +0x29: retail CVectorMap 0x10 = CArray Data, Compare +0xC, Dirty +0xD);
+00434240	- //   the derived def at natural alignment, so its first member lands at 0x3C (Ego_r +0x40 less the 4 bytes of the larger debug STLport vector).
+00434240	- //   Members per Ego_r.pdb CConfigOptionsDefaultsDef (retail offset = Ego_r offset - 4); retail sizeof 0x74 (vtable slot 20).
+00434240	- // Shape: no intermediate vtable stores survive (each inlined base constructor's store is dead before the next); the members are zeroed from
+00434240	- //   one register and the most-derived vtable is stored last.
+00434240	- // Model: local -- engine/CResource.h, CDefClassBase.h and CParentDefClassBase.h flatten the vptr (data-only), so the polymorphic bases are written out here.
+00434240	- class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+00434240	-     CResource();                                         // 0x009FBEC0
+00434240	-     unsigned long  IVRefCount;                           // +0x04
+00434240	-     CResourceList* ResourceList;                         // +0x08
+00434240	-     CResource*     PrevResource;                         // +0x0C
+00434240	-     CResource*     NextResource;                         // +0x10
+00434240	-     unsigned long  ResourceSize;                         // +0x14
+00434240	-     unsigned long  LastUsedFrame;                        // +0x18
+00434240	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+00434240	- #pragma pack(push, 1)
+00434240	- class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
+00434240	-     class CSubDefInfo { public:
+00434240	-         long DefIndex;
+00434240	-         long OriginalParentDefIndex;
+00434240	-     CDefClassBase() : PDefManager(0)
+00434240	-         Setup = false;
+00434240	-         Template = false;
+00434240	-         DefaultValsApplied = false;
+00434240	-     CDefinitionManager* PDefManager;                     // +0x1C
+00434240	-     unsigned long       GlobalIndex;                     // +0x20
+00434240	-     unsigned char       Setup : 1;                       // +0x24
+00434240	-     unsigned char       Template : 1;
+00434240	-     unsigned char       DefaultValsApplied : 1;
+00434240	- #pragma pack(pop)
+00434240	- class CDefString {
+00434240	-     CDefString() : TablePos(-1) { }
+00434240	-     long TablePos;
+00434240	- template <class K, class V> class CKeyPairCompareLess { };
+00434240	- template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
+00434240	-     CVectorMap() : Dirty(false) { }
+00434240	-     CArray<std::pair<K, V> > Data;                       // +0x00
+00434240	-     TCompare                 Compare;                    // +0x0C
+00434240	-     bool                     Dirty;                      // +0x0D
+00434240	- #pragma pack(push, 1)
+00434240	- class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+00434240	-     CDefString InstantiationName;                        // +0x25
+00434240	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+00434240	- #pragma pack(pop)
+00434240	- class CConfigOptionsDefaultsDef : public CParentDefClassBase {               // vtable 0x0123125C
+00434240	-     CConfigOptionsDefaultsDef();
+00434240	-     unsigned long  Antialiasing;                            // +0x3C (Ego_r +0x40)
+00434240	-     long           ResolutionWidth;                         // +0x40 (Ego_r +0x44)
+00434240	-     long           ResolutionHeight;                        // +0x44 (Ego_r +0x48)
+00434240	-     long           BitDepth;                                // +0x48 (Ego_r +0x4C)
+00434240	-     long           MinResolutionWidth;                      // +0x4C (Ego_r +0x50)
+00434240	-     long           MinResolutionHeight;                     // +0x50 (Ego_r +0x54)
+00434240	-     float          TextureDetail;                           // +0x54 (Ego_r +0x58)
+00434240	-     float          MaxTextureDetail;                        // +0x58 (Ego_r +0x5C)
+00434240	-     float          ShadowDetail;                            // +0x5C (Ego_r +0x60)
+00434240	-     float          MaxShadowDetail;                         // +0x60 (Ego_r +0x64)
+00434240	-     float          MeshDetail;                              // +0x64 (Ego_r +0x68)
+00434240	-     float          MaxMeshDetail;                           // +0x68 (Ego_r +0x6C)
+00434240	-     float          EffectsDetail;                           // +0x6C (Ego_r +0x70)
+00434240	-     float          MaxEffectsDetail;                        // +0x70 (Ego_r +0x74)
+00434240	- inline CConfigOptionsDefaultsDef::CConfigOptionsDefaultsDef()
+00434240	+ // Name: FableWin.pdb 0x0194B9AB (one PDB); both type records mark it compiler-generated.
+00434240	+ // TU: VC7.1 writes it in the unit of Alloc 0x00434660, which expands it; included below with no code of its own (Option S).
+00434240	- namespace {
+00434240	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+00434240	- #pragma inline_depth(0)
+00434240	- void* ReferenceConstructor() { return new CConfigOptionsDefaultsDef(); }
+00434240	- #pragma inline_depth()
+004343f0	- // CEngineDef::Alloc() -- the def class's static allocator: `new CEngineDef` (inlined default constructor), or null when the allocation fails
+004343f0	+ // CEngineDef::Alloc() -- factory of the definition class: new CEngineDef, with the compiler's own default constructor expanded (the constructors of the base definitions, expanded, then the class table 0x0123118C)
+004343f0	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+004343f0	- // Retail: Fable.exe @ 0x004343F0, 76 bytes, static __fastcall (no arguments), plain `ret`.
+004343f0	- // Identity (proven): Ego_r.pdb / FableWin.pdb ?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ; the object it builds stores vtable 0x0123118C
+004343f0	- // (RTTI .?AVCEngineDef@@, bases CParentDefClassBase / CDefClassBase / CDefPointeeBase / CResource), and the
+004343f0	- // `operator new(0x80)` size matches the class (its size slot 20 returns 0x80). Callers: CStartupDefinitionManager::InitAndCompilePlatformSpecific (0x00433B94) and CGameDefinitionManager::InitAndCompile (0x0044D2AE) register it.
+004343f0	- // Callees: operator new @ 0x00BFEA1A (MSVCR71 scalar new; the `cmp esi,ebx ; je` is the new-expression's null guard),
+004343f0	- // CResource::CResource() @ 0x009FBEC0.
+004343f0	- // Shape: the inlined constructor chain (the landed out-of-line ??0CEngineDef@@QAE@XZ 0x00433F90 body), the vtable store last; the float/long members stay uninitialised.
+004343f0	- // Model: the def-base chain of the landed CEngineDef::CEngineDef 0x00433F90 (engine/CResource.h, CDefClassBase.h and
+004343f0	- // CParentDefClassBase.h flatten the vptr, so the polymorphic bases are written out locally; NOTES.md "Header debt").
+004343f0	- void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
+004343f0	- class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+004343f0	-     CResource();                                         // 0x009FBEC0
+004343f0	-     unsigned long  IVRefCount;                           // +0x04
+004343f0	-     CResourceList* ResourceList;                         // +0x08
+004343f0	-     CResource*     PrevResource;                         // +0x0C
+004343f0	-     CResource*     NextResource;                         // +0x10
+004343f0	-     unsigned long  ResourceSize;                         // +0x14
+004343f0	-     unsigned long  LastUsedFrame;                        // +0x18
+004343f0	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+004343f0	- #pragma pack(push, 1)
+004343f0	- class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
+004343f0	-     class CSubDefInfo { public:
+004343f0	-         long DefIndex;
+004343f0	-         long OriginalParentDefIndex;
+004343f0	-     CDefClassBase() : PDefManager(0)
+004343f0	-         Setup = false;
+004343f0	-         Template = false;
+004343f0	-         DefaultValsApplied = false;
+004343f0	-     CDefinitionManager* PDefManager;                     // +0x1C
+004343f0	-     unsigned long       GlobalIndex;                     // +0x20
+004343f0	-     unsigned char       Setup : 1;                       // +0x24
+004343f0	-     unsigned char       Template : 1;
+004343f0	-     unsigned char       DefaultValsApplied : 1;
+004343f0	- #pragma pack(pop)
+004343f0	- class CDefString {
+004343f0	-     CDefString() : TablePos(-1) { }
+004343f0	-     long TablePos;
+004343f0	- template <class K, class V> class CKeyPairCompareLess { };
+004343f0	- template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
+004343f0	-     CVectorMap() : Dirty(false) { }
+004343f0	-     CArray<std::pair<K, V> > Data;                       // +0x00
+004343f0	-     TCompare                 Compare;                    // +0x0C
+004343f0	-     bool                     Dirty;                      // +0x0D
+004343f0	- #pragma pack(push, 1)
+004343f0	- class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+004343f0	-     CDefString InstantiationName;                        // +0x25
+004343f0	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+004343f0	- #pragma pack(pop)
+004343f0	- class CEngineDef : public CParentDefClassBase {               // vtable 0x0123118C
+004343f0	-     CEngineDef() { }
+004343f0	-     static CDefClassBase* __fastcall Alloc();
+004343f0	-     float          LODErrorTolerance;                       // +0x3C (Ego_r +0x40)
+004343f0	-     float          CharacterLODErrorTolerance;              // +0x40 (Ego_r +0x44)
+004343f0	-     float          LODErrorFactor;                          // +0x44 (Ego_r +0x48)
+004343f0	-     float          SeaHeight;                               // +0x48 (Ego_r +0x4C)
+004343f0	-     float          GamePrimitiveDefaultFadeStart;           // +0x4C (Ego_r +0x50)
+004343f0	-     float          GamePrimitiveDefaultFadeRangeRatio;      // +0x50 (Ego_r +0x54)
+004343f0	-     float          LocalDetailDefaultFadeStart;             // +0x54 (Ego_r +0x58)
+004343f0	-     float          LocalDetailDefaultFadeRangeRatio;        // +0x58 (Ego_r +0x5C)
+004343f0	-     float          FOV_2D;                                  // +0x5C (Ego_r +0x60)
+004343f0	-     long           LocalDetailBooleanAlphaDefaultAlphaRef;  // +0x60 (Ego_r +0x64)
+004343f0	-     long           DefaultPrimitiveAlphaRef;                // +0x64 (Ego_r +0x68)
+004343f0	-     long           TestStaticMesh;                          // +0x68 (Ego_r +0x6C)
+004343f0	-     long           TestAnimatedMesh;                        // +0x6C (Ego_r +0x70)
+004343f0	-     long           TestAnim;                                // +0x70 (Ego_r +0x74)
+004343f0	-     long           TestGraphic;                             // +0x74 (Ego_r +0x78)
+004343f0	-     long           InvalidTextureStandin;                   // +0x78 (Ego_r +0x7C)
+004343f0	-     long           InvalidThemeStandin;                     // +0x7C (Ego_r +0x80)
+004343f0	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004343F0, 76 bytes.
+004343f0	+ // Name: Ego_r.pdb 0x00442900, FableWin.pdb 0x01933588.
+004343f0	+ // Identity: the block has sizeof(CEngineDef) bytes, and the stored class table 0x0123118C is CEngineDef's by RTTI.
+004343f0	+ // Class: engine/CEngineDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004343f0	+ //   The default constructor 0x00433F90 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004343f0	- CDefClassBase* __fastcall CEngineDef::Alloc()
+004343f0	+ CDefClassBase* FABLE_FASTCALL CEngineDef::Alloc()
+00434660	- // CConfigOptionsDefaultsDef::Alloc() -- the def class's static allocator: `new CConfigOptionsDefaultsDef` (inlined default constructor), or null when the allocation fails
+00434660	+ // CConfigOptionsDefaultsDef::Alloc() -- factory of the definition class: new CConfigOptionsDefaultsDef, with the compiler's own default constructor expanded (the constructors of the base definitions, expanded, then the class table 0x0123125C)
+00434660	- // Plan phase 3 (2026-11-04), CArray wave: the local CArray (an empty public std::vector<T>) and its STLport stand-ins replaced by the shared engine/CArray.h (Lionhead's array: a public STLport 4.6 vector<T>, 12 bytes, no fields of its own). STLport algorithm / construct helpers and placement new come from the header's model (<new>).
+00434660	- // Retail: Fable.exe @ 0x00434660, 73 bytes, static __fastcall (no arguments), plain `ret`.
+00434660	- // Identity (proven): Ego_r.pdb / FableWin.pdb ?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ; the object it builds stores vtable 0x0123125C
+00434660	- // (RTTI .?AVCConfigOptionsDefaultsDef@@, bases CParentDefClassBase / CDefClassBase / CDefPointeeBase / CResource), and the
+00434660	- // `operator new(0x74)` size matches the class (its size slot 20 returns 0x74). Callers: CStartupDefinitionManager::InitAndCompilePlatformSpecific (0x00433C48) and CGameDefinitionManager::InitAndCompile (0x0044E8F3) register it.
+00434660	- // Callees: operator new @ 0x00BFEA1A (MSVCR71 scalar new; the `cmp esi,ebx ; je` is the new-expression's null guard),
+00434660	- // CResource::CResource() @ 0x009FBEC0.
+00434660	- // Shape: the inlined constructor chain (the landed ??0CConfigOptionsDefaultsDef@@QAE@XZ 0x00434240 body), the vtable store last.
+00434660	- // Model: the def-base chain of the landed CEngineDef::CEngineDef 0x00433F90 (engine/CResource.h, CDefClassBase.h and
+00434660	- // CParentDefClassBase.h flatten the vptr, so the polymorphic bases are written out locally; NOTES.md "Header debt").
+00434660	- void* __cdecl operator new(unsigned int size);           // 0x00BFEA1A
+00434660	- class CResource {                                        // Ego_r.pdb 0x1C (CIVCountedPointeeBase: vptr, IVRefCount)
+00434660	-     CResource();                                         // 0x009FBEC0
+00434660	-     unsigned long  IVRefCount;                           // +0x04
+00434660	-     CResourceList* ResourceList;                         // +0x08
+00434660	-     CResource*     PrevResource;                         // +0x0C
+00434660	-     CResource*     NextResource;                         // +0x10
+00434660	-     unsigned long  ResourceSize;                         // +0x14
+00434660	-     unsigned long  LastUsedFrame;                        // +0x18
+00434660	- class CDefPointeeBase : public CResource {               // vtable 0x01230BA0
+00434660	- #pragma pack(push, 1)
+00434660	- class CDefClassBase : public CDefPointeeBase {           // vtable 0x01230BCC
+00434660	-     class CSubDefInfo { public:
+00434660	-         long DefIndex;
+00434660	-         long OriginalParentDefIndex;
+00434660	-     CDefClassBase() : PDefManager(0)
+00434660	-         Setup = false;
+00434660	-         Template = false;
+00434660	-         DefaultValsApplied = false;
+00434660	-     CDefinitionManager* PDefManager;                     // +0x1C
+00434660	-     unsigned long       GlobalIndex;                     // +0x20
+00434660	-     unsigned char       Setup : 1;                       // +0x24
+00434660	-     unsigned char       Template : 1;
+00434660	-     unsigned char       DefaultValsApplied : 1;
+00434660	- #pragma pack(pop)
+00434660	- class CDefString {
+00434660	-     CDefString() : TablePos(-1) { }
+00434660	-     long TablePos;
+00434660	- template <class K, class V> class CKeyPairCompareLess { };
+00434660	- template <class K, class V, class TCompare> class CVectorMap {   // retail 0x10 bytes
+00434660	-     CVectorMap() : Dirty(false) { }
+00434660	-     CArray<std::pair<K, V> > Data;                       // +0x00
+00434660	-     TCompare                 Compare;                    // +0x0C
+00434660	-     bool                     Dirty;                      // +0x0D
+00434660	- #pragma pack(push, 1)
+00434660	- class CParentDefClassBase : public CDefClassBase {       // vtable 0x01230CBC
+00434660	-     CDefString InstantiationName;                        // +0x25
+00434660	-     CVectorMap<unsigned long, CDefClassBase::CSubDefInfo, CKeyPairCompareLess<unsigned long, CDefClassBase::CSubDefInfo> > SubDefInfoMap;   // +0x29
+00434660	- #pragma pack(pop)
+00434660	- class CConfigOptionsDefaultsDef : public CParentDefClassBase {               // vtable 0x0123125C
+00434660	-     CConfigOptionsDefaultsDef() { }
+00434660	-     static CDefClassBase* __fastcall Alloc();
+00434660	-     unsigned long  Antialiasing;                            // +0x3C (Ego_r +0x40)
+00434660	-     long           ResolutionWidth;                         // +0x40 (Ego_r +0x44)
+00434660	-     long           ResolutionHeight;                        // +0x44 (Ego_r +0x48)
+00434660	-     long           BitDepth;                                // +0x48 (Ego_r +0x4C)
+00434660	-     long           MinResolutionWidth;                      // +0x4C (Ego_r +0x50)
+00434660	-     long           MinResolutionHeight;                     // +0x50 (Ego_r +0x54)
+00434660	-     float          TextureDetail;                           // +0x54 (Ego_r +0x58)
+00434660	-     float          MaxTextureDetail;                        // +0x58 (Ego_r +0x5C)
+00434660	-     float          ShadowDetail;                            // +0x5C (Ego_r +0x60)
+00434660	-     float          MaxShadowDetail;                         // +0x60 (Ego_r +0x64)
+00434660	-     float          MeshDetail;                              // +0x64 (Ego_r +0x68)
+00434660	-     float          MaxMeshDetail;                           // +0x68 (Ego_r +0x6C)
+00434660	-     float          EffectsDetail;                           // +0x6C (Ego_r +0x70)
+00434660	-     float          MaxEffectsDetail;                        // +0x70 (Ego_r +0x74)
+00434660	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x00434660, 73 bytes.
+00434660	+ // Name: Ego_r.pdb 0x004429A0, FableWin.pdb 0x0194B93B.
+00434660	+ // Identity: the block has sizeof(CConfigOptionsDefaultsDef) bytes, and the stored class table 0x0123125C is CConfigOptionsDefaultsDef's by RTTI.
+00434660	+ // Class: engine/CConfigOptionsDefaultsDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+00434660	+ //   The default constructor 0x00434240 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+00434660	- CDefClassBase* __fastcall CConfigOptionsDefaultsDef::Alloc()
+00434660	+ CDefClassBase* FABLE_FASTCALL CConfigOptionsDefaultsDef::Alloc()
+0044c368	+ // CContextSensitiveItemDef::CContextSensitiveItemDef() -- the implicit default constructor: the base, then the class table 0x0123227C
+0044c368	- // CContextSensitiveItemDef::CContextSensitiveItemDef() -- base CSubDefClassBase() then this class's vtable
+0044c368	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CContextSensitiveItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+0044c368	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C368, oracle length 18 bytes.
+0044c368	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0044c368	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0044c368	- //
+0044c368	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CContextSensitiveItemDef::`vftable' ; mov eax,esi ; pop esi ; ret
+0044c368	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+0044c368	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123227C
+0044c368	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+0044c368	- // bodies of this shape.
+0044c368	- class CSubDefClassBase { public:
+0044c368	-     CSubDefClassBase();                           // 0x0044C0C0
+0044c368	+ // Name: FableWin.pdb 0x0194B059 (one PDB); both type records mark it compiler-generated.
+0044c368	+ // TU: VC7.1 writes it in the unit of Alloc 0x0044F969, which expands it; included below with no code of its own (Option S).
+0044c368	- class CContextSensitiveItemDef : public CSubDefClassBase { public:
+0044c368	-     CContextSensitiveItemDef();
+0044c368	- inline CContextSensitiveItemDef::CContextSensitiveItemDef()
+0044c368	-     : CSubDefClassBase()
+0044c368	- namespace {
+0044c368	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+0044c368	- #pragma inline_depth(0)
+0044c368	- void* ReferenceConstructor() { return new CContextSensitiveItemDef(); }
+0044c368	- #pragma inline_depth()
+0044c5e9	+ // CDragonActionHoverDef::CDragonActionHoverDef() -- the implicit default constructor: the base, then the class table 0x01232814
+0044c5e9	- // CDragonActionHoverDef::CDragonActionHoverDef() -- base CSubDefClassBase() then this class's vtable
+0044c5e9	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CDragonActionHoverDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+0044c5e9	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044C5E9, oracle length 18 bytes.
+0044c5e9	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0044c5e9	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0044c5e9	- //
+0044c5e9	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CDragonActionHoverDef::`vftable' ; mov eax,esi ; pop esi ; ret
+0044c5e9	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+0044c5e9	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x01232814
+0044c5e9	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+0044c5e9	- // bodies of this shape.
+0044c5e9	- class CSubDefClassBase { public:
+0044c5e9	-     CSubDefClassBase();                           // 0x0044C0C0
+0044c5e9	+ // Name: FableWin.pdb 0x0194E413 (one PDB); both type records mark it compiler-generated.
+0044c5e9	+ // TU: VC7.1 writes it in the unit of Alloc 0x0044FEC7, which expands it; included below with no code of its own (Option S).
+0044c5e9	- class CDragonActionHoverDef : public CSubDefClassBase { public:
+0044c5e9	-     CDragonActionHoverDef();
+0044c5e9	- inline CDragonActionHoverDef::CDragonActionHoverDef()
+0044c5e9	-     : CSubDefClassBase()
+0044c5e9	- namespace {
+0044c5e9	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+0044c5e9	- #pragma inline_depth(0)
+0044c5e9	- void* ReferenceConstructor() { return new CDragonActionHoverDef(); }
+0044c5e9	- #pragma inline_depth()
+0044f969	- #pragma optimize("s",on)
+0044f969	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CContextSensitiveItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+0044f969	- // CContextSensitiveItemDef::Alloc() -- factory: new CContextSensitiveItemDef with the default constructor inlined over CSubDefClassBase()
+0044f969	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044F969, oracle length 36 bytes.
+0044f969	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0044f969	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0044f969	- //
+0044f969	- // Retail bytes:  push esi ; push 0x3c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CContextSensitiveItemDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+0044f969	- // A no-argument factory: allocates sizeof(CContextSensitiveItemDef) = 0x3c bytes (operator new @ 0x00BFEA1A,
+0044f969	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+0044f969	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123227C from rtti-vtables.tsv).
+0044f969	- // One of 10 bodies of this shape.
+0044f969	- class CSubDefClassBase { public:
+0044f969	-     unsigned char _body[0x3c - 4];    // sizeof(CSubDefClassBase) = sizeof(CContextSensitiveItemDef) = 0x3c
+0044f969	-     CSubDefClassBase();                           // 0x0044C0C0
+0044f969	+ // CContextSensitiveItemDef::Alloc() -- factory of the definition class: new CContextSensitiveItemDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123227C)
+0044f969	+ // Leaf: ?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+0044f969	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0044F969, 36 bytes.
+0044f969	+ // Name: Ego_r.pdb 0x0045482E, FableWin.pdb 0x0194AFE9.
+0044f969	+ // Identity: the block has sizeof(CContextSensitiveItemDef) bytes, and the stored class table 0x0123227C is CContextSensitiveItemDef's by RTTI.
+0044f969	+ // Class: engine/CContextSensitiveItemDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+0044f969	+ //   The default constructor 0x0044C368 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+0044f969	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+0044f969	+ #pragma optimize("s", on)
+0044f969	- class CContextSensitiveItemDef : public CSubDefClassBase { public:
+0044f969	-     CContextSensitiveItemDef() : CSubDefClassBase() { }
+0044f969	- CContextSensitiveItemDef* CContextSensitiveItemDef_Alloc()
+0044f969	+ CDefClassBase* FABLE_FASTCALL CContextSensitiveItemDef::Alloc()
+0044f98d	- #pragma optimize("s",on)
+0044f98d	- // vector deleting destructor that first re-seats the vptr (the compiler-generated
+0044f98d	- // destructor prologue for a polymorphic class), then destroys and optionally frees.
+0044f98d	- // __fastcall this=ecx, flags=stack (ret 4).
+0044f98d	- extern void* g_vtable[];              // 0x01230BA0
+0044f98d	- class CContextSensitiveItemDef { public: void** vptr; void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+0044f98d	- void operator delete(void*);
+0044f98d	- void* CContextSensitiveItemDef::ScalarDeletingDestructor(unsigned flags) {
+0044f98d	-     this->vptr = g_vtable;
+0044f98d	-     this->Dtor();
+0044f98d	-     if (flags & 1) operator delete(this);
+0044f98d	-     return this;
+0044f98d	+ // CContextSensitiveItemDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123227C: run the destructors of the bases, then free the object when flag bit 0 is set
+0044f98d	+ // Leaf: ??_GCContextSensitiveItemDef@@UAEPAXI@Z
+0044f98d	+ // Name: written by the compiler; FableWin.pdb 0x0194B1A7 (one PDB) has it.
+0044f98d	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x0044F969, included below with no code of its own (Option S).
+0044fec7	+ // CDragonActionHoverDef::Alloc() -- factory of the definition class: new CDragonActionHoverDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x01232814)
+0044fec7	- #pragma optimize("s",on)
+0044fec7	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CDragonActionHoverDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+0044fec7	- // CDragonActionHoverDef::Alloc() -- factory: new CDragonActionHoverDef with the default constructor inlined over CSubDefClassBase()
+0044fec7	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x0044FEC7, oracle length 36 bytes.
+0044fec7	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+0044fec7	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+0044fec7	- //
+0044fec7	- // Retail bytes:  push esi ; push 0x2c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CDragonActionHoverDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+0044fec7	- // A no-argument factory: allocates sizeof(CDragonActionHoverDef) = 0x2c bytes (operator new @ 0x00BFEA1A,
+0044fec7	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+0044fec7	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x01232814 from rtti-vtables.tsv).
+0044fec7	- // One of 10 bodies of this shape.
+0044fec7	- class CSubDefClassBase { public:
+0044fec7	-     unsigned char _body[0x2c - 4];    // sizeof(CSubDefClassBase) = sizeof(CDragonActionHoverDef) = 0x2c
+0044fec7	-     CSubDefClassBase();                           // 0x0044C0C0
+0044fec7	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0044FEC7, 36 bytes.
+0044fec7	+ // Name: Ego_r.pdb 0x00454B1A, FableWin.pdb 0x0194E3A3.
+0044fec7	+ // Identity: the block has sizeof(CDragonActionHoverDef) bytes, and the stored class table 0x01232814 is CDragonActionHoverDef's by RTTI.
+0044fec7	+ // Class: engine/CDragonActionHoverDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+0044fec7	+ //   The default constructor 0x0044C5E9 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+0044fec7	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+0044fec7	+ #pragma optimize("s", on)
+0044fec7	- class CDragonActionHoverDef : public CSubDefClassBase { public:
+0044fec7	-     static CDefClassBase* __fastcall Alloc();
+0044fec7	-     CDragonActionHoverDef() : CSubDefClassBase() { }
+0044fec7	+ CDefClassBase* FABLE_FASTCALL CDragonActionHoverDef::Alloc()
+0044fec7	+     return new CDragonActionHoverDef;
+0044fec7	- // Naming (N3 S1_ALC1): Ego_r + FableWin ?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ (the static factory the def registry stores;
+0044fec7	- // the new def is returned as its CDefClassBase, which starts the object).
+0044fec7	- CDefClassBase* __fastcall CDragonActionHoverDef::Alloc()
+0044fec7	-     return (CDefClassBase*)new CDragonActionHoverDef;
+0044feeb	- #pragma optimize("s",on)
+0044feeb	- // vector deleting destructor that first re-seats the vptr (the compiler-generated
+0044feeb	- // destructor prologue for a polymorphic class), then destroys and optionally frees.
+0044feeb	- // __fastcall this=ecx, flags=stack (ret 4).
+0044feeb	- extern void* g_vtable[];              // 0x01230BA0
+0044feeb	- class CDragonActionHoverDef { public: void** vptr; void Dtor(); void* ScalarDeletingDestructor(unsigned flags); };
+0044feeb	- void operator delete(void*);
+0044feeb	- void* CDragonActionHoverDef::ScalarDeletingDestructor(unsigned flags) {
+0044feeb	-     this->vptr = g_vtable;
+0044feeb	-     this->Dtor();
+0044feeb	-     if (flags & 1) operator delete(this);
+0044feeb	-     return this;
+0044feeb	+ // CDragonActionHoverDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x01232814: run the destructors of the bases, then free the object when flag bit 0 is set
+0044feeb	+ // Leaf: ??_GCDragonActionHoverDef@@UAEPAXI@Z
+0044feeb	+ // Name: written by the compiler; FableWin.pdb 0x0194E4B5 (one PDB) has it.
+0044feeb	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x0044FEC7, included below with no code of its own (Option S).
+0045406a	- class CDefClassBase { public:
+0045406a	-     unsigned char _pad_0x0[0x28];
+0045406a	-     CDefClassBase& operator=(const CDefClassBase& other);   // 0x00431F10
+0045406a	- class CDragonActionHoverDef : public CDefClassBase { public:
+0045406a	-     int field28; // +0x28
+0045406a	- void __fastcall CDragonActionHoverDef_Copy(CDragonActionHoverDef* self, void* edx, const CDragonActionHoverDef* other)
+0045406a	+ // CDragonActionHoverDef::Copy(const CDefClassBase* other) -- copy every member of another CDragonActionHoverDef
+0045406a	+ // Leaf: ?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
+0045406a	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x0045406A.
+0045406a	+ // Name: slot 19 of the class table 0x01232814; FableWin.pdb 0x0194E437 (one PDB).
+0045406a	+ #pragma optimize("s", on)
+0045406a	+ void CDragonActionHoverDef::Copy(const CDefClassBase* other)
+0045406a	-     self->CDefClassBase::operator=(*(const CDefClassBase*)(other));
+0045406a	-     self->field28 = other->field28;
+0045406a	+     const CDragonActionHoverDef& source = *(const CDragonActionHoverDef*)other;
+0045406a	+     CDefClassBase::operator=(source);
+0045406a	+     WindSpeed = source.WindSpeed;
+004d324b	+ // CBuyHouseDef::CBuyHouseDef() -- the implicit default constructor: the base, then the class table 0x0123A61C
+004d324b	- // CBuyHouseDef::CBuyHouseDef() -- base CSubDefClassBase() then this class's vtable
+004d324b	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CBuyHouseDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+004d324b	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D324B, oracle length 18 bytes.
+004d324b	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d324b	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d324b	- //
+004d324b	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CBuyHouseDef::`vftable' ; mov eax,esi ; pop esi ; ret
+004d324b	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004d324b	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123A61C
+004d324b	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+004d324b	- // bodies of this shape.
+004d324b	- class CSubDefClassBase { public:
+004d324b	-     CSubDefClassBase();                           // 0x0044C0C0
+004d324b	+ // Name: FableWin.pdb 0x01B9D866 (one PDB); both type records mark it compiler-generated.
+004d324b	+ // TU: VC7.1 writes it in the unit of Alloc 0x004D7B5B, which expands it; included below with no code of its own (Option S).
+004d324b	- class CBuyHouseDef : public CSubDefClassBase { public:
+004d324b	-     CBuyHouseDef();
+004d324b	- inline CBuyHouseDef::CBuyHouseDef()
+004d324b	-     : CSubDefClassBase()
+004d324b	- namespace {
+004d324b	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+004d324b	- #pragma inline_depth(0)
+004d324b	- void* ReferenceConstructor() { return new CBuyHouseDef(); }
+004d324b	- #pragma inline_depth()
+004d40fe	+ // CStockItemDef::CStockItemDef() -- the implicit default constructor: the base, then the class table 0x0123B74C
+004d40fe	- // CStockItemDef::CStockItemDef() -- base CSubDefClassBase() then this class's vtable
+004d40fe	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CStockItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+004d40fe	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D40FE, oracle length 18 bytes.
+004d40fe	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d40fe	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d40fe	- //
+004d40fe	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CStockItemDef::`vftable' ; mov eax,esi ; pop esi ; ret
+004d40fe	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004d40fe	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123B74C
+004d40fe	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+004d40fe	- // bodies of this shape.
+004d40fe	- class CSubDefClassBase { public:
+004d40fe	-     CSubDefClassBase();                           // 0x0044C0C0
+004d40fe	+ // Name: FableWin.pdb 0x01BA8335 (one PDB); both type records mark it compiler-generated.
+004d40fe	+ // TU: VC7.1 writes it in the unit of Alloc 0x004D8482, which expands it; included below with no code of its own (Option S).
+004d40fe	- class CStockItemDef : public CSubDefClassBase { public:
+004d40fe	-     CStockItemDef();
+004d40fe	- inline CStockItemDef::CStockItemDef()
+004d40fe	-     : CSubDefClassBase()
+004d40fe	- namespace {
+004d40fe	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+004d40fe	- #pragma inline_depth(0)
+004d40fe	- void* ReferenceConstructor() { return new CStockItemDef(); }
+004d40fe	- #pragma inline_depth()
+004d4110	- #pragma optimize("s",on)
+004d4110	- int __fastcall CStockItemDef_GetSizeofClass()
+004d4110	+ // CStockItemDef::GetSizeofClass() -- the size of the class
+004d4110	+ // Leaf: ?GetSizeofClass@CStockItemDef@@UAEKXZ
+004d4110	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D4110.
+004d4110	+ // Name: slot 20 of the class table 0x0123B74C; FableWin.pdb 0x01BA8374 (one PDB).
+004d4110	+ #pragma optimize("s", on)
+004d4110	+ unsigned long CStockItemDef::GetSizeofClass()
+004d4110	-     return 64;
+004d4110	+     return sizeof(CStockItemDef);
+004d4e66	+ // COccupiableDef::COccupiableDef() -- the implicit default constructor: the base, then the class table 0x0123C514
+004d4e66	- // COccupiableDef::COccupiableDef() -- base CSubDefClassBase() then this class's vtable
+004d4e66	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI COccupiableDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+004d4e66	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D4E66, oracle length 18 bytes.
+004d4e66	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d4e66	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d4e66	- //
+004d4e66	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset COccupiableDef::`vftable' ; mov eax,esi ; pop esi ; ret
+004d4e66	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004d4e66	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123C514
+004d4e66	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+004d4e66	- // bodies of this shape.
+004d4e66	- class CSubDefClassBase { public:
+004d4e66	-     CSubDefClassBase();                           // 0x0044C0C0
+004d4e66	+ // Name: FableWin.pdb 0x01BAFAC1 (one PDB); both type records mark it compiler-generated.
+004d4e66	+ // TU: VC7.1 writes it in the unit of Alloc 0x004D88FC, which expands it; included below with no code of its own (Option S).
+004d4e66	- class COccupiableDef : public CSubDefClassBase { public:
+004d4e66	-     COccupiableDef();
+004d4e66	- inline COccupiableDef::COccupiableDef()
+004d4e66	-     : CSubDefClassBase()
+004d4e66	- namespace {
+004d4e66	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+004d4e66	- #pragma inline_depth(0)
+004d4e66	- void* ReferenceConstructor() { return new COccupiableDef(); }
+004d4e66	- #pragma inline_depth()
+004d6239	+ // CCameraCollisionDef::CCameraCollisionDef() -- the implicit default constructor: the base, then the class table 0x0123DFBC
+004d6239	- // CCameraCollisionDef::CCameraCollisionDef() -- base CSubDefClassBase() then this class's vtable
+004d6239	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCameraCollisionDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+004d6239	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D6239, oracle length 18 bytes.
+004d6239	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d6239	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d6239	- //
+004d6239	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CCameraCollisionDef::`vftable' ; mov eax,esi ; pop esi ; ret
+004d6239	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004d6239	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123DFBC
+004d6239	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+004d6239	- // bodies of this shape.
+004d6239	- class CSubDefClassBase { public:
+004d6239	-     CSubDefClassBase();                           // 0x0044C0C0
+004d6239	+ // Name: FableWin.pdb 0x01BBE97E (one PDB); both type records mark it compiler-generated.
+004d6239	+ // TU: VC7.1 writes it in the unit of Alloc 0x004D9465, which expands it; included below with no code of its own (Option S).
+004d6239	- class CCameraCollisionDef : public CSubDefClassBase { public:
+004d6239	-     CCameraCollisionDef();
+004d6239	- inline CCameraCollisionDef::CCameraCollisionDef()
+004d6239	-     : CSubDefClassBase()
+004d6239	- namespace {
+004d6239	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+004d6239	- #pragma inline_depth(0)
+004d6239	- void* ReferenceConstructor() { return new CCameraCollisionDef(); }
+004d6239	- #pragma inline_depth()
+004d7a0f	+ // CVillageMemberDef::CVillageMemberDef() -- the implicit default constructor: the base, then the class table 0x0123E854
+004d7a0f	- // CVillageMemberDef::CVillageMemberDef() -- base CSubDefClassBase() then this class's vtable
+004d7a0f	- // Name fix (NF381): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CVillageMemberDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; was CShoveHaPennyRegionDef, whose own ctor is 0x007D10F0 in tc_tavern_game_shove_ha_penny.obj).
+004d7a0f	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D7A0F, oracle length 18 bytes.
+004d7a0f	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d7a0f	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d7a0f	- //
+004d7a0f	- // Retail bytes:  push esi ; mov esi,ecx ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CVillageMemberDef::`vftable' ; mov eax,esi ; pop esi ; ret
+004d7a0f	- // Default constructor of a polymorphic class with no members of its own to initialise: the base
+004d7a0f	- // constructor @ 0x0044C0C0 runs, then the compiler stores this class's vtable (0x0123E854
+004d7a0f	- // -- named through rebuild/manifest/rtti-vtables.tsv) and returns `this`. One of 265
+004d7a0f	- // bodies of this shape.
+004d7a0f	- class CSubDefClassBase { public:
+004d7a0f	-     CSubDefClassBase();                           // 0x0044C0C0
+004d7a0f	+ // Name: FableWin.pdb 0x01B96470 (one PDB); both type records mark it compiler-generated.
+004d7a0f	+ // TU: VC7.1 writes it in the unit of Alloc 0x004DA7AD, which expands it; included below with no code of its own (Option S).
+004d7a0f	- class CVillageMemberDef : public CSubDefClassBase { public:
+004d7a0f	-     CVillageMemberDef();
+004d7a0f	- inline CVillageMemberDef::CVillageMemberDef()
+004d7a0f	-     : CSubDefClassBase()
+004d7a0f	- namespace {
+004d7a0f	- // Inline-budget: scaffolding, not retail: makes this object emit the function above as the pick-any copy its callers have. Internal to this TU; never called.
+004d7a0f	- #pragma inline_depth(0)
+004d7a0f	- void* ReferenceConstructor() { return new CVillageMemberDef(); }
+004d7a0f	- #pragma inline_depth()
+004d7b5b	- #pragma optimize("s",on)
+004d7b5b	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CBuyHouseDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+004d7b5b	- // CBuyHouseDef::Alloc() -- factory: new CBuyHouseDef with the default constructor inlined over CSubDefClassBase()
+004d7b5b	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D7B5B, oracle length 36 bytes.
+004d7b5b	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d7b5b	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d7b5b	- //
+004d7b5b	- // Retail bytes:  push esi ; push 0x26 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CBuyHouseDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+004d7b5b	- // A no-argument factory: allocates sizeof(CBuyHouseDef) = 0x26 bytes (operator new @ 0x00BFEA1A,
+004d7b5b	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+004d7b5b	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123A61C from rtti-vtables.tsv).
+004d7b5b	- // One of 10 bodies of this shape.
+004d7b5b	- #pragma pack(push, 1)                  // retail sizeof is not a multiple of 4: keep the exact byte count
+004d7b5b	- class CSubDefClassBase { public:
+004d7b5b	-     unsigned char _body[0x26 - 4];    // sizeof(CSubDefClassBase) = sizeof(CBuyHouseDef) = 0x26
+004d7b5b	-     CSubDefClassBase();                           // 0x0044C0C0
+004d7b5b	+ // CBuyHouseDef::Alloc() -- factory of the definition class: new CBuyHouseDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123A61C)
+004d7b5b	+ // Leaf: ?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+004d7b5b	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D7B5B, 36 bytes.
+004d7b5b	+ // Name: Ego_r.pdb 0x004F32B8, FableWin.pdb 0x01B9D7F6.
+004d7b5b	+ // Identity: the block has sizeof(CBuyHouseDef) bytes, and the stored class table 0x0123A61C is CBuyHouseDef's by RTTI.
+004d7b5b	+ // Class: engine/CBuyHouseDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004d7b5b	+ //   The default constructor 0x004D324B (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004d7b5b	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004d7b5b	+ #pragma optimize("s", on)
+004d7b5b	- class CBuyHouseDef : public CSubDefClassBase { public:
+004d7b5b	-     CBuyHouseDef() : CSubDefClassBase() { }
+004d7b5b	- #pragma pack(pop)
+004d7b5b	- CBuyHouseDef* Create_CBuyHouseDef()
+004d7b5b	+ CDefClassBase* FABLE_FASTCALL CBuyHouseDef::Alloc()
+004d7b7f	- // Leaf: ?CBuyHouseDef_scalar_deleting_destructor@@YIPAXPAVCBuyHouseDef@@HI@Z
+004d7b7f	- #pragma optimize("s", on)
+004d7b7f	- class CResource {
+004d7b7f	- class CBuyHouseDef
+004d7b7f	- { public:
+004d7b7f	-     void* vftable;
+004d7b7f	- extern void* const g_CBuyHouseDef_vftable;
+004d7b7f	- void operator delete(void*);
+004d7b7f	- void* __fastcall CBuyHouseDef_scalar_deleting_destructor(CBuyHouseDef* def, int, unsigned int flags)
+004d7b7f	-     def->vftable = (void*)&g_CBuyHouseDef_vftable;
+004d7b7f	-     ((CResource*)(def))->CResource::~CResource();
+004d7b7f	-     if (flags & 1)
+004d7b7f	-         operator delete(def);
+004d7b7f	-     return def;
+004d7b7f	+ // CBuyHouseDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123A61C: run the destructors of the bases, then free the object when flag bit 0 is set
+004d7b7f	+ // Leaf: ??_GCBuyHouseDef@@UAEPAXI@Z
+004d7b7f	+ // Name: written by the compiler; FableWin.pdb 0x01B9D914 (one PDB) has it.
+004d7b7f	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D7B5B, included below with no code of its own (Option S).
+004d8482	- #pragma optimize("s",on)
+004d8482	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CStockItemDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+004d8482	- // CStockItemDef::Alloc() -- factory: new CStockItemDef with the default constructor inlined over CSubDefClassBase()
+004d8482	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D8482, oracle length 36 bytes.
+004d8482	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d8482	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d8482	- //
+004d8482	- // Retail bytes:  push esi ; push 0x40 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CStockItemDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+004d8482	- // A no-argument factory: allocates sizeof(CStockItemDef) = 0x40 bytes (operator new @ 0x00BFEA1A,
+004d8482	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+004d8482	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123B74C from rtti-vtables.tsv).
+004d8482	- // One of 10 bodies of this shape.
+004d8482	- class CSubDefClassBase { public:
+004d8482	-     unsigned char _body[0x40 - 4];    // sizeof(CSubDefClassBase) = sizeof(CStockItemDef) = 0x40
+004d8482	-     CSubDefClassBase();                           // 0x0044C0C0
+004d8482	+ // CStockItemDef::Alloc() -- factory of the definition class: new CStockItemDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123B74C)
+004d8482	+ // Leaf: ?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+004d8482	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D8482, 36 bytes.
+004d8482	+ // Name: Ego_r.pdb 0x004F38B6, FableWin.pdb 0x01BA82C5.
+004d8482	+ // Identity: the block has sizeof(CStockItemDef) bytes, and the stored class table 0x0123B74C is CStockItemDef's by RTTI.
+004d8482	+ // Class: engine/CStockItemDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004d8482	+ //   The default constructor 0x004D40FE (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004d8482	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004d8482	+ #pragma optimize("s", on)
+004d8482	- class CStockItemDef : public CSubDefClassBase { public:
+004d8482	-     CStockItemDef() : CSubDefClassBase() { }
+004d8482	- CStockItemDef* CStockItemDef_Alloc()
+004d8482	+ CDefClassBase* FABLE_FASTCALL CStockItemDef::Alloc()
+004d84a6	- // Leaf: ?CStockItemDef_scalar_deleting_destructor@@YIPAXPAVCStockItemDef@@HI@Z
+004d84a6	- #pragma optimize("s", on)
+004d84a6	- class CResource {
+004d84a6	- class CStockItemDef
+004d84a6	- { public:
+004d84a6	-     void* vftable;
+004d84a6	- extern void* const g_CStockItemDef_vftable;
+004d84a6	- void operator delete(void*);
+004d84a6	- void* __fastcall CStockItemDef_scalar_deleting_destructor(CStockItemDef* def, int, unsigned int flags)
+004d84a6	-     def->vftable = (void*)&g_CStockItemDef_vftable;
+004d84a6	-     ((CResource*)(def))->CResource::~CResource();
+004d84a6	-     if (flags & 1)
+004d84a6	-         operator delete(def);
+004d84a6	-     return def;
+004d84a6	+ // CStockItemDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123B74C: run the destructors of the bases, then free the object when flag bit 0 is set
+004d84a6	+ // Leaf: ??_GCStockItemDef@@UAEPAXI@Z
+004d84a6	+ // Name: written by the compiler; FableWin.pdb 0x01BA84F8 (one PDB) has it.
+004d84a6	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D8482, included below with no code of its own (Option S).
+004d88fc	- #pragma optimize("s",on)
+004d88fc	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI COccupiableDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+004d88fc	- // COccupiableDef::Alloc() -- factory: new COccupiableDef with the default constructor inlined over CSubDefClassBase()
+004d88fc	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D88FC, oracle length 36 bytes.
+004d88fc	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d88fc	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d88fc	- //
+004d88fc	- // Retail bytes:  push esi ; push 0x2c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset COccupiableDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+004d88fc	- // A no-argument factory: allocates sizeof(COccupiableDef) = 0x2c bytes (operator new @ 0x00BFEA1A,
+004d88fc	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+004d88fc	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123C514 from rtti-vtables.tsv).
+004d88fc	- // One of 10 bodies of this shape.
+004d88fc	- class CSubDefClassBase { public:
+004d88fc	-     unsigned char _body[0x2c - 4];    // sizeof(CSubDefClassBase) = sizeof(COccupiableDef) = 0x2c
+004d88fc	-     CSubDefClassBase();                           // 0x0044C0C0
+004d88fc	+ // COccupiableDef::Alloc() -- factory of the definition class: new COccupiableDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123C514)
+004d88fc	+ // Leaf: ?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ
+004d88fc	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D88FC, 36 bytes.
+004d88fc	+ // Name: Ego_r.pdb 0x004F3B80, FableWin.pdb 0x01BAFA51.
+004d88fc	+ // Identity: the block has sizeof(COccupiableDef) bytes, and the stored class table 0x0123C514 is COccupiableDef's by RTTI.
+004d88fc	+ // Class: engine/COccupiableDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004d88fc	+ //   The default constructor 0x004D4E66 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004d88fc	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004d88fc	+ #pragma optimize("s", on)
+004d88fc	- class COccupiableDef : public CSubDefClassBase { public:
+004d88fc	-     COccupiableDef() : CSubDefClassBase() { }
+004d88fc	- COccupiableDef* COccupiableDef_Alloc()
+004d88fc	+ CDefClassBase* FABLE_FASTCALL COccupiableDef::Alloc()
+004d8920	- // Leaf: ?COccupiableDef_scalar_deleting_destructor@@YIPAXPAVCOccupiableDef@@HI@Z
+004d8920	- #pragma optimize("s", on)
+004d8920	- class CResource {
+004d8920	- class COccupiableDef
+004d8920	- { public:
+004d8920	-     void* vftable;
+004d8920	- extern void* const g_COccupiableDef_vftable;
+004d8920	- void operator delete(void*);
+004d8920	- void* __fastcall COccupiableDef_scalar_deleting_destructor(COccupiableDef* def, int, unsigned int flags)
+004d8920	-     def->vftable = (void*)&g_COccupiableDef_vftable;
+004d8920	-     ((CResource*)(def))->CResource::~CResource();
+004d8920	-     if (flags & 1)
+004d8920	-         operator delete(def);
+004d8920	-     return def;
+004d8920	+ // COccupiableDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123C514: run the destructors of the bases, then free the object when flag bit 0 is set
+004d8920	+ // Leaf: ??_GCOccupiableDef@@UAEPAXI@Z
+004d8920	+ // Name: written by the compiler; FableWin.pdb 0x01BAFB6F (one PDB) has it.
+004d8920	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D88FC, included below with no code of its own (Option S).
+004d9465	- #pragma optimize("s",on)
+004d9465	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CCameraCollisionDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+004d9465	- // CCameraCollisionDef::Alloc() -- factory: new CCameraCollisionDef with the default constructor inlined over CSubDefClassBase()
+004d9465	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004D9465, oracle length 36 bytes.
+004d9465	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004d9465	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004d9465	- //
+004d9465	- // Retail bytes:  push esi ; push 0x2c ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CCameraCollisionDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+004d9465	- // A no-argument factory: allocates sizeof(CCameraCollisionDef) = 0x2c bytes (operator new @ 0x00BFEA1A,
+004d9465	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+004d9465	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123DFBC from rtti-vtables.tsv).
+004d9465	- // One of 10 bodies of this shape.
+004d9465	- class CSubDefClassBase { public:
+004d9465	-     unsigned char _body[0x2c - 4];    // sizeof(CSubDefClassBase) = sizeof(CCameraCollisionDef) = 0x2c
+004d9465	-     CSubDefClassBase();                           // 0x0044C0C0
+004d9465	+ // CCameraCollisionDef::Alloc() -- factory of the definition class: new CCameraCollisionDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123DFBC)
+004d9465	+ // Leaf: ?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+004d9465	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004D9465, 36 bytes.
+004d9465	+ // Name: Ego_r.pdb 0x004F422D, FableWin.pdb 0x01BBE90E.
+004d9465	+ // Identity: the block has sizeof(CCameraCollisionDef) bytes, and the stored class table 0x0123DFBC is CCameraCollisionDef's by RTTI.
+004d9465	+ // Class: engine/CCameraCollisionDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004d9465	+ //   The default constructor 0x004D6239 (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004d9465	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004d9465	+ #pragma optimize("s", on)
+004d9465	- class CCameraCollisionDef : public CSubDefClassBase { public:
+004d9465	-     CCameraCollisionDef() : CSubDefClassBase() { }
+004d9465	- CCameraCollisionDef* CCameraCollisionDef_Alloc()
+004d9465	+ CDefClassBase* FABLE_FASTCALL CCameraCollisionDef::Alloc()
+004d9489	- // Leaf: ?CCameraCollisionDef_scalar_deleting_destructor@@YIPAXPAVCCameraCollisionDef@@HI@Z
+004d9489	- #pragma optimize("s", on)
+004d9489	- class CResource {
+004d9489	- class CCameraCollisionDef
+004d9489	- { public:
+004d9489	-     void* vftable;
+004d9489	- extern void* const g_CCameraCollisionDef_vftable;
+004d9489	- void operator delete(void*);
+004d9489	- void* __fastcall CCameraCollisionDef_scalar_deleting_destructor(CCameraCollisionDef* def, int, unsigned int flags)
+004d9489	-     def->vftable = (void*)&g_CCameraCollisionDef_vftable;
+004d9489	-     ((CResource*)(def))->CResource::~CResource();
+004d9489	-     if (flags & 1)
+004d9489	-         operator delete(def);
+004d9489	-     return def;
+004d9489	+ // CCameraCollisionDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123DFBC: run the destructors of the bases, then free the object when flag bit 0 is set
+004d9489	+ // Leaf: ??_GCCameraCollisionDef@@UAEPAXI@Z
+004d9489	+ // Name: written by the compiler; FableWin.pdb 0x01BBEA20 (one PDB) has it.
+004d9489	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004D9465, included below with no code of its own (Option S).
+004da7ad	- #pragma optimize("s",on)
+004da7ad	- // Name fix (NF387, T3 nf381 0x0044C0C0): the base at 0x0044C0C0 is CSubDefClassBase (retail RTTI CVillageMemberDef : CSubDefClassBase; ??0CSubDefClassBase@@QAE@XZ in the Ego_r and FableWin definition_manager.obj; class key V in both name sets); was the made-up CBase_0044c0c0.
+004da7ad	- // CVillageMemberDef::Alloc() -- factory: new CVillageMemberDef with the default constructor inlined over CSubDefClassBase()
+004da7ad	- // Retail: Fable.exe (TLC, VC7.1) function @ 0x004DA7AD, oracle length 36 bytes.
+004da7ad	- // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+004da7ad	- //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+004da7ad	- //
+004da7ad	- // Retail bytes:  push esi ; push 0x26 ; call operator new ; mov esi,eax ; test esi,esi ; pop ecx ; je N ; mov ecx,esi ; call CSubDefClassBase::CSubDefClassBase ; mov dword ptr [esi],offset CVillageMemberDef::`vftable' ; mov eax,esi ; pop esi ; ret ; N: xor eax,eax ; pop esi ; ret
+004da7ad	- // A no-argument factory: allocates sizeof(CVillageMemberDef) = 0x26 bytes (operator new @ 0x00BFEA1A,
+004da7ad	- // landed-trusted), null-checks the block and runs the inlined default constructor (base
+004da7ad	- // CSubDefClassBase() @ 0x0044C0C0, then this class's vtable 0x0123E854 from rtti-vtables.tsv).
+004da7ad	- // One of 10 bodies of this shape.
+004da7ad	- #pragma pack(push, 1)                  // retail sizeof is not a multiple of 4: keep the exact byte count
+004da7ad	- class CSubDefClassBase { public:
+004da7ad	-     unsigned char _body[0x26 - 4];    // sizeof(CSubDefClassBase) = sizeof(CVillageMemberDef) = 0x26
+004da7ad	-     CSubDefClassBase();                           // 0x0044C0C0
+004da7ad	+ // CVillageMemberDef::Alloc() -- factory of the definition class: new CVillageMemberDef, with the compiler's own default constructor expanded (the base's constructor 0x0044C0C0 then the class table 0x0123E854)
+004da7ad	+ // Leaf: ?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ
+004da7ad	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004DA7AD, 36 bytes.
+004da7ad	+ // Name: Ego_r.pdb 0x004F4854, FableWin.pdb 0x01B96400.
+004da7ad	+ // Identity: the block has sizeof(CVillageMemberDef) bytes, and the stored class table 0x0123E854 is CVillageMemberDef's by RTTI.
+004da7ad	+ // Class: engine/CVillageMemberDef.h with the members and the virtual functions of the PDB class record, so the table this unit writes has all 25 slots of Fable.exe.
+004da7ad	+ //   The default constructor 0x004D7A0F (both PDBs mark it compiler-generated in the type records) and the deleting destructor stand in this unit as COMDATs.
+004da7ad	+ // Shape: the definition modules are compiled for size; the pragma stands behind the includes, so that inline functions of the headers keep the command line's setting.
+004da7ad	+ #pragma optimize("s", on)
+004da7ad	- class CVillageMemberDef : public CSubDefClassBase { public:
+004da7ad	-     CVillageMemberDef() : CSubDefClassBase() { }
+004da7ad	- #pragma pack(pop)
+004da7ad	- CVillageMemberDef* Create_CVillageMemberDef()
+004da7ad	+ CDefClassBase* FABLE_FASTCALL CVillageMemberDef::Alloc()
+004da7d1	- // Leaf: ?CVillageMemberDef_scalar_deleting_destructor@@YIPAXPAVCVillageMemberDef@@HI@Z
+004da7d1	- #pragma optimize("s", on)
+004da7d1	- class CResource {
+004da7d1	- class CVillageMemberDef
+004da7d1	- { public:
+004da7d1	-     void* vftable;
+004da7d1	- extern void* const g_CVillageMemberDef_vftable;
+004da7d1	- void operator delete(void*);
+004da7d1	- void* __fastcall CVillageMemberDef_scalar_deleting_destructor(CVillageMemberDef* def, int, unsigned int flags)
+004da7d1	-     def->vftable = (void*)&g_CVillageMemberDef_vftable;
+004da7d1	-     ((CResource*)(def))->CResource::~CResource();
+004da7d1	-     if (flags & 1)
+004da7d1	-         operator delete(def);
+004da7d1	-     return def;
+004da7d1	+ // CVillageMemberDef::`scalar deleting destructor'(unsigned int) -- slot 0 of the class table 0x0123E854: run the destructors of the bases, then free the object when flag bit 0 is set
+004da7d1	+ // Leaf: ??_GCVillageMemberDef@@UAEPAXI@Z
+004da7d1	+ // Name: written by the compiler; FableWin.pdb 0x01B9651E (one PDB) has it.
+004da7d1	+ // TU: VC7.1 writes it beside the class table, in the unit of Alloc 0x004DA7AD, included below with no code of its own (Option S).
+004e0d33	- // Leaf: ?COccupiableDef_Copy@@YIXPAVCOccupiableDef@@HPBV1@@Z
+004e0d33	+ // COccupiableDef::Copy(const CDefClassBase* other) -- copy every member of another COccupiableDef
+004e0d33	+ // Leaf: ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+004e0d33	+ // Retail: Fable.exe (TLC, VC7.1) @ 0x004E0D33.
+004e0d33	+ // Name: slot 19 of the class table 0x0123C514; FableWin.pdb 0x01BAFAE5 (one PDB).
+004e0d33	- struct CSubField { int v; };
+004e0d33	+ #pragma optimize("s", on)
+004e0d33	- void __fastcall COccupiableDef_Copy(COccupiableDef* self, int _edx, const COccupiableDef* other)
+004e0d33	+ void COccupiableDef::Copy(const CDefClassBase* other)
+004e0d33	-     ((CDefClassBase*)self)->operator=(*(const CDefClassBase*)other);
+004e0d33	-     self->TypeFlags = other->TypeFlags;
+004e0d33	+     const COccupiableDef& source = *(const COccupiableDef*)other;
+004e0d33	+     CDefClassBase::operator=(source);
+004e0d33	+     TypeFlags = source.TypeFlags;
+004e0d33	- // Stand-in (owner rule 2026-11-05): COccupiableDef_Copy for COccupiableDef::Copy; RTTI vtable slot ?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z + PDB name set (fablewin).
+CBuyHouseDef.h	(header) see README
+CCameraCollisionDef.h	(header) see README
+CConfigOptionsDefaultsDef.h	(header) see README
+CContextSensitiveItemDef.h	(header) see README
+CDragonActionHoverDef.h	(header) see README
+CEngineDef.h	(header) see README
+COccupiableDef.h	(header) see README
+CStockItemDef.h	(header) see README
+CVillageMemberDef.h	(header) see README

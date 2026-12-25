@@ -1,0 +1,32 @@
+address	head_leaf	new_leaf	map_old	map_new
+00433f90	??0CEngineDef@@QAE@XZ	??0CEngineDef@@QAE@XZ
+00434240	??0CConfigOptionsDefaultsDef@@QAE@XZ	??0CConfigOptionsDefaultsDef@@QAE@XZ
+004343f0	?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ	?Alloc@CEngineDef@@SIPAVCDefClassBase@@XZ
+00434660	?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ	?Alloc@CConfigOptionsDefaultsDef@@SIPAVCDefClassBase@@XZ
+0044c368	??0CContextSensitiveItemDef@@QAE@XZ	??0CContextSensitiveItemDef@@QAE@XZ
+0044c5e9	??0CDragonActionHoverDef@@QAE@XZ	??0CDragonActionHoverDef@@QAE@XZ
+0044f969	?CContextSensitiveItemDef_Alloc@@YAPAVCContextSensitiveItemDef@@XZ	?Alloc@CContextSensitiveItemDef@@SIPAVCDefClassBase@@XZ
+0044f98d	?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z	??_GCContextSensitiveItemDef@@UAEPAXI@Z	?g_vtable@@3PAPAXA	??_7CDefPointeeBase@@6B@
+0044f98d	?ScalarDeletingDestructor@CContextSensitiveItemDef@@QAEPAXI@Z	??_GCContextSensitiveItemDef@@UAEPAXI@Z	?Dtor@CContextSensitiveItemDef@@QAEXXZ	??1CResource@@UAE@XZ
+0044fec7	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ	?Alloc@CDragonActionHoverDef@@SIPAVCDefClassBase@@XZ
+0044feeb	?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z	??_GCDragonActionHoverDef@@UAEPAXI@Z	?g_vtable@@3PAPAXA	??_7CDefPointeeBase@@6B@
+0044feeb	?ScalarDeletingDestructor@CDragonActionHoverDef@@QAEPAXI@Z	??_GCDragonActionHoverDef@@UAEPAXI@Z	?Dtor@CDragonActionHoverDef@@QAEXXZ	??1CResource@@UAE@XZ
+0045406a	?CDragonActionHoverDef_Copy@@YIXPAVCDragonActionHoverDef@@PAXPBV1@@Z	?Copy@CDragonActionHoverDef@@UAEXPBVCDefClassBase@@@Z
+004d324b	??0CBuyHouseDef@@QAE@XZ	??0CBuyHouseDef@@QAE@XZ
+004d40fe	??0CStockItemDef@@QAE@XZ	??0CStockItemDef@@QAE@XZ
+004d4e66	??0COccupiableDef@@QAE@XZ	??0COccupiableDef@@QAE@XZ
+004d6239	??0CCameraCollisionDef@@QAE@XZ	??0CCameraCollisionDef@@QAE@XZ
+004d7a0f	??0CVillageMemberDef@@QAE@XZ	??0CVillageMemberDef@@QAE@XZ
+004d7b5b	?Create_CBuyHouseDef@@YAPAVCBuyHouseDef@@XZ	?Alloc@CBuyHouseDef@@SIPAVCDefClassBase@@XZ
+004d7b7f	?CBuyHouseDef_scalar_deleting_destructor@@YIPAXPAVCBuyHouseDef@@HI@Z	??_GCBuyHouseDef@@UAEPAXI@Z	?g_CBuyHouseDef_vftable@@3QAXA	??_7CDefPointeeBase@@6B@
+004d8482	?CStockItemDef_Alloc@@YAPAVCStockItemDef@@XZ	?Alloc@CStockItemDef@@SIPAVCDefClassBase@@XZ
+004d84a6	?CStockItemDef_scalar_deleting_destructor@@YIPAXPAVCStockItemDef@@HI@Z	??_GCStockItemDef@@UAEPAXI@Z	?g_CStockItemDef_vftable@@3QAXA	??_7CDefPointeeBase@@6B@
+004d88fc	?COccupiableDef_Alloc@@YAPAVCOccupiableDef@@XZ	?Alloc@COccupiableDef@@SIPAVCDefClassBase@@XZ
+004d8920	?COccupiableDef_scalar_deleting_destructor@@YIPAXPAVCOccupiableDef@@HI@Z	??_GCOccupiableDef@@UAEPAXI@Z	?g_COccupiableDef_vftable@@3QAXA	??_7CDefPointeeBase@@6B@
+004d9465	?CCameraCollisionDef_Alloc@@YAPAVCCameraCollisionDef@@XZ	?Alloc@CCameraCollisionDef@@SIPAVCDefClassBase@@XZ
+004d9489	?CCameraCollisionDef_scalar_deleting_destructor@@YIPAXPAVCCameraCollisionDef@@HI@Z	??_GCCameraCollisionDef@@UAEPAXI@Z	?g_CCameraCollisionDef_vftable@@3QAXA	??_7CDefPointeeBase@@6B@
+004da7ad	?Create_CVillageMemberDef@@YAPAVCVillageMemberDef@@XZ	?Alloc@CVillageMemberDef@@SIPAVCDefClassBase@@XZ
+004da7d1	?CVillageMemberDef_scalar_deleting_destructor@@YIPAXPAVCVillageMemberDef@@HI@Z	??_GCVillageMemberDef@@UAEPAXI@Z	?g_CVillageMemberDef_vftable@@3QAXA	??_7CDefPointeeBase@@6B@
+004e0d33	?COccupiableDef_Copy@@YIXPAVCOccupiableDef@@HPBV1@@Z	?Copy@COccupiableDef@@UAEXPBVCDefClassBase@@@Z
+004340b0	??_GCEngineDef@@UAEPAXI@Z	??_GCEngineDef@@UAEPAXI@Z
+00434340	??_GCConfigOptionsDefaultsDef@@UAEPAXI@Z	??_GCConfigOptionsDefaultsDef@@UAEPAXI@Z
