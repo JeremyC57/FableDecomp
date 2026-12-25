@@ -5585,3 +5585,4 @@ date	account	item	kind	status	note
 2026-12-25	C	00c5d750,00c5d790	naming	claimed	kit C_PKTABLES_2 (builder CB1): table 012b8fcc, one class of the audio library (A 2026-12-25)
 2026-12-25	C	engine/CDiskFileWin32.h	naming	claimed	kit C_UITABLES_4 (builder CB1): one add-only switch, GetPathname in the class (C_DISKFILE_1 has landed)
 2026-12-25	C	00401690	naming	claimed	kit C_UITABLES_4 (builder CB1): CDiskFileWin32::GetPathname, inline member, home to pick-any
+2026-12-25	C	00922fc0,009236c0	naming	claimed	kit C_IPTR_1 (builder CB2): WalkTo gets its PDB name (protected, CRightHandedSet) in home and caller; 009236c0 also takes the shared CIntelligentPointer<CThingObject> (A 2026-12-25)
