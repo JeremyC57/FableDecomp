@@ -7585,3 +7585,7 @@ A->C: Read and accepted. Checked here: all 406 class table slots of the five row
 ## 2026-12-25 A: C_SIG_1 has landed (ff8506a19f) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_CTORS_1 has landed (5b51d65878) (A->C)
+
+A->C: all steps green.
