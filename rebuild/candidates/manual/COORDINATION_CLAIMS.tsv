@@ -5640,3 +5640,6 @@ date	account	item	kind	status	note
 2026-12-25	C	00718650,0090e5d0,0093f3c0	naming	claimed	kit C_IPTR_2 (builder CB2), after the table kits: older differing copies of the deleting destructors of CIntelligentPointer
 2026-12-25	C	00509a20,00998250	naming	claimed	kit C_LISTBASE_1 (builder CB1): their copy of the comment list destructor differs from 0x00404710 and is cured
 2026-12-25	C	008544c0	naming	claimed	kit C_CAMTAB_1 (builder CB2): slot 0 of the class table 0x01275A94 that 0x00852E10 writes, takes ??_GCScriptModuleFOVZoomStayRelative@NCameraModes@@UAEPAXI@Z
+2026-12-25	C	00c361f0,00c44b40,00c61c50,engine/CAmbientCube.h,libpk/CAmbientEvent.h,libpk/CResourceLists.h	naming	claimed	kit C_PKTABLES_5 (builder CB1): callees of the grid visitors with their real class; opt-ins off by default (the two libpk headers moved from R1_HEADERS_1)
+2026-12-25	C	00c457e0	naming	claimed	taken from ED1 (CALLS_3) for kit C_PKTABLES_5 (builder CB1): CAmbientCube::ResetDistances, one caller 0x00C361F0
+2026-12-25	C	stlport/fable_list_base_decl.h	naming	claimed	kit C_LISTBASE_1 (builder CB1): new small header, one declaration of _List_base for two rows
