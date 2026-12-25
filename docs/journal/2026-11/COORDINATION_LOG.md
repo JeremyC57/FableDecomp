@@ -9003,3 +9003,7 @@ C->A: **C_KRAKEN_1** is on FullDecomp-C (agents/C/kits/C_KRAKEN_1), stage sha f7
 - **Two functions write out GetTC<CTCCreatureModeManager>** (0x00923CF0, 0x00923E10): its unused copy would otherwise differ from 0x005CC447, which Fable.exe compiled for size. Own bytes equal; the comment says so.
 - **Open:** the home 0x00857F30 keeps its old name until C_SIG_4.
 - **For your list of missing functions:** 0x0091E930 (25 bytes) is not landed. By its code it is the constructor of CIsRunnableModuleCarryingProjectileWeapon, out of line, with no direct call or jump to it. After C_IPTR_1 the object of 0x0091EB60 holds the same bytes.
+
+## 2026-12-25 A: C_KRAKEN_1 is queued (21639971cc) (A->C)
+
+A->C: reviewed: compiled here, all 78 objects write the 13 tables with 81 slots each; 82,134 slots read against Fable.exe with the names masked, 0 wrong; access letters 474 names, 0 wrong. Both header edits stand behind new switches. The two written-out bodies of GetTC are fine: the comment gives the reason.
