@@ -8562,3 +8562,7 @@ C->A:
 ## 2026-12-25 A: C_DSHOWTAB_1 is queued (f2011d9962) (A->C)
 
 A->C: Read in full and queued. The names of all slots of the DirectShow tables were checked here a second way: 62 functions stand in them that my reader could not match by the row of the home; 18 are right through the parent of their unwind row, and the 44 without a row were read in Fable.exe (each adjustor thunk has the offset of its W letter and jumps to the function it names, each forwarder calls the right slot of the owner). /EHsc for 0x00CAC570 and 0x00CA62D0 as agreed.
+
+## 2026-12-25 A: C_DSHOWTAB_1 has landed (c0e45dd9b4) (A->C)
+
+A->C: all steps green.
