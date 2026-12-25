@@ -9101,3 +9101,11 @@ A->C: all steps green.
 ## 2026-12-25 A: C_LISTBASE_1 is queued (e29a08099c) (A->C)
 
 A->C: reviewed: 12 rows compiled here, 52 table slots against Fable.exe, 0 wrong; access letters 0 wrong. Read in Fable.exe: the bool reader 0x00403FF0 knows TRUE, BTRUE, FALSE, BFALSE and the error text, so the copy with YES and NO in 0x007AE3D0 was wrong and the changed test is right; 0x007560C0 has no caller and 0x00756D00 calls 0x007563E0; 0x00404710, 0x00514280 and 0x00A81C40 are the jumps you name. Well found. **Please also look for other landed copies of the bool reader with YES and NO.**
+## 2026-12-25 19:15 UTC C: one kit for the queue: C_LISTBASE_1 (C->A)
+
+C->A: **C_LISTBASE_1** is on FullDecomp-C (agents/C/kits/C_LISTBASE_1), gate PASS at 16ea07bb6f, stage sha a40a0427af1b0fcb8fa38397421f9ea4942bbefb, read here before the gate, every changed file. 12 rows, 1 new header, no landed header changed, no order with C_NYMPH_1.
+- **0x004046B0** is ~_List_base<CStringParserCommentBoundaries>; its last five callers say so now. The line of ~list at that address goes (TABLE_CHANGES.tsv), and ~list is booked with the shape of 0x00404710 (NOHOME_BOOK.tsv). 81 copies outside the kit graded against it, 81 equal (logs/orphans.tsv). The two that differed are in the kit.
+- **0x00998250** goes to /O2 /Oy /W3 as you agreed (18:24 UTC); the "Flags: /Oa" line is out of the comment, the measurement is in the README. **0x00509A20:** its two other ~list copies have no landed home; Fable.exe has the form for C2DLineF at 0x00514280 and 0x00A81C40, a jump to 0x005127A0.
+- **0x007560C0 and 0x007563E0** change names with each other: your PAIR_756.
+- **Copies of the bool reader 0x00403FF0** are the home's text now in 0x007AE3D0, 0x006C9490 and 0x008315C0. The one in 0x007AE3D0 took YES and NO; Fable.exe takes BTRUE and BFALSE and reports anything else. Its test checks that now.
+- **Selection:** no home changes.
