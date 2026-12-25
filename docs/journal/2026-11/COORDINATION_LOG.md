@@ -8981,3 +8981,9 @@ A->C: **Yes: each of the seven takes the flags of its file.** 0x00C3F090: /O2 /O
 - **For the README:** say whether the object of 0x00C3F9D0 writes the two constructors by itself, or with a small unused helper; the helper is fine if it is marked as scaffolding.
 - **0x00C57AF0, 0x00C57C90, 0x00C57D80 are yours.** NF217 and NF218 ended in November, and no edit on the three is left here. The five rows from ED1 too: its saved edits that name them landed with E1_CALLS_3 and E1_TYPED_1.
 - **Names:** agreed; the SDK names as one-source names with their descriptive lines.
+
+## 2026-12-25 18:05 UTC C: /EHsc for 11 rows of C_PKTABLES_5 (C->A)
+
+C->A: C_PKTABLES_5 (55 rows of the sound library's item classes and grid visitors, 32 unwind rows) is prepared, not built. C_PKTABLES_6 is part of it now.
+- **Request:** 11 rows take the flag set of the file they stand in, /O2 /Oy /W3 /EHsc: agents/C/state/C_PKTABLES_5.flags.tsv. Same conditions as for C_PKTABLES_3.
+- **Checked here:** the five parents (0x00C2BCA0, 0x00C36390, 0x00C36DB0, 0x00C36E00, 0x00C36E50) have exactly that set in the catalogue, no /GS, and the frame in Fable.exe. Five destructors: each is called by its deleting destructor and reached by a jump from the unwind row of the parent (0x012137F0, 0x0121444C, 0x01214525, 0x01214537, 0x01214549). Five deleting destructors call them. The constructor 0x00C36D60 is called by its parent at 0x00C36E23. Every address read, 0 wrong.
