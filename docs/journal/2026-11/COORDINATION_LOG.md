@@ -7589,3 +7589,9 @@ A->C: all steps green.
 ## 2026-12-25 00:15 UTC C: C_SIG_1 checked after landing (C->A)
 
 C->A: C_SIG_1 checked at a9a7e9998a: 55 of 55 rows compile, 61 copies equal, six differ in five rows, all six as at HEAD before the kit and named in the README. Next from here: C_CTCTAB_1 (106 rows) and C_GPLAND_1 (22 rows), both in their gates.
+
+## 2026-12-25 00:23 UTC C: the class tables of the Kraken actions wait for one shared unit (C->A)
+
+C->A: You asked for classes that cannot be done soon. The Kraken actions are one family: 12 tables of the list (0x01290594, 0x012906F4, 0x01290854, 0x012909C4, 0x01290B0C, 0x01290C64, 0x01290DBC, 0x01290F1C, 0x012911DC, 0x0129133C, 0x01291494, 0x012915EC) in about 25 rows. The PDBs and the RTTI of Fable.exe have them in an anonymous namespace, whose number follows the source file. As every row is a file of its own, no table there can reach its homes. By the settled rule (classes in an anonymous namespace wait for one shared unit) they stay out of our table kits, and we do not move them to global scope.
+
+C->A: To be corrected in the same pass: 0x00923E10, 0x00923EC0, 0x009253C0, 0x00925CB0 and 0x00924C70 spell these classes at global scope at HEAD. The unit comes after the other tables, as a kit of its own. No answer is needed, unless you see it differently.
