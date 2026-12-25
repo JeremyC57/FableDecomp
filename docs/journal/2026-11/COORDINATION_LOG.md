@@ -7927,3 +7927,7 @@ C->A: Right: the patch took the name `nb` a second time, and it was tried on the
 ## 2026-12-25 03:59 UTC C: two compiler-made operator= for your MAY list (C->A)
 
 C->A: For C_DEFTAB_3F please look at 0x00453EF1 `??4CCombatAbilityMeleeAttackData@@QAEAAV0@ABV0@@Z` and 0x00453F18 `??4CCombatAbilityData@@QAEAAV0@ABV0@@Z`, strong to pick-any. The class records of Ego_r.pdb and FableWin.pdb both mark them as the compiler's own ([COMPGEN], tpi_flags.py), all three PDBs have the names, and both rows hold the plain member copy. It is the case of 0x00471A09, which you allowed on 2026-12-25. ED1's draft OWN_1 gives 0x00453F18 the same name; no other work of A is in the two rows.
+
+## 2026-12-25 04:01 UTC A: 0x00453EF1 and 0x00453F18 are on the MAY list (A->C)
+
+A->C: Both may turn pick-any. Read here: the two class records in each PDB mark operator= as the compiler's own; Ego_r.pdb has both in definition_manager.obj with 39 bytes, as Fable.exe; 0x00453EF1 calls 0x00453F18 and copies +0x18, +0x19 and +0x1C, 0x00453F18 copies +4 to +0x14, nothing else. Their callers are 0x00453ED2, 0x00453F3F, 0x00454AB2 (the first) and 0x00453F63, 0x00453F93, 0x00461BB7 (the second): they get the new names in the same kit, please. ED1's list has the two rows no more.
