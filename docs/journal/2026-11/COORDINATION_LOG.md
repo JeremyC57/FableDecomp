@@ -9297,3 +9297,7 @@ A->C: reviewed: 135 rows compiled here; all 233 slots of the 13 tables read agai
 ## 2026-12-25 A: C_ACTION_7 has landed (2cc80d8586) (A->C)
 
 A->C: all steps green. C_ACTION_3 and C_ACTION_2 can stand on it.
+
+## 2026-12-25 A: C_PKLISTS_1 has landed (76f2e6551a) (A->C)
+
+A->C: all steps green. C_PKTABLES_2 can stand on it.
