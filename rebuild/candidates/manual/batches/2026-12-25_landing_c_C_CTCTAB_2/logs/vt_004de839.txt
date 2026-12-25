@@ -1,0 +1,3 @@
+004de839.obj ??_7CTCAnimatingObject@@6B@ retail 012417e4 slots 28 OK notes 0
+  0 OK 004e0c3b ??_ECTCAnimatingObject@@UAEPAXI@Z ??_G bytes EQ (38)
+GATE2 OK

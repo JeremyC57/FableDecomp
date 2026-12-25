@@ -1,0 +1,3 @@
+# leaf ??0CTCDeadShotInThingTracker@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointer@@QAE@PAVCBaseObject@@@Z
+NEQ	NEQ	007e3570	b,c	pickany	30	40	n	y	??_GCTCDeadShotInThingTracker@@UAEPAXI@Z

@@ -1,0 +1,16 @@
+??$_Destroy@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@0@Z
+??$_Destroy@VCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@@Z
+??$__destroy@PAVCGenerationPos@CTCSmokeGenerator@@V12@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@00@Z
+??$__destroy_aux@PAVCGenerationPos@CTCSmokeGenerator@@@std@@YAXPAVCGenerationPos@CTCSmokeGenerator@@0ABU__false_type@0@@Z
+??0?$_STLP_alloc_proxy@PAVCGenerationPos@CTCSmokeGenerator@@V12@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@PAVCGenerationPos@CTCSmokeGenerator@@@Z
+??0?$_Vector_base@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@@Z
+??0?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@ABV01@@Z
+??0?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@XZ
+??0?$vector@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@ABV?$allocator@VCGenerationPos@CTCSmokeGenerator@@@1@@Z
+??0__false_type@std@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$_STLP_alloc_proxy@PAVCGenerationPos@CTCSmokeGenerator@@V12@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
+??1?$_Vector_base@VCGenerationPos@CTCSmokeGenerator@@V?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@@std@@QAE@XZ
+??1?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAE@XZ
+??1CGenerationPos@CTCSmokeGenerator@@QAE@XZ
+?deallocate@?$allocator@VCGenerationPos@CTCSmokeGenerator@@@std@@QAEXPAVCGenerationPos@CTCSmokeGenerator@@I@Z

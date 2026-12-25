@@ -36,8 +36,10 @@ protected:
  long FrameLastIdleReaction,FramesSincePlayerMoved;
  C3DVector LastPlayerPosition;
 public:
+#ifndef FABLE_RETAIL_VT_CTCFOLLOWED   // off by default. Both PDBs mark the destructor as compiler-generated: the file that stores the class table 0x0125F644 makes it
  virtual ~CTCFollowed();
+#endif
  CTCFollowed& operator=(const CTCFollowed&);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCFollowed)==0x28);
+FABLE_STATIC_ASSERT_AT(42, sizeof(CTCFollowed)==0x28);
 #endif

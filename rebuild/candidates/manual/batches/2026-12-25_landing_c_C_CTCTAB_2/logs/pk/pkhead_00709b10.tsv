@@ -1,0 +1,8 @@
+# leaf ??1CEnginePrimitiveMorphedAnimatingMesh@@QAE@XZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ReleaseTemporary@CCountedDef@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	27	-	n	n	??1CDefPointer@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	51	-	n	n	?clear@CCharStringSet@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	66	-	n	n	??1CCharStringSet@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DPositionInterpolator@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1C3DOrientationInterpolator@@UAE@XZ
+EQ	EQ	00708a30	b	pickany	58	58	n	n	??1CEnginePrimitiveAnimatingMesh@@QAE@XZ

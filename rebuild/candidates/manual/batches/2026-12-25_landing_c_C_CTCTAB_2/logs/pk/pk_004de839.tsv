@@ -1,0 +1,6 @@
+# leaf ??0CTCAnimatingObject@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0?$list@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCAnimInit@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCAnimInit@@@std@@QAE@XZ
+EQ	EQ	004e0c3b	b,c	pickany	38	38	n	y	??_GCTCAnimatingObject@@UAEPAXI@Z

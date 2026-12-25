@@ -6086,7 +6086,7 @@ address	name	length	bytes
 004dd52b	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, long>, std::_Select1st<std::pair<EIdleStateGroup const, long>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::~_Rb_tree	23	568bf1e8bae6ffff8b3685f6740756e8d5147200595ec3
 004dd56c	std::_Rb_tree<EIdleStateGroup, std::pair<EIdleStateGroup const, CAIStateGroupBase *>, std::_Select1st<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::~_Rb_tree	23	568bf1e8c6e6ffff8b3685f6740756e894147200595ec3
 004dfb47	std::_List_base::~_List_base	23	568bf1e8f2daffff8b3685f6740756e8b9ee7100595ec3
-004e1bbb	_global::StdList_Dtor_004e1bbb	23	568bf1e89bdfffff8b3685f6740756e845ce7100595ec3
+004e1bbb	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::~_List_base	23	568bf1e89bdfffff8b3685f6740756e845ce7100595ec3
 004e350f	std::_Rb_tree<unsigned __int64, std::pair<unsigned __int64 const, CGroupMemberData>, std::_Select1st<std::pair<unsigned __int64 const, CGroupMemberData>>, std::less<unsigned __int64>, std::allocator<std::pair<unsigned __int64 const, CGroupMemberData>>>::~_Rb_tree	23	568bf1e8bbe6ffff8b3685f6740756e8f1b47100595ec3
 004e6df5	std::_Rb_tree<long, CEnginePrimitiveHandle>::~_Rb_tree	23	568bf1e80bd3ffff8b3685f6740756e80b7c7100595ec3
 0051af00	CCountedPointer<CLevelLoader::CObject>::DeleteData	23	568bf185f6740ee8a4e6ffff56e8aa3a6e0083c4045ec3
@@ -11974,7 +11974,7 @@ address	name	length	bytes
 004302cd	std::list<T_004302cd>::~list	23	568bf1e8a5ffffff8b3685f6740756e833e77c00595ec3
 0045180f	std::_Rb_tree<EWorldMapNameGraphic, std::pair<EWorldMapNameGraphic const, unsigned long>, std::_Select1st<std::pair<EWorldMapNameGraphic const, unsigned long> >, std::less<EWorldMapNameGraphic>, std::allocator<std::pair<EWorldMapNameGraphic const, unsigned long> > >::~_Rb_tree	23	568bf1e839f7ffff8b3685f6740756e8f1d17a00595ec3
 004db5bb	std::list<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry,std::allocator<CEnginePrimitiveWeaponTrail::CWeaponTrailEntry>>::~list	23	568bf1e8e1ebffff8b3685f6740756e845347200595ec3
-004db68f	std::list<T_004db68f>::~list	23	568bf1e850edffff8b3685f6740756e871337200595ec3
+004db68f	std::_List_base<CAnimInit>::~_List_base	23	568bf1e850edffff8b3685f6740756e871337200595ec3
 004dd2b1	std::_Rb_tree<long, std::pair<long const, long>, std::_Select1st<std::pair<long const, long> >, std::less<long >, std::allocator<std::pair<long const, long> > >::~_Rb_tree	23	568bf1e866e6ffff8b3685f6740756e84f177200595ec3
 004dd4db	std::_Rb_tree<void*, std::pair<void* const, float>, std::_Select1st<std::pair<void* const, float> >, std::less<void*>, std::allocator<std::pair<void* const, float> > >::~_Rb_tree	23	568bf1e8aee6ffff8b3685f6740756e825157200595ec3
 004dd5ee	std::map<EQuakeLength,float,std::less<EQuakeLength>,std::allocator<std::pair<EQuakeLength const,float>>>::~map	23	568bf1e8dee6ffff8b3685f6740756e812147200595ec3
@@ -12473,11 +12473,11 @@ address	name	length	bytes
 006da9a0	std::_List_base<std::pair<EDamageAttribute, long>, std::allocator<std::pair<EDamageAttribute, long>>>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e85a4052008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e83c40520083c4045f5ec3
 006f09d0	std::_List_base<CThingCreatureBase*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e82ae050008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80ce0500083c4045f5ec3
 006fe660	_global::StdList_Clear_006fe660	62	56578bf98b078b303bf074178d6424008bc68b3650e89a0350008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e87c03500083c4045f5ec3
-0070a7f0	_global::StdList_Clear_0070a7f0	62	56578bf98b078b303bf074178d6424008bc68b3650e80a424f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8ec414f0083c4045f5ec3
+0070a7f0	std::_List_base<CTCTextureDecal::CEntry>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e80a424f008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8ec414f0083c4045f5ec3
 00718ec0	std::_List_base<std::pair<long, EConversationAttitude>, std::allocator<std::pair<long, EConversationAttitude>>>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e83a5b4e008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e81c5b4e0083c4045f5ec3
 00729900	std::_List_base<CTCCreatureExpression::CExpressionState>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8fa504d008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8dc504d0083c4045f5ec3
 00758b00	std::list<CWound>::~list	62	56578bf98b078b303bf074178d6424008bc68b3650e8fa5e4a008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8dc5e4a0083c4045f5ec3
-00780000	_global::StdList_Clear_00780000	62	56578bf98b078b303bf074178d6424008bc68b3650e8fae947008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8dce9470083c4045f5ec3
+00780000	std::_List_base<CTCHeroGuide::CQuestReward>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8fae947008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e8dce9470083c4045f5ec3
 00784fd0	_global::StdList_Clear_00784fd0	62	56578bf98b078b303bf074178d6424008bc68b3650e82a9a47008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e80c9a470083c4045f5ec3
 00792240	std::_List_base<CThingObject*>::~_List_base	62	56578bf98b078b303bf074178d6424008bc68b3650e8bac746008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e89cc7460083c4045f5ec3
 007a6190	_global::StdList_Clear_007a6190	62	56578bf98b078b303bf074178d6424008bc68b3650e86a8845008b0783c4043bf075ed8b0789008b078940048b3f85ff740957e84c88450083c4045f5ec3
@@ -13374,7 +13374,7 @@ address	name	length	bytes
 004df8ad	std::map<EObjectAugmentationType,CDefString,std::less<EObjectAugmentationType>,std::allocator<std::pair<EObjectAugmentationType const,CDefString>>>::map	25	558bec51568d45ff508d45ff508bf1e840daffff8bc65ec9c3
 004df92a	std::map<T_004df92a>::map	25	558bec51568d45ff508d45ff508bf1e886daffff8bc65ec9c3
 004df974	std::map<CDefString, long>::map	25	558bec51568d45ff508d45ff508bf1e8bedaffff8bc65ec9c3
-004df9a0	std::map<T_004df9a0>::map	25	558bec51568d45ff508d45ff508bf1e8fddaffff8bc65ec9c3
+004df9a0	std::map<void*, float>::map	25	558bec51568d45ff508d45ff508bf1e8fddaffff8bc65ec9c3
 004dfa89	std::map<EIdleStateGroup, long, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, long>>>::map	25	558bec51568d45ff508d45ff508bf1e864daffff8bc65ec9c3
 004dfaa7	std::map<EIdleStateGroup, CAIStateGroupBase *, std::less<EIdleStateGroup>, std::allocator<std::pair<EIdleStateGroup const, CAIStateGroupBase *>>>::map	25	558bec51568d45ff508d45ff508bf1e887daffff8bc65ec9c3
 004dfac5	std::map<T_004dfac5>::map	25	558bec51568d45ff508d45ff508bf1e8aadaffff8bc65ec9c3
@@ -14312,8 +14312,8 @@ address	name	length	bytes
 0042ab58	std::_List_base<long, std::allocator<long>>::_List_base	27	568bf18326006a0ce8a93e7d0089008940048906598bc65ec20400
 0042abaf	std::_List_base<NUISystem::CComponent*>::_List_base	27	568bf18326006a0ce8523e7d0089008940048906598bc65ec20400
 00493bc2	std::_List_base<const CMessageEvent*,std::allocator<const CMessageEvent*> >::_List_base	27	568bf18326006a0ce83fae760089008940048906598bc65ec20400
-004db60e	ListNode_InitSelfLinked_10	27	568bf18326006a10e8f333720089008940048906598bc65ec20400
-004db674	ListNode_InitSelfLinked_34	27	568bf18326006a34e88d33720089008940048906598bc65ec20400
+004db60e	std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::_List_base	27	568bf18326006a10e8f333720089008940048906598bc65ec20400
+004db674	std::_List_base<CAnimInit>::_List_base	27	568bf18326006a34e88d33720089008940048906598bc65ec20400
 004db72d	ListNode_InitSelfLinked_14	27	568bf18326006a14e8d432720089008940048906598bc65ec20400
 0053c94a	std::_List_base<std::pair<long, long>, std::allocator<std::pair<long, long>>>::_List_base	27	568bf18326006a10e8b7206c0089008940048906598bc65ec20400
 0053c9a1	_global::StdList_Ctor_0053c9a1	27	568bf18326006a0ce860206c0089008940048906598bc65ec20400
@@ -25615,7 +25615,7 @@ address	name	length	bytes
 00cdb7f0	_global::Destroy_00cdb7f0	34	56578bfa8bf13bf774158d9b000000008b066a008bceff1083c6383bf775f15f5ec3
 00675530	std::vector<CRandomAppearanceMorph::CBodyPartMesh,std::allocator<CRandomAppearanceMorph::CBodyPartMesh>>::_M_clear	58	53568bd98b33578b7b043bf774198bff8b460885c0740950e8c794580083c40483c6183bf775e98b1b85db740953e8b194580083c4045f5e5bc3
 006cb340	std::vector<CEngineTextureMorph>::_M_clear	58	53568bd98b33578b7b043bf774198bff8b460885c0740950e8b736530083c40483c6143bf775e98b1b85db740953e8a136530083c4045f5e5bc3
-007099e0	_unattributed::Destroy_CRetailVector_007099e0	58	53568bd98b33578b7b043bf774198bff8b460885c0740950e817504f0083c40483c6143bf775e98b1b85db740953e801504f0083c4045f5e5bc3
+007099e0	std::vector<CEngineTextureDecal>::~vector	58	53568bd98b33578b7b043bf774198bff8b460885c0740950e817504f0083c40483c6143bf775e98b1b85db740953e801504f0083c4045f5e5bc3
 00728980	_unattributed::Destroy_CRetailVector_00728980	58	53568bd98b33578b7b043bf774198bff8b460485c0740950e877604d0083c40483c6103bf775e98b1b85db740953e861604d0083c4045f5e5bc3
 00889a30	std::vector<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry,std::allocator<NEnvironmentInternal::CEnvironmentThemePriorityStackEntry>>::_M_clear	58	53568bd98b33578b7b043bf774198bff8b460885c0740950e8c74f370083c40483c6303bf775e98b1b85db740953e8b14f370083c4045f5e5bc3
 00baa1d0	std::vector<std::pair<std::pair<long,long>,CEngineTextureDecal> >::~vector	58	53568bd98b33578b7b043bf774198bff8b461085c0740950e82748050083c40483c61c3bf775e98b1b85db740953e81148050083c4045f5e5bc3
@@ -30462,7 +30462,7 @@ address	name	length	bytes
 0072dac0	CTCInventoryMagic::DrawPreparePrimitivesForRendering	42	568bf18a465884c0741c8b86300100008d8e30010000ff500c8b4c240850518bcee8f2e9e8ff5ec20400
 0072db90	CTCInventoryMagic::CTCInventoryMagic	66	8b4424045657508bf1e86923e9ff8dbe300100008bcfe8890bf4ff33c0c706ec682601c707d868260189863401000089863801000089863c0100005f8bc65ec20400
 007de440	CTCCreatureFlyInCircles::~CTCCreatureFlyInCircles	43	568bf18b464c85c0740950e8c405420083c4048d4e44e8b53722008d4e3be8ad3722008bce5ee9c583eaff
-007f59c0	CTCTargetingAI::OnInitialActivate	44	8b4104568b707085f67403ff460483c130518bcee8874fffff85f6740dff4e0475088b168bce5eff62045ec3
+007f59c0	CTCTargetingBase::OnInitialActivate	44	8b4104568b707085f67403ff460483c130518bcee8874fffff85f6740dff4e0475088b168bce5eff62045ec3
 009d8960	CSharedObjectHandle_009d8960::operator=	40	568bf18b4e0485c9740bff491075068b016a01ff108b4c24088b4104894604ff40108bc65ec20400
 00a37360	CClassFactory::~CClassFactory	60	51568bf18d4e18c70670cf2901e82e0300008b56088b4e048d44240750e86e0700008b460485c0740950e885761c0083c4048bcee8672ff6ff5e59c3
 00a55420	C3DAnimFileSequenceChunk::~C3DAnimFileSequenceChunk	35	568bf18b464085c0740950e8e4951a0083c4048d4e34e8a596f4ff8bce5ee94d300500

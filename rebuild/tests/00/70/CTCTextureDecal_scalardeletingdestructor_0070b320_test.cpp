@@ -1,52 +1,92 @@
-#include <cstdio>
-static int g_AutoTinySequence[6] = {0};
-static int g_AutoTinySequenceCount = 0;
-static void* g_AutoTinyFirstMember = 0;
-static void* g_AutoTinySecondMember = 0;
-static int g_AutoTinyCompositeDeleteCalls = 0;
-void __fastcall DestructFirstMember_007099e0(void* member)
+// Behaviour test for 0x0070B320 CTCTextureDecal::`scalar deleting destructor'(unsigned int). It links the row's own object, which has the class table with the function in slot 0.
+// Expected values from Fable.exe: the destructor calls in this order; then operator delete when bit 0 of the argument is set, and not when it is clear. The callees are stand-ins.
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <malloc.h>
+#include <new>
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY // ~_List_base 0x0070A7F0 stays a call in the destructor
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE           // ~vector is 0x007099E0
+#define FABLE_RETAIL_CTCTEXTUREDECAL
+#define FABLE_RETAIL_VT_CTCTEXTUREDECAL
+class CThing;
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CEngineTextureDecal.h"
+#include "engine/CTCTextureDecal.h"
+static int g_fails;
+#define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
+static unsigned char g_thing[0x100], g_blob[0x40];
+static char* g_obj; static char g_log[1024];
+static void Log(const char* what, const void* where)
 {
-    g_AutoTinyFirstMember = member;
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 1;
+    unsigned offset = (unsigned)((const char*)where - g_obj);
+    if (offset < 0x400) sprintf(g_log + strlen(g_log), "%s%x ", what, offset); else sprintf(g_log + strlen(g_log), "%slocal ", what);
 }
-void __fastcall DestructSecondMember_0070a7f0(void* member)
-{
-    g_AutoTinySecondMember = member;
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 2;
-}
-void __fastcall CTCTextureDecal_Destruct(void*)
-{
-    g_AutoTinySequence[g_AutoTinySequenceCount++] = 3;
-}
-void __cdecl OperatorDelete(void*)
-{
-    ++g_AutoTinyCompositeDeleteCalls;
-}
-void* __fastcall CTCTextureDecal_CompositeScalarDeletingDestructor(void* decal, int, unsigned int flags)
-{
-    DestructFirstMember_007099e0(static_cast<unsigned char*>(decal) + 16);
-    DestructSecondMember_0070a7f0(static_cast<unsigned char*>(decal) + 12);
-    CTCTextureDecal_Destruct(decal);
-    if (flags & 1)
-        OperatorDelete(decal);
-    return decal;
-}
+static char g_ran[64]; static void Ran(char who) { size_t n = strlen(g_ran); if (n < 60) g_ran[n] = who; }
+template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
+static bool Untouched(void* p, int from, int to) { for (int i = from; i < to; ++i) if (At<unsigned char>(p, i) != 0xAB) return false; return true; }
+struct Node { Node* next; Node* prev; };
+void operator delete(void* p) { if (p == g_obj) strcat(g_log, "delete "); free(p); }
+// Every function of the base class, for the class table. Each notes that the base's own function ran.
+CBaseClass::CBaseClass() { }
+CBaseClass::~CBaseClass() { }
+CBaseClassNonCopyable::CBaseClassNonCopyable() { }
+CBaseClassNonCopyable::~CBaseClassNonCopyable() { }
+CTCBase::CTCBase(CThing& thing) : ParentThing(&thing) { ToBeRemoved = false; IsInGlobalUpdateTCs = false; CHECK((void*)&thing == (void*)g_thing); Log("base+", this); }
+CTCBase::~CTCBase() { Log("base-", this); }
+void CTCBase::OnSerialise(CPersistContext&, bool) { Ran('B'); }
+void CTCBase::OnRemove() { Ran('B'); }
+void CTCBase::ConstructFromParams(const CTCParamsBase&) { Ran('B'); }
+void CTCBase::OnCreate() { Ran('B'); }
+void CTCBase::InitialActivate() { Ran('B'); }
+void CTCBase::OnInitialActivate() { Ran('B'); }
+void CTCBase::RenderUpdate(float) { Ran('B'); }
+bool CTCBase::HasFrameUpdate() const { Ran('B'); return false; }
+void CTCBase::FrameUpdate() { Ran('B'); }
+void CTCBase::BulletTimeFrameUpdate() { Ran('B'); }
+void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) { Ran('B'); }
+void CTCBase::Copy(const CTCBase&) { Ran('B'); }
+void CTCBase::OnDie() { Ran('B'); }
+void CTCBase::OnKill() { Ran('B'); }
+void CTCBase::OnLevelUnload() { Ran('B'); }
+void CTCBase::OnSetInLimbo(bool) { Ran('B'); }
+bool CTCBase::Validate(CCharString&) const { Ran('B'); return false; }
+bool CTCBase::IsFreeForDeletion() const { Ran('B'); return false; }
+bool CTCBase::IsSerialiseCreatable() const { Ran('B'); return false; }
+bool CTCBase::IsSerialisableForHeroState() const { Ran('B'); return false; }
+bool CTCBase::IsComponentSerialisable() const { Ran('B'); return false; }
+bool CTCBase::IsDriver() const { Ran('B'); return false; }
+bool CTCBase::IsCopyable() const { Ran('B'); return false; }
+void CTCBase::GlobalUpdate(bool) { Ran('B'); }
+void CTCBase::HandleMessage(const NTCMessages::CMessageBase&) { Ran('B'); }
+CCharString::CCharString(const char*, long) { }
+CCharString::~CCharString() { }
+// The class's own virtual functions, as FableWin.pdb declares them.
+ETCInterfaceType CTCTextureDecal::GetInterfaceType() const { Ran('D'); return (ETCInterfaceType)0; }
+CCharString CTCTextureDecal::GetClassTypeName() const { Ran('D'); return CCharString("", 0); }
+// Callees.
+template<> std::_List_base<CTCTextureDecal::CEntry, std::allocator<CTCTextureDecal::CEntry > >::~_List_base() { Log("list-", this); }
+template<> std::vector<CEngineTextureDecal>::~vector() { Log("decals-", this); }
 int main()
 {
-    unsigned char object[256] = {0};
-    if (CTCTextureDecal_CompositeScalarDeletingDestructor(object, 0, 0) != object ||
-        g_AutoTinyFirstMember != object + 16 ||
-        g_AutoTinySecondMember != object + 12 ||
-        g_AutoTinySequenceCount != 3 ||
-        g_AutoTinySequence[0] != 1 ||
-        g_AutoTinySequence[1] != 2 ||
-        g_AutoTinySequence[2] != 3 ||
-        g_AutoTinyCompositeDeleteCalls != 0)
-        return 1;
-    CTCTextureDecal_CompositeScalarDeletingDestructor(object, 0, 1);
-    if (g_AutoTinySequenceCount != 6 ||
-        g_AutoTinyCompositeDeleteCalls != 1)
-        return 1;
-    std::printf("AUTO_TINY_0070b320_TEST PASS\n");
+    memset(g_thing, 0, sizeof g_thing); g_thing[0x18] = 7;          // CThing::UniqueID
+    void* p = malloc(0x24); memset(p, 0xAB, 0x24); g_obj = (char*)p;
+    CThing& thing = *(CThing*)g_thing;
+    CTCBase* component = new (p) CTCTextureDecal(thing);
+    g_log[0] = 0;
+    component->~CTCBase();                                       // slot 0 with 0: the object is destroyed, its memory stays
+    CHECK(strcmp(g_log, "decals-10 list-c base-0 ") == 0);
+    if (g_fails) { printf("log %s\n", g_log); return 1; }
+    memset(p, 0xAB, 0x24); component = new (p) CTCTextureDecal(thing);
+    g_log[0] = 0;
+    delete component;                                            // slot 0 with 1
+    CHECK(strcmp(g_log, "decals-10 list-c base-0 delete ") == 0);
+    if (g_fails) { printf("log %s\n", g_log); return 1; }
+    printf("AUTO_TINY_0070b320_TEST PASS\n");
     return 0;
 }

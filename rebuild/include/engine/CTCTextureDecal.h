@@ -8,7 +8,18 @@
 #include "engine/CCompositeBlendDesc.h"
 #include "stlport/fable_containers.h"
 class CEngineTextureDecal;
+#ifdef FABLE_RETAIL_VT_CTCTEXTUREDECAL
+class CCharString; enum ETCInterfaceType;
+#endif
 class CTCTextureDecal : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCTEXTUREDECAL
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCTextureDecal(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+#endif
 public:
     class CEntry {
     public:
@@ -27,7 +38,7 @@ private:
     long CurrentAllocEntryID;                          // +0x1c
     bool Dirty;                                        // +0x20
 };
-FABLE_STATIC_ASSERT(sizeof(CTCTextureDecal::CEntry) == 0x18);
-FABLE_STATIC_ASSERT(sizeof(CTCTextureDecal) == 0x24);
+FABLE_STATIC_ASSERT_AT(30, sizeof(CTCTextureDecal::CEntry) == 0x18);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CTCTextureDecal) == 0x24);
 #endif
 #endif // FABLE_ENGINE_CTCTEXTUREDECAL_H

@@ -1,0 +1,2 @@
+0057cdb5 no-home debt copy changed: ??0?$list@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z
+0057cdb5 no-home debt copy changed: ?Reset@?$CIVCountedPointer@VCEnginePersistentPrimitiveBase@@@@QAEXPAVCEnginePersistentPrimitiveBase@@@Z

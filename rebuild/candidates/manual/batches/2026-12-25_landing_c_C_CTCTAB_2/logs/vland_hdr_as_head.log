@@ -1,0 +1,160 @@
+addr       parity           behav  name
+004d3d0e   RELOCATION_MATCH PASS   CTCCarryable
+004d8998   WARN STANDIN_LEAF ??_GCTCStealableItemLocation@@UAEPAXI@Z (catalog CTCStealableItemLocation::`scalar_deleting_destructor'; names another function)
+004d8998   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0c61   RELOCATION_MATCH PASS   CTCHaste
+004e3cd7   RELOCATION_MATCH PASS   CTCEntityEvents
+005814c9   WARN STANDIN_LEAF ??_GCTCHeroStats@@UAEPAXI@Z (catalog CTCHeroStats::`scalar_deleting_destructor'; names another function)
+005814c9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006aed80   RELOCATION_MATCH PASS   CTCRegionFollower
+0070a520   RELOCATION_MATCH PASS   CTCTextureDecal
+00719c50   WARN STANDIN_LEAF ??_GCTCScriptedControl@@UAEPAXI@Z (catalog CTCScriptedControl::`scalar_deleting_destructor'; names another function)
+00719c50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007306c0   WARN SHARED_HEADER_AVAILABLE CAnimInit (engine/CAnimInit.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CAnimateThing (engine/CAnimateThing.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CTCAnimationComplex (engine/CTCAnimationComplex.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CTCSwitchableNavigation (engine/CTCSwitchableNavigation.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CTCObstacle (engine/CTCObstacle.h)
+007306c0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007306c0   WARN RELOC_NAME: ?SDoorOpenAnim@?A0x98ab85a8@@3VCCharString@@B -> 013bad34 labelled 'g_DoorOpenAnimName'
+007306c0   WARN RELOC_NAME: ?SDoorCloseAnim@?A0x98ab85a8@@3VCCharString@@B -> 013bad38 labelled 'g_DoorCloseAnimName'
+007306c0   RELOCATION_MATCH PASS   OnInitialActivate
+00731a50   WARN STANDIN_LEAF ??_GCTCJackShield@@UAEPAXI@Z (catalog CTCJackShield::`scalar_deleting_destructor'; names another function)
+00731a50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007744a0   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CGameTimeManager (engine/CGameTimeManager.h)
+007744a0   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+007744a0   RELOCATION_MATCH PASS   CTCShop
+007b8090   WARN STANDIN_LEAF ??_GCTCOverheadDisplay@@UAEPAXI@Z (catalog CTCOverheadDisplay::`scalar_deleting_destructor'; names another function)
+007b8090   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007dcf90   RELOCATION_MATCH PASS   CTCCreatureFlyOnSpline
+007e3570   WARN STANDIN_LEAF ??_GCTCDeadShotInThingTracker@@UAEPAXI@Z (catalog CTCDeadShotInThingTracker::`scalar_deleting_destructor'; names another function)
+007e3570   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f59c0   RELOCATION_MATCH PASS   OnInitialActivate
+006af080   WARN STANDIN_LEAF ??_GCTCRegionFollower@@UAEPAXI@Z (catalog CTCRegionFollower::`scalar_deleting_destructor'; names another function)
+006af080   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  004d3d0e RELOCATION_MATCH CTCCarryable::??0CTCCarryable@@QAE@AAVCThing@@@Z
+  004d8998 RELOCATION_MATCH CTCStealableItemLocation::??_GCTCStealableItemLocation@@UAEPAXI@Z
+  004e0c61 RELOCATION_MATCH CTCHaste::??0CTCHaste@@QAE@AAVCThing@@@Z
+  004e3cd7 RELOCATION_MATCH CTCEntityEvents::??0CTCEntityEvents@@QAE@AAVCThing@@@Z
+  005814c9 RELOCATION_MATCH CTCHeroStats::??_GCTCHeroStats@@UAEPAXI@Z
+  006aed80 RELOCATION_MATCH CTCRegionFollower::??0CTCRegionFollower@@QAE@AAVCThing@@@Z
+  0070a520 RELOCATION_MATCH CTCTextureDecal::??0CTCTextureDecal@@QAE@AAVCThing@@@Z
+  00719c50 RELOCATION_MATCH CTCScriptedControl::??_GCTCScriptedControl@@UAEPAXI@Z
+  007306c0 RELOCATION_MATCH CTCDoor::?OnInitialActivate@CTCDoor@@UAEXXZ
+  00731a50 RELOCATION_MATCH CTCJackShield::??_GCTCJackShield@@UAEPAXI@Z
+  007744a0 RELOCATION_MATCH CTCShop::??0CTCShop@@QAE@AAVCThing@@@Z
+  007b8090 RELOCATION_MATCH CTCOverheadDisplay::??_GCTCOverheadDisplay@@UAEPAXI@Z
+  007dcf90 RELOCATION_MATCH CTCCreatureFlyOnSpline::??0CTCCreatureFlyOnSpline@@QAE@AAVCThing@@@Z
+  007e3570 RELOCATION_MATCH CTCDeadShotInThingTracker::??_GCTCDeadShotInThingTracker@@UAEPAXI@Z
+  007f59c0 RELOCATION_MATCH CTCTargetingBase::?OnInitialActivate@CTCTargetingBase@@UAEXXZ
+  006af080 RELOCATION_MATCH CTCRegionFollower::??_GCTCRegionFollower@@UAEPAXI@Z
+addr       parity           behav  name
+004d4f94   RELOCATION_MATCH PASS   CTCStealableItemLocation
+004de839   RELOCATION_MATCH PASS   CTCAnimatingObject
+004e1bbb   RELOCATION_MATCH PASS   ~_List_base
+004e4913   WARN STANDIN_LEAF ??_GCTCEntityEvents@@UAEPAXI@Z (catalog CTCEntityEvents::`scalar_deleting_destructor'; names another function)
+004e4913   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00684420   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00684420   WARN SHARED_HEADER_AVAILABLE COpinionOfHeroDef (engine/COpinionOfHeroDef.h)
+00684420   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00684420   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+00684420   WARN SHARED_HEADER_AVAILABLE CTCCreatureOpinionOfHero (engine/CTCCreatureOpinionOfHero.h)
+00684420   RELOCATION_MATCH PASS   CTCCreatureOpinionOfHero
+006d4e10   RELOCATION_MATCH PASS   CTCFollowed
+0070b320   WARN STANDIN_LEAF ??_GCTCTextureDecal@@UAEPAXI@Z (catalog CTCTextureDecal::`scalar_deleting_destructor'; names another function)
+0070b320   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00722540   RELOCATION_MATCH PASS   CTCSmokeGenerator
+00731310   WARN STANDIN_LEAF ??_GCTCDoor@@UAEPAXI@Z (catalog CTCDoor::`scalar_deleting_destructor'; names another function)
+00731310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007445e0   WARN SHARED_HEADER_AVAILABLE CTCPerceiveThing (engine/CTCPerceiveThing.h)
+007445e0   RELOCATION_MATCH PASS   CTCPerceiveThing
+00780310   WARN STANDIN_LEAF ??_GCTCHeroGuide@@UAEPAXI@Z (catalog CTCHeroGuide::`scalar_deleting_destructor'; names another function)
+00780310   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007bae00   RELOCATION_MATCH PASS   CTCTrespasser
+007dd1c0   WARN STANDIN_LEAF ??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z (catalog CTCCreatureFlyOnSpline::`scalar_deleting_destructor'; names another function)
+007dd1c0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e5920   WARN STANDIN_LEAF ??_GCTCBetting@@UAEPAXI@Z (catalog CTCBetting::`scalar_deleting_destructor'; names another function)
+007e5920   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CDefClassBase (engine/CDefClassBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingBase (engine/CTCTargetingBase.h)
+007f98e0   WARN SHARED_HEADER_AVAILABLE CTCTargetingSpirit (engine/CTCTargetingSpirit.h)
+007f98e0   RELOCATION_MATCH PASS   OnInitialActivate
+006d58f0   WARN STANDIN_LEAF ??_GCTCFollowed@@UAEPAXI@Z (catalog CTCFollowed::`scalar_deleting_destructor'; names another function)
+006d58f0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  004d4f94 RELOCATION_MATCH CTCStealableItemLocation::??0CTCStealableItemLocation@@QAE@AAVCThing@@@Z
+  004de839 RELOCATION_MATCH CTCAnimatingObject::??0CTCAnimatingObject@@QAE@AAVCThing@@@Z
+  004e1bbb RELOCATION_MATCH std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >::??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ
+  004e4913 RELOCATION_MATCH CTCEntityEvents::??_GCTCEntityEvents@@UAEPAXI@Z
+  00684420 RELOCATION_MATCH CTCCreatureOpinionOfHero::??0CTCCreatureOpinionOfHero@@QAE@AAVCThing@@@Z
+  006d4e10 RELOCATION_MATCH CTCFollowed::??0CTCFollowed@@QAE@AAVCThing@@@Z
+  0070b320 RELOCATION_MATCH CTCTextureDecal::??_GCTCTextureDecal@@UAEPAXI@Z
+  00722540 RELOCATION_MATCH CTCSmokeGenerator::??0CTCSmokeGenerator@@QAE@AAVCThing@@@Z
+  00731310 RELOCATION_MATCH CTCDoor::??_GCTCDoor@@UAEPAXI@Z
+  007445e0 RELOCATION_MATCH CTCPerceiveThing::??0CTCPerceiveThing@@QAE@AAVCThing@@@Z
+  00780310 RELOCATION_MATCH CTCHeroGuide::??_GCTCHeroGuide@@UAEPAXI@Z
+  007bae00 RELOCATION_MATCH CTCTrespasser::??0CTCTrespasser@@QAE@AAVCThing@@@Z
+  007dd1c0 RELOCATION_MATCH CTCCreatureFlyOnSpline::??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+  007e5920 RELOCATION_MATCH CTCBetting::??_GCTCBetting@@UAEPAXI@Z
+  007f98e0 RELOCATION_MATCH CTCTargetingSpirit::?OnInitialActivate@CTCTargetingSpirit@@UAEXXZ
+  006d58f0 RELOCATION_MATCH CTCFollowed::??_GCTCFollowed@@UAEPAXI@Z
+addr       parity           behav  name
+004d833e   WARN STANDIN_LEAF ??_GCTCCarryable@@UAEPAXI@Z (catalog CTCCarryable::`scalar_deleting_destructor'; names another function)
+004d833e   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e0c3b   WARN STANDIN_LEAF ??_GCTCAnimatingObject@@UAEPAXI@Z (catalog CTCAnimatingObject::`scalar_deleting_destructor'; names another function)
+004e0c3b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004e2b68   WARN STANDIN_LEAF ??_GCTCHaste@@UAEPAXI@Z (catalog CTCHaste::`scalar_deleting_destructor'; names another function)
+004e2b68   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CHeroStatsDef (engine/CHeroStatsDef.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CGameDefinitionManager (engine/CGameDefinitionManager.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0057cdb5   WARN SHARED_HEADER_AVAILABLE CTCHeroStats (engine/CTCHeroStats.h)
+0057cdb5   WARN RELOC_NAME: ??0?$map@VCCharString@@UMirroredCriminalStatus@CTCHeroStats@@U?$less@VCCharString@@@std@@V?$allocator@U?$pair@$$CBVCCharString@@UMirroredCriminalStatus@CTCHeroStats@@@std@@@5@@std@@QAE@XZ -> 00581114 labelled 'CDisplayManager::CopyBackBufferToTexture'
+0057cdb5   WARN RELOC_NAME: ??0?$_List_base@VCHeroMarriageInfo@@V?$allocator@VCHeroMarriageInfo@@@std@@@std@@QAE@ABV?$allocator@VCHeroMarriageInfo@@@1@@Z -> 0057fda2 labelled 'CTCHeroStats_Constructor'
+0057cdb5   RELOCATION_MATCH PASS   CTCHeroStats
+006866d0   WARN STANDIN_LEAF ??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z (catalog CTCCreatureOpinionOfHero::`scalar_deleting_destructor'; names another function)
+006866d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00709b10   WARN SHARED_HEADER_AVAILABLE C3DAnimationInterpolator (engine/C3DAnimationInterpolator.h)
+00709b10   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+00709b10   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveAnimatingMesh (engine/CEnginePrimitiveAnimatingMesh.h)
+00709b10   RELOCATION_MATCH PASS   ~CEnginePrimitiveMorphedAnimatingMesh
+007156b0   WARN SHARED_HEADER_AVAILABLE CTCScriptedControl (engine/CTCScriptedControl.h)
+007156b0   RELOCATION_MATCH PASS   CTCScriptedControl
+00723240   WARN STANDIN_LEAF ??_GCTCSmokeGenerator@@UAEPAXI@Z (catalog CTCSmokeGenerator::`scalar_deleting_destructor'; names another function)
+00723240   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00731610   RELOCATION_MATCH PASS   CTCJackShield
+007462d0   WARN STANDIN_LEAF ??_GCTCPerceiveThing@@UAEPAXI@Z (catalog CTCPerceiveThing::`scalar_deleting_destructor'; names another function)
+007462d0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007b7bc0   RELOCATION_MATCH PASS   CTCOverheadDisplay
+007bb630   WARN STANDIN_LEAF ??_GCTCTrespasser@@UAEPAXI@Z (catalog CTCTrespasser::`scalar_deleting_destructor'; names another function)
+007bb630   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007e3450   RELOCATION_MATCH PASS   CTCDeadShotInThingTracker
+007f58e0   RELOCATION_MATCH PASS   CTCTargetingBase
+008026a0   WARN SHARED_HEADER_AVAILABLE C2DVector (engine/C2DVector.h)
+008026a0   WARN SHARED_HEADER_AVAILABLE CTCTargetingPlayer (engine/CTCTargetingPlayer.h)
+008026a0   RELOCATION_MATCH PASS   OnInitialActivate
+007f5d00   WARN STANDIN_LEAF ??_GCTCTargetingBase@@UAEPAXI@Z (catalog CTCTargetingBase::`scalar_deleting_destructor'; names another function)
+007f5d00   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 16
+  004d833e RELOCATION_MATCH CTCCarryable::??_GCTCCarryable@@UAEPAXI@Z
+  004e0c3b RELOCATION_MATCH CTCAnimatingObject::??_GCTCAnimatingObject@@UAEPAXI@Z
+  004e2b68 RELOCATION_MATCH CTCHaste::??_GCTCHaste@@UAEPAXI@Z
+  0057cdb5 RELOCATION_MATCH CTCHeroStats::??0CTCHeroStats@@QAE@AAVCThing@@@Z
+  006866d0 RELOCATION_MATCH CTCCreatureOpinionOfHero::??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z
+  00709b10 RELOCATION_MATCH CEnginePrimitiveMorphedAnimatingMesh::??1CEnginePrimitiveMorphedAnimatingMesh@@QAE@XZ
+  007156b0 RELOCATION_MATCH CTCScriptedControl::??0CTCScriptedControl@@QAE@AAVCThing@@@Z
+  00723240 RELOCATION_MATCH CTCSmokeGenerator::??_GCTCSmokeGenerator@@UAEPAXI@Z
+  00731610 RELOCATION_MATCH CTCJackShield::??0CTCJackShield@@QAE@AAVCThing@@@Z
+  007462d0 RELOCATION_MATCH CTCPerceiveThing::??_GCTCPerceiveThing@@UAEPAXI@Z
+  007b7bc0 RELOCATION_MATCH CTCOverheadDisplay::??0CTCOverheadDisplay@@QAE@AAVCThing@@@Z
+  007bb630 RELOCATION_MATCH CTCTrespasser::??_GCTCTrespasser@@UAEPAXI@Z
+  007e3450 RELOCATION_MATCH CTCDeadShotInThingTracker::??0CTCDeadShotInThingTracker@@QAE@AAVCThing@@@Z
+  007f58e0 RELOCATION_MATCH CTCTargetingBase::??0CTCTargetingBase@@QAE@AAVCThing@@@Z
+  008026a0 RELOCATION_MATCH CTCTargetingPlayer::?OnInitialActivate@CTCTargetingPlayer@@UAEXXZ
+  007f5d00 RELOCATION_MATCH CTCTargetingBase::??_GCTCTargetingBase@@UAEPAXI@Z

@@ -29,7 +29,7 @@
 #define FABLE_RETAIL_STLP_TREE_DTOR_DECL_ONLY
 #include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
-#pragma optimize("y", off)
+class CCharString; class CPersistContext; class CTCBase; enum ETCInterfaceType;
 #pragma optimize("s", on)
 
 class CThing;
@@ -69,7 +69,6 @@ struct CDrunkennessDefPointer {
 #define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 #define FABLE_RETAIL_MORPHING_SPRITE_DRAW_PASS29   // the constructor in place, as retail has it here
 #include "engine/CEnginePrimitiveHandle.h"
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 class CHeroMarriageInfo;
 
@@ -95,7 +94,19 @@ class CWorld { public: unsigned long* GetWorldSeed() const;     // 0x0049D810
 #include "engine/CWorldMap.h"
 float __fastcall GFFloatRandom(float range, unsigned long* seed);   // 0x004978A0
 
-class CTCHeroStats : public CTCBase { public:
+class CTCHeroStats : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnInitialActivate();
+    virtual void Copy(const CTCBase &);
+    virtual bool HasFrameUpdate() const;
+    virtual void FrameUpdate();
+    virtual bool IsComponentSerialisable() const;
+protected:
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:
     ~CTCHeroStats();                                // 0x005814E5, a function of its own
     struct MirroredCriminalStatus { unsigned char _body[0x44]; };        // Ego_r.pdb: 68 bytes
     std::map<CCharString, MirroredCriminalStatus> OutstandingCrimes;   // +0xc

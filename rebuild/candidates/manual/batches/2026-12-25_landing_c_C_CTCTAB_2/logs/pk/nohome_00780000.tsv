@@ -1,0 +1,4 @@
+??1?$_STLP_alloc_proxy@PAU?$_List_node@VCQuestReward@CTCHeroGuide@@@std@@U12@V?$allocator@U?$_List_node@VCQuestReward@CTCHeroGuide@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_List_node@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ
+?clear@?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAEXXZ
+?deallocate@?$allocator@U?$_List_node@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAEXPAU?$_List_node@VCQuestReward@CTCHeroGuide@@@2@I@Z

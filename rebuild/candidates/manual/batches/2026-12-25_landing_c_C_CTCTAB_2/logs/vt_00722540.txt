@@ -1,0 +1,3 @@
+00722540.obj ??_7CTCSmokeGenerator@@6B@ retail 01265d74 slots 29 OK notes 0
+  0 OK 00723240 ??_ECTCSmokeGenerator@@UAEPAXI@Z ??_G bytes EQ (40)
+GATE2 OK

@@ -12,42 +12,17 @@
 // itself and then stores it (STLport _List_base); the vector is a member object with an inline
 // constructor; the zeroes share ebx; malloc's `add esp,4` is delayed past the member stores.
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-#include <stdlib.h>
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY // ~_List_base 0x0070A7F0 stays a call in the destructor
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE           // ~vector is 0x007099E0
+#define FABLE_RETAIL_CTCTEXTUREDECAL
+#define FABLE_RETAIL_VT_CTCTEXTUREDECAL
 class CThing;
-class CEngineTextureDecal;
-
-struct SDecalNode {                                         // STLport _List_node<CTCTextureDecal::CEntry>: 0x20 bytes
-    SDecalNode*   Next;                                     // +0x00
-    SDecalNode*   Prev;                                     // +0x04
-    unsigned char Entry[0x18];                              // +0x08 CTCTextureDecal::CEntry
-};
-
-struct CRetailList_DecalEntry {                             // STLport list<CEntry>: the sentinel pointer only
-    SDecalNode* Node;
-    CRetailList_DecalEntry() : Node(0)
-    {
-        SDecalNode* sentinel = static_cast<SDecalNode*>(malloc(sizeof(SDecalNode)));
-        sentinel->Next = sentinel;
-        sentinel->Prev = sentinel;
-        Node = sentinel;
-    }
-};
-
-struct CRetailVector_EngineDecal {                          // retail std::vector<CEngineTextureDecal>: 12 bytes
-    CEngineTextureDecal* First;
-    CEngineTextureDecal* Last;
-    CEngineTextureDecal* End;
-    CRetailVector_EngineDecal() : First(0), Last(0), End(0) { }
-};
-
-class CTCTextureDecal : public CTCBase { public:                    // vtable 0x01264FAC
-    CRetailList_DecalEntry    Decals;                       // +0x0c
-    CRetailVector_EngineDecal EngineDecals;                 // +0x10
-    long                      CurrentAllocEntryID;          // +0x1c
-    bool                      Dirty;                        // +0x20
-    CTCTextureDecal(CThing& thing);
-};
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CEngineTextureDecal.h"
+#include "engine/CTCTextureDecal.h"
 
 CTCTextureDecal::CTCTextureDecal(CThing& thing)
     : CTCBase(thing)

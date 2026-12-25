@@ -1,0 +1,11 @@
+# leaf ??_GCTCPerceiveThing@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	?GetUniqueID@CThing@@QBE_KXZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0C3DVector@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@$$CBVCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CDefPointer@$$CBVCPerceivedThingDef@@@@QAE@W4ENullDef@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPointer@?$CIntelligentPointer@$$CBVCThing@@@@AAEXPBVCThing@@@Z
+EQ	EQ	00745d70	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCPerceivedThingDef@@@@QAEXXZ
+EQ	EQ	0056c860	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@$$CBVCThing@@@@QAE@PBVCThing@@@Z
+EQ	EQ	0048a4f0	c	pickany	30	30	n	n	??_G?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z
+EQ	EQ	00745fd0	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCPerceivedThingDef@@@@QAE@XZ
+EQ	EQ	007445e0	b	strong	128	128	n	n	??0CTCPerceiveThing@@QAE@AAVCThing@@@Z

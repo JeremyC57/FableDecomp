@@ -1,0 +1,10 @@
+??0C2DVector@@QAE@MM@Z
+??0C3DVector@@QAE@MMM@Z
+??0CRangeIterator@@QAE@PAUSRangeNode@@@Z
+??9CRangeIterator@@QBE_NABU0@@Z
+??CCRangeIterator@@QBEPAUSRangeNode@@XZ
+??ECRangeIterator@@QAEAAU0@XZ
+?InternalGetObject@?$CDefPointer@$$CBVCTargetingDef@@@@QBEPAVCDefPointeeBase@@XZ
+?_M_increment@CRangeIterator@@SAPAUSRangeNode@@PAU2@@Z
+?begin@CRangeMap@@QBE?AUCRangeIterator@@XZ
+?end@CRangeMap@@QBE?AUCRangeIterator@@XZ

@@ -1,0 +1,3 @@
+SAME	0x007099E0 new self (pickany) v 0x00709A50 (pickany): ??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+SAME	0x007099E0 new self (pickany) v 0x0070B1C0 (pickany): ??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ [comdat_cmp IDENTICAL]
+HEAD	007744a0 (strong) v 0x0042AF3C (pickany): ??$GetDef@VCThingBaseDef@@@CDefinitionManager@@QBE_NJPAV?$CDefPointer@$$CBVCThingBaseDef@@@@@Z

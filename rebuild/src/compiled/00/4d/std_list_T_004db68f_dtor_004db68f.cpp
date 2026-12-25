@@ -1,19 +1,14 @@
-// std::list<T_004db68f>::~list() -- STLport list destructor: clear the nodes (out-of-line _List_base::clear @ 0x004DA3E7) then free the sentinel node
-// Leaf: ??1list_T_004db68f@std@@
-// Renamed (fistp pass, 2026-10-24) from CFileInstaller::CActiveFile::OnReadFinished @ 00/4d/CActiveFile_OnReadFinished_004db68f.cpp: 23/25-byte STLport list destructor: `mov esi,ecx ; call clear (0x004DA3E7) ; if (sentinel) free(sentinel)`; the node type T is not recoverable from the bytes (the label CFileInstaller::CActiveFile::OnReadFinished was propagated across 165 byte-twins); descriptive placeholder (size-optimised TU: pop ecx)
-// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB68F, 23 bytes.
+// std::_List_base<CAnimInit>::~_List_base() -- STLport 4.6: clear the list out of line (0x004DA3E7), then free the head node
+// Leaf: ??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x004DB68F, 23 bytes, thiscall, compiled for size.
+// Identity: the deleting destructor of CTCAnimatingObject 0x004E0C3B calls it for the member QueuedAnims, list<CAnimInit> (Ego_r.pdb). The other caller, 0x004DD062
+//   (no row yet), is `jmp 0x004DB68F`: list's own destructor in a file compiled for size. The name is STLport's; the PDB builds use Dinkumware, which has no _List_base.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_CLEAR_OUTOFLINE
+#define FABLE_RETAIL_CANIMINIT_CTORS
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CAnimInit.h"
 #pragma optimize("s", on)
-extern "C" void __cdecl free(void*);
-namespace std {
-struct list_T_004db68f {
-    void* _M_node;                                   // +0x00 the sentinel node (STLport _List_base)
-    void clear();                                    // 0x004DA3E7 (_List_base::clear, out of line)
-    ~list_T_004db68f();
-};
-}
-std::list_T_004db68f::~list_T_004db68f()
-{
-    clear();
-    if (_M_node)
-        free(_M_node);
-}
+template std::_List_base<CAnimInit, std::allocator<CAnimInit> >::~_List_base();

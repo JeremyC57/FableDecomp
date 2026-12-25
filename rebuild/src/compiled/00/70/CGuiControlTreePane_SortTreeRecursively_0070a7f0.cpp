@@ -1,52 +1,15 @@
-#include "rebuild_abi.h"
-// Leaf: ?dtor_0070a7f0@@YIXPAUTreeList@@@Z
-// Name: dtor_0070a7f0 is a generated link-only name (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
-//   <stem>_<address>; the stem (dtor) says what the body does. descriptive_names.tsv basis generated:link-only:self-only:template=_List_base::~_List_base; later evidence replaces it.
-//   Self-only collision rename (owner 2026-12-21 "Allow, link-fix only"): the old self ?SortTreeRecursively_00436900@@YIXPAUTreeList@@@Z was a shared catalog label, also
-//   defined at 0x00436900, 0x0044B970, 0x0048CA00, 0x0048CA60, 0x004C3550, 0x004CC220 and 34 more. Callers resolve through the alias table: they keep their spelling (?DestructSecondMember_0070a7f0@@YIXPAX@Z), which only this address
-//   defines after the rename; that spelling is the callers' own unproven guess, kept as the other candidate.
-//   The body is an instance of _List_base<T>::~_List_base (masked bytes equal to its named rows); T not determinable.
-
-// Target: 0x00436900  CGuiControlTreePane::SortTreeRecursively
-// __fastcall (modeled as __fastcall this-only), void return.
-//
-// `this` [+0x0] holds a pointer to a circular list sentinel/head node.
-// Each node: [+0x0] = next, [+0x4] = prev. The routine walks head->next
-// deleting every node until it loops back to the head, resets the head to
-// the empty (self-referential) state, then frees the head node itself.
-// Callee 0x7c8114 is operator delete.
-
-class TreeNode
-{ public:
-    TreeNode* next;   // +0x0
-    TreeNode* prev;   // +0x4
-};
-
-struct TreeList
-{
-    TreeNode* head;   // +0x0
-};
-
-extern "C" void __cdecl free(void* block);   // 0x00BFEA14 (MSVCR71)
-
-void FABLE_FASTCALL dtor_0070a7f0(TreeList* thisptr)
-{
-    TreeNode* head = thisptr->head;   // mov eax,[edi]
-    TreeNode* cur = head->next;       // mov esi,[eax]
-    while (cur != thisptr->head)      // cmp esi,eax / je ; loop: cmp esi,[edi] / jne
-    {
-        TreeNode* n = cur;            // mov eax,esi
-        cur = cur->next;              // mov esi,[esi]
-        free(n);    // push eax / call
-    }
-
-    thisptr->head->next = thisptr->head;   // mov eax,[edi] / mov [eax],eax
-    thisptr->head->prev = thisptr->head;   // mov eax,[edi] / mov [eax+4],eax
-
-    TreeNode* h = thisptr->head;      // mov edi,[edi]
-    if (h != 0)                       // test edi,edi / je
-    {
-        free(h);    // push edi / call
-    }
-}
+// std::_List_base<CTCTextureDecal::CEntry>::~_List_base() -- STLport 4.6: clear the list in place, then free the head node
+// Leaf: ??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+// Retail: Fable.exe (TLC, VC7.1) @ 0x0070A7F0, thiscall.
+// Identity: the deleting destructor of CTCTextureDecal 0x0070B320 calls it for the member Decals, list<CTCTextureDecal::CEntry> (Ego_r.pdb). The other caller,
+//   0x0070A930 (no row yet), is `jmp 0x0070A7F0`: list's own destructor. The name is STLport's; the PDB builds use Dinkumware, which has no _List_base.
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_VECTOR
+#define FABLE_RETAIL_CTCTEXTUREDECAL
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CEngineTextureDecal.h"
+#include "engine/CTCTextureDecal.h"
+template std::_List_base<CTCTextureDecal::CEntry, std::allocator<CTCTextureDecal::CEntry> >::~_List_base();

@@ -1,0 +1,22 @@
+# leaf ??_GCTCTextureDecal@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCEngineTextureDecal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEngineTextureDecal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@VCEntry@CTCTextureDecal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@VCEntry@CTCTextureDecal@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAVCEngineTextureDecal@@V1@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	28	-	n	n	?allocate@?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAEPAU?$_List_node@VCEntry@CTCTextureDecal@@@2@IPBX@Z
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	?deallocate@?$allocator@VCEngineTextureDecal@@@std@@QAEXPAVCEngineTextureDecal@@I@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??0?$allocator@VCEngineTextureDecal@@@std@@QAE@ABV01@@Z
+NOADDR	NOADDR	-	-	pickany	14	-	n	n	??1?$_Vector_base@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	1	-	n	n	??1?$_STLP_alloc_proxy@PAU?$_List_node@VCEntry@CTCTextureDecal@@@std@@U12@V?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@2@@std@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAU?$_List_node@VCEntry@CTCTextureDecal@@@std@@U12@V?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@2@@std@@QAE@ABV?$allocator@U?$_List_node@VCEntry@CTCTextureDecal@@@std@@@1@PAU?$_List_node@VCEntry@CTCTextureDecal@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$_STLP_alloc_proxy@PAVCEngineTextureDecal@@V1@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureDecal@@@1@PAVCEngineTextureDecal@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@ABV?$allocator@VCEntry@CTCTextureDecal@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$_Vector_base@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureDecal@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0?$list@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@ABV?$allocator@VCEntry@CTCTextureDecal@@@1@@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@ABV?$allocator@VCEngineTextureDecal@@@1@@Z
+EQ	EQ	0070a520	b	strong	69	69	n	n	??0CTCTextureDecal@@QAE@AAVCThing@@@Z

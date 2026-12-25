@@ -25,6 +25,7 @@ class CBaseObject;
 class CBaseObjectPointer;
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+class CCharString; enum ETCInterfaceType;
 class CScriptGameResourceObjectScriptedThing;
 #pragma pack(pop)
 
@@ -44,7 +45,15 @@ struct CRetailList {                                        // retail std::list:
 struct SCountedActionPointer { void* m_pObject; void* m_pBlock; };   // CCountedPointer<CTCScriptedControl::CActionBase>
 struct SAttitudeTag { long m_tag; long m_attitude; };              // pair<long, EConversationAttitude>
 
-class CTCScriptedControl : public CTCBase { public:                 // vtable 0x012658E4
+class CTCScriptedControl : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ~CTCScriptedControl();   // the compiler's own in both PDBs; a call in the deleting destructor 0x00719C50, so its home 0x00719C70 is only declared here
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnDie();
+    virtual void OnKill();
+ public:                 // vtable 0x012658E4
     CIntelligentPointer<CScriptGameResourceObjectScriptedThing>                PScriptHandleImp;    // +0x0c
     CRetailList<SCountedActionPointer> PActionList;         // +0x14
     bool                               Locked;              // +0x18

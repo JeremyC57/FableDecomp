@@ -45,6 +45,12 @@ public:
 public:
     virtual void FrameUpdate();           // slot 9, 0x007E4E30
 #endif
+#ifdef FABLE_RETAIL_VT_CTCBETTING
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x01270624, slot beside each. Declarations only.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+#endif // FABLE_RETAIL_VT_CTCBETTING
 };
 FABLE_STATIC_ASSERT_AT(33, sizeof(CTCBetting)==0x3c);
 #else

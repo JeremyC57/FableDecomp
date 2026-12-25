@@ -1,0 +1,20 @@
+# leaf ??0CTCCreatureOpinionOfHero@@QAE@AAVCThing@@@Z  source_a=yes  
+EQ	EQ	004038c0	b,c	pickany	48	48	n	n	??_H@YGXPAXIHP6EPAX0@Z@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@E@@QAE@PAE@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	?allocate@?$SAllocProxy@E@@QAEPAEI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$SAllocProxy@M@@QAE@PAM@Z
+NOADDR	NOADDR	-	-	pickany	23	-	n	n	?allocate@?$SAllocProxy@M@@QAEPAMI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCOpinionOfHeroDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??C?$CDefPointer@VCOpinionOfHeroDef@@@@QBEPAVCOpinionOfHeroDef@@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@VCOpinionPersonalityDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@J@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@VCOpinionTransientOffset@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z
+NOADDR	NOADDR	-	-	pickany	54	-	n	n	??$UninitializedFillZeroOr@E@@YAPAEPAEIH@Z
+NOADDR	NOADDR	-	-	pickany	57	-	n	n	??$UninitializedFillZeroOr@M@@YAPAMPAMIH@Z
+NOADDR	NOADDR	-	-	pickany	90	-	n	n	??0CRetailMaskVector@@QAE@I_N@Z
+NEQ	NEQ	004538eb	b,c	pickany	59	33	n	n	??0COpinionSet@@QAE@XZ
+EQ	EQ	004a96f0	b,c	pickany	32	32	n	n	??0?$CIntelligentPointer@VCThing@@@@QAE@PAVCThing@@@Z
+EQ	EQ	004a9710	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCThing@@@@UAEPAXI@Z
+NEQ	NEQ	006866d0	b,c	pickany	43	30	n	y	??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z

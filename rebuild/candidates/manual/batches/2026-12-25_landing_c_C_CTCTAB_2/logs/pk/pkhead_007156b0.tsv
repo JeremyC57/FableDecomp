@@ -1,0 +1,7 @@
+# leaf ??0CTCScriptedControl@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@UAE@XZ
+EQ	EQ	00717eb0	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@USCountedActionPointer@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0?$CRetailList@USAttitudeTag@@@@QAE@XZ
+EQ	EQ	00718020	c	pickany	30	30	n	y	??_G?$CIntelligentPointer@VCScriptGameResourceObjectScriptedThing@@@@UAEPAXI@Z
+NEQ	NEQ	00719c50	b,c	pickany	40	30	n	y	??_GCTCScriptedControl@@UAEPAXI@Z

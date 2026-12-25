@@ -43019,7 +43019,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004e1bbb'
-        Module = '_global'
+        Module = 'std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >'
         Source = '00/4e/CActiveFile_OnReadFinished_004e1bbb.cpp'
         TestSource = '00/4e/CActiveFile_OnReadFinished_004e1bbb_test.cpp'
         PassPattern = 'OK_004e1bbb'
@@ -84429,7 +84429,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db68f'
-        Module = 'std'
+        Module = 'std::_List_base<CAnimInit>'
         Source = '00/4d/std_list_T_004db68f_dtor_004db68f.cpp'
         TestSource = '00/4d/std_list_T_004db68f_dtor_004db68f_test.cpp'
         PassPattern = '004db68f_TEST PASS'
@@ -87925,7 +87925,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '0070a7f0'
-        Module = '_global'
+        Module = 'std::_List_base<CTCTextureDecal::CEntry>'
         Source = '00/70/CGuiControlTreePane_SortTreeRecursively_0070a7f0.cpp'
         TestSource = '00/70/CGuiControlTreePane_SortTreeRecursively_0070a7f0_test.cpp'
         PassPattern = 'PASS_0070a7f0'
@@ -87953,7 +87953,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '00780000'
-        Module = '_global'
+        Module = 'std::_List_base<CTCHeroGuide::CQuestReward>'
         Source = '00/78/CGuiControlTreePane_SortTreeRecursively_00780000.cpp'
         TestSource = '00/78/CGuiControlTreePane_SortTreeRecursively_00780000_test.cpp'
         PassPattern = 'PASS_00780000'
@@ -94309,7 +94309,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004df9a0'
-        Module = 'std::map<T_004df9a0>'
+        Module = 'std::map<void*, float>'
         Source = '00/4d/std_map_T_004df9a0_map_004df9a0.cpp'
         TestSource = '00/4d/std_map_T_004df9a0_map_004df9a0_test.cpp'
         PassPattern = '004df9a0_TEST PASS'
@@ -126154,14 +126154,14 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '004db60e'
-        Module = '_global'
+        Module = 'std::_List_base<CCountedPointer<NEntityEvents::CEventBase> >'
         Source = '00/4d/global_ListNodeInitSelfLinked10_004db60e.cpp'
         TestSource = '00/4d/global_ListNodeInitSelfLinked10_004db60e_test.cpp'
         PassPattern = 'CIRCULARINIT_004db60e_PASS'
     }
     [pscustomobject]@{
         Address = '004db674'
-        Module = '_global'
+        Module = 'std::_List_base<CAnimInit>'
         Source = '00/4d/global_ListNodeInitSelfLinked34_004db674.cpp'
         TestSource = '00/4d/global_ListNodeInitSelfLinked34_004db674_test.cpp'
         PassPattern = 'CIRCULARINIT_004db674_PASS'
@@ -180364,7 +180364,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007099e0'
-        Module = '_unattributed'
+        Module = 'std::vector<CEngineTextureDecal>'
         Source = '00/70/unattributed_DestroyCRetailVector007099e0_007099e0.cpp'
         TestSource = '00/70/unattributed_DestroyCRetailVector007099e0_007099e0_test.cpp'
         PassPattern = '007099e0_TEST PASS'
@@ -215472,7 +215472,7 @@ $catalog = @(
     }
     [pscustomobject]@{
         Address = '007f59c0'
-        Module = 'CTCTargetingAI'
+        Module = 'CTCTargetingBase'
         Source = '00/7f/CTCTargetingAI_OnInitialActivate_007f59c0.cpp'
         TestSource = '00/7f/CTCTargetingAI_OnInitialActivate_007f59c0_test.cpp'
         PassPattern = '007f59c0_TEST PASS'

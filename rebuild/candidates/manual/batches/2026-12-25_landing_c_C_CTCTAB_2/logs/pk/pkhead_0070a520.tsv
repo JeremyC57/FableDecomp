@@ -1,0 +1,4 @@
+# leaf ??0CTCTextureDecal@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	30	-	n	n	??0CRetailList_DecalEntry@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0CRetailVector_EngineDecal@@QAE@XZ
+NEQ	NEQ	0070b320	b,c	pickany	30	48	n	y	??_GCTCTextureDecal@@UAEPAXI@Z

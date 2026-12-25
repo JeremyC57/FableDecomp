@@ -1,5 +1,5 @@
-// CEnginePrimitiveMorphedAnimatingMesh::~CEnginePrimitiveMorphedAnimatingMesh() -- destroy the morph members (the ignored-bone-name set, the theme-channel vector, the texture-morph vector) and then the animating-mesh members (def pointer, animation interpolator, orientation and position interpolators)
-// Leaf: ??1CEnginePrimitiveMorphedAnimatingMesh
+// CEnginePrimitiveMorphedAnimatingMesh::~CEnginePrimitiveMorphedAnimatingMesh() -- destroy the morph members (the hidden-material-name set, the texture-decal vector, the texture-morph vector) and then the animating-mesh members (def pointer, animation interpolator, orientation and position interpolators)
+// Leaf: ??1CEnginePrimitiveMorphedAnimatingMesh@@QAE@XZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00709B10, length 152 bytes.
 // Label correction: catalogued as CTCAssassinRush::~CTCAssassinRush (propagated). Its three callers (0x00707853, 0x00727F55,
 // 0x0077B60F) destroy a stack object built by 0x00709A50 = the CEnginePrimitiveMorphedAnimatingMesh constructor (15 arguments:
@@ -14,7 +14,14 @@
 //   (engine/CEngineTextureMorph.h), whose destructor stays the out-of-line COMDAT (FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE) and binds
 //   FableWin.pdb ??1?$vector@VCEngineTextureMorph@@V?$allocator@VCEngineTextureMorph@@@std@@@std@@QAE@XZ (retail 0x005BC0D3).
 #define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_STLP_MAP
+#define FABLE_RETAIL_STLP_SET
+#define FABLE_RETAIL_STLP_TREE_MERASE_DECL_ONLY           // _M_erase of set<CCharString> stays a call: 0x004ABA70
+#include "fable_string.h"
+#include "stlport/fable_map.h"
 #include "engine/CEngineTextureMorph.h"
+#include "engine/CEngineTextureDecal.h"
 extern "C" void __cdecl free(void* block);      // 0x00BFEA14
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
@@ -44,38 +51,6 @@ struct CDefPointer {
         }
     }
 };
-struct CThemeChannelVector {                    // the +0x9c vector
-    void* _M_start; void* _M_finish; void* _M_end_of_storage;
-    ~CThemeChannelVector();                     // 0x007099E0
-};
-struct _Rb_tree_node_base {
-    long _M_color;
-    _Rb_tree_node_base* _M_parent;
-    _Rb_tree_node_base* _M_left;
-    _Rb_tree_node_base* _M_right;
-};
-struct CCharStringSet {                         // STLport set<CCharString>
-    _Rb_tree_node_base* _M_header;
-    unsigned long _M_node_count;
-    void _M_erase(_Rb_tree_node_base* x);       // 0x004ABA70
-    void clear()
-    {
-        if (_M_node_count != 0) {
-            _M_erase(_M_header->_M_parent);
-            _M_header->_M_left = _M_header;
-            _M_header->_M_parent = 0;
-            _M_header->_M_right = _M_header;
-            _M_node_count = 0;
-        }
-    }
-    ~CCharStringSet()
-    {
-        clear();
-        if (_M_header)
-            free(_M_header);
-    }
-};
-
 struct CEnginePrimitiveAnimatingMesh {
     unsigned char _pad00[0x1c];
     C3DPositionInterpolator PositionInterpolator;       // +0x1c
@@ -86,8 +61,8 @@ struct CEnginePrimitiveAnimatingMesh {
 };
 struct CEnginePrimitiveMorphedAnimatingMesh : CEnginePrimitiveAnimatingMesh {
     std::vector<CEngineTextureMorph> TextureMorphs;                  // +0x90
-    CThemeChannelVector ThemeChannels;                  // +0x9c
-    CCharStringSet IgnoredBones;                        // +0xa8
+    std::vector<CEngineTextureDecal> TextureDecals;                  // +0x9c, Ego_r.pdb; ~vector 0x007099E0
+    std::set<CCharString> HiddenMaterialNames;          // +0xa8, 12 bytes (Ego_r.pdb); _M_erase 0x004ABA70
     ~CEnginePrimitiveMorphedAnimatingMesh();
 };
 

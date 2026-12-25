@@ -7,29 +7,28 @@
 // Label: the manifest's "CTextContainer::CTextContainer" is propagated -- the vtable stored, 0x0126B0F4, is CTCHeroGuide
 // in rtti-vtables.tsv; PDB CTCHeroGuide holds only QuestRewards at +0xc.
 // Shape: identical to CTCRegionFollower's constructor (0x006AED80) with a 0xc-byte element.
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing;
-extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
-
 // The retail (STLport) std::list: one sentinel-node pointer, nulled by the alloc-proxy initialiser, then a node is
 // allocated (allocate(1) -> malloc) and linked to itself before it is stored (see the landed 0x00835370 shape).
-template <class T> struct CRetailList {
-    struct node { node* next; node* prev; T value; };
-    node* head;                                    // +0x00
-    CRetailList() : head(0)
-    {
-        node* sentinel = (node*)malloc(sizeof(node));
-        sentinel->next = sentinel;
-        sentinel->prev = sentinel;
-        head = sentinel;
-    }
-};
+#define FABLE_RETAIL_CTCBASE
+#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_DTOR_DECL_ONLY // ~_List_base 0x00780000 stays a call in the destructor
+#include "stlport/fable_containers.h"
+class CCharString; enum ETCInterfaceType;
+class CThing;
 
-struct CQuestReward { unsigned char _body[0xc]; };  // CTCHeroGuide::CQuestReward (retail 0xc bytes)
-
-class CTCHeroGuide : public CTCBase { public:              // vtable 0x0126B0F4
-    CRetailList<CQuestReward> QuestRewards;        // +0x0c
+class CTCHeroGuide : public CTCBase {
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+ public:              // vtable 0x0126B0F4
+    class CQuestReward {                           // Ego_r.pdb: 12 bytes
+    public:
+        long DefIndex;                             // +0x00
+        long Gold;                                 // +0x04
+        long Renown;                               // +0x08
+    };
+    std::list<CQuestReward> QuestRewards;          // +0x0c
     CTCHeroGuide(CThing& parent);
 };
 

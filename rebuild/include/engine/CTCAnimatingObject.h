@@ -60,5 +60,12 @@ public:
     virtual void OnInitialActivate();                                    // slot 6, 0x007F90A0 (tail call to PlayDefaultAnimation)
     virtual void BulletTimeFrameUpdate();                                // slot 10, 0x007F8BD0 (the slot-9 FrameUpdate)
 #endif // FABLE_RETAIL_CTCANIMATINGOBJECT_VSLOTS2
+#ifdef FABLE_RETAIL_VT_CTCANIMATINGOBJECT
+// Off by default. Virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x012417E4, slot beside each. Declarations only.
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                   // slot 21
+    virtual CCharString GetClassTypeName() const;                        // slot 22
+    virtual void FrameUpdate();                                          // slot 9
+#endif // FABLE_RETAIL_VT_CTCANIMATINGOBJECT
 };
 #endif

@@ -55,7 +55,7 @@ class CTCTargetingBase { public:
     virtual void v00();                              // +0x00 (CTCBase)
     CThingDefHolder* ParentThing;               // +0x04
     unsigned char _pad08[0x38 - 0x08];
-    void OnInitialActivate();                   // 0x007F59C0
+    virtual void OnInitialActivate();           // 0x007F59C0
 };
 struct CTCTargetingSpirit : CTCTargetingBase {
     float MaxTargetingDistance;                 // +0x38

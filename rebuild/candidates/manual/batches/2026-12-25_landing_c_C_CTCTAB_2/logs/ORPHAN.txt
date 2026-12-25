@@ -1,0 +1,63 @@
+orphan check: 58 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13845 live self addresses added)
+orphan check: 58 symbols lose their last address
+orphan check: 40484 landed candidate objects
+orphan check: preprocessor cache 41922 hits, 516 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 40407 hits (1954 of them thin rows read from their unit), 77 compiled ($S/orphan_cache)
+  ??0CHasteMultiplierMap@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailList_CAnimInit@@QAE@ABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CRetailList_node0x10@N_004db60e@@QAE@ABUCRetailAllocator@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??1?$vector@VCConversation@@U?$allocator@VCConversation@@@std@@@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1CThemeChannelVector@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??1list_T_004db68f@std@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ?CActiveFile_Helper_004dfb5e@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCAnimatingObject_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCBetting_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCarryable_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureFlyOnSpline_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureOpinionOfHero_dtor@@YIXPAVCTCCreatureOpinionOfHero@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCCreatureOpinionOfHero_scalar_deleting_destructor@@YIPAXPAVCTCCreatureOpinionOfHero@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDeadShotInThingTracker_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDoor_dtor@@YIXPAVCTCDoor@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCDoor_scalar_deleting_destructor@@YIPAXPAVCTCDoor@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCEntityEvents_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCFollowed_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHaste_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroGuide_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCHeroStats_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCJackShield_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCOverheadDisplay_dtor@@YIXPAVCTCOverheadDisplay@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCOverheadDisplay_scalar_deleting_destructor@@YIPAXPAVCTCOverheadDisplay@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPerceiveThing_dtor@@YIXPAVCTCPerceiveThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCPerceiveThing_scalar_deleting_destructor@@YIPAXPAVCTCPerceiveThing@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCRegionFollower_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCScriptedControl_dtor@@YIXPAVCTCScriptedControl@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCScriptedControl_scalar_deleting_destructor@@YIPAXPAVCTCScriptedControl@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCSmokeGenerator_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCStealableItemLocation_ScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTextureDecal_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CTCTrespasser_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Destroy_CRetailVector_007099e0@CRetailVector_007099e0@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_00440c40@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_005142e0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructFirstMember_007099e0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_004db68f@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_004e1bbb@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00780000@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructSecondMember_0070a7f0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructSecondMember_0075f2b0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCDoor_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?GetSubDef@CDefClassBase@@QAE_NPAPAUCSubDef@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_InitSelfLinked_10@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?ListNode_InitSelfLinked_34@@YIPAPAXPAPAXPAX1@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCDoor_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTargetingAI@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnInitialActivate@CTCTargetingBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateAnimation@CTCDoor_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?UpdateOpenStatusTriggerTypePerson@CTCDoor_Methods@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?_M_erase@CCharStringSet@@QAEXPAU_Rb_tree_node_base@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?_Rb_tree_004dd4b1@map_T_004df9a0@std@@QAEXPAD0@Z: 0 landed objects define or reference it, 0 not cleared
+  ?clear@list_T_004db68f@std@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_004e1bbb@@YIXPAUCActiveFile@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_0070a7f0@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?dtor_00780000@@YIXPAUTreeList@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?map@map_T_004df9a0@std@@QAEPAU12@XZ: 0 landed objects define or reference it, 0 not cleared

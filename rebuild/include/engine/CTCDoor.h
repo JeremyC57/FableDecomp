@@ -10,6 +10,24 @@
 // here); vtable 0x01266DE4, slot 12 Copy 0x007305A0 (Ego_r.pdb ?Copy@CTCDoor@@UAEXABVCTCBase@@@Z), slot 0 ??_G 0x00731310 calling the
 // implicit ~CTCDoor 0x00731330 (FableWin.pdb ??1CTCDoor@@UAE@XZ). Members: Ego_r.pdb CTCDoor (0x24, the retail size); the flat
 // model's "m4" is CTCBase::ParentThing. The flattened layout below stays the landed default.
+// FABLE_RETAIL_VT_CTCDOOR (off by default): every virtual function of the class table 0x01266DE4; it selects the opt-ins below that declare some of them.
+#ifdef FABLE_RETAIL_VT_CTCDOOR
+#ifndef FABLE_RETAIL_CTCDOOR
+#define FABLE_RETAIL_CTCDOOR
+#endif
+#ifndef FABLE_RETAIL_CTCDOOR_OPENCLOSE
+#define FABLE_RETAIL_CTCDOOR_OPENCLOSE
+#endif
+#ifndef FABLE_RETAIL_CTCDOOR_HP31_DECLS
+#define FABLE_RETAIL_CTCDOOR_HP31_DECLS
+#endif
+#ifndef FABLE_RETAIL_CTCDOOR_VSLOTS
+#define FABLE_RETAIL_CTCDOOR_VSLOTS
+#endif
+#ifndef FABLE_RETAIL_CTCDOOR_VSLOTS3
+#define FABLE_RETAIL_CTCDOOR_VSLOTS3
+#endif
+#endif
 #ifdef FABLE_RETAIL_CTCDOOR
 #ifndef FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_CTCBASE
@@ -56,6 +74,15 @@ public:
     // and ?OnSerialise@CTCDoor@@UAEXAAVCPersistContext@@_N@Z (both public). Declarations only: no layout change, no new slot.
     virtual void OnSerialise(CPersistContext&, bool);                    //  1 0x00731170
     virtual void OnCreate();                                             //  4 0x00730580
+#endif
+#ifdef FABLE_RETAIL_VT_CTCDOOR
+    virtual void FrameUpdate();                                          //  9 0x007311F0, Ego_r.pdb and FableWin.pdb
+protected:
+    void UpdateAnimation();                                              // 0x007308F0, Ego_r.pdb and FableWin.pdb
+    void UpdateOpenStatusTriggerTypePerson();                            // 0x00730F90
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;                   // 21 0x007312B0
+    virtual CCharString GetClassTypeName() const;                        // 22 0x007312C0
 #endif
     long                     Jammed;                                     // +0x0c
     bool                     CurrentOpen;                                // +0x10

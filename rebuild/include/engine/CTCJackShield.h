@@ -8,6 +8,14 @@ public:
  static ETCInterfaceType FABLE_FASTCALL StatGetInterfaceType(){return (ETCInterfaceType)36;}
  void EnableShield(bool);
  CIntelligentPointer<CThing> PEmitter;
+#ifdef FABLE_RETAIL_VT_CTCJACKSHIELD
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x01266EFC, slot beside each. Declarations only.
+public:
+    CTCJackShield(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+    virtual void OnInitialActivate();                                                               // slot 6
+#endif // FABLE_RETAIL_VT_CTCJACKSHIELD
 };
-FABLE_STATIC_ASSERT(sizeof(CTCJackShield)==20);
+FABLE_STATIC_ASSERT_AT(12, sizeof(CTCJackShield)==20);
 #endif

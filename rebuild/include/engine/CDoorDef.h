@@ -9,10 +9,26 @@
 #include <stddef.h>
 #include "rebuild_abi.h"
 #include "engine/CSubDefClassBase.h"
+#ifdef FABLE_RETAIL_CDOORDEF_MEMBERS
+enum EDoorTriggerType { DOOR_TRIGGER_ON_PERSON = 0, DOOR_TRIGGER_MANUAL = 1 };   // FableWin.pdb
+#endif
 #pragma pack(push, 1)
 class CDoorDef : public CSubDefClassBase {
 public:
+#ifdef FABLE_RETAIL_CDOORDEF_MEMBERS
+    // Off by default (rows 0x007306C0 and 0x007311F0): the members with their names, types and places as in FableWin.pdb and Ego_r.pdb. No layout change.
+    unsigned char    _pad_0x25[0x3];                         // +0x25
+    enum EDoorTriggerType TriggerType;                       // +0x28
+    float            TriggerRadius;                          // +0x2c
+    long             OpenCollisionMesh;                      // +0x30
+    long             ClosedCollisionMesh;                    // +0x34
+    bool             PostVandalismCrimeIfDestroyed;          // +0x38
+    bool             LockPickable;                           // +0x39
+    bool             PreventLockingByOwner;                  // +0x3a
+    unsigned char    _pad_0x3b;                              // +0x3b
+#else
     unsigned char _members[0x3c - 0x25];                     // +0x25 .. +0x3b (Ego_r.pdb TriggerType .. PreventLockingByOwner, not modelled)
+#endif
 #ifdef FABLE_RETAIL_CDOORDEF_RTTI_DECLS
     // Opt-in (NF324, 2026-11-24): declarations only, no layout change. Each member below is the one the retail RTTI vftable placement
     // (ghidra_out/labels_rtti_port.tsv) names at its address, in the PDB spelling (access, const, types); each overrides a virtual

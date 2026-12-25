@@ -14,25 +14,19 @@
 // Leaf: ??0CTCAnimatingObject@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCAnimatingObject@@QAE@AAVCThing@@@Z).
-#pragma optimize("y", off)
 #pragma optimize("s", on)
 #define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
+#define FABLE_RETAIL_STLP_LIST
+#define FABLE_RETAIL_STLP_LIST_BASE_OUTOFLINE            // _List_base's constructor 0x004DB674 and destructor 0x004DB68F stay calls
+#define FABLE_RETAIL_CANIMINIT_CTORS
+#define FABLE_RETAIL_MISSILE_COMPONENT_LIFETIMES_PASS31
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_VSLOTS
+#define FABLE_RETAIL_CTCANIMATINGOBJECT_VSLOTS2
+#define FABLE_RETAIL_VT_CTCANIMATINGOBJECT
 class CThing;
-
-struct CRetailAllocator { CRetailAllocator() { } };
-
-struct CRetailList_CAnimInit {                          // retail std::list<CAnimInit>, one sentinel-node pointer
-    void* head;
-    CRetailList_CAnimInit(const CRetailAllocator& al = CRetailAllocator());   // 0x004DB674
-};
-
-class CTCAnimatingObject : public CTCBase { public:
-    bool                  Animating;                    // +0x0c
-    long                  CurrentAnimationPriority;     // +0x10
-    CRetailList_CAnimInit QueuedAnims;                  // +0x14
-    CTCAnimatingObject(CThing& owner);
-};
+#include "fable_string.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCAnimatingObject.h"
 
 CTCAnimatingObject::CTCAnimatingObject(CThing& owner)
     : CTCBase(owner), Animating(false), CurrentAnimationPriority(-1), QueuedAnims()

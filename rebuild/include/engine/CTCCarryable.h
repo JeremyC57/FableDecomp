@@ -65,6 +65,13 @@ public:
     virtual void OnKill();                                           // slot 14 0x00705150
     virtual void OnInitialActivate();                                // slot 6  0x00705C30
 #endif // FABLE_RETAIL_CTCCARRYABLE_VSLOTS3
+#ifdef FABLE_RETAIL_VT_CTCCARRYABLE
+// Off by default. Constructor and virtual functions as in Ego_r.pdb and FableWin.pdb; class table 0x0123B35C, slot beside each. Declarations only.
+public:
+    CTCCarryable(CThing& thing);
+    virtual ETCInterfaceType GetInterfaceType() const;                                              // slot 21
+    virtual CCharString GetClassTypeName() const;                                                   // slot 22
+#endif // FABLE_RETAIL_VT_CTCCARRYABLE
 };
 FABLE_STATIC_ASSERT_AT(46, sizeof(CTCCarryable) == 0x24);
 #endif // FABLE_ENGINE_CTCCARRYABLE_H

@@ -1,0 +1,45 @@
+moves 42 expected 42
+
+MOVE	004d833e	agree_unverified	->	agree_pdb	1	??_GCTCCarryable@@UAEPAXI@Z
+MOVE	004d8998	agree_unverified	->	agree_pdb	1	??_GCTCStealableItemLocation@@UAEPAXI@Z
+MOVE	004db60e	split_unknown	->	agree_descriptive	1	??0?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@ABV?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@1@@Z
+MOVE	004db674	split_unknown	->	agree_descriptive	1	??0?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@ABV?$allocator@VCAnimInit@@@1@@Z
+MOVE	004db68f	split_unknown	->	agree_descriptive	1	??1?$_List_base@VCAnimInit@@V?$allocator@VCAnimInit@@@std@@@std@@QAE@XZ
+MOVE	004df9a0	split_unknown	->	agree_pdb	1	??0?$map@PAXMU?$less@PAX@std@@V?$allocator@U?$pair@QAXM@std@@@2@@std@@QAE@XZ
+MOVE	004e0c3b	agree_unverified	->	agree_pdb	1	??_GCTCAnimatingObject@@UAEPAXI@Z
+MOVE	004e1bbb	split_unknown	->	agree_descriptive	1	??1?$_List_base@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@V?$allocator@V?$CCountedPointer@VCEventBase@NEntityEvents@@@@@std@@@std@@QAE@XZ
+MOVE	004e2b68	agree_unverified	->	agree_pdb	1	??_GCTCHaste@@UAEPAXI@Z
+MOVE	004e4913	agree_unverified	->	agree_pdb	1	??_GCTCEntityEvents@@UAEPAXI@Z
+MOVE	005142e0	split_fixable	->	agree_pdb	1	??1?$list@V?$CIntelligentPointer@VCThingAICreature@@@@V?$allocator@V?$CIntelligentPointer@VCThingAICreature@@@@@std@@@std@@QAE@XZ
+MOVE	005814c9	agree_unverified	->	agree_pdb	1	??_GCTCHeroStats@@UAEPAXI@Z
+MOVE	006866d0	agree_unverified	->	agree_pdb	1	??_GCTCCreatureOpinionOfHero@@UAEPAXI@Z
+MOVE	006866f0	split_fixable	->	agree_pdb	1	??1CTCCreatureOpinionOfHero@@UAE@XZ
+MOVE	006af080	agree_unverified	->	agree_pdb	1	??_GCTCRegionFollower@@UAEPAXI@Z
+MOVE	006d58f0	agree_unverified	->	agree_pdb	1	??_GCTCFollowed@@UAEPAXI@Z
+MOVE	007099e0	split_unknown	->	agree_pdb	1	??1?$vector@VCEngineTextureDecal@@V?$allocator@VCEngineTextureDecal@@@std@@@std@@QAE@XZ
+MOVE	0070a7f0	split_unknown	->	agree_descriptive	1	??1?$_List_base@VCEntry@CTCTextureDecal@@V?$allocator@VCEntry@CTCTextureDecal@@@std@@@std@@QAE@XZ
+MOVE	0070b320	agree_unverified	->	agree_pdb	1	??_GCTCTextureDecal@@UAEPAXI@Z
+MOVE	00719c50	agree_unverified	->	agree_pdb	1	??_GCTCScriptedControl@@UAEPAXI@Z
+MOVE	00719c70	split_fixable	->	agree_pdb	1	??1CTCScriptedControl@@UAE@XZ
+MOVE	00723240	agree_unverified	->	agree_pdb	1	??_GCTCSmokeGenerator@@UAEPAXI@Z
+MOVE	007306c0	standin	->	agree_pdb	1	?OnInitialActivate@CTCDoor@@UAEXXZ
+MOVE	007308f0	split_fixable	->	agree_pdb	1	?UpdateAnimation@CTCDoor@@IAEXXZ
+MOVE	00730f90	split_fixable	->	agree_pdb	1	?UpdateOpenStatusTriggerTypePerson@CTCDoor@@IAEXXZ
+MOVE	007311f0	standin	->	agree_pdb	1	?FrameUpdate@CTCDoor@@UAEXXZ
+MOVE	00731310	agree_unverified	->	agree_pdb	1	??_GCTCDoor@@UAEPAXI@Z
+MOVE	00731330	split_fixable	->	agree_pdb	1	??1CTCDoor@@UAE@XZ
+MOVE	00731a50	agree_unverified	->	agree_pdb	1	??_GCTCJackShield@@UAEPAXI@Z
+MOVE	007462d0	agree_unverified	->	agree_pdb	1	??_GCTCPerceiveThing@@UAEPAXI@Z
+MOVE	007462f0	split_fixable	->	agree_pdb	1	??1CTCPerceiveThing@@UAE@XZ
+MOVE	0075f2b0	split_fixable	->	agree_pdb	1	??1?$CCountedPointer@VCCardinalSpline@@@@QAE@XZ
+MOVE	00780000	split_unknown	->	agree_descriptive	1	??1?$_List_base@VCQuestReward@CTCHeroGuide@@V?$allocator@VCQuestReward@CTCHeroGuide@@@std@@@std@@QAE@XZ
+MOVE	00780310	agree_unverified	->	agree_pdb	1	??_GCTCHeroGuide@@UAEPAXI@Z
+MOVE	007b8090	agree_unverified	->	agree_pdb	1	??_GCTCOverheadDisplay@@UAEPAXI@Z
+MOVE	007b80b0	split_fixable	->	agree_pdb	1	??1CTCOverheadDisplay@@UAE@XZ
+MOVE	007bb630	agree_unverified	->	agree_pdb	1	??_GCTCTrespasser@@UAEPAXI@Z
+MOVE	007dd1c0	agree_unverified	->	agree_pdb	1	??_GCTCCreatureFlyOnSpline@@UAEPAXI@Z
+MOVE	007e3570	agree_unverified	->	agree_pdb	1	??_GCTCDeadShotInThingTracker@@UAEPAXI@Z
+MOVE	007e5920	agree_unverified	->	agree_pdb	1	??_GCTCBetting@@UAEPAXI@Z
+MOVE	007f59c0	split_unknown	->	agree_pdb	1	?OnInitialActivate@CTCTargetingBase@@UAEXXZ
+MOVE	007f5d00	agree_unverified	->	agree_pdb	1	??_GCTCTargetingBase@@UAEPAXI@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

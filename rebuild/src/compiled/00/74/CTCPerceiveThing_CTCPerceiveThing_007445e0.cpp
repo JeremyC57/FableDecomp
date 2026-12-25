@@ -12,40 +12,34 @@
 //   to a byte array): PerceivedThing +0x0c, DistanceFromPerceivedThingSquared +0x14, AwarenessTimer +0x18,
 //   FramesSinceDirectlyPerceivedThing +0x1c, LastPerceivedPos +0x20 (C3DVector, left uninitialised), the eight flag bytes
 //   +0x2c..+0x33, PDef +0x34, UpdateOffset +0x38, SoundRadius .. GiveUpChaseRadius +0x3c..+0x4c, PerceptionCombat +0x50,
-//   FrameHitByPerceivedThing +0x54. UpdateOffset = (ParentThing word at +0x18) & 3 spreads the perception updates over 4 frames.
+//   FrameHitByPerceivedThing +0x54. UpdateOffset = (ParentThing->UniqueID, +0x18) & 3 spreads the perception updates over 4 frames.
 // Shape: init list in declaration order (also tried: body assignments in retail order; same instructions).
 //   One shared zero register.
 #define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#include "engine/ETCInterfaceType.h"
+#include "engine/CThing.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
-class CThing { public:
-    unsigned char _pad00[0x18];
-    unsigned long m_uidLow;                     // +0x18 (low word of the thing's UID)
-};
-class CBaseObject;
-class CBaseObjectPointer;
-class CBaseIntelligentPointer {                       // vtable 0x0129C95C (Ego_r: vptr + PData, 8 bytes)
-public:
-    CBaseIntelligentPointer();                           // 0x00A01B10
-    virtual ~CBaseIntelligentPointer();                  // 0x00A01C10
-    CBaseObject* GetPItem() const;                       // 0x00A01B50
-    void SetPItem(CBaseObject* item);                    // 0x00A01B90
-private:
-    CBaseObjectPointer* PData;                           // +0x04
-};
-template <class T> class CIntelligentPointer : public CBaseIntelligentPointer {   // CIntelligentPointer<CThing const>, vtable 0x01237F1C
-public:
-    CIntelligentPointer() : CBaseIntelligentPointer() { SetPItem(0); }
-
-    T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
-};
+#include "engine/CIntelligentPointer.h"
+class CCharString; class CEnginePrimitivePrepareInfo; enum ETCInterfaceType;
 class CDefPointeeBase;
 #include "engine/C3DVector.h"
 class CPerceivedThingDef;
-template <class T> class CDefPointer { public:          // CDefPointer<T const>: the def object pointer with its inline constructor (released by the out-of-line destructor)
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-class CTCPerceiveThing : public CTCBase { public:
+class CTCPerceiveThing : public CTCBase {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void OnCreate();
+    virtual void FrameUpdate();
+    virtual void BulletTimeFrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo &);
+    virtual void OnKill();
+    virtual void OnLevelUnload();
+    virtual void OnSetInLimbo(bool);
+ public:
     CIntelligentPointer<const CThing> PerceivedThing;         // +0x0c
     float     DistanceFromPerceivedThingSquared;// +0x14
     float     AwarenessTimer;                   // +0x18
@@ -72,12 +66,12 @@ class CTCPerceiveThing : public CTCBase { public:
     CTCPerceiveThing(CThing& parent);
 };
 
-CTCPerceiveThing::CTCPerceiveThing(CThing& parent) : CTCBase(parent)
+CTCPerceiveThing::CTCPerceiveThing(CThing& parent) : CTCBase(parent), PerceivedThing(0)
     , DistanceFromPerceivedThingSquared(0), AwarenessTimer(0), FramesSinceDirectlyPerceivedThing(-1)
     , Perceiving(false), LineOfSight(false), ExtendedLineOfSight(false), IgnoreFOVLineOfSight(false), DirectAwareness(false)
     , Smelt(false), Heard(false), SearchingForThingToPerceive(false), PDef()
     , SoundRadius(0), SightRadius(0), ExtendedSightRadius(0), SmellRadius(0), GiveUpChaseRadius(0)
     , PerceptionCombat(false), FrameHitByPerceivedThing(0)
 {
-    UpdateOffset = ParentThing->m_uidLow & 3;
+    UpdateOffset = ParentThing->GetUniqueID() & 3;
 }
