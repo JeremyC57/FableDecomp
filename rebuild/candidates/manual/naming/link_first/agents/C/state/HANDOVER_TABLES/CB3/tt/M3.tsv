@@ -1,0 +1,22 @@
+0125c818	??_7CTCParamsPhysicsBase@@6B@	1	007158f0,00778d60,00779d20,0080c250,0082d920,00833800
+0124c4b4	??_7CTCPhotojournalCapture@@6B@	29	0055d520,0055de40
+0125a0ec	??_7CTCRegionDisplay@@6B@	28	006398b0,0063a230
+0125ea44	??_7CTCHeroOpinionDeedLog@@6B@	28	006c5d70,006c9c30
+0126af14	??_7CTCHighlightItem@@6B@	28	0077c920,0077d140
+0126c41c	??_7CTCSummonableCreature@@6B@	28	0079c240,0079c570
+0126c9bc	??_7CTCForcePushPower@@6B@	28	007a54a0,007a62d0
+0123c02c	??_7CTCSwitchableNavigation@@6B@	28	007876d0
+0123e0c4	??_7CTCVolumeContainmentTrackerDef@@6B@	25	004d6320
+0124007c	??_7CTCVillageMember@@6B@	28	004dc659
+0124176c	??_7CTCParticleAttacher@@6B@	28	004e0bf6
+01242ad4	??_7CTCNymph@@6B@	28	004e33bb
+01253dbc	??_7CTCInventoryBase@NInventory@@6B@	86	005bff07
+01253fe0	??_7CTCInventoryWeapons@@6BCBase@NHeroInformationScreens@@@	4	005c39f0
+01253ff4	??_7CTCInventoryWeapons@@6BCTCInventoryBase@NInventory@@@	88	005c39f0
+012698b4	??_7CTCWound@@6B@	28	00757680
+0126aadc	??_7CTCFamilyMember@@6B@	28	00778ae0
+0126be84	??_7CTCDivineWrath@@6B@	28	0078f5a0
+0126c53c	??_7CTCPhysicalShieldSpell@@6B@	29	0079e990
+0126d51c	??_7CTCFishingSpot@@6B@		007b0150
+0126da14	??_7CTCCrateStack@@6B@		007b6610
+0126e284	??_7CTCDrainLife@@6B@	28	007c30e0

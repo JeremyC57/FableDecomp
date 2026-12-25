@@ -1,0 +1,52 @@
+#!/bin/bash
+# stagecheck.sh KIT N : compiles N random source rows of a kit's stage (present headers of wt_coord) and reads every copy with a home against Fable.exe
+S=/tmp/claude-0/s/912842151751/scratchpad; source $S/wine/env.sh >/dev/null 2>&1; K=$1; export FABLE_HDR_OVERLAY=$S/codex_review/kits/$1/stage/rebuild/include; export S K N=${2:-12} FABLE_ROOT=$S/wt_coord W=$S/wt_coord L=$S/research/gs/stage_$1 CENSUS_CACHE=$S/census/cache PYTHONPATH=$S/lanes/CB1/t; rm -rf $L; mkdir -p $L; cd $W
+python3 - <<'P'
+import os,random,glob,lib
+from concurrent.futures import ThreadPoolExecutor
+S,K,L,W=(os.environ[x] for x in 'SKLW'); st=f'{S}/codex_review/kits/{K}/stage/rebuild/src/compiled'
+F=sorted(glob.glob(st+'/*/*/*.cpp')); random.seed(); A=os.environ.get('ROWS','').split(); R=[f for f in F if f[-12:-4] in A] or random.sample(F,min(int(os.environ['N']),len(F))); lib.cat()
+E={}   # the kit's own CompilerFlags edits: the catalog of this tree does not have them yet
+c=f'{S}/codex_review/kits/{K}/CATALOG_EDITS.tsv'
+if os.path.exists(c):
+    for l in open(c):
+        q=l.rstrip('\n').split('\t')
+        if len(q)>3 and q[1]=='CompilerFlags': E[q[0]]=q[3]
+def fl(a):
+    old=lib.flags(a)
+    if a not in E: return old
+    return E[a].split() if isinstance(old,(list,tuple)) else E[a]
+def one(f):
+    a=f[-12:-4]; return a,lib.cc(os.path.relpath(f,W),f'{L}/{a}.obj',fl(a))[0]
+with ThreadPoolExecutor(2) as x: r=list(x.map(one,R))
+print(K,'random rows',len(r),[a for a,_ in r],'not compiled',[a for a,c in r if c])
+P
+G=$S/research/gs; python3 - > $S/research/gs/leafhomes.tsv <<'P'
+import re,glob,collections
+D=collections.defaultdict(set)
+for f in glob.glob('rebuild/src/compiled/*/*/*.cpp'):
+    m=re.search(r'^// Leaf: *(\?\S+@@\S*)\s*$',open(f,errors='replace').read(6000),re.M)
+    if m and '?A0x' not in m[1]: D[m[1]].add(f[-12:-4])
+for n,a in sorted(D.items()):
+    if len(a)==1: print(min(a),n,sep='\t')
+P
+export LEAFHOMES=$S/research/gs/leafhomes.tsv; ls $L/*.obj | grep -oE '[0-9a-f]{8}\.obj' | cut -c1-8 > $L.txt; export L=$G
+timeout 100 python3 $G/uc_count.py --all $G/stage_$K $G/stage_$K.txt > $G/stage_$K.out; echo "equal used $(grep -c '^EQUAL.* USED$' $G/stage_$K.out), equal unused $(grep -c '^EQUAL.* unused$' $G/stage_$K.out), used and different $(grep "USED by" $G/stage_$K.out | grep -vc NOHOME)"; grep "USED by" $G/stage_$K.out | cut -c1-210; grep "004ab170" $G/stage_$K.out | cut -c1-120 | sort | uniq -c | head -14
+# unused copies that differ from their home (a link may take them too; C_CTCTAB_1, 2026-12-25): only those that the landed row does not have already
+awk -F"\t" '($5=="unused" || $5 ~ /^USED/) && /DIFF/' $G/stage_$K.out > $G/stage_$K.un0; U=$(cut -f1 $G/stage_$K.un0 | sort -u | tr '\n' ' ')
+if [ -n "$U" ]; then H=$G/head_$K; rm -rf $H; mkdir -p $H; ( unset FABLE_HDR_OVERLAY; HH=$H U="$U" python3 - <<'P'
+import os,glob,lib
+W=os.environ['W']; lib.cat()
+for a in os.environ['U'].split():
+    f=glob.glob(f"{W}/rebuild/src/compiled/{a[:2]}/{a[2:4]}/*{a}.cpp")
+    if f: lib.cc(os.path.relpath(f[0],W),f"{os.environ['HH']}/{a}.obj",lib.flags(a))
+P
+); echo $U | tr ' ' '\n' > $H.txt; timeout 100 python3 $G/uc_count.py --all $H $H.txt > $H.out; python3 - $G/stage_$K.un0 $H.out <<'P'
+import sys
+key=lambda l:(l.split('\t')[0],l.split('\t')[-1])
+old={key(l) for l in open(sys.argv[2]).read().split('\n') if l.count('\t')>=5}
+new=[l for l in open(sys.argv[1]).read().split('\n') if l and key(l) not in old]
+print('COPIES DIFFERENT, NEW',len(new)); [print('NEWDIFF',l[:210]) for l in new]
+P
+rm -rf $H $H.txt $H.out; else echo "COPIES DIFFERENT, NEW 0"; fi
+FABLE_EXE="$S/dl/game/Fable The Lost Chapters/Fable.exe" timeout 100 python3 $S/research/nn/usedcopies.py $G/stage_$K $G/stage_$K.txt 2>&1 | awk -F"\t" '$2=="NONAME"' > $G/stage_$K.nn; echo "NONAME lines $(wc -l < $G/stage_$K.nn)"; cut -c1-260 $G/stage_$K.nn | head -8; [ -n "$KEEP" ] || rm -rf $G/stage_$K
