@@ -1,7 +1,7 @@
-// CAIStateGroupBase_00c3c660::CAIStateGroupBase_00c3c660() -- EH-framed constructor: out-of-line base constructor (@ 0x00C3C3B0), own vtable, the member at +0x30 built out of line (@ 0x00C4D850)
+// CSalBuffer::CSalBuffer() -- EH-framed constructor: out-of-line base constructor (@ 0x00C3C3B0), own vtable, the member at +0x30 built out of line (@ 0x00C4D850)
 // Leaf: ??0CSalBuffer@@QAE@XZ
 // Naming (R1, 2026-12-24): the self was ??0CAIStateGroupBase_00c3c660@@QAE@XZ.
-// Vendor naming wave V1 (one address, one name): 0x00C3C3B0 ??0CVtable_012b4f74@@QAE@XZ (was ??0CAIStateGroupRoot_00c3c660@@QAE@XZ); 0x00C4D850 ??0CSentinelPair_00c4d850@@QAE@XZ (was ??0CAIStateGroupMember_00c3c660@@QAE@XZ)
+// Callees by their SDK names (kit C_PKTABLES_1): 0x00C3C3B0 ??0CSalBufferBase@@QAE@XZ, 0x00C4D850 ??0CSalOpenALBuffer@@QAE@XZ.
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C660, oracle length 74 bytes. Built under /EHsc.
 // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; call CBase::CBase ; lea ecx,[esi+30h] ; mov dword ptr [esp+10h],0 ; mov dword ptr [esi],offset vtable ; call CMember::CMember ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
 // The polymorphic base is constructed out of line on `this` (its destructor is non-trivial: EH

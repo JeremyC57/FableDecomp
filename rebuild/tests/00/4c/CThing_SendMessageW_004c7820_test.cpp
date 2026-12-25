@@ -1,42 +1,29 @@
-// Behaviour test for CThing::SendMessageW @ 0x004C7820: message reaches each live TC with adds forbidden, then re-permitted.
+// Behaviour test for 0x004C7820 CThing::SendMessageW: runs the row's own function: the message reaches each live component with adding forbidden, then adding is permitted again.
 #include <cstdio>
-struct CMessage { int id; };
-class CThing;
-class CTCBase { public:
-    bool ToBeRemoved; int calls; CMessage* last; bool addsAllowedDuringCall; CThing* owner;
-    CTCBase(bool removed, CThing* o) : ToBeRemoved(removed), calls(0), last(0), addsAllowedDuringCall(true), owner(o) { }
-    virtual void HandleMessage(CMessage* message);
-};
-struct SComponentPair { long first; CTCBase* second; };
-class CThing { public:
-    SComponentPair* m_componentsFirst;
-    SComponentPair* m_componentsLast;
-    unsigned char   low : 6;
-    unsigned char   AddingTCsPermitted : 1;
-    void SendMessageW(CMessage* message)
-    {
-        AddingTCsPermitted = false;
-        for (SComponentPair* it = m_componentsFirst; it != m_componentsLast; ++it) {
-            CTCBase* tc = it->second;
-            if (!tc->ToBeRemoved)
-                tc->HandleMessage(message);
-        }
-        AddingTCsPermitted = true;
-    }
-};
-void CTCBase::HandleMessage(CMessage* message) { ++calls; last = message; addsAllowedDuringCall = owner->AddingTCsPermitted != 0; }
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+// Components as the function sees them: class table, parent, ToBeRemoved; the list holds {type, component} pairs
+struct SComponent { void** table; void* parent; unsigned char toBeRemoved; };
+static unsigned char g_thing[0x98]; static struct { long type; SComponent* component; } g_list[3]; static SComponent g_tc[3];
+static void MakeThing(void** table)
+{
+    for (int i = 0; i < 3; ++i) { g_tc[i].table = table; g_tc[i].parent = g_thing; g_tc[i].toBeRemoved = i == 1; g_list[i].type = i + 1; g_list[i].component = &g_tc[i]; }
+    *(void**)(g_thing + 0x44) = g_list; *(void**)(g_thing + 0x48) = g_list + 3;
+}
+static int g_calls = 0, g_permitted = 0; static void* g_called[4]; static const void* g_message = 0;
+static void __fastcall Handle(void* self, int, const void* message) { g_called[g_calls++] = self; g_message = message; g_permitted += (g_thing[0x93] & 0x40) != 0; }
+namespace NTCMessages { class CMessageBase; }
+class CThing { public: void SendMessageW(const NTCMessages::CMessageBase& message); };
 int main()
 {
-    CThing t; t.low = 0x15; t.AddingTCsPermitted = 0;
-    CTCBase a(false, &t), b(true, &t), c(false, &t);
-    SComponentPair v[3] = { { 1, &a }, { 2, &b }, { 3, &c } };
-    t.m_componentsFirst = v; t.m_componentsLast = v + 3;
-    CMessage m; m.id = 3;
-    t.SendMessageW(&m);
-    if (a.calls != 1 || a.last != &m || a.addsAllowedDuringCall || b.calls != 0 || c.calls != 1 ||
-        !t.AddingTCsPermitted || t.low != 0x15) {
-        std::printf("004c7820_TEST FAIL\n"); return 1;
-    }
-    std::printf("004c7820_TEST PASS\n");
-    return 0;
+    static void* table[28]; table[27] = (void*)Handle; MakeThing(table); long message = 0;
+    g_thing[0x93] = 0xd5;
+    ((CThing*)g_thing)->SendMessageW(*(const NTCMessages::CMessageBase*)&message);
+    CHECK(g_calls == 2 && g_called[0] == &g_tc[0] && g_called[1] == &g_tc[2] && g_message == &message && g_permitted == 0);
+    CHECK(g_thing[0x93] == 0xd5);
+    g_thing[0x93] = 0x15; *(void**)(g_thing + 0x48) = g_list;       // no components: adding is permitted afterwards all the same
+    ((CThing*)g_thing)->SendMessageW(*(const NTCMessages::CMessageBase*)&message);
+    CHECK(g_calls == 2 && g_thing[0x93] == 0x55);
+    std::printf(g_failed ? "004c7820_TEST FAIL\n" : "004c7820_TEST PASS\n");
+    return g_failed;
 }

@@ -1,4 +1,3 @@
-#pragma optimize("s",on)
 // CTCActionUseActivateQuest::CTCActionUseActivateQuest(CThing&) -- base CTCActionUseBase(argument) then this class's vtable
 // Leaf: ??0CTCActionUseActivateQuest@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: CTCActionUseBase(CThing&) (0x004DA939, as Ego_r.pdb and FableWin.pdb spell it); this constructor too (FableWin.pdb).
@@ -10,17 +9,15 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004DA939; the compiler then stores this class's vtable (0x012404AC, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-class CThing;
-
-class CTCActionUseBase { public:
-    virtual void v00();
-    CTCActionUseBase(CThing& argument);            // 0x004DA939
-};
-
-class CTCActionUseActivateQuest : public CTCActionUseBase { public:
-    virtual void v00();
-    CTCActionUseActivateQuest(CThing& argument);
-};
+#define FABLE_RETAIL_VT_CTCACTIONUSEACTIVATEQUEST
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_VT_CTCACTIONUSEBASE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/CTCActionUseBase.h"
+#include "engine/CTCActionUseActivateQuest.h"
+class CCharString; class CThing;
+#pragma optimize("s",on)
 
 CTCActionUseActivateQuest::CTCActionUseActivateQuest(CThing& argument)
     : CTCActionUseBase(argument)

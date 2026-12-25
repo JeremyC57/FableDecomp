@@ -1,0 +1,178 @@
+addr       parity           behav  name
+004c7820   MATCH            PASS   SendMessageW
+004daaa4   RELOCATION_MATCH PASS   CTCActionUsePutInInventory
+004dab94   RELOCATION_MATCH PASS   CTCActionUseStartExtrapolationMorph
+004dad2a   RELOCATION_MATCH PASS   CTCCarriedActionUseGiveBeer
+004dae81   RELOCATION_MATCH PASS   CTCActionUseSwitch
+004db265   RELOCATION_MATCH PASS   CTCCarriedActionUseFishingRod
+004dc0f4   WARN STANDIN_LEAF ??_GCTCActionUsePutInInventory@@UAEPAXI@Z (catalog CTCActionUsePutInInventory::`scalar_deleting_destructor'; names another function)
+004dc0f4   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc24a   WARN STANDIN_LEAF ??_GCTCActionUseStartExtrapolationMorph@@UAEPAXI@Z (catalog CTCActionUseStartExtrapolationMorph::`scalar_deleting_destructor'; names another function)
+004dc24a   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc3d9   WARN STANDIN_LEAF ??_GCTCCarriedActionUseGiveBeer@@UAEPAXI@Z (catalog CTCCarriedActionUseGiveBeer::`scalar_deleting_destructor'; names another function)
+004dc3d9   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc5ab   WARN STANDIN_LEAF ??_GCTCActionUseSwitch@@UAEPAXI@Z (catalog CTCActionUseSwitch::`scalar_deleting_destructor'; names another function)
+004dc5ab   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcc44   WARN STANDIN_LEAF ??_GCTCCarriedActionUseFishingRod@@UAEPAXI@Z (catalog CTCCarriedActionUseFishingRod::`scalar_deleting_destructor'; names another function)
+004dcc44   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006e27e0   WARN SHARED_HEADER_AVAILABLE CTCTalk (engine/CTCTalk.h)
+006e27e0   RELOCATION_MATCH PASS   CTCTalk
+0071e180   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071e180   RELOCATION_MATCH PASS   CTCHeroMorph
+007223d0   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+007223d0   WARN RELOC_NAME: ?_M_erase@?$_Rb_tree@VCCharString@@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@U?$_Select1st@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@U?$less@VCCharString@@@3@V?$allocator@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@3@@std@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBVCCharString@@U?$pair@JVCDateAndTime@@@std@@@std@@@2@@Z -> 0071f8f0 labelled '_unattributed::FreeTree_CTreeOwner_0071f8f0'
+007223d0   RELOCATION_MATCH PASS   ~CTCHeroMorph
+0077ace0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0079d110   WARN SHARED_HEADER_AVAILABLE CDefStringTable (engine/CDefStringTable.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CParticleEmitter (engine/CParticleEmitter.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnvironment (engine/CEnvironment.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CBulletTimeManager (engine/CBulletTimeManager.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePersistentPrimitiveBase (engine/CEnginePersistentPrimitiveBase.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CIVCountedPointer (engine/CIVCountedPointer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CEnginePrimitiveHandle (engine/CEnginePrimitiveHandle.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CSpecialAbilitiesBulletTimeDef (engine/CSpecialAbilitiesBulletTimeDef.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCSoundPlayer (engine/CTCSoundPlayer.h)
+0079d110   WARN SHARED_HEADER_AVAILABLE CTCBulletTime (engine/CTCBulletTime.h)
+0079d110   RELOCATION_MATCH PASS   ~CTCBulletTime
+007eddf0   RELOCATION_MATCH PASS   OnActionUse
+004c7000   WARN STANDIN_LEAF ??_GCMessageBase@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageBase::`scalar_deleting_destructor'; names another function)
+004c7000   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005d8c90   RELOCATION_MATCH PASS   CMessageOnPickup
+0071ee50   WARN STANDIN_LEAF ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnMorphChanged::`scalar_deleting_destructor'; names another function)
+0071ee50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  004c7820 MATCH CThing::?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z
+  004daaa4 RELOCATION_MATCH CTCActionUsePutInInventory::??0CTCActionUsePutInInventory@@QAE@AAVCThing@@@Z
+  004dab94 RELOCATION_MATCH CTCActionUseStartExtrapolationMorph::??0CTCActionUseStartExtrapolationMorph@@QAE@AAVCThing@@@Z
+  004dad2a RELOCATION_MATCH CTCCarriedActionUseGiveBeer::??0CTCCarriedActionUseGiveBeer@@QAE@AAVCThing@@@Z
+  004dae81 RELOCATION_MATCH CTCActionUseSwitch::??0CTCActionUseSwitch@@QAE@AAVCThing@@@Z
+  004db265 RELOCATION_MATCH CTCCarriedActionUseFishingRod::??0CTCCarriedActionUseFishingRod@@QAE@AAVCThing@@@Z
+  004dc0f4 RELOCATION_MATCH CTCActionUsePutInInventory::??_GCTCActionUsePutInInventory@@UAEPAXI@Z
+  004dc24a RELOCATION_MATCH CTCActionUseStartExtrapolationMorph::??_GCTCActionUseStartExtrapolationMorph@@UAEPAXI@Z
+  004dc3d9 RELOCATION_MATCH CTCCarriedActionUseGiveBeer::??_GCTCCarriedActionUseGiveBeer@@UAEPAXI@Z
+  004dc5ab RELOCATION_MATCH CTCActionUseSwitch::??_GCTCActionUseSwitch@@UAEPAXI@Z
+  004dcc44 RELOCATION_MATCH CTCCarriedActionUseFishingRod::??_GCTCCarriedActionUseFishingRod@@UAEPAXI@Z
+  006e27e0 RELOCATION_MATCH CTCTalk::??0CTCTalk@@QAE@AAVCThing@@@Z
+  0071e180 RELOCATION_MATCH CTCHeroMorph::??0CTCHeroMorph@@QAE@AAVCThing@@@Z
+  007223d0 RELOCATION_MATCH CTCHeroMorph::??1CTCHeroMorph@@UAE@XZ
+  0077ace0 RELOCATION_MATCH CTCDExperienceOrb::??_GCTCDExperienceOrb@@UAEPAXI@Z
+  0079d110 RELOCATION_MATCH CTCBulletTime::??1CTCBulletTime@@UAE@XZ
+  007eddf0 RELOCATION_MATCH CTCCarriedActionUseWallMount::?OnActionUse@CTCCarriedActionUseWallMount@@UAEXAAVCThing@@@Z
+  004c7000 RELOCATION_MATCH NTCMessages::CMessageBase::??_GCMessageBase@NTCMessages@@UAEPAXI@Z
+  005d8c90 RELOCATION_MATCH NTCMessages::CMessageOnPickup::??0CMessageOnPickup@NTCMessages@@QAE@XZ
+  0071ee50 RELOCATION_MATCH NTCMessages::CMessageOnMorphChanged::??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z
+addr       parity           behav  name
+004c8cf0   RELOCATION_MATCH PASS   SetInLimbo
+004daaf4   RELOCATION_MATCH PASS   CTCActionUseSearch
+004dac82   RELOCATION_MATCH PASS   CTCCarriedActionUseLamp
+004dad7a   RELOCATION_MATCH PASS   CTCCarriedActionUseShow
+004db085   RELOCATION_MATCH PASS   CTCCarriedActionUseExpression
+004db366   RELOCATION_MATCH PASS   CTCCarriedActionUseRead
+004dc166   WARN STANDIN_LEAF ??_GCTCActionUseSearch@@UAEPAXI@Z (catalog CTCActionUseSearch::`scalar_deleting_destructor'; names another function)
+004dc166   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc2f5   WARN STANDIN_LEAF ??_GCTCCarriedActionUseLamp@@UAEPAXI@Z (catalog CTCCarriedActionUseLamp::`scalar_deleting_destructor'; names another function)
+004dc2f5   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc44b   WARN STANDIN_LEAF ??_GCTCCarriedActionUseShow@@UAEPAXI@Z (catalog CTCCarriedActionUseShow::`scalar_deleting_destructor'; names another function)
+004dc44b   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc805   WARN STANDIN_LEAF ??_GCTCCarriedActionUseExpression@@UAEPAXI@Z (catalog CTCCarriedActionUseExpression::`scalar_deleting_destructor'; names another function)
+004dc805   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcd88   WARN STANDIN_LEAF ??_GCTCCarriedActionUseRead@@UAEPAXI@Z (catalog CTCCarriedActionUseRead::`scalar_deleting_destructor'; names another function)
+004dcd88   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+006e4690   RELOCATION_MATCH PASS   `scalar deleting destructor'
+0071ee30   WARN STANDIN_LEAF ??_GCTCAppearanceMorphBase@@UAEPAXI@Z (catalog CTCAppearanceMorphBase::`scalar_deleting_destructor'; names another function)
+0071ee30   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00779ca0   RELOCATION_MATCH PASS   CTCDExperienceOrb
+0077be40   RELOCATION_MATCH PASS   CTCGraphicAppearanceStaticMeshFadeOutOnProximity
+0079dc90   WARN STANDIN_LEAF ??_GCTCBulletTime@@UAEPAXI@Z (catalog CTCBulletTime::`scalar_deleting_destructor'; names another function)
+0079dc90   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+007f5370   WARN SHARED_HEADER_AVAILABLE CIVCountedPointeeBase (engine/CIVCountedPointeeBase.h)
+007f5370   WARN SHARED_HEADER_AVAILABLE CResource (engine/CResource.h)
+007f5370   WARN SHARED_HEADER_AVAILABLE CDefPointeeBase (engine/CDefPointeeBase.h)
+007f5370   WARN SHARED_HEADER_AVAILABLE CDefPointer (engine/CDefPointer.h)
+007f5370   WARN SHARED_HEADER_AVAILABLE CBaseClassNonCopyable (engine/CBaseClassNonCopyable.h)
+007f5370   WARN SHARED_HEADER_AVAILABLE CTCBase (engine/CTCBase.h)
+007f5370   RELOCATION_MATCH PASS   CTCSoundAtmosphere
+004cb750   RELOCATION_MATCH PASS   CMessageClearPrimitives
+005d9f50   WARN STANDIN_LEAF ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageOnPickup::`scalar_deleting_destructor'; names another function)
+005d9f50   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0077be80   RELOCATION_MATCH PASS   ~CTCGraphicAppearanceStaticMeshFadeOutOnProximity
+
+WINS: 20
+  004c8cf0 RELOCATION_MATCH CThing::?SetInLimbo@CThing@@QAEX_N@Z
+  004daaf4 RELOCATION_MATCH CTCActionUseSearch::??0CTCActionUseSearch@@QAE@AAVCThing@@@Z
+  004dac82 RELOCATION_MATCH CTCCarriedActionUseLamp::??0CTCCarriedActionUseLamp@@QAE@AAVCThing@@@Z
+  004dad7a RELOCATION_MATCH CTCCarriedActionUseShow::??0CTCCarriedActionUseShow@@QAE@AAVCThing@@@Z
+  004db085 RELOCATION_MATCH CTCCarriedActionUseExpression::??0CTCCarriedActionUseExpression@@QAE@AAVCThing@@@Z
+  004db366 RELOCATION_MATCH CTCCarriedActionUseRead::??0CTCCarriedActionUseRead@@QAE@AAVCThing@@@Z
+  004dc166 RELOCATION_MATCH CTCActionUseSearch::??_GCTCActionUseSearch@@UAEPAXI@Z
+  004dc2f5 RELOCATION_MATCH CTCCarriedActionUseLamp::??_GCTCCarriedActionUseLamp@@UAEPAXI@Z
+  004dc44b RELOCATION_MATCH CTCCarriedActionUseShow::??_GCTCCarriedActionUseShow@@UAEPAXI@Z
+  004dc805 RELOCATION_MATCH CTCCarriedActionUseExpression::??_GCTCCarriedActionUseExpression@@UAEPAXI@Z
+  004dcd88 RELOCATION_MATCH CTCCarriedActionUseRead::??_GCTCCarriedActionUseRead@@UAEPAXI@Z
+  006e4690 RELOCATION_MATCH CTCTalk::??_GCTCTalk@@UAEPAXI@Z
+  0071ee30 RELOCATION_MATCH CTCAppearanceMorphBase::??_GCTCAppearanceMorphBase@@UAEPAXI@Z
+  00779ca0 RELOCATION_MATCH CTCDExperienceOrb::??0CTCDExperienceOrb@@QAE@AAVCThing@@@Z
+  0077be40 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::??0CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@QAE@AAVCThing@@@Z
+  0079dc90 RELOCATION_MATCH CTCBulletTime::??_GCTCBulletTime@@UAEPAXI@Z
+  007f5370 RELOCATION_MATCH CTCSoundAtmosphere::??0CTCSoundAtmosphere@@QAE@AAVCThing@@@Z
+  004cb750 RELOCATION_MATCH NTCMessages::CMessageClearPrimitives::??0CMessageClearPrimitives@NTCMessages@@QAE@XZ
+  005d9f50 RELOCATION_MATCH NTCMessages::CMessageOnPickup::??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+  0077be80 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::??1CTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAE@XZ
+addr       parity           behav  name
+004daa54   RELOCATION_MATCH PASS   CTCActionUsePickUp
+004dab44   RELOCATION_MATCH PASS   CTCActionUseWindow
+004dacd5   RELOCATION_MATCH PASS   CTCCarriedActionUseDropGenericBox
+004dadcd   RELOCATION_MATCH PASS   CTCCarriedActionUseFish
+004db1c2   RELOCATION_MATCH PASS   CTCActionUseActivateQuest
+004dc082   WARN STANDIN_LEAF ??_GCTCActionUsePickUp@@UAEPAXI@Z (catalog CTCActionUsePickUp::`scalar_deleting_destructor'; names another function)
+004dc082   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc1d8   WARN STANDIN_LEAF ??_GCTCActionUseWindow@@UAEPAXI@Z (catalog CTCActionUseWindow::`scalar_deleting_destructor'; names another function)
+004dc1d8   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc367   WARN STANDIN_LEAF ??_GCTCCarriedActionUseDropGenericBox@@UAEPAXI@Z (catalog CTCCarriedActionUseDropGenericBox::`scalar_deleting_destructor'; names another function)
+004dc367   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dc4bd   WARN STANDIN_LEAF ??_GCTCCarriedActionUseFish@@UAEPAXI@Z (catalog CTCCarriedActionUseFish::`scalar_deleting_destructor'; names another function)
+004dc4bd   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+004dcb79   WARN STANDIN_LEAF ??_GCTCActionUseActivateQuest@@UAEPAXI@Z (catalog CTCActionUseActivateQuest::`scalar_deleting_destructor'; names another function)
+004dcb79   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+005d8d50   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+005d8d50   WARN SHARED_HEADER_AVAILABLE CTCInventoryItem (engine/CTCInventoryItem.h)
+005d8d50   RELOCATION_MATCH PASS   AddToInventory
+0071e130   WARN SHARED_HEADER_AVAILABLE CThing (engine/CThing.h)
+0071e130   WARN SHARED_HEADER_AVAILABLE CTCHeroMorph (engine/CTCHeroMorph.h)
+0071e130   RELOCATION_MATCH PASS   DoMorphUpdate
+007223b0   WARN STANDIN_LEAF ??_GCTCHeroMorph@@UAEPAXI@Z (catalog CTCHeroMorph::`scalar_deleting_destructor'; names another function)
+007223b0   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+00779cd0   RELOCATION_MATCH PASS   ~CTCDExperienceOrb
+0077c2a0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+007edcd0   RELOCATION_MATCH PASS   OnActionUseInHand
+004c6fb0   RELOCATION_MATCH PASS   CMessageBase
+004cb780   WARN STANDIN_LEAF ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z (catalog NTCMessages::CMessageClearPrimitives::`scalar_deleting_destructor'; names another function)
+004cb780   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+0071b800   RELOCATION_MATCH PASS   CMessageOnMorphChanged
+007f5620   WARN STANDIN_LEAF ??_GCTCSoundAtmosphere@@UAEPAXI@Z (catalog CTCSoundAtmosphere::`scalar_deleting_destructor'; names another function)
+007f5620   RELOCATION_MATCH PASS   `scalar_deleting_destructor'
+
+WINS: 20
+  004daa54 RELOCATION_MATCH CTCActionUsePickUp::??0CTCActionUsePickUp@@QAE@AAVCThing@@@Z
+  004dab44 RELOCATION_MATCH CTCActionUseWindow::??0CTCActionUseWindow@@QAE@AAVCThing@@@Z
+  004dacd5 RELOCATION_MATCH CTCCarriedActionUseDropGenericBox::??0CTCCarriedActionUseDropGenericBox@@QAE@AAVCThing@@@Z
+  004dadcd RELOCATION_MATCH CTCCarriedActionUseFish::??0CTCCarriedActionUseFish@@QAE@AAVCThing@@@Z
+  004db1c2 RELOCATION_MATCH CTCActionUseActivateQuest::??0CTCActionUseActivateQuest@@QAE@AAVCThing@@@Z
+  004dc082 RELOCATION_MATCH CTCActionUsePickUp::??_GCTCActionUsePickUp@@UAEPAXI@Z
+  004dc1d8 RELOCATION_MATCH CTCActionUseWindow::??_GCTCActionUseWindow@@UAEPAXI@Z
+  004dc367 RELOCATION_MATCH CTCCarriedActionUseDropGenericBox::??_GCTCCarriedActionUseDropGenericBox@@UAEPAXI@Z
+  004dc4bd RELOCATION_MATCH CTCCarriedActionUseFish::??_GCTCCarriedActionUseFish@@UAEPAXI@Z
+  004dcb79 RELOCATION_MATCH CTCActionUseActivateQuest::??_GCTCActionUseActivateQuest@@UAEPAXI@Z
+  005d8d50 RELOCATION_MATCH CTCInventoryItem::?AddToInventory@CTCInventoryItem@@QAE_NAAVCTCInventoryBase@NInventory@@_N1J11@Z
+  0071e130 RELOCATION_MATCH CTCHeroMorph::?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
+  007223b0 RELOCATION_MATCH CTCHeroMorph::??_GCTCHeroMorph@@UAEPAXI@Z
+  00779cd0 RELOCATION_MATCH CTCDExperienceOrb::??1CTCDExperienceOrb@@UAE@XZ
+  0077c2a0 RELOCATION_MATCH NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::??_GCTCGraphicAppearanceStaticMeshFadeOutOnProximity@NGraphicAppearance@@UAEPAXI@Z
+  007edcd0 RELOCATION_MATCH CTCCarriedActionUseFish::?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z
+  004c6fb0 RELOCATION_MATCH CMessageBase::??0CMessageBase@NTCMessages@@QAE@XZ
+  004cb780 RELOCATION_MATCH NTCMessages::CMessageClearPrimitives::??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z
+  0071b800 RELOCATION_MATCH NTCMessages::CMessageOnMorphChanged::??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ
+  007f5620 RELOCATION_MATCH CTCSoundAtmosphere::??_GCTCSoundAtmosphere@@UAEPAXI@Z

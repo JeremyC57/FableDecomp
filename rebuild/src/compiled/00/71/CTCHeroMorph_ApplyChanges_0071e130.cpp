@@ -1,9 +1,9 @@
-// CTCHeroMorph::ApplyChanges() -- when the morph changed: tells the hero thing (CMessageOnMorphChanged), rebuilds the texture morphs and flags the graphic appearance
-// Leaf: ApplyChanges
+// CTCHeroMorph::DoMorphUpdate() -- when the morph changed: tells the hero thing (CMessageOnMorphChanged), rebuilds the texture morphs and flags the graphic appearance
+// Leaf: ?DoMorphUpdate@CTCHeroMorph@@MAEXXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x0071E130, 77 bytes (+3 int3 padding). CTCHeroMorph vtable 0x01265CF4
 // slot 28 (manifest CTCHeroMorph::vfunc_28; the CTCAppearanceMorphBase default in that slot, 0x0071B7A0, is an empty `ret`).
 // Callees: CBaseClass::CBaseClass() @ 0x0099A2D0 / CBaseClass::~CBaseClass() @ 0x0099A2E0 (the message's root base),
-//          CThing::SendMessage(CMessageBase*) @ 0x004C7820, CTCHeroMorph::UpdateTextureMorphs() @ 0x0071DE80,
+//          CThing::SendMessageW(CMessageBase*) @ 0x004C7820, CTCHeroMorph::UpdateTextureMorphs() @ 0x0071DE80,
 //          CTCGraphicAppearance::SetAsChanged(unsigned long) @ 0x004BF9E0.
 // Vtable: NTCMessages::CMessageOnMorphChanged @ 0x01265BB0.
 //
@@ -17,9 +17,15 @@
 
 #include "engine/CBaseClass.h"                         // CBaseClass() 0x0099A2D0, ~CBaseClass 0x0099A2E0
 
-struct CMessageOnMorphChanged : CBaseClass {       // NTCMessages::CMessageOnMorphChanged
+#include "engine/NTCMessages_CMessageBase.h"
+
+namespace NTCMessages {
+class CMessageOnMorphChanged : public CMessageBase {       // class table 0x01265BB0
+public:
     CMessageOnMorphChanged() {}
+    virtual unsigned long GetType() const;                 // slot 1, 0x0071B820
 };
+}
 
 namespace NGraphicAppearance {
 struct CTCGraphicAppearance {
@@ -31,31 +37,27 @@ using NGraphicAppearance::CTCGraphicAppearance;
 class CThing { public:
     unsigned char         _pad_0x00[0x64];
     CTCGraphicAppearance* m_pGraphicAppearance;   // +0x64
-    void SendMessage(CBaseClass* message);         // 0x004C7820
+    void SendMessageW(const NTCMessages::CMessageBase& message);         // 0x004C7820
 };
 
-struct CTCHeroMorph_Retail {
-    void*         __vftable;                  // +0x00
+class CTCHeroMorph { public:                  // the class table pointer at +0x00
     CThing*       ParentThing;                // +0x04 CTCBase
     unsigned char _pad_0x08[0x35];            // +0x08
     bool          Changed;                    // +0x3D (PDB +0x55)
-
-    void ApplyChanges();
+protected:
+    virtual void DoMorphUpdate();             // slot 28
+private:
+    void UpdateTextureMorphs();               // 0x0071DE80
 };
 
-// Naming (NF443 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
-//   self rows' Leaf / PDB name sets), through a bodiless declaration or the row's own model (no layout; rulings r2/r3, NF438 q1 friend):
-//   0x0071DE80 ?UpdateTextureMorphs@CTCHeroMorph@@AAEXXZ (was ?UpdateTextureMorphs@CTCHeroMorph_Retail@@QAEXXZ)
-struct CTCHeroMorph_Retail;
-class CTCHeroMorph { public: private: void UpdateTextureMorphs(); public: friend struct ::CTCHeroMorph_Retail; };
-void CTCHeroMorph_Retail::ApplyChanges()
+void CTCHeroMorph::DoMorphUpdate()
 {
     if (Changed) {
         {
-            CMessageOnMorphChanged message;
-            ParentThing->SendMessage(&message);
+            NTCMessages::CMessageOnMorphChanged message;
+            ParentThing->SendMessageW(message);
         }
-        reinterpret_cast<CTCHeroMorph*>(this)->UpdateTextureMorphs();
+        UpdateTextureMorphs();
         ParentThing->m_pGraphicAppearance->SetAsChanged(8);
         Changed = false;
     }

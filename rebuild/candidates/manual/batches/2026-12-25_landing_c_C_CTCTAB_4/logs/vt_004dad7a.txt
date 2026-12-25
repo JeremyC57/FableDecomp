@@ -1,0 +1,3 @@
+004dad7a.obj ??_7CTCCarriedActionUseShow@@6B@ retail 0123fc4c slots 33 OK notes 0
+  0 OK 004dc44b ??_ECTCCarriedActionUseShow@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

@@ -3347,7 +3347,7 @@ index deb4875..eb78c02 100644
      void*         __vftable;                                 // +0x00 vptr, or first dword of a flattened base subobject
      unsigned char _base_0x04[0x80];                          // +0x04 flattened base-class subobject(s)
 diff --git a/rebuild/include/engine/CCreatureAction_Tankard.h b/rebuild/include/engine/CCreatureAction_Tankard.h
-index 44b8722..6a8432a 100644
+index 44b8722..2e2ad56 100644
 --- a/rebuild/include/engine/CCreatureAction_Tankard.h
 +++ b/rebuild/include/engine/CCreatureAction_Tankard.h
 @@ -13,6 +13,9 @@ public:
@@ -3360,6 +3360,19 @@ index 44b8722..6a8432a 100644
  #endif
      virtual void PerformAction();
      virtual CCreatureActionBase* Clone() const;
+@@ -48,4 +51,12 @@ public:
+ 
+ FABLE_STATIC_ASSERT_AT(44, sizeof(CCreatureAction_PickUpTankard) == 0xb4);
+ FABLE_STATIC_ASSERT_AT(45, sizeof(CCreatureAction_PutDownTankard) == 0xac);
++#ifdef FABLE_RETAIL_CCREATUREACTION_ADDFOODTOTABLE    // account C, 2026-12-25; off by default
++class CCreatureAction_AddFoodToTable : public CCreatureAction_PutDownThingAtTable {    // table 0x012901B4 (RTTI); names FableWin.pdb
++public:
++    CCreatureAction_AddFoodToTable(CThingCreatureBase& creature);    // 0x00922F50
++    virtual CCreatureActionBase* Clone() const;                      // slot 11, 0x00923BE0
++};
++FABLE_STATIC_ASSERT(sizeof(CCreatureAction_AddFoodToTable) == 0xac);
++#endif
+ #endif
 diff --git a/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h b/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h
 index 150a3d1..635d079 100644
 --- a/rebuild/include/engine/CCreatureAction_UndeadRiseUp.h

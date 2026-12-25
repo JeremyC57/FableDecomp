@@ -1,0 +1,3 @@
+004db1c2.obj ??_7CTCActionUseActivateQuest@@6B@ retail 012404ac slots 32 OK notes 0
+  0 OK 004dcb79 ??_ECTCActionUseActivateQuest@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

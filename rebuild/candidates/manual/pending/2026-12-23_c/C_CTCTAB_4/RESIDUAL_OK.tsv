@@ -1,0 +1,4 @@
+symbol	reason
+??0CCreatureAction_DeclarePlayerACriminal@@QAE@PAVCThingCreatureBase@@PAVCThingPlayerCreature@@@Z	respell_batch: the text census greps `CCreatureAction_DeclarePlayerACriminal::CCreatureAction_DeclarePlayerACriminal`, which also matches 2 other landed rows and 3 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00843610
+?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	respell_batch: the text census greps `CThing::SendMessageW`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C7820
+?SendMessageW@CThing@@QAEXPAUCMessage@@@Z	respell_batch: the text census greps `CThing::SendMessageW`, which also matches 2 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x004C7820

@@ -1,0 +1,18 @@
+orphan check: 14 symbols to census (--symbols)
+orphan check: 11133 landed candidate objects
+orphan check: preprocessor cache 11543 hits, 27 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 11132 hits (437 of them thin rows read from their unit), 1 compiled ($S/orphan_cache)
+  ??0CMessageBase@NTCMessages@@QAE@XZ: 3 landed objects define or reference it, 3 not cleared
+  ??0CMessageClearPrimitives@NTCMessages@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMessageOnMorphChanged@NTCMessages@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??0CMessageOnPickup@NTCMessages@@QAE@XZ: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMessageBase@NTCMessages@@UAEPAXI@Z: 3 landed objects define or reference it, 3 not cleared
+  ??_GCMessageClearPrimitives@NTCMessages@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMessageOnMorphChanged@NTCMessages@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCAppearanceMorphBase@@UAEPAXI@Z: 1 landed objects define or reference it, 1 not cleared
+  ??_GCTCBulletTime@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCHeroMorph@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DoMorphUpdate@CTCHeroMorph@@MAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseInHand@CTCCarriedActionUseFish@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?SendMessageW@CThing@@QAEXABVCMessageBase@NTCMessages@@@Z: 2 landed objects define or reference it, 2 not cleared

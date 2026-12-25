@@ -8,7 +8,6 @@
 //   ABVCSoundPair@@@Z (Ego_r 0x00838C40 + FableWin; retail 0x00857F30, the table line witnessed by 0x00906380; engine/CCombatActionBase.h declares the
 //   same constructor), a derived-to-base conversion the real hierarchy gives: engine/CThing.h + engine/CThingCreatureBase.h (the retail branches of the
 //   landed 0x00986060 preamble) replace the two forward declarations, engine/CSoundPair.h and fable_string.h the local CSoundPair / CCharString models.
-//   The action classes stay row-local, as at HEAD (a port onto engine/CCreatureAction_PlayCombatAnimation.h's retail branch was not probed: debt).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008B7F80, length 97 bytes (+ int3 padding). Vtable 0x0127A604.
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) @ 0x00857F30,
 // CCombatActionBase::SetCombatAnimation(const CCharString&) @ 0x008574D0.

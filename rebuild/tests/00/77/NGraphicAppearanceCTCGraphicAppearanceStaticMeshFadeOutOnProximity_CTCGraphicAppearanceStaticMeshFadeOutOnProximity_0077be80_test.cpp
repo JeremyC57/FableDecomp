@@ -1,45 +1,84 @@
-// Behaviour test for NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity (0x0077be80): a model of the source's logic with its out-of-line callees stubbed.
+// Behaviour test for 0x0077BE80 CTCGraphicAppearanceStaticMeshFadeOutOnProximity destructor: runs the row's own function.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
-static int g_fail = 0;
-static void Check(bool ok, int line) { if (!ok) { g_fail = 1; std::printf("check failed at line %d\n", line); } }
-#define CHECK(c) Check((c) ? true : false, __LINE__)
-static int g_unregisterCalls = 0, g_baseDtors = 0;
-static void* g_lastComponent = 0;
-struct CAGraphicAppearanceComponent { virtual void OnAppearanceClear() { } };
-struct CTCGraphicAppearance {
-    void UnregisterComponent(CAGraphicAppearanceComponent& c) { ++g_unregisterCalls; g_lastComponent = &c; }   // stub for 0x004C0000
-};
-struct CThing { CTCGraphicAppearance* PTCGraphicAppearance; bool Dead; bool IsDead() const { return Dead; } };
-struct CTCBase { CThing* ParentThing; CTCBase(CThing* t) : ParentThing(t) { } virtual ~CTCBase() { ++g_baseDtors; } };
-struct CTCGraphicAppearanceStaticMeshFadeOutOnProximity : CTCBase, CAGraphicAppearanceComponent {
-    void* PrimHandle;
-    CTCGraphicAppearanceStaticMeshFadeOutOnProximity(CThing* t) : CTCBase(t), PrimHandle(0) { }
-    virtual ~CTCGraphicAppearanceStaticMeshFadeOutOnProximity()
-    {
-        if (!ParentThing->IsDead())
-            ParentThing->PTCGraphicAppearance->UnregisterComponent(*this);
-    }
-};
-static void RunTest()
+#include <new>
+#define FABLE_RETAIL_CTCSMFADE_PASS22
+#define FABLE_RETAIL_VT_NGRAPHICAPPEARANCE_CTCGRAPHICAPPEARANCESTATICMESHFADEOUTONPROXIMITY
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#include "engine/CThing.h"
+#include "engine/NGraphicAppearance_CTCGraphicAppearanceStaticMeshFadeOutOnProximity.h"
+class CPersistContext; class CTCParamsBase; class CEnginePrimitivePrepareInfo;
+static int g_failed = 0;
+#define CHECK(c) do { if (!(c)) { ++g_failed; std::printf("check failed at line %d\n", __LINE__); } } while (0)
+static void Unexpected(int line) { std::printf("unexpected call, line %d\n", line); std::exit(1); }
+#define STUB { Unexpected(__LINE__); }
+#define STUBR(x) { Unexpected(__LINE__); return x; }
+// The class table in the row's object refers to every virtual function of the class (separate rows in retail): stubs for the link
+void CTCBase::OnSerialise(CPersistContext&, bool) STUB
+void CTCBase::OnRemove() STUB
+void CTCBase::ConstructFromParams(const CTCParamsBase&) STUB
+void CTCBase::OnCreate() STUB
+void CTCBase::InitialActivate() STUB
+void CTCBase::OnInitialActivate() STUB
+void CTCBase::RenderUpdate(float) STUB
+bool CTCBase::HasFrameUpdate() const STUBR(false)
+void CTCBase::FrameUpdate() STUB
+void CTCBase::BulletTimeFrameUpdate() STUB
+void CTCBase::DrawPreparePrimitivesForRendering(const CEnginePrimitivePrepareInfo&) STUB
+void CTCBase::Copy(const CTCBase&) STUB
+void CTCBase::OnDie() STUB
+void CTCBase::OnKill() STUB
+void CTCBase::OnLevelUnload() STUB
+void CTCBase::OnSetInLimbo(bool) STUB
+bool CTCBase::Validate(CCharString&) const STUBR(false)
+bool CTCBase::IsFreeForDeletion() const STUBR(false)
+bool CTCBase::IsSerialiseCreatable() const STUBR(false)
+bool CTCBase::IsSerialisableForHeroState() const STUBR(false)
+bool CTCBase::IsComponentSerialisable() const STUBR(false)
+bool CTCBase::IsDriver() const STUBR(false)
+bool CTCBase::IsCopyable() const STUBR(false)
+void CTCBase::GlobalUpdate(bool) STUB
+void CTCBase::HandleMessage(const NTCMessages::CMessageBase&) STUB
+CBaseClass::CBaseClass() {}
+CBaseClass::~CBaseClass() {}
+CBaseClassNonCopyable::CBaseClassNonCopyable() {}
+CBaseClassNonCopyable::~CBaseClassNonCopyable() {}
+static int g_bases = 0, g_baseDtors = 0; static void* g_lastBaseDtor = 0; static CThing* g_baseThing = 0;
+CTCBase::CTCBase(CThing& thing) { ++g_bases; g_baseThing = &thing; ParentThing = &thing; ToBeRemoved = false; IsInGlobalUpdateTCs = false; }
+CTCBase::~CTCBase() { ++g_baseDtors; g_lastBaseDtor = this; }
+namespace NGraphicAppearance {
+class CTCGraphicAppearance { public: void RegisterComponent(CAGraphicAppearanceComponent& component); void UnregisterComponent(CAGraphicAppearanceComponent& component); };
+}
+using namespace NGraphicAppearance;
+static int g_registered = 0, g_unregistered = 0; static void* g_appearanceSelf = 0; static void* g_component = 0;
+void NGraphicAppearance::CTCGraphicAppearance::RegisterComponent(CAGraphicAppearanceComponent& c) { ++g_registered; g_appearanceSelf = this; g_component = &c; }
+void NGraphicAppearance::CTCGraphicAppearance::UnregisterComponent(CAGraphicAppearanceComponent& c) { ++g_unregistered; g_appearanceSelf = this; g_component = &c; }
+void NGraphicAppearance::CAGraphicAppearanceComponent::GetMeshesUsed(std::vector<CMeshInfo>&) const STUB
+void NGraphicAppearance::CAGraphicAppearanceComponent::GetTexturesUsed(std::vector<long>&) const STUB
+bool NGraphicAppearance::CAGraphicAppearanceComponent::IsAppearanceSentEveryRenderFrame() STUBR(false)
+ETCInterfaceType NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::GetInterfaceType() const { Unexpected(__LINE__); return (ETCInterfaceType)0; }
+CCharString NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::GetClassTypeName() const { Unexpected(__LINE__); return GetClassTypeName(); }
+bool NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::OnAppearanceDraw(CTCGraphicAppearance&, const CGraphicAppearanceDrawInfo&) STUBR(false)
+void NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::OnAppearanceClear() STUB
+void NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity::GetMeshesUsed(std::vector<CMeshInfo>&) const STUB
+typedef NGraphicAppearance::CTCGraphicAppearanceStaticMeshFadeOutOnProximity CFade;
+static unsigned char g_thingMemory[0x98], g_appearanceMemory[16], g_memory[sizeof(CFade)];
+static CFade* MakeFade(bool dead)
 {
-    CTCGraphicAppearance appearance;
-    CThing alive = { &appearance, false };
-    CTCGraphicAppearanceStaticMeshFadeOutOnProximity* c = new CTCGraphicAppearanceStaticMeshFadeOutOnProximity(&alive);
-    CAGraphicAppearanceComponent* sub = c;
-    CHECK((void*)sub != (void*)c);                                // the component subobject is the argument, not `this`
-    delete c;
-    CHECK(g_unregisterCalls == 1 && g_lastComponent == (void*)sub && g_baseDtors == 1);
-    CThing dead = { &appearance, true };
-    c = new CTCGraphicAppearanceStaticMeshFadeOutOnProximity(&dead);
-    delete c;
-    CHECK(g_unregisterCalls == 1 && g_baseDtors == 2);            // a dead owner: no unregister, still ~CTCBase
+    std::memset(g_memory, 0xaa, sizeof(g_memory)); *(void**)(g_thingMemory + 0x64) = g_appearanceMemory; g_thingMemory[0x91] = dead ? 1 : 0;
+    return new (g_memory) CFade(*(CThing*)g_thingMemory);
 }
 int main()
 {
-    RunTest();
-    if (g_fail) { std::printf("0077be80_TEST FAIL\n"); return 1; }
-    std::printf("0077be80_TEST PASS\n");
-    return 0;
+    CFade* fade = MakeFade(false);
+    fade->CFade::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity();
+    CHECK(g_unregistered == 1 && g_appearanceSelf == g_appearanceMemory && g_component == g_memory + 0x0c && g_baseDtors == 1 && g_lastBaseDtor == fade);
+    fade = MakeFade(true);                                          // a dead owner: the component is not unregistered
+    fade->CFade::~CTCGraphicAppearanceStaticMeshFadeOutOnProximity();
+    CHECK(g_unregistered == 1 && g_baseDtors == 2);
+    std::printf(g_failed ? "0077be80_TEST FAIL\n" : "0077be80_TEST PASS\n");
+    return g_failed;
 }

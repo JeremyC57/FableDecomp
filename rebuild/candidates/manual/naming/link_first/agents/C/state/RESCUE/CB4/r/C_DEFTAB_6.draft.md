@@ -1,4 +1,4 @@
-# C_DEFTAB_6: small definition classes and their vectors write whole class tables, 59 landed rows
+# C_DEFTAB_6: small definition classes and their vectors write whole class tables, 64 landed rows
 
 Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list of faulty class tables, group DEF, and three tables of the group UI. Built at BASESHA. Gated at GATEDSHA. Four shared headers get opt-in switches, off by default (engine/CSubDefClassBase.h, engine/CPrizeScoreDef.h, engine/CShopItemDef.h, engine/CPersistContext_TransferableVectorOfSubComponentsGenericType.h); three are new (engine/CShoveHaPennyRegionDef.h, engine/NSpeechGainManager_CDialogueLayerDef.h, engine/NUISystem_CUIIconsDef.h).
 
@@ -28,7 +28,9 @@ SHORTTABLES
 
 10. **Three callers write the right deleting destructor now**: 0x004ED953 `TransferVectorOfSubComponents<CPrizeScoreDef>`, 0x004EDA32 `vector<CPrizeScoreDef>::resize` and 0x004EDF0A `vector<CMultiStaticMeshEntryDef>::resize`. Their class tables held a deleting destructor with a frame pointer (37 bytes instead of 34). A helper before the function fixes the setting; the functions themselves are unchanged. The first two also held an unused copy of the constructor 0x007D10C0 with 18 instead of 29 bytes. 0x004ED953 declares `resize` 0x004EDA32 now, so it holds none. 0x004EDA32 gives the compiler's own constructor under the switch FABLE_RETAIL_CPRIZESCOREDEF_CTOR_DECL: expanded in `resize` it calls `CSubDefClassBase()` as in Fable.exe, and its copy has the 29 bytes of 0x007D10C0.
 
-11. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
+11. **Five callers bind the right `Resize`.** 0x00F27EA0, 0x00F28610, 0x00F349F0, 0x00F351F0 (`CPersistContext::TransferVectorOfSubComponents<T>` for `CArenaWaveDef`, `CHeroSoulsWaveDef`, `CArenaRoundDef`, `CHeroSoulsRoundDef`) and 0x00F2D6E0 (`CScriptDef::Transfer`) write the wrapper tables, and slot 1 of those tables held a copy of `Resize` of 8 bytes (45 bytes in 0x00F2D6E0's other wrappers); the homes 0x00F28550, 0x00F28D90, 0x00F35170 and 0x00F35970 have 99. An explicit specialisation, declared only and marked as scaffolding, leaves the copy out, so the table names the home. The functions themselves and their own names are unchanged. 0x00F2D6E0 keeps what it had at HEAD: its own constructor `CScriptDef()` as the device that writes the class table, and the template copies of the other member types.
+
+12. **Rows that become thin rows.** Each includes the unit that defines the function; that object emits it with the bytes of Fable.exe, so the class body is not written twice:
 
 | Row | Unit |
 |---|---|
@@ -56,7 +58,7 @@ SHORTTABLES
 | 0x00F353A0 | 0x00F35970 |
 | 0x00F353D0 | 0x00F35970 |
 
-12. **35 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
+13. **35 rows use more shared headers**, with switches of the shared headers, in place of declarations of their own:
 
 | Headers | Rows |
 |---|---|
@@ -88,7 +90,7 @@ SHORTTABLES
 
 **Signatures.** Every name that stands in no PDB name set was compared with the PDB names of the same function and class. None.
 
-**Rows (59)**
+**Rows (64)**
 
 | Row | Name at HEAD | Name now | Source |
 |---|---|---|---|
@@ -130,22 +132,27 @@ SHORTTABLES
 | 0x007D26E0 | `std::vector<CShoveHaPennyRegionDef>::resize(unsigned int)` | `std::vector<CShoveHaPennyRegionDef>::resize(unsigned int)` | Ego_r.pdb and FableWin.pdb |
 | 0x007D7A00 | (caller) | own name unchanged; new callee names: none | |
 | 0x00F25CB0 | `CUnprovenDef_00f25cb0::deleting destructor(unsigned int)` | `CArenaWaveDef::deleting destructor(unsigned int)` | Ego_r.pdb |
+| 0x00F27EA0 | (caller) | own name unchanged; new callee names: none | |
 | 0x00F28010 | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Size(void)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Size(void)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F28030 | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::AreDefaultValsApplied(long)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::AreDefaultValsApplied(long)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F28050 | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::SetDefaultValsApplied(long, bool)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::SetDefaultValsApplied(long, bool)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F28080 | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer(CPersistContext &, long)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaWaveDef>::Transfer(CPersistContext &, long)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F28550 | (caller) | own name unchanged; new callee names: 0x0042D9E0 | |
+| 0x00F28610 | (caller) | own name unchanged; new callee names: none | |
 | 0x00F28780 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Size(void)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Size(void)` | FableWin.pdb |
 | 0x00F287A0 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::AreDefaultValsApplied(long)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::AreDefaultValsApplied(long)` | FableWin.pdb |
 | 0x00F287C0 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::SetDefaultValsApplied(long, bool)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::SetDefaultValsApplied(long, bool)` | FableWin.pdb |
 | 0x00F287F0 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer(CPersistContext &, long)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsWaveDef>::Transfer(CPersistContext &, long)` | FableWin.pdb |
 | 0x00F28D90 | (caller) | own name unchanged; new callee names: 0x0042D9E0 | |
 | 0x00F2D270 | (caller) | own name unchanged; new callee names: none | |
+| 0x00F2D6E0 | (caller) | own name unchanged; new callee names: none | |
+| 0x00F349F0 | (caller) | own name unchanged; new callee names: none | |
 | 0x00F34B60 | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Size(void)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Size(void)` | FableWin.pdb |
 | 0x00F34B80 | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::AreDefaultValsApplied(long)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::AreDefaultValsApplied(long)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F34BA0 | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::SetDefaultValsApplied(long, bool)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::SetDefaultValsApplied(long, bool)` | FableWin.pdb |
 | 0x00F34BD0 | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer(CPersistContext &, long)` | `CPersistContext_TransferableVectorOfSubComponents<CArenaRoundDef>::Transfer(CPersistContext &, long)` | FableWin.pdb |
 | 0x00F35170 | (caller) | own name unchanged; new callee names: 0x0042D9E0 | |
+| 0x00F351F0 | (caller) | own name unchanged; new callee names: none | |
 | 0x00F35360 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Size(void)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::Size(void)` | Ego_r.pdb and FableWin.pdb |
 | 0x00F35380 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::AreDefaultValsApplied(long)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::AreDefaultValsApplied(long)` | FableWin.pdb |
 | 0x00F353A0 | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::SetDefaultValsApplied(long, bool)` | `CPersistContext_TransferableVectorOfSubComponents<CHeroSoulsRoundDef>::SetDefaultValsApplied(long, bool)` | FableWin.pdb |
@@ -154,7 +161,7 @@ SHORTTABLES
 
 A name with "no PDB" is a function of STLport 4.6; the PDB builds use another STL. `DESCRIPTIVE.tsv` gives for each the element type and the caller that proves it.
 
-**Own functions.** All 59 rows are byte-equal to Fable.exe, with the same callees.
+**Own functions.** All 64 rows are byte-equal to Fable.exe, with the same callees.
 
 **Checks before the gate.** Kit applied at PREBASE: STEPS
 Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLINE.
@@ -169,5 +176,5 @@ MOVESTABLE
 
 ## Landing
 
-- Queue subject: `land: definition classes and their vectors write whole class tables, 59 rows (C_DEFTAB_6)`
+- Queue subject: `land: definition classes and their vectors write whole class tables, 64 rows (C_DEFTAB_6)`
 - Body: `Constructors, copy constructors and STLport vector functions of small definition classes stand on the shared headers now, and each class table they write has all 25 slots of Fable.exe. Six deleting destructors and three virtual functions take their PDB names.`

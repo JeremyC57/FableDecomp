@@ -1,0 +1,5 @@
+# leaf ??_GCTCCarriedActionUseGiveBeer@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseGive@@UAE@XZ
+EQ	EQ	004dad2a	b	pickany	24	24	n	n	??0CTCCarriedActionUseGiveBeer@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0x5be2c5fe@@YAPAXAAVCThing@@@Z

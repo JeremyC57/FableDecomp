@@ -1,4 +1,3 @@
-#pragma optimize("s",on)
 // CTCCarriedActionUseGiveBeer::CTCCarriedActionUseGiveBeer(CThing&) -- base CTCCarriedActionUseGive(argument) then this class's vtable
 // Leaf: ??0CTCCarriedActionUseGiveBeer@@QAE@AAVCThing@@@Z
 // Respelled 2026-11-16: the base is CTCCarriedActionUseGive(CThing&) (0x004DACFD; the local stand-in carried the propagated label
@@ -11,17 +10,10 @@
 // One-argument constructor of a polymorphic class that only forwards the argument to its base
 // constructor @ 0x004DACFD; the compiler then stores this class's vtable (0x0123FB3C, named
 // through rtti-vtables.tsv) and returns `this`. One of 68 bodies of this shape.
-
-class CThing;
-class CTCCarriedActionUseGive { public:
-    virtual void v00();
-    CTCCarriedActionUseGive(CThing& argument);            // 0x004DACFD
-};
-
-struct CTCCarriedActionUseGiveBeer : CTCCarriedActionUseGive {
-    virtual void v00();
-    CTCCarriedActionUseGiveBeer(CThing& argument);
-};
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+#include "engine/CTCCarriedActionUseGiveBeer.h"
+#pragma optimize("s",on)
 
 CTCCarriedActionUseGiveBeer::CTCCarriedActionUseGiveBeer(CThing& argument)
     : CTCCarriedActionUseGive(argument)

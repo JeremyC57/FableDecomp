@@ -1,10 +1,5 @@
-// Leaf: ?ScalarDeletingDestructor@CMessageOnPickup@@QAEPAXI@Z
-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
-#include "engine/CBaseClass.h"
-struct CMessageOnPickup : CBaseClass { void* ScalarDeletingDestructor(unsigned flags); };
-void __cdecl operator delete(void* p);
-void* CMessageOnPickup::ScalarDeletingDestructor(unsigned flags) {
-    CBaseClass::~CBaseClass();             // 0x0099A2E0
-    if (flags & 1) ::operator delete(this);
-    return this;
-}
+// NTCMessages::CMessageOnPickup::`scalar deleting destructor'(unsigned int flags) -- the base destructor CBaseClass::~CBaseClass 0x0099A2E0, then operator delete when bit 0 of flags is set; returns this
+// Leaf: ??_GCMessageOnPickup@NTCMessages@@UAEPAXI@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x005D9F50, slot 0 of the class table 0x012554E0 of NTCMessages::CMessageOnPickup and in no other slot.
+// TU: VC7.1 writes the function beside the class table. 0x005D8D50 makes the message on the stack and stores the table; its file is included with no code of its own.
+#include "../src/compiled/00/5d/CTCInventoryItem_AddToInventory_005d8d50.cpp"

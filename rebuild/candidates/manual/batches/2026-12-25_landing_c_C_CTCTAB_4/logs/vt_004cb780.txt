@@ -1,0 +1,5 @@
+004cb780.obj ??_7CMessageBase@NTCMessages@@6B@ retail 012398f8 slots 2 OK notes 0
+  0 OK 004c7000 ??_ECMessageBase@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+004cb780.obj ??_7CMessageClearPrimitives@NTCMessages@@6B@ retail 01239a8c slots 2 OK notes 0
+  0 OK 004cb780 ??_ECMessageClearPrimitives@NTCMessages@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

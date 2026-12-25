@@ -3,7 +3,15 @@ symbol	row	use	verdict
 ??0CCreatureAction_BriarRoseForcePush@@QAE@ABV0@@Z	00957450	references	ORPHAN
 ??0CCreatureAction_BriarRoseIntoInvulnerable@@QAE@ABV0@@Z	009573d0	references	ORPHAN
 ??0CCreatureAction_BriarRoseInvulnerableTeleport@@QAE@ABV0@@Z	008e8db0	references	ORPHAN
+??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z	0078fd60	references	ORPHAN
+??0CCreatureAction_BuildUpDivineWrathSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z	007934f0	references	ORPHAN
+??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z	00795300	references	ORPHAN
+??0CCreatureAction_BuildUpUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@VCCharString@@@Z	00798330	references	ORPHAN
 ??0CCreatureAction_CastWillFireballSpell@@QAE@AAVCThingCreatureBase@@@Z	0072c930	references	ORPHAN
+??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z	0078fd60	references	ORPHAN
+??0CCreatureAction_ReleaseAndLoopDivineWrathSpell@@QAE@AAVCThingCreatureBase@@@Z	007934f0	references	ORPHAN
+??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z	00795300	references	ORPHAN
+??0CCreatureAction_ReleaseAndLoopUnholyPowerSpell@@QAE@AAVCThingCreatureBase@@@Z	00798330	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fbb0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	0094fdf0	references	ORPHAN
 ?Clone@CCreatureAction_DragonFireBlastForward@@UBEPAVCCreatureActionBase@@XZ	00951fb0	references	ORPHAN

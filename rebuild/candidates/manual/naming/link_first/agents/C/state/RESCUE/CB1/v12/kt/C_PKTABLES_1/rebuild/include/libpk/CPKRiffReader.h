@@ -1,7 +1,7 @@
 #ifndef FABLE_LIBPK_CPKRIFFREADER_H
 #define FABLE_LIBPK_CPKRIFFREADER_H
-// The reader over a block of memory (table 0x012B4F9C) and the RIFF wave reader over it (table 0x012B4FAC, five slots). Descriptive names
-// (libpk has no PDB or RTTI). Slots: 0 the destructor, 1 Open, 2 Close, 3 Read, 4 (derived only) 0x00C34AF0.
+// The reader over a block of memory (table 0x012B4F9C) and the RIFF wave reader over it (table 0x012B4FAC, four slots). Descriptive names
+// (libpk has no PDB or RTTI). Slots: 0 the destructor, 1 Open, 2 Close, 3 Read.
 struct SWaveFormat {
     unsigned short FormatTag;
     unsigned short Channels;
@@ -34,7 +34,6 @@ public:
     virtual ~CPKRiffReader();                                      // 0x00C34780: compiler-generated; Fable.exe calls it out of line from 0x00C34790
 #endif
     virtual bool Open(const void* data, unsigned long size);       // 0x00C42850
-    virtual unsigned long GetBlockAlign();                         // 0x00C34AF0
     bool FindChunk(SRiffChunk* pChunk, bool fromStart);            // 0x00C427D0
     SWaveFormat          m_format;                                 // +0x10
     unsigned long        m_unknown24;

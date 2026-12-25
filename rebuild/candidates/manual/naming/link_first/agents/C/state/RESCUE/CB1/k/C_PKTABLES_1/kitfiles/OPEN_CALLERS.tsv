@@ -1,0 +1,4 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00c094a0	00c1b950	??0CSBAgents@@QAE@H@Z	??0CForwardingFileManager@@QAE@PAVPKCFileManager@@@Z	C_BANK_CLASS_1 (its text of 0x00C094A0)
+00c26a30	00c26c10	??0CWorker_00c26c10@@QAE@PAUCLink_012b4018@@@Z	??0CRequestWorker@@QAE@PAUPKCRequestHandler@@@Z	C_PKTABLES_4
+00c26e90	00c27070	??0CWorker_00c27070@@QAE@PAUCLink_012b402c@@@Z	??0CStreamRequestWorker@@QAE@PAUPKCStreamRequestHandler@@@Z	C_PKTABLES_4

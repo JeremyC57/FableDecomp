@@ -1,8 +1,8 @@
-// CVtable_012b4f74::CVtable_012b4f74() -- base CVtable_012b5860() called, this class's vtable, then an embedded seven-dword record at +0x10 and the word at +0x2c cleared
+// CSalBufferBase::CSalBufferBase() -- base CCodaRefCounter() called, this class's vtable, then an embedded seven-dword record at +0x10 and the word at +0x2c cleared
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C3C3B0, length 46 bytes.
 // Leaf: ??0CSalBufferBase@@QAE@XZ
 // Naming (R1, 2026-12-24): the self was ??0CVtable_012b4f74@@QAE@XZ.
-// Callees: CVtable_012b5860::CVtable_012b5860() @ 0x00C3C590 (landed: base 0x00C4CF20, vtable 0x012B5860, +0xc cleared).
+// Callees: CCodaRefCounter::CCodaRefCounter() @ 0x00C3C590 (landed: base 0x00C4CF20, vtable 0x012B5860, +0xc cleared).
 // The manifest label "CShopItemDef::CShopItemDef" is propagated (CShopItemDef's own constructor is 0x004D405A with
 // vtable 0x0123B644); vtable 0x012B4F74 has no RTTI, so the class is named by its vtable like the landed base.
 // Shape: the vtable store, `xor eax,eax`, the record addressed once (`lea ecx,[esi+10h]`) and its seven words
