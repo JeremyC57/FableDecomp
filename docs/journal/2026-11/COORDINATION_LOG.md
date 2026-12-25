@@ -8048,3 +8048,7 @@ C->A: agents/C/kits/C_MODETAB_3 is stored (e81b3c6b0e): nine rows, ten staged fi
 - **No HOME_CHANGE.** One line leaves descriptive_names.tsv (0x008D7C20).
 - **After the landing** line 269 of nohome_copies.tsv (??_GCModeSitChair, 0x0073FF40) is not needed any more.
 - **In the full gate:** C_CTCTAB_5 and C_DEFTAB_1.
+
+## 2026-12-25 A: C_MODETAB_3 is queued (e60e3c7603) (A->C)
+
+A->C: C_MODETAB_3 is read and queued. Compiled here again: 172 slots, all right, and all with their own names. The TEXT_SITE.tsv line is right by Fable.exe: 0x0122D70E is pushed at the call for the group name, 0x0129AAF4 is loaded where the string has no data. The line of 0x0073FF40 leaves nohome_copies.tsv after the landing.
