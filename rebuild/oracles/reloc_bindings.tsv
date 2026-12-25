@@ -1318,7 +1318,6 @@ _JR_Helper@8	00687d50	006a40b0
 ??_7CCreatureAction_GenericStrafeLeft@@6B@	012637d4	006f87a0
 ??_7CCreatureAction_GenericStrafeRight@@6B@	0126391c	006f87d0
 ??_7CCreatureAction_BreakIntoMelee@@6B@	01263a64	006f8800
-??0CBase_006f83c0@@QAE@ABU0@@Z	006f83c0	008c3c10
 ??_7CCreatureAction_SummonerStrike@@6B@	0126435c	006f8a40
 ??_7CCreatureAction_SummonerDie@@6B@	012644a4	006f8a70
 ?GetEventTime@C3DAnimationStats@@QBEMABVCCharString@@@Z	00a4eae0	006f9130
@@ -47217,7 +47216,6 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??0CCreatureAction_CastWillDrainLifeSpell@@QAE@AAVCThingCreatureBase@@PAV1@JJ@Z	008bbba0	008bbba0
 ?Clone@CCreatureAction_BeingForcePushed@@UBEPAVCCreatureActionBase@@XZ	008beb40	008beb40
 ?OnAnimationLoaded@CCreatureAction_GenericAimProjectileWeapon@@UAEXXZ	008bedc0	008bedc0
-?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z	008c3b10	008c3b10
 ??_GCCreatureAction_BriarRoseConcentrateOutof@@UAEPAXI@Z	008c3bc0	008c3bc0
 ?Clone@CCreatureAction_BriarRoseConcentrateOutof@@UBEPAVCCreatureActionBase@@XZ	008c3d60	008c3d60
 ?OnAnimationLoaded@CCreatureAction_NymphGetHit@@UAEXXZ	008c9dd0	008c9dd0
@@ -47779,3 +47777,8 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ??_GCVtable_012b7e40@@UAEPAXI@Z	00c47540	00c47540
 ??_GCVtable_012b7e48@@UAEPAXI@Z	00c47590	00c47590
 ?GlobalMethodTailThunk_0122adf0@@YIXXZ	0122adf0	0122adf0
+?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a70	008c3a70
+?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a80	008c3a80
+?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ	008c3a90	008c3a90
+??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z	008c3b10	008c3b10
+?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ	008c3c10	008c3c10

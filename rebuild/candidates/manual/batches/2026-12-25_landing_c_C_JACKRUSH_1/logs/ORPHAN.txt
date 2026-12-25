@@ -1,0 +1,11 @@
+orphan check: 6 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13857 live self addresses added)
+orphan check: 6 symbols lose their last address
+orphan check: 201 landed candidate objects
+orphan check: preprocessor cache 268 hits, 38 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 201 hits (105 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBase_006f83c0@@QAE@ABU0@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToCauseRecoil@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToEvadeAllHits@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseJackOfBladesIntoRush_IsToUseRotationInAnimation@@YI_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?CCombatAction_StrikeResponseJackOfBladesIntoRush_scalar_deleting_destructor@@YIPAXPAVCCombatAction_StrikeResponseJackOfBladesIntoRush@@HI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@QAEPAUCBase_006f83c0@@XZ: 0 landed objects define or reference it, 0 not cleared

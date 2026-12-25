@@ -1,0 +1,9 @@
+moves 6 expected 6
+
+MOVE	006f83c0	split_fixable	->	agree_pdb	1	??0CCombatAction_GenericStrikeResponseBase@@QAE@ABV0@@Z
+MOVE	008c3a70	rtti_identified	->	agree_pdb	1	?IsToEvadeAllHits@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+MOVE	008c3a80	rtti_identified	->	agree_pdb	1	?IsToUseRotationInAnimation@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+MOVE	008c3a90	rtti_identified	->	agree_pdb	1	?IsToCauseRecoil@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UBE_NXZ
+MOVE	008c3b10	rtti_identified	->	agree_pdb	1	??_GCCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEPAXI@Z
+MOVE	008c3c10	rtti_identified	->	agree_pdb	1	?Clone@CCombatAction_StrikeResponseJackOfBladesIntoRush@@EBEPAVCCreatureActionBase@@XZ
+addresses that gain a spelling outside EXPECTED_MOVES: 0

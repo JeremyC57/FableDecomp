@@ -29,6 +29,20 @@ FABLE_STATIC_ASSERT(sizeof(CCombatAction_StrikeResponseJackOfBladesIntoRush) == 
 #include "engine/CCombatAction_GenericStrikeResponseBase.h"
 class CCombatAction_StrikeResponseJackOfBladesIntoRush : public CCombatAction_GenericStrikeResponseBase {
 public:
+#ifdef FABLE_RETAIL_VT_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH
+    // Off by default (account C, 2026-12-25): the constructor and every other virtual function of the class (Ego_r.pdb and FableWin.pdb),
+    // so that the class table is Fable.exe's 0x012808EC. Declarations only.
+    CCombatAction_StrikeResponseJackOfBladesIntoRush();                  // 0x008C2530
+    virtual bool IsToEvadeAllHits() const;
+    virtual bool IsToUseRotationInAnimation() const;
+    virtual bool IsToCauseRecoil() const;
+#ifndef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH_FINISHACTION
+    virtual void FinishAction();                                         // 0x008C2550
+#endif
+private:
+    virtual CCreatureActionBase* Clone() const;                          // 0x008C3C10
+public:
+#endif
     virtual void Initialise();                                           // 0x008C12D0
 #ifdef FABLE_RETAIL_CCOMBATACTION_STRIKERESPONSEJACKOFBLADESINTORUSH_FINISHACTION
     // NF74 opt-in (row 0x008C2550): Ego_r.pdb / FableWin.pdb ?FinishAction@CCombatAction_StrikeResponseJackOfBladesIntoRush@@UAEXXZ
