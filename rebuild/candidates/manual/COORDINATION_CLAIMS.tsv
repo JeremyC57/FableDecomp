@@ -5474,3 +5474,4 @@ date	account	item	kind	status	note
 2026-12-25	C	007099e0,004db674,004db68f,004e1bbb,engine/CTCCarryable.h	naming	claimed	taken from ED1, no edit found (A 2026-12-24 20:13 UTC, points 3 and 4): kit C_CTCTAB_2 (second machine of C)
 2026-12-25	C	004e0122,engine/CTCThingOwner.h,engine/CTCParticleAttachmentTracker.h	naming	claimed	kit C_CTCLIST_1 (second machine of C)
 2026-12-25	C	00880800,008803e0,00880510,00880730,006b0150,006b1450,006afbf0,006b0730,00723400,006b14d0,006b14f0,00723450,006af790,engine/CTCPhysicsBase.h	naming	claimed	kit C_CTCPHYS_1 (second machine of C): the tables of CTCPhysicsBase, Standard and Light; out of C_SIG_2, C_DEL1_2 and C_R2PLAIN
+2026-12-25	C	004dcfbb,004e34b2,00780040,0070a910	naming	released	not needed by C_CTCTAB_2: the calls to the list homes stand in six small functions without a row behind them
