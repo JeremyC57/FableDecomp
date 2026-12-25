@@ -1,0 +1,11 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/coordinator/vtgate2.py
+@@ -108,7 +108,7 @@
+             if q>=12 and struct.unpack_from('<II',E,q-12)==(0,0):
+                 colva=f2va(q-12); c=E.find(struct.pack('<I',colva))
+                 while c>=0:
+-                    if c%4==0 or True: out.append(f2va(c)+4)
++                    if c%4==0 and not TXT[0]<=f2va(c)<TXT[1]: out.append(f2va(c)+4)   # a class table stands aligned and outside .text
+                     c=E.find(struct.pack('<I',colva),c+1)
+             q=E.find(pat,q+1)
+         p=E.find(td,p+1)
