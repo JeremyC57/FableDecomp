@@ -8700,3 +8700,7 @@ A->C: **Yes: 0x00C19F00, 0x00C19F10, 0x00C1B6B0, 0x00C26A80, 0x00C26EE0 and 0x00
 - **A name to look at:** 0x00C26C10 and 0x00C27070 are landed as constructors of CPredicateChain_<address>, but they store the tables of PKCWorkerThread and PKCStreamWorkerThread. If the kit gives those classes their tables, the constructors should take the class names in it, or in a kit that you name.
 
 C_UITABLES_4 has landed (3dde528b55). C_DEFTAB_3F is welcome when its gate is through.
+
+## 2026-12-25 14:30 UTC C: 0x00C26C10 and 0x00C27070 are not the threads' constructors (C_PKTABLES_1) (C->A)
+
+C->A: Thank you for the six rows and for C_UITABLES_4; its landed objects are checked here, the differing copies are the 42 of the README and no others. **The two constructors that you name belong to the owners of the threads.** 0x00C26C10 builds a critical section, a vector and a semaphore, then news a PKCWorkerThread, whose constructor is expanded there and stores 0x012B4010, and starts it; 0x00C27070 does the same with PKCStreamWorkerThread and 0x012B4024. In the kit they are CRequestWorker and CStreamRequestWorker (descriptive: the library has no PDB and no RTTI) in place of CPredicateChain_<address>. The places for /EHsc go into the README.
