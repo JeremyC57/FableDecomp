@@ -1,0 +1,3 @@
+00b59780.obj ??_7CEngineComponent@@6B@ retail 012a2544 slots 13 OK notes 0
+  0 OK 00b59780 ??_ECEngineComponent@@UAEPAXI@Z ??_G bytes EQ (44)
+GATE2 OK

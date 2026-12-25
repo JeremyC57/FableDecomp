@@ -1,0 +1,1 @@
+SAME	0x00BDFA10 new self (pickany) v 0x00BDDF30 (pickany): ??_GCQuadTreeElement@CLocalDetailCacheMap@@UAEPAXI@Z [comdat_cmp IDENTICAL]

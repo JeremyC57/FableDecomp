@@ -51,6 +51,14 @@ class CEnginePrimitiveManagerRepeatedStaticMeshes : public CEnginePrimitiveManag
 public:
     CEnginePrimitiveManagerRepeatedStaticMeshes(CArray<CEngineScene*>& scenes);   // 0x00B99D90
     virtual ~CEnginePrimitiveManagerRepeatedStaticMeshes();
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_TABLE
+    // Opt-in (rows 0x00B99D90 / 0x00B999F0 / 0x00B9C6D0): the other overrides in the class table 0x012A3E9C, spellings of Ego_r.pdb and FableWin.pdb.
+    virtual void FrameStart();                                                                                // slot 3  0x00B99B50
+#ifndef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_RENDERSUB
+    virtual void RenderSubPrimitive(CEngineSubPrimitiveBase& sub_primitive, ERenderPassType pass);            // slot 5  0x00B9AC30
+#endif
+    virtual bool PreloadPrimitive(CEngineInternalPrimitiveBase& primitive, const C3DVector& pos, unsigned long flags);   // slot 9  0x00B9BCC0
+#endif
 #ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDSTATICMESHES_OVERRIDES
     // Nested opt-in (wfE7, row 0x00B33B50 `new`s the class): the two other CEnginePrimitiveManager pure-virtual overrides (Ego_r.pdb names).
     virtual CEngineInternalPrimitiveBase* CreateInternalPrimitive(EEnginePrimitiveType type);

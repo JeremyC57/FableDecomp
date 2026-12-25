@@ -80,6 +80,23 @@ FABLE_STATIC_ASSERT_AT(43, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0x
 #include "engine/CEnginePrimitiveManagerOcclusionBase.h"
 #include "engine/CArray.h"
 class CEngineScene;
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
+#include "engine/CPixelShader.h"
+#include "engine/CVertexBufferWin32.h"
+#include "engine/CIndexBuffer.h"
+#include "engine/C3DVector.h"
+class C3DMeshInfo;
+class CSurface;
+class CTexture;
+class CEngineInternalPrimitiveRepeatedZSprite;
+class CEngineBillboard {                                     // as in the TYPED_PASS26 branch above
+public:
+    CTexture*     Texture;                                   // +0x00
+    CSurface*     ZBuffer;                                   // +0x04
+    C3DVector     Offset;                                    // +0x08
+    float         Scale;                                     // +0x14
+};
+#endif
 #ifdef FABLE_RETAIL_VT_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES
 class CEngineInternalPrimitiveBase;
 class CEnginePrimitiveTypeList;
@@ -106,7 +123,27 @@ public:
     virtual void GetSupportedTypes(CEnginePrimitiveTypeList& types) const;
     virtual ERendered RenderPrimitive(CEngineInternalPrimitiveBase& prim, EEngineRenderLayer layer, CEngineSubPrimitiveChain& chain);
 private:
+#ifdef FABLE_RETAIL_CENGINEPRIMITIVEMANAGERREPEATEDZSPRITES_MEMBERS
+    // Opt-in (row 0x00BABB50): the members of the generated layout below with their types of Ego_r.pdb, and the private BuildBuffers (both PDBs).
+    void BuildBuffers();                                     // 0x00BAA6A0
+    CVertexShader      VertexShader;                         // +0x20
+    CPixelShader       PixelShader;                          // +0x28
+    CPixelShader       PixelShaderNoStipple;                 // +0x30
+    CVertexBufferWin32 VertexBuffer;                         // +0x38
+    CIndexBuffer       IndexBuffer;                          // +0x6c
+    CArray<CEngineInternalPrimitiveRepeatedZSprite*> PrimitiveSortList; // +0x80
+    CEngineBillboard   BillboardTexture;                     // +0x8c
+    long               BillboardTextureHandle;               // +0xa4
+    long               ZBufferTextureHandle;                 // +0xa8
+    long               DynamicTexturePageHandle;             // +0xac
+    float              NonStippleAlphaFactor;                // +0xb0
+    bool               EnableZSpriteAlpha;                   // +0xb4
+    float              VerticalControlPointWeightingFactor;  // +0xb8
+    float              ControlPointWeightingPower;           // +0xbc
+    C3DMeshInfo*       CurrentRenderedMesh;                  // +0xc0
+#else
     unsigned char Unmodeled_0x20[0xc4 - 0x20];
+#endif
 };
 FABLE_STATIC_ASSERT_AT(20, sizeof(CEnginePrimitiveManagerRepeatedZSprites) == 0xc4);
 #else

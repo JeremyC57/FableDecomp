@@ -1,0 +1,12 @@
+# leaf ??0CEnginePrimitiveManagerOcclusionBase@@QAE@AAV?$CArray@PAVCEngineScene@@@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CShaderBase@@MAE@XZ
+EQ	EQ	00987d10	t	pickany	31	31	n	y	??_GCShaderBase@@MAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	12	-	n	n	?ReleaseReference@CVertexShaderData@@QAEXXZ
+NOADDR	NOADDR	-	-	pickany	40	-	n	n	??4CVertexShader@@QAEAAV0@ABV0@@Z
+NOADDR	NOADDR	-	-	pickany	35	-	n	n	??1CVertexShader@@UAE@XZ
+EQ	EQ	009c1ae0	c	pickany	55	55	n	y	??_GCVertexShader@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?ShaderResourceAt29C8@CEngineResourceManagerRetailAccess@@SAPAUCShaderResourceCallView@@PAVCEngineResourceManager@@@Z
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointerRetail@$$CBVC3DMesh2@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	?Release@?$CCountedPointerRetail@$$CBVC3DMesh2@@@@AAEXXZ
+NOADDR	NOADDR	-	-	pickany	42	-	n	n	??1?$CCountedPointerRetail@$$CBVC3DMesh2@@@@QAE@XZ
+EQ	EQ	00b91460	b,c	pickany	30	30	n	y	??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z

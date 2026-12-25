@@ -1,0 +1,23 @@
+addr       parity           behav  name
+00bddb90   RELOCATION_MATCH PASS   ClearCache
+00bddf30   RELOCATION_MATCH PASS   CQuadTreeElement
+00bbbba0   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 3
+  00bddb90 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?ClearCache@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+  00bddf30 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::??0CQuadTreeElement@CLocalDetailCacheMap@@QAE@PAV1@JJJJ@Z
+  00bbbba0 RELOCATION_MATCH CEnginePrimitiveManagerDecal::??_GCEnginePrimitiveManagerDecal@@UAEPAXI@Z
+addr       parity           behav  name
+00bddc00   RELOCATION_MATCH PASS   Clear
+00bde390   RELOCATION_MATCH PASS   LoadStaticContents
+
+WINS: 2
+  00bddc00 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?Clear@CQuadTreeElement@CLocalDetailCacheMap@@QAEXPAVCEngineStaticMapFileBlockManager@@@Z
+  00bde390 RELOCATION_MATCH CLocalDetailCacheMap::CQuadTreeElement::?LoadStaticContents@CQuadTreeElement@CLocalDetailCacheMap@@QAE_NPAVCEngineStaticMapFileBlockManager@@ABVCObjectTypeCollectionPalette@2@@Z
+addr       parity           behav  name
+00bddd10   MATCH            PASS   CanRelocateData
+00b91460   RELOCATION_MATCH PASS   `scalar deleting destructor'
+
+WINS: 2
+  00bddd10 MATCH CLocalDetailCacheMap::CQuadTreeElement::?CanRelocateData@CQuadTreeElement@CLocalDetailCacheMap@@UBE_NJ@Z
+  00b91460 RELOCATION_MATCH CEnginePrimitiveManagerOcclusionBase::??_GCEnginePrimitiveManagerOcclusionBase@@UAEPAXI@Z
