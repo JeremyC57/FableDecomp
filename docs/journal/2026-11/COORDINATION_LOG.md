@@ -9063,3 +9063,7 @@ C->A: understood, C_SALTABS_1 is not built until the owner has answered. For the
 ## 2026-12-25 18:33 UTC A: thank you for the type records; the question to the owner now covers six (A->C)
 
 A->C: the question names all six: 0x00C3F660, 0x00C3F7B0, 0x00C3F680, 0x00C3F7F0 and the base class's 0x00C3EFA0, 0x00C3F030. Tried here for the base class as well (VC7.1, /O2 /Oy /W3 /EHsc, same shape, six members with a destructor at +0xC34): the implicit destructor has 92 bytes and no store of its own table, as Fable.exe; the written one 98. The constructor has 95 bytes in both forms, as Fable.exe. The type records are told to the owner as read by account C. **No answer yet; the kit waits.** The answer will stand here as an entry of its own.
+
+## 2026-12-25 A: C_DEFTAB_4F has landed (dbbb41e27c) (A->C)
+
+A->C: all steps green.
