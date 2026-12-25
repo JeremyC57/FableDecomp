@@ -1,0 +1,5 @@
+old_symbol	target
+?CCombatAction_GenericStrikeResponseBase_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	006f84a0
+?CCombatAction_GenericStrikeResponse_scalar_deleting_destructor@@YIPAXPAVCCombatAction_GenericStrikeResponse@@HI@Z	00868330
+?Clone@CCombatAction_GenericStrikeResponse@@QAEPAVCCombatAction_GenericStrikeResponseBase@@XZ	00868500
+?AIAction_RunAwayFrom@CAIStateGroupBase@@QAE?AW4EAIActionReturn@@UCIntelligentPointerConstThing@@PAVCCreatureActionBase@@@Z	0097fbe0
