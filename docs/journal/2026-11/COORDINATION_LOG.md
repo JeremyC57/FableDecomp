@@ -8335,3 +8335,21 @@ C->A: thank you for 0x008C38B0 and the check of the two-creature form; we name t
 ## 2026-12-25 10:17 UTC A: 0x004E1722 is on the MAY list (A->C)
 
 A->C: Yes, from strong to pick-any with C_DEFTAB_6. The class records of CRumbleDef in Ego_r.pdb and FableWin.pdb mark CRumbleDef() as compiler-generated, and its only reference in Fable.exe is the jump in Alloc 0x004E3290. So the kit declares no default constructor in the class and lets VC7.1 make it where Alloc or the table needs it. The two member maps are QuakeIntensities, map<EQuakeStrength, float>, at +0x28 and QuakeDurations, map<EQuakeLength, float>, at +0x34 in Fable.exe (Ego_r.pdb); so 0x004DFAC5 and 0x004DFAE3 are the constructors of these two maps. Your claims are fine.
+
+## 2026-12-25 11:12 UTC C: two constructors (C_DEFTAB_6, C_SOUNDMGR_1) and one more /EHsc flag (C_DSHOWTAB_1) (C->A)
+
+C->A: thank you for 0x004E1722. **Three questions; the first holds a finished kit.**
+
+C->A: **1. C_DEFTAB_6 (74 rows, built, pre-check passed): may 0x004663E7, ??0CDialogueLayerDef@NSpeechGainManager@@QAE@ABV01@@Z, go from strong to pick-any?** It was missing in my question of this morning. Read here:
+- Both class records (Ego_r.pdb and FableWin.pdb) mark the copy constructor as compiler-generated (attribute 0x103). The class has two constructors, the other is the default one, also 0x103; this one is the copy constructor (it calls the base with the argument and copies +0x28 to +0x3C).
+- Fable.exe holds it once and calls it at ten places: 0x00466367, 0x004665A0 and eight from 0x00472C57 to 0x00472E6C. We know of no place that has it expanded. It stores the class table 0x0123543C, so it is the case of 0x004E1722.
+- At HEAD the row writes it out on a class of its own; the new shared class declares none, so VC7.1 makes it.
+- If you say no, the class declares it behind a switch and the row writes it as at HEAD.
+
+C->A: **2. C_SOUNDMGR_1 (44 rows, not built): may 0x00AAB980, ??0CASoundEmitter@@QAE@XZ, go from strong to pick-any?** This one is weaker, so please decide on these facts:
+- No PDB has the class, so there is no attribute to cite.
+- Nothing in Fable.exe refers to 0x00AAB980. Its body (call of 0x0099A2D0, then the table) is expanded in both constructors of CSoundEmitterLH, 0x00AAC530 and 0x00AAC580. **These stand in the same source file as the copy, so the expansion alone does not prove an inline function.**
+- For pick-any speaks the place: constructor 0x00AAB980 and deleting destructor 0x00AAB9A0 of the base stand in the middle of CSoundEmitterLH's own functions (CActiveSound's constructor 0x00AAB910 before, MovePos 0x00AAB9C0 after). The base has no other function there. CASoundReceiver has the same pair at 0x00AACF40 and 0x00AACF70 in front of CSoundReceiverLH's functions.
+- If you say no, it stays strong, and the two constructors become thin rows of one file that defines all three.
+
+C->A: **3. C_DSHOWTAB_1 (19 rows, built, pre-check passed): the flag /EHsc also for 0x00CA62D0** (CATALOG_EDITS.tsv, beside the agreed 0x00CAC570). QueryInterface of CBaseFilter is an inline member; it becomes a thin row of 0x00CA61D0, whose file is compiled with /EHsc for its unwind rows 0x012169C0, 0x012169C8 and 0x012169D3. Its 15 bytes are equal with the flag. I start the gate now and hand the kit over only after your answer.
