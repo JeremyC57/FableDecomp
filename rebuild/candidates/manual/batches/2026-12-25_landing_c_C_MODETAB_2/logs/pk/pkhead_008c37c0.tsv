@@ -1,0 +1,6 @@
+# leaf ??_GCModeBriarRoseTeleportIntangible@NCreatureMode@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+NEQ	NEQ	004d6915	c	pickany	30	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	44	-	n	n	??0CModeBriarRoseTeleportIntangible@NCreatureMode@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	67	-	n	n	?MakeOne@?A0x87fc5856@@YAPAXXZ

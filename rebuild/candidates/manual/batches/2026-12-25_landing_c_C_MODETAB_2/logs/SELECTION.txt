@@ -1,0 +1,43 @@
+SELECTION_CHANGE 0073da30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073e3e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073e4d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073e5c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073e9d0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+SELECTION_CHANGE 0073ebc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBasic@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073f210 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeAttracted@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073f3b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCheering@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073f7c0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCook@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073fb00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740220 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeStunned@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740310 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDazed@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740400 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740520 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740a60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBerserk@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00740e70 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeEatingAtTable@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 007411b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDrunk@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741560 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeRollAround@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741700 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSummonerDie@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741980 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonLanded@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741a60 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741b30 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00741c10 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 007420e0 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CModeStrafe@NCreatureMode@@UAE@XZ
+SELECTION_CHANGE 00743100 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00743510 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 007435e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 007436b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00743fc0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0084b820 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0084b840 NODUPLICATES -> ANY stated in HOME_CHANGE.tsv ??1CModeSleepBed@NCreatureMode@@UAE@XZ
+SELECTION_CHANGE 008c36b0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3570 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3660 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e37a0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3820 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeScorpionKingExhausted@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3860 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3a00 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 009108e0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitChairStudious@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00938180 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 00938250 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0094b5d0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE summary: 113 rows measured, 71 unchanged, 42 changed, 0 not measured

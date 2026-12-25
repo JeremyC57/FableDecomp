@@ -1,0 +1,9 @@
+selection	2	2	same
+size	43	43	same
+value	0	0	same
+bytes	cca783b978ee547fa85ba837d4565d6314ef354a	cca783b978ee547fa85ba837d4565d6314ef354a	same
+relocs	3	3	same
+  reloc	+a	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+11	type 20	??1CModeDragonHover@NCreatureMode@@UAE@XZ
+  reloc	+1e	type 20	??3@YAXPAX@Z
+IDENTICAL

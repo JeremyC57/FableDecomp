@@ -1,0 +1,7 @@
+# leaf ??0CModeSleepBed@NCreatureMode@@QAE@AAVCThing@@ABVCCharString@@1@Z  source_a=yes  
+EQ	EQ	00405c10	b,c	pickany	5	5	n	n	??2@YAPAXIPAX@Z
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	16	-	n	n	??0?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0084b820	b,c	pickany	30	30	n	y	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	strong	69	-	n	n	?ReferenceSleepBedCtor@?A0xb46f8c31@@YAXPAXAAVCThing@@ABVCCharString@@2@Z

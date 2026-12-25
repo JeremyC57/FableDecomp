@@ -1,0 +1,11 @@
+selection	2	2	same
+size	121	121	same
+value	0	0	same
+bytes	15250967a85e6405ed44652fc5abe70cb57ad9a7	15250967a85e6405ed44652fc5abe70cb57ad9a7	same
+relocs	5	5	same
+  reloc	+30	type 20	_free
+  reloc	+59	type 20	_free
+  reloc	+64	type 20	??1CCharString@@QAE@XZ
+  reloc	+6b	type 6	??_7CAnimFilterBase@@6B@
+  reloc	+75	type 20	??1CModeStandBase@@UAE@XZ
+IDENTICAL

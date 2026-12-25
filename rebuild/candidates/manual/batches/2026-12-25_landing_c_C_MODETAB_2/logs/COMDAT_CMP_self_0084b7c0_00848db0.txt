@@ -1,0 +1,10 @@
+selection	2	2	same
+size	59	59	same
+value	0	0	same
+bytes	79ea62f79e0fa0ca7b79fb532876e8030f5e791d	79ea62f79e0fa0ca7b79fb532876e8030f5e791d	same
+relocs	4	4	same
+  reloc	+9	type 20	??0CModeBase@CTCCreatureModeManager@@QAE@AAVCThing@@@Z
+  reloc	+17	type 6	??_7CModeSleepBed@NCreatureMode@@6B@
+  reloc	+1c	type 20	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+  reloc	+29	type 20	??0CCharString@@QAE@ABV0@@Z
+IDENTICAL

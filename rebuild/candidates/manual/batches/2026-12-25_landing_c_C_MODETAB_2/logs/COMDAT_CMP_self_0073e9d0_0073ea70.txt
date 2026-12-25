@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	5135865a3b3cf2e68721777cec24519d67716864	5135865a3b3cf2e68721777cec24519d67716864	same
+relocs	4	4	same
+  reloc	+8	type 6	??_7CAnimFilterOf2Groups@@6B@
+  reloc	+d	type 20	??0CCharString@@QAE@XZ
+  reloc	+15	type 20	??0CCharString@@QAE@XZ
+  reloc	+26	type 20	?SetCurrentGroupNames@CAnimFilterOf2Groups@@QAEXABVCCharString@@0@Z
+IDENTICAL

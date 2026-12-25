@@ -18,121 +18,29 @@
 // odd +0x7d offset shows) while the vector keeps its 4-byte alignment (+0x88).
 // Shape: PCreature is the ctor-body assignment stored last from ebp; the vector's zero words are immediates
 // (the CRC null test used `test ecx,ecx`, no zero register).
-class CThing;
-class CThingCreatureBase;
-class CBaseObject;
-
-class CCharStringData { public:
-    const char*   m_pData;                 // +0  (CBasicString<char>::PData)
-    unsigned long m_length;                // +4  (StringLength)
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-    unsigned long GetLength() const { return m_pData == 0 ? 0 : m_pData->m_length; }
-    const char* GetPString() const { return m_pData == 0 ? "" : m_pData->m_pData; }
-};
-
-class CCRC {
-public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:                // vtable 0x01267568
-    virtual void v00();
-    CCharString   Group;                   // +4
-    unsigned long GroupCRC;                // +8
-    CAnimFilterOfGroup(const CCharString& group)
-        : Group()
-    {
-        Group = group;
-        GroupCRC = CCRC::Calc(0, group.GetPString(), group.GetLength());
-    }
-};
-
-#pragma pack(push, 1)
-struct CBaseIntelligentPointer {           // 8 bytes: vptr + the pointed-to item
-    virtual void v00();
-    CBaseObject* PItem;                    // +4
-    CBaseIntelligentPointer();             // 0x00A01B10
-    void SetPItem(void* item);             // 0x00A01B90
-};
-
-struct CIntelligentPointerThing : CBaseIntelligentPointer {      // CIntelligentPointer<CThing>, vtable 0x01238C6C
-    virtual void v00();
-    CIntelligentPointerThing() { }
-    CIntelligentPointerThing(CThing* item) { SetPItem(item); }
-};
-
-struct CIntelligentPointerCreature : CBaseIntelligentPointer {   // CIntelligentPointer<CThingCreatureBase>, vtable 0x0123E7D8
-    virtual void v00();
-    CIntelligentPointerCreature() { }
-};
-
-#pragma pack(pop)
-
-template <class T> struct CAllocator {     // STLport allocator<T>: empty
-    CAllocator() { }
-};
-template <class T> struct CAllocProxy : CAllocator<T> {    // STLport _STLP_alloc_proxy<T*, T, allocator<T> >
-    T* m_data;
-    CAllocProxy(const CAllocator<T>& alloc, T* p) : CAllocator<T>(alloc), m_data(p) { }
-};
-template <class T> struct CVectorBase {    // STLport _Vector_base<T, allocator<T> >
-    T*             _M_start;
-    T*             _M_finish;
-    CAllocProxy<T> _M_end_of_storage;
-    CVectorBase(const CAllocator<T>& alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(alloc, 0) { }
-};
-template <class T> struct CVector : CVectorBase<T> {   // STLport vector<T> (12 bytes)
-    CVector() : CVectorBase<T>(CAllocator<T>()) { }
-};
-
-#include "engine/C3DVector.h"
+// Class (account C, 2026-12-24): the shared engine/NCreatureMode_CModeScorpionKingVulnerable.h in place of the local copies; the class table 0x0128582c has retail's 12 slots.
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
+#define FABLE_RETAIL_CMODESCORPIONKINGVULNERABLE_PASS22_IMPLICIT_DTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CThingCreatureBase.h"
+#include "engine/NCreatureMode_CModeScorpionKingVulnerable.h"
 #include <new>                                         // placement new (the scaffolding use below)
-
-struct CModeStandBase {                    // retail sizeof 0x68 (CModeBase 0x1c + the stand-mode members)
-    virtual void v00();
-    unsigned char _body[0x64];
-    CModeStandBase(CThing& thing);         // 0x00861E00
-};
-
-template <class T> class CDefPointer { public:    // 4 bytes: the def object (add-ref'd by its owner)
-    T* Object;
-    CDefPointer() : Object(0) { }
-};
-
 namespace NCreatureMode {
-
-class CModeScorpionKingVulnerable : public CModeStandBase { public:   // vtable 0x0128582C
-    long                               RecoveryCount;     // +0x68
-    CAnimFilterOfGroup                 Filter;            // +0x6c
-    CThingCreatureBase*                PCreature;         // +0x78
-    bool                               bRecovering;       // +0x7c
-    CIntelligentPointerCreature        PTarget;           // +0x7d
-    CVector<CIntelligentPointerThing>  Obstructions;      // +0x88
-    CIntelligentPointerThing           PEyeEmitter;       // +0x94
-    CIntelligentPointerThing           PStingEmitter;     // +0x9c
-    long                               FrameCount;        // +0xa4
-    bool                               EffectsDone;       // +0xa8
-    long                               TailEffectIndex;   // +0xac
-    float                              CollisionRadius;   // +0xb0
-    bool                               TailCurlFinished;  // +0xb4
-    virtual void v00();
-    CModeScorpionKingVulnerable(CThing& thing);
-};
-
 inline CModeScorpionKingVulnerable::CModeScorpionKingVulnerable(CThing& thing)
-    : CModeStandBase(thing)
-    , Filter("VULNERABLE")
+    : CModeStandBase(thing), Filter("VULNERABLE")
 {
     PCreature = (CThingCreatureBase*)&thing;
 }
-
 }
 namespace {
 // Fidelity: scaffolding, not retail (NF542; the NF535-1 / NF537-3 / NF540 W3 form, as 0x00550A70): this internal, never-called use makes

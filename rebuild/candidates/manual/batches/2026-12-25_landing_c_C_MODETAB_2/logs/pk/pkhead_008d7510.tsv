@@ -1,0 +1,6 @@
+# leaf ?OnActivate@CModeDragonGetHit@NCreatureMode@@UAEXXZ  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	6	-	n	n	?Get@CMainGameComponent@@SIPAV1@XZ
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointer@@QAE@PAUCThing@NCreatureMode@@@Z
+EQ	EQ	00c16950	b	pickany	26	26	n	n	??4CIntelligentPointer@@QAEAAU0@ABU0@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointer@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	30	-	n	y	??_GCIntelligentPointer@@UAEPAXI@Z

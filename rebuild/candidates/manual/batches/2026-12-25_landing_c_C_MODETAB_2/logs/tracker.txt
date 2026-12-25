@@ -1,0 +1,73 @@
+moves 70 expected 70
+
+MOVE	00662020	split_unknown	->	agree_pdb	1	?GetStunnedParticleIndex@CThingCreatureBase@@QBEJXZ
+MOVE	006a1440	split_fixable	->	agree_pdb	1	?GetThingInPrimarySlot@CTCCarrying@@QBEPAVCThing@@XZ
+MOVE	0073da30	agree_unverified	->	agree_pdb	1	??_GCModeOutOfActionBase@NCreatureMode@@UAEPAXI@Z
+MOVE	0073e3e0	agree_unverified	->	agree_pdb	1	??_GCModeStandFront@NCreatureMode@@UAEPAXI@Z
+MOVE	0073e4d0	agree_unverified	->	agree_pdb	1	??_GCModeStandLeft@NCreatureMode@@UAEPAXI@Z
+MOVE	0073e5c0	agree_unverified	->	agree_pdb	1	??_GCModeStandRight@NCreatureMode@@UAEPAXI@Z
+MOVE	0073ebc0	agree_unverified	->	agree_pdb	1	??_GCModeBasic@NCreatureMode@@UAEPAXI@Z
+MOVE	0073f210	agree_unverified	->	agree_pdb	1	??_GCModeAttracted@NCreatureMode@@UAEPAXI@Z
+MOVE	0073f3b0	agree_unverified	->	agree_pdb	1	??_GCModeCheering@NCreatureMode@@UAEPAXI@Z
+MOVE	0073f7c0	agree_unverified	->	agree_pdb	1	??_GCModeCook@NCreatureMode@@UAEPAXI@Z
+MOVE	0073fb00	agree_unverified	->	agree_pdb	1	??_GCModeUnderwater@NCreatureMode@@UAEPAXI@Z
+MOVE	00740220	agree_unverified	->	agree_pdb	1	??_GCModeStunned@NCreatureMode@@UAEPAXI@Z
+MOVE	00740310	agree_unverified	->	agree_pdb	1	??_GCModeDazed@NCreatureMode@@UAEPAXI@Z
+MOVE	00740400	agree_unverified	->	agree_pdb	1	??_GCModeJackOfBladesFloat@NCreatureMode@@UAEPAXI@Z
+MOVE	00740420	split_fixable	->	agree_pdb	1	??1CModeJackOfBladesFloat@NCreatureMode@@UAE@XZ
+MOVE	00740520	agree_unverified	->	agree_pdb	1	??_GCModeJackOfBladesScream@NCreatureMode@@UAEPAXI@Z
+MOVE	00740540	split_fixable	->	agree_pdb	1	??1CModeJackOfBladesScream@NCreatureMode@@UAE@XZ
+MOVE	007409c0	agree_unverified	->	agree_pdb	1	??0CModeBerserk@NCreatureMode@@QAE@AAVCThing@@@Z
+MOVE	00740a60	agree_unverified	->	agree_pdb	1	??_GCModeBerserk@NCreatureMode@@UAEPAXI@Z
+MOVE	00740e70	agree_unverified	->	agree_pdb	1	??_GCModeEatingAtTable@NCreatureMode@@UAEPAXI@Z
+MOVE	007411b0	agree_unverified	->	agree_pdb	1	??_GCModeDrunk@NCreatureMode@@UAEPAXI@Z
+MOVE	00741560	agree_unverified	->	agree_pdb	1	??_GCModeRollAround@NCreatureMode@@UAEPAXI@Z
+MOVE	00741700	agree_unverified	->	agree_pdb	1	??_GCModeSummonerDie@NCreatureMode@@UAEPAXI@Z
+MOVE	00741980	agree_unverified	->	agree_pdb	1	??_GCModeDragonLanded@NCreatureMode@@UAEPAXI@Z
+MOVE	00741a60	agree_unverified	->	agree_pdb	1	??_GCModeDragonGetHit@NCreatureMode@@UAEPAXI@Z
+MOVE	00741b30	agree_unverified	->	agree_pdb	1	??_GCModeDragonRearUp@NCreatureMode@@UAEPAXI@Z
+MOVE	00741c10	agree_unverified	->	agree_pdb	1	??_GCModeDragonHover@NCreatureMode@@UAEPAXI@Z
+MOVE	00742a80	split_fixable	->	agree_pdb	1	?Alloc@CModeBerserk@NCreatureMode@@SIPAVCModeBase@CTCCreatureModeManager@@AAVCThing@@@Z
+MOVE	00743100	agree_unverified	->	agree_pdb	1	??_GCModeBriarRoseConcentrate@NCreatureMode@@UAEPAXI@Z
+MOVE	00743120	split_fixable	->	agree_pdb	1	??1CModeBriarRoseConcentrate@NCreatureMode@@UAE@XZ
+MOVE	00743510	agree_unverified	->	agree_pdb	1	??_GCModeGuildmasterPowerUpHeal@NCreatureMode@@UAEPAXI@Z
+MOVE	00743530	split_fixable	->	agree_pdb	1	??1CModeGuildmasterPowerUpHeal@NCreatureMode@@UAE@XZ
+MOVE	007435e0	agree_unverified	->	agree_pdb	1	??_GCModeGuildmasterPowerUpShield@NCreatureMode@@UAEPAXI@Z
+MOVE	00743600	split_fixable	->	agree_pdb	1	??1CModeGuildmasterPowerUpShield@NCreatureMode@@UAE@XZ
+MOVE	007436b0	agree_unverified	->	agree_pdb	1	??_GCModeGuildmasterPowerUpSpeed@NCreatureMode@@UAEPAXI@Z
+MOVE	007436d0	split_fixable	->	agree_pdb	1	??1CModeGuildmasterPowerUpSpeed@NCreatureMode@@UAE@XZ
+MOVE	00743fc0	agree_unverified	->	agree_pdb	1	??_GCModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAEPAXI@Z
+MOVE	00743fe0	split_fixable	->	agree_pdb	1	??1CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UAE@XZ
+MOVE	007e4330	split_fixable	->	agree_pdb	1	?SetThingIsEpicSpellable@CTCWillResponse@@SIXPAVCThing@@_N@Z
+MOVE	0084b820	agree_unverified	->	agree_pdb	1	??_GCModeSleepBed@NCreatureMode@@UAEPAXI@Z
+MOVE	00861d00	split_fixable	->	agree_pdb	1	?OnDeactivate@CModeStandBase@@UAEXXZ
+MOVE	008c36b0	agree_unverified	->	agree_pdb	1	??_GCModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEPAXI@Z
+MOVE	008c36d0	split_fixable	->	agree_pdb	1	??1CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAE@XZ
+MOVE	008d6650	agree_descriptive	->	agree_pdb	1	?GetParticleEffectIndex@CModeDazed@NCreatureMode@@EBEJXZ
+MOVE	008d6660	agree_descriptive	->	agree_pdb	1	?GetModeDurationSeconds@CModeDazed@NCreatureMode@@EBEMXZ
+MOVE	008d6670	agree_descriptive	->	agree_pdb	1	?GetParticleEffectIndex@CModeStunned@NCreatureMode@@EBEJXZ
+MOVE	008d6680	agree_descriptive	->	agree_pdb	1	?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ
+MOVE	008d6a10	agree_unverified	->	agree_pdb	1	?OnDeactivate@CModeDragonRearUp@NCreatureMode@@UAEXXZ
+MOVE	008d6a30	standin	->	agree_pdb	1	?OnActivate@CModeDragonHover@NCreatureMode@@UAEXXZ
+MOVE	008d71d0	split_fixable	->	agree_pdb	1	??1CModeSitBase@NCreatureMode@@UAE@XZ
+MOVE	008d7580	split_fixable	->	agree_pdb	1	??1CModeOutOfActionBase@NCreatureMode@@UAE@XZ
+MOVE	008d77a0	agree_unverified	->	agree_pdb	1	?FrameUpdate@CModeJackOfBladesScream@NCreatureMode@@UAEXXZ
+MOVE	008d9530	agree_unverified	->	agree_pdb	1	?FrameUpdate@CModeBerserk@NCreatureMode@@UAEXXZ
+MOVE	008d9740	agree_unverified	->	agree_pdb	1	?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ
+MOVE	008e3570	agree_unverified	->	agree_pdb	1	??_GCModeSitBase@NCreatureMode@@UAEPAXI@Z
+MOVE	008e3660	agree_unverified	->	agree_pdb	1	??_GCModeCreatureIsProjectile@NCreatureMode@@UAEPAXI@Z
+MOVE	008e37a0	agree_unverified	->	agree_pdb	1	??_GCModeScorpionKingTailPlunge@NCreatureMode@@UAEPAXI@Z
+MOVE	008e37c0	split_fixable	->	agree_pdb	1	??1CModeScorpionKingTailPlunge@NCreatureMode@@UAE@XZ
+MOVE	008e3820	agree_unverified	->	agree_pdb	1	??_GCModeScorpionKingExhausted@NCreatureMode@@UAEPAXI@Z
+MOVE	008e3860	agree_unverified	->	agree_pdb	1	??_GCModeDragonFireBeam@NCreatureMode@@UAEPAXI@Z
+MOVE	008e3a00	agree_unverified	->	agree_pdb	1	??_GCModeScorpionKingVulnerable@NCreatureMode@@UAEPAXI@Z
+MOVE	008e3a20	split_fixable	->	agree_pdb	1	??1CModeScorpionKingVulnerable@NCreatureMode@@UAE@XZ
+MOVE	008e7a00	agree_unverified	->	agree_pdb	1	?OnActivate@CModeBriarRoseTeleportInvulnerable@NCreatureMode@@UAEXXZ
+MOVE	009108e0	agree_unverified	->	agree_pdb	1	??_GCModeSitChairStudious@NCreatureMode@@UAEPAXI@Z
+MOVE	00938180	agree_unverified	->	agree_pdb	1	??_GCModeSitChairBored@NCreatureMode@@UAEPAXI@Z
+MOVE	00938250	agree_unverified	->	agree_pdb	1	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z
+MOVE	0094b5d0	agree_unverified	->	agree_pdb	1	??_GCModeSitTavernStool@NCreatureMode@@UAEPAXI@Z
+MOVE	0122ffcc	split_fixable	->	agree_pdb	1	
+MOVE	012673cc	split_fixable	->	agree_pdb	1	
+MOVE	01267f00	rtti_conflict	->	agree_pdb	1	
+addresses that gain a spelling outside EXPECTED_MOVES: 0

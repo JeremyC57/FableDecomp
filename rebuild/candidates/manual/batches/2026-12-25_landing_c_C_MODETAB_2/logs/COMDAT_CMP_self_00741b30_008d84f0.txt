@@ -1,0 +1,9 @@
+selection	2	2	same
+size	40	40	same
+value	0	0	same
+bytes	4fbdb838c3086ac8114d045b6fb2b7a9cd8cdf71	4fbdb838c3086ac8114d045b6fb2b7a9cd8cdf71	same
+relocs	3	3	same
+  reloc	+7	type 20	??1CAnimFilterOfGroup@@UAE@XZ
+  reloc	+e	type 20	??1CModeStandBase@@UAE@XZ
+  reloc	+1b	type 20	??3@YAXPAX@Z
+IDENTICAL

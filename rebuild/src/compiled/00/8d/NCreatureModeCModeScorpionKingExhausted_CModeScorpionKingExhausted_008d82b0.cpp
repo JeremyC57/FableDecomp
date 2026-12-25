@@ -11,69 +11,38 @@
 // (0x0099E4B0), assigns the name (0x0099EFB0) and stores the CRC (0x004014A0, __fastcall
 // seed/data/length; the empty literal 0x0129AAF4 when the string has no block). The temporary dies
 // (0x0099EAE0) before the remaining initialisers run.
-class CThing;
-
-class CCharStringData { public:
-    const char* m_pData;                   // +0
-    unsigned long m_length;                // +4
-};
-
-class CCharString { public:
-    CCharStringData* m_pData;
-    CCharString();                         // 0x0099E4B0
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                        // 0x0099EAE0
-    const CCharString& operator=(const CCharString& other);   // 0x0099EFB0
-};
-
-class CCRC {
-public:
-    static unsigned long __fastcall Calc(unsigned long, const void*, unsigned long);   // 0x004014A0
-};   // 0x004014A0: CRC
-
-class CAnimFilterOfGroup { public:
-    virtual void v00();
-    CCharString m_string;                  // +4
-    unsigned long m_hash;                  // +8
-    CAnimFilterOfGroup(const CCharString& name)
-        : m_string()
-    {
-        m_string = name;
-        const char* data;
-        unsigned long length;
-        if (name.m_pData == 0) {
-            length = 0;
-            data = "";
-        }
-        else {
-            length = name.m_pData->m_length;
-            data = name.m_pData->m_pData;
-        }
-        m_hash = CCRC::Calc(0, data, length);
-    }
-};
-
-struct CModeBase_00861e00 {
-    virtual void v00();
-    unsigned char _body[0x64];
-    CModeBase_00861e00(CThing* thing);     // 0x00861E00
-};
-
+// Class (account C, 2026-12-24): the shared engine/CModeStandBase.h and engine/CAnimFilterOfGroup.h in place of the local copies; the class table 0x012858a0 has retail's 12 slots.
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER_NO_CONTAINERS
+#define FABLE_RETAIL_CMODEBASE_VIRTUALS
+#define FABLE_RETAIL_CMODESTANDBASE
+#define FABLE_RETAIL_CMODESTANDBASE_ACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_DEACTIVATE
+#define FABLE_RETAIL_CMODESTANDBASE_PASS22_VTABLE
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#define FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#include "engine/CTCCreatureModeManager.h"
+#include "engine/CModeStandBase.h"
+#include "engine/CAnimFilterOfGroup.h"
+class CThingCreatureBase;
 namespace NCreatureMode {
-
-struct CModeScorpionKingExhausted : CModeBase_00861e00 {
-    unsigned long RecoveryCount;             // +0x68 (not touched by the ctor)
-    CAnimFilterOfGroup m_animFilter;       // +0x6c
-    CThing* m_pOwner;                      // +0x78
-    virtual void v00();
-    CModeScorpionKingExhausted(CThing& thing);
+class CModeScorpionKingExhausted : public CModeStandBase {
+public:
+    CModeScorpionKingExhausted(CThing& thing);                           // 0x008D82B0
+    virtual unsigned long GetType() const;                               // slot 1, 0x008E3800
+    virtual void FrameUpdate();                                          // slot 3, 0x008E10E0
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x008E3810
+    virtual void OnActivate();                                           // slot 5, 0x008DA2E0
+    virtual void OnDeactivate();                                         // slot 6, 0x008DA3B0
+private:
+    long RecoveryCount;                                                  // +0x68 (not touched by the constructor)
+    CAnimFilterOfGroup Filter;                                           // +0x6c
+    CThingCreatureBase* PCreature;                                       // +0x78
+    bool bRecovering;                                                    // +0x7c
 };
-
 CModeScorpionKingExhausted::CModeScorpionKingExhausted(CThing& thing)
-    : CModeBase_00861e00(&thing)
-    , m_animFilter("EXHAUSTED")            // literal @ 0x012858D0 (masked)
-    , m_pOwner(&thing)
+    : CModeStandBase(thing), Filter("EXHAUSTED"), PCreature((CThingCreatureBase*)&thing)
 {
 }
-
 }

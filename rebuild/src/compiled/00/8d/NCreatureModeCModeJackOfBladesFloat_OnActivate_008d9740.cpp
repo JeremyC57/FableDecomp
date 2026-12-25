@@ -1,3 +1,4 @@
+// Leaf: ?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ
 // NCreatureMode::CModeJackOfBladesFloat::OnActivate() -- spawn the FLOAT_POWER effect at the creature and attach it to the creature's target cursor point
 // Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D9740, 293 bytes, plain `ret` (virtual).
@@ -10,6 +11,7 @@
 //   nor the effect type escapes: the slot word is reused by the "FLOAT_POWER" string, the effect-type word by the
 //   intelligent-pointer temporary and the bone-name string (frame 0xc); the definition is a counted reference in its own
 //   block (add-ref, GetSubDef, release), the effect sub-def is released by hand at the end (known non-null: no test).
+// Name (account C, 2026-12-24): Ego_r.pdb + FableWin.pdb ?OnActivate@CModeJackOfBladesFloat@NCreatureMode@@UAEXXZ, slot 5 of the class table 0x01267D10. Was ?OnActivate@CModeJackOfBladesFloat@@QAEXXZ.
 #include "fable_compiler.h"
 // NF49 (round 7): the def classes come from the shared headers (were local CDefSlot / CCharString / CDefVirtual / CDefBase / CDefPointer / CSpecialEffectsDef / CDefClassBase models with same-TU stand-in bodies over made-up Lookup_CSpecialEffectsDef_GetEffectFromString / Find_CDefClassBase_GetSubDef callees): the call at
 // 0x00669580 is the member template ??$GetSubDef@VCSpecialEffectsDef@@@CDefClassBase@@QBE_NPAV?$CDefPointer@$$CBVCSpecialEffectsDef@@@@@Z
@@ -70,16 +72,18 @@ public:
     T* GetPItem() const { return (T*)CBaseIntelligentPointer::GetPItem(); }
     void SetPItem(T* item) { CBaseIntelligentPointer::SetPItem((CBaseObject*)item); }
 };
-struct CModeJackOfBladesFloat {
-    void*                    __vftable;         // +0x00
+namespace NCreatureMode {
+class CModeJackOfBladesFloat {
+public:
+    virtual void             OnActivate();      // slot 5
     CThing*                  PCreature;         // +0x04
     unsigned char            _pad08[0x74 - 0x08];
     CIntelligentPointer<CThing> PEmitter;          // +0x74
     CIntelligentPointer<CThing> PEmitter2;         // +0x7c
-    void OnActivate();
 };
+}
 
-void CModeJackOfBladesFloat::OnActivate()
+void NCreatureMode::CModeJackOfBladesFloat::OnActivate()
 {
     CDefPointer<const CSpecialEffectsDef> effectsSlot;   // NF49: the shared handle; its destructor is the release the row wrote by hand
     long effectType = 0;

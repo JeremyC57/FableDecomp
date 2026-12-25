@@ -1,0 +1,14 @@
+??0?$CAllocProxy@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@PAVC3DVector@@@Z
+??0?$CAllocProxy@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@QAE@ABU?$CAllocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@PAVCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@Z
+??0?$CAllocator@VC3DVector@@@@QAE@XZ
+??0?$CAllocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCSnowTrollDef@@@@QAE@XZ
+??0?$CVector@VC3DVector@@@@QAE@XZ
+??0?$CVector@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@QAE@XZ
+??0?$CVectorBase@VC3DVector@@@@QAE@ABU?$CAllocator@VC3DVector@@@@@Z
+??0?$CVectorBase@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@QAE@ABU?$CAllocator@VCIcicleData@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@@@@Z
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ
+?SetPItem@?$CIntelligentPointer@VCThing@@@@QAEXPAVCThing@@@Z

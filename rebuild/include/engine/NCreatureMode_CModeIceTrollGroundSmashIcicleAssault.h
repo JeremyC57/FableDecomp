@@ -26,6 +26,14 @@ public:
 #ifdef FABLE_RETAIL_ICICLE_ASSAULT_DEACTIVATE
     virtual void OnDeactivate();
 #endif
+#ifdef FABLE_RETAIL_ICICLE_ASSAULT_VTABLE
+    // Opt-in (account C, 2026-12-24, rows 0x00743BE0 and 0x008C7C00, which emit the class table 0x01268774): slots 2, 4, 5 and 11 and the two-argument constructor, names Ego_r.pdb + FableWin.pdb. Declarations only.
+    CModeIceTrollGroundSmashIcicleAssault(CThing& thing, CThing& target);// 0x008C7C00
+    virtual void AnimUpdate(CAnimateThing& animation);                   // slot 2, 0x008D6850
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x00743CA0
+    virtual void OnActivate();                                           // slot 5, 0x008D7630
+    virtual bool IsRemoveOnDeactivate() const;                           // slot 11, 0x00743CB0
+#endif
 #ifdef FABLE_RETAIL_ICICLE_ASSAULT_ALLOC_DECLS
     // Opt-in (agent BEH58, 2026-12-07, row 0x00743F90 Alloc): declarations only, no layout change, in the PDB spelling (Ego_r + FableWin):
     // ??0CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@QAE@AAVCThing@@@Z (0x00743BE0), ?GetType@CModeIceTrollGroundSmashIcicleAssault@NCreatureMode@@UBEKXZ,

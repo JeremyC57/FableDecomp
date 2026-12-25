@@ -1,0 +1,12 @@
+??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CDefPointer@$$CBVCBriarRoseDef@@@@QAE@XZ
+??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ
+??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z
+??0CIntelligentPointerCreature@@QAE@PAVCThingCreatureBase@@@Z
+??0CIntelligentPointerThing@@QAE@XZ
+??1CAnimFilterOfGroup@@QAE@XZ
+??1CIntelligentPointerCreature@@UAE@XZ
+??1CIntelligentPointerThing@@UAE@XZ
+?GetLength@CCharString@@QBEKXZ
+?GetPString@CCharString@@QBEPBDXZ

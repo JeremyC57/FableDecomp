@@ -23,14 +23,14 @@ public:
  CAnimFilterOfGroup(const CCharString& group)
  {
   Group = group;
-#ifdef FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE
+#if defined(FABLE_RETAIL_CCHARSTRING_GETCRC_INLINE) || defined(FABLE_RETAIL_CANIMFILTEROFGROUP_INLINE_CTOR_CALLS_GETCRC)   // the second: row 0x0096DD10 calls 0x00404310
   GroupCRC = group.GetCRC();
 #else
   GroupCRC = CCRC::Calc(0, group.GetAsCharArray(), group.GetLength());
 #endif
  }
  // no user-declared destructor: retail destroys a stack filter without re-storing this class's vptr (implicit destructor).
-#else
+#elif !defined(FABLE_RETAIL_CANIMFILTEROFGROUP_IMPLICIT_DTOR)   // rows 0x0084B7C0, 0x00848DB0: the constructor out of line, the destructor implicit
  virtual ~CAnimFilterOfGroup();
 #endif
 #ifdef FABLE_RETAIL_CANIMFILTEROFGROUP_SETCURRENTGROUPNAME_INLINE

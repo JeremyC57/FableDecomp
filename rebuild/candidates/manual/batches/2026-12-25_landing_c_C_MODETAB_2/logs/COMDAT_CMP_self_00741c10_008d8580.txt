@@ -1,0 +1,10 @@
+selection	2	2	same
+size	48	48	same
+value	0	0	same
+bytes	b9283a1bae23818f422bd857a7f78a546e73d69b	b9283a1bae23818f422bd857a7f78a546e73d69b	same
+relocs	4	4	same
+  reloc	+7	type 20	??1CBaseIntelligentPointer@@UAE@XZ
+  reloc	+f	type 20	??1CAnimFilterOfGroup@@UAE@XZ
+  reloc	+16	type 20	??1CModeStandBase@@UAE@XZ
+  reloc	+23	type 20	??3@YAXPAX@Z
+IDENTICAL

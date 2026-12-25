@@ -145,6 +145,7 @@ MAY = ('00c69870', '00c69880', '00c698d0', '00c6a280', '00c75530',   # EXTRA_RUL
        '0046fece', '00bb1db0',   # CAppearanceModifierGraphics() (C_DEFTAB_3G) and CParticleSimulationRenderData() (C_SHADERTAB_1): compiler-generated in both PDBs
        '00987f10',   # ~CSimpleMemoryPool (C_PRIMTAB_2): inline in the class: FableWin has it in Engine.obj, the constructor in lib_simple_memory_pool.obj; in place in 0x00987F30 and six rows of other objects, no reference to the address
        '0044c0c0',   # CSubDefClassBase() (C_DEFTAB_6): inline in the class: FableWin and Ego_r have it in definition_manager.obj; in place in the constructors 0x007D10C0 and 0x007D10F0 of derived classes
+       '004cb750', '005d8c90',   # NTCMessages::CMessageClearPrimitives() and CMessageOnPickup() (C_CTCTAB_4), as 0071b800: FableWin has each behind its first user, in front of the class's functions made on demand; inline in 0x004C8CF0 and 0x005D8D50, no reference to the addresses
        '004aaee0',   # CScriptThing::MsgGetThingsKilled, inline at 0x00EF5272 (account C)
        '0083fbc0', '00841e90',   # kit B_LHNET_2: LHHttpHeaders::Reset, inline in 0x0083FF80 and 0x008405F0; the LAddress constructor, inline at 0x008F8A92 and 0x0090AF00
        '00af6690',   # CComponentInstance::operator=, inline in 0x00AF6D90, 0x00AF6E10 and 0x00AF6ED0 (kit B_ATEXIT_1)

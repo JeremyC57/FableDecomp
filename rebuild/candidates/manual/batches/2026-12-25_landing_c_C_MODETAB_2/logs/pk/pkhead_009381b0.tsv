@@ -1,0 +1,6 @@
+# leaf ??0CModeSitChairSleeping@NCreatureMode@@QAE@AAVCThing@@@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAnimFilterBase@@QAE@XZ
+NEQ	NEQ	0041cce4	c	pickany	30	29	n	n	??_GCAnimFilterBase@@UAEPAXI@Z
+EQ	EQ	0073e9d0	b,c	pickany	48	48	n	n	??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z
+NEQ	NEQ	0073ea40	c	pickany	30	47	n	y	??_GCAnimFilterOf2Groups@@UAEPAXI@Z
+NEQ	NEQ	00938250	b,c	pickany	30	40	n	y	??_GCModeSitChairSleeping@NCreatureMode@@UAEPAXI@Z

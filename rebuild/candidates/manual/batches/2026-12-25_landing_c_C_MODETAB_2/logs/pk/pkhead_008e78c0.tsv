@@ -1,0 +1,25 @@
+# leaf ??0CModeBriarRoseConcentrate@NCreatureMode@@QAE@AAVCThing@@AAVCThingCreatureBase@@_N@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	?GetLength@CCharString@@QBEKXZ
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	?GetPString@CCharString@@QBEPBDXZ
+EQ	EQ	0073e8f0	b,c	pickany	80	80	n	n	??0CAnimFilterOfGroup@@QAE@ABVCCharString@@@Z
+NOADDR	NOADDR	-	-	pickany	32	-	n	n	??0CIntelligentPointerCreature@@QAE@PAVCThingCreatureBase@@@Z
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerCreature@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	18	-	n	n	??0CIntelligentPointerThing@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CIntelligentPointerThing@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??1CAnimFilterOfGroup@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0?$CDefPointer@$$CBVCBriarRoseDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	3	-	n	n	??0?$CAllocator@UCIntelligentPointerThing@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	11	-	n	n	??0?$CAllocProxy@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@PAUCIntelligentPointerThing@@@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6915	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerCreature@@UAEPAXI@Z
+EQ_AMBIG	EQ	0044aa60	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0048a4f0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	004a9710	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	004d6931	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	EQ	0050f3a0	t	pickany	30	30	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008fea95	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feab1	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+EQ_AMBIG	NEQ	008feacd	t	pickany	30	28	n	y	??_GCIntelligentPointerThing@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	15	-	n	n	??0?$CVectorBase@UCIntelligentPointerThing@@@@QAE@ABU?$CAllocator@UCIntelligentPointerThing@@@@@Z
+NOADDR	NOADDR	-	-	pickany	13	-	n	n	??0?$CVector@UCIntelligentPointerThing@@@@QAE@XZ

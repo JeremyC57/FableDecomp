@@ -1,0 +1,6 @@
+rc=145 LNK2005/LNK1169 lines=5
+0073fea0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj
+00743600.obj : error LNK2005: "public: __thiscall NCreatureMode::CModeGuildmasterPowerUpShield::CModeGuildmasterPowerUpShield(class CThing &)" (??0CModeGuildmasterPowerUpShield@NCreatureMode@@QAE@AAVCThing@@@Z) already defined in 00742da0.obj
+009380e0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj
+009381b0.obj : error LNK2005: "public: __thiscall CAnimFilterOf2Groups::CAnimFilterOf2Groups(class CCharString const &,class CCharString const &)" (??0CAnimFilterOf2Groups@@QAE@ABVCCharString@@0@Z) already defined in 0073e9d0.obj
+Z:\tmp\claude-0\s\849410746575\scratchpad\land_c_C_MODETAB_2\lnk_oh\lnk.dll : fatal error LNK1169: one or more multiply defined symbols found

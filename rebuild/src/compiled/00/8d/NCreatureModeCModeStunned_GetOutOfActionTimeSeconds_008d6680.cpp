@@ -1,10 +1,11 @@
-// NCreatureMode::CModeStunned::GetOutOfActionTimeSeconds() -- how long a stunned creature stays out of action: the creature rolls it from its def
-// Leaf: GetOutOfActionTimeSeconds
+// NCreatureMode::CModeStunned::GetModeDurationSeconds() const -- how long a stunned creature stays out of action: the creature rolls it from its def
+// Leaf: ?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x008D6680, length 9 bytes (piece of catalogue row 008d6620, ledger chunk 909).
 // Vtable 0x01267C74 slot 14. Callee: CThingCreatureBase::GetStunnedTimeSeconds @ 0x00662040.
 // Shape: `call ; ret` rather than a tail jump because the float result goes through a named local (GOTCHAS 24k).
+// Name (account C, 2026-12-24): Ego_r.pdb + FableWin.pdb ?GetModeDurationSeconds@CModeStunned@NCreatureMode@@EBEMXZ; was the made-up GetOutOfActionTimeSeconds. OnActivate 0x008D7270 multiplies the result of slot 14 with the frame rate.
 class CThingCreatureBase { public:                        // the creature this mode runs on (ParentThing at +0x04 of every mode)
-    long  GetOutOfActionRecoveryFrames();          // 0x00662020: def +0xfc through the creature def at +0xe0 (label "Getter_FieldE0_FC")
+    long  GetStunnedParticleIndex() const;         // 0x00662020: CThingCreatureDef::StunnedParticle, def +0xfc
     float GetStunnedTimeSeconds() const;                 // 0x00662040: random seconds between def +0x70 and +0x74 (label "GetDazedTimeSeconds", propagated)
     float GetDazedTimeSeconds();                   // 0x006620A0: random seconds between def +0x7c and +0x80
 };
@@ -20,9 +21,9 @@ struct CModeBase {                                 // CTCCreatureModeManager::CM
 };
 namespace NCreatureMode {
 #pragma pack(push, 1)
-struct CModeOutOfActionBase : CModeBase {          // vtable 0x0126743C; byte-packed (the attacker pointer sits at +0x6d)
-    virtual long  GetOutOfActionRecoveryFrames();  // slot 13 (+0x34): base 0x0073DA20, overridden per mode
-    virtual float GetOutOfActionTimeSeconds() = 0; // slot 14 (+0x38): how long the creature stays out of action
+struct CModeOutOfActionBase : CModeBase {          // vtable 0x0126743C; byte-packed (PEmitter sits at +0x6d)
+    virtual long  GetParticleEffectIndex() const;  // slot 13 (+0x34): base 0x0073DA20, overridden per mode
+    virtual float GetModeDurationSeconds() const = 0; // slot 14 (+0x38): how long the creature stays out of action
     virtual void  Recover() = 0;                   // slot 15 (+0x3c): the mode's way back into action
     long m_frames;                                 // +0x68 frames left before the creature may recover
     bool m_canRecover;                             // +0x6c
@@ -32,9 +33,10 @@ struct CModeOutOfActionBase : CModeBase {          // vtable 0x0126743C; byte-pa
 #pragma pack(pop)
 
 struct CModeStunned : CModeOutOfActionBase {              // vtable 0x01267C74
-    virtual float GetOutOfActionTimeSeconds();
+private:
+    virtual float GetModeDurationSeconds() const;
 };
-float CModeStunned::GetOutOfActionTimeSeconds()
+float CModeStunned::GetModeDurationSeconds() const
 {
     float seconds = ParentThing->GetStunnedTimeSeconds();
     return seconds;

@@ -13,7 +13,7 @@
 #include "rebuild_abi.h"
 #include "engine/CCountedPointer.h"
 #include "engine/CTCCreatureModeManager.h"
-#if defined(FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS)
+#if defined(FABLE_RETAIL_NCREATUREMODE_CMODESITBENCH_PASS27) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITFLOOR_CTORS) || defined(FABLE_RETAIL_NCREATUREMODE_CMODESITTAVERNSTOOL_CTOR)
 #include "engine/CAnimFilterOfGroup.h"
 #endif
 class CThing;
@@ -116,10 +116,18 @@ FABLE_STATIC_ASSERT_AT(85, sizeof(CModeSitBench) == 0x38);
 class CModeSitTavernStool : public CModeSitBase {
 public:
     CModeSitTavernStool(CThing& thing);                                  // 0x0094B530
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESITTAVERNSTOOL_CTOR
+    // Opt-in (account C, 2026-12-24, row 0x0094B530, which emits the class table 0x01292FF8): slot 4, the typed Filter and no user-declared destructor, as for CModeSitBench above. Same layout.
+    virtual unsigned long GetType() const;                               // slot 1, 0x0094B5B0
+    virtual const CAnimFilterBase& GetAnimFilter() const;                // slot 4, 0x0094B5C0
+private:
+    CAnimFilterOfGroup Filter;                                           // +0x2c
+#else
     virtual ~CModeSitTavernStool();
     virtual unsigned long GetType() const;                               // 0x0094B5B0
 private:
     unsigned char Filter[0xc];                                           // +0x2c CAnimFilterOfGroup
+#endif
 };
 #endif
 }

@@ -18,6 +18,10 @@ public:
     // (0x00741350) and slot 4 ?GetAnimFilter@CModeScreamerAggressive@NCreatureMode@@UBEABVCAnimFilterBase@@XZ (0x00741360), each in
     // Ego_r.pdb / FableWin.pdb / Ego_d.pdb; vtable 0x012681EC slots 1 / 4. Declarations only: no layout change.
     CModeScreamerAggressive(CThing& thing);
+#ifdef FABLE_RETAIL_NCREATUREMODE_CMODESCREAMERAGGRESSIVE_TARGET_CTOR
+    // Opt-in (account C, 2026-12-24, row 0x0096DD10): Ego_r.pdb + FableWin.pdb ??0CModeScreamerAggressive@NCreatureMode@@QAE@AAVCThing@@0@Z. Declaration only.
+    CModeScreamerAggressive(CThing& thing, CThing& target);              // 0x0096DD10
+#endif
     virtual unsigned long GetType() const;                               // 0x00741350
     virtual const CAnimFilterBase& GetAnimFilter() const;                // 0x00741360
 #endif
