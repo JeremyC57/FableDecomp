@@ -1,0 +1,2 @@
+symbol	reason
+?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	respell_batch: the text census greps `CMediaPosition::Invoke`, which also matches 0 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00CAD300

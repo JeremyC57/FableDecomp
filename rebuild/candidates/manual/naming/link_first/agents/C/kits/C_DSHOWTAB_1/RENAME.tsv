@@ -1,0 +1,8 @@
+old	new	address	note
+??_GCVtable_012bf6bc@@UAEPAXI@Z	??_GCEnumMediaTypes@@UAEPAXI@Z	00cab120	the self (respell_batch)
+??_7CVtable_012bf6bc@@6B@	??_7CEnumMediaTypes@@6B@	00cab120	the call / reference to 0x012BF6BC (respell_batch)
+??_GCBufferedReader_00cab6d0@@UAEPAXI@Z	??_GCMediaSample@@UAEPAXI@Z	00cab6d0	the self (respell_batch)
+?FreeBuffer@CBufferedReader_00cab6d0@@QAEXPAX@Z	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	00cab6d0	the call / reference to 0x00CB1F20 (respell_batch)
+??_7CBufferedReader_00cab6d0@@6B@	??_7CMediaSample@@6B@	00cab6d0	the call / reference to 0x012BF6E0 (respell_batch)
+?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUDISPPARAMS@@PAUVARIANT@@PAUEXCEPINFO@@PAI@Z	?Invoke@CMediaPosition@@UAGJJABU_GUID@@KGPAUtagDISPPARAMS@@PAUtagVARIANT@@PAUtagEXCEPINFO@@PAI@Z	00cad300	the self (respell_batch)
+?FreeComRecord_00cb1f20@@YGXPAUSComRecord_00cb1f20@@@Z	?DeleteMediaType@@YGXPAU_AMMediaType@@@Z	00cb1f20	the self (respell_batch)
