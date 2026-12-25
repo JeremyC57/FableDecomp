@@ -19,6 +19,8 @@
 //   0x00750CD0); the CTCBase chain is the landed CTCHeroPodium model (0x00771F30).
 // Shape: the class declares no destructor; members are destroyed in reverse order (the intelligent pointer out of line,
 //   then the inline def release); the constructor is defined here so the vftable, ??_G and the implicit ??1 are emitted.
+#define FABLE_RETAIL_VT_CTCWALLMOUNTEFFECTS
+#define FABLE_RETAIL_CTCBASE
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #include "engine/CDefPointer.h"
 #include "engine/CBaseClassNonCopyable.h"
@@ -29,29 +31,26 @@ class CBaseObjectPointer;
 
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
 #include "engine/CIntelligentPointer.h"
+#include "engine/CTCBase.h"
+// Scaffolding, not retail: the two functions of engine/CDefPointer.h once more, with the same bodies. They stand here so that the pragma at the end of the file does not reach them (homes 0x007DF950 and 0x007DF980, compiled for speed).
+template<> inline void CDefPointer<const CWallMountEffectsDef>::Release()
+{
+    if (Object) {
+        CDefPointeeBase* object = Object;
+        if (--object->IVRefCount == 0)
+            object->Delete();
+        Object = 0;
+    }
+}
+template<> inline CDefPointer<const CWallMountEffectsDef>::~CDefPointer() { Release(); }
+#include "engine/CTCWallMountEffects.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
 
-enum EWallMountEffectsConfirmationType { };                 // values not needed here
-
-class CTCBase : public CBaseClassNonCopyable {
-public:
-    CTCBase(CThing& parent);                                // 0x00686800
-    virtual ~CTCBase();                                     // 0x00686830
-    CThing* ParentThing;                                    // +0x04
-    bool    ToBeRemoved;                                    // +0x08
-    bool    IsInGlobalUpdateTCs;                            // +0x09
-};
-
-class CTCWallMountEffects : public CTCBase {                // vtable 0x0126FC84
-public:
-    CTCWallMountEffects(CThing& parent);
-    CDefPointer<const CWallMountEffectsDef> PDef;                   // +0x0C
-    EWallMountEffectsConfirmationType       WaitingForConfirmation; // +0x10
-    CIntelligentPointer<CThingCreatureBase> CreaturePerformingAction; // +0x14
-    long                                    FrameEffectLastUsed;    // +0x1C
-    bool                                    ObjectWasGamePersistant; // +0x20
-};
+                 // values not needed here
 
 CTCWallMountEffects::CTCWallMountEffects(CThing& parent)
     : CTCBase(parent)
 {
 }
+
+#pragma optimize("s", on)   // the copies of CIntelligentPointer<T>'s deleting destructor are compiled for size, as Fable.exe has them (0x004D6915); the function above is not affected

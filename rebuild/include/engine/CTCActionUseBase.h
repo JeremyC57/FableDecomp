@@ -24,7 +24,23 @@ enum EWhenToActivate { };
 enum EWhenToActivate { };
 #endif
 #pragma pack(push, 1)
+#ifdef FABLE_RETAIL_VT_CTCACTIONUSEBASE
+class CThing; enum ETCInterfaceType; enum EWhenToActivate;
+#endif
 class CTCActionUseBase : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCACTIONUSEBASE
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
+public:
+    CTCActionUseBase(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual void OnCreate();
+    virtual void OnInitialActivate();
+    virtual void OnActionUse(CThing &);
+    virtual EWhenToActivate GetWhenToActivate() const;
+    virtual bool IsUsableWhileThingPerformingAction() const;
+    virtual bool IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess() const;
+#endif
 public:
     static ETCInterfaceType __fastcall StatGetInterfaceType() { return TCI_ON_ACTION_USE; }
 #ifdef FABLE_RETAIL_CTCACTIONUSEBASE_TUTORIAL_PASS24
@@ -43,14 +59,18 @@ public:
     // Ego_r.pdb ??0CTCActionUseBase@@QAE@AAVCThing@@@Z and FableWin.pdb ??1CTCActionUseBase@@UAE@XZ. The destructor is 0x004DA967 (it
     // releases PActionUseDef +0x0C, then tail-jumps ~CTCBase 0x00686830); every derived class's implicit destructor reaches it directly.
     // Declarations only: no layout change.
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     CTCActionUseBase(CThing& thing);
+#endif
     virtual ~CTCActionUseBase();                                         // slot 0 0x004DA967
 #endif
 #ifdef FABLE_RETAIL_CTCACTIONUSEBASE_ONCREATE
     // Retail opt-in (agentNF10, row 0x007EAC10): Ego_r.pdb / FableWin.pdb ?OnCreate@CTCActionUseBase@@UAEXXZ (CTCBase slot 4; the body
     // calls CTCBase::OnCreate 0x00686850, then GetDef<CThingBaseDef> 0x0042AF3C and GetSubDef<CActionUseDef> 0x007EAE40 into
     // PActionUseDef, `add esi,0Ch ; push esi`). Declaration only: no layout change.
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual void OnCreate();                                             // slot 4 0x007EAC10
+#endif
 #endif
 #ifdef FABLE_RETAIL_CTCACTIONUSEBASE_SNAPSTOACTIONPOINT
     // CX1 link-first opt-in (2026-12-19, row 0x007EABE0): Ego_r.pdb 0x007E4B50 + FableWin.pdb 0x02540030
@@ -67,7 +87,9 @@ private:
     // agentFAM03 (2026-11-11): retail virtuals missing from this declaration, declaration only (no layout change).
     // Slots: the TLC vtable aligned with the Xbox 360 Test PDB order on TLC-named slots; spellings: Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual void OnActionUse(CThing&);  // slot 28, 0x007EAB90
+#endif
 #ifdef FABLE_RETAIL_CTCACTIONUSEBASE_ISTHISTHEFT
     // wf18 (row 0x007EB6A0 CTCActionUseSearch::OnActionUse): Ego_r.pdb / FableWin.pdb ?IsThisTheft@CTCActionUseBase@@QBE_NXZ, out of line
     // in retail at 0x007EACB0 (landed). Declaration only.
@@ -79,22 +101,32 @@ public:
     // ?GetWhenToActivate@CTCActionUseBase@@UBE?AW4EWhenToActivate@@XZ) at slot 29, so it is declared here, in slot order. Declaration only,
     // no layout change; VSLOTS3's later declaration of it is skipped under this opt-in.
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual EWhenToActivate GetWhenToActivate() const;  // slot 29, 0x004DA95D
 #endif
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual bool IsUsableWhileThingPerformingAction() const;  // slot 30, 0x004DA961
+#endif
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual bool IsToActuallyUseActionUseAsIntendedGoddammitWeReallyHaveGotOurselvesInAMess() const;  // slot 31, 0x004DA964
+#endif
 public:
 #endif
 #ifdef FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3
 // agentFAM05 (2026-11-11): retail virtuals this declaration lacks, declaration only (no layout change; the vtable exists). Slots from the TLC vtable
 // 0x0123F09C (agentFAM03 proof, re-verified by agentFAM05); spellings from the Ego_r / FableWin name sets.
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual ETCInterfaceType GetInterfaceType() const;  // slot 21, 0x004DA959
+#endif
 #ifndef FABLE_RETAIL_CTCACTIONUSEBASE_VSLOT29
 public:
+#ifndef FABLE_RETAIL_VT_CTCACTIONUSEBASE
     virtual EWhenToActivate GetWhenToActivate() const;  // slot 29, 0x004DA95D
+#endif
 #endif
 public:
 #endif // FABLE_RETAIL_CTCACTIONUSEBASE_VSLOTS3
@@ -107,6 +139,6 @@ class CTCActionUsePickUp : public CTCActionUseBase {
 public:
     virtual void OnActionUse(CThing& user);
 };
-FABLE_STATIC_ASSERT(sizeof(CTCActionUsePickUp)==0x14);
+FABLE_STATIC_ASSERT_AT(110, sizeof(CTCActionUsePickUp)==0x14);
 #endif
 #endif

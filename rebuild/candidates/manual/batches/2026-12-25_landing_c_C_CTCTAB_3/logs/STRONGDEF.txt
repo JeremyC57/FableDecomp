@@ -1,0 +1,2 @@
+SAME	0x00642670 new self (pickany) v 0x00640F00 (pickany): ??_GCTCLight@@UAEPAXI@Z [comdat_cmp IDENTICAL]
+SAME	0x00709970 new self (pickany) v 0x00706D10 (pickany): ??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z [comdat_cmp IDENTICAL]

@@ -1,0 +1,9 @@
+?Dtor@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	00706e00
+?Dtor@CTCLight@@QAEXXZ	00640f80
+?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90
+?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z	004bd390
+?RequestAppearanceUpdate@CTCLight@@QAEXXZ	00640d00
+?ScalarDeletingDestructor@CTCHeroAttachableAppearanceModifiers@@QAEPAXI@Z	00709970
+?ScalarDeletingDestructor@CTCLight@@QAEPAXI@Z	00642670
+?vfunc_32@CTCCarriedActionUseBase@@QAEXPAVCThingCreatureBase@@@Z	007ece60
+?vfunc_32@CTCCarriedActionUseTrophy@@QAEXPAVCThing@@@Z	007edfd0

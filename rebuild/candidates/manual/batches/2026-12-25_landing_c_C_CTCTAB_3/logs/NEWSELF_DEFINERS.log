@@ -1,0 +1,10 @@
+orphan check: 6 symbols to census (--symbols)
+orphan check: 1113 landed candidate objects
+orphan check: preprocessor cache 1135 hits, 41 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 1113 hits (63 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_GCTCLight@@UAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?FrameUpdate@CTCLight@@UAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared

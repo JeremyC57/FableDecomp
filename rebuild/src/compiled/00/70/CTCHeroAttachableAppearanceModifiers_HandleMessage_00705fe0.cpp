@@ -1,24 +1,21 @@
-// CTCHeroAttachableAppearanceModifiers::HandleMessage @ 00705fe0
-// Leaf: ?CTCHeroAttachableAppearanceModifiers_HandleMessage@@YIXPAVCTCHeroAttachableAppearanceModifiers@@HPAUMsg@@@Z
+// CTCHeroAttachableAppearanceModifiers::HandleMessage(const NTCMessages::CMessageBase& message) -- a message of type 3 marks the modifiers as changed
+// Leaf: ?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00705FE0; slot 27 of the class table 0x01264F0C.
+// Name: FableWin.pdb and the class table. The message's type comes from its second virtual function.
+#define FABLE_RETAIL_VT_CTCHEROATTACHABLEAPPEARANCEMODIFIERS
+#define FABLE_RETAIL_CTCHEROATTACHABLEAPPEARANCEMODIFIERS_TCBASE
+#define FABLE_RETAIL_HERO_MODIFIER_GRAPHICS_PASS29
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CTCHeroAttachableAppearanceModifiers.h"
+#include "engine/NTCMessages_CMessageBase.h"
 
-struct Msg;
-
-struct MsgVtbl {
-    int (__fastcall *slot0)(Msg* self);
-    int (__fastcall *slot1)(Msg* self);
-};
-
-struct Msg {
-    MsgVtbl* vtbl;
-};
-
-class CTCHeroAttachableAppearanceModifiers { public:
-    char pad[0x14];
-    unsigned char f14;
-};
-
-void __fastcall CTCHeroAttachableAppearanceModifiers_HandleMessage(CTCHeroAttachableAppearanceModifiers* self, int /*edx*/, Msg* msg)
+void CTCHeroAttachableAppearanceModifiers::HandleMessage(const NTCMessages::CMessageBase& message)
 {
-    if (msg->vtbl->slot1(msg) == 3)
-        self->f14 |= 1;
+    if (message.GetType() == 3)
+        Changed = true;
 }

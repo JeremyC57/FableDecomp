@@ -1,0 +1,5 @@
+# leaf ??_GCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	7	-	n	n	??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	46	-	n	n	??0CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@QAE@PAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	64	-	n	n	?CreateAnimatedMesh@@YAPAVCTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@PAVCThing@@@Z

@@ -1,0 +1,11 @@
+??$_Destroy@VCCharString@@@std@@YAXPAVCCharString@@@Z
+??0CNonTrivialDestructorTag@@QAE@XZ
+??1?$CPtrVector@VCPrimitive@NGraphicAppearance@@@@QAE@XZ
+??1?$_Rb_tree_base@VCCharString@@V?$allocator@VCCharString@@@std@@@std@@QAE@XZ
+??1?$_STLP_alloc_proxy@PAU?$_Rb_tree_node@VCCharString@@@std@@U12@V?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@2@@std@@QAE@XZ
+??1?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAE@XZ
+??1CAGraphicAppearanceComponent@NGraphicAppearance@@QAE@XZ
+??1CModifierGraphicVector@@QAE@XZ
+?GetTCGraphicAppearance@CThing@@QAEPAVCTCGraphicAppearance@NGraphicAppearance@@XZ
+?IsDead@CThing@@QBE_NXZ
+?deallocate@?$allocator@U?$_Rb_tree_node@VCCharString@@@std@@@std@@QAEXPAU?$_Rb_tree_node@VCCharString@@@2@I@Z

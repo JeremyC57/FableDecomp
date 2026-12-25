@@ -1,0 +1,9 @@
+0077b290.obj ??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@ retail 0125a170 slots 5 OK notes 0
+0077b290.obj ??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCAGraphicAppearanceComponent@1@@ retail 0126acc0 slots 5 OK notes 0
+  BOUND 0126acc0 from the landed bindings; stored by the instruction at 0077b26f, 0077b2a0, 0077b6c0
+  NOTE base part of the name not checked (compressed name)
+0077b290.obj ??_7CTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@6BCTCBase@@@ retail 0126acdc slots 28 OK notes 0
+  BOUND 0126acdc from the landed bindings; stored by the instruction at 0077b269, 0077b29a, 0077b6ba
+  BASE CTCBase@@ at offset 0 by the type descriptor
+  0 OK 0077b6b0 ??_ECTCGraphicAppearanceAnimatedMesh@NGraphicAppearance@@UAEPAXI@Z ??_G by name
+GATE2 OK

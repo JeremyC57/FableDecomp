@@ -1,0 +1,9 @@
+# leaf ??1CTCWallMountEffects@@UAE@XZ  source_a=yes  
+EQ	EQ	007df950	c	pickany	27	27	n	n	?Release@?$CDefPointer@$$CBVCWallMountEffectsDef@@@@QAEXXZ
+EQ	EQ	007df980	c	pickany	27	27	n	n	??1?$CDefPointer@$$CBVCWallMountEffectsDef@@@@QAE@XZ
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1?$CIntelligentPointer@VCThingCreatureBase@@@@UAE@XZ
+NOADDR	NOADDR	-	-	pickany	8	-	n	n	??0?$CDefPointer@$$CBVCWallMountEffectsDef@@@@QAE@W4ENullDef@@@Z
+EQ	EQ	004d67a6	c	pickany	18	18	n	n	??0?$CIntelligentPointer@VCThingCreatureBase@@@@QAE@XZ
+EQ	EQ	004d6915	c	pickany	28	28	n	n	??_G?$CIntelligentPointer@VCThingCreatureBase@@@@UAEPAXI@Z
+NEQ	NEQ	007df610	b,c	strong	50	85	n	n	??0CTCWallMountEffects@@QAE@AAVCThing@@@Z
+EQ	EQ	007dfad0	t	pickany	30	30	n	n	??_GCTCWallMountEffects@@UAEPAXI@Z

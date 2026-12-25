@@ -17,40 +17,5 @@
 //   RemoveFromGlobalTCs since chunk 712); CIntelligentPointer / CBaseIntelligentPointer have no shared header (local model as in the landed ctor).
 // Shape: a user destructor `{ RemoveFromGlobalTCs(); }` defined out of line: VC7.1 stores the vtable, runs the body, then the members
 //   in reverse declaration order, then tail-jumps the base dtor.
-#define FABLE_RETAIL_CTCBASE
-#include "engine/CTCBase.h"                                 // CTCBase : CBaseClassNonCopyable (vtable 0x0125BE0C)
-#include "fable_string.h"                                   // CCharString (~CCharString 0x0099EAE0)
-
-class CBaseObject;
-class CBaseObjectPointer;
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#include "engine/CIntelligentPointer.h"
-
-class CTCActionUseScriptedHook : public CTCBase {           // vtable 0x0126664C
-public:
-    CTCActionUseScriptedHook(CThing& thing);                // ??0CTCActionUseScriptedHook@@QAE@AAVCThing@@@Z (0x00729A90)
-    virtual ~CTCActionUseScriptedHook();
-    virtual ETCInterfaceType GetInterfaceType() const;      // slot 21 0x0072A3E0
-    virtual CCharString GetClassTypeName() const;           // slot 22 0x0072A3F0
-    bool                        Usable;                     // +0x0C
-    bool                        ForceConfirmation;          // +0x0D
-    bool                        WaitingForConfirmation;     // +0x0E
-    bool                        PerformAction;              // +0x0F
-    bool                        TeleportToRegionEntrance;   // +0x10
-    unsigned __int64            EntranceConnectedToUID;     // +0x18
-    CIntelligentPointer<CThing> PEntranceConnectedTo;       // +0x20
-    bool                        EntranceLocked;             // +0x28
-    unsigned __int64            CameraTrackUID;             // +0x30
-    CIntelligentPointer<CThing> PCameraTrack;               // +0x38
-    CCharString                 SoundName;                  // +0x40
-    CCharString                 AnimationName;              // +0x44
-    long                        ReplacementObject;          // +0x48
-    bool                        ReversedOnMiniMap;          // +0x4C
-    bool                        HiddenOnMiniMap;            // +0x4D
-};
-FABLE_STATIC_ASSERT(sizeof(CTCActionUseScriptedHook) == 0x50);
-
-CTCActionUseScriptedHook::~CTCActionUseScriptedHook()
-{
-    RemoveFromGlobalTCs();
-}
+// TU: the file of the constructor 0x00729A90 defines the destructor too; that file is included with no code of its own.
+#include "../src/compiled/00/72/CTCActionUseScriptedHook_CTCActionUseScriptedHook_00729a90.cpp"

@@ -1,0 +1,3 @@
+004dcc0b.obj ??_7CTCActionUseWallMount@@6B@ retail 012405ac slots 32 OK notes 0
+  0 OK 004dcc0b ??_ECTCActionUseWallMount@@UAEPAXI@Z ??_G bytes EQ (28)
+GATE2 OK

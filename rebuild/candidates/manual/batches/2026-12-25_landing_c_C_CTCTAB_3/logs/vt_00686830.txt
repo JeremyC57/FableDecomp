@@ -1,0 +1,4 @@
+00686830.obj ??_7CTCBase@@6B@ retail 0125be0c slots 28 OK notes 0
+  0 OK 00687050 ??_ECTCBase@@UAEPAXI@Z ??_G bytes EQ (36)
+  END next dword 00646e45 is in .text but no manifest function start (A4.1)
+GATE2 OK

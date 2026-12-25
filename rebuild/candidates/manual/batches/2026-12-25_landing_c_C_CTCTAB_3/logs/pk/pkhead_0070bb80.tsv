@@ -1,0 +1,5 @@
+# leaf ??_GCTCAnimationComplex@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTCBase@@QAE@XZ
+NEQ	NEQ	00687050	c	pickany	30	36	n	n	??_GCTCBase@@UAEPAXI@Z
+NOADDR	NOADDR	-	-	pickany	9	-	n	n	??0CTCAnimationComplex@@QAE@XZ
+NOADDR	NOADDR	-	-	strong	24	-	n	n	?MakeOne@?A0xc3c960ee@@YAPAXXZ

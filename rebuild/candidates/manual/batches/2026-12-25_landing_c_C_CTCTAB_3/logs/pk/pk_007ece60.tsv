@@ -1,0 +1,3 @@
+# leaf ?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z  source_a=yes  
+EQ	EQ	0048c5c0	b	pickany	53	53	n	n	??1?$CCountedPointer@VCCreatureActionBase@@@@QAE@XZ
+EQ	EQ	0048c950	b	pickany	75	75	n	n	??1CCreatureAction_SheatheItemToInventory@@UAE@XZ

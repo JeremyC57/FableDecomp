@@ -1,0 +1,10 @@
+NOTE	rebuild/src/compiled/00/4d/CTCLightningOrb_CTCLightningOrb_004dcedd.cpp: 5 declarations added to the local model of CTCLightningOrb, which has a shared header
+NOTE	rebuild/src/compiled/00/64/CTCLight_CTCLight_00640f00.cpp: 8 declarations added to the local model of CTCLight, which has a shared header
+NOTE	rebuild/src/compiled/00/64/CTCLight_CTCLight_00640f80.cpp: 8 declarations added to the local model of CTCLight, which has a shared header
+NOTE	rebuild/tests/00/68/CTCBase_CTCBase_00686800_test.cpp: 27 declarations added to the local model of CTCBase, which has a shared header
+NOTE	rebuild/tests/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0_test.cpp: new local class CMessageBase (no shared header)
+NOTE	rebuild/tests/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0_test.cpp: 1 declarations added to the local model of CTCHeroAttachableAppearanceModifiers, which has a shared header
+NOTE	rebuild/tests/00/70/CTCHeroAttachableAppearanceModifiers_HandleMessage_00705fe0_test.cpp: new local class CTestMessage (no shared header)
+NOTE	rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706d10.cpp: 12 declarations added to the local model of CTCHeroAttachableAppearanceModifiers, which has a shared header
+NOTE	rebuild/src/compiled/00/70/CTCHeroAttachableAppearanceModifiers_CTCHeroAttachableAppearanceModifiers_00706e00.cpp: 11 declarations added to the local model of CTCHeroAttachableAppearanceModifiers, which has a shared header
+NOTE	rebuild/src/compiled/00/7d/CTCWallMountEffects_CTCWallMountEffects_007df610.cpp: 7 declarations added to the local model of CTCWallMountEffects, which has a shared header

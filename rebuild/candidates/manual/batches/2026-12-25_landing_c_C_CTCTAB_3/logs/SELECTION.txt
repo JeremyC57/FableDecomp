@@ -1,0 +1,3 @@
+SELECTION_CHANGE 00642670 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCLight@@UAEPAXI@Z
+SELECTION_CHANGE 00709970 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
+SELECTION_CHANGE summary: 69 rows measured, 67 unchanged, 2 changed, 0 not measured

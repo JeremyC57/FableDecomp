@@ -13721,7 +13721,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 00640c70	SetOuterRadius	CTCLight	__thiscall	void	2	CTCLight *,float	1	yes	accepted									
 00640ca0	SetFlicker	CTCLight	__thiscall	void	2	CTCLight *,float	1	yes	accepted									
 00640cd0	SetInverted	CTCLight	__thiscall	void	2	CTCLight *,bool	1	yes	accepted									
-00640d00	RequestAppearanceUpdate	CTCLight	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+00640d00	FrameUpdate	CTCLight	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 00640df0	SetOverridden	CTCLight	__thiscall	void	2	CTCLight *,bool	1	yes	accepted									
 00640e60	SetLightDef	CTCLight	__thiscall	void	2	CTCLight *,CDefPointer<CLightDef_const_> *	1	yes	accepted									
 00640f00	CTCLight	CTCLight	__thiscall	undefined	2	CTCLight *,CThing *	0	yes	accepted									
@@ -23375,7 +23375,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007ec710	GlobalUpdate	CTCActionUseBed	__thiscall	void	2	CTCActionUseBed *,bool	1	yes	accepted									
 007ecd00	GetSubDef<CTavernDef>	CDefClassBase	__thiscall	bool	2	CDefClassBase *,CDefPointer<CAICreatureWillPowerIndicatorDef_const_> *	1	yes	accepted									
 007ece20	OnActionUse	CTCActionUseKickChicken	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007ece60	vfunc_32	CTCCarriedActionUseBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007ece60	OnActionUseInHand	CTCCarriedActionUseBase	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ecee0	OnActionUse	CTCCarriedActionUseLamp	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007ecfd0	CCreatureAction_DropWeapon	CCreatureAction_DropWeapon	__thiscall	undefined	2	CCreatureAction_AlertToPlayer *,CThingAICreature *	0	yes	accepted									
 007ed040	`scalar deleting destructor'	CCreatureAction_DropWeapon	__thiscall	void *	2	CLandscapeBackgroundPatch *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CLandscapeBackgroundPatch_vectordeletingdestructor_007ed040.cpp
@@ -23405,7 +23405,7 @@ address	name	module	calling_convention	return_type	parameter_count	parameter_typ
 007eddf0	OnActionUse	CTCCarriedActionUseWallMount	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007edee0	OnActionUseCommon	CTCCarriedActionUseTrophy	__thiscall	void	2	CTCCarriedActionUseTrophy *,CThing *	1	yes	accepted									
 007edfb0	OnActionUse	CTCCarriedActionUseTrophy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
-007edfd0	vfunc_32	CTCCarriedActionUseTrophy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
+007edfd0	OnActionUseInHand	CTCCarriedActionUseTrophy	unknown	undefined	0		0			discovered	gapscan			rtti-vtables.tsv				
 007edff0	Dtor_CCreatureActionBaseBase_007edff0	_global	__fastcall	void	2	allocator<std::pair<long,CMusicManager::CRegisteredMusicEntry>_> *,pair<long,CMusicManager::CRegisteredMusicEntry> *	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\DestvalstdallocatorstdpairlongCMusicManagerCRegisteredMusicEntrystdpairlongCMusi_CRegisteredMusicEntry_007edff0.cpp
 007ee010	CCreatureAction_UseSwitch	CCreatureAction_UseSwitch	__thiscall	undefined	3	CCreatureAction_AddRealObjectToInventory *,CThingCreatureBase *,CThingObject *	0	yes	accepted									
 007ee0a0	`scalar_deleting_destructor'	CCreatureAction_UseSwitch	__thiscall	void *	2	CEngineSubPrimitiveText *,uint	1	yes	accepted						PASS	PASS	RELOCATION_MATCH	D:\Documents\FableTLC\rebuild\src\compiled\00\7e\CEngineSubPrimitiveText_scalardeletingdestructor_007ee0a0.cpp

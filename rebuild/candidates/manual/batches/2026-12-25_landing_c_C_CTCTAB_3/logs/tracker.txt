@@ -1,0 +1,12 @@
+moves 9 expected 9
+
+MOVE	00640d00	agree_descriptive	->	agree_pdb	1	?FrameUpdate@CTCLight@@UAEXXZ
+MOVE	00640f80	split_fixable	->	agree_pdb	1	??1CTCLight@@UAE@XZ
+MOVE	00642670	agree_unverified	->	agree_pdb	1	??_GCTCLight@@UAEPAXI@Z
+MOVE	00705fe0	agree_unverified	->	agree_pdb	1	?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z
+MOVE	00706e00	split_fixable	->	agree_pdb	1	??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ
+MOVE	00709970	agree_unverified	->	agree_pdb	1	??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z
+MOVE	007eab90	split_fixable	->	agree_pdb	1	?OnActionUse@CTCActionUseBase@@UAEXAAVCThing@@@Z
+MOVE	007ece60	agree_unverified	->	agree_pdb	1	?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
+MOVE	007edfd0	agree_unverified	->	agree_pdb	1	?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

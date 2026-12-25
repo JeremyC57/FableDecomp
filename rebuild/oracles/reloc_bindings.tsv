@@ -19786,7 +19786,6 @@ __imp__GetCursorPos@4	014403a8	00ab5030
 ??_7CAGraphicAppearanceComponent@NGraphicAppearance@@6B@	0125a170	00640f00
 ??_7CTCLight@@6BCAGraphicAppearanceComponent@NGraphicAppearance@@@	0125a208	00640f00
 ??_7CTCLight@@6BCTCBase@@@	0125a194	00640f00
-?RegisterComponent@CTCGraphicAppearance@NGraphicAppearance@@QAEXPAVCAGraphicAppearanceComponent@2@@Z	004bd390	0077b250
 ?DrawStatBarOnLeft@CStatBar@NPlayerGui@@UAEXABVCEnginePrimitivePrepareInfo@@ABVCGraphicDataBank@@ABVC2DVector@@2ABVCRGBColour@@E_N@Z	00646762	00646dbd
 ?push_back@CMessageDeque@NPlayerGui@@QAEXABUSGuildSealMessage@2@@Z	00656e0c	0064e0da
 ?UnsheatheMeleeWeapon@CThingCreatureBase@@QAEXXZ	006649c0	00664a50
@@ -39012,14 +39011,12 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?Dtor@CTCGhostSword@@QAEXXZ	007c5660	007c66b0
 ?Dtor@CTCGold@@QAEXXZ	00686830	007cbea0
 ?Dtor@CTCGraphicAppearanceReplaceableMesh@@QAEXXZ	007a66f0	007a6df0
-?Dtor@CTCHeroAttachableAppearanceModifiers@@QAEXXZ	00706e00	00709970
 ?Dtor@CTCHeroCentreDoorMarker@@QAEXXZ	0077f5c0	0077fed0
 ?Dtor@CTCHeroOnlineScoreboard@@QAEXXZ	00562ff0	0056a740
 ?Dtor@CTCInventoryExperience@@QAEXXZ	0057846f	0057a28b
 ?Dtor@CTCInventoryMagic@@QAEXXZ	0072dbe0	0072dd30
 ?Dtor@CTCJackPillar@@QAEXXZ	00686830	00731a00
 ?Dtor@CTCLifeTimer@@QAEXXZ	00686830	007e5b10
-?Dtor@CTCLight@@QAEXXZ	00640f80	00642670
 ?Dtor@CTCLook@@QAEXXZ	00753290	00755460
 ?Dtor@CTCNoiseDef@@QAEXXZ	009fc550	0044f71b
 ?Dtor@CTCObjectAugmentations@@QAEXXZ	007676a0	0076c790
@@ -39238,7 +39235,6 @@ _POINT_CALL_FRIEND_DISTANCE	013bc3ac	009866c0
 ?MakeNoise@CThing@@QAEXABVCCharString@@@Z	00662110	007cc4d0
 ?ManageQuestCoreMarkers@CQ_NewOakValeIntroScript@NScript@@QAEXXZ	00dbe4e0	00dbde40
 ?MultipleStaticMeshesToDraw@NGlobalConsole@@3JA	013756f0	0077ba40
-?OnUseBase@CTCCarriedActionUseBase@@QAEXPAVCThing@@@Z	007eab90	007edfd0
 ?PackedBitMasks@@3PAKA	013979e8	00a62c90
 ?ParseEnum@CSymbolMap@@IAE_NAAVCStringParser@@@Z	009e55a0	009e5ad0
 ?PhaseOne@CQ_SecretPassageScript@NScript@@QAEXXZ	00df06a0	00deff60
@@ -47393,3 +47389,11 @@ _CODA_SourceStop@12	00c35c30	00c27a20
 ?UpdateTesselation@CLandscapeBackgroundPatch@@UAEXXZ	00be61b0	00be61b0
 ?OnPostRelocation@CLocalDetailPrimitiveRepeatedMesh@@UAEXXZ	00bf9b40	00bf9b40
 ?OnPostRelocation@CLocalDetailPrimitiveMeshZSpriteBatch@@UAEXXZ	00bf9b90	00bf9b90
+?FrameUpdate@CTCLight@@UAEXXZ	00640d00	00640d00
+??_GCTCLight@@UAEPAXI@Z	00642670	00642670
+??1CTCLight@@UAE@XZ	00640f80	00642670
+?HandleMessage@CTCHeroAttachableAppearanceModifiers@@UAEXABVCMessageBase@NTCMessages@@@Z	00705fe0	00705fe0
+??_GCTCHeroAttachableAppearanceModifiers@@UAEPAXI@Z	00709970	00709970
+??1CTCHeroAttachableAppearanceModifiers@@UAE@XZ	00706e00	00709970
+?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z	007ece60	007ece60
+?OnActionUseInHand@CTCCarriedActionUseTrophy@@UAEXAAVCThing@@@Z	007edfd0	007edfd0

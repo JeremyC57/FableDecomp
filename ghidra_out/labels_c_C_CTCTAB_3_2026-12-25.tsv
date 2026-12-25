@@ -1,0 +1,4 @@
+address	name	evidence
+00640d00	CTCLight::FrameUpdate	slot 9 of the CTCLight table 0x0125A194; FableWin.pdb ?FrameUpdate@CTCLight@@UAEXXZ
+007ece60	CTCCarriedActionUseBase::OnActionUseInHand	slot 32 of the CTCCarriedActionUseBase table 0x0123F894; FableWin.pdb ?OnActionUseInHand@CTCCarriedActionUseBase@@UAEXAAVCThing@@@Z
+007edfd0	CTCCarriedActionUseTrophy::OnActionUseInHand	slot 32 of the CTCCarriedActionUseTrophy table 0x0123FEF4; the class record in FableWin.pdb has the virtual function OnActionUseInHand(CThing &)

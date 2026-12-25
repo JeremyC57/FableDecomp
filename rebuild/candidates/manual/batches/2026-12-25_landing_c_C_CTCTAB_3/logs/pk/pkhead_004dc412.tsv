@@ -1,0 +1,4 @@
+# leaf ??_GCTCCarriedActionUseGoldBag@@UAEPAXI@Z  source_a=yes  
+NOADDR	NOADDR	-	-	pickany	5	-	n	n	??1CTCCarriedActionUseBase@@UAE@XZ
+EQ	EQ	004dad52	b	pickany	24	24	n	n	??0CTCCarriedActionUseGoldBag@@QAE@AAVCThing@@@Z
+NOADDR	NOADDR	-	-	strong	27	-	n	n	?MakeOne@?A0xe0de61dc@@YAPAXAAVCThing@@@Z

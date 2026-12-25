@@ -13,11 +13,15 @@
 // Layout (retail = PDB CTCLight 0x4C with 12-byte STLport vectors, 0x44): PLightInfo +0x10, PLightDef +0x18, Active/Overridden
 // +0x1C/+0x1D, AccumilativeFlickerFactor/OldAccumilativeFlickerFactor +0x20/+0x24, Initialised +0x28, FlareSprites +0x2C, Lights +0x38.
 // Shape: init-list in declaration order; the vectors as the STLport _Vector_base + _STLP_alloc_proxy model (places `lea edi`); the zeroes share eax, the 1.0f pair edx; the body registers then calls GetSubDef(&PLightDef).
+#define FABLE_RETAIL_CAGRAPHICAPPEARANCECOMPONENT_INLINE
 #define FABLE_RETAIL_CTCBASE
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
 struct CLightInfo;
 #include "engine/CCountedPointer.h"
+#include "engine/NGraphicAppearance_CAGraphicAppearanceComponent.h"
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+namespace NGraphicAppearance { class CGraphicAppearanceDrawInfo; class CTCGraphicAppearance; }
 class CDefClassBase;
 class CLightDef;
 // Naming (NF438 gen, 2026-11-25): callee-only rebind of this row's calls to their PDB spellings (T1 tracker; the target
@@ -28,10 +32,6 @@ class CPrimitive;
 class CAGraphicAppearanceComponent;
 class CTCGraphicAppearance { public:
     void RegisterComponent(NGraphicAppearance::CAGraphicAppearanceComponent&);   // 0x004BD390
-};
-class CAGraphicAppearanceComponent { public:               // vtable 0x0125A170
-    virtual void OnAppearanceDraw();
-    CAGraphicAppearanceComponent() { }
 };
 }
 struct CThingDefHolder;
@@ -68,7 +68,20 @@ template <class T> struct CVectorBase {             // STLport _Vector_base<T, a
 template<class T> struct CPtrVector : CVectorBase<T*> {   // STLport vector<T*> (12 bytes)
     CPtrVector() : CVectorBase<T*>(CAllocator<T*>()) { }
 };
-class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent { public:   // vtables 0x0125A194 / 0x0125A208
+class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceComponent {
+// Virtual functions as retail declares them (FableWin.pdb class record, one PDB).
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual ~CTCLight();
+    virtual void OnAppearanceClear();
+    virtual bool OnAppearanceDraw(NGraphicAppearance::CTCGraphicAppearance &, const NGraphicAppearance::CGraphicAppearanceDrawInfo &);
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+    virtual bool IsComponentSerialisable() const;
+    virtual void OnSerialise(CPersistContext &, bool);
+ public:   // vtables 0x0125A194 / 0x0125A208
     CCountedPointer<CLightInfo>     PLightInfo;             // +0x10
     CDefPointer<const CLightDef>    PLightDef;              // +0x18
     bool  Active;                                           // +0x1c
@@ -79,8 +92,6 @@ class CTCLight : public CTCBase, public NGraphicAppearance::CAGraphicAppearanceC
     CPtrVector<NGraphicAppearance::CPrimitive> FlareSprites;   // +0x2c
     CPtrVector<NGraphicAppearance::CPrimitive> Lights;         // +0x38
     CTCLight(CThing& thing);
-    virtual ~CTCLight();
-    virtual void OnAppearanceDraw();
 };
 
 CTCLight::CTCLight(CThing& thing)

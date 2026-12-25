@@ -17,9 +17,27 @@ enum EWallMountEffectsConfirmationType {
     CONFIRMATION_EFFECT = 1,
     CONFIRMATION_REMOVE = 2
 };
+#ifdef FABLE_RETAIL_VT_CTCWALLMOUNTEFFECTS
+class CCharString; class CPersistContext; enum ETCInterfaceType;
+#endif
 class CTCWallMountEffects : public CTCBase {
+#ifdef FABLE_RETAIL_VT_CTCWALLMOUNTEFFECTS
+// Off by default. Every virtual function of the class, in the order of the FableWin.pdb class record. Declarations only.
 public:
+    CTCWallMountEffects(CThing &);
+public:
+    virtual ETCInterfaceType GetInterfaceType() const;
+    virtual CCharString GetClassTypeName() const;
+    virtual void FrameUpdate();
+    virtual bool HasFrameUpdate() const;
+    virtual void OnInitialActivate();
+    virtual void OnSerialise(CPersistContext &, bool);
+    virtual bool IsComponentSerialisable() const;
+#endif
+public:
+#ifndef FABLE_RETAIL_VT_CTCWALLMOUNTEFFECTS
     virtual void FrameUpdate();                                          // slot 9, 0x007DF770 ?FrameUpdate@CTCWallMountEffects@@UAEXXZ
+#endif
 private:
     void DoEffect();                                                     // 0x007DF6A0 ?DoEffect@CTCWallMountEffects@@AAEXXZ
     CDefPointer<const CWallMountEffectsDef> PDef;                        // +0x0c
@@ -28,5 +46,5 @@ private:
     long FrameEffectLastUsed;                                            // +0x1c
     bool ObjectWasGamePersistant;                                        // +0x20
 };
-FABLE_STATIC_ASSERT(sizeof(CTCWallMountEffects) == 0x24);
+FABLE_STATIC_ASSERT_AT(31, sizeof(CTCWallMountEffects) == 0x24);
 #endif
