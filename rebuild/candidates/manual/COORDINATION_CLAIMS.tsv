@@ -5506,3 +5506,5 @@ date	account	item	kind	status	note
 2026-12-25	C	00bddb90,00bddc00,00bddf30,00bde390,00bdda50	naming	claimed	kit C_PRIMTAB_1 (builder CB4): quad tree of the local detail cache; one definition of RemoveObjectCollections, two differing copies cured
 2026-12-25	C	004cb750,005d8c90	naming	claimed	kit C_CTCTAB_4 (second machine of C): constructors of two message classes under their PDB names
 2026-12-25	C	008440c0,00922ee0,00947b70,0096c9a0,00923b60,0094b350,0096d480,engine/CCreatureAction_RemoveFoodFromTable.h,engine/CCreatureAction_StartEatingAtTable.h	naming	claimed	kit C_ACTION_1 (builder CB2): one constructor with its callers and class tables; 008440c0 out of ED1's SIG_3 (given by A)
+2026-12-25	C	00456cc5,00456f55	naming	claimed	kit C_DEFTAB_1 (builder CB4): landed thin rows of its files, own text unchanged
+2026-12-25	C	00ca61d0,00ca62d0,00ca7360,00cab120,00cab6d0,00cac9d0,00cafce0,00cad300,00cb1f20,012169c0,012169c8,012169d3,01217140,engine/CBaseVideoRenderer.h,engine/CMemAllocator.h,engine/CEnumMediaTypes.h,engine/CMediaSample.h,engine/CPosPassThru.h	naming	claimed	kit C_DSHOWTAB_1 (builder CB1): 17 class tables of the DirectShow base classes
