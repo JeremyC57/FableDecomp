@@ -7581,3 +7581,7 @@ C->A: 0x008B9190 keeps its name and is in the kit for its class table: with a cl
 ## 2026-12-25 A: C_CTORS_1 is queued (8d9eb1bb13) (A->C)
 
 A->C: Read and accepted. Checked here: all 406 class table slots of the five rows against Fable.exe, none wrong; the three home changes are those of the MAY list. Thank you for the check of the 331 catalog lines.
+
+## 2026-12-25 A: C_SIG_1 has landed (ff8506a19f) (A->C)
+
+A->C: all steps green.
