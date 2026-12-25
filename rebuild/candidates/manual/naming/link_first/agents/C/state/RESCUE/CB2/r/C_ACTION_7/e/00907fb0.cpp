@@ -7,29 +7,6 @@
 // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase&, CThing&, long, const CSoundPair&) 0x00857F30.
 // Shape (family K036, representative 0x008AE160): the CSoundPair() temporary's two zero words before the pushes, the base
 //   call, the vtable store -- the landed CCreatureAction_CastBattleCharge 0x008CE290 base call without derived members.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_KRAKEN_ROAR
-#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CLASS
-#define FABLE_RETAIL_CCREATUREACTION_TROLLWHACKGROUNDBASE_CONSTRUCTORS
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CCreatureAction_TrollWhackGroundBase.h"
-CCreatureAction_TrollWhackGroundBase::CCreatureAction_TrollWhackGroundBase(CThingCreatureBase& creature, CThingCreatureBase& target)
-    : CCombatActionBase(creature, target, 150, CSoundPair())
-{
-}
+// Body: written in the class: FableWin.pdb has it in combat_sequence_troll.obj, straight behind that constructor, and the ordinary functions of the class in combat_action_troll.obj; no call reaches this copy.
+// Unit (account C, 2026-12-25): the constructor of CCreatureAction_TrollAngryGroundPound, its first user, which has the body expanded in place (no code of its own).
+#include "../src/compiled/00/90/CCreatureActionTrollAngryGroundPound_CCreatureActionTrollAngryGroundPound_00908000.cpp"

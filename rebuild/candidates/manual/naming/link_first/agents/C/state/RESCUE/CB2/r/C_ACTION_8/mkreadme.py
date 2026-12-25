@@ -73,7 +73,7 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ht}
 **Right name against the old home name.** The rows call two constructors of CCombatActionBase by their PDB names: 0x00857F30 `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z` and 0x00857E40 `??0CCombatActionBase@@IAE@J@Z`. The homes still have old names; C_SIG_4 gives them these.
 
-**Tests.** TESTS?
+**Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]

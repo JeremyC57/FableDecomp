@@ -38,3 +38,4 @@
 0096d480	?CCreatureAction_StartEatingAtTable_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z	??_GCCreatureAction_StartEatingAtTable@@UAEPAXI@Z	0096d480
 0066a4f0	?DestVal_Music_B@@YIXPAUObj@@PAX@Z	??1CCombatAction_GenericStrikeResponseBase@@UAE@XZ	0066a4f0
 0066a510	?DestroyMembers@CObject_0066a510@@QAEXXZ	??1CCombatAction_GenericStrikeResponse@@UAE@XZ	0066a510
+008f4d00	??0CCreatureAction_DragonFlight@@QAE@PAVCThingCreatureBase@@PAVCThing@@ABVCCharString@@@Z	??0CCreatureAction_DragonFlight@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z	008f4d00

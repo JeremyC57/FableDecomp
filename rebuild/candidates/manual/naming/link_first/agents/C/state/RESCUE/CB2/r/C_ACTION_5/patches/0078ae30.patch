@@ -1,8 +1,8 @@
 diff --git a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
-index d27b703..f936100 100644
+index d27b703..7ddcc46 100644
 --- a/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
 +++ b/rebuild/src/compiled/00/78/CCreatureActionHeroLoadRangedWeapon_CCreatureActionHeroLoadRangedWeapon_0078ae30.cpp
-@@ -12,67 +12,35 @@
+@@ -12,67 +12,36 @@
  //   CBaseIntelligentPointer::SetPItem(CBaseObject*) 0x00A01B90.
  // Shape: the landed BanditKingChangeWeapons constructor (0x008C7F60) with end time 1.0f, then two inline
  //   CIntelligentPointer<T>(T*) member constructors (base ctor, own vtable, SetPItem).
@@ -28,6 +28,7 @@ index d27b703..f936100 100644
 +#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
 +#define FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_RTTI_DECLS
 +#define FABLE_RETAIL_CCREATUREACTION_HEROLOADRANGEDWEAPON_CONSTRUCTORS
++#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

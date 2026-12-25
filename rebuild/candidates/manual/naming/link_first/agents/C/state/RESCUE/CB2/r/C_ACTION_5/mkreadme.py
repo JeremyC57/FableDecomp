@@ -75,11 +75,16 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ht}
 **Right name against the old home name.** The rows call the constructor of CCreatureActionBase 0x00693B30 by its PDB name `??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z`, as at HEAD. The home still has an old name; C_SIG_3 gives it this one.
 
+**Three callers join because they used an old name.** 0x007ED560 calls the constructor 0x007ED450, which gets its PDB name here. 0x0092A8A0 and 0x0092B3E0 call 0x00718710 and named it `??0CCreatureAction_AimMissileWeapon@@QAE@PAVCThingCreatureBase@@@Z`. AimMissileWeapon is a real class too, so the evidence for the other name: 0x00718710 stores the class table 0x012656A4, whose RTTI name is CCreatureAction_ReloadMissileWeapon, and `??0CCreatureAction_ReloadMissileWeapon@@QAE@AAVCThingCreatureBase@@@Z` is in Ego_r.pdb and FableWin.pdb. The home already has this name; the two rows take the class from the shared header now.
+
+**0x0084B500 joins as a thin row.** It is the deleting destructor of CCreatureAction_ActivateQuest, slot 0 of the table 0x012752C4. At HEAD its own file makes it through a helper that copies an object, and so the object also holds a second copy of the copy constructor 0x0084C900, which its own row defines strongly. It includes the file of the constructor 0x00843F50 now, whose object writes the table and makes the deleting destructor with Fable.exe's bytes; the helper is gone.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- The other tables of the group ACTION are in C_ACTION_1, C_ACTION_2, C_ACTION_3, C_ACTION_6, C_ACTION_7, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
+- 0x0092A8A0 and 0x0092B3E0 write the one-slot table of CIntelligentPointer<const CThing> (0x01237F1C) under the name of a local class, CIntelligentPointerConstThing, as at HEAD. It is part of the old spelling of AIAction_LookAtThing in these rows and goes together with that name.
+- The other tables of the group ACTION are in C_ACTION_1, C_ACTION_2, C_ACTION_3, C_ACTION_6, C_ACTION_7 to C_ACTION_10, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions
 [body]

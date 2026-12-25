@@ -1,0 +1,36 @@
+diff --git a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_CCreatureActionWaspQueenDie_008c5b30.cpp b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_CCreatureActionWaspQueenDie_008c5b30.cpp
+index 53b5101..80c3874 100644
+--- a/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_CCreatureActionWaspQueenDie_008c5b30.cpp
++++ b/rebuild/src/compiled/00/8c/CCreatureActionWaspQueenDie_CCreatureActionWaspQueenDie_008c5b30.cpp
+@@ -3,6 +3,7 @@
+ // Retail: Fable.exe (TLC, VC7.1) @ 0x008C5B30. FableWin.pdb has the name (one PDB) and takes the function from combat_action_scorpion.obj, right behind
+ //   its first user CCreatureAction_WaspQueenDeath::FinishAction: an inline constructor of the class. The unnamed-namespace helper creates an object, so
+ //   the compiler writes the constructor (the helper is internal, no address).
++// Class (account C, 2026-12-25): the shared header in place of the local class; the class table has retail's whole list.
+ 
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_BASE_OBJECT
+@@ -49,22 +50,8 @@
+ #include "engine/CCombatActionBase.h"
+ #include "engine/CSoundPair.h"
+ #include "engine/CTCPhysicsBase.h"
++#include "engine/CCreatureAction_WaspQueenDie.h"
+ 
+-class CCreatureAction_WaspQueenDie : public CCombatActionBase {        // retail sizeof 0x118, vtable 0x01280D84 (no shared header)
+-public:
+-    CCreatureAction_WaspQueenDie(CThingCreatureBase& creature, long loop_num)   // FableWin.pdb inline ctor
+-        : CCombatActionBase(creature, 250, CSoundPair())
+-        , LoopNum(loop_num)
+-    {
+-    }
+-    virtual void FrameUpdate();                                          // 0x008C3F20
+-    virtual void Initialise();                                           // 0x008C3E50
+-    virtual CCreatureActionBase* Clone() const;                          // 0x008C5E90
+-    virtual bool HasFrameUpdate() const;                                 // 0x008C5B70
+-    virtual void FinishAction();                                         // 0x008C5370
+-protected:
+-    long LoopNum;                                                        // +0x114 (Ego_r.pdb +0x12c)
+-};
+ 
+ namespace {
+ CCreatureActionBase* CreateWaspQueenDie(CThingCreatureBase& creature, long loop_num)

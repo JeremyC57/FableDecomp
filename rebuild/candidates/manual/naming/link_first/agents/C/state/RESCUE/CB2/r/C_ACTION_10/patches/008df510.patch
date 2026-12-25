@@ -1,0 +1,22 @@
+diff --git a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
+index d4e1694..4855a69 100644
+--- a/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
++++ b/rebuild/src/compiled/00/8d/NCreatureModeCModeScorpionKingTailPlunge_Recover_008df510.cpp
+@@ -121,7 +121,7 @@ class CCombatActionBase { public:                      // retail sizeof 0x114
+ };
+ class CCreatureAction_ScorpionTailWithdraw : public CCombatActionBase { public:   // retail sizeof 0x120
+     C3DVector TargetPos;                        // +0x114 (retail sizeof 0x120; Ego_r +0x12C of 0x138)
+-    CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase* creature, CThing* target);   // 0x008E45B0
++    CCreatureAction_ScorpionTailWithdraw(CThingCreatureBase& creature, CThingCreatureBase& target);   // 0x008E45B0
+ };
+ 
+ struct CModeBase {
+@@ -157,6 +157,6 @@ void CModeScorpionKingTailPlunge::Recover()
+             CTCDParticleEmitter::Create(effectType, *(&TailPos), false);
+     }
+     PCreature->GetTCIfPresent<CTCBoss>(0xad)->ClearEffects();
+-    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(PCreature, PTarget.GetPItem()))));
++    PCreature->SetCurrentAction(*reinterpret_cast<CCreatureActionBase const*>(&(CCreatureAction_ScorpionTailWithdraw(*PCreature, *reinterpret_cast<CThingCreatureBase*>(PTarget.GetPItem())))));
+ }
+ }
+\ No newline at end of file

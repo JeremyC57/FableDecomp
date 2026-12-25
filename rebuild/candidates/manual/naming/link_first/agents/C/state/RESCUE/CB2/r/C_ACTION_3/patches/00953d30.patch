@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_Clone_00953d30.cpp b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_Clone_00953d30.cpp
-index 57704e4..96417f0 100644
+index 57704e4..f7faac1 100644
 --- a/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_Clone_00953d30.cpp
 +++ b/rebuild/src/compiled/00/95/CCreatureActionDragonFireBlastLeft_Clone_00953d30.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index 57704e4..96417f0 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00953D30, oracle length 47 bytes.
  // Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
  //        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
-@@ -7,18 +8,37 @@
+@@ -7,18 +8,36 @@
  // Virtual clone of a class that adds no data to its base: the implicit copy constructor is
  // inlined as the base copy constructor @ 0x00953D60 plus this class's vtable store
  // (0x0129422C, named through rtti-vtables.tsv). sizeof = 0x124. One of 196 bodies of this shape.
@@ -47,7 +47,6 @@ index 57704e4..96417f0 100644
 +#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE
 +#define FABLE_RETAIL_CENGINEPRIMITIVEHANDLE_DTOR
 +#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTBASE_CONSTRUCTORS
-+#define FABLE_RETAIL_CCREATUREACTION_DRAGONFIREBLASTLEFT_CONSTRUCTORS
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

@@ -30,6 +30,8 @@ HN=[l.rstrip('\n').split('\t') for l in open(M+'HAND0.tsv') if l.strip()]
 ren='| Row | Name before | Name now |\n|---|---|---|\n'+''.join('| %s | `%s` | `%s` |\n'%(u(q[0]),q[1],q[2]) for q in HN)
 sw,new=swlist.swl('C_ACTION_10'); g=collections.OrderedDict()
 def what(h,s):
+    if s.endswith('_JUMP_HELPER'): return 'a member function JumpIntoSky with the first part of DisappearJump; 0x0096AF60 has it expanded in place'
+    if s.endswith('_UNSHEATHEDEFAULTWEAPON_DECL'): return 'declares CThingCreatureBase::UnsheatheDefaultWeapon'
     if '_VT_' in s: return 'the whole list of virtual functions, in the order of the FableWin.pdb class record; declarations only'
     if s.endswith('COPYCTOR') or s.endswith('COPY_CTOR'): return 'declares the copy constructor'
     if s.endswith('INLINE_CTOR'): return 'the constructor with its body in the class'
@@ -73,10 +75,15 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ht}
 **Right name against the old home name.** The rows call two constructors of CCombatActionBase by their PDB names: 0x00857F30 `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z` and 0x00857E40 `??0CCombatActionBase@@IAE@J@Z`. The homes still have old names; C_SIG_4 gives them these.
 
-**Tests.** TESTS?
+**One constructor changes from strong to pick-any (HOME_CHANGE.tsv), with the agreement of account A (their MAY list, 734efb7f47):** 0x0096C010, CCreatureAction_WhisperJumpIntoSky. In Fable.exe it stands between 0x0096BFF0 and 0x0096C070, where only class-body and compiler-made functions stand. 0x0096AF60 has it expanded in place, and the object of 0x0096AF60 writes it as pick-any with Fable.exe's bytes, so the row is a thin row of that file.
+
+**A helper with a plain name.** 0x0096AF60 keeps the member function JumpIntoSky, the first part of DisappearJump, that the row had at HEAD. No PDB has it; the order of the blocks in Fable.exe needs a function there. It is declared in the shared header behind a switch now.
+
+**Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
+- The table 0x012960C4 (CCreatureAction_IceTrollIcicleAttack) stays short in 0x009621F0, which writes it too. On the shared header the function differs from Fable.exe in all four forms that were tried, so the row stays as at HEAD and is not in the kit. 0x00962920 has the whole table.
 - The other tables of the group ACTION are in C_ACTION_1 to C_ACTION_9, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions

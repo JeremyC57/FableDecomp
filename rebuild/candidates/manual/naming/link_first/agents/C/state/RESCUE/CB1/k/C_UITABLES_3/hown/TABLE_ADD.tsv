@@ -1,3 +1,0 @@
-delete	?Initialise@CSprite@@QAEXXZ	0041a8d0	0055c560	C_UITABLES_3: its only binder 0x0055C560 is respelt
-delete	?g_mousePositionX@@3MA	013b8ad8	0055c560	C_UITABLES_3: its only binder 0x0055C560 names GPosition now
-delete	?g_mousePositionY@@3MA	013b8adc	0055c560	C_UITABLES_3: the address is GPosition + 4; its only binder 0x0055C560 names GPosition now

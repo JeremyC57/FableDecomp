@@ -10,29 +10,6 @@
 // Shape (family K041, representative 0x008C38B0): the landed H030 combat-action constructors (e.g. 0x008CA5A0) with the
 //   owner-only base constructor: the literal converts to a CCharString temporary first, the CSoundPair comes back through
 //   the hidden pointer, the string dies after the base call, then the vtable store.
-// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
-#define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BASE_OBJECT
-#define FABLE_RETAIL_DEF_CLASS_BASE
-#define FABLE_RETAIL_CTHING
-#define FABLE_RETAIL_CTHINGPHYSICAL
-#define FABLE_RETAIL_CTHINGGAMEOBJECT
-#define FABLE_RETAIL_CTHINGCREATUREBASE
-#define FABLE_RETAIL_CINTELLIGENTPOINTER
-#define FABLE_RETAIL_CCOUNTEDPOINTER
-#define FABLE_RETAIL_C3DVECTOR
-#define FABLE_RETAIL_CCREATUREACTIONBASE
-#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
-#define FABLE_RETAIL_KRAKEN_ROAR
-#define FABLE_RETAIL_CCREATUREACTION_DRAGONHOVEROUTOF_VIRTUAL_MODEL
-#define FABLE_RETAIL_CCREATUREACTION_DRAGONHOVEROUTOF_CONSTRUCTORS
-#include "fable_string.h"
-#include "stlport/fable_containers.h"
-#include "engine/CThingCreatureBase.h"
-#include "engine/CCreatureActionBase.h"
-#include "engine/CCombatActionBase.h"
-#include "engine/CCreatureAction_DragonHoverOutOf.h"
-CCreatureAction_DragonHoverOutOf::CCreatureAction_DragonHoverOutOf(CThingCreatureBase& creature)
-    : CCombatActionBase(creature, 250, GetSoundPair(creature, "SWORD_SWING"))
-{
-}
+// Body: written in the class: FableWin.pdb has it in ai_state_group_dragon.obj, straight behind its first user CAIStateGroup_JackDragon::UpdateHover, and the ordinary functions of the class in combat_action_dragon.obj; no call reaches this copy.
+// Unit (account C, 2026-12-25): the file of CAIStateGroup_JackDragon::UpdateHover 0x00951FB0, its user, which has the body expanded in place (no code of its own).
+#include "../src/compiled/00/94/CAIStateGroupJackDragon_IsTargetOnATower_0094fbb0.cpp"

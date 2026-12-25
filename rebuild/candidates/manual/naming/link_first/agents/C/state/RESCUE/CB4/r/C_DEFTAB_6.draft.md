@@ -8,7 +8,45 @@ Account C kit (builder CB4), built from the edits of orders 1 and 2 of the list 
 
 1. **Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x01230BA0 `CDefPointeeBase` | 10 | 2 slots, 1 wrong, 1 unnamed | right | 0x00431BE0 0x00431DD0 0x00432E00 0x0044C0C0 0x004663E7 0x0046642A 0x004D405A 0x004D8427 0x004E2DE7 0x004E32C2 0x004E9C39 0x004EAC30 0x004EAC59 0x004EAF7E 0x004EAFA7 0x004EB864 0x004EB8A1 0x004ED161 0x004ED953 0x004EDA32 0x004EDB3E 0x004EDC9B 0x004EDF0A 0x00625160 0x006301A0 0x00630350 0x007D10C0 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 0x007D7A00 0x00F25CB0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 0x00F2D270 0x00F2D6E0 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
+| 0x01230BCC `CDefClassBase` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 0x0044C0C0 0x004E2DE7 0x004E32C2 0x004EDA32 0x00625160 0x00630350 0x007D10C0 0x007D10F0 0x007D24F0 0x007D26E0 0x007D7A00 |
+| 0x01230CBC `CParentDefClassBase` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 0x00625160 0x00630350 0x007D7A00 |
+| 0x01230F54 `NUISystem::CUIIconsDef` | 25 | 1 slot | right | 0x00431BE0 0x00431DD0 0x00432E00 |
+| 0x01231D54 `CSubDefClassBase` | 25 | 1 slot | right | 0x0044C0C0 0x004663E7 0x0046642A 0x004D8427 0x004E2DE7 0x004E32C2 0x004E9C39 0x004EAC30 0x004EAC59 0x004EAF7E 0x004EAFA7 0x004EB864 0x004EB8A1 0x004ED161 0x004ED953 0x004EDA32 0x004EDB3E 0x004EDC9B 0x004EDF0A 0x007D10C0 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 0x00F2D270 |
+| 0x0123543C `NSpeechGainManager::CDialogueLayerDef` | 25 | 1 slot, 1 unnamed | right | 0x004663E7 0x0046642A |
+| 0x012354A4 `CResource` | 10 | 1 slot | right | 0x004E2DE7 0x004E32C2 0x007D24F0 |
+| 0x012354D0 `CIVCountedPointeeBase` | 2 | not written | right | 0x007D24F0 |
+| 0x0123B644 `CShopItemDef` | 25 | 1 slot, 1 unnamed | right | 0x004D405A 0x004D8427 0x004E9C39 0x004ED161 |
+| 0x0124258C `CTavernGameCardBaseDef` | 25 | 1 slot | not written | 0x004E2DE7 |
+| 0x0124273C `CRumbleDef` | 25 | 1 slot | not written | 0x004E32C2 |
+| 0x012437D4 `CPrizeScoreDef` | 25 | 1 slot, 1 unnamed | right | 0x004EAC30 0x004EAC59 0x004ED953 0x004EDA32 0x004EDB3E 0x004EDC9B 0x007D10C0 |
+| 0x0124383C `CShoveHaPennyRegionDef` | 25 | 1 slot, 1 unnamed | right | 0x004EAF7E 0x004EAFA7 0x007D10F0 0x007D22F0 0x007D2370 0x007D23B0 0x007D24F0 0x007D26E0 |
+| 0x012438A4 `CMultiStaticMeshEntryDef` | 25 | 1 slot, 1 unnamed | right | 0x004EB864 0x004EB8A1 0x004EDF0A |
+| 0x01243A44 `CCardDef` | 25 | 1 slot, 1 unnamed | right | 0x007D7A00 |
+| 0x0125871C `NUISystem::CUIStateDef` | 31 | 1 slot, 1 unnamed | 25 slots | 0x00625160 0x00630350 |
+| 0x01259F8C `NUISystem::CUIDef` | 25 | 2 slots, 1 wrong, 1 unnamed | right | 0x006301A0 |
+| 0x012FB288 `CArenaRoundDef` | 25 | 1 slot | right | 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 |
+| 0x012FB2F0 `CArenaWaveDef` | 25 | 1 slot, 1 unnamed | right | 0x00F25CB0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 |
+| 0x012FB430 `CHeroSoulsRoundDef` | 25 | 1 slot | right | 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
+| 0x012FB498 `CHeroSoulsWaveDef` | 25 | 1 slot | right | 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 |
+| 0x012FB598 `CPersistContext_TransferableVectorOfSubComponents<class CArenaWaveDef>` | 5 | 5 slots, 4 unnamed | right | 0x00F25CB0 0x00F27EA0 0x00F28010 0x00F28030 0x00F28050 0x00F28080 0x00F28550 |
+| 0x012FB5AC `CPersistContext_TransferableVectorOfSubComponents<class CHeroSoulsWaveDef>` | 5 | 5 slots, 4 unnamed | right | 0x00F28610 0x00F28780 0x00F287A0 0x00F287C0 0x00F287F0 0x00F28D90 |
+| 0x012FB778 `CFeatDef` | 25 | 1 slot, 1 unnamed | right | 0x00F2D270 |
+| 0x01301C68 `CPersistContext_TransferableVectorOfSubComponents<class CArenaRoundDef>` | 5 | 5 slots, 4 unnamed | right | 0x00F2D6E0 0x00F349F0 0x00F34B60 0x00F34B80 0x00F34BA0 0x00F34BD0 0x00F35170 |
+| 0x01301C7C `CPersistContext_TransferableVectorOfSubComponents<class CHeroSoulsRoundDef>` | 5 | 5 slots, 4 unnamed | right | 0x00F2D6E0 0x00F351F0 0x00F35360 0x00F35380 0x00F353A0 0x00F353D0 0x00F35970 |
+
+4 more tables have every slot right, as at HEAD.
+
+These 4 tables stay as they are at HEAD: the rows model the class with fewer virtual functions than it has (or with one more), so the table in the object is not the one of Fable.exe. No table is worse than at HEAD, and none is new. "Unnamed" is a slot whose name leads to no landed function. They are open work of the kits that give each class its whole virtual list:
+
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x0124C5E0 `CPersistContext_TransferableVector<float>` | 6 | 4 slots | 4 slots | 0x00F2D6E0 |
+| 0x01301C1C `CPersistContext_TransferableVector<class CDefString>` | 4 | 4 slots, 3 unnamed | 4 slots, 3 unnamed | 0x00F2D6E0 |
+| 0x01301C40 `CPersistContext_TransferableVectorOfSubComponents<class CFireHeartPatternDef>` | 5 | 5 slots, 5 unnamed | 5 slots, 5 unnamed | 0x00F2D6E0 |
+| 0x01301C54 `CPersistContext_TransferableVectorOfSubComponents<class CFeatDef>` | 5 | 5 slots, 1 unnamed | 5 slots, 1 unnamed | 0x00F2D6E0 |
 
 2. **0x006250B0 and 0x00625160 were on the list by mistake.** The table 0x0125871C (`NUISystem::CUIStateDef`) has 25 slots, not 26. The word behind slot 24 is the start of the text L"Prerequisites" at 0x01258780, which code refers to by that address. Both rows write the whole table at HEAD already, and 0x006250B0 is not in the kit. 0x00630350 did not: it wrote the table under the global name `CUIStateDef` with one slot, and is cured here. With its real name it met a second constructor of the class in the object of 0x00625160, the deleting destructor; that row is a thin row on 0x00630350 now, and its test takes the constructor from the row and checks the same as before.
 
@@ -168,7 +206,9 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+| Rows | Predicted | Now | Cause |
+|---|---|---|---|
+| 0x007D26E0 | no line | split_unknown->split_fixable | the own name is a PDB name; a caller outside the kit still has an old name: 0x007D2740 |
 
 **Open, as at HEAD.** Nine landed callers outside the kit still use a stand-in name, as at HEAD (every call in Fable.exe was looked up in the landed objects): 0x004E9AD3, 0x004E9C63, 0x004ED353 and 0x004ED437 for 0x004E9C39 (`_Construct` with one template parameter), 0x004EAAD0, 0x004EACBB and 0x004EDDF9 for 0x004EAC30, 0x004EAE1E for 0x004EAF7E, and 0x007D2740 for 0x007D26E0 (`resize`). They are vector functions with local container classes and stand in later kits for the vector functions (`OPEN_CALLERS.tsv` lists each with its home, both names and the kit). `CCardPositionsDef` (0x004EBDF1, 0x004EBE96, 0x004F9DF8, table 0x012439DC) stays as it is: in 0x004F9DF8, which calls the destructor out of line, VC7.1 also calls it in the copy of the deleting destructor (28 bytes for 38). The wrapper table 0x012CCC50 of `CFireHeartPatternDef` stays short in 0x00F342B0: with the shared class that row keeps its bytes only in a form that adds three unused copies which differ. Its four wrapper functions 0x00F33D00, 0x00F33D20, 0x00F33D40 and 0x00F33D70 keep their landed names until then. 0x00F344C0, the default constructor of `CFeatDef`, still writes the table 0x012FB778 with a class of its own: Fable.exe expands the constructor of `CSubDefClassBase` in it and calls that of `CDefClassBase`. With the shared classes the object then holds a new unused copy of 0x0044C0C0 that differs (18 bytes for 29); the two forms that give the right copy expand both constructors, and the function has 56 bytes for 39.
 

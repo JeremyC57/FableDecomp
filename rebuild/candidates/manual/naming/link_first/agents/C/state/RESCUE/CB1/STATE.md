@@ -465,3 +465,9 @@ pk tool: v12/pk/slots.py TABLE N = slots with home names; hand kit _4 needs home
 C_UITABLES_3, C_DSHOWTAB_1, C_PKTABLES_1, C_UITABLES_4, then the other table kits. Kits or parts that correct no wrong table wait until all tables are done:
 C_SYSTEM_LIST_1, C_BANK_LISTS_2, rows of R1_HEADERS_1 / C_EVENT_LISTS_1 / C_ATMOS_1 that no table row needs (cut when reached, send main the new row numbers then).
 When C_PKTABLES_1 is in its gate: tell main (it then gives table kits of CB4, hand-over at the top of lanes/CB4/STATE.md).
+- (main, 25 Dec 09:55) local_models REVIEW 'also in engine/X.h': the row takes that header; keep the local class only if bytes/tables fail, README says so
+## 25 Dec 10:00 UTC
+- C_UITABLES_3 GATES_PASS, stored c3a1f95c08; waits for landing by A. C_UITABLES_4 (15 rows, 00689df0 in) builds after _3 is on origin (its CEditBox.h edits _3's text: v12/u4/inc/engine/NUISystem_CEditBox.h; patch to be recut with mkpatch then).
+- Order: C_DSHOWTAB_1 (building in W since 09:45), C_UITABLES_4, C_PKTABLES_1 (closed, ~146 rows), C_SOUNDMGR_1 (0129d2c4 CSoundManagerLH 54 slots, 0129d2b4 CLHFileManager; rows 00a3ede0 00a3ef00 00a41a50; 00a3ef00 with CBBBSoundAllocator.h done in v12/pkb/src).
+- C_PKTABLES_4 draft in v12/pk4 (own.py EQUAL: queue rows + CInstance 00c39130 + channels + mailbox ctors 00c39290.. ; writer stream 00c08d20 00c088b0 00c09110 00c09860 00c09ad0 00c09ae0; request handlers 00c26a30 00c26e90; CSoundPlayer 00c16050 00c16130 00c162c0, still to do 00c161a0 (Play, needs PKCWideString.h of R1_HEADERS_1), 00c15a70 GetGain, 00c15b90 UpdateGain, 00c15e30, 00c0af20, 00c2d1e0 CInstanceManager::SetGain; homes 00c2d2f0 00c2d3b0 00c38b20 00c16280 00c2d1a0). Builds after R1_HEADERS_1.
+- comp.sh of a row without src file hangs 170 s.

@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp b/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
-index f6abdee..1ad08e9 100644
+index f6abdee..c9aab74 100644
 --- a/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
 +++ b/rebuild/src/compiled/00/98/CCreatureActionSendMessage_CCreatureActionSendMessage_00982750.cpp
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index f6abdee..1ad08e9 100644
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x00982750, length 134 bytes.
  // Callees: CCreatureActionBase::CCreatureActionBase(const CCreatureActionBase&) @ 0x0062EBC0, CBaseIntelligentPointer::CBaseIntelligentPointer
  // @ 0x00A01B10, CBaseIntelligentPointer::GetPItem @ 0x00A01B50, CBaseIntelligentPointer::SetPItem @ 0x00A01B90 (the inline
-@@ -7,63 +8,38 @@
+@@ -7,63 +8,39 @@
  // then the inline AddRef `inc dword ptr [eax+4]` on the def's reference count), the three Position words through eax/ecx/edx with no base
  // register (separate scalar members: a C3DVector member is copied through `lea` base pointers),
  // the intelligent pointer (its address in ebx), the Extra word. `ret 4`.
@@ -78,6 +78,7 @@ index f6abdee..1ad08e9 100644
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
 +#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 +#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
++#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 +#include "fable_string.h"
 +#include "stlport/fable_containers.h"
 +#include "engine/CThingCreatureBase.h"

@@ -1,0 +1,196 @@
+# C_PKTABLES_1: classes of the audio library write whole class tables (part 1)
+
+Account C link-first kit, 140 rows. 114 are edited. The other 26 have no text of their own: they are unwind rows and thin rows that include an edited file, and they come along because their objects change. Most edited texts start from reader R1's drafts and were measured again on the present head.
+
+The tables belong to the game's audio library (libpk) and to the GameCODA library under it. At HEAD each row wrote such a table with one slot, or with stand-in functions in it, from a class of its own. Now eight new and five changed shared headers hold the classes with all their virtual functions, and no table of these classes in any row of the kit differs from Fable.exe in a slot or in length.
+
+Rows that come along: 0x00C4D790, 0x00C4D7D0, 0x00C4D8C0, 0x012121B4, 0x012121BC, 0x012121C4, 0x01212379, 0x01212440, 0x012132C0, 0x012132C8, 0x012132D3, 0x012132DE, 0x01213360, 0x01213368, 0x01213373, 0x0121337E, 0x012137FF, 0x01213811, 0x012142D0, 0x012142F0, 0x01214310, 0x01214437, 0x0121445B, 0x01214675, 0x01214EC0, 0x01214F40
+
+## The class tables
+
+| CAllocator | 0x0129D264 | 4 | 1 | 0 | 3 | 0 |
+| CVtable_012b1aa8 | 0x012B1AA8 | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b1c90 | 0x012B1C90 | 1 | 1 | 1 | 2 | 0 |
+| CDefaultAllocator | 0x012B2AB8 | 2 | 1 | 1 | 3 | 0 |
+| CNumericEventTriggerVisitor | 0x012B2F90 | 3 | 1 | 1 | 2 | 0 |
+| CTextEventTriggerVisitor | 0x012B2F88 | 3 | 1 | 1 | 2 | 0 |
+| CItemVisitor | 0x012B260C | 5 | 1 | 1 | 2 | 0 |
+| CForwardingFileManager | 0x012B3224 | 2 | 1 | 1 | 2 | 0 |
+| PKCFileManager | 0x012B2FB8 | 3 | - | - | 2 | 0 |
+| CVtable_012b3804 | 0x012B3804 | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b380c | 0x012B380C | 1 | 1 | 1 | 2 | 0 |
+| PKCWorkerThread | 0x012B4010 | 2 | 1 | 1 | 2 | 0 |
+| PKCStreamWorkerThread | 0x012B4024 | 2 | 1 | 1 | 2 | 0 |
+| PKCThread | 0x012B4148 | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b4150 | 0x012B4150 | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b4158 | 0x012B4158 | 1 | 1 | 1 | 2 | 0 |
+| CEmitterCreateEntryVisitor | 0x012B44B8 | 4 | 1 | 1 | 2 | 0 |
+| CVtable_012b44a8 | 0x012B44A8 | 9 | 1 | 1 | 2 | 0 |
+| CEmitterDestroyEntryVisitor | 0x012B44C0 | 4 | 1 | 1 | 2 | 0 |
+| CVtable_012b465c | 0x012B465C | 1 | 1 | 1 | 2 | 0 |
+| CVtable_012b4c20 | 0x012B4C20 | 1 | 1 | 1 | 2 | 0 |
+| IDataStream | 0x012B4E00 | 2 | 1 | 1 | 2 | 0 |
+| CDefaultAudioFile | 0x012B4F4C | 2 | 1 | 1 | 5 | 0 |
+| CAudioFile | 0x012B4F38 | 7 | 1 | 1 | 5 | 0 |
+| CForwardingAudioFile | 0x012B4F60 | 2 | 1 | 1 | 5 | 0 |
+| CSalBufferBase | 0x012B4F74 | 3 | 1 to 2 | 1 | 4 | 0 |
+ONLYOLD 012c2648 {'00c331a0': [1, [('0', '00cd4330', '0 BAD 00cd4330 ?v00@CScriptDefinitionManagerBase@@UAEXXZ want ??_GCScriptDefinitionManager@@UAEPAXI@Z')]]}
+| CSalBuffer | 0x012B4F84 | 1 | - | - | 4 | 0 |
+| StreamReader | 0x012B4F9C | 4 | 1 to 4 | 1 to 2 | 4 | 0 |
+| CPKRiffReader | 0x012B4FAC | 2 | 1 | 1 | 4 | 0 |
+| CEmitterAddCellVisitor | 0x012B50E4 | 4 | 1 | 1 | 2 | 0 |
+| CAmbientEmitterVisitor | 0x012B50C4 | 8 | 1 | 1 | 2 | 0 |
+| CAmbientEmitterUpdateVisitor | 0x012B50D4 | 3 | 1 | 1 | 2 | 0 |
+| CAmbientSourceUpdateVisitor | 0x012B5284 | 3 | 1 | 1 | 2 | 0 |
+| CVtable_012b527c | 0x012B527C | 4 | 1 | 1 | 2 | 0 |
+| CCodaRefCounter | 0x012B5860 | 2 | 1 | 1 | 2 | 0 |
+
+A table with stand-in slots at HEAD had the length of the row's own class, mostly one slot. The deleting destructor's slot holds a `??_E` name in our objects and the deleting destructor in Fable.exe: VC7.1 writes the table that way and the linker takes the `??_G` function for it. 0x012B1AB0, the root of the typed lists, is not in this kit.
+
+0x00C331A0 wrote a table under the name `CScriptDefinitionManager`, which belongs to another class (0x012C2648). It is the destructor of CSalBuffer and writes 0x012B4F84.
+
+**Rows outside the kit that hold one of these tables:** @@OUTTAB@@
+
+## Names
+
+86 functions get a new name. libpk has no PDB record and no RTTI, so most of these names are descriptive (rebuild/oracles/descriptive_names.tsv has a line for each). The GameCODA names stand in the vendor's library; only symbol names were read there.
+
+| Class | New name | Name kept | Source of the names |
+|---|---|---|---|
+| CAgentB_00c2c8f0 | - | 0x00C2BD40 | descriptive (libpk has no PDB and no RTTI) |
+| CAmbientEmitter | 0x00C44B50 | - | descriptive, landed name of the class |
+| CAmbientEmitterUpdateVisitor | 0x00C366D0 0x00C366E0 | - | descriptive (libpk has no PDB and no RTTI) |
+| CAmbientEmitterVisitor | 0x00C36700 | - | descriptive (libpk has no PDB and no RTTI) |
+| CAmbientSourceUpdateVisitor | 0x00C37EC0 0x00C37ED0 | 0x00C37970 | descriptive (libpk has no PDB and no RTTI) |
+| CAmbientZone | - | 0x00C36340 | descriptive (libpk has no PDB and no RTTI) |
+| CAudioFile | 0x00C33000 | - | descriptive (libpk has no PDB and no RTTI) |
+| CCodaRefCounter | 0x00C3C590 0x00C3C5B0 0x00C3C5C0 0x00C3C600 | - | one source: GameCODA SDK 2.10, CODAApi.lib |
+| CDefaultAllocator | 0x00C16620 0x00C166F0 0x00C16700 0x00C16720 0x00C16730 | - | descriptive; Malloc and Free are the virtual functions of its base LHA::CAllocator in both PDBs |
+| CDefaultAudioFile | 0x00C32F30 0x00C32F40 0x00C32F60 0x00C32FC0 0x00C33020 0x00C33040 | - | descriptive (libpk has no PDB and no RTTI) |
+| CDispatcherB_00c2c7e0 | - | 0x00C2BCF0 | descriptive (libpk has no PDB and no RTTI) |
+| CEmitterAddCellVisitor | 0x00C362D0 0x00C36760 0x00C36770 | 0x00C36250 | descriptive (libpk has no PDB and no RTTI) |
+| CEmitterCreateEntryVisitor | 0x00C2BC60 0x00C2BF30 0x00C2BF40 | - | descriptive (libpk has no PDB and no RTTI) |
+| CEmitterDestroyEntryVisitor | 0x00C2BC80 0x00C2BF60 0x00C2BF70 | - | descriptive (libpk has no PDB and no RTTI) |
+| CForwardingAudioFile | 0x00C33050 0x00C33070 0x00C33080 0x00C33090 0x00C330A0 0x00C330C0 0x00C330E0 | - | descriptive (libpk has no PDB and no RTTI) |
+| CForwardingFileManager | 0x00C1B8B0 0x00C1B930 0x00C1B950 0x00C1B970 0x00C1B990 | - | descriptive (libpk has no PDB and no RTTI) |
+| CNumericEventTriggerVisitor | 0x00C19EE0 0x00C19F10 0x00C19F40 | - | descriptive (libpk has no PDB and no RTTI) |
+| CPKRiffReader | 0x00C34780 0x00C34790 0x00C427D0 0x00C42850 | - | descriptive (libpk has no PDB and no RTTI) |
+| CRequestWorker | 0x00C26C10 | - | descriptive (libpk has no PDB and no RTTI) |
+| CSalBuffer | 0x00C331A0 0x00C33330 0x00C3C660 0x00C3C6B0 0x00C3C720 0x00C3C7A0 0x00C3C810 | - | one source: GameCODA SDK 2.10, CODAApi.lib |
+| CSalBufferBase | 0x00C33120 0x00C33170 0x00C3C3B0 0x00C3C3E0 0x00C3C450 0x00C3C4B0 0x00C3C4D0 0x00C3C4E0 | - | one source: GameCODA SDK 2.10, CODAApi.lib |
+| CSalOpenALBuffer | 0x00C4D850 0x00C4D9B0 0x00C4DC40 | 0x00C4E1B0 | one source: GameCODA SDK 2.10, CODAApi.lib |
+| CSequenceTrack | - | 0x00C363E0 | descriptive (libpk has no PDB and no RTTI) |
+| CStreamRequestWorker | 0x00C27070 | - | descriptive (libpk has no PDB and no RTTI) |
+| CTextEventTriggerVisitor | 0x00C19E90 0x00C19F00 0x00C19F20 | - | descriptive (libpk has no PDB and no RTTI) |
+| CTextSlider | - | 0x00C37BF0 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b1aa8 | - | 0x00C09B40 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b1c90 | - | 0x00C0A100 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b3804 | - | 0x00C22E00 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b380c | - | 0x00C22E60 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b4150 | - | 0x00C2AB70 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b4158 | - | 0x00C2AC00 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b44a8 | - | 0x00C2BF10 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b465c | - | 0x00C2CD70 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b4c20 | - | 0x00C30A70 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b527c | - | 0x00C37EF0 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b7bac | - | 0x00C450D0 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b7e40 | - | 0x00C47540 | descriptive (libpk has no PDB and no RTTI) |
+| CVtable_012b7e48 | - | 0x00C47590 | descriptive (libpk has no PDB and no RTTI) |
+| IDataStream | 0x00C31E80 0x00C31E90 | - | descriptive (libpk has no PDB and no RTTI) |
+| LHA::CAllocator | 0x00A3E290 | - | RTTI .?AVCAllocator@LHA@@; type records of Ego_r.pdb and FableWin.pdb |
+| PKCDefaultFileManager | 0x00C19F90 0x00C1ABB0 | - | descriptive (libpk has no PDB and no RTTI) |
+| PKCEventTriggers | 0x00C19D90 | - | descriptive; the overridden function GetEventTriggers and its types are those of LHA::CEventTriggers (PDB type records) |
+| PKCStreamWorkerThread | 0x00C26EE0 | - | descriptive (libpk has no PDB and no RTTI) |
+| PKCThread | 0x00C2A230 0x00C2A270 | - | descriptive (libpk has no PDB and no RTTI) |
+| PKCWorkerThread | 0x00C26A80 | - | descriptive (libpk has no PDB and no RTTI) |
+| StreamReader | 0x00C34710 0x00C426E0 | - | descriptive (libpk has no PDB and no RTTI) |
+| functions | 0x00C3CD00 | 0x00C16690 0x00C166B0 0x00C166D0 0x00C347B0 0x00C36080 0x01224B40 0x0122ADF0 | descriptive (libpk has no PDB and no RTTI) |
+
+The names of the overridden functions come from the base wherever it has a source: LHA::CAllocator and LHA::CEventTriggers::CCallback stand in the type records of Ego_r.pdb and FableWin.pdb.
+
+OPEN_CALLERS.tsv names three landed callers that still bind another name for a function of this kit. None of them binds a name that the kit retires.
+
+- 0x00C094A0 calls the constructor 0x00C1B950 as `CSBAgents::CSBAgents`. C_BANK_CLASS_1 rewrites this row.
+- 0x00C26A30 and 0x00C26E90 call the constructors 0x00C26C10 and 0x00C27070 of the two request workers under stand-in class names. C_PKTABLES_4 rewrites both.
+
+## Headers
+
+New: engine/LHA_CAllocator.h, libpk/CAmbientEmitterVisitors.h, libpk/CDefaultAllocator.h, libpk/CEmitterVisitors.h, libpk/CEventTriggerVisitors.h, libpk/CForwardingAudioFile.h, libpk/CPKRiffReader.h, libpk/IDataStream.h.
+
+Changed, each by a switch that is off by default:
+
+- engine/CSalBuffer.h: `FABLE_RETAIL_CSALBUFFER_METHODS`, the constructors, destructors and virtual functions of CCodaRefCounter, CSalBufferBase and CSalBuffer in slot order.
+- engine/CSalOpenALBuffer.h: `FABLE_RETAIL_CSALOPENALBUFFER_IMPLICIT_DTOR` leaves out the declared destructor. Fable.exe destroys the member with no call and no unwind state.
+- libpk/CAudioFile.h: `FABLE_RETAIL_CAUDIOFILE_INLINE_DTOR`, the destructor inline.
+- libpk/PKCDefaultFileManager.h: `FABLE_RETAIL_PKCDEFAULTFILEMANAGER_VIRTUALS`, the class with its base PKCFileManager. Four declarations without a switch are added; they change no landed object (step 4b).
+- libpk/PKCThread.h: `FABLE_RETAIL_PKCTHREAD_CONSTRUCTORS`, the members and constructors of the thread object and of its two worker threads.
+
+The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
+
+## Compiler flags
+
+16 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before). In Fable.exe each of the eight deleting destructors below is 30 bytes long and calls the implicit destructor. VC7.1 gives these 30 bytes for the same class only with /EHsc; without the flag it expands the destructor into the function, and the result has 31 bytes.
+
+| Deleting destructor | calls | at |
+|---|---|---|
+| 0x00C19F20 | 0x00C19F00 | 0x00C19F23 |
+| 0x00C19F40 | 0x00C19F10 | 0x00C19F43 |
+| 0x00C2BF40 | 0x00C2BF30 | 0x00C2BF43 |
+| 0x00C2BF70 | 0x00C2BF60 | 0x00C2BF73 |
+| 0x00C366E0 | 0x00C366D0 | 0x00C366E3 |
+| 0x00C36770 | 0x00C36760 | 0x00C36773 |
+| 0x00C37ED0 | 0x00C37EC0 | 0x00C37ED3 |
+| 0x00C3C810 | 0x00C331A0 | 0x00C3C813 |
+
+- The destructors 0x00C2BF30, 0x00C2BF60, 0x00C366D0, 0x00C36760 and 0x00C37EC0 get the flag because the compiler writes no copy of them without it.
+- The constructors 0x00C2BC60, 0x00C2BC80 and 0x00C362D0 get it for the copies that their objects hold with the class table. The object of 0x00C2BC60 holds a copy of 0x00C2BF40, that of 0x00C2BC80 a copy of 0x00C2BF70, that of 0x00C362D0 a copy of 0x00C36770. With /EHsc each copy equals Fable.exe; without it each has 31 bytes and differs. The landed callers of the three constructors, 0x00C2BCF0, 0x00C2BD40 and 0x00C363E0, have the flag already, and an unwind state for the visitor in Fable.exe.
+
+The own function of each of the 16 rows is byte-equal to Fable.exe with the flag. The flags stood in a local commit for the build only; the pre-check and the gate read them from CATALOG_EDITS.tsv.
+
+## Thin rows
+
+These rows include the file that emits their function together with the class table, and have no code of their own:
+
+- 0x00C16730 of 0x00C166F0
+- 0x00C19F20, 0x00C19F40 of 0x00C19D90
+- 0x00C1B970 of 0x00C1B950
+- 0x00C26A80 of 0x00C26C10
+- 0x00C26EE0 of 0x00C27070
+- 0x00C2BF30, 0x00C2BF40 of 0x00C2BC60
+- 0x00C2BF60, 0x00C2BF70 of 0x00C2BC80
+- 0x00C33020 of 0x00C32FC0
+- 0x00C330C0 of 0x00C330A0
+- 0x00C36760, 0x00C36770 of 0x00C362D0
+- 0x00C366D0, 0x00C366E0 of 0x00C36340
+- 0x00C37EC0, 0x00C37ED0 of 0x00C37BF0
+- 0x00C33170 of 0x00C3C3B0
+- 0x00C3C600 of 0x00C3C590
+- 0x00C3C810 of 0x00C3C660
+
+## Proof
+
+- **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
+- **Tables.** vtgate2.py and vtown.py read the tables of each object against Fable.exe, slot by slot. slot0.py read the name of slot 0's home for every table: @@SLOT0@@
+- **Copies that the rows use.** @@COPIES@@
+- **Copies outside the kit (step 6b).** @@OUTSIDE@@
+- **Selection change (step 7d).** @@SELX@@
+- **Tests.** @@TESTS@@
+- **Rows that include the headers or a changed source (--headers).** @@INCL@@
+- **Local models.** @@LOCALS@@
+
+**Names closed.** @@MOVES@@
+
+**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+
+**Signature check** (pdb_sig_check.py): @@SIGS@@
+
+**LEFT.tsv.** @@LEFTX@@
+
+**Open work.** 0x0143BB2C and 0x0143BC2C have several names in the landed rows; the kit uses the present ones and does not settle them. engine/CSalOpenAL.h still has a friend line for the stand-in class CAudioBuffer. The other tables of the library with faults come with C_PKTABLES_2, _3 and _4.
+
+**Not checked.** The game was not run.
+
+## Landing
+
+- Queue subject: land: classes of the audio library write whole class tables, 140 rows
+- Body: 140 rows, 114 of them edited. The visitor, file, allocator, thread, stream and sound buffer classes of the audio library have all slots of their class tables, from eight new and five changed shared headers. The buffer classes get their GameCODA names; the others get descriptive names, since the library has no PDB. 16 rows get the /EHsc flag that their deleting destructors show in Fable.exe.
