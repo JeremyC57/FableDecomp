@@ -7,6 +7,7 @@
 #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
 #define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
 #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #include "engine/ETCInterfaceType.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
@@ -14,6 +15,9 @@
 #include "engine/CTCBase.h"
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
 #include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class CEngineTextureMorph { public: unsigned char body[0x14]; };
+namespace std { template <> vector<CEngineTextureMorph>::~vector() { std::printf("unexpected call\n"); std::exit(1); } }   // 0x005BC0D3: the unused copy of the mesh morph set's destructor refers to it
 class CThing { public: unsigned char body[0x98]; };
 class CPersistContext; class CTCParamsBase; class CEnginePrimitivePrepareInfo;
 static int g_failed = 0;

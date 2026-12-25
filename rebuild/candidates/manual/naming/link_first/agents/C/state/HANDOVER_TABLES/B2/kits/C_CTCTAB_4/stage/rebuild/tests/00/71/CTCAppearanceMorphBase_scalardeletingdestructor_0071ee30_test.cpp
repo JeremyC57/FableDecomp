@@ -1,19 +1,28 @@
-// Behaviour test for 0x0071E180 CTCHeroMorph::CTCHeroMorph: runs the row's own function on memory filled with 0xAA and reads every member at its place.
+// Behaviour test for 0x0071EE30 CTCAppearanceMorphBase::`scalar deleting destructor': runs the row's own function: ~CTCBase, then operator delete when bit 0 of the flags is set.
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <new>
 #define FABLE_RETAIL_CTCBASE
-#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
-#define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE
-#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
+#define FABLE_RETAIL_STLP_VECTOR_DTOR_OUTOFLINE
 #include "engine/ETCInterfaceType.h"
 #include "fable_string.h"
 #include "stlport/fable_map.h"
-#include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CTCBase.h"
+class CTCAppearanceMorphBase : public CTCBase { public:            // declared only: the constructor and the class table come from the row's object
+    CTCAppearanceMorphBase(CThing& thing);
+    class CMeshMorphSet;
+    virtual ETCInterfaceType GetInterfaceType() const;
+protected:
+    virtual void DoMorphUpdate();
+public:
+    virtual CTCAppearanceMorphBase::CMeshMorphSet* GetMeshTextureMorphs() const = 0;
+};
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY
 #include "engine/CCountedPointer.h"
+#include "stlport/fable_containers.h"
+class CEngineTextureMorph { public: unsigned char body[0x14]; };
+namespace std { template <> vector<CEngineTextureMorph>::~vector() { std::printf("unexpected call\n"); std::exit(1); } }   // 0x005BC0D3: the unused copy of the mesh morph set's destructor refers to it
 class CThing { public: unsigned char body[0x98]; };
 class CPersistContext; class CTCParamsBase; class CEnginePrimitivePrepareInfo;
 static int g_failed = 0;
@@ -86,23 +95,32 @@ bool CTCHeroMorph::IsComponentSerialisable() const STUBR(false)
 void CTCHeroMorph::DoMorphUpdate() STUB
 CTCAppearanceMorphBase::CMeshMorphSet* CTCHeroMorph::GetMeshTextureMorphs() const STUBR(0)
 CCharString CTCHeroMorph::GetClassTypeName() const { Unexpected(__LINE__); return GetClassTypeName(); }
-static long At(const unsigned char* p, int offset) { return *(const long*)(p + offset); }
+// The deleting destructor cannot be named in C++: it is called through slot 0 of the class table that the row's object holds.
+typedef void* (__fastcall* DeletingDestructor)(void* self, int, unsigned int flags);
+static void* RunSlot0(void* object, unsigned int flags) { return (*(DeletingDestructor**)object)[0](object, 0, flags); }
+static int g_freed = 0; static void* g_lastFreed = 0;
+void operator delete(void* p) { ++g_freed; g_lastFreed = p; }
+// The base class is abstract. While an object of a class derived from it and from Spy is made, Spy's constructor runs behind the base's constructor and before the
+// derived class table is stored: there the object holds the base's own table, the one with the row's function.
+static unsigned char g_memory[0x40]; static void* g_baseTable = 0;
+struct Spy { Spy() { g_baseTable = *(void**)g_memory; } };
+struct Derived : CTCAppearanceMorphBase, Spy {
+    Derived(CThing& thing) : CTCAppearanceMorphBase(thing) { }
+    virtual CCharString GetClassTypeName() const { Unexpected(__LINE__); return GetClassTypeName(); }
+    virtual CTCAppearanceMorphBase::CMeshMorphSet* GetMeshTextureMorphs() const STUBR(0)
+};
 int main()
 {
-    static CThing thing; static unsigned char memory[0x64]; std::memset(memory, 0xaa, sizeof(memory));
-    CTCHeroMorph* morph = new (memory) CTCHeroMorph(thing);
-    CHECK((void*)morph == memory && g_bases == 1 && g_baseThing == &thing && At(memory, 0x04) == (long)&thing);
-    CHECK(At(memory, 0x0c) == 0 && At(memory, 0x10) == 0);                                   // PMeshMorphSet
-    CHECK(g_resets == 1 && g_resetSelf == memory + 0x0c && g_resetSet != 0);
-    int i; for (i = 0; i < 6; ++i) CHECK(g_resetSet->words[i] == 0);                         // a fresh, empty set
-    for (i = 0x14; i <= 0x18; i += 4) { long* node = (long*)At(memory, i); CHECK(node != 0 && node[0] == (long)node && node[1] == (long)node); }   // two empty lists
-    CHECK(At(memory, 0x14) != At(memory, 0x18));
-    CHECK(At(memory, 0x1c) == 0 && At(memory, 0x20) == 0 && At(memory, 0x24) == 0);          // Tattoos
-    long* header = (long*)At(memory, 0x28);                                                  // CustomToBankIndex
-    CHECK(header != 0 && *(unsigned char*)header == 0 && header[1] == 0 && header[2] == (long)header && header[3] == (long)header && At(memory, 0x2c) == 0);
-    CHECK(At(memory, 0x34) == 0 && At(memory, 0x38) == 0 && memory[0x3c] == 0 && memory[0x3d] == 0);
-    for (i = 0x40; i <= 0x5c; i += 4) CHECK(*(float*)(memory + i) == (i == 0x54 ? 0.5f : 0.0f));
-    CHECK(memory[0x60] == 0);
-    std::printf(g_failed ? "0071e180_TEST FAIL\n" : "0071e180_TEST PASS\n");
+    static CThing thing; new (g_memory) Derived(thing);
+    CHECK(g_baseTable != 0 && g_baseTable != *(void**)g_memory);
+    static void* storage[4]; storage[0] = g_baseTable; void* object = storage;
+    void* table = *(void**)object;                                   // the base destructor stores its own table: put this one back before each run
+    CHECK(RunSlot0(object, 0) == object && g_baseDtors == 1 && g_freed == 0);
+    *(void**)object = table;
+    CHECK(RunSlot0(object, 1) == object && g_baseDtors == 2 && g_freed == 1 && g_lastFreed == object);
+    *(void**)object = table;
+    CHECK(RunSlot0(object, 2) == object && g_baseDtors == 3 && g_freed == 1);
+    CHECK(g_lastBaseDtor == object);
+    std::printf(g_failed ? "0071ee30_TEST FAIL\n" : "CLandscapeBackgroundPatch_0071ee30_TEST PASS\n");
     return g_failed;
 }

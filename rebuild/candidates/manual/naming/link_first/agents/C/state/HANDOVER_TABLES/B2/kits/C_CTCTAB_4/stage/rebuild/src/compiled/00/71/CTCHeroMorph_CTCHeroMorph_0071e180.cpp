@@ -1,5 +1,5 @@
 // CTCHeroMorph::CTCHeroMorph(CThing&) -- empty emitter lists, tattoos and custom-tattoo map, neutral morph values (morality 0.5) and a fresh mesh morph set
-// Retry 10: RELOCATION_MATCH -- CMeshMorphSet modelled as two STLport vectors (_M_end_of_storage an _STLP_alloc_proxy with its own ctor); six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
+// CMeshMorphSet is the shared class (engine/CTCAppearanceMorphBase.h): two arrays, six plain zero stores put the `push eax ; mov ecx,edi` for Reset after the sixth store.
 // Leaf: ??0CTCHeroMorph@@QAE@AAVCThing@@@Z
 // Ported 2026-11-16 onto the shared engine/CTCBase.h: the local base model CTCBase (which bound ??0CTCBase@@QAE@PAVCThing@@@Z to 0x00686800) is gone;
 //   the base call is ??0CTCBase@@QAE@AAVCThing@@@Z and this constructor takes CThing& as Ego_r.pdb and FableWin.pdb spell it (??0CTCHeroMorph@@QAE@AAVCThing@@@Z).
@@ -20,30 +20,19 @@
 #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE
 #define FABLE_RETAIL_VT_CTCAPPEARANCEMORPHBASE       // every virtual function of the base, in the order of the FableWin.pdb class record
 #define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_CONSTRUCT
-#include "engine/ETCInterfaceType.h"
+#define FABLE_RETAIL_CTCAPPEARANCEMORPHBASE_MESHMORPHSET   // CMeshMorphSet, 24 bytes
+#define FABLE_RETAIL_CENGINETEXTUREMORPHSET
+#include "stlport/fable_containers.h"
 #include "stlport/fable_map.h"
+#include "engine/ETCInterfaceType.h"
+#include "engine/CArray.h"
+#include "engine/CEngineTextureMorph.h"
 #include "engine/CTCAppearanceMorphBase.h"
 #include "engine/CTCBase.h"                     // CTCBase(CThing&) 0x00686800 ??0CTCBase@@QAE@AAVCThing@@@Z
 class CThing;
 
 extern "C" void* __cdecl malloc(unsigned int size);  // 0x00BFEA0E
 void* __cdecl operator new(unsigned int size);       // 0x00BFEA1A
-
-template <class P> struct CAllocProxy {              // STLport _STLP_alloc_proxy: the end-of-storage pointer with its own ctor
-    P p;
-    CAllocProxy(P v) : p(v) { }
-};
-template <class T> struct CRetailVector {            // STLport _Vector_base, 12 bytes
-    T* _M_start;
-    T* _M_finish;
-    CAllocProxy<T*> _M_end_of_storage;
-    CRetailVector() : _M_start(0), _M_finish(0), _M_end_of_storage(0) { }
-};
-class CTCAppearanceMorphBase::CMeshMorphSet { public: // CTCAppearanceMorphBase::CMeshMorphSet, 24 bytes: two vectors
-    CRetailVector<long> Morphs;
-    CRetailVector<long> Weights;
-    CMeshMorphSet() { }
-};
 
 #define FABLE_RETAIL_CCOUNTEDPOINTER_RESET_DECL_ONLY      // 0x007222F0, called
 #include "engine/CCountedPointer.h"

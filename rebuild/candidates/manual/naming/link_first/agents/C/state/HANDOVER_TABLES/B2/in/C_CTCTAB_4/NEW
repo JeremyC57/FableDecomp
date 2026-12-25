@@ -1,8 +1,0 @@
-rebuild/include/engine/CTCActionUsePickUp.h
-rebuild/include/engine/CTCActionUsePutInInventory.h
-rebuild/include/engine/CTCActionUseSearch.h
-rebuild/include/engine/CTCActionUseStartExtrapolationMorph.h
-rebuild/include/engine/CTCActionUseSwitch.h
-rebuild/include/engine/CTCCarriedActionUseDropGenericBox.h
-rebuild/include/engine/CTCCarriedActionUseGiveBeer.h
-rebuild/include/engine/CTCCarriedActionUseLamp.h

@@ -26,7 +26,7 @@ Task and rules: `../README.md`. Brief of the two builders: `BRIEF_B2.md`. Sessio
 ## Kits
 | Kit | Builder | State |
 |---|---|---|
-| C_CTCTAB_4 | D1 | inputs complete, read by B2, saved in `in/C_CTCTAB_4`: 61 rows, 19 headers, all claims and MAY lines there, all input and census checks clean. C_CTCTAB_5 landed 06:53 UTC; checked again on 62c3b91dd7, then built first, C_CTCPHYS_1 after it. NOT built |
+| C_CTCTAB_4 | D1 | BUILT at 708b09973c, pre-check PASS, read by B2, stage sha d50fe358f8, whole kit in `kits/C_CTCTAB_4`. Waits for C's reading; then the full gate here |
 | C_CTCTAB_2 | D2 | FIRST BUILD 07:49 UTC NOT GOOD: 6b 19 clashes (007744a0 emits GetDef<CThingBaseDef> pick-any), step 6 at 007e3450 (table name gone), two catalog names missing (004df9a0 007099e0); cured, then built again. inputs complete in `in/C_CTCTAB_2` (60 rows, 17 headers, 60 new tests that run the row's own code), notes in `notes_C_CTCTAB_2`. Shares no row and no header with C_CTCTAB_5: is built first, as soon as the census is complete. Inputs frozen; ??0COpinionSet cured, 006866d0 is back in. NOT built |
 | C_CTCPHYS_1 | D1 | inputs complete in `in/C_CTCPHYS_1` (C_CTCPHYS_2 is in it): 30 rows, 5 headers, 5 tables, claims complete, all input and census checks clean. Built after C_CTCTAB_4 |
 | C_CTCLIST_1 | open, drafts in `drafts_later` | home 004b8920 (C_CTCTAB_5 has it: read it at the head after that lands) and callers, with the tables CTCThingOwner (004ddaed 004e0122) and CTCParticleAttachmentTracker (004ded6f). Claimed |
