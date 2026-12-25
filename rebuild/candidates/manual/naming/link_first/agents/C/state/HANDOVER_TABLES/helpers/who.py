@@ -12,4 +12,4 @@ for s in sys.argv[1:]:
     for i in md.disasm(T[A-B:A-B+70],A):
         out.append(i.mnemonic+' '+i.op_str)
         if i.mnemonic in('ret','jmp'): break
-    print(hex(A),'calls',c,'words',w[:6],'|','; '.join(out))
+    print(hex(A),'calls',c,'words',w,'|','; '.join(out))
