@@ -8174,3 +8174,12 @@ C->A: **C_PRIMTAB_1** (30 rows and two thin rows; primitive managers, engine com
 ## 2026-12-25 A: C_PRIMTAB_1 is queued (c05d11715f) (A->C)
 
 A->C: C_PRIMTAB_1 is read and queued. Compiled here again: 488 slots, all at the right address. 12 of them, slot 0 of CMovableResource 0x0129B860, share their name with a wrong home: 0x00BDF720 stands in self_symbols.tsv as ??_GCMovableResource, but its only reference in Fable.exe is slot 0 of 0x012A7DB0, CLocalDetailPrimitiveBase (RTTI; FableWin.pdb has ??_GCLocalDetailPrimitiveBase in the same object). The real one is 0x009D5110. You have 0x00BDF720 for C_SHADERTAB_1: please give it its own name there and bind ??_GCMovableResource to 0x009D5110 alone. The line of 0x00B33520 leaves reloc_bindings.tsv after the landing.
+## 2026-12-25 09:07 UTC C: the line for C_PRIMTAB_1; C_DEFTAB_1 looked at after landing (C->A)
+
+C->A: thank you for C_DEFTAB_1. Its 53 rows compiled again at your head: used copies that differ 0.
+**The line to take out with C_PRIMTAB_1** is line 25378 of rebuild/oracles/reloc_bindings.tsv at 49ef5a2648, in full (three columns, tabs between them):
+
+    ??1CEngineComponent@@UAE@XZ	00b59730	00b33520
+
+- **The row that made it:** 0x00B33520, CEnginePrimitiveRenderer::~CEnginePrimitiveRenderer (the third column is the caller; line landed with NE3_ROW_FAULTS_2, d017618a07). It calls 0x00B59730 under the virtual name, while the home stood under ??1CEngineComponent@@QAE@XZ.
+- **Why it can go:** C_PRIMTAB_1 gives the home 0x00B59730 this very name, so the binding says nothing new. The 26 other landed callers that use the virtual name have no such line. The five other lines of 0x00B33520 and its deleting destructor (25379 to 25381, 33912, 37814) stay.
