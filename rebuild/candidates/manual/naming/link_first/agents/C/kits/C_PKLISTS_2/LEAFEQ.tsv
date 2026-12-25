@@ -1,0 +1,67 @@
+address	head_leaf	new_leaf	map_old	map_new
+00c2b300	?PKCTRList_IsEqual_00c2b300@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b320	?PKCTRList_IsLess_00c2b320@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b340	?PKCTRList_IsKeyEqual_00c2b340@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b360	?PKCTRList_IsKeyLess_00c2b360@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCSoundResource@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b460	?PKCTRList_IsEqual_00c2b460@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b480	?PKCTRList_IsLess_00c2b480@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b4a0	?PKCTRList_IsKeyEqual_00c2b4a0@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b4c0	?PKCTRList_IsKeyLess_00c2b4c0@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCResourceWorld@@K$1?GetHandle@1@QBEABKXZ@@UBEHPBX0@Z
+00c2b5e0	?LessByOwnerThenAddress@CResourceOwnerIndex@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b600	?PKCTRList_IsKeyEqual_00c2b600@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b620	?PKCTRList_IsKeyLess_00c2b620@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@UCResourceWorld@@PAX$1?GetOwner@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c2b750	?Equal@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	?IsEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b780	?Less@CGridCursorComparator@@UBEHPBUCGridCursor@@0@Z	?IsLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b7b0	?EqualToKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	?IsKeyEqual@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2b7e0	?LessThanKey@CGridCursorComparator@@UBEHABMPBUCGridCursor@@@Z	?IsKeyLess@?$PKCTRKeyedList@UCGridCursor@@M$1?GetCellSize@1@QBEABMXZ@@UBEHPBX0@Z
+00c2c250	?IsEqual@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z	?IsEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c270	?IsLess@CEmitterKeyIndex@@UBEHPAVCSoundEmitter@@0@Z	?IsLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c290	?IsKeyEqual@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c2b0	?IsKeyLess@CEmitterKeyIndex@@UBEHPBVCEmitterKey@@PAVCSoundEmitter@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCSoundEmitter@@VCEmitterKey@@$1?GetEmitterKey@1@QBEABV2@XZ@@UBEHPBX0@Z
+00c2c3c0	?LessBySourceThenAddress@CEmitterSourceIndex@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c3e0	?PKCTRList_IsKeyEqual_00c2c3e0@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2c400	?PKCTRList_IsKeyLess_00c2c400@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@VCSoundEmitter@@PAUCEmitterSource@@$1?GetSource@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c2ff70	?PKCTRList_IsEqual_00c2ff70@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ff90	?PKCTRList_IsLess_00c2ff90@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ffb0	?PKCTRList_IsKeyEqual_00c2ffb0@@YG_NPAUT@@0@Z	?IsKeyEqual@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c2ffd0	?PKCTRList_IsKeyLess_00c2ffd0@@YGHPAUT@@0@Z	?IsKeyLess@?$PKCTRKeyedList@USSampleHeader@@K$1?GetNumber@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d50	?LessBySequenceThenAddress@CLoadMessageComparator@@SG_NPBUSKeyed@@0@Z	?IsLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d70	?PKCTRList_IsKeyEqual_00c30d70@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c30d90	?PKCTRList_IsKeyLess_00c30d90@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRMultiKeyedList@UCLoadMessage@@K$1?GetSequence@1@QBEABKXZ@@UBEHPBX0@Z
+00c36a10	?PKCTRList_IsEqual_00c36a10@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a30	?PKCTRList_IsLess_00c36a30@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a50	?PKCTRList_IsKeyEqual_00c36a50@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c36a70	?PKCTRList_IsKeyLess_00c36a70@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCAmbientEmitter@@PAUCAmbientDef@@$1?GetDefinition@1@QBEABQAU2@XZ@@UBEHPBX0@Z
+00c37560	?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c37560	?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	__ehhandler$?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+00c37610	?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c37610	?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	__ehhandler$?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+00c381c0	?PKCTRList_IsEqual_00c381c0@@YG_NPAUT@@0@Z	?IsEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c381e0	?PKCTRList_IsLess_00c381e0@@YGHPAUT@@0@Z	?IsLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c38200	?PKCTRList_IsKeyEqual_00c38200@@YG_NPAUA@@PAUB@@@Z	?IsKeyEqual@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c38220	?PKCTRList_IsKeyLess_00c38220@@YGHPAUA@@PAUB@@@Z	?IsKeyLess@?$PKCTRKeyedList@VCAmbientSource@@PAX$1?GetDefinition@1@QBEABQAXXZ@@UBEHPBX0@Z
+00c3ab20	?GetKey@SDriverIndexNode@@QBEABKXZ	?GetKey@SDriverIndexNode@@QBEABKXZ
+00c3af40	?IsEqual@CDriverIndexList@@UBEHPBX0@Z	?IsEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3af70	?IsLess@CDriverIndexList@@UBEHPBX0@Z	?IsLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3af90	?IsKeyEqual@CDriverIndexList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c3afb0	?IsKeyLess@CDriverIndexList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRKeyedList@USDriverIndexNode@@K$1?GetKey@1@QBEABKXZ@@UBEHPBX0@Z
+00c454e0	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c454e0	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c45590	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c45590	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+00c47b90	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c47b90	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+00c47c40	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+00c47c40	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+01214600	?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	__ehhandler$?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+01214600	?PKCTRList_KeyErrorHandler_00c37560@@YGJPAX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+01214620	?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	__ehhandler$?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z
+01214620	?PKCTRList_KeyErrorHandler_00c37610@@YGJPAX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+01215420	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+01215420	?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+01215440	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z
+01215440	?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+01215710	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+01215710	?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
+01215730	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z
+01215730	?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z	?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	?g_pfnErrorReport@@3P6IXPBD@ZA	?g_pfnAssertHook@@3P6IXPBD@ZA
