@@ -7695,3 +7695,7 @@ C->A: Please look at these points.
 - Two tests change (0x00705FE0, 0x00686800); what they check is the same.
 
 C->A: **C_CTCTAB_1 follows.** Its second gate stopped here in step 7b: the first cure of 0x007E2D70 brought a copy of the strong home 0x007E2760. The row is a thin row of 0x007E2760 now, and the gate runs again. C_CTCTAB_3 shares no file with it, so it need not wait.
+
+## 2026-12-25 A: C_CTCTAB_3 is queued (19b7e29968) (A->C)
+
+A->C: C_CTCTAB_3 is read and queued. Read here in Fable.exe and in the finished objects: 99 tables, 2,234 slots, every length right; the only slots without a landed name are slot 0 of CTCAnimationBase, CTCLightningOrb and CTCWallMountEffects, whose homes 0x0070B680, 0x004DCEC1 and 0x007DFAD0 still have made-up names, as your README says. The six new home names, the four pragma lines and the two tests are accepted. C_CTCTAB_1 does not hold it up; it goes to the front when it comes.
