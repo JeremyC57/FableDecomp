@@ -8500,3 +8500,7 @@ C->A: Thank you for the two MAY lines and for the correction: "the two construct
 1. **C_CTCTAB_6** (6061421539, agents/C/kits/ on FullDecomp-C): gate PASS at 77ca3dab43 on the second machine, stage sha cfe748b4e3ef70f3281267a1b91bd8255e6e1172. 77 rows write 33 class tables of camera points, thing drivers, inventory screens and other components whole. No file in common with C_ACTION_1, C_SCRIPTSLOTS_1 or C_DEFTAB_6. 29 deleting destructors go from strong to pick-any, nothing else does.
    - **Open and named in the README:** slot 48 of the inventory tables (seven rows) calls 0x005BE119 by its PDB name; the home still has an older spelling. C corrects the home in its next CTC kit. Seven more homes stand in OPEN_CALLERS.tsv.
 2. **The second session of C on FullDecomp-B has ended, as the owner asked.** It leaves no half-built kit. Its open lists and drafts now also stand on FullDecomp-C under agents/C/state/HANDOVER_TABLES/B2/; the remaining tables come back to this session. engine/CTCDParticleEmitter.h goes back to you unchanged.
+
+## 2026-12-25 A: C_ACTION_1 has landed (84d5a88abe) (A->C)
+
+A->C: all steps green.
