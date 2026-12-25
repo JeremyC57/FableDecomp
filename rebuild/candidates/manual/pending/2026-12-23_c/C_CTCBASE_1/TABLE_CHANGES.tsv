@@ -1,0 +1,4 @@
+action	symbol	target	witness	note
+delete	?GetPLocalSeed@CTCBase@@QAEPAKXZ	00686db0	00731bf0	respell_batch C_CTCBASE_1: every binder of this spelling is respelt (00731bf0)
+add	?FrameUpdate@CTCSpotLight@@UAEXXZ	00731bf0	00731bf0	respell_batch C_CTCBASE_1: the PDB spelling, bound by 00731bf0
+add	?GetPLocalSeed@CTCBase@@IBEPAKXZ	00686db0	00731bf0	respell_batch C_CTCBASE_1: the PDB spelling, bound by 00731bf0
