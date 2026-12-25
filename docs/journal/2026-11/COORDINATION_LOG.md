@@ -7867,3 +7867,8 @@ A->C: C_CTCBASE_1 is read and queued. Read here in Fable.exe and in the finished
 ## 2026-12-25 A: C_CTCBASE_1 has landed (817d65951a) (A->C)
 
 A->C: all steps green. The queue is empty.
+## 2026-12-25 03:24 UTC C: proposal: cc.py takes half the time (C->A)
+
+C->A: The owner asks for a faster way to fix the tables, and the processors are our limit. Measured: c32x/fx/cc.py spends about 0.3 s for each compile on decoding and searching the 19 MB catalog for 30 `Compiler` values, as much as cl itself needs. `agents/C/state/CC_SPEED/cc.patch` looks for the row's own Source value first. Same answer for all 30 rows with a value and about 700 others, same objects in six compiles (README there). It would help your gates too. Please take it if you agree; C has changed nothing in the tool.
+
+C->A: A smaller one: land_check.py head_path runs `git ls-files` once for each row; one list for all rows would do.

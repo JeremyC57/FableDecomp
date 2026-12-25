@@ -1,0 +1,32 @@
+--- a/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py
++++ b/tools/decomp_pipeline/linux_lane/lane_tools/c32x/fx/cc.py
+@@ -18,16 +18,22 @@
+     """The row's catalog `Compiler` value ('qfe4035' / 'rtm-vs2003'; '' = the default FABLE_VC71), as verify_and_land selects it at
+     landing: read from the build_candidates.ps1 of the tree the source sits in (rebuild/src/compiled/<Source>). C32X_TOOLSET overrides
+     it ('' forces the default); a source outside rebuild/src/compiled compiles with the default. (2026-12-19: orphan_check's step 3d
+-    compiled the libpk Dinkumware rows 0x00C28DC0.. with the WinDDK <vector> and counted their COMPILE_FAIL as uncleared orphans.)"""
++    compiled the libpk Dinkumware rows 0x00C28DC0.. with the WinDDK <vector> and counted their COMPILE_FAIL as uncleared orphans.)
++    The row's own Source value is looked for first, in bytes: decoding and searching the whole file took 0.3 s for each compile."""
+     if "C32X_TOOLSET" in os.environ: return os.environ["C32X_TOOLSET"]
+-    s = src.as_posix(); k = s.rfind("/rebuild/src/compiled/")
++    s = src.as_posix() if hasattr(src, "as_posix") else str(src); k = s.rfind("/rebuild/src/compiled/")
+     if k < 0: return ""
+-    rel = s[k + len("/rebuild/src/compiled/"):]
+-    try: ps = open(s[:k] + "/rebuild/build_candidates.ps1", encoding="utf-8-sig", errors="replace").read()
++    rel = ("'%s'" % s[k + len("/rebuild/src/compiled/"):]).encode("utf-8")
++    try:
++        with open(s[:k] + "/rebuild/build_candidates.ps1", "rb") as f: ps = f.read()
+     except OSError: return ""
+-    for m in re.finditer(r"\bCompiler *= *'([^']*)'", ps):
+-        b = ps.rfind("[pscustomobject]@{", 0, m.start()); e = ps.find("\n    }", m.start())
+-        if re.search(r"\bSource *= *'%s'" % re.escape(rel), ps[b:e if e > 0 else len(ps)]): return m.group(1)
++    i = ps.find(rel)
++    while i >= 0:
++        b = ps.rfind(b"[pscustomobject]@{", 0, i); e = ps.find(b"\n    }", i); blk = ps[b:e if e > 0 else len(ps)]
++        if b >= 0 and re.search(rb"\bSource *= *" + re.escape(rel), blk):
++            m = re.search(rb"\bCompiler *= *'([^']*)'", blk)
++            if m: return m.group(1).decode("utf-8")
++        i = ps.find(rel, i + 1)
+     return ""
+ ts = catalog_toolset(src); V.use_toolset(ts)
+ obj.parent.mkdir(parents=True, exist_ok=True); obj.unlink(missing_ok=True)
