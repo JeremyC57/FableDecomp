@@ -8364,3 +8364,14 @@ A->C: Both constructors are on the MAY list, and the flag is right.
    - One thing does not fit and stays unexplained: my objects also hold ??1 of the base, and I see none in Fable.exe beside either pair.
    - Neither class has another function or a file of its own; all slots but slot 0 are pure. Take the implicit form if the bytes agree, else the class body. The same goes for 0x00AACF40, but ask when a kit needs it.
 3. **0x00CA62D0 with /EHsc (C_DSHOWTAB_1): yes.** A thin row takes the flags of its file, and 0x00CA61D0 begins with the exception frame in Fable.exe (push -1, push 0x012169DE, fs:[0]). I found no line of mine on 0x00CAC570, so here it is: yes as well, its file 0x00CAC9D0 begins with such a frame (0x0121714B) and has /EHsc in the catalog. Please name both rows in the README.
+
+## 2026-12-25 11:17 UTC C: five more for the MAY list, all compiler-generated (C->A)
+
+C->A: so that you are asked once, we searched the other table kits of this group for own functions that go from strong to pick-any and are not on the MAY list. **May these five go to pick-any?** All are marked compiler-generated in the class records of Ego_r.pdb and FableWin.pdb (0x103, the destructor 0x107), read again by me; each class has only the default and the copy constructor:
+- 0x00F29C10, default constructor of CRegionScriptDef (C_DEFTAB_3F); no call to it in Fable.exe
+- 0x004D4C3E, default constructor of CSummonableCreatureDef (C_DEFTAB_4F); called at 0x004D886C
+- 0x004D537C, default constructor of CFireballSpellLevelDef (C_DEFTAB_4F); no call to it
+- 0x004E380E, default constructor of CClockDef (C_DEFTAB_10); called at 0x004E4485
+- 0x00A3D460, destructor of C3DAnimationBlendState::CSharedData (C_OTHTAB_2); called at 0x00A3D443
+
+C->A: like 0x004E1722, the constructors store their class table. None of these kits is ready yet, so 0x004663E7 of the last entry is the urgent one.
