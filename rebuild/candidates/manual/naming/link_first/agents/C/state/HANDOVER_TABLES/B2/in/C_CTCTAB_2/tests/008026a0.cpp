@@ -6,7 +6,11 @@
 #include <string.h>
 #include <malloc.h>
 #include <new>
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#include "engine/ETCInterfaceType.h"
 #include "engine/C3DVector.h"
+#include "engine/CTCTargetingBase.h"            // the base class, 0x38 bytes; OnInitialActivate 0x007F59C0, PTargetingDef +0x30
 class C2DVector { public:
     float X, Y;
     C2DVector(float x, float y) : X(x), Y(y) {}
@@ -56,13 +60,6 @@ struct CTargetingPlayerDef {
     unsigned char _pad00[0x74];
     CRangeMap TargetingRanges;                     // +0x74
 };
-class CTCTargetingBase { public:
-    virtual ~CTCTargetingBase();                     // +0x00 vptr (retail slot 0)
-    unsigned char _pad04[0x2c];
-    CTargetingPlayerDef* PSubDef;                  // +0x30
-    unsigned char _pad34[0x4];
-    virtual void OnInitialActivate();              // 0x007F59C0
-};
 class CTCTargetingPlayer : public CTCTargetingBase { public:
     long          ZLockTargetSelectionTimer;       // +0x38
     unsigned char _pad3c[0x48 - 0x3c];
@@ -82,7 +79,6 @@ static int g_fails;
 #define CHECK(c) do { if (!(c)) { ++g_fails; printf("line %d: %s\n", __LINE__, #c); } } while (0)
 static unsigned char g_component[0xd4 + 0x10], g_def[0x80]; static int g_calls;
 template<class T> static T& At(void* p, int offset) { return *(T*)((char*)p + offset); }
-CTCTargetingBase::~CTCTargetingBase() { }
 void CTCTargetingBase::OnInitialActivate()
 {
     ++g_calls; CHECK((void*)this == (void*)g_component && At<unsigned long>(g_component, 0x48) == 0xABABABAB); At<void*>(g_component, 0x30) = g_def;

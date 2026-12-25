@@ -60,17 +60,37 @@ struct CRetailMaskVector {                          // the retail mask vectors: 
     }
 };
 
-class COpinionSet { public:                                // five opinion values (vector<float>)
-    float* _M_start;
-    float* _M_finish;
-    SAllocProxy<float> _M_end_of_storage;
-    FABLE_FORCEINLINE COpinionSet() : _M_start(0), _M_finish(0), _M_end_of_storage(0)
-    {
-        _M_start = _M_end_of_storage.allocate(5);
-        _M_end_of_storage._M_data = _M_start + 5;
-        _M_finish = UninitializedFillZeroOr(_M_start, 5, 0);
-    }
+#define FABLE_RETAIL_CARRAY_SIZE_CTOR_FORCEINLINE
+#define FABLE_RETAIL_STLP_FILL_N_FASTCALL
+#include "engine/CArray.h"
+// Fidelity: scaffolding, not retail. STLport's bodies of the vector<float> functions that COpinionSet() calls, compiled for size as their homes 0x004538EB, 0x004516E7 and 0x00450E3A
+// are; the constructor below still expands them. The two forced-inline helpers stay in place in the size copies, as in the homes.
+#ifdef _MSC_VER
+#pragma optimize("s", on)
+#endif
+namespace std {
+template<> FABLE_FORCEINLINE float* allocator<float>::allocate(size_t n, const void*) { return n ? (float*)malloc(n * sizeof(float)) : 0; }
+template<> FABLE_FORCEINLINE float* uninitialized_fill_n(float* first, size_t n, const float& x) { return fill_n(first, n, x); }
+template<> inline _Vector_base<float, allocator<float> >::_Vector_base(size_t n, const allocator<float>& a)
+    : _M_start(0), _M_finish(0), _M_end_of_storage(a, 0)
+{
+    _M_start = _M_end_of_storage.allocate(n);
+    _M_finish = _M_start;
+    _M_end_of_storage._M_data = _M_start + n;
+}
+template<> inline vector<float, allocator<float> >::vector(size_type n, const float& x, const allocator<float>& a)
+    : _Vector_base<float, allocator<float> >(n, a)
+{
+    _M_finish = uninitialized_fill_n(_M_start, n, x);
+}
+}
+class COpinionSet { public:                                // Ego_r.pdb: one member, five opinion values
+    CArray<float> OpinionValues;
+    COpinionSet() : OpinionValues(5) { }
 };
+#ifdef _MSC_VER
+#pragma optimize("", on)
+#endif
 
 class COpinionTransientOffset { public: unsigned char _body[0x18]; };
 
