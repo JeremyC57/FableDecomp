@@ -18,16 +18,25 @@
 class CCreatureActionBase;
 #pragma pack(push, 1)
 class CCreatureAction_PickUpGoods : public CCreatureActionBase {
+#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_CONSTRUCTORS
+public:
+    // Opt-in (account C, 2026-12-25), off by default: constructors as in Ego_r.pdb and FableWin.pdb. Declarations only.
+    CCreatureAction_PickUpGoods(CThingCreatureBase& owner, CThing& goods, const CCharString& animation);   // 0x00916590
+#endif
 public:
     virtual void PerformAction();                                         // slot 3 0x00848730 ?PerformAction@CCreatureAction_PickUpGoods@@UAEXXZ
     virtual unsigned long GetAnimExtraFlags() const;                      // slot 10 0x00916600 ?GetAnimExtraFlags@CCreatureAction_PickUpGoods@@UBEKXZ
     virtual CCreatureActionBase* Clone() const;                           // slot 11 0x00916710 ?Clone@CCreatureAction_PickUpGoods@@UBEPAVCCreatureActionBase@@XZ
 public:
+#ifdef FABLE_RETAIL_CCREATUREACTION_PICKUPGOODS_TYPED_MEMBERS
+    CIntelligentPointer<CThing> PThingToPickUp;              // +0xa8
+#else
     unsigned char PThingToPickUp[0x8];                       // +0xa8 CIntelligentPointer<CThing>
+#endif
 };
 #pragma pack(pop)
-FABLE_STATIC_ASSERT(sizeof(CCreatureAction_PickUpGoods) == 0xb0);
-FABLE_STATIC_ASSERT(offsetof(CCreatureAction_PickUpGoods, PThingToPickUp) == 0xa8);
+FABLE_STATIC_ASSERT_AT(29, sizeof(CCreatureAction_PickUpGoods) == 0xb0);
+FABLE_STATIC_ASSERT_AT(30, offsetof(CCreatureAction_PickUpGoods, PThingToPickUp) == 0xa8);
 #else
 #pragma pack(push, 1)
 class CCreatureAction_PickUpGoods {

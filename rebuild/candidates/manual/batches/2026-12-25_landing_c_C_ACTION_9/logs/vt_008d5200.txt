@@ -1,0 +1,5 @@
+008d5200.obj ??_7?$CIntelligentPointer@$$CBVCThing@@@@6B@ retail 01237f1c slots 1 OK notes 0
+  0 OK 0048a4f0 ??_E?$CIntelligentPointer@$$CBVCThing@@@@UAEPAXI@Z ??_G bytes EQ (30)
+008d5200.obj ??_7CCreatureAction_FireMissileTest@@6B@ retail 01285544 slots 70 OK notes 0
+  0 OK 008d60f0 ??_ECCreatureAction_FireMissileTest@@UAEPAXI@Z ??_G bytes EQ (43)
+GATE2 OK

@@ -1,0 +1,3 @@
+00945410.obj ??_7CCreatureAction_GetItemOutOfPocket@@6B@ retail 01292bc4 slots 70 OK notes 0
+  0 OK 00945d20 ??_ECCreatureAction_GetItemOutOfPocket@@UAEPAXI@Z ??_G bytes EQ (30)
+GATE2 OK

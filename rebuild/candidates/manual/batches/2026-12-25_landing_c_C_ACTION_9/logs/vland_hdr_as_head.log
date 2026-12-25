@@ -1,0 +1,68 @@
+addr       parity           behav  name
+00842370   RELOCATION_MATCH PASS   CCreatureAction_AlertAllNearbyToThing
+00842740   RELOCATION_MATCH PASS   CCreatureAction_PlayIntoLoopOutOfAnimation
+00842960   RELOCATION_MATCH PASS   CCreatureAction_PlayIntoLoopOutOfAnimation
+00843790   RELOCATION_MATCH PASS   CCreatureAction_DowseFire
+0087e7a0   RELOCATION_MATCH PASS   CCreatureAction_StabbedToDeath
+008ed650   RELOCATION_MATCH PASS   CCreatureAction_Die
+00917130   WARN SHARED_HEADER_AVAILABLE CTCCarrying (engine/CTCCarrying.h)
+00917130   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+00917130   WARN SHARED_HEADER_AVAILABLE CAIStateGroup_ThrowLogsOnFire (engine/CAIStateGroup_ThrowLogsOnFire.h)
+00917130   WARN RELOC_NAME: ?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ -> 00917050 labelled 'CAIStateGroup_ThrowLogsOnFire::GetPNearestFreeLogPile'
+00917130   WARN RELOC_NAME: ?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ -> 009170b0 labelled 'CAIStateGroup_ThrowLogsOnFire::GetPNearestBonfire'
+00917130   RELOCATION_MATCH PASS   Update
+
+WINS: 7
+  00842370 RELOCATION_MATCH CCreatureAction_AlertAllNearbyToThing::??0CCreatureAction_AlertAllNearbyToThing@@QAE@AAVCThingAICreature@@JABVCThing@@@Z
+  00842740 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z
+  00842960 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z
+  00843790 RELOCATION_MATCH CCreatureAction_DowseFire::??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z
+  0087e7a0 RELOCATION_MATCH CCreatureAction_StabbedToDeath::??0CCreatureAction_StabbedToDeath@@QAE@AAVCThingCreatureBase@@@Z
+  008ed650 RELOCATION_MATCH CCreatureAction_Die::??0CCreatureAction_Die@@QAE@AAVCThingCreatureBase@@_N@Z
+  00917130 RELOCATION_MATCH CAIStateGroup_ThrowLogsOnFire::?Update@CAIStateGroup_ThrowLogsOnFire@@UAEXXZ
+addr       parity           behav  name
+008424f0   RELOCATION_MATCH PASS   CCreatureAction_PlayAnimation
+008427e0   RELOCATION_MATCH PASS   CCreatureAction_PlayIntoLoopOutOfAnimation
+00842c70   RELOCATION_MATCH PASS   CCreatureAction_ShopkeeperGetOut
+00843c10   WARN SHARED_HEADER_AVAILABLE CThingCreatureBase (engine/CThingCreatureBase.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CIntelligentPointer (engine/CIntelligentPointer.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+00843c10   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayIntoLoopOutOfAnimation (engine/CCreatureAction_PlayIntoLoopOutOfAnimation.h)
+00843c10   RELOCATION_MATCH PASS   FinishAction
+008d5200   RELOCATION_MATCH PASS   CCreatureAction_FireMissileTest
+00915890   RELOCATION_MATCH PASS   FetchGoods
+00945410   RELOCATION_MATCH PASS   CCreatureAction_GetItemOutOfPocket
+
+WINS: 7
+  008424f0 RELOCATION_MATCH CCreatureAction_PlayAnimation::??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@ABVCSoundPair@@_N33JJ@Z
+  008427e0 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11M_NJJ@Z
+  00842c70 RELOCATION_MATCH CCreatureAction_ShopkeeperGetOut::??0CCreatureAction_ShopkeeperGetOut@@QAE@AAVCThingCreatureBase@@PAVCTCShop@@ABVC3DVector@@ABVCRightHandedSet@@J@Z
+  00843c10 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::?FinishAction@CCreatureAction_PlayIntoLoopOutOfAnimation@@UAEXXZ
+  008d5200 RELOCATION_MATCH CCreatureAction_FireMissileTest::??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@ABVCThing@@JABVCAnimationEntry@@MJJ@Z
+  00915890 RELOCATION_MATCH CAIStateGroup_MoveGoodsBase::?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z
+  00945410 RELOCATION_MATCH CCreatureAction_GetItemOutOfPocket::??0CCreatureAction_GetItemOutOfPocket@@QAE@AAVCThingCreatureBase@@J@Z
+addr       parity           behav  name
+00842570   RELOCATION_MATCH PASS   CCreatureAction_PlayAnimation
+008428b0   RELOCATION_MATCH PASS   CCreatureAction_PlayIntoLoopOutOfAnimation
+00843510   RELOCATION_MATCH PASS   CCreatureAction_Drink
+00865940   RELOCATION_MATCH PASS   CCreatureAction_BeStunned
+008d5280   RELOCATION_MATCH PASS   CCreatureAction_FireMissileTest
+00916590   RELOCATION_MATCH PASS   CCreatureAction_PickUpGoods
+0097fa00   WARN SHARED_HEADER_AVAILABLE CTCLook (engine/CTCLook.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CSoundPair (engine/CSoundPair.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CCreatureActionBase (engine/CCreatureActionBase.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CCreatureAction_PlayAnimation (engine/CCreatureAction_PlayAnimation.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CWorld (engine/CWorld.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CAIBrain (engine/CAIBrain.h)
+0097fa00   WARN SHARED_HEADER_AVAILABLE CAIStateGroupBase (engine/CAIStateGroupBase.h)
+0097fa00   RELOCATION_MATCH PASS   AIAction_MinionIdle
+
+WINS: 7
+  00842570 RELOCATION_MATCH CCreatureAction_PlayAnimation::??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z
+  008428b0 RELOCATION_MATCH CCreatureAction_PlayIntoLoopOutOfAnimation::??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@1JM_NJJ@Z
+  00843510 RELOCATION_MATCH CCreatureAction_Drink::??0CCreatureAction_Drink@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+  00865940 RELOCATION_MATCH CCreatureAction_BeStunned::??0CCreatureAction_BeStunned@@QAE@AAVCThingCreatureBase@@_N@Z
+  008d5280 RELOCATION_MATCH CCreatureAction_FireMissileTest::??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@JABVCAnimationEntry@@MJJ@Z
+  00916590 RELOCATION_MATCH CCreatureAction_PickUpGoods::??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+  0097fa00 RELOCATION_MATCH CAIStateGroupBase::?AIAction_MinionIdle@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@XZ

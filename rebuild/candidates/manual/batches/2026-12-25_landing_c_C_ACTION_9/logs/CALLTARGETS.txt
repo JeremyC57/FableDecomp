@@ -1,0 +1,22 @@
+stand-in 00842370 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008424f0 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00842570 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00842740 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008427e0 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008428b0 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00842960 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00842c70 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00843510 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00843790 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00865940 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 0087e7a0 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008d5200 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008d5280 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 008ed650 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00916590 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+stand-in 00917130 -> 00917050 ?GetPLogPile@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ | home self ?GetPNearestFreeLogPile@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObj
+stand-in 00917130 -> 009170b0 ?GetPBonfire@CAIStateGroup_ThrowLogsOnFire@@QAEPAVCThing@@XZ | home self ?GetPNearestBonfire@CAIStateGroup_ThrowLogsOnFire@@ABEPAVCThingObject@
+stand-in 00917130 -> 00662a00 ?GetAnimFromName@CThingCreature@@QAEPAXABVCCharString@@J@Z | home self ?GetAnimFromName@CThingCreatureBase@@QBEABVCAnimationEntry@@ABVCCharSt
+stand-in 00917130 -> 00916ef0 ?push_back@?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@ | home self ?PushBack_dword_00916ef0@CRetailVector_dword@@QAEXABJ@Z
+stand-in 00945410 -> 00693b30 ??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntr | home self ??0CCreatureActionBase@@QAE@PAVCThingCreatureBase@@MMABVCAnimationEntr
+CALLTARGETS C_ACTION_9: 225 references, 0 BAD, 0 BAD VALUE, 21 stand-in, 0 names without home or binding, 0 rows not read, 0 reviewed, 0 funclet rows left out

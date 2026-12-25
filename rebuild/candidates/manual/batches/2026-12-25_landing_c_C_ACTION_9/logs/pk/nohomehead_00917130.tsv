@@ -1,0 +1,16 @@
+??$PeekTC@$$CBVCTCCarrying@@@CThing@@QBE_NW4ETCInterfaceType@@PAPBVCTCCarrying@@@Z
+??0?$vector@PBVCCharString@@@@QAE@XZ
+??0CAIFilterBase@CAIStateGroupBase@@QAE@XZ
+??1?$CIntelligentPointer@VCThing@@@@UAE@XZ
+??1?$vector@PBVCCharString@@@@QAE@XZ
+??1CAIFilterBase@CAIStateGroupBase@@QAE@XZ
+?SetPointer@?$CIntelligentPointer@VCThing@@@@AAEXPBVCThing@@@Z
+?_M_getword@?$_Base_bitset@$08@std@@QBEKI@Z
+?_S_maskbit@?$_Base_bitset@$08@std@@SAKI@Z
+?_S_whichbit@?$_Base_bitset@$08@std@@SAII@Z
+?_S_whichword@?$_Base_bitset@$08@std@@SAII@Z
+?_Unchecked_test@?$bitset@$0BBC@@std@@QBE_NI@Z
+?__stl_throw_out_of_range@std@@YAXPBD@Z
+?begin@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?end@?$vector@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@V?$allocator@U?$pair@W4ETCInterfaceType@@PAVCTCBase@@@std@@@2@@std@@QBEPBU?$pair@W4ETCInterfaceType@@PAVCTCBase@@@2@XZ
+?push_back_inline@?$vector@PBVCCharString@@@@QAEXABQBVCCharString@@@Z

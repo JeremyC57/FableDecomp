@@ -15,6 +15,47 @@
 // Layout: the base follows engine/CAIStateGroupBase.h (PBrain +4), modelled locally so the member functions can be declared;
 //          CWorld +0x1c time object (descriptive).
 class CTCBase;
+#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+#define FABLE_RETAIL_CREATURE_ACTION_COPY_LIFETIME
+#define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
+#define FABLE_RETAIL_CCLASS
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CDEFSTRINGTABLE
+#define FABLE_RETAIL_CDEFSTRING_NOTEQUAL
+#define FABLE_RETAIL_CTCBASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_COMPARE_NULL_INT
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_DEREFERENCE
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMATION
+#define FABLE_RETAIL_CTHINGCREATUREBASE_ANIMFILTER
+#define FABLE_RETAIL_CTHINGCREATUREBASE_BEDSLEEP
+#define FABLE_RETAIL_CTHINGAICREATURE
+#define FABLE_RETAIL_CTHINGAICREATURE_HOMEBUILDING
+#define FABLE_RETAIL_CTHINGAICREATURE_SLEEPTIMES
+#define FABLE_RETAIL_CAIBRAIN_GETCREATURE
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CCREATUREACTION_GETINBED
+#define FABLE_RETAIL_CCREATUREACTION_GETOUTOFBED
+#define FABLE_RETAIL_CCREATUREACTION_UNSHEATHEWEAPONS
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CRIGHTHANDEDSET
+#define FABLE_RETAIL_CRIGHTHANDEDSET_CTOR_INLINE
+#define FABLE_RETAIL_CTCPHYSICSBASE
+#define FABLE_RETAIL_CTCSLEEP
+#define FABLE_RETAIL_CTCSLEEP_READY
+#define FABLE_RETAIL_CTCCARRYING
+#define FABLE_RETAIL_CTCCREATUREMODEMANAGER
+#define FABLE_RETAIL_CTCCREATURENAVIGATION
+#define FABLE_RETAIL_CTCCREATURENAVIGATION_NAVIGABLE
+#define FABLE_RETAIL_CWORLD
+#define FABLE_RETAIL_IS_THING_ALIVE
+#define FABLE_RETAIL_CTHINGCREATUREBASE_GETRANDOMLOADEDANIMFROMNAME_DECL
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CTHING_GETTC_EXPANDED
 #include "engine/CThing.h"
@@ -23,10 +64,7 @@ typedef CVectorMap<ETCInterfaceType, CTCBase*, CKeyPairCompareLess<ETCInterfaceT
 
 class CAnimationEntry;
 
-class CThingAICreature : public CThing { public:
-    CAnimationEntry* GetRandomLoadedAnimFromName(const CCharString& name, bool b);   // 0x00662FA0
-    void GetSleepTimes(long& wakeTime, long& sleepTime) const;    // 0x00833390 (NF35: Ego_r + FableWin ?GetSleepTimes@CThingAICreature@@QBEXAAJ0@Z)
-};
+#include "engine/CThingAICreature.h"
 class CTCLook { public:                                // interface 0x43
     // NF386 (2026-11-24): ?TrackNearestInterestingThing@CTCLook@@QAE_N_N@Z (Ego_r.pdb + FableWin.pdb; landed self 0x00753840): returns bool (unused here).
     bool TrackNearestInterestingThing(bool b);  // 0x00753840
@@ -43,7 +81,7 @@ class CCreatureActionBase { public:
 };
 class CCreatureAction_PlayAnimation : public CCreatureActionBase { public:
     unsigned char _anim[0x0c];
-    CCreatureAction_PlayAnimation(CThingAICreature* creature, CAnimationEntry* animation,
+    CCreatureAction_PlayAnimation(CThingCreatureBase& creature, const CAnimationEntry& animation,
         const CSoundPair& sound, bool a, bool b, bool c, long d, long e);   // 0x00842570
 };
 // NF55 (2026-11-17): the world clock (+0x1c) is the shared engine/CGameTimeManager.h (FABLE_RETAIL_CGAMETIMEMANAGER_ISTIMEBETWEEN:
@@ -62,7 +100,7 @@ class CAIBrain { public:
     CThingAICreature* PCreature;                // +0x18
 };
 long __fastcall GFROR13(unsigned long value);   // 0x00497890
-inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)
+inline unsigned long WorldRandomRange(unsigned long& seed, unsigned long range)   // Fidelity: scaffolding, not retail; the world's seeded random step, which Fable.exe has expanded twice in this function
 {
     seed = seed * 0x24A1 + 0x24DF;
     seed = GFROR13(seed);
@@ -109,13 +147,13 @@ EAIActionReturn CAIStateGroupBase::AIAction_MinionIdle()
         long afterSleep = sleepTime + 100;
         if (afterSleep > 2400)
             afterSleep = 30;
-        CAnimationEntry* animation;
+        const CAnimationEntry* animation;
         if ((PeekWorld().GetPTime()->IsTimeBetween(sleepTime, afterSleep) || PeekWorld().GetPTime()->IsTimeBetween(beforeWake, wakeTime))
             && WorldRandomRange(*GetPWorldSeed(), 100) < 9)
             animation = GetCreature()->GetRandomLoadedAnimFromName("STANDARD_YAWN", true);
         else
             animation = GetCreature()->GetRandomLoadedAnimFromName("ST_IDLE", true);
-        return AIAction_PerformAction(CCreatureAction_PlayAnimation(GetCreature(), animation, CSoundPair(), false, true, false, 0, 0));
+        return AIAction_PerformAction(CCreatureAction_PlayAnimation(*GetCreature(), *animation, CSoundPair(), false, true, false, 0, 0));
     }
     return AI_ACTION_DONE;
 }

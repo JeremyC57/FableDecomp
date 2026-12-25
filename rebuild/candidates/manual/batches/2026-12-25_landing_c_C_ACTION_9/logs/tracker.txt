@@ -1,0 +1,17 @@
+moves 14 expected 14
+
+MOVE	00662fa0	split_fixable	->	agree_pdb	1	?GetRandomLoadedAnimFromName@CThingCreatureBase@@QBEPBVCAnimationEntry@@ABVCCharString@@_N@Z
+MOVE	00842370	agree_unverified	->	agree_pdb	1	??0CCreatureAction_AlertAllNearbyToThing@@QAE@AAVCThingAICreature@@JABVCThing@@@Z
+MOVE	00842570	split_fixable	->	agree_pdb	1	??0CCreatureAction_PlayAnimation@@QAE@AAVCThingCreatureBase@@ABVCAnimationEntry@@ABVCSoundPair@@_N33JJ@Z
+MOVE	00842740	agree_unverified	->	agree_pdb	1	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@QAE@AAVCThingCreatureBase@@ABVCCharString@@11J_NJJ@Z
+MOVE	00842960	agree_unverified	->	agree_pdb	1	??0CCreatureAction_PlayIntoLoopOutOfAnimation@@AAE@AAVCThingCreatureBase@@ABVCCharString@@_NJJ@Z
+MOVE	00843790	agree_unverified	->	agree_pdb	1	??0CCreatureAction_DowseFire@@QAE@AAVCThingAICreature@@AAVCThingBuilding@@K@Z
+MOVE	008d5200	agree_unverified	->	agree_pdb	1	??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@ABVCThing@@JABVCAnimationEntry@@MJJ@Z
+MOVE	008d5280	agree_unverified	->	agree_pdb	1	??0CCreatureAction_FireMissileTest@@QAE@AAVCThingCreatureBase@@JABVCAnimationEntry@@MJJ@Z
+MOVE	00915890	split_fixable	->	agree_pdb	1	?FetchGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z
+MOVE	00915b60	split_fixable	->	agree_pdb	1	?PlaceGoods@CAIStateGroup_MoveGoodsBase@@IAE_NV?$CIntelligentPointer@VCThing@@@@MV?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@ABVCAIFilterBase@CAIStateGroupBase@@PBVCThing@@@Z
+MOVE	00916590	split_unknown	->	agree_pdb	1	??0CCreatureAction_PickUpGoods@@QAE@AAVCThingCreatureBase@@AAVCThing@@ABVCCharString@@@Z
+MOVE	00916a50	agree_descriptive	->	agree_pdb	1	??RCAIFilterBase@CAIStateGroupBase@@UBE_NXZ
+MOVE	00916ce0	split_fixable	->	agree_pdb	1	??0?$vector@PBVCCharString@@V?$allocator@PBVCCharString@@@std@@@std@@QAE@ABV01@@Z
+MOVE	00980770	split_fixable	->	agree_pdb	1	?AIAction_MoveToPossiblyBlockedObjectAndFace@CAIStateGroupBase@@IAE?AW4EAIActionReturn@@V?$CIntelligentPointer@VCThing@@@@AAJMMABVCAIFilterBase@1@PBVCThing@@3M@Z
+addresses that gain a spelling outside EXPECTED_MOVES: 0

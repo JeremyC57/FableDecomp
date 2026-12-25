@@ -1,3 +1,4 @@
+// Leaf: ??0CCreatureAction_AlertAllNearbyToThing@@QAE@AAVCThingAICreature@@JABVCThing@@@Z
 // CCreatureAction_AlertAllNearbyToThing::CCreatureAction_AlertAllNearbyToThing(CThingCreatureBase*, long, long) -- base CCreatureActionBase(owner, 0.0, 0.0, the owner's random loaded "ALARM" animation, zeroed CSoundPair, 0, 1), own vtable (0x012736A4), the two words at +0xa8/+0xac from the arguments
 // Retail: Fable.exe (TLC, VC7.1) function @ 0x00842370, length 121 bytes.
 // Callees: CCharString::CCharString(const char*, long) @ 0x0099EBF0, the random-loaded-animation lookup @ 0x006924B0
@@ -7,40 +8,31 @@
 // Shape: the animation name is an implicit conversion temporary built first and re-addressed with `lea`; base arguments
 // right to left (`push 1 ; push 0`, the zeroed sound pair, the lookup, 0.0f, 0.0f, the owner); the temporary dies after
 // the base constructor; the two argument words are loaded before `pop edi`, stored after the vtable. `ret 0Ch`.
-// Layout: retail CCreatureActionBase is 0xa8 bytes; no engine header exists for this class, so `this` is modelled locally.
-class CThingCreatureBase;
-class CAnimationEntry;
-
-class CCharString { public:                        // one pointer; the defaulted length lets the literal convert implicitly
-    void* m_pData;
-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
-    ~CCharString();                         // 0x0099EAE0
-};
-
-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (frame stores before the base call)
-    long FirstSound;
-    long LastSound;
-    CSoundPair() : FirstSound(0), LastSound(0) { }
-};
-
-CAnimationEntry* __fastcall GetRandomLoadedAnimation(CThingCreatureBase* owner, const CCharString& name);   // 0x006924B0
-
-class CCreatureActionBase { public:                // retail sizeof 0xa8
-    virtual void v00();
-    unsigned char _body[0xa8 - 4];
-    CCreatureActionBase(CThingCreatureBase* owner, float a, float b, CAnimationEntry* animation, const CSoundPair& sound, long c, long d);   // 0x00693B30
-};
-
-class CCreatureAction_AlertAllNearbyToThing : public CCreatureActionBase { public:   // vtable 0x012736A4
-    long m_thingToAlertTo;                  // +0xa8: the thing (UID word) the nearby creatures are alerted to
-    long m_alertRadius;                     // +0xac: the second argument word
-    virtual void v00();
-    CCreatureAction_AlertAllNearbyToThing(CThingCreatureBase* owner, long thingToAlertTo, long alertRadius);
-};
-
-CCreatureAction_AlertAllNearbyToThing::CCreatureAction_AlertAllNearbyToThing(CThingCreatureBase* owner, long thingToAlertTo, long alertRadius)
-    : CCreatureActionBase(owner, 0.0f, 0.0f, GetRandomLoadedAnimation(owner, "ALARM"), CSoundPair(), 0, 1)
-    , m_thingToAlertTo(thingToAlertTo)
-    , m_alertRadius(alertRadius)
+// Layout: retail CCreatureActionBase is 0xa8 bytes.
+// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+#define FABLE_RETAIL_CCHARSTRING
+#define FABLE_RETAIL_BASE_OBJECT
+#define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CTHING
+#define FABLE_RETAIL_CTHINGPHYSICAL
+#define FABLE_RETAIL_CTHINGGAMEOBJECT
+#define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CCOUNTEDPOINTER
+#define FABLE_RETAIL_C3DVECTOR
+#define FABLE_RETAIL_CCREATUREACTIONBASE
+#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
+#define FABLE_RETAIL_CCREATUREACTIONBASE_ANIMCTOR
+#define FABLE_RETAIL_CTHINGAICREATURE
+#include "fable_string.h"
+#include "stlport/fable_containers.h"
+#include "engine/CThingAICreature.h"
+#include "engine/CThing.h"
+#include "engine/CCreatureActionBase.h"
+#include "engine/CCreatureAction_AlertAllNearbyToThing.h"
+CCreatureAction_AlertAllNearbyToThing::CCreatureAction_AlertAllNearbyToThing(CThingAICreature& owner, long radius, const CThing& thing)
+    : CCreatureActionBase(owner, 0.0f, 0.0f, GetRandomAnimFromName(owner, "ALARM"), CSoundPair(), 0, 1)
+    , Radius(radius)
+    , Thing(&thing)
 {
 }

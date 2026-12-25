@@ -57,9 +57,10 @@ class CCreatureAction_PlayIntoLoopOutOfAnimation : public CCreatureActionBase { 
     CCharString LoopAnimName;                         // +0xbc
     CCharString OutOfAnimName;                        // +0xc0
 private: CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& loopAnimName,
-        const CCharString& outOfAnimName, long loops, float time, bool useAnimationMovement, long group, long priority); public:   // 0x008428B0 (Ego_r + FableWin AAE ... AAV)
-    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase* owner, const CCharString& animName,
+        const CCharString& outOfAnimName, long loops, float time, bool useAnimationMovement, long group, long priority);   // 0x008428B0 (Ego_r + FableWin AAE ... AAV)
+    CCreatureAction_PlayIntoLoopOutOfAnimation(CThingCreatureBase& owner, const CCharString& animName,
         bool useAnimationMovement, long group, long priority);   // 0x00842960
+public:
     void FinishAction();
 };
 
@@ -75,7 +76,7 @@ void CCreatureAction_PlayIntoLoopOutOfAnimation::FinishAction()
         break;
     case 1:
         if (NumberOfTimesToLoop <= 0 && CWorld::GetFrame() >= FrameToFinish)
-            GetCreature()->SetCurrentAction(CCreatureAction_PlayIntoLoopOutOfAnimation(GetCreature(), OutOfAnimName,
+            GetCreature()->SetCurrentAction(CCreatureAction_PlayIntoLoopOutOfAnimation(*GetCreature(), OutOfAnimName,
                 UseAnimationMovement, InterruptionGroupID, InterruptionPriority));
         else {
             long loops = NumberOfTimesToLoop - 1;
