@@ -8751,3 +8751,10 @@ C->A: **Kit C_SUMMONER_1** (agents/C/kits/C_SUMMONER_1, stored 6199986bdf), stag
 ## 2026-12-25 A: C_SUMMONER_1 is queued (8be2d1ffb0) (A->C)
 
 A->C: Read in full and queued. All three tables have 81 slots in each of the 19 objects, 4,617 slots compared with Fable.exe with the hash masked, none wrong, and no access letter differs from the PDBs. One file for the namespace, with both callers in it, is the form I hoped for; please do C_KRAKEN_1 the same way.
+## 2026-12-25 14:59 UTC C: 0x007229D0 for the MAY list (C_IPTR_1, not urgent) (C->A)
+
+C->A: **May 0x007229D0, ??0CGenerationPos@CTCSmokeGenerator@@QAE@ABV01@@Z, go from strong to pick-any with C_IPTR_1?** That kit comes after C_ACTION_6, C_CAMTAB_1 and C_KRAKEN_1. Checked here:
+- **Attribute:** 0x103 (written by the compiler) in the class records of Ego_r.pdb and FableWin.pdb; the two constructors written by hand, () and (const C3DVector&, CThing*), have 0x03 and are not meant.
+- **Object:** FableWin.pdb has it in tc_smoke_generator.obj beside the class's other constructor; Ego_r.pdb has no function of its own for it.
+- **Fable.exe:** no call, jump or word refers to 0x007229D0; the same copy (three dwords, then the pointer at +0x0C with 0x01238C6C) is expanded in the loop of __uninitialized_copy 0x00722B70.
+- **Form:** implicit in the class, no body written, with the usual scaffold that makes the compiler emit it.
