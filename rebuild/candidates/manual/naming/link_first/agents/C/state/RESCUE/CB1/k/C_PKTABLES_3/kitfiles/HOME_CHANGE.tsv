@@ -27,5 +27,5 @@ address	from	to	rule
 00c45750	NODUPLICATES	ANY	inline destructor of a list class of libpk (table 0x012B7CE8); Fable.exe has it inline in 0x00C44F80 (MAY list, A 2026-12-25)
 00c47db0	NODUPLICATES	ANY	inline constructor of a list class of libpk (table 0x012B7FD0); Fable.exe has it inline in 0x00C47340 (MAY list, A 2026-12-25)
 00c47e00	NODUPLICATES	ANY	inline destructor of a list class of libpk (table 0x012B7FD0); Fable.exe has it inline in 0x00C473F0 (MAY list, A 2026-12-25)
-00c304f0	NODUPLICATES	ANY	constructor or destructor of the class template CRecordList of libpk, as its four sisters 0x00C305E0 0x00C30640 0x00C306D0 0x00C30730 (MAY list, A 2026-12-25)
-00c30550	NODUPLICATES	ANY	constructor or destructor of the class template CRecordList of libpk, as its four sisters 0x00C305E0 0x00C30640 0x00C306D0 0x00C30730 (MAY list, A 2026-12-25)
+00c304f0	NODUPLICATES	ANY	constructor or destructor of the class template CRecordList of libpk; the six functions of its three item types stand in Fable.exe in the order in which CBankData uses them (MAY list, A 2026-12-25)
+00c30550	NODUPLICATES	ANY	constructor or destructor of the class template CRecordList of libpk; the six functions of its three item types stand in Fable.exe in the order in which CBankData uses them (MAY list, A 2026-12-25)

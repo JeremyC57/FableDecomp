@@ -104,6 +104,8 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c45700	C_PKTABLES_3	self	self	hand_port	??0CAmbientSoundList@@QAE@PAUPKCTRAllocator@@@Z	00c45700	
 00c45750	C_PKTABLES_3	self	self	hand_port	??1CAmbientSoundList@@UAE@XZ	00c45750	
 00c457c0	C_PKTABLES_3	self	self	hand_port	??_GCAmbientSoundList@@UAEPAXI@Z	00c457c0	
+00c478d0	C_PKTABLES_3	self	self	hand_port	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	00c478d0	
+00c47cf0	C_PKTABLES_3	self	self	hand_port	??_G?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEPAXI@Z	00c47cf0	
 00c47db0	C_PKTABLES_3	self	self	hand_port	??0CAmbientChannelList@@QAE@PAUPKCTRAllocator@@@Z	00c47db0	
 00c47e00	C_PKTABLES_3	self	self	hand_port	??1CAmbientChannelList@@UAE@XZ	00c47e00	
 00c47e70	C_PKTABLES_3	self	self	hand_port	??_GCAmbientChannelList@@UAEPAXI@Z	00c47e70	
@@ -152,8 +154,9 @@ address	family	kind	side	route	target_spelling	owner_rows	flags
 00c463a0	C_PKTABLES_3	binder	binder	hand_port	??1CRegionSnapshot@@QAE@XZ	00c37130	
 00c47340	C_PKTABLES_3	binder	binder	hand_port	??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z	00c37990	
 00c473f0	C_PKTABLES_3	binder	binder	hand_port	??1CAmbientSource@@QAE@XZ	00c37b90	
+00c478d0	C_PKTABLES_3	binder	binder	hand_port	??1?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAE@XZ	00c47cf0	
 00c47e00	C_PKTABLES_3	binder	binder	hand_port	??1CAmbientChannelList@@UAE@XZ	00c47e70	
-012b1ab0	C_PKTABLES_3	binder	binder	hand_port	??_7CTypedListBase@@6B@	00c2a9b0,00c2acd0,00c2ace0,00c2acf0,00c2b170,00c2b220,00c2b380,00c2b4e0,00c2b940,00c2be10,00c2bfa0,00c2c0c0,00c2c170,00c2c4d0,00c2f970,00c302b0,00c30550,00c30940,00c30bd0,00c30e20,00c36590,00c368b0,00c36b00,00c37130,00c37460,00c37470,00c37da0,00c38060,00c382b0,00c3ac40,00c3ade0,00c3b040,00c45750,00c47e00	
+012b1ab0	C_PKTABLES_3	binder	binder	hand_port	??_7CTypedListBase@@6B@	00c2a9b0,00c2acd0,00c2ace0,00c2acf0,00c2b170,00c2b220,00c2b380,00c2b4e0,00c2b940,00c2be10,00c2bfa0,00c2c0c0,00c2c170,00c2c4d0,00c2f970,00c302b0,00c30550,00c30940,00c30bd0,00c30e20,00c36590,00c368b0,00c36b00,00c37130,00c37460,00c37470,00c37da0,00c38060,00c382b0,00c3ac40,00c3ade0,00c3b040,00c45750,00c478d0,00c47e00	
 012b4268	C_PKTABLES_3	binder	binder	hand_port	??_7CResourceSoundList@@6B@	00c2a8c0,00c2a9b0,00c2b220,00c2b990	
 012b42b0	C_PKTABLES_3	binder	binder	hand_port	??_7CResourceKeyIndex@@6B@	00c2a8c0,00c2a9b0,00c2b380,00c2b9e0	
 012b42f8	C_PKTABLES_3	binder	binder	hand_port	??_7CResourceOwnerIndex@@6B@	00c2a8c0,00c2a9b0,00c2b4e0,00c2ba30	

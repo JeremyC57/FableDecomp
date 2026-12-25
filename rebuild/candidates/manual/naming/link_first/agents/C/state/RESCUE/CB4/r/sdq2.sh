@@ -1,3 +1,0 @@
-L=/tmp/claude-0/s/912842151751/scratchpad/lanes/CB4
-until grep -q SDQDONE $L/r/sdq.out; do sleep 10; done
-bash $L/r/sdq.sh C_PRIMTAB_1 C_PRIMTAB_2 C_DEFTAB_3F C_DEFTAB_5 C_DEFTAB_3G C_DEFTAB_10 C_CPERSIST_1 C_DEFTAB_2F C_DEFTAB_4F C_SHADERTAB_1 C_PRIMTAB_3

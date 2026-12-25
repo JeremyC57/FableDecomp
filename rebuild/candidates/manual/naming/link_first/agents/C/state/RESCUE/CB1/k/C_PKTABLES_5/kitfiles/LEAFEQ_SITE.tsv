@@ -1,0 +1,6 @@
+address	section	offset	head_name	new_name
+012127e8	1	0x4	??1CDestructible@@QAE@XZ	??1CItem@@UAE@XZ
+01212808	1	0x4	??1CDestructible@@QAE@XZ	??1CItem@@UAE@XZ
+01212828	1	0x4	??1CDestructible@@QAE@XZ	??1CItem@@UAE@XZ
+012128c0	1	0xc	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ
+012128e0	1	0xc	??1CBase@@UAE@XZ	??1CItem@@UAE@XZ

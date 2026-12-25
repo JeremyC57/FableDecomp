@@ -1,4 +1,4 @@
-// CSoundEventManager::CountPlayingEvents() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
+// CSoundEventManager::GetPlayingEventCount() -- under the module lock, counts the active events of the pool at +0x5c that are playing on a physical or a virtual player
 // Leaf: ?GetPlayingEventCount@CSoundEventManager@@UAEIXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc

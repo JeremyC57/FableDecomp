@@ -1,6 +1,6 @@
 # C_PKLISTS_1: the functions in the slots of the audio library's list tables get their names
 
-Account C link-first kit, @@NALL@@ rows. 132 are edited. It lands before C_PKTABLES_2: that kit writes the 13 class tables whole, and this one names the functions that stand in them. No row of this kit writes one of these tables.
+Account C link-first kit, 135 rows. 132 are edited. The other 3 are unwind rows that include an edited file (0x01212EA0, 0x01212EC0, 0x01213050); only their first comment line changes, it names the parent function by its new name. It lands before C_PKTABLES_2: that kit writes the 13 class tables whole, and this one names the functions that stand in them. No row of this kit writes one of these tables.
 
 ## Why
 
@@ -182,7 +182,15 @@ New: libpk/CSoundEventLists.h, libpk/CIndexNodeLists.h, libpk/CBankRecordLists.h
 
 New: libpk/CSoundControl.h, the interface with twelve functions that an event, a group of events and an emitter share. No name in it comes from a PDB or from the GameCODA SDK. The number and the order of the functions are read from three class tables of Fable.exe: 0x012B3674 (CSoundEvent), 0x012B40A4 (CSoundEventGroup) and 0x012B5370 (CSoundEmitter), twelve slots each. The function names are the ones that the landed rows of CSoundEvent and CSoundEventGroup already have, and those are descriptive. The class name CSoundControl is descriptive too. It is the item type of the list CSoundControlList (table 0x012B3F10), so it also stands in the template names of that list's functions. Fable.exe has no table of the class, so it is marked novtable.
 
-Changed, each by a switch that is off by default: @@HDRS@@
+Changed, each by a switch that is off by default: 
+
+- engine/CString.h (FABLE_RETAIL_CSTRING_BANK_TRIGGER_PASS23)
+- libpk/CBankProcessor.h (FABLE_RETAIL_LIBPK_BANK_RECORD_KEYS)
+- libpk/CCodaPlayback.h, CPooledResource.h, CSampleRef.h, CSoundEventGroup.h, CStreamBuffer.h (FABLE_RETAIL_LIBPK_LIST_KEYS, the key functions of the items; in CSampleRef.h also FABLE_RETAIL_CSAMPLEREF_GETSAMPLE)
+- libpk/CCodaPlayback.h, CSoundEventGroup.h, CSoundEventManager.h, CSoundEventSet.h (FABLE_RETAIL_CSOUNDEVENT_STRUCT_TAG: the tag of CSoundEvent alone)
+- libpk/CSoundEventList.h (its struct tag also without FABLE_RETAIL_CSOUNDEVENTMANAGER_PLAYEVENT)
+- libpk/PKCTRKeyedList.h (FABLE_RETAIL_PKCTRUNKEYEDLIST)
+
 
 The new headers stood in a local commit for the build only (`add` lines in FILES.tsv).
 
@@ -200,25 +208,25 @@ The two operators of CSampleRef and `GetSample` are one unit now. Both operators
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.
-- **Tables.** @@TABLES@@
-- **Copies that the rows use.** @@COPIES@@
-- **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@ Of these 0x00C23370 0x00C23420 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01212EA0, 0x01212EC0), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them pushes the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes) in its own error text in Fable.exe, so its body stood in that header.
-- **Tests.** @@TESTS@@
-- **Rows that include the headers or a changed source (--headers).** @@INCL@@
-- **Local models.** @@LOCALS@@
+- **Tables.** Four objects hold class tables: 0x00C24940, 0x00C24990, 0x00C249C0 and the unwind row 0x01213050. Each holds 0x012B3BA0 (the item adapter) and its base 0x012B1C90, two slots each, and both agree with Fable.exe in every slot and in length, before and after the kit (vtgate2.py, vtown.py, slot0.py). Only the name of 0x012B3BA0 changes, from PKCTRItemAdapter<CSoundEventEntry> to PKCTRItemAdapter<CCodaPlayback>; VT_GONE.tsv has a line for each of the four rows.
+- **Copies that the rows use.** usedcopies.py: 0 used copies and 0 unused copies differ from their home.
+- **Copies outside the kit (step 6b).** No landed object outside the kit defines one of the new names. 0 clashes, 0 copies that differ.
+- **Selection change (step 7d).** 84 homes, 0x00C23010, 0x00C23080, 0x00C230A0, 0x00C230C0, 0x00C230E0, 0x00C23100, 0x00C23170, 0x00C231E0, 0x00C23200, 0x00C23220, 0x00C23240, 0x00C23260, 0x00C232D0, 0x00C23340, 0x00C23360, 0x00C23370, 0x00C23420, 0x00C23550, 0x00C23560, 0x00C23570, 0x00C235B0, 0x00C23660, 0x00C23670, 0x00C23680, 0x00C236C0, 0x00C23770, 0x00C23780, 0x00C23790, 0x00C237D0, 0x00C23880, 0x00C23890, 0x00C238E0, 0x00C24570, 0x00C245E0, 0x00C24600, 0x00C24620, 0x00C24640, 0x00C24660, 0x00C246D0, 0x00C24740, 0x00C24760, 0x00C24780, 0x00C247A0, 0x00C247C0, 0x00C24830, 0x00C248A0, 0x00C248C0, 0x00C248E0, 0x00C24900, 0x00C24920, 0x00C24A30, 0x00C24AA0, 0x00C24AC0, 0x00C24AE0, 0x00C24B00, 0x00C24B20, 0x00C24C80, 0x00C24CF0, 0x00C24DE0, 0x00C24E50, 0x00C24F40, 0x00C24FB0, 0x00C24FD0, 0x00C24FF0, 0x00C25010, 0x00C25030, 0x00C30030, 0x00C300A0, 0x00C300C0, 0x00C300E0, 0x00C30100, 0x00C30120, 0x00C30180, 0x00C301F0, 0x00C30210, 0x00C30230, 0x00C30250, 0x00C30270, 0x00C3B440, 0x00C3B4B0, 0x00C3B4D0, 0x00C3B500, 0x00C3B520, 0x00C3B540, go from strong to pick-any. All are members of class templates, so the language rule makes them pick-any. The two unwind rows 0x01212EA0 and 0x01212EC0 change with their parents 0x00C23370 and 0x00C23420. No other home changes. Of these 0x00C23370 0x00C23420 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01212EA0, 0x01212EC0), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them loads the address of the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes, 0x012B1D14) for its own error text in Fable.exe (0x00C23391: mov edx, 0x12B1D14), so its body stood in that header.
+- **Tests.** All 135 rows have their test and pass it with the text of the kit (kit_tests.log). The tests of 0x00C25C60, 0x00C25CE0 and 0x00C25D50 are host models, as at HEAD: they check the behaviour on a class of their own and do not link the row.
+- **Rows that include the headers or a changed source (--headers).** 1,375 landed rows outside the changes include one of the eleven changed headers. In none of them does the text after the preprocessor change (hdreq.py, the comparison of gate step 4b).
+- **Local models.** local_models.py: 135 sources, 0 new models. No row lays a local class over another object by a cast (viewcheck: 0).
 
-**Names closed.** @@MOVES@@
+**Names closed.** EXPECTED_MOVES.tsv has 96 addresses that got a name: 94 end as agree_descriptive and 2 as agree_std. 47 of them had a generated link-only name, 47 a stand-in and 2 no known state.
 
-**NONAME lines** (calls to a name without a home, in the objects of the rows): @@NONAMEX@@
+**NONAME lines** (calls to a name without a home, in the objects of the rows): none.
 
-**Signature check** (pdb_sig_check.py): @@SIGS@@
+**Signature check** (pdb_sig_check.py): one line, `??M@YI_NABVCSampleRef@@0@Z` (0x00C25D50). The PDB signature it is compared with belongs to `operator<` of another class, CStreamingGlyphAdjustment. Both are global operators with the same spelling before the class name, so it is no conflict.
 
-**LEFT.tsv.** @@LEFTX@@
+**LEFT.tsv.** No line: all 135 rows proved.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: names for the functions in the audio library's list tables, @@NALL@@ rows
-- Body: @@NALL@@ rows, 132 of them edited. The functions in the slots of 13 list tables of the audio library get descriptive names from one family of list templates, from three new shared headers. C_PKTABLES_2 then writes the tables.
+- Queue subject: land: names for the functions in the audio library's list tables, 135 rows
+- Body: 135 rows, 132 of them edited. The functions in the slots of 13 list tables of the audio library get descriptive names from one family of list templates, from three new shared headers. C_PKTABLES_2 then writes the tables.

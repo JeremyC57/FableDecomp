@@ -140,7 +140,7 @@ owner	old	new	target
 01215180	??_7CLimitedMixBuffer@@6B@	??_7CSalMixerLimiter@@6B@	-
 012151a0	__ehhandler$??1CLimitedMixBuffer@@UAE@XZ	__ehhandler$??1CSalMixerLimiter@@UAE@XZ	-
 012151a0	??1CLimiter@@UAE@XZ	??1CSalLimiter@@UAE@XZ	-
-012151a0	??1CMixBuffer@@UAE@XZ	??1CSalMixer@@UAE@XZ	-
+012151a0	??1CMixBuffer@@UAE@XZ	??1CSalMixer@@UAE@XZ	00c57ef0
 01215280	?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	-
 0121528e	?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	-
 0121529c	?CreateSwBufferedDirectSound@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	?CreateSwOpenAL@CSalPlatform@@AAE_NPBUCPLATFORMDESC@@@Z	-
@@ -164,3 +164,18 @@ owner	old	new	target
 00c577b0	__ehhandler$??1CActionParamCountedPointer_00c577b0@@QAE@XZ	__ehhandler$??1CSalOutputOpenAL@@UAE@XZ	-
 00c5d790	__ehhandler$??1CCreatureAction_SummonerFlameSlice@@QAE@XZ	__ehhandler$??1CSalOutputMM@@UAE@XZ	-
 00c5eef0	__ehhandler$??1CActionParamCountedPointer_00c5eef0@@QAE@XZ	__ehhandler$??1CSalOutputNull@@UAE@XZ	-
+00c3ee10	??3CVtable_012b8ed4@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	-
+00c3ee10	??3CGroupB_00c3ee10@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	-
+00c3efa0	??1CMixBuffer@@UAE@XZ	??1CSalMixer@@UAE@XZ	-
+00c577b0	??1CActionParamBase_00c577b0@@QAE@XZ	??1CSalOutput@@UAE@XZ	-
+00c5d790	??1CActionBase_00c5d790@@QAE@XZ	??1CSalOutput@@UAE@XZ	-
+00c5eef0	??1CActionParamBase_00c5eef0@@QAE@XZ	??1CSalOutput@@UAE@XZ	-
+01215160	??3CVtable_012b8ed4@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	00c33100
+01215160	??3CGroupB_00c3ee10@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	-
+0121516b	??3CVtable_012b8ed4@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	-
+0121516b	??3CGroupB_00c3ee10@@SAXPAX@Z	??3CCodaObjectBase@@SAXPAX@Z	00c33100
+01215180	??1CMixBuffer@@UAE@XZ	??1CSalMixer@@UAE@XZ	00c57ef0
+012162d0	??1CActionParamBase_00c577b0@@QAE@XZ	??1CSalOutput@@UAE@XZ	00c56e60
+01216310	??1CActionBase_00c5d790@@QAE@XZ	??1CSalOutput@@UAE@XZ	00c56e60
+01216318	??1CActionBase_00c5d790@@QAE@XZ	??1CSalOutput@@UAE@XZ	-
+012163b0	??1CActionParamBase_00c5eef0@@QAE@XZ	??1CSalOutput@@UAE@XZ	00c56e60

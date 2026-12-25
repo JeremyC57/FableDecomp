@@ -1,0 +1,2976 @@
+diff --git a/rebuild/include/libpk/CAmbientEvent.h b/rebuild/include/libpk/CAmbientEvent.h
+--- a/rebuild/include/libpk/CAmbientEvent.h
++++ b/rebuild/include/libpk/CAmbientEvent.h
+@@ -17,6 +17,10 @@
+ #endif
+ #ifdef FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS   // opt-in (kit C_PKTABLES_5)
+     void RemoveAll();                                 // 00C61C50
++#endif
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++    CPKArray(unsigned long capacity);                 // 00C61B90
++    ~CPKArray();                                      // 00C61BD0
+ #endif
+ };
+ 
+@@ -94,10 +98,18 @@
+     PKCFlagPatch Patch;
+     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);
+ };
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++struct CDriverGroup;
++#endif
+ struct CAmbientDef {
+     unsigned char Unrecovered00[4];
+     CAmbientBankLayer* Parent;
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++    CDriverGroup* Drivers;                            // +08 its second list holds what InitializeThingFilters 0x00C44C50 turns into events
++    unsigned char Unrecovered0c[0x34];
++#else
+     unsigned char Unrecovered08[0x38];
++#endif
+     PKCFlagPatch Patch;
+     CPKVoiceParams& ApplyTo(CPKVoiceParams& params, bool alternate, bool withRange);
+ };
+@@ -129,14 +141,34 @@
+     virtual int IsKeyLess(const void*, const void*) const;
+ };
+ #endif
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME   // opt-in (kit C_PKLISTS_3, rows 0x00C44EB0 and 0x00C44F80): constructor, destructor and the members with their classes
++#include "libpk/CAmbientEventList.h"
++#include "libpk/CAmbientSoundList.h"
++#include "libpk/PKCFrallocStatic.h"
++struct CResourceWorld;                         // the object that CAmbientZone names too (open naming work)
++#endif
+ class CAmbientEmitter {
+ public:
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++    CAmbientEmitter(CResourceWorld* world, void* definition);   // 00C44EB0
++    ~CAmbientEmitter();                               // 00C44F80
++    void InitializeThingFilters();                    // 00C44C50
++    void AcquireSounds();                             // 00C44CE0
++    void ReleaseSounds();                             // 00C44B80
++    void ClearEvents();                               // 00C44D30
++    CResourceWorld* World;                            // +00
++#else
+     CAmbientZone* Zone;
++#endif
+     CAmbientDef* Definition;
+ #ifdef FABLE_RETAIL_CAMBIENTEMITTER_LIST_KEY
+     CAmbientDef* const& GetDefinition() const { return Definition; }   // opt-in: the key of CAllocationRegistry (libpk/CAmbientEmitterList.h)
+ #endif
+-#ifdef FABLE_RETAIL_AMBIENT_VOLUME_PASS33
++#ifdef FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++    PKCFrallocStatic<PKCTRRedblackNode> Nodes;        // +08 the tree nodes of Events
++    CAmbientEventList Events;                         // +20
++    CAmbientSoundList Sounds;                         // +50
++#elif defined(FABLE_RETAIL_AMBIENT_VOLUME_PASS33)
+     unsigned char Unrecovered08[0x50-8];
+     CAmbientVolumeList Channels;
+     unsigned char Unrecovered58[0x80-0x58];
+@@ -165,32 +197,7 @@
+     void ClearCells();                                // 00C44B40
+ #endif
+ };
+-class CPKVoiceHandle {
+-public:
+-#ifdef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
+-    void* SoundDefinition;
+-    unsigned long DueTime;
+-    bool Random;
+-    long Handle;
+-    void UpdateScaledParameter(CAmbientEmitter*);
+-#endif
+-    CGridListenerLink* GetContext(CAmbientEmitter* emitter);
+-    CSoundEventManager* GetEventManager(CAmbientEmitter* emitter);
+-};
+-class CAmbientEvent : public CPKVoiceHandle {
+-public:
+-#ifndef FABLE_RETAIL_AMBIENT_HANDLE_GAIN_PASS33
+-    void* SoundDefinition;
+-    unsigned long DueTime;
+-    bool Random;
+-    long Handle;
+-#endif
+-    CAmbientEvent(void* definition, bool random);
+-    void Trigger(CAmbientEmitter* emitter);
+-#ifdef FABLE_RETAIL_AMBIENT_EVENT_RESCHEDULE
+-    void Reschedule(CAmbientEmitter* emitter);       // 00C61CA0
+-#endif
+-};
++#include "libpk/CAmbientEventItem.h"           // CPKVoiceHandle, CAmbientEvent
+ FABLE_STATIC_ASSERT_AT(88,offsetof(CAmbientZone,DistanceRange)==0x44);
+ FABLE_STATIC_ASSERT_AT(89,offsetof(CAmbientZone,Cube)==0x4c);
+ FABLE_STATIC_ASSERT_AT(90,offsetof(CAmbientZone,GainScale)==0x160);
+diff --git a/rebuild/include/libpk/CAmbientSource.h b/rebuild/include/libpk/CAmbientSource.h
+--- a/rebuild/include/libpk/CAmbientSource.h
++++ b/rebuild/include/libpk/CAmbientSource.h
+@@ -12,11 +12,30 @@
+     unsigned long       Unrecovered10;                  // +0x10
+     float               m_position[3];                  // +0x14
+ };
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME             // opt-in (kit C_PKLISTS_3, rows 0x00C47340 and 0x00C473F0): constructor, destructor and the lists with their classes
++#include "libpk/CAmbientTriggerLists.h"
++class CSoundEmitter;                                    // the object that CAmbientOwnerView shows a part of (libpk/CSoundEmitter.h)
++#endif
+ class CAmbientSource {
+ public:
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++    CAmbientSource(CSoundEmitter* owner, void* definition);   // 0x00C47340
++    ~CAmbientSource();                                  // 0x00C473F0
++    void CreateTriggers();                              // 0x00C47050
++    void CreateChannels();                              // 0x00C470E0
++    void ClearTriggers();                               // 0x00C47170
++    void ClearChannels();                               // 0x00C471C0
++    CSoundEmitter* m_pOwner;                            // +0x00
++#else
+     CAmbientOwnerView* m_pOwner;                        // +0x00
++#endif
+     void*              m_pDefinition;                   // +0x04
++#ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++    CAmbientTriggerList m_triggers;                     // +0x08
++    CAmbientChannelList m_channels;                     // +0x38
++#else
+     CDueListView       m_triggers;                      // +0x08 waiting triggers (CAmbientTrigger)
++#endif
+     float GetVolume();                                  // 0x00C46F40
+ #ifdef FABLE_RETAIL_CAMBIENTSOURCE_LIST_KEY
+     void* const& GetDefinition() const { return m_pDefinition; }        // opt-in: the key of CAmbientSourceList (libpk/CAmbientSourceList.h)
+diff --git a/rebuild/include/libpk/CAmbientTrigger.h b/rebuild/include/libpk/CAmbientTrigger.h
+--- a/rebuild/include/libpk/CAmbientTrigger.h
++++ b/rebuild/include/libpk/CAmbientTrigger.h
+@@ -13,6 +13,10 @@
+     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62440
+     void PlaceAt(CAmbientSource* source);                   // 0x00C62460
+     void UpdateVolume(CAmbientSource* source);              // 0x00C624C0
++#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME                // opt-in (kit C_PKLISTS_3): what the owner of the lists calls on an item
++    ~CAmbientTrigger();                                     // 0x00C62340: empty, but called in Fable.exe
++    void RemoveHandle(CAmbientSource* source);              // 0x00C62500
++#endif
+ #ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIST_KEY
+     const unsigned long& GetTime() const { return m_time; }     // opt-in: the key of CAmbientTriggerList (libpk/CAmbientTriggerLists.h)
+ #endif
+@@ -28,5 +32,9 @@
+     long          m_handle;                                 // +0x04 (-1: not playing)
+     CHandleTable* GetHandleTable(CAmbientSource* source);   // 0x00C62150
+     void Update(CAmbientSource* source);                    // 0x00C621B0
++#ifdef FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++    ~CAmbientChannel();                                     // 0x00C62140: empty, but called in Fable.exe
++    void ReleaseHandle(CAmbientSource* source);             // 0x00C62180
++#endif
+ };
+ #endif // FABLE_LIBPK_CAMBIENTTRIGGER_H
+diff --git a/rebuild/include/libpk/CDriverGroup.h b/rebuild/include/libpk/CDriverGroup.h
+index efba50ee00..8a52b31f94 100644
+--- a/rebuild/include/libpk/CDriverGroup.h
++++ b/rebuild/include/libpk/CDriverGroup.h
+@@ -22,6 +22,9 @@ struct CDriverGroup {
+     void AddDriver(CDriver* driver);
+     void RemoveDriver(CDriver* driver);
+     void RemoveAllDrivers();
++#ifdef FABLE_RETAIL_CDRIVERGROUP_COUNTS
++    unsigned long GetOtherDriverCount() const;         // 0x00C1E750, the size of the second list
++#endif
+ #ifdef FABLE_RETAIL_BANK_LISTS
+     const unsigned long& GetNumber() const { return m_number; }        // the key of CDriverGroupList (libpk/CStreamSoundBank.h)
+ #endif
+diff --git a/rebuild/include/libpk/CGridCursor.h b/rebuild/include/libpk/CGridCursor.h
+--- a/rebuild/include/libpk/CGridCursor.h
++++ b/rebuild/include/libpk/CGridCursor.h
+@@ -78,6 +78,9 @@
+     float GetMaxRadius();
+     void UpdateRadius();
+     void Restart();
++#if defined(FABLE_RETAIL_CREGIONMAP_NODES) || defined(FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME)   // opt-in (kit C_PKLISTS_3)
++    long CountCells(float radius);         // 00C36CF0: the cells that a sound of this range needs
++#endif
+     void Begin(CVector3* origin);
+     void End();
+     void UpdateCell(long rebuild);
+diff --git a/rebuild/include/libpk/CGridCursorOwners.h b/rebuild/include/libpk/CGridCursorOwners.h
+index 8f84901571..15575a1dc3 100644
+--- a/rebuild/include/libpk/CGridCursorOwners.h
++++ b/rebuild/include/libpk/CGridCursorOwners.h
+@@ -2,12 +2,16 @@
+ #define FABLE_LIBPK_CGRIDCURSOROWNERS_H
+ #include "libpk/CGridCursor.h"
+ 
++#ifdef FABLE_RETAIL_CREGIONMAP_NODES           // opt-in (kit C_PKLISTS_3, row 0x00C36CF0): the class with its members
++#include "libpk/CRegionMap.h"
++#else
+ class CRegionMap {
+ public:
+     unsigned long Record[15];
+     CRegionMap(float radius, float cellSize);
+     ~CRegionMap();
+ };
++#endif
+ 
+ struct CGridCellKey {
+     union {
+diff --git a/rebuild/include/libpk/SRegionLookupKey.h b/rebuild/include/libpk/SRegionLookupKey.h
+index dd755e4407..d9747b2909 100644
+--- a/rebuild/include/libpk/SRegionLookupKey.h
++++ b/rebuild/include/libpk/SRegionLookupKey.h
+@@ -7,6 +7,9 @@
+ struct SRegionLookupKey {
+     C2DVector Position;                         // +0x00
+     float     Length;                           // +0x08
++#ifdef FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR   // opt-in (kit C_PKLISTS_3, row 0x00C465F0): the key of a position; the copy out of line is 0x00C46550
++    SRegionLookupKey(const C2DVector& position) : Position(position), Length(position.GetLength()) { }
++#endif
+ };
+ bool __fastcall operator==(const C2DVector& a, const C2DVector& b);                  // 0x00C46DC0
+ bool __fastcall operator==(const SRegionLookupKey& a, const SRegionLookupKey& b);    // 0x00C466B0
+@@ -18,6 +21,9 @@ struct SRegionNode {
+     const SRegionLookupKey& GetKey() const { return m_key; }
+     long m_visited;                             // +0x00
+     SRegionLookupKey m_key;                     // +0x04
++#ifdef FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR
++    SRegionNode(const C2DVector& position) : m_visited(0), m_key(position) { }
++#endif
+ };
+ FABLE_STATIC_ASSERT(sizeof(SRegionNode) == 0x10);
+ #endif
+diff --git a/rebuild/src/compiled/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750.cpp b/rebuild/src/compiled/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750.cpp
+index 9f0f531ab4..29dcbfaa07 100644
+--- a/rebuild/src/compiled/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750.cpp
++++ b/rebuild/src/compiled/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750.cpp
+@@ -1,3 +1,11 @@
+-struct C_00c1e750 { char pad[0x1c]; unsigned long f; unsigned long M(); };
+-// Leaf: ?M@C_00c1e750@@QAEKXZ
+-unsigned long C_00c1e750::M(){ return this->f; }
+\ No newline at end of file
++// CDriverGroup::GetOtherDriverCount() const -- the number of drivers in the group's second list (+0x14, its count at +0x1c)
++// Leaf: ?GetOtherDriverCount@CDriverGroup@@QBEKXZ
++// Naming (kit C_PKLISTS_3, 2026-12-25): the class was named by address. The function stands between the constructor 0x00C1E6D0 and AddDriver 0x00C1E780 of the
++//   sound bank's driver group, reads the count of the list that AddDriver fills last, and has one caller, CAmbientEmitter's constructor 0x00C44EB0. The member name is descriptive.
++#define FABLE_RETAIL_CDRIVERGROUP_COUNTS
++#include "libpk/CDriverGroup.h"
++
++unsigned long CDriverGroup::GetOtherDriverCount() const
++{
++    return m_otherDrivers.m_count;
++}
+diff --git a/rebuild/src/compiled/00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0.cpp b/rebuild/src/compiled/00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0.cpp
+index 9c15c566b6..a37c55e5d0 100644
+--- a/rebuild/src/compiled/00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0.cpp
++++ b/rebuild/src/compiled/00/c3/unattributed_CheckThingAlive00c36cf0_00c36cf0.cpp
+@@ -1,23 +1,16 @@
+-// CScriptContext_00c36cf0::CheckThingAlive(void*) -- EH-framed: a 0x3c-byte helper built on the stack from (the argument, the member at +4) (@ 0x00C467D0), queried (@ 0x00C465D0) and destroyed (@ 0x00C46860); the query result returned
++// CGridCursor::CountCells(float radius) -- the number of regions within a radius: a CRegionMap built on the stack from the radius and the cell size (+0x04) (@ 0x00C467D0), its count (@ 0x00C465D0), and its destructor (@ 0x00C46860)
++// Leaf: ?CountCells@CGridCursor@@QAEJM@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?CheckThingAlive@CScriptContext_00c36cf0@@QAEJPAX@Z. Descriptive: libpk has no PDB or RTTI. Its only caller 0x00C44EB0 passes the range
++//   of the resource world (+0x164) and makes the cell array of an emitter with the answer; the constructor is that of CRegionMap, as in 0x00C37050.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C36CF0, oracle length 99 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,3Ch ; mov eax,[ecx+4] ; mov ecx,[thing] ; push esi ; push eax ; push ecx ; lea ecx,[esp+0Ch] ; call CHelper::CHelper ; lea ecx,[esp+4] ; mov dword ptr [esp+48h],0 ; call CHelper::Check ; lea ecx,[esp+4] ; mov esi,eax ; mov dword ptr [esp+48h],-1 ; call ~CHelper ; mov ecx,[esp+40h] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,48h ; ret 4
+-// The helper's out-of-line constructor, query and destructor; the result survives the destructor
+-// in esi. The manifest label is propagated; the class is named by address.
+-struct CAliveHelper_00c36cf0 {             // 0x3c-byte stack helper
+-    unsigned char _body[0x3c];
+-    CAliveHelper_00c36cf0(void* thing, void* context);   // 0x00C467D0
+-    long Check();                          // 0x00C465D0
+-    ~CAliveHelper_00c36cf0();              // 0x00C46860
+-};
++#define FABLE_RETAIL_C3DVECTOR_LIBPK_IMPLICIT_COPY_PASS23
++#define FABLE_RETAIL_AUDIO_GRID_CURSOR_PASS32
++#define FABLE_RETAIL_CREGIONMAP_NODES
++#include "libpk/CGridCursorOwners.h"
+ 
+-struct CScriptContext_00c36cf0 {
+-    unsigned char _pad[4];
+-    void* m_pContext;                      // +4
+-    long CheckThingAlive(void* thing);
+-};
+-
+-long CScriptContext_00c36cf0::CheckThingAlive(void* thing)
++long CGridCursor::CountCells(float radius)
+ {
+-    CAliveHelper_00c36cf0 helper(thing, m_pContext);
+-    return helper.Check();
+-}
+\ No newline at end of file
++    CRegionMap map(radius, CellSize);
++    return map.GetCount();
++}
+diff --git a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
+index 77d3930d99..523a1ceacc 100644
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44eb0.cpp
+@@ -4,88 +4,21 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44EB0, oracle length 195 bytes. Built under /EHsc.
+ // Retail bytes:  ... mov eax,[esp+14h] ; push esi ; mov esi,ecx ; mov [esi],eax ; mov eax,[esp+1Ch] ; mov [esi+4],eax ; mov ecx,[eax+8] ; push edi ; mov [esp+8],esi ; lea edi,[esi+8] ; call Get1C ; push eax ; mov ecx,edi ; call CPart8::CPart8 ; push edi ; lea ecx,[esi+20h] ; mov dword ptr [esp+18h],0 ; call CPart20::CPart20 ; lea eax,[esi+50h] ; lea ecx,[eax+8] ; mov [esp+1Ch],eax ; mov [eax+4],ecx ; push 0 ; mov byte ptr [esp+18h],2 ; mov dword ptr [eax],12B7CE8h ; call CNode::CNode ; mov eax,[esi] ; mov ecx,[eax+164h] ; push ecx ; mov ecx,[eax] ; mov byte ptr [esp+18h],3 ; call Lookup ; push eax ; lea ecx,[esi+80h] ; call CArray::CArray ; mov eax,[esi] ; mov edx,[eax+14h] ; lea ecx,[eax+14h] ; push esi ; mov byte ptr [esp+18h],4 ; call [edx+24h] ; mov ecx,esi ; call Init1 ; mov ecx,esi ; call Init2 ; ... mov eax,esi ; ... ret 8
+ // The container root and the container destructors are out of line (0x00C452C0 / 0x00C45750).
+-// The classes are named by address.
+-struct CNode_00c44eb0 {                    // 0x28 bytes
+-    unsigned char _body[0x28];
+-    CNode_00c44eb0(long mode);             // 0x00C194F0
+-    ~CNode_00c44eb0();                     // 0x00C19250
+-};
+-
+-struct CRoot_00c44eb0 {                    // vtable 0x012B1AB0
+-    virtual void v00();
+-    CNode_00c44eb0* m_pNode;               // +4
+-    CRoot_00c44eb0(CNode_00c44eb0* node) : m_pNode(node) { }
+-    ~CRoot_00c44eb0();                     // 0x00C452C0
+-};
+-
+-struct CContainer_00c44eb0 : CRoot_00c44eb0 {   // vtable 0x012B7CE8
+-    CNode_00c44eb0 m_node;                 // +8
+-    CContainer_00c44eb0() : CRoot_00c44eb0(&m_node), m_node(0) { }
+-    ~CContainer_00c44eb0();                // 0x00C45750
+-};
+-
+-struct CPart8_00c44eb0 {                   // +8, 0x18 bytes
+-    unsigned char _body[0x18];
+-    CPart8_00c44eb0(long value);           // 0x00C23C10
+-    ~CPart8_00c44eb0();                    // 0x00C22A00
+-};
+-
+-struct CPart20_00c44eb0 {                  // +0x20, 0x30 bytes
+-    unsigned char _body[0x30];
+-    CPart20_00c44eb0(CPart8_00c44eb0* part);   // 0x00C45660
+-    ~CPart20_00c44eb0();                   // 0x00C456B0
+-};
+-
+-struct CArray_00c44eb0 {                   // +0x80
+-    unsigned char _body[0xc];
+-    CArray_00c44eb0(long count);           // 0x00C61B90
+-    ~CArray_00c44eb0();                    // 0x00C61BD0
+-};
+-
+-struct COwnerPart_00c44eb0 { long Get1C(); };   // 0x00C1E750
+-struct COwner_00c44eb0 {
+-    unsigned char _pad[8];
+-    COwnerPart_00c44eb0* m_pPart;          // +8
+-};
+-
+-struct CResourceTable_00c44eb0 { long Lookup(long key); };   // 0x00C36CF0
+-struct CRegistry_00c44eb0 {
+-    virtual void Slot0();
+-    virtual void Slot4();
+-    virtual void Slot8();
+-    virtual void SlotC();
+-    virtual void Slot10();
+-    virtual void Slot14();
+-    virtual void Slot18();
+-    virtual void Slot1C();
+-    virtual void Slot20();
+-    virtual void Register(void* entry);    // slot 0x24
+-};
+-struct CResourceWorld {
+-    CResourceTable_00c44eb0* m_pResources; // +0
+-    unsigned char _pad[0x10];
+-    CRegistry_00c44eb0 m_registry;         // +0x14
+-    unsigned char _pad2[0x164 - 0x18];
+-    long m_resourceKey;                    // +0x164
+-};
+-
+-class CAmbientEmitter { public:
+-    CResourceWorld* m_pWorld;              // +0
+-    COwner_00c44eb0* m_pOwner;             // +4
+-    CPart8_00c44eb0 m_8;                   // +8
+-    CPart20_00c44eb0 m_20;                 // +0x20
+-    CContainer_00c44eb0 m_50;              // +0x50
+-    CArray_00c44eb0 m_80;                  // +0x80
+-    void InitializeThingFilters();         // 0x00C44C50 (stand-in member name kept: DECISIONS_W22_RESOLVED item 1)
+-    void AcquireSounds();                  // 0x00C44CE0 (landed ?AcquireSounds@CAmbientEmitter@@QAEXXZ)
+-    CAmbientEmitter(CResourceWorld* world, void* owner);    // ??0CAmbientEmitter@@QAE@PAUCResourceWorld@@PAX@Z
+-};
+-
+-CAmbientEmitter::CAmbientEmitter(CResourceWorld* world, void* owner)
+-    : m_pWorld(world), m_pOwner(static_cast<COwner_00c44eb0*>(owner)), m_8(static_cast<COwner_00c44eb0*>(owner)->m_pPart->Get1C()), m_20(&m_8), m_50(),
+-      m_80(m_pWorld->m_pResources->Lookup(m_pWorld->m_resourceKey))
++// Table (kit C_PKLISTS_3, 2026-12-25): the emitter with its members is that of libpk/CAmbientEvent.h (local classes named by address before), so the row writes the table 0x012B7CE8 of
++//   the sound list whole. Naming: 0x00C1E750 is CDriverGroup::GetOtherDriverCount (the definition's driver group at +8), 0x00C36CF0 is CGridCursor::CountCells.
++#define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++#define FABLE_RETAIL_CDRIVERGROUP_COUNTS
++#include "libpk/CResourceRegistry.h"
++#include "libpk/CDriverGroup.h"
++
++CAmbientEmitter::CAmbientEmitter(CResourceWorld* world, void* definition)
++    : World(world), Definition(static_cast<CAmbientDef*>(definition)), Nodes(Definition->Drivers->GetOtherDriverCount()),
++      Events(reinterpret_cast<PKCTRAllocator*>(&Nodes)), Sounds(0), Cells(World->m_pCursor->CountCells(World->m_164))
+ {
+-    m_pWorld->m_registry.Register(this);
++    World->m_entries.Add(this);
+     InitializeThingFilters();
+     AcquireSounds();
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+index 0b855b0ca9..9b1c6b8356 100644
+--- a/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
++++ b/rebuild/src/compiled/00/c4/CAmbientEmitter_CAmbientEmitter_00c44f80.cpp
+@@ -5,68 +5,18 @@
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C44F80, oracle length 168 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push edi ; mov [esp+8],esi ; mov dword ptr [esp+18h],3 ; call CleanupA ; mov ecx,esi ; call CleanupB ; mov eax,[esi] ; lea ecx,[eax+14h] ; mov eax,[ecx] ; push esi ; call [eax+20h] ; lea ecx,[esi+80h] ; mov byte ptr [esp+18h],2 ; call ~CLast ; lea edi,[esi+50h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],offset vtableB ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],4 ; call ~CNode ; mov dword ptr [edi],offset root ; lea edi,[esi+20h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],offset vtableA ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],5 ; call ~CNode ; lea ecx,[esi+8] ; mov dword ptr [edi],offset root ; call ~CFirst ; ...
+ // Not polymorphic itself (no own vtable store); the inlined container destructors take the
+-// states after the class's own. The manifest label is propagated; the classes are named by
+-// address.
+-class CAmbientEmitter;
+-struct CRegistry_00c44f80 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void Remove(CAmbientEmitter* filters);   // slot 8
+-};
+-
+-struct COwner_00c44f80 {
+-    unsigned char _pad[0x14];
+-    CRegistry_00c44f80 m_registry;         // +0x14
+-};
+-
+-
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-// Binder port (advisor kit r15, RULINGS 0x00C22A00 family kit): the member at +8 is the shared libpk/PKCFrallocStatic.h node pool (was a
+-//   local CBankArray model); its destructor 0x00C22A00 is ??1?$PKCFrallocStatic@UPKCTRRedblackNode@@@@QAE@XZ (was ??1CBankArray@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
++// states after the class's own. The manifest label is propagated.
++// Table (kit C_PKLISTS_3, 2026-12-25): the emitter with its members is that of libpk/CAmbientEvent.h (local classes named by address before), so the row writes the tables 0x012B7CA0 and
++//   0x012B7CE8 of its two lists whole.
+ #define FABLE_RETAIL_PK_FRALLOC_TREE_NODES_PASS32
+-#define FABLE_RETAIL_PK_FRALLOC_SOUND_EVENTS_PASS32
+-#include "libpk/PKCTRRedblackTree.h"
+-#include "libpk/PKCFrallocStatic.h"
+-
+-struct CRoot_00c44f80 {                    // vtable 0x012B1AB0: the root owns the vptr and the node pointer
+-    virtual void v00();
+-    PKCTRRedblackTree* m_pNode;               // +4
+-    ~CRoot_00c44f80() { }
+-};
+-
+-struct CContainerA_00c44f80 : CRoot_00c44f80 {   // vtable 0x012B7CA0
+-    PKCTRRedblackTree m_node;                 // +8
+-    ~CContainerA_00c44f80() { }
+-};
+-
+-struct CContainerB_00c44f80 : CRoot_00c44f80 {   // vtable 0x012B7CE8
+-    PKCTRRedblackTree m_node;                 // +8
+-    ~CContainerB_00c44f80() { }
+-};
+-
+-struct CLast_00c44f80 {                    // +0x80
+-    unsigned char _body[0x10];
+-    ~CLast_00c44f80();                     // 0x00C61BD0
+-};
+-
+-class CAmbientEmitter { public:
+-    COwner_00c44f80* m_pOwner;             // +0
+-    long m_4;
+-    PKCFrallocStatic<PKCTRRedblackNode> m_first;   // +8 (destructor 0x00C22A00, throw(): no state change precedes the call)
+-    CContainerA_00c44f80 m_streams;        // +0x20
+-    CContainerB_00c44f80 m_filters;        // +0x50
+-    CLast_00c44f80 m_last;                 // +0x80
+-    void ReleaseSounds();                  // 0x00C44B80 (landed ?ReleaseSounds@CAmbientEmitter@@QAEXXZ)
+-    void ClearEvents();                    // 0x00C44D30 (landed ?ClearEvents@CAmbientEmitter@@QAEXXZ)
+-    ~CAmbientEmitter();
+-};
++#define FABLE_RETAIL_CGRIDCURSOR_LIFETIME
++#define FABLE_RETAIL_CRESOURCEWORLD_LIFETIME
++#define FABLE_RETAIL_AMBIENT_EMITTER_LIFETIME
++#include "libpk/CResourceRegistry.h"
+ 
+ CAmbientEmitter::~CAmbientEmitter()
+ {
+     ReleaseSounds();
+     ClearEvents();
+-    m_pOwner->m_registry.Remove(this);
+-}
+\ No newline at end of file
++    World->m_entries.Remove(this);
++}
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c45210.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c45210.cpp
+index 0193c2d991..6c78322998 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c45210.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c45210.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::~PKCTRMultiKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45210, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C45400 in slot 4 of the table 0x012B7C10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C45660 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
+index 0193c2d991..ef68b343dd 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c452c0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRUnkeyedList<CSoundResource>::~PKCTRUnkeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C452C0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C45640 in slot 4 of the table 0x012B7C58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C45700 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp
+index 0193c2d991..b6d36c4ce2 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c469c0.cpp
+@@ -1,9 +1,14 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRList<SRegionNode>::~PKCTRList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRList@USRegionNode@@@@UAE@XZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C469C0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C46AC0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
++
++struct SRegionNode;
++
++template <class T> PKCTRList<T>::~PKCTRList()
++{
++}
++template PKCTRList<SRegionNode>::~PKCTRList();
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c46ae0.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c46ae0.cpp
+index 0193c2d991..78662bf71d 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c46ae0.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c46ae0.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>::~PKCTRKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46AE0, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C46CC0 in slot 4 of the table 0x012B7DB0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C46CE0 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CBase_CBase_00c47820.cpp b/rebuild/src/compiled/00/c4/CBase_CBase_00c47820.cpp
+index 0193c2d991..d30825bbb3 100644
+--- a/rebuild/src/compiled/00/c4/CBase_CBase_00c47820.cpp
++++ b/rebuild/src/compiled/00/c4/CBase_CBase_00c47820.cpp
+@@ -1,9 +1,8 @@
+-// Destructor of a polymorphic class with no members to release: MSVC still
+-// Leaf: ??1T@@QAE@XZ
+-// re-installs the vptr (`mov dword ptr [ecx], offset vftable`). The vtable
+-// address is a data relocation. __fastcall this=ecx.
+-struct T {
+-    virtual void Method() {}
+-    ~T();
+-};
+-T::~T() {}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::~PKCTRMultiKeyedList() -- nothing to release: the store of the root table 0x012B1AB0 is all that is left
++// Leaf: ??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47820, 7 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C47AB0 in slot 4 of the table 0x012B7EF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1T@@QAE@XZ.
++// Option S thin row: the unit of 0x00C47D10 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400.cpp
+index eb3cb41ec6..c676820264 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45400.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c45400 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B7C10 (slot 4); the table's landed class name CAmbientEventList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c45210(); void* ScalarDeletingDestructor_00c45400(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c45400(unsigned flags) {
+-    this->Dtor_00c45210();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>'s deleting destructor
++// Leaf: ??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45400, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7C10.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c45400@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C45660 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
+index e40c398471..4c95c41a05 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c45640.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c452c0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c452c0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// PKCTRUnkeyedList<CSoundResource>'s deleting destructor
++// Leaf: ??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45640, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7C58.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C45700 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ce8_CVtable012b7ce8_00c45700.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp
+index 9c7a4d1ffc..f29691fb99 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c457a0.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c456b0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c456b0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CAmbientEventList's deleting destructor
++// Leaf: ??_GCAmbientEventList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C457A0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7CA0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C45660 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp
+index 7d826bb32c..efdbca5fd6 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46ac0.cpp
+@@ -1,15 +1,11 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
++// PKCTRList<SRegionNode>'s deleting destructor
++// Leaf: ??_G?$PKCTRList@USRegionNode@@@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46AC0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the abstract table 0x012B7D68. The explicit instantiation emits the table and with it this function; the destructor is declared out of line, as retail calls it.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++#define FABLE_RETAIL_PKCTRLIST_DTOR
++#include "libpk/PKCTRList.h"
+ 
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c469c0(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
++struct SRegionNode;
+ 
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c469c0(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++template class PKCTRList<SRegionNode>;
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0.cpp
+index 1426394926..7024826834 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46cc0.cpp
+@@ -1,13 +1,8 @@
+-// Leaf: ?ScalarDeletingDestructor_00c46cc0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c46cc0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B7DB0 (slot 4); the table's landed class name PKCTRList<SRegionNode> is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a stand-in; the landed CLandscapeBackgroundPatch was a label propagated across this body shape.
+-struct T { void Dtor_00c46ae0(); void* ScalarDeletingDestructor_00c46cc0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c46cc0(unsigned flags) {
+-    this->Dtor_00c46ae0();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
++// PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>'s deleting destructor
++// Leaf: ??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46CC0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7DB0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c46cc0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C46CE0 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp
+index de5ff6f284..c2e6c74c9f 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c46d80.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c46d30(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c46d30(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CRegionNodeList's deleting destructor
++// Leaf: ??_GCRegionNodeList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46D80, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7DF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C46CE0 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp
+index f3e6851ed6..eed676a370 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474b0.cpp
+@@ -1,15 +1,7 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c62340(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c62340(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CAmbientTrigger's scalar deleting destructor -- the destructor (out of line, empty), then `operator delete` when bit 0 of the flags is set
++// Leaf: ??_GCAmbientTrigger@@QAEPAXI@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was a stand-in on class CLandscapeBackgroundPatch. Compiler-made: the function that VC7.1 writes for the `delete item` of
++//   0x00C47170 and does not call. Descriptive class name (libpk has no PDB or RTTI).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C474B0, 30 bytes.
++// TU (Option S): one compiland with 0x00C47170, whose file makes it; this row adds no code.
++#include "../src/compiled/00/c4/SContext00c62500_ClearTriggers_00c47170.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0.cpp
+index 09201f847a..10ea7f614c 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c474d0.cpp
+@@ -1,15 +1,7 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c474d0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c474d0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor; no reference found by gtable.py; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c62140(); void* ScalarDeletingDestructor_00c474d0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c474d0(unsigned flags) {
+-    this->Dtor_00c62140();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// CAmbientChannel's scalar deleting destructor -- the destructor (out of line, empty), then `operator delete` when bit 0 of the flags is set
++// Leaf: ??_GCAmbientChannel@@QAEPAXI@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?ScalarDeletingDestructor_00c474d0@T@@QAEPAXI@Z. Compiler-made: the function that VC7.1 writes for the `delete item` of
++//   0x00C471C0 and does not call. Descriptive class name (libpk has no PDB or RTTI).
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C474D0, 30 bytes.
++// TU (Option S): one compiland with 0x00C471C0, whose file makes it; this row adds no code.
++#include "../src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0.cpp
+index f56e128aaf..24aede0de7 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47ab0.cpp
+@@ -1,15 +1,8 @@
+-// __fastcall this=ecx, flags=stack. base /O2 /Oy (no pragma). family len30 x22 (template 00412b00)
+-// Leaf: ?ScalarDeletingDestructor_00c47ab0@T@@QAEPAXI@Z
+-// Name: ScalarDeletingDestructor_00c47ab0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ScalarDeletingDestructor) says what the body does. descriptive_names.tsv basis generated:link-only:dtor-shape; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   Deleting destructor held only by the RTTI-less vftable at 0x012B7EF8 (slot 4); the table's landed class name CAmbientTriggerList is itself descriptive, so it is not name evidence; class not determinable.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-struct T { void Dtor_00c47820(); void* ScalarDeletingDestructor_00c47ab0(unsigned flags); };
+-void __cdecl operator delete(void* p);
+-void* T::ScalarDeletingDestructor_00c47ab0(unsigned flags) {
+-    this->Dtor_00c47820();
+-    if (flags & 1) ::operator delete(this);
+-    return this;
+-}
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>'s deleting destructor
++// Leaf: ??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47AB0, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7EF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ScalarDeletingDestructor_00c47ab0@T@@QAEPAXI@Z.
++// Option S thin row: the unit of 0x00C47D10 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp
+index 867268ca52..83c4683e6e 100644
+--- a/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp
++++ b/rebuild/src/compiled/00/c4/CLandscapeBackgroundPatch_vectordeletingdestructor_00c47e50.cpp
+@@ -1,15 +1,8 @@
+-class CLandscapeBackgroundPatch { public:
+-// Leaf: ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+-    void* vftable;
+-};
+-
+-void __fastcall CLandscapeBackgroundPatch_dtor_00c47d60(CLandscapeBackgroundPatch* self);
+-void operator delete(void*);
+-
+-void* __fastcall CLandscapeBackgroundPatch_vector_deleting_destructor(CLandscapeBackgroundPatch* self, int edx_unused, unsigned int flags)
+-{
+-    CLandscapeBackgroundPatch_dtor_00c47d60(self);
+-    if (flags & 1)
+-        operator delete(self);
+-    return self;
+-}
+\ No newline at end of file
++// CAmbientTriggerList's deleting destructor
++// Leaf: ??_GCAmbientTriggerList@@UAEPAXI@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47E50, 30 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 4 of the table 0x012B7F88.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z.
++// Option S thin row: the unit of 0x00C47D10 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c467d0.cpp b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c467d0.cpp
+index a58d1ebc12..2476508fb2 100644
+--- a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c467d0.cpp
++++ b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c467d0.cpp
+@@ -10,57 +10,12 @@
+ // Label correction: the landed row was CGuiVarTransferFloat::CGuiVarTransferFloat(float, CGuiFloat) (propagated), which modelled the
+ //   allocator's vtable as the class's own, the list as a "transfer base" and the CGridCircle walker temporary as a `Bind` call
+ //   on a by-value wrapper argument. VC7.1 builds the walker temporary in the dead `cellSize` argument slot by itself (`lea ecx,[esp+34h]`).
+-// Naming: the region-list type is named descriptively here; agent439's 0x00C46860 calls it PKCTRList<SRegionNode>, but its vtable
+-//   0x012B7DF8 holds none of the libpk PKCTRList.h asserts (see NOTES.md).
+-// Callees: CRegionList::CRegionList 0x00C46CE0 (with the allocator, i.e. `this`), CGridCircle::CGridCircle 0x00C46900 (radius /
++// Callees: CRegionNodeList::CRegionNodeList 0x00C46CE0 (with the allocator, i.e. `this`), CGridCircle::CGridCircle 0x00C46900 (radius /
+ //   cellSize, &collector); the inline allocator and collector constructors store vtables 0x012B2F60 and 0x012B7D64 (the abstract
+ //   CCellVisitor base's own store is dead and dropped).
+-struct C2DVectorI {
+-    long X;
+-    long Y;
+-};
+-
+-class CCellVisitor {                            // the grid walker's cell callback (agent439's 0x00C46900 model)
+-public:
+-    virtual void Visit(const C2DVectorI& cell) = 0;     // slot 0
+-};
+-
+-class CGridCircle {
+-public:
+-    CGridCircle(float radius, CCellVisitor* visitor);   // 0x00C46900 (visits every cell within the radius)
+-};
+-
+-class CNodeAllocator {                          // vtable 0x012B2F60 (agent439: a member, not a base)
+-public:
+-    virtual void Free(void* node);              // slot 0 (0x00C19640)
+-    virtual void* Alloc();                      // slot 1 (0x00C19650, `new 14h`)
+-};
+-
+-class CRegionList {                             // the region node list, vtable 0x012B7DF8 (0x30 bytes)
+-public:
+-    CRegionList(CNodeAllocator* allocator);     // 0x00C46CE0
+-    ~CRegionList();                             // 0x00C46D30 (the EH state-0 unwind)
+-    void*         m_vptr;                       // +0x00
+-    void*         m_pImpl;                      // +0x04 (-> m_impl)
+-    unsigned char m_impl[0x28];                 // +0x08
+-};
+-
+-class CRegionCollector : public CCellVisitor {  // the 12-byte stack collector, vtable 0x012B7D64
+-public:
+-    CRegionCollector(CRegionList* regions, float cellSize) : m_pRegions(regions), m_cellSize(cellSize) { }
+-    virtual void Visit(const C2DVectorI& cell); // slot 0 (0x00C466F0: interns the four corners of each cell)
+-    CRegionList* m_pRegions;
+-    float        m_cellSize;
+-};
+-
+-class CRegionMap {
+-public:
+-    CNodeAllocator m_allocator;                 // +0x00
+-    CRegionList    m_regions;                   // +0x04
+-    float          m_cellSize;                  // +0x34
+-    float          m_radius;                    // +0x38
+-    CRegionMap(float radius, float cellSize);
+-};
++// Table (kit C_PKLISTS_3, 2026-12-25): the row writes 0x012B2F60 of PKCTRAllocator and 0x012B7D64 of CRegionCollector through libpk/CRegionMap.h; before with local classes whose
++//   slots had other names than their homes 0x00C19640, 0x00C19650 and 0x00C466F0.
++#include "libpk/CRegionMap.h"
+ 
+ CRegionMap::CRegionMap(float radius, float cellSize)
+     : m_regions(&m_allocator)
+diff --git a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
+index 48db10c51b..eeb6bce7af 100644
+--- a/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
++++ b/rebuild/src/compiled/00/c4/CRegionMap_CRegionMap_00c46860.cpp
+@@ -1,98 +1,25 @@
+-// CVarState_00c37050::~CVarState_00c37050() -- free the region map: pop every region node off its region list (+0x04) and delete it, then destroy the list (its implementation member out of line, then the abstract list base)
+-// Leaf: ??1CVarState_00c37050@@QAE@XZ
+-// Vendor naming wave V1 (one address, one name): 0x00C19250 ??1PKCTRRedblackTree@@QAE@XZ (was ??1CPKListImpl@@QAE@XZ); 0x00C46860 ??1CVarState_00c37050@@QAE@XZ (was ??1CRegionMap@@QAE@XZ)
++// CRegionMap::~CRegionMap() -- deletes the nodes of the map
++// Leaf: ??1CRegionMap@@QAE@XZ
+ // Flags: /EHsc
+-// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46860, 120 bytes, __fastcall `ret`, EH-framed (handler 0x0121559D: state 0
+-//   the list member, state 1 the list's base).
+-// Library: libpk (no PDB/RTTI): descriptive names. Callers: the level setter 0x00C37112 and 0x00C36D3A (both on a
+-//   stack map), and two unwind funclets (0x01214513, 0x0121457F). Constructor 0x00C467D0 (landed as
+-//   `CGuiVarTransferFloat`: it is this map's constructor). The manifest's "Manager_UnwindCleanupObjects" is propagated.
+-// Layout: +0x00 the node allocator (vtable 0x012B2F60: slot 0 Free 0x00C19640, slot 1 Alloc 0x00C19650 `new 14h`; a
+-//   member, not a base -- a base gives ~CRegionMap its own vptr store), +0x04 the PKCTRList of 16-byte region nodes
+-//   (vtable 0x012B7DF8; implementation pointer +4 -> +8, implementation destructor 0x00C19250; base vtable
+-//   0x012B1AB0, all `_purecall`), +0x34 cell size, +0x38 radius.
+-// Shape: the loop is `while ((node = m_regions.PopFirst()) != 0) delete node;` with the list's inline PopFirst
+-//   (GetHead, Remove when non-null): VC7.1 then keeps the single GetHead call at the loop top (`jmp` back); a plain
+-//   `while ((node = GetFirst()) != 0) { Remove(node); delete node; }` is rotated (132 bytes). The out-of-line list
+-//   destructor 0x00C46D30 is inlined here.
+-void operator delete(void* p) throw();
+-
+-class CNodeAllocator {                      // vtable 0x012B2F60
+-public:
+-    virtual void Free(void* node);          // slot 0 (0x00C19640)
+-    virtual void* Alloc();                  // slot 1 (0x00C19650)
+-};
+-
+-class PKCTRRedblackTree {
+-public:
+-    PKCTRRedblackTree(CNodeAllocator* allocator); // 0x00C194F0
+-    ~PKCTRRedblackTree();                         // 0x00C19250
+-    unsigned char m_body[0x28];
+-};
+-
+-class CPKList {                             // vtable 0x012B1AB0
+-public:
+-    virtual long Compare(const void* a, const void* b) const = 0;   // slot 0
+-    virtual void v01() = 0;
+-    virtual void v02() = 0;
+-    virtual void v03() = 0;
+-    virtual ~CPKList() { }                  // slot 4
+-    virtual void v05() = 0;
+-    virtual void v06() = 0;
+-    virtual void v07() = 0;
+-    virtual void Remove(void* item) = 0;    // slot 8
+-    virtual void Add(void* item) = 0;       // slot 9
+-    virtual void v10() = 0;
+-    virtual void* GetHead() = 0;            // slot 11
+-};
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46860, 120 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Counterpart of the landed constructor 0x00C467D0; the list has the table 0x012B7DF8.
++// Naming (kit R1_LIST_OWNERS, 2026-12-24): the self was ??1CVarState_00c37050@@QAE@XZ.
++#include "libpk/CRegionMap.h"
+ 
+-template <class T>
+-class PKCTRList : public CPKList {          // vtable 0x012B7DF8 for the region nodes
+-public:
+-    PKCTRList(CNodeAllocator* allocator);   // 0x00C46CE0
+-    virtual ~PKCTRList() { }                // out of line at 0x00C46D30
+-    virtual long Compare(const void* a, const void* b) const;
+-    virtual void v01();
+-    virtual void v02();
+-    virtual void v03();
+-    virtual void v05();
+-    virtual void v06();
+-    virtual void v07();
+-    virtual void Remove(void* item);
+-    virtual void Add(void* item);
+-    virtual void v10();
+-    virtual void* GetHead();
+-    T* GetFirst() { return (T*)GetHead(); }
+-    T* PopFirst()
+-    {
+-        T* item = GetFirst();
+-        if (item)
+-            Remove(item);
+-        return item;
+-    }
+-    PKCTRRedblackTree* m_pImpl;                   // +0x04 (-> m_impl)
+-    PKCTRRedblackTree  m_impl;                    // +0x08
+-};
+-
+-struct SRegionNode {                        // 16 bytes (MarkRegion 0x00C465F0)
+-    long  m_visited;                        // +0x00
+-    long  m_x;                              // +0x04
+-    long  m_y;                              // +0x08
+-    float m_length;                         // +0x0c
+-};
++void operator delete(void* p) throw();
+ 
+-class CVarState_00c37050 {
+-public:
+-    CNodeAllocator         m_allocator;     // +0x00
+-    PKCTRList<SRegionNode> m_regions;       // +0x04
+-    float                  m_cellSize;      // +0x34
+-    float                  m_radius;        // +0x38
+-    ~CVarState_00c37050();
+-};
++// Fidelity: the list's inline "take the first one out"; written into the loop condition it leaves the single call at the top.
++static inline SRegionNode* PopFirst(CRegionNodeList& list)
++{
++    SRegionNode* node = list.GetFirst();
++    if (node)
++        list.Remove(node);
++    return node;
++}
+ 
+-CVarState_00c37050::~CVarState_00c37050()
++CRegionMap::~CRegionMap()
+ {
+     SRegionNode* node;
+-    while ((node = m_regions.PopFirst()) != 0)
++    while ((node = PopFirst(m_regions)) != 0)
+         delete node;
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360.cpp
+index e4c70c28db..32747d2a56 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c45360.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c45360 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c45360(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c45360(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::FindByKey -- asks the container (+4, its slot 8) for the first ambient event with this due time
++// Leaf: ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAVCAmbientEvent@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45360, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c45360@T@@QAEXH@Z.
++#include "libpk/CAmbientEventList.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CAmbientEvent* PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::FindByKey(const unsigned long& key);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10.cpp
+index 84b32cf784..2be968c79d 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a10.cpp
+@@ -1,24 +1,15 @@
+-// Leaf: ?Find_00c46a10@T@@QAE_NPAX@Z
+-// Name: Find_00c46a10 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (Find) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Find; later evidence replaces it.
+-//   The body is an instance of PKCTRList<T>::Find (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 00c46a70 agree_descriptive PKCTRList<struct SRegionNode>.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forward to a virtual (vtable slot 7) on the sub-object at this+4, passing `this`
+-// through as the first argument. __fastcall this=ecx, arg=stack (ret 4).
+-struct T;
+-struct Sub {
+-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+-    virtual void v4(); virtual void v5(); virtual void v6();
+-    virtual bool Check(T* owner, void* arg);   // slot 7 -> call [edx+0x1c]
+-};
+-struct T {
+-    void* pad0;
+-    Sub* sub;
+-    bool Find_00c46a10(void* arg);
+-};
+-bool T::Find_00c46a10(void* arg) {
+-    return this->sub->Check(this, arg);
+-}
+\ No newline at end of file
++// PKCTRList<SRegionNode>::Find -- the list forwards to its container implementation (+4)
++// Leaf: ?Find@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@PBU2@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46A10, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 7 of the abstract table 0x012B7D68.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?Find_00c46a10@T@@QAE_NPAX@Z.
++#include "libpk/PKCTRList.h"
++
++struct SRegionNode;
++
++template <class T> T* PKCTRList<T>::Find(const T* item)
++{
++    return static_cast<T*>(m_pImpl->Find(this, item));
++}
++
++template SRegionNode* PKCTRList<SRegionNode>::Find(const SRegionNode* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50.cpp
+index 434071d78f..c9fee057c1 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46a50.cpp
+@@ -1,27 +1,15 @@
+-// Forward to vtable slot 5 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?Add_00c46a50@T@@QAEXH@Z
+-// Name: Add_00c46a50 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (Add) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::Add; later evidence replaces it.
+-//   The body is an instance of PKCTRList<T>::Add (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 00c46a70 agree_descriptive PKCTRList<struct SRegionNode>.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void Add_00c46a50(int a);
+-};
+-#pragma pack(pop)
+-void T::Add_00c46a50(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRList<SRegionNode>::Add -- the list forwards to its container implementation (+4)
++// Leaf: ?Add@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46A50, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 9 of the abstract table 0x012B7D68.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?Add_00c46a50@T@@QAEXH@Z.
++#include "libpk/PKCTRList.h"
++
++struct SRegionNode;
++
++template <class T> void PKCTRList<T>::Add(T* item)
++{
++    m_pImpl->Add(this, item);
++}
++
++template void PKCTRList<SRegionNode>::Add(SRegionNode* item);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20.cpp
+index 4e9adec5af..5792fa3779 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c46c20.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c46c20 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c46c20(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c46c20(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>::FindByKey -- asks the container (+4, its slot 8) for the first region node with this key
++// Leaf: ?FindByKey@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAUSRegionNode@@ABUSRegionLookupKey@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46C20, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B7DF8 (CRegionNodeList) and 0x012B7DB0, the keyed list below it. Classes: libpk/CRegionNodeList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c46c20@T@@QAEXH@Z.
++#include "libpk/CRegionNodeList.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template SRegionNode* PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>::FindByKey(const SRegionLookupKey& key);
+diff --git a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10.cpp b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10.cpp
+index 5e7479308d..df0ac6a067 100644
+--- a/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10.cpp
++++ b/rebuild/src/compiled/00/c4/CTCCreatureNavigation_IsNewDestinationGoingToResetNavigation_00c47a10.cpp
+@@ -1,28 +1,14 @@
+-// Forward to vtable slot 8 of the sub-object pointer at this+0x4, passing
+-// Leaf: ?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z
+-// Name: ForwardToMemberVirtual_00c47a10 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (ForwardToMemberVirtual) says what the body does. descriptive_names.tsv basis generated:link-only; later evidence replaces it.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// `this` and the stack argument. __fastcall this=ecx (ret 4).
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void slot3();
+-    virtual void slot4();
+-    virtual void slot5();
+-    virtual void slot6();
+-    virtual void slot7();
+-    virtual void Do(T* p, int a);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void ForwardToMemberVirtual_00c47a10(int a);
+-};
+-#pragma pack(pop)
+-void T::ForwardToMemberVirtual_00c47a10(int a) { this->sub->Do(this, a); }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::FindByKey -- asks the container (+4, its slot 8) for the first ambient trigger with this due time
++// Leaf: ?FindByKey@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAVCAmbientTrigger@@ABK@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47A10, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 17 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?ForwardToMemberVirtual_00c47a10@T@@QAEXH@Z.
++#include "libpk/CAmbientTriggerLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++T* PKCTRMultiKeyedList<T, V, Getter>::FindByKey(const V& key)
++{
++    return static_cast<T*>(m_pImpl->FindByKey(this, &key));
++}
++
++template CAmbientTrigger* PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::FindByKey(const unsigned long& key);
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp b/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp
+index 15a749af38..148fde91bf 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b7ca0::CVtable_012b7ca0(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C45660, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b7ca0::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B7CA0, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CAmbientEventList::CAmbientEventList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CAmbientEventList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45660, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B7CA0. Class: libpk/CAmbientEventList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b7ca0@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C456B0, the deleting destructor 0x00C457A0 and, of the keyed list below it (table 0x012B7C10), the destructor 0x00C45210 and the deleting destructor 0x00C45400: they are Option S thin rows of it.
++#include "libpk/CAmbientEventList.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b7ca0_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b7ca0_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b7ca0_Base() { }
+-};
+-
+-struct CVtable_012b7ca0 : CVtable_012b7ca0_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b7ca0(void* argument);
+-};
+-
+-CVtable_012b7ca0::CVtable_012b7ca0(void* argument)
+-    : CVtable_012b7ca0_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCAmbientEventList()
+ {
+-}
+\ No newline at end of file
++    CAmbientEventList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0.cpp b/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0.cpp
+index ead9066f7d..9a9773ea83 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c456b0.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b7ca0::~CVtable_012b7ca0() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C456B0, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b7ca0::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B7CA0), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b7ca0 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b7ca0();
+-};
+-
+-CVtable_012b7ca0::~CVtable_012b7ca0()
+-{
+-}
+\ No newline at end of file
++// CAmbientEventList::~CAmbientEventList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CAmbientEventList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C456B0, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C457A0 in slot 4 of the table 0x012B7CA0.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b7ca0@@QAE@XZ.
++// Option S thin row: the unit of 0x00C45660 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7ca0_CVtable012b7ca0_00c45660.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp b/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp
+index 0a7bd7234b..3b7214f938 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b7df8::CVtable_012b7df8(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46CE0, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b7df8::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B7DF8, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CRegionNodeList::CRegionNodeList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CRegionNodeList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46CE0, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B7DF8. Class: libpk/CRegionNodeList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b7df8@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C46D30, the deleting destructor 0x00C46D80 and, of the keyed list below it (table 0x012B7DB0), the destructor 0x00C46AE0 and the deleting destructor 0x00C46CC0: they are Option S thin rows of it.
++#include "libpk/CRegionNodeList.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b7df8_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b7df8_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b7df8_Base() { }
+-};
+-
+-struct CVtable_012b7df8 : CVtable_012b7df8_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b7df8(void* argument);
+-};
+-
+-CVtable_012b7df8::CVtable_012b7df8(void* argument)
+-    : CVtable_012b7df8_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCRegionNodeList()
+ {
+-}
+\ No newline at end of file
++    CRegionNodeList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30.cpp b/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30.cpp
+index 0c92367e2c..3859e84de3 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46d30.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b7df8::~CVtable_012b7df8() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46D30, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b7df8::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B7DF8), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b7df8 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b7df8();
+-};
+-
+-CVtable_012b7df8::~CVtable_012b7df8()
+-{
+-}
+\ No newline at end of file
++// CRegionNodeList::~CRegionNodeList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CRegionNodeList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46D30, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C46D80 in slot 4 of the table 0x012B7DF8.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b7df8@@QAE@XZ.
++// Option S thin row: the unit of 0x00C46CE0 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7df8_CVtable012b7df8_00c46ce0.cpp"
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp b/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp
+index 663c88245a..a20e98d941 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp
+@@ -1,39 +1,16 @@
+-// CVtable_012b7f88::CVtable_012b7f88(void*) -- EH-framed: pointer member at +0x4 aimed at the CMember_00c194f0 member at +0x8, which is constructed from the argument
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C47D10, oracle length 79 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; lea ecx,[esi+0x8] ; mov [esp+4],esi ; mov [esi+0x4],ecx ; mov eax,[esp+18h] ; push eax ; mov dword ptr [esp+14h],0 ; mov dword ptr [esi],offset CVtable_012b7f88::`vftable' ; call CMember_00c194f0::CMember_00c194f0 ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 4
+-// Built with C++ exceptions enabled (/EHsc, the fs:[0] frame; the `__ehhandler` funclet is not
+-// compared). The pointer member at +0x4 is initialised to the address
+-// of the embedded member at +0x8, this class's vtable (0x012B7F88, rtti-vtables.tsv) is
+-// installed and the member is constructed out of line @ 0x00C194F0 from the one argument under
+-// EH state 0. One of 41 bodies of this shape.
+-struct CMember_00c194f0 {
+-    void* m_data;
+-    CMember_00c194f0(void* argument);                // 0x00C194F0
+-    ~CMember_00c194f0();
+-};
++// CAmbientTriggerList::CAmbientTriggerList(PKCTRAllocator* allocator) -- hands the base the address of the container at +8, then builds it
++// Leaf: ??0CAmbientTriggerList@@QAE@PAUPKCTRAllocator@@@Z
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47D10, 79 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Stores the table 0x012B7F88. Class: libpk/CAmbientTriggerLists.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??0CVtable_012b7f88@@QAE@PAX@Z.
++// The unit also emits the destructor 0x00C47D60, the deleting destructor 0x00C47E50 and, of the keyed list below it (table 0x012B7EF8), the destructor 0x00C47820 and the deleting destructor 0x00C47AB0: they are Option S thin rows of it.
++#include "libpk/CAmbientTriggerLists.h"
+ 
+-// The pointer store precedes the vtable store, so it belongs to an inlined base constructor that
+-// receives the member's address; the base's empty inline destructor emits no code but gives the
+-// frame its EH state 0 (the base subobject is destroyed if the member constructor throws); the
+-// base's own vtable store is dead and dropped.
+-struct CVtable_012b7f88_Base {
+-    virtual void v00();
+-    CMember_00c194f0* m_pValue;                      // +0x4: the base is handed the derived member's address
+-    CVtable_012b7f88_Base(CMember_00c194f0* value) : m_pValue(value) { }
+-    ~CVtable_012b7f88_Base() { }
+-};
+-
+-struct CVtable_012b7f88 : CVtable_012b7f88_Base {
+-    CMember_00c194f0 m_value;                        // +0x8
+-    virtual void v00();
+-    CVtable_012b7f88(void* argument);
+-};
+-
+-CVtable_012b7f88::CVtable_012b7f88(void* argument)
+-    : CVtable_012b7f88_Base(&m_value)
+-    , m_value(argument)
++namespace {
++// Fidelity: scaffolding, not retail: makes this object emit the class's table and its inline functions out of line. File-local; never called.
++void EmitCAmbientTriggerList()
+ {
+-}
+\ No newline at end of file
++    CAmbientTriggerList list(0);
++}
++}
+diff --git a/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60.cpp b/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60.cpp
+index 49dda5e63e..0cc45cde5c 100644
+--- a/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60.cpp
++++ b/rebuild/src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d60.cpp
+@@ -1,33 +1,8 @@
+-// CVtable_012b7f88::~CVtable_012b7f88() -- EH-framed: own vtable, PKCTRRedblackTree member at +0x8 destroyed out of line, inlined empty CBase_012b1ab0 destructor
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C47D60, oracle length 73 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; push esi ; mov esi,ecx ; mov [esp+4],esi ; mov dword ptr [esi],offset CVtable_012b7f88::`vftable' ; lea ecx,[esi+0x8] ; mov dword ptr [esp+10h],0 ; call PKCTRRedblackTree::~PKCTRRedblackTree ; mov ecx,[esp+8] ; mov dword ptr [esi],offset CBase_012b1ab0::`vftable' ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret
+-// This translation unit was built with C++ exceptions enabled (/EHsc: the fs:[0] frame and the
+-// `__ehhandler` funclet, which the lander does not compare), unlike most of the game. Plain
+-// destructor: installs this class's vtable (0x012B7F88), destroys the member at +0x8 through
+-// its out-of-line destructor @ 0x00C19250 under EH state 0, then the inline empty base destructor
+-// stores the base vtable (0x012B1AB0). Non-virtual destructors keep the lander on `??1`.
+-// One of 42 bodies of this shape.
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CBase_012b1ab0 {
+-    virtual void v00();
+-    ~CBase_012b1ab0() { }
+-};
+-
+-struct CVtable_012b7f88 : CBase_012b1ab0 {
+-    unsigned char _pad[0x4];
+-    PKCTRRedblackTree m_member;                       // +0x8
+-    virtual void v00();
+-    ~CVtable_012b7f88();
+-};
+-
+-CVtable_012b7f88::~CVtable_012b7f88()
+-{
+-}
+\ No newline at end of file
++// CAmbientTriggerList::~CAmbientTriggerList() -- destroys the container at +8; the store of the root table 0x012B1AB0 is what is left of the base destructors
++// Leaf: ??1CAmbientTriggerList@@UAE@XZ
++// Flags: /EHsc
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47D60, 73 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Called by the deleting destructor 0x00C47E50 in slot 4 of the table 0x012B7F88.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ??1CVtable_012b7f88@@QAE@XZ.
++// Option S thin row: the unit of 0x00C47D10 emits this function.
++#include "../src/compiled/00/c4/CVtable012b7f88_CVtable012b7f88_00c47d10.cpp"
+diff --git a/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp b/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp
+index 4d92cbbcf6..991d29196a 100644
+--- a/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp
++++ b/rebuild/src/compiled/00/c4/SContext00c62500_ClearChannels_00c471c0.cpp
+@@ -1,14 +1,16 @@
+-// SContext_00c62500::ClearChannels() -- Remove each ambient record, release its live handle, and delete it.
+-// Leaf: ?ClearChannels@SContext_00c62500@@QAEXXZ
+-// Identity: own destructor caller00c47418, real PKCTRList virtual Head11/Remove8, item release00c62180 and destructor00c62140. Descriptive ambient emitter/source identities; helper spellings reused where available.
+-#include <new>
+-class CPKEmitter;struct SContext_00c62500;
+-class CPKVoiceHandle{public:unsigned long SoundId,Time;bool Unscaled;long Handle;void Release(CPKEmitter*);~CPKVoiceHandle();};
+-struct CHandleOwner_00c62500{unsigned long SoundId,Time;long Handle;float Offset[3];void RemoveHandle(SContext_00c62500*);~CHandleOwner_00c62500();};
+-struct CHandleOwner_00c62180{unsigned long SoundId;long Handle;void ReleaseHandle(SContext_00c62500*);~CHandleOwner_00c62180();};
+-class CPKList{public:virtual ~CPKList();virtual void Unused1(){}virtual void Unused2(){}virtual void Unused3(){}virtual void Unused4(){}virtual void Unused5(){}virtual void Unused6(){}virtual void Unused7(){}virtual void Remove(void*);virtual void Add(void*){}virtual void Unused10(){}virtual void* GetHead();void* Impl;};
+-template<class T>class PKCTRList:public CPKList{public:unsigned char UnmodeledImpl[40];T* GetFirst(){return (T*)GetHead();}void RemoveItem(T* p){Remove(p);}};
+-// Layout: genuine libpk PKCTRList48 (CPKList vptr/implementation8 plus40-byte member implementation). Emitter list32; source triggers8 and channels56. No shared headers. Existing helper owner/record spellings retained for stable symbols, roles identified by own constructors/callers. Empty record destructors16/24/8 remain real out-of-line calls.
+-class CPKEmitter{public:unsigned char Unmodeled00[32];PKCTRList<CPKVoiceHandle> Events;void ClearEvents();};
+-struct SContext_00c62500{unsigned char Unmodeled00[8];PKCTRList<CHandleOwner_00c62500> Triggers;PKCTRList<CHandleOwner_00c62180> Channels;void ClearTriggers();void ClearChannels();};
+-void SContext_00c62500::ClearChannels(){while(CHandleOwner_00c62180* item=Channels.GetFirst()){Channels.RemoveItem(item);item->ReleaseHandle(this);delete item;}}
+\ No newline at end of file
++// CAmbientSource::ClearChannels() -- Remove each ambient record, release its live handle, and delete it.
++// Leaf: ?ClearChannels@CAmbientSource@@QAEXXZ
++// Identity: own destructor caller00c47418, real PKCTRList virtual Head11/Remove8, item release00c62180 and destructor00c62140. Descriptive ambient emitter/source identities.
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?ClearChannels@SContext_00c62500@@QAEXXZ; the class is the ambient source, as in the landed CreateTriggers 0x00C47050 and CreateChannels 0x00C470E0.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++#include "libpk/CAmbientSource.h"
++
++void CAmbientSource::ClearChannels()
++{
++    while (CAmbientChannel* item = m_channels.GetFirst()) {
++        m_channels.Remove(item);
++        item->ReleaseHandle(this);
++        delete item;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c4/SContext00c62500_ClearTriggers_00c47170.cpp b/rebuild/src/compiled/00/c4/SContext00c62500_ClearTriggers_00c47170.cpp
+index 50318036bc..dea7ce107e 100644
+--- a/rebuild/src/compiled/00/c4/SContext00c62500_ClearTriggers_00c47170.cpp
++++ b/rebuild/src/compiled/00/c4/SContext00c62500_ClearTriggers_00c47170.cpp
+@@ -1,14 +1,16 @@
+-// SContext_00c62500::ClearTriggers() -- Remove each ambient record, release its live handle, and delete it.
+-// Leaf: ?ClearTriggers@SContext_00c62500@@QAEXXZ
+-// Identity: own destructor caller00c4741f, real PKCTRList virtual Head11/Remove8, item release00c62500 and destructor00c62340. Descriptive ambient emitter/source identities; helper spellings reused where available.
+-#include <new>
+-class CPKEmitter;struct SContext_00c62500;
+-class CPKVoiceHandle{public:unsigned long SoundId,Time;bool Unscaled;long Handle;void Release(CPKEmitter*);~CPKVoiceHandle();};
+-struct CHandleOwner_00c62500{unsigned long SoundId,Time;long Handle;float Offset[3];void RemoveHandle(SContext_00c62500*);~CHandleOwner_00c62500();};
+-struct CHandleOwner_00c62180{unsigned long SoundId;long Handle;void ReleaseHandle(SContext_00c62500*);~CHandleOwner_00c62180();};
+-class CPKList{public:virtual ~CPKList();virtual void Unused1(){}virtual void Unused2(){}virtual void Unused3(){}virtual void Unused4(){}virtual void Unused5(){}virtual void Unused6(){}virtual void Unused7(){}virtual void Remove(void*);virtual void Add(void*){}virtual void Unused10(){}virtual void* GetHead();void* Impl;};
+-template<class T>class PKCTRList:public CPKList{public:unsigned char UnmodeledImpl[40];T* GetFirst(){return (T*)GetHead();}void RemoveItem(T* p){Remove(p);}};
+-// Layout: genuine libpk PKCTRList48 (CPKList vptr/implementation8 plus40-byte member implementation). Emitter list32; source triggers8 and channels56. No shared headers. Existing helper owner/record spellings retained for stable symbols, roles identified by own constructors/callers. Empty record destructors16/24/8 remain real out-of-line calls.
+-class CPKEmitter{public:unsigned char Unmodeled00[32];PKCTRList<CPKVoiceHandle> Events;void ClearEvents();};
+-struct SContext_00c62500{unsigned char Unmodeled00[8];PKCTRList<CHandleOwner_00c62500> Triggers;PKCTRList<CHandleOwner_00c62180> Channels;void ClearTriggers();void ClearChannels();};
+-void SContext_00c62500::ClearTriggers(){while(CHandleOwner_00c62500* item=Triggers.GetFirst()){Triggers.RemoveItem(item);item->RemoveHandle(this);delete item;}}
+\ No newline at end of file
++// CAmbientSource::ClearTriggers() -- Remove each ambient record, release its live handle, and delete it.
++// Leaf: ?ClearTriggers@CAmbientSource@@QAEXXZ
++// Identity: own destructor caller00c4741f, real PKCTRList virtual Head11/Remove8, item release00c62500 and destructor00c62340. Descriptive ambient emitter/source identities.
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?ClearTriggers@SContext_00c62500@@QAEXXZ; the class is the ambient source, as in the landed CreateTriggers 0x00C47050 and CreateChannels 0x00C470E0.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++#include "libpk/CAmbientSource.h"
++
++void CAmbientSource::ClearTriggers()
++{
++    while (CAmbientTrigger* item = m_triggers.GetFirst()) {
++        m_triggers.Remove(item);
++        item->RemoveHandle(this);
++        delete item;
++    }
++}
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c45380_00c45380.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c45380_00c45380.cpp
+index fc22d9056a..d662d2b76d 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c45380_00c45380.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c45380_00c45380.cpp
+@@ -1,4 +1,14 @@
+-// Leaf: ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B7C10 and 0x012B7CA0.
+-// Free pointer comparison, __stdcall (`ret 8`): returns a == b.
+-bool __stdcall PKCTRList_IsEqual_00c45380(void* a, void* b) { return a == b; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsEqual -- whether the two are one object
++// Leaf: ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C45380, 18 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z.
++#include "libpk/CAmbientEventList.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
++{
++    return a == b;
++}
++
++template int PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c453c0_00c453c0.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c453c0_00c453c0.cpp
+index c47bd6f91e..bfd9adec51 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c453c0_00c453c0.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c453c0_00c453c0.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyEqual_00c453c0@@YG_NPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B7C10 and 0x012B7CA0.
+-// Free __stdcall comparison: a->[0x0] == b->[0x4].
+-#pragma pack(push,1)
+-struct A {
+-    int field;
+-};
+-struct B {
+-    char pad_0[0x4];
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsKeyEqual_00c453c0(A* a, B* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyEqual -- whether the ambient event has the due time given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C453C0, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyEqual_00c453c0@@YG_NPAUA@@PAUB@@@Z.
++#include "libpk/CAmbientEventList.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c453e0_00c453e0.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c453e0_00c453e0.cpp
+index 431e58cc4a..9fd0530db0 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c453e0_00c453e0.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c453e0_00c453e0.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyLess_00c453e0@@YGHPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B7C10 and 0x012B7CA0.
+-// Free __stdcall comparison: a->[0x0] < b->[0x4].
+-#pragma pack(push,1)
+-struct A {
+-    unsigned int field;
+-};
+-struct B {
+-    char pad_0[0x4];
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsKeyLess_00c453e0(A* a, B* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyLess -- whether the key is below the ambient event's due time
++// Leaf: ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C453E0, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyLess_00c453e0@@YGHPAUA@@PAUB@@@Z.
++#include "libpk/CAmbientEventList.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c469f0_00c469f0.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c469f0_00c469f0.cpp
+index 1a2e4c8c80..c7543405b4 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c469f0_00c469f0.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c469f0_00c469f0.cpp
+@@ -1,23 +1,15 @@
+-// Leaf: ?MorphToArray_00c469f0@T@@QAEXXZ
+-// Name: MorphToArray_00c469f0 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (MorphToArray) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::MorphToArray; later evidence replaces it.
+-//   The body is an instance of PKCTRList<T>::MorphToArray (masked bytes equal to its named rows); T not determinable.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forward to vtable slot 2 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void MorphToArray_00c469f0();
+-};
+-#pragma pack(pop)
+-void T::MorphToArray_00c469f0() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<SRegionNode>::MorphToArray -- the list forwards to its container implementation (+4)
++// Leaf: ?MorphToArray@?$PKCTRList@USRegionNode@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C469F0, 12 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 5 of the abstract table 0x012B7D68.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?MorphToArray_00c469f0@T@@QAEXXZ.
++#include "libpk/PKCTRList.h"
++
++struct SRegionNode;
++
++template <class T> void PKCTRList<T>::MorphToArray()
++{
++    m_pImpl->MorphToArray(this);
++}
++
++template void PKCTRList<SRegionNode>::MorphToArray();
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c46a00_00c46a00.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c46a00_00c46a00.cpp
+index 1dca638494..d67ecc05fc 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c46a00_00c46a00.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c46a00_00c46a00.cpp
+@@ -1,25 +1,15 @@
+-// Leaf: ?MorphToTree_00c46a00@T@@QAEXXZ
+-// Name: MorphToTree_00c46a00 is a generated link-only stand-in (owner 2026-12-21, EXTRA_RULES "generated link-only stand-in names"): there was
+-//   insufficient naming evidence for this address (no PDB name set, symbol map, RTTI, string or SDK name), so it takes
+-//   <stem>_<address>; the stem (MorphToTree) says what the body does. descriptive_names.tsv basis generated:link-only:template=PKCTRList::MorphToTree; later evidence replaces it.
+-//   The body is an instance of PKCTRList<T>::MorphToTree (masked bytes equal to its named rows); T not determinable.
+-//   Neighbour (not a witness, B batch 3 / Q2): 00c46a70 agree_descriptive PKCTRList<struct SRegionNode>.
+-//   GameCODA 2.10 SDK searched (library bytes, strings, classes): no name.
+-//   The class token T is a pre-existing stand-in, kept because renaming it would move other symbols.
+-// Forward to vtable slot 3 of the sub-object pointer at this+0x4, passing
+-// `this` as the argument. __fastcall this=ecx.
+-#pragma pack(push,1)
+-struct T;
+-struct Sub {
+-    virtual void slot0();
+-    virtual void slot1();
+-    virtual void slot2();
+-    virtual void Do(T* p);
+-};
+-struct T {
+-    char pad_0[0x4];
+-    Sub* sub;
+-    void MorphToTree_00c46a00();
+-};
+-#pragma pack(pop)
+-void T::MorphToTree_00c46a00() { this->sub->Do(this); }
+\ No newline at end of file
++// PKCTRList<SRegionNode>::MorphToTree -- the list forwards to its container implementation (+4)
++// Leaf: ?MorphToTree@?$PKCTRList@USRegionNode@@@@UAEXXZ
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46A00, 12 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 6 of the abstract table 0x012B7D68.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?MorphToTree_00c46a00@T@@QAEXXZ.
++#include "libpk/PKCTRList.h"
++
++struct SRegionNode;
++
++template <class T> void PKCTRList<T>::MorphToTree()
++{
++    m_pImpl->MorphToTree(this);
++}
++
++template void PKCTRList<SRegionNode>::MorphToTree();
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47a30_00c47a30.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47a30_00c47a30.cpp
+index 903a20dded..9c2b178246 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47a30_00c47a30.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47a30_00c47a30.cpp
+@@ -1,4 +1,14 @@
+-// Leaf: ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 0 of the libpk list tables 0x012B7EF8 and 0x012B7F88.
+-// Free pointer comparison, __stdcall (`ret 8`): returns a == b.
+-bool __stdcall PKCTRList_IsEqual_00c47a30(void* a, void* b) { return a == b; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsEqual -- whether the two are one object
++// Leaf: ?IsEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47A30, 18 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 0 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z.
++#include "libpk/CAmbientTriggerLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsEqual(const void* a, const void* b) const
++{
++    return a == b;
++}
++
++template int PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsEqual(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47a70_00c47a70.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47a70_00c47a70.cpp
+index 73bae34aa4..479f15975a 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47a70_00c47a70.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47a70_00c47a70.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyEqual_00c47a70@@YG_NPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 2 of the libpk list tables 0x012B7EF8 and 0x012B7F88.
+-// Free __stdcall comparison: a->[0x0] == b->[0x4].
+-#pragma pack(push,1)
+-struct A {
+-    int field;
+-};
+-struct B {
+-    char pad_0[0x4];
+-    int field;
+-};
+-#pragma pack(pop)
+-bool __stdcall PKCTRList_IsKeyEqual_00c47a70(A* a, B* b) { return a->field == b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsKeyEqual -- whether the ambient trigger has the due time given as the key
++// Leaf: ?IsKeyEqual@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47A70, 21 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 2 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyEqual_00c47a70@@YG_NPAUA@@PAUB@@@Z.
++#include "libpk/CAmbientTriggerLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyEqual(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) == (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsKeyEqual(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c4/gapscan_sub00c47a90_00c47a90.cpp b/rebuild/src/compiled/00/c4/gapscan_sub00c47a90_00c47a90.cpp
+index 580f8c19f1..cb20c21f4c 100644
+--- a/rebuild/src/compiled/00/c4/gapscan_sub00c47a90_00c47a90.cpp
++++ b/rebuild/src/compiled/00/c4/gapscan_sub00c47a90_00c47a90.cpp
+@@ -1,13 +1,14 @@
+-// Leaf: ?PKCTRList_IsKeyLess_00c47a90@@YGHPAUA@@PAUB@@@Z
+-// Name: generated link-only stand-in (libpk has no PDB or RTTI; no name evidence). Virtual list comparator: slot 3 of the libpk list tables 0x012B7EF8 and 0x012B7F88.
+-// Free __stdcall comparison: a->[0x0] < b->[0x4].
+-#pragma pack(push,1)
+-struct A {
+-    unsigned int field;
+-};
+-struct B {
+-    char pad_0[0x4];
+-    unsigned int field;
+-};
+-#pragma pack(pop)
+-int __stdcall PKCTRList_IsKeyLess_00c47a90(A* a, B* b) { return a->field < b->field; }
+\ No newline at end of file
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsKeyLess -- whether the key is below the ambient trigger's due time
++// Leaf: ?IsKeyLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47A90, 20 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 3 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?PKCTRList_IsKeyLess_00c47a90@@YGHPAUA@@PAUB@@@Z.
++#include "libpk/CAmbientTriggerLists.h"
++
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsKeyLess(const void* key, const void* item) const
++{
++    return *static_cast<const V*>(key) < (static_cast<const T*>(item)->*Getter)();
++}
++
++template int PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsKeyLess(const void* key, const void* item) const;
+diff --git a/rebuild/src/compiled/00/c4/unattributed_AddGridCorners_00c466f0.cpp b/rebuild/src/compiled/00/c4/unattributed_AddGridCorners_00c466f0.cpp
+index d5f23bc47a..58d6f7a097 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_AddGridCorners_00c466f0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_AddGridCorners_00c466f0.cpp
+@@ -1,49 +1,45 @@
+-// _unattributed::AddGridCorners(const C2DCoordI*) -- intern four corners of a scaled grid coordinate
++// CRegionCollector::Visit(const CGridCoordinate& cell) -- intern the four corners of a scaled grid coordinate, the first one as visited
++// Leaf: ?Visit@CRegionCollector@@UAEXABUCGridCoordinate@@@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?AddGridCorners@CGridCornerAccumulator@@QAEXPBUCGridCoordinate@@@Z. Descriptive: it is slot 0 of 0x012B7D64, the table that the
++//   constructor of the region map 0x00C467D0 gives its collector; the field at +4 is the map's node list (libpk/CRegionMap.h).
+ // Retail 0x00C466F0, 218 bytes. Propagated CWorld event-handler label is contradicted by every callee.
+ // 00C620B0 converts two integer coordinates to float; 00C46F20 scales a vector;
+ // 00C46E70 adds vectors; 00C465F0 interns a vector+length and marks the first corner.
+-// No canonical header identifies this owner. Field +4 is a vector-interning interface, +8 the grid step.
++// Field +8 is the grid step.
+ // Eight-byte stack alignment and all six vector slots at eight-byte boundaries establish vector alignment.
+-struct __declspec(align(8)) CGridVector {
+-    float X, Y;
++#include "libpk/CRegionMap.h"
++struct __declspec(align(8)) CGridVector : C2DVector {
+     CGridVector() {}
+-    CGridVector(float x, float y) : X(x), Y(y) {}
++    CGridVector(float x, float y) : C2DVector(x, y) {}
+ };
+ struct CGridCoordinate { long X, Y; CGridVector ToVector() const; }; // 0x00C620B0
+ CGridVector* __fastcall ScaleGridVector(CGridVector*, const CGridVector*, float); // 0x00C46F20
+ CGridVector* __fastcall AddGridVector(CGridVector*, const CGridVector*, const CGridVector*); // 0x00C46E70
+-struct CGridCornerAccumulator {
+-    void* VTable;
+-    void* Vectors;
+-    float Step;
+-    void InternVector(const CGridVector*, int); // 0x00C465F0
+-    void AddGridCorners(const CGridCoordinate*);
+-};
+-void CGridCornerAccumulator::AddGridCorners(const CGridCoordinate* coordinate)
++void CRegionCollector::Visit(const CGridCoordinate& coordinate)
+ {
+     CGridVector base;
+     {
+-        CGridVector converted = coordinate->ToVector();
++        CGridVector converted = coordinate.ToVector();
+         CGridVector value = converted;
+-        ScaleGridVector(&base, &value, Step);
++        ScaleGridVector(&base, &value, m_cellSize);
+     }
+     CGridVector north;
+     {
+-        CGridVector value(0, Step);
++        CGridVector value(0, m_cellSize);
+         AddGridVector(&north, &base, &value);
+     }
+     CGridVector east;
+     {
+-        CGridVector value(Step, 0);
++        CGridVector value(m_cellSize, 0);
+         AddGridVector(&east, &base, &value);
+     }
+     CGridVector northeast;
+     {
+-        CGridVector value(Step, Step);
++        CGridVector value(m_cellSize, m_cellSize);
+         AddGridVector(&northeast, &base, &value);
+     }
+-    InternVector(&base, 1);
+-    InternVector(&north, 0);
+-    InternVector(&east, 0);
+-    InternVector(&northeast, 0);
++    MarkRegion(base, 1);
++    MarkRegion(north, 0);
++    MarkRegion(east, 0);
++    MarkRegion(northeast, 0);
+ }
+\ No newline at end of file
+diff --git a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp
+index dc3dcbe288..ecba0e65a6 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c47340ctor_00c47340.cpp
+@@ -1,59 +1,18 @@
+-// CPredicateOwner_00c47340::CPredicateOwner_00c47340(COwner*, void*) -- EH-framed constructor: the owner and data stored at +0/+4, the two container members at +8 (vtable 0x012B7F88) and +0x38 (vtable 0x012B7FD0) constructed inline (root node pointer, node built with 0 @ 0x00C194F0; states 0..2), `this` added to the owner's registry at +0x28 (virtual slot 9, state 3), then the input streams opened (@ 0x00C47050) and the solid-to-thing filters created (@ 0x00C470E0)
++// CAmbientSource::CAmbientSource(COwner*, void*) -- EH-framed constructor: the owner and data stored at +0/+4, the two container members at +8 (vtable 0x012B7F88) and +0x38 (vtable 0x012B7FD0) constructed inline (root node pointer, node built with 0 @ 0x00C194F0; states 0..2), `this` added to the owner's registry at +0x28 (virtual slot 9, state 3), then the input streams opened (@ 0x00C47050) and the solid-to-thing filters created (@ 0x00C470E0)
++// Leaf: ??0CAmbientSource@@QAE@PAVCSoundEmitter@@PAX@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ??0CPredicateOwner_00c47340@@QAE@PAUCOwner_00c47340@@PAX@Z. Descriptive: libpk has no PDB or RTTI. The class is the ambient source of the landed CreateTriggers 0x00C47050 and
++//   CreateChannels 0x00C470E0, which the constructor calls; the row writes the tables 0x012B7F88 and 0x012B7FD0 of its two lists whole through the shared classes (one slot each before).
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C47340, oracle length 167 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; push ecx ; mov eax,[owner] ; push esi ; mov esi,ecx ; mov ecx,[data] ; mov [esi],eax ; lea eax,[esi+8] ; mov [esi+4],ecx ; lea ecx,[eax+8] ; mov [esp+4],esi ; mov [esp+18h],eax ; mov [eax+4],ecx ; push 0 ; mov dword ptr [esp+14h],0 ; mov dword ptr [eax],offset vtableA ; call CNode::CNode ; lea eax,[esi+38h] ; lea ecx,[eax+8] ; mov dword ptr [esp+10h],1 ; mov [esp+18h],eax ; mov [eax+4],ecx ; push 0 ; mov byte ptr [esp+14h],2 ; mov dword ptr [eax],offset vtableB ; call CNode::CNode ; mov eax,[esi] ; mov edx,[eax+28h] ; lea ecx,[eax+28h] ; push esi ; mov byte ptr [esp+14h],3 ; call [edx+24h] ; mov ecx,esi ; call OpenInputStreams ; mov ecx,esi ; call CreateSolidToThingFilters ; mov ecx,[esp+8] ; mov eax,esi ; pop esi ; mov fs:[0],ecx ; add esp,10h ; ret 8
+ // The constructor counterpart of the destructor landed at 0x00C473F0. The manifest label is
+-// propagated; the classes are named by address.
+-struct CPredicateOwner_00c47340;
+-struct CRegistry_00c47340 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Add(CPredicateOwner_00c47340* owner);   // slot 9
+-};
++#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
++#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++#include "libpk/CSoundEmitter.h"
+ 
+-struct COwner_00c47340 {
+-    unsigned char _pad[0x28];
+-    CRegistry_00c47340 m_registry;         // +0x28
+-};
+-
+-struct CNode_00c47340 {
+-    unsigned char _body[0x28];
+-    CNode_00c47340(long kind);             // 0x00C194F0
+-    ~CNode_00c47340();
+-};
+-
+-struct CRoot_00c47340 {                    // the root owns the vptr and the node pointer
+-    virtual void v00();
+-    CNode_00c47340* m_pNode;               // +4
+-    CRoot_00c47340(CNode_00c47340* node) : m_pNode(node) { }
+-    ~CRoot_00c47340() { }
+-};
+-
+-struct CContainerA_00c47340 : CRoot_00c47340 {   // vtable 0x012B7F88
+-    CNode_00c47340 m_node;                 // +8
+-    CContainerA_00c47340() : CRoot_00c47340(&m_node), m_node(0) { }
+-    ~CContainerA_00c47340() { }
+-};
+-
+-struct CContainerB_00c47340 : CRoot_00c47340 {   // vtable 0x012B7FD0
+-    CNode_00c47340 m_node;                 // +8
+-    CContainerB_00c47340() : CRoot_00c47340(&m_node), m_node(0) { }
+-    ~CContainerB_00c47340() { }
+-};
+-
+-struct CPredicateOwner_00c47340 {
+-    COwner_00c47340* m_pOwner;             // +0
+-    void* m_pData;                         // +4
+-    CContainerA_00c47340 m_first;          // +8
+-    CContainerB_00c47340 m_second;         // +0x38
+-    void OpenInputStreams();               // 0x00C47050
+-    void CreateSolidToThingFilters();      // 0x00C470E0
+-    CPredicateOwner_00c47340(COwner_00c47340* owner, void* data);
+-};
+-
+-CPredicateOwner_00c47340::CPredicateOwner_00c47340(COwner_00c47340* owner, void* data)
+-    : m_pOwner(owner), m_pData(data)
++CAmbientSource::CAmbientSource(CSoundEmitter* owner, void* definition)
++    : m_pOwner(owner), m_pDefinition(definition), m_triggers(0), m_channels(0)
+ {
+-    m_pOwner->m_registry.Add(this);
+-    OpenInputStreams();
+-    CreateSolidToThingFilters();
+-}
+\ No newline at end of file
++    m_pOwner->m_entries.Add(this);
++    CreateTriggers();
++    CreateChannels();
++}
+diff --git a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp
+index 168b8fe22f..d749cff3ad 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_CPredicateOwner00c473f0dtor_00c473f0.cpp
+@@ -1,56 +1,18 @@
+-// CPredicateOwner_00c473f0::~CPredicateOwner_00c473f0() -- EH-framed destructor: two out-of-line cleanups on `this` (@ 0x00C471C0, @ 0x00C47170), the registry at +0x28 of the owner at +0 told to drop `this` (virtual slot 8), then the two container members at +0x38 (vtable 0x012B7FD0) and +8 (vtable 0x012B7F88) destroyed inline (node at +8 @ 0x00C19250 at states 2 and 3, root vtable 0x012B1AB0 after each)
++// CAmbientSource::~CAmbientSource() -- EH-framed destructor: two out-of-line cleanups on `this` (@ 0x00C471C0, @ 0x00C47170), the registry at +0x28 of the owner at +0 told to drop `this` (virtual slot 8), then the two container members at +0x38 (vtable 0x012B7FD0) and +8 (vtable 0x012B7F88) destroyed inline (node at +8 @ 0x00C19250 at states 2 and 3, root vtable 0x012B1AB0 after each)
++// Leaf: ??1CAmbientSource@@QAE@XZ
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ??1CPredicateOwner_00c473f0@@QAE@XZ. Descriptive: libpk has no PDB or RTTI. The class is the ambient source of the landed CreateTriggers 0x00C47050 and
++//   CreateChannels 0x00C470E0, which the constructor calls; the row writes the tables 0x012B7F88 and 0x012B7FD0 of its two lists whole through the shared classes (one slot each before).
+ // Vendor naming wave V1 (one address, one name): 0x00C19250 ??1PKCTRRedblackTree@@QAE@XZ (was ??1CNode_00c473f0@@QAE@XZ)
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C473F0, oracle length 147 bytes. Built under /EHsc.
+ // Retail bytes:  push -1 ; push offset __ehhandler ; mov eax,fs:[0] ; push eax ; mov fs:[0],esp ; sub esp,8 ; push esi ; mov esi,ecx ; push edi ; mov [esp+8],esi ; mov dword ptr [esp+18h],1 ; call Cleanup ; mov ecx,esi ; call Drain ; mov eax,[esi] ; lea ecx,[eax+28h] ; mov eax,[ecx] ; push esi ; call [eax+20h] ; lea edi,[esi+38h] ; mov [esp+0Ch],edi ; mov dword ptr [edi],offset vtableB ; lea ecx,[edi+8] ; mov byte ptr [esp+18h],2 ; call ~CNode ; add esi,8 ; mov dword ptr [edi],offset root ; mov [esp+0Ch],esi ; mov dword ptr [esi],offset vtableA ; lea ecx,[esi+8] ; mov dword ptr [esp+18h],3 ; call ~CNode ; mov ecx,[esp+10h] ; mov dword ptr [esi],offset root ; pop edi ; pop esi ; mov fs:[0],ecx ; add esp,14h ; ret
+ // Not polymorphic itself (no own vtable store); the body runs at state 1 (both members alive).
+-// The manifest label (`~CPredicate_And`) is propagated; the classes are named by address.
+-struct CPredicateOwner_00c473f0;
+-struct CRegistry_00c473f0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07();
+-    virtual void Remove(CPredicateOwner_00c473f0* owner);   // slot 8
+-};
++#define FABLE_RETAIL_CSOUNDEMITTER_LIFETIME
++#define FABLE_RETAIL_CAMBIENTSOURCE_LIFETIME
++#include "libpk/CSoundEmitter.h"
+ 
+-struct COwner_00c473f0 {
+-    unsigned char _pad[0x28];
+-    CRegistry_00c473f0 m_registry;         // +0x28
+-};
+-
+-// Binder port (NFB16 pkctr, 2026-12-08): the tree member is the shared libpk/PKCTRRedblackTree.h class (was a local
+-//   non-virtual model of the same name); its out-of-line destructor 0x00C19250 is called directly as ??1PKCTRRedblackTree@@UAE@XZ
+-//   (was ??1PKCTRRedblackTree@@QAE@XZ).
+-#define FABLE_RETAIL_LIBPK_EVENT_SCRIPT_CTOR_PASS23
+-#include "libpk/PKCTRRedblackTree.h"
+-
+-struct CRoot_00c473f0 {                    // vtable 0x012B1AB0: the root owns the vptr and the node pointer
+-    virtual void v00();
+-    PKCTRRedblackTree* m_pNode;               // +4
+-    ~CRoot_00c473f0() { }
+-};
+-
+-struct CContainerA_00c473f0 : CRoot_00c473f0 {   // vtable 0x012B7F88
+-    PKCTRRedblackTree m_node;                 // +8
+-    ~CContainerA_00c473f0() { }
+-};
+-
+-struct CContainerB_00c473f0 : CRoot_00c473f0 {   // vtable 0x012B7FD0
+-    PKCTRRedblackTree m_node;                 // +8
+-    ~CContainerB_00c473f0() { }
+-};
+-
+-struct CPredicateOwner_00c473f0 {
+-    COwner_00c473f0* m_pOwner;             // +0
+-    long m_4;
+-    CContainerA_00c473f0 m_first;          // +8
+-    CContainerB_00c473f0 m_second;         // +0x38
+-    void Cleanup();                        // 0x00C471C0
+-    void Drain();                          // 0x00C47170
+-    ~CPredicateOwner_00c473f0();
+-};
+-
+-CPredicateOwner_00c473f0::~CPredicateOwner_00c473f0()
++CAmbientSource::~CAmbientSource()
+ {
+-    Cleanup();
+-    Drain();
+-    m_pOwner->m_registry.Remove(this);
+-}
+\ No newline at end of file
++    ClearChannels();
++    ClearTriggers();
++    m_pOwner->m_entries.Remove(this);
++}
+diff --git a/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0.cpp b/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0.cpp
+index 8c62b5677f..8d5b6aacad 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c453a0_00c453a0.cpp
+@@ -1,24 +1,18 @@
+-// Leaf: ?IsLess@CAmbientEventList@@UBEHPBX0@Z
+-// Retail 0x00C453A0. Slot 1 at 012b7ca0 orders the unsigned schedule time at +4, breaking ties by pointer. 00c44eb0 builds this list at emitter +0x20 via 00c45660. 00c44ce0 models pending CAmbientEvent records here.
+-#include "libpk/PKCTRList.h"
+-class CAmbientEvent;
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsLess -- the order of two of the ambient events: by due time, then by their own addresses
++// Leaf: ?IsLess@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C453A0, 29 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsLess@CAmbientEventList@@UBEHPBX0@Z.
++#include "libpk/CAmbientEventList.h"
+ 
+-class CAmbientEventList : public PKCTRList<CAmbientEvent> {
+-public:
+-    virtual int IsLess(const void* first, const void* second) const;
+-    virtual void TransferAllFrom(PKCTRList<CAmbientEvent>* source);
+-};
+-
+-struct SKeyed {
+-    unsigned char _pad[0x4];
+-    unsigned long m_key;                   // +0x4
+-};
+-
+-int CAmbientEventList::IsLess(const void* first, const void* second) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    const SKeyed* a = static_cast<const SKeyed*>(first);
+-    const SKeyed* b = static_cast<const SKeyed*>(second);
+-    if (a->m_key != b->m_key)
+-        return a->m_key < b->m_key;
+-    return a < b;
++    const T* x = static_cast<const T*>(a);
++    const T* y = static_cast<const T*>(b);
++    if ((x->*Getter)() == (y->*Getter)())
++        return x < y;
++    return (x->*Getter)() < (y->*Getter)();
+ }
++
++template int PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50.cpp b/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50.cpp
+index 71eaeed00c..d98a5c0625 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_LessByKeyThenAddress00c47a50_00c47a50.cpp
+@@ -1,24 +1,18 @@
+-// Leaf: ?IsLess@CAmbientTriggerList@@UBEHPBX0@Z
+-// Retail 0x00C47A50. Slot 1 at 012b7f88 orders the unsigned schedule time at +4, breaking ties by pointer. 00c47340 creates this list at source +8. 00c47050 constructs and schedules CAmbientTrigger records here.
+-#include "libpk/PKCTRList.h"
+-class CAmbientTrigger;
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsLess -- the order of two of the ambient triggers: by due time, then by their own addresses
++// Leaf: ?IsLess@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UBEHPBX0@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C47A50, 29 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 1 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?IsLess@CAmbientTriggerList@@UBEHPBX0@Z.
++#include "libpk/CAmbientTriggerLists.h"
+ 
+-class CAmbientTriggerList : public PKCTRList<CAmbientTrigger> {
+-public:
+-    virtual int IsLess(const void* first, const void* second) const;
+-    virtual void TransferAllFrom(PKCTRList<CAmbientTrigger>* source);
+-};
+-
+-struct SKeyed {
+-    unsigned char _pad[0x4];
+-    unsigned long m_key;                   // +0x4
+-};
+-
+-int CAmbientTriggerList::IsLess(const void* first, const void* second) const
++template <class T, class V, const V& (T::*Getter)() const>
++int PKCTRMultiKeyedList<T, V, Getter>::IsLess(const void* a, const void* b) const
+ {
+-    const SKeyed* a = static_cast<const SKeyed*>(first);
+-    const SKeyed* b = static_cast<const SKeyed*>(second);
+-    if (a->m_key != b->m_key)
+-        return a->m_key < b->m_key;
+-    return a < b;
++    const T* x = static_cast<const T*>(a);
++    const T* y = static_cast<const T*>(b);
++    if ((x->*Getter)() == (y->*Getter)())
++        return x < y;
++    return (x->*Getter)() < (y->*Getter)();
+ }
++
++template int PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::IsLess(const void* a, const void* b) const;
+diff --git a/rebuild/src/compiled/00/c4/unattributed_MarkRegion00c465f0_00c465f0.cpp b/rebuild/src/compiled/00/c4/unattributed_MarkRegion00c465f0_00c465f0.cpp
+index 0b9b0f40b8..578c97f430 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_MarkRegion00c465f0_00c465f0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_MarkRegion00c465f0_00c465f0.cpp
+@@ -1,55 +1,22 @@
+-// Leaf: ?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z
++// CRegionCollector::MarkRegion(const C2DVector&, long) -- EH-framed: a 12-byte key (the two words of the argument and its length, C2DVector::GetLength 0x00C46E90) looked up in the table at +4 (virtual slot 17); when absent a 16-byte node is allocated (`new`, result homed in the dead argument slot, state 0) and built inline (flag 0, the two words, the length) and inserted (virtual slot 9); when the second argument is set the node's flag becomes 1
++// Leaf: ?MarkRegion@CRegionCollector@@QAEXABVC2DVector@@J@Z
+ // Flags: /O2 /Oy /W3 /EHsc
+-// CRegionTracker_00c465f0::MarkRegion(const SRegionKey*, long) -- EH-framed: a 12-byte key (the two words of the argument and its computed height @ 0x00C46E90) looked up in the table at +4 (virtual slot 17); when absent a 16-byte node is allocated (`new`, result homed in the dead argument slot, state 0) and built inline (flag 0, the two words, the height) and inserted (virtual slot 9); when the second argument is set the node's flag becomes 1
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C465F0, oracle length 186 bytes. Built under /EHsc.
+-// Retail bytes:  ... mov esi,[esp+24h] ; mov eax,[esi] ; mov ebx,ecx ; mov ecx,[esi+4] ; mov [esp+0Ch],ecx ; push edi ; mov ecx,esi ; mov [esp+0Ch],eax ; call SRegionKey::Height ; fstp [esp+14h] ; mov ecx,[ebx+4] ; mov edx,[ecx] ; lea eax,[esp+0Ch] ; push eax ; call [edx+44h] ; mov edi,eax ; test edi,edi ; jne have ; push 10h ; call operator new ; mov edi,eax ; add esp,4 ; mov [esp+28h],edi ; test edi,edi ; mov dword ptr [esp+20h],0 ; je null ; mov dword ptr [edi],0 ; mov ecx,[esi] ; mov [edi+4],ecx ; mov edx,[esi+4] ; mov ecx,esi ; mov [edi+8],edx ; call SRegionKey::Height ; fstp [edi+0Ch] ; jmp ins ; null: xor edi,edi ; ins: mov ecx,[ebx+4] ; mov eax,[ecx] ; push edi ; mov dword ptr [esp+24h],-1 ; call [eax+24h] ; have: mov eax,[esp+2Ch] ; test eax,eax ; je done ; mov dword ptr [edi],1 ; done: ...
+-// The lookup key is a stack local of the same three words; the node's inline constructor takes
+-// the key. The manifest label is a description; the classes are named by address.
++// Retail bytes:  ... mov esi,[esp+24h] ; mov eax,[esi] ; mov ebx,ecx ; mov ecx,[esi+4] ; mov [esp+0Ch],ecx ; push edi ; mov ecx,esi ; mov [esp+0Ch],eax ; call C2DVector::GetLength ; fstp [esp+14h] ; mov ecx,[ebx+4] ; mov edx,[ecx] ; lea eax,[esp+0Ch] ; push eax ; call [edx+44h] ; mov edi,eax ; test edi,edi ; jne have ; push 10h ; call operator new ; mov edi,eax ; add esp,4 ; mov [esp+28h],edi ; test edi,edi ; mov dword ptr [esp+20h],0 ; je null ; mov dword ptr [edi],0 ; mov ecx,[esi] ; mov [edi+4],ecx ; mov edx,[esi+4] ; mov ecx,esi ; mov [edi+8],edx ; call C2DVector::GetLength ; fstp [edi+0Ch] ; jmp ins ; null: xor edi,edi ; ins: mov ecx,[ebx+4] ; mov eax,[ecx] ; push edi ; mov dword ptr [esp+24h],-1 ; call [eax+24h] ; have: mov eax,[esp+2Ch] ; test eax,eax ; je done ; mov dword ptr [edi],1 ; done: ...
++// The lookup key is a stack local of the same three words; the node's inline constructor takes the corner as well.
++// Naming (kit C_PKLISTS_3): the self was ?MarkRegion@CRegionTracker_00c465f0@@QAEXPBUSRegionKey_00c465f0@@J@Z.
+ #define FABLE_RETAIL_C2DVECTOR_GETLENGTH_DECL
+-#include "engine/C2DVector.h"
+-struct SRegionKey_00c465f0 {
+-    long m_x;
+-    long m_y;
+-};
++#define FABLE_RETAIL_SREGIONLOOKUPKEY_POSITION_CTOR
++#include "libpk/CRegionMap.h"
+ 
+-struct SLookupKey_00c465f0 {
+-    long m_x;
+-    long m_y;
+-    float m_height;
+-    SLookupKey_00c465f0(const SRegionKey_00c465f0* key) : m_x(key->m_x), m_y(key->m_y), m_height(((C2DVector*)key)->GetLength()) { }
+-};
+-
+-struct CRegionNode_00c465f0 {              // 16 bytes
+-    long m_flag;
+-    long m_x;
+-    long m_y;
+-    float m_height;
+-    CRegionNode_00c465f0(const SRegionKey_00c465f0* key) : m_flag(0), m_x(key->m_x), m_y(key->m_y), m_height(((C2DVector*)key)->GetLength()) { }
+-};
+-
+-struct CRegionTable_00c465f0 {
+-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
+-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08();
+-    virtual void Insert(CRegionNode_00c465f0* node);   // slot 9
+-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
+-    virtual void v15(); virtual void v16();
+-    virtual CRegionNode_00c465f0* Find(const SLookupKey_00c465f0* key);   // slot 17
+-};
+-
+-struct CRegionTracker_00c465f0 {
+-    long m_0;
+-    CRegionTable_00c465f0* m_pTable;       // +4
+-    void MarkRegion(const SRegionKey_00c465f0* key, long visited);
+-};
+-
+-void CRegionTracker_00c465f0::MarkRegion(const SRegionKey_00c465f0* key, long visited)
++void CRegionCollector::MarkRegion(const C2DVector& corner, long visited)
+ {
+-    SLookupKey_00c465f0 lookup(key);
+-    CRegionNode_00c465f0* node = m_pTable->Find(&lookup);
++    SRegionLookupKey lookup(corner);
++    SRegionNode* node = m_pRegions->FindByKey(lookup);
+     if (!node) {
+-        node = new CRegionNode_00c465f0(key);
+-        m_pTable->Insert(node);
++        node = new SRegionNode(corner);
++        m_pRegions->Add(node);
+     }
+     if (visited)
+-        node->m_flag = 1;
+-}
+\ No newline at end of file
++        node->m_visited = 1;
++}
+diff --git a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0.cpp b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0.cpp
+index 1a4af9dbe0..2e7af013f4 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c452f0_00c452f0.cpp
+@@ -1,19 +1,18 @@
+-// Leaf: ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
+-// Retail 0x00C452F0. Slot 16 at 012b7ca0 reserves the combined count, drains the source through slots 11 and 8 and adds each item through slot 9. 00c44eb0 builds this list at emitter +0x20 via 00c45660. 00c44ce0 models pending CAmbientEvent records here.
+-#include "libpk/PKCTRList.h"
+-class CAmbientEvent;
++// PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C452F0, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7CA0 (CAmbientEventList) and 0x012B7C10, the keyed list below it. Classes: libpk/CAmbientEventList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CAmbientEventList@@UAEXPAV?$PKCTRList@VCAmbientEvent@@@@@Z.
++#include "libpk/CAmbientEventList.h"
+ 
+-class CAmbientEventList : public PKCTRList<CAmbientEvent> {
+-public:
+-    virtual int IsLess(const void* first, const void* second) const;
+-    virtual void TransferAllFrom(PKCTRList<CAmbientEvent>* source);
+-};
+-
+-void CAmbientEventList::TransferAllFrom(PKCTRList<CAmbientEvent>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CAmbientEvent* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRMultiKeyedList<CAmbientEvent, unsigned long, &CAmbientEvent::GetDueTime>::TransferAllFrom(PKCTRList<CAmbientEvent>* source);
+diff --git a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0.cpp b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0.cpp
+index 08e38d724c..9da5d456e3 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c46bb0_00c46bb0.cpp
+@@ -1,70 +1,18 @@
+-// CItemCollectionOwner_00c46bb0::TransferAllFrom(CItemSource*) -- target(+0x4)->Reserve(src->GetCount() + target->GetCount()), then detach each item from the source and Add it here
+-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C46BB0, oracle length 100 bytes.
+-// Grade: landed -- byte-exact (RELOCATION_MATCH) and behaviour PASS under the Linux lane (Wine + DDK
+-//        13.10.4035 cl.exe); generated for a repeated body shape, see the batch README.
+-//
+-// Retail bytes:  push ebx ; push ebp ; push esi ; mov esi,[esp+10h] ; mov edx,[esi] ; mov ebx,ecx ; push edi ; mov edi,[ebx+0x4] ; mov eax,edi ; mov ebp,[eax] ; mov ecx,esi ; call [edx+0x3c] ; mov edx,[edi] ; mov ecx,edi ; mov [esp+14h],eax ; call [edx+0x28] ; mov ecx,[esp+14h] ; add ecx,eax ; push ecx ; mov ecx,[ebx+0x4] ; call [ebp+0x10] ; mov eax,[esi] ; mov ecx,esi ; call [eax+0x2c] ; mov edi,eax ; test edi,edi ; je E ; L: mov edx,[esi] ; push edi ; mov ecx,esi ; call [edx+0x20] ; mov eax,[ebx] ; push edi ; mov ecx,ebx ; call [eax+0x24] ; mov edx,[esi] ; mov ecx,esi ; call [edx+0x2c] ; mov edi,eax ; test edi,edi ; jne L ; E: pop edi ; pop esi ; pop ebp ; pop ebx ; ret 4
+-// EH-module collection transfer (no frame: nothing to unwind): the target collection at +0x4
+-// is grown by the source's count plus its own (virtual slots +0x3c / +0x28 / +0x10; the
+-// target's vtable is read once up front and reused for the reserve call, the object pointer is
+-// re-read -- the retail TU assumes no aliasing), then every item the source hands out
+-// (slot +0x2c) is detached from it (slot +0x20) and added here (slot +0x24). The
+-// manifest label is propagated; the classes are named by role. One of 41 bodies.
+-struct CItem;
++// PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEXPAV?$PKCTRList@USRegionNode@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C46BB0, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7DF8 (CRegionNodeList) and 0x012B7DB0, the keyed list below it. Classes: libpk/CRegionNodeList.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom_CItemCollectionOwner_00c46bb0@CItemCollectionOwner_00c46bb0@@QAEXPAUCItemSource@@@Z.
++#include "libpk/CRegionNodeList.h"
+ 
+-struct CItemSource {
+-    virtual void _slot00();
+-    virtual void _slot04();
+-    virtual void _slot08();
+-    virtual void _slot0c();
+-    virtual void _slot10();
+-    virtual void _slot14();
+-    virtual void _slot18();
+-    virtual void _slot1c();
+-    virtual void Remove(CItem* item);
+-    virtual void _slot24();
+-    virtual void _slot28();
+-    virtual CItem* GetFirst();
+-    virtual void _slot30();
+-    virtual void _slot34();
+-    virtual void _slot38();
+-    virtual long GetCount();
+-};
+-
+-struct CItemTarget {
+-    virtual void _slot00();
+-    virtual void _slot04();
+-    virtual void _slot08();
+-    virtual void _slot0c();
+-    virtual void Reserve(long count);
+-    virtual void _slot14();
+-    virtual void _slot18();
+-    virtual void _slot1c();
+-    virtual void _slot20();
+-    virtual void _slot24();
+-    virtual long GetCount();
+-};
+-
+-struct CItemCollectionOwner_00c46bb0 {
+-    virtual void _slot00();
+-    virtual void _slot04();
+-    virtual void _slot08();
+-    virtual void _slot0c();
+-    virtual void _slot10();
+-    virtual void _slot14();
+-    virtual void _slot18();
+-    virtual void _slot1c();
+-    virtual void _slot20();
+-    virtual void Add(CItem* item);
+-    CItemTarget* m_pTarget;                // +0x4
+-    void TransferAllFrom_CItemCollectionOwner_00c46bb0(CItemSource* source);
+-};
+-
+-void CItemCollectionOwner_00c46bb0::TransferAllFrom_CItemCollectionOwner_00c46bb0(CItemSource* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+-    m_pTarget->Reserve(source->GetCount() + m_pTarget->GetCount());
+-    for (CItem* item = source->GetFirst(); item; item = source->GetFirst()) {
++    m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+-}
+\ No newline at end of file
++}
++
++template void PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey>::TransferAllFrom(PKCTRList<SRegionNode>* source);
+diff --git a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0.cpp b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0.cpp
+index fd2f2c3453..4cd9997f96 100644
+--- a/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0.cpp
++++ b/rebuild/src/compiled/00/c4/unattributed_TransferAllFromCItemCollectionOwner00c479a0_00c479a0.cpp
+@@ -1,19 +1,18 @@
+-// Leaf: ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
+-// Retail 0x00C479A0. Slot 16 at 012b7f88 reserves the combined count, drains the source through slots 11 and 8 and adds each item through slot 9. 00c47340 creates this list at source +8. 00c47050 constructs and schedules CAmbientTrigger records here.
+-#include "libpk/PKCTRList.h"
+-class CAmbientTrigger;
++// PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::TransferAllFrom -- reserves room for both counts, then takes every item out of the source and adds it here
++// Leaf: ?TransferAllFrom@?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00C479A0, 100 bytes.
++// Identity: descriptive, libpk has no PDB or RTTI. Slot 16 of the tables 0x012B7F88 (CAmbientTriggerList) and 0x012B7EF8, the keyed list below it. Classes: libpk/CAmbientTriggerLists.h, libpk/PKCTRKeyedList.h.
++// Naming (kit R1_LIST_CLASSES, 2026-12-24): the self was ?TransferAllFrom@CAmbientTriggerList@@UAEXPAV?$PKCTRList@VCAmbientTrigger@@@@@Z.
++#include "libpk/CAmbientTriggerLists.h"
+ 
+-class CAmbientTriggerList : public PKCTRList<CAmbientTrigger> {
+-public:
+-    virtual int IsLess(const void* first, const void* second) const;
+-    virtual void TransferAllFrom(PKCTRList<CAmbientTrigger>* source);
+-};
+-
+-void CAmbientTriggerList::TransferAllFrom(PKCTRList<CAmbientTrigger>* source)
++template <class T, class V, const V& (T::*Getter)() const>
++void PKCTRMultiKeyedList<T, V, Getter>::TransferAllFrom(PKCTRList<T>* source)
+ {
+     m_pImpl->Reserve(source->GetCount() + m_pImpl->GetCount());
+-    for (CAmbientTrigger* item = source->GetFirst(); item; item = source->GetFirst()) {
++    for (T* item = source->GetFirst(); item; item = source->GetFirst()) {
+         source->Remove(item);
+         Add(item);
+     }
+ }
++
++template void PKCTRMultiKeyedList<CAmbientTrigger, unsigned long, &CAmbientTrigger::GetTime>::TransferAllFrom(PKCTRList<CAmbientTrigger>* source);
+diff --git a/rebuild/src/compiled/00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180.cpp b/rebuild/src/compiled/00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180.cpp
+index 4e33c3039f..24b8f4e142 100644
+--- a/rebuild/src/compiled/00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180.cpp
++++ b/rebuild/src/compiled/00/c6/CHandleOwner00c62180_ReleaseHandle_00c62180.cpp
+@@ -1,24 +1,22 @@
+-// CHandleOwner_00c62180::ReleaseHandle(long context) -- when the handle at +0x4 is not negative, release it through the context's object (0x00C62150, `__stdcall`) virtual slot 22 and set the handle to -1
++// CAmbientChannel::ReleaseHandle(CAmbientSource* source) -- when the handle at +0x4 is not negative, release it through the source's event manager (0x00C62150) virtual slot 22 and set the handle to -1
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62180, length 48 bytes.
+-// The chunk label "CItem::GetItemThings" is propagated; named by its effect. Shape: `test edi,edi ; jl`, `push eax ; call` (a `__stdcall` getter), `ret 4`.
++// The chunk label "CItem::GetItemThings" is propagated; named by its effect. Shape: `test edi,edi ; jl`, `push eax ; call`, `ret 4`.
++// Leaf: ?ReleaseHandle@CAmbientChannel@@QAEXPAVCAmbientSource@@@Z
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?ReleaseHandle@CHandleOwner_00c62180@@QAEXJ@Z; the class is the ambient channel of the landed caller 0x00C621B0.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++#include "libpk/CAmbientTrigger.h"
+ struct CHandleTable_00c62180 {
+     virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004(); virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
+     virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014(); virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
+     virtual void v020(); virtual void v021();
+     virtual void Release(long handle);             // slot 22 (+0x58)
+ };
+-CHandleTable_00c62180* __stdcall GetHandleTable_00c62150(long context);   // 0x00C62150 (labelled "CRegion::SetMiniMapRegionExitTextOffsetY" / "CTools::GetWorld", propagated)
+-struct CHandleOwner_00c62180 {
+-    unsigned char _pad[0x4];
+-    long          m_handle;                        // +0x4
+-    void ReleaseHandle(long context);
+-};
+ 
+-void CHandleOwner_00c62180::ReleaseHandle(long context)
++void CAmbientChannel::ReleaseHandle(CAmbientSource* source)
+ {
+     long handle = m_handle;
+     if (handle >= 0) {
+-        GetHandleTable_00c62150(context)->Release(handle);
++        ((CHandleTable_00c62180*)GetHandleTable(source))->Release(handle);
+         m_handle = -1;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c6/CHandleOwner00c62500_RemoveHandle_00c62500.cpp b/rebuild/src/compiled/00/c6/CHandleOwner00c62500_RemoveHandle_00c62500.cpp
+index e435ff03a7..d5ccc83e8f 100644
+--- a/rebuild/src/compiled/00/c6/CHandleOwner00c62500_RemoveHandle_00c62500.cpp
++++ b/rebuild/src/compiled/00/c6/CHandleOwner00c62500_RemoveHandle_00c62500.cpp
+@@ -1,13 +1,11 @@
+-// Leaf: ?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z
+-// CHandleOwner_00c62500::RemoveHandle(SContext_00c62500* context) -- when the handle at +8 is not negative, remove it from the context's handle table (0x00C62440, a member getter) through virtual slot 22 and mark the handle -1
+-// Plan phase 3 (2026-11-04), C3DVector wave: the local C3DVector stand-in replaced by the shared engine/C3DVector.h (PDB C3DVector TPI 0x2783: public X/Y/Z at 0/4/8, size 12).
++// CAmbientTrigger::RemoveHandle(CAmbientSource* source) -- when the handle at +8 is not negative, remove it from the context's handle table (0x00C62440, a member getter) through virtual slot 22 and mark the handle -1
++// Leaf: ?RemoveHandle@CAmbientTrigger@@QAEXPAVCAmbientSource@@@Z
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62500, length 48 bytes.
+ // Callees: GetHandleTable @ 0x00C62440, the table's slot 22. The chunk label "CItem::GetItemThings" is propagated (the sibling 0x00C62460 PlaceAt is landed); named by its effect.
+ // Shape: the handle is taken into a local (edi) before the test and pushed from the register after the call; `ret 4`.
+-#include "engine/C3DVector.h"
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?RemoveHandle@CHandleOwner_00c62500@@QAEXPAUSContext_00c62500@@@Z; the caller 0x00C62530 has this name already.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
+ #include "libpk/CAmbientTrigger.h"
+-class CHandleTable;
+-class CAmbientSource;
+ struct CHandleTable_00c62500 {
+     virtual void v000();
+     virtual void v001();
+@@ -33,19 +31,12 @@ struct CHandleTable_00c62500 {
+     virtual void v021();
+     virtual void Remove(long handle);               // slot 22 (+0x58)
+ };
+-struct SContext_00c62500 { void* m_pTarget; };
+-struct CHandleOwner_00c62500 {                     // the landed CHandleOwner_00c62460 (PlaceAt): the handle at +8, the offset at +0xc
+-    unsigned char _pad[8];
+-    long          m_handle;                        // +0x08
+-    C3DVector     m_offset;                        // +0x0c
+-    void RemoveHandle(SContext_00c62500* context);
+-};
+ 
+-void CHandleOwner_00c62500::RemoveHandle(SContext_00c62500* context)
++void CAmbientTrigger::RemoveHandle(CAmbientSource* source)
+ {
+     long handle = m_handle;
+     if (handle >= 0) {
+-        ((CHandleTable_00c62500*)((CAmbientTrigger*)this)->GetHandleTable((CAmbientSource*)context))->Remove(handle);
++        ((CHandleTable_00c62500*)GetHandleTable(source))->Remove(handle);
+         m_handle = -1;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/rebuild/src/compiled/00/c6/E2_E2_00c62140.cpp b/rebuild/src/compiled/00/c6/E2_E2_00c62140.cpp
+index 64085686d5..0c771eaa88 100644
+--- a/rebuild/src/compiled/00/c6/E2_E2_00c62140.cpp
++++ b/rebuild/src/compiled/00/c6/E2_E2_00c62140.cpp
+@@ -1,3 +1,10 @@
+-struct C00c62140 { int x; void M(); };
+-// Leaf: ?M@C00c62140@@QAEXXZ
+-void C00c62140::M(){ }
+\ No newline at end of file
++// CAmbientChannel::~CAmbientChannel() -- empty, but called in Fable.exe (0x00C471C0, before the item is freed)
++// Leaf: ??1CAmbientChannel@@QAE@XZ
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?M@C00c62140@@QAEXXZ. Descriptive: libpk has no PDB or RTTI.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62140, 1 byte.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++#include "libpk/CAmbientTrigger.h"
++
++CAmbientChannel::~CAmbientChannel()
++{
++}
+diff --git a/rebuild/src/compiled/00/c6/E2_E2_00c62340.cpp b/rebuild/src/compiled/00/c6/E2_E2_00c62340.cpp
+index 62db77d82b..16e8f3063c 100644
+--- a/rebuild/src/compiled/00/c6/E2_E2_00c62340.cpp
++++ b/rebuild/src/compiled/00/c6/E2_E2_00c62340.cpp
+@@ -1,3 +1,10 @@
+-struct C00c62340 { int x; void M(); };
+-// Leaf: ?M@C00c62340@@QAEXXZ
+-void C00c62340::M(){ }
+\ No newline at end of file
++// CAmbientTrigger::~CAmbientTrigger() -- empty, but called in Fable.exe (0x00C47170, before the item is freed)
++// Leaf: ??1CAmbientTrigger@@QAE@XZ
++// Naming (kit C_PKLISTS_3, 2026-12-25): the self was ?M@C00c62340@@QAEXXZ. Descriptive: libpk has no PDB or RTTI.
++// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C62340, 1 byte.
++#define FABLE_RETAIL_CAMBIENTTRIGGER_LIFETIME
++#include "libpk/CAmbientTrigger.h"
++
++CAmbientTrigger::~CAmbientTrigger()
++{
++}
+diff --git a/rebuild/tests/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750_test.cpp b/rebuild/tests/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750_test.cpp
+index de7e31160e..8be8617df9 100644
+--- a/rebuild/tests/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750_test.cpp
++++ b/rebuild/tests/00/c1/DrawGetEnvironment_DrawGetEnvironment_00c1e750_test.cpp
+@@ -1,2 +1,24 @@
++// Behaviour test for 00c1e750: CDriverGroup::GetOtherDriverCount -- returns the number of drivers in the second list and changes nothing
+ #include <stdio.h>
+-int main(){ printf("OK_00c1e750"); return 0; }
+\ No newline at end of file
++#include <string.h>
++#define FABLE_RETAIL_CDRIVERGROUP_COUNTS
++#include "libpk/CDriverGroup.h"
++
++int main()
++{
++    union { unsigned long align; unsigned char bytes[sizeof(CDriverGroup)]; } storage, before;
++    memset(&storage, 0, sizeof(storage));
++    CDriverGroup* group = reinterpret_cast<CDriverGroup*>(storage.bytes);   // no constructor: it would want a bank
++    group->m_loopingDrivers.m_count = 3;
++    group->m_loopingDrivers.m_capacity = 4;
++    group->m_otherDrivers.m_capacity = 9;
++    group->m_otherDrivers.m_count = 7;
++    memcpy(&before, &storage, sizeof(before));
++    if (group->GetOtherDriverCount() != 7) { printf("FAIL count\n"); return 1; }
++    group->m_otherDrivers.m_count = 0;
++    if (group->GetOtherDriverCount() != 0) { printf("FAIL empty\n"); return 1; }
++    group->m_otherDrivers.m_count = 7;
++    if (memcmp(&before, &storage, sizeof(before))) { printf("FAIL changed\n"); return 1; }
++    printf("OK_00c1e750");
++    return 0;
++}
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01214510_01214510.cpp b/rebuild/src/compiled/01/21/global_Unwind01214510_01214510.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01214510_01214510.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01214510_01214510.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01214510 of _unattributed::unattributed_CheckThingAlive00c36cf0_00c36cf0 (parent @ 0x00C36CF0): VC7.1 emits the
++// EH unwind funclet @ 0x01214510 of CGridCursor::CountCells (parent @ 0x00C36CF0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215369_01215369.cpp b/rebuild/src/compiled/01/21/global_Unwind01215369_01215369.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215369_01215369.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215369_01215369.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215369 of CWorld::CWorld_CResourceAllocation00c44eb0ctor_00c44eb0 (parent @ 0x00C44EB0): VC7.1 emits the
++// EH unwind funclet @ 0x01215369 of CAmbientEmitter::CAmbientEmitter (parent @ 0x00C44EB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215374_01215374.cpp b/rebuild/src/compiled/01/21/global_Unwind01215374_01215374.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215374_01215374.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215374_01215374.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01215374 of CAmbientEmitter::CAmbientEmitter (parent @ 0x00C44EB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CAmbientEventList at +0x20 (0x00C456B0).
+ // Parent evidence: retail FuncInfo 0x0136F5F4 lists 0x01215374 in its unwind map; its __ehhandler thunk
+ // 0x012153A0 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44EB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215374, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121537f_0121537f.cpp b/rebuild/src/compiled/01/21/global_Unwind0121537f_0121537f.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121537f_0121537f.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121537f_0121537f.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x0121537F of CAmbientEmitter::CAmbientEmitter (parent @ 0x00C44EB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x16 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRUnkeyedList<CSoundResource> part of the member under construction (0x00C452C0).
+ // Parent evidence: retail FuncInfo 0x0136F5F4 lists 0x0121537F in its unwind map; its __ehhandler thunk
+ // 0x012153A0 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44EB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121537F, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215387_01215387.cpp b/rebuild/src/compiled/01/21/global_Unwind01215387_01215387.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215387_01215387.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215387_01215387.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01215387 of CAmbientEmitter::CAmbientEmitter (parent @ 0x00C44EB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1e of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CAmbientSoundList at +0x50 (0x00C45750).
+ // Parent evidence: retail FuncInfo 0x0136F5F4 lists 0x01215387 in its unwind map; its __ehhandler thunk
+ // 0x012153A0 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44EB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215387, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215392_01215392.cpp b/rebuild/src/compiled/01/21/global_Unwind01215392_01215392.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215392_01215392.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215392_01215392.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01215392 of CAmbientEmitter::CAmbientEmitter (parent @ 0x00C44EB0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x29 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CPKArray at +0x80 (0x00C61BD0).
+ // Parent evidence: retail FuncInfo 0x0136F5F4 lists 0x01215392 in its unwind map; its __ehhandler thunk
+ // 0x012153A0 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44EB0.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215392, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153aa_012153aa.cpp b/rebuild/src/compiled/01/21/global_Unwind012153aa_012153aa.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153aa_012153aa.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153aa_012153aa.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012153AA of _unattributed::unattributed_CGameFilters00c44f80dtor_00c44f80 (parent @ 0x00C44F80): VC7.1 emits the
++// EH unwind funclet @ 0x012153AA of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153b5_012153b5.cpp b/rebuild/src/compiled/01/21/global_Unwind012153b5_012153b5.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153b5_012153b5.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153b5_012153b5.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x012153B5 of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CAmbientEventList at +0x20 (0x00C456B0).
+ // Parent evidence: retail FuncInfo 0x0136F640 lists 0x012153B5 in its unwind map; its __ehhandler thunk
+ // 0x012153E9 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44F80.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012153B5, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153c0_012153c0.cpp b/rebuild/src/compiled/01/21/global_Unwind012153c0_012153c0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153c0_012153c0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153c0_012153c0.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x012153C0 of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x16 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CAmbientSoundList at +0x50 (0x00C45750).
+ // Parent evidence: retail FuncInfo 0x0136F640 lists 0x012153C0 in its unwind map; its __ehhandler thunk
+ // 0x012153E9 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44F80.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012153C0, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153cb_012153cb.cpp b/rebuild/src/compiled/01/21/global_Unwind012153cb_012153cb.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153cb_012153cb.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153cb_012153cb.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x012153CB of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 14 bytes at +0x21 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CPKArray at +0x80 (0x00C61BD0).
+ // Parent evidence: retail FuncInfo 0x0136F640 lists 0x012153CB in its unwind map; its __ehhandler thunk
+ // 0x012153E9 (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C44F80.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x012153CB, oracle length 14 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153d9_012153d9.cpp b/rebuild/src/compiled/01/21/global_Unwind012153d9_012153d9.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153d9_012153d9.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153d9_012153d9.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012153D9 of _unattributed::unattributed_CGameFilters00c44f80dtor_00c44f80 (parent @ 0x00C44F80): VC7.1 emits the
++// EH unwind funclet @ 0x012153D9 of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x2f of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012153e1_012153e1.cpp b/rebuild/src/compiled/01/21/global_Unwind012153e1_012153e1.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012153e1_012153e1.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012153e1_012153e1.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012153E1 of _unattributed::unattributed_CGameFilters00c44f80dtor_00c44f80 (parent @ 0x00C44F80): VC7.1 emits the
++// EH unwind funclet @ 0x012153E1 of CAmbientEmitter::~CAmbientEmitter (parent @ 0x00C44F80): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x37 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215460_01215460.cpp b/rebuild/src/compiled/01/21/global_Unwind01215460_01215460.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215460_01215460.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215460_01215460.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215460 of CVtable_012b7ca0::CVtable012b7ca0_CVtable012b7ca0_00c45660 (parent @ 0x00C45660): VC7.1 emits the
++// EH unwind funclet @ 0x01215460 of CAmbientEventList::CAmbientEventList (parent @ 0x00C45660): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215480_01215480.cpp b/rebuild/src/compiled/01/21/global_Unwind01215480_01215480.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215480_01215480.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215480_01215480.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215480 of CVtable_012b7ca0::CVtable012b7ca0_CVtable012b7ca0_00c456b0 (parent @ 0x00C456B0): VC7.1 emits the
++// EH unwind funclet @ 0x01215480 of CAmbientEventList::~CAmbientEventList (parent @ 0x00C456B0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215560_01215560.cpp b/rebuild/src/compiled/01/21/global_Unwind01215560_01215560.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215560_01215560.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215560_01215560.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215560 of _unattributed::unattributed_MarkRegion00c465f0_00c465f0 (parent @ 0x00C465F0): VC7.1 emits the
++// EH unwind funclet @ 0x01215560 of CRegionCollector::MarkRegion (parent @ 0x00C465F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215575_01215575.cpp b/rebuild/src/compiled/01/21/global_Unwind01215575_01215575.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215575_01215575.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215575_01215575.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215575 of CGuiVarTransferFloat::CGuiVarTransferFloat_CGuiVarTransferFloatctor_00c467d0 (parent @ 0x00C467D0): VC7.1 emits the
++// EH unwind funclet @ 0x01215575 of CRegionMap::CRegionMap (parent @ 0x00C467D0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121558a_0121558a.cpp b/rebuild/src/compiled/01/21/global_Unwind0121558a_0121558a.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121558a_0121558a.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121558a_0121558a.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x0121558A of CRegionMap::~CRegionMap (parent @ 0x00C46860): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the CRegionNodeList at +0x04 (0x00C46D30).
+ // Parent evidence: retail FuncInfo 0x0136F838 lists 0x0121558A in its unwind map; its __ehhandler thunk
+ // 0x0121559D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C46860.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x0121558A, oracle length 11 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215595_01215595.cpp b/rebuild/src/compiled/01/21/global_Unwind01215595_01215595.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215595_01215595.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215595_01215595.cpp
+@@ -1,7 +1,7 @@
+ // EH unwind funclet @ 0x01215595 of CRegionMap::~CRegionMap (parent @ 0x00C46860): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0xb of the parent's
+-// block and is produced by the parent's translation unit, included below (no code of its own).
++// block and is produced by the parent's translation unit, included below (no code of its own). It destroys the PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey> at +0x00 (0x00C46AE0).
+ // Parent evidence: retail FuncInfo 0x0136F838 lists 0x01215595 in its unwind map; its __ehhandler thunk
+ // 0x0121559D (mov eax, FuncInfo) is pushed by the parent's EH prologue at 0x00C46860.
+ // Retail: Fable.exe (TLC, VC7.1) function @ 0x01215595, oracle length 8 bytes.
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012155d0_012155d0.cpp b/rebuild/src/compiled/01/21/global_Unwind012155d0_012155d0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012155d0_012155d0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012155d0_012155d0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012155D0 of CVtable_012b7df8::CVtable012b7df8_CVtable012b7df8_00c46ce0 (parent @ 0x00C46CE0): VC7.1 emits the
++// EH unwind funclet @ 0x012155D0 of CRegionNodeList::CRegionNodeList (parent @ 0x00C46CE0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012155f0_012155f0.cpp b/rebuild/src/compiled/01/21/global_Unwind012155f0_012155f0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012155f0_012155f0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012155f0_012155f0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012155F0 of CVtable_012b7df8::CVtable012b7df8_CVtable012b7df8_00c46d30 (parent @ 0x00C46D30): VC7.1 emits the
++// EH unwind funclet @ 0x012155F0 of CRegionNodeList::~CRegionNodeList (parent @ 0x00C46D30): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215670_01215670.cpp b/rebuild/src/compiled/01/21/global_Unwind01215670_01215670.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215670_01215670.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215670_01215670.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215670 of _unattributed::unattributed_CPredicateOwner00c47340ctor_00c47340 (parent @ 0x00C47340): VC7.1 emits the
++// EH unwind funclet @ 0x01215670 of CAmbientSource::CAmbientSource (parent @ 0x00C47340): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215678_01215678.cpp b/rebuild/src/compiled/01/21/global_Unwind01215678_01215678.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215678_01215678.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215678_01215678.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215678 of _unattributed::unattributed_CPredicateOwner00c47340ctor_00c47340 (parent @ 0x00C47340): VC7.1 emits the
++// EH unwind funclet @ 0x01215678 of CAmbientSource::CAmbientSource (parent @ 0x00C47340): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x8 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215683_01215683.cpp b/rebuild/src/compiled/01/21/global_Unwind01215683_01215683.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215683_01215683.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215683_01215683.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215683 of _unattributed::unattributed_CPredicateOwner00c47340ctor_00c47340 (parent @ 0x00C47340): VC7.1 emits the
++// EH unwind funclet @ 0x01215683 of CAmbientSource::CAmbientSource (parent @ 0x00C47340): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x13 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind0121568b_0121568b.cpp b/rebuild/src/compiled/01/21/global_Unwind0121568b_0121568b.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind0121568b_0121568b.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind0121568b_0121568b.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x0121568B of _unattributed::unattributed_CPredicateOwner00c47340ctor_00c47340 (parent @ 0x00C47340): VC7.1 emits the
++// EH unwind funclet @ 0x0121568B of CAmbientSource::CAmbientSource (parent @ 0x00C47340): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x1b of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012156a0_012156a0.cpp b/rebuild/src/compiled/01/21/global_Unwind012156a0_012156a0.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012156a0_012156a0.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012156a0_012156a0.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012156A0 of _unattributed::unattributed_CPredicateOwner00c473f0dtor_00c473f0 (parent @ 0x00C473F0): VC7.1 emits the
++// EH unwind funclet @ 0x012156A0 of CAmbientSource::~CAmbientSource (parent @ 0x00C473F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012156ab_012156ab.cpp b/rebuild/src/compiled/01/21/global_Unwind012156ab_012156ab.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012156ab_012156ab.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012156ab_012156ab.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012156AB of ~CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::~CPredicate_And<NScript::CPredicate_And<NScript::CPredicate_And<NScript::CIsThingAlive,NScript::CIsThingAlive>,NScript::CIsThingAlive>,NScript::CIsThingAlive> (parent @ 0x00C473F0): VC7.1 emits the
++// EH unwind funclet @ 0x012156AB of CAmbientSource::~CAmbientSource (parent @ 0x00C473F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 11 bytes at +0xb of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012156b6_012156b6.cpp b/rebuild/src/compiled/01/21/global_Unwind012156b6_012156b6.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012156b6_012156b6.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012156b6_012156b6.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012156B6 of _unattributed::unattributed_CPredicateOwner00c473f0dtor_00c473f0 (parent @ 0x00C473F0): VC7.1 emits the
++// EH unwind funclet @ 0x012156B6 of CAmbientSource::~CAmbientSource (parent @ 0x00C473F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x16 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind012156be_012156be.cpp b/rebuild/src/compiled/01/21/global_Unwind012156be_012156be.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind012156be_012156be.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind012156be_012156be.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x012156BE of _unattributed::unattributed_CPredicateOwner00c473f0dtor_00c473f0 (parent @ 0x00C473F0): VC7.1 emits the
++// EH unwind funclet @ 0x012156BE of CAmbientSource::~CAmbientSource (parent @ 0x00C473F0): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x1e of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215750_01215750.cpp b/rebuild/src/compiled/01/21/global_Unwind01215750_01215750.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215750_01215750.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215750_01215750.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215750 of CVtable_012b7f88::CVtable012b7f88_CVtable012b7f88_00c47d10 (parent @ 0x00C47D10): VC7.1 emits the
++// EH unwind funclet @ 0x01215750 of CAmbientTriggerList::CAmbientTriggerList (parent @ 0x00C47D10): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).
+diff --git a/rebuild/src/compiled/01/21/global_Unwind01215770_01215770.cpp b/rebuild/src/compiled/01/21/global_Unwind01215770_01215770.cpp
+--- a/rebuild/src/compiled/01/21/global_Unwind01215770_01215770.cpp
++++ b/rebuild/src/compiled/01/21/global_Unwind01215770_01215770.cpp
+@@ -1,4 +1,4 @@
+-// EH unwind funclet @ 0x01215770 of CVtable_012b7f88::CVtable012b7f88_CVtable012b7f88_00c47d60 (parent @ 0x00C47D60): VC7.1 emits the
++// EH unwind funclet @ 0x01215770 of CAmbientTriggerList::~CAmbientTriggerList (parent @ 0x00C47D60): VC7.1 emits the
+ // unwind funclets and the __ehhandler thunk of an EH-framed function as one block after the function;
+ // the linker placed Fable's blocks at 0x0121xxxx. This funclet is 8 bytes at +0x0 of the parent's
+ // block and is produced by the parent's translation unit, included below (no code of its own).

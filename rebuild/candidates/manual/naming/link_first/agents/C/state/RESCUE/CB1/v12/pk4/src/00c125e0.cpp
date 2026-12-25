@@ -1,4 +1,4 @@
-// CSoundEventManager::CountWaitingEvents() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
+// CSoundEventManager::GetWaitingEventCount() -- EH-framed: under the module lock (critical section @ 0x0143BB14), counts the events of the pool at +0x5c (count at +0x60, element accessor @ 0x00C13620) that are active (@ 0x00C20840) and waiting (@ 0x00C20EF0, state 2..4); the counter lives in the frame
 // Leaf: ?GetWaitingEventCount@CSoundEventManager@@UAEIXZ
 // Vendor naming V2 (plan phase 1, header-first): PKCProtectionInstance / PKCCriticalSection come from the shared libpk/PKCProtectionInstance.h (was a local copy).
 // Flags: /EHsc

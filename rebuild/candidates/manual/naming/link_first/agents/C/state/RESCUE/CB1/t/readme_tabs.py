@@ -47,7 +47,9 @@ for l in open(L+f'/k/{K}.spec.tsv',encoding='utf-8'):
     if len(q)>2 and q[1]!='=flags': lab[q[0]]=(q[1]+'::' if q[1]!='global' else '')+q[2]
 NM='\n'.join('- %s `%s` (at HEAD `%s`)'%(X(a),lab.get(a,own[a][1]),own[a][0]) for a in A if a in own and own[a][0]!=own[a][1])
 fl=[l.split('\t')[0] for l in open(L+f'/k/{K}.spec.tsv') if '\t=flags\t' in l]
-n=len(A)+len(J); t=f'''# {K}: {I['TITLE']}
+n=len(A)+len(J); import subprocess
+sys.path.insert(0,L+'/t'); import sitetext; SITE=sitetext.text(K,sys.argv[2]); SITE='\n## Unwind code: LEAFEQ_SITE.tsv\n\n'+SITE+'\n' if SITE else ''
+t=f'''# {K}: {I['TITLE']}
 
 Account C link-first kit, {n} rows. {len(A)} are edited. The other {len(J)} are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
@@ -108,7 +110,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flag,
 These rows include the file that emits their function, and have no code of their own:
 
 {TH}
-
+{SITE}
 ## Proof
 
 - **Bytes.** Every row's own function was compiled and compared with Fable.exe: the bytes with the relocation fields masked, and the length. All are equal, and every call and data reference with a known name goes to the address it has in Fable.exe.

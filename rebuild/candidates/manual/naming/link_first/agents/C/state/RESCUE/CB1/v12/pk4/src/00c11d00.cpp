@@ -21,6 +21,7 @@
 //   +0x7B4/+0x7B8, resources +0x7BC, +0x7C0 1.0f, timer host +0x7C4, +0x7C8/+0x7CC, w/h +0x7D0/+0x7D4, the fader +0x7D8 (libpk/CFader.h
 //   ctor/dtor opt-in), flag +0x828, 21-dword state +0x82C, +0x880..+0x88C. The owner CSoundSystem stays a local model (libpk/CSoundSystem.h
 //   holds a duplicate CSoundEventManager and no layout: R-NFB20-2 (a), PRIORITY nfb22), so strict stays HEADER_POLICY on it until then.
+// Naming (kit C_PKTABLES_4, 2026-12-25): the self was ??0CSoundEventManager@@QAE@PAUCSoundSystem@@MMMMMPAUCSteeringWorldEntry@@@Z.
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_OWNED_PARTS
 #define FABLE_RETAIL_CSOUNDEVENTMANAGER_TABLE
 #define FABLE_RETAIL_CSOUNDEVENTSET_AGGREGATE

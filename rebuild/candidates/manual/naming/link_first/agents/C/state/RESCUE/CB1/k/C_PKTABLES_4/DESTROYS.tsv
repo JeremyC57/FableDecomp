@@ -1,0 +1,12 @@
+0121154e	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+0121162e	It destroys the CSoundEventSet at +0x2C (0x00C22520).
+01211639	It destroys the CFader at +0x7D8 (0x00C25E90).
+012117d4	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+012117f8	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+0121180a	It destroys the CSoundEventSet at +0x2C (0x00C22520).
+01211815	It destroys the CFader at +0x7D8 (0x00C25E90).
+01211823	It destroys the local PKCProtectionInstance (0x00C0FFE0).
+01211647	It frees the memory of the CStreamCompletionQueue (operator delete 0x00BFE9BC).
+01211652	It frees the memory of the CStreamLoadQueue (operator delete 0x00BFE9BC).
+0121165d	It frees the memory of the CAudioResources (operator delete 0x00BFE9BC).
+01211668	It frees the memory of the CTimerHost (operator delete 0x00BFE9BC).

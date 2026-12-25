@@ -1,1 +1,3 @@
 C_SALTABS_1: owner said yes 2026-12-25 (log of C, exact words there) for 00c3f660 00c3f680 00c3f7b0 00c3f7f0 00c3efa0 00c3f030, strong->pick-any. HOME_CHANGE lines wait for A's MAY list entry.
+Table 012B2F98 (PKCEventTriggers = LHA::CEventTriggers, 8 slots 00c19970 00c19ad0 00c19b70 00c19c10 00c199a0 00c19d90 00c19cb0 00c19d20, PDB order GetHashCode..GetNumEventTriggerCount): writer 00c19e40 has a one-slot class CVtable_012b2f98. Shared header deriving from LHA::CEventTriggers; goes with C_PKTABLES_4.
+CRequestWorker/CStreamRequestWorker (00c26c10, 00c27070): shared header when a second row needs them (A, 2026-12-25)

@@ -88,6 +88,10 @@ The first four stand in the object of the code that uses them, so they were writ
 **Edited headers and new switches** (off by default, no change for a row that does not set them):
 
 {ht}
+**0x008CF8F0 keeps its size mode.** At HEAD the whole file of this constructor is size-mode code, so its deleting destructor was not the one of Fable.exe (0x008CFB20, speed mode). Now only the constructor is in size mode, and an unused inline function in front of it (`Fidelity: scaffolding, not retail`) gives the deleting destructor speed mode. The copy equals its home.
+
+**Right name against the old home name.** 0x008CBD90 calls the constructor of CCombatActionBase 0x00857F30 by its PDB name `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z`. The home still has an old name; C_SIG_4 gives it this one.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.

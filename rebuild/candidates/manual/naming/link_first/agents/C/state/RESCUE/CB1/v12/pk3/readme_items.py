@@ -22,9 +22,9 @@ NAMETEXT='''libpk has no PDB record and no RTTI, so the names of its classes are
 HDRTEXT='''New: libpk/CLoadLog.h, libpk/CResourceRegistry.h and libpk/CSoundSystemList.h. No landed header changes. The kit uses the headers of C_PKLISTS_1 and C_PKLISTS_2; both land before it.'''
 FLAGTEXT='''All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
-- Twelve destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
+- Thirteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
 - The deleting destructors of the list classes stand in slot 4 of the table that the file stores, 0x00C37F20 in slot 1 of 0x012B528C.
-- Twelve deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the twelve by itself, and each is equal to Fable.exe.
+- Thirteen deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0 0x00C47CF0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the thirteen by itself, and each is equal to Fable.exe.
 
 0x00C457C0 stood on the list of an editor of account A (ED1); A gave it to this kit.'''
 CALLERS='''OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_ATMOS_1, C_EVENT_LISTS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
@@ -48,7 +48,7 @@ CALLERS='''OPEN_CALLERS.tsv names the landed callers that bind another name for 
 - 0x012156AB (C_PKLISTS_3): 0x00C47E00'''
 OPEN='''None beyond the rows named above.'''
 SUBJECT='the lists of the atmosphere system and the sound emitter write whole class tables'
-BODY='The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.'
+BODY='The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 44 rows get the /EHsc flag of the file they stand in.'
 # MAY54 BEGIN
 ITEMS=ITEMS+['''## The constructors and destructors of the list classes
 
@@ -91,3 +91,8 @@ ITEMS=ITEMS+['''## The constructors and destructors of the list classes
 That they are inline functions, and not functions of one source file, shows in their order. 0x00C222D0 (`CSoundEventSet`) uses ten list constructors, and the ten stand in Fable.exe in exactly the order in which it uses them, expanded or called alike: 0x00C25230, 0x00C252D0, 0x00C25370, 0x00C25410, 0x00C25460, 0x00C254B0, 0x00C25500, 0x00C25550, 0x00C255A0, 0x00C255F0. The constructors that 0x00C2A8C0 (four) and 0x00C2BD90 (two) use stand in the order of use as well. The destructors of seven of the ten classes stand 0xB20 bytes and more before their constructors. A source file that defines both one after the other does not give that: the compiler wrote them on demand, from inline bodies. The class names are descriptive, each with its line in rebuild/oracles/descriptive_names.tsv.
 ''']
 # MAY54 END
+# RECORDLIST BEGIN
+ITEMS=ITEMS+['''## The constructors and destructors of `CRecordList<T>`
+
+2 homes, 0x00C304F0, 0x00C30550, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other four are rows of C_PKTABLES_2.''']
+# RECORDLIST END

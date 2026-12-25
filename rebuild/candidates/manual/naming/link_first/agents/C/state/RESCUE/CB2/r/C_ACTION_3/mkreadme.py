@@ -70,14 +70,16 @@ Account C link-first kit, from A's list of wrong and short class tables (group A
 {ht}
 **Right name against the old home name.** The rows call the constructor of CCreatureActionBase 0x00693B30 by its PDB name `??0CCreatureActionBase@@QAE@AAVCThingCreatureBase@@MMABVCAnimationEntry@@ABVCSoundPair@@JJ@Z`, as at HEAD. The home still has an old name; C_SIG_3 gives it this one.
 
+**A size-mode constructor.** 0x007EB2D0 and 0x009405F0 use CIntelligentPointer<CThingObject>, whose constructor from a pointer Fable.exe has as size-mode code (home 0x0065E133). They set the landed switch for it (FABLE_RETAIL_WELL_POINTER_CTOR_OWNER_PASS29), so their copies equal the home.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- The other tables of the group ACTION follow in C_ACTION_2, C_ACTION_5, C_ACTION_6, C_ACTION_7 and in the kits of the other builders.
+- The other tables of the group ACTION are in C_ACTION_1 to C_ACTION_10, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions
 [body]
-The constructors, and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables get their real names. No function changes.
+The constructors and copy functions of these creature actions wrote class tables that were too short or named functions without a home. The shared action headers now declare the whole list, and every row that holds one of the tables uses them. {len(HN)} functions of the tables get their real names. No function changes.
 [checks]
 ''')

@@ -1,0 +1,709 @@
+## 00c1e750 obj_old
+GATE2 OK
+## 00c1e750 obj
+GATE2 OK
+## 00c36cf0 obj_old
+GATE2 OK
+## 00c36cf0 obj
+GATE2 OK
+## 00c44eb0 obj_old
+00c44eb0.obj ??_7CContainer_00c44eb0@@6B@ retail 012b7ce8 slots 1 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?v00@CRoot_00c44eb0@@UAEXXZ want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c454d0 is a manifest function start
+??_7CRoot_00c44eb0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c44eb0 obj
+??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c44eb0.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c44eb0.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  1 BAD 00c454d0 ?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c454d0@@YGHII@Z
+  2 BAD 00c454e0 ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+  3 BAD 00c45590 ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+  4 BAD 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2ad20 ?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToArray_00c2ad20@T@@QAEXXZ
+  6 BAD 00c2ad30 ?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToTree_00c2ad30@T@@QAEXXZ
+  7 BAD 00c2ad40 ?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z want ?Find_00c2ad40@T@@QAE_NPAX@Z
+  9 BAD 00c2ad80 ?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z want ?Add_00c2ad80@T@@QAEXH@Z
+  11 BAD 00c2ada0 ?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetFirst@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  12 BAD 00c2adb0 ?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetLast@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  13 BAD 00c2adc0 ?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z want ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z
+  14 BAD 00c2add0 ?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z want ?Reserve@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXJ@Z
+  15 BAD 00c2ade0 ?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ want ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEJXZ
+  16 BAD 00c45440 ?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z want ?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c44eb0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c44f80 obj_old
+00c44f80.obj ??_7CContainerA_00c44f80@@6B@ retail 012b7ca0 slots 1 BAD notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  0 BAD 00c45380 ?v00@CRoot_00c44f80@@UAEXXZ want ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c453a0 is a manifest function start
+00c44f80.obj ??_7CContainerB_00c44f80@@6B@ retail 012b7ce8 slots 1 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?v00@CRoot_00c44f80@@UAEXXZ want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c454d0 is a manifest function start
+00c44f80.obj ??_7CRoot_00c44f80@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c44f80@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c44f80 obj
+00c44f80.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c44f80.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  1 BAD 00c454d0 ?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c454d0@@YGHII@Z
+  2 BAD 00c454e0 ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+  3 BAD 00c45590 ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+  4 BAD 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2ad20 ?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToArray_00c2ad20@T@@QAEXXZ
+  6 BAD 00c2ad30 ?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToTree_00c2ad30@T@@QAEXXZ
+  7 BAD 00c2ad40 ?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z want ?Find_00c2ad40@T@@QAE_NPAX@Z
+  9 BAD 00c2ad80 ?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z want ?Add_00c2ad80@T@@QAEXH@Z
+  11 BAD 00c2ada0 ?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetFirst@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  12 BAD 00c2adb0 ?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetLast@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  13 BAD 00c2adc0 ?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z want ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z
+  14 BAD 00c2add0 ?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z want ?Reserve@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXJ@Z
+  15 BAD 00c2ade0 ?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ want ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEJXZ
+  16 BAD 00c45440 ?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z want ?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c44f80.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c45210 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c45210 obj
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45210.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c45210.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c452c0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c452c0 obj
+??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c452c0.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  1 BAD 00c454d0 ?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c454d0@@YGHII@Z
+  2 BAD 00c454e0 ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+  3 BAD 00c45590 ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+  4 BAD 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2ad20 ?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToArray_00c2ad20@T@@QAEXXZ
+  6 BAD 00c2ad30 ?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToTree_00c2ad30@T@@QAEXXZ
+  7 BAD 00c2ad40 ?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z want ?Find_00c2ad40@T@@QAE_NPAX@Z
+  9 BAD 00c2ad80 ?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z want ?Add_00c2ad80@T@@QAEXH@Z
+  11 BAD 00c2ada0 ?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetFirst@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  12 BAD 00c2adb0 ?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetLast@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  13 BAD 00c2adc0 ?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z want ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z
+  14 BAD 00c2add0 ?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z want ?Reserve@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXJ@Z
+  15 BAD 00c2ade0 ?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ want ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEJXZ
+  16 BAD 00c45440 ?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z want ?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c452c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c452f0 obj_old
+GATE2 OK
+## 00c452f0 obj
+GATE2 OK
+## 00c45360 obj_old
+GATE2 OK
+## 00c45360 obj
+GATE2 OK
+## 00c45380 obj_old
+GATE2 OK
+## 00c45380 obj
+GATE2 OK
+## 00c453a0 obj_old
+GATE2 OK
+## 00c453a0 obj
+GATE2 OK
+## 00c453c0 obj_old
+GATE2 OK
+## 00c453c0 obj
+GATE2 OK
+## 00c453e0 obj_old
+GATE2 OK
+## 00c453e0 obj
+GATE2 OK
+## 00c45400 obj_old
+GATE2 OK
+## 00c45400 obj
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45400.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c45400.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c45640 obj_old
+GATE2 OK
+## 00c45640 obj
+??_7?$PKCTRList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@UCSoundResource@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45640.obj ??_7CAmbientSoundList@@6B@ retail 012b7ce8 slots 17 BAD notes 0
+  BOUND 012b7ce8 from the landed bindings; stored by the instruction at 00c44f13, 00c44fd6, 00c45730
+  0 BAD 00c454b0 ?IsEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c454b0@@YG_NPAX0@Z
+  1 BAD 00c454d0 ?IsLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c454d0@@YGHII@Z
+  2 BAD 00c454e0 ?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientSoundList@@UBEHPBX0@Z
+  3 BAD 00c45590 ?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientSoundList@@UBEHPBX0@Z
+  4 BAD 00c457c0 ??_ECAmbientSoundList@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c2ad20 ?MorphToArray@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToArray_00c2ad20@T@@QAEXXZ
+  6 BAD 00c2ad30 ?MorphToTree@?$PKCTRList@UCSoundResource@@@@UAEXXZ want ?MorphToTree_00c2ad30@T@@QAEXXZ
+  7 BAD 00c2ad40 ?Find@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@PBU2@@Z want ?Find_00c2ad40@T@@QAE_NPAX@Z
+  9 BAD 00c2ad80 ?Add@?$PKCTRList@UCSoundResource@@@@UAEXPAUCSoundResource@@@Z want ?Add_00c2ad80@T@@QAEXH@Z
+  11 BAD 00c2ada0 ?GetFirst@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetFirst@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  12 BAD 00c2adb0 ?GetLast@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@XZ want ?GetLast@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@XZ
+  13 BAD 00c2adc0 ?GetItemByIndex@?$PKCTRList@UCSoundResource@@@@UAEPAUCSoundResource@@J@Z want ?GetItemByIndex@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEPAVCUnprovenListItem_012b4190@@J@Z
+  14 BAD 00c2add0 ?Reserve@?$PKCTRList@UCSoundResource@@@@UAEXJ@Z want ?Reserve@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEXJ@Z
+  15 BAD 00c2ade0 ?GetCount@?$PKCTRList@UCSoundResource@@@@UAEJXZ want ?GetCount@?$PKCTRList@VCUnprovenListItem_012b4190@@@@UAEJXZ
+  16 BAD 00c45440 ?TransferAllFrom@?$PKCTRUnkeyedList@UCSoundResource@@@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z want ?TransferAllFrom@CAmbientSoundList@@UAEXPAV?$PKCTRList@UCSoundResource@@@@@Z
+00c45640.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c45660 obj_old
+00c45660.obj ??_7CVtable_012b7ca0@@6B@ retail 012b7ca0 slots 1 BAD notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  0 BAD 00c45380 ?v00@CVtable_012b7ca0@@UAEXXZ want ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c453a0 is a manifest function start
+??_7CVtable_012b7ca0_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c45660 obj
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c45660.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c45660.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c456b0 obj_old
+00c456b0.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c456b0.obj ??_7CVtable_012b7ca0@@6B@ retail 012b7ca0 slots 1 BAD notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  0 BAD 00c45380 ?v00@CVtable_012b7ca0@@UAEXXZ want ?PKCTRList_IsEqual_00c45380@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c453a0 is a manifest function start
+GATE2 BAD
+## 00c456b0 obj
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c456b0.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c456b0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c457a0 obj_old
+GATE2 OK
+## 00c457a0 obj
+??_7?$PKCTRList@VCAmbientEvent@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c457a0.obj ??_7CAmbientEventList@@6B@ retail 012b7ca0 slots 18 OK notes 0
+  BOUND 012b7ca0 from the landed bindings; stored by the instruction at 00c44ff6, 00c45690, 00c456cd
+  4 OK 00c457a0 ??_ECAmbientEventList@@UAEPAXI@Z ??_G by name
+  END next table 012b7ce8 starts here, stored by the instruction at 00c44f13
+00c457a0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c465f0 obj_old
+GATE2 OK
+## 00c465f0 obj
+GATE2 OK
+## 00c466f0 obj_old
+GATE2 OK
+## 00c466f0 obj
+GATE2 OK
+## 00c467d0 obj_old
+??_7CCellVisitor@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c467d0.obj ??_7CNodeAllocator@@6B@ retail 012b2f60 slots 2 BAD notes 0
+  BOUND 012b2f60 from the landed bindings; stored by the instruction at 00c19544, 00c19632, 00c467f6
+  0 BAD 00c19640 ?Free@CNodeAllocator@@UAEXPAX@Z want ?Free@PKCTRAllocator@@UAEXPAX@Z
+  1 BAD 00c19650 ?Alloc@CNodeAllocator@@UAEPAXXZ want ?Allocate@PKCTRAllocator@@UAEPAXXZ
+  END next table 012b2f68 starts here, stored by the instruction at 00c19e62
+00c467d0.obj ??_7CRegionCollector@@6B@ retail 012b7d64 slots 1 BAD notes 0
+  BOUND 012b7d64 from the landed bindings; stored by the instruction at 00c4682b, 00c469aa
+  0 BAD 00c466f0 ?Visit@CRegionCollector@@UAEXABUC2DVectorI@@@Z want ?AddGridCorners@CGridCornerAccumulator@@QAEXPBUCGridCoordinate@@@Z
+  END next table 012b7d68 starts here, stored by the instruction at 00c469d6
+GATE2 BAD
+## 00c467d0 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c467d0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c467d0.obj ??_7CRegionCollector@@6B@ retail 012b7d64 slots 1 OK notes 0
+  BOUND 012b7d64 from the landed bindings; stored by the instruction at 00c4682b, 00c469aa
+  END next table 012b7d68 starts here, stored by the instruction at 00c469d6
+00c467d0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c467d0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+00c467d0.obj ??_7PKCTRAllocator@@6B@ retail 012b2f60 slots 2 OK notes 0
+  BOUND 012b2f60 from the landed bindings; stored by the instruction at 00c19544, 00c19632, 00c467f6
+  END next table 012b2f68 starts here, stored by the instruction at 00c19e62
+GATE2 BAD
+## 00c46860 obj_old
+00c46860.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 12 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 ?Compare@?$PKCTRList@USRegionNode@@@@UBEJPBX0@Z want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 ?v01@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 ?v02@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 ?v03@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  5 BAD 00c469f0 ?v05@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?MorphToArray_00c469f0@T@@QAEXXZ
+  6 BAD 00c46a00 ?v06@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?MorphToTree_00c46a00@T@@QAEXXZ
+  7 BAD 00c46a10 ?v07@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?Find_00c46a10@T@@QAE_NPAX@Z
+  8 BAD 00c46a30 ?Remove@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z want ?Remove@?$PKCTRList@USRegionNode@@@@UAEXPAUSRegionNode@@@Z
+  9 BAD 00c46a50 ?Add@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z want ?Add_00c46a50@T@@QAEXH@Z
+  10 BAD 00c46af0 ?v10@?$PKCTRList@USRegionNode@@@@UAEXXZ want ?ForEach@?$PKCTRList@USRegionNode@@@@UAEXPAX@Z
+  11 BAD 00c46a70 ?GetHead@?$PKCTRList@USRegionNode@@@@UAEPAXXZ want ?GetFirst@?$PKCTRList@USRegionNode@@@@UAEPAUSRegionNode@@XZ
+  RETAIL_LONGER next dword 00c46a80 is a manifest function start
+00c46860.obj ??_7CPKList@@6B@ retail 012b1ab0 slots 12 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 BAD 00c09890 ??_ECPKList@@UAEPAXI@Z want ??_GCTypedListBase@@UAEPAXI@Z
+  5 BAD retail slot 756f6853 is not a code address in .text (our vftable longer than retail?)
+  6 BAD retail slot 6820646c is not a code address in .text (our vftable longer than retail?)
+  7 BAD retail slot 20657661 is not a code address in .text (our vftable longer than retail?)
+  8 BAD retail slot 63656863 is not a code address in .text (our vftable longer than retail?)
+  9 BAD retail slot 2064656b is not a code address in .text (our vftable longer than retail?)
+  10 BAD retail slot 73726966 is not a code address in .text (our vftable longer than retail?)
+  11 BAD retail slot 2e2e2e74 is not a code address in .text (our vftable longer than retail?)
+GATE2 BAD
+## 00c46860 obj
+00c46860.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 OK notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46860.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c469c0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c469c0 obj
+00c469c0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c469f0 obj_old
+GATE2 OK
+## 00c469f0 obj
+GATE2 OK
+## 00c46a00 obj_old
+GATE2 OK
+## 00c46a00 obj
+GATE2 OK
+## 00c46a10 obj_old
+GATE2 OK
+## 00c46a10 obj
+GATE2 OK
+## 00c46a50 obj_old
+GATE2 OK
+## 00c46a50 obj
+GATE2 OK
+## 00c46ac0 obj_old
+GATE2 OK
+## 00c46ac0 obj
+00c46ac0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46ac0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c46ae0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c46ae0 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46ae0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46ae0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46ae0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c46bb0 obj_old
+GATE2 OK
+## 00c46bb0 obj
+GATE2 OK
+## 00c46c20 obj_old
+GATE2 OK
+## 00c46c20 obj
+GATE2 OK
+## 00c46cc0 obj_old
+GATE2 OK
+## 00c46cc0 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46cc0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46cc0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46cc0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c46ce0 obj_old
+00c46ce0.obj ??_7CVtable_012b7df8@@6B@ retail 012b7df8 slots 1 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 ?v00@CVtable_012b7df8@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  RETAIL_LONGER next dword 00c46c60 is a manifest function start
+??_7CVtable_012b7df8_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c46ce0 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46ce0.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46ce0.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46ce0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c46d30 obj_old
+00c46d30.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c46d30.obj ??_7CVtable_012b7df8@@6B@ retail 012b7df8 slots 1 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 ?v00@CVtable_012b7df8@@UAEXXZ want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  RETAIL_LONGER next dword 00c46c60 is a manifest function start
+GATE2 BAD
+## 00c46d30 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46d30.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46d30.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46d30.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c46d80 obj_old
+GATE2 OK
+## 00c46d80 obj
+??_7?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c46d80.obj ??_7?$PKCTRList@USRegionNode@@@@6B@ retail 012b7df8 slots 16 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  0 BAD 00c46c40 __purecall want ?IsEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  1 BAD 00c46c60 __purecall want ?IsLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  2 BAD 00c46c80 __purecall want ?IsKeyEqual@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  3 BAD 00c46ca0 __purecall want ?IsKeyLess@?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UBEHPBX0@Z
+  4 BAD 00c46d80 ??_E?$PKCTRList@USRegionNode@@@@UAEPAXI@Z want ??_GCRegionNodeList@@UAEPAXI@Z;?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  RETAIL_LONGER next dword 00c46bb0 is a manifest function start
+00c46d80.obj ??_7CRegionNodeList@@6B@ retail 012b7df8 slots 18 BAD notes 0
+  BOUND 012b7df8 from the landed bindings; stored by the instruction at 00c468ab, 00c46d10, 00c46d4d
+  BAD 012b7df8 is the table of ??_7?$PKCTRList@USRegionNode@@@@6B@ in this object already
+  4 OK 00c46d80 ??_ECRegionNodeList@@UAEPAXI@Z ??_G by name
+  END next table 012b7e40 starts here, stored by the instruction at 00c47492
+00c46d80.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c47170 obj_old
+GATE2 OK
+## 00c47170 obj
+GATE2 OK
+## 00c471c0 obj_old
+GATE2 OK
+## 00c471c0 obj
+GATE2 OK
+## 00c47340 obj_old
+00c47340.obj ??_7CContainerA_00c47340@@6B@ retail 012b7f88 slots 1 BAD notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  0 BAD 00c47a30 ?v00@CRoot_00c47340@@UAEXXZ want ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47a50 is a manifest function start
+00c47340.obj ??_7CContainerB_00c47340@@6B@ retail 012b7fd0 slots 1 BAD notes 0
+  BOUND 012b7fd0 from the landed bindings; stored by the instruction at 00c473a8, 00c47436, 00c47de0
+  0 BAD 00c47b60 ?v00@CRoot_00c47340@@UAEXXZ want ?PKCTRList_IsEqual_00c47b60@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47b80 is a manifest function start
+??_7CRoot_00c47340@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c47340 obj
+00c47340.obj ??_7?$PKCTRList@VCAmbientChannel@@@@6B@ retail 012b7ea8 slots 16 OK notes 0
+  BOUND 012b7ea8 from the landed bindings; stored by the instruction at 00c47716
+  4 OK 00c47800 ??_E?$PKCTRList@VCAmbientChannel@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ee8 starts here, stored by the instruction at 00c4784c
+00c47340.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+??_7?$PKCTRUnkeyedList@VCAmbientChannel@@@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47340.obj ??_7CAmbientChannelList@@6B@ retail 012b7fd0 slots 17 BAD notes 0
+  BOUND 012b7fd0 from the landed bindings; stored by the instruction at 00c473a8, 00c47436, 00c47de0
+  0 BAD 00c47b60 ?IsEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c47b60@@YG_NPAX0@Z
+  1 BAD 00c47b80 ?IsLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c47b80@@YGHII@Z
+  2 BAD 00c47b90 ?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+  3 BAD 00c47c40 ?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+  4 BAD 00c47e70 ??_ECAmbientChannelList@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z
+  16 BAD 00c47af0 ?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z want ?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+  END next table 012b8014 starts here, stored by the instruction at 00c48d82
+00c47340.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47340.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c473f0 obj_old
+00c473f0.obj ??_7CContainerA_00c473f0@@6B@ retail 012b7f88 slots 1 BAD notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  0 BAD 00c47a30 ?v00@CRoot_00c473f0@@UAEXXZ want ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47a50 is a manifest function start
+00c473f0.obj ??_7CContainerB_00c473f0@@6B@ retail 012b7fd0 slots 1 BAD notes 0
+  BOUND 012b7fd0 from the landed bindings; stored by the instruction at 00c473a8, 00c47436, 00c47de0
+  0 BAD 00c47b60 ?v00@CRoot_00c473f0@@UAEXXZ want ?PKCTRList_IsEqual_00c47b60@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47b80 is a manifest function start
+00c473f0.obj ??_7CRoot_00c473f0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CRoot_00c473f0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+GATE2 BAD
+## 00c473f0 obj
+00c473f0.obj ??_7CAmbientChannelList@@6B@ retail 012b7fd0 slots 17 BAD notes 0
+  BOUND 012b7fd0 from the landed bindings; stored by the instruction at 00c473a8, 00c47436, 00c47de0
+  0 BAD 00c47b60 ?IsEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsEqual_00c47b60@@YG_NPAX0@Z
+  1 BAD 00c47b80 ?IsLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?PKCTRList_IsLess_00c47b80@@YGHII@Z
+  2 BAD 00c47b90 ?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?IsKeyEqual@CAmbientChannelList@@UBEHPBX0@Z
+  3 BAD 00c47c40 ?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z want ?IsKeyLess@CAmbientChannelList@@UBEHPBX0@Z
+  4 BAD 00c47e70 ??_ECAmbientChannelList@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z
+  16 BAD 00c47af0 ?TransferAllFrom@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z want ?TransferAllFrom@CAmbientChannelList@@UAEXPAV?$PKCTRList@VCAmbientChannel@@@@@Z
+  END next table 012b8014 starts here, stored by the instruction at 00c48d82
+00c473f0.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c473f0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c474b0 obj_old
+GATE2 OK
+## 00c474b0 obj
+GATE2 OK
+## 00c474d0 obj_old
+GATE2 OK
+## 00c474d0 obj
+GATE2 OK
+## 00c47820 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 012b1aa0,012b1ab0,012b2238,012b2834,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b50c4,01301cd4
+GATE2 BAD
+## 00c47820 obj
+00c47820.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47820.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47820.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c479a0 obj_old
+GATE2 OK
+## 00c479a0 obj
+GATE2 OK
+## 00c47a10 obj_old
+GATE2 OK
+## 00c47a10 obj
+GATE2 OK
+## 00c47a30 obj_old
+GATE2 OK
+## 00c47a30 obj
+GATE2 OK
+## 00c47a50 obj_old
+GATE2 OK
+## 00c47a50 obj
+GATE2 OK
+## 00c47a70 obj_old
+GATE2 OK
+## 00c47a70 obj
+GATE2 OK
+## 00c47a90 obj_old
+GATE2 OK
+## 00c47a90 obj
+GATE2 OK
+## 00c47ab0 obj_old
+GATE2 OK
+## 00c47ab0 obj
+00c47ab0.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47ab0.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47ab0.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c47d10 obj_old
+00c47d10.obj ??_7CVtable_012b7f88@@6B@ retail 012b7f88 slots 1 BAD notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  0 BAD 00c47a30 ?v00@CVtable_012b7f88@@UAEXXZ want ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47a50 is a manifest function start
+??_7CVtable_012b7f88_Base@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c47d10 obj
+00c47d10.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47d10.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47d10.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c47d60 obj_old
+00c47d60.obj ??_7CBase_012b1ab0@@6B@ retail 012b1ab0 slots 1 BAD notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  0 BAD 00bfea08 ?v00@CBase_012b1ab0@@UAEXXZ want ;__purecall
+  RETAIL_LONGER next dword 00bfea08 is a manifest function start
+00c47d60.obj ??_7CVtable_012b7f88@@6B@ retail 012b7f88 slots 1 BAD notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  0 BAD 00c47a30 ?v00@CVtable_012b7f88@@UAEXXZ want ?PKCTRList_IsEqual_00c47a30@@YG_NPAX0@Z
+  RETAIL_LONGER next dword 00c47a50 is a manifest function start
+GATE2 BAD
+## 00c47d60 obj
+00c47d60.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47d60.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47d60.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c47e50 obj_old
+GATE2 OK
+## 00c47e50 obj
+00c47e50.obj ??_7?$PKCTRList@VCAmbientTrigger@@@@6B@ retail 012b7e68 slots 16 OK notes 0
+  BOUND 012b7e68 from the landed bindings; stored by the instruction at 00c47606
+  4 OK 00c476f0 ??_E?$PKCTRList@VCAmbientTrigger@@@@UAEPAXI@Z ??_G by name
+  END next table 012b7ea8 starts here, stored by the instruction at 00c47716
+??_7?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c47e50.obj ??_7CAmbientTriggerList@@6B@ retail 012b7f88 slots 18 OK notes 0
+  BOUND 012b7f88 from the landed bindings; stored by the instruction at 00c47381, 00c47456, 00c47d40
+  4 OK 00c47e50 ??_ECAmbientTriggerList@@UAEPAXI@Z ??_G by name
+  END next table 012b7fd0 starts here, stored by the instruction at 00c473a8
+00c47e50.obj ??_7CTypedListBase@@6B@ retail 012b1ab0 slots 5 OK notes 0
+  BOUND 012b1ab0 from the landed bindings; stored by the instruction at 00c09485, 00c09880, 00c09898
+  4 OK 00c09890 ??_ECTypedListBase@@UAEPAXI@Z ??_G by name
+GATE2 BAD
+## 00c62140 obj_old
+GATE2 OK
+## 00c62140 obj
+GATE2 OK
+## 00c62180 obj_old
+GATE2 OK
+## 00c62180 obj
+GATE2 OK
+## 00c62340 obj_old
+GATE2 OK
+## 00c62340 obj
+GATE2 OK
+## 00c62500 obj_old
+GATE2 OK
+## 00c62500 obj
+GATE2 OK

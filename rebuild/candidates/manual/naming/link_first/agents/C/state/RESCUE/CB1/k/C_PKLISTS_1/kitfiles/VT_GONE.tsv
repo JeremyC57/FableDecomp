@@ -1,2 +1,5 @@
 address	head_table	emitter	emitter_table
 00c24940	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	00c24940	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@
+00c24990	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	00c24940	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@
+00c249c0	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	00c24940	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@
+01213050	??_7?$PKCTRItemAdapter@UCSoundEventEntry@@@@6B@	00c24940	??_7?$PKCTRItemAdapter@UCCodaPlayback@@@@6B@

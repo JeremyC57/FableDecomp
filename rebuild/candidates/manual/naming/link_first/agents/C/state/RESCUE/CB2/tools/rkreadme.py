@@ -65,6 +65,7 @@ vt=[l for l in open(R+'rk3.txt') if l.startswith('VT ') and l.split()[1] in rows
 b=[l for l in vt if 'new: GATE2 OK' in l]; s=[l for l in vt if 'head: GATE2 BAD | new: GATE2 BAD' in l]; z=[l for l in vt if 'head: GATE2 OK | new: GATE2 BAD' in l]
 w('- Class tables (`vtgate2.py`), HEAD against kit: no row gets worse'+('; better in '+', '.join(ax(l.split()[1]) for l in b) if b else '')+('; wrong as at HEAD in '+', '.join(ax(l.split()[1]) for l in s) if s else '')+'.')
 if z: print('WORSE TABLE',z)
+assert not any('Traceback' in open(R+'used_%s.txt'%z,errors='replace').read() for z in ('new','head')), 'the reader of used copies broke off'
 u=[l for l in tsv(R+'used_new.txt') if len(l)>5 and l[0] in rows and l[1]!='NONAME']; h={(l[0],l[1]) for l in tsv(R+'used_head.txt') if len(l)>5}
 _bound={}   # copies read as different only because the reader has HEAD's binding: every reason is "CALL <name> not <address>" and this kit gives <name> that address
 for q in tsv(S+'/codex_review/kits/'+K+'/TABLE_CHANGES.tsv'):

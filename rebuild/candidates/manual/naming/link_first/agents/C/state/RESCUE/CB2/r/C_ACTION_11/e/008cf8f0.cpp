@@ -26,7 +26,10 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_TentacleStrikeGetHit.h"
+inline void DefineCopy(const CCreatureAction_TentacleStrikeGetHit& a) { CCreatureAction_TentacleStrikeGetHit b(a); }   // Fidelity: scaffolding, not retail; unused: its first use of the class table gives the deleting destructor speed mode, as in Fable.exe (0x008CFB20)
+#pragma optimize("s", on)
 CCreatureAction_TentacleStrikeGetHit::CCreatureAction_TentacleStrikeGetHit()
     : CCombatActionBase(150)
 {
 }
+#pragma optimize("", on)

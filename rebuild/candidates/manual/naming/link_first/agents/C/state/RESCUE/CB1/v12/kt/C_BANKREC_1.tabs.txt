@@ -1,0 +1,297 @@
+## 00c2ebc0 obj_old
+GATE2 OK
+## 00c2ebc0 obj
+GATE2 OK
+## 00c2ed90 obj_old
+GATE2 OK
+## 00c2ed90 obj
+GATE2 OK
+## 00c2edc0 obj_old
+GATE2 OK
+## 00c2edc0 obj
+GATE2 OK
+## 00c2edf0 obj_old
+GATE2 OK
+## 00c2edf0 obj
+GATE2 OK
+## 00c2ee20 obj_old
+??_7CUnprovenTransferVisitorBase_00C2ED90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2ee20.obj ??_7CUnprovenTransferVisitor_00C2ED90@@6B@ retail 012b497c slots 2 BAD notes 0
+  BOUND 012b497c from the landed bindings; stored by the instruction at 00c2ee26
+  1 BAD 00c2f3c0 ??_ECUnprovenTransferVisitor_00C2ED90@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b4984 starts here, stored by the instruction at 00c2ee46
+GATE2 BAD
+## 00c2ee20 obj
+00c2ee20.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+00c2ee20.obj ??_7CSampleHeaderWriter@@6B@ retail 012b497c slots 2 OK notes 0
+  BOUND 012b497c from the landed bindings; stored by the instruction at 00c2ee26
+  1 OK 00c2f3c0 ??_ECSampleHeaderWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b4984 starts here, stored by the instruction at 00c2ee46
+GATE2 OK
+## 00c2ee40 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDC0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2ee40.obj ??_7CUnprovenTransferVisitor_00C2EDC0@@6B@ retail 012b4984 slots 2 BAD notes 0
+  BOUND 012b4984 from the landed bindings; stored by the instruction at 00c2ee46
+  1 BAD 00c2f3f0 ??_ECUnprovenTransferVisitor_00C2EDC0@@UAEPAXI@Z want ?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z
+  END next table 012b498c starts here, stored by the instruction at 00c2ee66
+GATE2 BAD
+## 00c2ee40 obj
+00c2ee40.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+00c2ee40.obj ??_7CDriverRecordWriter@@6B@ retail 012b4984 slots 2 OK notes 0
+  BOUND 012b4984 from the landed bindings; stored by the instruction at 00c2ee46
+  1 OK 00c2f3f0 ??_ECDriverRecordWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b498c starts here, stored by the instruction at 00c2ee66
+GATE2 OK
+## 00c2ee60 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDF0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+00c2ee60.obj ??_7CUnprovenTransferVisitor_00C2EDF0@@6B@ retail 012b498c slots 2 BAD notes 0
+  BOUND 012b498c from the landed bindings; stored by the instruction at 00c2ee66
+  1 BAD 00c2f420 ??_ECUnprovenTransferVisitor_00C2EDF0@@UAEPAXI@Z want ?ScalarDeletingDestructor_00c2f420@T@@QAEPAXI@Z
+GATE2 BAD
+## 00c2ee60 obj
+00c2ee60.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+00c2ee60.obj ??_7CEventRecordWriter@@6B@ retail 012b498c slots 2 OK notes 0
+  BOUND 012b498c from the landed bindings; stored by the instruction at 00c2ee66
+  1 OK 00c2f420 ??_ECEventRecordWriter@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2ee80 obj_old
+GATE2 OK
+## 00c2ee80 obj
+GATE2 OK
+## 00c2ef90 obj_old
+GATE2 OK
+## 00c2ef90 obj
+GATE2 OK
+## 00c2efc0 obj_old
+GATE2 OK
+## 00c2efc0 obj
+GATE2 OK
+## 00c2eff0 obj_old
+GATE2 OK
+## 00c2eff0 obj
+GATE2 OK
+## 00c2f030 obj_old
+GATE2 OK
+## 00c2f030 obj
+GATE2 OK
+## 00c2f070 obj_old
+GATE2 OK
+## 00c2f070 obj
+GATE2 OK
+## 00c2f150 obj_old
+GATE2 OK
+## 00c2f150 obj
+GATE2 OK
+## 00c2f190 obj_old
+GATE2 OK
+## 00c2f190 obj
+GATE2 OK
+## 00c2f270 obj_old
+GATE2 OK
+## 00c2f270 obj
+GATE2 OK
+## 00c2f2b0 obj_old
+GATE2 OK
+## 00c2f2b0 obj
+GATE2 OK
+## 00c2f3b0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+GATE2 BAD
+## 00c2f3b0 obj
+00c2f3b0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+GATE2 OK
+## 00c2f3c0 obj_old
+GATE2 OK
+## 00c2f3c0 obj
+00c2f3c0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+00c2f3c0.obj ??_7CSampleHeaderWriter@@6B@ retail 012b497c slots 2 OK notes 0
+  BOUND 012b497c from the landed bindings; stored by the instruction at 00c2ee26
+  1 OK 00c2f3c0 ??_ECSampleHeaderWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b4984 starts here, stored by the instruction at 00c2ee46
+GATE2 OK
+## 00c2f3e0 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+GATE2 BAD
+## 00c2f3e0 obj
+00c2f3e0.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+GATE2 OK
+## 00c2f3f0 obj_old
+GATE2 OK
+## 00c2f3f0 obj
+00c2f3f0.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+00c2f3f0.obj ??_7CDriverRecordWriter@@6B@ retail 012b4984 slots 2 OK notes 0
+  BOUND 012b4984 from the landed bindings; stored by the instruction at 00c2ee46
+  1 OK 00c2f3f0 ??_ECDriverRecordWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b498c starts here, stored by the instruction at 00c2ee66
+GATE2 OK
+## 00c2f410 obj_old
+??_7T@@6B@ retail vftable not found: no type descriptor gives it and its bindings differ: 0129d264,012b1aa0,012b1ab0,012b2238,012b260c,012b2834,012b2fb8,012b4150,012b4160,012b44a8,012b465c,012b4964,012b496c,012b4974,012b4e00,012b4f38,012b50c4,012b527c,01301cd4
+GATE2 BAD
+## 00c2f410 obj
+00c2f410.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+GATE2 OK
+## 00c2f420 obj_old
+GATE2 OK
+## 00c2f420 obj
+00c2f420.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+00c2f420.obj ??_7CEventRecordWriter@@6B@ retail 012b498c slots 2 OK notes 0
+  BOUND 012b498c from the landed bindings; stored by the instruction at 00c2ee66
+  1 OK 00c2f420 ??_ECEventRecordWriter@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2f440 obj_old
+00c2f440.obj ??_7CVtable_012b4964@@6B@ retail 012b4964 slots 1 BAD notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  0 BAD 00bfea08 ??_ECVtable_012b4964@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00c2f440 is a manifest function start
+GATE2 BAD
+## 00c2f440 obj
+00c2f440.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+00c2f440.obj ??_7CSampleHeaderWriter@@6B@ retail 012b497c slots 2 OK notes 0
+  BOUND 012b497c from the landed bindings; stored by the instruction at 00c2ee26
+  1 OK 00c2f3c0 ??_ECSampleHeaderWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b4984 starts here, stored by the instruction at 00c2ee46
+GATE2 OK
+## 00c2f460 obj_old
+00c2f460.obj ??_7CVtable_012b496c@@6B@ retail 012b496c slots 1 BAD notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  0 BAD 00bfea08 ??_ECVtable_012b496c@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00c2f460 is a manifest function start
+GATE2 BAD
+## 00c2f460 obj
+00c2f460.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+00c2f460.obj ??_7CDriverRecordWriter@@6B@ retail 012b4984 slots 2 OK notes 0
+  BOUND 012b4984 from the landed bindings; stored by the instruction at 00c2ee46
+  1 OK 00c2f3f0 ??_ECDriverRecordWriter@@UAEPAXI@Z ??_G by name
+  END next table 012b498c starts here, stored by the instruction at 00c2ee66
+GATE2 OK
+## 00c2f480 obj_old
+00c2f480.obj ??_7CVtable_012b4974@@6B@ retail 012b4974 slots 1 BAD notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  0 BAD 00bfea08 ??_ECVtable_012b4974@@UAEPAXI@Z want ;__purecall
+  RETAIL_LONGER next dword 00c2f480 is a manifest function start
+GATE2 BAD
+## 00c2f480 obj
+00c2f480.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+00c2f480.obj ??_7CEventRecordWriter@@6B@ retail 012b498c slots 2 OK notes 0
+  BOUND 012b498c from the landed bindings; stored by the instruction at 00c2ee66
+  1 OK 00c2f420 ??_ECEventRecordWriter@@UAEPAXI@Z ??_G by name
+GATE2 OK
+## 00c2f7d0 obj_old
+??_7CUnprovenTransferVisitorBase_00C2ED90@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c2f7d0 obj
+00c2f7d0.obj ??_7CSampleHeaderVisitor@@6B@ retail 012b4964 slots 2 OK notes 0
+  BOUND 012b4964 from the landed bindings; stored by the instruction at 00c2efb2, 00c2f130, 00c2f3b0
+  1 OK 00c2f440 ??_ECSampleHeaderVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b496c starts here, stored by the instruction at 00c2efe2
+GATE2 OK
+## 00c2fa20 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDC0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c2fa20 obj
+00c2fa20.obj ??_7CDriverRecordVisitor@@6B@ retail 012b496c slots 2 OK notes 0
+  BOUND 012b496c from the landed bindings; stored by the instruction at 00c2efe2, 00c2f250, 00c2f3e0
+  1 OK 00c2f460 ??_ECDriverRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b4974 starts here, stored by the instruction at 00c2f012
+GATE2 OK
+## 00c2fc70 obj_old
+??_7CUnprovenTransferVisitorBase_00C2EDF0@@6B@ retail vftable not found: no type descriptor gives it and no landed binding
+GATE2 BAD
+## 00c2fc70 obj
+00c2fc70.obj ??_7CEventRecordVisitor@@6B@ retail 012b4974 slots 2 OK notes 0
+  BOUND 012b4974 from the landed bindings; stored by the instruction at 00c2f012, 00c2f370, 00c2f410
+  1 OK 00c2f480 ??_ECEventRecordVisitor@@UAEPAXI@Z ??_G by name
+  END next table 012b497c starts here, stored by the instruction at 00c2ee26
+GATE2 OK
+## 00c31810 obj_old
+GATE2 OK
+## 00c31810 obj
+GATE2 OK
+## 00c31b60 obj_old
+GATE2 OK
+## 00c31b60 obj
+GATE2 OK
+## 00c31b70 obj_old
+GATE2 OK
+## 00c31b70 obj
+GATE2 OK
+## 00c31b80 obj_old
+GATE2 OK
+## 00c31b80 obj
+GATE2 OK
+## 00c3b690 obj_old
+GATE2 OK
+## 00c3b690 obj
+GATE2 OK
+## 00c3b6b0 obj_old
+GATE2 OK
+## 00c3b6b0 obj
+GATE2 OK
+## 00c3b710 obj_old
+GATE2 OK
+## 00c3b710 obj
+GATE2 OK
+## 00c3b7a0 obj_old
+GATE2 OK
+## 00c3b7a0 obj
+GATE2 OK
+## 00c3b840 obj_old
+GATE2 OK
+## 00c3b840 obj
+GATE2 OK
+## 00c3b850 obj_old
+GATE2 OK
+## 00c3b850 obj
+GATE2 OK
+## 00c3b930 obj_old
+GATE2 OK
+## 00c3b930 obj
+GATE2 OK
+## 00c3b960 obj_old
+GATE2 OK
+## 00c3b960 obj
+GATE2 OK
+## 00c3b970 obj_old
+GATE2 OK
+## 00c3b970 obj
+GATE2 OK
+## 00c3baf0 obj_old
+GATE2 OK
+## 00c3baf0 obj
+GATE2 OK

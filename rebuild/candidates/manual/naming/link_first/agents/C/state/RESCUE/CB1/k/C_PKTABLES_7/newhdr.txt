@@ -1,0 +1,1 @@
+/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pk7/inc libpk/CInstance.h libpk/CInstanceManager.h libpk/CSoundPlayer.h libpk/PKCBinaryDataWriterStream.h libpk/PKCOneShotQueue.h libpk/PKCWideString.h

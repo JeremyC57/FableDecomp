@@ -33,12 +33,28 @@ for t,v in sorted(pr.items()):
     h=new.get(t)
     if h and h not in ns: print('HOME',t,'home is',h[:200],'| kit calls',list(ns)[0][:200],'| rows',*[a for a,_,_ in v])
 tg=set(pr)|set(ren)
+# a row changed after the census was read above from an older text (C_JACKRUSH_1 / C_IPTR_1, 2026-12-25: cured rows were named as open callers): judge it by its present text
+import glob,hashlib,subprocess
+_F={}
+def _file(a):
+    if a not in _F:
+        g=glob.glob('%s/rebuild/src/compiled/%s/%s/*%s.cpp'%(T,a[:2],a[2:4],a)); s=open(g[0],'rb').read() if g else b''
+        c='%s/%s.%s.tsv'%(os.environ['CENSUS_CACHE'],a,hashlib.sha1(s).hexdigest()); r=None
+        if os.path.exists(c): r=CP._read(os.environ['CENSUS_CACHE'],a,hashlib.sha1(s).hexdigest())
+        _F[a]=(s.decode('latin-1'),r)
+    return _F[a]
+def still(a,nm,t):
+    s,r=_file(a)
+    if r: return any(N(q[0])==nm and q[1]==t for q in r[0])
+    m=re.match(r'\?\?_7(\w+)@',nm)
+    if m: return bool(re.search(r'\b(class|struct)\s+%s\b\s*[:{]'%m[1],s))
+    k=re.findall(r'[A-Za-z_]\w{3,}',re.sub(r'^\?+[0-9_]?[A-Z0-9]?','',nm)); return not k or k[0] in s or k[0].lstrip('QAEBIMU') in s
 for t in sorted(tg):
     want=ren.get(t) or (pr[t][0][2] if t in pr else slf.get(t)); K=set(rows)
     for nm,us in U[t].items():
         if nm==want: continue
-        out=sorted(us-K); 
-        if out: print('HALF' if nm==slf.get(t) and t in ren else 'OUT',t,nm[:170],'->',want[:170],'|',len(out),*out[:12])
+        out=sorted(x for x in us-K if still(x,nm,t))
+        if out: print('HALF' if nm==slf.get(t) and t in ren else 'OUT',t,nm[:170],'->',want[:170],'|',len(out),*out)
     if t in ren:
         ins=sorted(a for nm,us in U[t].items() if nm!=want for a in us&K if not any(x[0]==a for x in pr[t]))
         if ins: print('IN',t,'kit rows keep the old name',*ins)

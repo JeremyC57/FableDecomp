@@ -246,28 +246,28 @@ namespace LHA { class CEventPlayOptions; }
 #ifdef FABLE_RETAIL_EVENT_LIST_PLAY_PASS33
 struct CDriver;
 namespace LHA { class CET; }
-#include "libpk/CObjectMap.h"   // CObjectMap::Find 0x00C196A0, CNamedEntry
-struct CSoundDriverList {
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual long IsValid(unsigned long) = 0;
-    virtual unsigned long GetCount() = 0;
-    virtual void Slot6() = 0;
-    virtual CDriver* GetItem(unsigned long) = 0;
-};
-class CNamedEntry { public:        // what CObjectMap::Find returns
-    virtual void Slot0() = 0;
-    virtual void Slot1() = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual CSoundDriverList* GetList() = 0;
-};
+#include "libpk/PKCEventTriggers.h"   // PKCEventTriggers::Find 0x00C196A0, CNamedEntry, CSoundDriverList
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 struct CSoundSystem {
     unsigned char Unrecovered00[0x68];
-    CObjectMap* EventMap;                    // +0x68
+    PKCEventTriggers* EventMap;                   // +0x68
 };
 //
 //

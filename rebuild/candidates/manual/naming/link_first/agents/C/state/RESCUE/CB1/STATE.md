@@ -1,3 +1,10 @@
+# STATE of CB1, 25 Dec 21:05 UTC (newest first)
+- C_PKTABLES_1 landed (f5997b84da). C_PKLISTS_1: 5th build + chain in W since 21:01 (4th was clean, but the pre-check said RESIDUAL: a HAND line with target '-' for an unwind row that binds the old name).
+- New rules of my tools: mkkit.sh ends with xhandall.sh (names only in unwind code), bindfix.py KIT write (targets of '-' lines from the census), residual.py KIT ("kit rows that keep an old name" must be 0),
+  ehtest.py KIT FOLDER write (LEAFEQ_SITE.tsv, "0 do not prove"). build_check.sh copies HOME_CHANGE.tsv and LEAFEQ_SITE.tsv beside KIT.tsv. All waiting kits: 0 and 0.
+- Order: C_PKLISTS_1, C_SOUNDMGR_1 (free slot), C_PKTABLES_2 (42 flags), C_PKLISTS_2, C_PKTABLES_3 (44 flags), C_BANKREC_1 (3), C_PKTABLES_5 (11), C_PKLISTS_3 (11, agreed by A 20:48), C_SALTABS_1 (six on the MAY list, full gate allowed), C_PKTABLES_4
+  (v12/pk4/NOTES.txt; rows + selection to main before the build), C_EVENT_LISTS_1, C_ATMOS_1, C_BANK_CLASS_1 (+ 00c17820 00c31990 00c17260 00c172f0), sample tables 012b32a0/012b33c0 (pk4/NOTES.txt), C_SYSTEM_LIST_1 (its rows 00c0a160 00c0a660 hold short tables!), R1_HEADERS_1.
+
 # 25 Dec 19:46: C_PKTABLES_1 sha ab03ff4f48 accepted, full gate runs in wt_cb4_t ($L/gate_C_PKTABLES_1.out, land_check.log); then selreadme, passed.sh C_PKTABLES_1 $S/wt_cb4_t, message with sha + GATED_AT. C_PKLISTS_1 builds in W (bc_/mk_ log, chain pm/chain_PKL.out). Claims held: engine/CSalMixer.h, libpk/CAmbientSoundList.h. C_PKLISTS_3 agreed after C_PKTABLES_5: before its build send rows, headers, /EHsc list, selection list; run take_ed.py on each row; no row that corrects no table.
 # Draft C_BANKREC_1 (v12/rv, generator gen.py): tables 012b4964 6c 74 (three record writers of a bank) with the records and their serialisers.
 

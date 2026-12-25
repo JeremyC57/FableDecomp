@@ -812,3 +812,19 @@ GATE2 OK
   1 OK 00c2ac50 ??_ECResourceWorldVisitor@@UAEPAXI@Z ??_G by name
   END next table 012b4168 starts here, stored by the instruction at 00c2a716
 GATE2 OK
+## 00c361f0 obj_old
+GATE2 OK
+## 00c361f0 obj
+GATE2 OK
+## 00c44b40 obj_old
+GATE2 OK
+## 00c44b40 obj
+GATE2 OK
+## 00c457e0 obj_old
+GATE2 OK
+## 00c457e0 obj
+GATE2 OK
+## 00c61c50 obj_old
+GATE2 OK
+## 00c61c50 obj
+GATE2 OK

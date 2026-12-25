@@ -150,3 +150,5 @@ owner	old	new	target
 00c23370	__ehhandler$?Script_ThrowKeyAccessError_00c23370@@YGJPAX0@Z	__ehhandler$?IsKeyEqual@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	-
 00c23420	__ehhandler$?Script_ThrowKeyAccessError_00c23420@@YGJPAX0@Z	__ehhandler$?IsKeyLess@?$PKCTRUnkeyedList@UCStreamBuffer@@@@UBEHPBX0@Z	-
 00c24940	__ehhandler$?ForEach@?$PKCTRList@UCSoundEventEntry@@@@UAEXPAX@Z	__ehhandler$?ForEach@?$PKCTRList@UCCodaPlayback@@@@UAEXPAX@Z	-
+00c24940	??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ	-
+01213050	??1?$PKCTRItemAdapter@UCSoundEventEntry@@@@UAE@XZ	??1?$PKCTRItemAdapter@UCCodaPlayback@@@@UAE@XZ	00c24990

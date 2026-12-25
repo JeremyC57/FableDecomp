@@ -12,6 +12,8 @@ if [ "$3" = build ]; then
   python3 $L/r/g0.py $K > $R/g0.txt 2>&1; grep "slot 0 in Fable.exe [0-9a-f]" $R/g0.txt | grep -v "not landed$" | cut -c1-260 | tee $R/g0.stop; [ -s $R/g0.stop ] && [ ! -f $R/g0.ok ] && { echo "GO STOP g0: a deleting destructor of the kit has a landed home under another name"; exit 1; }   # 2026-12-25: gate step 5
   python3 $L/r/newspell.py $K > $R/newspell.txt 2>&1; grep NEWSPELL $R/newspell.txt | cut -c1-260; grep -q 'PDBs: 0$' $R/newspell.txt || [ -f $R/newspell.ok ] || { echo "GO STOP newspell: a callee gains a spelling that no table and no PDB has"; exit 1; }   # 2026-12-25: gate step 4, 0x0097D6F0
   bash $L/r/acc.sh $K > $R/access.txt 2>&1; grep -q 'wrong 0$' $R/access.txt || [ -f $R/access.ok ] || { echo "GO STOP access"; tail -5 $R/access.txt | cut -c1-250; exit 1; }   # main, 2026-12-25
+  bash $L/r/sd7.sh $K > $R/sd7.out 2>&1; tail -1 $R/sd7.out; grep -q "^SD7 $K clashes 0 1$" $R/sd7.out || { echo "GO STOP sd7: a pick-any copy of a strong home (step 6b)"; grep ^CLASH $R/sd7.out; exit 1; }   # C_IPTR_1, 2026-12-25 20:07
+  python3 $T/alignchk.py $K > $R/alignchk.txt 2>&1; grep -v "^NOT READ" $R/alignchk.txt; grep -q "to look at 0$" $R/alignchk.txt || [ -f $R/align.ok ] || { echo "GO STOP alignchk: the alignment of an own function changes without need"; exit 1; }   # C_ACTION_11 0x008CF8F0, 2026-12-25 21:02
   python3 $T/pairhome.py $K > $R/pairhome.txt 2>&1; tail -1 $R/pairhome.txt; grep -q "right name: 0$" $R/pairhome.txt || { echo "GO STOP pairhome: a call loses the right name of its target"; exit 1; }   # C_IPTR_1, 2026-12-25 19:30
   [ -z "$lm" ] || { echo "GO STOP local models"; exit 1; }
   grep -q "^OUTCLASH.* clashes 0$" $R/outclash.txt || { echo "GO STOP outclash"; exit 1; }

@@ -34,6 +34,7 @@
 00c2bee0	CEmitterDeactivateVisitor	~CEmitterDeactivateVisitor	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: the store of its own table is dead, that of the base (0x012B44A8) is left; the compiled name of the row is ??1CEmitterDeactivateVisitor@@UAE@XZ
 00c2bef0	=flags	-	/O2 /Oy /W3 /EHsc
 00c2bef0	CEmitterDeactivateVisitor	`scalar_deleting_destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of table 0x012B44B0; calls the destructor and frees the object when bit 0 is set; the compiled name of the row is ??_GCEmitterDeactivateVisitor@@UAEPAXI@Z
+00c361f0	CResourceWorld	SetOrigin	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; moves the cube of the place to a new cell origin: its distances start again at the far end of the range, then it gets the centre; the compiled name of the row is ?SetOrigin@CResourceWorld@@QAEXABVC3DVector@@@Z
 00c36730	=flags	-	/O2 /Oy /W3 /EHsc
 00c36730	CEmitterClearCellsVisitor	~CEmitterClearCellsVisitor	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: the store of its own table is dead, that of the base (0x012B50C4) is left; the compiled name of the row is ??1CEmitterClearCellsVisitor@@UAE@XZ
 00c36740	=flags	-	/O2 /Oy /W3 /EHsc
@@ -55,3 +56,6 @@
 00c373d0	CGridEndVisitor	~CGridEndVisitor	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; nothing to release: the store of its own table is dead, that of the base (0x012B4160) is left; the compiled name of the row is ??1CGridEndVisitor@@UAE@XZ
 00c373e0	=flags	-	/O2 /Oy /W3 /EHsc
 00c373e0	CGridEndVisitor	`scalar_deleting_destructor'	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; slot 1 of table 0x012B51D8; calls the destructor and frees the object when bit 0 is set; the compiled name of the row is ??_GCGridEndVisitor@@UAEPAXI@Z
+00c44b40	CAmbientEmitter	ClearCells	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; empties the array of the cells the emitter plays in; the compiled name of the row is ?ClearCells@CAmbientEmitter@@QAEXXZ
+00c457e0	CAmbientCube	ResetDistances	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; gives each of the eight corners the far end of the range as the closest listener distance seen; the compiled name of the row is ?ResetDistances@CAmbientCube@@QAEXABUCFloatPair@@@Z
+00c61c50	CPKArray	RemoveAll	libpk, no PDB or RTTI for the class; not in the name lists of Ego_r, FableWin and Ego_d; empties the array: the count at +8 is set to 0, the memory stays; the compiled name of the row is ?RemoveAll@CPKArray@@QAEXXZ

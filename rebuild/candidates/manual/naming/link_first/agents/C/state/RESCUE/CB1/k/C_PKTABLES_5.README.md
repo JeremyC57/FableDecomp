@@ -1,6 +1,6 @@
 # C_PKTABLES_5: the item classes and the grid visitors of the audio library write whole class tables
 
-Account C link-first kit, 87 rows. 54 are edited. The other 33 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 91 rows. 58 are edited. The other 33 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -77,7 +77,8 @@ The rows 0x00C2BF10 and 0x00C36700 are cured by C_PKTABLES_1, which lands before
 - **The deleting destructors of the items** call the destructor out of line. In their files the destructor is declared only, and a small helper in an anonymous namespace makes the compiler write the table and with it the deleting destructor. The helper has the mark "Fidelity: scaffolding, not retail".
 - **`CHashedItem::CHashedItem`** (0x00C1F640) is a thin row of `CNamedItem::CNamedItem` 0x00C20230: that constructor expands it, so its body stands there. Its table 0x012B3474 had one slot in both rows; now it has nine.
 - **`CNamedItem`**: 0x00C202A0 is `GetKeyType` (slot 4) and 0x00C202B0 is `GetName` (slot 2) of 0x012B3600. 0x00C202D0 is its deleting destructor (slot 8).
-- **The visitors** stand in the files of the functions that build them: 0x00C2BCA0 (`CInstanceRegistry::Update`), 0x00C36390 (`CAmbientZone::ClearEmitterCells`), 0x00C36DB0, 0x00C36E00 and 0x00C36E50 (`CGridCursor::Restart`, `Begin`, `End`).
+- **The visitors** stand in the files of the functions that build them: 0x00C2BCA0 (`CInstanceRegistry::Update`), 0x00C36390 (`CAmbientZone::ClearEmitterCells`), 0x00C36DB0, 0x00C36E00 and 0x00C36E50 (`CGridCursor::Restart`, `Begin`, `End`). Each of these files defines the visitor's empty destructor once, before the function, so 0x00C2BEE0, 0x00C36730, 0x00C37360, 0x00C37390 and 0x00C373D0 stay strong as at HEAD; the function expands it and the deleting destructor calls it, as in Fable.exe.
+- **Four functions that two visitors need** had stand-in names and get the name of their class: `CResourceWorld::SetOrigin` 0x00C361F0 (with `CAmbientCube::ResetDistances` 0x00C457E0) for `CGridBeginVisitor::Visit` 0x00C36C90, and `CAmbientEmitter::ClearCells` 0x00C44B40 (with `CPKArray::RemoveAll` 0x00C61C50) for `CEmitterClearCellsVisitor::Visit` 0x00C36240. Each has exactly one caller in Fable.exe, no table holds one of them, and the member offsets are those of the shared classes: the range at +0x44 and the cube at +0x4C, the cell array at +0x80. The two visitors no longer cast their argument to a local class.
 
 ## Names
 
@@ -131,12 +132,16 @@ Renamed functions of the kit:
 - 0x00C373A0 `CGridBeginVisitor::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c373a0@T@@QAEPAXI@Z`)
 - 0x00C373D0 `CGridEndVisitor::~CGridEndVisitor` (at HEAD `??1T@@QAE@XZ`)
 - 0x00C373E0 `CGridEndVisitor::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C361F0 `CResourceWorld::SetOrigin` (at HEAD `?Resize@Ctx@@QAEXJ@Z`)
+- 0x00C44B40 `CAmbientEmitter::ClearCells` (at HEAD `?Method_00c44b40@CObject_00c44b40@@QAEXXZ`)
+- 0x00C457E0 `CAmbientCube::ResetDistances` (at HEAD `?NewFractalData@CFractal@@QAEXPAUCFractalSource_00c457e0@@@Z`)
+- 0x00C61C50 `CPKArray::RemoveAll` (at HEAD `?M@C00c61c50@@QAEXXZ`)
 
 ## Headers
 
-New: libpk/CGridCursorVisitors.h and libpk/CResourceWorldVisitor.h.
+New: libpk/CGridCursorVisitors.h. The base of its visitors, libpk/CResourceWorldVisitor.h, came with C_PKTABLES_1.
 
-Changed, by switches that are off by default: libpk/CItem.h gets FABLE_RETAIL_CITEM_ITEM_CTORS (the constructors declared), FABLE_RETAIL_CITEM_ITEM_DTORS (the destructors declared, for the files of the deleting destructors) and FABLE_RETAIL_CITEM_EMIT_VFTABLE (the constructor that the helpers use). libpk/CGridCursor.h gets FABLE_RETAIL_CGRIDCURSOR_VISITORS.
+Changed, by switches that are off by default: libpk/CItem.h gets FABLE_RETAIL_CITEM_ITEM_CTORS (the constructors declared), FABLE_RETAIL_CITEM_ITEM_DTORS (the destructors declared, for the files of the deleting destructors) and FABLE_RETAIL_CITEM_EMIT_VFTABLE (the constructor that the helpers use). libpk/CGridCursor.h gets FABLE_RETAIL_CGRIDCURSOR_VISITORS. libpk/CEmitterVisitors.h gets FABLE_RETAIL_EMITTER_DEACTIVATE_DTOR_DECL and libpk/CAmbientEmitterVisitors.h gets FABLE_RETAIL_EMITTER_CLEARCELLS_DTOR_DECL (the destructor declared, for the one file that defines it). engine/CAmbientCube.h gets FABLE_RETAIL_AMBIENT_CUBE_RESETDISTANCES, libpk/CResourceLists.h FABLE_RETAIL_CRESOURCEWORLD_SETORIGIN and libpk/CAmbientEvent.h FABLE_RETAIL_AMBIENT_EMITTER_CLEARCELLS (one function declared each, two in the last).
 
 The kit uses headers of C_PKTABLES_1, C_PKLISTS_1, C_PKLISTS_2 and C_PKTABLES_3, which land before it.
 
@@ -144,7 +149,7 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 
 ## Compiler flags
 
-11 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before): 0x00C2BEE0, 0x00C2BEF0, 0x00C36730, 0x00C36740, 0x00C36D60, 0x00C37360, 0x00C37370, 0x00C37390, 0x00C373A0, 0x00C373D0, 0x00C373E0.
+11 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C2BEE0, 0x00C2BEF0, 0x00C36730, 0x00C36740, 0x00C36D60, 0x00C37360, 0x00C37370, 0x00C37390, 0x00C373A0, 0x00C373D0, 0x00C373E0.
 
 All of them are thin rows of a file that has the flags /O2 /Oy /W3 /EHsc at HEAD, and they get the flags of that file. None of the rows has an EH frame of its own.
 
@@ -156,7 +161,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flag,
 
 ## Callers
 
-@@OPENC@@
+OPEN_CALLERS.tsv names two landed callers outside the kit that bind another name for functions of this kit. All of these names stood there at HEAD, and no home had them. `CFactory::Create` 0x00C1EFC0 calls the twelve item constructors by names of its own (`CFactoryProduct_10101` and others); it needs the classes of libpk/CItem.h and is a row for a names kit. 0x00C14DD0 calls `CInstanceRegistry::Update` 0x00C2BCA0 through a local class; it is a row for a names kit as well.
 
 ## Thin rows
 
@@ -174,6 +179,50 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C37360, 0x00C37370 of 0x00C36DB0
 - 0x00C36D60, 0x00C37390, 0x00C373A0 of 0x00C36E00
 - 0x00C373D0, 0x00C373E0 of 0x00C36E50
+
+## Unwind code: LEAFEQ_SITE.tsv
+
+LEAFEQ_SITE.tsv has 5 lines for 5 unwind rows of 5 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 5 lines are 5 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
+
+**0x00C1FCC0, CNamedRowItem::CNamedRowItem.** Name at HEAD: `??1CDestructible@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x012127E3 | 0x00C1ED80 | `CItem::~CItem` | yes |
+| 2 | 0x012127EB | 0x00C1F550 | `CHashedRowItem::~CHashedRowItem` | no |
+| | the unwind rows, each with its number of lines | 0x012127E8: 1 | | |
+
+**0x00C1FD60, CNamedListItem::CNamedListItem.** Name at HEAD: `??1CDestructible@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01212803 | 0x00C1ED80 | `CItem::~CItem` | yes |
+| 2 | 0x0121280B | 0x00C1F5A0 | `CHashedListItem::~CHashedListItem` | no |
+| | the unwind rows, each with its number of lines | 0x01212808: 1 | | |
+
+**0x00C1FE00, CNamedTableItem::CNamedTableItem.** Name at HEAD: `??1CDestructible@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01212823 | 0x00C1ED80 | `CItem::~CItem` | yes |
+| 2 | 0x0121282B | 0x00C1F5F0 | `CHashedTableItem::~CHashedTableItem` | no |
+| | the unwind rows, each with its number of lines | 0x01212828: 1 | | |
+
+**0x00C20150, CNamedListItem::~CNamedListItem.** Name at HEAD: `??1CBase@@UAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x012128C3 | 0x00C1F5A0 | `CHashedListItem::~CHashedListItem` | no |
+| 2 | 0x012128CB | 0x00C1ED80 | `CItem::~CItem` | yes |
+| | the unwind rows, each with its number of lines | 0x012128C0: 1 | | |
+
+**0x00C201D0, CNamedTableItem::~CNamedTableItem.** Name at HEAD: `??1CBase@@UAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x012128E3 | 0x00C1F5F0 | `CHashedTableItem::~CHashedTableItem` | no |
+| 2 | 0x012128EB | 0x00C1ED80 | `CItem::~CItem` | yes |
+| | the unwind rows, each with its number of lines | 0x012128E0: 1 | | |
 
 ## Proof
 
@@ -195,11 +244,11 @@ These rows include the file that emits their function, and have no code of their
 
 **LEFT.tsv.** @@LEFTX@@
 
-**Open work.** 0x00C44B40, which 0x00C36240 calls for each emitter, and 0x00C361F0, which 0x00C36C90 calls, still have stand-in names as at HEAD.
+**Open work.** One object has two landed names: `CResourceWorld` (its constructor 0x00C364A0) and `CAmbientZone` (`Restart` 0x00C36480 and others). 0x00C36C80 casts from the one to the other, as at HEAD; that is naming work for a later kit.
 
 **Not checked.** The game was not run.
 
 ## Landing
 
-- Queue subject: land: the item classes and the grid visitors of the audio library write whole class tables, 87 rows
-- Body: 87 rows, 54 of them edited. The item classes of the event scripts and the visitors of the grid cursor, the ambient zone and the instance registry of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 11 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the item classes and the grid visitors of the audio library write whole class tables, 91 rows
+- Body: 91 rows, 58 of them edited. The item classes of the event scripts and the visitors of the grid cursor, the ambient zone and the instance registry of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 11 rows get the /EHsc flag of the file they stand in.

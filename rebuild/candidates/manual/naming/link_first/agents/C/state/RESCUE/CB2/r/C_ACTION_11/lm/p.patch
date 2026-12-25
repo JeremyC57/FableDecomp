@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_CCreatureActionSitDown_008ab9d0.cpp b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_CCreatureActionSitDown_008ab9d0.cpp
-index 5671925..19ecd28 100644
+index 5671925..284a524 100644
 --- a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_CCreatureActionSitDown_008ab9d0.cpp
 +++ b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_CCreatureActionSitDown_008ab9d0.cpp
 @@ -1,59 +1,41 @@
@@ -96,7 +96,7 @@ index 5671925..19ecd28 100644
 +}
 +
 +namespace {
-+void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 +}
 diff --git a/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp b/rebuild/src/compiled/00/8a/unattributed_CPhysicsMeshInfoDerived008abaa0_008abaa0.cpp
 index 4e57099..929751b 100644
@@ -221,7 +221,7 @@ index 5e149d7..162639c 100644
 +// Unit (account C, 2026-12-25): the file of 0x008AB9D0, whose object emits the class table and with it this function (no code of its own).
 +#include "../src/compiled/00/8a/CCreatureActionSitDown_CCreatureActionSitDown_008ab9d0.cpp"
 diff --git a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
-index 5222879..fa22b59 100644
+index 5222879..fc28572 100644
 --- a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
 +++ b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
 @@ -8,31 +8,36 @@
@@ -285,7 +285,7 @@ index 5222879..fa22b59 100644
 +}
 +
 +namespace {
-+void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 +}
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionSummonerSummonOutOf_CCreatureActionSummonerSummonOutOf_008cbd50.cpp b/rebuild/src/compiled/00/8c/CCreatureActionSummonerSummonOutOf_CCreatureActionSummonerSummonOutOf_008cbd50.cpp
 index 7f3daf3..11cbed7 100644
@@ -344,7 +344,7 @@ index 7f3daf3..11cbed7 100644
 \ No newline at end of file
 +}
 diff --git a/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp b/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp
-index ea98299..0280872 100644
+index ea98299..bc141b8 100644
 --- a/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp
 +++ b/rebuild/src/compiled/00/8c/CCreatureActionSummonerLightningOrbInto_CCreatureActionSummonerLightningOrbInto_008cbd90.cpp
 @@ -1,4 +1,5 @@
@@ -353,10 +353,11 @@ index ea98299..0280872 100644
  // Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
  // Retail: Fable.exe (TLC, VC7.1) function @ 0x008CBD90, length 116 bytes (+ int3 padding).
  // Callees: CCombatActionBase::CCombatActionBase(CThingCreatureBase*, CThing*, long, const CSoundPair&) @ 0x00857F30, CBaseIntelligentPointer::CBaseIntelligentPointer
-@@ -8,37 +9,33 @@
+@@ -7,38 +8,34 @@
+ // "CTCInGameMenu::SetPDef" label is propagated), CCharString::~CCharString @ 0x0099EAE0. Own vtable 0x012830EC (rtti-vtables.tsv).
  // Shape: `ret 8`; the landed 0x008CBCF0 constructor shape (sound-pair temporary zeroed from eax, a scoped named CCharString in the 8-byte frame)
  // plus the default-constructed intelligent pointer member, whose vtable store is scheduled after the string constructor's pushes.
- // The PDB header (CCreatureAction_SummonerLightningOrbInto.h) flattens the base; modelled locally (CCombatActionBase is 0x114 bytes in retail).
+-// The PDB header (CCreatureAction_SummonerLightningOrbInto.h) flattens the base; modelled locally (CCombatActionBase is 0x114 bytes in retail).
 -#include "fable_string.h"
 -class CThingCreatureBase;
 -class CThing;
@@ -367,6 +368,7 @@ index ea98299..0280872 100644
 -};
 -class CBaseObject;
 -class CBaseObjectPointer;
++// CCombatActionBase is 0x114 bytes in retail.
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
@@ -1333,14 +1335,25 @@ index e750834..aa53ec5 100644
 +// Unit (account C, 2026-12-25): the file of 0x008DFEF0, which expands this constructor; it is written in the class, so its object holds this copy too (no code of its own).
 +#include "../src/compiled/00/8d/NCreatureModeCModeSummonerDie_FrameUpdate_008dfef0.cpp"
 diff --git a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleIdle_Update_009250f0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleIdle_Update_009250f0.cpp
-index 657467e..aec08c7 100644
+index 657467e..8bdbce8 100644
 --- a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleIdle_Update_009250f0.cpp
 +++ b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleIdle_Update_009250f0.cpp
-@@ -20,36 +20,32 @@
+@@ -12,44 +12,40 @@
+ // across the action's destructor, and zeroes the CSoundPair() temporary from eax BEFORE the pushes inside the
+ // loop (the TentacleRise twin 0x00925170 stores immediates after them). The action is the TentacleRise shape:
+ // inline derived constructor over the out-of-line CCombatActionBase(creature, 0x32, CSoundPair()), base destructor.
+-// Frame 0x11c = sound pair 8 + action 0x114. No engine header for the action classes: local model.
++// Frame 0x11c = sound pair 8 + action 0x114. Action class: engine/CCreatureAction_TentacleIdle.h.
+ // Naming (NF457, r454b unit with 0x008CF920): the in-class CCreatureAction_TentacleIdle constructor takes `CThingCreatureBase&`, ??0CCreatureAction_TentacleIdle@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb spells it (the out-of-line row 0x008CF920); it stays inline here (retail expands it), so the object is unchanged.
+ // NF473 (r467b / r469c respell, unit with the ctor and ??_G of CAIStateGroup_KrakenTentacleIdle): the self is the PDB spelling
+ //   ?Update@CAIStateGroup_KrakenTentacleIdle@@MAEXXZ (Ego_r.pdb + FableWin.pdb name sets; protected virtual, slot 12 of the RTTI .?AVCAIStateGroup_KrakenTentacleIdle@@
+ //   vftable, its only retail reference), was the non-virtual ?Update@CAIStateGroup_KrakenTentacleIdle@@QAEXXZ. The base comes from the shared header
  //   engine/CAIStateGroupBase.h (was a local model; same callee spellings); no engine header exists for CAIStateGroup_KrakenTentacleIdle, so the class is
- //   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
- //   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
+-//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
+-//   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
 -#include "engine/fable_ai_action_enums.h"
++//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local
++//   CAIBrain model. Retail expands the action constructor, so this object writes the table of the action class.
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies of the action classes; the class table has retail's whole list.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
@@ -1396,14 +1409,25 @@ index 657467e..aec08c7 100644
  class CAIBrain { public:
      unsigned char _pad[0x18];
 diff --git a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleRise_Update_00925170.cpp b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleRise_Update_00925170.cpp
-index 816cd5b..09143e9 100644
+index 816cd5b..5f4ffeb 100644
 --- a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleRise_Update_00925170.cpp
 +++ b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleRise_Update_00925170.cpp
-@@ -18,36 +18,34 @@
+@@ -10,44 +10,42 @@
+ // inline constructor forwards (creature, 0xfa, CSoundPair()) to the out-of-line base (the CSoundPair temporary is
+ // zeroed with immediates in its frame slot between the pushes) and stores the derived vtable after the base call
+ // (scheduled between the PerformActionAndWait pushes); its implicit destructor is the base destructor.
+-// Frame 0x11c = sound pair 8 + action 0x114. No engine header for the action classes: local model.
++// Frame 0x11c = sound pair 8 + action 0x114. Action class: engine/CCreatureAction_TentacleRise.h.
+ // Naming (NF457, r454b unit with 0x00925250): the in-class CCreatureAction_TentacleRise constructor takes `CThingCreatureBase&`, ??0CCreatureAction_TentacleRise@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb spells it (the out-of-line row 0x00925250); it stays inline here (retail expands it), so the object is unchanged.
+ // NF473 (r467b / r469c respell, unit with the ctor and ??_G of CAIStateGroup_KrakenTentacleRise): the self is the PDB spelling
+ //   ?Update@CAIStateGroup_KrakenTentacleRise@@MAEXXZ (Ego_r.pdb + FableWin.pdb name sets; protected virtual, slot 12 of the RTTI .?AVCAIStateGroup_KrakenTentacleRise@@
+ //   vftable, its only retail reference), was the non-virtual ?Update@CAIStateGroup_KrakenTentacleRise@@QAEXXZ. The base comes from the shared header
  //   engine/CAIStateGroupBase.h (was a local model; same callee spellings); no engine header exists for CAIStateGroup_KrakenTentacleRise, so the class is
- //   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
- //   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
+-//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
+-//   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
 -#include "engine/fable_ai_action_enums.h"
++//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local
++//   CAIBrain model. Retail expands the action constructor, so this object writes the table of the action class.
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies of the action classes; the class table has retail's whole list.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT
@@ -1461,14 +1485,25 @@ index 816cd5b..09143e9 100644
  class CAIBrain { public:
      unsigned char _pad[0x18];
 diff --git a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleAttack_Update_009251e0.cpp b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleAttack_Update_009251e0.cpp
-index c07c034..93b9234 100644
+index c07c034..c1822b9 100644
 --- a/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleAttack_Update_009251e0.cpp
 +++ b/rebuild/src/compiled/00/92/CAIStateGroupKrakenTentacleAttack_Update_009251e0.cpp
-@@ -18,37 +18,34 @@
+@@ -10,45 +10,42 @@
+ // inline constructor forwards (creature, 0x96, CSoundPair()) to the out-of-line base (the CSoundPair temporary is
+ // zeroed with immediates in its frame slot between the pushes) and stores the derived vtable after the base call
+ // (scheduled between the PerformActionAndWait pushes); its implicit destructor is the base destructor.
+-// Frame 0x120 = sound pair 8 + action 0x118 (one more dword than TentacleRise, no constructor code). No engine header for the action classes: local model.
++// Frame 0x120 = sound pair 8 + action 0x118 (one more dword than TentacleRise, no constructor code). Action class: engine/CCreatureAction_TentacleStrikeInto.h.
+ // Naming (NF457, r454b unit with 0x009252C0): the in-class CCreatureAction_TentacleStrikeInto constructor takes `CThingCreatureBase&`, ??0CCreatureAction_TentacleStrikeInto@@QAE@AAVCThingCreatureBase@@@Z as FableWin.pdb spells it (the out-of-line row 0x009252C0); it stays inline here (retail expands it), so the object is unchanged.
+ // NF473 (r467b / r469c respell, unit with the ctor and ??_G of CAIStateGroup_KrakenTentacleAttack): the self is the PDB spelling
+ //   ?Update@CAIStateGroup_KrakenTentacleAttack@@MAEXXZ (Ego_r.pdb + FableWin.pdb name sets; protected virtual, slot 12 of the RTTI .?AVCAIStateGroup_KrakenTentacleAttack@@
+ //   vftable, its only retail reference), was the non-virtual ?Update@CAIStateGroup_KrakenTentacleAttack@@QAEXXZ. The base comes from the shared header
  //   engine/CAIStateGroupBase.h (was a local model; same callee spellings); no engine header exists for CAIStateGroup_KrakenTentacleAttack, so the class is
- //   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
- //   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
+-//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local CSoundPair / CCreatureActionBase / CCombatActionBase /
+-//   action / CAIBrain models (retail inlines the action ctor, so the TU stores the action vftable; the full header classes are a separate port).
 -#include "engine/fable_ai_action_enums.h"
++//   declared as its ctor row declares it. Header debt kept (unchanged HEAD text): the local
++//   CAIBrain model. Retail expands the action constructor, so this object writes the table of the action class.
 +// Class (account C, 2026-12-25): the shared headers in place of the local copies of the action classes; the class table has retail's whole list.
 +#define FABLE_RETAIL_CCHARSTRING
 +#define FABLE_RETAIL_BASE_OBJECT

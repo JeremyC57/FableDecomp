@@ -1,0 +1,9 @@
+01215374	It destroys the CAmbientEventList at +0x20 (0x00C456B0).
+0121537f	It destroys the PKCTRUnkeyedList<CSoundResource> part of the member under construction (0x00C452C0).
+01215387	It destroys the CAmbientSoundList at +0x50 (0x00C45750).
+01215392	It destroys the CPKArray at +0x80 (0x00C61BD0).
+012153b5	It destroys the CAmbientEventList at +0x20 (0x00C456B0).
+012153c0	It destroys the CAmbientSoundList at +0x50 (0x00C45750).
+012153cb	It destroys the CPKArray at +0x80 (0x00C61BD0).
+0121558a	It destroys the CRegionNodeList at +0x04 (0x00C46D30).
+01215595	It destroys the PKCTRKeyedList<SRegionNode, SRegionLookupKey, &SRegionNode::GetKey> at +0x00 (0x00C46AE0).

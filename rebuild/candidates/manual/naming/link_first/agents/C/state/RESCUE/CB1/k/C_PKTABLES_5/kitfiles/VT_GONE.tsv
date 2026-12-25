@@ -30,3 +30,11 @@ address	head_table	emitter	emitter_table
 00c37360	??_7T@@6B@	00c37360	??_7CResourceWorldVisitor@@6B@
 00c37390	??_7T@@6B@	00c37390	??_7CResourceWorldVisitor@@6B@
 00c373d0	??_7T@@6B@	00c373d0	??_7CResourceWorldVisitor@@6B@
+00c1f720	??_7CVtable_012b3498_Base@@6B@	00c1f720	??_7CItem@@6B@
+00c1f7e0	??_7CVtable_012b34bc_Base@@6B@	00c1f7e0	??_7CItem@@6B@
+00c1f8a0	??_7CVtable_012b34e0_Base@@6B@	00c1f8a0	??_7CItem@@6B@
+00c1f960	??_7CVtable_012b3504_Base@@6B@	00c1f960	??_7CItem@@6B@
+00c1fa20	??_7CVtable_012b3528_Base@@6B@	00c1fa20	??_7CItem@@6B@
+00c1fb00	??_7CVtable_012b354c_Base@@6B@	00c1fb00	??_7CItem@@6B@
+00c1fbe0	??_7CVtable_012b3570_Base@@6B@	00c1fbe0	??_7CItem@@6B@
+00c36e00	??_7CVtable_012b51d0@@6B@	00c36e00	??_7CGridBeginVisitor@@6B@

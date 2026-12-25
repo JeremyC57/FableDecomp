@@ -1,0 +1,14 @@
+caller	home	name_bound_now	new_name_of_home	later_kit
+00c1efc0	00c1f640	??0CFactoryProduct_10102@@QAE@J@Z	??0CHashedItem@@QAE@K@Z	a names kit after the table kits
+00c1efc0	00c1f720	??0CFactoryProduct_10101@@QAE@J@Z	??0CKeyedItem@@QAE@J@Z	a names kit after the table kits
+00c1efc0	00c1f7e0	??0CFactoryProduct_20101@@QAE@J@Z	??0CKeyedRowItem@@QAE@J@Z	a names kit after the table kits
+00c1efc0	00c1f8a0	??0CFactoryProduct_10201@@QAE@J@Z	??0CKeyedListItem@@QAE@J@Z	a names kit after the table kits
+00c1efc0	00c1f960	??0CFactoryProduct_20201@@QAE@J@Z	??0CKeyedTableItem@@QAE@J@Z	a names kit after the table kits
+00c1efc0	00c1fa20	??0CFactoryProduct_20102@@QAE@J@Z	??0CHashedRowItem@@QAE@K@Z	a names kit after the table kits
+00c1efc0	00c1fb00	??0CFactoryProduct_10202@@QAE@J@Z	??0CHashedListItem@@QAE@K@Z	a names kit after the table kits
+00c1efc0	00c1fbe0	??0CFactoryProduct_20202@@QAE@J@Z	??0CHashedTableItem@@QAE@K@Z	a names kit after the table kits
+00c1efc0	00c1fcc0	??0CFactoryProduct_20103@@QAE@JJ@Z	??0CNamedRowItem@@QAE@ABVCString@@K@Z	a names kit after the table kits
+00c1efc0	00c1fd60	??0CFactoryProduct_10203@@QAE@JJ@Z	??0CNamedListItem@@QAE@ABVCString@@K@Z	a names kit after the table kits
+00c1efc0	00c1fe00	??0CFactoryProduct_20203@@QAE@JJ@Z	??0CNamedTableItem@@QAE@ABVCString@@K@Z	a names kit after the table kits
+00c1efc0	00c20230	??0CFactoryProduct_10103@@QAE@JJ@Z	??0CNamedItem@@QAE@ABVCString@@K@Z	a names kit after the table kits
+00c14dd0	00c2bca0	?Update@CSecond_00c14dd0@@QAEXXZ	?Update@CInstanceRegistry@@QAEXXZ	a names kit after the table kits

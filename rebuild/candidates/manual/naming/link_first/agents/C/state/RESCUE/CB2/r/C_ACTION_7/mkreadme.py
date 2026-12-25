@@ -84,11 +84,14 @@ The constructor, the copy constructor, the deleting destructor and Clone of thes
 
 **Right name against the old home name.** The rows with a target call the constructor of CCombatActionBase 0x00857F30 by its PDB name `??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@AAVCThing@@JABVCSoundPair@@@Z`. The home still has an old name; C_SIG_4 gives it this one.
 
+**Three landed rows run with the kit.** 0x008C5C60, 0x008E6E50 and 0x00962A10 are thin rows of three files that the kit changes (0x008C4E20, 0x008E68E0, 0x00962990). Their own texts stay as they are, and their functions keep Fable.exe's bytes. So the checks below count 83 rows, not 80.
+
 **Tests.** No test changes. Every row's test was run with the new text and passes.
 
 **Comments.** Comment lines in the rows of the kit that described the old local class, or said that the rest of the table is missing, are corrected.
 [open]
-- The other tables of the group ACTION are in C_ACTION_1, C_ACTION_2, C_ACTION_3, C_ACTION_5, C_ACTION_6, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
+- 0x0094E5F0, the constructor of CCreatureAction_TrollGroundPound, keeps its name. 0x009624D0 calls it by a made-up one, `??0CCombatAction_StabThing@@QAE@PAVCThingCreatureBase@@PAVCThing@@@Z`, as at HEAD. That row waits for a name kit.
+- The other tables of the group ACTION are in C_ACTION_1 to C_ACTION_3, C_ACTION_5, C_ACTION_6, C_ACTION_8 to C_ACTION_11, C_JACKRUSH_1, C_NYMPH_1, C_KRAKEN_1, C_SUMMONER_1 and in the kits of the other builders.
 [subject]
 land: {n} creature-action class tables have their whole list of functions
 [body]

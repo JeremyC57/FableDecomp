@@ -10,4 +10,4 @@ G=S+'/research/gs/'; A=open(G+K+'.txt').read().split(); lib.cat()
 with ThreadPoolExecutor(3) as x: r=list(x.map(lambda a:(a,lib.cc(lib.src(a),G+K+'/%s.obj'%a,lib.flags(a))[0]),A))
 print(K,'rows',len(A),'not compiled',[a for a,c in r if c])
 P
-python3 $L/uc_count.py $O $O.txt > $O.out; echo "exit $? equal used $(grep -c '^EQUAL.* USED$' $O.out), equal unused $(grep -c '^EQUAL.* unused$' $O.out), used and different: $(grep -c 'USED by' $O.out)"; grep "USED by" $O.out | cut -c1-260; rm -rf $O
+python3 $L/uc_count.py $O $O.txt > $O.out; R=$?; grep -q '^READ ALL' $O.out || echo 'INCOMPLETE: the reader broke off, the numbers below say nothing'; echo "exit $R equal used $(grep -c '^EQUAL.* USED$' $O.out), equal unused $(grep -c '^EQUAL.* unused$' $O.out), used and different: $(grep -c 'USED by' $O.out)"; grep "USED by" $O.out | cut -c1-260; rm -rf $O

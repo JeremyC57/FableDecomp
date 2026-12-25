@@ -86,6 +86,7 @@ address	head_table	emitter	emitter_table
 00c45700	??_7CVtable_012b7ce8@@6B@	00c45700	??_7CAmbientSoundList@@6B@
 00c45750	??_7CVtable_012b7ce8@@6B@	00c45750	??_7CAmbientSoundList@@6B@
 00c45750	??_7CBase_012b1ab0@@6B@	00c45750	??_7CTypedListBase@@6B@
+00c478d0	??_7T@@6B@	00c478d0	??_7CTypedListBase@@6B@
 00c47db0	??_7CVtable_012b7fd0@@6B@	00c47db0	??_7CAmbientChannelList@@6B@
 00c47e00	??_7CVtable_012b7fd0@@6B@	00c47e00	??_7CAmbientChannelList@@6B@
 00c47e00	??_7CBase_012b1ab0@@6B@	00c47e00	??_7CTypedListBase@@6B@

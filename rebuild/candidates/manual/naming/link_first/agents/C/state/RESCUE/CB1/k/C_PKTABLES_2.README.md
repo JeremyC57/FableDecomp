@@ -68,6 +68,49 @@ Rows of the audio library outside this kit still write 0x012B1AB0 with one slot.
 - **`StreamReader::Open`** (0x00C426C0) is slot 1 of 0x012B4F9C. At HEAD it was `CCompressorZlib::SetStreamInput`; the class is that of libpk/CPKRiffReader.h.
 - **`CBankProcessor`** (0x00C2E0C0, 0x00C2E140) has the maps `CDriverIndexMap` and `CSampleIndexMap` of libpk/CIndexNodeLists.h as members. `CBankData` is a struct in the name of the constructor, as in the shared header and in its caller 0x00C16CE0.
 
+## The constructors and destructors of the list classes
+
+13 constructors and 13 destructors of the list classes go from strong to pick-any (HOME_CHANGE.tsv; on the MAY list by A's answer of 2026-12-25 18:41 UTC). They are inline functions of the shared headers. Fable.exe has them expanded in the constructor or destructor of the object that owns the list:
+
+| Constructor | Class | Table | In Fable.exe |
+|---|---|---|---|
+| 0x00C25230 | CPooledResourceList | 0x012B3EC8 | expanded in 0x00C222D0; no caller |
+| 0x00C252D0 | CSoundControlList | 0x012B3F10 | called by 0x00C222D0 only |
+| 0x00C25370 | CEventSampleList | 0x012B3F58 | called by 0x00C222D0 only |
+| 0x00C25410 | CEventPriorityList | 0x012B3AC8 | called by 0x00C222D0 only |
+| 0x00C25460 | CListeningEventList | 0x012B3B10 | called by 0x00C222D0 only |
+| 0x00C254B0 | CPlaybackPriorityList | 0x012B3B58 | called by 0x00C222D0 only |
+| 0x00C25500 | CCachedBufferList | 0x012B3BA8 | expanded in 0x00C222D0; no caller |
+| 0x00C25550 | CIdleBufferList | 0x012B3860 | expanded in 0x00C222D0; no caller |
+| 0x00C255A0 | CBusyBufferList | 0x012B38A8 | expanded in 0x00C222D0; no caller |
+| 0x00C255F0 | CLoadingBufferList | 0x012B38F0 | expanded in 0x00C222D0; no caller |
+| 0x00C30450 | CDriverRecordList | 0x012B4B90 | expanded in 0x00C305E0; no caller |
+| 0x00C304A0 | CEventRecordList | 0x012B4BD8 | expanded in 0x00C306D0; no caller |
+| 0x00C3B580 | CSampleIndexList | 0x012B5650 | expanded in 0x00C3B180; no caller |
+
+| Destructor | Class | Table | Expanded in | Callers in Fable.exe (address of the call or jump) |
+|---|---|---|---|---|
+| 0x00C22EF0 | CIdleBufferList | 0x012B3860 | 0x00C22520 | the deleting destructor (0x00C234D3); unwind code 0x01212C55, 0x01212D9F |
+| 0x00C23120 | CBusyBufferList | 0x012B38A8 | 0x00C22520 | the deleting destructor (0x00C234F3); unwind code 0x01212C6B, 0x01212DAD |
+| 0x00C23280 | CLoadingBufferList | 0x012B38F0 | 0x00C22520 | the deleting destructor (0x00C23513); unwind code 0x01212C81, 0x01212DBB |
+| 0x00C24520 | CEventPriorityList | 0x012B3AC8 | 0x00C22520 | the deleting destructor (0x00C24BE3); unwind code 0x01212BD5, 0x01212BE3, 0x01212BF1, 0x01212D2F, 0x01212D3D, 0x01212D4B |
+| 0x00C24680 | CListeningEventList | 0x012B3B10 | 0x00C22520 | the deleting destructor (0x00C24C03); unwind code 0x01212BFF, 0x01212D59 |
+| 0x00C247E0 | CPlaybackPriorityList | 0x012B3B58 | 0x00C22520 | the deleting destructor (0x00C24C23); unwind code 0x01212C29, 0x01212D83 |
+| 0x00C249E0 | CCachedBufferList | 0x012B3BA8 | 0x00C22520 | the deleting destructor (0x00C24C43); unwind code 0x01212C3F, 0x01212D91 |
+| 0x00C25280 | CPooledResourceList | 0x012B3EC8 | 0x00C22520 | the deleting destructor (0x00C25643); unwind code 0x01212B55, 0x01212CAF |
+| 0x00C25320 | CSoundControlList | 0x012B3F10 | 0x00C22520 | the deleting destructor (0x00C25663); unwind code 0x01212BB9, 0x01212D13 |
+| 0x00C253C0 | CEventSampleList | 0x012B3F58 | 0x00C22520 | the deleting destructor (0x00C25683); unwind code 0x01212BC7, 0x01212D21 |
+| 0x00C30300 | CDriverRecordList | 0x012B4B90 | 0x00C30640 | the deleting destructor (0x00C303C3); unwind code 0x01213EDB, 0x01213EF3 |
+| 0x00C30350 | CEventRecordList | 0x012B4BD8 | 0x00C30730 | the deleting destructor (0x00C303E3); unwind code 0x01213F1B, 0x01213F33 |
+| 0x00C3B5D0 | CSampleIndexList | 0x012B5650 | 0x00C3B1D0 | the deleting destructor (0x00C3B623); unwind code 0x01214E15 |
+
+That they are inline functions, and not functions of one source file, shows in their order. 0x00C222D0 (`CSoundEventSet`) uses ten list constructors, and the ten stand in Fable.exe in exactly the order in which it uses them, expanded or called alike: 0x00C25230, 0x00C252D0, 0x00C25370, 0x00C25410, 0x00C25460, 0x00C254B0, 0x00C25500, 0x00C25550, 0x00C255A0, 0x00C255F0. The constructors that 0x00C2A8C0 (four) and 0x00C2BD90 (two) use stand in the order of use as well. The destructors of seven of the ten classes stand 0xB20 bytes and more before their constructors. A source file that defines both one after the other does not give that: the compiler wrote them on demand, from inline bodies. The class names are descriptive, each with its line in rebuild/oracles/descriptive_names.tsv.
+
+
+## The constructors and destructors of `CRecordList<T>`
+
+4 homes, 0x00C305E0, 0x00C30640, 0x00C306D0, 0x00C30730, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other two are rows of C_PKTABLES_3.
+
 ## Names
 
 libpk has no PDB record and no RTTI, so the names of its classes are descriptive; rebuild/oracles/descriptive_names.tsv has a line for each function. The template names come from C_PKLISTS_1, whose README says what they rest on. No address has two names, and no name stands on two addresses.
@@ -169,7 +212,7 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 
 ## Compiler flags
 
-42 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before): 0x00C227D0, 0x00C227E0, 0x00C227F0, 0x00C22EB0, 0x00C22EC0, 0x00C22ED0, 0x00C22EE0, 0x00C234D0, 0x00C234F0, 0x00C23510, 0x00C24310, 0x00C243C0, 0x00C24470, 0x00C24BE0, 0x00C24C00, 0x00C24C20, 0x00C24C40, 0x00C24DA0, 0x00C24F00, 0x00C25050, 0x00C25090, 0x00C250D0, 0x00C25110, 0x00C25150, 0x00C25190, 0x00C251D0, 0x00C25210, 0x00C25640, 0x00C25660, 0x00C25680, 0x00C2FBC0, 0x00C2FE10, 0x00C30140, 0x00C30290, 0x00C303C0, 0x00C303E0, 0x00C31E80, 0x00C31E90, 0x00C32040, 0x00C3B370, 0x00C3B560, 0x00C3B620.
+42 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C227D0, 0x00C227E0, 0x00C227F0, 0x00C22EB0, 0x00C22EC0, 0x00C22ED0, 0x00C22EE0, 0x00C234D0, 0x00C234F0, 0x00C23510, 0x00C24310, 0x00C243C0, 0x00C24470, 0x00C24BE0, 0x00C24C00, 0x00C24C20, 0x00C24C40, 0x00C24DA0, 0x00C24F00, 0x00C25050, 0x00C25090, 0x00C250D0, 0x00C25110, 0x00C25150, 0x00C25190, 0x00C251D0, 0x00C25210, 0x00C25640, 0x00C25660, 0x00C25680, 0x00C2FBC0, 0x00C2FE10, 0x00C30140, 0x00C30290, 0x00C303C0, 0x00C303E0, 0x00C31E80, 0x00C31E90, 0x00C32040, 0x00C3B370, 0x00C3B560, 0x00C3B620.
 
 All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
@@ -182,7 +225,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flag,
 
 ## Callers
 
-OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; R1_HEADERS_1 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.
+OPEN_CALLERS.tsv names one landed caller that binds another name for a function of this kit: 0x00C11D00, the constructor of `CSoundEventManager`, calls 0x00C222D0 as `CSoundEventSet::CSoundEventSet(float, float, float)`. It bound that name at HEAD; C_PKTABLES_4 rebuilds the row. All other callers are rows of the kit or unwind rows of its files.
 
 ## Thin rows
 
@@ -203,6 +246,92 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C2FE10, 0x00C30290, 0x00C30350, 0x00C303E0 of 0x00C304A0
 - 0x00C31E80, 0x00C31E90, 0x00C31F00, 0x00C32040 of 0x00C31F60
 - 0x00C3B370, 0x00C3B560, 0x00C3B5D0, 0x00C3B620 of 0x00C3B580
+
+## Unwind code: LEAFEQ_SITE.tsv
+
+LEAFEQ_SITE.tsv has 481 lines for 63 unwind rows of 3 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 481 lines are 18 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
+
+**0x00C222D0, CSoundEventSet::CSoundEventSet.** Name at HEAD: `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`, `??1CKeyedTreeBase@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01212B4D | 0x00C24310 | `PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::~PKCTRKeyedList` | yes |
+| 2 | 0x01212B55 | 0x00C25280 | `CPooledResourceList::~CPooledResourceList` | no |
+| 3 | 0x01212B60 | 0x00C23BA0 | `PKCFrallocStatic<CSoundEvent>::~PKCFrallocStatic` | no |
+| 4 | 0x01212B6B | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 5 | 0x01212B76 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 6 | 0x01212B81 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 7 | 0x01212B8F | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 8 | 0x01212B9D | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 9 | 0x01212BAB | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 10 | 0x01212BB9 | 0x00C25320 | `CSoundControlList::~CSoundControlList` | no |
+| 11 | 0x01212BC7 | 0x00C253C0 | `CEventSampleList::~CEventSampleList` | no |
+| 12 | 0x01212BD5 | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 13 | 0x01212BE3 | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 14 | 0x01212BF1 | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 15 | 0x01212BFF | 0x00C24680 | `CListeningEventList::~CListeningEventList` | no |
+| 16 | 0x01212C0D | 0x00C23FE0 | `PKCFrallocStatic<CCodaPlayback>::~PKCFrallocStatic` | no |
+| 17 | 0x01212C1B | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 18 | 0x01212C29 | 0x00C247E0 | `CPlaybackPriorityList::~CPlaybackPriorityList` | no |
+| 19 | 0x01212C31 | 0x00C22EE0 | `PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::~PKCTRKeyedList` | yes |
+| 20 | 0x01212C3F | 0x00C249E0 | `CCachedBufferList::~CCachedBufferList` | no |
+| 21 | 0x01212C47 | 0x00C227D0 | `PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::~PKCTRKeyedList` | yes |
+| 22 | 0x01212C55 | 0x00C22EF0 | `CIdleBufferList::~CIdleBufferList` | no |
+| 23 | 0x01212C5D | 0x00C227E0 | `PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::~PKCTRMultiKeyedList` | yes |
+| 24 | 0x01212C6B | 0x00C23120 | `CBusyBufferList::~CBusyBufferList` | no |
+| 25 | 0x01212C73 | 0x00C227F0 | `PKCTRUnkeyedList<CStreamBuffer>::~PKCTRUnkeyedList` | yes |
+| 26 | 0x01212C81 | 0x00C23280 | `CLoadingBufferList::~CLoadingBufferList` | no |
+| 27 | 0x01212C8F | 0x00C24240 | `PKCFrallocStatic<CSoundEventGroup>::~PKCFrallocStatic` | no |
+| 28 | 0x01212C9D | 0x00C287E0 | `PKCHandleBasedMemoryPool::~PKCHandleBasedMemoryPool` | no |
+| | the unwind rows, each with its number of lines | 0x01212B4A: 4, 0x01212B52: 4, 0x01212B5A: 4, 0x01212B65: 4, 0x01212B70: 4, 0x01212B7B: 4, 0x01212B86: 4, 0x01212B94: 4, 0x01212BA2: 4, 0x01212BB0: 4, 0x01212BBE: 4, 0x01212BCC: 4, 0x01212BDA: 4, 0x01212BE8: 4, 0x01212BF6: 4, 0x01212C04: 4, 0x01212C12: 4, 0x01212C20: 4, 0x01212C2E: 4, 0x01212C36: 4, 0x01212C44: 4, 0x01212C4C: 4, 0x01212C5A: 4, 0x01212C62: 4, 0x01212C70: 4, 0x01212C78: 4, 0x01212C86: 4, 0x01212C94: 4 | | |
+
+**0x00C22520, CSoundEventSet::~CSoundEventSet.** Name at HEAD: `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`, `??1CVSConstantBase@@UAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01212CAF | 0x00C25280 | `CPooledResourceList::~CPooledResourceList` | no |
+| 2 | 0x01212CBA | 0x00C23BA0 | `PKCFrallocStatic<CSoundEvent>::~PKCFrallocStatic` | no |
+| 3 | 0x01212CC5 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 4 | 0x01212CD0 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 5 | 0x01212CDB | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 6 | 0x01212CE9 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 7 | 0x01212CF7 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 8 | 0x01212D05 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 9 | 0x01212D13 | 0x00C25320 | `CSoundControlList::~CSoundControlList` | no |
+| 10 | 0x01212D21 | 0x00C253C0 | `CEventSampleList::~CEventSampleList` | no |
+| 11 | 0x01212D2F | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 12 | 0x01212D3D | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 13 | 0x01212D4B | 0x00C24520 | `CEventPriorityList::~CEventPriorityList` | no |
+| 14 | 0x01212D59 | 0x00C24680 | `CListeningEventList::~CListeningEventList` | no |
+| 15 | 0x01212D67 | 0x00C23FE0 | `PKCFrallocStatic<CCodaPlayback>::~PKCFrallocStatic` | no |
+| 16 | 0x01212D75 | 0x00C22A00 | `PKCFrallocStatic<PKCTRRedblackNode>::~PKCFrallocStatic` | no |
+| 17 | 0x01212D83 | 0x00C247E0 | `CPlaybackPriorityList::~CPlaybackPriorityList` | no |
+| 18 | 0x01212D91 | 0x00C249E0 | `CCachedBufferList::~CCachedBufferList` | no |
+| 19 | 0x01212D9F | 0x00C22EF0 | `CIdleBufferList::~CIdleBufferList` | no |
+| 20 | 0x01212DAD | 0x00C23120 | `CBusyBufferList::~CBusyBufferList` | no |
+| 21 | 0x01212DBB | 0x00C23280 | `CLoadingBufferList::~CLoadingBufferList` | no |
+| 22 | 0x01212DC9 | 0x00C24240 | `PKCFrallocStatic<CSoundEventGroup>::~PKCFrallocStatic` | no |
+| 23 | 0x01212DD1 | 0x00C227F0 | `PKCTRUnkeyedList<CStreamBuffer>::~PKCTRUnkeyedList` | yes |
+| 24 | 0x01212DD9 | 0x00C227E0 | `PKCTRMultiKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetUsers>::~PKCTRMultiKeyedList` | yes |
+| 25 | 0x01212DE1 | 0x00C227D0 | `PKCTRKeyedList<CStreamBuffer, unsigned long, &CStreamBuffer::GetLastUse>::~PKCTRKeyedList` | yes |
+| 26 | 0x01212DE9 | 0x00C22EE0 | `PKCTRKeyedList<CStreamBuffer, CSample*, &CStreamBuffer::GetSample>::~PKCTRKeyedList` | yes |
+| 27 | 0x01212DF1 | 0x00C22ED0 | `PKCTRMultiKeyedList<CCodaPlayback, unsigned long, &CCodaPlayback::GetPriority>::~PKCTRMultiKeyedList` | yes |
+| 28 | 0x01212DF9 | 0x00C22EC0 | `PKCTRKeyedList<CSoundEvent, CSampleRef, &CSoundEvent::GetSampleRef>::~PKCTRKeyedList` | yes |
+| 29 | 0x01212E01 | 0x00C22EB0 | `PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList` | yes |
+| 30 | 0x01212E09 | 0x00C22EB0 | `PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList` | yes |
+| 31 | 0x01212E11 | 0x00C22EB0 | `PKCTRMultiKeyedList<CSoundEvent, unsigned long, &CSoundEvent::GetPriority>::~PKCTRMultiKeyedList` | yes |
+| 32 | 0x01212E19 | 0x00C24470 | `PKCTRMultiKeyedList<CSoundEvent, CSoundSample*, &CSoundEvent::GetSample>::~PKCTRMultiKeyedList` | yes |
+| 33 | 0x01212E21 | 0x00C243C0 | `PKCTRKeyedList<CSoundControl, unsigned long, &CSoundControl::GetIndexSlot>::~PKCTRKeyedList` | yes |
+| 34 | 0x01212E29 | 0x00C24310 | `PKCTRKeyedList<CPooledResource, unsigned long, &CPooledResource::GetIndexSlot>::~PKCTRKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01212CAC: 11, 0x01212CB4: 11, 0x01212CBF: 11, 0x01212CCA: 11, 0x01212CD5: 11, 0x01212CE0: 11, 0x01212CEE: 11, 0x01212CFC: 11, 0x01212D0A: 11, 0x01212D18: 11, 0x01212D26: 11, 0x01212D34: 11, 0x01212D42: 11, 0x01212D50: 11, 0x01212D5E: 11, 0x01212D6C: 11, 0x01212D7A: 11, 0x01212D88: 11, 0x01212D96: 11, 0x01212DA4: 11, 0x01212DB2: 11, 0x01212DC0: 11, 0x01212DCE: 11, 0x01212DD6: 11, 0x01212DDE: 11, 0x01212DE6: 11, 0x01212DEE: 11, 0x01212DF6: 11, 0x01212DFE: 9, 0x01212E06: 9, 0x01212E0E: 9, 0x01212E16: 11, 0x01212E1E: 11, 0x01212E26: 11 | | |
+
+**0x00C3B1D0, CSampleIndexMap::~CSampleIndexMap.** Name at HEAD: `??1CContainerBase_00c3b1d0@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01214E15 | 0x00C3B5D0 | `CSampleIndexList::~CSampleIndexList` | no |
+| 2 | 0x01214E1D | 0x00C3B370 | `PKCTRKeyedList<SSampleIndexNode, unsigned long, &SSampleIndexNode::GetKey>::~PKCTRKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01214E12: 1 | | |
 
 ## Proof
 

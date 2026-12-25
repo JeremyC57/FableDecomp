@@ -45,7 +45,7 @@ D,K=sys.argv[1:]; key=lambda l:(l.split('\t')[0],l.split('\t')[-1]); rd=lambda f
 old={key(l) for l in rd('head.out')}; new=[l for l in rd('new.out') if key(l) not in old]; t=open(D+'/new.out').read()
 for l in open(D+'/pick.txt'):
     if l.startswith(('STALE','HEADER','NO HEAD','rows')): print(K,l.strip())
-if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read(): print(K,'READER FAILED')
+if 'Traceback' in open(D+'/new.err').read()+open(D+'/head.err').read() or 'READ ALL' not in t or 'READ ALL' not in open(D+'/head.out').read(): print(K,'READER FAILED')
 for l in new: print('NEWDIFF',l[:260])
 H='/tmp/claude-0/s/912842151751/scratchpad/lanes/CB2/r/%s/HAND0.tsv'%K; import os
 kn={q[2] for q in (l.rstrip('\n').split('\t') for l in open(H)) if len(q)>2 and q[1]!=q[2]} if os.path.exists(H) else set()   # CB1's kitname.sh: a differing copy under a name that the kit gives, at HEAD too

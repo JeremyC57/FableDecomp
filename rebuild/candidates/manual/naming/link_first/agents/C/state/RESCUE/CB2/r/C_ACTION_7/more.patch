@@ -1,3 +1,29 @@
+diff --git a/rebuild/include/engine/CCreatureAction_BanditKingLunge.h b/rebuild/include/engine/CCreatureAction_BanditKingLunge.h
+index 1073b65..5ec3987 100644
+--- a/rebuild/include/engine/CCreatureAction_BanditKingLunge.h
++++ b/rebuild/include/engine/CCreatureAction_BanditKingLunge.h
+@@ -15,7 +15,7 @@ public:
+     virtual void FinishAction();
+     virtual CCreatureActionBase* Clone() const;
+     virtual void Initialise();
+-    virtual bool IsToCauseRecoil() const;   // FableWin.pdb only
++    virtual bool IsToCauseRecoil() const;
+     virtual void OnAnimationLoaded();
+ #endif
+     CCreatureAction_BanditKingLunge(CThingCreatureBase& creature, CThing& target);   // 0x009619C0
+diff --git a/rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h b/rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h
+index 2c02914..9414b61 100644
+--- a/rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h
++++ b/rebuild/include/engine/CCreatureAction_BriarRoseShotFarInto.h
+@@ -19,7 +19,7 @@ public:
+ #ifdef FABLE_RETAIL_VT_CCREATUREACTION_BRIARROSESHOTFARINTO
+     // Opt-in (account C, 2026-12-25), off by default: virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
+     virtual CCreatureActionBase* Clone() const;
+-    virtual bool IsToFaceTarget() const;   // FableWin.pdb only
++    virtual bool IsToFaceTarget() const;
+ #endif
+ #ifdef FABLE_RETAIL_CCREATUREACTION_BRIARROSESHOTFARINTO_CTOR
+     // NF137 opt-in (2026-11-20, q5021, row 0x00956FE0): the two-creature constructor 0x00957170, Ego_r.pdb 0x0097BE30 + FableWin.pdb 0x02C02D20
 diff --git a/rebuild/include/engine/CCreatureAction_CastDivineWrathSpell.h b/rebuild/include/engine/CCreatureAction_CastDivineWrathSpell.h
 index 3f9dcab..7ab8ddd 100644
 --- a/rebuild/include/engine/CCreatureAction_CastDivineWrathSpell.h
@@ -549,7 +575,7 @@ index 60afc00..3837da9 100644
  class CCreatureAction_JackFloatUp {
 diff --git a/b/rebuild/include/engine/CCreatureAction_JackGetUp.h b/rebuild/include/engine/CCreatureAction_JackGetUp.h
 new file mode 100644
-index 0000000..7042f76
+index 0000000..c712b99
 --- /dev/null
 +++ b/rebuild/include/engine/CCreatureAction_JackGetUp.h
 @@ -0,0 +1,16 @@
@@ -564,7 +590,7 @@ index 0000000..7042f76
 +public:
 +    CCreatureAction_JackGetUp(CThingCreatureBase& creature);   // 0x008C3810
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool IsToEvadeAllHits() const;   // FableWin.pdb only
++    virtual bool IsToEvadeAllHits() const;
 +    virtual void FinishAction();
 +};
 +FABLE_STATIC_ASSERT(sizeof(CCreatureAction_JackGetUp) == 0x114);
@@ -844,7 +870,7 @@ index 6750d23..b18dcfa 100644
  #pragma pack(push, 1)
  class CCreatureAction_RemovePhysicalShieldSpell {
 diff --git a/rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h b/rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h
-index 49db7fd..8317386 100644
+index 49db7fd..b8e8b06 100644
 --- a/rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h
 +++ b/rebuild/include/engine/CCreatureAction_ScorpionChargeInto.h
 @@ -13,6 +13,13 @@
@@ -854,8 +880,8 @@ index 49db7fd..8317386 100644
 +#ifdef FABLE_RETAIL_VT_CCREATUREACTION_SCORPIONCHARGEINTO
 +    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool IsToFaceMovementDirection() const;   // FableWin.pdb only
-+    virtual bool IsToRetainSafeDistance() const;   // FableWin.pdb only
++    virtual bool IsToFaceMovementDirection() const;
++    virtual bool IsToRetainSafeDistance() const;
 +    virtual void FinishAction();
 +#endif
      CCreatureAction_ScorpionChargeInto(CThingCreatureBase& creature, CThing& target, float charge_distance);   // 0x008C4E20
@@ -1111,7 +1137,7 @@ index b919ced..bb81e00 100644
  #pragma pack(push, 1)
  class CCreatureAction_WaspQueenPrimaryAttack {
 diff --git a/rebuild/include/engine/CCreatureAction_WhisperSommersaultBackward.h b/rebuild/include/engine/CCreatureAction_WhisperSommersaultBackward.h
-index 5674958..a8b0aca 100644
+index 5674958..5c53a34 100644
 --- a/rebuild/include/engine/CCreatureAction_WhisperSommersaultBackward.h
 +++ b/rebuild/include/engine/CCreatureAction_WhisperSommersaultBackward.h
 @@ -4,6 +4,14 @@
@@ -1121,8 +1147,8 @@ index 5674958..a8b0aca 100644
 +#ifdef FABLE_RETAIL_VT_CCREATUREACTION_WHISPERSOMMERSAULTBACKWARD
 +    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool IsToEvadeAllHits() const;   // FableWin.pdb only
-+    virtual bool IsToFaceTarget() const;   // FableWin.pdb only
++    virtual bool IsToEvadeAllHits() const;
++    virtual bool IsToFaceTarget() const;
 +    virtual void Initialise();
 +    virtual void PerformAction();
 +#endif
@@ -1130,7 +1156,7 @@ index 5674958..a8b0aca 100644
  private:
      bool Landed;
 diff --git a/rebuild/include/engine/CCreatureAction_WhisperSommersaultForward.h b/rebuild/include/engine/CCreatureAction_WhisperSommersaultForward.h
-index 8bea596..aca597c 100644
+index 8bea596..225ac31 100644
 --- a/rebuild/include/engine/CCreatureAction_WhisperSommersaultForward.h
 +++ b/rebuild/include/engine/CCreatureAction_WhisperSommersaultForward.h
 @@ -4,6 +4,15 @@
@@ -1140,8 +1166,8 @@ index 8bea596..aca597c 100644
 +#ifdef FABLE_RETAIL_VT_CCREATUREACTION_WHISPERSOMMERSAULTFORWARD
 +    // Opt-in (account C, 2026-12-25), off by default: the virtual functions of the PDB class records; the class table then has retail's whole list. Declarations only.
 +    virtual CCreatureActionBase* Clone() const;
-+    virtual bool IsToEvadeAllHits() const;   // FableWin.pdb only
-+    virtual bool IsToFaceTarget() const;   // FableWin.pdb only
++    virtual bool IsToEvadeAllHits() const;
++    virtual bool IsToFaceTarget() const;
 +    virtual void FinishAction();
 +    virtual void Initialise();
 +    virtual void PerformAction();

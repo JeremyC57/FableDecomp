@@ -1,5 +1,5 @@
 diff --git a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
-index 5222879..fa22b59 100644
+index 5222879..fc28572 100644
 --- a/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
 +++ b/rebuild/src/compiled/00/8a/CCreatureActionSitDown_Clone_008ae2a0.cpp
 @@ -8,31 +8,36 @@
@@ -63,5 +63,5 @@ index 5222879..fa22b59 100644
 +}
 +
 +namespace {
-+void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
++void ReferenceDestructor(CCreatureAction_SitDown& action) { action.CCreatureAction_SitDown::~CCreatureAction_SitDown(); }   // Fidelity: scaffolding, not retail; unused: with it the compiler expands the implicit destructor in the deleting destructor, as Fable.exe has it
 +}

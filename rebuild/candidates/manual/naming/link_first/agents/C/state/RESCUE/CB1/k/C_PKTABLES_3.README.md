@@ -1,6 +1,6 @@
 # C_PKTABLES_3: the lists of the atmosphere system and the sound emitter write whole class tables
 
-Account C link-first kit, 183 rows. 109 are edited. The other 74 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
+Account C link-first kit, 185 rows. 111 are edited. The other 74 are unwind rows that include an edited file; only comment lines change in them: the first names the parent function by its present name, or a sentence says which object the code destroys. @@THINJOIN@@
 
 ## Why
 
@@ -14,7 +14,7 @@ Each table was read from Fable.exe, slot by slot; it ends before the first word 
 
 | Class | Table | Slots in Fable.exe | At HEAD | Now | Rows of the kit that write or store it |
 |---|---|---|---|---|---|
-| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C2A9B0 0x00C2ACD0 0x00C2ACE0 0x00C2ACF0 0x00C2B170 0x00C2B220 0x00C2B380 0x00C2B4E0 0x00C2B940 0x00C2BE10 0x00C2BFA0 0x00C2C0C0 0x00C2C170 0x00C2C4D0 0x00C2F970 0x00C302B0 0x00C30550 0x00C30940 0x00C30BD0 0x00C30E20 0x00C36590 0x00C368B0 0x00C36B00 0x00C37130 0x00C37460 0x00C37470 0x00C37DA0 0x00C38060 0x00C382B0 0x00C3AC40 0x00C3ADE0 0x00C3B040 0x00C45750 0x00C47E00 |
+| `CTypedListBase` | 0x012B1AB0 | 5 | 1 | 5 | 0x00C2A9B0 0x00C2ACD0 0x00C2ACE0 0x00C2ACF0 0x00C2B170 0x00C2B220 0x00C2B380 0x00C2B4E0 0x00C2B940 0x00C2BE10 0x00C2BFA0 0x00C2C0C0 0x00C2C170 0x00C2C4D0 0x00C2F970 0x00C302B0 0x00C30550 0x00C30940 0x00C30BD0 0x00C30E20 0x00C36590 0x00C368B0 0x00C36B00 0x00C37130 0x00C37460 0x00C37470 0x00C37DA0 0x00C38060 0x00C382B0 0x00C3AC40 0x00C3ADE0 0x00C3B040 0x00C45750 0x00C478D0 0x00C47E00 |
 | `CResourceSoundList` | 0x012B4268 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B220 0x00C2B990 |
 | `CResourceKeyIndex` | 0x012B42B0 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B380 0x00C2B9E0 |
 | `CResourceOwnerIndex` | 0x012B42F8 | 18 | 1 | 18 | 0x00C2A8C0 0x00C2A9B0 0x00C2B4E0 0x00C2BA30 |
@@ -63,7 +63,7 @@ Slots:
 - 0x012B7CE8: 0x00C44F80
 - 0x012B7FD0: 0x00C473F0
 
-0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKTABLES_4, C_BANK_CLASS_1, C_SYSTEM_LIST_1 and C_ATMOS_1.
+0x012B1AB0 is still written with one slot by further rows of the audio library: 0x00C09380 0x00C098D0 0x00C0A160 0x00C14F90 0x00C2CC60 0x00C2DBE0 0x00C44F80 0x00C46860 0x00C473F0. They are rows of C_PKLISTS_3, C_BANK_CLASS_1, C_SYSTEM_LIST_1 and C_ATMOS_1.
 
 0x012B465C is the table of an abstract visitor. 0x00C37F10 writes both slots of it; its class keeps the landed stand-in name until C_ATMOS_1 names the class with its other users.
 
@@ -80,6 +80,51 @@ Slots:
 The table 0x012B528C holds 0x00C379F0 and 0x00C37F20. It is stored at one place only, 0x00C37BD8 in the constructor 0x00C37BD0, which `CSoundEmitter::CreateEntriesForSource` 0x00C37C40 calls. So all four rows of the class (0x00C37BD0, 0x00C379F0, 0x00C37F10, 0x00C37F20) hang on 0x00C37C40, whose file they are thin rows of. The file writes the table only through the constructor.
 
 At HEAD 0x00C37BD0 (`CVtable_012b528c`) and 0x00C379F0 (`ForwardToMember_00c379f0`) had made-up names. No PDB and no SDK file has a name for them; the new ones are descriptive and have their lines.
+
+## The constructors and destructors of the list classes
+
+14 constructors and 14 destructors of the list classes go from strong to pick-any (HOME_CHANGE.tsv; on the MAY list by A's answer of 2026-12-25 18:41 UTC). They are inline functions of the shared headers. Fable.exe has them expanded in the constructor or destructor of the object that owns the list:
+
+| Constructor | Class | Table | In Fable.exe |
+|---|---|---|---|
+| 0x00C2B8F0 | CGridCursorList | 0x012B4460 | expanded in 0x00C2A8C0; no caller |
+| 0x00C2B990 | CResourceSoundList | 0x012B4268 | expanded in 0x00C2A8C0; no caller |
+| 0x00C2B9E0 | CResourceKeyIndex | 0x012B42B0 | expanded in 0x00C2A8C0; no caller |
+| 0x00C2BA30 | CResourceOwnerIndex | 0x012B42F8 | expanded in 0x00C2A8C0; no caller |
+| 0x00C2C480 | CEmitterSourceIndex | 0x012B45E8 | expanded in 0x00C2BD90; no caller |
+| 0x00C2C520 | CEmitterKeyIndex | 0x012B4510 | expanded in 0x00C2BD90; no caller |
+| 0x00C30400 | CSampleHeaderList | 0x012B4B48 | expanded in 0x00C304F0; no caller |
+| 0x00C30DD0 | CLoadMessageList | 0x012B4CC0 | expanded in 0x00C308F0; no caller |
+| 0x00C36AB0 | CAllocationRegistry | 0x012B5180 | expanded in 0x00C364A0; no caller |
+| 0x00C37720 | CResourceWorldList | 0x012B51F0 | expanded in 0x00C372C0; no caller |
+| 0x00C38260 | CAmbientSourceList | 0x012B5328 | expanded in 0x00C37C90; no caller |
+| 0x00C3AFF0 | CDriverIndexList | 0x012B5578 | expanded in 0x00C3ABF0; no caller |
+| 0x00C45700 | CAmbientSoundList | 0x012B7CE8 | expanded in 0x00C44EB0; no caller |
+| 0x00C47DB0 | CAmbientChannelList | 0x012B7FD0 | expanded in 0x00C47340; no caller |
+
+| Destructor | Class | Table | Expanded in | Callers in Fable.exe (address of the call or jump) |
+|---|---|---|---|---|
+| 0x00C2B220 | CResourceSoundList | 0x012B4268 | 0x00C2A9B0 | the deleting destructor (0x00C2B643); unwind code 0x012135F0, 0x0121362B |
+| 0x00C2B380 | CResourceKeyIndex | 0x012B42B0 | 0x00C2A9B0 | the deleting destructor (0x00C2B663); unwind code 0x01213603, 0x01213636 |
+| 0x00C2B4E0 | CResourceOwnerIndex | 0x012B42F8 | 0x00C2A9B0 | the deleting destructor (0x00C2B683); nothing else |
+| 0x00C2B940 | CGridCursorList | 0x012B4460 | 0x00C2A9B0 | the deleting destructor (0x00C2BA83); unwind code 0x012135DD, 0x01213620 |
+| 0x00C2C170 | CEmitterKeyIndex | 0x012B4510 | 0x00C2BE10 | the deleting destructor (0x00C2C2D3); nothing else |
+| 0x00C2C4D0 | CEmitterSourceIndex | 0x012B45E8 | 0x00C2BE10 | the deleting destructor (0x00C2C573); unwind code 0x01213831, 0x0121384E |
+| 0x00C302B0 | CSampleHeaderList | 0x012B4B48 | 0x00C30550 | the deleting destructor (0x00C303A3); unwind code 0x01213E9B, 0x01213EB3 |
+| 0x00C30E20 | CLoadMessageList | 0x012B4CC0 | 0x00C30940 | the deleting destructor (0x00C30E73); unwind code 0x01213FB7 |
+| 0x00C36B00 | CAllocationRegistry | 0x012B5180 | 0x00C36590 | the deleting destructor (0x00C36B53); unwind code 0x0121447B, 0x01214490 |
+| 0x00C37470 | CResourceWorldList | 0x012B51F0 | 0x00C37130 | the deleting destructor (0x00C376C3); unwind code 0x0121459F, 0x012145C4 |
+| 0x00C382B0 | CAmbientSourceList | 0x012B5328 | 0x00C37DA0 | the deleting destructor (0x00C38303); unwind code 0x012146B2, 0x012146D2 |
+| 0x00C3B040 | CDriverIndexList | 0x012B5578 | 0x00C3AC40 | the deleting destructor (0x00C3B093); unwind code 0x01214D85 |
+| 0x00C45750 | CAmbientSoundList | 0x012B7CE8 | 0x00C44F80 | the deleting destructor (0x00C457C3); unwind code 0x0121538D, 0x012153C6 |
+| 0x00C47E00 | CAmbientChannelList | 0x012B7FD0 | 0x00C473F0 | the deleting destructor (0x00C47E73); unwind code 0x01215691, 0x012156B1 |
+
+That they are inline functions, and not functions of one source file, shows in their order. 0x00C222D0 (`CSoundEventSet`) uses ten list constructors, and the ten stand in Fable.exe in exactly the order in which it uses them, expanded or called alike: 0x00C25230, 0x00C252D0, 0x00C25370, 0x00C25410, 0x00C25460, 0x00C254B0, 0x00C25500, 0x00C25550, 0x00C255A0, 0x00C255F0. The constructors that 0x00C2A8C0 (four) and 0x00C2BD90 (two) use stand in the order of use as well. The destructors of seven of the ten classes stand 0xB20 bytes and more before their constructors. A source file that defines both one after the other does not give that: the compiler wrote them on demand, from inline bodies. The class names are descriptive, each with its line in rebuild/oracles/descriptive_names.tsv.
+
+
+## The constructors and destructors of `CRecordList<T>`
+
+2 homes, 0x00C304F0, 0x00C30550, go from strong to pick-any as well. `CRecordList<T>` is a class template with three item types. In Fable.exe the constructor of `CBankData` (0x00C2EED0) calls the three constructors 0x00C304F0, 0x00C305E0 and 0x00C306D0 one after the other (at 0x00C2EEED, 0x00C2EEFD, 0x00C2EF0A), and they stand in that order, each with its destructor directly behind it (0x00C30550, 0x00C30640, 0x00C30730). As members of a class template they are pick-any. The check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they have lines there; all six are on the MAY list (A, 2026-12-25). The other four are rows of C_PKTABLES_2.
 
 ## Names
 
@@ -190,6 +235,8 @@ Renamed functions of the kit:
 - 0x00C45700 `CAmbientSoundList::CAmbientSoundList` (at HEAD `??0CVtable_012b7ce8@@QAE@PAX@Z`)
 - 0x00C45750 `CAmbientSoundList::~CAmbientSoundList` (at HEAD `??1CVtable_012b7ce8@@QAE@XZ`)
 - 0x00C457C0 `CAmbientSoundList::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
+- 0x00C478D0 `PKCTRUnkeyedList<CAmbientChannel>::~PKCTRUnkeyedList` (at HEAD `??1T@@QAE@XZ`)
+- 0x00C47CF0 `PKCTRUnkeyedList<CAmbientChannel>::`scalar_deleting_destructor'` (at HEAD `?CLandscapeBackgroundPatch_vector_deleting_destructor@@YIPAXPAVCLandscapeBackgroundPatch@@HI@Z`)
 - 0x00C47DB0 `CAmbientChannelList::CAmbientChannelList` (at HEAD `??0CVtable_012b7fd0@@QAE@PAX@Z`)
 - 0x00C47E00 `CAmbientChannelList::~CAmbientChannelList` (at HEAD `??1CVtable_012b7fd0@@QAE@XZ`)
 - 0x00C47E70 `CAmbientChannelList::`scalar_deleting_destructor'` (at HEAD `?ScalarDeletingDestructor_00c47e70@T@@QAEPAXI@Z`)
@@ -202,13 +249,13 @@ The new headers stood in a local commit for the build only (`add` lines in FILES
 
 ## Compiler flags
 
-42 rows get /EHsc in the catalog (CATALOG_EDITS.tsv, none before): 0x00C2ACD0, 0x00C2ACE0, 0x00C2ACF0, 0x00C2B170, 0x00C2B640, 0x00C2B660, 0x00C2B680, 0x00C2B810, 0x00C2B850, 0x00C2B890, 0x00C2B8D0, 0x00C2BA80, 0x00C2BFA0, 0x00C2C0C0, 0x00C2C2D0, 0x00C2C420, 0x00C2C460, 0x00C2C570, 0x00C2F970, 0x00C2FFF0, 0x00C303A0, 0x00C30BD0, 0x00C30DB0, 0x00C30E70, 0x00C368B0, 0x00C36A90, 0x00C36B50, 0x00C37460, 0x00C376C0, 0x00C37700, 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20, 0x00C38060, 0x00C38240, 0x00C38300, 0x00C3ADE0, 0x00C3AFD0, 0x00C3B090, 0x00C457C0, 0x00C47E70.
+44 rows get new flags in the catalog (CATALOG_EDITS.tsv; before: no /EHsc): 0x00C2ACD0, 0x00C2ACE0, 0x00C2ACF0, 0x00C2B170, 0x00C2B640, 0x00C2B660, 0x00C2B680, 0x00C2B810, 0x00C2B850, 0x00C2B890, 0x00C2B8D0, 0x00C2BA80, 0x00C2BFA0, 0x00C2C0C0, 0x00C2C2D0, 0x00C2C420, 0x00C2C460, 0x00C2C570, 0x00C2F970, 0x00C2FFF0, 0x00C303A0, 0x00C30BD0, 0x00C30DB0, 0x00C30E70, 0x00C368B0, 0x00C36A90, 0x00C36B50, 0x00C37460, 0x00C376C0, 0x00C37700, 0x00C379F0, 0x00C37BD0, 0x00C37F10, 0x00C37F20, 0x00C38060, 0x00C38240, 0x00C38300, 0x00C3ADE0, 0x00C3AFD0, 0x00C3B090, 0x00C457C0, 0x00C478D0, 0x00C47CF0, 0x00C47E70.
 
 All of them are thin rows of a file that has the flag at HEAD, and they get the flags of that file.
 
-- Twelve destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
+- Thirteen destructors of the base templates and `~CCreateEntryVisitor` 0x00C37F10 are called by the unwind code of their file, and 0x00C379F0 and 0x00C37BD0 belong to the visitor (see above).
 - The deleting destructors of the list classes stand in slot 4 of the table that the file stores, 0x00C37F20 in slot 1 of 0x012B528C.
-- Twelve deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the twelve by itself, and each is equal to Fable.exe.
+- Thirteen deleting destructors belong to the base templates: 0x00C2B810 0x00C2B850 0x00C2B890 0x00C2B8D0 0x00C2C420 0x00C2C460 0x00C2FFF0 0x00C30DB0 0x00C36A90 0x00C37700 0x00C38240 0x00C3AFD0 0x00C47CF0. No function of these files stores the tables of the base templates in Fable.exe. This is the weakest tie, and it is enough because no byte changes: the object of the file writes each of the thirteen by itself, and each is equal to Fable.exe.
 
 0x00C457C0 stood on the list of an editor of account A (ED1); A gave it to this kit.
 
@@ -216,7 +263,7 @@ The own function of each of these rows is byte-equal to Fable.exe with the flag,
 
 ## Callers
 
-OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_ATMOS_1, C_EVENT_LISTS_1, C_BANK_CLASS_1 and C_PKTABLES_4, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
+OPEN_CALLERS.tsv names the landed callers that bind another name for a function of this kit. All of them bound that name at HEAD. They are rows of C_ATMOS_1, C_EVENT_LISTS_1, C_BANK_CLASS_1 and C_PKLISTS_3, or unwind rows of them, and those kits rebuild them. Three callers bound the name that a function had at HEAD, 0x00C2BAB0, 0x00C2BAD0 and 0x00C2BC10; they are rows of this kit and call the new names.
 
 - 0x00C2A490 (C_ATMOS_1): 0x00C364A0, 0x00C372C0
 - 0x00C2A5C0 (C_ATMOS_1): 0x00C36590, 0x00C37130
@@ -231,10 +278,10 @@ OPEN_CALLERS.tsv names the landed callers that bind another name for a function 
 - 0x01211E82 (C_BANK_CLASS_1): 0x00C30940
 - 0x00C14E40 (C_EVENT_LISTS_1): 0x00C2A8C0, 0x00C2BD90
 - 0x00C14F90 (C_EVENT_LISTS_1): 0x00C2A9B0, 0x00C2BE10
-- 0x01215387 (C_PKTABLES_4): 0x00C45750
-- 0x012153C0 (C_PKTABLES_4): 0x00C45750
-- 0x0121568B (C_PKTABLES_4): 0x00C47E00
-- 0x012156AB (C_PKTABLES_4): 0x00C47E00
+- 0x01215387 (C_PKLISTS_3): 0x00C45750
+- 0x012153C0 (C_PKLISTS_3): 0x00C45750
+- 0x0121568B (C_PKLISTS_3): 0x00C47E00
+- 0x012156AB (C_PKLISTS_3): 0x00C47E00
 
 ## Thin rows
 
@@ -254,7 +301,71 @@ These rows include the file that emits their function, and have no code of their
 - 0x00C38060, 0x00C38240, 0x00C382B0, 0x00C38300 of 0x00C38260
 - 0x00C3ADE0, 0x00C3AFD0, 0x00C3B040, 0x00C3B090 of 0x00C3AFF0
 - 0x00C45750, 0x00C457C0 of 0x00C45700
-- 0x00C47E00, 0x00C47E70 of 0x00C47DB0
+- 0x00C478D0, 0x00C47CF0, 0x00C47E00, 0x00C47E70 of 0x00C47DB0
+
+## Unwind code: LEAFEQ_SITE.tsv
+
+LEAFEQ_SITE.tsv has 50 lines for 22 unwind rows of 6 functions. At HEAD each of these functions calls several different destructors in its unwind code by one made-up name. Fable.exe calls a different one at each place. A rename has one new name per old name, so the file names each place, and the gate (leafeq_site.py) reads the target of each one in Fable.exe. The unwind rows of one function all hold its whole unwind block, therefore the same places come once per row: the 50 lines are 14 places. The lines were written by a script from the jump targets in Fable.exe. The tables below show the unwind code of each function in the order of Fable.exe, with every jump of its unwind rows; the target can be read at the address of the jump. "No" in the last column: the rename itself gives the name there, or the function called has another old name.
+
+**0x00C2A8C0, CResourceRegistry::CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`, `??1CRoot_00c2a8c0@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x012135D2 | 0x00C2B170 | `PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::~PKCTRKeyedList` | yes |
+| 2 | 0x012135DD | 0x00C2B940 | `CGridCursorList::~CGridCursorList` | no |
+| 3 | 0x012135E5 | 0x00C2ACD0 | `PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::~PKCTRKeyedList` | yes |
+| 4 | 0x012135F0 | 0x00C2B220 | `CResourceSoundList::~CResourceSoundList` | no |
+| 5 | 0x012135F8 | 0x00C2ACE0 | `PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::~PKCTRKeyedList` | yes |
+| 6 | 0x01213603 | 0x00C2B380 | `CResourceKeyIndex::~CResourceKeyIndex` | no |
+| 7 | 0x0121360B | 0x00C2ACF0 | `PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::~PKCTRMultiKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x012135CF: 3, 0x012135D7: 3, 0x012135E2: 3, 0x012135EA: 3, 0x012135F5: 3, 0x012135FD: 3, 0x01213608: 3 | | |
+
+**0x00C2A9B0, CResourceRegistry::~CResourceRegistry.** Name at HEAD: `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`, `??1CRoot_00c2a9b0@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01213620 | 0x00C2B940 | `CGridCursorList::~CGridCursorList` | no |
+| 2 | 0x0121362B | 0x00C2B220 | `CResourceSoundList::~CResourceSoundList` | no |
+| 3 | 0x01213636 | 0x00C2B380 | `CResourceKeyIndex::~CResourceKeyIndex` | no |
+| 4 | 0x0121363E | 0x00C2ACF0 | `PKCTRMultiKeyedList<CResourceWorld, void*, &CResourceWorld::GetOwner>::~PKCTRMultiKeyedList` | yes |
+| 5 | 0x01213646 | 0x00C2ACE0 | `PKCTRKeyedList<CResourceWorld, unsigned long, &CResourceWorld::GetHandle>::~PKCTRKeyedList` | yes |
+| 6 | 0x0121364E | 0x00C2ACD0 | `PKCTRKeyedList<CSoundResource, unsigned long, &CSoundResource::GetNumber>::~PKCTRKeyedList` | yes |
+| 7 | 0x01213656 | 0x00C2B170 | `PKCTRKeyedList<CGridCursor, float, &CGridCursor::GetCellSize>::~PKCTRKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x0121361A: 3, 0x01213625: 3, 0x01213630: 3, 0x0121363B: 3, 0x01213643: 3, 0x0121364B: 3, 0x01213653: 3 | | |
+
+**0x00C2BD90, CInstanceRegistry::CInstanceRegistry.** Name at HEAD: `??1CRoot_00c2bd90@@QAE@XZ`, `??1CRoot_00c2bd90@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01213826 | 0x00C2C0C0 | `PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::~PKCTRMultiKeyedList` | yes |
+| 2 | 0x01213831 | 0x00C2C4D0 | `CEmitterSourceIndex::~CEmitterSourceIndex` | no |
+| 3 | 0x01213839 | 0x00C2BFA0 | `PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::~PKCTRKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01213823: 1, 0x0121382B: 1, 0x01213836: 1 | | |
+
+**0x00C2BE10, CInstanceRegistry::~CInstanceRegistry.** Name at HEAD: `??1CContainerBase_00c2be10@@QAE@XZ`, `??1CContainerBase_00c2be10@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x0121384E | 0x00C2C4D0 | `CEmitterSourceIndex::~CEmitterSourceIndex` | no |
+| 2 | 0x01213856 | 0x00C2BFA0 | `PKCTRKeyedList<CSoundEmitter, CEmitterKey, &CSoundEmitter::GetEmitterKey>::~PKCTRKeyedList` | yes |
+| 3 | 0x0121385E | 0x00C2C0C0 | `PKCTRMultiKeyedList<CSoundEmitter, CEmitterSource*, &CSoundEmitter::GetSource>::~PKCTRMultiKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01213848: 1, 0x01213853: 1, 0x0121385B: 1 | | |
+
+**0x00C30940, CLoadLog::~CLoadLog.** Name at HEAD: `??1CContainerBase_00c30940@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01213FB7 | 0x00C30E20 | `CLoadMessageList::~CLoadMessageList` | no |
+| 2 | 0x01213FBF | 0x00C30BD0 | `PKCTRMultiKeyedList<CLoadMessage, unsigned long, &CLoadMessage::GetSequence>::~PKCTRMultiKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01213FB4: 1 | | |
+
+**0x00C3AC40, CDriverIndexMap::~CDriverIndexMap.** Name at HEAD: `??1CContainerBase_00c3ac40@@QAE@XZ`.
+
+| Order | Jump at | goes to | the destructor | named in the file |
+|---|---|---|---|---|
+| 1 | 0x01214D85 | 0x00C3B040 | `CDriverIndexList::~CDriverIndexList` | no |
+| 2 | 0x01214D8D | 0x00C3ADE0 | `PKCTRKeyedList<SDriverIndexNode, unsigned long, &SDriverIndexNode::GetKey>::~PKCTRKeyedList` | yes |
+| | the unwind rows, each with its number of lines | 0x01214D82: 1 | | |
 
 ## Proof
 
@@ -282,5 +393,5 @@ These rows include the file that emits their function, and have no code of their
 
 ## Landing
 
-- Queue subject: land: the lists of the atmosphere system and the sound emitter write whole class tables, 183 rows
-- Body: 183 rows, 109 of them edited. The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 42 rows get the /EHsc flag of the file they stand in.
+- Queue subject: land: the lists of the atmosphere system and the sound emitter write whole class tables, 185 rows
+- Body: 185 rows, 111 of them edited. The typed lists of the atmosphere system, the load log and the sound emitter of the audio library stand on shared classes, so VC7.1 writes all slots of their class tables. The names are descriptive, since the library has no PDB. 44 rows get the /EHsc flag of the file they stand in.

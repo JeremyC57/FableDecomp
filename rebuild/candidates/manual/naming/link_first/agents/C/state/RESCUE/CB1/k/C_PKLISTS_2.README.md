@@ -166,7 +166,7 @@ No landed row calls one of the renamed functions by name; the lists reach them t
 - **Tables.** @@TABLES@@
 - **Copies that the rows use.** @@COPIES@@
 - **Copies outside the kit (step 6b).** @@OUTSIDE@@
-- **Selection change (step 7d).** @@SELG@@ Of these 0x00C37560 0x00C37610 0x00C454E0 0x00C45590 0x00C47B90 0x00C47C40 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01214600, 0x01214620, 0x01215420, 0x01215440, 0x01215710, 0x01215730), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them pushes the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes) in its own error text in Fable.exe, so its body stood in that header.
+- **Selection change (step 7d).** @@SELG@@ Of these 0x00C37560 0x00C37610 0x00C454E0 0x00C45590 0x00C47B90 0x00C47C40 (IsKeyEqual and IsKeyLess of PKCTRUnkeyedList, one pair per item class) have an unwind row of their own (0x01214600, 0x01214620, 0x01215420, 0x01215440, 0x01215710, 0x01215730), and the check of an unwind row takes the change of its parent only from HOME_CHANGE.tsv, so they stand there and on the list of account A. Proof: each of them loads the address of the file name d:/dev/audio/ver_fable_1.5_b/libpk/PKCTRList.h (with backslashes, 0x012B1D14) for its own error text in Fable.exe, so its body stood in that header.
 - **Tests.** @@TESTS@@
 - **Rows that include the headers or a changed source (--headers).** @@INCL@@
 - **Local models.** @@LOCALS@@

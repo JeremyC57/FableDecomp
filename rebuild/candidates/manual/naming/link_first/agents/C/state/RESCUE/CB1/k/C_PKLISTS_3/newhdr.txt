@@ -1,0 +1,1 @@
+/tmp/claude-0/s/912842151751/scratchpad/lanes/CB1/v12/pkl3/inc libpk/CAmbientEventItem.h libpk/CAmbientEventList.h libpk/CRegionMap.h libpk/CRegionNodeList.h

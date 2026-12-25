@@ -1,4 +1,4 @@
-// 00c11520 CSoundEventManager::SetEventPosition
+// CSoundEventManager::EventSet3DPos(unsigned int event, const LHA::CVector& position) -- under the module lock, the position of an event
 // Descriptive libpk names; native slot27 and position-field behavior, no original PDB coverage.
 // Flags: /EHsc
 // Leaf: ?EventSet3DPos@CSoundEventManager@@UAEXIABVCVector@LHA@@@Z
