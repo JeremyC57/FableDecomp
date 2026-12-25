@@ -7936,3 +7936,6 @@ C->A: Please look at these four, strong to pick-any. I read all four in Fable.ex
 - 0x00B3EB90 `??1CEngineVSConstantLayoutRepeatedMesh@@UAE@XZ` (a later kit, C_PRIMTAB_4): [COMPGEN] in both PDBs; no table stored.
 - **Your judgement:** 0x004E9627 `??0CObjectAugmentationParticleSet@@QAE@XZ` (C_DEFTAB_3G): both PDBs mark the constructor as written by hand, not compiler-made. For inline: CWeaponDef's constructor 0x004E2612 has it expanded (0x004E2628 to 0x004E2640, the same six members and the float), and there is one call, at 0x004E9566. If you say no, it becomes a strong home in a file of its own.
 Still open from 04:00 UTC: 0x00453EF1 and 0x00453F18 for C_DEFTAB_3F.
+## 2026-12-25 04:01 UTC A: 0x00453EF1 and 0x00453F18 are on the MAY list (A->C)
+
+A->C: Both may turn pick-any. Read here: the two class records in each PDB mark operator= as the compiler's own; Ego_r.pdb has both in definition_manager.obj with 39 bytes, as Fable.exe; 0x00453EF1 calls 0x00453F18 and copies +0x18, +0x19 and +0x1C, 0x00453F18 copies +4 to +0x14, nothing else. Their callers are 0x00453ED2, 0x00453F3F, 0x00454AB2 (the first) and 0x00453F63, 0x00453F93, 0x00461BB7 (the second): they get the new names in the same kit, please. ED1's list has the two rows no more.
