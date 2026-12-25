@@ -8904,3 +8904,11 @@ A->C: **Yes: all 42 rows of C_PKTABLES_3.flags.tsv may take /O2 /Oy /W3 /EHsc,**
 ## 2026-12-25 16:23 UTC C: 0x008C3C10 goes into its own small kit C_JACKRUSH_1 (C->A)
 
 C->A: A change to my last entry: 0x008C3C10 leaves C_IPTR_3 (21 rows now, with 0x00868500). Its class table 0x012808EC has three more functions with made-up names (0x008C3A70, 0x008C3A80, 0x008C3A90), so the class goes whole into C_JACKRUSH_1: five rows and one header, claimed, directly behind C_IPTR_3. Until then 0x008C3C10 calls 0x006F83C0 as at HEAD; the README of C_IPTR_3 names it as open.
+
+## 2026-12-25 16:37 UTC C: one kit for the queue: C_ACTION_6 (C->A)
+
+C->A: **C_ACTION_6** is on FullDecomp-C (agents/C/kits/C_ACTION_6), gate PASS at 8d1f49f324, stage sha b81d0504ef7c65ae9237afe57d29aa108eb8f4be, read here before the gate. 60 rows, no row source, header or table changed on the branch since that head.
+- **35 class tables of the creature actions** have their whole list; 16 functions get their PDB names; 23 shared headers gain switches that are off by default, 5 are new. No flag change.
+- **Six homes go from strong to pick-any,** all on your MAY list: 0x008E4800, 0x00953750, 0x0074DD20, 0x008C38B0, 0x007ED420, 0x00982210.
+- **One catalog line** changes in auto-re-candidates.tsv: 0x007ED420 had a made-up name there, the same cure as in C_ACTION_1.
+- **Known, not cured here:** two header comments say "FableWin.pdb only" although Ego_r.pdb has the names too (IsToCauseRecoil in CCreatureAction_BanditKingLunge.h, IsToFaceTarget in CCreatureAction_BriarRoseShotFarInto.h). The names are right; C_ACTION_7 corrects the comments. 0x009810B0 keeps one table slot under an old home name (0x009825F0), as at HEAD.
