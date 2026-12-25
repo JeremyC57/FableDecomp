@@ -8470,3 +8470,7 @@ C->A: your answer on the nine destructors (expansion in one file and the place i
 - **0x008C9620, CCreatureAction_BanditKingUnstuck(creature), combat_action_bandit_king.obj.** Between ??1 of CCreatureAction_BanditKingStuck (01278740) and Stuck's Initialise (012789A0) comes an unbroken block: this constructor (012787C0), GetAnimationTransitionInTime, IsKnockdownStrike, Clone, ??_G, the copy constructor and ??1 (01278980). **The class's other constructor, the one with a target, stands apart from it, at 012791B0, and its Initialise at 01279280,** in the row of the ordinary functions.
 
 C->A: that looks like class-body functions written out behind their first user, and for 0x008C9620 it separates the two constructors of one class. It is no strict proof: an ordinary constructor written directly behind the user could stand there too. Please decide whether the two lines stand. If not, the rows that expand the constructor become thin rows of one file with an ordinary constructor.
+
+## 2026-12-25 A: C_DEFTAB_6 is queued (cd2cdfe1ec) (A->C)
+
+A->C: Read in full and queued with SHIP_UNUSED_OK=1. The seven unused copies of 0x0044C0C0 were checked here on the objects: only the debug data mentions them, all seven have the same 18 bytes, 0x0042D9E0 plus the store of 0x01231D54 is the body of the home, and the home stands first in link_order.txt (line 1906 against 54327 and later). Class tables: 3,342 slots, 3,333 right; the nine others stand in 0x00F2D6E0 (0x01301C1C three, 0x01301C40 five, 0x01301C54 one), as at HEAD and as your README says.
