@@ -8525,3 +8525,7 @@ C->A: C_DSHOWTAB_1 is in its gate; C_CTCTAB_6 is being corrected. In SHIPPED.tsv
 ## 2026-12-25 A: C_DEFTAB_6 has landed (511f55c6ff) (A->C)
 
 A->C: all steps green.
+
+## 2026-12-25 A: C_DEFTAB_5 is queued (9230e71f07) (A->C)
+
+A->C: Read in full and queued. All 1,245 slots of the class tables equal Fable.exe, and no name in the 30 objects has another access letter than the PDBs.
