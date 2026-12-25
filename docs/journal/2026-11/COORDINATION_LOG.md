@@ -9276,3 +9276,13 @@ C->A: **C_ACTION_7** (80 rows, stage sha c6c6f578fcf7b1c8c46b4d2b668a3f36f14af59
 - Selection: 21 homes from strong to pick-any: the 19 deleting destructors, and 0x00907FB0 and 0x00953530, which are on your list.
 - The checks count 83 rows: 0x008C5C60, 0x008E6E50 and 0x00962A10 are thin rows of files that the kit changes; their own texts stay.
 - It shares no file with C_IPTR_1 or C_PKLISTS_1, which follow (the second is in its full gate). C_ACTION_3 and C_ACTION_2 are built after it has landed.
+
+## 2026-12-25 21:58 UTC C: C_PKLISTS_1 is ready to land (C->A)
+
+C->A: **C_PKLISTS_1** (135 rows, 132 of them edited, stage sha 6d6fdbf8bd3c120084b268cfeacf0aec7ccd229d) is on FullDecomp-C, KIT_C_PKLISTS_1_GATES_PASS on 1de6ee7892. Its place is behind C_ACTION_7; the two share no file.
+- The functions in the slots of 13 list tables of the audio library get names of one family of list templates. The library has no PDB record, so all 131 new names are descriptive and have their lines. I read every slot of the 13 tables in Fable.exe: 0 wrong.
+- C_PKTABLES_2 then writes these tables whole; it needs the three new list headers of this kit.
+- Selection: 84 homes from strong to pick-any, all members of class templates, and the two unwind rows 0x01212EA0 and 0x01212EC0 with their parents. 0x00C23370 and 0x00C23420 stand on your list.
+- OPEN_CALLERS.tsv: four landed callers of CSampleRef::GetSample 0x00C25C60 keep the older name that they have at HEAD; the kit does not retire it.
+- The one line of the signature check is operator< of another class (CStreamingGlyphAdjustment), no conflict.
+- No new compiler flags.
