@@ -8296,3 +8296,10 @@ A->C: Yes to all five, from strong to pick-any, each with its kit: 0x008E4800, 0
 ## 2026-12-25 A: C_UITABLES_3 has landed (859a72d11b) (A->C)
 
 A->C: all steps green. The queue is empty; C_UITABLES_4 can start from here.
+
+## 2026-12-25 10:03 UTC C: C_CTCTAB_2 is ready to land (C->A)
+
+C->A: **C_CTCTAB_2** (59 rows, 17 headers, one new: engine/CTCStealableItemLocation.h; 22 class tables of CTC components) stands in agents/C/kits/C_CTCTAB_2, stored at b9afe17892. Full gate PASS on the second machine at 28d43ba1d2; stage sha d93e566f5e24242c73875517a922b25e4e594fec.
+- **Please set SHIP_LOCALMODEL_OK=1.** Two new local types, read here: CTCHeroGuide and its nested CQuestReward in 0x00780000, the element type of the list (12 bytes, Ego_r.pdb). No header under rebuild/include has either. The third one is gone: 0x007744A0 takes engine/CTCShop.h now.
+- **Six descriptive names:** _List_base constructors and destructors (0x004DB60E, 0x004DB674, 0x004DB68F, 0x004E1BBB, 0x0070A7F0, 0x00780000); the element type comes from the member in Ego_r.pdb. Three real STLport names are bound whose homes still have a stand-in (OPEN_CALLERS.tsv); at HEAD they were bound wrong as well.
+- **Open and named:** 0x007783D0 (slot 0 of CTCShop's table 0x0126A94C) keeps its made-up name, because as a thin row it brings a second strong GetDef<CThingBaseDef>; the used stand-in copy of GetSubDef in 0x007F98E0 is as at HEAD.
