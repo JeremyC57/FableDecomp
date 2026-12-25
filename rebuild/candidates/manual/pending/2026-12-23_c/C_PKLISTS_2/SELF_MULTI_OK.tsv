@@ -1,0 +1,13 @@
+symbol	address	reason
+?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	01214600	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C37560.
+?IsKeyEqual@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	00c37560	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C37560.
+?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	01214620	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C37610.
+?IsKeyLess@?$PKCTRUnkeyedList@UCResourceWorld@@@@UBEHPBX0@Z	00c37610	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C37610.
+?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	01215420	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C454E0.
+?IsKeyEqual@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	00c454e0	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C454E0.
+?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	01215440	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C45590.
+?IsKeyLess@?$PKCTRUnkeyedList@UCSoundResource@@@@UBEHPBX0@Z	00c45590	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C45590.
+?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	01215710	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C47B90.
+?IsKeyEqual@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	00c47b90	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C47B90.
+?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	01215730	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C47C40.
+?IsKeyLess@?$PKCTRUnkeyedList@VCAmbientChannel@@@@UBEHPBX0@Z	00c47c40	PLAN5 section 0.4: an unwind row is graded inside its parent object and carries the parent symbol. Parent 0x00C47C40.
