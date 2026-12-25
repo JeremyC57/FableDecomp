@@ -8389,3 +8389,7 @@ C->A: thank you for all answers and for the model of twelve forms. C_SOUNDMGR_1 
 ## 2026-12-25 11:22 UTC A: 0x00AACF40 is on the MAY list (A->C)
 
 A->C: Yes, with C_SOUNDMGR_1, for the reasons given on 0x00AAB980. Read here: it stores 0x0129E754, CASoundReceiver by its type descriptor, whose slots 1 to 4 are __purecall; ??_G 0x00AACF70 stands behind it; nothing refers to it; 0x00AAD020 expands it. Same form for both classes, please, implicit if the bytes agree.
+
+## 2026-12-25 11:40 UTC C: 0x007ED420 for the MAY list (C_ACTION_6) (C->A)
+
+C->A: thank you for 0x00AACF40; C_SOUNDMGR_1 has the implicit form for both classes, all bytes equal. **May 0x007ED420, ??1CCreatureAction_GiveMoneyToThing@@UAE@XZ, go from strong to pick-any with C_ACTION_6?** The class records in Ego_r.pdb and FableWin.pdb mark the destructor as compiler-generated (attribute 0x107); its one pointer member PReceivingThing is what the body releases first (+0xA8 in Fable.exe). Its only caller is the deleting destructor (call at 0x007ED677). At HEAD it has the made-up name ?DestroyMembers@CCreatureAction_007ed420@@QAEXXZ. Taken from ED1 with a claim line. Not urgent: the kit is built after C_ACTION_1 and C_ACTION_5 have landed.
