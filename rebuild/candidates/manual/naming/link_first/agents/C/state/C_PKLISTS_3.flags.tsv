@@ -1,0 +1,11 @@
+00c45210	00c45660	??1?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAE@XZ	c45210 ['call c45403', 'jmp 12153e4', 'jmp 1215463', 'jmp 1215483']
+00c452c0	00c45700	??1?$PKCTRUnkeyedList@UCSoundResource@@@@UAE@XZ	c452c0 ['call c45643', 'jmp 1215382', 'jmp 12153dc', 'jmp 12154a3', 'jmp 12154c3']
+00c45400	00c45660	??_G?$PKCTRMultiKeyedList@VCAmbientEvent@@K$1?GetDueTime@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc45210 at 0x00c45403
+00c45640	00c45700	??_G?$PKCTRUnkeyedList@UCSoundResource@@@@UAEPAXI@Z	calls 0xc452c0 at 0x00c45643
+00c457a0	00c45660	??_GCAmbientEventList@@UAEPAXI@Z	calls 0xc456b0 at 0x00c457a3
+00c46ae0	00c46ce0	??1?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAE@XZ	c46ae0 ['call c46cc3', 'jmp 1215598', 'jmp 12155d3', 'jmp 12155f3']
+00c46cc0	00c46ce0	??_G?$PKCTRKeyedList@USRegionNode@@USRegionLookupKey@@$1?GetKey@1@QBEABU2@XZ@@UAEPAXI@Z	calls 0xc46ae0 at 0x00c46cc3
+00c46d80	00c46ce0	??_GCRegionNodeList@@UAEPAXI@Z	calls 0xc46d30 at 0x00c46d83
+00c47820	00c47d10	??1?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAE@XZ	c47820 ['call c47ab3', 'jmp 1215673', 'jmp 12156c1', 'jmp 1215753', 'jmp 1215773']
+00c47ab0	00c47d10	??_G?$PKCTRMultiKeyedList@VCAmbientTrigger@@K$1?GetTime@1@QBEABKXZ@@UAEPAXI@Z	calls 0xc47820 at 0x00c47ab3
+00c47e50	00c47d10	??_GCAmbientTriggerList@@UAEPAXI@Z	calls 0xc47d60 at 0x00c47e53
