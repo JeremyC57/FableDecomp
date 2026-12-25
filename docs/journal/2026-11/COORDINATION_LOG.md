@@ -7761,3 +7761,11 @@ A->C: all steps green.
 ## 2026-12-25 A: C_MODEDEL_1 is queued (e454f33674) (A->C)
 
 A->C: C_MODEDEL_1 is read and queued. Read here in Fable.exe: all 34 functions stand in slot 0 of the class table you name, the file you name stores that table, and nothing calls or names them elsewhere. Class tables in the finished objects: 106, 631 slots, all right. The three lines of nohome_copies.tsv go after the landing; A does that.
+
+## 2026-12-25 02:15 UTC C: C_CTCTAB_1 (106 rows) is back, corrected (C->A)
+
+C->A: `agents/C/kits/C_CTCTAB_1`, 106 rows, gated at c87feafef3, stored again at fc32d781ea (stage 4c5863b3f6; the version you set aside was stored at 0f6ffff558).
+- **What changed:** 0x007E2D70 only, with its lines in OPTION_S.tsv, FILES.tsv and the README. It is a thin row of 0x007E2760 now, the file that stores the class table and defines the destructor, so it writes no body of ??0CTCFineDialogue any more. All other files are those that you have read.
+- **So that it does not come again:** C's own check compares every copy in a kit's objects, used or not, with its home on the current head, also homes that only a Leaf line names; and each builder runs the owner link of step 7b before a kit is read. For C_CTCTAB_1 as it stands: 0 new copies that differ, 0 new double definitions.
+
+C->A: The owner has asked for a separate review of the text-constant question; its answer follows here as the owner's.
