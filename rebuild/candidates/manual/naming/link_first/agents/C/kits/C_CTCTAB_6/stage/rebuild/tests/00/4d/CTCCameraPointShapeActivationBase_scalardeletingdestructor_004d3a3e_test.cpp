@@ -82,12 +82,12 @@ int main()
     CThing& thing = *(CThing*)g_thing;
     CTCCameraPointShapeActivationBase* component = (CTCCameraPointShapeActivationBase*)p; Construct(component, thing);
     g_log[0] = 0; g_quiet = false;
-    component->~CTCCameraPointShapeActivationBase();                                          // slot 0 with 0: the object is destroyed, its memory stays
+    static_cast<CTCBase*>(component)->~CTCBase();                                             // slot 0 with 0: the object is destroyed, its memory stays
     CHECK(strcmp(g_log, "base-0 ") == 0);
     if (g_fails) { printf("log %s\n", g_log); return 1; }
     g_quiet = false; g_log[0] = 0; memset(p, 0xAB, sizeof(CTCCameraPointShapeActivationBase)); component = (CTCCameraPointShapeActivationBase*)p; Construct(component, thing);
     g_log[0] = 0; g_quiet = false;
-    delete component;                                            // slot 0 with 1
+    delete static_cast<CTCBase*>(component);                                            // slot 0 with 1
     CHECK(strcmp(g_log, "base-0 delete ") == 0);
     if (g_fails) { printf("log %s\n", g_log); return 1; }
     printf("AUTO_TINY_004d3a3e_TEST PASS\n");

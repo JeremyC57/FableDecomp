@@ -1,6 +1,6 @@
 # C_CTCTAB_6: class tables of camera points, thing drivers, inventory screens and other components (33 tables)
 
-Account C kit (second builder machine), from the list of wrong class tables (group CTC, rest of order 1 and first part of order 2). 77 rows, 23 headers of `engine/` (19 changed, 4 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 95db229fb7, gated at 77ca3dab43.
+Account C kit (second builder machine), from the list of wrong class tables (group CTC, rest of order 1 and first part of order 2). 77 rows, 23 headers of `engine/` (19 changed, 4 new). No compiler flag changes. Built with `respell_batch.py prep / build` (`--model`, `--hand`, `--headers`) at 537337f1fd, gated at 83963d8103.
 
 **On top: what needs reading**
 
@@ -21,6 +21,7 @@ Account C kit (second builder machine), from the list of wrong class tables (gro
 - **29 deleting destructors change their COMDAT selection from strong to pick-any.** All are `??_G` (EXTRA_RULES, 2026-12-23), thin rows of the file that stores the class table. No other function of the kit changes its selection, so there is no HOME_CHANGE line.
 - **0x00784B30 keeps `CTCCreatureGroup` and `CTCCreatureGroupBoastingCrowd` in its own file, as at HEAD.** With the shared classes its own function kept its bytes, but the expanded base constructor left a pick-any copy under the name of 0x004E5C2F, which is strong there (step 6b, two clashes). Every other class that a header has comes from the header.
 - **Four rows give copies of template functions the setting of their homes:** 0x0061A220 and 0x007EEBE0 with a closing `#pragma optimize("s", on)`, 0x006DFF30 and 0x004E3401 with an explicit specialization of a pointer class's empty constructor and destructor. No row's own function depends on it.
+- **Corrected after the first shipping check:** the destructor of `CTCCameraPointShapeActivationBase` is protected, as in FableWin.pdb and Ego_d. 0x004D3A3E is `??_GCTCCameraPointShapeActivationBase@@MAEPAXI@Z` now (it was built as a public one before).
 
 ## 1. What changes, and why
 
@@ -75,14 +76,14 @@ Account C kit (second builder machine), from the list of wrong class tables (gro
 
 **Effect, measured on the objects before and after:** no row's own function changes a byte. The new copies are inline functions of the shared headers and of STLport; no new copy differs from its home and is used (`uckpre`, step 6b).
 
-**Records.** `LABELS.tsv`, `MANIFEST_RELABEL.tsv`, `CATALOG_EDITS.tsv` and `ORACLE_EDITS.tsv`: the names of four renamed homes (0x007E88F0, 0x005D9BF0, 0x00578797, 0x0061A220; the other six had their name there). `DESCRIPTIVE.tsv`: the line of 0x007E88F0 deleted. `EXPECTED_MOVES.tsv`: 59 addresses. 53 were predicted by the builder: 52 to agree_pdb, 1 to agree_std. Six were added by hand after the first pre-check named them: 0x004E2763, 0x004E3EE1, 0x0075FC40, 0x004E4082 and 0x004DF7FF go from split_unknown to split_fixable (their caller has the right name now, the home not yet: the calls at the top), and 0x0072DD10 goes from standin to agree_unverified (it shared its placeholder name with two homes that have their real names now). None moves back. `VT_GONE.tsv`: six tables that a row now stores under the full name of its class; it is the same row each time.
+**Records.** `LABELS.tsv`, `MANIFEST_RELABEL.tsv`, `CATALOG_EDITS.tsv` and `ORACLE_EDITS.tsv`: the names of four renamed homes (0x007E88F0, 0x005D9BF0, 0x00578797, 0x0061A220; the other six had their name there). `DESCRIPTIVE.tsv`: the line of 0x007E88F0 deleted. `EXPECTED_MOVES.tsv`: 59 addresses. 53 were predicted by the builder, all to agree_pdb. Six were added by hand after the first pre-check named them: 0x004E2763, 0x004E3EE1, 0x0075FC40, 0x004E4082 and 0x004DF7FF go from split_unknown to split_fixable (their caller has the right name now, the home not yet: the calls at the top), and 0x0072DD10 goes from standin to agree_unverified (it shared its placeholder name with two homes that have their real names now). None moves back. `VT_GONE.tsv`: six tables that a row now stores under the full name of its class; it is the same row each time.
 
 ## 2. Evidence
 
 - Slots and lengths were read from Fable.exe by the builder's table check and by gate step 6 on the finished objects: 72 OK, 5 BETTER.
-- No row source and no changed header of the kit has changed at HEAD since the drafts were cut (dccc8b1962 to 95db229fb7).
+- No row source and no changed header of the kit has changed at HEAD since the drafts were cut (dccc8b1962 to 537337f1fd).
 - Includers with the switches off: 839 rows outside the kit reach one of the 19 changed headers. The text after the preprocessor is the same for all of them, before and after (line markers and empty lines left out).
-- Checks before the gate, with the kit applied at 2a66e18424: pre-check PASS; step 4: 88 of 88 rows; step 4c: 304 references, 0 BAD, 7 calls whose name is not that of the home (listed at the top); step 4d: 77 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
+- Checks before the gate, with the kit applied at 537337f1fd: pre-check PASS; step 4: 88 of 88 rows; step 4c: 304 references, 0 BAD, 7 calls whose name is not that of the home (listed at the top); step 4d: 77 rows, 0 differ; step 6b: exit code 0, 0 clashes; step 7b (link of the owners' new objects): 0 symbols defined twice that HEAD does not have.
 - Behaviour tests, `logs/kit_tests.log`: 77 rows, 0 not PASS. **All 77 rows have a new test that links the row's own object.**
   - The expected values were taken from Fable.exe: a program ran the function's own bytes in an emulator and noted which calls it makes, for which part of the object, and which bytes it writes. The tests of the ten homes were written from their code.
   - Constructors (31): the calls in their order; every byte of the object that the row writes or leaves alone; for each slot of the class table whether the function of the class, of `CTCBase` or of another base runs; the deleting destructor.
