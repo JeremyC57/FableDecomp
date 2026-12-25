@@ -1,0 +1,860 @@
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp
+index f4e5edc..a6ff112 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeBully_scalardeletingdestructor_0073f6f0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeBully_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeBully::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeBully@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F6F0, slot 0 of the class table 0x012678CC (RTTI .?AVCModeBully@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F650, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeBully_CModeBully_0073f650.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp
+index e98bd66..7faf853 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCarryingGenericBox_scalardeletingdestructor_0073fbe0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeCarryingGenericBox_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeCarryingGenericBox::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeCarryingGenericBox@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073FBE0, slot 0 of the class table 0x01267A54 (RTTI .?AVCModeCarryingGenericBox@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073FB30, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeCarryingGenericBox_CModeCarryingGenericBox_0073fb30.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp
+index 8d96e1b..fcf8fcf 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCreeping_scalardeletingdestructor_0073f2e0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeCreeping_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeCreeping::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeCreeping@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F2E0, slot 0 of the class table 0x0126778C (RTTI .?AVCModeCreeping@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F240, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeCreeping_CModeCreeping_0073f240.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp
+index fc156ed..ee20af2 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeCurious_scalardeletingdestructor_0073f620.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeCurious_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeCurious::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeCurious@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F620, slot 0 of the class table 0x01267890 (RTTI .?AVCModeCurious@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F580, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeCurious_CModeCurious_0073f580.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp
+index b56a6f5..f55eb8d 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHandsBound_scalardeletingdestructor_0073f890.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeHandsBound_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeHandsBound::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeHandsBound@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F890, slot 0 of the class table 0x01267944 (RTTI .?AVCModeHandsBound@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F7F0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeHandsBound_CModeHandsBound_0073f7f0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp
+index d6b07bc..c17d269 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHeckling_scalardeletingdestructor_0073f480.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeHeckling_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeHeckling::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeHeckling@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F480, slot 0 of the class table 0x0126780C (RTTI .?AVCModeHeckling@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F3E0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeHeckling_CModeHeckling_0073f3e0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp
+index ef83e2a..e9b31df 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeHeroImitation_scalardeletingdestructor_0073f550.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeHeroImitation_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeHeroImitation::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeHeroImitation@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F550, slot 0 of the class table 0x0126784C (RTTI .?AVCModeHeroImitation@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F4B0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeHeroImitation_CModeHeroImitation_0073f4b0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp
+index 0fde939..785e0b9 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeJackOfBladesVulnerable_scalardeletingdestructor_0073f960.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeJackOfBladesVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeJackOfBladesVulnerable::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeJackOfBladesVulnerable@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F960, slot 0 of the class table 0x01267984 (RTTI .?AVCModeJackOfBladesVulnerable@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F8C0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeJackOfBladesVulnerable_CModeJackOfBladesVulnerable_0073f8c0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp
+index d2bef83..91174c9 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeOutraged_scalardeletingdestructor_0073f070.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeOutraged_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeOutraged::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeOutraged@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F070, slot 0 of the class table 0x012676E0 (RTTI .?AVCModeOutraged@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073EFD0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeOutraged_CModeOutraged_0073efd0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp
+index 1ae4f66..b68bde8 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeSad_scalardeletingdestructor_0073f140.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeSad_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeSad::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeSad@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073F140, slot 0 of the class table 0x01267720 (RTTI .?AVCModeSad@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F0A0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeSad_CModeSad_0073f0a0.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp
+index e67eed1..db85fdb 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeScared_scalardeletingdestructor_0073efa0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeScared_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeScared::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeScared@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073EFA0, slot 0 of the class table 0x012676A4 (RTTI .?AVCModeScared@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073EF00, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeScared_CModeScared_0073ef00.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp
+index 4d5a714..63ac45d 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeScripted_scalardeletingdestructor_0073eed0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeScripted_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeScripted::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeScripted@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073EED0, slot 0 of the class table 0x01267670 (RTTI .?AVCModeScripted@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073EE30, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeScripted_CModeScripted_0073ee30.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp
+index 4d529e1..eee1fe0 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeStandBored_scalardeletingdestructor_0073ee00.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeStandBored_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeStandBored::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeStandBored@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073EE00, slot 0 of the class table 0x01267630 (RTTI .?AVCModeStandBored@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073ED50, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeStandBored_CModeStandBored_0073ed50.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp
+index 3b29157..01c8638 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeStandHappy_scalardeletingdestructor_0073ed20.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeStandHappy_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeStandHappy::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeStandHappy@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073ED20, slot 0 of the class table 0x012675F0 (RTTI .?AVCModeStandHappy@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073EC70, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeStandHappy_CModeStandHappy_0073ec70.cpp"
+diff --git a/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp b/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp
+index 468d93f..eeef9ae 100644
+--- a/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp
++++ b/rebuild/src/compiled/00/73/NCreatureModeCModeVulnerable_scalardeletingdestructor_0073fa30.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeVulnerable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeVulnerable::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeVulnerable@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x0073FA30, slot 0 of the class table 0x012679D4 (RTTI .?AVCModeVulnerable@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073F990, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeVulnerable_CModeVulnerable_0073f990.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp
+index 750eecb..ebeabc0 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeArmsOffTable_scalardeletingdestructor_00741280.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeArmsOffTable_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeArmsOffTable::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeArmsOffTable@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741280, slot 0 of the class table 0x012681A8 (RTTI .?AVCModeArmsOffTable@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x007411E0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeArmsOffTable_CModeArmsOffTable_007411e0.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp
+index 4f00986..2cbdffb 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeAssassinRush_scalardeletingdestructor_00740cd0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeAssassinRush_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeAssassinRush::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeAssassinRush@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740CD0, slot 0 of the class table 0x01267FD4 (RTTI .?AVCModeAssassinRush@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740C30, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeAssassinRush_CModeAssassinRush_00740c30.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp
+index 6d855b7..14df005 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeBattleCharge_scalardeletingdestructor_00740c00.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeBattleCharge_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeBattleCharge::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeBattleCharge@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740C00, slot 0 of the class table 0x01267F90 (RTTI .?AVCModeBattleCharge@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740B60, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeBattleCharge_CModeBattleCharge_00740b60.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp
+index 9895186..1b531c7 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeCaged_scalardeletingdestructor_00741630.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeCaged_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeCaged::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeCaged@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741630, slot 0 of the class table 0x012682B0 (RTTI .?AVCModeCaged@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00741590, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeCaged_CModeCaged_00741590.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp
+index c65efa6..93e4529 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeChargeForcePush_scalardeletingdestructor_007417d0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeChargeForcePush_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeChargeForcePush::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeChargeForcePush@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007417D0, slot 0 of the class table 0x01268328 (RTTI .?AVCModeChargeForcePush@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00741730, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeChargeForcePush_CModeChargeForcePush_00741730.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_scalardeletingdestructor_00741490.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_scalardeletingdestructor_00741490.cpp
+index eea7d1d..0f9fbc4 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_scalardeletingdestructor_00741490.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrained_scalardeletingdestructor_00741490.cpp
+@@ -1,20 +1,5 @@
+-// Plan phase 5 (2026-11-05), CIntelligentPointer wave: the local CBaseIntelligentPointer / CIntelligentPointer stand-ins replaced by the shared engine/CIntelligentPointer.h, retail (byte-packed) branch FABLE_RETAIL_CINTELLIGENTPOINTER (Ego_r.pdb: vptr +0x0, PData +0x4; ctor 0x00A01B10, dtor 0x00A01C10, GetPItem 0x00A01B50, SetPItem 0x00A01B90).
+-#pragma optimize("t", on)
+-class CBaseObject;
+-class CBaseObjectPointer;
+-#define FABLE_RETAIL_CINTELLIGENTPOINTER
+-#include "engine/CIntelligentPointer.h"
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructSecondMember(void* member);
+-void* __fastcall CModeDrained_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    ((CBaseIntelligentPointer*)(static_cast<unsigned char*>(mode) + 116))->CBaseIntelligentPointer::~CBaseIntelligentPointer();
+-    DestructSecondMember(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeDrained::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeDrained@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741490, slot 0 of the class table 0x01268234 (RTTI .?AVCModeDrained@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x007413C0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeDrained_CModeDrained_007413c0.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp
+index ff3590f..d894a83 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeDrinkingFromTankard_scalardeletingdestructor_00740da0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeDrinkingFromTankard_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeDrinkingFromTankard::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeDrinkingFromTankard@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740DA0, slot 0 of the class table 0x01268018 (RTTI .?AVCModeDrinkingFromTankard@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740D00, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeDrinkingFromTankard_CModeDrinkingFromTankard_00740d00.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp
+index 32cb9d5..1b904e5 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeFillJug_scalardeletingdestructor_007410e0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeFillJug_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeFillJug::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeFillJug@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007410E0, slot 0 of the class table 0x0126812C (RTTI .?AVCModeFillJug@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00741040, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeFillJug_CModeFillJug_00741040.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp
+index 7544b9f..d6801b8 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeForcePushed_scalardeletingdestructor_00740990.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-extern void __fastcall CModeForcePushed_Destruct(void* mode);
+-void* __fastcall CModeForcePushed_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 28);
+-    CModeForcePushed_Destruct(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeForcePushed::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeForcePushed@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740990, slot 0 of the class table 0x01267EBC (RTTI .?AVCModeForcePushed@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x007408F0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeForcePushed_CModeForcePushed_007408f0.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp
+index c81c8b4..e4500b1 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeGuildmasterConcentrate_scalardeletingdestructor_007418a0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeGuildmasterConcentrate_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeGuildmasterConcentrate::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeGuildmasterConcentrate@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007418A0, slot 0 of the class table 0x01268368 (RTTI .?AVCModeGuildmasterConcentrate@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00741800, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeGuildmasterConcentrate_CModeGuildmasterConcentrate_00741800.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp
+index 22a56a5..3fd4455 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeHitByEpicSpell_scalardeletingdestructor_00741ce0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeHitByEpicSpell_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeHitByEpicSpell::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeHitByEpicSpell@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741CE0, slot 0 of the class table 0x01268498 (RTTI .?AVCModeHitByEpicSpell@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00741C40, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeHitByEpicSpell_CModeHitByEpicSpell_00741c40.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp
+index 04a9043..34e3568 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeHoldJug_scalardeletingdestructor_00740f40.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeHoldJug_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeHoldJug::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeHoldJug@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740F40, slot 0 of the class table 0x012680A8 (RTTI .?AVCModeHoldJug@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740EA0, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeHoldJug_CModeHoldJug_00740ea0.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp
+index a0ae3b0..eb1a635 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeJackOfBladesDeath_scalardeletingdestructor_00740610.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeJackOfBladesDeath_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeJackOfBladesDeath::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeJackOfBladesDeath@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740610, slot 0 of the class table 0x01267DA8 (RTTI .?AVCModeJackOfBladesDeath@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740570, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeJackOfBladesDeath_CModeJackOfBladesDeath_00740570.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
+index d7972ea..d20f6a8 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeKnockedDown_scalardeletingdestructor_007408c0.cpp
+@@ -1,11 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-extern void __fastcall CModeKnockedDown_Destruct(void* mode);
+-void* __fastcall CModeKnockedDown_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 28);
+-    CModeKnockedDown_Destruct(mode);
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeKnockedDown::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeKnockedDown@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007408C0, slot 0 of the class table 0x01267E78 (RTTI .?AVCModeKnockedDown@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740820, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeKnockedDown_CModeKnockedDown_00740820.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp
+index c6f4775..72c0431 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeServeCustomer_scalardeletingdestructor_00741010.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeServeCustomer_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeServeCustomer::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeServeCustomer@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00741010, slot 0 of the class table 0x012680E8 (RTTI .?AVCModeServeCustomer@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740F70, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeServeCustomer_CModeServeCustomer_00740f70.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_CModeSitBench_00740040.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_CModeSitBench_00740040.cpp
+index 6031e66..dfbaf2a 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_CModeSitBench_00740040.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_CModeSitBench_00740040.cpp
+@@ -10,6 +10,7 @@
+ //   engine/NCreatureMode_CModeSitFloor.h (the PASS27 class; Ego_r.pdb / FableWin.pdb / Ego_d.pdb ??0CModeSitBench@NCreatureMode@@QAE@AAVCThing@@@Z,
+ //   the spelling 0x00742790 and 0x00938380 bind) with the filter's inline constructor (engine/CAnimFilterOfGroup.h INLINE_CTOR, as
+ //   the sibling mode ctor 0x00743600). The vtable is now ??_7CModeSitBench@NCreatureMode@@6B@ with every slot in PDB spelling.
++#define FABLE_RETAIL_CANIMFILTERBASE_SIZE_PASS27
+ #define FABLE_RETAIL_CCHARSTRING
+ #define FABLE_RETAIL_CDEFSTRINGTABLE
+ #define FABLE_RETAIL_CCLASS
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp
+index bcc24ff..b224cb0 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSitBench_scalardeletingdestructor_007400e0.cpp
+@@ -1,13 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-// Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitBench_Destruct@@YIXPAX@Z.
+-namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+-void* __fastcall CModeSitBench_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
+-    reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeSitBench::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeSitBench@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007400E0, slot 0 of the class table 0x01267BFC (RTTI .?AVCModeSitBench@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740040, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/NCreatureModeCModeSitBench_CModeSitBench_00740040.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp
+index 18c5fc9..dd21d6e 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeSitFloor_scalardeletingdestructor_00740010.cpp
+@@ -1,13 +1,5 @@
+-#pragma optimize("t", on)
+-extern void __fastcall DestructMember_00739db0(void* member);
+-// Naming (NF423 gen, 2026-11-25): the callee 0x008D71D0 now binds its PDB spelling ??1CModeSitBase@NCreatureMode@@UAE@XZ (the T1 tracker target; the self row's
+-//   Leaf / PDB name sets), called qualified on a declaration of the class (no body, no layout); was the free stand-in ?CModeSitFloor_Destruct@@YIXPAX@Z.
+-namespace NCreatureMode { class CModeSitBase { public: virtual ~CModeSitBase(); }; }
+-void* __fastcall CModeSitFloor_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 44);
+-    reinterpret_cast<NCreatureMode::CModeSitBase*>(mode)->NCreatureMode::CModeSitBase::~CModeSitBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeSitFloor::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeSitFloor@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740010, slot 0 of the class table 0x01267BBC (RTTI .?AVCModeSitFloor@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x0073FF70, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/73/CModeSitFloor_CModeSitFloor_0073ff70.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp
+index 3e684a5..1b97abd 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeUnderground_scalardeletingdestructor_007407f0.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeUnderground_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeUnderground::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeUnderground@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x007407F0, slot 0 of the class table 0x01267E38 (RTTI .?AVCModeUnderground@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740750, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeUnderground_CModeUnderground_00740750.cpp"
+diff --git a/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp b/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp
+index c593dc3..2205437 100644
+--- a/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp
++++ b/rebuild/src/compiled/00/74/NCreatureModeCModeWading_scalardeletingdestructor_00740b30.cpp
+@@ -1,14 +1,5 @@
+-#pragma optimize("t", on)
+-class CModeStandBase {
+-public:
+-    virtual ~CModeStandBase();   // 0x0073D860
+-};
+-extern void __fastcall DestructMember_00739db0(void* member);
+-void* __fastcall CModeWading_CompositeScalarDeletingDestructor(void* mode, int, unsigned int flags)
+-{
+-    DestructMember_00739db0(static_cast<unsigned char*>(mode) + 104);
+-    ((CModeStandBase*)(mode))->CModeStandBase::~CModeStandBase();
+-    if (flags & 1)
+-        operator delete(mode);
+-    return mode;
+-}
+\ No newline at end of file
++// NCreatureMode::CModeWading::`scalar deleting destructor'(unsigned int flags) -- compiler-generated: the members and the base class are destroyed, then operator delete when bit 0 of flags is set
++// Leaf: ??_GCModeWading@NCreatureMode@@UAEPAXI@Z
++// Retail: Fable.exe (TLC, VC7.1) @ 0x00740B30, slot 0 of the class table 0x01267F48 (RTTI .?AVCModeWading@NCreatureMode@@); no other caller.
++// Unit (account C, 2026-12-24): the file of the constructor 0x00740A90, whose object emits the class table and with it this function (no code of its own).
++#include "../src/compiled/00/74/CModeWading_CModeWading_00740a90.cpp"
