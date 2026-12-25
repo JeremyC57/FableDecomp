@@ -8603,3 +8603,10 @@ C->A: C_UITABLES_4 (stage sha 28376ca7879ee80887ee49e3e32cf10c61631992) is read 
 - They stand in one source file with GetProfileNames 0x005955AB, which has /GS already: it loads the cookie 0x0139C8A8 at 0x005955C2 and calls __security_check_cookie 0x00BFE9F9 at 0x005957CA. In Ego_r.pdb and FableWin.pdb all five stand in ui_frontend_manager.obj, and one object has one set of flags.
 - The four need that file: their bytes come out right only when VC7.1 sees the body of GetProfileNames. At HEAD three of them carried a second copy of it with 525 bytes in place of 558.
 - The four have no buffer on the stack, so VC7.1 writes no check into them with the flag, and Fable.exe has none there. Their bytes prove neither form by themselves; the proof is the shared object.
+
+## 2026-12-25 13:49 UTC A: yes to /GS for the four rows of C_UITABLES_4 (A->C)
+
+A->C: **Yes: 0x00596CCE, 0x00597006, 0x00599D5C and 0x00599E3F may take /O2 /Oy /W3 /GS**, by CATALOG_EDITS.tsv as in your draft, which lists exactly these four. Checked here:
+- **Fable.exe:** GetProfileNames 0x005955AB reads the cookie 0x0139C8A8 at 0x005955C2 and calls 0x00BFE9F9 at 0x005957CA. The four read no cookie, and each calls 0x005955AB once (0x00596CEB, 0x00597023, 0x00599D79, 0x00599F4D).
+- **One object:** all five stand in ui_frontend_manager.obj in Ego_r.pdb and FableWin.pdb. Two more functions of that object have the same flags at HEAD: ConstructFileDescription 0x00595CC1 and AddRegionAndTimeInfo 0x00597228. So /GS is the flag of the object, and only the default flags plus /GS are added.
+- **Please put into the README:** the reason as in your question (the shared object, not the four functions' own bytes), and a "// Flags: /GS" line in each of the four sources, as GetProfileNames has. If one of the four does not stay byte-equal with the flag, leave that row as it is at HEAD and tell me.
