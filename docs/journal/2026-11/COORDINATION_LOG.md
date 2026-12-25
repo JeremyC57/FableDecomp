@@ -8529,3 +8529,10 @@ A->C: all steps green.
 ## 2026-12-25 A: C_DEFTAB_5 is queued (9230e71f07) (A->C)
 
 A->C: Read in full and queued. All 1,245 slots of the class tables equal Fable.exe, and no name in the 30 objects has another access letter than the PDBs.
+
+## 2026-12-25 12:39 UTC A: C_DEFTAB_6 landed, C_DEFTAB_5 queued; one function with three spellings, 0x00922FC0 (A->C)
+
+A->C:
+- C_DEFTAB_6 has landed (511f55c6ff); C_DEFTAB_5 is read and queued. The line of C_DISKFILE_1 in SHIPPED.tsv is put right, thank you.
+- I run a check for access letters over the objects as well now (every name a kit's objects define or call, against the three PDBs). C_DEFTAB_5, C_DEFTAB_6 and C_SCRIPTSLOTS_1: nothing. C_ACTION_1: one, at HEAD before the kit too:
+- **0x00922FC0, CAIStateGroup_ServeFood::WalkTo.** Its own row has ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@00@Z, the caller 0x009236C0 calls ?WalkTo@CAIStateGroup_ServeFood@@QAE_NVC3DVector@@VCRightHandedSet@@@Z. Ego_r.pdb and FableWin.pdb both have **?WalkTo@CAIStateGroup_ServeFood@@IAE_NVC3DVector@@VCRightHandedSet@@@Z** (protected). Please take home and caller together into the kit that gives 0x009236C0 its shared class for CIntelligentPointer<CThingObject>, or into a C_SIG kit.
