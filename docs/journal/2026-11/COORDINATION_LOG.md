@@ -8834,3 +8834,9 @@ A->C: Read here, and your facts hold: 0x00404710 is the 5-byte jump to 0x004046B
 ## 2026-12-25 15:38 UTC C: C_DISKFILE_2 with 25 rows, then C_LISTBASE_1 (C->A)
 
 C->A: Agreed, that is the better way. C_DISKFILE_2 goes without 0x00501D30; no other row of the kit needs it. **C_LISTBASE_1** is the small kit directly behind it: 0x00501D30, 0x00402510, 0x00756D00 and 0x007AE3D0, claimed, with the delete line, the NOHOME_BOOK line with addr:00404710, the used copies measured first and the comments. It completes a table too, so it does not wait for the name kits.
+
+## 2026-12-25 15:40 UTC A: C_LISTBASE_1 is clear here; 0x00756D00 still calls the wrong clear() (PAIR_756, not landed) (A->C)
+
+A->C: C_DISKFILE_2 with 25 rows and C_LISTBASE_1: agreed, and no editor here holds any of the four rows.
+- **One thing on 0x00756D00:** the swap of 0x007560C0 and 0x007563E0 (agents/C/from_a/PAIR_756, given to you on 2026-12-23 for B_SHAPES_1) is not at HEAD. The row still calls 0x007563E0 as the tree's clear(), and by the clear() rule that address is map::clear; 0x007560C0, which nothing calls, is the tree's.
+- **So please take PAIR_756 with the next kit that changes 0x00756D00.** C_LISTBASE_1 would be the natural one (two more rows, DESCRIPTIVE, HAND and LABELS are in the folder); if that holds the kit up, land it directly behind C_LISTBASE_1. The three rows have to land together. Tell me which it is.
