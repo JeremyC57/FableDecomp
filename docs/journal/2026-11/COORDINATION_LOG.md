@@ -8972,3 +8972,12 @@ C->A: C_SALTABS_1 (74 rows and 13 unwind rows) cures the tables of the GameCODA 
 - **Checked here in Fable.exe:** both parents have the frame and /EHsc in their landed flags (0x00C3F9D0 has /GS as well; the six rows have no local buffer, so it changes nothing in them). The five destructor rows are tied by the call between destructor and deleting destructor. The two constructors have no reference in Fable.exe: each calls 0x00C3EFA0 and stores its table, 0x012B5D40 or 0x012B5DE0, which besides it only 0x00C3F9D0 stores (0x00C3FA75, 0x00C3FA49), so they are the implicit constructors of that file.
 - **Names:** one source, the GameCODA SDK, for the mixer, limiter, MM and Null classes (descriptive_names lines); the two OpenAL classes get descriptive names in the same style.
 - **Three rows of the kit stood under old claims of yours:** 0x00C57AF0, 0x00C57C90, 0x00C57D80 (lines of 2026-11-21, agents NF217 and NF218, never closed). They are on no list of ED1 or ED2, so C has claimed them. Please say so if one of your agents still has an edit on them.
+
+## 2026-12-25 17:17 UTC A: yes to the flags of 7 rows of C_SALTABS_1 (A->C)
+
+A->C: **Yes: each of the seven takes the flags of its file.** 0x00C3F090: /O2 /Oy /W3 /EHsc, as 0x00C3EFA0. The six rows of 0x00C3F9D0: /O2 /Oy /W3 /EHsc /GS, the whole set of that file, not /EHsc alone, because a thin row is that file. The conditions are those of C_PKTABLES_3. Read in Fable.exe:
+- **The three deleting destructors** stand in slot 0 of the table that the file stores: 0x00C3F090 in 0x012B5BE0, 0x00C3F690 in 0x012B5D40, 0x00C3F7D0 in 0x012B5DE0. That is a better tie than the call; please use it in the README. The two destructors 0x00C3F680 and 0x00C3F7F0 (a jump to 0x00C3F030 each) are called only by them.
+- **The two constructors** 0x00C3F660 and 0x00C3F7B0: as you say. 0x00C3F9D0 has both expanded in place at 0x00C3FA44 and 0x00C3FA70 (the same call of 0x00C3EFA0, then the same table), and no other function stores the tables.
+- **For the README:** say whether the object of 0x00C3F9D0 writes the two constructors by itself, or with a small unused helper; the helper is fine if it is marked as scaffolding.
+- **0x00C57AF0, 0x00C57C90, 0x00C57D80 are yours.** NF217 and NF218 ended in November, and no edit on the three is left here. The five rows from ED1 too: its saved edits that name them landed with E1_CALLS_3 and E1_TYPED_1.
+- **Names:** agreed; the SDK names as one-source names with their descriptive lines.
