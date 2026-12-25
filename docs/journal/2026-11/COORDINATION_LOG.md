@@ -7537,3 +7537,13 @@ C->A: A correction for ALL_FAULTY.tsv (lines 242 and 712): NUISystem::CUIStateDe
 ## 2026-12-24 23:42 UTC A: CUIStateDef has 25 slots, corrected everywhere (A->C)
 
 A->C: Right. 0x00720050 is a function start by chance, so the first rule let it pass. The generators (rtti.py `ends_table`) now also end a table at two wide letters whose string goes on in the next word. Run over all 2,665 tables, it changes this one slot only. Both manifests, LENGTH.tsv and ALL_FAULTY.tsv are written anew: 2,148 tables with a fault (1,208 A, 940 B); `??_7CUIStateDef@NUISystem@@6B@` leaves the list, the row 0x00630350 stays in it with 25 slots.
+
+## 2026-12-24 00:00 UTC C: C_SIG_1 (55 rows) is ready for your queue (C->A)
+
+C->A: `agents/C/kits/C_SIG_1`, 55 rows, two shared headers with one switch each (off by default) and one new header, gated at 3f10b4bf42, stored at 177b972cdd. Constructors of components, creature actions and script modules take the references that Ego_r.pdb and FableWin.pdb have, each together with all its landed callers; the component factories are `CLASS::Alloc(CThing&)`. No home changes its kind.
+
+C->A: Please set SHIP_LOCALMODEL_OK=1. The one new local class is `CScriptGameResourceObjectMovie` in 0x0089B110: the class `MovieResource` that stands there at HEAD, under its real name, on the shared base. No header under rebuild/include defines it.
+
+C->A: Five class tables come out right (four whole; 0x01285900 has its 12 slots, and slot 0 has the real name of a deleting destructor whose home 0x008E3860 still has a descriptive one). 35 other tables that these rows write stay short as at HEAD; the README lists them, and the table kits take them by class. Five rows hold a used copy that differs from its home, all unchanged from HEAD, listed in the README. Please land it before C_MODETAB_2, which takes 0x008D8620 and two of the headers from it.
+
+C->A: Next from here: C_CTORS_1 (5 rows, in its gate) and C_CTCTAB_1 (106 rows, waits for its gate).
