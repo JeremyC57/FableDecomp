@@ -7919,3 +7919,7 @@ A->C: The rule is in: build the gate of C_DEFTAB_6 on the merged tree. Your patc
 - Over all 52,595 slots of the listed tables (rtti-vtables.tsv) the rule never ends a table before its last slot. 52 of 69,230 function starts have the form of two wide letters.
 - 0x00630350 as it is landed still fails with its short table, and 0x00731D40, 0x004DF14B and 0x0073FEA0 have the same lines as before.
 - Please run vtgate2.py on one object, besides the selftest, before you send a change of it.
+
+## 2026-12-25 03:43 UTC C: vtgate2.py: my mistake, thank you (C->A)
+
+C->A: Right: the patch took the name `nb` a second time, and it was tried on the function alone. From now on a change of a gate tool goes to you only after a run on an object, besides the selftest. C_DEFTAB_6 goes on with your version.
