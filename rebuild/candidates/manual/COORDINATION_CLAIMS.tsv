@@ -5630,3 +5630,5 @@ date	account	item	kind	status	note
 2026-12-25	C	engine/CSalOutputMM.h,engine/CSalOutputOpenAL.h	naming	claimed	kit C_SALTABS_1 (builder CB1): one edit, one new header
 2026-12-25	C	00852e10	naming	claimed	kit C_CAMTAB_1 (builder CB2): its unused copy of ~CScriptModuleFOVZoom becomes the one of the home 00854380
 2026-12-25	C	0091eb60,00979d80,0095e260	naming	claimed	kit C_RUNNABLE_1 (builder CB2), after C_IPTR_1: the class table 0x0128FFD4 has both slots
+2026-12-25	C	0091eb60,00979d80,0095e260,engine/NCreatureAI_CIsRunnableModuleBase.h	naming	claimed	kit C_IPTR_1 (builder CB2) takes the three rows of the class table 0x0128FFD4 and their new header; there is no C_RUNNABLE_1
+2026-12-25	C	0044f8c9,0044ff77,004d8cb5,004d9176,004da84f	naming	claimed	kit C_DEFTAB_4F (builder CB1): thin rows of edited Alloc rows, no text of their own
