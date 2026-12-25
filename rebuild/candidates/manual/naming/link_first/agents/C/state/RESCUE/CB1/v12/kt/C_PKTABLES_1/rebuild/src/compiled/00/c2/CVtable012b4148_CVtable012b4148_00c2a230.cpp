@@ -1,26 +1,14 @@
-// PKCThread::PKCThread(void* context) -- constructor: own vtable, a CSemaphore member at +4 built with (0, 1), the argument stored at +8
-// Leaf: ??0PKCThread@@QAE@PAX@Z
-// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A230, length 48 bytes.
-// Callees: CSemaphore::CSemaphore(long, long) @ 0x00C36120 (the "CActionParam_InitSemaphore" label).
-// The manifest calls this CActionParam::CActionParam, a propagated label: the vtable stored,
-// 0x012B4148, has no RTTI locator (the quest-script module), so the class is named PKCThread
-// as the family landings do. Shape: the vtable store sinks to just before the member constructor
-// call (ecx = &m_semaphore, 1 and 0 pushed right to left), then the argument is stored at +8 in
-// init-list order.
-struct CSemaphore {
-    void* m_handle;
-    CSemaphore(long initialCount, long maximumCount);            // 0x00C36120
-};
+// PKCThread::PKCThread(unsigned long stackSize) -- the thread object: its semaphore (0, 1) (0x00C36120) and the stack size that StartThread 0x00C2A270 uses.
+// Leaf: ??0PKCThread@@QAE@K@Z
+// Naming (kit C_PKTABLES_1, 2026-12-25): the self was ??0CVtable_012b4148@@QAE@PAX@Z.
+// Retail: Fable.exe (TLC, VC7.1) function @ 0x00C2A230, oracle length 34 bytes.
+// Table (kit C_PKTABLES_1): 0x012B4148 has two slots, 0x00C2A2E0 and 0x00C2A260; the row had a local class with one. The class comes from libpk/PKCThread.h now.
+#define FABLE_RETAIL_PKCTHREAD_CONSTRUCTORS
+#include "libpk/DinkumwareVector.h"
+#include "libpk/PKCThread.h"
 
-struct PKCThread {                                        // vtable 0x012B4148
-    virtual void v00();
-    CSemaphore m_semaphore;                                      // +0x04
-    void*      m_pContext;                                       // +0x08
-    PKCThread(void* context);
-};
-
-PKCThread::PKCThread(void* context)
-    : m_semaphore(0, 1)
-    , m_pContext(context)
+PKCThread::PKCThread(unsigned long stackSize)
+    : m_finished(0, 1)
+    , m_stackSize(stackSize)
 {
 }

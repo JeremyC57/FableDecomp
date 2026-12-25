@@ -9,7 +9,6 @@
 // Layout: as the landed sibling constructor 0x008BB0B0 (PDB header + 0x18 = retail offsets).
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
-#define FABLE_RETAIL_BEARDY_ORIGINAL_TEXT_COMPARISON_PASS27
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
 #define FABLE_RETAIL_CTHING
@@ -38,11 +37,11 @@ CCreatureAction_CastWillForceSpell::CCreatureAction_CastWillForceSpell(CThingCre
     , ImmediateCast(immediateCast)
     , LevelToCast(levelToCast)
 {
-    if (!(animationName == "")) {
-        OneAnimCast = true;
-        SetCombatAnimation(animationName);
-    } else {
+    if (animationName == "") {
         OneAnimCast = false;
         SetCombatAnimation("WILL_CAST_FORCE_SPELL_INTO");
+    } else {
+        OneAnimCast = true;
+        SetCombatAnimation(animationName);
     }
 }

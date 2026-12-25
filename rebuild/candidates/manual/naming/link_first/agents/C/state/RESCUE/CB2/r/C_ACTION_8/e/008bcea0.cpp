@@ -8,7 +8,7 @@
 // CBaseIntelligentPointer::GetPItem @ 0x00A01B50 (PCreature at +8), CThing::GetPos @ 0x004C73D0. Own vtable 0x0127E344 (rtti-vtables.tsv).
 // Shape: `ret 4`; the landed 0x008CBCF0 constructor shape (sound pair zeroed from eax, scoped named CCharString in the 8-byte frame), then a body
 // assignment of the whole C3DVector (TargetPos +0x114 addressed through `lea ecx,[esi+114h]`: a struct assignment).
-// The PDB header (CCreatureAction_TeleportOut.h) flattens the base; modelled locally (CCombatActionBase is 0x114 bytes in retail).
+// CCombatActionBase is 0x114 bytes in retail.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

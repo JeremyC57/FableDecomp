@@ -7,7 +7,7 @@
 // Shape: the animation name is an implicit conversion temporary built first and re-addressed with `lea`; base arguments
 // right to left (`push 1 ; push 0`, the zeroed sound pair, the lookup, 0.0f, 0.0f, the owner); the temporary dies after
 // the base constructor; the two argument words are loaded before `pop edi`, stored after the vtable. `ret 0Ch`.
-// Layout: retail CCreatureActionBase is 0xa8 bytes; no engine header exists for this class, so `this` is modelled locally.
+// Layout: retail CCreatureActionBase is 0xa8 bytes.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

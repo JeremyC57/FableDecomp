@@ -32,7 +32,10 @@ class CWorld;
 #define FABLE_RETAIL_CTHINGPHYSICAL
 #define FABLE_RETAIL_CTHINGGAMEOBJECT
 #define FABLE_RETAIL_CTHINGCREATUREBASE
+#define FABLE_RETAIL_CTHINGOBJECT
 #define FABLE_RETAIL_CINTELLIGENTPOINTER
+#define FABLE_RETAIL_CINTELLIGENTPOINTER_ASSIGN
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 #define FABLE_RETAIL_CCOUNTEDPOINTER
 #define FABLE_RETAIL_C3DVECTOR
 #define FABLE_RETAIL_CCREATUREACTIONBASE
@@ -45,6 +48,7 @@ class CWorld;
 #include "stlport/fable_containers.h"
 #include "engine/CThing.h"
 #include "engine/CThingCreatureBase.h"
+#include "engine/CThingObject.h"
 #include "engine/CVectorMap.h"
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
@@ -93,14 +97,8 @@ struct CTCJugHolder {                               // interface 0xBB on the jug
     unsigned char _pad[0x0c];
     CThing* m_pHolder;                              // +0x0c
 };
-struct CIntelligentPointerObject : CBaseIntelligentPointer {   // CIntelligentPointer<CThingObject> (vtable 0x0125A858)
-    virtual void v00();
-    CIntelligentPointerObject(CThing* item) : CBaseIntelligentPointer() { SetPItem((CBaseObject*)item); }
-    CIntelligentPointerObject& operator=(const CIntelligentPointerObject& other) { SetPItem((CBaseObject*)(((CThing*)other.GetPItem()))); return *this; }
-};
-
 struct CAIStateGroup_TavernServer : CAIStateGroupBase {
-    CIntelligentPointerObject PJug;                 // +0x14
+    CIntelligentPointer<CThingObject> PJug;         // +0x14
     CBaseIntelligentPointer PBar;                   // +0x1c
     CBaseIntelligentPointer PTable;                 // +0x24
     CBaseIntelligentPointer PTankard;               // +0x2c
@@ -130,7 +128,7 @@ bool CAIStateGroup_TavernServer::PutDownJug()
             holder->m_pHolder = 0;
         }
     }
-    PJug = CIntelligentPointerObject(0);
+    PJug = CIntelligentPointer<CThingObject>(0);
     ServingActionPointIndex = -1;
     return true;
 }

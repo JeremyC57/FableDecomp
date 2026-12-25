@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_CCREATUREACTION_PICKCROP
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_TAVERN_TABLE_POINTER_OWNER_PASS33
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"

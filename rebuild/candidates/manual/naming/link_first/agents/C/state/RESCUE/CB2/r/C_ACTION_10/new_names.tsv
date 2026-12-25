@@ -1,0 +1,14 @@
+00855af0	??0CCreatureAction_BlockBase@@QAE@AAVCThingCreatureBase@@0JJ@Z
+008c9cc0	??0CCreatureAction_HobbeLungeAttack@@QAE@AAVCThingCreatureBase@@0@Z
+008ccbd0	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@@Z
+008ccc10	??0CCreatureAction_BalverineDropInFromSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+008cccd0	??0CCreatureAction_BalverineBreakOffFromCombat@@QAE@AAVCThingCreatureBase@@0@Z
+008e45b0	??0CCreatureAction_ScorpionTailWithdraw@@QAE@AAVCThingCreatureBase@@0@Z
+008e46d0	??0CCreatureAction_ScorpionSummon@@QAE@AAVCThingCreatureBase@@0@Z
+008e49c0	??0CCreatureAction_SnapDragonOutOf@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+009082d0	??0CCreatureAction_TrollGetProjectile@@QAE@AAVCThingCreatureBase@@0@Z
+00962920	??0CCreatureAction_IceTrollIcicleAttack@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+0096c010	??0CCreatureAction_WhisperJumpIntoSky@@QAE@AAVCThingCreatureBase@@AAVCThing@@@Z
+00976f30	??0CCreatureAction_JackShotFloat@@QAE@AAVCThingCreatureBase@@0ABVCCharString@@@Z
+0097c760	??0CCreatureAction_ScorpionUnblockableLeftTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z
+0097c830	??0CCreatureAction_ScorpionUnblockableRightTurnAttack@@QAE@AAVCThingCreatureBase@@0@Z

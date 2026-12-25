@@ -4,7 +4,7 @@
 // float, CAnimationEntry*, const CSoundPair&, long, long) @ 0x00693B30, CCharString::CCharString(const CCharString&) @ 0x0099EC30 (twice).
 // Shape: `ret 20h`; the zeroed sound pair shares ebx with the later zero stores; Stage / NumberOfTimesToLoop / FrameToFinish /
 // UseAnimationMovement and the two string members are initialiser-list entries (AmountOfTimeToLoop is left alone); the CCharString
-// class is modelled locally so its copy constructor stays out of line.
+// copy constructor stays out of line.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT

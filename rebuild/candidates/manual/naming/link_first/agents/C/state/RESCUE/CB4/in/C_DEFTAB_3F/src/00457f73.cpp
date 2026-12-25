@@ -7,15 +7,16 @@
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_CDEFSTRINGTABLE
 #define FABLE_RETAIL_DEF_CLASS_BASE
+#define FABLE_RETAIL_CSPECIALABILITIESTHUNDERLIGHTNINGSTORMDEF_IMPLICIT_DTOR
 #include "fable_string.h"
 #include "engine/CSpecialAbilitiesThunderLightningStormDef.h"
 #pragma optimize("s", on)
 
-CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
-{
-}
-
 namespace {
 // Scaffolding, not retail. Never called: makes the compiler expand the destructor of the class in the deleting destructor 0x00458017, as Fable.exe does.
 void KillOne(CSpecialAbilitiesThunderLightningStormDef* p) { p->CSpecialAbilitiesThunderLightningStormDef::~CSpecialAbilitiesThunderLightningStormDef(); }
+}
+
+CSpecialAbilitiesThunderLightningStormDef::CSpecialAbilitiesThunderLightningStormDef()
+{
 }

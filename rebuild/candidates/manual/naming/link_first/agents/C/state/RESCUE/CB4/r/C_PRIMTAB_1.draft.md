@@ -10,7 +10,37 @@ Account C kit (builder CB4), built from the edits of order 2 of the list of faul
 
 2. **Class tables, slot by slot.** Each table was read from Fable.exe and compared with what the row writes, at HEAD and now:
 
-SHORTTABLES
+| Table | Slots in Fable.exe | At HEAD | Now | Rows |
+|---|---|---|---|---|
+| 0x0122F84C `CSurface` | 1 | 1 slot, 1 unnamed | right | 0x00B898D0 |
+| 0x0129A030 `CShaderBase` | 3 | 1 slot, 1 unnamed | right | 0x00B898D0 0x00B90270 0x00B99D90 0x00B9C6D0 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 |
+| 0x0129A054 `CPixelShader` | 3 | 1 slot, 1 unnamed | right | 0x00B898D0 0x00B99D90 0x00B9C6D0 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 |
+| 0x0129B3D0 `CVertexShader` | 3 | 1 slot, 1 unnamed | right | 0x00B898D0 0x00B90270 0x00B99D90 0x00B9C6D0 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 |
+| 0x0129B860 `CMovableResource` | 4 | 4 slots, 1 wrong, 2 unnamed | right | 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 0x00BDDE80 0x00BDDF30 0x00BDDFB0 0x00BDE390 0x00BDF9E0 0x00BDFA10 |
+| 0x0129BA08 `CVertexBufferBase` | 5 | 1 slot | right | 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 |
+| 0x0129BA20 `CVertexBufferWin32` | 5 | 1 slot | right | 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 |
+| 0x0129EF2C `CIndexBuffer` | 4 | 1 slot | right | 0x00BABB50 0x00BAC970 0x00BBA480 0x00BBBBC0 0x00BC5420 |
+| 0x012A0E7C `CEngineStateBlockSolid` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0E84 `CEngineStateBlockSolid2X` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0E8C `CEngineStateBlockAlpha` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0E94 `CEngineStateBlockAlpha2X` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0E9C `CEngineStateBlockAdditiveAlpha` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0EA4 `CEngineStateBlockAddSmoothAlpha` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0EAC `CEngineStateBlockAlpha2XTFactor` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0EB4 `CEngineStateBlockDiffuseOnly` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0EBC `CEngineStateBlockDiffuse2X` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0EC4 `CEngineStateBlockDiffuseEnv2X` | 1 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A0ECC `CEngineStateBlocks` | 13 | 1 slot, 1 unnamed | right | 0x00B28BC0 0x00B28CF0 |
+| 0x012A2544 `CEngineComponent` | 13 | 1 slot, 1 unnamed | right | 0x00B59710 0x00B59730 0x00B59780 |
+| 0x012A3B6C `CEngineScreenEffectOutlineGlow` | 13 | 14 slots, 4 wrong | right | 0x00B898D0 |
+| 0x012A3C68 `CEngineEnvironment` | 13 | 2 slots, 2 unnamed | right | 0x00B8CEE0 0x00B8CFD0 |
+| 0x012A3E9C `CEnginePrimitiveManagerRepeatedStaticMeshes` | 13 | 1 slot | right | 0x00B99D90 0x00B9C6D0 |
+| 0x012A5314 `CEnginePrimitiveManagerRepeatedZSprites` | 13 | 1 slot | right | 0x00BABB50 0x00BAC970 |
+| 0x012A5B6C `CEnginePrimitiveManagerDecal` | 13 | 1 slot | right | 0x00BBA480 0x00BBBBC0 |
+| 0x012A7DDC `CLocalDetailCacheMap::CObjectCacheGroupCollection` | 4 | 1 slot | right | 0x00BDDE80 0x00BDE390 0x00BDF9E0 |
+| 0x012A7DF0 `CLocalDetailCacheMap::CQuadTreeElement` | 4 | 1 slot, 1 unnamed | right | 0x00BDDF30 0x00BDDFB0 0x00BDFA10 |
+
+1 more tables have every slot right, as at HEAD.
 
 3. **Not plain renames.** These homes change their signature or their class, each by the PDB line and by the bytes:
 
@@ -115,7 +145,7 @@ Class tables, gate step 6: STEP6. Behaviour tests, `logs/kit_tests.log`: TESTLIN
 
 **Predicted tracker moves.** `EXPECTED_MOVES.tsv` was predicted before the build. Lines that the pre-check showed to be wrong were corrected for the cause in this table, and for no other reason:
 
-MOVESTABLE
+No line had to be corrected.
 
 **Open, as at HEAD.** The manager classes around 0x00BB5040 and 0x00BB6710 (particle context, cloth renderer) come with a later kit. So do the other classes derived from `CEngineComponent`.
 

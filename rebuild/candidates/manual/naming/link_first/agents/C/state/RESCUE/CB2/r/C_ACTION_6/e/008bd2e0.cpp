@@ -7,6 +7,8 @@
 // address, `lea edx,[esp+14h]`, to the setter and destroys it in place before returning -- __fastcall callee-destroyed
 // by-value parameter, hence `ret 8` with a destructor call on the argument slot). No local string is built.
 // Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
+// 0x008BD390, the constructor of the derived class, stands in this file too (its row is a thin row of it): Ego_r.pdb and FableWin.pdb have both in creature_action_will.obj,
+// and Fable.exe has this constructor expanded in place there.
 #define FABLE_RETAIL_CCHARSTRING
 #define FABLE_RETAIL_BASE_OBJECT
 #define FABLE_RETAIL_DEF_CLASS_BASE
@@ -27,8 +29,14 @@
 #include "engine/CCreatureActionBase.h"
 #include "engine/CCombatActionBase.h"
 #include "engine/CCreatureAction_BuildUpUnholyPowerSpell.h"
+#include "engine/CCreatureAction_ReleaseAndLoopUnholyPowerSpell.h"
 CCreatureAction_BuildUpUnholyPowerSpell::CCreatureAction_BuildUpUnholyPowerSpell(CThingCreatureBase& creature, CCharString animation)
     : CCombatActionBase(creature, 150, CSoundPair())
 {
     SetCombatAnimation(animation);
+}
+
+CCreatureAction_ReleaseAndLoopUnholyPowerSpell::CCreatureAction_ReleaseAndLoopUnholyPowerSpell(CThingCreatureBase& creature)
+    : CCreatureAction_BuildUpUnholyPowerSpell(creature, CCharString("ST_RELEASE_LOOP_UNHOLY_POWER", -1))
+{
 }

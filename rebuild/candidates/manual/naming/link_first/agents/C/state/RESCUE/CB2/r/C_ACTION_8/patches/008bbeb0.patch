@@ -1,0 +1,66 @@
+diff --git a/rebuild/src/compiled/00/8b/CCreatureActionFinishHealLifeSpell_CCreatureActionFinishHealLifeSpell_008bbeb0.cpp b/rebuild/src/compiled/00/8b/CCreatureActionFinishHealLifeSpell_CCreatureActionFinishHealLifeSpell_008bbeb0.cpp
+index 464716f..1f6c243 100644
+--- a/rebuild/src/compiled/00/8b/CCreatureActionFinishHealLifeSpell_CCreatureActionFinishHealLifeSpell_008bbeb0.cpp
++++ b/rebuild/src/compiled/00/8b/CCreatureActionFinishHealLifeSpell_CCreatureActionFinishHealLifeSpell_008bbeb0.cpp
+@@ -9,36 +9,31 @@
+ // 0x91, the owner); the flag byte is tested before the vtable store, the two literal addresses are selected into eax
+ // (`mov eax,A ; jne ; mov eax,B`) and ONE implicit CCharString temporary is built from the chosen pointer, re-addressed with
+ // `lea` for SetAnimationName and destroyed after it. `ret 8`.
+-class CThingCreatureBase;
+-
+-class CCharString { public:                        // one pointer; the defaulted length lets the literal convert implicitly
+-    void* m_pData;
+-    CCharString(const char* text, long length = -1);   // 0x0099EBF0
+-    ~CCharString();                         // 0x0099EAE0
+-};
+-
+-class CSoundPair { public:                         // two sound ids, zeroed by the inline constructor (immediate frame stores)
+-    long FirstSound;
+-    long LastSound;
+-    CSoundPair() : FirstSound(0), LastSound(0) { }
+-};
+-
+-class CCombatActionBase { public:                  // retail sizeof 0x114
+-    virtual void v00();
+-    unsigned char _body[0x114 - 4];
+-    // NF123 (2026-11-20, q6404): creature by reference, Ego_r.pdb ??0CCombatActionBase@@QAE@AAVCThingCreatureBase@@JABVCSoundPair@@@Z (0x00858030; was PAV).
+-    CCombatActionBase(CThingCreatureBase& owner, long actionCode, const CSoundPair& sound);   // 0x00858030
+-public:
+-    void SetCombatAnimation(const CCharString&);   // 0x008574D0
+-};
+-
+-class CCreatureAction_FinishHealLifeSpell : public CCombatActionBase { public:   // vtable 0x0127CD34; sizeof 0x114 (no members of its own)
+-    virtual void v00();
+-    CCreatureAction_FinishHealLifeSpell(CThingCreatureBase& owner, bool healSelf);
+-};
+-
++// Class (account C, 2026-12-25): the shared headers in place of the local copies; the class table has retail's whole list.
++#define FABLE_RETAIL_CCHARSTRING
++#define FABLE_RETAIL_BASE_OBJECT
++#define FABLE_RETAIL_DEF_CLASS_BASE
++#define FABLE_RETAIL_CTHING
++#define FABLE_RETAIL_CTHINGPHYSICAL
++#define FABLE_RETAIL_CTHINGGAMEOBJECT
++#define FABLE_RETAIL_CTHINGCREATUREBASE
++#define FABLE_RETAIL_CINTELLIGENTPOINTER
++#define FABLE_RETAIL_CCOUNTEDPOINTER
++#define FABLE_RETAIL_C3DVECTOR
++#define FABLE_RETAIL_CCREATUREACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTIONBASE_FULL_MEMBERS
++#define FABLE_RETAIL_KRAKEN_ROAR
++#define FABLE_RETAIL_VT_CCOMBATACTIONBASE
++#define FABLE_RETAIL_CCREATUREACTION_FINISHHEALLIFESPELL_VIRTUAL_MODEL
++#define FABLE_RETAIL_CCREATUREACTION_FINISHHEALLIFESPELL_CONSTRUCTORS
++#include "fable_string.h"
++#include "stlport/fable_containers.h"
++#include "engine/CThingCreatureBase.h"
++#include "engine/CCreatureActionBase.h"
++#include "engine/CCombatActionBase.h"
++#include "engine/CCreatureAction_FinishHealLifeSpell.h"
+ CCreatureAction_FinishHealLifeSpell::CCreatureAction_FinishHealLifeSpell(CThingCreatureBase& owner, bool healSelf)
+     : CCombatActionBase(owner, 145, CSoundPair())
+ {
+     SetCombatAnimation(healSelf ? "ST_RELEASE_HEAL_SELF" : "ST_RELEASE_HEAL");
+-}
+\ No newline at end of file
++}

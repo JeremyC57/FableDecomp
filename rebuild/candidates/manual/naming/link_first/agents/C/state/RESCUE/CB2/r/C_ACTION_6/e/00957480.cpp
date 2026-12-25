@@ -26,6 +26,7 @@
 #define FABLE_RETAIL_KRAKEN_ROAR
 #define FABLE_RETAIL_CINTELLIGENTPOINTER_COPY
 #define FABLE_RETAIL_CCREATUREACTIONBASE_COPYCTOR
+#define FABLE_RETAIL_TARGET_CREATURE_POINTER_OWNER_PASS32
 #include "fable_string.h"
 #include "stlport/fable_containers.h"
 #include "engine/CThingCreatureBase.h"
