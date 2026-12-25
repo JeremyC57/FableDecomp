@@ -1,0 +1,16 @@
+old_symbol	target
+?InsertChild@CDynamicList@NUISystem@@QAEXKAAUCountedPointer@2@@Z	005414a0
+?SetValue@CIconText@NUISystem@@QAEXK@Z	00542140
+?vfunc_93@CClass_00543a90@@UAEXXZ	00543a90
+?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAUCCountedComponentPointer@2@K@Z	00545f00
+?CSpellContainer_scalar_deleting_destructor@@YIPAXPAUCSpellContainer@@HI@Z	005460a0
+?Initialise@CZoomingComponent@@QAEXXZ	00546690
+?Pan@CZoomingComponent@NUISystem@@QAEXUVec@@@Z	005466b0
+?Initialise@CScrollingComponentInitialiseView@NUISystem@@QAEXXZ	00547160
+?Initialise@CSwappingStateComponent@@QAEXXZ	00547360
+?ChangeCameraAngle@@YIXPAUCListArrow@@@Z	0054c250
+?CFrontEndScreen_scalar_deleting_destructor@@YIPAXPAUCFrontEndScreen@@HI@Z	0054e580
+?ScalarDeletingDestructor@CScrollableList@@QAEPAXI@Z	005562f0
+?ScalarDeletingDestructor@CScrollBarOutside@@QAEPAXI@Z	005595c0
+?CDraggable_scalar_deleting_destructor@@YIPAXPAUCDraggable@@HI@Z	0055ac70
+?GetScaledSize@CMouseCursor@@QAE?AVC2DVector@@XZ	0055c600

@@ -1,0 +1,115 @@
+action	symbol	target	witness	note
+delete	??1CSprite@@QAE@XZ	0041ab40	0055c510	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c510,0055c8d0)
+delete	??_7CDraggable@NUISystem@@6BCComponentInterface@1@@	0124ba94	0055a9c0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055a9c0)
+delete	??_7CDraggable@NUISystem@@6BCComponentRoot@1@@	0124ba94	0055aba0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055aba0)
+delete	??_7CDraggable@NUISystem@@6BCEventSinkInterface@1@@	0124ba68	0055a9c0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055a9c0)
+delete	??_7CDraggable@NUISystem@@6BCGuiControl@1@@	0124ba70	0055aba0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055aba0)
+delete	??_7CDraggable@NUISystem@@6BCHoverableBase@1@@	0124ba68	0055aba0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055aba0)
+delete	??_7CDraggable@NUISystem@@6BCObserver_Retail@1@@	0124ba70	0055a9c0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055a9c0)
+delete	??_7CDraggableInto@NUISystem@@6BCComponentRoot@1@@	0124b2d4	00558fd0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558fd0,00559040)
+delete	??_7CDraggableInto@NUISystem@@6BCGuiControl@1@@	0124b2b0	00559040	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558fd0,00559040)
+delete	??_7CDraggableInto@NUISystem@@6BCHoverableBase@1@@	0124b2a8	00559040	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558fd0,00559040)
+delete	??_7CDynamicList@NUISystem@@6BCComponentRoot@1@@	01246e44	00541870	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00541870)
+delete	??_7CDynamicList@NUISystem@@6BIComponentA@1@@	01246e20	00541870	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00541870)
+delete	??_7CDynamicList@NUISystem@@6BIComponentB@1@@	01246e18	00541870	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00541870)
+delete	??_7CKeyRedefiner@NUISystem@@6BCComponentRoot_00558b30@1@@	0124adbc	00558b30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558b30)
+delete	??_7CKeyRedefiner@NUISystem@@6BCGuiControl_00558b30@1@@	0124ad98	00558b30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558b30)
+delete	??_7CKeyRedefiner@NUISystem@@6BCHoverable_00558b30@1@@	0124ad90	00558b30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558b30)
+delete	??_7CMouseCursor@NUISystem@@6BCObserver@@@	0124c208	0055c650	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c650,0055c8d0)
+delete	??_7CMouseCursor@NUISystem@@6BIPrimary_0055c650@@@	0124c22c	0055c650	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c650)
+delete	??_7CMouseCursor@NUISystem@@6BIPrimary_0055c8d0@@@	0124c22c	0055c8d0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c8d0)
+delete	??_7CMouseCursor@NUISystem@@6BISecondaryB_0055c650@@@	0124c200	0055c650	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c650)
+delete	??_7CMouseCursor@NUISystem@@6BISecondaryB_0055c8d0@@@	0124c200	0055c8d0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c8d0)
+delete	??_7CMouseCursor@NUISystem@@6BISpriteListener_0055c510@@@	0124c208	0055c510	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c510)
+delete	??_7CMouseCursor@NUISystem@@6BISpritePrimary_0055c510@@@	0124c22c	0055c510	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c510)
+delete	??_7CMouseCursor@NUISystem@@6BISpriteSecondaryB_0055c510@@@	0124c200	0055c510	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c510)
+delete	??_7CParticleEffect@NUISystem@@6BCComponentRoot@1@@	0124735c	00544010	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00544010,005440b0)
+delete	??_7CParticleEffect@NUISystem@@6BIComponentA@1@@	01247338	00544010	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00544010,005440b0)
+delete	??_7CParticleEffect@NUISystem@@6BIComponentB@1@@	01247330	00544010	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00544010,005440b0)
+delete	??_7CScrollBar@NUISystem@@6BCComponentInterface@1@@	0124b7e4	00559830	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559830)
+delete	??_7CScrollBar@NUISystem@@6BCEventSinkInterface@1@@	0124b7b4	00559830	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559830)
+delete	??_7CScrollBar@NUISystem@@6BCObserver_Retail@1@@	0124b7bc	00559830	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559830)
+delete	??_7CScrollBarOutside@NUISystem@@6BCComponentInterface@1@@	0124b54c	00559360	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559360)
+delete	??_7CScrollBarOutside@NUISystem@@6BCEventSinkInterface@1@@	0124b520	00559360	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559360)
+delete	??_7CScrollBarOutside@NUISystem@@6BCObserver_Retail@1@@	0124b528	00559360	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00559360)
+delete	??_7CScrollableList@NUISystem@@6BCComponentBase2_Retail@1@@	0124a708	00555180	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00555180)
+delete	??_7CScrollableList@NUISystem@@6BCComponentBase3_Retail@1@@	0124a700	00555180	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00555180)
+delete	??_7CScrollableList@NUISystem@@6BCComponentRoot_Retail@1@@	0124a72c	00555180	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00555180)
+delete	??_7CSpellContainer@NUISystem@@6BCComponentInterface@1@@	0124786c	00545720	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00545720)
+delete	??_7CSpellContainer@NUISystem@@6BCEventSinkInterface@1@@	01247840	00545720	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00545720)
+delete	??_7CSpellContainer@NUISystem@@6BCObserver_Retail@1@@	01247848	00545720	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00545720)
+delete	??_7CSwappingStateComponent@NUISystem@@6BCComponentInterface@1@@	012485ac	00547600	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547600)
+delete	??_7CSwappingStateComponent@NUISystem@@6BCComponentRoot@1@@	012485ac	00547ab0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547ab0)
+delete	??_7CSwappingStateComponent@NUISystem@@6BCEventSinkInterface@1@@	0124857c	00547600	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547600)
+delete	??_7CSwappingStateComponent@NUISystem@@6BCObserver_Retail@1@@	01248584	00547600	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547600)
+delete	??_7CSwappingStateComponent@NUISystem@@6BIComponentA@1@@	01248584	00547ab0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547ab0)
+delete	??_7CSwappingStateComponent@NUISystem@@6BIComponentB@1@@	0124857c	00547ab0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00547ab0)
+delete	??_7CTable@NUISystem@@6BCComponentInterface@1@@	0124a224	005517e0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005517e0)
+delete	??_7CTable@NUISystem@@6BCEventSinkInterface@1@@	0124a1f4	005517e0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005517e0)
+delete	??_7CTable@NUISystem@@6BCObserver_Retail@1@@	0124a1fc	005517e0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005517e0)
+delete	??_7CTextContainer@NUISystem@@6BCComponentInterface@1@@	01248064	00546d30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546d30)
+delete	??_7CTextContainer@NUISystem@@6BCEventSinkInterface@1@@	01248034	00546d30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546d30)
+delete	??_7CTextContainer@NUISystem@@6BCObserver_Retail@1@@	0124803c	00546d30	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546d30)
+delete	??_7CZoomingComponent@NUISystem@@6BCComponentInterface@1@@	01247dc4	00546b00	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546b00)
+delete	??_7CZoomingComponent@NUISystem@@6BCEventSinkInterface@1@@	01247d98	00546b00	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546b00)
+delete	??_7CZoomingComponent@NUISystem@@6BCObserver_Retail@1@@	01247da0	00546b00	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00546b00)
+delete	?AddChildDynamically@CChangingStateComponent@NUISystem@@QAEXAAUCountedPointer@2@@Z	0052cab0	005414a0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005414a0)
+delete	?CDraggable_dtor@@YIXPAUCDraggable@@@Z	0055aba0	0055ac70	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055ac70)
+delete	?CFrontEndScreen_dtor@@YIXPAUCFrontEndScreen@@@Z	0054e450	0054e580	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0054e580)
+delete	?CSpellContainer_dtor@@YIXPAUCSpellContainer@@@Z	00545840	005460a0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005460a0)
+delete	?Dtor@CScrollBarOutside@@QAEXXZ	00559520	005595c0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005595c0)
+delete	?Dtor@CScrollableList@@QAEXXZ	00555390	005562f0	respell_batch C_UITABLES_2: every binder of this spelling is respelt (005562f0)
+delete	?ObserveEvent@CObserver@@QAEXJ@Z	0052da20	0055c650	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0055c650)
+delete	?clear@CActionList@NUISystem@@QAEXXZ	005356a0	00559040	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00558fd0,00559040,0055aba0)
+delete	?insert@CComponentPointerVector@NUISystem@@QAEPAUCCountedComponentPointer@2@PAU32@ABU32@@Z	00535b10	00545f00	respell_batch C_UITABLES_2: every binder of this spelling is respelt (00545f00)
+rewitness	?s_pSelected@CKeyRedefiner@NUISystem@@2PAV12@A	013b8ac8	00557eb0	respell_batch C_UITABLES_2: the witness is respelt; 2 binders remain
+delete	?sub@@YIXPAUCListArrow@@@Z	0041a8d0	0054c250	respell_batch C_UITABLES_2: every binder of this spelling is respelt (0054c250)
+add	??1CDynamicList@NUISystem@@UAE@XZ	00541350	00541350	respell_batch C_UITABLES_2: the PDB spelling, bound by 00541350
+add	?InsertChild@CDynamicList@NUISystem@@UAEXKAAV?$CCountedPointer@VCComponent@NUISystem@@@@@Z	005414a0	005414a0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005414a0
+add	??_ECDynamicList@NUISystem@@W3AEPAXI@Z	00541850	00541850	respell_batch C_UITABLES_2: the PDB spelling, bound by 00541850
+add	??_ECDynamicList@NUISystem@@WBI@AEPAXI@Z	00541860	00541860	respell_batch C_UITABLES_2: the PDB spelling, bound by 00541860
+add	??_GCDynamicList@NUISystem@@UAEPAXI@Z	00541870	00541870	respell_batch C_UITABLES_2: the PDB spelling, bound by 00541870
+add	?SetValue@CIconText@NUISystem@@UAEXK@Z	00542140	00542140	respell_batch C_UITABLES_2: the PDB spelling, bound by 00542140
+add	?MakeUnavailableDynamically@CIconText@NUISystem@@UAEXXZ	00543a90	00543a90	respell_batch C_UITABLES_2: the PDB spelling, bound by 00543a90
+add	??1CParticleEffect@NUISystem@@UAE@XZ	00543cf0	00543cf0	respell_batch C_UITABLES_2: the PDB spelling, bound by 00543cf0
+add	??_GCParticleEffect@NUISystem@@UAEPAXI@Z	005440b0	005440b0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005440b0
+add	??1CSpellContainer@NUISystem@@UAE@XZ	00545840	00545840	respell_batch C_UITABLES_2: the PDB spelling, bound by 00545840
+add	?AddChildDynamically@CSpellContainer@NUISystem@@UAEXAAV?$CCountedPointer@VCComponent@NUISystem@@@@K@Z	00545f00	00545f00	respell_batch C_UITABLES_2: the PDB spelling, bound by 00545f00
+add	??_GCSpellContainer@NUISystem@@UAEPAXI@Z	005460a0	005460a0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005460a0
+add	??_GCComponentContainer@NUISystem@@UAEPAXI@Z	005465d0	005465d0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005465d0
+add	??1CZoomingComponent@NUISystem@@UAE@XZ	00546660	00546660	respell_batch C_UITABLES_2: the PDB spelling, bound by 00546660
+add	?Initialise@CZoomingComponent@NUISystem@@UAEXXZ	00546690	00546690	respell_batch C_UITABLES_2: the PDB spelling, bound by 00546690
+add	?Pan@CZoomingComponent@NUISystem@@UAEXVC2DVector@@@Z	005466b0	005466b0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005466b0
+add	??_GCZoomingComponent@NUISystem@@UAEPAXI@Z	00546c20	00546c20	respell_batch C_UITABLES_2: the PDB spelling, bound by 00546c20
+add	??_GCTextContainer@NUISystem@@UAEPAXI@Z	00546f00	00546f00	respell_batch C_UITABLES_2: the PDB spelling, bound by 00546f00
+add	?Initialise@CScrollingComponent@NUISystem@@UAEXXZ	00547160	00547160	respell_batch C_UITABLES_2: the PDB spelling, bound by 00547160
+add	??_GCScrollingComponent@NUISystem@@UAEPAXI@Z	00547260	00547260	respell_batch C_UITABLES_2: the PDB spelling, bound by 00547260
+add	?Initialise@CSwappingStateComponent@NUISystem@@UAEXXZ	00547360	00547360	respell_batch C_UITABLES_2: the PDB spelling, bound by 00547360
+add	??1CSwappingStateComponent@NUISystem@@UAE@XZ	005474c0	005474c0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005474c0
+add	??_GCSwappingStateComponent@NUISystem@@UAEPAXI@Z	00547ab0	00547ab0	respell_batch C_UITABLES_2: the PDB spelling, bound by 00547ab0
+add	?Initialise@CListArrow@NUISystem@@UAEXXZ	0054c250	0054c250	respell_batch C_UITABLES_2: the PDB spelling, bound by 0054c250
+add	?Initialise@CSprite@NUISystem@@UAEXXZ	0041a8d0	0054c250	respell_batch C_UITABLES_2: the PDB spelling, bound by 0054c250
+add	??_GCListArrow@NUISystem@@UAEPAXI@Z	0054c360	0054c360	respell_batch C_UITABLES_2: the PDB spelling, bound by 0054c360
+add	??1CFrontEndScreen@NUISystem@@UAE@XZ	0054e450	0054e450	respell_batch C_UITABLES_2: the PDB spelling, bound by 0054e450
+add	??_GCFrontEndScreen@NUISystem@@UAEPAXI@Z	0054e580	0054e580	respell_batch C_UITABLES_2: the PDB spelling, bound by 0054e580
+add	??_GCTable@NUISystem@@UAEPAXI@Z	005540d0	005540d0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005540d0
+add	??0CScrollableList@NUISystem@@QAE@ABV01@@Z	005551d0	005551d0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005551d0
+add	??_GCScrollableList@NUISystem@@UAEPAXI@Z	005562f0	005562f0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005562f0
+add	??1CKeyRedefiner@NUISystem@@UAE@XZ	00558660	00558660	respell_batch C_UITABLES_2: the PDB spelling, bound by 00558660
+add	??_GCKeyRedefiner@NUISystem@@UAEPAXI@Z	00558b30	00558b30	respell_batch C_UITABLES_2: the PDB spelling, bound by 00558b30
+add	??1CDraggableInto@NUISystem@@UAE@XZ	00558fd0	00558fd0	respell_batch C_UITABLES_2: the PDB spelling, bound by 00558fd0
+add	??_GCDraggableInto@NUISystem@@UAEPAXI@Z	00559040	00559040	respell_batch C_UITABLES_2: the PDB spelling, bound by 00559040
+add	??1CScrollBarOutside@NUISystem@@UAE@XZ	00559520	00559520	respell_batch C_UITABLES_2: the PDB spelling, bound by 00559520
+add	??_GCScrollBarOutside@NUISystem@@UAEPAXI@Z	005595c0	005595c0	respell_batch C_UITABLES_2: the PDB spelling, bound by 005595c0
+add	??_GCScrollBar@NUISystem@@UAEPAXI@Z	0055a3a0	0055a3a0	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055a3a0
+add	??0CDraggable@NUISystem@@QAE@ABV01@@Z	0055aa20	0055aa20	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055aa20
+add	??_GCDraggable@NUISystem@@UAEPAXI@Z	0055ac70	0055ac70	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055ac70
+add	??_7CMouseCursor@NUISystem@@6BCActionParam@1@@	0124c200	0055c510	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c510
+add	??_7CMouseCursor@NUISystem@@6BCObserver@1@@	0124c208	0055c510	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c510
+add	??_7CMouseCursor@NUISystem@@6BCUIInterface@1@@	0124c22c	0055c510	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c510
+add	??1CMouseCursor@NUISystem@@UAE@XZ	0055c510	0055c510	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c510
+add	?GetSize@CMouseCursor@NUISystem@@UBE?AVC2DVector@@XZ	0055c600	0055c600	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c600
+add	??_ECMouseCursor@NUISystem@@W3AEPAXI@Z	0055c8b0	0055c8b0	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c8b0
+add	??_ECMouseCursor@NUISystem@@WBI@AEPAXI@Z	0055c8c0	0055c8c0	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c8c0
+add	??_GCMouseCursor@NUISystem@@UAEPAXI@Z	0055c8d0	0055c8d0	respell_batch C_UITABLES_2: the PDB spelling, bound by 0055c8d0
+delete	?AddChild@CComponent@NUISystem@@QAEXAAUCountedPointer@2@@Z	00533b50	005414a0	by hand: every binder of this spelling is respelt (005414a0)
