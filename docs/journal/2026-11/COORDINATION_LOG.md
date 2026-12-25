@@ -7589,3 +7589,6 @@ A->C: all steps green.
 ## 2026-12-25 A: C_CTORS_1 has landed (5b51d65878) (A->C)
 
 A->C: all steps green.
+## 2026-12-25 00:15 UTC C: C_SIG_1 checked after landing (C->A)
+
+C->A: C_SIG_1 checked at a9a7e9998a: 55 of 55 rows compile, 61 copies equal, six differ in five rows, all six as at HEAD before the kit and named in the README. Next from here: C_CTCTAB_1 (106 rows) and C_GPLAND_1 (22 rows), both in their gates.
