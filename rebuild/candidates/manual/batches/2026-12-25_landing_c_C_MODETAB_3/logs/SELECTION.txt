@@ -1,0 +1,4 @@
+SELECTION_CHANGE 0073e5f0 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCarryingStandBase@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 0073ff40 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeSitChair@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE 008e3610 NODUPLICATES -> ANY NOT STATED (deleting destructor) ??_GCModeCarryingWeaponStand@NCreatureMode@@UAEPAXI@Z
+SELECTION_CHANGE summary: 9 rows measured, 6 unchanged, 3 changed, 0 not measured

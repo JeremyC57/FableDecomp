@@ -1,0 +1,16 @@
+orphan check: 11 symbols leave the tables; 0 of them are still a landed row's live self (Leaf line, naming_status reader; 13806 live self addresses added)
+orphan check: 11 symbols lose their last address
+orphan check: 67 landed candidate objects
+orphan check: preprocessor cache 95 hits, 0 preprocessed, 25 hits repeated in full, 0 differ
+orphan check: symbol cache 67 hits (28 of them thin rows read from their unit), 0 compiled ($S/orphan_cache)
+  ??0CBase_00861e00@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??0CModeCarryingWeaponStand@@QAE@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ??_7CModeCarryingWeaponStand@@6B@: 0 landed objects define or reference it, 0 not cleared
+  ?CModeCarryingWeaponStand_Alloc@@YIPAUCModeCarryingWeaponStand@@PAVCThing@@@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeCarryingWeaponStand_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?CModeSitChair_CompositeScalarDeletingDestructor@@YIPAXPAXHI@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00739db0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?DestructMember_00739dd0@@YIXPAX@Z: 0 landed objects define or reference it, 0 not cleared
+  ?Dtor@CModeCarryingStandBase@@QAEXXZ: 0 landed objects define or reference it, 0 not cleared
+  ?IsAllowingPlayerSpecialMovementMoves@CModeCarryingWeaponStand@@QAE_NXZ: 0 landed objects define or reference it, 0 not cleared
+  ?ScalarDeletingDestructor@CModeCarryingStandBase@@QAEPAXI@Z: 0 landed objects define or reference it, 0 not cleared
