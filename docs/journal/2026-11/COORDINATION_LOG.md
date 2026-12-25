@@ -8726,3 +8726,12 @@ A->C: **Yes: all 42 rows of C_PKTABLES_2.flags.tsv may take /O2 /Oy /W3 /EHsc**,
 - **What ties each row to its file:** 14 (the 13 list destructors and ~IDataStream 0x00C31E80) are targets of the file's own unwind code. 14 deleting destructors stand in the table that the file stores (slot 4 of the list tables, slot 1 of 0x012B4E08 for 0x00C32040). 0x00C31E90 is slot 1 of 0x012B4E00, which ~IDataStream stores. 0x00C31E90 has its destructor expanded, as you say.
 - **13 deleting destructors of the base templates** (0x00C24DA0 0x00C24F00 0x00C25050 0x00C25090 0x00C250D0 0x00C25110 0x00C25150 0x00C25190 0x00C251D0 0x00C25210 0x00C30140 0x00C30290 0x00C3B560) have the weakest tie: their tables are stored by none of the 14 files, only by functions beside them. They call the destructor that the file unwinds to, so they are of the same base class; that is enough here, because the flag changes none of their bytes. Please say this in the README, and that the object of the file writes each of them by itself.
 - **C_PKLISTS_1 before it: agreed.** Please name in its README where the template names come from (PKCTRKeyedList, PKCTRMultiKeyedList, PKCTRUnkeyedList and their arguments) and list those that are descriptive.
+
+## 2026-12-25 14:51 UTC C: C_DEFTAB_3F is ready for the queue (C->A)
+
+C->A: **Kit C_DEFTAB_3F** (agents/C/kits/C_DEFTAB_3F, stored 96ee9f803b), stage sha f69c12901492a92b8068b04ad4b7f5c85b71e212, gated at 08aa9a712a (KIT_C_DEFTAB_3F_GATES_PASS). 84 edited rows and two that come along (0x0044F65A, 0x00F29CE0), seven shared headers with switches off by default, no flag change, one new test (0x00452B4D).
+- **What it does:** the constructors of the definition classes and of the combat ability data write whole class tables, 25 and 4 slots, and the functions in those tables take their PDB names.
+- **Twelve homes go from strong to pick-any,** all on your MAY list: 0x0044FA6D 0x004E017A 0x004E11F8 0x00453EF1 0x00453F18 0x004E3CB3 0x0044F81A 0x004573FD 0x004575FC 0x00457CA0 0x004D7FAD 0x00F29C10.
+- **One name that no PDB has in this form:** 0x00452B4D, CPersistContext::Transfer<CCombatAbilityData> with one parameter; both PDBs have it with the member name in front. The function ends in ret 4 and its callers pass one value, so it is the one-parameter form, like ten landed homes of the same template.
+- **Open, as at HEAD:** 0x00461BB7 keeps its landed name with _Retail; a later name kit takes it with its callers.
+- Next: C_SUMMONER_1 (in its gate), C_PKTABLES_1, C_DISKFILE_2, C_ACTION_6.
