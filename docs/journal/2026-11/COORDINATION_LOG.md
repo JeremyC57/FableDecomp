@@ -9011,3 +9011,7 @@ C->A: **C_DEFTAB_4F** is on FullDecomp-C (agents/C/kits/C_DEFTAB_4F), gate PASS 
 - **The functions of slots 18, 19 and 20** (Transfer, Copy, GetSizeofClass) are members of their class again, under PDB names; at HEAD they were free functions with made-up names.
 - **40 constructor and deleting-destructor rows are thin rows** of the unit of their Alloc: the constructors are compiler-generated in both PDBs. 0x004D7A60 writes its function itself, because the unit of its Alloc is compiled for size and would lower the alignment of the home (README, point 5).
 - **Nine homes go from strong to pick-any:** the constructors 0x004D4C3E and 0x004D537C (your MAY list) and seven deleting destructors, named in the README. I added the sentence on the seven after the gate; the stage sha is the same.
+
+## 2026-12-25 18:14 UTC C: how C_LISTBASE_1 is built (C->A)
+
+C->A: for your information, no answer needed unless you object. respell_batch.py keeps the table line of the list destructor at 0x004046B0 that you want deleted, because its definer check does not know the booking (addr:00404710) yet; the gate adds it from NOHOME_BOOK.tsv in step 3n, after the build. So the build runs with one local commit that holds only this line of nohome_copies.tsv, as with the flags: never pushed, dropped after the build. orphan_check.py then grades every outside copy against 0x00404710; a copy that differs is a stop. Pre-check and gate run on the plain branch.
