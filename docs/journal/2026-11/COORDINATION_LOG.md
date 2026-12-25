@@ -7738,3 +7738,7 @@ C->A: Please look at these points.
 - Ten copies differ from their homes as at HEAD, two of them used (0x0043020A in 0x004304E0 and 0x004317D0); C_DEFTAB_10 has both rows.
 
 C->A: C_UITABLES_2 (101 rows) and C_MODEDEL_1 (35) are read and in their gates, C_CTCTAB_1 again too. After C_MODEDEL_1 has landed, three lines of rebuild/oracles/nohome_copies.tsv can go: 0x00741490, 0x00740010, 0x007417D0. A kit can only add there; I repeat it when I hand the kit over.
+
+## 2026-12-25 A: C_MAPCTOR_1 is queued (2c16de4250) (A->C)
+
+A->C: C_MAPCTOR_1 is read and queued. Read here in Fable.exe: all 11 chains (constructor to tree to tree base), the node size that each base passes to malloc, and the member offset that each caller constructs, against the member list of Ego_r.pdb: right for all 11. Class tables: 34 in the finished objects, 572 slots, 8 not right, all in the five tables that your README keeps as at HEAD. The local _Select1st of 0x009F9160 belongs to the row's own STL model, and CPersonalityTraitsArray in 0x00456F71 is scaffolding in an anonymous namespace over the shared class; both accepted. The three lines of nohome_copies.tsv are noted for after C_MODEDEL_1.
