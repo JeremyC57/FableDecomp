@@ -1,0 +1,2 @@
+symbol	reason
+?GetPLocalSeed@CTCBase@@QAEPAKXZ	respell_batch: the text census greps `CTCBase::GetPLocalSeed`, which also matches 1 other landed rows and 1 tests; the object census (census cache pairs at HEAD) shows none of those rows binds this spelling at 0x00686DB0
